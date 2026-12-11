@@ -121,6 +121,19 @@ final class TwoFactorCommandTest extends TestCase
         self::assertSame([[AuditEvent::SUCCEEDED, 'user.two-factor.policy']], $this->auditLog());
     }
 
+    public function testTheKeyCommandWarnsOnlyWhenItRunsAsRoot(): void
+    {
+        foreach ([[0, true], [33, false]] as [$user, $warned]) {
+            $file = new TwoFactorKeyFile($this->directory . '/' . $user . '/two-factor.key', dirname(__DIR__, 3));
+            $rotate = new RotateSecondFactorKey($file, $this->createStub(TwoFactorCredentials::class), new SodiumSecretCipher($file));
+            $tester = new CommandTester(new Command(null, new TwoFactorKeyCommand($file, $rotate, $user)));
+
+            self::assertSame(Command::SUCCESS, $tester->execute(['action' => 'generate']));
+            self::assertSame($warned, str_contains($tester->getDisplay(), 'Running as root'), 'effective user ' . $user);
+            self::assertStringContainsString('Created the second-factor key', $tester->getDisplay());
+        }
+    }
+
     public function testTheKeyCommandCreatesRotatesAndResumes(): void
     {
         $file = new TwoFactorKeyFile($this->directory . '/two-factor.key', dirname(__DIR__, 3));

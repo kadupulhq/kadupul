@@ -49,6 +49,17 @@ final class TwoFactorKeyFile implements TwoFactorKeyRing
         return is_string($configured) && trim($configured) !== '' ? $configured : self::DEFAULT_PATH;
     }
 
+    /**
+     * Whether this process runs as root, whose key file the web server could
+     * not read. The effective user is looked up unless the caller knows it.
+     */
+    public static function runsAsRoot(?int $effectiveUser = null): bool
+    {
+        $effectiveUser ??= function_exists('posix_geteuid') ? posix_geteuid() : null;
+
+        return $effectiveUser === 0;
+    }
+
     public function path(): string
     {
         return $this->path;
@@ -174,15 +185,13 @@ final class TwoFactorKeyFile implements TwoFactorKeyRing
             if ($written !== strlen($contents) || !$flushed || !@chmod($temporary, 0o600)) {
                 throw new TwoFactorUnavailable(sprintf('The second-factor key could not be written in %s.', $directory));
             }
-            if (!@link($temporary, $path)) {
-                if (file_exists($path)) {
-                    return false;
-                }
-
+            // Another process may have created the key meanwhile: that is not a failure, only not this process's key.
+            $linked = @link($temporary, $path);
+            if (!$linked && !file_exists($path)) {
                 throw new TwoFactorUnavailable(sprintf('The second-factor key could not be stored at %s.', $path));
             }
 
-            return true;
+            return $linked;
         } finally {
             umask($previous);
             if (is_file($temporary)) {

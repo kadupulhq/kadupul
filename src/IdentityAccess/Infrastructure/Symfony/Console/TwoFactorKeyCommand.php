@@ -29,6 +29,7 @@ final readonly class TwoFactorKeyCommand
     public function __construct(
         private TwoFactorKeyFile $keys,
         private RotateSecondFactorKey $rotate,
+        private ?int $effectiveUser = null,
     ) {}
 
     public function __invoke(
@@ -91,7 +92,7 @@ final readonly class TwoFactorKeyCommand
     /** A key file root creates is unreadable to the web server, which then fails closed. */
     private function warnAsRoot(SymfonyStyle $io): void
     {
-        if (function_exists('posix_geteuid') && posix_geteuid() === 0) {
+        if (TwoFactorKeyFile::runsAsRoot($this->effectiveUser)) {
             $io->warning('Running as root: the key file will belong to root. Run this command as the web server account, or change the owner of the key file afterwards.');
         }
     }

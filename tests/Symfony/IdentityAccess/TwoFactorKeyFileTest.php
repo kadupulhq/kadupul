@@ -211,6 +211,18 @@ final class TwoFactorKeyFileTest extends TestCase
         }
     }
 
+    public function testAKeyRootCreatesIsReportedAndOneAnotherAccountCreatesIsNot(): void
+    {
+        $message = TwoFactorKeyProvisioning::provision($this->directory . '/root.key', $this->root, 0);
+        self::assertStringContainsString('was created by root', $message);
+        self::assertStringContainsString($this->directory . '/root.key', $message);
+        // Nothing was created the second time, so there is nothing to warn about.
+        self::assertSame('', TwoFactorKeyProvisioning::provision($this->directory . '/root.key', $this->root, 0));
+        self::assertSame('', TwoFactorKeyProvisioning::provision($this->directory . '/web.key', $this->root, 33));
+        self::assertTrue(TwoFactorKeyFile::runsAsRoot(0));
+        self::assertFalse(TwoFactorKeyFile::runsAsRoot(33));
+    }
+
     public function testInstallationProvisioningCreatesTheKeyOrReportsHowTo(): void
     {
         self::assertSame('', TwoFactorKeyProvisioning::provision($this->directory . '/provisioned.key', $this->root));

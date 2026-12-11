@@ -46,7 +46,7 @@ final class TwoFactorKeyProvisioning
     }
 
     /** @return string '' when the key exists or was created, otherwise a message for the installer log */
-    public static function provision(mixed $configuredPath, string $installationRoot): string
+    public static function provision(mixed $configuredPath, string $installationRoot, ?int $effectiveUser = null): string
     {
         $documentRoot = $_SERVER['DOCUMENT_ROOT'] ?? null;
         $file = new TwoFactorKeyFile(
@@ -55,7 +55,7 @@ final class TwoFactorKeyProvisioning
             is_string($documentRoot) && $documentRoot !== '' ? $documentRoot : null,
         );
         try {
-            if ($file->generate() && function_exists('posix_geteuid') && posix_geteuid() === 0) {
+            if ($file->generate() && TwoFactorKeyFile::runsAsRoot($effectiveUser)) {
                 return sprintf('WARNING: The second-factor key %s was created by root; change its owner to the web server account, or second-factor sign-in stays unavailable.', $file->path());
             }
 
