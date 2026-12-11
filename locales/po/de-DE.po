@@ -883,8 +883,8 @@ msgstr "Manuell über die Schnittstelle zur Geräteautomatisierung hinzugefügt.
 msgid "Kadupul System Notice"
 msgstr "Kadupul-Systemhinweis"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul-Systemwarnung"
 
@@ -2399,16 +2399,6 @@ msgstr "Diese Datenabfrage lieferte 0 Zeilen zurück, vielleicht gab es ein Prob
 #: graphs_new.php
 msgid "You can run this Data Query in debug mode"
 msgstr "Sie können diese Datenabfrage im Debug-Modus ausführen"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Die Dokumentseite '%s' konnte lokal nicht erreicht werden."
-
-#: help.php
-#, php-format
-msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr "WARNUNG: Kadupul-Seite:%s für Benutzer:%s hat einen fatalen Fehler %d verursacht!"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -13800,11 +13790,6 @@ msgstr "Mit modernem SSD-Speicher ist die Verwendung mehrerer Schreib-io-Threads
 msgid "A useful name for this VDEF."
 msgstr "Ein hilfreicher Name für diese VDEF."
 
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Externe Link-ID '%s' mit Titel '%s' hat versucht, eine ungültige URL einzuschleusen, und wurde blockiert!"
-
 #: links.php
 msgid "Apply Filter"
 msgstr "Filter anwenden"
@@ -14832,6 +14817,11 @@ msgstr "Dein Passwort muss mindestens 1 numerische Zeichen enthalten!"
 #: src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php
 msgid "Your password must contain at least 1 special character!"
 msgstr "Dein Passwort muss mindestens 1 Sonderzeichen enthalten!"
+
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+#, php-format
+msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
+msgstr "WARNUNG: Kadupul-Seite:%s für Benutzer:%s hat einen fatalen Fehler %d verursacht!"
 
 #: src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php
 msgid "New Poller"

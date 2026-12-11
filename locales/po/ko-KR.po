@@ -874,8 +874,8 @@ msgstr "장치 자동화 인터페이스를 통해 수동으로 추가되었습�
 msgid "Kadupul System Notice"
 msgstr "Kadupul 시스템 알림"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul 시스템 경고"
 
@@ -2372,16 +2372,6 @@ msgstr "이 데이터 쿼리는 0 행을 반환했으며이 데이터 쿼리를 
 #: graphs_new.php
 msgid "You can run this Data Query in debug mode"
 msgstr "이 데이터 쿼리를 디버그 모드로 실행할 수 있습니다"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "문서 페이지 '%s'에 로컬로 연결할 수 없습니다."
-
-#: help.php
-#, php-format
-msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr "경고: Kadupul 페이지:%s(사용자:%s)에서 치명적 오류 %d이(가) 발생했습니다!"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -13770,11 +13760,6 @@ msgstr "최신 SSD 유형의 저장 장치를 사용하면 쓰기 스레드가 �
 msgid "A useful name for this VDEF."
 msgstr "이 VDEF의 유용한 이름입니다."
 
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "외부 링크 ID '%s'(제목: '%s')이(가) 잘못된 URL 주입을 시도하여 차단되었습니다!"
-
 #: links.php
 msgid "Apply Filter"
 msgstr "필터 적용"
@@ -14786,6 +14771,11 @@ msgstr "비밀번호는 숫자가 1 자 이상이어야합니다!"
 #: src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php
 msgid "Your password must contain at least 1 special character!"
 msgstr "비밀번호는 적어도 1 개의 특수 문자를 포함해야합니다!"
+
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+#, php-format
+msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
+msgstr "경고: Kadupul 페이지:%s(사용자:%s)에서 치명적 오류 %d이(가) 발생했습니다!"
 
 #: src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php
 msgid "New Poller"

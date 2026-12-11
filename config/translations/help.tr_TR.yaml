@@ -14,3 +14,6 @@
 "Troubleshoot missing data": "Eksik verileri gider"
 "Not available locally.": "Yerel olarak kullanılamıyor."
 "Back to console": "Konsola geri dön"
+"Open Help to view the documentation.": "Belgeleri görmek için Yardım'ı açın."
+"Invalid help request.": "Geçersiz yardım isteği."
+"The document page '%page%' could not be reached locally.": "'%page%' belge sayfasına yerel olarak ulaşılamadı."

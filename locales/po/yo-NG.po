@@ -873,8 +873,8 @@ msgstr "Ti fi kún ní ọwọ́ nípasẹ̀ ojú-ọ̀nà ìṣiṣẹ́ alád�
 msgid "Kadupul System Notice"
 msgstr "Àkíyèsí Ètò Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Ìkìlọ̀ Ètò Kadupul"
 
@@ -2371,16 +2371,6 @@ msgstr "Ìbéèrè Dátà yìí dá ìlà 0 padà, bóyá ìṣòro kan wáyé n
 #: graphs_new.php
 msgid "You can run this Data Query in debug mode"
 msgstr "O lè ṣiṣẹ́ Ìbéèrè Dátà yìí ní ipò debug"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "A kò lè dé ojú-òpó ìwé '%s' ní àdúgbò."
-
-#: help.php
-#, php-format
-msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr "ÌKÌLỌ̀: Ojú-òpó Kadupul:%s fún Olùlò:%s Ṣẹ̀dá Àṣìṣe Pàtàkì %d!"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -13769,11 +13759,6 @@ msgstr "Pẹ̀lú ìpamọ́ irú SSD òde òní, níní ọ̀pọ̀lọpọ̀ o
 msgid "A useful name for this VDEF."
 msgstr "Orúkọ tó wúlò fún VDEF yìí."
 
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "ID Ìjápọ̀ Ìta '%s' pẹ̀lú Àkọlé '%s' gbìyànjú láti fi URL tí kò tọ́ sínú a sì dínà rẹ̀!"
-
 #: links.php
 msgid "Apply Filter"
 msgstr "Lo Àlẹ̀mọ́"
@@ -14785,6 +14770,11 @@ msgstr "Ọ̀rọ̀ aṣínà rẹ gbọ́dọ̀ ní ó kéré jù lẹ́tà n�
 #: src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php
 msgid "Your password must contain at least 1 special character!"
 msgstr "Ọ̀rọ̀ aṣínà rẹ gbọ́dọ̀ ní ó kéré jù àmì pàtàkì 1!"
+
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+#, php-format
+msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
+msgstr "ÌKÌLỌ̀: Ojú-òpó Kadupul:%s fún Olùlò:%s Ṣẹ̀dá Àṣìṣe Pàtàkì %d!"
 
 #: src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php
 msgid "New Poller"

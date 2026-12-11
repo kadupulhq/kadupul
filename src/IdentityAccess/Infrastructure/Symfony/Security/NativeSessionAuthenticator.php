@@ -11,6 +11,7 @@ namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Security;
 
 use Kadupul\IdentityAccess\Application\Query\CurrentActor;
 use Kadupul\IdentityAccess\Contract\AuthenticatedAccess;
+use Kadupul\IdentityAccess\Contract\ViewerAccess;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
@@ -28,6 +29,7 @@ final class NativeSessionAuthenticator extends AbstractAuthenticator implements 
         private readonly NativeSessionRoutes $routes,
         private readonly AuthenticatedAccess $access,
         private readonly CurrentActor $currentActor,
+        private readonly ViewerAccess $viewer,
     ) {}
 
     public function supports(Request $request): bool
@@ -37,12 +39,15 @@ final class NativeSessionAuthenticator extends AbstractAuthenticator implements 
 
     public function authenticate(Request $request): Passport
     {
-        // Console routes retain console admission; only account routes may
-        // restore a Basic or remembered login. Both adapters recheck the native
-        // credential.
-        $actor = $this->routes->console($request)
-            ? ($this->currentActor)()
-            : $this->access->authenticatedActor();
+        // Console routes retain console admission; only account routes and the
+        // guest pages may restore a Basic or remembered login. Every adapter
+        // rechecks the native credential; only the guest pages accept a guest
+        // session.
+        $actor = match (true) {
+            $this->routes->console($request) => ($this->currentActor)(),
+            $this->routes->admitsGuest($request) => $this->viewer->viewer(),
+            default => $this->access->authenticatedActor(),
+        };
         if ($actor === null) {
             throw new BadCredentialsException('Authentication required.');
         }

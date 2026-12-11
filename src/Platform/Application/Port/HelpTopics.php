@@ -15,4 +15,13 @@ interface HelpTopics
 {
     /** @return list<HelpTopic> */
     public function all(): array;
+
+    /**
+     * Where one documentation page opens: the online map, or the local copy
+     * when Local Page Help Only is on.
+     *
+     * @param string $page a base file name such as Devices.html
+     * @return string|null null when only local help is allowed and the page is not installed
+     */
+    public function locate(string $page): ?string;
 }

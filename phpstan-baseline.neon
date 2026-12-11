@@ -8437,6 +8437,30 @@ parameters:
 			path: src/Navigation/Domain/ExternalLink.php
 
 		-
+			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: src/Navigation/Infrastructure/Legacy/ExternalLinkContentRuntime.php
+
+		-
+			message: '#^Function cacti_path_is_within not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Navigation/Infrastructure/Legacy/ExternalLinkContentRuntime.php
+
+		-
+			message: '#^Function db_fetch_row_prepared not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Navigation/Infrastructure/Legacy/ExternalLinkContentRuntime.php
+
+		-
+			message: '#^Function is_realm_allowed not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Navigation/Infrastructure/Legacy/ExternalLinkContentRuntime.php
+
+		-
 			message: '#^Cannot access offset ''extendedstyle'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -9817,6 +9841,66 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/Dbal/SharedPdoResult.php
 
 		-
+			message: '#^Binary operation "\-" between int\<1, max\> and mixed results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+
+		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+
+		-
+			message: '#^Function admin_email not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+
+		-
+			message: '#^Function cacti_log not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+
+		-
+			message: '#^Function cacti_sizeof not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+
+		-
+			message: '#^Function debounce_claim_notification not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+
+		-
+			message: '#^Function get_username not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+
+		-
+			message: '#^Parameter \#3 \.\.\.\$values of function sprintf expects bool\|float\|int\|string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+
+		-
 			message: '#^Binary operation "\." between mixed and ''host_'' results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 1
@@ -10017,12 +10101,6 @@ parameters:
 		-
 			message: '#^Function cacti_documentation_url not found\.$#'
 			identifier: function.notFound
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/LegacyHelpTopics.php
-
-		-
-			message: '#^Parameter \#2 \$url of class Kadupul\\Platform\\Application\\ReadModel\\HelpTopic constructor expects string\|null, mixed given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/Platform/Infrastructure/Legacy/LegacyHelpTopics.php
 
@@ -10277,6 +10355,252 @@ parameters:
 			identifier: encapsedStringPart.nonString
 			count: 2
 			path: src/Platform/Infrastructure/Legacy/LegacyUpgradePluginLifecycle.php
+
+		-
+			message: '#^Binary operation "\+" between array\<mixed, mixed\> and mixed results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogPurgeRuntime.php
+
+		-
+			message: '#^Cannot access offset ''clog_missing''\|''clog_permissions''\|''clog_purged''\|''clog_remove'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 3
+			path: src/Platform/Infrastructure/Legacy/LogPurgeRuntime.php
+
+		-
+			message: '#^Function clog_purge_logfile not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogPurgeRuntime.php
+
+		-
+			message: '#^Function clog_validate_filename not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogPurgeRuntime.php
+
+		-
+			message: '#^Function is_realm_allowed not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogPurgeRuntime.php
+
+		-
+			message: '#^Function set_request_var not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogPurgeRuntime.php
+
+		-
+			message: '#^Parameter \#1 \$array of function array_intersect_key expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogPurgeRuntime.php
+
+		-
+			message: '#^Variable \$name might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogPurgeRuntime.php
+
+		-
+			message: '#^Variable \$path might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogPurgeRuntime.php
+
+		-
+			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Binary operation "\." between mixed and ''/'' results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Cannot access offset ''complete'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 8
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 5
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Constant FILTER_VALIDATE_IS_REGEX not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function api_plugin_is_enabled not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function cacti_log not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function clog_get_logfiles not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function clog_get_regex_array not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function clog_validate_filename not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function get_nfilter_request_var not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function get_request_var not found\.$#'
+			identifier: function.notFound
+			count: 11
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function html_escape not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function is_realm_allowed not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function load_current_session_value not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function read_config_option not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function set_config_option not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function set_request_var not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function tail_file not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function validate_is_regex not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Function validate_store_request_vars not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Parameter \#1 \$array of function array_reverse expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Parameter \#1 \$callback of function array_map expects \(callable\(mixed\)\: mixed\)\|null, ''strval'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Parameter \#1 \$haystack of function str_contains expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 6
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Parameter \#1 \$pattern of function preg_replace_callback expects array\<string\>\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Parameter \#2 \$array of function array_map expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function preg_replace_callback expects callable\(array\<string\>\)\: string, ''clog_regex_parser'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Parameter \#2 \$line of static method Kadupul\\Platform\\Infrastructure\\Legacy\\LogPatternBudget\:\:excluded\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Parameter \#3 \$subject of function preg_replace_callback expects array\<float\|int\|string\>\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Variable \$logname might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
+
+		-
+			message: '#^Variable \$logpath might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
 
 		-
 			message: '#^Call to static method contentSecurityPolicies\(\) on an unknown class CactiSecureHeaders\.$#'

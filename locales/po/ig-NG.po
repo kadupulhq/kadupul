@@ -873,8 +873,8 @@ msgstr "Ejiri aka tinye ya site na njikwa nhazi akpaaka ngwaọrụ."
 msgid "Kadupul System Notice"
 msgstr "Ọkwa Sistemụ Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Ịdọ Aka Ná Ntị Sistemụ Kadupul"
 
@@ -2371,16 +2371,6 @@ msgstr "Ajụjụ Data a weghachitere ahịrị 0, ikekwe enwere nsogbu n'ịgba
 #: graphs_new.php
 msgid "You can run this Data Query in debug mode"
 msgstr "I nwere ike ịgba Ajụjụ Data a n'ọnọdụ debug"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Enweghị ike iru ibe akwụkwọ '%s' na mpaghara."
-
-#: help.php
-#, php-format
-msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr "ỊDỌ AKA NÁ NTỊ: Ibe Kadupul:%s maka Onye Ọrụ:%s Mepụtara Njehie Dị Egwu %d!"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -13769,11 +13759,6 @@ msgstr "Site na nchekwa ụdị SSD ọgbara ọhụrụ, inwe ọtụtụ eriri
 msgid "A useful name for this VDEF."
 msgstr "Aha bara uru maka VDEF a."
 
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Njikọ Dị N'èzí ID '%s' nwere Isiokwu '%s' gbalịrị itinye URL na-abaghị uru ma egbochiri ya!"
-
 #: links.php
 msgid "Apply Filter"
 msgstr "Tinye Nzacha"
@@ -14785,6 +14770,11 @@ msgstr "Okwuntụghe gị ga-enwerịrị opekata mpe 1 mkpụrụedemede ọn�
 #: src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php
 msgid "Your password must contain at least 1 special character!"
 msgstr "Okwuntụghe gị ga-enwerịrị opekata mpe 1 mkpụrụedemede pụrụ iche!"
+
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+#, php-format
+msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
+msgstr "ỊDỌ AKA NÁ NTỊ: Ibe Kadupul:%s maka Onye Ọrụ:%s Mepụtara Njehie Dị Egwu %d!"
 
 #: src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php
 msgid "New Poller"

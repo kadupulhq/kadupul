@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Този наследен формуляр е изтекъл. Отворете Външни връзки и изпратете нов формуляр."
 "Open External Links and use its current forms.": "Отворете Външни връзки и използвайте текущите им формуляри."
 "Unexpected fields were submitted.": "Бяха изпратени неочаквани полета."
+"Open the link again to view its page.": "Отворете връзката отново, за да видите страницата ѝ."
+"The page could not be loaded. Reload before retrying.": "Страницата не можа да се зареди. Презаредете, преди да опитате отново."
+"Page is not defined.  Therefore, it cannot be displayed.": "Страницата не е дефинирана. Следователно не може да се покаже."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Външна връзка с ID '%id%' и заглавие '%title%' се опита да инжектира невалиден URL и беше блокирана!"
+"The file '%file%' does not exist!!": "Файлът '%file%' не съществува!!"

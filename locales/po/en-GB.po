@@ -873,8 +873,8 @@ msgstr "Added manually through device automation interface."
 msgid "Kadupul System Notice"
 msgstr "Kadupul System Notice"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul System Warning"
 
@@ -2388,16 +2388,6 @@ msgstr "This Data Query returned 0 rows, perhaps there was a problem executing t
 #: graphs_new.php
 msgid "You can run this Data Query in debug mode"
 msgstr "You can run this Data Query in debug mode"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "The document page '%s' could not be reached locally."
-
-#: help.php
-#, php-format
-msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -13786,11 +13776,6 @@ msgstr "With modern SSD type storage, having multiple write io threads is advant
 msgid "A useful name for this VDEF."
 msgstr "A useful name for this VDEF."
 
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-
 #: links.php
 msgid "Apply Filter"
 msgstr "Apply Filter"
@@ -14818,6 +14803,11 @@ msgstr "Your password must contain at least 1 numerical character!"
 #: src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php
 msgid "Your password must contain at least 1 special character!"
 msgstr "Your password must contain at least 1 special character!"
+
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+#, php-format
+msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
+msgstr "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 
 #: src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php
 msgid "New Poller"

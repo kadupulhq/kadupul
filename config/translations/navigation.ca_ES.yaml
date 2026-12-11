@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Aquest formulari heretat ha caducat. Obriu Enllaços externs i envieu un formulari nou."
 "Open External Links and use its current forms.": "Obriu Enllaços externs i utilitzeu els seus formularis actuals."
 "Unexpected fields were submitted.": "S'han enviat camps inesperats."
+"Open the link again to view its page.": "Torneu a obrir l'enllaç per veure'n la pàgina."
+"The page could not be loaded. Reload before retrying.": "No s'ha pogut carregar la pàgina. Torneu-la a carregar abans de tornar-ho a provar."
+"Page is not defined.  Therefore, it cannot be displayed.": "La pàgina no està definida.  Per tant, no es pot mostrar."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "L'enllaç extern amb ID «%id%» i títol «%title%» ha intentat injectar un URL no vàlid i s'ha bloquejat!"
+"The file '%file%' does not exist!!": "El fitxer '%file%' no existeix!!"

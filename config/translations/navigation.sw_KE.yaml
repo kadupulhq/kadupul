@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Fomu hii ya zamani imeisha muda wake. Fungua Viungo vya Nje na uwasilishe fomu mpya."
 "Open External Links and use its current forms.": "Fungua Viungo vya Nje na utumie fomu zake za sasa."
 "Unexpected fields were submitted.": "Sehemu zisizotarajiwa ziliwasilishwa."
+"Open the link again to view its page.": "Fungua kiungo tena ili kuona ukurasa wake."
+"The page could not be loaded. Reload before retrying.": "Ukurasa haukuweza kupakiwa. Pakia upya kabla ya kujaribu tena."
+"Page is not defined.  Therefore, it cannot be displayed.": "Ukurasa haujabainishwa.  Kwa hivyo, hauwezi kuonyeshwa."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Kiungo cha Nje ID '%id%' chenye Kichwa '%title%' kilijaribu kuingiza URL batili na kikazuiwa!"
+"The file '%file%' does not exist!!": "Faili '%file%' haipo!!"

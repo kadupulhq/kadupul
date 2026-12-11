@@ -873,8 +873,8 @@ msgstr "Cyongereweho n'intoki binyuze mu buryo bwikora bw'ibikoresho."
 msgid "Kadupul System Notice"
 msgstr "Itangazo rya Sisitemu ya Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Umuburo wa Sisitemu ya Kadupul"
 
@@ -2388,16 +2388,6 @@ msgstr "Iri saba ry'amakuru ryagaruye imirongo 0, wenda habayeho ikibazo mu guko
 #: graphs_new.php
 msgid "You can run this Data Query in debug mode"
 msgstr "Ushobora gukoresha iri saba ry'amakuru mu buryo bwo gukosora amakosa"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Ipaji y'inyandiko '%s' ntiyashoboye kugerwaho ku rwego rw'aho iri."
-
-#: help.php
-#, php-format
-msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr "UMUBURO: Ipaji ya Kadupul:%s ku Mukoresha:%s yateje ikosa rikomeye %d!"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -13786,11 +13776,6 @@ msgstr "Hamwe n'ububiko bugezweho bw'ubwoko bwa SSD, kugira imirongo myinshi yo 
 msgid "A useful name for this VDEF."
 msgstr "Izina ry'ingirakamaro ry'iyi VDEF."
 
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "ID y'Ihuza ryo hanze '%s' ifite umutwe '%s' yagerageje kwinjiza URL itemewe kandi yahagaritswe!"
-
 #: links.php
 msgid "Apply Filter"
 msgstr "Koresha Muyunguruzi"
@@ -14818,6 +14803,11 @@ msgstr "Ijambobanga ryawe rigomba kuba ririmo nibura umubare 1!"
 #: src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php
 msgid "Your password must contain at least 1 special character!"
 msgstr "Ijambobanga ryawe rigomba kuba ririmo nibura ikimenyetso kidasanzwe 1!"
+
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+#, php-format
+msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
+msgstr "UMUBURO: Ipaji ya Kadupul:%s ku Mukoresha:%s yateje ikosa rikomeye %d!"
 
 #: src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php
 msgid "New Poller"

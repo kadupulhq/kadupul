@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "טופס מדור קודם זה פג תוקף. פתח את הקישורים החיצוניים ושלח טופס חדש."
 "Open External Links and use its current forms.": "פתח את הקישורים החיצוניים והשתמש בטפסים הנוכחיים שלהם."
 "Unexpected fields were submitted.": "נשלחו שדות בלתי צפויים."
+"Open the link again to view its page.": "פתחו שוב את הקישור כדי לצפות בדף שלו."
+"The page could not be loaded. Reload before retrying.": "לא ניתן היה לטעון את הדף. טענו מחדש לפני ניסיון נוסף."
+"Page is not defined.  Therefore, it cannot be displayed.": "הדף אינו מוגדר. לכן לא ניתן להציג אותו."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "מזהה קישור חיצוני '%id%' עם הכותרת '%title%' ניסה להזריק URL לא חוקי ונחסם!"
+"The file '%file%' does not exist!!": "הקובץ '%file%' אינו קיים!!"

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\Navigation\Infrastructure\Legacy;
 
+use Kadupul\IdentityAccess\Contract\SecurityActor;
+use Kadupul\IdentityAccess\Contract\ViewerAccess;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
 use Kadupul\Navigation\Contract\Management\CatalogScreen;
@@ -129,6 +131,8 @@ final class LegacyConsoleMenu
         private readonly TranslatorInterface $translator,
         private readonly PluginConsoleMenu $plugins,
         private readonly LoggerInterface $logger,
+        private readonly ?SecurityActor $security = null,
+        private readonly ?ViewerAccess $viewers = null,
     ) {}
 
     /**
@@ -184,6 +188,12 @@ final class LegacyConsoleMenu
         // Grants come from the adapter that identified the console actor, so a
         // replacement that cannot report them hides the menu.
         if (!$this->console instanceof RealmGrants) {
+            return [];
+        }
+        // A guest page's guest session has no console; checking it as a
+        // console account would revoke the session it is browsing with.
+        $current = $this->security?->current();
+        if ($current !== null && $this->viewers?->isGuest($current) === true) {
             return [];
         }
         $online = $this->primaryOnline();

@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Borang warisan ini telah tamat tempoh. Buka Pautan Luaran dan hantar borang baharu."
 "Open External Links and use its current forms.": "Buka Pautan Luaran dan gunakan borang semasanya."
 "Unexpected fields were submitted.": "Medan yang tidak dijangka telah dihantar."
+"Open the link again to view its page.": "Buka pautan sekali lagi untuk melihat halamannya."
+"The page could not be loaded. Reload before retrying.": "Halaman tidak dapat dimuatkan. Muat semula sebelum mencuba lagi."
+"Page is not defined.  Therefore, it cannot be displayed.": "Halaman tidak ditakrifkan.  Oleh itu, ia tidak boleh dipaparkan."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Pautan Luaran ID '%id%' dengan Tajuk '%title%' cuba menyuntik URL tidak sah dan telah disekat!"
+"The file '%file%' does not exist!!": "Fail '%file%' tidak wujud!!"

@@ -873,8 +873,8 @@ msgstr "به‌صورت دستی از طریق رابط خودکارسازی د�
 msgid "Kadupul System Notice"
 msgstr "اطلاعیه سیستم Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "هشدار سیستم Kadupul"
 
@@ -2388,16 +2388,6 @@ msgstr "این پرس‌وجوی داده 0 ردیف برگرداند؛ احتم
 #: graphs_new.php
 msgid "You can run this Data Query in debug mode"
 msgstr "می‌توانید این پرس‌وجوی داده را در حالت اشکال‌زدایی اجرا کنید"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "صفحه مستندات «%s» به صورت محلی قابل دسترسی نبود."
-
-#: help.php
-#, php-format
-msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr "هشدار: صفحه Kadupul:%s برای کاربر:%s یک خطای مهلک %d ایجاد کرد!"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -13786,11 +13776,6 @@ msgstr "با فضای ذخیره‌سازی مدرن نوع SSD، داشتن چ�
 msgid "A useful name for this VDEF."
 msgstr "یک نام مفید برای این VDEF."
 
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "پیوند خارجی با شناسه «%s» و عنوان «%s» تلاش کرد یک URL نامعتبر تزریق کند و مسدود شد!"
-
 #: links.php
 msgid "Apply Filter"
 msgstr "اعمال فیلتر"
@@ -14818,6 +14803,11 @@ msgstr "رمز عبور شما باید حداقل شامل 1 نویسه عدد�
 #: src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php
 msgid "Your password must contain at least 1 special character!"
 msgstr "رمز عبور شما باید حداقل شامل 1 نویسه ویژه باشد!"
+
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+#, php-format
+msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
+msgstr "هشدار: صفحه Kadupul:%s برای کاربر:%s یک خطای مهلک %d ایجاد کرد!"
 
 #: src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php
 msgid "New Poller"

@@ -148,7 +148,6 @@ SELF_GATED_MOVED = {
 BOOT = "<?php\nrequire(__DIR__ . '/include/global.php');\n"
 REFUSE = "if (!remote_client_authorized()) {\n\t%s\n}\n"
 SESSION_SWITCH = "switch ($_GET['a']) {\n\tcase 'x':\n\t\t%s\n\tdefault:\n\t\tif (!isset($_SESSION['sess_user_id'])) {\n\t\t\texit;\n\t\t}\n}\n"
-REALM_IF = "if (is_realm_allowed($page['id'] + 10000)) {\n\tprint 1;\n}%s\n"
 SELF_GATED_SHAPES = {
     'realtime guest has an explicit realm refusal': (
         'graph_realtime.php', "<?php\n$guest_account = true;\n" + AUTH +
@@ -180,9 +179,6 @@ SELF_GATED_SHAPES = {
     'switch whose other case falls through': ('auth_changepassword.php', BOOT + SESSION_SWITCH % 'print 1;', 'unknown'),
     'switch whose other case breaks before exit': (
         'auth_changepassword.php', BOOT + SESSION_SWITCH % 'break;\n\t\texit;', 'unknown'),
-    'admission whose else exits': ('link.php', BOOT + REALM_IF % ' else {\n\texit;\n}', 'realm:10000+id'),
-    'admission without an else': ('link.php', BOOT + REALM_IF % '', 'unknown'),
-    'admission whose else carries on': ('link.php', BOOT + REALM_IF % " else {\n\tprint 'no';\n}", 'unknown'),
 }
 
 SESSION = '''<?php

@@ -7,26 +7,28 @@
  */
 
 /*
- * Tests for SSRF hardening in help.php.
+ * Tests for SSRF hardening in help.php's page lookup, which help.php now
+ * forwards to LegacyHelpTopics (tests/Symfony/Platform/HelpPageLocationTest.php
+ * runs it).
  *
  * Local document paths are reduced to a basename. Online help returns a
  * fixed destination without fetching a user-influenced URL.
  */
 
-$helpPath = __DIR__ . '/../../help.php';
+$helpPath = __DIR__ . '/../../src/Platform/Infrastructure/Legacy/LegacyHelpTopics.php';
+$pagePath = __DIR__ . '/../../src/Platform/Domain/Help/HelpPageName.php';
 
-// --- help.php: local paths and the fixed online destination ---
+// --- the page lookup: local paths and the fixed online destination ---
 
-test('help.php uses basename for page parameter', function () use ($helpPath) {
-    $contents = file_get_contents($helpPath);
-
-    expect($contents)->toContain('basename(');
+test('the page name is reduced with basename', function () use ($helpPath, $pagePath) {
+    expect(file_get_contents($pagePath))->toContain('return basename($value);');
+    expect(file_get_contents($helpPath))->toContain("\$page === basename(\$page)");
 });
 
-test('help.php uses a fixed online destination without fetching a URL', function () use ($helpPath) {
+test('online help uses a fixed destination without fetching a URL', function () use ($helpPath) {
     $contents = file_get_contents($helpPath);
 
-    expect($contents)->toContain("'location' => cacti_documentation_url(\$page)");
+    expect($contents)->toContain('\\cacti_documentation_url($page)');
     expect($contents)->not->toContain('cacti_http(');
     expect($contents)->not->toContain('file_get_contents(');
 });

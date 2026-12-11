@@ -659,6 +659,9 @@ def main():
         # One external link so link.php reaches its own realm check instead of
         # the missing-page redirect.
         rig.sql("INSERT INTO external_links (id, sortorder, enabled, contentfile, title, style) VALUES (1, 1, 'on', 'basic-example.html', 'Sweep', 'CONSOLE');")
+        # The admin control must reach the link page, which checks the link's own
+        # realm (10000 + id) as link.php did; the other sweep users never hold it.
+        rig.sql("INSERT IGNORE INTO user_auth_realm (realm_id, user_id) SELECT 10001, id FROM user_auth WHERE username = 'admin';")
         guest = rig.sql("SELECT value FROM settings WHERE name = 'guest_user'").strip()
         # Real rows for the {id} routes, so a refusal cannot be a missing row.
         ids = {

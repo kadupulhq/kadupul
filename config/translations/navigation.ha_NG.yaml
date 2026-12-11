@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Wannan tsohon fom ya ƙare. Buɗe Hanyoyin Waje kuma gabatar da sabon fom."
 "Open External Links and use its current forms.": "Buɗe Haɗuwar Waje kuma yi amfani da fom ɗinsa na yanzu."
 "Unexpected fields were submitted.": "An gabatar da filayen da ba a zata ba."
+"Open the link again to view its page.": "Sake buɗe hanyar haɗin don ganin shafinta."
+"The page could not be loaded. Reload before retrying.": "Ba a iya loda shafin ba. Sake lodawa kafin a sake gwadawa."
+"Page is not defined.  Therefore, it cannot be displayed.": "Ba a ayyana Shafi ba. Saboda haka, ba za a iya nuna shi ba."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "ID na Hanyar Haɗi ta Waje '%id%' mai Taken '%title%' ya yi ƙoƙarin shigar da URL mara inganci kuma an toshe shi!"
+"The file '%file%' does not exist!!": "Fayil ɗin '%file%' babu shi!!"

@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Ta zastareli obrazec je potekel. Odprite Zunanje povezave in oddajte nov obrazec."
 "Open External Links and use its current forms.": "Odprite Zunanje povezave in uporabite njihove trenutne obrazce."
 "Unexpected fields were submitted.": "Poslana so bila nepričakovana polja."
+"Open the link again to view its page.": "Znova odprite povezavo za ogled njene strani."
+"The page could not be loaded. Reload before retrying.": "Strani ni bilo mogoče naložiti. Pred ponovnim poskusom jo znova naložite."
+"Page is not defined.  Therefore, it cannot be displayed.": "Stran ni določena.  Zato je ni mogoče prikazati."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Zunanja povezava z ID '%id%' in naslovom '%title%' je poskušala vstaviti neveljaven URL in je bila blokirana!"
+"The file '%file%' does not exist!!": "Datoteka '%file%' ne obstaja!!"

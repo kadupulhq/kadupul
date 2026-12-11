@@ -873,8 +873,8 @@ msgstr "Nampiana tanana tamin'ny alalan'ny seha-pandeha ho azy ho an'ny fitaovan
 msgid "Kadupul System Notice"
 msgstr "Fampahafantarana avy amin'ny rafitra Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Fampitandremana avy amin'ny rafitra Kadupul"
 
@@ -2388,16 +2388,6 @@ msgstr "Namerina andalana 0 ity Fanontaniana angona ity, angamba nisy olana teo 
 #: graphs_new.php
 msgid "You can run this Data Query in debug mode"
 msgstr "Azonao alefa amin'ny fomba famahana olana ity Fanontaniana angona ity"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Tsy tratra eo an-toerana ny pejy antontan-taratasy '%s'."
-
-#: help.php
-#, php-format
-msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr "FAMPITANDREMANA: Ny pejy Kadupul:%s ho an'ny Mpampiasa:%s dia niteraka hadisoana lehibe %d!"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -13786,11 +13776,6 @@ msgstr "Miaraka amin'ny fitahirizana karazana SSD maoderina, ny fananana kofehy 
 msgid "A useful name for this VDEF."
 msgstr "Anarana ilaina ho an'ity VDEF ity."
 
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Ny ID Rohy ivelany '%s' miaraka amin'ny Lohateny '%s' dia nanandrana nampiditra URL tsy manan-kery ka nosakanana!"
-
 #: links.php
 msgid "Apply Filter"
 msgstr "Ampiharo ny Sivana"
@@ -14818,6 +14803,11 @@ msgstr "Ny tenimiafinao dia tsy maintsy ahitana tarehintsoratra isa 1 farafahake
 #: src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php
 msgid "Your password must contain at least 1 special character!"
 msgstr "Ny tenimiafinao dia tsy maintsy ahitana marika manokana 1 farafahakeliny!"
+
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+#, php-format
+msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
+msgstr "FAMPITANDREMANA: Ny pejy Kadupul:%s ho an'ny Mpampiasa:%s dia niteraka hadisoana lehibe %d!"
 
 #: src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php
 msgid "New Poller"

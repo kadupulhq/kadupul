@@ -378,7 +378,6 @@ dynamic_include	./lib/utility.php:189	    include_once($config['library_path'] .
 dynamic_include	./lib/utility.php:190	    include_once($config['library_path'] . '/api_poller.php');
 dynamic_include	./lib/utility.php:34	    include_once($config['library_path'] . '/api_data_source.php');
 dynamic_include	./lib/utility.php:791	    include_once($config['library_path'] . '/api_data_source.php');
-dynamic_include	./link.php:75	                include_once($file);
 dynamic_include	./poller.php:1191	    include_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./poller.php:1370	    include_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./poller.php:19	require_once($config['base_path'] . '/lib/poller.php');
@@ -470,6 +469,7 @@ dynamic_include	./reports_user.php:9	include_once($config['library_path'] . '/re
 dynamic_include	./script_server.php:348	            include_once($include_file);
 dynamic_include	./scripts/ss_netsnmp_lmsensors.php:26		include($config['base_path'] . '/lib/snmp.php');
 dynamic_include	./snmpagent_persist.php:164	            include($path_mibcache);
+dynamic_include	./src/Navigation/Infrastructure/Legacy/ExternalLinkContentRuntime.php:70	        include $path;
 dynamic_include	./src/Platform/Infrastructure/Legacy/InstallationConfiguration.php:163	        require $path;
 dynamic_include	./tools/verify-offline.php:17	$kernel = require $root . '/config/bootstrap.php';
 fs_write	./cactid.php:84	    $STDERR = fopen('/dev/null', 'wb');
@@ -614,12 +614,6 @@ header_redirect	./cache/mibcache/index.php:7	header("Location:../../index.php");
 header_redirect	./cache/realtime/index.php:7	header("Location:../index.php");
 header_redirect	./cache/spikekill/index.php:7	header("Location:../index.php");
 header_redirect	./cli/index.php:7	header("Location:../index.php");
-header_redirect	./clog.php:28				header('Location: logout.php?action=remote', true, 303);
-header_redirect	./clog.php:31				header('Location: logout.php?action=remote');
-header_redirect	./clog.php:34			header('Location: permission_denied.php');
-header_redirect	./clog_user.php:27				header('Location: logout.php?action=remote', true, 303);
-header_redirect	./clog_user.php:30				header('Location: logout.php?action=remote');
-header_redirect	./clog_user.php:33			header('Location: permission_denied.php');
 header_redirect	./contrib/index.php:7	header("Location:../index.php");
 header_redirect	./data_sources.php:1522	    header('Location: data_sources.php');
 header_redirect	./data_sources.php:327	                                header('Location: data_sources.php?header=false&action=ds_edit&id=' . (empty($local_data_id) ? get_filter_request_var('local_data_id') : $local_data_id) . '&host_id=' . get_request_var('host_id') . '&view_rrd=' . (isset_request_var('current_rrd') ? get_nfilter_request_var('current_rrd') : '0'));
@@ -726,8 +720,6 @@ header_redirect	./lib/html_reports.php:541	        header('Location: ' . get_rep
 header_redirect	./lib/html_reports.php:571	        header('Location: ' . get_reports_page() . '?header=false');
 header_redirect	./lib/index.php:7	header("Location:../index.php");
 header_redirect	./lib/plugins.php:643	        header('Location: plugins.php?header=false');
-header_redirect	./link.php:37	    header('Location: index.php');
-header_redirect	./link.php:86	        header('Location: index.php');
 header_redirect	./log/index.php:7	header("Location:../index.php");
 header_redirect	./login.php:15	header('Location: ' . $config['url_path'] . 'index.php', true, 303);
 header_redirect	./logout.php:122	    header('Location: index.php', true, 303);

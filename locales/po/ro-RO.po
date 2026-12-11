@@ -873,8 +873,8 @@ msgstr "Adăugat manual prin interfața de automatizare a dispozitivelor."
 msgid "Kadupul System Notice"
 msgstr "Notificare de sistem Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Avertisment de sistem Kadupul"
 
@@ -2405,16 +2405,6 @@ msgstr "Această interogare de date a returnat 0 rânduri; poate a existat o pro
 #: graphs_new.php
 msgid "You can run this Data Query in debug mode"
 msgstr "Puteți rula această interogare de date în modul de depanare"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Pagina de documentație „%s” nu a putut fi accesată local."
-
-#: help.php
-#, php-format
-msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr "AVERTISMENT: Pagina Kadupul:%s pentru utilizatorul:%s a generat o eroare fatală %d!"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -13803,11 +13793,6 @@ msgstr "Cu stocarea modernă de tip SSD, existența mai multor fire io de scrier
 msgid "A useful name for this VDEF."
 msgstr "Un nume util pentru acest VDEF."
 
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Linkul extern cu ID-ul '%s' și titlul '%s' a încercat să injecteze o adresă URL nevalidă și a fost blocat!"
-
 #: links.php
 msgid "Apply Filter"
 msgstr "Aplicare filtru"
@@ -14851,6 +14836,11 @@ msgstr "Parola trebuie să conțină cel puțin 1 caracter numeric!"
 #: src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php
 msgid "Your password must contain at least 1 special character!"
 msgstr "Parola trebuie să conțină cel puțin 1 caracter special!"
+
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+#, php-format
+msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
+msgstr "AVERTISMENT: Pagina Kadupul:%s pentru utilizatorul:%s a generat o eroare fatală %d!"
 
 #: src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php
 msgid "New Poller"

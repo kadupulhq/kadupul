@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Fọ́ọ̀mù àtijọ́ yìí ti kọjá àkókò. Ṣí Àwọn Ìjápọ̀ Ìta kí o sì fi fọ́ọ̀mù tuntun ránṣẹ́."
 "Open External Links and use its current forms.": "Ṣí Àwọn Ìjápọ̀ Òde kí o sì lo àwọn fọ́ọ̀mù rẹ̀ lọ́wọ́lọ́wọ́."
 "Unexpected fields were submitted.": "A fi àwọn ààyè àìròtẹ́lẹ̀ ránṣẹ́."
+"Open the link again to view its page.": "Tún ṣí ìjápọ̀ náà láti wo ojú-ìwé rẹ̀."
+"The page could not be loaded. Reload before retrying.": "A kò lè gbé ojú-ìwé náà jáde. Tún gbé e jáde kí o tó tún gbìyànjú."
+"Page is not defined.  Therefore, it cannot be displayed.": "Ojú-ewé kò sí ní títúmọ̀. Nítorí náà, a kò lè ṣàfihàn rẹ̀."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "ID Ìjápọ̀ Ìta '%id%' pẹ̀lú Àkọlé '%title%' gbìyànjú láti fi URL tí kò tọ́ sínú a sì dínà rẹ̀!"
+"The file '%file%' does not exist!!": "Fáìlì '%file%' kò sí!!"

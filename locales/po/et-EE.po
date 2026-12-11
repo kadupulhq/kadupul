@@ -873,8 +873,8 @@ msgstr "Lisatud käsitsi seadmete automaatse avastamise liidese kaudu."
 msgid "Kadupul System Notice"
 msgstr "Kadupul'i süsteemiteade"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul'i süsteemihoiatus"
 
@@ -2388,16 +2388,6 @@ msgstr "See andmepäring tagastas 0 rida, võib-olla tekkis selle andmepäringu 
 #: graphs_new.php
 msgid "You can run this Data Query in debug mode"
 msgstr "Seda andmepäringut saad käivitada silumisrežiimis"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Dokumendilehte '%s' ei õnnestunud kohalikult kätte saada."
-
-#: help.php
-#, php-format
-msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr "HOIATUS: Kadupul'i leht %s kasutajale %s tekitas fataalse vea %d!"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -13786,11 +13776,6 @@ msgstr "Tänapäevase SSD-tüüpi salvestuse korral on mitme kirjutamis-io lõim
 msgid "A useful name for this VDEF."
 msgstr "Selle VDEF-i kasulik nimi."
 
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Välise lingi ID '%s' pealkirjaga '%s' üritas lisada kehtetu URL-i ja blokeeriti!"
-
 #: links.php
 msgid "Apply Filter"
 msgstr "Rakenda filter"
@@ -14818,6 +14803,11 @@ msgstr "Sinu parool peab sisaldama vähemalt 1 numbrimärki!"
 #: src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php
 msgid "Your password must contain at least 1 special character!"
 msgstr "Sinu parool peab sisaldama vähemalt 1 erimärki!"
+
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+#, php-format
+msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
+msgstr "HOIATUS: Kadupul'i leht %s kasutajale %s tekitas fataalse vea %d!"
 
 #: src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php
 msgid "New Poller"

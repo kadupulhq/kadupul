@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Tämä vanha lomake on vanhentunut. Avaa Ulkoiset linkit ja lähetä uusi lomake."
 "Open External Links and use its current forms.": "Avaa Ulkoiset linkit ja käytä sen nykyisiä lomakkeita."
 "Unexpected fields were submitted.": "Lähetettiin odottamattomia kenttiä."
+"Open the link again to view its page.": "Avaa linkki uudelleen nähdäksesi sen sivun."
+"The page could not be loaded. Reload before retrying.": "Sivua ei voitu ladata. Lataa uudelleen ennen kuin yrität uudelleen."
+"Page is not defined.  Therefore, it cannot be displayed.": "Sivua ei ole määritetty.  Siksi sitä ei voida näyttää."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Ulkoinen linkki, tunnus '%id%' otsikolla '%title%', yritti syöttää virheellisen URL-osoitteen, ja se estettiin!"
+"The file '%file%' does not exist!!": "Tiedostoa '%file%' ei ole olemassa!!"

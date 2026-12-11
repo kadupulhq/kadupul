@@ -14,3 +14,6 @@
 "Troubleshoot missing data": "Усунення несправностей із відсутніми даними"
 "Not available locally.": "Недоступно локально."
 "Back to console": "Назад до консолі"
+"Open Help to view the documentation.": "Відкрийте довідку, щоб переглянути документацію."
+"Invalid help request.": "Недійсний запит довідки."
+"The document page '%page%' could not be reached locally.": "Сторінка документації '%page%' недосяжна локально."

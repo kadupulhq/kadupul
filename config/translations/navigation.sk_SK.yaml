@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Platnosť tohto staršieho formulára vypršala. Otvorte Externé odkazy a odošlite nový formulár."
 "Open External Links and use its current forms.": "Otvorte Externé odkazy a použite ich aktuálne formuláre."
 "Unexpected fields were submitted.": "Boli odoslané neočakávané polia."
+"Open the link again to view its page.": "Otvorte odkaz znova a zobrazte jeho stránku."
+"The page could not be loaded. Reload before retrying.": "Stránku nebolo možné načítať. Pred ďalším pokusom ju znova načítajte."
+"Page is not defined.  Therefore, it cannot be displayed.": "Stránka nie je definovaná.  Preto ju nie je možné zobraziť."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Externý odkaz ID '%id%' s názvom '%title%' sa pokúsil vložiť neplatnú URL a bol zablokovaný!"
+"The file '%file%' does not exist!!": "Súbor '%file%' neexistuje!!"

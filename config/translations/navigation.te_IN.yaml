@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "ఈ పాత ఫారమ్ గడువు ముగిసింది. బాహ్య లింక్‌లను తెరిచి కొత్త ఫారమ్‌ను సమర్పించండి."
 "Open External Links and use its current forms.": "బాహ్య లింక్‌లను తెరిచి దాని ప్రస్తుత ఫారమ్‌లను ఉపయోగించండి."
 "Unexpected fields were submitted.": "ఊహించని ఫీల్డ్‌లు సమర్పించబడ్డాయి."
+"Open the link again to view its page.": "దాని పేజీని చూడటానికి లింక్‌ను మళ్లీ తెరవండి."
+"The page could not be loaded. Reload before retrying.": "పేజీని లోడ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించే ముందు రీలోడ్ చేయండి."
+"Page is not defined.  Therefore, it cannot be displayed.": "పేజీ నిర్వచించబడలేదు. అందువల్ల, దాన్ని ప్రదర్శించలేరు."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "బాహ్య లింక్ ID '%id%' (శీర్షిక: '%title%') చెల్లని URL ను ఇంజెక్ట్ చేయడానికి ప్రయత్నించింది మరియు బ్లాక్ చేయబడింది!"
+"The file '%file%' does not exist!!": "'%file%' ఫైల్ ఉనికిలో లేదు!!"

@@ -874,8 +874,8 @@ msgstr "डिवाइस स्वचालन इंटरफ़ेस के
 msgid "Kadupul System Notice"
 msgstr "Kadupul सिस्टम सूचना"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul सिस्टम चेतावनी"
 
@@ -2389,16 +2389,6 @@ msgstr "इस डेटा क्वेरी ने 0 पंक्तिया
 #: graphs_new.php
 msgid "You can run this Data Query in debug mode"
 msgstr "आप इस डेटा क्वेरी को डिबग मोड में चला सकते हैं"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "दस्तावेज़ पृष्ठ '%s' तक स्थानीय रूप से पहुंचा नहीं जा सका।"
-
-#: help.php
-#, php-format
-msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr "चेतावनी: Kadupul पृष्ठ:%s उपयोगकर्ता:%s के लिए एक घातक त्रुटि %d उत्पन्न हुई!"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -13787,11 +13777,6 @@ msgstr "आधुनिक SSD प्रकार के भंडारण क�
 msgid "A useful name for this VDEF."
 msgstr "इस VDEF के लिए एक उपयोगी नाम।"
 
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "बाहरी लिंक ID '%s' (शीर्षक '%s') ने एक अमान्य URL इंजेक्ट करने का प्रयास किया और उसे ब्लॉक कर दिया गया!"
-
 #: links.php
 msgid "Apply Filter"
 msgstr "फ़िल्टर्स लागू करें (p) View - >"
@@ -14819,6 +14804,11 @@ msgstr "आपके पासवर्ड में कम से कम 1 स�
 #: src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php
 msgid "Your password must contain at least 1 special character!"
 msgstr "आपके पासवर्ड में कम से कम 1 विशेष वर्ण होना चाहिए!"
+
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+#, php-format
+msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
+msgstr "चेतावनी: Kadupul पृष्ठ:%s उपयोगकर्ता:%s के लिए एक घातक त्रुटि %d उत्पन्न हुई!"
 
 #: src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php
 msgid "New Poller"

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Platform\Infrastructure\Symfony;
 
 use Kadupul\IdentityAccess\Contract\AuthenticatedAccess;
+use Kadupul\IdentityAccess\Contract\SecurityActor;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Twig\Attribute\AsTwigFunction;
 
@@ -24,6 +25,7 @@ final class ThemeStylesheet
         private readonly AuthenticatedAccess $access,
         private readonly DatabaseConnection $database,
         private readonly string $projectDir,
+        private readonly ?SecurityActor $security = null,
     ) {}
 
     /** Logical path of the theme's main.css, for asset(path, 'legacy'). */
@@ -41,10 +43,15 @@ final class ThemeStylesheet
 
     private function select(): string
     {
-        try {
-            $actor = $this->access->authenticatedActor();
-        } catch (\RuntimeException) {
-            $actor = null;
+        // The firewall's actor comes first: a guest page's guest session is
+        // not a signed-in account, and checking it as one would revoke it.
+        $actor = $this->security?->current();
+        if ($actor === null) {
+            try {
+                $actor = $this->access->authenticatedActor();
+            } catch (\RuntimeException) {
+                $actor = null;
+            }
         }
         // Layout pages are served only to signed-in accounts; without one,
         // no settings are read and the default theme applies.

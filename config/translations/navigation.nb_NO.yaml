@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Dette eldre skjemaet er utløpt. Åpne Eksterne lenker og send inn et nytt skjema."
 "Open External Links and use its current forms.": "Åpne Eksterne lenker og bruk de gjeldende skjemaene der."
 "Unexpected fields were submitted.": "Uventede felt ble sendt inn."
+"Open the link again to view its page.": "Åpne lenken på nytt for å se siden."
+"The page could not be loaded. Reload before retrying.": "Siden kunne ikke lastes inn. Last inn på nytt før du prøver igjen."
+"Page is not defined.  Therefore, it cannot be displayed.": "Siden er ikke definert.  Derfor kan den ikke vises."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Ekstern lenke-ID '%id%' med tittelen '%title%' forsøkte å injisere en ugyldig URL og ble blokkert!"
+"The file '%file%' does not exist!!": "Filen '%file%' finnes ikke!!"
