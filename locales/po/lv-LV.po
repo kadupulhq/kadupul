@@ -100,7 +100,7 @@ msgstr "Kopsavilkuma grafika atkārtota ģenerēšana neizdevās. Citi grafika i
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Kopsavilkuma grafika iestatījumus nevarēja apstiprināt. Citi iestatījumi, iespējams, jau ir saglabāti; pārskatiet tos pirms atkārtota mēģinājuma."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Kopsavilkuma vienumus nevarēja saglabāt. Citi grafika iestatījumi, iespējams, jau ir saglabāti; pārskatiet tos pirms atkārtota mēģinājuma."
 
@@ -108,7 +108,7 @@ msgstr "Kopsavilkuma vienumus nevarēja saglabāt. Citi grafika iestatījumi, ie
 msgid "Align"
 msgstr "Izlīdzināt"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Visi elementi"
 
@@ -127,26 +127,24 @@ msgstr "Sasaistīt grafiku(s)"
 msgid "Associate with Aggregate"
 msgstr "Saistīt ar apkopojumu"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
 #: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Atcelt"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Notīrīt"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Notīrīt filtrus"
 
@@ -182,10 +180,9 @@ msgstr "Noklikšķiniet 'Turpināt', lai atsaistītu tālāk norādīto(-os) gra
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Noklikšķiniet 'Turpināt', lai zem koka zara novietotu šādu(s) apkopoto(-s) grafiku(-us)."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Turpināt"
 
@@ -201,20 +198,18 @@ msgstr "Konvertēt uz parasto(-iem) grafiku(-iem)"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Izveidojiet jaunu apkopojumu no apkopojumiem"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Noklusējuma"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Dzēst"
 
@@ -238,10 +233,9 @@ msgstr "Atsaistīt grafiku(s)"
 msgid "Disassociate with Aggregate"
 msgstr "Atdalīt ar apkopojumu"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Doties"
@@ -266,9 +260,8 @@ msgstr "Grafiki"
 msgid "Hide Item Details"
 msgstr "Slēpt elementa informāciju"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -305,10 +298,9 @@ msgstr "Migrēt apkopojumu (apkopotos datus), lai izmantotu veidni"
 msgid "New Aggregate"
 msgstr "Jauns agregāts"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Nē"
 
@@ -354,7 +346,7 @@ msgstr "Vieta kokā (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Lūdzu, nospiediet 'Atgriezt', lai turpinātu."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Prefiksu aizstāšanas vērtības"
 
@@ -382,20 +374,19 @@ msgstr "Pārskata nosaukums"
 msgid "Return"
 msgstr "Atgriezties"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Meklēt"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Atlasīt/Atjaunināt filtrus"
 
@@ -407,8 +398,7 @@ msgstr "Rādīt"
 msgid "Show Item Details"
 msgstr "Rādīt elementa informāciju"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Izmērs"
 
@@ -447,8 +437,7 @@ msgstr "Pašlaik atlasītajiem mantotajiem apkopojumiem nav definēta neviena ap
 msgid "Timespan"
 msgstr "Laika sprīdis"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Kopā"
 
@@ -460,10 +449,10 @@ msgstr "Atspējot grafiku atkļūdošanas režīmu"
 msgid "Turn On Graph Debug Mode"
 msgstr "Iespējot grafiku atkļūdošanas režīmu"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Jā"
 
@@ -471,7 +460,7 @@ msgstr "Jā"
 msgid "You currently have no reports defined."
 msgstr "Pašlaik jums nav definēta neviena pārskata."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Šīs aizvietošanas vērtības varat izmantot prefiksam apkopotajā diagrammā"
 
@@ -479,70 +468,6 @@ msgstr "Šīs aizvietošanas vērtības varat izmantot prefiksam apkopotajā dia
 #, php-format
 msgid "[edit: %s]"
 msgstr "[labot: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Apkopotā veidne [rediģēt: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Apkopotā veidne [jauna]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Kopsavilkuma veidne nav atrasta."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Apkopotās veidnes"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Izmantotās apkopotās veidnes nevar izdzēst. Lietošanā tiek definēts kā apkopojums, uz kuru atsaucas."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Kopsavilkuma grafika atkārtota ģenerēšana neizdevās. Veidnes iestatījumi, iespējams, jau ir saglabāti; pārskatiet tos pirms atkārtota mēģinājuma."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Kopsavilkuma veidnes iestatījumus nevarēja apstiprināt. Pārskatiet grafika iestatījumus pirms atkārtota mēģinājuma."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Dzēšams"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Grafika veidne"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Grafiki izmanto"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Satur grafikus"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Nav atrasta neviena apkopotā veidne"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Veidnes nosaukums"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Veidnes"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1403,6 +1328,10 @@ msgstr "Datu veidņu atlase [rediģēt: %s]"
 msgid "Data Template Selection [new]"
 msgstr "Datu veidņu atlase [jauns]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "Dzēšams"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1700,7 +1629,7 @@ msgstr "Izmantotās datu veidnes nevar izdzēst. Izmantošana tiek definēta kā
 msgid "Delete Data Template(s)"
 msgstr "Dzēst datu veidni(-es)"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Dublēt"
 
@@ -1773,7 +1702,7 @@ msgstr "Šī vērtība ir atspējota, jo tā ir iegūta no ierīces un ir tikai 
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Šī vērtība ir atspējota, jo tās vērtība ir iegūta no ierīces vai īpaša datu vaicājuma objekta, kas seko līdz kritiskiem datiem datu vaicājuma asociācijās."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Nosaukuma formāts:"
 
@@ -1879,160 +1808,6 @@ msgstr "Attēlu kešatmiņas direktorijs nav ierakstāms. Lūdzu, iestatiet atļ
 msgid "Thumbnails"
 msgstr "Sīktēli"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Mainīt iestatījumus"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Atzīmējiet šo izvēles rūtiņu, ja vēlaties ļaut lietotājam grafika izveides laikā ignorēt vērtību labajā pusē."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Noklikšķiniet uz \"Turpināt\", lai dzēstu šādu(-s) diagrammas veidni(-es). Jebkurš(-i) grafiks(-i), kas saistīts(-i) ar veidni(-ēm), kļūs par atsevišķu(-iem) grafiku(-iem)."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Noklikšķiniet uz \"Turpināt\", lai dublētu tālāk norādītās diagrammas veidnes(-es). Varat pēc izvēles mainīt virsraksta formātu jaunajai(-ām) diagrammas veidnei(-ēm)."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Noklikšķiniet uz \"Turpināt\", lai veiktu pilnu sinhronizāciju starp jūsu diagrammām un izvēlētajām diagrammu veidnēm(-ēm). Ja jums vienkārši ir situācija, kad diagrammas vienumi neatbilst diagrammas veidnei, vispirms izmēģiniet ātrās sinhronizācijas grafikus, jo tas prasīs daudz mazāk laika. Šī funkcija ir svarīga, ja jums ir diagrammas, kurās ir vairākas diagrammas veidnes versijas, un vēlaties, lai tās visas pēc izskata būtu kopīgas."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Noklikšķiniet uz \"Turpināt\", lai veiktu savu grafiku ātru sinhronizāciju tālāk norādītajai(-ām) diagrammu veidnei(-ēm). Izmantojiet šo opciju, ja jūsu grafikos ir diagrammas vienumi, kas neatbilst jūsu diagrammas veidnei. Ja šī opcija nedarbojas, izmantojiet opciju Full Sync Graphs, kuras pabeigšana prasīs vairāk laika."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Noklikšķiniet uz 'Turpināt', lai mainītu tālāk norādītās diagrammas veidnes(-u) un diagrammas(-u) izmērus uz zemāk norādīto augstumu un platumu. Tālāk norādītie noklusējuma iestatījumi tiek saglabāti sadaļā Iestatījumi."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Dzēst diagrammas veidni(-es)"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Dublētas diagrammas veidnes(-es)"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Pilnas sinhronizācijas diagrammas"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Grafika augstums"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Grafika elementu ievades"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Diagrammas veidnes vienumi [rediģēt: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Grafika veidnes nosaukums"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Grafika veidnes opcijas"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Diagrammas veidne [rediģēt: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Diagrammas veidne [jauna]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Grafika veidne nav atrasta."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Grafiku veidnes"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Izmantotās diagrammas veidnes nevar izdzēst. Izmantošana tiek definēta kā atsauce uz diagrammu."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Grafika platums"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Attēla formāts"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Nosaukums"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Nav atrasta neviena grafika veidne"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Nav ievades"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Ātrās sinhronizācijas diagrammas"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Mainīt atlasītās diagrammas veidnes(-ņu) izmērus"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Diagrammas veidnes '%s' sinhronizācijas rezultātā tika veikti %s labojumi!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Diagrammas veidnes '%s' sinhronizācijas rezultātā netika veikts labojums."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Sinhronizēt grafikus ar diagrammas veidni(-ēm)"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Noklusējuma attēla formāts iegūtajiem grafikiem."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Iegūto grafiku noklusējuma lielums."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Šīs diagrammas veidnes iekšējais ID. Noderīgs, veicot automatizāciju vai atkļūdošanu."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Šīs diagrammas veidnes nosaukums."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Grafiku skaits, kas izmanto šo diagrammas veidni."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Vertikālā etiķete iegūtajiem grafikiem."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Vertikālā etiķete"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Vid.:"
@@ -2057,6 +1832,10 @@ msgstr "Maks.:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Min.:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2211,6 +1990,10 @@ msgstr "Virsraksts"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Kopējais rindu skaits"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Vertikālā etiķete"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2368,6 +2151,11 @@ msgstr "Grafiku pārvaldība [nav balstīta uz ierīci]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Grafika avots"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Grafika veidne"
 
 #: graphs.php
 #, php-format
@@ -2543,6 +2331,15 @@ msgstr "No turienes jūs varat iegūt vairāk informācijas."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Pamatojoties uz diagrammas veidni"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Grafika veidnes nosaukums"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Grafiku veidnes"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -2904,6 +2701,10 @@ msgstr "Pēc Boost"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "Agregāts"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Apkopotās veidnes"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -3524,6 +3325,10 @@ msgstr "Vācu"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Grafiks"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Grafika elementu ievades"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4474,6 +4279,11 @@ msgstr "Telekomunikācijas uzņēmuma saistīta"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Veidņu redaktors"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Veidnes"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -5721,6 +5531,11 @@ msgstr "Vairāki gadījumi"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "Nākamajā pieteikšanās reizē ir jāmaina parole"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Nosaukums"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -11348,6 +11163,10 @@ msgid "Graph Columns"
 msgstr "Grafika kolonnas"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Grafika augstums"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Saistīts grafiks"
 
@@ -11366,6 +11185,10 @@ msgstr "Grafika koks"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Grafika koka zars"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Grafika platums"
 
 #: lib/html_reports.php
 #, php-format

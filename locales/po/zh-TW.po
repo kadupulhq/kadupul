@@ -100,7 +100,7 @@ msgstr "彙總圖表重新產生失敗。其他圖表設定可能已儲存；請
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "無法確認彙總圖表設定。其他設定可能已儲存；請在重試前檢閱。"
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "無法儲存彙總項目。其他圖表設定可能已儲存；請在重試前檢閱。"
 
@@ -108,7 +108,7 @@ msgstr "無法儲存彙總項目。其他圖表設定可能已儲存；請在重
 msgid "Align"
 msgstr "對齊"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "所有項目"
 
@@ -127,26 +127,24 @@ msgstr "關聯圖表"
 msgid "Associate with Aggregate"
 msgstr "關聯至彙總"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
 #: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "取消"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "清除"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "清除篩選器"
 
@@ -182,10 +180,9 @@ msgstr "單擊“繼續”以取消以下圖表與聚合的關聯。"
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "單擊“繼續”將以下聚合圖放在樹枝下。"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "繼續"
 
@@ -201,20 +198,18 @@ msgstr "轉換為LINE1圖表"
 msgid "Create New Aggregate from Aggregates"
 msgstr "從彙總建立新彙總"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "預設"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "刪除"
 
@@ -238,10 +233,9 @@ msgstr "取消關聯圖表"
 msgid "Disassociate with Aggregate"
 msgstr "解除與彙總的關聯"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "前往"
@@ -266,9 +260,8 @@ msgstr "圖表"
 msgid "Hide Item Details"
 msgstr "隱藏項目詳細資訊"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -305,10 +298,9 @@ msgstr "將彙總遷移為使用範本"
 msgid "New Aggregate"
 msgstr "新增彙總"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "否"
 
@@ -354,7 +346,7 @@ msgstr "放置於樹狀目錄上 (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "請按“返回”繼續。"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "前綴取代值"
 
@@ -382,20 +374,19 @@ msgstr "報表名稱"
 msgid "Return"
 msgstr "返回"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "搜尋"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "設定/重新整理篩選器"
 
@@ -407,8 +398,7 @@ msgstr "顯示"
 msgid "Show Item Details"
 msgstr "顯示項目詳細資料"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "大小"
 
@@ -447,8 +437,7 @@ msgstr "目前沒有為所選舊版彙總定義彙總範本。"
 msgid "Timespan"
 msgstr "時間跨度"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "總計"
 
@@ -460,10 +449,10 @@ msgstr "關閉圖表偵錯模式"
 msgid "Turn On Graph Debug Mode"
 msgstr "開啟圖表偵錯模式"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "是"
 
@@ -471,7 +460,7 @@ msgstr "是"
 msgid "You currently have no reports defined."
 msgstr "您目前尚未定義任何報表。"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "您可以將這些替換值用於聚合圖中的前綴"
 
@@ -479,70 +468,6 @@ msgstr "您可以將這些替換值用於聚合圖中的前綴"
 #, php-format
 msgid "[edit: %s]"
 msgstr "[編輯：%s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "彙總範本 [編輯：%s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "彙總範本 [新增]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "找不到彙總範本。"
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "彙總範本"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "使用中的彙總範本無法刪除。「使用中」的定義為正被某個彙總引用。"
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "彙總圖表重新產生失敗。範本設定可能已儲存；請在重試前檢閱。"
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "無法確認彙總範本設定。請在重試前檢閱圖表設定。"
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "可刪除"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "圖表範本"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "使用中的圖表"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "具備圖表"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "找不到彙總範本"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "範本標題"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "範本"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1385,6 +1310,10 @@ msgstr "資料範本選取 [編輯：%s]"
 msgid "Data Template Selection [new]"
 msgstr "資料範本選取 [新增]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "可刪除"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1666,7 +1595,7 @@ msgstr "使用中的資料範本無法刪除。「使用中」的定義為正被
 msgid "Delete Data Template(s)"
 msgstr "刪除數據模板"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "複製"
 
@@ -1739,7 +1668,7 @@ msgstr "此值被禁用，因為它是從設備派生的並且是只讀的。"
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "此值被禁用，因為它的值是從設備或特殊數據查詢對象派生的，該對象跟踪關鍵數據數據查詢關聯。"
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "標題格式:"
 
@@ -1845,160 +1774,6 @@ msgstr "圖片快取目錄無法寫入。請設定權限後再嘗試開啟另一
 msgid "Thumbnails"
 msgstr "縮圖"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "變更設定"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "若您希望允許使用者在建立圖表期間覆寫右側的值，請勾選此核取方塊。"
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "單擊“繼續”以刪除以下圖形模板。與模板相關聯的任何圖形將成為單獨的圖形。"
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "單擊“繼續”以復制以下圖表模板。您可以選擇更改新圖形模板的標題格式。"
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "點擊“繼續”以使您的圖表與以下圖表模板同步。如果您的圖形與圖形模板的多個版本一起存在並希望使它們在外觀上都很常見，則此功能非常重要。"
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "按一下「繼續」以針對下列圖表範本執行圖表的快速同步。如果您的圖表包含與圖表範本不相符的圖表項目，請使用此選項。如果此選項無效，請使用「完整同步圖表」選項，但這將需要較長的時間來完成。"
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "單擊“繼續”將以下圖形模板和圖形調整為下面的高度和寬度。以下默認值在“設置”中保留。"
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "刪除圖表模板"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "重複的圖表模板"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "同步圖"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "圖表高度"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "圖表項目輸入"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "圖表範本項目 [編輯：%s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "圖表範本名稱"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "圖表範本選項"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "圖表範本 [編輯：%s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "圖表範本 [新增]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "找不到圖表範本。"
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "圖表範本"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "使用中的圖表範本無法刪除。「使用中」的定義為正被圖表引用。"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "圖表寬度"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "影像格式"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "名稱"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "找不到圖表範本"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "無輸入"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "同步圖"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "調整所選圖表模板的大小"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "圖表模板“%s”的同步導致 %s 次修復！"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "圖表模板“%s”的同步導致沒有修復。"
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "將圖表同步到圖表模板"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "所產生圖表的預設圖片格式。"
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "所產生圖表的預設大小。"
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "此圖表範本的內部 ID。執行自動化或偵錯時很有用。"
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "此圖表範本的名稱。"
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "使用此圖表範本的圖表數量。"
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "所產生圖表的垂直標籤。"
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "垂直標籤"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "平均："
@@ -2023,6 +1798,10 @@ msgstr "最大："
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "最小："
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2177,6 +1956,10 @@ msgstr "標題"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "總列數"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "垂直標籤"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2334,6 +2117,11 @@ msgstr "圖表管理 [ 非裝置式 ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "圖，數據源"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "圖表範本"
 
 #: graphs.php
 #, php-format
@@ -2509,6 +2297,15 @@ msgstr "您可以從該處取得更多資訊。"
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "依圖表範本"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "圖表範本名稱"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "圖表範本"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -2870,6 +2667,10 @@ msgstr "在 Boost 之後"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "彙總"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "彙總範本"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -3490,6 +3291,10 @@ msgstr "德文"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "圖表"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "圖表項目輸入"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4440,6 +4245,11 @@ msgstr "電信相關"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "範本編輯器"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "範本"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -5687,6 +5497,11 @@ msgstr "多個執行個體"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "下次登入時必須變更密碼"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "名稱"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -11314,6 +11129,10 @@ msgid "Graph Columns"
 msgstr "圖表欄數"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "圖表高度"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "已連結圖表"
 
@@ -11332,6 +11151,10 @@ msgstr "圖表樹狀目錄"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "圖表樹狀目錄分支"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "圖表寬度"
 
 #: lib/html_reports.php
 #, php-format

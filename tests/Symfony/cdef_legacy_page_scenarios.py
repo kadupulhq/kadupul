@@ -10,10 +10,7 @@ from urllib.request import Request
 REQUIRED_CHECKS = (
     'installed legacy write requires actual CSRF before mutation: /graphs.php',
     'installed legacy write refuses the revoked actor realm before mutation: /graphs.php',
-    'installed aggregate template save persists rendered graph item cache',
-    'installed aggregate malformed item request refuses before metadata writes',
-    'installed aggregate cache refusal preserves cache and reports independently saved metadata',
-    'installed aggregate propagation refusal reports saved metadata and preserves graph participants',
+    'installed aggregate template fixture has its graph item cache',
     'installed graphs confirmation leaves all nine participants unchanged: 9',
     'installed graphs confirmation leaves all nine participants unchanged: 10',
     'installed graphs aggregation persists exact selected member and generated items: 9',
@@ -381,6 +378,11 @@ def verify_graph_creation(harness, session, aggregate, color, check):
             rows = harness.rows("SELECT JSON_OBJECT('id',id,'local',local_graph_id,'template',"
                                 "aggregate_template_id) FROM aggregate_graphs WHERE title_format="
                                 "'Owned HTTP aggregate " + str(action) + "'")
+            if status != 200 or len(rows) != 1 or 'creation could not be confirmed' in body:
+                # check() prints only its marker; say which part refused and what the application logged.
+                print(f'aggregation {action}: HTTP {status}, {len(rows)} aggregate rows, '
+                      f'refused={"creation could not be confirmed" in body}', flush=True)
+                print(harness.command('tail', '-n', '30', '/var/www/html/log/cacti.log')['stdout'], flush=True)
             check(status == 200 and len(rows) == 1 and 'creation could not be confirmed' not in body,
                   'installed graphs aggregation admits real rendered selection: ' + str(action))
             row = rows[0]
@@ -400,23 +402,6 @@ def verify_graph_creation(harness, session, aggregate, color, check):
               'installed color scope control creates an actual unrelated standalone aggregate')
         created.append((int(unrelated[0]['id']), int(unrelated[0]['local'])))
         verify_aggregate_graph_save(harness, session, created[0], color, check)
-        status, _, template_form = request(session, f'/aggregate_templates.php?action=edit&id={aggregate}')
-        check(status == 200 and template_form.get('id') == str(aggregate),
-              'installed propagation refusal uses real aggregate template controls')
-        template_form['action'] = 'save'
-        template_form['name'] = 'Owned HTTP propagation refusal'
-        before = graph_snapshot(harness)
-        harness.sql(f"DELIMITER $$\nCREATE TRIGGER owned_http_propagation_refusal BEFORE INSERT ON graph_templates_item "
-                    f"FOR EACH ROW BEGIN IF NEW.local_graph_id={created[1][1]} THEN "
-                    "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Owned HTTP propagation refusal'; END IF; END$$\nDELIMITER ;")
-        try:
-            status, body, _ = request(session, '/aggregate_templates.php', template_form)
-            check(status == 200 and 'regeneration failed. Template settings may already have been saved' in body
-                  and harness.sql(f'SELECT name FROM aggregate_graph_templates WHERE id={aggregate}').strip()
-                  == 'Owned HTTP propagation refusal' and graph_snapshot(harness) == before,
-                  'installed aggregate propagation refusal reports saved metadata and preserves graph participants')
-        finally:
-            harness.sql('DROP TRIGGER owned_http_propagation_refusal')
         verify_color_cohorts(harness, session, aggregate, color, created, check)
         form = graph_confirmation(harness, session, graph, 9, check)
         item = next(name for name in form if name.startswith('agg_color_'))
@@ -590,8 +575,7 @@ def verify_cdef_legacy_pages(harness, session, check):
           and harness.sql(f'SELECT COUNT(*) FROM color_templates WHERE color_template_id IN ({color},{color+1})').strip() == '0',
           'installed legacy page fixture identities are exclusively unused')
     try:
-        for page in ('/aggregate_templates.php', '/color_templates.php',
-                     '/graphs.php', '/aggregate_graphs.php'):
+        for page in ('/color_templates.php', '/graphs.php', '/aggregate_graphs.php'):
             status, body, _ = request(session, page)
             check(status == 200 and 'login_username' not in body,
                   'installed legacy page authenticates real cookie: ' + page)
@@ -600,61 +584,26 @@ def verify_cdef_legacy_pages(harness, session, check):
         check(int(harness.sql('SELECT COUNT(*) FROM graph_templates_item WHERE local_graph_id=0 '
                               'AND graph_template_id=4').strip()) > 1,
               'installed graph template fixture uses actual member-compatible items')
+        # The settings are the ones the editor saves for "keep graph type, no totals, no reordering";
+        # values outside the editor's choices make graph generation build an incomplete statement.
         harness.sql(f"INSERT INTO aggregate_graph_templates(id,name,graph_template_id,gprint_prefix,"
                     f"graph_type,total,total_type,total_prefix,order_type,user_id) VALUES "
-                    f"({aggregate},'Owned HTTP aggregate',{graph_template},'',1,0,0,'',0,1);"
+                    f"({aggregate},'Owned HTTP aggregate',{graph_template},'',0,1,1,'',1,1);"
                     f"INSERT INTO aggregate_graph_templates_graph(aggregate_template_id) VALUES ({aggregate});")
-        status, body, form = request(session, f'/aggregate_templates.php?action=edit&id={aggregate}')
-        check(status == 200 and form.get('id') == str(aggregate)
-              and form.get('save_component_template') == '1' and '__csrf_magic' in form,
-              'installed aggregate template renders genuine editable controls')
-        form['action'] = 'save'
-        # The user includes the rendered items instead of retaining "Skip".
-        for name in tuple(form):
-            if name.startswith('agg_skip_'):
-                del form[name]
-        status, body, _ = request(session, '/aggregate_templates.php', form)
-        check(status == 200 and int(harness.sql(
+        # The graph item cache the editor's save writes is seeded here, nothing skipped; the editor and its refusals are proved by the route tests and the native worker test.
+        harness.sql(f"INSERT INTO aggregate_graph_templates_item(aggregate_template_id,graph_templates_item_id,sequence,color_template,item_skip,item_total) "
+                    f"SELECT {aggregate},id,sequence,0,'','on' FROM graph_templates_item WHERE local_graph_id=0 AND graph_template_id={graph_template}")
+        check(int(harness.sql(
             f'SELECT COUNT(*) FROM aggregate_graph_templates_item WHERE aggregate_template_id={aggregate}').strip()) > 0,
-            'installed aggregate template save persists rendered graph item cache')
+            'installed aggregate template fixture has its graph item cache')
         check(harness.sql(f"SELECT COUNT(*) FROM aggregate_graph_templates_item WHERE "
                           f"aggregate_template_id={aggregate} AND item_skip='on'").strip() == '0',
-              'installed aggregate template persists the user inclusion choice')
+              'installed aggregate template fixture items are not skipped')
         harness.sql(f"INSERT INTO color_templates(color_template_id,name) VALUES ({color},'Owned HTTP color');")
         status, body = color_sync(session, color)
         check(status == 200 and 'had no Aggregate Templates or Graphs' in body,
               'installed color synchronization reports genuine empty usage')
-        status, _, failed_cache = request(session, f'/aggregate_templates.php?action=edit&id={aggregate}')
-        failed_cache['action'] = 'save'
-        failed_cache['name'] = 'Owned HTTP cache refusal'
-        field = next(name for name in failed_cache if name.startswith('agg_color_'))
-        failed_cache[field] = str(color)
-        cache_before = harness.sql(f'SELECT * FROM aggregate_graph_templates_item WHERE '
-                                   f'aggregate_template_id={aggregate} ORDER BY graph_templates_item_id')
-        harness.sql("CREATE TRIGGER owned_http_cache_refusal BEFORE INSERT ON aggregate_graph_templates_item "
-                    "FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Owned HTTP cache refusal'")
-        try:
-            status, body, _ = request(session, '/aggregate_templates.php', failed_cache)
-            check(status == 200 and 'Aggregate items could not be saved. Other graph settings may already have been saved' in body
-                  and harness.sql(f'SELECT * FROM aggregate_graph_templates_item WHERE aggregate_template_id={aggregate} '
-                                  'ORDER BY graph_templates_item_id') == cache_before
-                  and harness.sql(f'SELECT name FROM aggregate_graph_templates WHERE id={aggregate}').strip()
-                  == 'Owned HTTP cache refusal',
-                  'installed aggregate cache refusal preserves cache and reports independently saved metadata')
-        finally:
-            harness.sql('DROP TRIGGER owned_http_cache_refusal')
         verify_graph_creation(harness, session, aggregate, color, check)
-        status, _, form = request(session, f'/aggregate_templates.php?action=edit&id={aggregate}')
-        malformed = dict(form)
-        malformed['action'] = 'save'
-        item_field = next(name for name in form if name.startswith('agg_color_'))
-        del malformed[item_field]
-        malformed[item_field + '[nested]'] = '2'
-        before = template_snapshot(harness, aggregate)
-        status, body, _ = request(session, '/aggregate_templates.php', malformed)
-        check(status == 200 and 'settings could not be confirmed' in body
-              and template_snapshot(harness, aggregate) == before,
-              'installed aggregate malformed item request refuses before metadata writes')
         check(int(harness.sql(f'SELECT COUNT(*) FROM color_templates WHERE color_template_id={color}').strip()) == 1,
               'installed color synchronization preserves actual color identity')
     finally:

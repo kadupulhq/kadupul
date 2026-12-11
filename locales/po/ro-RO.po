@@ -99,7 +99,7 @@ msgstr "Regenerarea graficului agregat a eșuat. Este posibil ca alte setări al
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Setările graficului agregat nu au putut fi confirmate. Este posibil ca alte setări să fi fost deja salvate; verificați-le înainte de a reîncerca."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Elementele agregatului nu au putut fi salvate. Este posibil ca alte setări ale graficului să fi fost deja salvate; verificați-le înainte de a reîncerca."
 
@@ -107,7 +107,7 @@ msgstr "Elementele agregatului nu au putut fi salvate. Este posibil ca alte set�
 msgid "Align"
 msgstr "Aliniere"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Toate elementele"
 
@@ -126,26 +126,24 @@ msgstr "Asociere grafice"
 msgid "Associate with Aggregate"
 msgstr "Asociere cu agregatul"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
 #: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Anulare"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Golire"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Golire filtre"
 
@@ -181,10 +179,9 @@ msgstr "Faceți clic pe „Continuare” pentru a disocia graficele următoare d
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Faceți clic pe „Continuare” pentru a plasa graficele agregat următoare sub ramura arborelui."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Continuare"
 
@@ -200,20 +197,18 @@ msgstr "Conversie în grafice normale"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Creare agregat nou din agregate"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Implicit"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Ștergere"
 
@@ -237,10 +232,9 @@ msgstr "Disociere grafice"
 msgid "Disassociate with Aggregate"
 msgstr "Disociere de agregat"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Start"
@@ -265,9 +259,8 @@ msgstr "Grafice"
 msgid "Hide Item Details"
 msgstr "Ascundere detalii element"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -304,10 +297,9 @@ msgstr "Migrare agregat la utilizarea unui șablon"
 msgid "New Aggregate"
 msgstr "Agregat nou"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Nu"
 
@@ -353,7 +345,7 @@ msgstr "Plasare într-un arbore (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Apăsați „Revenire” pentru a continua."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Valori de înlocuire pentru prefix"
 
@@ -381,20 +373,19 @@ msgstr "Nume raport"
 msgid "Return"
 msgstr "Revenire"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Căutare"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Setare/reîmprospătare filtre"
 
@@ -406,8 +397,7 @@ msgstr "Afișare"
 msgid "Show Item Details"
 msgstr "Afișare detalii element"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Dimensiune"
 
@@ -446,8 +436,7 @@ msgstr "Nu există în prezent șabloane de agregat definite pentru agregatele v
 msgid "Timespan"
 msgstr "Interval de timp"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Total"
 
@@ -459,10 +448,10 @@ msgstr "Dezactivare mod depanare grafic"
 msgid "Turn On Graph Debug Mode"
 msgstr "Activare mod depanare grafic"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Da"
 
@@ -470,7 +459,7 @@ msgstr "Da"
 msgid "You currently have no reports defined."
 msgstr "În prezent nu aveți niciun raport definit."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Puteți utiliza aceste valori de înlocuire pentru prefix în graficul agregat"
 
@@ -478,70 +467,6 @@ msgstr "Puteți utiliza aceste valori de înlocuire pentru prefix în graficul a
 #, php-format
 msgid "[edit: %s]"
 msgstr "[editare: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Șablon de agregat [editare: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Șablon de agregat [nou]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Șablonul de agregat nu a fost găsit."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Șabloane de agregat"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Șabloanele de agregat aflate în uz nu pot fi șterse.  Se consideră în uz un șablon referit de un agregat."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Regenerarea graficului agregat a eșuat. Este posibil ca setările șablonului să fi fost deja salvate; verificați-le înainte de a reîncerca."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Setările șablonului de agregat nu au putut fi confirmate. Verificați setările graficului înainte de a reîncerca."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Se poate șterge"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Șablon de grafic"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Grafice care îl utilizează"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Are grafice"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Nu a fost găsit niciun șablon de agregat"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Titlu șablon"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Șabloane"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1402,6 +1327,10 @@ msgstr "Selecție șablon de date [editare: %s]"
 msgid "Data Template Selection [new]"
 msgstr "Selecție șablon de date [nou]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "Se poate șterge"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1699,7 +1628,7 @@ msgstr "Șabloanele de date aflate în uz nu pot fi șterse.  Se consideră în 
 msgid "Delete Data Template(s)"
 msgstr "Ștergere șabloane de date"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Duplicare"
 
@@ -1772,7 +1701,7 @@ msgstr "Această valoare este dezactivată deoarece provine din dispozitiv și e
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Această valoare este dezactivată deoarece provine fie din dispozitiv, fie dintr-un obiect special al interogării de date care urmărește asocierile critice ale interogării de date."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Format titlu:"
 
@@ -1878,160 +1807,6 @@ msgstr "Directorul cache de imagini nu este inscriptibil.  Setați permisiunile,
 msgid "Thumbnails"
 msgstr "Miniaturi"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Schimbare setări"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Bifați această casetă dacă doriți să permiteți utilizatorului să suprascrie valoarea din dreapta la crearea graficului."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Faceți clic pe „Continuare” pentru a șterge șabloanele de grafic următoare.  Toate graficele asociate șabloanelor vor deveni grafice individuale."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Faceți clic pe „Continuare” pentru a duplica șabloanele de grafic următoare. Opțional, puteți schimba formatul titlului pentru noile șabloane de grafic."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Faceți clic pe „Continuare” pentru a efectua o sincronizare completă între grafice și șabloanele de grafic alese. Dacă pur și simplu elementele graficelor nu se potrivesc cu șablonul de grafic, încercați mai întâi opțiunea „Sincronizare rapidă grafice”, deoarece durează mult mai puțin.  Această funcție este importantă dacă aveți grafice care există cu mai multe versiuni ale unui șablon de grafic și doriți să le uniformizați ca aspect."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Faceți clic pe „Continuare” pentru a efectua o sincronizare rapidă a graficelor pentru șabloanele de grafic următoare. Utilizați această opțiune dacă graficele au elemente care nu se potrivesc cu șablonul de grafic.  Dacă această opțiune nu funcționează, utilizați opțiunea „Sincronizare completă grafice”, care durează mai mult."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Faceți clic pe „Continuare” pentru a redimensiona șabloanele de grafic și graficele următoare la înălțimea și lățimea de mai jos.  Valorile implicite de mai jos sunt păstrate în Setări."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Ștergere șabloane de grafic"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Duplicare șabloane de grafic"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Sincronizare completă grafice"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Înălțime grafic"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Intrări elemente de grafic"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Elemente șablon de grafic [editare: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Nume șablon de grafic"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Opțiuni șablon de grafic"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Șablon de grafic [editare: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Șablon de grafic [nou]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Șablonul de grafic nu a fost găsit."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Șabloane de grafic"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Șabloanele de grafic aflate în uz nu pot fi șterse.  Se consideră în uz un șablon referit de un grafic."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Lățime grafic"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Format imagine"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Nume"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Nu a fost găsit niciun șablon de grafic"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Fără intrări"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Sincronizare rapidă grafice"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Redimensionare șabloane de grafic selectate"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Sincronizarea șablonului de grafic „%s” a avut ca rezultat %s reparații!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Sincronizarea șablonului de grafic „%s” nu a avut ca rezultat nicio reparație."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Sincronizare grafice cu șabloanele de grafic"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Formatul implicit de imagine al graficelor rezultate."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Dimensiunea implicită a graficelor rezultate."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "ID-ul intern al acestui șablon de grafic.  Util la automatizare sau depanare."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Numele acestui șablon de grafic."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Numărul de grafice care utilizează acest șablon de grafic."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Eticheta verticală a graficelor rezultate."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Etichetă verticală"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Med:"
@@ -2056,6 +1831,10 @@ msgstr "Max:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Min:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2210,6 +1989,10 @@ msgstr "Titlu"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Total rânduri"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Etichetă verticală"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2367,6 +2150,11 @@ msgstr "Gestionare grafice [ Fără dispozitiv ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Sursă grafic"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Șablon de grafic"
 
 #: graphs.php
 #, php-format
@@ -2542,6 +2330,15 @@ msgstr "De acolo puteți obține mai multe informații."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Bazat pe șablon de grafic"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Nume șablon de grafic"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Șabloane de grafic"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -2903,6 +2700,10 @@ msgstr "După Boost"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "Agregat"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Șabloane de agregat"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -3523,6 +3324,10 @@ msgstr "Germană"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Grafic"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Intrări elemente de grafic"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4473,6 +4278,11 @@ msgstr "Legat de telecomunicații"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Editor de șabloane"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Șabloane"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -5720,6 +5530,11 @@ msgstr "Instanțe multiple"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "Trebuie să schimbe parola la următoarea autentificare"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Nume"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -11347,6 +11162,10 @@ msgid "Graph Columns"
 msgstr "Coloane grafice"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Înălțime grafic"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Grafic cu legătură"
 
@@ -11365,6 +11184,10 @@ msgstr "Arbore de grafice"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Ramură a arborelui de grafice"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Lățime grafic"
 
 #: lib/html_reports.php
 #, php-format

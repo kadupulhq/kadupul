@@ -197,7 +197,7 @@ final class GettextMoLoaderParityTest extends TestCase
     {
         $translator = self::translator();
         $loaded = (new GettextMoLoader())->load(RenderedCorpus::root() . '/locales/LC_MESSAGES/fr-FR.mo', 'fr_FR', 'cacti')->all('cacti');
-        self::assertGreaterThan(4000, count($loaded));
+        self::assertGreaterThan(3900, count($loaded));
         self::assertTrue($loaded === $translator->getCatalogue('fr_FR')->all('cacti'));
         self::assertTrue($loaded === $translator->getCatalogue('fr')->all('cacti'));
         self::assertSame([], $translator->getCatalogue('en')->all('cacti'));

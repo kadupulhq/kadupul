@@ -339,6 +339,10 @@ jobs:
         KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
           KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
           php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/aggregate-template-worker-phpunit.cache" Symfony/AggregateTemplateEditorWorkerNativeTest.php
+        # The graph template worker test loads cacti.sql into its own random schema, too.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/graph-template-worker-phpunit.cache" Symfony/GraphTemplateEditorWorkerNativeTest.php
         # The Boost application test also loads cacti.sql into its own random
         # schema, then runs poller_boost.php, bin/console kadupul:boost:run, a
         # Messenger consumer and cli/upgrade_database.php against it.

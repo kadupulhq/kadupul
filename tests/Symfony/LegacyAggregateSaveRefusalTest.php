@@ -12,7 +12,6 @@ final class LegacyAggregateSaveRefusalTest extends TestCase
 {
     public static function pages(): iterable
     {
-        yield ['aggregate_templates.php', 'aggregate_graph_templates_item'];
         yield ['aggregate_graphs.php', 'aggregate_graphs_graph_item'];
         yield ['graphs.php', 'aggregate_graphs_graph_item'];
     }

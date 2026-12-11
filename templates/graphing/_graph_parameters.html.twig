@@ -1,0 +1,22 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+
+The graph configuration section the aggregate and graph template editors share:
+one row per field the worker offers, each a value and a box. The caller sets
+domain, fields, form (its parameters form), id (of the heading), heading and
+override_aria (t() messages, so translation:extract finds them in the caller;
+override_aria holds %field% for the field's label). The field labels come from
+the worker and are translated here by their text in the caller's domain.
+#}
+<section aria-labelledby="{{ id }}">
+    <h2 id="{{ id }}">{{ heading }}</h2>
+    {{ form_errors(form) }}
+    {% for field in fields %}
+        {% set row = form[field.name] %}
+        <div>
+            {{ form_row(row.value) }}
+            {{ form_row(row.override, {attr: {'aria-label': override_aria|replace({'%field%': field.label|trans({}, domain)})}}) }}
+        </div>
+    {% endfor %}
+</section>
