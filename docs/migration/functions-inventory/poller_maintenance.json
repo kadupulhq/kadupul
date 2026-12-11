@@ -3,12 +3,12 @@
     "name": "poller_maintenance",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6400,
-        "end_line": 6414,
+        "start_line": 6397,
+        "end_line": 6411,
         "line_count": 15,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,
-        "fan_out": {"core": 5, "core_outside_functions_php": 4, "tests": 28, "plugins": 0},
+        "fan_out": {"core": 8, "core_outside_functions_php": 7, "tests": 30, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": [],

@@ -3,8 +3,8 @@
     "name": "cacti_pton",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7972,
-        "end_line": 8026,
+        "start_line": 7969,
+        "end_line": 8023,
         "line_count": 55,
         "signature": {
             "parameters": [
@@ -42,9 +42,9 @@
     "human": {
         "target_module": "Platform/Domain/Network",
         "wave": 1,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/cacti_pton.json",
+        "behavior_record": null,
         "notes": ""
     }
 }

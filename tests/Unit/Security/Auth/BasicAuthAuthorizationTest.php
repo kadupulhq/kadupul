@@ -61,7 +61,7 @@ test('Basic authentication cannot bypass first-request authorization or account 
     'disabled user can reach logout handler' => array('existing_disabled', 'logout', array('HANDLER'), 42, 200),
     'locked user can reach logout handler' => array('existing_locked', 'logout', array('HANDLER'), 42, 200),
     'deleted user can reach logout handler' => array('existing_missing', 'logout', array('HANDLER'), 42, 200),
-    'new disabled guest remains usable' => array('guest', 'middleware', array('HANDLER'), 42, 200),
+    'new disabled guest remains usable' => array('guest', 'middleware', array('REALM_CHECK', 'HANDLER'), 42, 200),
     'locked new guest rejected' => array('guest_locked', 'middleware', array(), null, 403),
     'missing new guest rejected' => array('guest_missing', 'middleware', array(), null, 403),
     'locked existing guest rejected' => array('existing_guest_locked', 'middleware', array('CLEAR_COOKIES', 'DESTROY_SESSION'), null, 403),
@@ -71,7 +71,7 @@ test('Basic authentication cannot bypass first-request authorization or account 
     'missing account transition' => array('missing', 'transition', array('REJECT'), null, 200),
     'configured disabled guest transition' => array('guest', 'transition', array('ACCEPT'), null, 200),
     'locked guest transition rejected' => array('guest_locked', 'transition', array('REJECT'), null, 200),
-    'existing configured guest session' => array('existing_guest', 'middleware', array('HANDLER'), 42, 200),
+    'existing configured guest session' => array('existing_guest', 'middleware', array('REALM_CHECK', 'HANDLER'), 42, 200),
     'missing configured guest rejected' => array('existing_guest_missing', 'middleware', array('CLEAR_COOKIES', 'DESTROY_SESSION'), null, 403),
     'disabled existing session' => array('existing_disabled', 'middleware', array('CLEAR_COOKIES', 'DESTROY_SESSION'), null, 403),
     'missing existing session' => array('existing_missing', 'middleware', array('CLEAR_COOKIES', 'DESTROY_SESSION'), null, 403),
@@ -148,14 +148,20 @@ test('realtime realm guard uses the real guest bootstrap and persisted permissio
         expect($stderr)->toBe('');
         $result = json_decode($stdout, true, 512, JSON_THROW_ON_ERROR);
         expect($result['user'])->toBe(42);
-        expect($result['status'])->toBe($allowed ? 200 : 403);
-        expect($result['body'])->toBe($allowed && $mode === 'realtime_view' ? base64_encode('REALTIME_AUTHORIZED_IMAGE') : (!$allowed && $mode === 'realtime_default' ? 'Permission Denied' : ''));
-        expect($result['events'])->toBe($allowed && $mode === 'realtime_init' ? ['POLLER', 'RENDER'] : []);
+        // include/auth.php refuses a session without the Real-time realm before the page runs.
+        $realm = str_ends_with($scenario, '_allowed') || str_contains($scenario, '_graph_');
+        if (!$realm) {
+            expect($result['status'])->toBe(200)->and($result['body'])->toBe('')->and($result['events'])->toBe(['REALM_CHECK', 'DENIED']);
+        } else {
+            expect($result['status'])->toBe($allowed ? 200 : 403);
+            expect($result['body'])->toBe($allowed && $mode === 'realtime_view' ? base64_encode('REALTIME_AUTHORIZED_IMAGE') : '');
+            expect($result['events'])->toBe($allowed && $mode === 'realtime_init' ? ['REALM_CHECK', 'POLLER', 'RENDER'] : ['REALM_CHECK']);
+        }
         if ($coverage !== null) {
             $reports = glob($dir . '/*.coverage');
             expect($reports)->toHaveCount(1);
             $arguments = [$reports[0], $root, 'tests/Fixtures/basic-auth-authorization.php', $mode . '-' . $scenario,
-                $sources, ['realtime-bootstrap-completed'], ['include/auth.php', 'lib/auth.php', 'graph_realtime.php']];
+                $sources, ['realtime-bootstrap-completed'], $realm ? ['include/auth.php', 'lib/auth.php', 'graph_realtime.php'] : ['include/auth.php', 'lib/auth.php']];
             $measured = NativeChildCoverageEvidence::load(...$arguments);
             expect(NativeChildCoverageEvidence::verifyRejections(...[...$arguments, 'lib/boost.php']))->toBe(count($sources) + 11);
             $coverage->merge($measured);

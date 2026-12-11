@@ -3,8 +3,8 @@
     "name": "is_ipaddress",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7301,
-        "end_line": 7323,
+        "start_line": 7298,
+        "end_line": 7320,
         "line_count": 23,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": false,
-        "fan_out": {"core": 17, "core_outside_functions_php": 13, "tests": 14, "plugins": 0},
+        "fan_out": {"core": 17, "core_outside_functions_php": 13, "tests": 15, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],
@@ -42,9 +42,9 @@
     "human": {
         "target_module": "Platform/Domain/Network",
         "wave": 1,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/is_ipaddress.json",
+        "behavior_record": null,
         "notes": ""
     }
 }

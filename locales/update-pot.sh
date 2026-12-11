@@ -32,6 +32,17 @@ then
 fi
 
 # update translation files
+# xgettext stamps the template with the time of the build and msgmerge copies
+# that stamp into every catalog, so two branches that rebuild the catalogs
+# always conflict on that one header line in all of them. The field is
+# optional and nothing reads it, so the build leaves it out.
+drop_creation_date() {
+	stamp_tmp=`mktemp` || exit 1
+	grep -v '^"POT-Creation-Date: ' "$1" > "$stamp_tmp" || { rm -f "$stamp_tmp"; exit 1; }
+	cat "$stamp_tmp" > "$1" || { rm -f "$stamp_tmp"; exit 1; }
+	rm -f "$stamp_tmp"
+}
+
 echo "Updating Cacti language gettext language files"
 
 cd ${BASE_PATH}
@@ -49,3 +60,5 @@ if [ -f templates/platform/console_home_body.html.twig ]; then
     msgcat --no-wrap --add-location=file locales/po/cacti.pot "$CONSOLE_POT_DIR/console.pot" -o "$CONSOLE_POT_DIR/merged.pot" || exit 1
     cp "$CONSOLE_POT_DIR/merged.pot" locales/po/cacti.pot || exit 1
 fi
+
+drop_creation_date locales/po/cacti.pot

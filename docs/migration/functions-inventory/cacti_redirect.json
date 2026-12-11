@@ -3,8 +3,8 @@
     "name": "cacti_redirect",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8902,
-        "end_line": 8911,
+        "start_line": 8899,
+        "end_line": 8908,
         "line_count": 10,
         "signature": {
             "parameters": [

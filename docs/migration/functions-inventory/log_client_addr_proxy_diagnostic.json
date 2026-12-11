@@ -3,8 +3,8 @@
     "name": "log_client_addr_proxy_diagnostic",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7865,
-        "end_line": 7874,
+        "start_line": 7862,
+        "end_line": 7871,
         "line_count": 10,
         "signature": {"parameters": [], "return_type": "void", "returns_reference": false},
         "docblock": true,
@@ -28,9 +28,9 @@
     "human": {
         "target_module": "Platform/Infrastructure/Legacy",
         "wave": 2,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/log_client_addr_proxy_diagnostic.json",
+        "behavior_record": null,
         "notes": ""
     }
 }

@@ -3,8 +3,8 @@
     "name": "is_resource_writable",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7690,
-        "end_line": 7718,
+        "start_line": 7687,
+        "end_line": 7715,
         "line_count": 29,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": false,
-        "fan_out": {"core": 25, "core_outside_functions_php": 23, "tests": 17, "plugins": 0},
+        "fan_out": {"core": 22, "core_outside_functions_php": 20, "tests": 17, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

@@ -3,8 +3,8 @@
     "name": "calculate_percentiles",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6523,
-        "end_line": 6577,
+        "start_line": 6520,
+        "end_line": 6574,
         "line_count": 55,
         "signature": {
             "parameters": [
@@ -60,9 +60,9 @@
     "human": {
         "target_module": "Platform/Domain/Collection",
         "wave": 1,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/calculate_percentiles.json",
+        "behavior_record": null,
         "notes": ""
     }
 }

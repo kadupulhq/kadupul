@@ -6294,10 +6294,7 @@ function email_test()
 function get_dns_from_ip($ip, $dns, $timeout = 1000)
 {
     /* random transaction number (for routers etc to get the reply back) */
-    $data = rand(10, 99);
-
-    /* trim it to 2 bytes */
-    $data = substr($data, 0, 2);
+    $data = \Kadupul\Platform\Domain\Dns\DnsTransactionId::next();
 
     /* create request header */
     $data .= "\1\0\0\1\0\0\0\0\0\0";

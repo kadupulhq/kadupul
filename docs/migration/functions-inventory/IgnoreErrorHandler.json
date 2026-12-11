@@ -3,8 +3,8 @@
     "name": "IgnoreErrorHandler",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6670,
-        "end_line": 6709,
+        "start_line": 6667,
+        "end_line": 6706,
         "line_count": 40,
         "signature": {
             "parameters": [
@@ -42,9 +42,9 @@
     "human": {
         "target_module": "Platform/Infrastructure/Legacy",
         "wave": 2,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/IgnoreErrorHandler.json",
+        "behavior_record": null,
         "notes": "Legacy handlers stay for the legacy entry; the Symfony path uses a kernel exception listener."
     }
 }

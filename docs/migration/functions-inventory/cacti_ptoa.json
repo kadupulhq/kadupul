@@ -3,8 +3,8 @@
     "name": "cacti_ptoa",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8058,
-        "end_line": 8064,
+        "start_line": 8055,
+        "end_line": 8061,
         "line_count": 7,
         "signature": {
             "parameters": [
@@ -51,9 +51,9 @@
     "human": {
         "target_module": "Platform/Domain/Network",
         "wave": 1,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/cacti_ptoa.json",
+        "behavior_record": null,
         "notes": ""
     }
 }

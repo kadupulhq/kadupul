@@ -8,7 +8,7 @@
         "line_count": 7,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,
-        "fan_out": {"core": 13, "core_outside_functions_php": 13, "tests": 5, "plugins": 0},
+        "fan_out": {"core": 12, "core_outside_functions_php": 12, "tests": 6, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": [],

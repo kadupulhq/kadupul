@@ -3,12 +3,12 @@
     "name": "clog_admin",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6416,
-        "end_line": 6427,
+        "start_line": 6413,
+        "end_line": 6424,
         "line_count": 12,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,
-        "fan_out": {"core": 2, "core_outside_functions_php": 2, "tests": 2, "plugins": 0},
+        "fan_out": {"core": 2, "core_outside_functions_php": 2, "tests": 3, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

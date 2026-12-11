@@ -3,8 +3,8 @@
     "name": "cacti_is_sensitive_key",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8949,
-        "end_line": 8970,
+        "start_line": 8946,
+        "end_line": 8967,
         "line_count": 22,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 4, "core_outside_functions_php": 1, "tests": 16, "plugins": 0},
+        "fan_out": {"core": 4, "core_outside_functions_php": 1, "tests": 19, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": ["sensitive_keys"],
@@ -42,9 +42,9 @@
     "human": {
         "target_module": "Platform/Domain/Security",
         "wave": 3,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/cacti_is_sensitive_key.json",
-        "notes": "The key list misses common credential names and matches some unrelated ones. See #871. Fixed in #871 by adding the common credential names to the list; the substring match still over-matches on purpose."
+        "behavior_record": null,
+        "notes": ""
     }
 }

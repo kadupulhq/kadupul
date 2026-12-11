@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "પ્રવેશ નકારવામાં આવ્યો."
+"FATAL: Spike Kill method '%method%' is Invalid": "ગંભીર ભૂલ: Spike Kill પદ્ધતિ '%method%' અમાન્ય છે"
+"Graph access denied": "ગ્રાફ ઍક્સેસ નકારાઈ"
+"Spike removal did not run. Check the PHP binary path setting.": "સ્પાઇક દૂર કરવાનું ચાલ્યું નહીં. PHP બાઇનરી પાથ સેટિંગ તપાસો."
+"Spike removal outcome is unknown. Check the graph before retrying.": "સ્પાઇક દૂર કરવાનું પરિણામ અજ્ઞાત છે. ફરી પ્રયાસ કરતા પહેલાં ગ્રાફ તપાસો."

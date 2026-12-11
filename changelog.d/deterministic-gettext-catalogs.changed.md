@@ -1,0 +1,1 @@
+- Leave the build time out of the gettext template and catalogs. `locales/build_gettext.sh` no longer writes the `POT-Creation-Date` header, so rebuilding the catalogs on two branches no longer conflicts in every catalog file. The compiled catalogs are unchanged.

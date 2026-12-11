@@ -3,8 +3,8 @@
     "name": "cacti_ntop",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8028,
-        "end_line": 8041,
+        "start_line": 8025,
+        "end_line": 8038,
         "line_count": 14,
         "signature": {
             "parameters": [
@@ -42,9 +42,9 @@
     "human": {
         "target_module": "Platform/Domain/Network",
         "wave": 1,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/cacti_ntop.json",
+        "behavior_record": null,
         "notes": ""
     }
 }

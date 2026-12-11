@@ -137,9 +137,15 @@ directive). `content_security_alternate_sources` controls source lists
 like `script-src`, `style-src`, and `img-src`; it does not affect where
 violation reports are sent. Reports are POSTed to `<url_path>/csp_report.php`
 by default, where `<url_path>` is the value of `$url_path` in
-`include/config.php` (root installs use `/csp_report.php`). The endpoint
-accepts `application/csp-report` or `application/json` bodies up to 16 KB and logs each violation
-via `cacti_log()` using the `CSP-REPORT` facility.
+`include/config.php` (root installs use `/csp_report.php`). That file forwards
+to the anonymous Symfony route `app.php/csp-report`, which reads no session,
+setting or database row. It accepts `application/csp-report` or
+`application/json` bodies up to 16 KB, answers 405 to any method but POST and
+400 with a plain-text reason to an invalid report, and writes each accepted
+violation to PHP's error log as `CACTI CSP-REPORT: ...`. Each client address
+may log 30 reports a minute; further reports still get 204, so a client cannot
+tell it was capped. The counters live in the `cache.csp_report_rate_limiter`
+pool under `var/`, and a report is dropped when that pool is unavailable.
 
 The public API for nonce handling:
 
