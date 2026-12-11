@@ -190,7 +190,7 @@ final class LegacyFormGoldenTest extends TestCase
                 self::assertStringContainsString($entry['golden'], $golden, $file . ': allowlist entry no longer matches the golden (' . $entry['reason'] . ')');
                 $golden = str_replace($entry['golden'], $entry['rendered'], $golden);
             }
-            if ($file === 'pages/settings-authentication.html') {
+            if ($file === 'pages/settings-authentication.html' || $file === 'pages/user_domains-ldap-edit.html') {
                 // The legacy LDAP help omits the semicolon after &gt. libxml
                 // versions either preserve that entity as text or decode it.
                 // Canonicalize only this placeholder, leaving form values and
