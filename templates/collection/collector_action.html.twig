@@ -1,0 +1,24 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends '_action_confirm.html.twig' %}
+{% set domain = 'collector' %}
+{% set heading = {
+    delete: t('Delete Data Collectors', {}, 'collector'),
+    disable: t('Disable Data Collectors', {}, 'collector'),
+    enable: t('Enable Data Collectors', {}, 'collector'),
+    'clear-statistics': t('Clear Statistics for Data Collectors', {}, 'collector'),
+    sync: t('Synchronize Remote Data Collectors', {}, 'collector')
+}[operation] %}
+{% set intro = {
+    delete: t('Click \'Continue\' to delete all following Data Collectors. Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector.', {}, 'collector'),
+    disable: t('Click \'Continue\' to disable the following Data Collectors.', {}, 'collector'),
+    enable: t('Click \'Continue\' to enable the following Data Collectors.', {}, 'collector'),
+    'clear-statistics': t('Click \'Continue\' to Clear Data Collector Statistics for the Data Collectors.', {}, 'collector'),
+    sync: t('Click \'Continue\' to Synchronize the Remote Data Collectors for Offline Operation.', {}, 'collector')
+}[operation] %}
+{% set used = primary_refused %}
+{% set used_message = operation == 'delete' ? t('The Main Data Collector cannot be deleted.', {}, 'collector') : t('The Main Data Collector cannot be disabled.', {}, 'collector') %}
+{% set cancel_url = path('admin_collectors') %}
+{% set item_names = collectors|map(collector => collector.name) %}

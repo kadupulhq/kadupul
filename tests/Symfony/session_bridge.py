@@ -288,6 +288,11 @@ def rrdcheck(fixture):
     verify_rrdcheck(fixture.harness, fixture.session, fixture.user_id, check)
 
 
+def utilities(fixture):
+    from utilities_scenarios import verify_utilities
+    verify_utilities(fixture.harness, fixture.session, fixture.user_id, check)
+
+
 def rrd_cleaner(fixture):
     from rrd_cleaner_scenarios import verify_rrd_cleaner, verify_spike_removal
     verify_rrd_cleaner(fixture.harness, fixture.session, fixture.user_id, check)
@@ -475,7 +480,7 @@ STEPS = (
     basic_authentication, local_authentication, login_policy, cdef_legacy_pages, data_inputs, about_authentication, about, inventory,
     data_source_profile_deletion, data_source_profile_heartbeat, site_edit, links,
     site_create, site_lifecycle, device_create, palette_colors, gprint_presets,
-    color_templates, vdefs, reports, rrdcheck, rrd_cleaner, cdefs, automation_templates, data_query_templates, trees, data_source_debug,
+    color_templates, vdefs, reports, rrdcheck, utilities, rrd_cleaner, cdefs, automation_templates, data_query_templates, trees, data_source_debug,
     template_exchange, plugins,
     # Revokes realms and finally deletes the admin account, so it runs last.
     account_lifecycle,
@@ -518,6 +523,9 @@ LASTING_STATE = {
     'data_source_profile_deletion': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},9)',
     'site_edit': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},3)',
     'links': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},15)',
+    # Turns the SNMP agent off again and restores the Utilities realm.
+    'utilities': "REPLACE INTO settings (name,value) VALUES ('enable_snmp_agent',''); "
+                 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},15)',
     'plugins': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},101)',
     # The refused cases remove realm 15 or 1043 and put it back.
     'rrd_cleaner': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},8),({user_id},15),({user_id},1043)',
@@ -550,7 +558,7 @@ SHARDS = (
      'script_server', 'tree_cli', 'forged_session', 'legacy_strict_session', 'basic_authentication', 'local_authentication', 'login_policy', 'data_inputs',
      'about_authentication', 'about', 'data_source_profile_deletion', 'data_source_profile_heartbeat',
      'site_edit', 'links', 'site_create', 'site_lifecycle', 'palette_colors', 'gprint_presets',
-     'color_templates', 'vdefs', 'reports', 'rrdcheck', 'rrd_cleaner', 'cdefs', 'automation_templates', 'data_query_templates', 'trees', 'data_source_debug', 'template_exchange',
+     'color_templates', 'vdefs', 'reports', 'rrdcheck', 'utilities', 'rrd_cleaner', 'cdefs', 'automation_templates', 'data_query_templates', 'trees', 'data_source_debug', 'template_exchange',
      'plugins', 'account_lifecycle'),
     ('cli_parity',),
     ('user_parity', 'graph_parity'),

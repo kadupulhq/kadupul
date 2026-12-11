@@ -34,27 +34,5 @@ test('intval coercion preserves legitimate integer ids', function () {
 	expect($coerced)->toBe([1, 2, 3, 10]);
 });
 
-test('managers.php form_actions applies array_map intval before implode', function () {
-	$source = file_get_contents(dirname(__DIR__, 2) . '/managers.php');
-
-	expect($source)->toContain("array_map('intval', \$selected_items)");
-});
-
-test('managers.php form_actions no longer implodes unsanitized selected_items', function () {
-	$source = file_get_contents(dirname(__DIR__, 2) . '/managers.php');
-	$lines  = explode("\n", $source);
-
-	$unsafePattern = "/implode\([^)]*,\s*\\\$selected_items\s*\)/";
-	$imploded      = [];
-
-	foreach ($lines as $n => $line) {
-		if (preg_match($unsafePattern, $line)) {
-			$imploded[] = $n + 1;
-		}
-	}
-
-	foreach ($imploded as $lineNo) {
-		$context = implode("\n", array_slice($lines, max(0, $lineNo - 30), 30));
-		expect($context)->toContain("array_map('intval', \$selected_items)");
-	}
-});
+// managers.php is a Symfony bridge; its bulk actions bind integer ids through
+// DbalNotificationReceiverStore (tests/Symfony/NotificationReceiverActivityTest.php).

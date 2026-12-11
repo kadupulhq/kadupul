@@ -200,6 +200,41 @@ class RouteSamples(unittest.TestCase):
             if table == 'snmpagent_managers':
                 self.assertIn("'on'", rig.insert)
 
+    def test_receiver_forwarding_samples_carry_a_real_notification_selection(self):
+        forwarding = 'app.php/utilities/notification-receivers/{id}/notifications/{operation}'
+        edit = 'app.php/utilities/notification-receivers/{id}/edit'
+        detail = 'methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9} operation=forward|stop'
+        # cactiNotify as the installer's MIB cache stores it, and the fallback row.
+        for cached, expected in (('.1.3.6.1.4.1.23925.3.2.1', '.1.3.6.1.4.1.23925.3.2.1'), ('NULL', '.1.3.6.1.4.1.8072.9999.9999.1')):
+            class Rig:
+                inserted = False
+                existing = cached
+                def sql(self, statement):
+                    if 'INSERT INTO snmpagent_managers ' in statement:
+                        return '41'
+                    if statement.startswith("SELECT MIN(oid) FROM snmpagent_cache WHERE kind = 'Notification'"):
+                        return self.existing
+                    if 'INSERT INTO snmpagent_cache ' in statement:
+                        self.inserted = True
+                        return '.1.3.6.1.4.1.8072.9999.9999.1'
+                    raise AssertionError(statement)
+            with self.subTest(cached=cached):
+                rig, ids = Rig(), {'devices': 7, 'sites': 9}
+                route_fixtures(rig, [(edit, '', ''), (forwarding, detail, '')], ids)
+                self.assertEqual(cached == 'NULL', rig.inserted)
+                # PHP reads the encoded brackets back as the oids list.
+                self.assertEqual('app.php/utilities/notification-receivers/41/notifications/forward?oids%5B%5D=' + expected,
+                                 sample(forwarding, detail, ids))
+                self.assertEqual('app.php/utilities/notification-receivers/41/edit', sample(edit, '', ids))
+
+    def test_malformed_notification_oid_fails_before_http_probes(self):
+        forwarding = 'app.php/utilities/notification-receivers/{id}/notifications/{operation}'
+        class Rig:
+            def sql(self, statement):
+                return '41' if 'snmpagent_managers' in statement else '1.3.6.x'
+        with self.assertRaisesRegex(RuntimeError, 'notification oid'):
+            route_fixtures(Rig(), [(forwarding, '', '')], {'devices': 7, 'sites': 9})
+
     def test_mapping_and_mib_routes_bind_existing_or_created_parents(self):
         routes = {'graph-input-items': 'graph_template_input', 'query-data-sources': 'snmp_query_graph',
                   'query-graph-suggestions': 'snmp_query_graph', 'query-data-suggestions': 'snmp_query_graph',

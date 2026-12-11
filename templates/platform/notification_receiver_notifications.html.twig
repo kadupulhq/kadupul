@@ -1,0 +1,59 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% import '_list.html.twig' as lists %}
+{% trans_default_domain 'notification_receiver' %}
+{% block title %}{{ 'SNMP Notification Receiver [edit: %name%]'|trans({'%name%': receiver.description}) }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
+    <p><a href="{{ path('admin_notification_receivers') }}">{{ 'Back to SNMP Notification Receivers'|trans }}</a></p>
+    <h1>{{ 'SNMP Notification Receiver [edit: %name%]'|trans({'%name%': receiver.description}) }}</h1>
+    {% include 'platform/_notification_receiver_tabs.html.twig' with {receiver: receiver, current: 'notifications'} only %}
+    <div class="cactiTable"><div class="cactiTableTitle">{{ 'Filters'|trans }}</div>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with the numeric receiver ID. #}
+    <form method="get" action="{{ path('notification_receiver_notifications', {id: receiver.id}) }}" class="filterTable">
+        <label for="filter">{{ 'Search'|trans }}</label>
+        <input id="filter" name="filter" value="{{ filters.filter }}" maxlength="255">
+        <label for="mib">{{ 'MIB'|trans }}</label>
+        <select id="mib" name="mib">
+            <option value="-1"{% if filters.mib == '-1' %} selected{% endif %}>{{ 'Any'|trans }}</option>
+            {% for mib in mibs %}<option value="{{ mib }}"{% if filters.mib == mib %} selected{% endif %}>{{ mib }}</option>{% endfor %}
+        </select>
+        {{ lists.rows_per_page('rows', 'Rows', {'-1': 'Default', '10': '10', '25': '25', '50': '50', '100': '100', '250': '250', '500': '500', '1000': '1000', '5000': '5000'}, filters.rows, 'notification_receiver') }}
+        <button type="submit">{{ 'Go'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with the numeric receiver ID. #}
+        <a href="{{ path('notification_receiver_notifications', {id: receiver.id}) }}">{{ 'Clear'|trans }}</a>
+    </form></div>
+    {# The selection is a GET form: each button opens its confirmation page, which carries the CSRF token and writes. #}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with the numeric receiver ID. #}
+    <form method="get" action="{{ path('notification_receiver_forwarding', {id: receiver.id, operation: 'forward'}) }}" aria-describedby="notification-selection">
+    <p id="notification-selection">{{ 'Select up to %count% rows at a time.'|trans({'%count%': limit}) }}</p>
+    <table class="cactiTable" id="notification-receiver-notifications">
+        <caption>{{ 'Notifications'|trans }}</caption>
+        <thead><tr><th scope="col">{{ 'Select'|trans }}</th><th scope="col">{{ 'Name'|trans }}</th><th scope="col">{{ 'OID'|trans }}</th><th scope="col">{{ 'MIB'|trans }}</th><th scope="col">{{ 'Kind'|trans }}</th><th scope="col">{{ 'Max-Access'|trans }}</th><th scope="col">{{ 'Monitored'|trans }}</th></tr></thead>
+        <tbody>
+        {% for record in records %}
+            <tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
+                <td class="checkbox"><input type="checkbox" name="oids[]" value="{{ record.oid }}" aria-label="{{ record.name }}"></td>
+                <td>{% if record.description != '' %}<details><summary>{{ record.name }}</summary><pre>{{ record.description }}</pre></details>{% else %}{{ record.name }}{% endif %}</td>
+                <td>{{ record.oid }}</td>
+                <td>{{ record.mib }}</td>
+                <td>{{ record.kind }}</td>
+                <td>{{ record.max_access }}</td>
+                <td>{% if record.monitored %}<span class="deviceUp">{{ 'Enabled'|trans }}</span>{% else %}<span class="deviceDown">{{ 'Disabled'|trans }}</span>{% endif %}</td>
+            </tr>
+        {% else %}<tr><td colspan="7"><em>{{ 'No SNMP Notifications'|trans }}</em></td></tr>{% endfor %}
+        </tbody>
+    </table>
+    {% if records is not empty %}
+    <button type="submit">{{ 'Enable'|trans }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with the numeric receiver ID. #}
+    <button type="submit" formaction="{{ path('notification_receiver_forwarding', {id: receiver.id, operation: 'stop'}) }}">{{ 'Disable'|trans }}</button>
+    {% endif %}
+    </form>
+    {{ lists.pagination('notification_receiver_notifications', filters|merge({id: receiver.id}), filters.page, filters.page > 1, hasNext, 'List pages', 'Page %page%', {'%page%': filters.page}, 'notification_receiver') }}
+</main>
+{% endblock %}

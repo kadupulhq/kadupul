@@ -1,0 +1,14 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends '_action_confirm.html.twig' %}
+{% set domain = 'notification_receiver' %}
+{% set heading = t('SNMP Notification Receivers', {}, 'notification_receiver') %}
+{% set intro = {
+    delete: t('Click \'Continue\' to delete the following Notification Receivers', {}, 'notification_receiver'),
+    enable: t('Click \'Continue\' to enable the following Notification Receivers', {}, 'notification_receiver'),
+    disable: t('Click \'Continue\' to disable the following Notification Receivers', {}, 'notification_receiver')
+}[operation] %}
+{% set cancel_url = path('admin_notification_receivers') %}
+{% set item_names = receivers|map(receiver => receiver.description) %}

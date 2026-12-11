@@ -114,8 +114,8 @@ msgstr "Tất cả Item"
 
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Bất kỳ"
 
@@ -129,22 +129,21 @@ msgstr "Liên kết với cốt liệu"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Hủy"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
+#: lib/html_tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Xóa"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Xóa bộ lọc"
 
@@ -181,8 +180,8 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Nhấp vào 'Tiếp tục' để đặt (các) Biểu đồ Tổng hợp sau dưới nhánh Cây."
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Tiếp tục"
 
@@ -200,16 +199,16 @@ msgstr "Tạo tập hợp mới từ tập hợp"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php pollers.php
+#: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Mặc định"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Xóa"
 
@@ -221,7 +220,7 @@ msgstr "Xóa đồ thị"
 msgid "Destination Branch:"
 msgstr "Chi nhánh đích:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Chi tiết"
 
@@ -236,7 +235,7 @@ msgstr "Không liên kết với Uẩn"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php
+#: lib/html_tree.php user_admin.php
 msgid "Go"
 msgstr "Đi"
 
@@ -252,7 +251,7 @@ msgstr "Tiêu đề đồ thị"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Đồ thị"
 
@@ -261,7 +260,7 @@ msgid "Hide Item Details"
 msgstr "Ẩn chi tiết mục"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
+#: lib/api_automation.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -282,7 +281,7 @@ msgstr "Để chuyển đổi các Đồ thị tổng hợp bên dưới sang s�
 msgid "Included in Aggregate"
 msgstr "Bao gồm trong cốt liệu"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Sản phẩm"
 
@@ -317,7 +316,7 @@ msgstr "Không tìm thấy đồ thị"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Không"
 
@@ -369,24 +368,23 @@ msgstr "Tên báo cáo"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_tree_rules.php graphs.php
 #: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Trở về trang cài đặt bắt buộc Plugins"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php settings.php
+#: lib/html_tree.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Tìm kiếm"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Đặt / Làm mới Bộ lọc"
 
@@ -405,7 +403,7 @@ msgstr "Kích thước"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Mẫu"
 
@@ -679,12 +677,12 @@ msgid "Email Address"
 msgstr "Địa chỉ Email"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Họ và tên"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "Chung"
 
@@ -774,8 +772,7 @@ msgstr "Chỉnh sửa cài đặt Quy tắc"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Bật"
 
@@ -869,6 +866,166 @@ msgstr "Lựa chọn quy tắc cây [chỉnh sửa: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Thêm thủ công thông qua giao diện tự động hóa thiết bị."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "Đã xóa sạch thống kê nguồn dữ liệu."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Cho phép Quản trị viên duyệt nhật ký người dùng. Quản trị viên có thể lọc và xuất nhật ký là tốt."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Cho phép Quản trị viên duy trì máy thu thông báo SNMP."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Tăng cường tiện ích"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Xóa nhật ký người dùng"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Tiện ích thống kê nguồn dữ liệu"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Tiện ích hệ thống Kadupul"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Trang hỗ trợ kỹ thuật Kadupul. Được sử dụng bởi các nhà phát triển và người hỗ trợ kỹ thuật để hỗ trợ các vấn đề trong Kadupul. Bao gồm kiểm tra các vấn đề cấu hình phổ biến."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Quản trị đăng nhập"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "LƯU Ý: Trên các hệ thống lớn, lệnh này có thể mất từ vài phút đến vài giờ để hoàn thành và do đó không nên chạy từ giao diện web Kadupul. Bạn chỉ cần chạy 'php -q cli/rebuild_poller_cache.php --help' tại dòng lệnh để biết thêm thông tin."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Quản trị bộ đệm"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Xóa sạch thống kê nguồn dữ liệu"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Nhật ký thanh lọc"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "Tiện ích RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "Chất tẩy rửa RRDfile"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "Chất tẩy rửa RRDfile"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Xây dựng lại bộ nhớ đệm bộ thăm dò"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Xây dựng lại bộ đệm tài nguyên"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Xây dựng lại bộ nhớ cache SNMPAgent"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "Tiện ích SNMPAgent"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "Người nhận thông báo SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Hỗ trợ Kỹ thuật"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "Cache truy vấn dữ liệu lưu trữ thông tin được thu thập từ các loại đầu vào Truy vấn dữ liệu. Các giá trị từ các trường này có thể được sử dụng trong vùng văn bản của Đồ thị cho Huyền thoại, Nhãn dọc và GPRINTS cũng như trong CDEF."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Nhật ký Kadupul lưu trữ thống kê, lỗi và thông báo khác tùy thuộc vào cài đặt hệ thống. Thông tin này có thể được sử dụng để xác định các vấn đề với pug và ứng dụng."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "Bộ đệm Poller sẽ được tạo lại nếu bạn chọn tùy chọn này. Chỉ sử dụng tùy chọn này trong trường hợp xảy ra sự cố cơ sở dữ liệu nếu bạn gặp sự cố sau sự cố và đã chạy các công cụ sửa chữa cơ sở dữ liệu. Ngoài ra, nếu bạn gặp sự cố với một Thiết bị cụ thể, chỉ cần lưu lại Thiết bị đó để xây dựng lại Bộ đệm Poller của thiết bị. Ngoài ra còn có một giao diện dòng lệnh tương đương với lệnh này được khuyến nghị cho các hệ thống lớn."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "Bộ đệm SNMP sẽ bị xóa và tạo lại nếu bạn chọn tùy chọn này. Lưu ý rằng phải mất một lần chạy khác để khôi phục hoàn toàn bộ đệm SNMP."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Đây là dữ liệu được truyền cho trình thăm dò (poller) mỗi khi nó chạy. Dữ liệu này sau đó lần lượt được thực thi/diễn giải và kết quả được đưa vào các RRDfile để vẽ biểu đồ hoặc vào cơ sở dữ liệu để hiển thị."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Lựa chọn menu này cho phép bạn xem các sự kiện mới nhất SNMPAgent đã xử lý liên quan đến các máy thu thông báo đã đăng ký."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Lựa chọn menu này cho phép bạn xem các cài đặt và thống kê tăng khác nhau liên quan đến cấu hình Boost đang chạy."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Mục menu này sẽ xóa sạch toàn bộ Thống kê nguồn dữ liệu hiện có khỏi Cơ sở dữ liệu.  Nếu Thống kê nguồn dữ liệu được bật, Thống kê nguồn dữ liệu sẽ bắt đầu thu thập lại ở lượt chạy tiếp theo của Trình thu thập dữ liệu."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Điều này cho thấy tất cả các đối tượng đang được SNMPAgent xử lý."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Sử dụng tiện ích này để hiển thị các sự cố về tệp rrd bị thiếu hoặc giá trị bị thiếu trong các tệp rrdfile. Bạn cần bật rrdcheck trong Cấu hình->Cài đặt->Dữ liệu"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Xem trạng thái tăng"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Xem Cache truy vấn dữ liệu"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Xem Cache Poller"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Xem bộ đệm SNMP Agent"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Xem Nhật ký thông báo đại lý SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Xem nhật ký người dùng"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Khi vận hành nhiều Trình thu thập dữ liệu trong Kadupul, Kadupul sẽ cố gắng duy trì trạng thái cho các tệp chính trên tất cả các Trình thu thập dữ liệu. Điều này bao gồm tất cả các tập tin trang web và plugin không cốt lõi, không cài đặt. Khi bạn buộc xây dựng lại Bộ đệm tài nguyên, Kadupul sẽ xóa Bộ đệm tài nguyên cục bộ, sau đó xây dựng lại khi bắt đầu trình lên lịch trình tiếp theo. Điều này sẽ kích hoạt tất cả các Trình thu thập dữ liệu từ xa để kiểm tra lại các tập tin trang web và plugin của họ để thống nhất."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Khi bạn xóa Nguồn dữ liệu khỏi Kadupul, RRDfiles tương ứng sẽ không bị xóa tự động. Sử dụng tiện ích này để tạo điều kiện cho việc loại bỏ các tập tin cũ."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1168,13 +1325,11 @@ msgid "White List Verification Succeeded."
 msgstr "Xác minh danh sách trắng thành công."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d phút"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d Giây"
@@ -1202,7 +1357,7 @@ msgstr "Cốt liệu"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "Tất cả"
 
@@ -1279,12 +1434,12 @@ msgstr "Mục nguồn dữ liệu %s"
 msgid "Data Source Item Fields"
 msgstr "Trường mục dữ liệu nguồn"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Tên nguồn dữ liệu"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Nguồn dữ liệu"
 
@@ -1331,12 +1486,11 @@ msgstr[0] "Xóa tất cả các <strong>đồ thị</strong> tham chiếu Nguồ
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "Thiết bị"
 
-#: data_sources.php include/global_arrays.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disable"
 msgstr "Vô hiệu hóa"
 
@@ -1351,8 +1505,8 @@ msgstr "Vô hiệu hóa nguồn dữ liệu."
 
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "Vô hiệu hóa"
 
@@ -1370,8 +1524,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Chỉnh sửa Đồ thị: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "Bật"
 
@@ -1459,8 +1612,7 @@ msgid "Selected Data Template"
 msgstr "Mẫu dữ liệu đã chọn"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php pollers.php
-#: user_admin.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Trạng thái"
 
@@ -1909,7 +2061,7 @@ msgstr "[Danh sách biểu đồ tùy chỉnh được áp dụng - Bộ lọc T
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[Danh sách biểu đồ tùy chỉnh được áp dụng - Lọc từ danh sách]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Ngày"
 
@@ -2329,7 +2481,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Đồ thị mới cho [Tất cả thiết bị]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Hàng"
 
@@ -2782,7 +2934,7 @@ msgstr "Tự động hóa"
 msgid "Base Graph Order"
 msgstr "Thứ tự biểu đồ cơ sở"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Tăng trạng thái"
 
@@ -2841,10 +2993,6 @@ msgstr "Cổ điển"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Xóa Log"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Xóa nhật ký người dùng"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -2987,7 +3135,7 @@ msgstr "Không tìm thấy (các) Trình thu thập dữ liệu khi thử đồn
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "Bộ thu thập dữ liệu được đồng bộ hóa cho hoạt động ngoại tuyến"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "Người thu thập dữ liệu"
 
@@ -3128,8 +3276,8 @@ msgstr "Mẫu thiết bị được cập nhật. Hãy nhớ Đồng bộ hóa M
 msgid "Device Templates"
 msgstr "Mẫu thiết bị"
 
-#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Thiết bị"
 
@@ -3632,10 +3780,6 @@ msgstr "Liệt kê các tập tin không sử dụng"
 msgid "Load Balancer"
 msgstr "Cân bằng tải"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "Quản trị đăng nhập"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "Xem nhật ký"
@@ -4019,7 +4163,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4092,7 +4236,7 @@ msgstr "Lưu hoàn tất. Cài đặt được nhân rộng để thu thập d�
 msgid "Script Query"
 msgstr "Truy vấn tập lệnh"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Máy chủ tập lệnh"
 
@@ -4233,10 +4377,6 @@ msgstr "TCP Ping bị đóng"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "Lấy quyền sở hữu"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Hỗ trợ Kỹ thuật"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4405,7 +4545,7 @@ msgstr "Chưa gán"
 msgid "Unexpected error occurred"
 msgstr "Xảy ra lỗi không mong muốn"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Không giới hạn"
 
@@ -4506,33 +4646,13 @@ msgstr "Phiên bản %d"
 msgid "Vietnamese"
 msgstr "Tiếng Việt"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Xem Cache truy vấn dữ liệu"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Xem nhật ký"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Xem Cache Poller"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "Xem bộ đệm SNMP Agent"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Xem Nhật ký thông báo đại lý SNMP"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Xem người nhận thông báo SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Xem nhật ký người dùng"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4907,7 +5027,7 @@ msgstr "Một địa chỉ email nơi người dùng có thể đạt được."
 msgid "Any named color should be read only."
 msgstr "Bất kỳ màu được đặt tên chỉ nên được đọc."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Vương quốc xác thực"
 
@@ -5122,7 +5242,7 @@ msgid "Default Timespan"
 msgstr "Thời gian mặc định"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: managers.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Mô tả"
 
@@ -5215,7 +5335,7 @@ msgstr "ID ngoài"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "ID bên ngoài để liên kết dữ liệu Kadupul với các hệ thống giám sát bên ngoài."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Tên trường"
 
@@ -5308,7 +5428,7 @@ msgstr "Tùy chọn lưới"
 msgid "Header Type"
 msgstr "Loại tiêu đề"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Nhịp tim"
 
@@ -5320,8 +5440,8 @@ msgstr "Chiều cao (--height)"
 msgid "Hex Value"
 msgstr "Giá trị Hex"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "Tên máy chủ"
 
@@ -5498,8 +5618,8 @@ msgstr "Đa thể hiện"
 msgid "Must Change Password at Next Login"
 msgstr "Phải thay đổi mật khẩu khi đăng nhập tiếp theo"
 
-#: include/global_form.php lib/installer.php lib/vdef.php managers.php
-#: pollers.php user_admin.php user_domains.php utilities.php
+#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
+#: user_domains.php
 msgid "Name"
 msgstr "Tên"
 
@@ -5519,7 +5639,7 @@ msgstr "Không có Gridfit (--no-gridfit)"
 msgid "Not Selected"
 msgstr "Không được chọn"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "Ghi chú"
 
@@ -6127,7 +6247,7 @@ msgstr "Sử dụng Chế độ dốc phát triển hình dạng của biểu đ
 msgid "VDEF Function"
 msgstr "Hàm VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Giá trị"
 
@@ -6235,7 +6355,7 @@ msgstr "%d Cột"
 msgid "%d High/Low Samples"
 msgstr "%d Mẫu cao / thấp"
 
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d phút"
@@ -7032,7 +7152,7 @@ msgstr "Nhập Địa chỉ IP DNS chính để sử dụng cho tra cứu ngư�
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Nhập Địa chỉ IP DNS thứ cấp để sử dụng cho tra cứu ngược."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Lỗi"
 
@@ -7336,7 +7456,7 @@ msgstr "Nếu bạn chọn tùy chọn này, Kadupul sẽ kiểm tra đầu ra v
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Nếu bạn muốn dừng hoàn toàn quá trình bỏ phiếu, hãy bỏ chọn hộp này."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Bộ nhớ đệm hình ảnh"
 
@@ -7816,11 +7936,11 @@ msgstr "Máy chủ proxy RRDtool"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "Máy chủ proxy RRDtool - Sao lưu"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "Phiên bản RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "Dấu vân tay RSA"
 
@@ -8192,7 +8312,7 @@ msgstr "Tách tên miền từ thiết bị thả xuống"
 msgid "Structure RRDfile Paths"
 msgstr "Đường dẫn RRD có cấu trúc"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Tóm tắt"
 
@@ -8901,7 +9021,7 @@ msgstr "Tỷ lệ phần trăm phương sai"
 msgid "Visual"
 msgstr "Hình ảnh"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Cảnh báo"
 
@@ -9114,7 +9234,7 @@ msgstr "Tạo quy tắc cây (thiết bị)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Tạo quy tắc cây (đồ thị)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Mô tả thiết bị"
 
@@ -9130,7 +9250,7 @@ msgstr "Tình trạng thiết bị"
 msgid "Device Template Name"
 msgstr "Tên mẫu thiết bị"
 
-#: lib/api_automation.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Down"
 msgstr "Xuống"
 
@@ -9224,7 +9344,7 @@ msgstr "Mẫu"
 msgid "Propagate Change"
 msgstr "Tuyên truyền thay đổi"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "Phục hồi"
 
@@ -9255,12 +9375,11 @@ msgid "There are no Objects that match this rule."
 msgstr "Không có đối tượng phù hợp với quy tắc này."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Loại"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Không xác định"
 
@@ -9464,7 +9583,7 @@ msgstr "%s Byte"
 msgid "%s KBytes"
 msgstr "%s KByte"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MByte"
@@ -9481,7 +9600,7 @@ msgstr " - Quản trị viên chưa được lọc"
 msgid " - Admin view"
 msgstr " - Chế độ xem của quản trị viên"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI LƯU Ý: Nhật ký Kadupul bị xóa khỏi Giao diện quản lý web."
@@ -9498,7 +9617,7 @@ msgstr "Tăng cường"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Nhấp vào 'Tiếp tục' để xóa sạch tệp nhật ký.<br><br><br>Lưu ý: Nếu việc ghi nhật ký được đặt cho cả Kadupul và Syslog, thông tin nhật ký sẽ vẫn còn trong Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Gỡ rối"
 
@@ -9514,7 +9633,7 @@ msgstr "Hiển thị"
 msgid "Does Not Match"
 msgstr "Không khớp"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Mục"
 
@@ -9522,7 +9641,7 @@ msgstr "Mục"
 msgid "Errors++"
 msgstr "Lỗi"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Tập tin"
 
@@ -9530,7 +9649,7 @@ msgstr "Tập tin"
 msgid "Head Lines"
 msgstr "Số dòng đầu"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Nhật ký bộ lọc"
 
@@ -9548,7 +9667,7 @@ msgstr "Nhật ký [Tổng số dòng: %d %s - Chưa được lọc]"
 msgid "Matches"
 msgstr "Phù hợp"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Mới nhất trước tiên"
 
@@ -9556,15 +9675,15 @@ msgstr "Mới nhất trước tiên"
 msgid "Non Stats"
 msgstr "Không nêu"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Cũ nhất"
 
-#: lib/clog_webapi.php managers.php
+#: lib/clog_webapi.php
 msgid "Purge"
 msgstr "Gỡ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Nhật ký thanh lọc"
 
@@ -9572,16 +9691,15 @@ msgstr "Nhật ký thanh lọc"
 msgid "Recaches"
 msgstr "Phù hợp"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "Làm mới"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "Cuộc gọi SQL"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Thống kê"
 
@@ -9589,7 +9707,7 @@ msgstr "Thống kê"
 msgid "System Device"
 msgstr "Thiết bị Hệ thống"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Dòng đuôi"
 
@@ -10181,7 +10299,7 @@ msgid "Method: SMTP"
 msgstr "Phương thức: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: pollers.php user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -10418,11 +10536,11 @@ msgstr "Đóng"
 msgid "Compact Mode"
 msgstr "Chế độ thu phóng"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "Kết nối không thành công"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "Kết nối thành công"
 
@@ -10567,7 +10685,7 @@ msgstr "Giết chết mỗi RRA"
 msgid "Light Color Mode"
 msgstr "Chế độ màu sáng"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "Nhật ký"
 
@@ -10732,7 +10850,7 @@ msgstr "Dấu thời gian"
 msgid "Use System Color"
 msgstr "Sử dụng màu hệ thống"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Người dùng"
 
@@ -10902,7 +11020,7 @@ msgstr "Mục đồ thị [Mẫu: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Biểu đồ [Mẫu: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Interval"
 
@@ -11738,7 +11856,7 @@ msgstr "Chọn mục này cho trang web Chính."
 msgid "Cli"
 msgstr "CLI"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Đối chiếu"
 
@@ -11884,7 +12002,7 @@ msgstr "LỖI: Không tìm thấy tệp nâng cấp bắt buộc cho v%s."
 msgid "EXAMPLE:"
 msgstr "THÍ DỤ:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Đông cơ"
 
@@ -12080,7 +12198,7 @@ msgstr "Chúng tôi khuyến nghị mạnh mẽ rằng bạn nên cập nhật t
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Các phương thức Nhập dữ liệu của Kadupul có thể được khai thác theo cách mà một người không phải là quản trị viên có thể gây thiệt hại cho các tệp do tài khoản pug sở hữu và trong trường hợp ai đó chạy trình đẩy Kadupul với quyền root, có thể làm tổn hại hệ điều hành cho phép kẻ tấn công khai thác cơ sở hạ tầng của bạn."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Phiên bản Kadupul"
 
@@ -12381,7 +12499,7 @@ msgstr "Tài nguyên không thể ghi"
 msgid "Restart Required"
 msgstr "Cần thiết"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Định dạng"
 
@@ -12461,7 +12579,7 @@ msgstr "Những cái bàn"
 msgid "Template Setup"
 msgstr "Thiết lập mẫu"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "Kiểm tra kết nối"
 
@@ -12661,7 +12779,7 @@ msgstr "Nâng cấp từ <strong> %s</strong> lên <strong> %s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Nâng cấp từ v%s (DB%s) lên v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "LƯU Ý:"
 
@@ -13933,7 +14051,7 @@ msgstr "Đăng xuất khỏi Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Vui lòng đóng trình duyệt của bạn hoặc %sLogin lần nữa %s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Phiên bản %s"
@@ -13949,127 +14067,6 @@ msgstr "Bạn đã đăng xuất khỏi Kadupul do hết thời gian phiên."
 #: logout.php
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "Bạn đã bị đăng xuất khỏi Kadupul do tài khoản bị tạm ngưng."
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s Người nhận thông báo"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "Nhấp vào 'Tiếp tục' để xóa Trình nhận thông báo sau"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "Nhấp vào 'Tiếp tục' để tắt chuyển tiếp các Đối tượng thông báo sau tới Trình nhận thông báo này."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "Nhấp vào 'Tiếp tục' để tắt Trình nhận thông báo sau"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "Nhấp vào 'Tiếp tục' để bật Trình nhận thông báo sau"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "Nhấp vào 'Tiếp tục' để chuyển tiếp các Đối tượng thông báo sau đến Trình nhận thông báo này."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "Vô hiệu hóa các đối tượng thông báo"
-
-#: managers.php
-msgid "Id"
-msgstr "Id"
-
-#: managers.php
-msgid "Kind"
-msgstr "Loại"
-
-#: managers.php utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: managers.php utilities.php
-msgid "Max-Access"
-msgstr "Truy cập tối đa"
-
-#: managers.php
-msgid "Monitored"
-msgstr "Theo dõi"
-
-#: managers.php utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Không có mục nhật ký thông báo SNMP"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "Không có người nhận thông báo SNMP"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "Không có thông báo SNMP"
-
-#: managers.php utilities.php
-msgid "Notification"
-msgstr "Thông báo"
-
-#: managers.php
-msgid "Notifications"
-msgstr "Thông báo"
-
-#: managers.php utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: managers.php utilities.php
-msgid "Purge Notification Log"
-msgstr "Nhật ký thanh lọc"
-
-#: managers.php
-msgid "Receivers"
-msgstr "Người nhận"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "Trình nhận thông báo SNMP [chỉnh sửa: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "Bộ thu thông báo SNMP [mới]"
-
-#: managers.php utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "Người nhận thông báo SNMP"
-
-#: managers.php utilities.php
-msgid "Severity"
-msgstr "Mức độ nghiêm trọng"
-
-#: managers.php
-msgid "Severity Level"
-msgstr "Mức độ nghiêm trọng"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "Biểu mẫu Trình nhận thông báo SNMP này đã hết hạn. Hãy mở lại trình nhận và sử dụng biểu mẫu hiện tại của nó."
-
-#: managers.php utilities.php
-msgid "Time"
-msgstr "Thời gian"
-
-#: managers.php utilities.php
-msgid "Varbinds"
-msgstr "Liên kết biến (Varbinds)"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "Bạn phải chọn ít nhất một đối tượng thông báo."
 
 #: plugins.php
 #, php-format
@@ -14143,355 +14140,6 @@ msgstr "CẢNH BÁO: Cơ sở dữ liệu Kadupul chính %s đang ngoại tuyế
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "CẢNH BÁO: Đã phát hiện thấy Poller Boost Overrun, Có thể xảy ra sự cố Poller Boost"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "Trung bình / tối đa"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "Xóa số liệu thống kê"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "Xóa thống kê cho Trình thu thập dữ liệu"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "Nhấp vào 'Tiếp tục' để xóa thống kê Trình thu thập dữ liệu cho (các) Trình thu thập dữ liệu."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "Nhấp vào 'Tiếp tục' để đồng bộ hóa Trình thu thập dữ liệu từ xa cho hoạt động ngoại tuyến."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "Nhấp vào 'Tiếp tục' để xóa Trình thu thập dữ liệu sau. Lưu ý, tất cả các thiết bị sẽ được tách ra khỏi Trình thu thập dữ liệu này và được ánh xạ trở lại Trình thu thập dữ liệu chính."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "Nhấp vào 'Tiếp tục' để tắt Trình thu thập dữ liệu sau."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "Nhấp vào 'Tiếp tục' để bật Trình thu thập dữ liệu sau."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "Cài đặt bộ sưu tập"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "Tên người sưu tầm"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "Người sưu tầm"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "Tên máy chủ thu thập dữ liệu"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "Thông tin thu thập dữ liệu"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "Đã xóa thống kê bộ thu thập dữ liệu."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "Xóa bộ thu thập dữ liệu"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "Vô hiệu hóa Trình thu thập dữ liệu"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "Cho phép thu thập dữ liệu"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "Đồng bộ hóa đầy đủ"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Rảnh rỗi"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "Nếu cơ sở dữ liệu từ xa sử dụng SSL để kết nối, hãy chọn hộp kiểm bên dưới."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "Hoàn thành lần cuối"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "Đồng bộ hóa lần cuối"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "Cập nhật Cuối cùng"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "Thu thập dữ liệu mới"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "Mới / nhàn rỗi"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "Không tìm thấy người thu thập dữ liệu"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "Ghi chú cho cơ sở dữ liệu thu thập dữ liệu này."
-
-#: pollers.php
-msgid "Pollers"
-msgstr "Các bộ thăm dò"
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "Thời gian bỏ phiếu"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Proc / Chủ đề"
-
-#: pollers.php
-msgid "Processes"
-msgstr "Quy trình"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "Người thu thập dữ liệu từ xa phải có khả năng giao tiếp với Người thu thập dữ liệu chính và ngược lại. Sử dụng nút này để xác minh rằng Trình thu thập dữ liệu chính có thể giao tiếp với Trình thu thập dữ liệu từ xa này."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "Kết nối cơ sở dữ liệu từ xa"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "Tên cơ sở dữ liệu từ xa"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "Mật khẩu cơ sở dữ liệu từ xa"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "Cổng cơ sở dữ liệu từ xa"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "Số lần thử lại cơ sở dữ liệu từ xa"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "Cơ sở dữ liệu từ xa SSL"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "Cơ quan SSL cơ sở dữ liệu từ xa"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "Chứng chỉ SSL cơ sở dữ liệu từ xa"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "Khóa SSL cơ sở dữ liệu từ xa"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "Người dùng cơ sở dữ liệu từ xa"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "Đang chạy"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP được"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "Lệnh"
-
-#: pollers.php
-msgid "Servers"
-msgstr "May chu"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "Trang web [chỉnh sửa: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "Trang web [mới]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "Khoảng thời gian đồng bộ hóa"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "Kiểm tra kết nối cơ sở dữ liệu"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "Thời gian thu thập trung bình và tối đa cho Trình thu thập dữ liệu này."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "Tên máy chủ nơi Trình thu thập dữ liệu đang chạy."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "Tên của người thu thập dữ liệu này."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "Số lượng quy trình và chủ đề cho trình thu thập dữ liệu này."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "Trạng thái của Trình thu thập dữ liệu này."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "Cổng TCP được sử dụng để kết nối với cơ sở dữ liệu từ xa."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "TimeZone cho Trình thu thập dữ liệu."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "Tệp mà Tổ chức phát hành chứng chỉ SSL sử dụng để kết nối với cơ sở dữ liệu từ xa. Đây là một tham số tùy chọn có thể được yêu cầu bởi nhà cung cấp cơ sở dữ liệu nếu họ đã bắt đầu SSL bằng tùy chọn --ssl-mode = VERIFY_CA."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "Tệp giữ Chứng chỉ SSL sẽ sử dụng để kết nối với cơ sở dữ liệu từ xa."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "Tệp giữ Khóa SSL để sử dụng để kết nối với cơ sở dữ liệu từ xa."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "Tên máy chủ cho máy chủ cơ sở dữ liệu từ xa."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Tên máy chủ lưu trữ dữ liệu. Nó có thể phải là một Tên miền đủ điều kiện để Người thăm dò từ xa liên hệ với nó cho các hoạt động như lập chỉ mục lại, vẽ đồ thị thời gian thực, v.v."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "Thời gian thu thập dữ liệu cuối cùng cho Trình thu thập dữ liệu này."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "Lần cuối cùng Trình thu thập dữ liệu này đã đăng ký với trang web chính của Kadupul."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "Lần cuối cùng Bộ thu thập dữ liệu này hoàn thành."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "Lần cuối cùng Bộ thu thập dữ liệu này được đồng bộ hóa hoàn toàn với trang web chính của Kadupul."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "Tên của cơ sở dữ liệu từ xa."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "Số lượng các quá trình thu thập dữ liệu sẽ sử dụng để sinh sản."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "Số lượng thiết bị được liên kết với Trình thu thập dữ liệu này."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "Số lượng SNMP được liên kết với Bộ sưu tập này."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Số lượng luồng Spine được sử dụng cho mỗi tiến trình Bộ thu thập dữ liệu."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "Số lượng cuộc gọi tập lệnh được liên kết với Trình thu thập dữ liệu này."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "Số lượng cuộc gọi máy chủ tập lệnh được liên kết với Trình thu thập dữ liệu này."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "Số lần thử kết nối lại với cơ sở dữ liệu từ xa."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "Khoảng thời gian đồng bộ bỏ phiếu trong sử dụng. Cài đặt này sẽ ảnh hưởng đến tần suất kiểm tra và cập nhật này."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "Tên chính của Trình thu thập dữ liệu này."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "Id duy nhất được liên kết với Trình thu thập dữ liệu này."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "Tên người dùng sẽ sử dụng để kết nối với cơ sở dữ liệu từ xa."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "Mật khẩu người dùng sẽ sử dụng để kết nối với cơ sở dữ liệu từ xa."
-
-#: pollers.php
-msgid "Threads"
-msgstr "Chủ đề"
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "Múi giờ"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "CẢNH BÁO: Việc sử dụng Tên máy chủ Bộ thu thập dữ liệu '%s' không an toàn! Hãy sử dụng tên miền đủ điều kiện (FQDN) hoặc địa chỉ IP để tránh các máy chủ tương đương từ miền khác truy cập vào dịch vụ này"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "Bạn đã sử dụng tên máy chủ cơ sở dữ liệu này '%s'. Vui lòng nhập tên máy chủ cơ sở dữ liệu không trùng lặp."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "Bạn đã sử dụng tên máy chủ này '%s'. Vui lòng nhập tên máy chủ không trùng lặp."
 
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
@@ -15679,805 +15327,6 @@ msgstr "Quản lý nhóm người dùng [mới]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Phải làm gì khi Người dùng trong Nhóm Người dùng này đăng nhập."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f phần trăm tần suất cập nhật)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d byte"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d phút"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d giây"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Đã xóa người dùng)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Hành động"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Hành động [ %s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Cho phép thuật ngữ tìm kiếm bao gồm cột chỉ mục"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Cho phép Quản trị viên duyệt nhật ký người dùng. Quản trị viên có thể lọc và xuất nhật ký là tốt."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Cho phép Quản trị viên duy trì máy thu thông báo SNMP."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Khoảng trong quá trình:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Giả sử 100 kết nối dự phòng cho người dùng trang Web và các kết nối khác nhau."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Cố gắng"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Trung bình byte / bản ghi:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Chiều dài hàng trung bình"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Tăng cường cập nhật theo yêu cầu:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Tăng số liệu thống kê lưu trữ"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Tăng cường tiện ích"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Thư mục bộ đệm:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Kích thước tệp được lưu trong bộ nhớ cache:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Tập tin lưu trữ:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Công thức tính toán"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Không thể mở thư mục"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Nhật ký thay đổi"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Xóa"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Xóa nhật ký Kadupul"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Dữ liệu cột"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Bình luận"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Cộng đồng:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Quy trình đồng thời"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Tiến trình đồng thời:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Thiết lập cấu hình"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Được cấu hình"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Trạng thái tăng hiện tại"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Kích thước bảng tăng hiện tại:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Độ dài dữ liệu"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Mục truy vấn dữ liệu"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Tên truy vấn dữ liệu"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "Đã xóa sạch thống kê nguồn dữ liệu."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Tiện ích thống kê nguồn dữ liệu"
-
-#: utilities.php
-msgid "Database"
-msgstr "Cơ sở dữ liệu"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Cơ sở dữ liệu:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Cài đặt Database"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Cơ sở dữ liệu"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Đã xóa / không hợp lệ"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Thống kê thời gian chạy"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Phiên bản khác nhau của Kadupul và Spine!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Thư mục KHÔNG tồn tại !!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Thứ tự hiển thị"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "LRI: Phiên bản RRDtool đã cài đặt không vượt quá phiên bản được định cấu hình. <br> Vui lòng truy cập %s và chọn Phiên bản tiện ích RRDtool chính xác."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "LRI: RRDtool 1.2.x + không hỗ trợ định dạng hình ảnh GIF, nhưng %d \"đồ thị và / hoặc mẫu có GIF được đặt làm định dạng hình ảnh."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Mỗi tab trình duyệt có thể sử dụng tối đa 10 kết nối tùy thuộc vào trình duyệt."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Lỗi: Không thể xóa nhật ký, tệp không tồn tại."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Lỗi: Không thể xóa nhật ký, không có quyền ghi."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Hồ sơ tối đa dự kiến:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Thất bại"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Giá trị trường"
-
-#: utilities.php
-msgid "Found"
-msgstr "Tìm thấy"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Thông tin chung"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Đi"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "Địa chỉ IP"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Tình trạng bộ nhớ đệm hình ảnh:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Bao gồm chỉ số"
-
-#: utilities.php
-msgid "Index"
-msgstr "Lập chỉ mục"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Chỉ số độ dài"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Cài đặt. <span class=\"deviceDown\">Lưu ý: Nếu bạn đang dự định sử dụng SNMPv3, bạn phải xóa php-snmp và sử dụng bộ công cụ Net-SNMP.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Rất khuyến khích bạn thay đổi bộ nhớ php.ini_limit thành %s hoặc cao hơn."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Đã xóa nhật ký Kadupul"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Hệ điều hành Kadupul"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Tiện ích hệ thống Kadupul"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Trang hỗ trợ kỹ thuật Kadupul. Được sử dụng bởi các nhà phát triển và người hỗ trợ kỹ thuật để hỗ trợ các vấn đề trong Kadupul. Bao gồm kiểm tra các vấn đề cấu hình phổ biến."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Thời gian kết thúc cuối cùng:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Thời lượng chạy lần cuối:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Thống kê lần chạy cuối cùng"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Thời gian bắt đầu cuối cùng:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Hiện tại: %s, Yêu cầu Tối thiểu: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Các mục nhật ký"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Nhật ký [Tổng số dòng: %d - Tất cả các mục được hiển thị]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Nhật ký [Tổng số dòng: %d - Ẩn các mục không khớp]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MByte"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Hiện tại: %s, Yêu cầu Tối thiểu: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Kích thước bảng Boost tối đa được phép:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Bộ nhớ kết nối tối đa có thể"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Bộ nhớ lõi tối đa có thể"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "OID tối đa"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Bộ nhớ Max Poller được phép:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Độ dài bản ghi tối đa:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Chủ đề tối đa"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Tổng bộ nhớ tối đa có thể"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Thời gian chạy tối đa được phép:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Bản ghi tối đa:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Số kết nối tối thiểu:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "Thông tin bảng MySQL - Kích thước tính bằng KBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "Thống kê bộ nhớ MySQL/MariaDB (Nguồn: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP Không được cài đặt hoặc đường dẫn của nó không được đặt. Vui lòng cài đặt nếu bạn muốn theo dõi các thiết bị hỗ trợ SNMP."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "Phiên bản NET-SNMP"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "LƯU Ý: Trên các hệ thống lớn, lệnh này có thể mất từ vài phút đến vài giờ để hoàn thành và do đó không nên chạy từ giao diện web Kadupul. Bạn chỉ cần chạy 'php -q cli/rebuild_poller_cache.php --help' tại dòng lệnh để biết thêm thông tin."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Tên: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Không bao giờ chạy"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Thời gian bắt đầu tiếp theo:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Không có mục để thăm dò ý kiến"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "Chưa cài đặt"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID"
-
-#: utilities.php
-msgid "Other"
-msgstr "Khác"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Cảnh báo tràn ngập"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "Thông tin PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "Thông tin PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Thông tin mô-đun PHP"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "Hệ điều hành PHP"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "Máy chủ PHP"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "Phiên bản PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "Phiên bản PHP 5.5.0+ được khuyến nghị do hỗ trợ băm mật khẩu mạnh."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Bộ nhớ Pug đỉnh:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Quản trị bộ đệm"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Các mục bộ nhớ đệm bộ thăm dò"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Thông tin bộ thăm dò"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Thống kê thời gian chạy"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Bộ đếm thời gian chạy chi tiết:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Tiến trình: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Tiến trình: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Gỡ"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Xóa sạch thống kê nguồn dữ liệu"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Thanh lọc nhật ký người dùng"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Tên truy vấn"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Hồ sơ Boost đang chờ xử lý:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "Cập nhật RRD:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "Tiện ích RRD"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "Chất tẩy rửa RRDfile"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "Chất tẩy rửa RRDfile"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Xây dựng lại bộ nhớ đệm bộ thăm dò"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Xây dựng lại bộ đệm tài nguyên"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Xây dựng lại bộ nhớ cache SNMPAgent"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Người nhận"
-
-#: utilities.php
-msgid "Records"
-msgstr "Bản ghi"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Bản ghi: %s (hàng ds), Thời gian: %s (giây), GetRows: %s (giây), ResultsCycle: %s (giây), FileAndTemplate: %s (giây), LastUpdate: %s (giây), RRDUpdate: %s (giây), Delete: %s (giây)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Giảm Bộ nhớ MySQL/MariaDB xuống dưới 80% Bộ nhớ hệ thống. Dự trữ thêm Bộ nhớ đệm cho các RRDfile nếu Cơ sở dữ liệu nằm trên cùng hệ thống với các RRDfile. Xem Tổng Lõi và Máy khách bên dưới để biết giải thích phương pháp tính."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Giảm tổng bộ nhớ máy khách"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Giảm tổng bộ nhớ lõi"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Thời gian cập nhật"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Nguồn dữ liệu còn lại:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Kết quả"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Chạy cấu hình thời gian"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Tiến trình đang chạy:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "Bộ nhớ cache SNMPAgent"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "Nhật ký thông báo SNMPAgent"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "Tiện ích SNMPAgent"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "Phiên bản SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Đại lượng vô hướng"
-
-#: utilities.php
-msgid "Script"
-msgstr "Kịch bản"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Máy chủ tập lệnh:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Hết thời gian"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Tập lệnh:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Mức độ nghiêm trọng: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Trạng thái: <span class=\"deviceRecovering\"><b>Nhàn rỗi</b></span>, Thời gian chạy trước: %s (giây), Đã xử lý trước đó: %10s (hàng ds)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Trạng thái: <span class=\"deviceUp\"><b>Đang chạy</b></span>, Còn lại: %s (ds), Thời gian chạy hiện tại: %s (giây), Thời gian chạy trước: %s (giây), Đã xử lý trước đó: %10s (hàng ds)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Thành công - Mật khẩu"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Thành công - Pswd"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Thành công - Mã thông báo"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Bộ nhớ hệ thống"
-
-#: utilities.php
-msgid "TBD"
-msgstr "TBD"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Hỗ trợ kỹ thuật [ %s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "Cache truy vấn dữ liệu lưu trữ thông tin được thu thập từ các loại đầu vào Truy vấn dữ liệu. Các giá trị từ các trường này có thể được sử dụng trong vùng văn bản của Đồ thị cho Huyền thoại, Nhãn dọc và GPRINTS cũng như trong CDEF."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Nhật ký Kadupul lưu trữ thống kê, lỗi và thông báo khác tùy thuộc vào cài đặt hệ thống. Thông tin này có thể được sử dụng để xác định các vấn đề với pug và ứng dụng."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "Bộ đệm Poller sẽ được tạo lại nếu bạn chọn tùy chọn này. Chỉ sử dụng tùy chọn này trong trường hợp xảy ra sự cố cơ sở dữ liệu nếu bạn gặp sự cố sau sự cố và đã chạy các công cụ sửa chữa cơ sở dữ liệu. Ngoài ra, nếu bạn gặp sự cố với một Thiết bị cụ thể, chỉ cần lưu lại Thiết bị đó để xây dựng lại Bộ đệm Poller của thiết bị. Ngoài ra còn có một giao diện dòng lệnh tương đương với lệnh này được khuyến nghị cho các hệ thống lớn."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "Bộ đệm SNMP sẽ bị xóa và tạo lại nếu bạn chọn tùy chọn này. Lưu ý rằng phải mất một lần chạy khác để khôi phục hoàn toàn bộ đệm SNMP."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Yêu cầu tối thiểu có thể thay đổi rất nhiều nếu có nhiều hoạt động xem Biểu đồ của người dùng."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Đây là dữ liệu được truyền cho trình thăm dò (poller) mỗi khi nó chạy. Dữ liệu này sau đó lần lượt được thực thi/diễn giải và kết quả được đưa vào các RRDfile để vẽ biểu đồ hoặc vào cơ sở dữ liệu để hiển thị."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Lựa chọn menu này cho phép bạn xem các sự kiện mới nhất SNMPAgent đã xử lý liên quan đến các máy thu thông báo đã đăng ký."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Lựa chọn menu này cho phép bạn xem các cài đặt và thống kê tăng khác nhau liên quan đến cấu hình Boost đang chạy."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Mục menu này sẽ xóa sạch toàn bộ Thống kê nguồn dữ liệu hiện có khỏi Cơ sở dữ liệu.  Nếu Thống kê nguồn dữ liệu được bật, Thống kê nguồn dữ liệu sẽ bắt đầu thu thập lại ở lượt chạy tiếp theo của Trình thu thập dữ liệu."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Điều này cho thấy tất cả các đối tượng đang được SNMPAgent xử lý."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Giá trị bộ nhớ được đề xuất này được tính dựa trên số lượng nguồn dữ liệu hiện tại và chỉ được sử dụng làm đề xuất, các giá trị thực tế có thể thay đổi hệ thống theo hệ thống dựa trên yêu cầu."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Luồng: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Hết giờ"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Tổng số bản ghi Boost:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Tổng nguồn dữ liệu:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Tổng số mục Poller:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Tổng cộng: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Không thể truy xuất trạng thái bảng"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Tần số cập nhật:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Sử dụng tiện ích này để hiển thị các sự cố về tệp rrd bị thiếu hoặc giá trị bị thiếu trong các tệp rrdfile. Bạn cần bật rrdcheck trong Cấu hình->Cài đặt->Dữ liệu"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Lịch sử đăng nhập người dùng"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Đăng nhập người dùng"
-
-#: utilities.php
-msgid "User:"
-msgstr "Thành viên:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Tên biến"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Xem trạng thái tăng"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Khi vận hành nhiều Trình thu thập dữ liệu trong Kadupul, Kadupul sẽ cố gắng duy trì trạng thái cho các tệp chính trên tất cả các Trình thu thập dữ liệu. Điều này bao gồm tất cả các tập tin trang web và plugin không cốt lõi, không cài đặt. Khi bạn buộc xây dựng lại Bộ đệm tài nguyên, Kadupul sẽ xóa Bộ đệm tài nguyên cục bộ, sau đó xây dựng lại khi bắt đầu trình lên lịch trình tiếp theo. Điều này sẽ kích hoạt tất cả các Trình thu thập dữ liệu từ xa để kiểm tra lại các tập tin trang web và plugin của họ để thống nhất."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Khi bạn xóa Nguồn dữ liệu khỏi Kadupul, RRDfiles tương ứng sẽ không bị xóa tự động. Sử dụng tiện ích này để tạo điều kiện cho việc loại bỏ các tập tin cũ."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Bạn đã đặt giới hạn bộ nhớ thành 'không giới hạn'."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

@@ -40,6 +40,12 @@ automation:
         namespace: Kadupul\Automation\Infrastructure\Symfony\Controller
     type: attribute
 
+collection:
+    resource:
+        path: '../src/Collection/Infrastructure/Symfony/Controller/'
+        namespace: Kadupul\Collection\Infrastructure\Symfony\Controller
+    type: attribute
+
 navigation:
     resource:
         path: '../src/Navigation/Infrastructure/Symfony/Controller/'

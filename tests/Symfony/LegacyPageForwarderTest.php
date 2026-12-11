@@ -64,6 +64,8 @@ final class LegacyPageForwarderTest extends TestCase
             ['links.php', '/links/legacy'],
             ['reports_admin.php', '/reports/admin/legacy'],
             ['reports_user.php', '/reports/user/legacy'],
+            ['managers.php', '/utilities/notification-receivers/legacy'],
+            ['pollers.php', '/data-collection/collectors/legacy'],
             ['package_import.php', '/templates/packages/legacy'],
             ['plugins.php', '/plugins/legacy'],
             ['sites.php', '/inventory/sites/legacy'],

@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace Kadupul\Platform\Infrastructure\Persistence;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Application\Port\NotificationReceiverAccess;
@@ -28,8 +30,11 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 final readonly class DbalNotificationReceiverStore implements NotificationReceiverStore
 {
     // Every table a write changes or locks, with the permission tables the actor recheck reads.
-    private const array WRITE_TABLES = ['snmpagent_managers', 'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_realm', 'user_auth_group_members', 'settings'];
+    private const array WRITE_TABLES = ['snmpagent_managers', 'snmpagent_managers_notifications', 'snmpagent_notifications_log', 'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_realm', 'user_auth_group_members', 'settings'];
     private const string STALE = 'The notification receiver changed since you opened this form. Reload before saving.';
+    private const string INVALID = 'Invalid notification receiver selection.';
+    private const string CHANGED = 'One or more selected notification receivers changed since you opened this page. Reload before retrying.';
+    private const string MISSING = 'One or more selected notification receivers no longer exist.';
     private const string COLUMNS = 'id, hostname, description, disabled, max_log_size, snmp_version, snmp_community, snmp_username, snmp_password,
         snmp_auth_protocol, snmp_priv_passphrase, snmp_priv_protocol, snmp_engine_id, snmp_port, snmp_message_type, notes';
 
@@ -113,6 +118,45 @@ final readonly class DbalNotificationReceiverStore implements NotificationReceiv
             }
             $this->database->update('snmpagent_managers', $change->resolve($row), ['id' => $id]);
             return $id;
+        });
+    }
+
+    public function findSelection(array $ids): array
+    {
+        $receivers = [];
+        foreach ($this->database->fetchAllAssociative('SELECT ' . self::COLUMNS . ' FROM snmpagent_managers WHERE id IN (?) ORDER BY id', [$ids], [ArrayParameterType::INTEGER]) as $row) {
+            $receiver = $this->receiver($row);
+            $receivers[$receiver->id] = $receiver;
+        }
+        return $receivers;
+    }
+
+    public function apply(int $actorId, string $operation, array $ids, array $revisions): void
+    {
+        AuditedPrimaryWrite::assertSelection($ids, $revisions, self::MAX_SELECTION, 4294967295, self::INVALID, self::CHANGED);
+        if (!in_array($operation, ['delete', 'enable', 'disable'], true)) {
+            throw new \InvalidArgumentException(self::INVALID);
+        }
+        $this->writes->run($actorId, $operation, implode(',', $ids), function () use ($operation, $ids, $revisions): void {
+            $types = [ArrayParameterType::INTEGER];
+            $lock = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' FOR UPDATE' : '';
+            $rows = $this->database->fetchAllAssociative('SELECT ' . self::COLUMNS . ' FROM snmpagent_managers WHERE id IN (?) ORDER BY id' . $lock, [$ids], $types);
+            if (count($rows) !== count($ids)) {
+                throw new \InvalidArgumentException(self::MISSING);
+            }
+            foreach ($rows as $row) {
+                if (!hash_equals($revisions[self::int($row['id'])], NotificationReceiver::revisionOf($row, $this->revisionKey))) {
+                    throw new \InvalidArgumentException(self::CHANGED);
+                }
+            }
+            if ($operation === 'delete') {
+                // managers.php form_actions() removed the receivers with their notification choices and log.
+                $this->database->executeStatement('DELETE FROM snmpagent_managers WHERE id IN (?)', [$ids], $types);
+                $this->database->executeStatement('DELETE FROM snmpagent_managers_notifications WHERE manager_id IN (?)', [$ids], $types);
+                $this->database->executeStatement('DELETE FROM snmpagent_notifications_log WHERE manager_id IN (?)', [$ids], $types);
+                return;
+            }
+            $this->database->executeStatement('UPDATE snmpagent_managers SET disabled = ? WHERE id IN (?)', [$operation === 'disable' ? 'on' : '', $ids], [ParameterType::STRING, ArrayParameterType::INTEGER]);
         });
     }
 
