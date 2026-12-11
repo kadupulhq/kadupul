@@ -1,0 +1,20 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'aggregate_template' %}
+{% block title %}{{ 'Add Aggregate Template'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
+    <p><a href="{{ path('admin_aggregate_templates') }}">{{ 'Back to Aggregate Templates'|trans }}</a></p>
+    <h1>{{ 'Aggregate Template [new]'|trans }}</h1>
+    <p>{{ 'Choose the graph template this aggregate template is based on. You set what it aggregates on the next page.'|trans }}</p>
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.graph_template_id) }}
+        <button type="submit">{{ 'Continue'|trans }}</button>
+    {{ form_end(form) }}
+</main>
+{% endblock %}

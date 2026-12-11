@@ -99,7 +99,7 @@ msgstr "Regenerarea graficului agregat a eșuat. Este posibil ca alte setări al
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Setările graficului agregat nu au putut fi confirmate. Este posibil ca alte setări să fi fost deja salvate; verificați-le înainte de a reîncerca."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Elementele agregatului nu au putut fi salvate. Este posibil ca alte setări ale graficului să fi fost deja salvate; verificați-le înainte de a reîncerca."
 
@@ -107,14 +107,14 @@ msgstr "Elementele agregatului nu au putut fi salvate. Este posibil ca alte set�
 msgid "Align"
 msgstr "Aliniere"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Toate elementele"
 
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Oricare"
 
@@ -126,26 +126,23 @@ msgstr "Asociere grafice"
 msgid "Associate with Aggregate"
 msgstr "Asociere cu agregatul"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Anulare"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
+#: lib/html_tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Golire"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Golire filtre"
 
@@ -181,10 +178,9 @@ msgstr "Faceți clic pe „Continuare” pentru a disocia graficele următoare d
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Faceți clic pe „Continuare” pentru a plasa graficele agregat următoare sub ramura arborelui."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Continuare"
 
@@ -200,20 +196,18 @@ msgstr "Conversie în grafice normale"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Creare agregat nou din agregate"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Implicit"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Ștergere"
 
@@ -225,7 +219,7 @@ msgstr "Ștergere grafice"
 msgid "Destination Branch:"
 msgstr "Ramură de destinație:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Detalii"
 
@@ -237,11 +231,10 @@ msgstr "Disociere grafice"
 msgid "Disassociate with Aggregate"
 msgstr "Disociere de agregat"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php user_admin.php
 msgid "Go"
 msgstr "Start"
 
@@ -257,7 +250,7 @@ msgstr "Titlu grafic"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Grafice"
 
@@ -265,9 +258,8 @@ msgstr "Grafice"
 msgid "Hide Item Details"
 msgstr "Ascundere detalii element"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -288,7 +280,7 @@ msgstr "Pentru a migra graficele agregat de mai jos la un șablon de agregat, tr
 msgid "Included in Aggregate"
 msgstr "Inclus în agregat"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Elemente"
 
@@ -304,10 +296,9 @@ msgstr "Migrare agregat la utilizarea unui șablon"
 msgid "New Aggregate"
 msgstr "Agregat nou"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Nu"
 
@@ -324,7 +315,7 @@ msgstr "Nu a fost găsit niciun grafic"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Niciunul"
 
@@ -353,7 +344,7 @@ msgstr "Plasare într-un arbore (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Apăsați „Revenire” pentru a continua."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Valori de înlocuire pentru prefix"
 
@@ -376,25 +367,23 @@ msgstr "Nume raport"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_tree_rules.php graphs.php
 #: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Revenire"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Căutare"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Setare/reîmprospătare filtre"
 
@@ -406,15 +395,14 @@ msgstr "Afișare"
 msgid "Show Item Details"
 msgstr "Afișare detalii element"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Dimensiune"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Șablon"
 
@@ -446,8 +434,7 @@ msgstr "Nu există în prezent șabloane de agregat definite pentru agregatele v
 msgid "Timespan"
 msgstr "Interval de timp"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Total"
 
@@ -459,10 +446,10 @@ msgstr "Dezactivare mod depanare grafic"
 msgid "Turn On Graph Debug Mode"
 msgstr "Activare mod depanare grafic"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Da"
 
@@ -470,7 +457,7 @@ msgstr "Da"
 msgid "You currently have no reports defined."
 msgstr "În prezent nu aveți niciun raport definit."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Puteți utiliza aceste valori de înlocuire pentru prefix în graficul agregat"
 
@@ -478,70 +465,6 @@ msgstr "Puteți utiliza aceste valori de înlocuire pentru prefix în graficul a
 #, php-format
 msgid "[edit: %s]"
 msgstr "[editare: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Șablon de agregat [editare: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Șablon de agregat [nou]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Șablonul de agregat nu a fost găsit."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Șabloane de agregat"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Șabloanele de agregat aflate în uz nu pot fi șterse.  Se consideră în uz un șablon referit de un agregat."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Regenerarea graficului agregat a eșuat. Este posibil ca setările șablonului să fi fost deja salvate; verificați-le înainte de a reîncerca."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Setările șablonului de agregat nu au putut fi confirmate. Verificați setările graficului înainte de a reîncerca."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Se poate șterge"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Șablon de grafic"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Grafice care îl utilizează"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Are grafice"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Nu a fost găsit niciun șablon de agregat"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Titlu șablon"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Șabloane"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -753,12 +676,12 @@ msgid "Email Address"
 msgstr "Adresă de e-mail"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Nume complet"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "General"
 
@@ -848,8 +771,7 @@ msgstr "Editare setări regulă"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Activat"
 
@@ -943,6 +865,166 @@ msgstr "Selecție regulă de arbore [editare: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Adăugat manual prin interfața de automatizare a dispozitivelor."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "Statisticile surselor de date au fost eliminate."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Permite administratorilor să răsfoiască jurnalul utilizatorilor.  Administratorii pot filtra și exporta jurnalul."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Permite administratorilor să întrețină receptoarele de notificări SNMP."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Utilitare Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Golire jurnal utilizator"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Utilitare pentru statisticile surselor de date"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Utilitare de sistem Kadupul"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Pagina de asistență tehnică Kadupul.  Folosită de dezvoltatori și de personalul de asistență tehnică pentru a ajuta la rezolvarea problemelor din Kadupul.  Include verificări pentru probleme de configurare frecvente."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Administrare jurnale"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "NOTĂ: Pe sistemele mari, această comandă poate dura de la câteva minute până la ore și, prin urmare, nu ar trebui rulată din interfața Kadupul.  Puteți rula pur și simplu 'php -q cli/rebuild_poller_cache.php --help' în linia de comandă pentru mai multe informații."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Administrarea memoriei cache a pollerului"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Purjare statistici surse de date"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Golire jurnal de notificări"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "Utilitare RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "Verificare RRDfile"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "Curățare RRDfile"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Reconstruire memorie cache poller"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Reconstruire memorie cache de resurse"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Reconstruire memorie cache agent SNMP"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "Utilitare agent SNMP"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "Receptoare de notificări SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Asistență tehnică"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "Memoria cache a interogărilor de date stochează informații colectate din tipurile de intrare ale interogărilor de date. Valorile acestor câmpuri pot fi folosite în zona de text a graficelor pentru legende, etichete verticale și GPRINT-uri, precum și în CDEF-uri."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Jurnalul Kadupul stochează statistici, erori și alte mesaje, în funcție de setările sistemului.  Aceste informații pot fi folosite pentru a identifica probleme ale pollerului și ale aplicației."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "Memoria cache a pollerului va fi regenerată dacă selectați această opțiune. Folosiți această opțiune doar în cazul unei căderi a bazei de date, dacă întâmpinați probleme după cădere și ați rulat deja instrumentele de reparare a bazei de date.  Alternativ, dacă aveți probleme cu un anumit dispozitiv, salvați din nou acel dispozitiv pentru a-i reconstrui memoria cache a pollerului.  Există și un echivalent în interfața de linie de comandă al acestei comenzi, care este recomandat pentru sistemele mari."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "Memoria cache SNMP va fi golită și regenerată dacă selectați această opțiune. Rețineți că este nevoie de încă o rulare a pollerului pentru a restaura complet memoria cache SNMP."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Acestea sunt datele transmise pollerului de fiecare dată când rulează. Aceste date sunt apoi executate/interpretate, iar rezultatele sunt introduse în RRDfile-uri pentru reprezentare grafică sau în baza de date pentru afișare."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Această opțiune de meniu vă permite să vizualizați cele mai recente evenimente gestionate de agentul SNMP în legătură cu receptoarele de notificări înregistrate."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Această opțiune de meniu vă permite să vizualizați diverse setări și statistici boost asociate configurației Boost aflate în execuție."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Această opțiune de meniu va purja toate statisticile existente ale surselor de date din baza de date.  Dacă statisticile surselor de date sunt activate, colectarea statisticilor surselor de date va reîncepe la următoarea trecere a colectorului de date."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Aceasta afișează toate obiectele gestionate de agentul SNMP."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Folosiți acest utilitar pentru a afișa problemele legate de fișierele rrd lipsă sau de valorile lipsă din rrdfile-uri. Trebuie să activați rrdcheck în Configurare->Setări->Date"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Vizualizare stare Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Vizualizare cache interogări de date"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Vizualizare cache poller"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Vizualizare cache agent SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Vizualizare jurnal notificări agent SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Vizualizare jurnal utilizator"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Când operați mai multe colectoare de date în Kadupul, Kadupul va încerca să mențină starea fișierelor cheie pe toate colectoarele de date.  Acestea includ toate fișierele de bază ale site-ului web și ale pluginurilor, care nu sunt legate de instalare.  Când forțați reconstruirea memoriei cache de resurse, Kadupul va goli memoria cache de resurse locală și apoi o va reconstrui la următoarea pornire programată a pollerului.  Acest lucru va determina toate colectoarele de date la distanță să își reverifice fișierele site-ului web și ale pluginurilor pentru consistență."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Când ștergeți surse de date din Kadupul, RRDfile-urile corespunzătoare nu sunt eliminate automat.  Folosiți acest utilitar pentru a facilita eliminarea acestor fișiere vechi."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1250,13 +1332,11 @@ msgid "White List Verification Succeeded."
 msgstr "Verificarea listei de permisiuni a reușit."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minute"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d secunde"
@@ -1284,7 +1364,7 @@ msgstr "Agregate"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "Toate"
 
@@ -1371,12 +1451,12 @@ msgstr "Element sursă de date %s"
 msgid "Data Source Item Fields"
 msgstr "Câmpuri element sursă de date"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Nume sursă de date"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Surse de date"
 
@@ -1402,6 +1482,10 @@ msgstr "Selecție șablon de date [editare: %s]"
 msgid "Data Template Selection [new]"
 msgstr "Selecție șablon de date [nou]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "Se poate șterge"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1425,12 +1509,11 @@ msgstr[2] "Ștergeți toate <strong>graficele</strong> care fac referire la aces
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "Dispozitiv"
 
-#: data_sources.php include/global_arrays.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disable"
 msgstr "Dezactivare"
 
@@ -1447,8 +1530,8 @@ msgstr "Dezactivare sursă de date."
 
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "Dezactivat"
 
@@ -1466,8 +1549,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Editare grafic: „%s”."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "Activare"
 
@@ -1561,8 +1643,7 @@ msgid "Selected Data Template"
 msgstr "Șablon de date selectat"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php pollers.php
-#: user_admin.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Stare"
 
@@ -1699,7 +1780,7 @@ msgstr "Șabloanele de date aflate în uz nu pot fi șterse.  Se consideră în 
 msgid "Delete Data Template(s)"
 msgstr "Ștergere șabloane de date"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Duplicare"
 
@@ -1772,7 +1853,7 @@ msgstr "Această valoare este dezactivată deoarece provine din dispozitiv și e
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Această valoare este dezactivată deoarece provine fie din dispozitiv, fie dintr-un obiect special al interogării de date care urmărește asocierile critice ale interogării de date."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Format titlu:"
 
@@ -1878,160 +1959,6 @@ msgstr "Directorul cache de imagini nu este inscriptibil.  Setați permisiunile,
 msgid "Thumbnails"
 msgstr "Miniaturi"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Schimbare setări"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Bifați această casetă dacă doriți să permiteți utilizatorului să suprascrie valoarea din dreapta la crearea graficului."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Faceți clic pe „Continuare” pentru a șterge șabloanele de grafic următoare.  Toate graficele asociate șabloanelor vor deveni grafice individuale."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Faceți clic pe „Continuare” pentru a duplica șabloanele de grafic următoare. Opțional, puteți schimba formatul titlului pentru noile șabloane de grafic."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Faceți clic pe „Continuare” pentru a efectua o sincronizare completă între grafice și șabloanele de grafic alese. Dacă pur și simplu elementele graficelor nu se potrivesc cu șablonul de grafic, încercați mai întâi opțiunea „Sincronizare rapidă grafice”, deoarece durează mult mai puțin.  Această funcție este importantă dacă aveți grafice care există cu mai multe versiuni ale unui șablon de grafic și doriți să le uniformizați ca aspect."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Faceți clic pe „Continuare” pentru a efectua o sincronizare rapidă a graficelor pentru șabloanele de grafic următoare. Utilizați această opțiune dacă graficele au elemente care nu se potrivesc cu șablonul de grafic.  Dacă această opțiune nu funcționează, utilizați opțiunea „Sincronizare completă grafice”, care durează mai mult."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Faceți clic pe „Continuare” pentru a redimensiona șabloanele de grafic și graficele următoare la înălțimea și lățimea de mai jos.  Valorile implicite de mai jos sunt păstrate în Setări."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Ștergere șabloane de grafic"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Duplicare șabloane de grafic"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Sincronizare completă grafice"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Înălțime grafic"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Intrări elemente de grafic"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Elemente șablon de grafic [editare: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Nume șablon de grafic"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Opțiuni șablon de grafic"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Șablon de grafic [editare: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Șablon de grafic [nou]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Șablonul de grafic nu a fost găsit."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Șabloane de grafic"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Șabloanele de grafic aflate în uz nu pot fi șterse.  Se consideră în uz un șablon referit de un grafic."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Lățime grafic"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Format imagine"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Nume"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Nu a fost găsit niciun șablon de grafic"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Fără intrări"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Sincronizare rapidă grafice"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Redimensionare șabloane de grafic selectate"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Sincronizarea șablonului de grafic „%s” a avut ca rezultat %s reparații!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Sincronizarea șablonului de grafic „%s” nu a avut ca rezultat nicio reparație."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Sincronizare grafice cu șabloanele de grafic"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Formatul implicit de imagine al graficelor rezultate."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Dimensiunea implicită a graficelor rezultate."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "ID-ul intern al acestui șablon de grafic.  Util la automatizare sau depanare."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Numele acestui șablon de grafic."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Numărul de grafice care utilizează acest șablon de grafic."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Eticheta verticală a graficelor rezultate."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Etichetă verticală"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Med:"
@@ -2056,6 +1983,10 @@ msgstr "Max:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Min:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2163,7 +2094,7 @@ msgstr "[ Listă personalizată de grafice aplicată - Filtrare DIN listă ]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Listă personalizată de grafice aplicată - Filtrare din listă ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Dată"
 
@@ -2210,6 +2141,10 @@ msgstr "Titlu"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Total rânduri"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Etichetă verticală"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2367,6 +2302,11 @@ msgstr "Gestionare grafice [ Fără dispozitiv ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Sursă grafic"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Șablon de grafic"
 
 #: graphs.php
 #, php-format
@@ -2543,6 +2483,15 @@ msgstr "De acolo puteți obține mai multe informații."
 msgid "Graph Template Based"
 msgstr "Bazat pe șablon de grafic"
 
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Nume șablon de grafic"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Șabloane de grafic"
+
 #: graphs_new.php
 msgid "Graph Types"
 msgstr "Tipuri de grafice"
@@ -2565,7 +2514,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Grafice noi pentru [ Toate dispozitivele ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Rânduri"
 
@@ -2905,6 +2854,10 @@ msgid "Aggregate"
 msgstr "Agregat"
 
 #: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Șabloane de agregat"
+
+#: include/global_arrays.php
 msgid "Alert Incidents"
 msgstr "Incidente de alertă"
 
@@ -3014,7 +2967,7 @@ msgstr "Automatizare"
 msgid "Base Graph Order"
 msgstr "Ordine de bază a graficelor"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Stare Boost"
 
@@ -3073,10 +3026,6 @@ msgstr "Clasic"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Golire jurnal"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Golire jurnal utilizator"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3219,7 +3168,7 @@ msgstr "Colectoarele de date nu au fost găsite la încercarea de sincronizare"
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "Colectoarele de date au fost sincronizate pentru funcționare offline"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "Colectoare de date"
 
@@ -3360,8 +3309,8 @@ msgstr "Șablonul de dispozitiv a fost actualizat.  Nu uitați să sincronizați
 msgid "Device Templates"
 msgstr "Șabloane de dispozitiv"
 
-#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Dispozitive"
 
@@ -3523,6 +3472,10 @@ msgstr "Germană"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Grafic"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Intrări elemente de grafic"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -3859,10 +3812,6 @@ msgstr "Listare fișiere neutilizate"
 #: include/global_arrays.php
 msgid "Load Balancer"
 msgstr "Echilibror de sarcină"
-
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "Administrare jurnale"
 
 #: include/global_arrays.php
 msgid "Log Viewing"
@@ -4247,7 +4196,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4320,7 +4269,7 @@ msgstr "Salvare reușită. Setările au fost replicate către colectoarele de da
 msgid "Script Query"
 msgstr "Interogare script"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Server de scripturi"
 
@@ -4462,10 +4411,6 @@ msgstr "Ping TCP închis"
 msgid "Take Ownership"
 msgstr "Preluare proprietate"
 
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Asistență tehnică"
-
 #: include/global_arrays.php
 msgid "Telco Related"
 msgstr "Legat de telecomunicații"
@@ -4473,6 +4418,11 @@ msgstr "Legat de telecomunicații"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Editor de șabloane"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Șabloane"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -4628,7 +4578,7 @@ msgstr "Neatribuit"
 msgid "Unexpected error occurred"
 msgstr "A survenit o eroare neașteptată"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Nelimitat"
 
@@ -4729,33 +4679,13 @@ msgstr "Versiunea %d"
 msgid "Vietnamese"
 msgstr "Vietnameză"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Vizualizare cache interogări de date"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Vizualizare jurnal"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Vizualizare cache poller"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "Vizualizare cache agent SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Vizualizare jurnal notificări agent SNMP"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Vizualizare destinatari de notificări SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Vizualizare jurnal utilizator"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -5130,7 +5060,7 @@ msgstr "O adresă de e-mail la care poate fi contactat utilizatorul."
 msgid "Any named color should be read only."
 msgstr "Orice culoare denumită ar trebui să fie doar în citire."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Zonă de autentificare"
 
@@ -5345,7 +5275,7 @@ msgid "Default Timespan"
 msgstr "Interval de timp implicit"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: managers.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Descriere"
 
@@ -5438,7 +5368,7 @@ msgstr "ID extern"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "ID extern pentru legarea datelor Kadupul de sisteme externe de monitorizare."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Nume câmp"
 
@@ -5531,7 +5461,7 @@ msgstr "Opțiuni grilă"
 msgid "Header Type"
 msgstr "Tip antet"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Heartbeat"
 
@@ -5543,8 +5473,8 @@ msgstr "Înălțime (--height)"
 msgid "Hex Value"
 msgstr "Valoare hexazecimală"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "Nume gazdă"
 
@@ -5721,6 +5651,11 @@ msgstr "Instanțe multiple"
 msgid "Must Change Password at Next Login"
 msgstr "Trebuie să schimbe parola la următoarea autentificare"
 
+#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
+#: user_domains.php
+msgid "Name"
+msgstr "Nume"
+
 #: include/global_form.php
 msgid "New Profile"
 msgstr "Profil nou"
@@ -5737,7 +5672,7 @@ msgstr "Fără aliniere la grilă (--no-gridfit)"
 msgid "Not Selected"
 msgstr "Neselectat"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "Note"
 
@@ -6345,7 +6280,7 @@ msgstr "Utilizarea modului pantă netezește forma graficelor în detrimentul un
 msgid "VDEF Function"
 msgstr "Funcție VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Valoare"
 
@@ -6453,7 +6388,7 @@ msgstr "%d coloane"
 msgid "%d High/Low Samples"
 msgstr "%d mostre mari/mici"
 
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d minut"
@@ -7250,7 +7185,7 @@ msgstr "Introduceți adresa IP DNS primară de folosit pentru căutările invers
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Introduceți adresa IP DNS secundară de folosit pentru căutările inverse."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Erori"
 
@@ -7554,7 +7489,7 @@ msgstr "Dacă alegeți această opțiune, Kadupul va verifica ieșirea care dep�
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Dacă doriți să opriți complet procesul de interogare, debifați această casetă."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Cache pentru imagini"
 
@@ -8034,11 +7969,11 @@ msgstr "Server proxy RRDtool"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "Server proxy RRDtool - rezervă"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "Versiune RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "Amprentă RSA"
 
@@ -8410,7 +8345,7 @@ msgstr "Eliminare domenii din listele derulante de dispozitive"
 msgid "Structure RRDfile Paths"
 msgstr "Structurare căi RRDfile"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Rezumat"
 
@@ -9119,7 +9054,7 @@ msgstr "Procent de varianță"
 msgid "Visual"
 msgstr "Aspect"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Avertismente"
 
@@ -9332,7 +9267,7 @@ msgstr "Regulă de creare arbore (dispozitiv)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Regulă de creare arbore (grafic)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Descriere dispozitiv"
 
@@ -9348,7 +9283,7 @@ msgstr "Stare dispozitiv"
 msgid "Device Template Name"
 msgstr "Nume șablon de dispozitiv"
 
-#: lib/api_automation.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Down"
 msgstr "Oprit"
 
@@ -9442,7 +9377,7 @@ msgstr "Model"
 msgid "Propagate Change"
 msgstr "Propagare modificare"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "În recuperare"
 
@@ -9473,12 +9408,11 @@ msgid "There are no Objects that match this rule."
 msgstr "Nu există obiecte care se potrivesc cu această regulă."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Tip"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Necunoscut"
 
@@ -9682,7 +9616,7 @@ msgstr "%s Bytes"
 msgid "%s KBytes"
 msgstr "%s KBytes"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MBytes"
@@ -9699,7 +9633,7 @@ msgstr " - Administrator nefiltrat"
 msgid " - Admin view"
 msgstr " - Vizualizare administrator"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - NOTĂ WEBUI: Jurnalul Kadupul a fost șters din interfața de administrare web."
@@ -9716,7 +9650,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Faceți clic pe „Continuare” pentru a goli fișierul jurnal.<br><br><br>Notă: dacă jurnalizarea este setată atât pentru Kadupul, cât și pentru Syslog, informațiile din jurnal vor rămâne în Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Debug"
 
@@ -9732,7 +9666,7 @@ msgstr "Afișare"
 msgid "Does Not Match"
 msgstr "Nu se potrivește"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Intrări"
 
@@ -9740,7 +9674,7 @@ msgstr "Intrări"
 msgid "Errors++"
 msgstr "Erori++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Fișier"
 
@@ -9748,7 +9682,7 @@ msgstr "Fișier"
 msgid "Head Lines"
 msgstr "Linii de început"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Filtre jurnal"
 
@@ -9766,7 +9700,7 @@ msgstr "Jurnal [Total linii: %d %s - Nefiltrat]"
 msgid "Matches"
 msgstr "Se potrivește"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Cele mai noi primele"
 
@@ -9774,15 +9708,15 @@ msgstr "Cele mai noi primele"
 msgid "Non Stats"
 msgstr "Fără statistici"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Cele mai vechi primele"
 
-#: lib/clog_webapi.php managers.php
+#: lib/clog_webapi.php
 msgid "Purge"
 msgstr "Epurare"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Golire jurnal"
 
@@ -9790,16 +9724,15 @@ msgstr "Golire jurnal"
 msgid "Recaches"
 msgstr "Recache-uri"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "Reîmprospătare"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "Apeluri SQL"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Statistici"
 
@@ -9807,7 +9740,7 @@ msgstr "Statistici"
 msgid "System Device"
 msgstr "Dispozitiv de sistem"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Linii de final"
 
@@ -10399,7 +10332,7 @@ msgid "Method: SMTP"
 msgstr "Metodă: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: pollers.php user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -10636,11 +10569,11 @@ msgstr "Închidere"
 msgid "Compact Mode"
 msgstr "Mod compact"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "Conectare eșuată"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "Conectare reușită"
 
@@ -10785,7 +10718,7 @@ msgstr "Eliminări per RRA"
 msgid "Light Color Mode"
 msgstr "Mod de culoare deschis"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "Jurnale"
 
@@ -10950,7 +10883,7 @@ msgstr "Marcaje de timp"
 msgid "Use System Color"
 msgstr "Folosește culoarea sistemului"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Utilizator"
 
@@ -11120,7 +11053,7 @@ msgstr "Elemente grafice [Șablon: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Grafic [Șablon: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Interval"
 
@@ -11347,6 +11280,10 @@ msgid "Graph Columns"
 msgstr "Coloane grafice"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Înălțime grafic"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Grafic cu legătură"
 
@@ -11365,6 +11302,10 @@ msgstr "Arbore de grafice"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Ramură a arborelui de grafice"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Lățime grafic"
 
 #: lib/html_reports.php
 #, php-format
@@ -11948,7 +11889,7 @@ msgstr "Alegeți această opțiune pentru site-ul principal."
 msgid "Cli"
 msgstr "Cli"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Colaționare"
 
@@ -12094,7 +12035,7 @@ msgstr "EROARE: Fișierul de actualizare necesar pentru v%s nu a fost găsit."
 msgid "EXAMPLE:"
 msgstr "EXEMPLU:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Motor"
 
@@ -12290,7 +12231,7 @@ msgstr "Se recomandă insistent să actualizați config.php pentru a activa acea
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Metodele de intrare a datelor Kadupul care apelează un script pot fi exploatate în moduri în care un non-administrator poate deteriora fișiere aparținând contului pollerului și, în cazurile în care cineva rulează pollerul Kadupul ca root, poate compromite sistemul de operare, permițând atacatorilor să exploateze infrastructura dvs."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Versiunea Kadupul"
 
@@ -12591,7 +12532,7 @@ msgstr "Resursa nu poate fi scrisă"
 msgid "Restart Required"
 msgstr "Repornire necesară"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Format de rând"
 
@@ -12671,7 +12612,7 @@ msgstr "Tabele"
 msgid "Template Setup"
 msgstr "Configurarea șabloanelor"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "Testare conexiune"
 
@@ -12871,7 +12812,7 @@ msgstr "Actualizare de la <strong>%s</strong> la <strong>%s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Actualizare de la v%s (BD %s) la v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "AVERTISMENT:"
 
@@ -14164,7 +14105,7 @@ msgstr "Deconectare de la Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Vă rugăm să închideți browserul sau să vă %sautentificați din nou%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Versiunea %s"
@@ -14180,133 +14121,6 @@ msgstr "Ați fost deconectat de la Kadupul din cauza expirării sesiunii."
 #: logout.php
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "Ați fost deconectat de la Kadupul din cauza suspendării contului."
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "Receptoare de notificări %s"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "Faceți clic pe „Continuare” pentru a șterge următorul receptor de notificări"
-msgstr[1] "Faceți clic pe „Continuare” pentru a șterge următoarele receptoare de notificări"
-msgstr[2] "Faceți clic pe „Continuare” pentru a șterge următoarele receptoare de notificări"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "Faceți clic pe „Continuare” pentru a dezactiva redirecționarea următoarelor obiecte de notificare către acest receptor de notificări."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "Faceți clic pe „Continuare” pentru a dezactiva următorul receptor de notificări"
-msgstr[1] "Faceți clic pe „Continuare” pentru a dezactiva următoarele receptoare de notificări"
-msgstr[2] "Faceți clic pe „Continuare” pentru a dezactiva următoarele receptoare de notificări"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "Faceți clic pe „Continuare” pentru a activa următorul receptor de notificări"
-msgstr[1] "Faceți clic pe „Continuare” pentru a activa următoarele receptoare de notificări"
-msgstr[2] "Faceți clic pe „Continuare” pentru a activa următoarele receptoare de notificări"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "Faceți clic pe „Continuare” pentru a redirecționa următoarele obiecte de notificare către acest receptor de notificări."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "Dezactivare obiecte de notificare"
-
-#: managers.php
-msgid "Id"
-msgstr "Id"
-
-#: managers.php
-msgid "Kind"
-msgstr "Fel"
-
-#: managers.php utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: managers.php utilities.php
-msgid "Max-Access"
-msgstr "Max-Access"
-
-#: managers.php
-msgid "Monitored"
-msgstr "Monitorizat"
-
-#: managers.php utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Nicio intrare în jurnalul de notificări SNMP"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "Niciun receptor de notificări SNMP"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "Nicio notificare SNMP"
-
-#: managers.php utilities.php
-msgid "Notification"
-msgstr "Notificare"
-
-#: managers.php
-msgid "Notifications"
-msgstr "Notificări"
-
-#: managers.php utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: managers.php utilities.php
-msgid "Purge Notification Log"
-msgstr "Golire jurnal de notificări"
-
-#: managers.php
-msgid "Receivers"
-msgstr "Receptoare"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "Receptor de notificări SNMP [editare: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "Receptor de notificări SNMP [nou]"
-
-#: managers.php utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "Receptoare de notificări SNMP"
-
-#: managers.php utilities.php
-msgid "Severity"
-msgstr "Severitate"
-
-#: managers.php
-msgid "Severity Level"
-msgstr "Nivel de severitate"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "Acest formular de receptor de notificări SNMP a expirat. Deschideți din nou receptorul și folosiți formularul curent al acestuia."
-
-#: managers.php utilities.php
-msgid "Time"
-msgstr "Timp"
-
-#: managers.php utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "Trebuie să selectați cel puțin un obiect de notificare."
 
 #: plugins.php
 #, php-format
@@ -14380,373 +14194,6 @@ msgstr "AVERTISMENT: Baza de date Kadupul principală %s este offline sau în re
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "AVERTISMENT: S-a detectat o depășire a Poller Boost, posibilă cădere a pollerului Boost"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "Med/Max"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "Golire statistici"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "Golire statistici pentru colectorul de date"
-msgstr[1] "Golire statistici pentru colectoarele de date"
-msgstr[2] "Golire statistici pentru colectoarele de date"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "Faceți clic pe „Continuare” pentru a goli statisticile colectorului de date pentru colectorul de date."
-msgstr[1] "Faceți clic pe „Continuare” pentru a goli statisticile colectorului de date pentru colectoarele de date."
-msgstr[2] "Faceți clic pe „Continuare” pentru a goli statisticile colectorului de date pentru colectoarele de date."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "Faceți clic pe „Continuare” pentru a sincroniza colectorul de date la distanță pentru funcționare offline."
-msgstr[1] "Faceți clic pe „Continuare” pentru a sincroniza colectoarele de date la distanță pentru funcționare offline."
-msgstr[2] "Faceți clic pe „Continuare” pentru a sincroniza colectoarele de date la distanță pentru funcționare offline."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "Faceți clic pe „Continuare” pentru a șterge următorul colector de date.  Rețineți că toate dispozitivele vor fi disociate de acest colector de date și mapate înapoi la colectorul de date Kadupul principal."
-msgstr[1] "Faceți clic pe „Continuare” pentru a șterge toate colectoarele de date următoare.  Rețineți că toate dispozitivele vor fi disociate de aceste colectoare de date și mapate înapoi la colectorul de date Kadupul principal."
-msgstr[2] "Faceți clic pe „Continuare” pentru a șterge toate colectoarele de date următoare.  Rețineți că toate dispozitivele vor fi disociate de aceste colectoare de date și mapate înapoi la colectorul de date Kadupul principal."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "Faceți clic pe „Continuare” pentru a dezactiva următorul colector de date."
-msgstr[1] "Faceți clic pe „Continuare” pentru a dezactiva următoarele colectoare de date."
-msgstr[2] "Faceți clic pe „Continuare” pentru a dezactiva următoarele colectoare de date."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "Faceți clic pe „Continuare” pentru a activa următorul colector de date."
-msgstr[1] "Faceți clic pe „Continuare” pentru a activa următoarele colectoare de date."
-msgstr[2] "Faceți clic pe „Continuare” pentru a activa următoarele colectoare de date."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "Setări de colectare"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "Nume colector"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "Colectoare"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "Nume gazdă colector de date"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "Informații despre colectorul de date"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "Statisticile colectorului de date au fost golite."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "Ștergere colector de date"
-msgstr[1] "Ștergere colectoare de date"
-msgstr[2] "Ștergere colectoare de date"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "Dezactivare colector de date"
-msgstr[1] "Dezactivare colectoare de date"
-msgstr[2] "Dezactivare colectoare de date"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "Activare colector de date"
-msgstr[1] "Activare colectoare de date"
-msgstr[2] "Activare colectoare de date"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "Sincronizare completă"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Inactiv"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "Dacă baza de date la distanță folosește SSL pentru conectare, bifați caseta de mai jos."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "Ultima finalizare"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "Ultima sincronizare"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "Ultima actualizare"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "Colector de date nou"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "Nou/Inactiv"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "Nu s-a găsit niciun colector de date"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "Note pentru baza de date a acestui colector de date."
-
-#: pollers.php
-msgid "Pollers"
-msgstr "Pollere"
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "Timp de interogare"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Procese/Fire"
-
-#: pollers.php
-msgid "Processes"
-msgstr "Procese"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "Colectoarele de date la distanță trebuie să poată comunica cu colectorul de date principal și invers.  Folosiți acest buton pentru a verifica dacă colectorul de date principal poate comunica cu acest colector de date la distanță."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "Conexiune la baza de date la distanță"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "Numele bazei de date la distanță"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "Parola bazei de date la distanță"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "Portul bazei de date la distanță"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "Reîncercări la baza de date la distanță"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "SSL pentru baza de date la distanță"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "Autoritatea SSL a bazei de date la distanță"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "Certificatul SSL al bazei de date la distanță"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "Cheia SSL a bazei de date la distanță"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "Utilizator bază de date la distanță"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "În execuție"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP Get-uri"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "Scripturi"
-
-#: pollers.php
-msgid "Servers"
-msgstr "Servere"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "Site [editare: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "Site [nou]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "Interval de sincronizare"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "Testare conexiune la baza de date"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "Duratele medii și maxime ale colectorului pentru acest colector de date."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "Numele gazdei unde rulează colectorul de date."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "Numele acestui colector de date."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "Numărul de procese și fire de poller pentru acest colector de date."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "Starea acestui colector de date."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "Portul TCP folosit pentru conectarea la baza de date la distanță."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "Fusul orar al colectorului de date."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "Fișierul care conține autoritatea de certificare SSL folosită pentru conectarea la baza de date la distanță.  Acesta este un parametru opțional, care poate fi cerut de furnizorul bazei de date dacă a pornit SSL cu opțiunea --ssl-mode=VERIFY_CA."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "Fișierul care conține certificatul SSL folosit pentru conectarea la baza de date la distanță."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "Fișierul care conține cheia SSL folosită pentru conectarea la baza de date la distanță."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "Numele gazdei serverului bazei de date la distanță."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Numele gazdei acestui colector de date.  Poate fi necesar să fie un nume de domeniu complet calificat pentru ca pollerele la distanță să îl contacteze pentru activități precum reindexarea, graficele în timp real etc."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "Ultimul moment de colectare a datelor pentru acest colector de date."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "Ultima dată când acest colector de date s-a înregistrat la site-ul Kadupul principal."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "Ultima dată când acest colector de date s-a finalizat."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "Ultima dată când acest colector de date a fost sincronizat complet cu site-ul Kadupul principal."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "Numele bazei de date la distanță."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "Numărul de procese ale colectorului de date de lansat."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "Numărul de dispozitive asociate cu acest colector de date."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "Numărul de get-uri SNMP asociate cu acest colector."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Numărul de fire Spine de folosit per proces al colectorului de date."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "Numărul de apeluri de script asociate cu acest colector de date."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "Numărul de apeluri de server de scripturi asociate cu acest colector de date."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "Numărul de reîncercări de conectare la baza de date la distanță."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "Intervalul de sincronizare a interogării în uz.  Această setare va afecta cât de des este verificat și actualizat acest poller."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "Numele principal al acestui colector de date."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "ID-ul unic asociat cu acest colector de date."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "Numele de utilizator folosit pentru conectarea la baza de date la distanță."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "Parola utilizatorului folosită pentru conectarea la baza de date la distanță."
-
-#: pollers.php
-msgid "Threads"
-msgstr "Fire de execuție"
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "Fus orar"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "AVERTISMENT: Folosirea numelui de gazdă al colectorului de date '%s' nu este sigură!  Folosiți fie un nume de domeniu complet calificat, fie o adresă IP, pentru a evita ca gazde echivalente din alte domenii să acceseze acest serviciu"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "Ați folosit deja acest nume de gazdă al bazei de date '%s'.  Introduceți un nume de gazdă al bazei de date care nu este duplicat."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "Ați folosit deja acest nume de gazdă '%s'.  Introduceți un nume de gazdă care nu este duplicat."
 
 #: sites.php
 msgid "0 - 23"
@@ -15911,805 +15358,6 @@ msgstr "Gestionarea grupurilor de utilizatori [nou]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Ce să se întâmple când se autentifică un utilizator din acest grup de utilizatori."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f procente din frecvența de actualizare)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d octeți"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d minute"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d secunde"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Utilizator eliminat)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Acțiune"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Acțiune[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Permite ca termenul de căutare să includă coloana index"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Permite administratorilor să răsfoiască jurnalul utilizatorilor.  Administratorii pot filtra și exporta jurnalul."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Permite administratorilor să întrețină receptoarele de notificări SNMP."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Aproximativ în procesare:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Se presupun 100 de conexiuni de rezervă pentru utilizatorii paginilor web și alte conexiuni diverse."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Încercări"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Octeți medii/înregistrare:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Lungime medie rând"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Actualizare la cerere Boost:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Statistici de stocare Boost"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Utilitare Boost"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Director cache:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Dimensiunea fișierelor în cache:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Fișiere în cache:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Formula de calcul"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Nu se poate deschide directorul"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Jurnal de modificări"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Golire"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Golire jurnal Kadupul"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Date coloană"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Comentariu"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Comunitate:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Procese concurente"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Procese concurente:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Setări de configurare"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Configurat"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Starea curentă Boost"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Dimensiunea curentă a tabelelor Boost:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Lungime date"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Elemente din memoria cache a interogărilor de date"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Nume interogare de date"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "Statisticile surselor de date au fost eliminate."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Utilitare pentru statisticile surselor de date"
-
-#: utilities.php
-msgid "Database"
-msgstr "Bază de date"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Motor de bază de date:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Setări bază de date"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Stare bază de date"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Șters/Nevalid"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Statistici detaliate de rulare"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Versiuni diferite de Kadupul și Spine!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Directorul NU există!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Ordine de afișare"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "EROARE: Versiunea RRDtool instalată nu depășește versiunea configurată.<br>Vizitați %s și selectați versiunea corectă a utilitarului RRDtool."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "EROARE: RRDtool 1.2.x+ nu suportă formatul de imagine GIF, dar %d grafice și/sau șabloane au GIF setat ca format de imagine."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Fiecare filă de browser poate folosi până la 10 conexiuni, în funcție de browser."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Eroare: Nu s-a putut goli jurnalul, fișierul nu există."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Eroare: Nu s-a putut goli jurnalul, nu există permisiuni de scriere."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Număr maxim estimat de înregistrări:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Eșuat"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Valoare câmp"
-
-#: utilities.php
-msgid "Found"
-msgstr "Găsit"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Informații generale"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Execută"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "Adresă IP"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Starea memoriei cache de imagini:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Include indexul"
-
-#: utilities.php
-msgid "Index"
-msgstr "Index"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Lungime index"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Instalat. <span class=\"deviceDown\">Notă: Dacă intenționați să folosiți SNMPv3, trebuie să eliminați php-snmp și să folosiți setul de instrumente Net-SNMP.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Se recomandă insistent să modificați memory_limit din php.ini la %s sau mai mult."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Jurnalul Kadupul a fost golit"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "SO Kadupul"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Utilitare de sistem Kadupul"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Pagina de asistență tehnică Kadupul.  Folosită de dezvoltatori și de personalul de asistență tehnică pentru a ajuta la rezolvarea problemelor din Kadupul.  Include verificări pentru probleme de configurare frecvente."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Ora ultimei opriri:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Durata ultimei rulări:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Statistici ultima rulare"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Ora ultimei porniri:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Server local: Curent: %s, Minim necesar: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Intrări de jurnal"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Jurnal [Total linii: %d - Toate elementele sunt afișate]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Jurnal [Total linii: %d - Elementele necorespunzătoare sunt ascunse]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBytes"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Server principal: Curent: %s, Minim necesar: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Dimensiunea maximă permisă a tabelelor Boost:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Memorie maximă posibilă pentru conexiuni"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Memorie Core maximă posibilă"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "OID maxim"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Memorie maximă permisă poller:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Lungimea maximă a înregistrării:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Număr maxim de fire"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Memorie totală maximă posibilă"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Timp maxim permis de rulare:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Număr maxim de înregistrări:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Conexiuni minime:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "Informații despre tabelele MySQL - dimensiuni în KBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "Statistici de memorie MySQL/MariaDB (sursa: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP nu este instalat sau căile sale nu sunt setate.  Instalați-l dacă doriți să monitorizați dispozitive cu SNMP activat."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "Versiune NET-SNMP"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "NOTĂ: Pe sistemele mari, această comandă poate dura de la câteva minute până la ore și, prin urmare, nu ar trebui rulată din interfața Kadupul.  Puteți rula pur și simplu 'php -q cli/rebuild_poller_cache.php --help' în linia de comandă pentru mai multe informații."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Nume: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Nu a rulat niciodată"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Ora următoarei porniri:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Niciun element de interogat"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "Neinstalat"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID-uri"
-
-#: utilities.php
-msgid "Other"
-msgstr "Altele"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Avertisment de depășire"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "Informații PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "Informații PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Informații despre modulele PHP"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "SO PHP"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "Servere PHP"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "Versiune PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "Se recomandă PHP versiunea 5.5.0+ datorită suportului pentru hashing puternic al parolelor."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Memorie maximă poller:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Administrarea memoriei cache a pollerului"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Elemente din memoria cache a pollerului"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Informații despre poller"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Statistici ale rulării anterioare"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Cronometre ale rulării anterioare:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Proces: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Procese: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Purjare"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Purjare statistici surse de date"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Purjare jurnal de utilizatori"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Numele interogării"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Înregistrări Boost în coadă:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "Actualizări RRD:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "Utilitare RRD"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "Verificare RRDfile"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "Curățare RRDfile"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Reconstruire memorie cache poller"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Reconstruire memorie cache de resurse"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Reconstruire memorie cache agent SNMP"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Receptor"
-
-#: utilities.php
-msgid "Records"
-msgstr "Înregistrări"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Înregistrări: %s (rânduri ds), Timp: %s (sec), GetRows: %s (sec), ResultsCycle: %s (sec), FileAndTemplate: %s (sec), LastUpdate: %s (sec), RRDUpdate: %s (sec), Delete: %s (sec)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Reduceți memoria MySQL/MariaDB la mai puțin de 80% din memoria sistemului.  Păstrați memorie cache suplimentară pentru RRDfile-uri dacă baza de date se află pe același sistem cu RRDfile-urile.  Consultați totalurile Core și Client de mai jos pentru explicația metodei de calcul."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Reduceți memoria client totală"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Reduceți memoria Core totală"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Interval de reîmprospătare"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Surse de date rămase:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Rezultat"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Configurația timpului de rulare"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Procese în execuție:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "Memoria cache a agentului SNMP"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "Jurnalul de notificări al agentului SNMP"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "Utilitare agent SNMP"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "Versiune SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Scalar"
-
-#: utilities.php
-msgid "Script"
-msgstr "Script"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Server de scripturi:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Timp de expirare script"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Script:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Nivel de severitate: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Stare: <span class=\"deviceRecovering\"><b>Inactiv</b></span>, TimpRulareAnterioară: %s (sec), ProcesateAnterior: %10s (rânduri ds)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Stare: <span class=\"deviceUp\"><b>În execuție</b></span>, Rămase: %s (ds-uri), TimpCurentRulare: %s (sec), TimpRulareAnterioară: %s (sec), ProcesateAnterior: %10s (rânduri ds)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Succes - Parolă"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Succes - Schimbare parolă"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Succes - Token"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Memorie de sistem"
-
-#: utilities.php
-msgid "TBD"
-msgstr "DEFINIT ULTERIOR"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Asistență tehnică [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "Memoria cache a interogărilor de date stochează informații colectate din tipurile de intrare ale interogărilor de date. Valorile acestor câmpuri pot fi folosite în zona de text a graficelor pentru legende, etichete verticale și GPRINT-uri, precum și în CDEF-uri."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Jurnalul Kadupul stochează statistici, erori și alte mesaje, în funcție de setările sistemului.  Aceste informații pot fi folosite pentru a identifica probleme ale pollerului și ale aplicației."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "Memoria cache a pollerului va fi regenerată dacă selectați această opțiune. Folosiți această opțiune doar în cazul unei căderi a bazei de date, dacă întâmpinați probleme după cădere și ați rulat deja instrumentele de reparare a bazei de date.  Alternativ, dacă aveți probleme cu un anumit dispozitiv, salvați din nou acel dispozitiv pentru a-i reconstrui memoria cache a pollerului.  Există și un echivalent în interfața de linie de comandă al acestei comenzi, care este recomandat pentru sistemele mari."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "Memoria cache SNMP va fi golită și regenerată dacă selectați această opțiune. Rețineți că este nevoie de încă o rulare a pollerului pentru a restaura complet memoria cache SNMP."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Minimul necesar poate varia foarte mult dacă există activitate intensă de vizualizare a graficelor de către utilizatori."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Acestea sunt datele transmise pollerului de fiecare dată când rulează. Aceste date sunt apoi executate/interpretate, iar rezultatele sunt introduse în RRDfile-uri pentru reprezentare grafică sau în baza de date pentru afișare."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Această opțiune de meniu vă permite să vizualizați cele mai recente evenimente gestionate de agentul SNMP în legătură cu receptoarele de notificări înregistrate."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Această opțiune de meniu vă permite să vizualizați diverse setări și statistici boost asociate configurației Boost aflate în execuție."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Această opțiune de meniu va purja toate statisticile existente ale surselor de date din baza de date.  Dacă statisticile surselor de date sunt activate, colectarea statisticilor surselor de date va reîncepe la următoarea trecere a colectorului de date."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Aceasta afișează toate obiectele gestionate de agentul SNMP."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Această valoare de memorie sugerată este calculată pe baza numărului de surse de date existente și este doar o sugestie; valorile reale pot varia de la un sistem la altul în funcție de cerințe."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Fire: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Timp expirat"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Total înregistrări Boost:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Total surse de date:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Total elemente poller:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Total: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Nu s-a putut obține starea tabelului"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Frecvența actualizării:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Folosiți acest utilitar pentru a afișa problemele legate de fișierele rrd lipsă sau de valorile lipsă din rrdfile-uri. Trebuie să activați rrdcheck în Configurare->Setări->Date"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Istoricul autentificărilor utilizatorilor"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Autentificările utilizatorilor"
-
-#: utilities.php
-msgid "User:"
-msgstr "Utilizator:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Nume variabilă"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Vizualizare stare Boost"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Când operați mai multe colectoare de date în Kadupul, Kadupul va încerca să mențină starea fișierelor cheie pe toate colectoarele de date.  Acestea includ toate fișierele de bază ale site-ului web și ale pluginurilor, care nu sunt legate de instalare.  Când forțați reconstruirea memoriei cache de resurse, Kadupul va goli memoria cache de resurse locală și apoi o va reconstrui la următoarea pornire programată a pollerului.  Acest lucru va determina toate colectoarele de date la distanță să își reverifice fișierele site-ului web și ale pluginurilor pentru consistență."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Când ștergeți surse de date din Kadupul, RRDfile-urile corespunzătoare nu sunt eliminate automat.  Folosiți acest utilitar pentru a facilita eliminarea acestor fișiere vechi."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Ați setat limita de memorie la 'unlimited'."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

@@ -343,7 +343,6 @@ $pages = array(
         array('sql' => 'SELECT id, name FROM data_template ORDER BY name', 'rows' => array(array('id' => '4', 'name' => 'Interface - Traffic <in/out>'), array('id' => '9', 'name' => 'Unix - Load Average'))),
     )),
     'data_templates-template_edit' => $page('data_templates.php', array('action' => 'template_edit')),
-    'graph_templates-template_edit' => $page('graph_templates.php', array('action' => 'template_edit')),
     'graph_templates_items-item_edit' => $page('graph_templates_items.php', array('action' => 'item_edit', 'graph_template_id' => '1')),
     'graphs-graph_edit' => $page('graphs.php', array('action' => 'graph_edit'), array(
         array('sql' => 'FROM graph_templates AS gt WHERE id NOT IN', 'rows' => array(array('id' => '3', 'name' => 'Interface - Traffic <bits>'), array('id' => '8', 'name' => 'Unix - Load Average'))),
@@ -352,18 +351,6 @@ $pages = array(
         // The actual authorization and ownership lookups precede this new-item renderer.
         array('sql' => 'SELECT COUNT(*) FROM graph_templates_graph AS gtg', 'rows' => array(array('COUNT(*)' => '1'))),
         array('sql' => 'SELECT id, host_id, graph_template_id FROM graph_local WHERE id = ?', 'params' => array(1), 'rows' => array(array('id' => '1', 'host_id' => '0', 'graph_template_id' => '0'))),
-    )),
-    'reports_admin-edit' => $page('reports_admin.php', array('action' => 'edit')),
-    'reports_admin-item_edit' => $page('reports_admin.php', array('action' => 'item_edit', 'id' => '4'), array(
-        array('sql' => 'SELECT user_id FROM reports WHERE id = ?', 'params' => array(4), 'rows' => array(array('user_id' => '1'))),
-        array('sql' => 'SELECT id FROM reports WHERE id = ?', 'params' => array(4), 'rows' => array(array('id' => '4'))),
-        array('sql' => 'FROM reports WHERE id = ?', 'params' => array(4), 'rows' => array(array(
-            'id' => '4', 'user_id' => '1', 'name' => 'Daily <report>', 'cformat' => 'on', 'format_file' => 'default.format', 'font_size' => '16',
-            'alignment' => '0', 'graph_linked' => 'on', 'intrvl' => '2', 'count' => '1', 'offset' => '0', 'mailtime' => '1767225600',
-            'subject' => 'Report', 'from_name' => 'Kadupul', 'from_email' => 'reports@example.com', 'email' => 'ops@example.com', 'bcc' => '',
-            'attachment_type' => '1', 'graph_height' => '150', 'graph_width' => '500', 'graph_columns' => '1', 'thumbnails' => '',
-            'lastsent' => '0', 'enabled' => 'on',
-        ))),
     )),
     'user_admin-user_edit' => $page('user_admin.php', array('action' => 'user_edit')),
     'user_admin-user_edit-existing' => $page('user_admin.php', array('action' => 'user_edit', 'id' => '1')),

@@ -4,6 +4,10 @@
     "symfony": "app.php/about/legacy"
   },
   {
+    "legacy": "aggregate_templates.php",
+    "symfony": "app.php/templates/aggregates/legacy"
+  },
+  {
     "legacy": "automation_networks.php",
     "symfony": "app.php/automation/networks/legacy"
   },
@@ -56,6 +60,10 @@
     "symfony": "app.php/graphing/gprint-presets/legacy"
   },
   {
+    "legacy": "graph_templates.php",
+    "symfony": "app.php/templates/graphs/legacy"
+  },
+  {
     "legacy": "host.php",
     "symfony": "app.php/inventory/devices/legacy"
   },
@@ -72,12 +80,28 @@
     "symfony": "app.php/links/legacy"
   },
   {
+    "legacy": "managers.php",
+    "symfony": "app.php/utilities/notification-receivers/legacy"
+  },
+  {
     "legacy": "package_import.php",
     "symfony": "app.php/templates/packages/legacy"
   },
   {
     "legacy": "permission_denied.php",
     "symfony": "app.php/permission-denied"
+  },
+  {
+    "legacy": "reports_admin.php",
+    "symfony": "app.php/reports/admin/legacy"
+  },
+  {
+    "legacy": "reports_user.php",
+    "symfony": "app.php/reports/user/legacy"
+  },
+  {
+    "legacy": "pollers.php",
+    "symfony": "app.php/data-collection/collectors/legacy"
   },
   {
     "legacy": "plugins.php",
@@ -106,6 +130,10 @@
   {
     "legacy": "templates_import.php",
     "symfony": "app.php/templates/import/legacy"
+  },
+  {
+    "legacy": "utilities.php",
+    "symfony": "app.php/utilities/legacy"
   },
   {
     "legacy": "vdef.php",

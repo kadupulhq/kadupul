@@ -99,7 +99,7 @@ msgstr "Nabigo ang pag-regenerate ng aggregate graph. Maaaring nai-save na ang i
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Hindi makumpirma ang mga setting ng aggregate graph. Maaaring nai-save na ang iba pang mga setting; suriin ang mga ito bago sumubok muli."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Hindi ma-save ang mga aggregate item. Maaaring nai-save na ang iba pang mga setting ng graph; suriin ang mga ito bago sumubok muli."
 
@@ -107,14 +107,14 @@ msgstr "Hindi ma-save ang mga aggregate item. Maaaring nai-save na ang iba pang 
 msgid "Align"
 msgstr "Pagkakahanay"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Lahat ng Item"
 
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Alinman"
 
@@ -126,26 +126,23 @@ msgstr "Iugnay ang mga Graph"
 msgid "Associate with Aggregate"
 msgstr "I-ugnay sa Aggregate"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Kanselahin"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
+#: lib/html_tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "I-clear"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "I-clear ang mga Filter"
 
@@ -181,10 +178,9 @@ msgstr "I-click ang 'Magpatuloy' para alisin ang ugnayan ng sumusunod na Graph s
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "I-click ang 'Magpatuloy' para ilagay ang sumusunod na Aggregate Graph sa ilalim ng Tree Branch."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Magpatuloy"
 
@@ -200,20 +196,18 @@ msgstr "I-convert sa normal na Graph"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Lumikha ng Bagong Aggregate mula sa mga Aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Karaniwan"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Burahin"
 
@@ -225,7 +219,7 @@ msgstr "Burahin ang mga Graph"
 msgid "Destination Branch:"
 msgstr "Sangay ng Destinasyon:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Mga Detalye"
 
@@ -237,11 +231,10 @@ msgstr "Alisin ang Ugnayan ng mga Graph"
 msgid "Disassociate with Aggregate"
 msgstr "Alisin ang Ugnayan sa Aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php user_admin.php
 msgid "Go"
 msgstr "Pumunta"
 
@@ -257,7 +250,7 @@ msgstr "Pamagat ng Graph"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Mga Graph"
 
@@ -265,9 +258,8 @@ msgstr "Mga Graph"
 msgid "Hide Item Details"
 msgstr "Itago ang Mga Detalye ng Item"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -288,7 +280,7 @@ msgstr "Upang i-migrate ang mga Aggregate Graph sa ibaba para gumamit ng Aggrega
 msgid "Included in Aggregate"
 msgstr "Kasama sa Aggregate"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Mga Item"
 
@@ -304,10 +296,9 @@ msgstr "I-migrate ang Aggregate para gumamit ng Template"
 msgid "New Aggregate"
 msgstr "Bagong Aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Hindi"
 
@@ -324,7 +315,7 @@ msgstr "Walang Nakitang Graph"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Wala"
 
@@ -353,7 +344,7 @@ msgstr "Ilagay sa Tree (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Pindutin ang 'Bumalik' para magpatuloy."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Mga Halaga ng Pamalit sa Prefix"
 
@@ -376,25 +367,23 @@ msgstr "Pangalan ng Report"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_tree_rules.php graphs.php
 #: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Bumalik"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Maghanap"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "I-set/I-refresh ang mga Filter"
 
@@ -406,15 +395,14 @@ msgstr "Ipakita"
 msgid "Show Item Details"
 msgstr "Ipakita ang Mga Detalye ng Item"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Laki"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Template"
 
@@ -446,8 +434,7 @@ msgstr "Kasalukuyang walang nakatakdang Aggregate Template para sa mga napiling 
 msgid "Timespan"
 msgstr "Saklaw ng Oras"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Kabuuan"
 
@@ -459,10 +446,10 @@ msgstr "I-off ang Graph Debug Mode"
 msgid "Turn On Graph Debug Mode"
 msgstr "I-on ang Graph Debug Mode"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Oo"
 
@@ -470,7 +457,7 @@ msgstr "Oo"
 msgid "You currently have no reports defined."
 msgstr "Wala ka pang nakatakdang report."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Maaari mong gamitin ang mga halagang ito bilang pamalit para sa Prefix sa Aggregate Graph"
 
@@ -478,70 +465,6 @@ msgstr "Maaari mong gamitin ang mga halagang ito bilang pamalit para sa Prefix s
 #, php-format
 msgid "[edit: %s]"
 msgstr "[i-edit: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Aggregate Template [i-edit: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Aggregate Template [bago]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Hindi nakita ang Aggregate Template."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Mga Aggregate Template"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Hindi maaaring Burahin ang mga Aggregate Template na ginagamit.  Ang ginagamit ay tumutukoy sa nire-reference ng isang Aggregate."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Nabigo ang pag-regenerate ng aggregate graph. Maaaring nai-save na ang mga setting ng template; suriin ang mga ito bago sumubok muli."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Hindi makumpirma ang mga setting ng aggregate template. Suriin ang mga setting ng graph bago sumubok muli."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Maaaring Burahin"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Graph Template"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Mga Graph na Gumagamit"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "May mga Graph"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Walang Nakitang Aggregate Template"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Pamagat ng Template"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Mga Template"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -753,12 +676,12 @@ msgid "Email Address"
 msgstr "Address ng Email"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Buong Pangalan"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "Pangkalahatan"
 
@@ -848,8 +771,7 @@ msgstr "I-edit ang mga Setting ng Rule"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Naka-enable"
 
@@ -943,6 +865,166 @@ msgstr "Pagpili ng Tree Rule [i-edit: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Idinagdag nang mano-mano sa pamamagitan ng device automation interface."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "Nilinis ang Istatistika ng Data Source."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Pinapahintulutan ang mga Administrator na i-browse ang user log.  Maaari ring mag-filter at mag-export ng log ang mga Administrator."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Pinapahintulutan ang mga Administrator na pamahalaan ang mga SNMP notification receiver."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Mga Boost Utility"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "I-clear ang User Log"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Mga Utility ng Istatistika ng Data Source"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Mga Kadupul System Utility"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Pahina ng teknikal na suporta ng Kadupul.  Ginagamit ng mga developer at tagapagbigay ng teknikal na suporta upang tumulong sa mga isyu sa Kadupul.  Kasama ang mga pagsusuri para sa mga karaniwang isyu sa configuration."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Pangangasiwa ng Log"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "TANDAAN: Sa malalaking sistema, maaaring abutin ng ilang minuto hanggang oras bago makumpleto ang command na ito kaya hindi dapat patakbuhin mula sa Kadupul UI.  Maaari mo lamang patakbuhin ang 'php -q cli/rebuild_poller_cache.php --help' sa command line para sa karagdagang impormasyon."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Pangangasiwa ng Poller Cache"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "I-purge ang Istatistika ng Data Source"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Linisin ang Notification Log"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "Mga RRD Utility"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "Tagasuri ng RRDfile"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "Tagalinis ng RRDfile"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Muling Buuin ang Poller Cache"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Muling Buuin ang Resource Cache"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Muling Buuin ang SNMP Agent Cache"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "Mga SNMP Agent Utility"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "Mga SNMP Notification Receiver"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Teknikal na Suporta"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "Iniimbak ng Data Query Cache ang impormasyong nakalap mula sa mga uri ng input ng Data Query. Magagamit ang mga halaga mula sa mga field na ito sa text area ng mga Graph para sa mga Legend, Vertical Label, at GPRINT pati na rin sa mga CDEF."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Iniimbak ng Kadupul Log ang mga istatistika, error at iba pang mensahe depende sa mga setting ng sistema.  Magagamit ang impormasyong ito upang tukuyin ang mga problema sa poller at application."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "Muling bubuuin ang Poller Cache kung pipiliin mo ang opsyong ito. Gamitin lamang ang opsyong ito kung sakaling nag-crash ang database at nakararanas ka ng mga isyu pagkatapos ng crash at napatakbo mo na ang mga tool sa pag-aayos ng database.  Bilang alternatibo, kung may problema ka sa isang partikular na Device, i-save lamang muli ang Device na iyon upang muling buuin ang Poller Cache nito.  May katumbas ding command line interface ang command na ito na inirerekomenda para sa malalaking sistema."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "Lilinisin at muling bubuuin ang SNMP cache kung pipiliin mo ang opsyong ito. Tandaan na kailangan ng isa pang pagtakbo ng poller upang lubusang maibalik ang SNMP cache."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Ito ang data na ipinapasa sa poller sa bawat pagtakbo nito. Ang data na ito ay isinasagawa/ini-interpret at ang mga resulta ay ipinapasok sa mga RRDfile para sa paggawa ng graph o sa database para sa pagpapakita."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Pinapahintulutan ka ng menu pick na ito na tingnan ang mga pinakabagong event na hinawakan ng SNMP Agent kaugnay ng mga nakarehistrong notification receiver."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Pinapahintulutan ka ng menu pick na ito na tingnan ang iba't ibang boost setting at istatistika na nauugnay sa kasalukuyang tumatakbong Boost configuration."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Pupurgahin ng menu pick na ito ang lahat ng umiiral na Istatistika ng Data Source mula sa Database.  Kung naka-enable ang Istatistika ng Data Source, magsisimulang mangolekta muli ang Istatistika ng Data Sources sa susunod na pass ng Data Collector."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Ipinapakita nito ang lahat ng object na hinahawakan ng SNMP Agent."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Gamitin ang utility na ito upang ipakita ang mga problema sa nawawalang rrd file o nawawalang halaga sa mga rrdfile. Kailangan mong i-enable ang rrdcheck sa Configuration->Settings->Data"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Tingnan ang Boost Status"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Tingnan ang Data Query Cache"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Tingnan ang Poller Cache"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Tingnan ang SNMP Agent Cache"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Tingnan ang SNMP Agent Notification Log"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Tingnan ang User Log"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Kapag nagpapatakbo ng maraming Data Collector sa Kadupul, susubukan ng Kadupul na panatilihin ang estado ng mga pangunahing file sa lahat ng Data Collector.  Kasama rito ang lahat ng core, hindi kaugnay sa pag-install na file ng website at plugin.  Kapag pinilit mo ang muling pagbuo ng Resource Cache, lilinisin ng Kadupul ang local na Resource Cache, at muling bubuuin ito sa susunod na nakaiskedyul na pagsisimula ng poller.  Ipapa-recheck nito sa lahat ng Remote Data Collector ang kanilang mga file ng website at plugin para sa pagkakapare-pareho."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Kapag binura mo ang mga Data Source mula sa Kadupul, hindi awtomatikong inaalis ang kaukulang mga RRDfile.  Gamitin ang utility na ito upang mapadali ang pag-alis ng mga lumang file na ito."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1246,13 +1328,11 @@ msgid "White List Verification Succeeded."
 msgstr "Matagumpay ang White List Verification."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d Minuto"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d Segundo"
@@ -1280,7 +1360,7 @@ msgstr "Mga Aggregate"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "Lahat"
 
@@ -1362,12 +1442,12 @@ msgstr "Item ng Data Source %s"
 msgid "Data Source Item Fields"
 msgstr "Mga Field ng Data Source Item"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Pangalan ng Data Source"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Mga Data Source"
 
@@ -1393,6 +1473,10 @@ msgstr "Pagpili ng Data Template [i-edit: %s]"
 msgid "Data Template Selection [new]"
 msgstr "Pagpili ng Data Template [bago]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "Maaaring Burahin"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1413,12 +1497,11 @@ msgstr[1] "Burahin ang lahat ng <strong>Graph</strong> na nagre-reference sa mga
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "Device"
 
-#: data_sources.php include/global_arrays.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disable"
 msgstr "I-disable"
 
@@ -1434,8 +1517,8 @@ msgstr "I-disable ang Data Source."
 
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "Naka-disable"
 
@@ -1453,8 +1536,7 @@ msgid "Edit Graph: '%s'."
 msgstr "I-edit ang Graph: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "I-enable"
 
@@ -1545,8 +1627,7 @@ msgid "Selected Data Template"
 msgstr "Napiling Data Template"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php pollers.php
-#: user_admin.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Katayuan"
 
@@ -1682,7 +1763,7 @@ msgstr "Hindi maaaring Burahin ang mga Data Template na ginagamit.  Ang ginagami
 msgid "Delete Data Template(s)"
 msgstr "Burahin ang mga Data Template"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "I-duplicate"
 
@@ -1755,7 +1836,7 @@ msgstr "Naka-disable ang halagang ito dahil nagmumula ito sa Device at read only
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Naka-disable ang halagang ito dahil nagmumula ito sa Device o sa isang espesyal na Data Query object na sumusubaybay sa mahahalagang Data Query association."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Format ng Pamagat:"
 
@@ -1861,160 +1942,6 @@ msgstr "Hindi maisusulat ang Image Cache Directory.  Itakda ang mga pahintulot a
 msgid "Thumbnails"
 msgstr "Mga Thumbnail"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Palitan ang mga Setting"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "I-check ang checkbox na ito kung nais mong payagan ang user na i-override ang halaga sa kanan habang ginagawa ang Graph."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "I-click ang 'Magpatuloy' para burahin ang sumusunod na Graph Template.  Ang anumang Graph na nauugnay sa Template ay magiging indibidwal na Graph."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "I-click ang 'Magpatuloy' para i-duplicate ang sumusunod na Graph Template. Maaari mong opsyonal na baguhin ang format ng pamagat para sa bagong Graph Template."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "I-click ang 'Magpatuloy' para magsagawa ng Full Synchronization sa pagitan ng iyong mga Graph at ng napiling Graph Template. Kung ang sitwasyon lang ay hindi tugma ang mga Graph Item sa Graph Template, subukan muna ang opsyong Quick Sync ng mga Graph dahil mas mabilis ito.  Mahalaga ang function na ito kung may mga Graph kang umiiral na may maraming bersyon ng Graph Template at nais mong gawing magkapareho ang hitsura ng lahat."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "I-click ang 'Magpatuloy' para magsagawa ng Quick Synchronization ng iyong mga Graph para sa sumusunod na Graph Template. Gamitin ang opsyong ito kung may mga Graph Item ang iyong mga Graph na hindi tugma sa iyong Graph Template.  Kung hindi gumana ang opsyong ito, gamitin ang opsyong Full Sync ng mga Graph, na mas matagal bago matapos."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "I-click ang 'Magpatuloy' para baguhin ang laki ng sumusunod na Graph Template at Graph ayon sa Height at Width sa ibaba.  Ang mga default sa ibaba ay pinapanatili sa Settings."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Burahin ang mga Graph Template"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "I-duplicate ang mga Graph Template"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Full Sync ng mga Graph"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Taas ng Graph"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Mga Graph Item Input"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Mga Graph Template Item [i-edit: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Pangalan ng Graph Template"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Mga Opsyon ng Graph Template"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Graph Template [i-edit: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Graph Template [bago]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Hindi nakita ang Graph Template."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Mga Graph Template"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Hindi maaaring Burahin ang mga Graph Template na ginagamit.  Ang ginagamit ay tumutukoy sa nire-reference ng isang Graph."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Lapad ng Graph"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Format ng Imahe"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Pangalan"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Walang Nakitang Graph Template"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Walang Input"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Quick Sync ng mga Graph"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Baguhin ang Laki ng Napiling Graph Template"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Nagresulta sa %s Pag-aayos ang Sync ng Graph Template na '%s'!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Walang Pag-aayos na Naging Resulta ng Sync ng Graph Template na '%s'."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "I-synchronize ang mga Graph sa Graph Template"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Ang default na format ng imahe para sa mga nagreresultang Graph."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Ang default na laki ng mga nagreresultang Graph."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Ang internal na ID para sa Graph Template na ito.  Kapaki-pakinabang kapag nagsasagawa ng automation o debugging."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Ang pangalan ng Graph Template na ito."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Ang bilang ng mga Graph na gumagamit ng Graph Template na ito."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Ang vertical label para sa mga nagreresultang Graph."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Patayong Label"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Karaniwan:"
@@ -2039,6 +1966,10 @@ msgstr "Pinakamataas:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Pinakamababa:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2146,7 +2077,7 @@ msgstr "[ Nailapat ang Custom na Graph List - I-filter MULA sa List ]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Nailapat ang Custom na Graph List - Nagfi-filter mula sa List ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Petsa"
 
@@ -2193,6 +2124,10 @@ msgstr "Pamagat"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Kabuuang Row"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Patayong Label"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2350,6 +2285,11 @@ msgstr "Pamamahala ng Graph [ Hindi Batay sa Device ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Source ng Graph"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Graph Template"
 
 #: graphs.php
 #, php-format
@@ -2526,6 +2466,15 @@ msgstr "Mula roon ay makakakuha ka ng karagdagang impormasyon."
 msgid "Graph Template Based"
 msgstr "Batay sa Graph Template"
 
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Pangalan ng Graph Template"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Mga Graph Template"
+
 #: graphs_new.php
 msgid "Graph Types"
 msgstr "Mga Uri ng Graph"
@@ -2548,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Mga Bagong Graph para sa [ Lahat ng Device ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Mga Row"
 
@@ -2888,6 +2837,10 @@ msgid "Aggregate"
 msgstr "Pinagsama"
 
 #: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Mga Aggregate Template"
+
+#: include/global_arrays.php
 msgid "Alert Incidents"
 msgstr "Mga Alert Incident"
 
@@ -2997,7 +2950,7 @@ msgstr "Awtomasyon"
 msgid "Base Graph Order"
 msgstr "Pagkakasunod-sunod ng Base Graph"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Katayuan ng Boost"
 
@@ -3056,10 +3009,6 @@ msgstr "Klasiko"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "I-clear ang Log"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "I-clear ang User Log"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3202,7 +3151,7 @@ msgstr "Hindi nakita ang mga Data Collector sa pagtatangkang mag-synchronize"
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "Na-synchronize ang mga Data Collector para sa offline na operasyon"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "Mga Data Collector"
 
@@ -3343,8 +3292,8 @@ msgstr "Na-update ang Device Template.  Tandaang I-sync ang mga Device para maip
 msgid "Device Templates"
 msgstr "Mga Device Template"
 
-#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Mga Device"
 
@@ -3506,6 +3455,10 @@ msgstr "Aleman"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Graph"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Mga Graph Item Input"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -3842,10 +3795,6 @@ msgstr "Ilista ang mga Hindi Ginagamit na File"
 #: include/global_arrays.php
 msgid "Load Balancer"
 msgstr "Tagabalanse ng Load"
-
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "Pangangasiwa ng Log"
 
 #: include/global_arrays.php
 msgid "Log Viewing"
@@ -4230,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4303,7 +4252,7 @@ msgstr "Matagumpay na Na-save. Nai-replicate ang mga setting sa mga Remote Data 
 msgid "Script Query"
 msgstr "Script Query"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Script Server"
 
@@ -4445,10 +4394,6 @@ msgstr "TCP Ping Sarado"
 msgid "Take Ownership"
 msgstr "Angkinin ang Pagmamay-ari"
 
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Teknikal na Suporta"
-
 #: include/global_arrays.php
 msgid "Telco Related"
 msgstr "May Kaugnayan sa Telco"
@@ -4456,6 +4401,11 @@ msgstr "May Kaugnayan sa Telco"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Editor ng Template"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Mga Template"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -4611,7 +4561,7 @@ msgstr "Hindi Nakatalaga"
 msgid "Unexpected error occurred"
 msgstr "Nagkaroon ng hindi inaasahang error"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Walang Limitasyon"
 
@@ -4712,33 +4662,13 @@ msgstr "Bersyon %d"
 msgid "Vietnamese"
 msgstr "Biyetnames"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Tingnan ang Data Query Cache"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Tingnan ang Log"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Tingnan ang Poller Cache"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "Tingnan ang SNMP Agent Cache"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Tingnan ang SNMP Agent Notification Log"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Tingnan ang mga SNMP Notification Receiver"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Tingnan ang User Log"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -5113,7 +5043,7 @@ msgstr "Isang Email Address kung saan maaaring makontak ang User."
 msgid "Any named color should be read only."
 msgstr "Dapat read only ang anumang pinangalanang kulay."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Realm ng Authentication"
 
@@ -5328,7 +5258,7 @@ msgid "Default Timespan"
 msgstr "Default na Timespan"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: managers.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Paglalarawan"
 
@@ -5421,7 +5351,7 @@ msgstr "Panlabas na ID"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "External ID para sa pag-uugnay ng data ng Kadupul sa mga external monitoring system."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Pangalan ng Field"
 
@@ -5514,7 +5444,7 @@ msgstr "Mga Opsyon sa Grid"
 msgid "Header Type"
 msgstr "Uri ng Header"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Heartbeat"
 
@@ -5526,8 +5456,8 @@ msgstr "Taas (--height)"
 msgid "Hex Value"
 msgstr "Halagang Hex"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "Pangalan ng Host"
 
@@ -5704,6 +5634,11 @@ msgstr "Maramihang Instance"
 msgid "Must Change Password at Next Login"
 msgstr "Dapat Palitan ang Password sa Susunod na Pag-login"
 
+#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
+#: user_domains.php
+msgid "Name"
+msgstr "Pangalan"
+
 #: include/global_form.php
 msgid "New Profile"
 msgstr "Bagong Profile"
@@ -5720,7 +5655,7 @@ msgstr "Walang Gridfit (--no-gridfit)"
 msgid "Not Selected"
 msgstr "Hindi Napili"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "Mga Tala"
 
@@ -6328,7 +6263,7 @@ msgstr "Pinapantay ng paggamit ng Slope Mode ang hugis ng mga graph kapalit ng k
 msgid "VDEF Function"
 msgstr "Function ng VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Halaga"
 
@@ -6436,7 +6371,7 @@ msgstr "%d Column"
 msgid "%d High/Low Samples"
 msgstr "%d Mataas/Mababang Sample"
 
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d Minuto"
@@ -7233,7 +7168,7 @@ msgstr "Ilagay ang primary DNS IP Address na gagamitin para sa mga reverse looku
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Ilagay ang secondary DNS IP Address na gagamitin para sa mga reverse lookup."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Mga Error"
 
@@ -7537,7 +7472,7 @@ msgstr "Kung pipiliin mo ang opsyon na ito, susuriin ng Kadupul ang output na lu
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Kung nais mong ganap na ihinto ang proseso ng polling, alisan ng check ang kahon na ito."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Pag-cache ng Larawan"
 
@@ -8017,11 +7952,11 @@ msgstr "Proxy Server ng RRDtool"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "Proxy Server ng RRDtool - Backup"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "Bersyon ng RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "Fingerprint ng RSA"
 
@@ -8393,7 +8328,7 @@ msgstr "Alisin ang mga Domain sa mga Dropdown ng Device"
 msgid "Structure RRDfile Paths"
 msgstr "Istruktura ng mga Path ng RRDfile"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Buod"
 
@@ -9102,7 +9037,7 @@ msgstr "Porsyento ng Pagkakaiba"
 msgid "Visual"
 msgstr "Biswal"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Mga Babala"
 
@@ -9315,7 +9250,7 @@ msgstr "Gumawa ng Tree Rule (Device)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Gumawa ng Tree Rule (Graph)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Paglalarawan ng Device"
 
@@ -9331,7 +9266,7 @@ msgstr "Status ng Device"
 msgid "Device Template Name"
 msgstr "Pangalan ng Device Template"
 
-#: lib/api_automation.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Down"
 msgstr "Hindi Gumagana"
 
@@ -9425,7 +9360,7 @@ msgstr "Padron"
 msgid "Propagate Change"
 msgstr "I-propagate ang Pagbabago"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "Bumabawi"
 
@@ -9456,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "Walang mga Object na tumutugma sa panuntunang ito."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Uri"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Hindi Alam"
 
@@ -9665,7 +9599,7 @@ msgstr "%s Byte"
 msgid "%s KBytes"
 msgstr "%s KByte"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MByte"
@@ -9682,7 +9616,7 @@ msgstr " - Admin na Walang Filter"
 msgid " - Admin view"
 msgstr " - Tanaw ng Admin"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI NOTE: Nilinis ang Kadupul Log mula sa Web Management Interface."
@@ -9699,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "I-click ang 'Magpatuloy' upang i-purge ang Log File.<br><br><br>Tandaan: Kung nakatakda ang logging sa parehong Kadupul at Syslog, mananatili ang impormasyon ng log sa Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Pag-debug"
 
@@ -9715,7 +9649,7 @@ msgstr "Pagpapakita"
 msgid "Does Not Match"
 msgstr "Hindi Tumutugma"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Mga Entry"
 
@@ -9723,7 +9657,7 @@ msgstr "Mga Entry"
 msgid "Errors++"
 msgstr "Mga Error++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Talaksan"
 
@@ -9731,7 +9665,7 @@ msgstr "Talaksan"
 msgid "Head Lines"
 msgstr "Mga Linya sa Simula"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Mga Log Filter"
 
@@ -9749,7 +9683,7 @@ msgstr "Log [Kabuuang mga Linya: %d %s - Unfiltered]"
 msgid "Matches"
 msgstr "Tumutugma"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Pinakabago Muna"
 
@@ -9757,15 +9691,15 @@ msgstr "Pinakabago Muna"
 msgid "Non Stats"
 msgstr "Hindi Istatistika"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Pinakaluma Muna"
 
-#: lib/clog_webapi.php managers.php
+#: lib/clog_webapi.php
 msgid "Purge"
 msgstr "I-purge"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "I-purge ang Log"
 
@@ -9773,16 +9707,15 @@ msgstr "I-purge ang Log"
 msgid "Recaches"
 msgstr "Mga Recache"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "I-refresh"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "Mga SQL Call"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Mga Istatistika"
 
@@ -9790,7 +9723,7 @@ msgstr "Mga Istatistika"
 msgid "System Device"
 msgstr "Device ng Sistema"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Mga Linya sa Dulo"
 
@@ -10382,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "Paraan: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: pollers.php user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -10619,11 +10552,11 @@ msgstr "Isara"
 msgid "Compact Mode"
 msgstr "Compact na Mode"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "Nabigo ang Koneksyon"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "Matagumpay ang Koneksyon"
 
@@ -10768,7 +10701,7 @@ msgstr "Kills Bawat RRA"
 msgid "Light Color Mode"
 msgstr "Mode ng Maliwanag na Kulay"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "Mga Log"
 
@@ -10933,7 +10866,7 @@ msgstr "Mga Timestamp"
 msgid "Use System Color"
 msgstr "Gamitin ang System Color"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Gumagamit"
 
@@ -11103,7 +11036,7 @@ msgstr "Mga Graph Item [Template: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Graph [Template: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Agwat"
 
@@ -11330,6 +11263,10 @@ msgid "Graph Columns"
 msgstr "Mga Column ng Graph"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Taas ng Graph"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Naka-link na Graph"
 
@@ -11348,6 +11285,10 @@ msgstr "Tree ng Graph"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Branch ng Graph Tree"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Lapad ng Graph"
 
 #: lib/html_reports.php
 #, php-format
@@ -11931,7 +11872,7 @@ msgstr "Piliin ito para sa Primary na site."
 msgid "Cli"
 msgstr "Command Line"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Pagkakasunod-sunod ng Pag-uuri"
 
@@ -12077,7 +12018,7 @@ msgstr "ERROR: Hindi nahanap ang kinakailangang upgrade file para sa v%s."
 msgid "EXAMPLE:"
 msgstr "HALIMBAWA:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Makina"
 
@@ -12273,7 +12214,7 @@ msgstr "Mahigpit na iminumungkahing i-update mo ang iyong config.php upang pagan
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Maaaring pagsamantalahan ang mga Data Input method ng Kadupul na tumatawag ng script sa paraang makakapinsala ang isang hindi administrator sa mga file na pag-aari ng poller account, at kapag pinapatakbo ng isang tao ang Kadupul poller bilang root, maaaring ikompromiso ang operating system na magpapahintulot sa mga umaatake na pagsamantalahan ang iyong imprastraktura."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Bersyon ng Kadupul"
 
@@ -12574,7 +12515,7 @@ msgstr "Hindi maisusulat ang resource"
 msgid "Restart Required"
 msgstr "Kailangan ng Restart"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Format ng Hilera"
 
@@ -12654,7 +12595,7 @@ msgstr "Mga Table"
 msgid "Template Setup"
 msgstr "Setup ng Template"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "Subukan ang Koneksyon"
 
@@ -12854,7 +12795,7 @@ msgstr "I-upgrade mula <strong>%s</strong> patungong <strong>%s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Nag-a-upgrade mula v%s (DB %s) patungong v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "BABALA:"
 
@@ -14147,7 +14088,7 @@ msgstr "Mag-logout sa Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Pakisara ang iyong browser o %sMag-login Muli%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Bersyon %s"
@@ -14163,130 +14104,6 @@ msgstr "Na-log out ka sa Kadupul dahil sa session timeout."
 #: logout.php
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "Na-log out ka sa Kadupul dahil sa pagsuspinde ng account."
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s Notification Receiver"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "I-click ang 'Magpatuloy' upang burahin ang sumusunod na Notification Receiver"
-msgstr[1] "I-click ang 'Magpatuloy' upang burahin ang mga sumusunod na Notification Receiver"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "I-click ang 'Magpatuloy' upang ihinto ang pag-forward ng mga sumusunod na Notification Object sa Notification Receiver na ito."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "I-click ang 'Magpatuloy' upang i-disable ang sumusunod na Notification Receiver"
-msgstr[1] "I-click ang 'Magpatuloy' upang i-disable ang mga sumusunod na Notification Receiver"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "I-click ang 'Magpatuloy' upang i-enable ang sumusunod na Notification Receiver"
-msgstr[1] "I-click ang 'Magpatuloy' upang i-enable ang mga sumusunod na Notification Receiver"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "I-click ang 'Magpatuloy' upang i-forward ang mga sumusunod na Notification Object sa Notification Receiver na ito."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "I-disable ang mga Notification Object"
-
-#: managers.php
-msgid "Id"
-msgstr "ID"
-
-#: managers.php
-msgid "Kind"
-msgstr "Uri"
-
-#: managers.php utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: managers.php utilities.php
-msgid "Max-Access"
-msgstr "Pinakamataas na Access"
-
-#: managers.php
-msgid "Monitored"
-msgstr "Minomonitor"
-
-#: managers.php utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Walang Entry sa SNMP Notification Log"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "Walang SNMP Notification Receiver"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "Walang SNMP Notification"
-
-#: managers.php utilities.php
-msgid "Notification"
-msgstr "Abiso"
-
-#: managers.php
-msgid "Notifications"
-msgstr "Mga Notification"
-
-#: managers.php utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: managers.php utilities.php
-msgid "Purge Notification Log"
-msgstr "Linisin ang Notification Log"
-
-#: managers.php
-msgid "Receivers"
-msgstr "Mga Receiver"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "SNMP Notification Receiver [i-edit: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "SNMP Notification Receiver [bago]"
-
-#: managers.php utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "Mga SNMP Notification Receiver"
-
-#: managers.php utilities.php
-msgid "Severity"
-msgstr "Kalubhaan"
-
-#: managers.php
-msgid "Severity Level"
-msgstr "Antas ng Kalubhaan"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "Nag-expire na ang form ng SNMP Notification Receiver na ito. Buksan muli ang receiver at gamitin ang kasalukuyang form nito."
-
-#: managers.php utilities.php
-msgid "Time"
-msgstr "Oras"
-
-#: managers.php utilities.php
-msgid "Varbinds"
-msgstr "Mga Varbind"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "Dapat kang pumili ng kahit isang notification object."
 
 #: plugins.php
 #, php-format
@@ -14360,364 +14177,6 @@ msgstr "BABALA: Offline o nasa recovery ang pangunahing Kadupul database na %s"
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "BABALA: Natukoy ang Poller Boost Overrun, Posibleng Pag-crash ng Boost Poller"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "Karaniwan/Pinakamataas"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "I-clear ang Istatistika"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "I-clear ang Istatistika para sa Data Collector"
-msgstr[1] "I-clear ang Istatistika para sa mga Data Collector"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "I-click ang 'Magpatuloy' upang I-clear ang Istatistika ng Data Collector para sa Data Collector."
-msgstr[1] "I-click ang 'Magpatuloy' upang I-clear ang Istatistika ng Data Collector para sa mga Data Collector."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "I-click ang 'Magpatuloy' upang I-synchronize ang Remote Data Collector para sa Offline na Operasyon."
-msgstr[1] "I-click ang 'Magpatuloy' upang I-synchronize ang mga Remote Data Collector para sa Offline na Operasyon."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "I-click ang 'Magpatuloy' upang burahin ang sumusunod na Data Collector.  Tandaan, ihihiwalay ang lahat ng device sa Data Collector na ito at ibabalik sa Main Kadupul Data Collector."
-msgstr[1] "I-click ang 'Magpatuloy' upang burahin ang lahat ng sumusunod na Data Collector.  Tandaan, ihihiwalay ang lahat ng device sa mga Data Collector na ito at ibabalik sa Main Kadupul Data Collector."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "I-click ang 'Magpatuloy' upang i-disable ang sumusunod na Data Collector."
-msgstr[1] "I-click ang 'Magpatuloy' upang i-disable ang mga sumusunod na Data Collector."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "I-click ang 'Magpatuloy' upang i-enable ang sumusunod na Data Collector."
-msgstr[1] "I-click ang 'Magpatuloy' upang i-enable ang mga sumusunod na Data Collector."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "Mga Setting ng Pangongolekta"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "Pangalan ng Collector"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "Mga Collector"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "Hostname ng Data Collector"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "Impormasyon ng Data Collector"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "Na-clear ang Istatistika ng Data Collector."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "Burahin ang Data Collector"
-msgstr[1] "Burahin ang mga Data Collector"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "I-disable ang Data Collector"
-msgstr[1] "I-disable ang mga Data Collector"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "I-enable ang Data Collector"
-msgstr[1] "I-enable ang mga Data Collector"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "Buong Sync"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Walang Ginagawa"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "Kung gumagamit ng SSL ang remote database sa pagkonekta, lagyan ng tsek ang checkbox sa ibaba."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "Huling Natapos"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "Huling Sync"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "Huling Update"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "Bagong Data Collector"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "Bago/Idle"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "Walang Nahanap na Data Collector"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "Mga tala para sa Database ng Data Collector na ito."
-
-#: pollers.php
-msgid "Pollers"
-msgstr "Mga Poller"
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "Oras ng Polling"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Proc/Thread"
-
-#: pollers.php
-msgid "Processes"
-msgstr "Mga Proseso"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "Dapat makapag-ugnayan ang mga Remote Data Collector sa Main Data Collector, at vice versa.  Gamitin ang button na ito upang beripikahin na makakapag-ugnayan ang Main Data Collector sa Remote Data Collector na ito."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "Koneksyon sa Remote Database"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "Pangalan ng Remote Database"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "Password ng Remote Database"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "Port ng Remote Database"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "Mga Muling Pagsubok sa Remote Database"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "SSL ng Remote Database"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "SSL Authority ng Remote Database"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "SSL Certificate ng Remote Database"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "SSL Key ng Remote Database"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "User ng Remote Database"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "Tumatakbo"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "Mga Kuha ng SNMP"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "Mga Script"
-
-#: pollers.php
-msgid "Servers"
-msgstr "Mga Server"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "Site [i-edit: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "Site [bago]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "Agwat ng Pag-sync"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "Subukan ang Koneksyon sa Database"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "Ang Average at Maximum na timing ng Collector para sa Data Collector na ito."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "Ang Hostname kung saan tumatakbo ang Data Collector."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "Ang Pangalan ng Data Collector na ito."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "Ang Bilang ng mga Poller Process at Thread para sa Data Collector na ito."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "Ang Katayuan ng Data Collector na ito."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "Ang TCP port na gagamitin upang kumonekta sa remote database."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "Ang TimeZone para sa Data Collector."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "Ang file na naglalaman ng SSL Certificate Authority na gagamitin upang kumonekta sa remote database.  Ito ay opsyonal na parameter na maaaring hingin ng provider ng database kung sinimulan nila ang SSL gamit ang --ssl-mode=VERIFY_CA na opsyon."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "Ang file na naglalaman ng SSL Certificate na gagamitin upang kumonekta sa remote database."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "Ang file na naglalaman ng SSL Key na gagamitin upang kumonekta sa remote database."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "Ang hostname para sa remote database server."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Ang hostname para sa Data Collector na ito.  Maaaring kailanganin itong maging Fully Qualified Domain name upang makontak ito ng mga remote Poller para sa mga gawain gaya ng re-indexing, Real-time graphing, atbp."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "Ang huling oras ng pangongolekta ng data para sa Data Collector na ito."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "Ang huling pagkakataong nag-check in ang Data Collector na ito sa pangunahing site ng Kadupul."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "Ang huling pagkakataong nakumpleto ang Data Collector na ito."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "Ang huling pagkakataong ganap na na-sync ang Data Collector na ito sa pangunahing site ng Kadupul."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "Ang pangalan ng remote database."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "Ang bilang ng mga proseso ng Data Collector na gagamitin sa pag-spawn."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "Ang bilang ng mga Device na nauugnay sa Data Collector na ito."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "Ang bilang ng SNMP gets na nauugnay sa Collector na ito."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Ang bilang ng Spine Thread na gagamitin bawat proseso ng Data Collector."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "Ang bilang ng mga tawag sa script na nauugnay sa Data Collector na ito."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "Ang bilang ng mga tawag sa script server na nauugnay sa Data Collector na ito."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "Ang bilang ng beses na susubukang muling kumonekta sa remote database."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "Ang polling sync interval na ginagamit.  Makakaapekto ang setting na ito sa kung gaano kadalas sinusuri at ina-update ang poller na ito."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "Ang pangunahing pangalan para sa Data Collector na ito."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "Ang natatanging id na nauugnay sa Data Collector na ito."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "Ang user name na gagamitin upang kumonekta sa remote database."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "Ang password ng user na gagamitin upang kumonekta sa remote database."
-
-#: pollers.php
-msgid "Threads"
-msgstr "Mga Thread"
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "TimeZone"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "BABALA: Hindi ligtas ang paggamit ng Hostname ng Data Collector na '%s'!  Gumamit ng fully qualified domain name o IP address upang maiwasang ma-access ng mga katumbas na host mula sa ibang domain ang serbisyong ito"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "Nagamit mo na ang database hostname na '%s'.  Mangyaring maglagay ng database hostname na hindi duplicate."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "Nagamit mo na ang hostname na '%s'.  Mangyaring maglagay ng hostname na hindi duplicate."
 
 #: sites.php
 msgid "0 - 23"
@@ -15865,805 +15324,6 @@ msgstr "Pamamahala ng User Group [bago]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Ang gagawin kapag nag-login ang isang User mula sa User Group na ito."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f porsyento ng update frequency)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d Byte"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d minuto"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d segundo"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Inalis ang User)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Aksyon"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Aksyon[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Payagan ang search term na isama ang index column"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Pinapahintulutan ang mga Administrator na i-browse ang user log.  Maaari ring mag-filter at mag-export ng log ang mga Administrator."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Pinapahintulutan ang mga Administrator na pamahalaan ang mga SNMP notification receiver."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Tinatayang Nasa Proseso:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Ipinapalagay ang 100 ekstrang koneksyon para sa mga user ng Web page at iba pang koneksyon."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Mga Pagtatangka"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Avg na Bytes/Record:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Avg na Haba ng Row"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "On-demand na Pag-update ng Boost:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Mga Istatistika ng Boost Storage"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Mga Boost Utility"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Direktoryo ng Cache:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Laki ng mga Naka-cache na File:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Mga Naka-cache na File:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Formula ng Kalkulasyon"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Hindi mabuksan ang directory"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "ChangeLog"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "I-clear"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "I-clear ang Kadupul Log"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Data ng Column"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Komento"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Komunidad:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Mga Sabay-sabay na Proseso"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Mga Sabay-sabay na Proseso:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Mga Setting ng Configuration"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Naka-configure"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Kasalukuyang Boost Status"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Kasalukuyang Laki ng Boost Table:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Haba ng Data"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Mga Item ng Data Query Cache"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Pangalan ng Data Query"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "Nilinis ang Istatistika ng Data Source."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Mga Utility ng Istatistika ng Data Source"
-
-#: utilities.php
-msgid "Database"
-msgstr "Database"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Engine ng Database:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Mga Setting ng Database"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Katayuan ng Database"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Nabura/Di-wasto"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Mga Detalyadong Istatistika ng Runtime"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Magkaibang bersyon ng Kadupul at Spine!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "HINDI Umiiral ang Directory!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Pagkakasunod-sunod ng Display"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "ERROR: Hindi lumalampas sa naka-configure na bersyon ang naka-install na bersyon ng RRDtool.<br>Mangyaring bisitahin ang %s at piliin ang tamang RRDtool Utility Version."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "ERROR: Hindi sinusuportahan ng RRDtool 1.2.x+ ang GIF image format, ngunit may %d graph at/o template na may GIF bilang image format."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Maaaring gumamit ang bawat browser tab ng hanggang 10 koneksyon depende sa browser."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Error: Hindi ma-clear ang log, hindi umiiral ang file."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Error: Hindi ma-clear ang log, walang pahintulot sa pagsulat."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Tinatayang Maximum na Record:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Nabigo"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Halaga ng Field"
-
-#: utilities.php
-msgid "Found"
-msgstr "Nahanap"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Pangkalahatang Impormasyon"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Pumunta"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "Address ng IP"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Katayuan ng Image Caching:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Isama ang Index"
-
-#: utilities.php
-msgid "Index"
-msgstr "Indeks"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Haba ng Index"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Naka-install. <span class=\"deviceDown\">Tandaan: Kung plano mong gamitin ang SNMPv3, dapat mong alisin ang php-snmp at gamitin ang Net-SNMP toolset.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Lubos na iminumungkahing baguhin ang memory_limit sa iyong php.ini sa %s o mas mataas."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Na-clear ang Kadupul Log"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul OS"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Mga Kadupul System Utility"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Pahina ng teknikal na suporta ng Kadupul.  Ginagamit ng mga developer at tagapagbigay ng teknikal na suporta upang tumulong sa mga isyu sa Kadupul.  Kasama ang mga pagsusuri para sa mga karaniwang isyu sa configuration."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Huling Oras ng Pagtatapos:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Tagal ng Huling Takbo:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Mga Istatistika ng Huling Takbo"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Huling Oras ng Simula:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Local Server: Kasalukuyan: %s, Min na Kailangan: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Mga Log Entry"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Log [Kabuuang Linya: %d - Ipinapakita ang Lahat ng Item]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Log [Kabuuang Linya: %d - Nakatago ang mga Hindi Tumutugmang Item]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBytes"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Main Server: Kasalukuyan: %s, Min na Kailangan: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Max na Pinapayagang Laki ng Boost Table:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Pinakamataas na Posibleng Memory ng Koneksyon"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Pinakamataas na Posibleng Core Memory"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "Pinakamataas na OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Max na Pinapayagang Memory ng Poller:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Max na Haba ng Record:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Max na Thread"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Pinakamataas na Posibleng Kabuuang Memory"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Maximum na Pinapayagang Runtime:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Maximum na Record:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Minimum na Koneksyon:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "Impormasyon ng MySQL Table - Mga Sukat sa KBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "Mga Istatistika ng Memory ng MySQL/MariaDB (Pinagmulan: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "Hindi Naka-install ang NET-SNMP o hindi nakatakda ang mga path nito.  Mangyaring i-install kung nais mong mag-monitor ng mga device na may SNMP."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "Bersyon ng NET-SNMP"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "TANDAAN: Sa malalaking sistema, maaaring abutin ng ilang minuto hanggang oras bago makumpleto ang command na ito kaya hindi dapat patakbuhin mula sa Kadupul UI.  Maaari mo lamang patakbuhin ang 'php -q cli/rebuild_poller_cache.php --help' sa command line para sa karagdagang impormasyon."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Pangalan: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Hindi Pa Tumatakbo"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Susunod na Oras ng Simula:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Walang item na ipo-poll"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "Hindi Naka-install"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "Mga OID"
-
-#: utilities.php
-msgid "Other"
-msgstr "Iba Pa"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Babala sa Overrun"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "Impormasyon ng PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "Impormasyon ng PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Impormasyon ng PHP Module"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "Mga PHP Server"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "Bersyon ng PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "Inirerekomenda ang PHP Version 5.5.0+ dahil sa suporta sa malakas na password hashing."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "uname ng PHP"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Peak na Memory ng Poller:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Pangangasiwa ng Poller Cache"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Mga Item ng Poller Cache"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Impormasyon ng Poller"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Mga Istatistika ng Nakaraang Runtime"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Mga Timer ng Nakaraang Runtime:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Proseso: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Mga Proseso: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "I-purge"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "I-purge ang Istatistika ng Data Source"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "I-purge ang User Log"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Pangalan ng Query"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Mga Boost Record na Nasa Queue:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "Mga RRD Update:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "Mga RRD Utility"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "Tagasuri ng RRDfile"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "Tagalinis ng RRDfile"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Muling Buuin ang Poller Cache"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Muling Buuin ang Resource Cache"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Muling Buuin ang SNMP Agent Cache"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Tagatanggap"
-
-#: utilities.php
-msgid "Records"
-msgstr "Mga Record"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Mga Record: %s (mga hilera ng ds), Oras: %s (seg), GetRows: %s (seg), ResultsCycle: %s (seg), FileAndTemplate: %s (seg), LastUpdate: %s (seg), RRDUpdate: %s (seg), Delete: %s (seg)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Bawasan ang Memory ng MySQL/MariaDB sa mas mababa sa 80% ng System Memory.  Magtabi ng karagdagang Cache Memory para sa mga RRDfile kung nasa parehong sistema ang Database at mga RRDfile.  Tingnan ang Core at Client Totals sa ibaba para sa paliwanag sa paraan ng kalkulasyon."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Bawasan ang Kabuuang Client Memory"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Bawasan ang Kabuuang Core Memory"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Agwat ng Pag-refresh"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Natitirang Data Source:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Resulta"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Configuration ng Run Time"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Mga Tumatakbong Proseso:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "Cache ng SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "Log ng Abiso ng SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "Mga SNMP Agent Utility"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "Bersyon ng SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Eskalar"
-
-#: utilities.php
-msgid "Script"
-msgstr "Skrip"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Script Server:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Hangganan ng Oras ng Skrip"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Skrip:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Antas ng Kalubhaan: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Status: <span class=\"deviceRecovering\"><b>Naka-idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Status: <span class=\"deviceUp\"><b>Tumatakbo</b></span>, Natitira: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Tagumpay - Password"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Tagumpay - Pagpalit ng Password"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Tagumpay - Token"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Memorya ng System"
-
-#: utilities.php
-msgid "TBD"
-msgstr "TBD"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Teknikal na Suporta [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "Iniimbak ng Data Query Cache ang impormasyong nakalap mula sa mga uri ng input ng Data Query. Magagamit ang mga halaga mula sa mga field na ito sa text area ng mga Graph para sa mga Legend, Vertical Label, at GPRINT pati na rin sa mga CDEF."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Iniimbak ng Kadupul Log ang mga istatistika, error at iba pang mensahe depende sa mga setting ng sistema.  Magagamit ang impormasyong ito upang tukuyin ang mga problema sa poller at application."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "Muling bubuuin ang Poller Cache kung pipiliin mo ang opsyong ito. Gamitin lamang ang opsyong ito kung sakaling nag-crash ang database at nakararanas ka ng mga isyu pagkatapos ng crash at napatakbo mo na ang mga tool sa pag-aayos ng database.  Bilang alternatibo, kung may problema ka sa isang partikular na Device, i-save lamang muli ang Device na iyon upang muling buuin ang Poller Cache nito.  May katumbas ding command line interface ang command na ito na inirerekomenda para sa malalaking sistema."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "Lilinisin at muling bubuuin ang SNMP cache kung pipiliin mo ang opsyong ito. Tandaan na kailangan ng isa pang pagtakbo ng poller upang lubusang maibalik ang SNMP cache."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Maaaring mag-iba nang malaki ang minimum na kinakailangan kung mabigat ang aktibidad ng pagtingin ng user sa Graph."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Ito ang data na ipinapasa sa poller sa bawat pagtakbo nito. Ang data na ito ay isinasagawa/ini-interpret at ang mga resulta ay ipinapasok sa mga RRDfile para sa paggawa ng graph o sa database para sa pagpapakita."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Pinapahintulutan ka ng menu pick na ito na tingnan ang mga pinakabagong event na hinawakan ng SNMP Agent kaugnay ng mga nakarehistrong notification receiver."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Pinapahintulutan ka ng menu pick na ito na tingnan ang iba't ibang boost setting at istatistika na nauugnay sa kasalukuyang tumatakbong Boost configuration."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Pupurgahin ng menu pick na ito ang lahat ng umiiral na Istatistika ng Data Source mula sa Database.  Kung naka-enable ang Istatistika ng Data Source, magsisimulang mangolekta muli ang Istatistika ng Data Sources sa susunod na pass ng Data Collector."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Ipinapakita nito ang lahat ng object na hinahawakan ng SNMP Agent."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Ang iminumungkahing halaga ng memory na ito ay kinakalkula batay sa bilang ng mga data source na naroroon at gagamitin lamang bilang mungkahi, maaaring mag-iba ang aktwal na halaga sa bawat sistema batay sa mga pangangailangan."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Mga Thread: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Nag-time Out"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Kabuuang Boost Record:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Kabuuang Data Source:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Kabuuang Poller Item:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Kabuuan: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Hindi makuha ang status ng table"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Dalas ng Pag-update:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Gamitin ang utility na ito upang ipakita ang mga problema sa nawawalang rrd file o nawawalang halaga sa mga rrdfile. Kailangan mong i-enable ang rrdcheck sa Configuration->Settings->Data"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Kasaysayan ng Login ng User"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Mga Login ng User"
-
-#: utilities.php
-msgid "User:"
-msgstr "Gumagamit:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Pangalan ng Variable"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Tingnan ang Boost Status"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Kapag nagpapatakbo ng maraming Data Collector sa Kadupul, susubukan ng Kadupul na panatilihin ang estado ng mga pangunahing file sa lahat ng Data Collector.  Kasama rito ang lahat ng core, hindi kaugnay sa pag-install na file ng website at plugin.  Kapag pinilit mo ang muling pagbuo ng Resource Cache, lilinisin ng Kadupul ang local na Resource Cache, at muling bubuuin ito sa susunod na nakaiskedyul na pagsisimula ng poller.  Ipapa-recheck nito sa lahat ng Remote Data Collector ang kanilang mga file ng website at plugin para sa pagkakapare-pareho."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Kapag binura mo ang mga Data Source mula sa Kadupul, hindi awtomatikong inaalis ang kaukulang mga RRDfile.  Gamitin ang utility na ito upang mapadali ang pag-alis ng mga lumang file na ito."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Itinakda mo ang memory limit sa 'unlimited'."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

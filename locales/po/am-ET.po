@@ -99,7 +99,7 @@ msgstr "የጥምር ግራፍ ዳግም ማመንጨት አልተሳካም። �
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "የጥምር ግራፍ ቅንብሮች ሊረጋገጡ አልቻሉም። ሌሎች ቅንብሮች ቀድሞውኑ ተቀምጠው ሊሆን ይችላል፤ እንደገና ከመሞከርዎ በፊት ይገምግሟቸው።"
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "ጥምር ንጥሎች ሊቀመጡ አልቻሉም። ሌሎች የግራፍ ቅንብሮች ቀድሞውኑ ተቀምጠው ሊሆን ይችላል፤ እንደገና ከመሞከርዎ በፊት ይገምግሟቸው።"
 
@@ -107,14 +107,14 @@ msgstr "ጥምር ንጥሎች ሊቀመጡ አልቻሉም። ሌሎች የግ�
 msgid "Align"
 msgstr "አሰልፍ"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "ሁሉም ንጥሎች"
 
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "ማንኛውም"
 
@@ -126,26 +126,23 @@ msgstr "ግራፍ(ፎች) አቁራኝ"
 msgid "Associate with Aggregate"
 msgstr "ከጥምር ጋር አቁራኝ"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ይቅር"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
+#: lib/html_tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "አጽዳ"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "ማጣሪያዎችን አጽዳ"
 
@@ -181,10 +178,9 @@ msgstr "የሚከተሉትን ግራፍ(ፎች) ከጥምሩ ለማላቀቅ '�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "የሚከተሉትን ጥምር ግራፍ(ፎች) በዛፍ ቅርንጫፉ ስር ለማስቀመጥ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "ቀጥል"
 
@@ -200,20 +196,18 @@ msgstr "ወደ መደበኛ ግራፍ(ፎች) ቀይር"
 msgid "Create New Aggregate from Aggregates"
 msgstr "ከጥምሮች አዲስ ጥምር ፍጠር"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "ነባሪ"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "ሰርዝ"
 
@@ -225,7 +219,7 @@ msgstr "ግራፍ(ፎች) ሰርዝ"
 msgid "Destination Branch:"
 msgstr "መድረሻ ቅርንጫፍ:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "ዝርዝሮች"
 
@@ -237,11 +231,10 @@ msgstr "ግራፍ(ፎች) አላቅቅ"
 msgid "Disassociate with Aggregate"
 msgstr "ከጥምር አላቅቅ"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php user_admin.php
 msgid "Go"
 msgstr "ሂድ"
 
@@ -257,7 +250,7 @@ msgstr "የግራፍ ርዕስ"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "ግራፎች"
 
@@ -265,9 +258,8 @@ msgstr "ግራፎች"
 msgid "Hide Item Details"
 msgstr "የንጥል ዝርዝሮችን ደብቅ"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -288,7 +280,7 @@ msgstr "ከታች ያሉትን Aggregate ግራፎች የAggregate አብነት 
 msgid "Included in Aggregate"
 msgstr "በAggregate ውስጥ ተካትቷል"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "ንጥሎች"
 
@@ -304,10 +296,9 @@ msgstr "Aggregate አብነትን እንዲጠቀም አዛውር"
 msgid "New Aggregate"
 msgstr "አዲስ Aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "አይ"
 
@@ -324,7 +315,7 @@ msgstr "ምንም ግራፎች አልተገኙም"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "ምንም"
 
@@ -353,7 +344,7 @@ msgstr "በዛፍ ላይ አስቀምጥ (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "ለመቀጠል እባክዎ 'Return'ን ይጫኑ።"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "የቅድመ-ቅጥያ ምትክ እሴቶች"
 
@@ -376,25 +367,23 @@ msgstr "የሪፖርት ስም"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_tree_rules.php graphs.php
 #: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "ተመለስ"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "ፈልግ"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "ማጣሪያዎችን አዘጋጅ/አድስ"
 
@@ -406,15 +395,14 @@ msgstr "አሳይ"
 msgid "Show Item Details"
 msgstr "የንጥል ዝርዝሮችን አሳይ"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "መጠን"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "አብነት"
 
@@ -446,8 +434,7 @@ msgstr "በአሁኑ ጊዜ ለተመረጡት የቆዩ ጥምሮች የተገ�
 msgid "Timespan"
 msgstr "የጊዜ ክፍተት"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "ጠቅላላ"
 
@@ -459,10 +446,10 @@ msgstr "የግራፍ ማረም ሁነታን አጥፋ"
 msgid "Turn On Graph Debug Mode"
 msgstr "የግራፍ ማረም ሁነታን አብራ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "አዎ"
 
@@ -470,7 +457,7 @@ msgstr "አዎ"
 msgid "You currently have no reports defined."
 msgstr "በአሁኑ ጊዜ የተገለጹ ሪፖርቶች የሉዎትም።"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "እነዚህን ምትክ እሴቶች በጥምር ግራፍ ውስጥ ለቅድመ-ቅጥያ መጠቀም ይችላሉ"
 
@@ -478,70 +465,6 @@ msgstr "እነዚህን ምትክ እሴቶች በጥምር ግራፍ ውስጥ 
 #, php-format
 msgid "[edit: %s]"
 msgstr "[አርትዕ: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "የጥምር አብነት [አርትዕ: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "የጥምር አብነት [አዲስ]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "የጥምር አብነት አልተገኘም።"
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "የጥምር አብነቶች"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "ጥቅም ላይ የዋሉ የጥምር አብነቶች ሊሰረዙ አይችሉም። ጥቅም ላይ የዋለ ማለት በአንድ ጥምር የተጠቀሰ ማለት ነው።"
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "የጥምር ግራፍ ዳግም ማመንጨት አልተሳካም። የአብነት ቅንብሮች ቀድሞውኑ ተቀምጠው ሊሆን ይችላል፤ እንደገና ከመሞከርዎ በፊት ይገምግሟቸው።"
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "የጥምር አብነት ቅንብሮች ሊረጋገጡ አልቻሉም። እንደገና ከመሞከርዎ በፊት የግራፍ ቅንብሮችን ይገምግሙ።"
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "ሊሰረዝ የሚችል"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "የግራፍ አብነት"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "የሚጠቀሙ ግራፎች"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "ግራፎች አሉት"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "ምንም Aggregate አብነቶች አልተገኙም"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "የአብነት ርዕስ"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "አብነቶች"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -753,12 +676,12 @@ msgid "Email Address"
 msgstr "የኢሜይል አድራሻ"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "ሙሉ ስም"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "አጠቃላይ"
 
@@ -848,8 +771,7 @@ msgstr "የደንብ ቅንብሮችን አርትዕ"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "የነቃ"
 
@@ -943,6 +865,166 @@ msgstr "የዛፍ ደንብ ምርጫ [አርትዕ: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "በመሣሪያ አውቶሜሽን በይነገጽ በኩል በእጅ የታከለ።"
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "የውሂብ ምንጭ ስታቲስቲክስ ጸድቷል።"
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "አስተዳዳሪዎች የተጠቃሚ መዝገቡን እንዲያስሱ ያስችላል። አስተዳዳሪዎች መዝገቡን ማጣራት እና ወደ ውጭ መላክም ይችላሉ።"
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "አስተዳዳሪዎች የ SNMP ማሳወቂያ ተቀባዮችን እንዲያስተዳድሩ ያስችላል።"
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "የ Boost መገልገያዎች"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "የተጠቃሚ መዝገብ አጽዳ"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "የውሂብ ምንጭ ስታቲስቲክስ መገልገያዎች"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "የKadupul ስርዓት መገልገያዎች"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "የKadupul ቴክኒካል ድጋፍ ገጽ። በKadupul ውስጥ ያሉ ችግሮችን ለመርዳት በገንቢዎች እና በቴክኒካል ድጋፍ ሰጪዎች ጥቅም ላይ ይውላል። ለተለመዱ የውቅር ችግሮች ፍተሻዎችን ያካትታል።"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "የምዝግብ ማስታወሻ አስተዳደር"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "ማስታወሻ: በትላልቅ ስርዓቶች ላይ ይህ ትዕዛዝ ለማጠናቀቅ ከበርካታ ደቂቃዎች እስከ ሰዓታት ሊወስድ ይችላል እና ስለዚህ ከKadupul UI መሄድ የለበትም። ለተጨማሪ መረጃ በትዕዛዝ መስመሩ ላይ 'php -q cli/rebuild_poller_cache.php --help'ን በቀላሉ ማሄድ ይችላሉ።"
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "የPoller መሸጎጫ አስተዳደር"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "የውሂብ ምንጭ ስታቲስቲክስን አጽዳ"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "የማሳወቂያ ምዝግብ ማስታወሻን አጽዳ"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "የRRD መገልገያዎች"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "RRDfile ፈታሽ"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "RRDfile አጽጂ"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "የPoller መሸጎጫን እንደገና ገንባ"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "የመርጃ መሸጎጫን እንደገና ገንባ"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "የSNMP Agent መሸጎጫን እንደገና ገንባ"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "የSNMP Agent መገልገያዎች"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "የSNMP ማሳወቂያ ተቀባዮች"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "የቴክኒክ ድጋፍ"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "የውሂብ መጠይቅ መሸጎጫ ከውሂብ መጠይቅ ግቤት ዓይነቶች የተሰበሰበ መረጃን ያከማቻል። ከእነዚህ መስኮች የሚገኙ እሴቶች በግራፎች የጽሑፍ ቦታ ውስጥ ለመግለጫዎች፣ ለአቀባዊ መለያዎች እና ለGPRINTS እንዲሁም በCDEFs ውስጥ ሊያገለግሉ ይችላሉ።"
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "የKadupul ምዝግብ ማስታወሻ በሥርዓት ቅንብሮች ላይ በመመስረት ስታቲስቲክስን፣ ስህተትን እና ሌሎች መልዕክቶችን ያከማቻል። ይህ መረጃ ከሰብሳቢው እና ከመተግበሪያው ጋር ያሉ ችግሮችን ለመለየት ሊያገለግል ይችላል።"
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "ይህን አማራጭ ከመረጡ የሰብሳቢ መሸጎጫው እንደገና ይፈጠራል። ይህን አማራጭ የሚጠቀሙት የውሂብ ጎታ ብልሽት ከተከሰተ በኋላ ችግሮች እያጋጠሙዎት ከሆነ እና የውሂብ ጎታ መጠገኛ መሳሪያዎችን ቀድመው ካሄዱ ብቻ ነው። በአማራጭ፣ ከተወሰነ መሣሪያ ጋር ችግር ካለብዎት፣ የሰብሳቢ መሸጎጫውን እንደገና ለመገንባት ያንን መሣሪያ እንደገና ያስቀምጡ። እንዲሁም ለትላልቅ ሥርዓቶች የሚመከር ከዚህ ትዕዛዝ ጋር ተመጣጣኝ የትዕዛዝ መስመር በይነገጽ አለ።"
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "ይህን አማራጭ ከመረጡ የSNMP መሸጎጫው ይጸዳል እና እንደገና ይፈጠራል። የSNMP መሸጎጫውን ሙሉ በሙሉ ወደነበረበት ለመመለስ ሌላ የሰብሳቢ ሩጫ እንደሚያስፈልግ ልብ ይበሉ።"
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "ይህ ሰብሳቢው በሚሰራበት እያንዳንዱ ጊዜ የሚተላለፈው ውሂብ ነው። ይህ ውሂብ በተራው ይፈጸማል/ይተረጎማል እና ውጤቶቹ ለግራፍ ማውጣት ወደ RRDfiles ወይም ለማሳየት ወደ የውሂብ ጎታው ይገባሉ።"
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "ይህ የምናሌ ምርጫ ከተመዘገቡት የማሳወቂያ ተቀባዮች ጋር በተያያዘ የSNMP ወኪል ያስተናገዳቸውን የቅርብ ጊዜ ክስተቶችን እንዲመለከቱ ያስችልዎታል።"
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "ይህ የምናሌ ምርጫ አሁን ከሚሰራው የBoost ውቅር ጋር የተያያዙ የተለያዩ የboost ቅንብሮችን እና ስታቲስቲክስን እንዲመለከቱ ያስችልዎታል።"
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "ይህ የምናሌ ምርጫ ሁሉንም ነባር የውሂብ ምንጭ ስታቲስቲክስ ከውሂብ ጎታው ያጸዳል። የውሂብ ምንጭ ስታቲስቲክስ ከነቃ፣ የውሂብ ምንጮች ስታቲስቲክስ በሚቀጥለው የውሂብ ሰብሳቢ ዙር ላይ መሰብሰብን እንደገና ይጀምራል።"
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "ይህ በSNMP ወኪል የሚስተናገዱ ሁሉንም ነገሮች ያሳያል።"
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "የጎደሉ rrd ፋይሎችን ወይም በrrdfiles ውስጥ የጎደሉ እሴቶችን ችግሮች ለማሳየት ይህን መገልገያ ይጠቀሙ። በውቅር->ቅንብሮች->ውሂብ ውስጥ rrdcheck ን ማንቃት ያስፈልግዎታል"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "የBoost ሁኔታን ይመልከቱ"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "የውሂብ መጠይቅ መሸጎጫን ይመልከቱ"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "የሰብሳቢ መሸጎጫን ይመልከቱ"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "የSNMP ወኪል መሸጎጫን ይመልከቱ"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "የSNMP ወኪል ማሳወቂያ ምዝግብ ማስታወሻን ይመልከቱ"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "የተጠቃሚ ምዝግብ ማስታወሻን ይመልከቱ"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "በKadupul ውስጥ ብዙ የውሂብ ሰብሳቢዎችን ሲያንቀሳቅሱ፣ Kadupul በሁሉም የውሂብ ሰብሳቢዎች ላይ ለቁልፍ ፋይሎች ሁኔታን ለመጠበቅ ይሞክራል። ይህ ሁሉንም ዋና፣ ከመጫን ጋር ያልተያያዙ የድረ-ገጽ እና የተሰኪ ፋይሎችን ያካትታል። የግብዓት መሸጎጫ ዳግም ግንባታን ሲያስገድዱ፣ Kadupul አካባቢያዊውን የግብዓት መሸጎጫ ያጸዳል፣ እና በሚቀጥለው የታቀደ የሰብሳቢ ጅምር ላይ እንደገና ይገነባዋል። ይህ ሁሉም የርቀት የውሂብ ሰብሳቢዎች የድረ-ገጽ እና የተሰኪ ፋይሎቻቸውን ወጥነት እንደገና እንዲፈትሹ ያነሳሳል።"
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "የውሂብ ምንጮችን ከKadupul ሲሰርዙ፣ ተጓዳኝ RRDfiles በራስ-ሰር አይወገዱም። እነዚህን የቆዩ ፋይሎች ማስወገድን ለማመቻቸት ይህን መገልገያ ይጠቀሙ።"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1246,13 +1328,11 @@ msgid "White List Verification Succeeded."
 msgstr "የተፈቀደ ዝርዝር ማረጋገጫ ተሳክቷል።"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d ደቂቃዎች"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d ሰከንዶች"
@@ -1280,7 +1360,7 @@ msgstr "ጥምሮች"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "ሁሉም"
 
@@ -1362,12 +1442,12 @@ msgstr "የውሂብ ምንጭ ንጥል %s"
 msgid "Data Source Item Fields"
 msgstr "የውሂብ ምንጭ ንጥል መስኮች"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "የውሂብ ምንጭ ስም"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "የውሂብ ምንጮች"
 
@@ -1393,6 +1473,10 @@ msgstr "የውሂብ አብነት ምርጫ [አርትዕ: %s]"
 msgid "Data Template Selection [new]"
 msgstr "የውሂብ አብነት ምርጫ [አዲስ]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "ሊሰረዝ የሚችል"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1413,12 +1497,11 @@ msgstr[1] "እነዚህን የውሂብ ምንጮች የሚጠቅሱ ሁሉን�
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "መሣሪያ"
 
-#: data_sources.php include/global_arrays.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disable"
 msgstr "አቦዝን"
 
@@ -1434,8 +1517,8 @@ msgstr "የውሂብ ምንጭን አቦዝን።"
 
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "የቦዘነ"
 
@@ -1453,8 +1536,7 @@ msgid "Edit Graph: '%s'."
 msgstr "ግራፍ አርትዕ: '%s'።"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "አንቃ"
 
@@ -1545,8 +1627,7 @@ msgid "Selected Data Template"
 msgstr "የተመረጠ የውሂብ አብነት"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php pollers.php
-#: user_admin.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "ሁኔታ"
 
@@ -1682,7 +1763,7 @@ msgstr "ጥቅም ላይ የዋሉ የውሂብ አብነቶች ሊሰረዙ አ
 msgid "Delete Data Template(s)"
 msgstr "የውሂብ አብነት(ቶች) ሰርዝ"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "አባዛ"
 
@@ -1755,7 +1836,7 @@ msgstr "ይህ እሴት ከመሣሪያው የመነጨ እና ተነባቢ-ብ
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "ይህ እሴት ከመሣሪያው የመነጨ ወይም ወሳኝ የውሂብ መጠይቅ ግንኙነቶችን የሚከታተል ልዩ የውሂብ መጠይቅ ነገር በመሆኑ ተሰናክሏል።"
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "የርዕስ ቅርጸት:"
 
@@ -1861,160 +1942,6 @@ msgstr "የምስል መሸጎጫ ማውጫው ሊጻፍበት አይችልም�
 msgid "Thumbnails"
 msgstr "ድንክዬዎች"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "ቅንብሮችን ቀይር"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "በግራፍ መፍጠር ወቅት ተጠቃሚው በቀኝ ያለውን እሴት እንዲሽር መፍቀድ ከፈለጉ ይህንን አመልካች ሳጥን ምልክት ያድርጉ።"
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "የሚከተሉትን የግራፍ አብነት(ቶች) ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ። ከአብነት(ቶቹ) ጋር የተቆራኘ ማንኛውም ግራፍ(ፎች) ነጠላ ግራፍ(ፎች) ይሆናሉ።"
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "የሚከተሉትን የግራፍ አብነት(ቶች) ለማባዛት 'ቀጥል' የሚለውን ጠቅ ያድርጉ። ለአዲሶቹ የግራፍ አብነት(ቶች) የርዕስ ቅርጸቱን በአማራጭ መቀየር ይችላሉ።"
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "በግራፎችዎ እና በተመረጡት የግራፍ አብነት(ቶች) መካከል ሙሉ ማስመርን ለማከናወን 'ቀጥል' የሚለውን ጠቅ ያድርጉ። የግራፍ ንጥሎች ከግራፍ አብነቱ ጋር የማይዛመዱበት ሁኔታ ብቻ ካለዎት፣ በጣም ያነሰ ጊዜ ስለሚወስድ መጀመሪያ የፈጣን ማስመር ግራፎች አማራጭን ይሞክሩ። ብዙ የግራፍ አብነት ስሪቶች ያሏቸው ግራፎች ካሉዎት እና ሁሉንም በመልክ የተለመዱ ለማድረግ ከፈለጉ ይህ ተግባር አስፈላጊ ነው።"
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "ለሚከተሉት የግራፍ አብነት(ቶች) የግራፎችዎን ፈጣን ማስመር ለማከናወን 'ቀጥል' የሚለውን ጠቅ ያድርጉ። ግራፎችዎ ከግራፍ አብነትዎ ጋር የማይዛመዱ የግራፍ ንጥሎች ካሏቸው ይህንን አማራጭ ይጠቀሙ። ይህ አማራጭ ካልሰራ፣ ለማጠናቀቅ ተጨማሪ ጊዜ የሚወስደውን ሙሉ የማስመር ግራፎች አማራጭን ይጠቀሙ።"
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "የሚከተሉትን የግራፍ አብነት(ቶች) እና ግራፍ(ፎች) ከታች ወዳለው ቁመት እና ስፋት መጠን ለመቀየር 'ቀጥል' የሚለውን ጠቅ ያድርጉ። ከታች ያሉት ነባሪዎች በቅንብሮች ውስጥ ይጠበቃሉ።"
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "የግራፍ አብነት(ቶች) ሰርዝ"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "የግራፍ አብነት(ቶች) አባዛ"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "ግራፎችን ሙሉ በሙሉ አመሳስል"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "የግራፍ ቁመት"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "የግራፍ ንጥል ግቤቶች"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "የግራፍ አብነት ንጥሎች [አርትዕ: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "የግራፍ አብነት ስም"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "የግራፍ አብነት አማራጮች"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "የግራፍ አብነት [አርትዕ: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "የግራፍ አብነት [አዲስ]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "የግራፍ አብነት አልተገኘም።"
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "የግራፍ አብነቶች"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "ጥቅም ላይ የዋሉ የግራፍ አብነቶች ሊሰረዙ አይችሉም። ጥቅም ላይ የዋለ ማለት በግራፍ የተጠቀሰ ማለት ነው።"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "የግራፍ ስፋት"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "የምስል ቅርጸት"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "ስም"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "ምንም የግራፍ አብነቶች አልተገኙም"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "ምንም ግቤቶች የሉም"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "ግራፎችን በፍጥነት አመሳስል"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "የተመረጡ የግራፍ አብነት(ቶች) መጠን ቀይር"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "የግራፍ አብነት '%s' ማመሳሰል %s ጥገናዎችን አስገኝቷል!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "የግራፍ አብነት '%s' ማመሳሰል ምንም ጥገና አላስገኘም።"
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "ግራፎችን ከግራፍ አብነት(ቶች) ጋር አመሳስል"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "ለሚፈጠሩት ግራፎች ነባሪ የምስል ቅርጸት።"
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "ለሚፈጠሩት ግራፎች ነባሪ መጠን።"
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "ለዚህ የግራፍ አብነት ውስጣዊ መለያ። ራስ-ሰር ማድረግ ወይም ማረም ሲሰሩ ጠቃሚ ነው።"
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "የዚህ የግራፍ አብነት ስም።"
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "ይህን የግራፍ አብነት የሚጠቀሙ ግራፎች ብዛት።"
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "ለሚፈጠሩት ግራፎች አቀባዊ መለያ።"
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "አቀባዊ መለያ"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "አማካይ:"
@@ -2039,6 +1966,10 @@ msgstr "ከፍተኛ:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "ዝቅተኛ:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2146,7 +2077,7 @@ msgstr "[ ብጁ የግራፍ ዝርዝር ተተግብሯል - ከዝርዝር 
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ ብጁ የግራፍ ዝርዝር ተተግብሯል - ከዝርዝር በማጣራት ላይ ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "ቀን"
 
@@ -2193,6 +2124,10 @@ msgstr "ርዕስ"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "ጠቅላላ ረድፎች"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "አቀባዊ መለያ"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2350,6 +2285,11 @@ msgstr "የግራፍ አስተዳደር [ በመሣሪያ ላይ ያልተመሠ
 #: graphs.php
 msgid "Graph Source"
 msgstr "የግራፍ ምንጭ"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "የግራፍ አብነት"
 
 #: graphs.php
 #, php-format
@@ -2526,6 +2466,15 @@ msgstr "ከዚያ ተጨማሪ መረጃ ማግኘት ይችላሉ።"
 msgid "Graph Template Based"
 msgstr "በግራፍ አብነት ላይ የተመሠረተ"
 
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "የግራፍ አብነት ስም"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "የግራፍ አብነቶች"
+
 #: graphs_new.php
 msgid "Graph Types"
 msgstr "የግራፍ ዓይነቶች"
@@ -2548,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "ለ[ ሁሉም መሣሪያዎች ] አዲስ ግራፎች"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "ረድፎች"
 
@@ -2888,6 +2837,10 @@ msgid "Aggregate"
 msgstr "ጥምር (Aggregate)"
 
 #: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "የጥምር አብነቶች"
+
+#: include/global_arrays.php
 msgid "Alert Incidents"
 msgstr "የማንቂያ ክስተቶች"
 
@@ -2997,7 +2950,7 @@ msgstr "አውቶሜሽን"
 msgid "Base Graph Order"
 msgstr "መሰረታዊ የግራፍ ቅደም ተከተል"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "የ Boost ሁኔታ"
 
@@ -3056,10 +3009,6 @@ msgstr "ክላሲክ"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "መዝገብ አጽዳ"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "የተጠቃሚ መዝገብ አጽዳ"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3202,7 +3151,7 @@ msgstr "ማስመር ሲሞከር የውሂብ ሰብሳቢ(ዎች) አልተገ
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "የውሂብ ሰብሳቢ(ዎች) ከመስመር ውጭ ለመስራት ተስማምተዋል"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "የውሂብ ሰብሳቢዎች"
 
@@ -3343,8 +3292,8 @@ msgstr "የመሣሪያ አብነት ተዘምኗል። ይህንን የመሣ�
 msgid "Device Templates"
 msgstr "የመሣሪያ አብነቶች"
 
-#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "መሣሪያዎች"
 
@@ -3506,6 +3455,10 @@ msgstr "ጀርመንኛ"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "ግራፍ"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "የግራፍ ንጥል ግቤቶች"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -3842,10 +3795,6 @@ msgstr "ጥቅም ላይ ያልዋሉ ፋይሎችን ዘርዝር"
 #: include/global_arrays.php
 msgid "Load Balancer"
 msgstr "የጭነት አመጣጣኝ"
-
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "የምዝግብ ማስታወሻ አስተዳደር"
 
 #: include/global_arrays.php
 msgid "Log Viewing"
@@ -4230,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4303,7 +4252,7 @@ msgstr "ማስቀመጥ ተሳክቷል። ቅንብሮች ወደ የርቀት �
 msgid "Script Query"
 msgstr "የስክሪፕት መጠይቅ"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "የስክሪፕት አገልጋይ"
 
@@ -4445,10 +4394,6 @@ msgstr "TCP Ping ተዘግቷል"
 msgid "Take Ownership"
 msgstr "ባለቤትነት ውሰድ"
 
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "የቴክኒክ ድጋፍ"
-
 #: include/global_arrays.php
 msgid "Telco Related"
 msgstr "ከቴሌኮም ጋር የተያያዘ"
@@ -4456,6 +4401,11 @@ msgstr "ከቴሌኮም ጋር የተያያዘ"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "የአብነት አርታኢ"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "አብነቶች"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -4611,7 +4561,7 @@ msgstr "ያልተመደበ"
 msgid "Unexpected error occurred"
 msgstr "ያልተጠበቀ ስህተት ተከስቷል"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "ያልተገደበ"
 
@@ -4712,33 +4662,13 @@ msgstr "ስሪት %d"
 msgid "Vietnamese"
 msgstr "ቬትናምኛ"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "የውሂብ መጠይቅ መሸጎጫን ይመልከቱ"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "ምዝግብ ማስታወሻን ይመልከቱ"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "የሰብሳቢ መሸጎጫን ይመልከቱ"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "የSNMP ወኪል መሸጎጫን ይመልከቱ"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "የSNMP ወኪል ማሳወቂያ ምዝግብ ማስታወሻን ይመልከቱ"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "የSNMP ማሳወቂያ ተቀባዮችን ይመልከቱ"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "የተጠቃሚ ምዝግብ ማስታወሻን ይመልከቱ"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -5113,7 +5043,7 @@ msgstr "ተጠቃሚው ሊገኝበት የሚችልበት የኢሜይል አ�
 msgid "Any named color should be read only."
 msgstr "ማንኛውም ስም ያለው ቀለም ለንባብ ብቻ መሆን አለበት።"
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "የማረጋገጫ ግዛት (Realm)"
 
@@ -5328,7 +5258,7 @@ msgid "Default Timespan"
 msgstr "ነባሪ የጊዜ ገደብ"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: managers.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "መግለጫ"
 
@@ -5421,7 +5351,7 @@ msgstr "ውጫዊ መታወቂያ"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "የ Kadupul ውሂብን ከውጫዊ የክትትል ስርዓቶች ጋር ለማገናኘት የሚውል ውጫዊ መታወቂያ።"
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "የመስክ ስም"
 
@@ -5514,7 +5444,7 @@ msgstr "የፍርግርግ አማራጮች"
 msgid "Header Type"
 msgstr "የራስጌ ዓይነት"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Heartbeat"
 
@@ -5526,8 +5456,8 @@ msgstr "ቁመት (--height)"
 msgid "Hex Value"
 msgstr "የሄክስ እሴት"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "የአስተናጋጅ ስም"
 
@@ -5704,6 +5634,11 @@ msgstr "ብዙ አጋጣሚዎች"
 msgid "Must Change Password at Next Login"
 msgstr "በሚቀጥለው መግቢያ ላይ የይለፍ ቃል መቀየር አለበት"
 
+#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
+#: user_domains.php
+msgid "Name"
+msgstr "ስም"
+
 #: include/global_form.php
 msgid "New Profile"
 msgstr "አዲስ መገለጫ"
@@ -5720,7 +5655,7 @@ msgstr "Gridfit የለም (--no-gridfit)"
 msgid "Not Selected"
 msgstr "አልተመረጠም"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "ማስታወሻዎች"
 
@@ -6328,7 +6263,7 @@ msgstr "የተዳፋት ሁነታን (Slope Mode) መጠቀም በማያ ገጽ 
 msgid "VDEF Function"
 msgstr "የVDEF ተግባር"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "እሴት"
 
@@ -6436,7 +6371,7 @@ msgstr "%d ዓምዶች"
 msgid "%d High/Low Samples"
 msgstr "%d ከፍተኛ/ዝቅተኛ ናሙናዎች"
 
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d ደቂቃ"
@@ -7233,7 +7168,7 @@ msgstr "ለተገላቢጦሽ ፍለጋዎች የሚውለውን ዋና የ DNS 
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "ለተገላቢጦሽ ፍለጋዎች የሚውለውን ሁለተኛ የ DNS IP አድራሻ ያስገቡ።"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "ስህተቶች"
 
@@ -7537,7 +7472,7 @@ msgstr "ይህን አማራጭ ከመረጡ Kadupul ከKadupul የማከማቸ�
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "የpolling ሂደቱን ሙሉ በሙሉ ማቆም ከፈለጉ የዚህን ሳጥን ምልክት ያንሱ።"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "የምስል መሸጎጫ"
 
@@ -8017,11 +7952,11 @@ msgstr "RRDtool ፕሮክሲ አገልጋይ"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "RRDtool ፕሮክሲ አገልጋይ - ምትኬ"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "የRRDtool ስሪት"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "የRSA አሻራ"
 
@@ -8393,7 +8328,7 @@ msgstr "ጎራዎችን ከመሣሪያ ተቆልቋይ ዝርዝሮች አስ�
 msgid "Structure RRDfile Paths"
 msgstr "የRRDfile ዱካዎችን አዋቅር"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "ማጠቃለያ"
 
@@ -9102,7 +9037,7 @@ msgstr "የልዩነት መቶኛ"
 msgid "Visual"
 msgstr "ምስላዊ"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "ማስጠንቀቂያዎች"
 
@@ -9315,7 +9250,7 @@ msgstr "የዛፍ ደንብ ፍጠር (መሣሪያ)"
 msgid "Create Tree Rule (Graph)"
 msgstr "የዛፍ ደንብ ፍጠር (ግራፍ)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "የመሣሪያ መግለጫ"
 
@@ -9331,7 +9266,7 @@ msgstr "የመሣሪያ ሁኔታ"
 msgid "Device Template Name"
 msgstr "የመሣሪያ አብነት ስም"
 
-#: lib/api_automation.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Down"
 msgstr "ወርዷል (Down)"
 
@@ -9425,7 +9360,7 @@ msgstr "ንድፍ"
 msgid "Propagate Change"
 msgstr "ለውጡን አሰራጭ"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "በማገገም ላይ"
 
@@ -9456,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "ከዚህ ደንብ ጋር የሚዛመዱ ነገሮች የሉም።"
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "ዓይነት"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "ያልታወቀ"
 
@@ -9665,7 +9599,7 @@ msgstr "%s ባይቶች"
 msgid "%s KBytes"
 msgstr "%s KBytes"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MBytes"
@@ -9682,7 +9616,7 @@ msgstr " - የአስተዳዳሪ ያልተጣራ"
 msgid " - Admin view"
 msgstr " - የአስተዳዳሪ እይታ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI NOTE: የKadupul መዝገብ ከድር አስተዳደር በይነገጽ ጸድቷል።"
@@ -9699,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "የመዝገብ ፋይሉን ለማጽዳት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።<br><br><br>ማስታወሻ: መመዝገብ ወደ ሁለቱም Kadupul እና Syslog ከተዋቀረ፣ የመዝገብ መረጃው በ Syslog ውስጥ ይቆያል።"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Debug"
 
@@ -9715,7 +9649,7 @@ msgstr "አሳይ"
 msgid "Does Not Match"
 msgstr "አይዛመድም"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "ግቤቶች"
 
@@ -9723,7 +9657,7 @@ msgstr "ግቤቶች"
 msgid "Errors++"
 msgstr "ስህተቶች++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "ፋይል"
 
@@ -9731,7 +9665,7 @@ msgstr "ፋይል"
 msgid "Head Lines"
 msgstr "የራስጌ መስመሮች"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "የምዝግብ ማስታወሻ ማጣሪያዎች"
 
@@ -9749,7 +9683,7 @@ msgstr "ምዝግብ ማስታወሻ [ጠቅላላ መስመሮች: %d %s - ያ�
 msgid "Matches"
 msgstr "ይዛመዳል"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "አዲሱ መጀመሪያ"
 
@@ -9757,15 +9691,15 @@ msgstr "አዲሱ መጀመሪያ"
 msgid "Non Stats"
 msgstr "ስታቲስቲክስ ያልሆነ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "አሮጌው መጀመሪያ"
 
-#: lib/clog_webapi.php managers.php
+#: lib/clog_webapi.php
 msgid "Purge"
 msgstr "አጽዳ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "ምዝግብ ማስታወሻውን አጽዳ"
 
@@ -9773,16 +9707,15 @@ msgstr "ምዝግብ ማስታወሻውን አጽዳ"
 msgid "Recaches"
 msgstr "ድጋሚ መሸጎጫዎች"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "አድስ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL ጥሪዎች"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "ስታቲስቲክስ"
 
@@ -9790,7 +9723,7 @@ msgstr "ስታቲስቲክስ"
 msgid "System Device"
 msgstr "የሥርዓት መሣሪያ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "የመጨረሻ መስመሮች"
 
@@ -10382,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "ዘዴ: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: pollers.php user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "የማይገኝ"
 
@@ -10619,11 +10552,11 @@ msgstr "ዝጋ"
 msgid "Compact Mode"
 msgstr "የታመቀ ሁነታ"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "ግንኙነት አልተሳካም"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "ግንኙነት ተሳክቷል"
 
@@ -10768,7 +10701,7 @@ msgstr "በአንድ RRA የሚጠፉ"
 msgid "Light Color Mode"
 msgstr "ብርሃን የቀለም ሁነታ"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "ምዝግብ ማስታወሻዎች"
 
@@ -10933,7 +10866,7 @@ msgstr "የጊዜ ማህተሞች"
 msgid "Use System Color"
 msgstr "የሥርዓት ቀለም ተጠቀም"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "ተጠቃሚ"
 
@@ -11103,7 +11036,7 @@ msgstr "የግራፍ ንጥሎች [አብነት: %s]"
 msgid "Graph [Template: %s]"
 msgstr "ግራፍ [አብነት: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "ክፍተት"
 
@@ -11330,6 +11263,10 @@ msgid "Graph Columns"
 msgstr "የግራፍ ዓምዶች"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "የግራፍ ቁመት"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "ግራፍ ተገናኝቷል"
 
@@ -11348,6 +11285,10 @@ msgstr "የግራፍ ዛፍ"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "የግራፍ ዛፍ ቅርንጫፍ"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "የግራፍ ስፋት"
 
 #: lib/html_reports.php
 #, php-format
@@ -11931,7 +11872,7 @@ msgstr "ይህንን ለዋናው ጣቢያ ይምረጡ።"
 msgid "Cli"
 msgstr "CLI"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "መደርደሪያ (Collation)"
 
@@ -12077,7 +12018,7 @@ msgstr "ስህተት: ለ v%s የሚያስፈልገው የማሻሻያ ፋይል
 msgid "EXAMPLE:"
 msgstr "ምሳሌ:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "ሞተር"
 
@@ -12273,7 +12214,7 @@ msgstr "የ<b>$input_whitelist</b> ተለዋዋጩን uncomment በማድረግ 
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "ስክሪፕት የሚጠሩ የKadupul የውሂብ ግቤት ዘዴዎች አስተዳዳሪ ያልሆነ ሰው በpoller መለያ ባለቤትነት በተያዙ ፋይሎች ላይ ጉዳት ሊያደርስ በሚችልባቸው መንገዶች ሊበዘበዙ ይችላሉ፣ እና አንድ ሰው የKadupul pollerን እንደ root በሚያሄድባቸው አጋጣሚዎች አጥቂዎች መሠረተ ልማትዎን እንዲበዘብዙ የሚያስችል የስርዓተ ክወናውን ደህንነት ሊጥስ ይችላል።"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "የKadupul ስሪት"
 
@@ -12574,7 +12515,7 @@ msgstr "መርጃው ሊጻፍበት አይችልም"
 msgid "Restart Required"
 msgstr "ዳግም ማስጀመር ያስፈልጋል"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "የረድፍ ቅርጸት"
 
@@ -12654,7 +12595,7 @@ msgstr "ሠንጠረዦች"
 msgid "Template Setup"
 msgstr "የአብነት ማዋቀር"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "ግንኙነት ሞክር"
 
@@ -12854,7 +12795,7 @@ msgstr "ከ<strong>%s</strong> ወደ <strong>%s</strong> አሻሽል"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "ከv%s (DB %s) ወደ v%s በማሻሻል ላይ"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "ማስጠንቀቂያ:"
 
@@ -14147,7 +14088,7 @@ msgstr "ከKadupul ውጣ"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "እባክዎ አሳሽዎን ይዝጉ ወይም %sእንደገና ይግቡ%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "ስሪት %s"
@@ -14163,130 +14104,6 @@ msgstr "በክፍለ ጊዜ ማብቂያ ምክንያት ከKadupul ወጥተዋ
 #: logout.php
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "በመለያ እገዳ ምክንያት ከKadupul ወጥተዋል።"
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s የማሳወቂያ ተቀባዮች"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "የሚከተለውን የማሳወቂያ ተቀባይ ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ"
-msgstr[1] "የሚከተሉትን የማሳወቂያ ተቀባዮች ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "የሚከተሉትን የማሳወቂያ ነገሮች ወደዚህ የማሳወቂያ ተቀባይ ማስተላለፍን ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "የሚከተለውን የማሳወቂያ ተቀባይ ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ"
-msgstr[1] "የሚከተሉትን የማሳወቂያ ተቀባዮች ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "የሚከተለውን የማሳወቂያ ተቀባይ ለማንቃት 'ቀጥል' የሚለውን ጠቅ ያድርጉ"
-msgstr[1] "የሚከተሉትን የማሳወቂያ ተቀባዮች ለማንቃት 'ቀጥል' የሚለውን ጠቅ ያድርጉ"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "የሚከተሉትን የማሳወቂያ ነገሮች ወደዚህ የማሳወቂያ ተቀባይ ለማስተላለፍ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "የማሳወቂያ ነገሮችን አቦዝን"
-
-#: managers.php
-msgid "Id"
-msgstr "Id"
-
-#: managers.php
-msgid "Kind"
-msgstr "ዓይነት"
-
-#: managers.php utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: managers.php utilities.php
-msgid "Max-Access"
-msgstr "ከፍተኛ መዳረሻ"
-
-#: managers.php
-msgid "Monitored"
-msgstr "ክትትል የሚደረግበት"
-
-#: managers.php utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "ምንም የSNMP ማሳወቂያ ምዝግብ ማስታወሻ ግቤቶች የሉም"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "ምንም የSNMP ማሳወቂያ ተቀባዮች የሉም"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "ምንም የSNMP ማሳወቂያዎች የሉም"
-
-#: managers.php utilities.php
-msgid "Notification"
-msgstr "ማሳወቂያ"
-
-#: managers.php
-msgid "Notifications"
-msgstr "ማሳወቂያዎች"
-
-#: managers.php utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: managers.php utilities.php
-msgid "Purge Notification Log"
-msgstr "የማሳወቂያ ምዝግብ ማስታወሻን አጽዳ"
-
-#: managers.php
-msgid "Receivers"
-msgstr "ተቀባዮች"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "የSNMP ማሳወቂያ ተቀባይ [አርትዕ: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "የSNMP ማሳወቂያ ተቀባይ [አዲስ]"
-
-#: managers.php utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "የSNMP ማሳወቂያ ተቀባዮች"
-
-#: managers.php utilities.php
-msgid "Severity"
-msgstr "ክብደት"
-
-#: managers.php
-msgid "Severity Level"
-msgstr "የክብደት ደረጃ"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "ይህ የSNMP ማሳወቂያ ተቀባይ ቅጽ ጊዜው አልፎበታል። ተቀባዩን እንደገና ይክፈቱ እና የአሁኑን ቅጽ ይጠቀሙ።"
-
-#: managers.php utilities.php
-msgid "Time"
-msgstr "ሰዓት"
-
-#: managers.php utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "ቢያንስ አንድ የማሳወቂያ ነገር መምረጥ አለብዎት።"
 
 #: plugins.php
 #, php-format
@@ -14360,364 +14177,6 @@ msgstr "ማስጠንቀቂያ: ዋናው የKadupul የውሂብ ጎታ %s ከ�
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "ማስጠንቀቂያ: የሰብሳቢ Boost መብለጥ ተገኝቷል፣ የBoost ሰብሳቢ ብልሽት ሊሆን ይችላል"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "አማካይ/ከፍተኛ"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "ስታቲስቲክስ አጽዳ"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "ለውሂብ ሰብሳቢ ስታቲስቲክስ አጽዳ"
-msgstr[1] "ለውሂብ ሰብሳቢዎች ስታቲስቲክስ አጽዳ"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "ለውሂብ ሰብሳቢው የውሂብ ሰብሳቢ ስታቲስቲክስን ለማጽዳት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "ለውሂብ ሰብሳቢዎቹ የውሂብ ሰብሳቢ ስታቲስቲክስን ለማጽዳት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "የርቀት የውሂብ ሰብሳቢውን ከመስመር ውጭ ለመስራት ለማስመር 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የርቀት የውሂብ ሰብሳቢዎቹን ከመስመር ውጭ ለመስራት ለማስመር 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "የሚከተለውን የውሂብ ሰብሳቢ ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ። ማስታወሻ፣ ሁሉም መሣሪያዎች ከዚህ የውሂብ ሰብሳቢ ተላቅቀው ወደ ዋናው የ Kadupul ውሂብ ሰብሳቢ ይመለሳሉ።"
-msgstr[1] "የሚከተሉትን የውሂብ ሰብሳቢዎች በሙሉ ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ። ማስታወሻ፣ ሁሉም መሣሪያዎች ከእነዚህ የውሂብ ሰብሳቢዎች ተላቅቀው ወደ ዋናው የ Kadupul ውሂብ ሰብሳቢ ይመለሳሉ።"
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "የሚከተለውን የውሂብ ሰብሳቢ ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የውሂብ ሰብሳቢዎች ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "የሚከተለውን የውሂብ ሰብሳቢ ለማንቃት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የውሂብ ሰብሳቢዎች ለማንቃት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "የመሰብሰቢያ ቅንብሮች"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "የሰብሳቢ ስም"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "ሰብሳቢዎች"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "የውሂብ ሰብሳቢ አስተናጋጅ ስም"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "የውሂብ ሰብሳቢ መረጃ"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "የውሂብ ሰብሳቢ ስታቲስቲክስ ጸድቷል።"
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "የውሂብ ሰብሳቢ ሰርዝ"
-msgstr[1] "የውሂብ ሰብሳቢዎችን ሰርዝ"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "የውሂብ ሰብሳቢ አቦዝን"
-msgstr[1] "የውሂብ ሰብሳቢዎችን አቦዝን"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "የውሂብ ሰብሳቢ አንቃ"
-msgstr[1] "የውሂብ ሰብሳቢዎችን አንቃ"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "ሙሉ ማመሳሰል"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "ቦዘነ"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "የርቀት ውሂብ ጎታው ለመገናኘት SSL የሚጠቀም ከሆነ ከታች ያለውን አመልካች ሳጥን ይምረጡ።"
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "ለመጨረሻ ጊዜ የተጠናቀቀ"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "የመጨረሻ ማመሳሰል"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "የመጨረሻ ዝመና"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "አዲስ የውሂብ ሰብሳቢ"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "አዲስ/ቦዘነ"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "ምንም የውሂብ ሰብሳቢዎች አልተገኙም"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "ለዚህ የውሂብ ሰብሳቢዎች ውሂብ ጎታ ማስታወሻዎች።"
-
-#: pollers.php
-msgid "Pollers"
-msgstr "Pollers"
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "የPolling ጊዜ"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Proc/Threads"
-
-#: pollers.php
-msgid "Processes"
-msgstr "ሂደቶች"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "የርቀት ውሂብ ሰብሳቢዎች ከዋናው የውሂብ ሰብሳቢ ጋር መገናኘት መቻል አለባቸው፣ እና በተቃራኒው። ዋናው የውሂብ ሰብሳቢ ከዚህ የርቀት ውሂብ ሰብሳቢ ጋር መገናኘት መቻሉን ለማረጋገጥ ይህን ቁልፍ ይጠቀሙ።"
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "የርቀት ውሂብ ጎታ ግንኙነት"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "የርቀት ውሂብ ጎታ ስም"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "የርቀት ውሂብ ጎታ የይለፍ ቃል"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "የርቀት ውሂብ ጎታ ወደብ"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "የርቀት ውሂብ ጎታ ድጋሚ ሙከራዎች"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "የርቀት ውሂብ ጎታ SSL"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "የርቀት ውሂብ ጎታ SSL ባለስልጣን"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "የርቀት ውሂብ ጎታ SSL የምስክር ወረቀት"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "የርቀት ውሂብ ጎታ SSL ቁልፍ"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "የርቀት ውሂብ ጎታ ተጠቃሚ"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "በመስራት ላይ"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP Gets"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "ስክሪፕቶች"
-
-#: pollers.php
-msgid "Servers"
-msgstr "አገልጋዮች"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "ጣቢያ [አርትዕ: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "ጣቢያ [አዲስ]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "የማመሳሰያ ክፍተት"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "የውሂብ ጎታ ግንኙነት ሞክር"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "ለዚህ የውሂብ ሰብሳቢ አማካይ እና ከፍተኛ የሰብሳቢ ጊዜያት።"
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "የውሂብ ሰብሳቢው የሚሰራበት አስተናጋጅ ስም።"
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "የዚህ የውሂብ ሰብሳቢ ስም።"
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "ለዚህ የውሂብ ሰብሳቢ የሰብሳቢ ሂደቶች እና ክሮች ብዛት።"
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "የዚህ የውሂብ ሰብሳቢ ሁኔታ።"
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "ከርቀት የውሂብ ጎታ ጋር ለመገናኘት የሚያገለግል የTCP ወደብ።"
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "ለውሂብ ሰብሳቢው የሰዓት ሰቅ።"
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "ከርቀት የውሂብ ጎታ ጋር ለመገናኘት የሚያገለግለውን የSSL የምስክር ወረቀት ባለሥልጣን የያዘው ፋይል። ይህ የውሂብ ጎታ አቅራቢው SSL ን በ--ssl-mode=VERIFY_CA አማራጭ ከጀመረ ሊያስፈልግ የሚችል አማራጭ መለኪያ ነው።"
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "ከርቀት የውሂብ ጎታ ጋር ለመገናኘት የሚያገለግለውን የSSL የምስክር ወረቀት የያዘው ፋይል።"
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "ከርቀት የውሂብ ጎታ ጋር ለመገናኘት የሚያገለግለውን የSSL ቁልፍ የያዘው ፋይል።"
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "ለርቀት የውሂብ ጎታ አገልጋይ አስተናጋጅ ስም።"
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "ለውሂብ ሰብሳቢ አስተናጋጅ ስም። የርቀት ሰብሳቢዎች እንደ ዳግም-መረጃ ጠቋሚ፣ የእውነተኛ ጊዜ ግራፍ ማውጣት ወዘተ ላሉ እንቅስቃሴዎች እንዲያገኙት ሙሉ ብቁ የጎራ ስም (FQDN) መሆን ሊኖርበት ይችላል።"
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "ለዚህ የውሂብ ሰብሳቢ የመጨረሻው የውሂብ ስብስብ ጊዜ።"
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "ይህ የውሂብ ሰብሳቢ ከዋናው Kadupul ጣቢያ ጋር ለመጨረሻ ጊዜ የተገናኘበት ጊዜ።"
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "ይህ የውሂብ ሰብሳቢ ለመጨረሻ ጊዜ የተጠናቀቀበት ጊዜ።"
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "ይህ የውሂብ ሰብሳቢ ከዋናው Kadupul ጣቢያ ጋር ለመጨረሻ ጊዜ ሙሉ በሙሉ የተመሳሰለበት ጊዜ።"
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "የርቀት የውሂብ ጎታ ስም።"
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "ለመፍጠር የሚያገለግሉ የውሂብ ሰብሳቢ ሂደቶች ብዛት።"
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "ከዚህ የውሂብ ሰብሳቢ ጋር የተያያዙ መሣሪያዎች ብዛት።"
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "ከዚህ ሰብሳቢ ጋር የተያያዙ የSNMP gets ብዛት።"
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "በእያንዳንዱ የውሂብ ሰብሳቢ ሂደት የሚያገለግሉ የSpine ክሮች ብዛት።"
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "ከዚህ የውሂብ ሰብሳቢ ጋር የተያያዙ የስክሪፕት ጥሪዎች ብዛት።"
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "ከዚህ የውሂብ ሰብሳቢ ጋር የተያያዙ የስክሪፕት አገልጋይ ጥሪዎች ብዛት።"
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "ከርቀት የውሂብ ጎታ ጋር ለመገናኘት እንደገና ለመሞከር የሚደረጉ ሙከራዎች ብዛት።"
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "ጥቅም ላይ የዋለው የመጠየቂያ ማመሳሰያ ክፍተት። ይህ ቅንብር ይህ ሰብሳቢ ምን ያህል ጊዜ እንደሚፈተሽ እና እንደሚዘምን ላይ ተጽዕኖ ይኖረዋል።"
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "ለዚህ የውሂብ ሰብሳቢ ዋና ስም።"
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "ከዚህ የውሂብ ሰብሳቢ ጋር የተያያዘው ልዩ መለያ።"
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "ከርቀት የውሂብ ጎታ ጋር ለመገናኘት የሚያገለግል የተጠቃሚ ስም።"
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "ከርቀት የውሂብ ጎታ ጋር ለመገናኘት የሚያገለግል የተጠቃሚ የይለፍ ቃል።"
-
-#: pollers.php
-msgid "Threads"
-msgstr "ክሮች"
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "የሰዓት ሰቅ"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "ማስጠንቀቂያ: የውሂብ ሰብሳቢ አስተናጋጅ ስም '%s' መጠቀም ደህንነቱ የተጠበቀ አይደለም! ከሌሎች ጎራዎች የመጡ ተመሳሳይ አስተናጋጆች ይህን አገልግሎት እንዳይደርሱበት ሙሉ ብቁ የጎራ ስም ወይም IP አድራሻ ይጠቀሙ"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "ይህን የውሂብ ጎታ አስተናጋጅ ስም '%s' ቀድመው ተጠቅመዋል። እባክዎ ያልተባዛ የውሂብ ጎታ አስተናጋጅ ስም ያስገቡ።"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "ይህን አስተናጋጅ ስም '%s' ቀድመው ተጠቅመዋል። እባክዎ ያልተባዛ አስተናጋጅ ስም ያስገቡ።"
 
 #: sites.php
 msgid "0 - 23"
@@ -15865,805 +15324,6 @@ msgstr "የተጠቃሚ ቡድን አስተዳደር [አዲስ]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "ከዚህ የተጠቃሚ ቡድን አንድ ተጠቃሚ ሲገባ ምን ማድረግ እንዳለበት።"
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "የማዘመኛ ድግግሞሽ %0.2f በመቶ)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d ባይቶች"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d ደቂቃዎች"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d ሰከንዶች"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(ተጠቃሚው ተወግዷል)"
-
-#: utilities.php
-msgid "Action"
-msgstr "ድርጊት"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "ድርጊት[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "የፍለጋ ቃሉ የኢንዴክስ ዓምዱን እንዲያካትት ፍቀድ"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "አስተዳዳሪዎች የተጠቃሚ መዝገቡን እንዲያስሱ ያስችላል። አስተዳዳሪዎች መዝገቡን ማጣራት እና ወደ ውጭ መላክም ይችላሉ።"
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "አስተዳዳሪዎች የ SNMP ማሳወቂያ ተቀባዮችን እንዲያስተዳድሩ ያስችላል።"
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "በሂደት ላይ ያለ ግምት:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "ለድር ገጽ ተጠቃሚዎች እና ለሌሎች የተለያዩ ግንኙነቶች 100 ትርፍ ግንኙነቶችን ይገምታል።"
-
-#: utilities.php
-msgid "Attempts"
-msgstr "ሙከራዎች"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "አማካይ ባይቶች/መዝገብ:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "አማካይ የረድፍ ርዝመት"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Boost በፍላጎት ማዘመን:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "የ Boost ማከማቻ ስታቲስቲክስ"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "የ Boost መገልገያዎች"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "የመሸጎጫ ማውጫ:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "የተሸጎጡ ፋይሎች መጠን:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "የተሸጎጡ ፋይሎች:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "የስሌት ቀመር"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "ማውጫውን መክፈት አልተቻለም"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "የለውጥ መዝገብ (ChangeLog)"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "አጽዳ"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "የ Kadupul መዝገብ አጽዳ"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "የዓምድ ውሂብ"
-
-#: utilities.php
-msgid "Comment"
-msgstr "አስተያየት"
-
-#: utilities.php
-msgid "Community:"
-msgstr "ማህበረሰብ (Community):"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "ተጓዳኝ ሂደቶች"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "ተጓዳኝ ሂደቶች:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "የውቅር ቅንብሮች"
-
-#: utilities.php
-msgid "Configured"
-msgstr "ተዋቅሯል"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "የአሁኑ የ Boost ሁኔታ"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "የአሁኑ የ Boost ሰንጠረዥ(ዦች) መጠን:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "የውሂብ ርዝመት"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "የውሂብ መጠይቅ መሸጎጫ ንጥሎች"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "የውሂብ መጠይቅ ስም"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "የውሂብ ምንጭ ስታቲስቲክስ ጸድቷል።"
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "የውሂብ ምንጭ ስታቲስቲክስ መገልገያዎች"
-
-#: utilities.php
-msgid "Database"
-msgstr "ዳታቤዝ"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "የዳታቤዝ ሞተር:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "የዳታቤዝ ቅንብሮች"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "የዳታቤዝ ሁኔታ"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "ተሰርዟል/ልክ ያልሆነ"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "ዝርዝር የአሂድ ጊዜ ስታቲስቲክስ"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "የተለየ የ Kadupul እና የ Spine ስሪት!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "ማውጫው የለም!!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "የማሳያ ቅደም ተከተል"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "ስህተት: የተጫነው የ RRDtool ስሪት ከተዋቀረው ስሪት አይበልጥም።<br>እባክዎ %s ን ይጎብኙ እና ትክክለኛውን የ RRDtool Utility ስሪት ይምረጡ።"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "ስህተት: RRDtool 1.2.x+ የ GIF ምስሎችን ቅርጸት አይደግፍም፣ ነገር ግን %d\" ግራፍ(ፎች) እና/ወይም አብነቶች GIF እንደ ምስል ቅርጸት ተቀናብሮላቸዋል።"
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "እያንዳንዱ የአሳሽ ትር እንደ አሳሹ እስከ 10 ግንኙነቶችን ሊጠቀም ይችላል።"
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "ስህተት: መዝገቡን ማጽዳት አልተቻለም፣ ፋይሉ የለም።"
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "ስህተት: መዝገቡን ማጽዳት አልተቻለም፣ የመጻፍ ፈቃዶች የሉም።"
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "የተገመቱ ከፍተኛ መዝገቦች:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "አልተሳካም"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "የመስክ እሴት"
-
-#: utilities.php
-msgid "Found"
-msgstr "ተገኝቷል"
-
-#: utilities.php
-msgid "General Information"
-msgstr "አጠቃላይ መረጃ"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "ሂድ"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP አድራሻ"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "የምስል መሸጎጫ ሁኔታ:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "ማውጫን አካትት"
-
-#: utilities.php
-msgid "Index"
-msgstr "ማውጫ"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "የማውጫ ርዝመት"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "ተጭኗል። <span class=\"deviceDown\">ማስታወሻ: SNMPv3ን ለመጠቀም ካቀዱ php-snmpን ማስወገድ እና የNet-SNMP መሣሪያ ስብስብን መጠቀም አለብዎት።</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "የphp.ini memory_limitዎን ወደ %s ወይም ከዚያ በላይ እንዲቀይሩ በጥብቅ ይመከራል።"
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "የKadupul ምዝግብ ማስታወሻ ጸድቷል"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "የKadupul ስርዓተ ክወና"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "የKadupul ስርዓት መገልገያዎች"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "የKadupul ቴክኒካል ድጋፍ ገጽ። በKadupul ውስጥ ያሉ ችግሮችን ለመርዳት በገንቢዎች እና በቴክኒካል ድጋፍ ሰጪዎች ጥቅም ላይ ይውላል። ለተለመዱ የውቅር ችግሮች ፍተሻዎችን ያካትታል።"
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "የመጨረሻው የማብቂያ ጊዜ:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "የመጨረሻው ሩጫ ቆይታ:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "የመጨረሻ ሩጫ ስታቲስቲክስ"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "የመጨረሻው የመጀመሪያ ጊዜ:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "አካባቢያዊ አገልጋይ: የአሁኑ: %s፣ ዝቅተኛው የሚያስፈልገው: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "የምዝግብ ማስታወሻ ግቤቶች"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "ምዝግብ ማስታወሻ [ጠቅላላ መስመሮች: %d - ሁሉም ንጥሎች ታይተዋል]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "ምዝግብ ማስታወሻ [ጠቅላላ መስመሮች: %d - የማይዛመዱ ንጥሎች ተደብቀዋል]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "ሜባ (MBytes)"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "ዋና አገልጋይ: የአሁኑ: %s፣ ዝቅተኛው የሚያስፈልገው: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "ከፍተኛ የተፈቀደ የBoost ሰንጠረዥ መጠን:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "ከፍተኛ ሊሆን የሚችል የግንኙነት ማህደረ ትውስታ"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "ከፍተኛ ሊሆን የሚችል የCore ማህደረ ትውስታ"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "ከፍተኛ OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "ከፍተኛ የተፈቀደ የPoller ማህደረ ትውስታ:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "ከፍተኛ የመዝገብ ርዝመት:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "ከፍተኛ ክሮች"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "ከፍተኛ ሊሆን የሚችል ጠቅላላ ማህደረ ትውስታ"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "ከፍተኛ የተፈቀደ የአሂድ ጊዜ:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "ከፍተኛ መዝገቦች:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "ዝቅተኛ ግንኙነቶች:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "የMySQL ሰንጠረዥ መረጃ - መጠኖች በKBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "የMySQL/MariaDB ማህደረ ትውስታ ስታቲስቲክስ (ምንጭ: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP አልተጫነም ወይም መንገዶቹ አልተቀናበሩም። SNMP የነቁ መሣሪያዎችን መከታተል ከፈለጉ እባክዎ ይጫኑት።"
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "የNET-SNMP ስሪት"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "ማስታወሻ: በትላልቅ ስርዓቶች ላይ ይህ ትዕዛዝ ለማጠናቀቅ ከበርካታ ደቂቃዎች እስከ ሰዓታት ሊወስድ ይችላል እና ስለዚህ ከKadupul UI መሄድ የለበትም። ለተጨማሪ መረጃ በትዕዛዝ መስመሩ ላይ 'php -q cli/rebuild_poller_cache.php --help'ን በቀላሉ ማሄድ ይችላሉ።"
-
-#: utilities.php
-msgid "Name: "
-msgstr "ስም: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "በፍጹም አልተካሄደም"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "ቀጣይ የመጀመሪያ ጊዜ:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "ምንም የሚጠየቁ ንጥሎች የሉም"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "አልተጫነም"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OIDዎች"
-
-#: utilities.php
-msgid "Other"
-msgstr "ሌላ"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "የመጨናነቅ ማስጠንቀቂያ"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "PHP መረጃ"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "PHP መረጃ"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "የPHP ሞጁል መረጃ"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP ስርዓተ ክወና"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "PHP አገልጋዮች"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "PHP ስሪት"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "ለጠንካራ የይለፍ ቃል hashing ድጋፍ PHP ስሪት 5.5.0+ ይመከራል።"
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "ከፍተኛ የPoller ማህደረ ትውስታ:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "የPoller መሸጎጫ አስተዳደር"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "የPoller መሸጎጫ ንጥሎች"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "የPoller መረጃ"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "ቀዳሚ የአሂድ ጊዜ ስታቲስቲክስ"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "ቀዳሚ የአሂድ ጊዜ ሰዓት ቆጣሪዎች:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "ሂደት: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Procs: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "አጽዳ"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "የውሂብ ምንጭ ስታቲስቲክስን አጽዳ"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "የተጠቃሚ ምዝግብ ማስታወሻን አጽዳ"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "የመጠይቅ ስም"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "በወረፋ ላይ ያሉ የBoost መዝገቦች:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "RRD ዝመናዎች:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "የRRD መገልገያዎች"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "RRDfile ፈታሽ"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "RRDfile አጽጂ"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "የPoller መሸጎጫን እንደገና ገንባ"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "የመርጃ መሸጎጫን እንደገና ገንባ"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "የSNMP Agent መሸጎጫን እንደገና ገንባ"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "ተቀባይ"
-
-#: utilities.php
-msgid "Records"
-msgstr "መዝገቦች"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "መዝገቦች: %s (ds ረድፎች)፣ ጊዜ: %s (ሰከንዶች)፣ GetRows: %s (ሰከንዶች)፣ ResultsCycle: %s (ሰከንዶች)፣ FileAndTemplate: %s (ሰከንዶች)፣ LastUpdate: %s (ሰከንዶች)፣ RRDUpdate: %s (ሰከንዶች)፣ Delete: %s (ሰከንዶች)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "የMySQL/MariaDB ማህደረ ትውስታን ከ80% የስርዓት ማህደረ ትውስታ በታች ይቀንሱ። የውሂብ ጎታው ከRRDfiles ጋር በተመሳሳይ ስርዓት ላይ ከሆነ ለRRDfiles ተጨማሪ የመሸጎጫ ማህደረ ትውስታ ይጠብቁ። የስሌት ዘዴውን ማብራሪያ ለማግኘት ከታች ያሉትን የCore እና Client ድምሮችን ይመልከቱ።"
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "ጠቅላላ የClient ማህደረ ትውስታን ቀንስ"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "ጠቅላላ የCore ማህደረ ትውስታን ቀንስ"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "የማደስ ክፍተት"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "የቀሩ የውሂብ ምንጮች:"
-
-#: utilities.php
-msgid "Result"
-msgstr "ውጤት"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "የአሂድ ጊዜ ውቅር"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "በመስራት ላይ ያሉ ሂደቶች:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "የSNMP Agent መሸጎጫ"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "የSNMP Agent ማሳወቂያ ምዝግብ ማስታወሻ"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "የSNMP Agent መገልገያዎች"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "SNMP ስሪት:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "ስካላር"
-
-#: utilities.php
-msgid "Script"
-msgstr "ስክሪፕት"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "የስክሪፕት አገልጋይ:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "የስክሪፕት ጊዜ ማብቂያ"
-
-#: utilities.php
-msgid "Script:"
-msgstr "ስክሪፕት:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "የክብደት ደረጃ: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "ሁኔታ: <span class=\"deviceRecovering\"><b>ቦዘኔ</b></span>, ቀዳሚ የአሂድ ጊዜ: %s (ሰከንዶች), ቀዳሚ የተሰሩ: %10s (ds ረድፎች)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "ሁኔታ: <span class=\"deviceUp\"><b>በመስራት ላይ</b></span>, ቀሪ: %s (dses), የአሁኑ የአሂድ ጊዜ: %s (ሰከንዶች), ቀዳሚ የአሂድ ጊዜ: %s (ሰከንዶች), ቀዳሚ የተሰሩ: %10s (ds ረድፎች)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "ተሳክቷል - የይለፍ ቃል"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "ተሳክቷል - የይለፍ ቃል ለውጥ"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "ተሳክቷል - ቶከን"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "የሥርዓት ማህደረ ትውስታ"
-
-#: utilities.php
-msgid "TBD"
-msgstr "TBD"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "የቴክኒክ ድጋፍ [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "የውሂብ መጠይቅ መሸጎጫ ከውሂብ መጠይቅ ግቤት ዓይነቶች የተሰበሰበ መረጃን ያከማቻል። ከእነዚህ መስኮች የሚገኙ እሴቶች በግራፎች የጽሑፍ ቦታ ውስጥ ለመግለጫዎች፣ ለአቀባዊ መለያዎች እና ለGPRINTS እንዲሁም በCDEFs ውስጥ ሊያገለግሉ ይችላሉ።"
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "የKadupul ምዝግብ ማስታወሻ በሥርዓት ቅንብሮች ላይ በመመስረት ስታቲስቲክስን፣ ስህተትን እና ሌሎች መልዕክቶችን ያከማቻል። ይህ መረጃ ከሰብሳቢው እና ከመተግበሪያው ጋር ያሉ ችግሮችን ለመለየት ሊያገለግል ይችላል።"
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "ይህን አማራጭ ከመረጡ የሰብሳቢ መሸጎጫው እንደገና ይፈጠራል። ይህን አማራጭ የሚጠቀሙት የውሂብ ጎታ ብልሽት ከተከሰተ በኋላ ችግሮች እያጋጠሙዎት ከሆነ እና የውሂብ ጎታ መጠገኛ መሳሪያዎችን ቀድመው ካሄዱ ብቻ ነው። በአማራጭ፣ ከተወሰነ መሣሪያ ጋር ችግር ካለብዎት፣ የሰብሳቢ መሸጎጫውን እንደገና ለመገንባት ያንን መሣሪያ እንደገና ያስቀምጡ። እንዲሁም ለትላልቅ ሥርዓቶች የሚመከር ከዚህ ትዕዛዝ ጋር ተመጣጣኝ የትዕዛዝ መስመር በይነገጽ አለ።"
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "ይህን አማራጭ ከመረጡ የSNMP መሸጎጫው ይጸዳል እና እንደገና ይፈጠራል። የSNMP መሸጎጫውን ሙሉ በሙሉ ወደነበረበት ለመመለስ ሌላ የሰብሳቢ ሩጫ እንደሚያስፈልግ ልብ ይበሉ።"
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "ከፍተኛ የተጠቃሚ ግራፍ የማየት እንቅስቃሴ ካለ የሚፈለገው ዝቅተኛ መጠን በእጅጉ ሊለያይ ይችላል።"
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "ይህ ሰብሳቢው በሚሰራበት እያንዳንዱ ጊዜ የሚተላለፈው ውሂብ ነው። ይህ ውሂብ በተራው ይፈጸማል/ይተረጎማል እና ውጤቶቹ ለግራፍ ማውጣት ወደ RRDfiles ወይም ለማሳየት ወደ የውሂብ ጎታው ይገባሉ።"
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "ይህ የምናሌ ምርጫ ከተመዘገቡት የማሳወቂያ ተቀባዮች ጋር በተያያዘ የSNMP ወኪል ያስተናገዳቸውን የቅርብ ጊዜ ክስተቶችን እንዲመለከቱ ያስችልዎታል።"
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "ይህ የምናሌ ምርጫ አሁን ከሚሰራው የBoost ውቅር ጋር የተያያዙ የተለያዩ የboost ቅንብሮችን እና ስታቲስቲክስን እንዲመለከቱ ያስችልዎታል።"
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "ይህ የምናሌ ምርጫ ሁሉንም ነባር የውሂብ ምንጭ ስታቲስቲክስ ከውሂብ ጎታው ያጸዳል። የውሂብ ምንጭ ስታቲስቲክስ ከነቃ፣ የውሂብ ምንጮች ስታቲስቲክስ በሚቀጥለው የውሂብ ሰብሳቢ ዙር ላይ መሰብሰብን እንደገና ይጀምራል።"
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "ይህ በSNMP ወኪል የሚስተናገዱ ሁሉንም ነገሮች ያሳያል።"
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "ይህ የተጠቆመው የማህደረ ትውስታ እሴት ባሉት የውሂብ ምንጮች ብዛት ላይ በመመስረት ይሰላል እና እንደ አስተያየት ብቻ ጥቅም ላይ መዋል አለበት፣ ትክክለኛ እሴቶች በመስፈርቶች ላይ በመመስረት ከሥርዓት ወደ ሥርዓት ሊለያዩ ይችላሉ።"
-
-#: utilities.php
-msgid "Threads: "
-msgstr "ክሮች: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "ጊዜው አብቅቷል"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "ጠቅላላ Boost መዝገቦች:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "ጠቅላላ የውሂብ ምንጮች:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "ጠቅላላ የሰብሳቢ ንጥሎች:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "ጠቅላላ: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "የሠንጠረዥ ሁኔታን ማግኘት አልተቻለም"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "የዝማኔ ድግግሞሽ:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "የጎደሉ rrd ፋይሎችን ወይም በrrdfiles ውስጥ የጎደሉ እሴቶችን ችግሮች ለማሳየት ይህን መገልገያ ይጠቀሙ። በውቅር->ቅንብሮች->ውሂብ ውስጥ rrdcheck ን ማንቃት ያስፈልግዎታል"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "የተጠቃሚ መግቢያ ታሪክ"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "የተጠቃሚ መግቢያዎች"
-
-#: utilities.php
-msgid "User:"
-msgstr "ተጠቃሚ:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "የተለዋዋጭ ስም"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "የBoost ሁኔታን ይመልከቱ"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "በKadupul ውስጥ ብዙ የውሂብ ሰብሳቢዎችን ሲያንቀሳቅሱ፣ Kadupul በሁሉም የውሂብ ሰብሳቢዎች ላይ ለቁልፍ ፋይሎች ሁኔታን ለመጠበቅ ይሞክራል። ይህ ሁሉንም ዋና፣ ከመጫን ጋር ያልተያያዙ የድረ-ገጽ እና የተሰኪ ፋይሎችን ያካትታል። የግብዓት መሸጎጫ ዳግም ግንባታን ሲያስገድዱ፣ Kadupul አካባቢያዊውን የግብዓት መሸጎጫ ያጸዳል፣ እና በሚቀጥለው የታቀደ የሰብሳቢ ጅምር ላይ እንደገና ይገነባዋል። ይህ ሁሉም የርቀት የውሂብ ሰብሳቢዎች የድረ-ገጽ እና የተሰኪ ፋይሎቻቸውን ወጥነት እንደገና እንዲፈትሹ ያነሳሳል።"
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "የውሂብ ምንጮችን ከKadupul ሲሰርዙ፣ ተጓዳኝ RRDfiles በራስ-ሰር አይወገዱም። እነዚህን የቆዩ ፋይሎች ማስወገድን ለማመቻቸት ይህን መገልገያ ይጠቀሙ።"
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "የማህደረ ትውስታ ገደብን ወደ 'unlimited' አዘጋጅተዋል።"
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

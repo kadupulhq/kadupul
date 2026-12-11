@@ -54,7 +54,7 @@ final readonly class AggregateTemplateActionController
             return $this->unavailable($translator);
         }
         try {
-            $ids = self::ids($request->query->all()['ids'] ?? null);
+            $ids = TemplateSelectionForm::ids($request->query->all()['ids'] ?? null, 'Select at least one Aggregate Template.', 'Select at most 100 Aggregate Templates at a time.', self::INVALID, AggregateTemplateSelection::validateIds(...));
             $selected = $editing->select($ids);
         } catch (AggregateTemplateAccessDenied $error) {
             return $this->message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
@@ -79,7 +79,7 @@ final readonly class AggregateTemplateActionController
             if ($form->isValid()) {
                 try {
                     $data = $form->getData();
-                    $editing->delete(new AggregateTemplateSelection(self::revisions($ids, self::field($data, 'selection'), self::field($data, 'revisions'))));
+                    $editing->delete(new AggregateTemplateSelection(TemplateSelectionForm::revisions($ids, TemplateSelectionForm::field($data, 'selection'), TemplateSelectionForm::field($data, 'revisions'), self::INVALID)));
 
                     return new RedirectResponse($urls->generate('admin_aggregate_templates'), 303, self::HEADERS);
                 } catch (AggregateTemplateAccessDenied $error) {
@@ -112,69 +112,5 @@ final readonly class AggregateTemplateActionController
     private function unavailable(TranslatorInterface $translator): Response
     {
         return new Response($translator->trans('Unable to load the selected Aggregate Templates. Reload before retrying.', [], self::DOMAIN), 503, self::HEADERS + ['Retry-After' => '30']);
-    }
-
-    /** @param array<mixed> $data */
-    private static function field(array $data, string $key): string
-    {
-        return is_string($data[$key] ?? null) ? $data[$key] : '';
-    }
-
-    /**
-     * The list submits ids[] in the query string; anything but a short list of decimal IDs is refused.
-     *
-     * @return list<int> ascending and distinct
-     */
-    private static function ids(mixed $raw): array
-    {
-        if ($raw === null || $raw === []) {
-            throw new \InvalidArgumentException('Select at least one Aggregate Template.');
-        }
-        if (!is_array($raw) || !array_is_list($raw)) {
-            throw new \InvalidArgumentException(self::INVALID);
-        }
-        if (count($raw) > AggregateTemplateSelection::MAX) {
-            throw new \InvalidArgumentException('Select at most 100 Aggregate Templates at a time.');
-        }
-        foreach ($raw as $id) {
-            if (!is_string($id)) {
-                throw new \InvalidArgumentException(self::INVALID);
-            }
-        }
-        try {
-            // A repeated checkbox is one template.
-            return AggregateTemplateSelection::validateIds(array_values(array_unique($raw)));
-        } catch (\InvalidArgumentException) {
-            throw new \InvalidArgumentException(self::INVALID);
-        }
-    }
-
-    /**
-     * The posted selection must be the one in the URL, with one revision per selected template.
-     *
-     * @param list<int> $ids
-     * @return array<int, string>
-     */
-    private static function revisions(array $ids, string $selection, string $revisions): array
-    {
-        try {
-            $submitted = json_decode($selection, false, 2, JSON_THROW_ON_ERROR);
-            $decoded = json_decode($revisions, true, 2, JSON_THROW_ON_ERROR);
-        } catch (\JsonException) {
-            throw new \InvalidArgumentException(self::INVALID);
-        }
-        if ($submitted !== $ids || !is_array($decoded) || array_keys($decoded) !== $ids) {
-            throw new \InvalidArgumentException(self::INVALID);
-        }
-
-        $expected = [];
-        foreach ($decoded as $id => $revision) {
-            if (!is_string($revision)) {
-                throw new \InvalidArgumentException(self::INVALID);
-            }
-            $expected[(int) $id] = $revision;
-        }
-
-        return $expected;
     }
 }

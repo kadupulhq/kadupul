@@ -99,7 +99,7 @@ msgstr "Az aggregátum grafikon újragenerálása sikertelen volt. Más grafikon
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Az aggregátum grafikon beállításait nem sikerült megerősíteni. Más beállítások már mentésre kerülhettek; újrapróbálkozás előtt ellenőrizze őket."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Az aggregátum elemeket nem sikerült menteni. Más grafikonbeállítások már mentésre kerülhettek; újrapróbálkozás előtt ellenőrizze őket."
 
@@ -107,14 +107,14 @@ msgstr "Az aggregátum elemeket nem sikerült menteni. Más grafikonbeállítás
 msgid "Align"
 msgstr "Igazítás"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Minden elem"
 
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Bármely"
 
@@ -126,26 +126,23 @@ msgstr "Grafikon(ok) társítása"
 msgid "Associate with Aggregate"
 msgstr "Társítás aggregátumhoz"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Mégse"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
+#: lib/html_tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Törlés"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Szűrők törlése"
 
@@ -181,10 +178,9 @@ msgstr "Kattintson a „Folytatás” gombra a következő grafikon(ok) aggregá
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Kattintson a „Folytatás” gombra a következő aggregátum grafikon(ok) fa ága alá helyezéséhez."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Folytatás"
 
@@ -200,20 +196,18 @@ msgstr "Átalakítás normál grafikon(ok)ká"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Új aggregátum létrehozása aggregátumokból"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Alapértelmezett"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Törlés"
 
@@ -225,7 +219,7 @@ msgstr "Grafikon(ok) törlése"
 msgid "Destination Branch:"
 msgstr "Cél ág:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Részletek"
 
@@ -237,11 +231,10 @@ msgstr "Grafikon(ok) leválasztása"
 msgid "Disassociate with Aggregate"
 msgstr "Társítás megszüntetése aggregátumtól"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php user_admin.php
 msgid "Go"
 msgstr "Indítás"
 
@@ -257,7 +250,7 @@ msgstr "Grafikon címe"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Grafikonok"
 
@@ -265,9 +258,8 @@ msgstr "Grafikonok"
 msgid "Hide Item Details"
 msgstr "Elemrészletek elrejtése"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "Azonosító"
 
@@ -288,7 +280,7 @@ msgstr "Az alábbi aggregátum grafikonok aggregátum sablon használatára tör
 msgid "Included in Aggregate"
 msgstr "Az aggregátumban szerepel"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Elemek"
 
@@ -304,10 +296,9 @@ msgstr "Aggregátum áttelepítése sablon használatára"
 msgid "New Aggregate"
 msgstr "Új aggregátum"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Nem"
 
@@ -324,7 +315,7 @@ msgstr "Nem található grafikon"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Nincs"
 
@@ -353,7 +344,7 @@ msgstr "Elhelyezés fán (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "A folytatáshoz nyomja meg a „Vissza” gombot."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Előtag-helyettesítő értékek"
 
@@ -376,25 +367,23 @@ msgstr "Jelentés neve"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_tree_rules.php graphs.php
 #: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Vissza"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Keresés"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Szűrők beállítása/frissítése"
 
@@ -406,15 +395,14 @@ msgstr "Megjelenítés"
 msgid "Show Item Details"
 msgstr "Elemrészletek megjelenítése"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Méret"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Sablon"
 
@@ -446,8 +434,7 @@ msgstr "A kijelölt örökölt aggregátumokhoz jelenleg nincs aggregátum sablo
 msgid "Timespan"
 msgstr "Időtartam"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Összesen"
 
@@ -459,10 +446,10 @@ msgstr "Grafikon hibakeresési mód kikapcsolása"
 msgid "Turn On Graph Debug Mode"
 msgstr "Grafikon hibakeresési mód bekapcsolása"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Igen"
 
@@ -470,7 +457,7 @@ msgstr "Igen"
 msgid "You currently have no reports defined."
 msgstr "Jelenleg nincs jelentés megadva."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Ezeket a helyettesítő értékeket használhatja az aggregátum grafikon előtagjában"
 
@@ -478,70 +465,6 @@ msgstr "Ezeket a helyettesítő értékeket használhatja az aggregátum grafiko
 #, php-format
 msgid "[edit: %s]"
 msgstr "[szerkesztés: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Aggregátum sablon [szerkesztés: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Aggregátum sablon [új]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Az aggregátum sablon nem található."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Aggregátum sablonok"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "A használatban lévő aggregátum sablonok nem törölhetők.  Használatban lévőnek számít az az aggregátum sablon, amelyre egy aggregátum hivatkozik."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Az aggregátum grafikon újragenerálása sikertelen volt. A sablonbeállítások már mentésre kerülhettek; újrapróbálkozás előtt ellenőrizze őket."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Az aggregátum sablon beállításait nem sikerült megerősíteni. Újrapróbálkozás előtt ellenőrizze a grafikonbeállításokat."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Törölhető"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Grafikonsablon"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Használó grafikonok"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Van grafikonja"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Nem található aggregátum sablon"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Sablon címe"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Sablonok"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -753,12 +676,12 @@ msgid "Email Address"
 msgstr "E-mail-cím"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Teljes név"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "Általános"
 
@@ -848,8 +771,7 @@ msgstr "Szabálybeállítások szerkesztése"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Engedélyezve"
 
@@ -943,6 +865,166 @@ msgstr "Faszabály kiválasztása [szerkesztés: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Az eszközautomatizálási felületen keresztül, kézzel hozzáadva."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "Az adatforrás-statisztikák törölve."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Lehetővé teszi a rendszergazdák számára a felhasználói napló böngészését.  A rendszergazdák szűrhetik és exportálhatják is a naplót."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Lehetővé teszi a rendszergazdák számára az SNMP-értesítésfogadók karbantartását."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Boost-segédprogramok"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Felhasználói napló törlése"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Adatforrás-statisztikai segédprogramok"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Kadupul rendszersegédprogramok"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Kadupul műszaki támogatási oldal.  A fejlesztők és a műszaki támogatók használják a Kadupul problémáinak megoldásához.  Tartalmazza a gyakori konfigurációs problémák ellenőrzését."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Naplókezelés"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "MEGJEGYZÉS: Nagy rendszereken ez a parancs néhány perctől több óráig is eltarthat, ezért nem szabad a Kadupul felhasználói felületéről futtatni.  További információért egyszerűen futtassa a 'php -q cli/rebuild_poller_cache.php --help' parancsot a parancssorban."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Poller-gyorsítótár kezelése"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Adatforrás-statisztikák ürítése"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Értesítési napló ürítése"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "RRD-segédprogramok"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "RRDfile-ellenőrző"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "RRDfile-tisztító"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Poller-gyorsítótár újraépítése"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Erőforrás-gyorsítótár újraépítése"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "SNMP-ügynök gyorsítótárának újraépítése"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "SNMP-ügynök segédprogramjai"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "SNMP-értesítésfogadók"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Technikai támogatás"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "Az adatlekérdezés-gyorsítótár az adatlekérdezések bemeneti típusaiból gyűjtött információkat tárolja. Ezeknek a mezőknek az értékei felhasználhatók a grafikonok szövegmezőiben a jelmagyarázatokhoz, függőleges címkékhez és GPRINT-ekhez, valamint a CDEF-ekben."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "A Kadupul-napló a rendszerbeállításoktól függően statisztikákat, hibákat és egyéb üzeneteket tárol.  Ezek az információk a pollerrel és az alkalmazással kapcsolatos problémák azonosítására használhatók."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "A poller-gyorsítótár újragenerálódik, ha ezt a lehetőséget választja. Ezt a lehetőséget csak adatbázis-összeomlás esetén használja, ha az összeomlás után problémákat tapasztal, és már lefuttatta az adatbázis-javító eszközöket.  Ha egy adott eszközzel vannak problémák, egyszerűen mentse újra az eszközt a poller-gyorsítótárának újraépítéséhez.  Ennek a parancsnak van parancssori megfelelője is, amely nagy rendszerekhez ajánlott."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "Az SNMP-gyorsítótár törlődik és újragenerálódik, ha ezt a lehetőséget választja. Vegye figyelembe, hogy az SNMP-gyorsítótár teljes helyreállításához még egy poller-futás szükséges."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Ezek azok az adatok, amelyek a pollernek átadásra kerülnek minden futáskor. Ezeket az adatokat a rendszer végrehajtja/értelmezi, és az eredmények a grafikonkészítéshez az RRDfile fájlokba vagy a megjelenítéshez az adatbázisba kerülnek."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Ez a menüpont lehetővé teszi az SNMP-ügynök által a regisztrált értesítésfogadókkal kapcsolatban kezelt legfrissebb események megtekintését."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Ez a menüpont lehetővé teszi a jelenleg futó Boost-konfigurációhoz tartozó különféle boost-beállítások és statisztikák megtekintését."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Ez a menüpont az adatbázisból törli az összes meglévő adatforrás-statisztikát.  Ha az adatforrás-statisztikák engedélyezve vannak, a gyűjtés a következő adatgyűjtői ciklusban újraindul."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Ez megjeleníti az SNMP-ügynök által kezelt összes objektumot."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Ezzel a segédprogrammal megjeleníthetők a hiányzó rrd-fájlokkal vagy az rrdfile fájlokban hiányzó értékekkel kapcsolatos problémák. Engedélyeznie kell az rrdcheck-et a Konfiguráció->Beállítások->Adatok alatt"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Boost állapotának megtekintése"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Adatlekérdezési gyorsítótár megtekintése"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Poller-gyorsítótár megtekintése"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "SNMP-ügynök gyorsítótárának megtekintése"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "SNMP-ügynök értesítési naplójának megtekintése"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Felhasználói napló megtekintése"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Több adatgyűjtő működtetésekor a Kadupul megpróbálja fenntartani a kulcsfájlok állapotát az összes adatgyűjtőn.  Ez magában foglalja az összes mag-, nem telepítéssel kapcsolatos webhely- és bővítményfájlt.  Az erőforrás-gyorsítótár újraépítésének kényszerítésekor a Kadupul törli a helyi erőforrás-gyorsítótárat, majd a következő ütemezett pollerindításkor újraépíti.  Ez arra készteti az összes távoli adatgyűjtőt, hogy újra ellenőrizzék webhely- és bővítményfájljaik konzisztenciáját."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Amikor adatforrásokat töröl a Kadupulból, a hozzájuk tartozó RRDfile fájlok nem törlődnek automatikusan.  Ezzel a segédprogrammal elősegítheti ezeknek a régi fájloknak az eltávolítását."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1246,13 +1328,11 @@ msgid "White List Verification Succeeded."
 msgstr "Az engedélyezési lista ellenőrzése sikeres."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d perc"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d másodperc"
@@ -1280,7 +1360,7 @@ msgstr "Aggregátumok"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "Összes"
 
@@ -1362,12 +1442,12 @@ msgstr "Adatforrás-elem %s"
 msgid "Data Source Item Fields"
 msgstr "Adatforrás-elemmezők"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Adatforrás neve"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Adatforrások"
 
@@ -1393,6 +1473,10 @@ msgstr "Adatsablon kiválasztása [szerkesztés: %s]"
 msgid "Data Template Selection [new]"
 msgstr "Adatsablon kiválasztása [új]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "Törölhető"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1413,12 +1497,11 @@ msgstr[1] "Az ezekre az adatforrásokra hivatkozó összes <strong>grafikon</str
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "Eszköz"
 
-#: data_sources.php include/global_arrays.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disable"
 msgstr "Letiltás"
 
@@ -1434,8 +1517,8 @@ msgstr "Adatforrás letiltása."
 
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "Letiltva"
 
@@ -1453,8 +1536,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Grafikon szerkesztése: „%s”."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "Engedélyezés"
 
@@ -1545,8 +1627,7 @@ msgid "Selected Data Template"
 msgstr "Kiválasztott adatsablon"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php pollers.php
-#: user_admin.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Állapot"
 
@@ -1682,7 +1763,7 @@ msgstr "A használatban lévő adatsablonok nem törölhetők.  Használatban l�
 msgid "Delete Data Template(s)"
 msgstr "Adatsablon(ok) törlése"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Megkettőzés"
 
@@ -1755,7 +1836,7 @@ msgstr "Ez az érték le van tiltva, mert az eszközből származik, és csak ol
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Ez az érték le van tiltva, mert vagy az eszközből származik, vagy egy speciális adatlekérdezési objektumból, amely a kritikus adatlekérdezési társításokat tartja nyilván."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Címformátum:"
 
@@ -1861,160 +1942,6 @@ msgstr "A képgyorsítótár-könyvtár nem írható.  Állítsa be az engedély
 msgid "Thumbnails"
 msgstr "Miniatűrök"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Beállítások módosítása"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Jelölje be ezt a jelölőnégyzetet, ha engedélyezni szeretné a felhasználónak a jobb oldali érték felülbírálását a grafikon létrehozásakor."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Kattintson a „Folytatás” gombra a következő grafikonsablon(ok) törléséhez.  A sablon(ok)hoz társított grafikonok önálló grafikonokká válnak."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Kattintson a „Folytatás” gombra a következő grafikonsablon(ok) megkettőzéséhez. Opcionálisan módosíthatja az új grafikonsablon(ok) címformátumát."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Kattintson a „Folytatás” gombra a grafikonok és a kiválasztott grafikonsablon(ok) teljes szinkronizálásához. Ha csak arról van szó, hogy a grafikonelemek nem egyeznek a grafikonsablonnal, először próbálja ki a Grafikonok gyors szinkronizálása lehetőséget, mert az sokkal kevesebb időt vesz igénybe.  Ez a funkció akkor fontos, ha egy grafikonsablon több verziójával létező grafikonjai vannak, és azt szeretné, hogy mindegyik egységes megjelenésű legyen."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Kattintson a „Folytatás” gombra a grafikonok gyors szinkronizálásához a következő grafikonsablon(ok)hoz. Akkor használja ezt a lehetőséget, ha a grafikonok olyan grafikonelemeket tartalmaznak, amelyek nem egyeznek a grafikonsablonnal.  Ha ez a lehetőség nem működik, használja a Grafikonok teljes szinkronizálása lehetőséget, amely hosszabb ideig tart."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Kattintson a „Folytatás” gombra a következő grafikonsablon(ok) és grafikon(ok) átméretezéséhez az alábbi magasságra és szélességre.  Az alábbi alapértékek a Beállításokban találhatók."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Grafikonsablon(ok) törlése"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Grafikonsablon(ok) megkettőzése"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Grafikonok teljes szinkronizálása"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Grafikon magassága"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Grafikonelem-bemenetek"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Grafikonsablon-elemek [szerkesztés: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Grafikonsablon neve"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Grafikonsablon-beállítások"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Grafikonsablon [szerkesztés: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Grafikonsablon [új]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "A grafikonsablon nem található."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Grafikonsablonok"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "A használatban lévő grafikonsablonok nem törölhetők.  Használatban lévőnek számít az a grafikonsablon, amelyre egy grafikon hivatkozik."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Grafikon szélessége"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Képformátum"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Név"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Nem található grafikonsablon"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Nincsenek bemenetek"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Grafikonok gyors szinkronizálása"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "A kijelölt grafikonsablon(ok) átméretezése"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "A(z) „%s” grafikonsablon szinkronizálása %s javítást eredményezett!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "A(z) „%s” grafikonsablon szinkronizálása nem eredményezett javítást."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Grafikonok szinkronizálása a grafikonsablon(ok)kal"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "A létrejövő grafikonok alapértelmezett képformátuma."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "A létrejövő grafikonok alapértelmezett mérete."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "A grafikonsablon belső azonosítója.  Automatizáláskor vagy hibakeresésnél hasznos."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "A grafikonsablon neve."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "A grafikonsablont használó grafikonok száma."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "A létrejövő grafikonok függőleges címkéje."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Függőleges címke"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Átl:"
@@ -2039,6 +1966,10 @@ msgstr "Max:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Min:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2146,7 +2077,7 @@ msgstr "[ Egyéni grafikonlista alkalmazva - Szűrés A listából ]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Egyéni grafikonlista alkalmazva - Szűrés a listából ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Dátum"
 
@@ -2193,6 +2124,10 @@ msgstr "Cím"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Sorok összesen"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Függőleges címke"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2350,6 +2285,11 @@ msgstr "Grafikonkezelés [ Nem eszközalapú ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Grafikon forrása"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Grafikonsablon"
 
 #: graphs.php
 #, php-format
@@ -2526,6 +2466,15 @@ msgstr "Innen további információkat kaphat."
 msgid "Graph Template Based"
 msgstr "Grafikonsablon-alapú"
 
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Grafikonsablon neve"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Grafikonsablonok"
+
 #: graphs_new.php
 msgid "Graph Types"
 msgstr "Grafikontípusok"
@@ -2548,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Új grafikonok [ Minden eszköz ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Sorok"
 
@@ -2888,6 +2837,10 @@ msgid "Aggregate"
 msgstr "Aggregátum"
 
 #: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Aggregátum sablonok"
+
+#: include/global_arrays.php
 msgid "Alert Incidents"
 msgstr "Riasztási incidensek"
 
@@ -2997,7 +2950,7 @@ msgstr "Automatizálás"
 msgid "Base Graph Order"
 msgstr "Alap grafikonsorrend"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Boost állapota"
 
@@ -3056,10 +3009,6 @@ msgstr "Klasszikus"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Napló törlése"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Felhasználói napló törlése"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3202,7 +3151,7 @@ msgstr "Az adatgyűjtők nem találhatók a szinkronizálási kísérlet során"
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "Az adatgyűjtők szinkronizálva az offline működéshez"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "Adatgyűjtők"
 
@@ -3343,8 +3292,8 @@ msgstr "Az eszközsablon frissítve.  Ne felejtse el szinkronizálni az eszköz�
 msgid "Device Templates"
 msgstr "Eszközsablonok"
 
-#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Eszközök"
 
@@ -3506,6 +3455,10 @@ msgstr "német"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Grafikon"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Grafikonelem-bemenetek"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -3842,10 +3795,6 @@ msgstr "Nem használt fájlok listázása"
 #: include/global_arrays.php
 msgid "Load Balancer"
 msgstr "Terheléselosztó"
-
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "Naplókezelés"
 
 #: include/global_arrays.php
 msgid "Log Viewing"
@@ -4230,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4303,7 +4252,7 @@ msgstr "A mentés sikeres. A beállítások replikálva lettek a távoli adatgy�
 msgid "Script Query"
 msgstr "Szkriptlekérdezés"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Szkriptkiszolgáló"
 
@@ -4445,10 +4394,6 @@ msgstr "TCP Ping zárt"
 msgid "Take Ownership"
 msgstr "Tulajdonjog átvétele"
 
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Technikai támogatás"
-
 #: include/global_arrays.php
 msgid "Telco Related"
 msgstr "Távközléssel kapcsolatos"
@@ -4456,6 +4401,11 @@ msgstr "Távközléssel kapcsolatos"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Sablonszerkesztő"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Sablonok"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -4611,7 +4561,7 @@ msgstr "Nincs hozzárendelve"
 msgid "Unexpected error occurred"
 msgstr "Váratlan hiba történt"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Korlátlan"
 
@@ -4712,33 +4662,13 @@ msgstr "%d. verzió"
 msgid "Vietnamese"
 msgstr "vietnami"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Adatlekérdezési gyorsítótár megtekintése"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Napló megtekintése"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Poller-gyorsítótár megtekintése"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "SNMP-ügynök gyorsítótárának megtekintése"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "SNMP-ügynök értesítési naplójának megtekintése"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "SNMP-értesítésfogadók megtekintése"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Felhasználói napló megtekintése"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -5113,7 +5043,7 @@ msgstr "E-mail-cím, amelyen a felhasználó elérhető."
 msgid "Any named color should be read only."
 msgstr "Minden elnevezett színnek csak olvashatónak kell lennie."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Hitelesítési kör"
 
@@ -5328,7 +5258,7 @@ msgid "Default Timespan"
 msgstr "Alapértelmezett időtartam"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: managers.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Leírás"
 
@@ -5421,7 +5351,7 @@ msgstr "Külső azonosító"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Külső azonosító a Kadupul adatainak külső megfigyelőrendszerekhez való kapcsolásához."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Mező neve"
 
@@ -5514,7 +5444,7 @@ msgstr "Rácsbeállítások"
 msgid "Header Type"
 msgstr "Fejléc típusa"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Heartbeat"
 
@@ -5526,8 +5456,8 @@ msgstr "Magasság (--height)"
 msgid "Hex Value"
 msgstr "Hexadecimális érték"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "Állomásnév"
 
@@ -5704,6 +5634,11 @@ msgstr "Több példány"
 msgid "Must Change Password at Next Login"
 msgstr "A jelszót meg kell változtatni a következő bejelentkezéskor"
 
+#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
+#: user_domains.php
+msgid "Name"
+msgstr "Név"
+
 #: include/global_form.php
 msgid "New Profile"
 msgstr "Új profil"
@@ -5720,7 +5655,7 @@ msgstr "Nincs rácsillesztés (--no-gridfit)"
 msgid "Not Selected"
 msgstr "Nincs kiválasztva"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "Megjegyzések"
 
@@ -6328,7 +6263,7 @@ msgstr "A lejtési mód használata kiegyenlíti a grafikonok alakját a képern
 msgid "VDEF Function"
 msgstr "VDEF függvény"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Érték"
 
@@ -6436,7 +6371,7 @@ msgstr "%d oszlop"
 msgid "%d High/Low Samples"
 msgstr "%d magas/alacsony minta"
 
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d perc"
@@ -7233,7 +7168,7 @@ msgstr "Adja meg a fordított keresésekhez használandó elsődleges DNS IP-cí
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Adja meg a fordított keresésekhez használandó másodlagos DNS IP-címet."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Hibák"
 
@@ -7537,7 +7472,7 @@ msgstr "Ha ezt a beállítást választja, a Kadupul ellenőrzi, hogy van-e olya
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Ha teljesen le szeretné állítani a lekérdezési folyamatot, törölje a jelölést ebből a négyzetből."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Képgyorsítótárazás"
 
@@ -8017,11 +7952,11 @@ msgstr "RRDtool proxykiszolgáló"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "RRDtool proxykiszolgáló - Tartalék"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "RRDtool verziója"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "RSA-ujjlenyomat"
 
@@ -8393,7 +8328,7 @@ msgstr "Tartományok eltávolítása az eszköz-legördülőkből"
 msgid "Structure RRDfile Paths"
 msgstr "RRDfile-útvonalak strukturálása"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Összesítő"
 
@@ -9102,7 +9037,7 @@ msgstr "Variancia százaléka"
 msgid "Visual"
 msgstr "Megjelenés"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Figyelmeztetések"
 
@@ -9315,7 +9250,7 @@ msgstr "Fa-létrehozási szabály (eszköz)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Fa-létrehozási szabály (grafikon)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Eszköz leírása"
 
@@ -9331,7 +9266,7 @@ msgstr "Eszköz állapota"
 msgid "Device Template Name"
 msgstr "Eszközsablon neve"
 
-#: lib/api_automation.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Down"
 msgstr "Le"
 
@@ -9425,7 +9360,7 @@ msgstr "Minta"
 msgid "Propagate Change"
 msgstr "Módosítás terjesztése"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "Helyreállítás alatt"
 
@@ -9456,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "Nincs olyan objektum, amely megfelelne ennek a szabálynak."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Típus"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Ismeretlen"
 
@@ -9665,7 +9599,7 @@ msgstr "%s bájt"
 msgid "%s KBytes"
 msgstr "%s KB"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MB"
@@ -9682,7 +9616,7 @@ msgstr " - Rendszergazda szűretlen"
 msgid " - Admin view"
 msgstr " - Rendszergazdai nézet"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI MEGJEGYZÉS: A Kadupul-napló törölve a webes felügyeleti felületről."
@@ -9699,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Kattintson a 'Folytatás' gombra a naplófájl törléséhez.<br><br><br>Megjegyzés: Ha a naplózás a Kadupulra és a Syslogra is be van állítva, a naplóinformációk megmaradnak a Syslogban."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Hibakeresés"
 
@@ -9715,7 +9649,7 @@ msgstr "Megjelenítés"
 msgid "Does Not Match"
 msgstr "Nem egyezik"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Bejegyzések"
 
@@ -9723,7 +9657,7 @@ msgstr "Bejegyzések"
 msgid "Errors++"
 msgstr "Hibák++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Fájl"
 
@@ -9731,7 +9665,7 @@ msgstr "Fájl"
 msgid "Head Lines"
 msgstr "Első sorok"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Naplószűrők"
 
@@ -9749,7 +9683,7 @@ msgstr "Napló [Összes sor: %d %s - Szűretlen]"
 msgid "Matches"
 msgstr "Egyezik"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Legújabb elöl"
 
@@ -9757,15 +9691,15 @@ msgstr "Legújabb elöl"
 msgid "Non Stats"
 msgstr "Nem statisztika"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Legrégebbi elöl"
 
-#: lib/clog_webapi.php managers.php
+#: lib/clog_webapi.php
 msgid "Purge"
 msgstr "Kiürítés"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Napló törlése"
 
@@ -9773,16 +9707,15 @@ msgstr "Napló törlése"
 msgid "Recaches"
 msgstr "Újragyorsítótárazások"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "Frissítés"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL-hívások"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Statisztikák"
 
@@ -9790,7 +9723,7 @@ msgstr "Statisztikák"
 msgid "System Device"
 msgstr "Rendszereszköz"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Utolsó sorok"
 
@@ -10382,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "Módszer: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: pollers.php user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -10619,11 +10552,11 @@ msgstr "Bezárás"
 msgid "Compact Mode"
 msgstr "Kompakt mód"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "A kapcsolat sikertelen"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "A kapcsolat sikeres"
 
@@ -10768,7 +10701,7 @@ msgstr "Eltávolítás RRA-nként"
 msgid "Light Color Mode"
 msgstr "Világos színmód"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "Naplók"
 
@@ -10933,7 +10866,7 @@ msgstr "Időbélyegek"
 msgid "Use System Color"
 msgstr "Rendszerszín használata"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Felhasználó"
 
@@ -11103,7 +11036,7 @@ msgstr "Grafikonelemek [Sablon: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Grafikon [Sablon: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Időköz"
 
@@ -11330,6 +11263,10 @@ msgid "Graph Columns"
 msgstr "Grafikonoszlopok"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Grafikon magassága"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Grafikon hivatkozott"
 
@@ -11348,6 +11285,10 @@ msgstr "Grafikonfa"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Grafikonfa ága"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Grafikon szélessége"
 
 #: lib/html_reports.php
 #, php-format
@@ -11931,7 +11872,7 @@ msgstr "Ezt válassza az elsődleges telephelyhez."
 msgid "Cli"
 msgstr "Cli"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Rendezési szabály"
 
@@ -12077,7 +12018,7 @@ msgstr "HIBA: A v%s verzióhoz szükséges frissítési fájl nem található."
 msgid "EXAMPLE:"
 msgstr "PÉLDA:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Motor"
 
@@ -12273,7 +12214,7 @@ msgstr "Erősen javasolt, hogy frissítse a config.php fájlt a funkció engedé
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "A szkriptet hívó Kadupul adatbeviteli módszerek olyan módon kihasználhatók, hogy egy nem rendszergazda kárt tud tenni a poller fiók tulajdonában lévő fájlokban, és ha valaki rootként futtatja a Kadupul pollert, veszélyeztetheti az operációs rendszert, lehetővé téve a támadóknak az infrastruktúra kihasználását."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Kadupul-verzió"
 
@@ -12574,7 +12515,7 @@ msgstr "Az erőforrás nem írható"
 msgid "Restart Required"
 msgstr "Újraindítás szükséges"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Sorformátum"
 
@@ -12654,7 +12595,7 @@ msgstr "Táblák"
 msgid "Template Setup"
 msgstr "Sablonok beállítása"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "Kapcsolat tesztelése"
 
@@ -12854,7 +12795,7 @@ msgstr "Frissítés <strong>%s</strong> verzióról <strong>%s</strong> verziór
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Frissítés a v%s verzióról (DB %s) a v%s verzióra"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "FIGYELEM:"
 
@@ -14147,7 +14088,7 @@ msgstr "Kijelentkezés a Kadupulból"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Zárja be a böngészőt, vagy %sjelentkezzen be újra%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "%s verzió"
@@ -14163,130 +14104,6 @@ msgstr "Munkamenet-időtúllépés miatt ki lett jelentkeztetve a Kadupulból."
 #: logout.php
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "Fiókfelfüggesztés miatt ki lett jelentkeztetve a Kadupulból."
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s értesítésfogadó"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "Kattintson a 'Folytatás' gombra a következő értesítésfogadó törléséhez"
-msgstr[1] "Kattintson a 'Folytatás' gombra a következő értesítésfogadók törléséhez"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "Kattintson a 'Folytatás' gombra a következő értesítési objektumok ennek az értesítésfogadónak való továbbításának letiltásához."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "Kattintson a 'Folytatás' gombra a következő értesítésfogadó letiltásához"
-msgstr[1] "Kattintson a 'Folytatás' gombra a következő értesítésfogadók letiltásához"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "Kattintson a 'Folytatás' gombra a következő értesítésfogadó engedélyezéséhez"
-msgstr[1] "Kattintson a 'Folytatás' gombra a következő értesítésfogadók engedélyezéséhez"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "Kattintson a 'Folytatás' gombra a következő értesítési objektumok ennek az értesítésfogadónak való továbbításához."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "Értesítési objektumok letiltása"
-
-#: managers.php
-msgid "Id"
-msgstr "Azonosító"
-
-#: managers.php
-msgid "Kind"
-msgstr "Fajta"
-
-#: managers.php utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: managers.php utilities.php
-msgid "Max-Access"
-msgstr "Max-Access"
-
-#: managers.php
-msgid "Monitored"
-msgstr "Megfigyelt"
-
-#: managers.php utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Nincsenek SNMP-értesítésnapló-bejegyzések"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "Nincsenek SNMP-értesítésfogadók"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "Nincsenek SNMP-értesítések"
-
-#: managers.php utilities.php
-msgid "Notification"
-msgstr "Értesítés"
-
-#: managers.php
-msgid "Notifications"
-msgstr "Értesítések"
-
-#: managers.php utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: managers.php utilities.php
-msgid "Purge Notification Log"
-msgstr "Értesítési napló ürítése"
-
-#: managers.php
-msgid "Receivers"
-msgstr "Fogadók"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "SNMP-értesítésfogadó [szerkesztés: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "SNMP-értesítésfogadó [új]"
-
-#: managers.php utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "SNMP-értesítésfogadók"
-
-#: managers.php utilities.php
-msgid "Severity"
-msgstr "Súlyosság"
-
-#: managers.php
-msgid "Severity Level"
-msgstr "Súlyossági szint"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "Ez az SNMP-értesítésfogadó űrlap lejárt. Nyissa meg újra a fogadót, és használja annak aktuális űrlapját."
-
-#: managers.php utilities.php
-msgid "Time"
-msgstr "Idő"
-
-#: managers.php utilities.php
-msgid "Varbinds"
-msgstr "Varbind-ek"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "Legalább egy értesítési objektumot ki kell választania."
 
 #: plugins.php
 #, php-format
@@ -14360,364 +14177,6 @@ msgstr "FIGYELEM: A fő Kadupul adatbázis (%s) offline állapotban van vagy hel
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "FIGYELEM: Poller-boost túlfutás észlelve, lehetséges boost-poller összeomlás"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "Átl/Max"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "Statisztikák törlése"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "Adatgyűjtő statisztikáinak törlése"
-msgstr[1] "Adatgyűjtők statisztikáinak törlése"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "Kattintson a 'Folytatás' gombra az adatgyűjtő statisztikáinak törléséhez."
-msgstr[1] "Kattintson a 'Folytatás' gombra az adatgyűjtők statisztikáinak törléséhez."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "Kattintson a 'Folytatás' gombra a távoli adatgyűjtő szinkronizálásához offline működéshez."
-msgstr[1] "Kattintson a 'Folytatás' gombra a távoli adatgyűjtők szinkronizálásához offline működéshez."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "Kattintson a 'Folytatás' gombra a következő adatgyűjtő törléséhez.  Megjegyzés: az összes eszköz le lesz választva erről az adatgyűjtőről, és vissza lesz képezve a fő Kadupul adatgyűjtőre."
-msgstr[1] "Kattintson a 'Folytatás' gombra az összes következő adatgyűjtő törléséhez.  Megjegyzés: az összes eszköz le lesz választva ezekről az adatgyűjtőkről, és vissza lesz képezve a fő Kadupul adatgyűjtőre."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "Kattintson a 'Folytatás' gombra a következő adatgyűjtő letiltásához."
-msgstr[1] "Kattintson a 'Folytatás' gombra a következő adatgyűjtők letiltásához."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "Kattintson a 'Folytatás' gombra a következő adatgyűjtő engedélyezéséhez."
-msgstr[1] "Kattintson a 'Folytatás' gombra a következő adatgyűjtők engedélyezéséhez."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "Gyűjtési beállítások"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "Gyűjtő neve"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "Gyűjtők"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "Adatgyűjtő állomásneve"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "Adatgyűjtő adatai"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "Az adatgyűjtő statisztikái törölve."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "Adatgyűjtő törlése"
-msgstr[1] "Adatgyűjtők törlése"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "Adatgyűjtő letiltása"
-msgstr[1] "Adatgyűjtők letiltása"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "Adatgyűjtő engedélyezése"
-msgstr[1] "Adatgyűjtők engedélyezése"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "Teljes szinkronizálás"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Tétlen"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "Ha a távoli adatbázis SSL-t használ a csatlakozáshoz, jelölje be az alábbi jelölőnégyzetet."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "Utoljára befejezve"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "Utolsó szinkronizálás"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "Utolsó frissítés"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "Új adatgyűjtő"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "Új/tétlen"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "Nem található adatgyűjtő"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "Megjegyzések az adatgyűjtő adatbázisához."
-
-#: pollers.php
-msgid "Pollers"
-msgstr "Pollerek"
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "Lekérdezési idő"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Folyamat/szál"
-
-#: pollers.php
-msgid "Processes"
-msgstr "Folyamatok"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "A távoli adatgyűjtőknek képesnek kell lenniük kommunikálni a fő adatgyűjtővel, és fordítva.  Ezzel a gombbal ellenőrizheti, hogy a fő adatgyűjtő képes-e kommunikálni ezzel a távoli adatgyűjtővel."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "Távoli adatbázis-kapcsolat"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "Távoli adatbázis neve"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "Távoli adatbázis jelszava"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "Távoli adatbázis portja"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "Távoli adatbázis újrapróbálkozásai"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "Távoli adatbázis SSL"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "Távoli adatbázis SSL-hitelesítésszolgáltatója"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "Távoli adatbázis SSL-tanúsítványa"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "Távoli adatbázis SSL-kulcsa"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "Távoli adatbázis felhasználója"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "Fut"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP Get-ek"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "Szkriptek"
-
-#: pollers.php
-msgid "Servers"
-msgstr "Kiszolgálók"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "Telephely [szerkesztés: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "Telephely [új]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "Szinkronizálási időköz"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "Adatbázis-kapcsolat tesztelése"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "Az adatgyűjtő átlagos és maximális gyűjtési időzítései."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "Az állomásnév, ahol az adatgyűjtő fut."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "Ennek az adatgyűjtőnek a neve."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "Az adatgyűjtő lekérdezési folyamatainak és szálainak száma."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "Az adatgyűjtő állapota."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "A távoli adatbázishoz való csatlakozáshoz használandó TCP-port."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "Az adatgyűjtő időzónája."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "A távoli adatbázishoz való csatlakozáshoz használandó SSL-hitelesítésszolgáltatói tanúsítványt tartalmazó fájl.  Ez egy választható paraméter, amelyet az adatbázis-szolgáltató megkövetelhet, ha az SSL-t a --ssl-mode=VERIFY_CA beállítással indította el."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "A távoli adatbázishoz való csatlakozáshoz használandó SSL-tanúsítványt tartalmazó fájl."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "A távoli adatbázishoz való csatlakozáshoz használandó SSL-kulcsot tartalmazó fájl."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "A távoli adatbázis-kiszolgáló állomásneve."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Az adatgyűjtő állomásneve.  Lehet, hogy teljesen minősített tartománynévnek kell lennie, hogy a távoli pollerek felvehessék vele a kapcsolatot olyan tevékenységekhez, mint az újraindexelés, valós idejű grafikonkészítés stb."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "Az adatgyűjtő utolsó adatgyűjtési ideje."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "Az adatgyűjtő utolsó bejelentkezésének ideje a fő Kadupul webhelyen."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "Az adatgyűjtő utolsó befejezésének ideje."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "Az adatgyűjtő utolsó teljes szinkronizálásának ideje a fő Kadupul webhellyel."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "A távoli adatbázis neve."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "Az indításhoz használandó adatgyűjtő-folyamatok száma."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "Az adatgyűjtőhöz társított eszközök száma."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "A gyűjtőhöz társított SNMP get-ek száma."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Adatgyűjtő-folyamatonként használandó Spine-szálak száma."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "Az adatgyűjtőhöz társított szkripthívások száma."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "Az adatgyűjtőhöz társított szkriptkiszolgáló-hívások száma."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "A távoli adatbázishoz való csatlakozás újrapróbálkozásainak száma."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "A használatban lévő lekérdezési szinkronizálási időköz.  Ez a beállítás befolyásolja, hogy milyen gyakran lesz ellenőrizve és frissítve ez a poller."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "Az adatgyűjtő elsődleges neve."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "Az adatgyűjtőhöz társított egyedi azonosító."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "A távoli adatbázishoz való csatlakozáshoz használandó felhasználónév."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "A távoli adatbázishoz való csatlakozáshoz használandó felhasználói jelszó."
-
-#: pollers.php
-msgid "Threads"
-msgstr "Szálak"
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "Időzóna"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "FIGYELEM: Az adatgyűjtő '%s' állomásnevének használata nem biztonságos!  Használjon teljesen minősített tartománynevet vagy IP-címet, hogy más tartományok egyenértékű gazdái ne férhessenek hozzá ehhez a szolgáltatáshoz"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "Ezt az adatbázis-állomásnevet ('%s') már használta.  Adjon meg egy nem ismétlődő adatbázis-állomásnevet."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "Ezt az állomásnevet ('%s') már használta.  Adjon meg egy nem ismétlődő állomásnevet."
 
 #: sites.php
 msgid "0 - 23"
@@ -15865,805 +15324,6 @@ msgstr "Felhasználói csoportok kezelése [új]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Mi történjen, amikor a felhasználói csoport egy felhasználója bejelentkezik."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "a frissítési gyakoriság %0.2f százaléka)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d bájt"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d perc"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d másodperc"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Felhasználó eltávolítva)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Művelet"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Művelet[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "A keresési kifejezés az indexoszlopot is tartalmazhatja"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Lehetővé teszi a rendszergazdák számára a felhasználói napló böngészését.  A rendszergazdák szűrhetik és exportálhatják is a naplót."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Lehetővé teszi a rendszergazdák számára az SNMP-értesítésfogadók karbantartását."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Becsült folyamatban lévők:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Feltételezi 100 tartalék kapcsolatot a weboldal felhasználói és egyéb kapcsolatok számára."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Kísérletek"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Átlagos bájt/rekord:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Átlagos sorhossz"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Boost igény szerinti frissítése:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Boost-tárolási statisztikák"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Boost-segédprogramok"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Gyorsítótár-könyvtár:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Gyorsítótárazott fájlok mérete:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Gyorsítótárazott fájlok:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Számítási képlet"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "A könyvtár nem nyitható meg"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Változásnapló"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Törlés"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Kadupul-napló törlése"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Oszlopadatok"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Megjegyzés"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Közösség:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Egyidejű folyamatok"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Egyidejű folyamatok:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Konfigurációs beállítások"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Beállítva"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Jelenlegi boost-állapot"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Jelenlegi boost-tábla(ák) mérete:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Adathossz"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Adatlekérdezés-gyorsítótár elemei"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Adatlekérdezés neve"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "Az adatforrás-statisztikák törölve."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Adatforrás-statisztikai segédprogramok"
-
-#: utilities.php
-msgid "Database"
-msgstr "Adatbázis"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Adatbázismotor:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Adatbázis-beállítások"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Adatbázis állapota"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Törölt/érvénytelen"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Részletes futási statisztikák"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "A Kadupul és a Spine verziói eltérnek!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "A könyvtár NEM létezik!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Megjelenítési sorrend"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "HIBA: A telepített RRDtool verziója nem haladja meg a beállított verziót.<br>Látogasson el ide: %s, és válassza ki a helyes RRDtool segédprogram-verziót."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "HIBA: Az RRDtool 1.2.x+ nem támogatja a GIF képformátumot, de %d grafikon és/vagy sablon GIF képformátumra van állítva."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Minden böngészőlap a böngészőtől függően akár 10 kapcsolatot is használhat."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Hiba: A napló nem törölhető, a fájl nem létezik."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Hiba: A napló nem törölhető, nincs írási jogosultság."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Becsült maximális rekordszám:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Sikertelen"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Mező értéke"
-
-#: utilities.php
-msgid "Found"
-msgstr "Megtalálva"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Általános információk"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Mehet"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP-cím"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Képgyorsítótár állapota:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Index belefoglalása"
-
-#: utilities.php
-msgid "Index"
-msgstr "Index"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Indexhossz"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Telepítve. <span class=\"deviceDown\">Megjegyzés: Ha SNMPv3-at tervez használni, el kell távolítania a php-snmp modult, és a Net-SNMP eszközkészletet kell használnia.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Határozottan javasolt, hogy a php.ini fájlban a memory_limit értékét módosítsa %s vagy nagyobb értékre."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "A Kadupul-napló törölve"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul operációs rendszere"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Kadupul rendszersegédprogramok"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Kadupul műszaki támogatási oldal.  A fejlesztők és a műszaki támogatók használják a Kadupul problémáinak megoldásához.  Tartalmazza a gyakori konfigurációs problémák ellenőrzését."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Utolsó befejezés ideje:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Utolsó futás időtartama:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Utolsó futás statisztikái"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Utolsó indítás ideje:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Helyi kiszolgáló: Jelenlegi: %s, minimálisan szükséges: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Naplóbejegyzések"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Napló [Összes sor: %d - Minden elem megjelenítve]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Napló [Összes sor: %d - A nem egyező elemek rejtve]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MB"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Fő kiszolgáló: Jelenlegi: %s, minimálisan szükséges: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Maximálisan engedélyezett boost-táblaméret:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Lehetséges maximális kapcsolatmemória"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Lehetséges maximális magmemória"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "Max. OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Engedélyezett maximális poller-memória:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Maximális rekordhossz:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Maximális szálak"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Lehetséges maximális összmemória"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Maximálisan engedélyezett futási idő:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Maximális rekordszám:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Minimális kapcsolatok:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "MySQL-táblainformációk - Méretek KB-ban"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "MySQL/MariaDB memóriastatisztikák (forrás: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "A NET-SNMP nincs telepítve, vagy az útvonalai nincsenek beállítva.  Telepítse, ha SNMP-t támogató eszközöket szeretne megfigyelni."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "NET-SNMP verziója"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "MEGJEGYZÉS: Nagy rendszereken ez a parancs néhány perctől több óráig is eltarthat, ezért nem szabad a Kadupul felhasználói felületéről futtatni.  További információért egyszerűen futtassa a 'php -q cli/rebuild_poller_cache.php --help' parancsot a parancssorban."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Név: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Még nem futott"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Következő indítás ideje:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Nincs lekérdezendő elem"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "Nincs telepítve"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID-k"
-
-#: utilities.php
-msgid "Other"
-msgstr "Egyéb"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Túlfutási figyelmeztetés"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "PHP-információk"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "PHP-információk"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "PHP-modulok adatai"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP operációs rendszer"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "PHP-kiszolgálók"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "PHP-verzió"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "A PHP 5.5.0+ verzió ajánlott az erős jelszó-kivonatolás támogatása miatt."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Poller memóriacsúcsa:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Poller-gyorsítótár kezelése"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Poller-gyorsítótár elemei"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Poller adatai"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Előző futási statisztikák"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Előző futási időzítők:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Folyamat: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Folyamatok: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Ürítés"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Adatforrás-statisztikák ürítése"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Felhasználói napló ürítése"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Lekérdezés neve"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Sorban álló boost-rekordok:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "RRD-frissítések:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "RRD-segédprogramok"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "RRDfile-ellenőrző"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "RRDfile-tisztító"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Poller-gyorsítótár újraépítése"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Erőforrás-gyorsítótár újraépítése"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "SNMP-ügynök gyorsítótárának újraépítése"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Fogadó"
-
-#: utilities.php
-msgid "Records"
-msgstr "Rekordok"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Rekordok: %s (ds sor), Idő: %s (mp), GetRows: %s (mp), ResultsCycle: %s (mp), FileAndTemplate: %s (mp), LastUpdate: %s (mp), RRDUpdate: %s (mp), Delete: %s (mp)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Csökkentse a MySQL/MariaDB memóriáját a rendszermemória 80%-a alá.  Tartson fenn további gyorsítótár-memóriát az RRDfile fájloknak, ha az adatbázis ugyanazon a rendszeren van, mint az RRDfile fájlok.  A számítási módszer magyarázatát lásd lent a mag- és kliensösszegeknél."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Az összes kliensmemória csökkentése"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Az összes magmemória csökkentése"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Frissítési időköz"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Hátralévő adatforrások:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Eredmény"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Futásidejű konfiguráció"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Futó folyamatok:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "SNMP-ügynök gyorsítótára"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "SNMP-ügynök értesítési naplója"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "SNMP-ügynök segédprogramjai"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "SNMP-verzió:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Skalár"
-
-#: utilities.php
-msgid "Script"
-msgstr "Szkript"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Szkriptkiszolgáló:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Szkript időtúllépése"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Szkript:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Súlyossági szint: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Állapot: <span class=\"deviceRecovering\"><b>Tétlen</b></span>, előző futási idő: %s (mp), előzőleg feldolgozva: %10s (ds sor)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Állapot: <span class=\"deviceUp\"><b>Fut</b></span>, hátralévő: %s (ds), jelenlegi futási idő: %s (mp), előző futási idő: %s (mp), előzőleg feldolgozva: %10s (ds sor)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Sikeres - jelszó"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Sikeres - jelszómódosítás"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Sikeres - token"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Rendszermemória"
-
-#: utilities.php
-msgid "TBD"
-msgstr "Később lesz meghatározva"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Műszaki támogatás [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "Az adatlekérdezés-gyorsítótár az adatlekérdezések bemeneti típusaiból gyűjtött információkat tárolja. Ezeknek a mezőknek az értékei felhasználhatók a grafikonok szövegmezőiben a jelmagyarázatokhoz, függőleges címkékhez és GPRINT-ekhez, valamint a CDEF-ekben."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "A Kadupul-napló a rendszerbeállításoktól függően statisztikákat, hibákat és egyéb üzeneteket tárol.  Ezek az információk a pollerrel és az alkalmazással kapcsolatos problémák azonosítására használhatók."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "A poller-gyorsítótár újragenerálódik, ha ezt a lehetőséget választja. Ezt a lehetőséget csak adatbázis-összeomlás esetén használja, ha az összeomlás után problémákat tapasztal, és már lefuttatta az adatbázis-javító eszközöket.  Ha egy adott eszközzel vannak problémák, egyszerűen mentse újra az eszközt a poller-gyorsítótárának újraépítéséhez.  Ennek a parancsnak van parancssori megfelelője is, amely nagy rendszerekhez ajánlott."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "Az SNMP-gyorsítótár törlődik és újragenerálódik, ha ezt a lehetőséget választja. Vegye figyelembe, hogy az SNMP-gyorsítótár teljes helyreállításához még egy poller-futás szükséges."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "A minimálisan szükséges érték nagymértékben változhat, ha sok felhasználó tekint meg grafikonokat."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Ezek azok az adatok, amelyek a pollernek átadásra kerülnek minden futáskor. Ezeket az adatokat a rendszer végrehajtja/értelmezi, és az eredmények a grafikonkészítéshez az RRDfile fájlokba vagy a megjelenítéshez az adatbázisba kerülnek."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Ez a menüpont lehetővé teszi az SNMP-ügynök által a regisztrált értesítésfogadókkal kapcsolatban kezelt legfrissebb események megtekintését."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Ez a menüpont lehetővé teszi a jelenleg futó Boost-konfigurációhoz tartozó különféle boost-beállítások és statisztikák megtekintését."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Ez a menüpont az adatbázisból törli az összes meglévő adatforrás-statisztikát.  Ha az adatforrás-statisztikák engedélyezve vannak, a gyűjtés a következő adatgyűjtői ciklusban újraindul."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Ez megjeleníti az SNMP-ügynök által kezelt összes objektumot."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Ez a javasolt memóriaérték a meglévő adatforrások száma alapján lett kiszámítva, és csak javaslatként használandó; a tényleges értékek rendszerenként eltérhetnek az igényektől függően."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Szálak: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Időtúllépés"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Boost-rekordok összesen:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Adatforrások összesen:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Poller-elemek összesen:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Összesen: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "A táblaállapot nem kérhető le"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Frissítési gyakoriság:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Ezzel a segédprogrammal megjeleníthetők a hiányzó rrd-fájlokkal vagy az rrdfile fájlokban hiányzó értékekkel kapcsolatos problémák. Engedélyeznie kell az rrdcheck-et a Konfiguráció->Beállítások->Adatok alatt"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Felhasználói bejelentkezési előzmények"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Felhasználói bejelentkezések"
-
-#: utilities.php
-msgid "User:"
-msgstr "Felhasználó:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Változó neve"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Boost állapotának megtekintése"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Több adatgyűjtő működtetésekor a Kadupul megpróbálja fenntartani a kulcsfájlok állapotát az összes adatgyűjtőn.  Ez magában foglalja az összes mag-, nem telepítéssel kapcsolatos webhely- és bővítményfájlt.  Az erőforrás-gyorsítótár újraépítésének kényszerítésekor a Kadupul törli a helyi erőforrás-gyorsítótárat, majd a következő ütemezett pollerindításkor újraépíti.  Ez arra készteti az összes távoli adatgyűjtőt, hogy újra ellenőrizzék webhely- és bővítményfájljaik konzisztenciáját."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Amikor adatforrásokat töröl a Kadupulból, a hozzájuk tartozó RRDfile fájlok nem törlődnek automatikusan.  Ezzel a segédprogrammal elősegítheti ezeknek a régi fájloknak az eltávolítását."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "A memóriakorlátot 'unlimited' értékre állította."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

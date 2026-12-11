@@ -15,8 +15,11 @@ use Kadupul\IdentityAccess\Contract\LocalePreference;
 use Kadupul\Kernel;
 use Kadupul\Platform\Application\Port\RrdCheckAccess;
 use Kadupul\Platform\Application\Port\SystemDiagnostics;
+use Kadupul\Platform\Application\Port\UtilityExtensions;
 use Kadupul\Platform\Application\Query\RrdCheckAccessDenied;
+use Kadupul\Platform\Application\Query\ViewUtilities;
 use Kadupul\Platform\Application\ReadModel\DiagnosticPage;
+use Kadupul\Platform\Application\ReadModel\TechnicalSupportExtensions;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Domain\Diagnostics\DiagnosticFilters;
@@ -56,6 +59,9 @@ final class SystemDiagnosticsRoutesTest extends TestCase
             return new DiagnosticPage(['Name', 'Value'], $this->empty ? [] : [['<script>alert(1)</script>', 'Router <b>'], ['zero', 0]], !$this->empty);
         });
         $container->set(SystemDiagnostics::class, $reader);
+        $extensions = $this->createMock(UtilityExtensions::class);
+        $extensions->method('technicalSupport')->willReturn(new TechnicalSupportExtensions());
+        $container->set(ViewUtilities::class, new ViewUtilities($access, $extensions));
         $configuration = $this->createMock(LegacyConfiguration::class);
         $configuration->method('values')->willReturn(['collector_id' => 1, 'url_path' => '/monitoring/']);
         $container->set(LegacyConfiguration::class, $configuration);
@@ -86,7 +92,8 @@ final class SystemDiagnosticsRoutesTest extends TestCase
         self::assertSame(1, $xpath->query('//main[@id="system-diagnostics"]/h1')->length);
         self::assertSame(10, $xpath->query('//main/nav[1]//a')->length);
         self::assertSame(1, $xpath->query('//main/nav[1]//a[@aria-current="page"]')->length);
-        self::assertStringContainsString('/monitoring/utilities.php', $html);
+        self::assertSame(1, $xpath->query('//main/p/a[@href="/utilities"]')->length);
+        self::assertStringNotContainsString('utilities.php', $html);
         self::assertSame(0, $xpath->query('//main//script | //main//*[@onclick] | //main//form[@method="post"]')->length);
         if ($screen !== DiagnosticScreen::Menu) {
             self::assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', $html);
@@ -165,7 +172,7 @@ final class SystemDiagnosticsRoutesTest extends TestCase
         $response = $this->kernel->handle($request);
         self::assertSame(200, $response->getStatusCode());
         self::assertStringContainsString('href="/monitoring/app.php/utilities/system"', (string) $response->getContent());
-        self::assertStringContainsString('href="/monitoring/utilities.php?action=view_tech&amp;tab=phpinfo"', (string) $response->getContent());
+        self::assertStringContainsString('href="/monitoring/app.php/utilities"', (string) $response->getContent());
         self::assertStringContainsString('/monitoring/app.php/utilities/system/php?filter=', (string) $response->getContent());
     }
 

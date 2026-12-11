@@ -9,10 +9,10 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
-use Kadupul\Graphing\Application\Port\GraphTemplateInputAccess;
+use Kadupul\Graphing\Application\Port\GraphTemplateAccess;
 use Kadupul\Graphing\Application\Port\GraphTemplateInputCatalog;
 use Kadupul\Graphing\Application\Port\GraphTemplateInputEditor;
-use Kadupul\Graphing\Application\Query\GraphTemplateInputAccessDenied;
+use Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied;
 use Kadupul\Graphing\Domain\GraphTemplateInput;
 use Kadupul\Graphing\Domain\GraphTemplateInputItem;
 use Kadupul\IdentityAccess\Contract\Actor;
@@ -52,9 +52,9 @@ final class GraphTemplateInputRoutesTest extends TestCase
         $console = $this->createMock(ConsoleAccess::class);
         $console->method('consoleActor')->willReturnCallback(fn(): ?Actor => $this->actor);
         $container->set(ConsoleAccess::class, $console);
-        $access = $this->createMock(GraphTemplateInputAccess::class);
-        $access->method('authorize')->willReturnCallback(fn(): Actor => $this->accessFailure !== null ? throw $this->accessFailure : ($this->denied ? throw new GraphTemplateInputAccessDenied(false) : $this->actor));
-        $container->set(GraphTemplateInputAccess::class, $access);
+        $access = $this->createMock(GraphTemplateAccess::class);
+        $access->method('authorize')->willReturnCallback(fn(): Actor => $this->accessFailure !== null ? throw $this->accessFailure : ($this->denied ? throw new GraphTemplateAccessDenied(false) : $this->actor));
+        $container->set(GraphTemplateAccess::class, $access);
         $this->input = new GraphTemplateInput(5, 1, 'Legend <b>', 'Shown <i>', 'text_format', [11]);
         $this->catalog = $this->createMock(GraphTemplateInputCatalog::class);
         $this->catalog->method('templateName')->willReturnCallback(fn(int $id): ?string => $this->offline ? throw new \RuntimeException('SQLSTATE[HY000] [2002] secret host') : ($id === 1 ? 'Traffic <script>' : null));
@@ -193,7 +193,7 @@ final class GraphTemplateInputRoutesTest extends TestCase
         self::assertStringContainsString('Save outcome is uncertain', (string) $response->getContent());
         self::assertStringNotContainsString('database gone', (string) $response->getContent());
         $this->editorFailure = static fn(array $arguments): \Throwable => match ($arguments[3]) {
-            'Denied' => new GraphTemplateInputAccessDenied(false),
+            'Denied' => new GraphTemplateAccessDenied(false),
             'Foreign' => new \InvalidArgumentException(GraphTemplateInputEditor::RELATIONSHIP),
             default => new \InvalidArgumentException('Enter a name of 1 to 255 characters.'),
         };
@@ -216,7 +216,7 @@ final class GraphTemplateInputRoutesTest extends TestCase
         self::assertSame('/cacti/graph_templates.php?action=template_edit&id=1', $response->headers->get('Location'));
         self::assertSame([['remove', [42, 1, 5, $this->input->revision]]], $this->writes);
 
-        $this->editorFailure = static fn(array $arguments): \Throwable => $arguments[3] === 'x' ? new GraphTemplateInputAccessDenied(false) : new \RuntimeException('gone');
+        $this->editorFailure = static fn(array $arguments): \Throwable => $arguments[3] === 'x' ? new GraphTemplateAccessDenied(false) : new \RuntimeException('gone');
         self::assertSame(403, $this->postForm('/graphing/graph-templates/1/inputs/5/delete', 'graph_template_input_delete', ['revision' => 'x'])->getStatusCode());
         $uncertain = $this->postForm('/graphing/graph-templates/1/inputs/5/delete', 'graph_template_input_delete', ['revision' => 'y']);
         self::assertSame(502, $uncertain->getStatusCode());

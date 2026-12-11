@@ -22,7 +22,6 @@
       <file>integration/AlertBaselineDatabaseTest.php</file>
       <file>integration/AlertPagesDatabaseTest.php</file>
       <file>Unit/Core/Rrd/BoostOnDemandInsertNativeTest.php</file>
-      <file>Unit/SnmpEventDescriptionIdentityTest.php</file>
       <file>Unit/PollerCacheNullNativeTest.php</file>
       <file>Unit/DatabaseSessionRegistrationTest.php</file>
       <file>Unit/DatabaseSessionStrictModeTest.php</file>
@@ -42,6 +41,7 @@
       <file>integration/AutomationRuleWriterDatabaseTest.php</file>
       <file>integration/RuleCriteriaStoreDatabaseTest.php</file>
       <file>Unit/Security/Auth/TreeGroupExceptionParityTest.php</file>
+      <file>integration/GraphTemplateWriterDatabaseTest.php</file>
     </testsuite>
   </testsuites>
 </phpunit>

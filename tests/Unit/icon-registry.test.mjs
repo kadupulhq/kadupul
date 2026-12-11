@@ -79,7 +79,6 @@ const hardCoded = new Map([
   ['auth_profile.php', notMigrated],
   ['data_sources.php', notMigrated],
   ['data_templates.php', notMigrated],
-  ['graph_templates.php', notMigrated],
   ['graph_xport.php', notMigrated],
   ['graphs.php', notMigrated],
   ['graphs_new.php', notMigrated],
@@ -95,7 +94,6 @@ const hardCoded = new Map([
   ['tree.php', notMigrated],
   ['user_admin.php', notMigrated],
   ['user_group_admin.php', notMigrated],
-  ['utilities.php', notMigrated],
 ]);
 
 // html_start_box() documents the plugin 'class' format with a placeholder.

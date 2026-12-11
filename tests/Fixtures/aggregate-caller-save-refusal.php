@@ -10,7 +10,7 @@ require $root . '/tests/Helpers/PhpSource.php';
 require $root . '/include/global_constants.php';
 $page = $argv[1];
 $source = $argv[2] ?? $root . '/' . $page;
-$function = $page === 'aggregate_templates.php' ? 'aggregate_form_save' : ($page === 'graphs.php' ? 'form_actions' : 'form_save');
+$function = $page === 'graphs.php' ? 'form_actions' : 'form_save';
 // This fixture checks response/delegation handoff. The native outer probe
 // separately verifies real SQL atomicity and rollback on both engines.
 $trace = ['messages' => [], 'items' => [], 'propagation' => 0, 'generation' => 0,
