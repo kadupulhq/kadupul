@@ -93,6 +93,20 @@ function api_plugin_hook_function($hook, $value)
 {
     return $value;
 }
+function is_view_allowed($view)
+{
+    return in_array($view, $GLOBALS['case']['views'] ?? array(), true);
+}
+function db_table_exists($table)
+{
+    // No settings_user table: user settings fall back to their defaults.
+    return false;
+}
+function kadupul_csrf_token(): string
+{
+    // The page token boundary; include/csrf.php has its own native test.
+    return 'native-page-token&1';
+}
 function api_plugin_hook($hook, $arguments = array())
 {
     $GLOBALS['hooks'][] = array($hook, $arguments);
@@ -138,6 +152,8 @@ switch ($case['kind']) {
             html_graph_thumbnail_area($graphs, 'No Graphs', '', '', $case['columns'] ?? 2);
         }
         print '</table>';
+        break;
+    case 'page-head': html_common_header('Native & Title', $case['theme'] ?? '');
         break;
     default: throw new RuntimeException('Unknown native renderer case');
 }

@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Security;
 
-use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Domain\CredentialGeneration;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 use Symfony\Component\Security\Core\User\EquatableInterface;
@@ -81,11 +80,6 @@ final class AccountUser implements UserInterface, PasswordAuthenticatedUserInter
     public function isEligible(): bool
     {
         return !$this->locked && ($this->enabled || $this->guest);
-    }
-
-    public function actor(): Actor
-    {
-        return new Actor($this->id, $this->username);
     }
 
     #[\Override]

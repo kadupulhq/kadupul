@@ -91,6 +91,36 @@ final class TwoFactorCommandTest extends TestCase
         self::assertSame(['local:site', 'local:group:9', 'local:group:3'], array_map(static fn(AuditEvent $event): string => $event->targetId, $this->audit));
     }
 
+    public function testAFailedResetIsReportedAndAuditedAsFailed(): void
+    {
+        $credentials = $this->createStub(TwoFactorCredentials::class);
+        $credentials->method('reset')->willThrowException(new \RuntimeException('database unavailable'));
+        $tester = $this->reset($credentials, 8, 1);
+
+        self::assertSame(Command::FAILURE, $tester->execute(['user-id' => '5']));
+        self::assertStringContainsString('The second factor could not be reset.', $tester->getDisplay());
+        self::assertStringNotContainsString('database unavailable', $tester->getDisplay());
+        self::assertSame([[AuditEvent::FAILED, 'user.two-factor.reset']], $this->auditLog());
+    }
+
+    public function testThePolicyCommandNeedsUserManagementAndCanTurnAPolicyOff(): void
+    {
+        $policies = $this->createMock(TwoFactorPolicies::class);
+        $policies->method('siteDeadline')->willReturn(self::NOW);
+        $policies->expects(self::once())->method('setSiteDeadline')->with(null);
+
+        $denied = $this->policy($policies, 8);
+        self::assertSame(Command::FAILURE, $denied->execute(['--site' => true, '--state' => 'off']));
+        self::assertStringContainsString('User management access denied.', $denied->getDisplay());
+        self::assertSame([[AuditEvent::DENIED, 'user.two-factor.policy']], $this->auditLog());
+
+        $this->audit = [];
+        $tester = $this->policy($policies);
+        self::assertSame(Command::SUCCESS, $tester->execute(['--site' => true, '--state' => 'off']));
+        self::assertStringContainsString('Enrolment is no longer required by this policy.', $tester->getDisplay());
+        self::assertSame([[AuditEvent::SUCCEEDED, 'user.two-factor.policy']], $this->auditLog());
+    }
+
     public function testTheKeyCommandCreatesRotatesAndResumes(): void
     {
         $file = new TwoFactorKeyFile($this->directory . '/two-factor.key', dirname(__DIR__, 3));
@@ -143,12 +173,12 @@ final class TwoFactorCommandTest extends TestCase
         return new CommandTester(new Command(null, new TwoFactorResetCommand($this->access(...$realms), new ResetSecondFactor($credentials))));
     }
 
-    private function policy(TwoFactorPolicies $policies): CommandTester
+    private function policy(TwoFactorPolicies $policies, int ...$realms): CommandTester
     {
         $clock = $this->createStub(Clock::class);
         $clock->method('now')->willReturn(new \DateTimeImmutable('@' . self::NOW));
 
-        return new CommandTester(new Command(null, new TwoFactorPolicyCommand($this->access(8, 1), new SetSecondFactorPolicy($policies, $clock))));
+        return new CommandTester(new Command(null, new TwoFactorPolicyCommand($this->access(...($realms === [] ? [8, 1] : $realms)), new SetSecondFactorPolicy($policies, $clock))));
     }
 
     private function access(int ...$realms): UserCommandAccess

@@ -191,6 +191,21 @@ final class HtmlRendererNativeCoverageTest extends TestCase
         self::assertCount(0, $denied->query('//li[@id="menu_console"]'));
     }
 
+    public function testActualPageHeadPublishesTheTokenAndLoadsTheCsrfScriptBeforeJquery(): void
+    {
+        $html = $this->render(array('kind' => 'page-head', 'theme' => 'modern'))['html'];
+        $xpath = $this->document('<html><head>' . $html . '</head></html>');
+        self::assertSame('native-page-token&1', $xpath->query('//meta[@name="csrf-token"]')->item(0)?->getAttribute('content'));
+        self::assertStringContainsString("content='native-page-token&amp;1'", $html);
+        $scripts = array_map(static fn($node) => (string) parse_url($node->getAttribute('src'), PHP_URL_PATH), iterator_to_array($xpath->query('//script[@src]')));
+        $csrf = array_search('/native/include/csrf.js', $scripts, true);
+        $jquery = array_search('/native/include/js/jquery.js', $scripts, true);
+        self::assertIsInt($csrf, implode(', ', $scripts));
+        self::assertIsInt($jquery);
+        // csrf.js wraps XMLHttpRequest and form submission before the scripts that use them load.
+        self::assertLessThan($jquery, $csrf);
+    }
+
     #[\PHPUnit\Framework\Attributes\DataProvider('headerCases')]
     public function testActualHeadersDefaultToCurrentPageAndKeepControls(string $kind): void
     {

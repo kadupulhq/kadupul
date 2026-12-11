@@ -11,10 +11,13 @@ namespace Kadupul\Tests\IdentityAccess;
 
 use Kadupul\IdentityAccess\Domain\CredentialGeneration;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUser;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\SymfonySecondFactorAttemptLimiter;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorPendingToken;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorPendingVoter;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorTrustResolver;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\AbstractLogger;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Security\Core\Authentication\AuthenticationTrustResolver;
 use Symfony\Component\Security\Core\Authorization\Voter\AuthenticatedVoter;
 use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
@@ -67,5 +70,29 @@ final class TwoFactorSecurityComponentsTest extends TestCase
     private function user(): AccountUser
     {
         return new AccountUser(1, 'admin', 0, 'hash', true, false, false, CredentialGeneration::generate());
+    }
+
+    public function testAnUnavailableLimiterStoreRefusesTheAttemptAndAFailedResetIsOnlyLogged(): void
+    {
+        $factory = $this->createStub(RateLimiterFactoryInterface::class);
+        $factory->method('create')->willThrowException(new \RuntimeException('cache pool unavailable'));
+        $logger = new class extends AbstractLogger {
+            /** @var list<array{mixed, string, array<array-key, mixed>}> */
+            public array $records = [];
+
+            public function log($level, \Stringable|string $message, array $context = []): void
+            {
+                $this->records[] = [$level, (string) $message, $context];
+            }
+        };
+        $limiter = new SymfonySecondFactorAttemptLimiter($factory, $logger);
+
+        self::assertSame(60, $limiter->consume(7));
+        $limiter->reset(7);
+
+        self::assertSame([
+            ['error', 'Second-factor rate limiter storage failure; failing closed.', ['exception' => \RuntimeException::class]],
+            ['warning', 'Second-factor rate limiter reset failed.', ['exception' => \RuntimeException::class]],
+        ], $logger->records);
     }
 }

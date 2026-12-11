@@ -58,16 +58,12 @@ final readonly class AccountUserProvider implements UserProviderInterface, Passw
             WHERE ua.id = ?",
             [$id],
         );
-        if ($row === false) {
+        $username = $row === false ? null : $row['username'] ?? null;
+        $password = $row === false ? null : $row['password'] ?? null;
+        if ($row === false || !is_string($username) || !is_string($password)) {
             throw self::notFound($identifier);
         }
-
-        $username = $row['username'] ?? null;
-        $password = $row['password'] ?? null;
         $mapping = $row['generation_mapping'] ?? null;
-        if (!is_string($username) || !is_string($password)) {
-            throw self::notFound($identifier);
-        }
 
         return new AccountUser(
             $id,

@@ -84,15 +84,14 @@ final readonly class AccountTwoFactorController
             return $this->show($user, TwoFactorPage::FORM_EXPIRED, Response::HTTP_FORBIDDEN);
         }
 
-        try {
-            return match ($action) {
-                TwoFactorAuthenticator::ACTION_ENROL => $this->enrol($user, $code),
-                self::ACTION_REGENERATE, self::ACTION_REMOVE => $this->change($request, $user, $action, $code),
-                default => $this->show($user, null, Response::HTTP_BAD_REQUEST),
-            };
-        } catch (TwoFactorUnavailable) {
-            return $this->show($user, TwoFactorAuthenticator::UNAVAILABLE, Response::HTTP_SERVICE_UNAVAILABLE);
-        }
+        // Confirm and verify report an unreadable secret as SecondFactorOutcome::Unavailable.
+        $response = match ($action) {
+            TwoFactorAuthenticator::ACTION_ENROL => $this->enrol($user, $code),
+            self::ACTION_REGENERATE, self::ACTION_REMOVE => $this->change($request, $user, $action, $code),
+            default => $this->show($user, null, Response::HTTP_BAD_REQUEST),
+        };
+
+        return $response;
     }
 
     private function enrol(AccountUser $user, string $code): Response

@@ -83,7 +83,19 @@ final class LoginPageTest extends TestCase
         self::assertStringContainsString(' autofocus', $html);
     }
 
-    private function page(EventDispatcher $events): LoginPage
+    public function testMultipleDomainsWithoutAnEnabledDomainOfferNoRealmChoice(): void
+    {
+        $activity = $this->createStub(LoginActivity::class);
+        $activity->method('authMethod')->willReturn(4);
+        $activity->method('loginDomains')->willReturn([]);
+
+        $html = (string) $this->page(new EventDispatcher(), $activity)->render(Request::create('/login'), null, '')->getContent();
+
+        self::assertStringContainsString('id="login_username"', $html);
+        self::assertStringNotContainsString('name="realm"', $html);
+    }
+
+    private function page(EventDispatcher $events, ?LoginActivity $activity = null): LoginPage
     {
         $container = $this->kernel->getContainer()->get('test.service_container');
         $twig = $container->get('twig');
@@ -91,6 +103,6 @@ final class LoginPageTest extends TestCase
         self::assertInstanceOf(Environment::class, $twig);
         self::assertInstanceOf(TranslatorInterface::class, $translator);
 
-        return new LoginPage($twig, $translator, $this->createStub(LoginActivity::class), $events);
+        return new LoginPage($twig, $translator, $activity ?? $this->createStub(LoginActivity::class), $events);
     }
 }

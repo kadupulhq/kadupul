@@ -472,6 +472,9 @@ final class TwoFactorNativeTest extends NativeFirewallTestCase
 
         $this->request('POST', '/account/two-factor', ['action' => ['enrol'], 'code' => '000000', '_csrf_token' => $token], [], ['HTTP_SEC_FETCH_SITE' => self::SAME_ORIGIN]);
         self::assertSame(400, $this->response()->getStatusCode());
+        $this->account('verify', '000000', $token);
+        self::assertSame(400, $this->response()->getStatusCode(), 'only enrol, regenerate and remove are account actions');
+        self::assertSame(1, $this->nodes('//form[@id="two_factor_enrol"]'));
 
         rename($this->keyDirectory . '/two-factor.key', $this->keyDirectory . '/moved.key');
         $this->service(TwoFactorKeyFile::class)->reload();

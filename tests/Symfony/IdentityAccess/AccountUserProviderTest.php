@@ -118,6 +118,14 @@ final class AccountUserProviderTest extends TestCase
         $this->provider->refreshUser(new InMemoryUser('7', null));
     }
 
+    public function testTheCheckerLeavesUsersOfOtherProvidersToTheirOwnChecks(): void
+    {
+        // A disabled in-memory user is not an account row; its provider's checker decides.
+        (new AccountUserChecker())->checkPostAuth(new InMemoryUser('7', null, [], false));
+
+        $this->addToAssertionCount(1);
+    }
+
     public function testUnchangedAccountKeepsTheSession(): void
     {
         $stored = $this->provider->loadUserByIdentifier('7');

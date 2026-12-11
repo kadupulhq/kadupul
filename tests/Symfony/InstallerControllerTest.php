@@ -123,6 +123,41 @@ final class InstallerControllerTest extends TestCase
         $context->view();
     }
 
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
+    public function testNativeViewCarriesThePageTokenThatAPostMustReturn(): void
+    {
+        define('KADUPUL_INSTALLER_WEB', true);
+        $directory = sys_get_temp_dir() . '/installer-csrf-' . bin2hex(random_bytes(8));
+        self::assertTrue(mkdir($directory, 0700));
+        try {
+            session_save_path($directory);
+            self::assertTrue(session_start());
+            $_SESSION = ['sess_user_id' => 1, 'sess_user_language' => 'de_DE'];
+            $_SERVER['REQUEST_METHOD'] = 'POST';
+            $GLOBALS['config'] = ['url_path' => '/monitor/'];
+            require_once dirname(__DIR__, 2) . '/include/csrf.php';
+            $backend = $this->createMock(InstallerBackend::class);
+            $backend->expects($this->once())->method('authorize');
+            $context = new \Kadupul\Platform\Infrastructure\Legacy\NativeInstallerWebContext(
+                new \Kadupul\Platform\Infrastructure\Legacy\NativeInstallerFunctions(),
+                $backend,
+            );
+
+            $view = $context->view();
+
+            $this->assertSame(['action' => '/monitor/install/install.php', 'root' => '/monitor', 'locale' => 'de-DE'], array_diff_key($view, ['csrf' => true]));
+            $_POST = ['_csrf_token' => 'forged'];
+            $this->assertFalse($context->validPost());
+            $_POST = ['_csrf_token' => $view['csrf']];
+            $this->assertTrue($context->validPost());
+        } finally {
+            session_destroy();
+            array_map('unlink', glob($directory . '/*') ?: []);
+            rmdir($directory);
+        }
+    }
+
     private function controller(InstallerBackend $backend, bool $validPost = true): InstallerController
     {
         $context = $this->createMock(InstallerWebContext::class);

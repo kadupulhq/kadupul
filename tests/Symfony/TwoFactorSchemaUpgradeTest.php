@@ -122,6 +122,27 @@ final class TwoFactorSchemaUpgradeTest extends TestCase
         self::assertDirectoryDoesNotExist($this->keys);
     }
 
+    public function testAKeyThatCannotBeCreatedIsLoggedAndTheSchemaStillUpgrades(): void
+    {
+        $inside = $this->installation . '/keys/two-factor.key';
+        (new Filesystem())->dumpFile($this->installation . '/include/config.php', sprintf("<?php\n\$poller_id = 1;\n\$path_two_factor_key = %s;\n", var_export($inside, true)));
+        $GLOBALS['two_factor_upgrade_log'] = [];
+        // The installer's logger; this test runs in its own process.
+        function cacti_log(string $message, bool $output = false, string $environ = 'CMDPHP'): void
+        {
+            $GLOBALS['two_factor_upgrade_log'][] = [$environ, $message];
+        }
+
+        upgrade_to_1_2_43($this->installation);
+
+        self::assertNotContains(DB_STATUS_ERROR, $GLOBALS['forward_schema_status']);
+        self::assertFileDoesNotExist($inside);
+        self::assertCount(1, $GLOBALS['two_factor_upgrade_log']);
+        [$environ, $message] = $GLOBALS['two_factor_upgrade_log'][0];
+        self::assertSame('INSTALL', $environ);
+        self::assertStringStartsWith('WARNING: The second-factor key ' . $inside . ' must be outside the installation', $message);
+    }
+
     public function testAnExistingTableOfAnotherShapeStopsTheStepWithoutTouchingIt(): void
     {
         self::assertNotFalse($this->db->exec('CREATE TABLE user_auth_two_factor (user_id int unsigned NOT NULL PRIMARY KEY, secret varchar(64)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'));

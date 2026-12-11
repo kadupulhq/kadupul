@@ -13,6 +13,13 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Kadupul\IdentityAccess\Application\Port\LoginRateLimitDecision;
 use Kadupul\IdentityAccess\Application\Port\LoginRateLimiter;
+use Kadupul\IdentityAccess\Application\Port\PasswordCredentialStore;
+use Kadupul\IdentityAccess\Domain\CredentialGeneration;
+use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalPasswordCredentialStore;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUser;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\Controller\LogoutController;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\Controller\PasswordChangeController;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LocalLoginAuthenticator;
 use Kadupul\Kernel;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
@@ -21,6 +28,11 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
+use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
+use Symfony\Component\Security\Http\Authenticator\Passport\Credentials\PasswordCredentials;
+use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
+use Symfony\Component\Security\Http\Authenticator\Token\PostAuthenticationToken;
 
 /**
  * The stage b sign-in firewall against MariaDB and the cacti.sql schema:
@@ -407,6 +419,140 @@ final class LocalLoginNativeTest extends NativeFirewallTestCase
         self::assertSame(['1', ''], array_values($this->lockState()));
         self::assertContains('AUTH LOGIN FAILED: No password provided for user admin', $this->log);
         self::assertContains("AUTH LOGIN FAILED: Local Login Failed for user 'admin' from IP Address '127.0.0.1'.", $this->log);
+    }
+
+    public function testAnEmptyUsernameWithinTheLimitIsAFailedSignIn(): void
+    {
+        $this->login('', self::PASSWORD);
+
+        self::assertSame('/login', $this->response()->headers->get('Location'));
+        self::assertContains('AUTH LOGIN FAILED: Empty Local Username provided', $this->log);
+        self::assertSame(['0', ''], array_values($this->lockState()));
+    }
+
+    public function testAPasswordThatFailsTheRulesIsRefusedWhenTheAccountMayNotChangeIt(): void
+    {
+        $this->setting('secpass_forceold', 'on');
+        $this->setting('secpass_minlen', '20');
+        $this->database->executeStatement("UPDATE user_auth SET password_change = '' WHERE id = 1");
+
+        $this->login('admin', self::PASSWORD);
+
+        self::assertSame('/login', $this->response()->headers->get('Location'));
+        self::assertNull($this->sessionUser());
+        self::assertContains('AUTH LOGIN FAILED: User admin has a password that fails the complexity rules and may not change it.', $this->log);
+        self::assertContains("AUTH LOGIN FAILED: Local Login Failed for user 'admin' from IP Address '127.0.0.1'.", $this->log);
+        self::assertSame([['admin', 1, 0]], $this->userLog(), 'a verified password is logged as a failed attempt');
+        self::assertSame(['0', ''], array_values($this->lockState()), 'and does not count toward the lockout');
+    }
+
+    public function testEachComplexityRuleAndReuseHaveTheirOwnMessage(): void
+    {
+        $this->login('admin', self::PASSWORD);
+
+        $this->changePassword(self::PASSWORD, 'lowercase-horse-7', 'lowercase-horse-7');
+        self::assertSame('Your password must contain a mix of lower case and upper case characters!', $this->pageError());
+        $this->changePassword(self::PASSWORD, 'Lowercase7horse', 'Lowercase7horse');
+        self::assertSame('Your password must contain at least 1 special character!', $this->pageError());
+        $this->changePassword(self::PASSWORD, self::PASSWORD, self::PASSWORD);
+        self::assertSame('Your new password cannot be the same as the old password. Please try again.', $this->pageError());
+        self::assertSame(422, $this->response()->getStatusCode());
+    }
+
+    public function testMalformedPasswordChangeFieldsAreABadRequest(): void
+    {
+        $this->login('admin', self::PASSWORD);
+        $this->request('GET', '/account/password');
+        $token = $this->xpath()->evaluate('string(//form[@id="password_change"]//input[@name="_csrf_token"]/@value)');
+
+        $this->request('POST', '/account/password', ['_csrf_token' => [$token]], [], ['HTTP_SEC_FETCH_SITE' => self::SAME_ORIGIN]);
+        self::assertSame(400, $this->response()->getStatusCode());
+        $this->request('POST', '/account/password', [
+            'current_password' => self::PASSWORD, 'password' => ['Another-Horse-7'], 'password_confirm' => 'Another-Horse-7', '_csrf_token' => $token,
+        ], [], ['HTTP_SEC_FETCH_SITE' => self::SAME_ORIGIN]);
+        self::assertSame(400, $this->response()->getStatusCode());
+        self::assertTrue(password_verify(self::PASSWORD, (string) $this->database->fetchOne('SELECT password FROM user_auth WHERE id = 1')));
+    }
+
+    public function testPermissionWithdrawnDuringAChangeSignsTheSessionOut(): void
+    {
+        $armed = false;
+        $store = new DbalPasswordCredentialStore($this->database);
+        $decorated = $this->createStub(PasswordCredentialStore::class);
+        foreach (get_class_methods(PasswordCredentialStore::class) as $method) {
+            $decorated->method($method)->willReturnCallback(function (mixed ...$arguments) use ($store, $method, &$armed): mixed {
+                $result = $store->{$method}(...$arguments);
+                if ($method === 'findAccountById' && $armed) {
+                    // An administrator clears password_change between the page's read and the change's own.
+                    $armed = false;
+                    $this->database->executeStatement("UPDATE user_auth SET password_change = '' WHERE id = ?", [$arguments[0]]);
+                }
+
+                return $result;
+            });
+        }
+        $this->container->set(PasswordCredentialStore::class, $decorated);
+        $this->login('admin', self::PASSWORD);
+        $this->request('GET', '/account/password');
+        $token = $this->xpath()->evaluate('string(//form[@id="password_change"]//input[@name="_csrf_token"]/@value)');
+
+        $armed = true;
+        $this->request('POST', '/account/password', [
+            'current_password' => self::PASSWORD, 'password' => 'Another-Horse-7', 'password_confirm' => 'Another-Horse-7', '_csrf_token' => $token,
+        ], [], ['HTTP_SEC_FETCH_SITE' => self::SAME_ORIGIN]);
+
+        self::assertFalse($armed, 'the withdrawal happened');
+        self::assertSame('/login', $this->response()->headers->get('Location'));
+        self::assertSame('You are not allowed to change your password.', $this->followedError());
+        self::assertTrue(password_verify(self::PASSWORD, (string) $this->database->fetchOne('SELECT password FROM user_auth WHERE id = 1')));
+    }
+
+    public function testThePasswordPageFailsClosedWhenReachedWithoutAnAccountSession(): void
+    {
+        $controller = $this->container->get(PasswordChangeController::class);
+        self::assertInstanceOf(PasswordChangeController::class, $controller);
+        $generation = CredentialGeneration::fromHex(str_repeat('a', 64));
+
+        $response = $controller($this->directRequest('GET', null));
+        self::assertSame('/login', $response->headers->get('Location'));
+
+        $guest = new AccountUser(2, 'guest', 0, '', true, false, true, $generation);
+        $response = $controller($this->directRequest('GET', new PostAuthenticationToken($guest, 'main', $guest->getRoles())));
+        self::assertSame('/kadupul/graph_view.php', $response->headers->get('Location'));
+
+        $this->addUser(3, 'directory', [8]);
+        $this->database->executeStatement('UPDATE user_auth SET realm = 3 WHERE id = 3');
+        $directory = new AccountUser(3, 'directory', 3, '', true, false, false, $generation);
+        $request = $this->directRequest('GET', new PostAuthenticationToken($directory, 'main', $directory->getRoles()));
+        $response = $controller($request);
+        self::assertSame('/kadupul/index.php', $response->headers->get('Location'));
+        $session = $request->getSession();
+        self::assertInstanceOf(FlashBagAwareSessionInterface::class, $session);
+        self::assertSame(['LDAP/AD based password change not supported.'], $session->getFlashBag()->get('error'));
+    }
+
+    public function testLogoutAndTokenCreationRefuseToRunOutsideTheFirewall(): void
+    {
+        $logout = $this->container->get(LogoutController::class);
+        self::assertInstanceOf(LogoutController::class, $logout);
+        try {
+            $logout->logout();
+            self::fail('the logout route is answered by the firewall');
+        } catch (\LogicException $error) {
+            self::assertSame('The firewall handles logout before this controller runs.', $error->getMessage());
+        }
+
+        $authenticator = $this->container->get(LocalLoginAuthenticator::class);
+        self::assertInstanceOf(LocalLoginAuthenticator::class, $authenticator);
+        $this->expectExceptionObject(new \LogicException('The login passport lost its account.'));
+        $authenticator->createToken(new Passport(new UserBadge('admin'), new PasswordCredentials(self::PASSWORD)), 'main');
+    }
+
+    private function sessionUser(): ?string
+    {
+        $this->request('GET', '/logout/confirm');
+
+        return $this->response()->getStatusCode() === 200 ? 'signed in' : null;
     }
 
     private function changePassword(string $current, string $password, string $confirm): void

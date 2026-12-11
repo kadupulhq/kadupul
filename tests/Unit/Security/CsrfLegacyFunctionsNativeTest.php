@@ -77,6 +77,11 @@ if ($scenario === 'tokens') {
     $result['reset without a session keeps the token'] = kadupul_csrf_request_is_valid();
 } elseif ($scenario === 'signed-in-check') {
     $_POST = ['_csrf_token' => 'forged'];
+    // Page output already buffered, at more than one level, is not sent.
+    ob_start();
+    print 'outer page output';
+    ob_start();
+    print 'inner page output';
     csrf_check();
     $result['reached page code'] = true;
 } else {
@@ -136,7 +141,7 @@ test('the page token, login token and reset accept only the token they issued', 
         ]);
 });
 
-test('a signed-in csrf_check() refusal rotates the session and returns to the same page', function () {
+test('a signed-in csrf_check() refusal discards buffered output, rotates the session and returns to the same page', function () {
     $run = csrf_legacy_run('signed-in-check');
 
     expect($run['stderr'])->toBe('')

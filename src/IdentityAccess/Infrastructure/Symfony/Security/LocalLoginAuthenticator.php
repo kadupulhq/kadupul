@@ -165,10 +165,8 @@ final class LocalLoginAuthenticator extends AbstractLoginFormAuthenticator
             new UserBadge($username, function (string $identifier) use ($request, &$passport): AccountUser {
                 $account = $this->loadAccount($identifier, $request);
                 // The loader runs during the passport check, after $passport is assigned.
-                if (!$passport instanceof Passport) {
-                    throw new \LogicException('The login passport is not ready.');
-                }
-                $passport->setAttribute(self::ACCOUNT_ATTRIBUTE, $account);
+                ($passport instanceof Passport ? $passport : throw new \LogicException('The login passport is not ready.'))
+                    ->setAttribute(self::ACCOUNT_ATTRIBUTE, $account);
 
                 return $this->users->loadUserByIdentifier((string) $account->user->id);
             }),

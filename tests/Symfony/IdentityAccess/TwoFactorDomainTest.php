@@ -87,6 +87,21 @@ final class TwoFactorDomainTest extends TestCase
         self::assertNull(Totp::verify('short-secret', Totp::code('short-secret', 1), 59, null));
     }
 
+    /** @return iterable<string, array{int, int}> */
+    public static function impossibleCodes(): iterable
+    {
+        yield 'negative step' => [-1, 6];
+        yield 'five digits' => [1, 5];
+        yield 'ten digits' => [1, 10];
+    }
+
+    #[DataProvider('impossibleCodes')]
+    public function testACodeIsNeverDerivedForANegativeStepOrAnUnsupportedLength(int $step, int $digits): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        Totp::code(self::RFC_SECRET, $step, $digits);
+    }
+
     public function testBase32MatchesRfc4648(): void
     {
         foreach (['' => '', 'f' => 'MY', 'fo' => 'MZXQ', 'foo' => 'MZXW6', 'foob' => 'MZXW6YQ', 'fooba' => 'MZXW6YTB', 'foobar' => 'MZXW6YTBOI'] as $plain => $encoded) {

@@ -138,6 +138,79 @@ final class TwoFactorKeyFileTest extends TestCase
         $this->assertUnavailable(static fn() => $cipher->decrypt($old, 3), 'not in the key file');
     }
 
+    public function testARotationThatCannotReplaceTheOldKeyKeepsItAndCanBeCompletedLater(): void
+    {
+        $this->requireFilePermissions();
+        $file = new TwoFactorKeyFile($this->directory . '/keys/two-factor.key', $this->root);
+        $file->generate();
+        $old = (string) file_get_contents($file->path());
+        $file->prepareRotation();
+        $next = (string) file_get_contents($file->path() . TwoFactorKeyFile::NEXT_SUFFIX);
+
+        chmod($this->directory . '/keys', 0o500);
+        try {
+            $this->assertUnavailable(static fn() => $file->completeRotation(), 'the old key is unchanged');
+        } finally {
+            chmod($this->directory . '/keys', 0o700);
+        }
+
+        self::assertSame($old, file_get_contents($file->path()));
+        self::assertTrue($file->rotationInProgress());
+        $file->completeRotation();
+        self::assertSame($next, file_get_contents($file->path()));
+    }
+
+    public function testAKeyIsNotCreatedInADirectoryThatCannotBeWritten(): void
+    {
+        $this->requireFilePermissions();
+        mkdir($this->directory . '/read-only', 0o500);
+        $file = new TwoFactorKeyFile($this->directory . '/read-only/two-factor.key', $this->root);
+
+        $this->assertUnavailable(static fn() => $file->generate(), 'could not be written in');
+        self::assertFileDoesNotExist($file->path());
+
+        $nested = new TwoFactorKeyFile($this->directory . '/read-only/keys/two-factor.key', $this->root);
+        $this->assertUnavailable(static fn() => $nested->generate(), 'could not be created');
+        self::assertDirectoryDoesNotExist($this->directory . '/read-only/keys');
+    }
+
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
+    public function testAShortWriteLeavesNoKeyAndNoTemporaryFile(): void
+    {
+        // A full disk, as the file size limit makes every write to the new file fail.
+        [$soft, $hard] = [posix_getrlimit()['soft filesize'], posix_getrlimit()['hard filesize']];
+        pcntl_signal(SIGXFSZ, SIG_IGN);
+        self::assertTrue(posix_setrlimit(POSIX_RLIMIT_FSIZE, 0, $hard === 'unlimited' ? POSIX_RLIMIT_INFINITY : (int) $hard));
+        $file = new TwoFactorKeyFile($this->directory . '/two-factor.key', $this->root);
+        try {
+            $this->assertUnavailable(static fn() => $file->generate(), 'could not be written in');
+        } finally {
+            posix_setrlimit(POSIX_RLIMIT_FSIZE, $soft === 'unlimited' ? POSIX_RLIMIT_INFINITY : (int) $soft, $hard === 'unlimited' ? POSIX_RLIMIT_INFINITY : (int) $hard);
+        }
+
+        self::assertSame([], glob($this->directory . '/{,.}*two-factor*', GLOB_BRACE));
+    }
+
+    public function testARotationRefusesANextKeyPathThatIsALink(): void
+    {
+        $file = new TwoFactorKeyFile($this->directory . '/two-factor.key', $this->root);
+        $file->generate();
+        // A dangling link is not a key, and a new key is never written through it.
+        symlink($this->directory . '/elsewhere.key', $file->path() . TwoFactorKeyFile::NEXT_SUFFIX);
+
+        $this->assertUnavailable(static fn() => $file->prepareRotation(), 'could not be stored at');
+        self::assertFileDoesNotExist($this->directory . '/elsewhere.key');
+        self::assertSame([$file->path(), $file->path() . TwoFactorKeyFile::NEXT_SUFFIX], glob($this->directory . '/{,.}*two-factor*', GLOB_BRACE));
+    }
+
+    private function requireFilePermissions(): void
+    {
+        if (function_exists('posix_geteuid') && posix_geteuid() === 0) {
+            self::markTestSkipped('Directory permissions do not restrict root.');
+        }
+    }
+
     public function testInstallationProvisioningCreatesTheKeyOrReportsHowTo(): void
     {
         self::assertSame('', TwoFactorKeyProvisioning::provision($this->directory . '/provisioned.key', $this->root));

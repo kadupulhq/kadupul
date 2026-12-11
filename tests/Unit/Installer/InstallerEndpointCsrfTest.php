@@ -130,3 +130,67 @@ PHP;
         rmdir($dir);
     }
 })->with(array('["token"]', '[["token"]]', '17', 'null'));
+
+test('the installer page refuses a POST without a string token before its bootstrap', function ($method, $token, $expected) {
+    $root = dirname(__DIR__, 3);
+    $dir = sys_get_temp_dir() . '/installer-page-' . bin2hex(random_bytes(8));
+    foreach (array('install', 'include') as $part) {
+        mkdir($dir . '/' . $part, 0700, true);
+    }
+    // An exact copy of the page; the bootstrap stand-in only reports that it
+    // was reached, because the bootstrap itself validates the token value.
+    copy($root . '/install/install.php', $dir . '/install/install.php');
+    file_put_contents($dir . '/include/auth.php', '<?php echo "BOOTSTRAP"; exit;');
+    $coverage = $this->getTestResultObject()->getCodeCoverage();
+    $prelude = '';
+    if ($coverage !== null) {
+        $prelude = 'define("RRD_TEST_COVERAGE_DIRECTORY",' . var_export($dir, true) . ');'
+            . 'define("RRD_TEST_CLI_COVERAGE_COPY",' . var_export($dir . '/install/install.php', true) . ');'
+            . 'define("RRD_TEST_CLI_COVERAGE_SOURCE",' . var_export($root . '/install/install.php', true) . ');'
+            . 'require ' . var_export($root . '/tests/Fixtures/rrd-process-coverage.php', true) . ';';
+    }
+    $program = <<<'PHP'
+$_SERVER['REQUEST_METHOD'] = $argv[2];
+$_POST = $_GET = array();
+if ($argv[3] === 'field') $_POST['_csrf_token'] = 'value checked by the bootstrap';
+if ($argv[3] === 'legacy') $_POST['__csrf_magic'] = 'value checked by the bootstrap';
+if ($argv[3] === 'header') $_SERVER['HTTP_X_CSRF_TOKEN'] = 'value checked by the bootstrap';
+if ($argv[3] === 'array') $_POST['_csrf_token'] = array('token');
+if ($argv[3] === 'query') $_GET['_csrf_token'] = 'token';
+register_shutdown_function(function () { echo ':STATUS:' . (http_response_code() ?: 200); });
+require $argv[1] . '/install/install.php';
+PHP;
+    try {
+        $process = proc_open(array(PHP_BINARY, '-d', 'pcov.directory=/', '-d', 'pcov.exclude=~/(include/vendor|tests)/~', '-r', $prelude . $program, $dir, $method, $token), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes);
+        $stdout = stream_get_contents($pipes[1]);
+        $stderr = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        expect(proc_close($process))->toBe(0)->and($stderr)->toBe('')->and($stdout)->toBe($expected);
+        if ($coverage !== null) {
+            $reports = glob($dir . '/*.coverage');
+            expect($reports)->toHaveCount(1);
+            $coverage->merge(unserialize(file_get_contents($reports[0])));
+        }
+    } finally {
+        foreach (glob($dir . '/*.coverage') as $report) {
+            unlink($report);
+        }
+        foreach (array('install', 'include') as $part) {
+            foreach (glob($dir . '/' . $part . '/*') as $file) {
+                unlink($file);
+            }
+            rmdir($dir . '/' . $part);
+        }
+        rmdir($dir);
+    }
+})->with(array(
+    array('PUT', 'field', ':STATUS:405'),
+    array('POST', 'missing', ':STATUS:403'),
+    array('POST', 'array', ':STATUS:403'),
+    array('POST', 'query', ':STATUS:403'),
+    array('POST', 'field', 'BOOTSTRAP:STATUS:200'),
+    array('POST', 'legacy', 'BOOTSTRAP:STATUS:200'),
+    array('POST', 'header', 'BOOTSTRAP:STATUS:200'),
+    array('GET', 'missing', 'BOOTSTRAP:STATUS:200'),
+));
