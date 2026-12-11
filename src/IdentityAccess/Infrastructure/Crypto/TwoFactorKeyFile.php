@@ -49,17 +49,6 @@ final class TwoFactorKeyFile implements TwoFactorKeyRing
         return is_string($configured) && trim($configured) !== '' ? $configured : self::DEFAULT_PATH;
     }
 
-    /**
-     * Whether this process runs as root, whose key file the web server could
-     * not read. The effective user is looked up unless the caller knows it.
-     */
-    public static function runsAsRoot(?int $effectiveUser = null): bool
-    {
-        $effectiveUser ??= function_exists('posix_geteuid') ? posix_geteuid() : null;
-
-        return $effectiveUser === 0;
-    }
-
     public function path(): string
     {
         return $this->path;
@@ -235,5 +224,16 @@ final class TwoFactorKeyFile implements TwoFactorKeyRing
         $resolved = realpath($directory);
 
         return rtrim($resolved === false ? $directory : $resolved, '/') . $missing . '/';
+    }
+
+    /**
+     * Whether this process runs as root, whose key file the web server could
+     * not read. The effective user is looked up unless the caller knows it.
+     */
+    public static function runsAsRoot(?int $effectiveUser = null): bool
+    {
+        $effectiveUser ??= function_exists('posix_geteuid') ? posix_geteuid() : null;
+
+        return $effectiveUser === 0;
     }
 }

@@ -2494,7 +2494,7 @@ const SIGN_IN_FIREWALL_SOURCES = [
     'src/IdentityAccess/Application/Command/RemoveSecondFactor.php' => '8f5d24129fad47f0315f4f876814ab139e286f41114d13b88ae40f2cc2c3df39',
     'src/IdentityAccess/Application/Command/RegenerateRecoveryCodes.php' => 'd80c0bf1ebc86da5226aadab2a62331ce114969f5b5421005cfd085f42dafd01',
     'src/IdentityAccess/Infrastructure/Crypto/SodiumSecretCipher.php' => '28a584099009bbb56d377f068117a2bb4939a2997f8330f755f504a07dce0d32',
-    'src/IdentityAccess/Infrastructure/Crypto/TwoFactorKeyFile.php' => '57a38bcacc1d7b084d371cf260ad4671e6c966ef92b2c47a71b0b33585a0259a',
+    'src/IdentityAccess/Infrastructure/Crypto/TwoFactorKeyFile.php' => '02986455d10faa13590ec7a34576b0341029085464ef8561246639c7060b95da',
     'src/IdentityAccess/Infrastructure/Symfony/Security/TwoFactor/TwoFactorKeyFileFactory.php' => '4c61af146155f7977099c878e600cd74003030dbc1e429318552125e6f826117',
 ];
 
