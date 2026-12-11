@@ -128,7 +128,7 @@ msgstr "So pọ̀ mọ́ Àkójọpọ̀"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Fagilé"
@@ -137,14 +137,13 @@ msgstr "Fagilé"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Nu kúrò"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Dá Àkójọpọ̀ Tuntun sílẹ̀ láti Àwọn Àkójọpọ̀"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Yọ ìsopọ̀ kúrò pẹ̀lú Àkójọpọ̀"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Lọ"
 
@@ -386,7 +385,7 @@ msgstr "Padà"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "Wá"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Ṣètò/Tún Àwọn Àlẹ̀mọ́ Sọ Dọ̀tun"
 
@@ -1268,7 +1266,7 @@ msgstr "(Láti Ẹ̀rọ: %s)"
 msgid "1 Minute"
 msgstr "Ìṣẹ́jú 1"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Ń ṣiṣẹ́"
 
@@ -1277,8 +1275,8 @@ msgid "Aggregates"
 msgstr "Àwọn Àkójọpọ̀"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Gbogbo"
 
@@ -1407,8 +1405,8 @@ msgstr[0] "Pa gbogbo <strong>Àwọn Àwòrán ìtọ́ka</strong> tí ó tọ́
 msgid "Device"
 msgstr "Ẹ̀rọ"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Pa lẹ́nu iṣẹ́"
 
@@ -1442,7 +1440,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Ṣàtúnṣe Àwòrán ìtọ́ka: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Mú ṣiṣẹ́"
@@ -1531,7 +1529,7 @@ msgid "Selected Data Template"
 msgstr "Àdàkọ Dátà Tí A Yàn"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Ipò"
@@ -2616,7 +2614,7 @@ msgstr "Àwọn Olùṣàkóso Kadupul tí wọ́n ní àǹfààní Ìfisori Ẹ
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Ìfi-sori-ẹ̀rọ tàbí Ìgbésókè kan ń lọ lọ́wọ́."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Ẹ̀dà"
@@ -2857,7 +2855,6 @@ msgid "Access Points, Controllers"
 msgstr "Àwọn Ibùdó Ìráyè, Àwọn Olùdarí"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Àwọn Ìgbésẹ̀"
 
@@ -10368,7 +10365,7 @@ msgid "Method: SMTP"
 msgstr "Ọ̀nà: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -11884,7 +11881,7 @@ msgstr "Àpẹẹrẹ bí a ṣe lè ṣètò àwọn àṣẹ àpò ni a fi hà
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Àwọn tábìlì èyíkéyìí tí àwọn àfikún bá dá sílẹ̀ lè ní ìṣòro tí a bá so wọ́n pọ̀ mọ́ àwọn tábìlì Pàtàkì Kadupul tí collation kò bá bára mu. Jọ̀wọ́ rí i dájú pé a yí ilé-ìkópamọ́ dátà rẹ padà sí 'utf8mb4_unicode_ci' nípa ṣíṣe èyí: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Olùkọ̀wé"
 
@@ -12209,7 +12206,7 @@ msgstr "Ní ìṣẹ̀lẹ̀ àwọn ìṣòro, A gbà ọ́ níyànjú gidigidi
 msgid "Input Validation Whitelist Protection"
 msgstr "Ààbò Àtòjọ Funfun Ìfìdí Àbáwọlé Múlẹ̀"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Fi sori ẹ̀rọ"
 
@@ -12230,7 +12227,7 @@ msgstr "Àwọn àṣàyàn ìfisori ẹ̀rọ:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Ìfisori ẹ̀rọ bẹ̀rẹ̀ ní %s, ó parí ní %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Ti Fi Sori Ẹ̀rọ"
 
@@ -13133,7 +13130,7 @@ msgstr "INFO Àfikún gbọ́dọ̀ kéde ẹ̀yà compat tí ó tọ́"
 msgid "Plugin cannot be installed."
 msgstr "A kò lè fi àfikún sori ẹ̀rọ."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Àwọn Àfikún"
 
@@ -14251,186 +14248,9 @@ msgid "You must select at least one notification object."
 msgstr "O gbọ́dọ̀ yan ó kéré jù ohun ìfitọ́nilétí kan."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Àpèjúwe tí òǹkọ̀wé Àfikún náà fún Àfikún náà."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Àwọn ìgbésẹ̀ tó wà pẹ̀lú 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Ń ṣiṣẹ́/Ti fi sílẹ̀"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Ṣé ó dájú pé o fẹ́ Yọ ọ́ kúrò lórí ẹ̀rọ?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Ń Dúró De Ìṣètò"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Ń Dúró De Ìgbéga"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Àwọn Ìṣòro Ìṣètò"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Pa Àfikún Lẹ́nu Iṣẹ́"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Mú Àfikún Ṣiṣẹ́"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Mú Àfikún Ṣiṣẹ́ Ní Àdúgbò"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Fi Àfikún Sori Ẹ̀rọ"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Ìtòlésẹẹsẹ Ìgbéwọlé"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Ipò Àkọ́kọ́ / Òkèèrè"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Kò Rí Àwọn Àfikún Kankan"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Kò Báramu"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Kò Báramu, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Kò Fi Sori Ẹ̀rọ"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Tò Lẹ́yìn Àfikún Tókàn"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Tò Ṣáájú Àfikún Tẹ́lẹ̀"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Àpèjúwe Àfikún"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Àṣìṣe Àfikún"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Ìṣàkóso Àfikún"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Orúkọ Àfikún"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Àwọn fódà àfikún kò lè ní àwọn àlàfo"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Fódà àfikún '%s' kò ní setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Fódà àfikún sọnù!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Fódà àfikún kò tọ́. Ó yẹ kó jẹ́ '%s' ṣùgbọ́n ó jẹ́ '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "A ti so Àfikún pọ̀ mọ́ kọ́ọ̀rù Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Àfikún kò ní fáìlì INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Àfikún kò báramu"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Àfikún kò báramu (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Nílò"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Olùkọ Àfikún yìí."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Ìtòlẹ́sẹẹsẹ ìgbéjáde Àfikún náà. O lè yí ìtòlẹ́sẹẹsẹ ìgbéjáde padà nípa títò ó nípa rẹ̀ lákọ̀ọ́kọ́, lẹ́yìn náà sún Àfikún kan sókè tàbí sísàlẹ̀."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Orúkọ fún Àfikún yìí. Orúkọ náà jẹ́ dídarí láti ọwọ́ fódà tí ó wà nínú rẹ̀."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Ipò Àfikún yìí."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Ẹ̀dà Àfikún yìí."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Àfikún yìí nílò kí a kọ́kọ́ fi Àwọn Àfikún wọ̀nyí sori ẹ̀rọ."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Kò ṣeé ṣe láti Fi Àfikún Sori Ẹ̀rọ. A gbọ́dọ̀ kọ́kọ́ fi Àwọn Àfikún wọ̀nyí sori ẹ̀rọ: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Kò ṣeé ṣe láti Fi Àfikún Sori Ẹ̀rọ: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Kò ṣeé ṣe láti Yọ Sori Ẹ̀rọ. Àfikún yìí jẹ́ ohun tí %s nílò"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Yọ Sori Ẹ̀rọ"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Yọ Àfikún Sori Ẹ̀rọ"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Yíyọ Àfikún yìí sori ẹ̀rọ yóò pa gbogbo Dátà àti Ètò Àfikún rẹ́. Tí o bá fẹ́ Yọ Àfikún náà sori ẹ̀rọ lóòótọ́, tẹ 'Yọ Sori Ẹ̀rọ' ní ìsàlẹ̀. Bí bẹ́ẹ̀ kọ́ tẹ 'Fagile'"
 
 #: poller.php
 #, php-format
@@ -16458,6 +16278,10 @@ msgstr "Àkókò Ìbẹ̀rẹ̀ Tókàn:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Kò sí àwọn ohun èlò láti poll"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Kò Fi Sori Ẹ̀rọ"
 
 #: utilities.php
 msgid "OID:"

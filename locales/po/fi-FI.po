@@ -128,7 +128,7 @@ msgstr "Liitä koontiin"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Peruuta"
@@ -137,14 +137,13 @@ msgstr "Peruuta"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Tyhjennä"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Luo uusi koonti koonneista"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Irrota koonnista"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Siirry"
 
@@ -386,7 +385,7 @@ msgstr "Takaisin"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "Haku"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Aseta/päivitä suodattimet"
 
@@ -1272,7 +1270,7 @@ msgstr "(Laitteelta: %s)"
 msgid "1 Minute"
 msgstr "1 minuutti"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktiivinen"
 
@@ -1281,8 +1279,8 @@ msgid "Aggregates"
 msgstr "Koonnit"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Kaikki"
 
@@ -1419,8 +1417,8 @@ msgstr[1] "Poista kaikki <strong>kaaviot</strong>, jotka viittaavat näihin tiet
 msgid "Device"
 msgstr "Laite"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Poista käytöstä"
 
@@ -1455,7 +1453,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Muokkaa kaaviota: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Ota käyttöön"
@@ -1547,7 +1545,7 @@ msgid "Selected Data Template"
 msgstr "Valittu tietomalli"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Tila"
@@ -2633,7 +2631,7 @@ msgstr "Vain Kadupul-ylläpitäjät, joilla on asennus-/päivitysoikeus, voivat 
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Asennus tai päivitys on käynnissä."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versio"
@@ -2874,7 +2872,6 @@ msgid "Access Points, Controllers"
 msgstr "Tukiasemat, ohjaimet"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Toiminnot"
 
@@ -10385,7 +10382,7 @@ msgid "Method: SMTP"
 msgstr "Menetelmä: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Ei saatavilla"
 
@@ -11901,7 +11898,7 @@ msgstr "Tässä on esimerkki kansioiden käyttöoikeuksien asettamisesta, vaikka
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Lisäosien luomissa tauluissa voi olla ongelmia Kadupulin ydintauluihin linkitettäessä, jos vertailujärjestys ei täsmää.   Varmista, että tietokantasi muutetaan arvoon 'utf8mb4_unicode_ci' suorittamalla seuraava: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Tekijä"
 
@@ -12226,7 +12223,7 @@ msgstr "Ongelmatilanteissa on erittäin suositeltavaa tyhjentää selaimen väli
 msgid "Input Validation Whitelist Protection"
 msgstr "Syötteen validoinnin sallittujen luettelon suojaus"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Asenna"
 
@@ -12247,7 +12244,7 @@ msgstr "Asennusvaihtoehdot:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Asennus aloitettiin %s, valmistui %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Asennettu"
 
@@ -13150,7 +13147,7 @@ msgstr "Lisäosan INFO-tiedoston on ilmoitettava kelvollinen yhteensopivuusversi
 msgid "Plugin cannot be installed."
 msgstr "Lisäosaa ei voi asentaa."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Lisäosat"
 
@@ -14271,186 +14268,9 @@ msgid "You must select at least one notification object."
 msgstr "Sinun on valittava vähintään yksi ilmoituskohde."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Kuvaus, jonka lisäosan tekijä on antanut lisäosalle."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Käytettävissä olevat toiminnot ovat 'Asenna', 'Aktivoi', 'Poista käytöstä', 'Ota käyttöön', 'Poista asennus'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktiivinen/asennettu"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Haluatko varmasti poistaa asennuksen?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Odottaa määritystä"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Odottaa päivitystä"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Määrityksen ongelmat"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Poista lisäosa käytöstä"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Ota lisäosa käyttöön"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Ota lisäosa käyttöön paikallisesti"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Asenna lisäosa"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Latausjärjestys"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Pää-/etätila"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Lisäosia ei löytynyt"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Ei yhteensopiva"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Ei yhteensopiva, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Ei asennettu"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Järjestä seuraavan lisäosan jälkeen"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Järjestä edellisen lisäosan eteen"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Lisäosan kuvaus"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Lisäosan virhe"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Lisäosien hallinta"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Lisäosan nimi"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Lisäosien hakemistojen nimet eivät saa sisältää välilyöntejä"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Lisäosan hakemistosta '%s' puuttuu setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Lisäosan hakemisto puuttuu!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Lisäosan hakemisto ei ole oikein.  Pitäisi olla '%s', mutta on '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Lisäosa on integroitu Kadupulin ytimeen"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Lisäosalta puuttuu INFO-tiedosto"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Lisäosa ei ole yhteensopiva"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Lisäosa ei ole yhteensopiva (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Vaatii"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Tämän lisäosan tekijä."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Lisäosan latausjärjestys.  Voit muuttaa latausjärjestystä lajittelemalla ensin sen mukaan ja siirtämällä sitten lisäosaa ylös tai alas."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Tämän lisäosan nimi.  Nimi määräytyy hakemiston mukaan, jossa lisäosa sijaitsee."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Tämän lisäosan tila."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Tämän lisäosan versio."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Tämä lisäosa vaatii, että seuraavat lisäosat asennetaan ensin."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Lisäosan asennus ei onnistu.  Seuraavat lisäosat on asennettava ensin: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Lisäosan asennus ei onnistu: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Asennuksen poisto ei onnistu.  Tämä lisäosa vaaditaan kohteelle: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Poista asennus"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Poista lisäosan asennus"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Tämän lisäosan asennuksen poistaminen poistaa kaikki lisäosan tiedot ja asetukset.  Jos todella haluat poistaa lisäosan asennuksen, napsauta alla 'Poista asennus'.  Muussa tapauksessa napsauta 'Peruuta'"
 
 #: poller.php
 #, php-format
@@ -16504,6 +16324,10 @@ msgstr "Seuraava aloitusaika:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Ei pollattavia kohteita"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Ei asennettu"
 
 #: utilities.php
 msgid "OID:"

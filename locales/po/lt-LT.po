@@ -128,7 +128,7 @@ msgstr "Susieti su agregatu"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Atšaukti"
@@ -137,14 +137,13 @@ msgstr "Atšaukti"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Išvalyti"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Sukurti naują agregatą iš agregatų"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Atsieti nuo agregato"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Eiti"
 
@@ -386,7 +385,7 @@ msgstr "Grįžti"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "Ieškoti"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Nustatyti / atnaujinti filtrus"
 
@@ -1276,7 +1274,7 @@ msgstr "(Iš įrenginio: %s)"
 msgid "1 Minute"
 msgstr "1 minutė"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktyvus"
 
@@ -1285,8 +1283,8 @@ msgid "Aggregates"
 msgstr "Agregatai"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Visi"
 
@@ -1431,8 +1429,8 @@ msgstr[2] "Ištrinti visus <strong>grafikus</strong>, kurie nurodo į šiuos duo
 msgid "Device"
 msgstr "Įrenginys"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Išjungti"
 
@@ -1468,7 +1466,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Redaguoti grafiką: „%s“."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Įjungti"
@@ -1563,7 +1561,7 @@ msgid "Selected Data Template"
 msgstr "Pasirinktas duomenų šablonas"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Būsena"
@@ -2650,7 +2648,7 @@ msgstr "Šiuo metu prisijungti gali tik Kadupul administratoriai, turintys diegi
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Vyksta diegimas arba naujinimas."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versija"
@@ -2891,7 +2889,6 @@ msgid "Access Points, Controllers"
 msgstr "Prieigos taškai, valdikliai"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Veiksmai"
 
@@ -10402,7 +10399,7 @@ msgid "Method: SMTP"
 msgstr "Metodas: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Nėra"
 
@@ -11918,7 +11915,7 @@ msgstr "Čia parodytas aplankų teisių nustatymo pavyzdys, nors gali tekti jį 
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Papildinių sukurtos lentelės gali turėti problemų, susijusių su Kadupul branduolio lentelėmis, jei palyginimo tvarka nesutampa.   Įsitikinkite, kad jūsų duomenų bazė pakeista į 'utf8mb4_unicode_ci' vykdydami: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Autorius"
 
@@ -12243,7 +12240,7 @@ msgstr "Iškilus problemų, primygtinai rekomenduojama išvalyti naršyklės tal
 msgid "Input Validation Whitelist Protection"
 msgstr "Įvesties patikros baltojo sąrašo apsauga"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Diegti"
 
@@ -12264,7 +12261,7 @@ msgstr "Diegimo parinktys:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Diegimas pradėtas %s, baigtas %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Įdiegta"
 
@@ -13167,7 +13164,7 @@ msgstr "Papildinio INFO turi deklaruoti tinkamą suderinamumo versiją"
 msgid "Plugin cannot be installed."
 msgstr "Papildinio įdiegti negalima."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Papildiniai"
 
@@ -14291,186 +14288,9 @@ msgid "You must select at least one notification object."
 msgstr "Turite pasirinkti bent vieną pranešimų objektą."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Papildinio autoriaus pateiktas papildinio aprašymas."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Galimi veiksmai: „Įdiegti“, „Aktyvinti“, „Išjungti“, „Įjungti“, „Pašalinti“."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktyvūs / įdiegti"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Ar tikrai norite pašalinti?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Laukiama konfigūravimo"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Laukiama naujinimo"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Konfigūravimo problemos"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Išjungti papildinį"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Įjungti papildinį"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Įjungti papildinį vietoje"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Įdiegti papildinį"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Įkėlimo tvarka"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Pagrindinės / nuotolinės būsena"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Papildinių nerasta"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Nesuderinama"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Nesuderinama, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Neįdiegta"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Rikiuoti po kito papildinio"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Rikiuoti prieš ankstesnį papildinį"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Papildinio aprašymas"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Papildinio klaida"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Papildinių valdymas"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Papildinio pavadinimas"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Papildinių kataloguose negali būti tarpų"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Papildinio kataloge „%s“ nėra setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Papildinio katalogo nėra!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Papildinio katalogas neteisingas.  Turėtų būti „%s“, bet yra „%s“"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Papildinys integruotas į Kadupul branduolį"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Papildiniui trūksta INFO failo"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Papildinys nesuderinamas"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Papildinys nesuderinamas (prieš 1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Reikalauja"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Šio papildinio autorius."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Papildinio įkėlimo tvarka.  Įkėlimo tvarką galite keisti pirmiausia surūšiavę pagal ją, tada perkeldami papildinį aukštyn arba žemyn."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Šio papildinio pavadinimas.  Pavadinimą nulemia katalogas, kuriame jis yra."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Šio papildinio būsena."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Šio papildinio versija."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Šiam papildiniui reikia, kad pirmiausia būtų įdiegti šie papildiniai."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Nepavyko įdiegti papildinio.  Pirmiausia reikia įdiegti šiuos papildinius: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Nepavyko įdiegti papildinio: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Pašalinti nepavyko.  Šio papildinio reikia: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Pašalinti"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Pašalinti papildinį"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Pašalinus šį papildinį bus pašalinti visi papildinio duomenys ir nustatymai.  Jei tikrai norite pašalinti papildinį, toliau spustelėkite „Pašalinti“.  Kitu atveju spustelėkite „Atšaukti“"
 
 #: poller.php
 #, php-format
@@ -16550,6 +16370,10 @@ msgstr "Kito paleidimo laikas:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Nėra apklausiamų elementų"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Neįdiegta"
 
 #: utilities.php
 msgid "OID:"

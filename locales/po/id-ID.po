@@ -128,7 +128,7 @@ msgstr "Kaitkan dengan Agregat"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Batal"
@@ -137,14 +137,13 @@ msgstr "Batal"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Bersihkan"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Buat Agregat Baru dari Agregat"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Lepaskan kaitan dari Agregat"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Jalankan"
 
@@ -386,7 +385,7 @@ msgstr "Kembali"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "Cari"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Atur/Segarkan Filter"
 
@@ -1268,7 +1266,7 @@ msgstr "(Dari Perangkat: %s)"
 msgid "1 Minute"
 msgstr "1 Menit"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktif"
 
@@ -1277,8 +1275,8 @@ msgid "Aggregates"
 msgstr "Agregat"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Semua"
 
@@ -1407,8 +1405,8 @@ msgstr[0] "Hapus semua <strong>Grafik</strong> yang merujuk ke Sumber Data ini."
 msgid "Device"
 msgstr "Perangkat"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Nonaktifkan"
 
@@ -1442,7 +1440,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Edit Grafik: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Aktifkan"
@@ -1531,7 +1529,7 @@ msgid "Selected Data Template"
 msgstr "Templat Data Dipilih"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
@@ -2616,7 +2614,7 @@ msgstr "Hanya Administrator Kadupul dengan hak Instal/Pembaruan yang dapat masuk
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Ada Instalasi atau Peningkatan Versi yang sedang berlangsung."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versi"
@@ -2857,7 +2855,6 @@ msgid "Access Points, Controllers"
 msgstr "Titik Akses, Pengontrol"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Tindakan"
 
@@ -10368,7 +10365,7 @@ msgid "Method: SMTP"
 msgstr "Metode: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -11884,7 +11881,7 @@ msgstr "Contoh cara mengatur izin folder ditunjukkan di sini, meskipun Anda mung
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Tabel apa pun yang dibuat oleh plugin mungkin mengalami masalah saat ditautkan ke tabel Kadupul Core jika kolasinya tidak cocok. Pastikan basis data Anda diubah ke 'utf8mb4_unicode_ci' dengan menjalankan perintah berikut: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Penulis"
 
@@ -12209,7 +12206,7 @@ msgstr "Jika terjadi masalah, sangat disarankan agar Anda membersihkan cache bro
 msgid "Input Validation Whitelist Protection"
 msgstr "Perlindungan Daftar Putih Validasi Input"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Instal"
 
@@ -12230,7 +12227,7 @@ msgstr "Opsi instalasi:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Instalasi dimulai pada %s, selesai pada %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Terpasang"
 
@@ -13133,7 +13130,7 @@ msgstr "INFO Plugin harus mendeklarasikan versi kompatibilitas yang valid"
 msgid "Plugin cannot be installed."
 msgstr "Plugin tidak dapat diinstal."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Plugin"
 
@@ -14251,186 +14248,9 @@ msgid "You must select at least one notification object."
 msgstr "Anda harus memilih setidaknya satu objek notifikasi."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Deskripsi yang diberikan oleh pembuat Plugin untuk Plugin tersebut."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Tindakan yang tersedia meliputi 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktif/Terinstal"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Apakah Anda yakin ingin Menghapus Instalasi?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Menunggu Konfigurasi"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Menunggu Peningkatan"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Masalah Konfigurasi"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Nonaktifkan Plugin"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Aktifkan Plugin"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Aktifkan Plugin Secara Lokal"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Instal Plugin"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Urutan Muat"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Status Utama / Jarak Jauh"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Tidak Ada Plugin Ditemukan"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Tidak Kompatibel"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Tidak Kompatibel, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Tidak Terpasang"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Urutkan Setelah Plugin Berikutnya"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Urutkan Sebelum Plugin Sebelumnya"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Deskripsi Plugin"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Kesalahan Plugin"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Manajemen Plugin"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Nama Plugin"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Direktori plugin tidak boleh menyertakan spasi"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Direktori plugin '%s' tidak memiliki setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Direktori plugin hilang!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Direktori plugin tidak benar.  Seharusnya '%s' tetapi bernilai '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Plugin terintegrasi ke dalam inti Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Plugin tidak memiliki file INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Plugin tidak kompatibel"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Plugin tidak kompatibel (Pra-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Memerlukan"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Pembuat Plugin ini."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Urutan muat Plugin.  Anda dapat mengubah urutan muat dengan mengurutkannya terlebih dahulu, lalu memindahkan Plugin ke atas atau ke bawah."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Nama untuk Plugin ini.  Namanya dikontrol oleh direktori tempatnya berada."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Status Plugin ini."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Versi Plugin ini."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Plugin ini mengharuskan Plugin berikut diinstal terlebih dahulu."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Tidak Dapat Menginstal Plugin.  Plugin berikut harus diinstal terlebih dahulu: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Tidak Dapat Menginstal Plugin: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Tidak Dapat Menghapus Instalasi.  Plugin ini diperlukan oleh: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Copot Instalasi"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Copot Instalasi Plugin"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Mencopot instalasi Plugin ini akan menghapus semua Data dan Pengaturan Plugin.  Jika Anda benar-benar ingin Mencopot Instalasi Plugin, klik 'Copot Instalasi' di bawah ini.  Jika tidak, klik 'Batal'"
 
 #: poller.php
 #, php-format
@@ -16458,6 +16278,10 @@ msgstr "Waktu Mulai Berikutnya:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Tidak ada item untuk di-poll"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Tidak Terpasang"
 
 #: utilities.php
 msgid "OID:"

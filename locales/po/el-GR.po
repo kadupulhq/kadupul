@@ -129,7 +129,7 @@ msgstr "Συνεργάστηκε με το Σύνολο"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Ακύρωση"
@@ -138,14 +138,13 @@ msgstr "Ακύρωση"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Καθαρισμός"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -205,7 +204,7 @@ msgstr "Δημιουργία νέου συνόλου από αδρανή"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -243,7 +242,7 @@ msgstr "Διαχωρίστε το με το Σύνολο"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Πήγαινε"
 
@@ -387,7 +386,7 @@ msgstr "Επιστροφή"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -395,9 +394,8 @@ msgstr "Αναζήτηση"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Ρύθμιση / Ανανέωση φίλτρων"
 
@@ -1273,7 +1271,7 @@ msgstr "(Από τη συσκευή: %s)"
 msgid "1 Minute"
 msgstr "1 λεπτό"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Ενεργό"
 
@@ -1282,8 +1280,8 @@ msgid "Aggregates"
 msgstr "Μακροοικονομικά μεγέθη"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Όλα"
 
@@ -1420,8 +1418,8 @@ msgstr[1] "Διαγράψτε όλα τα <strong>Γραφήματα</strong> π
 msgid "Device"
 msgstr "Συσκευή"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Απενεργοποίηση"
 
@@ -1456,7 +1454,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Επεξεργασία γραφήματος: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Ενεργοποίηση"
@@ -1548,7 +1546,7 @@ msgid "Selected Data Template"
 msgstr "Επιλεγμένο πρότυπο δεδομένων"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Κατάσταση"
@@ -2634,7 +2632,7 @@ msgstr "Μόνο διαχειριστές του Kadupul με δικαίωμα �
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Υπάρχει μια εγκατάσταση ή αναβάθμιση σε εξέλιξη."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Έκδοση"
@@ -2875,7 +2873,6 @@ msgid "Access Points, Controllers"
 msgstr "Σημεία πρόσβασης, ελεγκτές"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Ενέργειες"
 
@@ -10386,7 +10383,7 @@ msgid "Method: SMTP"
 msgstr "Μέθοδος: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Μη Διαθέσιμο"
 
@@ -11902,7 +11899,7 @@ msgstr "Ένα παράδειγμα του τρόπου ορισμού των δ
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Οι πίνακες που δημιουργούνται από τα πρόσθετα ενδέχεται να έχουν ζητήματα που συνδέονται με τους πίνακες Kadupul Core, εάν η αντιστοίχιση δεν συμφωνεί. Βεβαιωθείτε ότι η βάση δεδομένων σας έχει αλλάξει σε 'utf8mb4_unicode_ci' εκτελώντας τα εξής: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Συντάκτης"
 
@@ -12227,7 +12224,7 @@ msgstr "Σε περίπτωση προβλημάτων, συνιστάται ν�
 msgid "Input Validation Whitelist Protection"
 msgstr "Προστασία επιτρεπόμενης επικύρωσης εισόδου"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Εγκατάσταση"
 
@@ -12248,7 +12245,7 @@ msgstr "Επιλογές εγκατάστασης:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Η εγκατάσταση ξεκίνησε στο %s, ολοκληρώθηκε στο %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Εγκατεστημένο"
 
@@ -13151,7 +13148,7 @@ msgstr "Το INFO του πρόσθετου πρέπει να δηλώνει έ�
 msgid "Plugin cannot be installed."
 msgstr "Δεν είναι δυνατή η εγκατάσταση της προσθήκης."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Πρόσθετα"
 
@@ -14272,186 +14269,9 @@ msgid "You must select at least one notification object."
 msgstr "Πρέπει να επιλέξετε τουλάχιστον ένα αντικείμενο ειδοποίησης."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Μια περιγραφή που ο συγγραφέας Plugins έδωσε στο Plugin."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Οι διαθέσιμες ενέργειες περιλαμβάνουν \"Εγκατάσταση\", \"Ενεργοποίηση\", \"Απενεργοποίηση\", \"Ενεργοποίηση\", \"Κατάργηση εγκατάστασης\"."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Ενεργή / Εγκατεστημένη"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Είστε βέβαιοι ότι θέλετε να καταργήσετε την εγκατάσταση;"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Αναμονή ρύθμισης παραμέτρων"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Αναμονή αναβάθμισης"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Θέματα ρύθμισης παραμέτρων"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Απενεργοποίηση πρόσθετου"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Ενεργοποίηση πρόσθετου"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Ενεργοποίηση πρόσθετου"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Εγκατάσταση προσθέτου"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Παραγγελία φορτίου"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Κύρια / Απομακρυσμένη κατάσταση"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Δεν βρέθηκαν προσθήκες"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Μη συμβατό"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Δεν είναι συμβατό, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Μη εγκατεστημενο"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Παραγγελία μετά από την επόμενη προσθήκη"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Παραγγελία πριν από την προηγούμενη προσθήκη"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Περιγραφή πρόσθετου"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Σφάλμα προσθήκης"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Διαχείριση προσθηκών"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Όνομα πρόσθετου"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Οι κατάλογοι προσθήκης δεν μπορούν να περιλαμβάνουν κενά"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Ο κατάλογος πρόσθετων ' %s' λείπει το setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Ο κατάλογος πρόσθετων λείπει!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Ο κατάλογος πρόσθετων δεν είναι σωστός. Θα πρέπει να είναι ' %s' αλλά να είναι ' %s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Το πρόσθετο είναι ενσωματωμένο στον πυρήνα Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Το πρόσθετο δεν διαθέτει αρχείο INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Το πρόσθετο δεν είναι συμβατό"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Η προσθήκη δεν είναι συμβατή (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Απαιτεί"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Ο συγγραφέας αυτού του Plugin."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Η σειρά φόρτωσης του Plugin. Μπορείτε να αλλάξετε τη σειρά φόρτωσης, ταξινομώντας πρώτα από αυτήν, και στη συνέχεια μετακινώντας μια προσθήκη είτε προς τα επάνω είτε προς τα κάτω."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Το όνομα αυτής της προσθήκης. Το όνομα ελέγχεται από τον κατάλογο στον οποίο βρίσκεται."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Η κατάσταση αυτού του Plugin."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Η έκδοση αυτού του Plugin."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Αυτή η προσθήκη απαιτεί πρώτα να εγκατασταθούν οι ακόλουθες προσθήκες."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Δεν είναι δυνατή η εγκατάσταση Plugin. Πρέπει πρώτα να εγκατασταθούν τα ακόλουθα πρόσθετα: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Αδυναμία εγκατάστασης πρόσθετου: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Δεν είναι δυνατή η κατάργηση της εγκατάστασης. Αυτή η προσθήκη απαιτείται από: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Απεγκατάσταση"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Απεγκατάσταση προσθήκης"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Η κατάργηση της εγκατάστασης αυτής της προσθήκης θα καταργήσει όλα τα δεδομένα και τις ρυθμίσεις πρόσθετων στοιχείων. Εάν θέλετε πραγματικά να καταργήσετε την εγκατάσταση της προσθήκης, κάντε κλικ στο κουμπί \"Κατάργηση εγκατάστασης\" παρακάτω. Διαφορετικά κάντε κλικ στην επιλογή 'Ακύρωση'"
 
 #: poller.php
 #, php-format
@@ -16505,6 +16325,10 @@ msgstr "Επόμενη ώρα έναρξης:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Δεν υπάρχουν στοιχεία για δημοσκόπηση"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Μη εγκατεστημενο"
 
 #: utilities.php
 msgid "OID:"

@@ -128,7 +128,7 @@ msgstr "ஒருங்கிணைப்புடன் தொடர்பு�
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ரத்துசெய்"
@@ -137,14 +137,13 @@ msgstr "ரத்துசெய்"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "அழி"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "ஒருங்கிணைப்புகளிலிருந்து
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "ஒருங்கிணைப்பிலிருந்து தொ�
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "செல்"
 
@@ -386,7 +385,7 @@ msgstr "திரும்பு"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "தேடு"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "வடிப்பான்களை அமை/புதுப்பி"
 
@@ -1272,7 +1270,7 @@ msgstr "(சாதனத்திலிருந்து: %s)"
 msgid "1 Minute"
 msgstr "1 நிமிடம்"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "செயலில்"
 
@@ -1281,8 +1279,8 @@ msgid "Aggregates"
 msgstr "ஒருங்கிணைப்புகள்"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "அனைத்தும்"
 
@@ -1419,8 +1417,8 @@ msgstr[1] "இந்தத் தரவு மூலங்களைக் கு
 msgid "Device"
 msgstr "சாதனம்"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "முடக்கு"
 
@@ -1455,7 +1453,7 @@ msgid "Edit Graph: '%s'."
 msgstr "வரைபடத்தைத் திருத்து: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "இயக்கு"
@@ -1547,7 +1545,7 @@ msgid "Selected Data Template"
 msgstr "தேர்ந்தெடுக்கப்பட்ட தரவு வார்ப்புரு"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "நிலை"
@@ -2633,7 +2631,7 @@ msgstr "இந்த நேரத்தில் நிறுவுதல்/ம
 msgid "There is an Installation or Upgrade in progress."
 msgstr "ஒரு நிறுவல் அல்லது மேம்படுத்தல் செயல்பாட்டில் உள்ளது."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "பதிப்பு"
@@ -2874,7 +2872,6 @@ msgid "Access Points, Controllers"
 msgstr "அணுகல் புள்ளிகள், கட்டுப்படுத்திகள்"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "செயல்கள்"
 
@@ -10385,7 +10382,7 @@ msgid "Method: SMTP"
 msgstr "முறை: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "பொருந்தாது"
 
@@ -11901,7 +11898,7 @@ msgstr "கோப்புறை அனுமதிகளை எவ்வாற�
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "தொகுப்பு இணைப்பு (collation) பொருந்தவில்லை எனில், செருகுநிரல்களால் உருவாக்கப்பட்ட எந்த அட்டவணைகளும் Kadupul Core அட்டவணைகளுடன் இணைக்கப்படும்போது சிக்கல்களைச் சந்திக்க நேரிடும். பின்வருவனவற்றை இயக்குவதன் மூலம் உங்கள் தரவுத்தளம் 'utf8mb4_unicode_ci' ஆக மாற்றப்பட்டுள்ளதா என்பதை உறுதிப்படுத்தவும்: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "ஆசிரியர்"
 
@@ -12226,7 +12223,7 @@ msgstr "சிக்கல்கள் ஏற்பட்டால், Kadupul �
 msgid "Input Validation Whitelist Protection"
 msgstr "உள்ளீட்டுச் சரிபார்ப்பு அனுமதிப் பட்டியல் பாதுகாப்பு"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "நிறுவு"
 
@@ -12247,7 +12244,7 @@ msgstr "நிறுவல் விருப்பங்கள்:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "நிறுவல் %s அன்று தொடங்கப்பட்டது, %s அன்று முடிந்தது"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "நிறுவப்பட்டது"
 
@@ -13150,7 +13147,7 @@ msgstr "செருகுநிரல் INFO சரியான இணக்�
 msgid "Plugin cannot be installed."
 msgstr "செருகுநிரலை நிறுவ முடியாது."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "செருகுநிரல்கள்"
 
@@ -14271,186 +14268,9 @@ msgid "You must select at least one notification object."
 msgstr "குறைந்தது ஒரு அறிவிப்புப் பொருளையாவது தேர்ந்தெடுக்க வேண்டும்."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "செருகுநிரலின் ஆசிரியர் செருகுநிரலுக்கு வழங்கியுள்ள விளக்கம்."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "கிடைக்கக்கூடிய செயல்களில் 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall' ஆகியவை அடங்கும்."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "செயலில் உள்ளது/நிறுவப்பட்டது"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "நிச்சயமாக நிறுவல் நீக்க விரும்புகிறீர்களா?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "கட்டமைப்பிற்காகக் காத்திருக்கிறது"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "மேம்படுத்தலுக்காகக் காத்திருக்கிறது"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "கட்டமைப்புச் சிக்கல்கள்"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "செருகுநிரலை முடக்கு"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "செருகுநிரலை இயக்கு"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "உள்ளூரில் செருகுநிரலை இயக்கு"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "செருகுநிரலை நிறுவு"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "ஏற்றும் வரிசை"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "முதன்மை / தொலைநிலை நிலை"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "செருகுநிரல்கள் எவையும் காணப்படவில்லை"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "இணக்கமற்றது"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "இணக்கமானதல்ல, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "நிறுவப்படவில்லை"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "அடுத்த செருகுநிரலுக்குப் பிறகு வரிசைப்படுத்து"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "முந்தைய செருகுநிரலுக்கு முன் வரிசைப்படுத்து"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "செருகுநிரல் விளக்கம்"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "செருகுநிரல் பிழை"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "செருகுநிரல் மேலாண்மை"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "செருகுநிரல் பெயர்"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "செருகுநிரல் கோப்பகங்களில் இடைவெளிகள் இருக்கக்கூடாது"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "'%s' செருகுநிரல் கோப்பகத்தில் setup.php இல்லை"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "செருகுநிரல் கோப்பகம் காணவில்லை!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "செருகுநிரல் கோப்பகம் சரியானதல்ல. '%s' என இருக்க வேண்டும் ஆனால் '%s' என உள்ளது"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "செருகுநிரல் Kadupul மையத்தில் ஒருங்கிணைக்கப்பட்டுள்ளது"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "செருகுநிரலில் INFO கோப்பு இல்லை"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "செருகுநிரல் இணக்கமானது அல்ல"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "செருகுநிரல் இணக்கமானது அல்ல (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "தேவைப்படுகிறது"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "இந்தச் செருகுநிரலின் ஆசிரியர்."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "செருகுநிரலின் ஏற்ற வரிசை. முதலில் அதன் அடிப்படையில் வரிசைப்படுத்தி, பின்னர் ஒரு செருகுநிரலை மேலே அல்லது கீழே நகர்த்துவதன் மூலம் ஏற்ற வரிசையை மாற்றலாம்."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "இந்தச் செருகுநிரலுக்கான பெயர். பெயர் அது இருக்கும் கோப்பகத்தால் கட்டுப்படுத்தப்படுகிறது."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "இந்தச் செருகுநிரலின் நிலை."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "இந்தச் செருகுநிரலின் பதிப்பு."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "இந்தச் செருகுநிரலுக்குப் பின்வரும் செருகுநிரல்கள் முதலில் நிறுவப்பட்டிருக்க வேண்டும்."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "செருகுநிரலை நிறுவ முடியவில்லை. பின்வரும் செருகுநிரல்கள் முதலில் நிறுவப்பட வேண்டும்: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "செருகுநிரலை நிறுவ முடியவில்லை: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "நிறுவல் நீக்க முடியவில்லை. இந்தச் செருகுநிரல் இவற்றால் தேவைப்படுகிறது: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "நிறுவல் நீக்கு"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "செருகுநிரலை நிறுவல் நீக்கு"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "இந்தச் செருகுநிரலை நிறுவல் நீக்குவது அனைத்துச் செருகுநிரல் தரவு மற்றும் அமைப்புகளையும் அகற்றும். நீங்கள் உண்மையிலேயே செருகுநிரலை நிறுவல் நீக்க விரும்பினால், கீழே 'நிறுவல் நீக்கு' என்பதைக் கிளிக் செய்யவும். இல்லையெனில் 'ரத்து செய்' என்பதைக் கிளிக் செய்யவும்"
 
 #: poller.php
 #, php-format
@@ -16504,6 +16324,10 @@ msgstr "அடுத்த தொடக்க நேரம்:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "வாக்கெடுக்க உருப்படிகள் இல்லை"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "நிறுவப்படவில்லை"
 
 #: utilities.php
 msgid "OID:"

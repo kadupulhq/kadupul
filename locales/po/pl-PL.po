@@ -129,7 +129,7 @@ msgstr "Powiąż z Aggregate"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Anuluj"
@@ -138,14 +138,13 @@ msgstr "Anuluj"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Wyczyść"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -205,7 +204,7 @@ msgstr "Utwórz nowy wykres zbiorczy z wykresów zbiorczych"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -243,7 +242,7 @@ msgstr "Odwiąż z Aggregate"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Idź"
 
@@ -387,7 +386,7 @@ msgstr "Powróć"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -395,9 +394,8 @@ msgstr "Szukaj"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Ustaw / odśwież filtry"
 
@@ -1277,7 +1275,7 @@ msgstr "(Z urządzenia: %s)"
 msgid "1 Minute"
 msgstr "1 minuta"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktywny"
 
@@ -1286,8 +1284,8 @@ msgid "Aggregates"
 msgstr "Kruszywa"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Wszystkie"
 
@@ -1432,8 +1430,8 @@ msgstr[2] "Usuń wszystkie <strong>wykresy</strong> odwołujące się do tych ź
 msgid "Device"
 msgstr "Urządzenie"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Wyłącz"
 
@@ -1469,7 +1467,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Edytuj wykres: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Włącz"
@@ -1564,7 +1562,7 @@ msgid "Selected Data Template"
 msgstr "Wybrany szablon danych"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
@@ -2651,7 +2649,7 @@ msgstr "Tylko administratorzy Kadupul z uprawnieniami Install/Upgrade mogą zalo
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Trwa instalacja lub aktualizacja."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Wersja"
@@ -2892,7 +2890,6 @@ msgid "Access Points, Controllers"
 msgstr "Punkty dostępu, sterowniki"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Akcje"
 
@@ -10403,7 +10400,7 @@ msgid "Method: SMTP"
 msgstr "Metoda: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/D"
 
@@ -11919,7 +11916,7 @@ msgstr "Przykład ustawiania uprawnień do folderów jest pokazany tutaj, choć 
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Wszystkie tabele utworzone przez wtyczki mogą mieć problemy z tabelami Kadupul Core, jeśli kolacja nie jest dopasowana.   Upewnij się, że twoja baza danych została zmieniona na 'utf8mb4_unicode_ci', wykonując następujące czynności: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Autor"
 
@@ -12244,7 +12241,7 @@ msgstr "W przypadku problemów zdecydowanie zaleca się wyczyszczenie pamięci p
 msgid "Input Validation Whitelist Protection"
 msgstr "Ochrona białej listy walidacji danych wejściowych"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Instaluj"
 
@@ -12265,7 +12262,7 @@ msgstr "Opcje instalacji:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Instalacja została rozpoczęta w %s, zakończona w %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Zainstalowane"
 
@@ -13168,7 +13165,7 @@ msgstr "Informacje INFO wtyczki muszą deklarować prawidłową wersję zgodnoś
 msgid "Plugin cannot be installed."
 msgstr "Nie można zainstalować wtyczki."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Wtyczki"
 
@@ -14292,186 +14289,9 @@ msgid "You must select at least one notification object."
 msgstr "Musisz wybrać co najmniej jeden obiekt powiadomienia."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Opis, który autor wtyczek podał do wtyczki."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Dostępne działania obejmują \"Install\", \"Activate\", \"Disable\", \"Enable\", \"Uninstall\"."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktywny/Zainstalowany"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Czy na pewno chcesz odinstalować?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Oczekiwanie na konfigurację"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Oczekiwanie na aktualizację"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Problemy związane z konfiguracją"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Wyłącz wtyczkę"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Włącz wtyczkę"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Włącz wtyczkę"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Zainstaluj wtyczkę"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Kolejność załadunku"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Stan główny / zdalny"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Nie znaleziono wtyczek"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Nie dotyczy"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Nieodpowiedni, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Nie zainstalowane"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Zamówienie po następnej wtyczce"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Zamówienie przed poprzednią wtyczką"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Opis wtyczki"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Błąd wtyczki"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Zarządzanie wtyczkami"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Nazwa wtyczki"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Katalogi wtyczek nie mogą zawierać spacji"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Brak katalogu wtyczek '%s' setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Brak katalogu wtyczek!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Katalog wtyczek nie jest poprawny.  Powinien być \"%s\", ale jest \"%s"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Wtyczka jest zintegrowana z rdzeniem Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Wtyczka nie posiada pliku INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Wtyczka nie jest kompatybilna"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Wtyczka nie jest kompatybilna (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Wymagane"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Autor wtyczki."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Kolejność obciążenia wtyczki.  Możesz zmienić kolejność ładowania, najpierw posortując go, a następnie przesuwając wtyczkę w górę lub w dół."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Nazwa wtyczki.  Nazwa jest kontrolowana przez katalog, w którym się znajduje."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Status tego dodatku."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Wersja tego dodatku."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Ta wtyczka wymaga, aby najpierw zostały zainstalowane następujące wtyczki."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Nie można zainstalować wtyczki.  Najpierw należy zainstalować następujące wtyczki: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Nie można zainstalować wtyczki: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Nie można odinstalować.  Ta wtyczka jest wymagana przez: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Odinstaluj"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Odinstaluj wtyczkę"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Odinstalowanie wtyczki spowoduje usunięcie wszystkich danych i ustawień wtyczki.  Jeśli naprawdę chcesz odinstalować wtyczkę, kliknij 'Odinstaluj' poniżej.  W przeciwnym razie kliknij 'Anuluj'"
 
 #: poller.php
 #, php-format
@@ -16551,6 +16371,10 @@ msgstr "Następna godzina rozpoczęcia:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Brak pozycji do ankietowania"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Nie zainstalowane"
 
 #: utilities.php
 msgid "OID:"

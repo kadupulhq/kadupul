@@ -128,7 +128,7 @@ msgstr "Poveži z agregatom"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Prekliči"
@@ -137,14 +137,13 @@ msgstr "Prekliči"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Počisti"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Ustvari nov agregat iz agregatov"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Prekini povezavo z agregatom"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Pojdi"
 
@@ -386,7 +385,7 @@ msgstr "Nazaj"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "Išči"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Nastavi/osveži filtre"
 
@@ -1280,7 +1278,7 @@ msgstr "(Iz naprave: %s)"
 msgid "1 Minute"
 msgstr "1 minuta"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktivno"
 
@@ -1289,8 +1287,8 @@ msgid "Aggregates"
 msgstr "Agregati"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Vse"
 
@@ -1443,8 +1441,8 @@ msgstr[3] "Izbriši vse <strong>grafe</strong>, ki se sklicujejo na te vire poda
 msgid "Device"
 msgstr "Naprava"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Onemogoči"
 
@@ -1481,7 +1479,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Uredi graf: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Omogoči"
@@ -1579,7 +1577,7 @@ msgid "Selected Data Template"
 msgstr "Izbrana predloga podatkov"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Stanje"
@@ -2667,7 +2665,7 @@ msgstr "Trenutno se lahko prijavijo samo skrbniki sistema Kadupul s pravico za n
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Poteka namestitev ali nadgradnja."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Različica"
@@ -2908,7 +2906,6 @@ msgid "Access Points, Controllers"
 msgstr "Dostopne točke, krmilniki"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Dejanja"
 
@@ -10419,7 +10416,7 @@ msgid "Method: SMTP"
 msgstr "Metoda: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -11935,7 +11932,7 @@ msgstr "Spodaj je prikazan primer nastavitve dovoljenj map, čeprav jih boste mo
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Vse tabele, ki jih ustvarijo vtičniki, imajo lahko težave s povezavo s tabelami jedra Kadupula, če se primerjava znakov ne ujema.   Zagotovite, da je vaša zbirka podatkov spremenjena v 'utf8mb4_unicode_ci', tako da zaženete naslednje: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Avtor"
 
@@ -12260,7 +12257,7 @@ msgstr "V primeru težav toplo priporočamo, da počistite predpomnilnik brskaln
 msgid "Input Validation Whitelist Protection"
 msgstr "Zaščita z belim seznamom za preverjanje vnosa"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Namesti"
 
@@ -12281,7 +12278,7 @@ msgstr "Možnosti namestitve:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Namestitev se je začela ob %s, končala ob %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Nameščeno"
 
@@ -13184,7 +13181,7 @@ msgstr "INFO vtičnika mora deklarirati veljavno različico združljivosti"
 msgid "Plugin cannot be installed."
 msgstr "Vtičnika ni mogoče namestiti."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Vtičniki"
 
@@ -14311,186 +14308,9 @@ msgid "You must select at least one notification object."
 msgstr "Izbrati morate vsaj en objekt obvestil."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Opis, ki ga je avtor vtičnika podal za vtičnik."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Razpoložljiva dejanja vključujejo 'Namesti', 'Aktiviraj', 'Onemogoči', 'Omogoči', 'Odstrani'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktivno/nameščeno"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Ali ste prepričani, da želite odstraniti?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Čaka na konfiguracijo"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Čaka na nadgradnjo"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Težave s konfiguracijo"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Onemogoči vtičnik"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Omogoči vtičnik"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Omogoči vtičnik lokalno"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Namesti vtičnik"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Vrstni red nalaganja"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Stanje glavnega/oddaljenega"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Vtičnikov ni bilo mogoče najti"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Ni združljivo"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Ni združljivo, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Ni nameščeno"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Razvrsti za naslednjim vtičnikom"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Razvrsti pred prejšnji vtičnik"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Opis vtičnika"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Napaka vtičnika"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Upravljanje vtičnikov"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Ime vtičnika"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Imeniki vtičnikov ne smejo vsebovati presledkov"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "V imeniku vtičnika '%s' manjka setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Imenik vtičnika manjka!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Imenik vtičnika ni pravilen.  Moral bi biti '%s', vendar je '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Vtičnik je vključen v jedro Kadupula"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Vtičniku manjka datoteka INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Vtičnik ni združljiv"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Vtičnik ni združljiv (pred 1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Zahteva"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Avtor tega vtičnika."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Vrstni red nalaganja vtičnika.  Vrstni red nalaganja lahko spremenite tako, da najprej razvrstite po njem, nato pa vtičnik premaknete navzgor ali navzdol."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Ime tega vtičnika.  Ime je določeno z imenikom, v katerem se nahaja."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Stanje tega vtičnika."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Različica tega vtičnika."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Ta vtičnik zahteva, da so najprej nameščeni naslednji vtičniki."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Vtičnika ni mogoče namestiti.  Najprej morajo biti nameščeni naslednji vtičniki: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Vtičnika ni mogoče namestiti: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Odstranitev ni mogoča.  Ta vtičnik zahteva: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Odstrani"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Odstrani vtičnik"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Z odstranitvijo tega vtičnika bodo odstranjeni vsi podatki in nastavitve vtičnika.  Če res želite odstraniti vtičnik, kliknite 'Odstrani' spodaj.  Sicer kliknite 'Prekliči'"
 
 #: poller.php
 #, php-format
@@ -16596,6 +16416,10 @@ msgstr "Čas naslednjega začetka:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Ni elementov za popraševanje"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Ni nameščeno"
 
 #: utilities.php
 msgid "OID:"

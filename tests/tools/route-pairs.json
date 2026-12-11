@@ -80,6 +80,10 @@
     "symfony": "app.php/permission-denied"
   },
   {
+    "legacy": "plugins.php",
+    "symfony": "app.php/plugins/legacy"
+  },
+  {
     "legacy": "rrdcheck.php",
     "symfony": "app.php/utilities/rrd-check/legacy"
   },

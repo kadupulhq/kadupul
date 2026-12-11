@@ -1,0 +1,74 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/**
+ * Symbol discovery only: PHPStan scans this file without executing it.
+ * lib/plugins.php owns the implementation; the Plugin Management worker loads
+ * it before calling these. Parameters keep their untyped legacy form and every
+ * result is mixed, so callers must check what they receive.
+ */
+function api_plugin_can_install(mixed $plugin, mixed &$message): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_plugin_disable(mixed $plugin): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_plugin_enable(mixed $plugin): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_plugin_install(mixed $plugin): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_plugin_movedown(mixed $plugin): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_plugin_moveup(mixed $plugin): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_plugin_remote_capabilities(mixed $plugin): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_plugin_uninstall(mixed $plugin, mixed $tables = true): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function plugin_clean_old_plugin_info(): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function plugin_is_compatible(mixed $plugin): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function plugin_load_info_defaults(mixed $file, mixed $info, mixed $defaults = []): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function plugin_load_info_file(mixed $file): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}

@@ -128,7 +128,7 @@ msgstr "അഗ്രഗേറ്റുമായി ബന്ധപ്പെട�
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "റദ്ദാക്കുക"
@@ -137,14 +137,13 @@ msgstr "റദ്ദാക്കുക"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "മായ്ക്കുക"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "അഗ്രഗേറ്റുകളിൽ നിന്ന് പുത�
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "അഗ്രഗേറ്റുമായുള്ള ബന്ധം ഒ�
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "പോകുക"
 
@@ -386,7 +385,7 @@ msgstr "മടങ്ങുക"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "തിരയുക"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ഫിൽട്ടറുകൾ സജ്ജമാക്കുക/പുതുക്കുക"
 
@@ -1272,7 +1270,7 @@ msgstr "(ഉപകരണത്തിൽ നിന്ന്: %s)"
 msgid "1 Minute"
 msgstr "1 മിനിറ്റ്"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "സജീവം"
 
@@ -1281,8 +1279,8 @@ msgid "Aggregates"
 msgstr "അഗ്രഗേറ്റുകൾ"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "എല്ലാം"
 
@@ -1419,8 +1417,8 @@ msgstr[1] "ഈ ഡാറ്റ സോഴ്സുകളെ റഫർ ചെയ�
 msgid "Device"
 msgstr "ഉപകരണം"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "പ്രവർത്തനരഹിതമാക്കുക"
 
@@ -1455,7 +1453,7 @@ msgid "Edit Graph: '%s'."
 msgstr "ഗ്രാഫ് എഡിറ്റ് ചെയ്യുക: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "പ്രവർത്തനക്ഷമമാക്കുക"
@@ -1547,7 +1545,7 @@ msgid "Selected Data Template"
 msgstr "തിരഞ്ഞെടുത്ത ഡാറ്റ ടെംപ്ലേറ്റ്"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "നില"
@@ -2633,7 +2631,7 @@ msgstr "ഇൻസ്റ്റാൾ/അപ്ഗ്രേഡ് പ്രിവ�
 msgid "There is an Installation or Upgrade in progress."
 msgstr "ഒരു ഇൻസ്റ്റാളേഷനോ അപ്ഗ്രേഡോ പുരോഗമിക്കുന്നു."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "പതിപ്പ്"
@@ -2874,7 +2872,6 @@ msgid "Access Points, Controllers"
 msgstr "ആക്സസ് പോയിന്റുകൾ, കൺട്രോളറുകൾ"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "പ്രവർത്തനങ്ങൾ"
 
@@ -10385,7 +10382,7 @@ msgid "Method: SMTP"
 msgstr "രീതി: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "ബാധകമല്ല"
 
@@ -11901,7 +11898,7 @@ msgstr "ഫോൾഡർ അനുമതികൾ എങ്ങനെ സജ്ജ
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "കൊളേഷൻ പൊരുത്തപ്പെടുന്നില്ലെങ്കിൽ പ്ലഗിനുകൾ സൃഷ്ടിക്കുന്ന ഏതൊരു പട്ടികയ്ക്കും Kadupul കോർ പട്ടികകളുമായി ബന്ധപ്പെട്ട് പ്രശ്നങ്ങൾ ഉണ്ടായേക്കാം.   താഴെ പറയുന്നത് പ്രവർത്തിപ്പിച്ച് നിങ്ങളുടെ ഡാറ്റാബേസ് 'utf8mb4_unicode_ci' ആയി മാറ്റിയിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "രചയിതാവ്"
 
@@ -12226,7 +12223,7 @@ msgstr "പ്രശ്നങ്ങൾ ഉണ്ടാകുന്ന പക്�
 msgid "Input Validation Whitelist Protection"
 msgstr "ഇൻപുട്ട് വാലിഡേഷൻ വൈറ്റ്‌ലിസ്റ്റ് സംരക്ഷണം"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "ഇൻസ്റ്റാൾ ചെയ്യുക"
 
@@ -12247,7 +12244,7 @@ msgstr "ഇൻസ്റ്റാളേഷൻ ഓപ്ഷനുകൾ:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "ഇൻസ്റ്റാളേഷൻ %s-ന് ആരംഭിച്ചു, %s-ന് പൂർത്തിയായി"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "ഇൻസ്റ്റാൾ ചെയ്തു"
 
@@ -13150,7 +13147,7 @@ msgstr "പ്ലഗിൻ INFO സാധുവായ compat പതിപ്പ�
 msgid "Plugin cannot be installed."
 msgstr "പ്ലഗിൻ ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയില്ല."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "പ്ലഗിനുകൾ"
 
@@ -14271,186 +14268,9 @@ msgid "You must select at least one notification object."
 msgstr "നിങ്ങൾ കുറഞ്ഞത് ഒരു അറിയിപ്പ് ഒബ്ജക്റ്റ് എങ്കിലും തിരഞ്ഞെടുക്കണം."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "പ്ലഗിൻ രചയിതാവ് പ്ലഗിന് നൽകിയിട്ടുള്ള വിവരണം."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "ലഭ്യമായ പ്രവർത്തനങ്ങളിൽ 'ഇൻസ്റ്റാൾ ചെയ്യുക', 'സജീവമാക്കുക', 'പ്രവർത്തനരഹിതമാക്കുക', 'പ്രവർത്തനക്ഷമമാക്കുക', 'അൺഇൻസ്റ്റാൾ ചെയ്യുക' എന്നിവ ഉൾപ്പെടുന്നു."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "സജീവം/ഇൻസ്റ്റാൾ ചെയ്തത്"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "അൺഇൻസ്റ്റാൾ ചെയ്യണമെന്ന് ഉറപ്പാണോ?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "കോൺഫിഗറേഷൻ കാത്തിരിക്കുന്നു"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "അപ്ഗ്രേഡ് കാത്തിരിക്കുന്നു"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "കോൺഫിഗറേഷൻ പ്രശ്നങ്ങൾ"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "പ്ലഗിൻ പ്രവർത്തനരഹിതമാക്കുക"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "പ്ലഗിൻ പ്രവർത്തനക്ഷമമാക്കുക"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "പ്ലഗിൻ ലോക്കലായി പ്രവർത്തനക്ഷമമാക്കുക"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "പ്ലഗിൻ ഇൻസ്റ്റാൾ ചെയ്യുക"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "ലോഡ് ക്രമം"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "പ്രധാന / റിമോട്ട് നില"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "പ്ലഗിനുകളൊന്നും കണ്ടെത്തിയില്ല"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "പൊരുത്തപ്പെടുന്നില്ല"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "പൊരുത്തപ്പെടുന്നില്ല, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "അടുത്ത പ്ലഗിനിന് ശേഷം ക്രമീകരിക്കുക"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "മുൻ പ്ലഗിനിന് മുമ്പ് ക്രമീകരിക്കുക"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "പ്ലഗിൻ വിവരണം"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "പ്ലഗിൻ പിശക്"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "പ്ലഗിൻ മാനേജ്മെന്റ്"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "പ്ലഗിൻ പേര്"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "പ്ലഗിൻ ഡയറക്ടറികളിൽ സ്പേസുകൾ ഉൾപ്പെടുത്താൻ കഴിയില്ല"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "പ്ലഗിൻ ഡയറക്ടറി '%s'-ൽ setup.php കാണുന്നില്ല"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "പ്ലഗിൻ ഡയറക്ടറി കാണുന്നില്ല!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "പ്ലഗിൻ ഡയറക്ടറി ശരിയല്ല.  '%s' ആയിരിക്കണം, എന്നാൽ '%s' ആണ്"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "പ്ലഗിൻ Kadupul കോറിലേക്ക് സംയോജിപ്പിച്ചിരിക്കുന്നു"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "പ്ലഗിനിൽ ഒരു INFO ഫയൽ ഇല്ല"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "പ്ലഗിൻ പൊരുത്തപ്പെടുന്നില്ല"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "പ്ലഗിൻ പൊരുത്തപ്പെടുന്നില്ല (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "ആവശ്യമായത്"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "ഈ പ്ലഗിന്റെ രചയിതാവ്."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "പ്ലഗിന്റെ ലോഡ് ക്രമം.  ആദ്യം അതനുസരിച്ച് ക്രമീകരിച്ച ശേഷം ഒരു പ്ലഗിൻ മുകളിലേക്കോ താഴേക്കോ നീക്കിക്കൊണ്ട് നിങ്ങൾക്ക് ലോഡ് ക്രമം മാറ്റാം."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "ഈ പ്ലഗിന്റെ പേര്.  പേര് നിയന്ത്രിക്കുന്നത് അത് സ്ഥിതി ചെയ്യുന്ന ഡയറക്ടറിയാണ്."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "ഈ പ്ലഗിന്റെ നില."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "ഈ പ്ലഗിന്റെ പതിപ്പ്."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "ഈ പ്ലഗിന് ആദ്യം താഴെ പറയുന്ന പ്ലഗിനുകൾ ഇൻസ്റ്റാൾ ചെയ്തിരിക്കേണ്ടതുണ്ട്."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "പ്ലഗിൻ ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിഞ്ഞില്ല.  താഴെ പറയുന്ന പ്ലഗിനുകൾ ആദ്യം ഇൻസ്റ്റാൾ ചെയ്തിരിക്കണം: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "പ്ലഗിൻ ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിഞ്ഞില്ല: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "അൺഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിഞ്ഞില്ല.  ഈ പ്ലഗിൻ ആവശ്യമായിരിക്കുന്നത്: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "അൺഇൻസ്റ്റാൾ ചെയ്യുക"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "പ്ലഗിൻ അൺഇൻസ്റ്റാൾ ചെയ്യുക"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "ഈ പ്ലഗിൻ അൺഇൻസ്റ്റാൾ ചെയ്യുന്നത് എല്ലാ പ്ലഗിൻ ഡാറ്റയും ക്രമീകരണങ്ങളും നീക്കം ചെയ്യും.  നിങ്ങൾക്ക് ശരിക്കും പ്ലഗിൻ അൺഇൻസ്റ്റാൾ ചെയ്യണമെങ്കിൽ, താഴെയുള്ള 'അൺഇൻസ്റ്റാൾ ചെയ്യുക' ക്ലിക്ക് ചെയ്യുക.  അല്ലെങ്കിൽ 'റദ്ദാക്കുക' ക്ലിക്ക് ചെയ്യുക"
 
 #: poller.php
 #, php-format
@@ -16504,6 +16324,10 @@ msgstr "അടുത്ത ആരംഭ സമയം:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "പോൾ ചെയ്യാൻ ഇനങ്ങളൊന്നുമില്ല"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല"
 
 #: utilities.php
 msgid "OID:"

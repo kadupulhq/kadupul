@@ -128,7 +128,7 @@ msgstr "Придружи агрегату"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Откажи"
@@ -137,14 +137,13 @@ msgstr "Откажи"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Очисти"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Креирај нови агрегат из агрегата"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Раздружи од агрегата"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Иди"
 
@@ -386,7 +385,7 @@ msgstr "Назад"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "Претрага"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Постави/освежи филтере"
 
@@ -1276,7 +1274,7 @@ msgstr "(Са уређаја: %s)"
 msgid "1 Minute"
 msgstr "1 минут"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Активан"
 
@@ -1285,8 +1283,8 @@ msgid "Aggregates"
 msgstr "Агрегати"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Све"
 
@@ -1431,8 +1429,8 @@ msgstr[2] "Обришите све <strong>графиконе</strong> који 
 msgid "Device"
 msgstr "Уређај"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Онемогући"
 
@@ -1468,7 +1466,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Измени графикон: „%s“."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Омогући"
@@ -1563,7 +1561,7 @@ msgid "Selected Data Template"
 msgstr "Изабрани шаблон података"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Статус"
@@ -2650,7 +2648,7 @@ msgstr "Само Kadupul администратори са привилегиј�
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Инсталација или надоградња је у току."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Верзија"
@@ -2891,7 +2889,6 @@ msgid "Access Points, Controllers"
 msgstr "Приступне тачке, контролери"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Радње"
 
@@ -10402,7 +10399,7 @@ msgid "Method: SMTP"
 msgstr "Метод: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Н/Д"
 
@@ -11918,7 +11915,7 @@ msgstr "Пример подешавања дозвола фасцикле при
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Све табеле које креирају додаци могу имати проблеме у вези са Kadupul основним табелама ако сортирање није усклађено.   Уверите се да је ваша база података промењена на 'utf8mb4_unicode_ci' извршавањем следећег: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Аутор"
 
@@ -12243,7 +12240,7 @@ msgstr "У случају проблема, веома се препоручуј
 msgid "Input Validation Whitelist Protection"
 msgstr "Заштита белом листом за валидацију уноса"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Инсталирај"
 
@@ -12264,7 +12261,7 @@ msgstr "Опције инсталације:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Инсталација је започета у %s, завршена у %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Инсталирано"
 
@@ -13167,7 +13164,7 @@ msgstr "INFO додатка мора декларисати исправну в�
 msgid "Plugin cannot be installed."
 msgstr "Додатак не може бити инсталиран."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Додаци"
 
@@ -14291,186 +14288,9 @@ msgid "You must select at least one notification object."
 msgstr "Морате изабрати најмање један објекат обавештења."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Опис који је аутор додатка дао додатку."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Доступне радње укључују 'Инсталирај', 'Активирај', 'Онемогући', 'Омогући', 'Деинсталирај'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Активно/инсталирано"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Да ли сте сигурни да желите да деинсталирате?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Чека конфигурацију"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Чека надоградњу"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Проблеми са конфигурацијом"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Онемогући додатак"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Омогући додатак"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Омогући додатак локално"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Инсталирај додатак"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Редослед учитавања"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Статус главног / удаљеног"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Нису пронађени додаци"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Није компатибилно"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Није компатибилно, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Није инсталирано"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Поређај након следећег додатка"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Поређај пре претходног додатка"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Опис додатка"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Грешка додатка"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Управљање додацима"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Назив додатка"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Директоријуми додатака не могу садржати размаке"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "У директоријуму додатка '%s' недостаје setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Директоријум додатка недостаје!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Директоријум додатка није исправан.  Требало би да буде '%s', али је '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Додатак је интегрисан у Kadupul језгро"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Додатку недостаје INFO датотека"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Додатак није компатибилан"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Додатак није компатибилан (пре-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Захтева"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Аутор овог додатка."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Редослед учитавања додатка.  Редослед учитавања можете променити тако што ћете прво сортирати по њему, а затим померити додатак горе или доле."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Назив овог додатка.  Назив одређује директоријум у коме се налази."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Статус овог додатка."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Верзија овог додатка."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Овај додатак захтева да следећи додаци буду прво инсталирани."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Није могуће инсталирати додатак.  Следећи додаци морају прво бити инсталирани: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Није могуће инсталирати додатак: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Није могуће деинсталирати.  Овај додатак је потребан за: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Деинсталирај"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Деинсталирај додатак"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Деинсталирањем овог додатка уклониће се сви подаци и подешавања додатка.  Ако заиста желите да деинсталирате додатак, кликните 'Деинсталирај' у наставку.  У супротном кликните 'Откажи'"
 
 #: poller.php
 #, php-format
@@ -16550,6 +16370,10 @@ msgstr "Време следећег почетка:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Нема ставки за прикупљање"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Није инсталирано"
 
 #: utilities.php
 msgid "OID:"

@@ -128,7 +128,7 @@ msgstr "I-ugnay sa Aggregate"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Kanselahin"
@@ -137,14 +137,13 @@ msgstr "Kanselahin"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "I-clear"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Lumikha ng Bagong Aggregate mula sa mga Aggregate"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Alisin ang Ugnayan sa Aggregate"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Pumunta"
 
@@ -386,7 +385,7 @@ msgstr "Bumalik"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "Maghanap"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "I-set/I-refresh ang mga Filter"
 
@@ -1272,7 +1270,7 @@ msgstr "(Mula sa Device: %s)"
 msgid "1 Minute"
 msgstr "1 Minuto"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktibo"
 
@@ -1281,8 +1279,8 @@ msgid "Aggregates"
 msgstr "Mga Aggregate"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Lahat"
 
@@ -1419,8 +1417,8 @@ msgstr[1] "Burahin ang lahat ng <strong>Graph</strong> na nagre-reference sa mga
 msgid "Device"
 msgstr "Device"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "I-disable"
 
@@ -1455,7 +1453,7 @@ msgid "Edit Graph: '%s'."
 msgstr "I-edit ang Graph: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "I-enable"
@@ -1547,7 +1545,7 @@ msgid "Selected Data Template"
 msgstr "Napiling Data Template"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Katayuan"
@@ -2633,7 +2631,7 @@ msgstr "Mga Kadupul Administrator lamang na may Install/Upgrade privilege ang ma
 msgid "There is an Installation or Upgrade in progress."
 msgstr "May isinasagawang Installation o Upgrade."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Bersyon"
@@ -2874,7 +2872,6 @@ msgid "Access Points, Controllers"
 msgstr "Mga Access Point, Controller"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Mga Aksyon"
 
@@ -10385,7 +10382,7 @@ msgid "Method: SMTP"
 msgstr "Paraan: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -11901,7 +11898,7 @@ msgstr "Ipinapakita rito ang halimbawa kung paano magtakda ng mga pahintulot sa 
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Ang anumang table na nilikha ng mga plugin ay maaaring magkaroon ng mga isyu kaugnay ng mga Core table ng Kadupul kung hindi magkatugma ang collation.   Pakisiguro na nabago ang iyong database sa 'utf8mb4_unicode_ci' sa pamamagitan ng pagpapatakbo ng sumusunod: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "May-akda"
 
@@ -12226,7 +12223,7 @@ msgstr "Kung may mga isyu, lubos na inirerekomendang i-clear ang cache ng iyong 
 msgid "Input Validation Whitelist Protection"
 msgstr "Proteksyon ng Whitelist sa Pagpapatunay ng Input"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "I-install"
 
@@ -12247,7 +12244,7 @@ msgstr "Mga opsyon sa pag-install:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Nagsimula ang pag-install noong %s, nakumpleto noong %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Naka-install"
 
@@ -13150,7 +13147,7 @@ msgstr "Dapat magdeklara ang INFO ng Plugin ng wastong compat version"
 msgid "Plugin cannot be installed."
 msgstr "Hindi mai-install ang Plugin."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Mga Plugin"
 
@@ -14271,186 +14268,9 @@ msgid "You must select at least one notification object."
 msgstr "Dapat kang pumili ng kahit isang notification object."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Isang paglalarawan na ibinigay ng may-akda ng Plugin sa Plugin."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Kabilang sa mga available na aksyon ang 'I-install', 'I-activate', 'I-disable', 'I-enable', 'I-uninstall'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktibo/Naka-install"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Sigurado ka bang nais mong mag-Uninstall?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Naghihintay ng Configuration"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Naghihintay ng Upgrade"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Mga Isyu sa Configuration"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "I-disable ang Plugin"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "I-enable ang Plugin"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "I-enable ang Plugin nang Lokal"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "I-install ang Plugin"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Pagkakasunod-sunod ng Pag-load"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Katayuan ng Main / Remote"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Walang Nahanap na Plugin"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Hindi Compatible"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Hindi Compatible, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Hindi Naka-install"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Iayos Pagkatapos ng Susunod na Plugin"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Iayos Bago ang Nakaraang Plugin"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Paglalarawan ng Plugin"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Error ng Plugin"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Pamamahala ng Plugin"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Pangalan ng Plugin"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Hindi maaaring magkaroon ng espasyo ang mga plugin directory"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Nawawala ang setup.php sa plugin directory na '%s'"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Nawawala ang plugin directory!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Hindi tama ang plugin directory.  Dapat ay '%s' ngunit '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Isinama na ang plugin sa core ng Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Walang INFO file ang plugin"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Hindi compatible ang plugin"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Hindi compatible ang plugin (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Nangangailangan ng"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Ang may-akda ng Plugin na ito."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Ang pagkakasunod-sunod ng pag-load ng Plugin.  Maaari mong baguhin ang pagkakasunod-sunod ng pag-load sa pamamagitan ng pag-sort muna rito, pagkatapos ay paglipat ng Plugin pataas o pababa."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Ang pangalan ng Plugin na ito.  Kinokontrol ang pangalan ng directory na kinaroroonan nito."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Ang katayuan ng Plugin na ito."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Ang bersyon ng Plugin na ito."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Kailangang ma-install muna ang mga sumusunod na Plugin bago magamit ang Plugin na ito."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Hindi Ma-install ang Plugin.  Dapat munang ma-install ang mga sumusunod na Plugin: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Hindi Ma-install ang Plugin: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Hindi Ma-uninstall.  Kinakailangan ang Plugin na ito ng: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "I-uninstall"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "I-uninstall ang Plugin"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Aalisin ng pag-uninstall sa Plugin na ito ang lahat ng Data at Setting ng Plugin.  Kung nais mo talagang i-uninstall ang Plugin, i-click ang 'I-uninstall' sa ibaba.  Kung hindi, i-click ang 'Kanselahin'"
 
 #: poller.php
 #, php-format
@@ -16504,6 +16324,10 @@ msgstr "Susunod na Oras ng Simula:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Walang item na ipo-poll"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Hindi Naka-install"
 
 #: utilities.php
 msgid "OID:"

@@ -110,6 +110,7 @@
     "tests/Symfony/permission_denied_scenarios.py",
     "tests/Symfony/placement_lock_probe.php",
     "tests/Symfony/plugin_menu_scenarios.py",
+    "tests/Symfony/plugins_scenarios.py",
     "tests/Symfony/rrd_cleaner_scenarios.py",
     "tests/Symfony/rrdcheck_scenarios.py",
     "tests/Symfony/script_server_scenarios.py",

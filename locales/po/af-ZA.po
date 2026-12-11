@@ -128,7 +128,7 @@ msgstr "Assosieer met aggregaat"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Kanselleer"
@@ -137,14 +137,13 @@ msgstr "Kanselleer"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Maak skoon"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Skep nuwe aggregaat vanaf aggregate"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Ontkoppel van aggregaat"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Gaan"
 
@@ -386,7 +385,7 @@ msgstr "Keer terug"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "Soek"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Stel/Verfris filters"
 
@@ -1272,7 +1270,7 @@ msgstr "(Vanaf toestel: %s)"
 msgid "1 Minute"
 msgstr "1 minuut"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktief"
 
@@ -1281,8 +1279,8 @@ msgid "Aggregates"
 msgstr "Aggregate"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Alles"
 
@@ -1419,8 +1417,8 @@ msgstr[1] "Skrap alle <strong>grafieke</strong> wat na hierdie databronne verwys
 msgid "Device"
 msgstr "Toestel"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Deaktiveer"
 
@@ -1455,7 +1453,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Wysig grafiek: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Aktiveer"
@@ -1547,7 +1545,7 @@ msgid "Selected Data Template"
 msgstr "Gekose datasjabloon"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
@@ -2633,7 +2631,7 @@ msgstr "Slegs Kadupul-administrateurs met Installasie/Opgradering-voorreg mag ta
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Daar is 'n Installasie of Opgradering aan die gang."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Weergawe"
@@ -2874,7 +2872,6 @@ msgid "Access Points, Controllers"
 msgstr "Toegangspunte, Beheerders"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Aksies"
 
@@ -10385,7 +10382,7 @@ msgid "Method: SMTP"
 msgstr "Metode: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "NVT"
 
@@ -11901,7 +11898,7 @@ msgstr "'n Voorbeeld van hoe om gids-toestemmings te stel word hier gewys, alhoe
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Enige tabelle wat deur inproppe geskep is, kan probleme hê wanneer dit aan Kadupul-kerntabelle gekoppel word as die kollasie nie ooreenstem nie. Maak asseblief seker dat jou databasis na 'utf8mb4_unicode_ci' verander is deur die volgende uit te voer: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Outeur"
 
@@ -12226,7 +12223,7 @@ msgstr "In die geval van probleme word dit sterk aanbeveel dat jy jou blaaierkas
 msgid "Input Validation Whitelist Protection"
 msgstr "Invoervalidering-witlysbeskerming"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Installeer"
 
@@ -12247,7 +12244,7 @@ msgstr "Installasie-opsies:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Installasie is begin op %s, voltooi op %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Geïnstalleer"
 
@@ -13150,7 +13147,7 @@ msgstr "Inprop INFO moet 'n geldige compat-weergawe verklaar"
 msgid "Plugin cannot be installed."
 msgstr "Inprop kan nie geïnstalleer word nie."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Inproppe"
 
@@ -14271,186 +14268,9 @@ msgid "You must select at least one notification object."
 msgstr "Jy moet ten minste een kennisgewingobjek kies."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "'n Beskrywing wat die inprop se outeur aan die inprop gegee het."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Beskikbare aksies sluit in 'Installeer', 'Aktiveer', 'Deaktiveer', 'Stel in werking', 'Deïnstalleer'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktief/Geïnstalleer"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Is jy seker jy wil deïnstalleer?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Wag op konfigurasie"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Wag op opgradering"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Konfigurasieprobleme"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Deaktiveer inprop"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Aktiveer inprop"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Aktiveer inprop plaaslik"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Installeer inprop"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Laaivolgorde"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Hoof-/Afgeleë status"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Geen inproppe gevind nie"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Nie versoenbaar nie"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Nie versoenbaar nie, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Nie geïnstalleer nie"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Orden ná volgende inprop"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Orden voor vorige inprop"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Inpropbeskrywing"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Inpropfout"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Inpropbestuur"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Inpropnaam"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Inpropgidse mag nie spasies insluit nie"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Inpropgids '%s' kort setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Inpropgids ontbreek!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Inpropgids is nie korrek nie. Moet '%s' wees maar is '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Inprop is in Kadupul-kern geïntegreer"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Inprop kort 'n INFO-lêer"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Inprop is nie versoenbaar nie"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Inprop is nie versoenbaar nie (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Vereis"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Die outeur van hierdie Inprop."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Die laaivolgorde van die Inprop.  Jy kan die laaivolgorde verander deur eers daarna te sorteer, en dan 'n Inprop óf op óf af te skuif."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Die naam vir hierdie Inprop.  Die naam word beheer deur die gids waarin dit lê."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Die status van hierdie Inprop."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Die weergawe van hierdie Inprop."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Hierdie Inprop vereis dat die volgende Inproppe eers geïnstalleer word."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Kan nie Inprop installeer nie.  Die volgende Inproppe moet eers geïnstalleer word: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Kan nie Inprop installeer nie: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Kan nie deïnstalleer nie.  Hierdie Inprop word vereis deur: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Deïnstalleer"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Deïnstalleer inprop"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Deïnstallering van hierdie Inprop sal alle Inpropdata en Instellings verwyder.  As jy werklik die Inprop wil Deïnstalleer, klik 'Deïnstalleer' hieronder.  Klik andersins 'Kanselleer'"
 
 #: poller.php
 #, php-format
@@ -16504,6 +16324,10 @@ msgstr "Volgende begintyd:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Geen items om te peil nie"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Nie geïnstalleer nie"
 
 #: utilities.php
 msgid "OID:"
