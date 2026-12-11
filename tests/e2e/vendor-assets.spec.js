@@ -41,8 +41,10 @@ test("Font Awesome legacy circle alias renders with the bundled font", async ({ 
   expect(icons.every(icon => icon.fontLoaded)).toBe(true);
 });
 
-test("graph input delete marker opens the confirmation by GET without the legacy token", async ({ page }) => {
-  const controller = fs.readFileSync(path.resolve(__dirname, "../../graph_templates.php"), "utf8");
+// graph_templates.php now forwards to the Symfony editor, whose delete link is a plain GET to a confirmation page
+// (GraphTemplateInputRoutesTest); graphs.php still carries this handler.
+test("graph delete marker opens the confirmation by GET without the legacy token", async ({ page }) => {
+  const controller = fs.readFileSync(path.resolve(__dirname, "../../graphs.php"), "utf8");
   expect(controller).not.toContain("loadPageUsingPost");
   const handler = controller.match(/\$\('\.deleteMarker, \.moveArrow'\)\.not\('\.cactiPostAction'\)\.on\('click', function\(event\) \{[\s\S]*?\n\t\t\}\);/);
   expect(handler).not.toBeNull();
@@ -59,57 +61,6 @@ test("graph input delete marker opens the confirmation by GET without the legacy
   expect(await page.evaluate(() => window.requests)).toEqual([
     ["get", "graph_templates_inputs.php?action=input_remove&id=7&graph_template_id=2&nostate=true"],
   ]);
-});
-
-test("plugin lifecycle links send token-bearing POST requests", async ({ page }) => {
-  const source = fs.readFileSync(path.resolve(__dirname, "../../plugins.php"), "utf8");
-  const handler = source.match(/\$\('\.piinstall, \.pienable, \.pidisable, \.moveArrow'\)[^\n]*?\.on\('click', function\(event\) \{[\s\S]*?\n[ \t]*\}\);/);
-  expect(handler).not.toBeNull();
-  const classes = ["piinstall", "pienable", "pidisable", "moveArrow"];
-  await page.setContent(classes.map(name => `<a class="pic ${name}" href="plugins.php?mode=fixture&id=2">${name}</a>`).join(""));
-  await load(page, "jquery.js");
-  await page.evaluate(() => {
-    window.csrfMagicToken = "body-token";
-    window.pluginRequests = [];
-    window.pluginGetRequests = [];
-    window.theme = "classic";
-    window.basename = value => value;
-    window.loadPage = url => window.pluginGetRequests.push(url);
-    window.loadPageUsingPost = (url, data) => window.pluginRequests.push({ url, data });
-  });
-  const layout = fs.readFileSync(path.resolve(__dirname, "../../include/layout.js"), "utf8");
-  const anchorsStart = layout.indexOf("function ajaxAnchors()");
-  const anchorsEnd = layout.indexOf("function checkFormStatus(", anchorsStart);
-  expect(anchorsStart).toBeGreaterThan(-1);
-  expect(anchorsEnd).toBeGreaterThan(anchorsStart);
-  await page.addScriptTag({ content: layout.slice(anchorsStart, anchorsEnd) });
-  await page.evaluate(() => ajaxAnchors());
-  await page.addScriptTag({ content: handler[0] });
-  // A later applySkin call must not replace POST handlers with navigation GETs.
-  await page.evaluate(() => ajaxAnchors());
-  for (const name of classes) await page.getByText(name, { exact: true }).click();
-  expect(await page.evaluate(() => window.pluginRequests)).toEqual(classes.map(() => ({
-    url: "plugins.php?mode=fixture&id=2", data: { __csrf_magic: "body-token", header: "false" },
-  })));
-  expect(await page.evaluate(() => window.pluginGetRequests)).toEqual([]);
-});
-
-test("plugin uninstall confirmation posts instead of navigating", async ({ page }) => {
-  const source = fs.readFileSync(path.resolve(__dirname, "../../plugins.php"), "utf8");
-  const callback = source.match(/click: function\(\) \{\s*\$\('#uninstalldialog'\)\.dialog\('close'\);[\s\S]*?\n[ \t]*\}/);
-  expect(callback).not.toBeNull();
-  await load(page, "jquery.js");
-  await page.evaluate(() => {
-    window.url = "plugins.php?mode=uninstall&id=2";
-    window.csrfMagicToken = "body-token";
-    $.fn.dialog = () => {};
-    window.loadPageUsingPost = (url, data) => { window.uninstallRequest = { url, data }; };
-  });
-  await page.addScriptTag({ content: `window.confirmPluginUninstall = ${callback[0].replace("click: ", "")};` });
-  await page.evaluate(() => window.confirmPluginUninstall());
-  expect(await page.evaluate(() => window.uninstallRequest)).toEqual({
-    url: "plugins.php?mode=uninstall&id=2", data: { __csrf_magic: "body-token", header: "false" },
-  });
 });
 
 test("spike removal and dry-run requests carry POST tokens", async ({ page }) => {

@@ -123,4 +123,47 @@ final class InstallationConfigurationTest extends TestCase
             rmdir($directory);
         }
     }
+
+    public function testRrdCleanerAndSpikeRemovalRoutesUseTheOnlinePrimaryOnCollectors(): void
+    {
+        $directory = sys_get_temp_dir() . '/kadupul-rrd-configuration-' . bin2hex(random_bytes(8));
+        mkdir($directory . '/include', 0700, true);
+        $online = "<?php\n\$poller_id = 2;\n\$database_default = 'cacti';\n\$rdatabase_hostname = 'primary-db';\n\$rdatabase_default = 'cacti';\n\$rdatabase_username = 'primary';\n\$rdatabase_password = 'primary';\n";
+        try {
+            $requests = new RequestStack();
+            $request = Request::create('/utilities/rrd-cleaner');
+            $requests->push($request);
+            foreach (['platform_rrd_cleaner', 'platform_rrd_cleaner_action', 'platform_rrd_cleaner_rescan', 'platform_rrd_cleaner_legacy', 'graphing_spike_removal', 'graphing_spike_removal_legacy'] as $route) {
+                $request->attributes->set('_route', $route);
+                // Admitted: the route reaches the primary verification, which no database answers here.
+                file_put_contents($directory . '/include/config.php', $online);
+                try {
+                    (new InstallationConfiguration($directory, $requests))->values();
+                    self::fail('An unreachable primary configured ' . $route);
+                } catch (\RuntimeException $error) {
+                    self::assertSame('Sites administration requires an online collector with a reachable primary.', $error->getMessage(), $route);
+                }
+                file_put_contents($directory . '/include/config.php', $online . "\$conn_mode = 'offline';\n");
+                try {
+                    (new InstallationConfiguration($directory, $requests))->values();
+                    self::fail('An offline collector served ' . $route);
+                } catch (\RuntimeException $error) {
+                    self::assertSame('Online primary configuration is required for collector administration.', $error->getMessage());
+                }
+            }
+            // An unlisted route on the same collector is refused before the primary is tried.
+            $request->attributes->set('_route', 'unsupported_route');
+            file_put_contents($directory . '/include/config.php', $online);
+            try {
+                (new InstallationConfiguration($directory, $requests))->values();
+                self::fail('Unlisted collector routes must remain refused.');
+            } catch (\RuntimeException $error) {
+                self::assertSame('The Symfony application requires the primary MySQL installation outside supported online collector administration routes.', $error->getMessage());
+            }
+        } finally {
+            unlink($directory . '/include/config.php');
+            rmdir($directory . '/include');
+            rmdir($directory);
+        }
+    }
 }

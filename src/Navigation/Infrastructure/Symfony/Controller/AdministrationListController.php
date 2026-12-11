@@ -54,7 +54,14 @@ final readonly class AdministrationListController
         }
         try {
             $access->authorize($screen);
-            $result = $view($screen, $request->query->all());
+            $query = $request->query->all();
+            // "clear" forgets a remembered filter set; it is a flag, not a filter.
+            $clear = array_key_exists('clear', $query);
+            if ($clear && ($query['clear'] !== '1' || count($query) > 1)) {
+                throw new \InvalidArgumentException('Invalid list filters.');
+            }
+            unset($query['clear']);
+            $result = $view($screen, $query, $clear, !$request->isMethod('HEAD'));
         } catch (AdministrationListDenied $error) {
             return new Response($translator->trans('Access denied.', [], 'administration'), $error->unauthenticated ? 401 : 403, $headers);
         } catch (\InvalidArgumentException) {
@@ -63,7 +70,7 @@ final readonly class AdministrationListController
             return new Response($translator->trans('Unable to load this list. Reload before retrying.', [], 'administration'), 502, $headers);
         }
         return new Response($request->isMethod('HEAD') ? '' : $twig->render('administration/list.html.twig', [
-            'screen' => $screen, 'filters' => $result['filters']->query(), 'defaultRows' => $result['defaultRows'], 'records' => $result['records'],
+            'screen' => $screen, 'filters' => $result['filters']->query(), 'defaultRows' => $result['defaultRows'], 'choices' => $result['choices'], 'records' => $result['records'],
             'hasNext' => $result['hasNext'], 'route' => $request->attributes->get('_route'),
         ]), 200, $headers);
     }

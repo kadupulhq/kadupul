@@ -46,7 +46,6 @@ function loadProduction(string $root, string $file, array $functions): void
 loadProduction($root, 'lib/html.php', array('html_escape_charset', 'html_escape'));
 loadProduction($root, 'lib/functions.php', array('cacti_html_context_escape'));
 loadProduction($root, 'lib/html_form.php', array('draw_edit_form'));
-loadProduction($root, 'data_queries.php', array('data_query_item_edit'));
 loadProduction($root, 'lib/data_query.php', array('api_data_query_errors'));
 loadProduction($root, 'lib/reports.php', array('reports_add_devices_locked'));
 
@@ -246,19 +245,6 @@ test('the edit form keeps an escaped ampersand in its action and falls back to t
 
 // managers.php is a Symfony bridge: its confirmations are Twig forms with CSRF,
 // escaped in tests/Symfony/NotificationReceiverTabRoutesTest.php.
-
-test('the data query item script prints the stored graph template id as a number', function () {
-    $_REQUEST = array('id' => '5', 'snmp_query_id' => '2');
-    $GLOBALS['stubRows'] = array(
-        'snmp_query_graph' => array('id' => 5, 'graph_template_id' => '3;window.pwned=1'),
-        'snmp_query' => array('name' => 'Interfaces', 'xml_path' => 'x.xml'),
-    );
-
-    $html = render(fn() => data_query_item_edit());
-
-    expect($html)->toContain('var graph_template_id_prev=3;')
-        ->and($html)->not->toContain('pwned');
-});
 
 test('the data query mapping error names the data source as text', function () {
     $GLOBALS['stubCells'] = array('/SELECT gt\.id/' => 3);

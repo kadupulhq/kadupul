@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 // Runs the real writer functions of a template page against a disposable
 // database made from cacti.sql, and prints what they did as JSON: the
-// redirects they issued, the messages they raised, the plugin hooks they fired
+// redirects they issued, the status they set, the messages they raised, the plugin hooks they fired
 // and the calls they handed to other legacy API functions.
 //
 // The page's functions are cut out of the root script with test_php_function_source()
@@ -26,12 +26,21 @@ namespace TemplateWriterFixture {
         public static array $hooks = [];
         /** @var list<array{string, list<mixed>}> */
         public static array $calls = [];
+        /** The status the page set, or 200 when it set none. */
+        public static int $status = 200;
         public static bool $finished = false;
     }
 
     function header(string $line, bool $replace = true, int $code = 0): void
     {
         Trace::$redirects[] = $line;
+    }
+
+    function http_response_code(int $code = 0): int|bool
+    {
+        $code === 0 || Trace::$status = $code;
+
+        return Trace::$status;
     }
 
     function api_plugin_hook(string $name, mixed $parameter = ''): mixed
@@ -98,6 +107,10 @@ namespace {
     {
         return $number === 1 ? $singular : $plural;
     }
+    function html_escape(mixed $text): string
+    {
+        return htmlspecialchars((string) $text, ENT_QUOTES | ENT_HTML5, 'UTF-8', false);
+    }
     function __esc(string $text, mixed ...$arguments): string
     {
         return htmlspecialchars(__($text, ...$arguments));
@@ -137,6 +150,11 @@ namespace {
     $_SERVER['REQUEST_METHOD'] = $_POST === [] ? 'GET' : 'POST';
     $_SESSION = ['sess_user_id' => 1, 'sess_messages' => []];
 
+    // A scenario can load whole API libraries when the page's behavior is their real
+    // behavior (the aggregate and graph template push-outs); they use the connection above.
+    foreach ($scenario['require'] ?? [] as $file) {
+        require_once $root . '/' . $file;
+    }
     // API functions outside the page are the repository's own source, extracted one
     // at a time so that a heavy neighbour (a device sync) can be replaced by a recorder.
     foreach ($scenario['extract'] ?? [] as $file => $functions) {
@@ -171,18 +189,30 @@ namespace {
     foreach ($scenario['globals'] ?? [] as $name => $value) {
         $GLOBALS[$name] = $value;
     }
-    eval('namespace TemplateWriterFixture;' . $code);
+    // The page lives in the global namespace, so its catch (Throwable) must keep naming the global class.
+    eval('namespace TemplateWriterFixture; use Throwable;' . $code);
 
     $finish = static function () use ($scenario, $legacy): void {
         if (\TemplateWriterFixture\Trace::$finished) {
             return;
         }
         \TemplateWriterFixture\Trace::$finished = true;
+        // Whatever the page printed (an exit leaves the buffer open) is reported, not mixed into the JSON.
+        $printed = '';
+        while (ob_get_level() > 0) {
+            $printed = ob_get_clean() . $printed;
+        }
         $tables = [];
         foreach ($scenario['dump'] as $table => $order) {
-            $tables[$table] = $legacy->query('SELECT * FROM `' . $table . '` ORDER BY ' . $order)->fetchAll(PDO::FETCH_ASSOC);
+            // Digit strings and nulls only, so a scenario compares one spelling whatever the driver returns.
+            $tables[$table] = array_map(
+                static fn(array $row): array => array_map(static fn(mixed $value): ?string => $value === null ? null : (string) $value, $row),
+                $legacy->query('SELECT * FROM `' . $table . '` ORDER BY ' . $order)->fetchAll(PDO::FETCH_ASSOC),
+            );
         }
         echo json_encode([
+            'output' => $printed,
+            'status' => \TemplateWriterFixture\Trace::$status,
             'redirects' => \TemplateWriterFixture\Trace::$redirects,
             'hooks' => \TemplateWriterFixture\Trace::$hooks,
             'calls' => \TemplateWriterFixture\Trace::$calls,
@@ -197,6 +227,5 @@ namespace {
     ob_start();
     $entry = '\\TemplateWriterFixture\\' . $scenario['entry'];
     $entry(...($scenario['arguments'] ?? []));
-    ob_end_clean();
     $finish();
 }

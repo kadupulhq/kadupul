@@ -1,0 +1,8 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'administration/details_page.html.twig' %}
+{% trans_default_domain 'management' %}
+{% set page = {main: 'function-references', prefix: 'function', yes_no: ['resolved']} %}
+{% block note %}<p>{{ 'Stored function selections only. Expressions and aggregate overrides are not evaluated; existing editors retain all changes.'|trans }}</p>{% endblock %}

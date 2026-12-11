@@ -8,6 +8,7 @@
 namespace Kadupul\Platform\Infrastructure\Legacy;
 
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use Kadupul\Platform\Infrastructure\Package\PackageVerifier;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 final class InstallationConfiguration implements LegacyConfiguration
@@ -120,6 +121,20 @@ final class InstallationConfiguration implements LegacyConfiguration
     }
 
     /**
+     * The package verifier, with the expanded-size limit lib/import.php uses:
+     * include/config.php may raise it with IMPORT_PACKAGE_MAX_EXPANDED_BYTES.
+     */
+    public function packageVerifier(): PackageVerifier
+    {
+        $this->load();
+        $limit = defined('IMPORT_PACKAGE_MAX_EXPANDED_BYTES') ? constant('IMPORT_PACKAGE_MAX_EXPANDED_BYTES') : null;
+        // lib/import.php casts the constant to an integer; a value that is not a number keeps the default.
+        $limit = is_numeric($limit) ? (int) $limit : PackageVerifier::DEFAULT_MAX_EXPANDED_BYTES;
+
+        return new PackageVerifier(maxExpandedBytes: $limit);
+    }
+
+    /**
      * config.php is read once per instance, so values() and databaseTargets()
      * derive from the same load. A refused load is not kept and is refused
      * again on the next call.
@@ -169,6 +184,9 @@ final class InstallationConfiguration implements LegacyConfiguration
             // pollers.php and managers.php served collectors from the online primary; their replacements do too.
             'collection_collectors_legacy', 'collection_collector_edit', 'collection_collector_connection_test', 'collection_collector_timezones', 'collection_collector_action',
             'notification_receivers_legacy', 'notification_receiver_create', 'notification_receiver_edit', 'notification_receiver_action', 'notification_receiver_notifications', 'notification_receiver_forwarding', 'notification_receiver_logs', 'notification_receiver_log_purge',
+            'extensions_plugins', 'extensions_plugins_legacy', 'extensions_plugin_action', 'extensions_plugin_uninstall',
+            // Spike removal works on the collector's own RRD files, as spikekill.php did; the RRD Cleaner answers 409 there.
+            'graphing_spike_removal', 'graphing_spike_removal_legacy', 'platform_rrd_cleaner', 'platform_rrd_cleaner_action', 'platform_rrd_cleaner_rescan', 'platform_rrd_cleaner_legacy',
             'graph_vdefs', 'graph_vdef_create', 'graph_vdef_edit', 'graph_vdef_item_edit', 'graph_vdef_item_delete', 'graph_vdef_item_reorder', 'graph_vdef_action', 'graph_vdef_legacy',
         ], true)) {
             throw new \RuntimeException('The Symfony application requires the primary MySQL installation outside supported online collector administration routes.');

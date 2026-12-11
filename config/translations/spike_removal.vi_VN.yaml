@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Truy cập bị từ chối."
+"FATAL: Spike Kill method '%method%' is Invalid": "LỖI NGHIÊM TRỌNG: Phương thức Spike Kill '%method%' không hợp lệ"
+"Graph access denied": "Truy cập đồ thị bị từ chối"
+"Spike removal did not run. Check the PHP binary path setting.": "Việc loại bỏ đột biến đã không chạy. Hãy kiểm tra cài đặt đường dẫn tệp nhị phân PHP."
+"Spike removal outcome is unknown. Check the graph before retrying.": "Không rõ kết quả loại bỏ đột biến. Hãy kiểm tra biểu đồ trước khi thử lại."

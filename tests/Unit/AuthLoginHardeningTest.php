@@ -156,6 +156,8 @@ test('login referer and server redirect keep safe local destinations', function 
     array('REDIRECT_URL', '//elsewhere.example/app/graph_view.php', 'index.php'),
     array('HTTP_REFERER', 'https://elsewhere.example/app/graph_view.php', '/app/index.php'),
     array('REDIRECT_URL', 'https://elsewhere.example/app/graph_view.php', 'index.php'),
+    array('REQUEST_URI', '//elsewhere.example/app/graph_view.php', '/app/index.php'),
+    array('REQUEST_URI', '/app/host.php?id=2', '/app/host.php?id=2'),
     // Redirect destinations preserve their own query without inheriting a source action.
     array('HTTP_REFERER', '/app/graph_view.php?id=2', '/app/graph_view.php?id=2'),
     array('REDIRECT_URL', '/app/graph_view.php?id=2', '/app/graph_view.php?id=2'),
@@ -193,3 +195,73 @@ test('auth_login performs auth transition hardening on successful login', functi
     expect(str_contains($normalized, "cacti_auth_transition((int)\$user['id'],'login')"))
         ->toBeTrue();
 });
+
+/*
+ * The shipped auth_login_redirect() in lib/auth.php, not an extracted copy, so
+ * the REQUEST_URI branch is measured. The function logs the destination it
+ * settled on before sending it, and only that line is read back.
+ */
+function auth_hardening_request_uri_native(string $uri): ?string
+{
+    require_once dirname(__DIR__) . '/Helpers/ChildProcessCoverage.php';
+    $root = dirname(__DIR__, 2);
+    $program = <<<'PHP'
+$root = $argv[1];
+$config = array('url_path' => '/app/');
+$_SESSION = array('sess_user_id' => 42);
+$_SERVER = array('SERVER_NAME' => 'app.example', 'SERVER_PORT' => '443', 'REQUEST_URI' => $argv[2]);
+function user_setting_exists($name, $user) { return false; }
+function read_config_option($name, $force = false) { return ''; }
+function read_user_setting($name, $default = false, $force = false, $user = 0) { return ''; }
+function get_nfilter_request_var($name, $default = '') { return $default; }
+function api_user_realm_auth($filename = '') { return true; }
+function api_plugin_hook_function($name, $data = '') { return $data; }
+function cacti_log($message, ...$args) {
+    if (preg_match("/^DEBUG: Referer from REQUEST_URI with Value: '.*', Effective: '(.*)'\\z/s", $message, $match)) {
+        $GLOBALS['effective'] = $match[1];
+    }
+}
+require $root . '/tests/Helpers/PhpSource.php';
+foreach (array('lib/functions.php' => array('sanitize_uri', 'is_urlencoded'), 'lib/html_utility.php' => array('validate_redirect_url')) as $file => $names) {
+    $source = file_get_contents($root . '/' . $file);
+    foreach ($names as $name) {
+        // test-only eval of source read from this repository, not external input
+        eval(test_php_function_source($source, $name)); // nosemgrep: php.lang.security.eval-use.eval-use
+    }
+}
+require $root . '/include/global_constants.php';
+require $root . '/lib/auth.php';
+register_shutdown_function(static function () {
+    if (isset($GLOBALS['effective'])) {
+        $GLOBALS['nativeChildCoverageMarkers'][] = 'request-uri-destination';
+    }
+    echo json_encode(array('effective' => $GLOBALS['effective'] ?? null), JSON_THROW_ON_ERROR);
+});
+auth_login_redirect('1');
+PHP;
+    $process = proc_open(
+        child_coverage_command(array(PHP_BINARY, '-d', 'auto_prepend_file=', '-r', $program, $root, $uri), $coverage_dir, child_coverage_registration(__FILE__, 'login-request-uri-destination', array($uri), array('request-uri-destination'), array('lib/auth.php'))),
+        array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')),
+        $pipes
+    );
+    if (!is_resource($process)) {
+        throw new RuntimeException('Cannot start the login destination fixture.');
+    }
+    $output = stream_get_contents($pipes[1]);
+    $error = stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    expect(proc_close($process))->toBe(0, $error . $output)->and($error)->toBe('');
+    child_coverage_collect($coverage_dir);
+
+    return json_decode($output, true, 512, JSON_THROW_ON_ERROR)['effective'];
+}
+
+test('the shipped login redirect keeps a request address only when it is a local path', function (string $uri, string $expected) {
+    expect(auth_hardening_request_uri_native($uri))->toBe($expected);
+})->with(array(
+    'another host' => array('//elsewhere.example/app/graph_view.php', '/app/index.php'),
+    'absolute URL' => array('https://elsewhere.example/app/host.php', '/app/index.php'),
+    'local page' => array('/app/host.php?id=2', '/app/host.php?id=2'),
+    'logout page' => array('/app/logout.php', '/app/index.php'),
+));

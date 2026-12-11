@@ -21,8 +21,26 @@ final class WorkerIoCoverage
 {
     public const string PRODUCER = 'tests/Fixtures/worker-io-coverage.php';
     public const string MARKER = 'copied-worker-io-terminated';
+    /** WorkerOutputBufferTest copies these beside its stand-in bootstrap. */
+    private const array OUTPUT_BUFFER = ['tests/Symfony/WorkerOutputBufferTest.php', 'tests/Fixtures/worker-output-buffer-bootstrap.php'];
+    private const array ASSIGNMENT_OUTPUT_BUFFER = [...self::OUTPUT_BUFFER, 'bin/legacy-assignment-bootstrap.php'];
     /** Each worker's producing test and the fixtures that stand in for its bootstrap. */
     private const array WORKERS = [
+        'bin/legacy-device-maintenance.php' => self::ASSIGNMENT_OUTPUT_BUFFER,
+        'bin/legacy-device-collector.php' => self::ASSIGNMENT_OUTPUT_BUFFER,
+        'bin/legacy-device-template.php' => self::ASSIGNMENT_OUTPUT_BUFFER,
+        'bin/legacy-device-associations.php' => self::ASSIGNMENT_OUTPUT_BUFFER,
+        'bin/legacy-device-placement.php' => self::ASSIGNMENT_OUTPUT_BUFFER,
+        'bin/legacy-device-state.php' => self::OUTPUT_BUFFER,
+        'bin/legacy-device-remove.php' => self::OUTPUT_BUFFER,
+        'bin/legacy-device-edit.php' => self::OUTPUT_BUFFER,
+        'bin/legacy-device-create.php' => self::OUTPUT_BUFFER,
+        'bin/legacy-installer.php' => self::OUTPUT_BUFFER,
+        'bin/legacy-installer-verification.php' => self::OUTPUT_BUFFER,
+        'bin/legacy-data-input.php' => self::OUTPUT_BUFFER,
+        'bin/legacy-data-input-handoff.php' => self::OUTPUT_BUFFER,
+        'bin/legacy-data-query.php' => self::OUTPUT_BUFFER,
+        'bin/legacy-poller-cache-rebuild.php' => self::OUTPUT_BUFFER,
         'bin/legacy-poller-output-empty.php' => ['tests/Unit/Core/Cli/PollerDrainNativeTest.php'],
         'bin/legacy-rejected-samples-replay.php' => ['tests/Unit/Core/Cli/ReplayRejectedSamplesCliTest.php'],
         'bin/legacy-alerting-deliver.php' => ['tests/Unit/Core/Cli/AlertingDeliveryWorkerNativeTest.php',

@@ -1,0 +1,8 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'administration/details_page.html.twig' %}
+{% trans_default_domain 'management' %}
+{% set page = {main: 'operational-status', prefix: 'operational'} %}
+{% block note %}<p>{{ 'Recorded operational state only. This view does not start work, send notifications or change queues; records may change between reads.'|trans }}</p>{% endblock %}

@@ -39,6 +39,7 @@ Files are named `NNNN-short-title.md`. Add a row to the index when adding a reco
 | [0011](0011-native-alert-evaluation.md) | Native alert evaluation | Proposed |
 | [0012](0012-alert-history-retention.md) | Opt-in alert history retention | Proposed |
 | [0013](0013-boost-run-owned-archives.md) | Boost runs own their archive tables | Accepted |
+| [0014](0014-security-architecture-guardrails.md) | Security architecture guardrails | Proposed |
 | [0015](0015-replace-legacy-authentication-with-symfony-security.md) | Replace legacy authentication with Symfony Security | Accepted |
 
 The design these records support is in [model-driven monitoring](../model-driven-monitoring.md).
