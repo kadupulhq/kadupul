@@ -82,6 +82,9 @@ services:
         public: true
 
     Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration: ~
+    # One expanded-size limit for the Symfony verifier and lib/import.php.
+    Kadupul\Platform\Infrastructure\Package\PackageVerifier:
+        factory: ['@Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration', 'packageVerifier']
 
     Kadupul\Platform\Contract\LegacyConfiguration:
         alias: Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration
@@ -118,6 +121,9 @@ services:
     Kadupul\Platform\Infrastructure\Legacy\LegacyWorkerProcess: ~
     Kadupul\Platform\Contract\LegacyWorkerRunner:
         alias: Kadupul\Platform\Infrastructure\Legacy\LegacyWorkerProcess
+    # Workers started from a web request run under the configured CLI interpreter.
+    kadupul.web_legacy_worker:
+        alias: Kadupul\Platform\Infrastructure\Legacy\WebLegacyWorkerProcess
     Kadupul\Platform\Application\Port\Clock:
         alias: Kadupul\Platform\Infrastructure\Symfony\SystemClock
     Kadupul\Platform\Application\Command\AnalyzeDatabase: ~
@@ -305,6 +311,18 @@ services:
         alias: Kadupul\GraphDefinition\Infrastructure\Legacy\LegacyVdefEditor
 
     Kadupul\Inventory\Application\Query\ListDevices: ~
+
+    Kadupul\Inventory\Application\DeviceTemplateEditing: ~
+    Kadupul\Inventory\Application\Port\DeviceTemplateEditorAccess:
+        alias: Kadupul\Inventory\Infrastructure\Legacy\LegacyDeviceTemplateEditorAccess
+    Kadupul\Inventory\Application\Port\DeviceTemplateEditorGateway:
+        alias: Kadupul\Inventory\Infrastructure\Legacy\LegacyDeviceTemplateEditorGateway
+
+    Kadupul\Graphing\Application\AggregateTemplateEditing: ~
+    Kadupul\Graphing\Application\Port\AggregateTemplateEditorAccess:
+        alias: Kadupul\Graphing\Infrastructure\Legacy\LegacyAggregateTemplateEditorAccess
+    Kadupul\Graphing\Application\Port\AggregateTemplateEditorGateway:
+        alias: Kadupul\Graphing\Infrastructure\Legacy\LegacyAggregateTemplateEditorGateway
 
     Kadupul\Inventory\Application\Query\FindEditableDevice: ~
     Kadupul\Inventory\Application\Command\EditDevice: ~
@@ -751,6 +769,17 @@ services:
     Kadupul\Navigation\Application\Query\ViewAdministrationList:
         arguments:
             $catalogs: !tagged_iterator kadupul.administration_catalog
+    Kadupul\Navigation\Application\Query\ViewTemplateDetails: ~
+    Kadupul\Navigation\Application\Query\ViewConfigurationDetails: ~
+    Kadupul\Navigation\Application\Query\ViewUsageDetails: ~
+    Kadupul\Navigation\Application\Query\ViewCollectionDetails: ~
+    Kadupul\Navigation\Application\Query\ViewQueueInspection: ~
+    Kadupul\Navigation\Application\Query\ViewGraphPresentation: ~
+    Kadupul\Navigation\Application\Query\ViewTemplateDependencies: ~
+    Kadupul\Navigation\Application\Query\ViewFunctionReferences: ~
+    Kadupul\Navigation\Application\Query\ViewReferenceDetails: ~
+    Kadupul\Navigation\Application\Query\ViewOperationalStatus: ~
+    Kadupul\Navigation\Application\Query\ViewReportPluginDetails: ~
 
     Kadupul\Navigation\Application\Port\LinkAccess:
         alias: Kadupul\Navigation\Infrastructure\Legacy\LegacyLinkAccess
@@ -1010,6 +1039,8 @@ services:
         alias: Kadupul\Extensions\Infrastructure\Symfony\SymfonyEventHookDispatcher
     Kadupul\Extensions\Application\UseCase\DispatchHook: ~
     Kadupul\Extensions\Application\UseCase\ListPlugins: ~
+    Kadupul\Extensions\Application\Query\ViewPluginList: ~
+    Kadupul\Extensions\Application\Command\ManagePlugin: ~
     Kadupul\Extensions\Contract\HookDispatcher:
         alias: Kadupul\Extensions\Application\UseCase\DispatchHook
     Kadupul\Extensions\Contract\PluginRegistry:

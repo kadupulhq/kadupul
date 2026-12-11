@@ -113,7 +113,8 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Kadupul\\Tests\\": "tests/Symfony/"
+            "Kadupul\\Tests\\": "tests/Symfony/",
+            "Kadupul\\Tools\\PHPStan\\": "tools/phpstan/"
         }
     },
     "scripts": {

@@ -501,6 +501,13 @@ function legacy_form_golden_rows($sql, $params)
         }, $rule['rows']);
     }
 
+    // Field-only scenarios assume a signed-in administrator without a database
+    // row fixture. Supply the default epoch unless the scenario overrides it.
+    if ($normalized === 'SELECT reset_perms FROM user_auth WHERE id = ?'
+        && $params === array((string) $scenario['session']['sess_user_id'])) {
+        return array(array('reset_perms' => '0'));
+    }
+
     // An aggregate without GROUP BY returns one row even when nothing matches.
     if (preg_match('/^SELECT ((?:COUNT|MAX|MIN|SUM)\(.*?)\s+FROM\s/i', $normalized, $match) && stripos($normalized, ' GROUP BY ') === false) {
         $row = array();

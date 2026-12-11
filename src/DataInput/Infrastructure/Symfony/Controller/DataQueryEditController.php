@@ -29,7 +29,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
-/** The settings of a data_queries.php data query; its graph template associations, list and bulk actions remain legacy. */
+/** The settings of a data_queries.php data query; the Graphing module serves its graph template associations and bulk actions. */
 final class DataQueryEditController
 {
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];

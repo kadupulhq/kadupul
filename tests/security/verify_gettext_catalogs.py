@@ -295,6 +295,11 @@ def verify(source: Path, catalogs: Path) -> None:
                     message["flags"] = ",".join(sorted(set(message["flags"].split(",")) | set(expected[key]["flags"].split(","))))
                 expected[key] = message
         check_legacy_gettext_ceiling(len(expected))
+        # The build leaves the creation time out: it changes on every build, so two branches that rebuild the
+        # catalogs would conflict on that one header line in every file.
+        for catalog in sorted((catalogs / "po").glob("*.po*")):
+            if '"POT-Creation-Date:' in catalog.read_text():
+                raise ValueError("Catalog records a build time; rebuild with locales/build_gettext.sh: " + catalog.name)
         actual = entries((catalogs / "po/cacti.pot").read_text())
         required = set(expected) | set(historical)
         if any(key[1] in RETIRED_MESSAGES for key in actual) or any(key[1] in RETIRED_MESSAGES for key in expected):

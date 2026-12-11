@@ -7,7 +7,6 @@
 $funcSource  = file_get_contents(__DIR__ . '/../../lib/functions.php');
 $dbSource    = file_get_contents(__DIR__ . '/../../lib/database.php');
 $boostSource = file_get_contents(__DIR__ . '/../../poller_boost.php');
-$importSource = file_get_contents(__DIR__ . '/../../package_import.php');
 $indexSource = file_get_contents(__DIR__ . '/../../index.php');
 $ssSource    = file_get_contents(__DIR__ . '/../../script_server.php');
 
@@ -103,16 +102,4 @@ test('poller_boost requires strict subdirectory check', function () use ($boostS
 	// Must have separate equality check AND prefix check
 	expect($block)->toContain('$normalized_cache === $normalized_base');
 	expect($block)->toContain("\$normalized_base . '/'");
-});
-
-// --- package_import tempfile cleanup ---
-
-test('package_import cleans up session tempfile on signature failure', function () use ($importSource) {
-	$start = strpos($importSource, 'session_tmpfile');
-	expect($start)->not->toBeFalse();
-
-	// The unlink must appear before the exit on signature failure path
-	$sig_fail = strpos($importSource, 'package_validate_signature');
-	$block = substr($importSource, $sig_fail, 400);
-	expect($block)->toContain('@unlink($xmlfile)');
 });

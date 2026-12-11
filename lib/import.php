@@ -364,24 +364,18 @@ function get_public_key_sha1()
 
 function get_public_key_sha256()
 {
-    $public_key = "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApH0rQ6cEYMCeHh5b7zCw\n5Mxzrj5N6PNW4NJE6YvjpzR40SE/B+vGnwpQZB+bmAVPJcn7TgUf5+ZnPoLL7BNn\nfFhDOREzQYhcTGTxTFQ/AD/DdgzyALdWsV14mwkaxKchnY3XZY1Jg/tm+AFOBrEX\n3Oa4pkOf7+V2HXVhbMhWrsoW5/tI8AQBQtzadqxXDGMpwlwKb6QNlUPk1slQFn3e\nk9rpWgq/84OxsJs2MVFyo/Nh6ehu8cE7OYHOJ/1qQ+8w99ro+zllwLqStY3/Z3Bl\nQmGcllo3/LfnWc10aqdtpFOxWcJwzkQ1vvjzAuWYPmW/fNbft3+pRuS7sa2jj/oN\nvQIDAQAB\n-----END PUBLIC KEY-----";
-
-    return $public_key;
+    return \Kadupul\Platform\Infrastructure\Package\TrustedPackageKeys::CACTI;
 }
 
-/* Kadupul package signing key, RSA-4096, DER SHA-256
- * 7a9479b973d128752276d80b903ac2715a96fcab8b2ef2c58ac43bb09f59fc60. The PEM is
- * over 200 bytes, so every verify call uses SHA-256 for it. */
+/* Kadupul package signing key, RSA-4096; see TrustedPackageKeys::KADUPUL. */
 function get_public_key_kadupul(): string
 {
-    return "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAt7of6rbEqcoqLxHtXyPf\n0C3Ghpwe62Ac2ADdsgtUSYWWlV+81JnCQfIcJ+bTjam3A6chnJRTBZfXFVRiLv9P\nKwF9bA5O3//lJkrStFrBzI2hVr5NA+pAgmGuSuFeDKSqSXZjF1tgS3t43stCq2wm\nMWGoYkw+Dx8SIc/Kw2/TZZ+FHFAu22dr0gdo1tv7b/PDVmXH3D+NOCYCMudcuGhM\n0vbbA7CxWSmg6mA2n0E2YVa3G2f9QkfRYMAb6sNEKW3FhXAyKBqmbi6vuMc0C+B3\nWJaqF8JJN3PaHyXQH61VBw1aM/Eva3qT+jyJC9Uo4ijxbcBPfKcE857OkYqSa4ZC\nJYBp6L8ZRo25wvORRwmGBHqm4szmiad+3yVU/emJe46W3oT3Iz1U5dhii4rmthIG\nD2uWcdEGq+8a+gk8WsJ/VuICpspGXd1pttdHdOzbyniOPdoqJBukpcFp1Fbp+6bO\nljaXoWLlpTxiAylp1DxWl49cnTwgPHNR+6qjBVJjhBDYlpU5yGpcydHThfleuVF+\nX37HFKdl+u2B3P+Fjx4pT+erRlzdX0NznrXA9NPMQRYFGRo/aIFkAfdDbqmOGFmE\n8pE4HQvkV8LYinX6RMqhTYMytkQGao3rzvEMUKzUNq2sBticWv2C2E9D/2mgPhyR\n12b7mgYXW8YkEWX+U5NXSj0CAwEAAQ==\n-----END PUBLIC KEY-----";
+    return \Kadupul\Platform\Infrastructure\Package\TrustedPackageKeys::KADUPUL;
 }
 
 function get_public_key()
 {
-    $public_key = "-----BEGIN PUBLIC KEY-----\nMFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAMbPpuQfwmg93oOGjdLKrAqwEPwvvNjC\nbk2YZiDglh8lQJxNQI9glG1Z/ptvqprFO3iSx9rTP4vzZ0Ek2+EMYTMCAwEAAQ==\n-----END PUBLIC KEY-----";
-
-    return $public_key;
+    return \Kadupul\Platform\Infrastructure\Package\TrustedPackageKeys::CACTI_LEGACY;
 }
 
 /**
@@ -400,46 +394,48 @@ function get_public_key()
  */
 function import_package_read($xmlfile)
 {
-    $limit = defined('IMPORT_PACKAGE_MAX_EXPANDED_BYTES') ? (int) IMPORT_PACKAGE_MAX_EXPANDED_BYTES : 33554432;
-    $handle = @fopen('compress.zlib://' . $xmlfile, 'rb');
+    try {
+        return \Kadupul\Platform\Infrastructure\Package\PackageVerifier::read($xmlfile, import_package_expanded_limit());
+    } catch (\Kadupul\Platform\Infrastructure\Package\PackageRejected $error) {
+        cacti_log('FATAL: ' . $error->getMessage(), true, 'IMPORT', POLLER_VERBOSITY_LOW);
 
-    if (!is_resource($handle)) {
-        cacti_log('FATAL: Unable to open Kadupul Package ' . $xmlfile, true, 'IMPORT', POLLER_VERBOSITY_LOW);
+        return false;
+    }
+}
+
+function import_package_expanded_limit(): int
+{
+    return defined('IMPORT_PACKAGE_MAX_EXPANDED_BYTES') ? (int) IMPORT_PACKAGE_MAX_EXPANDED_BYTES : 33554432;
+}
+
+/**
+ * import_package_verified - verify a package's signature before anything parses it
+ *
+ * Every reader below goes through here, so no package XML is parsed until its
+ * signature has verified against a built-in key of at least 2048 bits.
+ *
+ * @param string $xmlfile Path of the package file
+ *
+ * @return \Kadupul\Platform\Infrastructure\Package\VerifiedPackage|false
+ */
+function import_package_verified($xmlfile)
+{
+    $verifier = new \Kadupul\Platform\Infrastructure\Package\PackageVerifier(
+        array(get_public_key(), get_public_key_sha256(), get_public_key_kadupul()),
+        import_package_expanded_limit()
+    );
+
+    try {
+        $package = $verifier->verify($xmlfile);
+    } catch (\Kadupul\Platform\Infrastructure\Package\PackageRejected $error) {
+        cacti_log('FATAL: ' . $error->getMessage(), true, 'IMPORT', POLLER_VERBOSITY_LOW);
 
         return false;
     }
 
-    $data = '';
+    cacti_log('NOTE: File is Signed Correctly', false, 'IMPORT', POLLER_VERBOSITY_MEDIUM);
 
-    while (!feof($handle)) {
-        $chunk = fread($handle, 65536);
-
-        if ($chunk === false) {
-            fclose($handle);
-            cacti_log('FATAL: Unable to read Kadupul Package ' . $xmlfile, true, 'IMPORT', POLLER_VERBOSITY_LOW);
-
-            return false;
-        }
-
-        $data .= $chunk;
-
-        if (strlen($data) > $limit) {
-            fclose($handle);
-            cacti_log('FATAL: Kadupul Package ' . $xmlfile . ' expands beyond ' . $limit . ' bytes and was not read.', true, 'IMPORT', POLLER_VERBOSITY_LOW);
-
-            return false;
-        }
-    }
-
-    fclose($handle);
-
-    if ($data === '') {
-        cacti_log('FATAL: Unable to read Kadupul Package ' . $xmlfile, true, 'IMPORT', POLLER_VERBOSITY_LOW);
-
-        return false;
-    }
-
-    return $data;
+    return $package;
 }
 
 function import_package_get_public_key($xmlfile)
@@ -466,31 +462,15 @@ function import_package_get_name($xmlfile)
 
 function import_package_get_details($xmlfile)
 {
-    $return = array();
-    $data = import_package_read($xmlfile);
+    $pkgarr = import_package_verified_array($xmlfile, $public_key);
 
-    if ($data === false) {
+    if ($pkgarr === false) {
         return array();
     }
 
-    libxml_use_internal_errors(true);
-    $xmlget = simplexml_load_string($data, null, LIBXML_NONET);
-    libxml_use_internal_errors(false);
+    $return = is_array($pkgarr['info'] ?? null) ? $pkgarr['info'] : array();
 
-    if ($xmlget === false) {
-        cacti_log('FATAL: Unable to parse package XML structure.', true, 'IMPORT', POLLER_VERBOSITY_LOW);
-
-        return array();
-    }
-
-    $pkgarr = xml_to_array($xmlget);
-    $return = $pkgarr['info'];
-
-    if (isset($pkgarr['publickey'])) {
-        $return['public_key'] = base64_decode($pkgarr['publickey']);
-    } else {
-        $return['public_key'] = get_public_key();
-    }
+    $return['public_key'] = $public_key;
 
     if (isset($pkgarr['publickeyname'])) {
         $return['public_key_name'] = base64_decode($pkgarr['publickeyname']);
@@ -519,87 +499,42 @@ function import_package_get_details($xmlfile)
     return $return;
 }
 
+/**
+ * import_package_verified_array - the verified package as arrays
+ *
+ * @param string $xmlfile    Path of the package file
+ * @param string $public_key Set to the key that verified the package
+ *
+ * @return array|false
+ */
+function import_package_verified_array($xmlfile, &$public_key)
+{
+    $public_key = '';
+    $package    = import_package_verified($xmlfile);
+
+    if ($package === false) {
+        return false;
+    }
+
+    try {
+        $data = $package->toArray();
+    } catch (\Kadupul\Platform\Infrastructure\Package\PackageRejected $error) {
+        cacti_log('FATAL: ' . $error->getMessage(), true, 'IMPORT', POLLER_VERBOSITY_LOW);
+
+        return false;
+    }
+
+    /* the declared key as the package carries it; toArray() checked it is the verifying key */
+    $public_key = is_string($data['publickey'] ?? null) ? base64_decode($data['publickey']) : $package->publicKey;
+
+    return cacti_sizeof($data) ? $data : false;
+}
+
 function import_read_package_data($xmlfile, &$public_key)
 {
-    $public_key = import_package_get_public_key($xmlfile);
-
-    $filename = "compress.zlib://$xmlfile";
-
-    if (!is_cacti_public_key($public_key)) {
-        cacti_log('FATAL: Package Public Key is not a built-in trusted key for Package ' . $filename, true, 'IMPORT', POLLER_VERBOSITY_LOW);
-        return false;
-    }
-
-    $content = import_package_read($xmlfile);
-
-    if ($content === false) {
-        return false;
-    }
-
-    $xml = '';
-    $binary_signature = '';
-
-    foreach (preg_split('/(?<=\n)/', $content, -1, PREG_SPLIT_NO_EMPTY) as $x) {
-        if (strpos($x, '<signature>') !== false) {
-            $binary_signature = base64_decode(trim(str_replace(array('<signature>', '</signature>'), array('', ''), $x)));
-            $x = "   <signature></signature>\n";
-
-            cacti_log('NOTE: Got Package Signature', false, 'IMPORT', POLLER_VERBOSITY_MEDIUM);
-        }
-
-        $xml .= "$x";
-    }
-
-    // Verify Signature
-    /* SECURITY: Reject keys below 2048 bits before attempting signature verification.
-     * 512-bit RSA keys are practically factorable (GHSA-8w9r-xmpr-5q3v), allowing
-     * an attacker to forge signatures and achieve RCE via crafted package imports. */
-    $pkey = openssl_pkey_get_public($public_key);
-    if ($pkey === false) {
-        cacti_log('SECURITY: Package rejected - public key is invalid or unparseable (GHSA-8w9r-xmpr-5q3v)', false, 'IMPORT');
-        return false;
-    }
-    $key_details = openssl_pkey_get_details($pkey);
-    if ($key_details === false || $key_details['bits'] < 2048) {
-        cacti_log('SECURITY: Package rejected - signing key is ' . ($key_details ? $key_details['bits'] : 'unknown') . ' bits (minimum 2048 required). GHSA-8w9r-xmpr-5q3v', false, 'IMPORT');
-        return false;
-    }
-
-    if (strlen($public_key) < 200) {
-        $ok = openssl_verify($xml, $binary_signature, $public_key, OPENSSL_ALGO_SHA1);
-    } else {
-        $ok = openssl_verify($xml, $binary_signature, $public_key, OPENSSL_ALGO_SHA256);
-    }
-
-    if ($ok == 1) {
-        cacti_log('NOTE: File is Signed Correctly', false, 'IMPORT', POLLER_VERBOSITY_MEDIUM);
-    } elseif ($ok == 0) {
-        cacti_log('FATAL: File has been Tampered with.', false, 'IMPORT', POLLER_VERBOSITY_LOW);
-        return false;
-    } else {
-        cacti_log('FATAL: Could not Verify Signature.', false, 'IMPORT', POLLER_VERBOSITY_LOW);
-        return false;
-    }
-
     cacti_log('Loading Plugin Information from package', false, 'IMPORT', POLLER_VERBOSITY_MEDIUM);
 
-    libxml_use_internal_errors(true);
-    $xmlget = simplexml_load_string($xml, null, LIBXML_NONET);
-    libxml_use_internal_errors(false);
-
-    if ($xmlget === false) {
-        cacti_log('FATAL: Unable to parse XML structure.', true, 'IMPORT', POLLER_VERBOSITY_LOW);
-
-        return false;
-    }
-
-    $data = xml_to_array($xmlget);
-
-    if (cacti_sizeof($data)) {
-        return $data;
-    } else {
-        return false;
-    }
+    return import_package_verified_array($xmlfile, $public_key);
 }
 
 /**
