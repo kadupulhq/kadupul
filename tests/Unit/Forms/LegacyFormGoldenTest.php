@@ -51,6 +51,12 @@ final class LegacyFormGoldenTest extends TestCase
 
         self::assertSame(2, preg_match_all('/placeholder=["\']\*{8}["\']/', $stored));
         self::assertStringNotContainsString('placeholder', $empty);
+
+        // The same holds on a page: an LDAP domain saved without a search password.
+        $page = $this->render(self::scenarios()['pages']['user_domains-ldap-edit'])['html'];
+        self::assertSame(1, preg_match('/<input[^>]*\bid=["\']specific_password["\'][^>]*>/', $page, $field));
+        self::assertSame(1, preg_match('/<input[^>]*\bid=["\']specific_password_confirm["\'][^>]*>/', $page, $confirm));
+        self::assertStringNotContainsString('placeholder', $field[0] . $confirm[0]);
     }
 
     public function testEveryFieldMethodOnMainHasAGolden(): void

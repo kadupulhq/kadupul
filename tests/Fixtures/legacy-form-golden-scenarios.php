@@ -384,6 +384,20 @@ $pages = array(
         array('sql' => 'FROM graph_tree ORDER BY name', 'rows' => array(array('id' => '1', 'name' => 'Default <tree>'), array('id' => '2', 'name' => 'Servers'))),
     )),
     'user_domains-edit' => $page('user_domains.php', array('action' => 'edit')),
+    // An LDAP domain saved without a search password: the kept-secret field
+    // prints no mask, because no value is kept.
+    'user_domains-ldap-edit' => $page('user_domains.php', array('action' => 'edit', 'domain_id' => '3'), array(
+        array('sql' => 'FROM user_domains WHERE domain_id = ?', 'params' => array(3), 'rows' => array(array(
+            'domain_id' => '3', 'domain_name' => 'Corp <ldap>', 'type' => '1', 'enabled' => 'on', 'defdomain' => '0', 'user_id' => '0',
+        ))),
+        array('sql' => 'FROM user_domains_ldap WHERE domain_id = ?', 'params' => array(3), 'rows' => array(array(
+            'domain_id' => '3', 'server' => 'ldap.example.test', 'port' => '389', 'port_ssl' => '636', 'proto_version' => '3',
+            'encryption' => '0', 'referrals' => '0', 'mode' => '2', 'dn' => '<username>@example.test', 'group_require' => '',
+            'group_dn' => '', 'group_attrib' => '', 'group_member_type' => '1', 'search_base' => 'dc=example,dc=test',
+            'search_filter' => '(uid=<username>)', 'specific_dn' => 'cn=search,dc=example,dc=test', 'specific_password' => '',
+            'cn_full_name' => '', 'cn_email' => '',
+        ))),
+    )),
     'user_group_admin-edit' => $page('user_group_admin.php', array('action' => 'edit')),
     'user_group_admin-settings' => $page('user_group_admin.php', array('action' => 'edit', 'tab' => 'settings', 'id' => '1'), array(
         array('sql' => 'FROM user_auth_group WHERE id = ?', 'params' => array(1), 'rows' => array(array(
