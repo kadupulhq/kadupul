@@ -194,7 +194,7 @@ test('a working state directory logs nothing', function () {
  * that answers the device from memory, so no device is contacted, and its
  * coverage is attributed to the script.
  */
-function nds_native(string $function, ?\SebastianBergmann\CodeCoverage\CodeCoverage $coverage): array
+function nds_native(string $function, ?\SebastianBergmann\CodeCoverage\CodeCoverage $coverage, bool $shared = false): array
 {
     $root = dirname(__DIR__, 4);
     $directory = realpath(\sys_get_temp_dir()) . '/net-snmp-native-' . bin2hex(random_bytes(8));
@@ -234,6 +234,11 @@ function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }
 function db_fetch_row_prepared($sql, $params = array()) {
     return array_fill_keys(array("hostname", "snmp_community", "snmp_version", "snmp_username", "snmp_password", "snmp_auth_protocol", "snmp_priv_passphrase", "snmp_priv_protocol", "snmp_context", "snmp_port", "snmp_timeout", "ping_retries", "snmp_engine_id", "max_oids"), "");
 }
+function cacti_log($message, $output = false, $environ = "CMDPHP") { $GLOBALS["log"][] = array($environ, $message); }
+function read_config_option($name, $force = false) { return $GLOBALS["settings"][$name] ?? null; }
+function set_config_option($name, $value) { $GLOBALS["settings"][$name] = $value; }
+$log = array();
+$settings = array();
 $called_by_script_server = true;
 $poller_id = 1;
 require ' . var_export($copy, true) . ';
@@ -246,8 +251,12 @@ foreach (array("cmd", "realtime") as $environ) {
     $counter = 110;
     $results[$environ][] = ' . $function . '(7);
 }
-print json_encode($results);
+print json_encode(array("results" => $results, "log" => $log, "settings" => array_keys($settings)));
 ');
+        if ($shared) {
+            /* a temporary directory any account can change, without the sticky bit */
+            chmod($directory . '/tmp', 0777);
+        }
         $command = array(PHP_BINARY, '-d', 'error_reporting=24575', '-d', 'display_errors=stderr', '-d', 'pcov.directory=/', '-d', 'sys_temp_dir=' . $directory . '/tmp');
         if ($coverage !== null) {
             file_put_contents($directory . '/coverage.php', '<?php define("RRD_TEST_COVERAGE_DIRECTORY", __DIR__); define("RRD_TEST_CLI_COVERAGE_COPY", ' . var_export($copy, true) . '); define("RRD_TEST_CLI_COVERAGE_SOURCE", ' . var_export($root . '/scripts/' . $function . '.php', true) . '); require ' . var_export($root . '/tests/Fixtures/rrd-process-coverage.php', true) . ';');
@@ -270,7 +279,7 @@ print json_encode($results);
             $coverage->merge(unserialize(file_get_contents($reports[0])));
         }
 
-        return array('results' => json_decode($output, true, 16, JSON_THROW_ON_ERROR), 'state' => $state);
+        return json_decode($output, true, 16, JSON_THROW_ON_ERROR) + array('state' => $state);
     } finally {
         $remove($directory);
     }
@@ -284,8 +293,25 @@ test('the shipped disk scripts keep counters between polls for the poller and fo
         ->and($run['state'])->toBe(array(
             'kadupul-net-snmp-devio' . $suffix => array('7_' . $kind => 0600),
             'kadupul-net-snmp-devio-rt' . $suffix => array('7_1_' . $kind . '_rt' => 0600),
-        ));
+        ))
+        ->and($run['log'])->toBe(array());
 })->with(array(
     'io' => array('ss_net_snmp_disk_io', 'io', 'reads:0 writes:0', 'reads:10 writes:10'),
     'bytes' => array('ss_net_snmp_disk_bytes', 'bytes', 'bytesread:0 byteswritten:0', 'bytesread:10 byteswritten:10'),
+));
+
+test('the shipped disk scripts refuse a shared temporary directory, keep no sample and log the refusal once', function (string $function, string $first) {
+    $run = nds_native($function, $this->getTestResultObject()->getCodeCoverage(), true);
+
+    /* no previous sample is ever found, so every poll reports zero */
+    expect($run['results'])->toBe(array('cmd' => array($first, $first), 'realtime' => array($first, $first)))
+        ->and($run['state'])->toBe(array())
+        ->and($run['log'])->toHaveCount(1)
+        ->and($run['log'][0][0])->toBe('POLLER')
+        ->and($run['log'][0][1])->toStartWith('WARNING: ' . $function . ' keeps no previous sample')
+        ->and($run['log'][0][1])->toContain('can be changed by other accounts')
+        ->and($run['settings'])->toBe(array('state_refusal_logged_' . $function));
+})->with(array(
+    'io' => array('ss_net_snmp_disk_io', 'reads:0 writes:0'),
+    'bytes' => array('ss_net_snmp_disk_bytes', 'bytesread:0 byteswritten:0'),
 ));
