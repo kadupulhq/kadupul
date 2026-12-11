@@ -138,7 +138,8 @@ function usable_regex_cli(string $argument): string
         . 'define("RRD_TEST_CLI_COVERAGE_SOURCE", ' . var_export($root . '/cli/apply_automation_rules.php', true) . ');';
 
     try {
-        $stdout = usable_regex_child(array(PHP_BINARY, '-d', 'display_errors=stderr', '-d', 'error_reporting=-1', '-r', '$_SERVER["argv"] = array($argv[1], $argv[2]); require $argv[1];', $copy, $argument), $registration, $directory);
+        /* the copy lies outside the checkout, so PCOV must instrument from / (this later -d wins over the helper's root) */
+        $stdout = usable_regex_child(array(PHP_BINARY, '-d', 'pcov.directory=/', '-d', 'display_errors=stderr', '-d', 'error_reporting=-1', '-r', '$_SERVER["argv"] = array($argv[1], $argv[2]); require $argv[1];', $copy, $argument), $registration, $directory);
     } finally {
         foreach (array('lib', 'include', 'cli') as $name) {
             foreach (glob($directory . '/' . $name . '/*.php') ?: array() as $file) {
