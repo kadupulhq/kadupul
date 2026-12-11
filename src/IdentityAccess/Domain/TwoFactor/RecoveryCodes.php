@@ -25,7 +25,7 @@ final class RecoveryCodes
     {
         $codes = [];
         while (count($codes) < self::COUNT) {
-            $code = implode('-', str_split(substr(Base32::encode(random_bytes(10)), 0, self::LENGTH), 4));
+            $code = implode('-', str_split(substr(BaseThirtyTwo::encode(random_bytes(10)), 0, self::LENGTH), 4));
             $codes[$code] = $code;
         }
 
@@ -40,6 +40,6 @@ final class RecoveryCodes
     {
         $code = strtoupper(str_replace(['-', ' ', "\t"], '', $code));
 
-        return strlen($code) === self::LENGTH && strspn($code, Base32::ALPHABET) === self::LENGTH ? $code : null;
+        return strlen($code) === self::LENGTH && strspn($code, BaseThirtyTwo::ALPHABET) === self::LENGTH ? $code : null;
     }
 }

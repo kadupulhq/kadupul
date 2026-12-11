@@ -20,7 +20,7 @@ final readonly class OtpAuthUri
 
     public function __construct(#[\SensitiveParameter] string $secret, string $issuer, string $account)
     {
-        $this->key = Base32::encode($secret);
+        $this->key = BaseThirtyTwo::encode($secret);
         // The label's colon separates issuer and account, so neither may hold one.
         $issuer = str_replace(':', '', $issuer);
         $label = rawurlencode($issuer) . ':' . rawurlencode(str_replace(':', '', $account));

@@ -18,10 +18,10 @@
         <div class="loginTitle"><p>{{ 'Enter the six-digit code from your authenticator application, or one of your recovery codes.'|trans }}</p></div>
         {% endif %}
         <form id="two_factor" method="post" action="{{ path('identity_two_factor') }}">
-            <table class="cactiLoginTable">
+            <table class="cactiLoginTable" role="presentation">
                 <tr>
                     <td><label for="code">{{ 'Code'|trans }}</label></td>
-                    <td><input type="text" class="ui-state-default ui-corner-all" id="code" name="code" autocomplete="one-time-code" spellcheck="false" maxlength="32" required autofocus></td>
+                    <td><input type="text" class="ui-state-default ui-corner-all" id="code" name="code" autocomplete="one-time-code" spellcheck="false" maxlength="32" required></td>
                 </tr>
                 <tr><td colspan="2"><button type="submit" class="ui-button ui-corner-all ui-widget">{{ 'Verify'|trans }}</button></td></tr>
             </table>

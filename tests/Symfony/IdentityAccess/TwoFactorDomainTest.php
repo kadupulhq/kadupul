@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests\IdentityAccess;
 
-use Kadupul\IdentityAccess\Domain\TwoFactor\Base32;
+use Kadupul\IdentityAccess\Domain\TwoFactor\BaseThirtyTwo;
 use Kadupul\IdentityAccess\Domain\TwoFactor\OtpAuthUri;
 use Kadupul\IdentityAccess\Domain\TwoFactor\RecoveryCodes;
 use Kadupul\IdentityAccess\Domain\TwoFactor\Totp;
@@ -90,7 +90,7 @@ final class TwoFactorDomainTest extends TestCase
     public function testBase32MatchesRfc4648(): void
     {
         foreach (['' => '', 'f' => 'MY', 'fo' => 'MZXQ', 'foo' => 'MZXW6', 'foob' => 'MZXW6YQ', 'fooba' => 'MZXW6YTB', 'foobar' => 'MZXW6YTBOI'] as $plain => $encoded) {
-            self::assertSame($encoded, Base32::encode((string) $plain));
+            self::assertSame($encoded, BaseThirtyTwo::encode((string) $plain));
         }
     }
 

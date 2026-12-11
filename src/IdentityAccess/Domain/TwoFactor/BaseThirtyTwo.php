@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\IdentityAccess\Domain\TwoFactor;
 
 /** RFC 4648 base32 without padding, the form otpauth:// keys use. */
-final class Base32
+final class BaseThirtyTwo
 {
     public const string ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 

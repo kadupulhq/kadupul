@@ -15,7 +15,7 @@
         <p id="two_factor_state">{{ 'Two-factor authentication is on for your account.'|trans }}</p>
         <p id="two_factor_confirm">{{ 'Enter a current code to confirm.'|trans }}</p>
         <form id="two_factor_regenerate" method="post" action="{{ path('identity_account_two_factor') }}">
-            <table class="cactiLoginTable">
+            <table class="cactiLoginTable" role="presentation">
                 <tr>
                     <td><label for="code_regenerate">{{ 'Code'|trans }}</label></td>
                     <td><input type="text" class="ui-state-default ui-corner-all" id="code_regenerate" name="code" autocomplete="one-time-code" spellcheck="false" maxlength="32" aria-describedby="two_factor_confirm" required></td>
@@ -27,7 +27,7 @@
         </form>
         {% if removable %}
         <form id="two_factor_remove" method="post" action="{{ path('identity_account_two_factor') }}">
-            <table class="cactiLoginTable">
+            <table class="cactiLoginTable" role="presentation">
                 <tr>
                     <td><label for="code_remove">{{ 'Code'|trans }}</label></td>
                     <td><input type="text" class="ui-state-default ui-corner-all" id="code_remove" name="code" autocomplete="one-time-code" spellcheck="false" maxlength="32" aria-describedby="two_factor_confirm" required></td>
@@ -44,7 +44,7 @@
         <p>{{ 'Add this key to your authenticator application, then enter the six-digit code it shows.'|trans }}</p>
         {% include 'identity_access/security/_two_factor_key.html.twig' %}
         <form id="two_factor_enrol" method="post" action="{{ path('identity_account_two_factor') }}">
-            <table class="cactiLoginTable">
+            <table class="cactiLoginTable" role="presentation">
                 <tr>
                     <td><label for="code">{{ 'Code'|trans }}</label></td>
                     <td><input type="text" class="ui-state-default ui-corner-all" id="code" name="code" autocomplete="one-time-code" spellcheck="false" maxlength="32" required></td>

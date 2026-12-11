@@ -27,7 +27,7 @@
 {% block credentials %}
             <div class="loginTitle"><p>{{ 'Enter your Username and Password below'|trans }}</p></div>
             <div class="cactiLogin">
-                <table class="cactiLoginTable">
+                <table class="cactiLoginTable" role="presentation">
                     <tr>
                         <td><label for="login_username">{{ 'Username'|trans }}</label></td>
                         <td><input type="text" class="ui-state-default ui-corner-all" id="login_username" name="login_username" value="{{ last_username }}" autocomplete="username" required{% if last_username is empty %} autofocus{% endif %}></td>
