@@ -39,6 +39,7 @@ defined('CACTI_LINK_SYNC_PERMISSIONS') || define('CACTI_LINK_SYNC_PERMISSIONS', 
 define('KADUPUL_BROWSER_COMPATIBILITY', true);
 define('KADUPUL_REDACT_DATABASE_LOGS', true);
 define('KADUPUL_THROW_DATABASE_ERRORS', true);
+require_once __DIR__ . '/worker-io.php';
 $phase = 'handoff';
 ob_start();
 try {
@@ -120,11 +121,18 @@ try {
     require __DIR__ . '/../include/auth.php';
     chdir($root);
     $phase = 'identity';
-    if ((int) ($_SESSION['sess_user_id'] ?? 0) !== $command['actor']
+    $identityRevoked = (int) ($_SESSION['sess_user_id'] ?? 0) !== $command['actor']
         || !is_string($_SESSION['sess_user_credential'] ?? null)
-        || !hash_equals($command['credential'], $_SESSION['sess_user_credential'])
-        || $consoleHandoff['realm'] !== null && !is_realm_allowed($consoleHandoff['realm'])) {
+        || !hash_equals($command['credential'], $_SESSION['sess_user_credential']);
+    $realmRevoked = !$identityRevoked && $consoleHandoff['realm'] !== null && !is_realm_allowed($consoleHandoff['realm']);
+    // An opted-in worker reports a realm revoked since its parent admitted the
+    // actor as the same typed denial as the bootstrap realm check.
+    $typedRealmDenial = defined('KADUPUL_BROWSER_WORKER_REALM_DENIAL') && KADUPUL_BROWSER_WORKER_REALM_DENIAL === true;
+    if ($identityRevoked || $realmRevoked && !$typedRealmDenial) {
         throw new RuntimeException('Console actor was revoked.');
+    }
+    if ($realmRevoked) {
+        throw new \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerRealmDenied();
     }
     $phase = 'extensions';
     $result = $consoleHandoff['run']($command);
@@ -132,16 +140,14 @@ try {
     // handler and lock, instead of copying a stale parent snapshot back later.
     $phase = 'session';
     \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerSession::close();
-    while (ob_get_level() > 0) {
-        // A buffer opened without PHP_OUTPUT_HANDLER_REMOVABLE never closes, and
-        // PHP flushes it to stdout at exit, so no clean result can be written.
-        if (!ob_end_clean()) {
-            throw new RuntimeException('Console output buffer could not be discarded.');
-        }
+    // A buffer opened without PHP_OUTPUT_HANDLER_REMOVABLE never closes, and
+    // PHP flushes it to stdout at exit, so no clean result can be written.
+    if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+        throw new RuntimeException('Console output buffer could not be discarded.');
     }
     echo json_encode(['status' => 'ok', 'actor' => $command['actor']] + $result, JSON_THROW_ON_ERROR | $consoleHandoff['json']);
 } catch (Throwable $error) {
-    if ($error instanceof \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerRealmDenied && $phase === 'bootstrap'
+    if ($error instanceof \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerRealmDenied && in_array($phase, ['bootstrap', 'identity'], true)
         && ($consoleHandoff['realm_denial'] ?? false) === true
         && defined('KADUPUL_BROWSER_WORKER_REALM_DENIAL') && KADUPUL_BROWSER_WORKER_REALM_DENIAL === true) {
         try {
@@ -156,10 +162,8 @@ try {
             }
             $phase = 'denial-session';
             \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerSession::close();
-            while (ob_get_level() > 0) {
-                if (!ob_end_clean()) {
-                    throw new RuntimeException('Console denial output buffer could not be discarded.');
-                }
+            if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+                throw new RuntimeException('Console denial output buffer could not be discarded.');
             }
             echo json_encode(['status' => 'ok', 'actor' => $command['actor'], 'outcome' => 'denied'], JSON_THROW_ON_ERROR);
             return;
@@ -169,8 +173,7 @@ try {
     }
     // Stop at a buffer that cannot be removed. Its content still reaches stdout
     // at exit, which the runner never parses after a nonzero exit status.
-    while (ob_get_level() > 0 && ob_end_clean()) {
-    }
+    \Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...));
     // Only fixed diagnostic fields cross stderr. Never emit exception messages,
     // arguments, captured HTML, plugin output, session data or credentials.
     fwrite(STDERR, json_encode(['phase' => $phase, 'class' => get_class($error),

@@ -11,7 +11,6 @@ namespace Kadupul\Platform\Infrastructure\Persistence;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
-use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Application\Port\RrdCheckAccess;
@@ -132,22 +131,6 @@ final readonly class DbalRrdCheckStore implements RrdCheckStore
 
     private function prepareWrite(): void
     {
-        if ($this->database->isTransactionActive()) {
-            throw new \RuntimeException('RRD check purge requires its own transaction.');
-        }
-        if (!$this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform) {
-            return;
-        }
-        if (($this->configuration->values()['collector_id'] ?? null) !== 1) {
-            throw new \RuntimeException('RRD check purge requires the primary collector.');
-        }
-        foreach (['rrdcheck', 'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_realm', 'user_auth_group_members', 'settings'] as $table) {
-            // SHOW CREATE TABLE sees a temporary table that shadows the real one.
-            $definition = $this->database->fetchNumeric('SHOW CREATE TABLE ' . $this->database->quoteIdentifier($table));
-            if ($definition === false || !is_string($definition[1] ?? null) || preg_match('/\n\) ENGINE=InnoDB\b/i', $definition[1]) !== 1) {
-                throw new \RuntimeException('RRD check purge requires transactional tables.');
-            }
-        }
-        $this->database->executeStatement('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+        PrimaryWriteGuard::prepare($this->database, $this->configuration, ['rrdcheck'], 'RRD check purge');
     }
 }

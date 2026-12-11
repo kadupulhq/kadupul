@@ -330,47 +330,6 @@ function cacti_require_post_actions(array $actions)
     cacti_require_post_request();
 }
 
-/**
- * cacti_uploaded_file_path - the temporary path of a file uploaded whole in
- *   this request, or false for a missing, partial or failed upload.
- *
- * @param string $field The form field name
- *
- * @return string|false
- */
-function cacti_uploaded_file_path($field)
-{
-    $file = $_FILES[$field] ?? null;
-
-    if (!is_array($file) || ($file['error'] ?? null) !== UPLOAD_ERR_OK
-        || !is_string($file['tmp_name'] ?? null) || $file['tmp_name'] === ''
-        || !is_uploaded_file($file['tmp_name'])) {
-        return false;
-    }
-
-    return $file['tmp_name'];
-}
-
-/**
- * cacti_upload_failed - whether a file was submitted in this request but did
- *   not arrive whole, so a caller does not fall back to older state. A field
- *   with no file chosen is not a failure.
- *
- * @param string $field The form field name
- *
- * @return bool
- */
-function cacti_upload_failed($field)
-{
-    $file = $_FILES[$field] ?? null;
-
-    if (!is_array($file) || ($file['error'] ?? null) === UPLOAD_ERR_NO_FILE) {
-        return false;
-    }
-
-    return cacti_uploaded_file_path($field) === false;
-}
-
 /* Also protect mutations dispatched by flags, mode, or method rather than action. */
 function cacti_require_post_request()
 {

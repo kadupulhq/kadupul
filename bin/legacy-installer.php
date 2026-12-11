@@ -14,6 +14,7 @@ if (PHP_SAPI !== 'cli') {
 define('IN_CACTI_INSTALL', true);
 define('KADUPUL_REDACT_DATABASE_LOGS', true);
 define('KADUPUL_THROW_DATABASE_ERRORS', true);
+require_once __DIR__ . '/worker-io.php';
 ob_start(static fn(string $buffer): string => '', 4096);
 try {
     $raw = stream_get_contents(STDIN, 65538);
@@ -52,8 +53,8 @@ try {
     $ok = false;
     $data = ['error' => $error instanceof InvalidArgumentException ? $error->getMessage() : 'Installation could not proceed. Check authorization, prerequisites and the installer log.'];
 }
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $ok = false;
 }
 print 'KADUPUL_INSTALLER_RESULT=' . json_encode(['status' => $ok ? 'ok' : 'failed', 'data' => $data], JSON_THROW_ON_ERROR) . PHP_EOL;
 exit($ok ? 0 : 1);

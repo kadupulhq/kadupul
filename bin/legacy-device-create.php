@@ -132,8 +132,8 @@ try {
 } finally {
     $audit->recordAfter($transactionStarted ? db_rollback_transaction(...) : null);
 }
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $status = 'failed';
 }
 echo 'KADUPUL_CREATE_RESULT=' . json_encode(['status' => $status, 'id' => $id]) . "\n";
 exit($status === 'ok' ? 0 : 1);

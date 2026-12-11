@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "アクセスが拒否されました。"
+"FATAL: Spike Kill method '%method%' is Invalid": "致命的エラー: Spike Kill の方法 '%method%' は無効です"
+"Graph access denied": "グラフへのアクセスが拒否されました"
+"Spike removal did not run. Check the PHP binary path setting.": "スパイク除去は実行されませんでした。PHP バイナリ パスの設定を確認してください。"
+"Spike removal outcome is unknown. Check the graph before retrying.": "スパイク除去の結果が不明です。再試行する前にグラフを確認してください。"
