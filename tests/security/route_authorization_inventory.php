@@ -369,7 +369,15 @@ function access_control_files(string $root): array
 {
     $directory = $root . '/' . CONFIG;
     // A --routes run has not booted the kernel, so the parser is not loaded yet.
-    require_once dirname(__DIR__, 2) . '/include/vendor/autoload.php';
+    // The ratchet runs the base tip's copy of this file from outside the tree,
+    // where only the inspected root has the dependencies.
+    foreach ([dirname(__DIR__, 2), $root] as $tree) {
+        if (is_file($tree . '/include/vendor/autoload.php')) {
+            require_once $tree . '/include/vendor/autoload.php';
+
+            break;
+        }
+    }
     $found    = [];
     $accepted = [];
     $sections = 0;
