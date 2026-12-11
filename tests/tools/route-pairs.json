@@ -4,6 +4,10 @@
     "symfony": "app.php/about/legacy"
   },
   {
+    "legacy": "aggregate_templates.php",
+    "symfony": "app.php/templates/aggregates/legacy"
+  },
+  {
     "legacy": "automation_networks.php",
     "symfony": "app.php/automation/networks/legacy"
   },
@@ -54,6 +58,10 @@
   {
     "legacy": "gprint_presets.php",
     "symfony": "app.php/graphing/gprint-presets/legacy"
+  },
+  {
+    "legacy": "graph_templates.php",
+    "symfony": "app.php/templates/graphs/legacy"
   },
   {
     "legacy": "host.php",

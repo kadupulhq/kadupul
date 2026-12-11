@@ -309,7 +309,7 @@ test('graph options match their golden for each scale and axis setting', functio
         'non-numeric exponent' => array(array('unit_exponent_value' => '3x'), $window),
     );
     // Exercise the form-to-renderer contract with the real RRDtool quoting path.
-    foreach (array('graphs.php', 'graph_templates.php') as $form) {
+    foreach (array('graphs.php') as $form) {
         $source = file_get_contents(dirname(__DIR__, 4) . '/' . $form);
         expect($source)->toContain("'unit_exponent_value', '^-?[0-9]+$', true, 3");
     }

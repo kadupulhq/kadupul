@@ -9,10 +9,10 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Infrastructure\Symfony\Controller;
 
-use Kadupul\Graphing\Application\Port\GraphTemplateInputAccess;
+use Kadupul\Graphing\Application\Port\GraphTemplateAccess;
 use Kadupul\Graphing\Application\Port\GraphTemplateInputCatalog;
 use Kadupul\Graphing\Application\Port\GraphTemplateInputEditor;
-use Kadupul\Graphing\Application\Query\GraphTemplateInputAccessDenied;
+use Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied;
 use Kadupul\Graphing\Domain\GraphTemplateInput;
 use Kadupul\Graphing\Domain\GraphTemplateInputColumn;
 use Kadupul\Graphing\Domain\GraphTemplateInputItem;
@@ -42,7 +42,7 @@ final class GraphTemplateInputController
     private const string DOMAIN = 'graph_template_input';
 
     #[Route('/graphing/graph-templates/{templateId}/inputs/new', name: 'graph_template_input_create', requirements: ['templateId' => '[1-9][0-9]{0,7}'], methods: ['GET', 'HEAD', 'POST'])]
-    public function create(int $templateId, Request $request, ConsoleAccess $console, GraphTemplateInputAccess $access, GraphTemplateInputCatalog $catalog, GraphTemplateInputEditor $editor, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator, LegacyConfiguration $configuration): Response
+    public function create(int $templateId, Request $request, ConsoleAccess $console, GraphTemplateAccess $access, GraphTemplateInputCatalog $catalog, GraphTemplateInputEditor $editor, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator, LegacyConfiguration $configuration): Response
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
@@ -50,7 +50,7 @@ final class GraphTemplateInputController
         }
         try {
             $actor = $access->authorize();
-        } catch (GraphTemplateInputAccessDenied $error) {
+        } catch (GraphTemplateAccessDenied $error) {
             return $this->denied($error, $translator);
         } catch (\Throwable) {
             return $this->unavailable($translator);
@@ -60,7 +60,7 @@ final class GraphTemplateInputController
     }
 
     #[Route('/graphing/graph-templates/{templateId}/inputs/{inputId}/edit', name: 'graph_template_input_edit', requirements: ['templateId' => '[1-9][0-9]{0,7}', 'inputId' => '[1-9][0-9]{0,7}'], methods: ['GET', 'HEAD', 'POST'])]
-    public function update(int $templateId, int $inputId, Request $request, ConsoleAccess $console, GraphTemplateInputAccess $access, GraphTemplateInputCatalog $catalog, GraphTemplateInputEditor $editor, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator, LegacyConfiguration $configuration): Response
+    public function update(int $templateId, int $inputId, Request $request, ConsoleAccess $console, GraphTemplateAccess $access, GraphTemplateInputCatalog $catalog, GraphTemplateInputEditor $editor, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator, LegacyConfiguration $configuration): Response
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
@@ -68,7 +68,7 @@ final class GraphTemplateInputController
         }
         try {
             $actor = $access->authorize();
-        } catch (GraphTemplateInputAccessDenied $error) {
+        } catch (GraphTemplateAccessDenied $error) {
             return $this->denied($error, $translator);
         } catch (\Throwable) {
             return $this->unavailable($translator);
@@ -78,7 +78,7 @@ final class GraphTemplateInputController
     }
 
     #[Route('/graphing/graph-templates/{templateId}/inputs/{inputId}/delete', name: 'graph_template_input_delete', requirements: ['templateId' => '[1-9][0-9]{0,7}', 'inputId' => '[1-9][0-9]{0,7}'], methods: ['GET', 'HEAD', 'POST'])]
-    public function delete(int $templateId, int $inputId, Request $request, ConsoleAccess $console, GraphTemplateInputAccess $access, GraphTemplateInputCatalog $catalog, GraphTemplateInputEditor $editor, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator, LegacyConfiguration $configuration): Response
+    public function delete(int $templateId, int $inputId, Request $request, ConsoleAccess $console, GraphTemplateAccess $access, GraphTemplateInputCatalog $catalog, GraphTemplateInputEditor $editor, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator, LegacyConfiguration $configuration): Response
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
@@ -86,7 +86,7 @@ final class GraphTemplateInputController
         }
         try {
             $actor = $access->authorize();
-        } catch (GraphTemplateInputAccessDenied $error) {
+        } catch (GraphTemplateAccessDenied $error) {
             return $this->denied($error, $translator);
         } catch (\Throwable) {
             return $this->unavailable($translator);
@@ -106,7 +106,7 @@ final class GraphTemplateInputController
             try {
                 $editor->remove($actor->id, $templateId, $inputId, self::text($form->get('revision')->getData()));
                 return new RedirectResponse(self::templateUrl($templateId, $configuration), 303, self::HEADERS);
-            } catch (GraphTemplateInputAccessDenied $error) {
+            } catch (GraphTemplateAccessDenied $error) {
                 return $this->denied($error, $translator);
             } catch (\InvalidArgumentException $error) {
                 $status = 409;
@@ -172,7 +172,7 @@ final class GraphTemplateInputController
                     $input === null ? null : self::text($form->get('revision')->getData()),
                 );
                 return new RedirectResponse(self::templateUrl($templateId, $configuration), 303, self::HEADERS);
-            } catch (GraphTemplateInputAccessDenied $error) {
+            } catch (GraphTemplateAccessDenied $error) {
                 return $this->denied($error, $translator);
             } catch (\InvalidArgumentException $error) {
                 $message = $error->getMessage();
@@ -239,7 +239,7 @@ final class GraphTemplateInputController
         return is_string($value) ? $value : '';
     }
 
-    private function denied(GraphTemplateInputAccessDenied $error, TranslatorInterface $translator): Response
+    private function denied(GraphTemplateAccessDenied $error, TranslatorInterface $translator): Response
     {
         return new Response($translator->trans('Access denied.', [], self::DOMAIN), $error->unauthenticated ? 401 : 403, self::HEADERS);
     }

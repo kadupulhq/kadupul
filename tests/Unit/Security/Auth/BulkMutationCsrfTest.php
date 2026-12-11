@@ -73,12 +73,12 @@ PHP;
 
 // sites.php, host.php, links.php, color.php, color_templates.php,
 // gprint_presets.php, vdef.php, cdef.php, automation_templates.php,
-// automation_snmp.php, automation_networks.php, host_templates.php, automation_devices.php, data_source_profiles.php, data_queries.php and data_debug.php use Symfony; their framework and HTTP tests
+// automation_snmp.php, automation_networks.php, host_templates.php, aggregate_templates.php, automation_devices.php, data_source_profiles.php, data_queries.php and data_debug.php use Symfony; their framework and HTTP tests
 // cover POST/CSRF rejection and GET navigation.
 test('bulk controllers reject unprotected confirmation requests before dispatch', function ($controller, $method, $token, $action, $status) {
     expect(runBulkMutationRequest($this, $controller, $method, $token, $action))->toBe('STATUS:' . $status);
 })->with(array(
-    'aggregate_graphs.php', 'aggregate_templates.php',
+    'aggregate_graphs.php',
     'automation_graph_rules.php',
     'automation_tree_rules.php',
     'data_sources.php', 'data_templates.php',
