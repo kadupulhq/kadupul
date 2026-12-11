@@ -6,6 +6,7 @@ Route facts come from a JSON file, so each case controls exactly what the
 kernel would have reported. The --facts cases run the real attribute and
 token reading against fixture controllers.
 """
+import hashlib
 import json
 import os
 import subprocess
@@ -208,6 +209,41 @@ class RouteAuthorizationInventoryTest(unittest.TestCase):
             with self.subTest(case=case):
                 self.assertFails(run(changes=changes), message)
         self.assertEqual(run(changes={name: firewall + key + deny, 'config/services.yaml': 'services:\n    security: ~\n'}).returncode, 0)
+        # The accepted file must hold the only security section, so nothing can switch its firewall off.
+        off = 'security:\n    firewalls:\n        api: { security: false }\n'
+        for case, changes in {
+            'a when@ section': {name: firewall + key + deny + 'when@prod:\n    ' + off.replace('\n    ', '\n        ')},
+            'a second packages file': {name: firewall + key + deny, 'config/packages/zz.yaml': off},
+            'an environment directory': {name: firewall + key + deny, 'config/packages/prod/security.yaml': off},
+            'a file outside packages': {name: firewall + key + deny, 'config/services.yaml': off},
+            'a rule key': {name: firewall + '    rule:\n' + deny + key + deny},
+            'a PHP file naming security': {name: firewall + key + deny, 'config/packages/zz.php': "<?php return ['security' => []];\n"},
+            'an environment directory holding the rule': {'config/packages/test/security.yaml': firewall + key + deny},
+        }.items():
+            with self.subTest(case=case):
+                self.assertFails(run(changes=changes), message)
+        self.assertEqual(run(changes={name: firewall + key + deny, 'config/services.yaml': 'services:\n    security: ~\n'}).returncode, 0)
+
+    def test_other_access_control_needs_the_classifier_to_pin_the_file(self):
+        message = 'configures access_control, which this inventory does not credit yet'
+        name, classifier = 'config/packages/security.yaml', 'tests/security/classify_entry_points.php'
+        text = 'security:\n    firewalls:\n        main: { pattern: ^/ }\n    access_control:\n        - { path: ^/login$, roles: PUBLIC_ACCESS }\n'
+        digest = hashlib.sha256(text.encode()).hexdigest()
+        pin = "<?php const A = [\n    '%s' => '%s',\n];\n"
+        self.assertEqual(run(changes={name: text, classifier: pin % (name, digest)}).returncode, 0)
+        self.assertEqual(run(changes={name: text, classifier: (pin % (name, digest)) * 2}).returncode, 0)
+        self.assertFails(run(changes={name: text}), message)
+        self.assertFails(run(changes={name: text, classifier: pin % (name, '0' * 64)}), message)
+        self.assertFails(run(changes={name: text, classifier: pin % (name, digest) + pin % (name, '0' * 64)}), message)
+        self.assertFails(run(changes={name: text + '# edited\n', classifier: pin % (name, digest)}), message)
+        self.assertFails(run(changes={name: text, classifier: "<?php // '%s' => '%s',\n" % (name, digest)}), message)
+        self.assertFails(run(changes={name: text, classifier: pin % (name, digest), 'config/packages/zz.yaml': 'security:\n    firewalls:\n        main: { security: false }\n'}), message)
+        # The pin covers security.yaml only, one top-level key only.
+        other = 'config/packages/extra.yaml'
+        moved = text.replace('security:', 'other:', 1)
+        self.assertFails(run(changes={other: moved, classifier: pin % (other, hashlib.sha256(moved.encode()).hexdigest())}), message)
+        twice = text + 'when@prod:\n    security:\n        access-control:\n            - { path: ^/, roles: PUBLIC_ACCESS }\n'
+        self.assertFails(run(changes={name: twice, classifier: pin % (name, hashlib.sha256(twice.encode()).hexdigest())}), message)
 
     def test_missing_or_malformed_inputs_fail(self):
         self.assertFails(run(baseline=None), 'cannot read')

@@ -950,6 +950,75 @@ effects. The current hook inventory is useful source evidence, not that runtime
 characterization. Keep hook ownership in the existing path until the full
 handoff contract is tested.
 
+## ADR 0015 stage b: sign-in firewall
+
+The `main` firewall in `config/packages/security.yaml` signs local accounts in
+with `LocalLoginAuthenticator`, logs out on a POST to `/logout` and changes
+passwords at `/account/password`. `SessionFirewallRoutes` matches nothing
+unless `kadupul.security.session_firewall` is true, and the routes are
+configured only under `when@test`, so production keeps the native login until
+stage e. `SessionFirewallSession` attaches a Symfony session only to the four
+sign-in paths; every other route keeps running without one, as before.
+
+Kept from the native login, in its order: the expired lockout is recovered, a
+locked account is refused before its password is checked, a disabled account
+is refused without counting a failure, an unknown account costs a dummy hash,
+an empty or wrong password counts toward `secpass_lockfailed`, and a verified
+password still passes `secpass_forceold` and `auth_user_has_access()`. Every
+attempt, a throttled one included, takes the `auth_login_timing_floor_ms`
+floor, including a request that ends in an unexpected error. `user_log` rows, AUTH log lines and the `login_opts` landing page match
+the native ones. The rate limiter answers 429 with `Retry-After` and never
+writes the lockout columns or `user_log`.
+
+Before stage e enables this firewall outside the test environment:
+
+- The `password_change` CSRF ID is checked statelessly, with mandatory
+  same-origin evidence, because only the test environment configures a
+  session. It must become session-bound through the shared CSRF scheme
+  (PR #1616) before cut-over.
+- `kadupul.security.session_storage_factory` must get `use_cookies` off, a
+  session name distinct from the native session's, a chosen save handler and
+  the `Secure` flag behind TLS-terminating proxies.
+
+Intentional differences:
+
+- A password change keeps the current session under a new ID; the native
+  page ended it. Other sessions end through the credential generation.
+- A `login_opts` value with no landing page lands on the default page instead
+  of a blank response. The `login_options_navigate` hook becomes a
+  `LoginSuccessEvent` listener in the events stage.
+- The rate-limited and expired-form refusals have their own messages in the
+  `authentication` translation domains.
+- Returning to the requested page after login checks only that it is a local
+  path below the installation; the page itself still checks its realm. The
+  native redirect also tested `api_user_realm_auth()` first.
+- An account that may no longer change its password, or whose record is gone,
+  is told so on a GET of the password page; only a POST with a valid token ends
+  the session, as the native page did on every request.
+- A counted wrong password writes the "Local Login Failed" AUTH line once; the
+  native login wrote it twice. A wrong current password on the password page
+  writes the lockout progress lines but no "Local Login Failed" line.
+- `AuthenticateLocalUser`, which only tests construct, now sees complexity as
+  always enforced, like `secpass_check_pass()`; sign-in admission goes through
+  `AdmitLocalLogin`, which still honours `secpass_forceold`.
+
+### Services for other batches
+
+| Need | Service |
+| --- | --- |
+| Verify or hash a password | `Application\Port\PasswordVerifier` (`verify`, `hash`, `needsRehash`) |
+| Complexity rules and messages | `PasswordCredentialStore::complexityPolicy()` with `Domain\PasswordComplexity` |
+| Password history | `PasswordCredentialStore::passwordHistoryDepth()` and `passwordHistory()` |
+| Change a password and end other sessions | `Application\Command\ChangePassword` |
+| Count a failed attempt and lock | `Application\Command\RecordLocalLoginFailure` |
+| Recover an expired lock, test a lock | `Application\Command\RecoverExpiredLockout`, `Application\Query\IsAccountLocked` |
+| Admission after a verified password | `Application\Command\AdmitLocalLogin` |
+| `user_log` rows | `Application\Port\LoginActivity::recordAttempt()` |
+
+Inside the kernel the lockout ports resolve to the DBAL adapters
+(`DbalAccountLockout`, `DbalAccountLockoutFailure`); native pages keep the
+native adapters.
+
 ## Logout presentation verification (historical source snapshot)
 
 PHP 8.4.25 through mise passes 80 Symfony cases / 213,314 assertions and 22 native

@@ -43,6 +43,8 @@ final class DbalAdaptersTest extends TestCase
             failed_attempts INTEGER NOT NULL DEFAULT 0,
             lastfail INTEGER NOT NULL DEFAULT 0,
             lastlogin INTEGER NOT NULL DEFAULT -1,
+            lastchange INTEGER NOT NULL DEFAULT -1,
+            password_history TEXT NOT NULL DEFAULT "-1",
             full_name TEXT NOT NULL DEFAULT "",
             email_address TEXT NOT NULL DEFAULT ""
         )');
@@ -89,7 +91,6 @@ final class DbalAdaptersTest extends TestCase
         $this->database->insert('user_auth_cache', ['user_id' => 9, 'hostname' => '127.0.0.1', 'last_update' => '2026-11-26 00:00:00', 'token' => 'tok']);
         $this->database->insert('settings', ['name' => 'secpass_lockfailed', 'value' => '4']);
         $this->database->insert('settings', ['name' => 'secpass_unlocktime', 'value' => '30']);
-        $this->database->insert('settings', ['name' => 'secpass_forcecomplex', 'value' => 'on']);
 
         $store = new DbalPasswordCredentialStore($this->database);
         $account = $store->findLocalAccountByUsername('bob');

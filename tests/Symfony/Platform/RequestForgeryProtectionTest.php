@@ -229,7 +229,8 @@ final class RequestForgeryProtectionTest extends TestCase
                 foreach ($uses as $use) {
                     preg_match_all("/'([a-z_-]+)'( \\.)?/", $use[1] !== '' ? $use[1] : "'" . $use[2] . "'", $ids, PREG_SET_ORDER);
                     foreach ($ids as $id) {
-                        if ($id[1] === CsrfTokenIds::PAGE) {
+                        // The page, password-change and second-factor tokens are session-bound on purpose.
+                        if (in_array($id[1], [CsrfTokenIds::PAGE, CsrfTokenIds::PASSWORD_CHANGE, CsrfTokenIds::TWO_FACTOR], true)) {
                             continue;
                         }
                         $found++;

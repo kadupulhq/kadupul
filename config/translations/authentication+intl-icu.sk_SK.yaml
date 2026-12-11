@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Príliš veľa pokusov o prihlásenie. Počkajte {count, plural, one {{number} minútu} few {{number} minúty} many {{number} minúty} other {{number} minút}} a skúste to znova."

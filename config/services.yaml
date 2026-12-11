@@ -29,6 +29,8 @@ parameters:
     # 4800), or it would kill the worker while the child is still inside its
     # own deadline. 3 * 4800 + 600. default_dsn adds 600 for redeliver_timeout.
     kadupul.boost.partition_timeout: 15000
+    # ADR 0015 stage b: the session firewall and its routes stay off until stage e1.
+    kadupul.security.session_firewall: false
 
 services:
     _defaults:
@@ -147,6 +149,11 @@ services:
     Kadupul\Platform\Infrastructure\Legacy\InstallerTableConversion:
         public: true
 
+    # ADR 0015 stage b: the session of the session firewall; replaced in the
+    # test environment, unused while kadupul.security.session_firewall is false.
+    kadupul.security.session_storage_factory:
+        class: Symfony\Component\HttpFoundation\Session\Storage\NativeSessionStorageFactory
+
     Kadupul\IdentityAccess\Infrastructure\:
         resource: '../src/IdentityAccess/Infrastructure/'
         # Native workers construct this policy with their exact mutation PDO.
@@ -154,8 +161,11 @@ services:
 
     Kadupul\IdentityAccess\Domain\PasswordComplexity: ~
 
+    # The legacy login builds these with the native adapters itself; container
+    # callers run inside the kernel and use the DBAL ones.
     Kadupul\IdentityAccess\Application\Command\RecoverExpiredLockout: ~
     Kadupul\IdentityAccess\Application\Command\RecordLocalLoginFailure: ~
+    Kadupul\IdentityAccess\Application\Command\AdmitLocalLogin: ~
     Kadupul\IdentityAccess\Application\Command\TransitionAuthenticationSession: ~
     Kadupul\IdentityAccess\Application\Port\AuthenticationTransitionAccounts:
         alias: Kadupul\IdentityAccess\Infrastructure\Legacy\NativeAuthenticationTransitionAccounts
@@ -164,13 +174,13 @@ services:
     Kadupul\IdentityAccess\Application\Port\Clock:
         alias: Kadupul\IdentityAccess\Infrastructure\Symfony\IdentityAccessClock
     Kadupul\IdentityAccess\Application\Port\AccountLockoutFailure:
-        alias: Kadupul\IdentityAccess\Infrastructure\Legacy\NativeAccountLockoutFailure
+        alias: Kadupul\IdentityAccess\Infrastructure\Persistence\DbalAccountLockoutFailure
     Kadupul\IdentityAccess\Application\Port\AccountLockoutRecovery:
-        alias: Kadupul\IdentityAccess\Infrastructure\Legacy\NativeAccountLockoutRecovery
+        alias: Kadupul\IdentityAccess\Infrastructure\Persistence\DbalAccountLockout
 
     Kadupul\IdentityAccess\Application\Query\IsAccountLocked: ~
     Kadupul\IdentityAccess\Application\Port\AccountLockoutStatus:
-        alias: Kadupul\IdentityAccess\Infrastructure\Legacy\NativeAccountLockoutStatus
+        alias: Kadupul\IdentityAccess\Infrastructure\Persistence\DbalAccountLockout
 
     Kadupul\IdentityAccess\Application\Command\ApplyLocalLoginPolicy: ~
     Kadupul\IdentityAccess\Application\Port\LocalLoginPolicy:
@@ -1026,7 +1036,12 @@ services:
         alias: Kadupul\Collection\Application\UseCase\InvalidatePollerCache
 
 when@test:
+    parameters:
+        kadupul.security.session_firewall: true
     services:
+        kadupul.security.session_storage_factory:
+            class: Symfony\Component\HttpFoundation\Session\Storage\MockFileSessionStorageFactory
+            arguments: ['%kernel.cache_dir%/sessions']
         test.platform.database_target:
             alias: Kadupul\Platform\Contract\DatabaseTarget
             public: true

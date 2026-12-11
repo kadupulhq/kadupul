@@ -109,7 +109,10 @@ firewall's `pattern` as its path and `IS_AUTHENTICATED_FULLY` as its role
 (ADR 0015, decision 12): it can only deny, and no route is credited for it.
 The file may hold no other `access_control` key, in any environment section
 or spelling, and it must hold the only `security` section under `config/`, so
-no environment or second file can switch that firewall off. A public route needs a reason, and a new
+no environment or second file can switch that firewall off. Rules that do more, such as the sign-in firewall's, pass only
+in `config/packages/security.yaml` while the entry-point classifier pins that
+file's digest, so changing one takes a reviewed change to the classifier; a
+route such a rule opens still needs its public row. A public route needs a reason, and a new
 public route must also be recorded as anonymous by the entry-point
 classifier, which pins reviewed code by digest.
 

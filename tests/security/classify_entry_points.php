@@ -139,7 +139,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php' => '0d7782b359b446f8c03ec2b7c02d07d482c3fdccf49428c10b460380815bb60d',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php' => '682f08fe072fb22a422919a8805f54618574506d7e18e3dff396b44562e2e91f',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenManagerConfiguration.php' => '494cc5926eff7d2a0ce2da8af7e1f3082be1f58bfe1e4e65108e9ce8490f4cac',
-    'config/services.yaml' => 'f127efd1a722f99c47abc8a3fb260a8f301697e4da53f69aa2828b92ac251753',
+    'config/services.yaml' => 'c2304ff84a58216be668967c2057e3fe5d1202c1751bf0f8d8d3f5b48ef6f88b',
     'bin/legacy-installer.php' => '2dd7e716d0034718c1cc8bb351605125e2820101279929ed8bdfb4764d411a19',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => 'ab3dfe5d24d3299fa812959cedbae0371f7fa5091ad45dd607f23b27bd378f78',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
@@ -173,7 +173,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106',
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => 'f127efd1a722f99c47abc8a3fb260a8f301697e4da53f69aa2828b92ac251753',
+    'config/services.yaml' => 'c2304ff84a58216be668967c2057e3fe5d1202c1751bf0f8d8d3f5b48ef6f88b',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -322,7 +322,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '772346742252566b3d5103159b0ed20d8bfa74d68c9337b286204942524d9b07',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
-    'config/services.yaml' => 'f127efd1a722f99c47abc8a3fb260a8f301697e4da53f69aa2828b92ac251753',
+    'config/services.yaml' => 'c2304ff84a58216be668967c2057e3fe5d1202c1751bf0f8d8d3f5b48ef6f88b',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -2339,7 +2339,7 @@ function authenticated_access_adapter(string $root): string
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
     'config/packages/framework.yaml' => '275a649640310a501c711633ae3e3d1aa00519446981d1fedbbb8ed7359192d4',
-    'config/packages/security.yaml' => '8a123962ae386cb607df22049e8a091d8a5eb8c46551cc75fbda1a0387390799',
+    'config/packages/security.yaml' => '045d51751c92f8ef6785e0c8d68f0337e97c38388eb378cb3cc196fa5a059f53',
     'config/routes.yaml' => '54dbc3111840f6a89de8e4efc10bb58afc5facb67675f2caeeb9f66f734b6303',
     'src/Kernel.php' => '06d4d69cc5d4ed412a706bf7987eb8b6ce2d75853a1d9fc306fe6498cab0f477',
     'src/IdentityAccess/Application/Query/CurrentActor.php' => '30e90e34b52f2112794ae68c894fc3fb8ff599ff75fe0d49a90727de153f7a73',
@@ -2425,6 +2425,51 @@ const NATIVE_SESSION_FIREWALL_ROUTES = [
     'platform_about' => ['src/Platform/Infrastructure/Symfony/Controller/AboutController.php', '/about'],
     'platform_about_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php', '/about/legacy'],
 ];
+
+// ADR 0015 stage b sign-in firewall. The routes are served only while
+// kadupul.security.session_firewall is true (the test environment until
+// stage e); the pins cover the authenticator, its gate and the controllers.
+const SIGN_IN_FIREWALL_SOURCES = [
+    'config/routes/identity_access_security.yaml' => '682fb2f6780c6a41c4aaa3eb9f5a20548f52ce67a1e95f939ed020b5294de3a7',
+    'config/services.yaml' => 'c2304ff84a58216be668967c2057e3fe5d1202c1751bf0f8d8d3f5b48ef6f88b',
+    'config/packages/security.yaml' => '045d51751c92f8ef6785e0c8d68f0337e97c38388eb378cb3cc196fa5a059f53',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/AuthenticationGate.php' => 'afd133309c34ed55e644142aa8c3cee054f1e29942a72072f1677d936e94b38e',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/ClientAddress.php' => '7b8f6268253544dfeb1b6dbec0524d8b5fa958ce61345fa623af3e07d1f86921',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/LoginPage.php' => 'b23e7d56f2927666fae772ada88cbc4851af8331bae5752338b39a755b0a8cf8',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/LoginRedirect.php' => '41ddaeb00b0503770a5aaf0afdb96e623f3ec18bcdfe57b8943002e42929bee8',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/LoginThrottlingLimiter.php' => 'ec61307e9ec1fab1b6e9621aaffaea73f813e2b8128752d5603cb991dc3ffee2',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/LoginTimingFloor.php' => '662563dc6c5426310ede9491e1e83d362e311c8887d9b05492cd85aab6d242d1',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/LocalLoginAuthenticator.php' => '32fcbf8500135df3aae2a37fa9a794c56b97983022866954613698584fdf13e3',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/SessionFirewallRoutes.php' => 'e221dc1ea0fa2e666d930133f9fb914513572754948835c739466969dce4c45e',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/SessionFirewallSession.php' => '98399b281d97b2378db76ac4084a65f202cfbf1d4524a8d9e5a3740afccaa7e0',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/Controller/LoginController.php' => 'b9d9192992b5a95fb38dbd8b89abd5003eb2f225b3b79b71c0fc51924482b996',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/Controller/LogoutController.php' => '6e9c6973838d0ff003be51c7f0142d65c76e284de0431a5705bb2b9300830e8b',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/Controller/PasswordChangeController.php' => '7f4d44fa3dd16bdaab2d4ffd52bce05f71feabc502e832b1ab46e39aab86fdf6',
+];
+
+/** @var array<string, array{0: string, 1: string, 2: string, 3: string}> */
+const SIGN_IN_FIREWALL_ROUTES = [
+    'identity_login' => ['src/IdentityAccess/Infrastructure/Symfony/Security/Controller/LoginController.php', '/login', '__invoke',
+        'anonymous-allowed: sign-in form; LocalLoginAuthenticator checks CSRF, rate limit and lockout before the password'],
+    'identity_logout_confirm' => ['src/IdentityAccess/Infrastructure/Symfony/Security/Controller/LogoutController.php', '/logout/confirm', 'confirm',
+        'anonymous-allowed: confirmation form only; no session mutation'],
+    'identity_logout' => ['src/IdentityAccess/Infrastructure/Symfony/Security/Controller/LogoutController.php', '/logout', 'logout',
+        'Symfony logout listener; CSRF before session invalidation'],
+    'identity_password' => ['src/IdentityAccess/Infrastructure/Symfony/Security/Controller/PasswordChangeController.php', '/account/password', '__invoke',
+        'signed-in account (IS_AUTHENTICATED); CSRF before mutation; no realm required'],
+];
+
+function sign_in_firewall_reviewed(string $root): bool
+{
+    foreach (SIGN_IN_FIREWALL_SOURCES as $relative => $hash) {
+        $path = $root . '/' . $relative;
+        if (!is_file($path) || hash_file('sha256', $path) !== $hash) {
+            return false;
+        }
+    }
+
+    return native_session_firewall_reviewed($root);
+}
 
 // Routes decided by Symfony Security voters behind the native session firewall:
 // route name => [controller, path, grant, action method]. The firewall is reviewed
@@ -4982,6 +5027,15 @@ function symfony_routes(string $root, array $files): array
                             $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:platform_installer' : 'unknown',
                                 $valid ? $route['detail'] . '; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at ' . $review
                                     : 'native installer authentication handoff changed or is incomplete'];
+                            continue;
+                        }
+                        if (isset(SIGN_IN_FIREWALL_ROUTES[$route['name']])) {
+                            [$controller, $routePath, $action, $grant] = SIGN_IN_FIREWALL_ROUTES[$route['name']];
+                            $valid = $path === $controller && $route['path'] === $routePath
+                                && $method->name->toString() === $action && sign_in_firewall_reviewed($root);
+                            $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:' . $route['name'] : 'unknown',
+                                $valid ? $route['detail'] . '; Symfony Security session firewall; ' . $grant
+                                    : 'sign-in firewall handoff changed or is incomplete'];
                             continue;
                         }
                         if (isset(NATIVE_SESSION_FIREWALL_ROUTES[$route['name']]) && is_file($root . '/config/packages/security.yaml')) {

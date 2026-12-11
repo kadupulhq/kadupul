@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# ADR 0015 stage b: reachable only in the test environment until stage e1.
+when@test:
+    identity_access_security:
+        resource:
+            path: ../../src/IdentityAccess/Infrastructure/Symfony/Security/Controller/
+            namespace: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\Controller
+        type: attribute
