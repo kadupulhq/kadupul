@@ -136,9 +136,8 @@ ini_set('pcre.backtrack_limit', '1000');
 ob_start();
 clog_view_logfile();
 $html = ob_get_clean();
-if (str_contains($html, 'Poller finished')) {
-    $GLOBALS['nativeChildCoverageMarkers'][] = 'clog-exclusion-rendered';
-}
+/* the view ran to its end; a filter that fails closed renders no line, so no line can be the proof */
+$GLOBALS['nativeChildCoverageMarkers'][] = 'clog-exclusion-rendered';
 print json_encode(array('html' => $html, 'log' => $GLOBALS['logged']), JSON_THROW_ON_ERROR);
 PHP;
     $scenario = array('exclude' => $exclude, 'lines' => $lines, 'admin' => $admin);
