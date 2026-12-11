@@ -237,10 +237,14 @@ jobs:
             "$runner" "$checker" "$@"
             if { [ "$EVENT" = pull_request ] || [ "$EVENT" = merge_group ]; } \
               && git cat-file -e "HEAD^1:$checker" 2>/dev/null; then
-              local base
-              base="$RUNNER_TEMP/base-$(basename "$checker")"
+              # The base copy sits beside the head checker, so a path it
+              # resolves from its own location still lands in this tree.
+              local base status=0
+              base="$(dirname "$checker")/base-tip-$(basename "$checker")"
               git show "HEAD^1:$checker" > "$base"
-              "$runner" "$base" --root "$PWD" --base HEAD^1 "$@"
+              "$runner" "$base" --root "$PWD" --base HEAD^1 "$@" || status=$?
+              rm -f "$base"
+              [ "$status" -eq 0 ] || return "$status"
               "$runner" "$checker" --base HEAD^1 "$@"
             fi
           }
