@@ -114,7 +114,7 @@ msgstr "Dhammaan Shayyada"
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Mid kasta"
 
@@ -142,7 +142,7 @@ msgstr "Nadiifi"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Nadiifi Miirayaasha"
 
@@ -200,7 +200,7 @@ msgstr "Ka abuur Isugeyn Cusub Isugeynno kale"
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Caadi ah"
 
@@ -219,7 +219,7 @@ msgstr "Tirtir Jaantuska/Jaantusyada"
 msgid "Destination Branch:"
 msgstr "Laanta Hadafka:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Faahfaahinta"
 
@@ -250,7 +250,7 @@ msgstr "Cinwaanka Jaantuska"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Jaantusyada"
 
@@ -280,7 +280,7 @@ msgstr "Si loogu raro Jaantusyada Isugeynta ee hoose inay isticmaalaan Qaab Isug
 msgid "Included in Aggregate"
 msgstr "Ku jira Isku-darka"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Shayyada"
 
@@ -315,7 +315,7 @@ msgstr "Jaantusyo Lama Helin"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Midna"
 
@@ -376,14 +376,14 @@ msgstr "Ku noqo"
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Raadi"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Deji/Cusboonaysii Miirayaasha"
 
@@ -402,7 +402,7 @@ msgstr "Cabbirka"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Qaab-dhismeed"
 
@@ -676,7 +676,7 @@ msgid "Email Address"
 msgstr "Cinwaanka Iimaylka"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Magaca Buuxa"
 
@@ -771,7 +771,7 @@ msgstr "Wax ka beddel Dejinta Xeerka"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Hawlgal"
 
@@ -865,6 +865,166 @@ msgstr "Xulashada Xeerka Geedka [wax ka beddel: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Waxaa gacan ahaan loogu daray isdhexgalka otomaatiga qalabka."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "Tirakoobka Ilaha Xogta waa la nadiifiyay."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Wuxuu u oggolaanayaa Maamulayaasha inay baaraan diiwaanka isticmaalaha.  Maamulayaashu waxay sidoo kale shaandhayn karaan oo dhoofin karaan diiwaanka."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Wuxuu u oggolaanayaa Maamulayaasha inay maamulaan qaateyaasha ogeysiisyada SNMP."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Qalabka Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Nadiifi Diiwaanka Isticmaalaha"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Qalabka Tirakoobka Ilaha Xogta"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Qalabka Nidaamka Kadupul"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Bogga taageerada farsamo ee Kadupul.  Waxaa isticmaala horumariyayaasha iyo shaqaalaha taageerada farsamo si ay uga caawiyaan dhibaatooyinka ka jira Kadupul.  Waxaa ku jira hubinta dhibaatooyinka dejinta ee caadiga ah."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Maamulka Diiwaanka"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "FIIRO GAAR AH: Nidaamyada waaweyn, amarkani wuxuu qaadan karaa dhowr daqiiqo ilaa saacado si uu u dhammaado, sidaas darteedna waa inaan laga socodsiin UI-ga Kadupul.  Waxaad si fudud uga socodsiin kartaa 'php -q cli/rebuild_poller_cache.php --help' khadka taliska si aad u hesho macluumaad dheeraad ah."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Maamulka Kaydka Ururiyaha"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Faaruqi Tirakoobka Ilaha Xogta"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Nadiifi Diiwaanka Ogeysiisyada"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "Qalabka RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "Hubiyaha Faylka RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "Nadiifiyaha Faylasha RRD"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Dib u Dhis Kaydka Ururiyaha"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Dib u Dhis Kaydka Kheyraadka"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Dib u Dhis Kaydka Wakiilka SNMP"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "Qalabka Wakiilka SNMP"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "Qaatayaasha Ogeysiisyada SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Taageerada Farsamada"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "Kaydka Weydiinta Xogta wuxuu kaydiyaa macluumaadka laga soo ururiyay noocyada gelinta Weydiinta Xogta. Qiimaha meelahan laga helo waxaa lagu adeegsan karaa meesha qoraalka ee Jaantusyada ee Sharraxaadda (Legends), Calaamadaha Tooska ah, iyo GPRINT iyo sidoo kale CDEF."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Diiwaanka Kadupul wuxuu kaydiyaa tirokoobka, khaladaadka iyo fariimaha kale iyadoo ku xiran dejinta nidaamka.  Macluumaadkan waxaa loo isticmaali karaa in lagu aqoonsado dhibaatooyinka xog-uruuriyaha iyo barnaamijka."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "Kaydka Ururiyaha dib ayaa loo abuuri doonaa haddii aad doorato ikhtiyaarkan. Adeegso ikhtiyaarkan oo keliya haddii kaydka xogtu burburo oo aad la kulmayso dhibaatooyin burburka ka dib adigoo hore u socodsiiyay qalabka dayactirka kaydka xogta.  Haddii kale, haddii aad dhibaato kala kulmayso Qalab gaar ah, si fudud dib ugu kaydi Qalabkaas si aad dib ugu dhisto Kaydkiisa Ururiyaha.  Waxaa sidoo kale jira amar u dhigma oo laga bixiyo khadka amarka (CLI) kaas oo lagula talinayo nidaamyada waaweyn."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "Kaydka SNMP waa la nadiifin doonaa oo dib ayaa loo abuuri doonaa haddii aad doorato ikhtiyaarkan. Ogow inay qaadanayso wareeg kale oo ururiye ah si buuxda loogu soo celiyo kaydka SNMP."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Tani waa xogta loo gudbiyo ururiyaha mar kasta oo uu shaqeeyo. Xogtan waxaa markaa la fuliyaa/fasiraa, natiijooyinkana waxaa lagu shubaa faylasha RRD si jaantusyo looga sameeyo ama kaydka xogta si loo soo bandhigo."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Doorashadan liiska ahi waxay kuu oggolaanaysaa inaad aragto dhacdooyinkii ugu dambeeyay ee uu maamulay Wakiilka SNMP ee la xiriira qaateyaasha ogeysiisyada ee diiwaangashan."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Doorashadan liiska ahi waxay kuu oggolaanaysaa inaad aragto dejimaha kala duwan ee boost iyo tirakoobka la xiriira habaynta Boost ee hadda shaqaynaysa."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Doorashadan liiska ahi waxay ka faaruqin doontaa dhammaan Tirakoobka Ilaha Xogta ee jira Kaydka Xogta.  Haddii Tirakoobka Ilaha Xogta la daaro, Tirakoobka Ilaha Xogtu wuxuu bilaabi doonaa ururinta mar kale wareegga xiga ee Ururiyaha Xogta."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Tani waxay muujinaysaa dhammaan walxaha uu maamulo Wakiilka SNMP."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Adeegso qalabkan si aad u muujiso dhibaatooyinka faylasha rrd ee maqan ama qiimayaasha ka maqan faylasha rrd. Waxaad u baahan tahay inaad ka daarto rrdcheck gudaha Habaynta->Dejinta->Xogta"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Eeg Xaaladda Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Eeg Kaydka Ku-meel-gaarka ah ee Weydiinta Xogta"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Eeg Kaydka Poller-ka"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Eeg Kaydka Ku-meel-gaarka ah ee Wakiilka SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Eeg Diiwaanka Ogeysiisyada Wakiilka SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Eeg Diiwaanka Isticmaalaha"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Marka la adeegsanayo Xog-uruuriyayaal badan gudaha Kadupul, Kadupul waxay isku dayi doontaa inay ilaaliso xaaladda faylasha muhiimka ah ee dhammaan Xog-uruuriyayaasha.  Tani waxay ka kooban tahay dhammaan faylasha aasaasiga ah ee mareegaha iyo qalab-kordhinta (plugins) ee aan la xiriirin rakibidda.  Marka aad khasabto dib-u-dhisidda Kaydka Kheyraadka (Resource Cache), Kadupul waxay nadiifin doontaa Kaydka Kheyraadka ee maxalliga ah, ka dibna dib ayay u dhisi doontaa marka xigta ee xog-uruuriyuhu bilaabmo sida qorsheysan.  Tani waxay ku kicin doontaa dhammaan Xog-uruuriyayaasha Fog inay dib u hubiyaan faylasha mareegahooda iyo qalab-kordhintooda si ay isugu waafaqaan."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Marka aad ka tirtirto Ilaha Xogta gudaha Kadupul, faylasha RRD ee u dhigma si toos ah looma saaro.  Isticmaal qalabkan si aad u fududeyso ka saarista faylashan duugga ah."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1200,7 +1360,7 @@ msgstr "Isugeynno"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "Dhammaan"
 
@@ -1282,12 +1442,12 @@ msgstr "Shayga Isha Xogta %s"
 msgid "Data Source Item Fields"
 msgstr "Goobaha Shayga Isha Xogta"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Magaca Isha Xogta"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Ilaha Xogta"
 
@@ -1337,7 +1497,6 @@ msgstr[1] "Tirtir dhammaan <strong>Jaantusyada</strong> ee tixraacaya Ilahan Xog
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "Qalabka"
 
@@ -1359,7 +1518,7 @@ msgstr "Hawl-gab ka dhig Isha Xogta."
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "Hawlgab"
 
@@ -1469,7 +1628,6 @@ msgstr "Qaab-dhismeedka Xogta ee La Doortay"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-#: utilities.php
 msgid "Status"
 msgstr "Xaaladda"
 
@@ -1919,7 +2077,7 @@ msgstr "[ Liiska Jaantuska Gaarka ah waa la Dabaqay - Ka Shaandhee LIISKA ]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Liiska Jaantuska Gaarka ah waa la Dabaqay - Waxaa laga Shaandheynayaa Liiska ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Taariikh"
 
@@ -2339,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Jaantusyo Cusub oo loogu talagalay [ Dhammaan Qalabka ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Safafka"
 
@@ -2792,7 +2950,7 @@ msgstr "Otomaatigga"
 msgid "Base Graph Order"
 msgstr "Kala-horreynta Aasaasiga ah ee Jaantuska"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Xaaladda Boost"
 
@@ -2851,10 +3009,6 @@ msgstr "Kalaasik"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Nadiifi Diiwaanka"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Nadiifi Diiwaanka Isticmaalaha"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3139,7 +3293,7 @@ msgid "Device Templates"
 msgstr "Qaab-dhismeedyada Qalabka"
 
 #: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Qalabka"
 
@@ -3642,10 +3796,6 @@ msgstr "Liis garee Faylasha aan la isticmaalin"
 msgid "Load Balancer"
 msgstr "Dheellitiraha Culayska"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "Maamulka Diiwaanka"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "Eegista Diiwaanka"
@@ -4029,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4102,7 +4252,7 @@ msgstr "Kaydintu way guuleysatay. Dejinta waxaa loo koobiyay Ururiyayaasha Xogta
 msgid "Script Query"
 msgstr "Weydiinta Iskiriibka"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Server-ka Script-ka"
 
@@ -4243,10 +4393,6 @@ msgstr "TCP Ping Xiran"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "La Wareeg Lahaanshaha"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Taageerada Farsamada"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4415,7 +4561,7 @@ msgstr "Aan la meelayn"
 msgid "Unexpected error occurred"
 msgstr "Khalad lama filaan ah ayaa dhacay"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Aan xaddidnayn"
 
@@ -4516,33 +4662,13 @@ msgstr "Nooca %d"
 msgid "Vietnamese"
 msgstr "Fiitnaamiis"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Eeg Kaydka Ku-meel-gaarka ah ee Weydiinta Xogta"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Eeg Diiwaanka"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Eeg Kaydka Poller-ka"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "Eeg Kaydka Ku-meel-gaarka ah ee Wakiilka SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Eeg Diiwaanka Ogeysiisyada Wakiilka SNMP"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Eeg Qaatayaasha Ogeysiisyada SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Eeg Diiwaanka Isticmaalaha"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4917,7 +5043,7 @@ msgstr "Ciwaan Iimayl oo laga heli karo Isticmaalaha."
 msgid "Any named color should be read only."
 msgstr "Midab kasta oo magac leh waa inuu ahaado mid akhris keliya ah."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Goobta Xaqiijinta"
 
@@ -5225,7 +5351,7 @@ msgstr "Aqoonsiga Dibadda"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Aqoonsiga dibadda si xogta Kadupul loogu xiro nidaamyada kormeerka dibadda."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Magaca Goobta"
 
@@ -5509,7 +5635,7 @@ msgid "Must Change Password at Next Login"
 msgstr "Waa inuu Beddelo Erayga Sirta ah Galitaanka Xiga"
 
 #: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php utilities.php
+#: user_domains.php
 msgid "Name"
 msgstr "Magaca"
 
@@ -6137,7 +6263,7 @@ msgstr "Isticmaalka Habka Jiirada wuxuu simaa qaabka jaantusyada iyadoo wax yar 
 msgid "VDEF Function"
 msgstr "Hawl-qabadka VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Qiime"
 
@@ -7042,7 +7168,7 @@ msgstr "Geli Cinwaanka IP ee DNS-ka koowaad si loogu adeegsado baaritaannada gad
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Geli Cinwaanka IP ee DNS-ka labaad si loogu adeegsado baaritaannada gadaal-u-celinta (reverse lookups)."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Khaladaadka"
 
@@ -7346,7 +7472,7 @@ msgstr "Haddii aad doorato ikhtiyaarkan, Kadupul wuxuu hubin doonaa wax-soo-saar
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Haddii aad rabto inaad gebi ahaanba joojiso habka ururinta xogta, ka saar calaamadda sanduuqan."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Kaydinta Kumeelgaarka ah ee Sawirrada"
 
@@ -7826,11 +7952,11 @@ msgstr "Adeegaha Proxy ee RRDtool"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "Adeegaha Proxy ee RRDtool - Kaydka"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "Nooca RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "Raadka Faraha ee RSA"
 
@@ -8202,7 +8328,7 @@ msgstr "Ka Saar Domain-nada Liisaska Xulashada Qalabka"
 msgid "Structure RRDfile Paths"
 msgstr "Qaabaynta Waddooyinka Faylka RRD"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Soo koobid"
 
@@ -8911,7 +9037,7 @@ msgstr "Boqolleyda Kala-duwanaanshaha"
 msgid "Visual"
 msgstr "Muuqaalka"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Digniinaha"
 
@@ -9124,7 +9250,7 @@ msgstr "Xeerka Abuurista Geedka (Qalabka)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Xeerka Abuurista Geedka (Jaantuska)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Faahfaahinta Qalabka"
 
@@ -9265,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "Ma jiraan Walxo u dhigma sharcigan."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Nooca"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Aan La Aqoon"
 
@@ -9474,7 +9599,7 @@ msgstr "%s Bytes"
 msgid "%s KBytes"
 msgstr "%s KBytes"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MBytes"
@@ -9491,7 +9616,7 @@ msgstr " - Maamul aan la shaandhayn"
 msgid " - Admin view"
 msgstr " - Muuqaalka Maamulaha"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - OGEYSIISKA WEBUI: Diiwaanka Kadupul waxaa laga nadiifiyay Is-dhexgalka Maamulka Shabakadda."
@@ -9508,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Guji 'Sii wad' si aad u nadiifiso Faylka Diiwaanka.<br><br><br>Fiiro gaar ah: Haddii diiwaangelintu u dejisan tahay labadaba Kadupul iyo Syslog, macluumaadka diiwaanku wuxuu ku sii jiri doonaa Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Cilad-saar"
 
@@ -9524,7 +9649,7 @@ msgstr "Muuqaalka"
 msgid "Does Not Match"
 msgstr "Aan Waafaqsanayn"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Gelitaannada"
 
@@ -9532,7 +9657,7 @@ msgstr "Gelitaannada"
 msgid "Errors++"
 msgstr "Khaladaadka++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Fayl"
 
@@ -9540,7 +9665,7 @@ msgstr "Fayl"
 msgid "Head Lines"
 msgstr "Sadarrada Hore"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Shaandhooyinka Diiwaanka"
 
@@ -9558,7 +9683,7 @@ msgstr "Diiwaanka [Wadarta Sadarrada: %d %s - Aan la shaandhayn]"
 msgid "Matches"
 msgstr "Waafaqsan"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Kuwa Ugu Cusub Hore"
 
@@ -9566,7 +9691,7 @@ msgstr "Kuwa Ugu Cusub Hore"
 msgid "Non Stats"
 msgstr "Aan Tirakoob Ahayn"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Kuwa Ugu Duqsan Hore"
 
@@ -9574,7 +9699,7 @@ msgstr "Kuwa Ugu Duqsan Hore"
 msgid "Purge"
 msgstr "Nadiifi"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Nadiifi Diiwaanka"
 
@@ -9582,15 +9707,15 @@ msgstr "Nadiifi Diiwaanka"
 msgid "Recaches"
 msgstr "Dib-u-kaydinta"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "Cusboonaysii"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "Wicitaannada SQL"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Tirakoobka"
 
@@ -9598,7 +9723,7 @@ msgstr "Tirakoobka"
 msgid "System Device"
 msgstr "Qalabka Nidaamka"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Sadarrada Dambe"
 
@@ -10190,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "Habka: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "Ma khuseyso"
 
@@ -10741,7 +10866,7 @@ msgstr "Summadaha Waqtiga"
 msgid "Use System Color"
 msgstr "Isticmaal Midabka Nidaamka"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Isticmaale"
 
@@ -10911,7 +11036,7 @@ msgstr "Walxaha Jaantuska [Qaab-dhismeed: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Jaantus [Qaab-dhismeed: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Muddada"
 
@@ -11747,7 +11872,7 @@ msgstr "Dooro tan goobta Koowaad (Primary)."
 msgid "Cli"
 msgstr "CLI"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Isku-habaynta Xarfaha"
 
@@ -11893,7 +12018,7 @@ msgstr "KHALAD: Faylka casriyeynta ee loo baahan yahay ee v%s lama helin."
 msgid "EXAMPLE:"
 msgstr "TUSAALE:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Matoorka"
 
@@ -12089,7 +12214,7 @@ msgstr "Waxaa si adag lagugula talinayaa inaad cusboonaysiiso faylkaaga config.p
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Hababka Gelinta Xogta Kadupul ee waca qoraalka (script) waxaa looga faa'iidaysan karaa siyaabo qof aan maamule ahayn uu waxyeello ugu geysan karo faylasha uu leeyahay koontada poller-ka, haddii qof uu u ordo Kadupul poller-ka sidii root, waxay khatar gelin kartaa nidaamka hawlgalka iyadoo u oggolaanaysa weeraryahannadu inay ka faa'iidaystaan kaabayaashaaga."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Nooca Kadupul"
 
@@ -12390,7 +12515,7 @@ msgstr "Kheyraadka lama qori karo"
 msgid "Restart Required"
 msgstr "Dib-u-bilow Ayaa Loo Baahan Yahay"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Qaabka Safka"
 
@@ -12670,7 +12795,7 @@ msgstr "Kor u qaadis laga bilaabo <strong>%s</strong> ilaa <strong>%s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Waxaa laga cusboonaysiinayaa v%s (DB %s) loona gudbayaa v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "DIGNIIN:"
 
@@ -13942,7 +14067,7 @@ msgstr "Ka bax Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Fadlan xir biraawsarkaaga ama %sMar kale Gal%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Nooca %s"
@@ -15235,853 +15360,6 @@ msgstr "Maaraynta Kooxaha Isticmaalayaasha [cusub]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Waxa la samaynayo marka Isticmaale ka tirsan Kooxdan Isticmaalayaasha uu soo galo."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f boqolkiiba inta jeer ee cusboonaysiinta)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d Bayt"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d daqiiqo"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d ilbiriqsi"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Isticmaale La Saaray)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Ficil"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Ficil[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "U oggolow ereyga raadinta inuu ku daro tiirka tusmada"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Wuxuu u oggolaanayaa Maamulayaasha inay baaraan diiwaanka isticmaalaha.  Maamulayaashu waxay sidoo kale shaandhayn karaan oo dhoofin karaan diiwaanka."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Wuxuu u oggolaanayaa Maamulayaasha inay maamulaan qaateyaasha ogeysiisyada SNMP."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Qiyaasta Kuwa Hawshoodu Socoto:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Waxay qaadanaysaa 100 isku-xir oo dheeraad ah oo loogu talagalay isticmaalayaasha bogagga webka iyo isku-xiryada kale ee kala duwan."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Isku-dayo"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Celceliska Bayt/Diiwaan:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Celceliska Dhererka Safka"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Cusboonaysiinta Boost ee Marka Loo Baahdo:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Tirakoobka Kaydinta Boost"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Qalabka Boost"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Galka Kaydka Ku-meel-gaarka ah:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Cabbirka Faylasha Ku Jira Kaydka Ku-meel-gaarka ah:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Faylasha Ku Jira Kaydka Ku-meel-gaarka ah:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Qaaciddada Xisaabinta"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Lama furi karo galka"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Diiwaanka Isbeddellada"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Nadiifi"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Nadiifi Diiwaanka Kadupul"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Xogta Tiirka"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Faallo"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Bulshada:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Hannaannada Isku-mar-socda"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Habraacyada Isla Socda:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Dejinta Qaabeynta"
-
-#: utilities.php
-msgid "Configured"
-msgstr "La habeeyay"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Xaaladda Boost ee Hadda"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Cabbirka Shaxda/Shaxaha Boost ee Hadda:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Dhererka Xogta"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Waxyaabaha Kaydka Weydiinta Xogta"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Magaca Weydiinta Xogta"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "Tirakoobka Ilaha Xogta waa la nadiifiyay."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Qalabka Tirakoobka Ilaha Xogta"
-
-#: utilities.php
-msgid "Database"
-msgstr "Kaydka Xogta"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Mishiinka Kaydka Xogta:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Dejinta Kaydka Xogta"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Xaaladda Kaydka Xogta"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "La tirtiray/Aan sax ahayn"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Tirokoobka Faahfaahsan ee Waqtiga Shaqada"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Noocyo kala duwan oo Kadupul iyo Spine ah!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Galku MA JIRO!!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Kala Horreynta Muujinta"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "QALAD: Nooca RRDtool ee rakiban kama badna nooca la habeeyay.<br>Fadlan booqo %s oo dooro Nooca Adeegga RRDtool ee saxda ah."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "QALAD: RRDtool 1.2.x+ ma taageero qaabka sawirrada GIF, laakiin %d\" jaantus(yo) iyo/ama qaabab ayaa GIF loogu dejiyay qaabka sawirka."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Tab kasta oo biraawsarka ah wuxuu isticmaali karaa ilaa 10 isku-xir iyadoo ku xiran biraawsarka."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Khalad: Lama nadiifin karo diiwaanka, faylku ma jiro."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Khalad: Lama nadiifin karo diiwaanka, ma jiro oggolaansho wax-ku-qoris."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Qiyaasta Diiwaannada Ugu Badan:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Fashilmay"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Qiimaha Goobta"
-
-#: utilities.php
-msgid "Found"
-msgstr "La helay"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Macluumaadka Guud"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Soco"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "Cinwaanka IP"
-
-#: utilities.php
-msgid "Idle"
-msgstr "Fadhiya"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Xaaladda Kaydka Ku-meel-gaarka ah ee Sawirrada:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Ku Dar Tusmada"
-
-#: utilities.php
-msgid "Index"
-msgstr "Tusmada"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Dhererka Tusmada"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Wuu rakiban yahay. <span class=\"deviceDown\">Fiiro gaar ah: Haddii aad qorsheyneyso inaad isticmaasho SNMPv3, waa inaad ka saartaa php-snmp oo aad isticmaashaa qalabka Net-SNMP.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Waxaa si xooggan lagugu talinayaa inaad u beddesho php.ini memory_limit ilaa %s ama ka sare."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Diiwaanka Kadupul waa la Nadiifiyay"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul OS"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Qalabka Nidaamka Kadupul"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Bogga taageerada farsamo ee Kadupul.  Waxaa isticmaala horumariyayaasha iyo shaqaalaha taageerada farsamo si ay uga caawiyaan dhibaatooyinka ka jira Kadupul.  Waxaa ku jira hubinta dhibaatooyinka dejinta ee caadiga ah."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Waqtigii Dhammaadka ee Ugu Dambeeyay:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Muddada Shaqadii Ugu Dambaysay:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Tirakoobka Socodkii Ugu Dambeeyay"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Waqtigii Bilowga ee Ugu Dambeeyay:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Adeegaha Gudaha: Hadda: %s, Ugu Yaraan Loo Baahan Yahay: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Qoraallada Diiwaanka"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Diiwaanka [Wadarta Sadarrada: %d - Dhammaan Waxyaabaha Waa La Muujiyay]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Diiwaanka [Wadarta Sadarrada: %d - Waxyaabaha Aan Iswaafiqin Waa La Qariyay]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBayt"
-
-#: utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Adeegaha Ugu Weyn: Hadda: %s, Ugu Yaraan Loo Baahan Yahay: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Cabbirka Ugu Badan ee La Oggol Yahay ee Shaxda Boost:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Xusuusta Isku-xirka Ugu Badan ee Suurtogalka ah"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Xusuusta Xudunta (Core) Ugu Badan ee Suurtogalka ah"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "Tirada Ugu Badan ee OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Xusuusta Ugu Badan ee Poller-ka La Oggol Yahay:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Dhererka Ugu Badan ee Diiwaanka:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Tirada Ugu Badan ee Threads"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Wadarta Xusuusta Ugu Badan ee Suurtogalka ah"
-
-#: utilities.php
-msgid "Max-Access"
-msgstr "Gelitaanka Ugu Badan"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Waqtiga Shaqada ee Ugu Badan ee La Oggol Yahay:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Diiwaannada Ugu Badan:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Isku-xirka Ugu Yar:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "Macluumaadka Jadwalka MySQL - Cabbirrada oo ku jira KBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "Tirakoobka Xusuusta MySQL/MariaDB (Isha: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP ma rakibna ama waddooyinkiisa lama dejin. Fadlan rakib haddii aad rabto inaad la socoto qalabka leh SNMP."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "Nooca NET-SNMP"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "FIIRO GAAR AH: Nidaamyada waaweyn, amarkani wuxuu qaadan karaa dhowr daqiiqo ilaa saacado si uu u dhammaado, sidaas darteedna waa inaan laga socodsiin UI-ga Kadupul.  Waxaad si fudud uga socodsiin kartaa 'php -q cli/rebuild_poller_cache.php --help' khadka taliska si aad u hesho macluumaad dheeraad ah."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Magaca: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Weligii Ma Shaqayn"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Waqtiga Bilowga ee Xiga:"
-
-#: utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Ma jiraan Qoraallo Diiwaanka Ogeysiisyada SNMP ah"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Ma jiraan walxo la sahamiyo"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "Lama rakibin"
-
-#: utilities.php
-msgid "Notification"
-msgstr "Ogeysiis"
-
-#: utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID-yada"
-
-#: utilities.php
-msgid "Other"
-msgstr "Kale"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Digniin Xad-dhaaf ah"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "Macluumaadka PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "Macluumaadka PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Macluumaadka Qaybaha (Modules) PHP"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "Nidaamka Hawlgalka ee PHP"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "Adeegayaasha PHP"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "Nooca PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "Nooca PHP 5.5.0+ ayaa lagula talinayaa sababtoo ah wuxuu taageeraa qarinta (hashing) adag ee erayga sirta ah."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Xusuusta Ugu Sarraysa ee Poller-ka:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Maamulka Kaydka Ururiyaha"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Waxyaabaha Kaydka Ururiyaha"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Macluumaadka Poller-ka"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Tirokoobka Waqtiga Shaqada ee Hore"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Saacadaha Waqtiga Shaqada ee Hore:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Habraaca: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Hannaannada: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Faaruqi"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Faaruqi Tirakoobka Ilaha Xogta"
-
-#: utilities.php
-msgid "Purge Notification Log"
-msgstr "Nadiifi Diiwaanka Ogeysiisyada"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Faaruqi Diiwaanka Isticmaalaha"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Magaca Weydiinta"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Diiwaannada Boost ee Safka Ku Jira:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "Cusboonaysiinta RRD:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "Qalabka RRD"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "Hubiyaha Faylka RRD"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "Nadiifiyaha Faylasha RRD"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Dib u Dhis Kaydka Ururiyaha"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Dib u Dhis Kaydka Kheyraadka"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Dib u Dhis Kaydka Wakiilka SNMP"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Qaataha"
-
-#: utilities.php
-msgid "Records"
-msgstr "Diiwaannada"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Diiwaannada: %s (safafka ds), Waqtiga: %s (ilbiriqsi), GetRows: %s (ilbiriqsi), ResultsCycle: %s (ilbiriqsi), FileAndTemplate: %s (ilbiriqsi), LastUpdate: %s (ilbiriqsi), RRDUpdate: %s (ilbiriqsi), Delete: %s (ilbiriqsi)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "U dhimi Xusuusta MySQL/MariaDB wax ka yar 80% oo ah Xusuusta Nidaamka. U dhawr Xusuusta Cache-ka ee dheeraadka ah RRDfiles haddii Database-ku uu ku yaallo isla nidaamka RRDfiles. Eeg Wadarta Core iyo Client ee hoose si aad u hesho faahfaahinta habka xisaabinta."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Dhim Wadarta Xusuusta Macmiilka"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Dhim Wadarta Xusuusta Xudunta"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Muddada Cusboonaysiinta"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Ilaha Xogta ee Hadhay:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Natiijada"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Dejinta Waqtiga Shaqada"
-
-#: utilities.php
-msgid "Running"
-msgstr "Socda"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Hawlaha Socda:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "Kaydka Ku-meel-gaarka ah ee Wakiilka SNMP"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "Diiwaanka Ogeysiisyada Wakiilka SNMP"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "Qalabka Wakiilka SNMP"
-
-#: utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "Qaatayaasha Ogeysiisyada SNMP"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "Nooca SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Hal Qiimo (Scalar)"
-
-#: utilities.php
-msgid "Script"
-msgstr "Iskiriibt"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Adeegaha Iskiriibt:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Waqtiga Dhammaadka Script-ka"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Iskiriibt:"
-
-#: utilities.php
-msgid "Severity"
-msgstr "Darnaanta"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Heerka Darnaanta: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Xaaladda: <span class=\"deviceRecovering\"><b>Shaqo La'aan</b></span>, PrevRuntime: %s (ilbiriqsi), PrevProcessed: %10s (safafka ds)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Xaaladda: <span class=\"deviceUp\"><b>Wuu Shaqaynayaa</b></span>, Hadhay: %s (ds-yo), CurrentRuntime: %s (ilbiriqsi), PrevRuntime: %s (ilbiriqsi), PrevProcessed: %10s (safafka ds)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Guul - Erayga sirta ah"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Guul - Beddelka Erayga sirta ah"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Guul - Calaamadda (Token)"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Xusuusta Nidaamka"
-
-#: utilities.php
-msgid "TBD"
-msgstr "La Go'aamin Doono"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Taageerada Farsamada [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "Kaydka Weydiinta Xogta wuxuu kaydiyaa macluumaadka laga soo ururiyay noocyada gelinta Weydiinta Xogta. Qiimaha meelahan laga helo waxaa lagu adeegsan karaa meesha qoraalka ee Jaantusyada ee Sharraxaadda (Legends), Calaamadaha Tooska ah, iyo GPRINT iyo sidoo kale CDEF."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Diiwaanka Kadupul wuxuu kaydiyaa tirokoobka, khaladaadka iyo fariimaha kale iyadoo ku xiran dejinta nidaamka.  Macluumaadkan waxaa loo isticmaali karaa in lagu aqoonsado dhibaatooyinka xog-uruuriyaha iyo barnaamijka."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "Kaydka Ururiyaha dib ayaa loo abuuri doonaa haddii aad doorato ikhtiyaarkan. Adeegso ikhtiyaarkan oo keliya haddii kaydka xogtu burburo oo aad la kulmayso dhibaatooyin burburka ka dib adigoo hore u socodsiiyay qalabka dayactirka kaydka xogta.  Haddii kale, haddii aad dhibaato kala kulmayso Qalab gaar ah, si fudud dib ugu kaydi Qalabkaas si aad dib ugu dhisto Kaydkiisa Ururiyaha.  Waxaa sidoo kale jira amar u dhigma oo laga bixiyo khadka amarka (CLI) kaas oo lagula talinayo nidaamyada waaweyn."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "Kaydka SNMP waa la nadiifin doonaa oo dib ayaa loo abuuri doonaa haddii aad doorato ikhtiyaarkan. Ogow inay qaadanayso wareeg kale oo ururiye ah si buuxda loogu soo celiyo kaydka SNMP."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Tirada ugu yar ee loo baahan yahay waxay si weyn u kala duwanaan kartaa haddii ay jirto dhaqdhaqaaq culus oo isticmaalayaashu ku daawanayaan Jaantusyada."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Tani waa xogta loo gudbiyo ururiyaha mar kasta oo uu shaqeeyo. Xogtan waxaa markaa la fuliyaa/fasiraa, natiijooyinkana waxaa lagu shubaa faylasha RRD si jaantusyo looga sameeyo ama kaydka xogta si loo soo bandhigo."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Doorashadan liiska ahi waxay kuu oggolaanaysaa inaad aragto dhacdooyinkii ugu dambeeyay ee uu maamulay Wakiilka SNMP ee la xiriira qaateyaasha ogeysiisyada ee diiwaangashan."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Doorashadan liiska ahi waxay kuu oggolaanaysaa inaad aragto dejimaha kala duwan ee boost iyo tirakoobka la xiriira habaynta Boost ee hadda shaqaynaysa."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Doorashadan liiska ahi waxay ka faaruqin doontaa dhammaan Tirakoobka Ilaha Xogta ee jira Kaydka Xogta.  Haddii Tirakoobka Ilaha Xogta la daaro, Tirakoobka Ilaha Xogtu wuxuu bilaabi doonaa ururinta mar kale wareegga xiga ee Ururiyaha Xogta."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Tani waxay muujinaysaa dhammaan walxaha uu maamulo Wakiilka SNMP."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Qiimahan xusuusta ee la soo jeediyay waxaa lagu xisaabiyay iyadoo lagu saleynayo tirada ilaha xogta ee jira waxaana loo isticmaalaa kaliya talo ahaan, qiimaha dhabta ahi wuu ku kala duwanaan karaa nidaam ilaa nidaam iyadoo ku xiran baahiyaha."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Threads: "
-
-#: utilities.php
-msgid "Time"
-msgstr "Waqtiga"
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Waqtigu Wuu Dhammaaday"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Wadarta Diiwaannada Boost:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Wadarta Ilaha Xogta:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Wadarta Waxyaabaha Ururiyaha:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Wadarta: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Lama soo heli karin xaaladda jadwalka"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Inta Jeer ee Cusboonaysiinta:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Adeegso qalabkan si aad u muujiso dhibaatooyinka faylasha rrd ee maqan ama qiimayaasha ka maqan faylasha rrd. Waxaad u baahan tahay inaad ka daarto rrdcheck gudaha Habaynta->Dejinta->Xogta"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Taariikhda Galitaanka Isticmaalaha"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Galitaannada Isticmaalaha"
-
-#: utilities.php
-msgid "User:"
-msgstr "Isticmaalaha:"
-
-#: utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Magaca Doorsoomaha"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Eeg Xaaladda Boost"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Marka la adeegsanayo Xog-uruuriyayaal badan gudaha Kadupul, Kadupul waxay isku dayi doontaa inay ilaaliso xaaladda faylasha muhiimka ah ee dhammaan Xog-uruuriyayaasha.  Tani waxay ka kooban tahay dhammaan faylasha aasaasiga ah ee mareegaha iyo qalab-kordhinta (plugins) ee aan la xiriirin rakibidda.  Marka aad khasabto dib-u-dhisidda Kaydka Kheyraadka (Resource Cache), Kadupul waxay nadiifin doontaa Kaydka Kheyraadka ee maxalliga ah, ka dibna dib ayay u dhisi doontaa marka xigta ee xog-uruuriyuhu bilaabmo sida qorsheysan.  Tani waxay ku kicin doontaa dhammaan Xog-uruuriyayaasha Fog inay dib u hubiyaan faylasha mareegahooda iyo qalab-kordhintooda si ay isugu waafaqaan."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Marka aad ka tirtirto Ilaha Xogta gudaha Kadupul, faylasha RRD ee u dhigma si toos ah looma saaro.  Isticmaal qalabkan si aad u fududeyso ka saarista faylashan duugga ah."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Waxaad xadka xusuusta u dejisay 'unlimited'."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

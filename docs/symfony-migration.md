@@ -4024,6 +4024,17 @@ current-account, realm and device permissions. Maintenance actions, detailed
 legacy diagnostics and plugin entries keep their existing paths. The slice does
 not retire `utilities.php` or claim a reduction in its global statements.
 
+The [System Utilities page slice](migrations/system-utilities-page.md) retires
+the rest of `utilities.php`, which now forwards to `app.php/utilities/legacy`.
+The menu is a Symfony page at `/utilities`; old action links redirect to the
+Symfony views, `clog.php` or the menu. The six maintenance actions run only from
+a POST with a Symfony form token, through one legacy-context worker that keeps
+their bodies. The `utilities_action`, `utilities_array`, `utilities_list`,
+`utilities_tab` and `custom_version_info` hooks run in a read worker with their
+legacy order, arguments and return semantics, and their output is rendered as
+trusted plugin markup under the legacy policy. Realm 15 is checked before every
+read, worker start and write, and again in the workers.
+
 ### Data Collector administration
 
 `pollers.php` is a `LegacyPageForwarder` shim. The collector editor, Test

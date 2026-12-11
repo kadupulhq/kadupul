@@ -137,4 +137,3 @@ src/Platform/Infrastructure/Legacy/LegacyUpgradePluginLifecycle.php	2	2
 user_admin.php	6	13
 user_domains.php	3	8
 user_group_admin.php	8	14
-utilities.php	9	18

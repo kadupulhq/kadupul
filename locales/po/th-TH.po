@@ -114,7 +114,7 @@ msgstr "รายการทั้งหมด"
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "ใดๆ"
 
@@ -142,7 +142,7 @@ msgstr "ล้าง"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "ล้างตัวกรอง"
 
@@ -200,7 +200,7 @@ msgstr "สร้าง Aggregate ใหม่จาก Aggregates"
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "ค่าเริ่มต้น"
 
@@ -219,7 +219,7 @@ msgstr "ลบกราฟ"
 msgid "Destination Branch:"
 msgstr "สาขาปลายทาง:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "รายละเอียด"
 
@@ -250,7 +250,7 @@ msgstr "ชื่อเรื่องกราฟ"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "กราฟ"
 
@@ -280,7 +280,7 @@ msgstr "เพื่อย้าย Aggregate Graphs ด้านล่างไ
 msgid "Included in Aggregate"
 msgstr "รวมอยู่ใน Aggregate"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "รายการ"
 
@@ -315,7 +315,7 @@ msgstr "ไม่พบกราฟ"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "ไม่มี"
 
@@ -376,14 +376,14 @@ msgstr "ย้อนกลับ"
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "ค้นหา"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "ตั้งค่า/รีเฟรชตัวกรอง"
 
@@ -402,7 +402,7 @@ msgstr "ขนาด"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "เทมเพลต"
 
@@ -676,7 +676,7 @@ msgid "Email Address"
 msgstr "ที่อยู่อีเมล"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "ชื่อเต็ม"
 
@@ -771,7 +771,7 @@ msgstr "แก้ไขการตั้งค่ากฎ"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "เปิดใช้งาน"
 
@@ -865,6 +865,166 @@ msgstr "การเลือกกฎ Tree [แก้ไข: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "เพิ่มด้วยตนเองผ่านอินเทอร์เฟซการทำงานอัตโนมัติของอุปกรณ์"
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "ล้างข้อมูลสถิติ Data Source แล้ว"
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "อนุญาตให้ผู้ดูแลระบบเรียกดูบันทึกการใช้งานของผู้ใช้ ผู้ดูแลระบบสามารถกรองและส่งออกบันทึกได้เช่นกัน"
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "อนุญาตให้ผู้ดูแลระบบดูแลรักษาตัวรับการแจ้งเตือน SNMP"
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "เครื่องมือ Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "ล้างบันทึกผู้ใช้"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "เครื่องมือสถิติ Data Source"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "เครื่องมือระบบ Kadupul"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "หน้าฝ่ายสนับสนุนทางเทคนิคของ Kadupul ใช้โดยนักพัฒนาและเจ้าหน้าที่สนับสนุนทางเทคนิคเพื่อช่วยแก้ไขปัญหาใน Kadupul รวมถึงการตรวจสอบปัญหาการกำหนดค่าทั่วไป"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "การจัดการบันทึก (Log)"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "หมายเหตุ: ในระบบขนาดใหญ่ คำสั่งนี้อาจใช้เวลาหลายนาทีถึงหลายชั่วโมงจึงจะเสร็จสมบูรณ์ ดังนั้นจึงไม่ควรรันจากหน้าเว็บ Kadupul UI คุณสามารถรัน 'php -q cli/rebuild_poller_cache.php --help' ที่บรรทัดคำสั่งเพื่อดูข้อมูลเพิ่มเติมได้"
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "การบริหารจัดการแคช Poller"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "ล้างสถิติแหล่งข้อมูล"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "ล้างบันทึกการแจ้งเตือน"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "เครื่องมืออรรถประโยชน์ RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "ตัวตรวจสอบไฟล์ RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "ตัวล้างไฟล์ RRD"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "สร้างแคช Poller ใหม่"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "สร้างแคชทรัพยากรใหม่"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "สร้างแคชเอเจนต์ SNMP ใหม่"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "เครื่องมืออรรถประโยชน์เอเจนต์ SNMP"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "ผู้รับการแจ้งเตือน SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "ฝ่ายสนับสนุนทางเทคนิค"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "แคช Data Query จัดเก็บข้อมูลที่รวบรวมจากประเภทอินพุต Data Query ค่าจากฟิลด์เหล่านี้สามารถใช้ในพื้นที่ข้อความของกราฟสำหรับคำอธิบายสัญลักษณ์ ป้ายกำกับแนวตั้ง และ GPRINT รวมถึงใน CDEF ด้วย"
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "บันทึกของ Kadupul จัดเก็บสถิติ ข้อผิดพลาด และข้อความอื่นๆ ขึ้นอยู่กับการตั้งค่าระบบ ข้อมูลนี้สามารถใช้เพื่อระบุปัญหาเกี่ยวกับ Poller และแอปพลิเคชัน"
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "แคช Poller จะถูกสร้างใหม่หากคุณเลือกตัวเลือกนี้ ใช้ตัวเลือกนี้เฉพาะในกรณีที่ฐานข้อมูลขัดข้องหากคุณพบปัญหาหลังระบบขัดข้องและได้รันเครื่องมือซ่อมแซมฐานข้อมูลแล้ว หรือหากคุณมีปัญหากับอุปกรณ์เฉพาะ เพียงบันทึกอุปกรณ์นั้นใหม่เพื่อสร้างแคช Poller ของอุปกรณ์นั้นใหม่ นอกจากนี้ยังมีคำสั่งผ่านบรรทัดคำสั่งที่เทียบเท่าซึ่งแนะนำสำหรับระบบขนาดใหญ่"
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "แคช SNMP จะถูกล้างและสร้างใหม่หากคุณเลือกตัวเลือกนี้ โปรดทราบว่าต้องรอการทำงานของ Poller อีกรอบเพื่อกู้คืนแคช SNMP ให้สมบูรณ์"
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "นี่คือข้อมูลที่ถูกส่งไปยัง Poller ทุกครั้งที่ทำงาน จากนั้นข้อมูลนี้จะถูกนำไปประมวลผล/แปลผล และป้อนผลลัพธ์ลงในไฟล์ RRD เพื่อสร้างกราฟหรือลงในฐานข้อมูลเพื่อแสดงผล"
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "รายการเมนูนี้ช่วยให้คุณดูเหตุการณ์ล่าสุดที่เอเจนต์ SNMP ได้จัดการที่เกี่ยวข้องกับตัวรับการแจ้งเตือนที่ลงทะเบียนไว้"
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "รายการเมนูนี้ช่วยให้คุณดูการตั้งค่าและสถิติต่างๆ ของ boost ที่เชื่อมโยงกับการกำหนดค่า Boost ที่กำลังทำงานอยู่"
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "รายการเมนูนี้จะล้างสถิติแหล่งข้อมูลที่มีอยู่ทั้งหมดออกจากฐานข้อมูล หากเปิดใช้งานสถิติแหล่งข้อมูล การเก็บสถิติแหล่งข้อมูลจะเริ่มต้นใหม่อีกครั้งในรอบการทำงานถัดไปของตัวเก็บข้อมูล"
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "รายการนี้แสดงออบเจ็กต์ทั้งหมดที่เอเจนต์ SNMP กำลังจัดการอยู่"
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "ใช้เครื่องมืออรรถประโยชน์นี้เพื่อแสดงปัญหาเกี่ยวกับไฟล์ rrd ที่หายไปหรือค่าที่หายไปในไฟล์ rrd คุณต้องเปิดใช้งาน rrdcheck ใน การกำหนดค่า->การตั้งค่า->ข้อมูล"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "ดูสถานะ Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "ดูแคช Data Query"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "ดูแคช Poller"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "ดูแคชเอเจนต์ SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "ดูบันทึกการแจ้งเตือนเอเจนต์ SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "ดูบันทึกผู้ใช้"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "เมื่อใช้งานตัวเก็บข้อมูลหลายตัวใน Kadupul ระบบ Kadupul จะพยายามรักษาสถานะของไฟล์สำคัญบนตัวเก็บข้อมูลทั้งหมด ซึ่งรวมถึงไฟล์เว็บไซต์และปลั๊กอินหลักทั้งหมดที่ไม่เกี่ยวข้องกับการติดตั้ง เมื่อคุณบังคับสร้างแคชทรัพยากรใหม่ Kadupul จะล้างแคชทรัพยากรภายในเครื่อง แล้วสร้างใหม่เมื่อเริ่ม Poller ตามกำหนดการครั้งถัดไป ซึ่งจะกระตุ้นให้ตัวเก็บข้อมูลระยะไกลทั้งหมดตรวจสอบความสอดคล้องของไฟล์เว็บไซต์และปลั๊กอินอีกครั้ง"
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "เมื่อคุณลบแหล่งข้อมูลออกจาก Kadupul ไฟล์ RRD ที่เกี่ยวข้องจะไม่ถูกลบโดยอัตโนมัติ ใช้เครื่องมืออรรถประโยชน์นี้เพื่อช่วยลบไฟล์เก่าเหล่านี้"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1196,7 +1356,7 @@ msgstr "กราฟรวม"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "ทั้งหมด"
 
@@ -1273,12 +1433,12 @@ msgstr "รายการ Data Source %s"
 msgid "Data Source Item Fields"
 msgstr "ฟิลด์รายการ Data Source"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "ชื่อแหล่งข้อมูล"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "แหล่งข้อมูล"
 
@@ -1325,7 +1485,6 @@ msgstr[0] "ลบ <strong>Graphs</strong> ทั้งหมดที่อ้�
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "อุปกรณ์"
 
@@ -1346,7 +1505,7 @@ msgstr "ปิดใช้งาน Data Source"
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "ปิดใช้งาน"
 
@@ -1453,7 +1612,6 @@ msgstr "เทมเพลตข้อมูลที่เลือก"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-#: utilities.php
 msgid "Status"
 msgstr "สถานะ"
 
@@ -1902,7 +2060,7 @@ msgstr "[ ใช้รายการกราฟที่กำหนดเอ�
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ ใช้รายการกราฟที่กำหนดเอง - กำลังกรองจากรายการ ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "วันที่"
 
@@ -2322,7 +2480,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "กราฟใหม่สำหรับ [ อุปกรณ์ทั้งหมด ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "แถว"
 
@@ -2775,7 +2933,7 @@ msgstr "ระบบอัตโนมัติ"
 msgid "Base Graph Order"
 msgstr "ลำดับกราฟพื้นฐาน"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "สถานะ Boost"
 
@@ -2834,10 +2992,6 @@ msgstr "คลาสสิก"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "ล้างบันทึก"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "ล้างบันทึกผู้ใช้"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3122,7 +3276,7 @@ msgid "Device Templates"
 msgstr "เทมเพลตอุปกรณ์"
 
 #: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "อุปกรณ์"
 
@@ -3625,10 +3779,6 @@ msgstr "แสดงรายการไฟล์ที่ไม่ได้ใ
 msgid "Load Balancer"
 msgstr "Load Balancer"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "การจัดการบันทึก (Log)"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "การดูบันทึก"
@@ -4012,7 +4162,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4085,7 +4235,7 @@ msgstr "บันทึกสำเร็จแล้ว การตั้ง�
 msgid "Script Query"
 msgstr "คิวรีสคริปต์"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "เซิร์ฟเวอร์สคริปต์"
 
@@ -4226,10 +4376,6 @@ msgstr "TCP Ping ปิดอยู่"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "รับสิทธิ์ความเป็นเจ้าของ"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "ฝ่ายสนับสนุนทางเทคนิค"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4398,7 +4544,7 @@ msgstr "ไม่ได้กำหนด"
 msgid "Unexpected error occurred"
 msgstr "เกิดข้อผิดพลาดที่ไม่คาดคิด"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "ไม่จำกัด"
 
@@ -4499,33 +4645,13 @@ msgstr "เวอร์ชัน %d"
 msgid "Vietnamese"
 msgstr "เวียดนาม"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "ดูแคช Data Query"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "ดูบันทึก"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "ดูแคช Poller"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "ดูแคชเอเจนต์ SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "ดูบันทึกการแจ้งเตือนเอเจนต์ SNMP"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "ดูตัวรับการแจ้งเตือน SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "ดูบันทึกผู้ใช้"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4900,7 +5026,7 @@ msgstr "ที่อยู่อีเมลที่สามารถติด
 msgid "Any named color should be read only."
 msgstr "สีที่มีชื่อกำหนดไว้ควรอ่านได้อย่างเดียว"
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Realm การยืนยันตัวตน"
 
@@ -5208,7 +5334,7 @@ msgstr "รหัสภายนอก"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "External ID สำหรับเชื่อมโยงข้อมูล Kadupul กับระบบเฝ้าติดตามภายนอก"
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "ชื่อฟิลด์"
 
@@ -5492,7 +5618,7 @@ msgid "Must Change Password at Next Login"
 msgstr "ต้องเปลี่ยนรหัสผ่านในการเข้าสู่ระบบครั้งถัดไป"
 
 #: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php utilities.php
+#: user_domains.php
 msgid "Name"
 msgstr "ชื่อ"
 
@@ -6120,7 +6246,7 @@ msgstr "การใช้โหมดความชัน (Slope Mode) จะ�
 msgid "VDEF Function"
 msgstr "ฟังก์ชัน VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "ค่า"
 
@@ -7025,7 +7151,7 @@ msgstr "ป้อนที่อยู่ IP ของ DNS หลักที่
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "ป้อนที่อยู่ IP ของ DNS รองที่จะใช้สำหรับการค้นหาแบบย้อนกลับ (reverse lookups)"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "ข้อผิดพลาด"
 
@@ -7329,7 +7455,7 @@ msgstr "หากคุณเลือกตัวเลือกนี้ Kadup
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "หากคุณต้องการหยุดกระบวนการโพลล์ทั้งหมด ให้ยกเลิกการเลือกช่องนี้"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "การแคชรูปภาพ"
 
@@ -7809,11 +7935,11 @@ msgstr "พร็อกซีเซิร์ฟเวอร์ RRDtool"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "พร็อกซีเซิร์ฟเวอร์ RRDtool - สำรอง"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "เวอร์ชัน RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "ลายนิ้วมือ RSA"
 
@@ -8185,7 +8311,7 @@ msgstr "ตัดโดเมนออกจากเมนูดรอปดา
 msgid "Structure RRDfile Paths"
 msgstr "จัดโครงสร้างพาธไฟล์ RRD"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "สรุป"
 
@@ -8894,7 +9020,7 @@ msgstr "เปอร์เซ็นต์ Variance"
 msgid "Visual"
 msgstr "การแสดงผล"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "คำเตือน"
 
@@ -9107,7 +9233,7 @@ msgstr "สร้างกฎ Tree (อุปกรณ์)"
 msgid "Create Tree Rule (Graph)"
 msgstr "สร้างกฎ Tree (กราฟ)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "คำอธิบายอุปกรณ์"
 
@@ -9248,12 +9374,11 @@ msgid "There are no Objects that match this rule."
 msgstr "ไม่มีออบเจ็กต์ที่ตรงกับกฎนี้"
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "ประเภท"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "ไม่ทราบ"
 
@@ -9457,7 +9582,7 @@ msgstr "%s ไบต์"
 msgid "%s KBytes"
 msgstr "%s KBytes"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MBytes"
@@ -9474,7 +9599,7 @@ msgstr " - ผู้ดูแลระบบแบบไม่กรอง"
 msgid " - Admin view"
 msgstr " - มุมมองผู้ดูแลระบบ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - หมายเหตุ WEBUI: ล้าง Kadupul Log จากอินเทอร์เฟซการจัดการบนเว็บแล้ว"
@@ -9491,7 +9616,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "คลิก 'ดำเนินการต่อ' เพื่อล้างไฟล์บันทึก<br><br><br>หมายเหตุ: หากตั้งค่าการบันทึกไว้ทั้ง Kadupul และ Syslog ข้อมูลบันทึกจะยังคงอยู่ใน Syslog"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "ดีบัก"
 
@@ -9507,7 +9632,7 @@ msgstr "แสดงผล"
 msgid "Does Not Match"
 msgstr "ไม่ตรงกัน"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "รายการ"
 
@@ -9515,7 +9640,7 @@ msgstr "รายการ"
 msgid "Errors++"
 msgstr "ข้อผิดพลาด++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "ไฟล์"
 
@@ -9523,7 +9648,7 @@ msgstr "ไฟล์"
 msgid "Head Lines"
 msgstr "บรรทัดส่วนหัว (Head Lines)"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "ตัวกรองบันทึก"
 
@@ -9541,7 +9666,7 @@ msgstr "บันทึก [บรรทัดทั้งหมด: %d %s - ไ
 msgid "Matches"
 msgstr "รายการที่ตรงกัน"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "ใหม่สุดก่อน"
 
@@ -9549,7 +9674,7 @@ msgstr "ใหม่สุดก่อน"
 msgid "Non Stats"
 msgstr "ไม่ใช่สถิติ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "เก่าที่สุดก่อน"
 
@@ -9557,7 +9682,7 @@ msgstr "เก่าที่สุดก่อน"
 msgid "Purge"
 msgstr "ล้างข้อมูลทั้งหมด"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "ล้างบันทึก"
 
@@ -9565,15 +9690,15 @@ msgstr "ล้างบันทึก"
 msgid "Recaches"
 msgstr "การทำแคชใหม่"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "รีเฟรช"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "การเรียก SQL"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "สถิติ"
 
@@ -9581,7 +9706,7 @@ msgstr "สถิติ"
 msgid "System Device"
 msgstr "อุปกรณ์ระบบ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "จำนวนบรรทัดท้ายไฟล์"
 
@@ -10173,7 +10298,7 @@ msgid "Method: SMTP"
 msgstr "วิธีการ: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "ไม่มีข้อมูล (N/A)"
 
@@ -10724,7 +10849,7 @@ msgstr "การประทับเวลา"
 msgid "Use System Color"
 msgstr "ใช้สีของระบบ"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "ผู้ใช้"
 
@@ -10894,7 +11019,7 @@ msgstr "รายการกราฟ [เทมเพลต: %s]"
 msgid "Graph [Template: %s]"
 msgstr "กราฟ [เทมเพลต: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "ช่วงเวลา"
 
@@ -11730,7 +11855,7 @@ msgstr "เลือกข้อนี้สำหรับไซต์หลั
 msgid "Cli"
 msgstr "Cli"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "การจัดเรียงอักขระ (Collation)"
 
@@ -11876,7 +12001,7 @@ msgstr "ข้อผิดพลาด: ไม่พบไฟล์อัปเ�
 msgid "EXAMPLE:"
 msgstr "ตัวอย่าง:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "เอนจิน"
 
@@ -12072,7 +12197,7 @@ msgstr "ขอแนะนำอย่างยิ่งให้คุณอั
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Kadupul Data Input Method ที่เรียกใช้สคริปต์อาจถูกใช้ประโยชน์ในทางที่ผิดโดยผู้ใช้ที่ไม่ใช่ผู้ดูแลระบบ เพื่อสร้างความเสียหายต่อไฟล์ที่เป็นของบัญชี poller และในกรณีที่มีผู้รัน Kadupul poller ด้วยสิทธิ์ root อาจทำให้ระบบปฏิบัติการถูกเจาะและเปิดช่องให้ผู้โจมตีเข้ายึดโครงสร้างพื้นฐานของคุณได้"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "เวอร์ชัน Kadupul"
 
@@ -12373,7 +12498,7 @@ msgstr "ทรัพยากรไม่สามารถเขียนได
 msgid "Restart Required"
 msgstr "ต้องรีสตาร์ต"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "รูปแบบแถว"
 
@@ -12653,7 +12778,7 @@ msgstr "อัปเกรดจาก <strong>%s</strong> เป็น <strong>
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "กำลังอัปเกรดจาก v%s (DB %s) เป็น v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "คำเตือน:"
 
@@ -13925,7 +14050,7 @@ msgstr "ออกจากระบบ Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "โปรดปิดเบราว์เซอร์ของคุณหรือ %sเข้าสู่ระบบอีกครั้ง%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "เวอร์ชัน %s"
@@ -15201,853 +15326,6 @@ msgstr "การจัดการกลุ่มผู้ใช้ [ใหม�
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "สิ่งที่ต้องทำเมื่อผู้ใช้จากกลุ่มผู้ใช้นี้เข้าสู่ระบบ"
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f เปอร์เซ็นต์ของความถี่การอัปเดต)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d ไบต์"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d นาที"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d วินาที"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(ผู้ใช้ถูกลบแล้ว)"
-
-#: utilities.php
-msgid "Action"
-msgstr "การดำเนินการ"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "การดำเนินการ[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "อนุญาตให้คำค้นหารวมคอลัมน์ index ด้วย"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "อนุญาตให้ผู้ดูแลระบบเรียกดูบันทึกการใช้งานของผู้ใช้ ผู้ดูแลระบบสามารถกรองและส่งออกบันทึกได้เช่นกัน"
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "อนุญาตให้ผู้ดูแลระบบดูแลรักษาตัวรับการแจ้งเตือน SNMP"
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "โดยประมาณที่กำลังดำเนินการ:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "สมมติให้มี 100 การเชื่อมต่อสำรองสำหรับผู้ใช้หน้าเว็บและการเชื่อมต่ออื่นๆ"
-
-#: utilities.php
-msgid "Attempts"
-msgstr "จำนวนครั้งที่ลอง"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "ไบต์เฉลี่ย/ระเบียน:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "ความยาวแถวเฉลี่ย"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "การอัปเดต Boost ตามต้องการ (On-demand):"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "สถิติพื้นที่จัดเก็บ Boost"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "เครื่องมือ Boost"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "ไดเรกทอรีแคช:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "ขนาดไฟล์ที่แคช:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "ไฟล์ที่แคช:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "สูตรการคำนวณ"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "ไม่สามารถเปิดไดเรกทอรีได้"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "บันทึกการเปลี่ยนแปลง (ChangeLog)"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "ล้าง"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "ล้าง Kadupul Log"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "ข้อมูลคอลัมน์"
-
-#: utilities.php
-msgid "Comment"
-msgstr "ความคิดเห็น"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Community:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "โปรเซสที่ทำงานพร้อมกัน"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "โปรเซสที่ทำงานพร้อมกัน:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "การตั้งค่าการกำหนดค่า"
-
-#: utilities.php
-msgid "Configured"
-msgstr "กำหนดค่าแล้ว"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "สถานะ Boost ปัจจุบัน"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "ขนาดตาราง Boost ปัจจุบัน:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "ความยาวข้อมูล"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "รายการแคช Data Query"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "ชื่อ Data Query"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "ล้างข้อมูลสถิติ Data Source แล้ว"
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "เครื่องมือสถิติ Data Source"
-
-#: utilities.php
-msgid "Database"
-msgstr "ฐานข้อมูล"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "เอนจินฐานข้อมูล:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "การตั้งค่าฐานข้อมูล"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "สถานะฐานข้อมูล"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "ถูกลบ/ไม่ถูกต้อง"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "สถิติการทำงานแบบละเอียด"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "เวอร์ชันของ Kadupul และ Spine แตกต่างกัน!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "ไม่มีไดเรกทอรีอยู่!!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "ลำดับการแสดงผล"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "ข้อผิดพลาด: เวอร์ชัน RRDtool ที่ติดตั้งไม่สูงกว่าเวอร์ชันที่กำหนดค่าไว้<br>โปรดไปที่ %s และเลือกเวอร์ชัน RRDtool Utility ที่ถูกต้อง"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "ข้อผิดพลาด: RRDtool 1.2.x+ ไม่รองรับรูปภาพรูปแบบ GIF แต่มีกราฟ และ/หรือ เทมเพลต %d\" รายการที่ตั้งค่ารูปแบบรูปภาพเป็น GIF"
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "แต่ละแท็บของเบราว์เซอร์สามารถใช้การเชื่อมต่อได้สูงสุดถึง 10 การเชื่อมต่อขึ้นอยู่กับเบราว์เซอร์"
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "ข้อผิดพลาด: ไม่สามารถล้างบันทึกได้ ไม่มีไฟล์อยู่"
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "ข้อผิดพลาด: ไม่สามารถล้างบันทึกได้ ไม่มีสิทธิ์เขียน"
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "จำนวนระเบียนสูงสุดโดยประมาณ:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "ล้มเหลว"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "ค่าฟิลด์"
-
-#: utilities.php
-msgid "Found"
-msgstr "พบแล้ว"
-
-#: utilities.php
-msgid "General Information"
-msgstr "ข้อมูลทั่วไป"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "ไป"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "ที่อยู่ IP"
-
-#: utilities.php
-msgid "Idle"
-msgstr "ว่าง"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "สถานะการแคชรูปภาพ:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "รวมดัชนี"
-
-#: utilities.php
-msgid "Index"
-msgstr "ดัชนี"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "ความยาวดัชนี"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "ติดตั้งแล้ว <span class=\"deviceDown\">หมายเหตุ: หากคุณวางแผนที่จะใช้ SNMPv3 คุณต้องลบ php-snmp ออกและใช้ชุดเครื่องมือ Net-SNMP</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "ขอแนะนำอย่างยิ่งให้คุณปรับค่า memory_limit ใน php.ini เป็น %s หรือสูงกว่า"
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "ล้าง Kadupul Log แล้ว"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "ระบบปฏิบัติการ Kadupul"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "เครื่องมือระบบ Kadupul"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "หน้าฝ่ายสนับสนุนทางเทคนิคของ Kadupul ใช้โดยนักพัฒนาและเจ้าหน้าที่สนับสนุนทางเทคนิคเพื่อช่วยแก้ไขปัญหาใน Kadupul รวมถึงการตรวจสอบปัญหาการกำหนดค่าทั่วไป"
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "เวลาสิ้นสุดล่าสุด:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "ระยะเวลาทำงานครั้งล่าสุด:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "สถิติการทำงานครั้งล่าสุด"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "เวลาเริ่มต้นล่าสุด:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "เซิร์ฟเวอร์ในเครื่อง: ปัจจุบัน: %s, ขั้นต่ำที่ต้องการ: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "รายการบันทึก"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "บันทึก [บรรทัดทั้งหมด: %d - แสดงทุกรายการ]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "บันทึก [บรรทัดทั้งหมด: %d - ซ่อนรายการที่ไม่ตรงกัน]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBytes"
-
-#: utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "เซิร์ฟเวอร์หลัก: ปัจจุบัน: %s, ขั้นต่ำที่ต้องการ: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "ขนาดตาราง Boost สูงสุดที่อนุญาต:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "หน่วยความจำการเชื่อมต่อสูงสุดที่เป็นไปได้"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "หน่วยความจำหลักสูงสุดที่เป็นไปได้"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "OID สูงสุด"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "หน่วยความจำ Poller สูงสุดที่อนุญาต:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "ความยาวระเบียนสูงสุด:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "เธรดสูงสุด"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "หน่วยความจำรวมสูงสุดที่เป็นไปได้"
-
-#: utilities.php
-msgid "Max-Access"
-msgstr "การเข้าถึงสูงสุด (Max-Access)"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "เวลาทำงานสูงสุดที่อนุญาต:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "จำนวนระเบียนสูงสุด:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "การเชื่อมต่อขั้นต่ำ:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "ข้อมูลตาราง MySQL - ขนาดในหน่วย KBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "สถิติหน่วยความจำ MySQL/MariaDB (ที่มา: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "ไม่ได้ติดตั้ง NET-SNMP หรือไม่ได้ตั้งค่าพาธ โปรดติดตั้งหากคุณต้องการเฝ้าติดตามอุปกรณ์ที่เปิดใช้งาน SNMP"
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "เวอร์ชัน NET-SNMP"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "หมายเหตุ: ในระบบขนาดใหญ่ คำสั่งนี้อาจใช้เวลาหลายนาทีถึงหลายชั่วโมงจึงจะเสร็จสมบูรณ์ ดังนั้นจึงไม่ควรรันจากหน้าเว็บ Kadupul UI คุณสามารถรัน 'php -q cli/rebuild_poller_cache.php --help' ที่บรรทัดคำสั่งเพื่อดูข้อมูลเพิ่มเติมได้"
-
-#: utilities.php
-msgid "Name: "
-msgstr "ชื่อ: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "ไม่เคยทำงาน"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "เวลาเริ่มต้นครั้งถัดไป:"
-
-#: utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "ไม่มีรายการบันทึกการแจ้งเตือน SNMP"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "ไม่มีรายการที่จะโพลล์"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "ยังไม่ได้ติดตั้ง"
-
-#: utilities.php
-msgid "Notification"
-msgstr "การแจ้งเตือน"
-
-#: utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID"
-
-#: utilities.php
-msgid "Other"
-msgstr "อื่นๆ"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "คำเตือนการทำงานเกินเวลา"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "ข้อมูล PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "ข้อมูล PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "ข้อมูลโมดูล PHP"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "ระบบปฏิบัติการ PHP"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "เซิร์ฟเวอร์ PHP"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "เวอร์ชัน PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "แนะนำให้ใช้ PHP เวอร์ชัน 5.5.0+ เนื่องจากรองรับการแฮชรหัสผ่านที่แข็งแกร่ง"
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "หน่วยความจำ Poller สูงสุด:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "การบริหารจัดการแคช Poller"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "รายการแคช Poller"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "ข้อมูล Poller"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "สถิติรันไทม์ก่อนหน้า"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "ตัวจับเวลารันไทม์ก่อนหน้า:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "โปรเซส: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "โปรเซส: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "ล้างข้อมูลทั้งหมด"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "ล้างสถิติแหล่งข้อมูล"
-
-#: utilities.php
-msgid "Purge Notification Log"
-msgstr "ล้างบันทึกการแจ้งเตือน"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "ล้างบันทึกผู้ใช้"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "ชื่อคิวรี"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "เรคคอร์ด Boost ที่อยู่ในคิว:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "การอัปเดต RRD:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "เครื่องมืออรรถประโยชน์ RRD"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "ตัวตรวจสอบไฟล์ RRD"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "ตัวล้างไฟล์ RRD"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "สร้างแคช Poller ใหม่"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "สร้างแคชทรัพยากรใหม่"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "สร้างแคชเอเจนต์ SNMP ใหม่"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "ผู้รับ"
-
-#: utilities.php
-msgid "Records"
-msgstr "เรคคอร์ด"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "เรคคอร์ด: %s (ds rows), เวลา: %s (วินาที), GetRows: %s (วินาที), ResultsCycle: %s (วินาที), FileAndTemplate: %s (วินาที), LastUpdate: %s (วินาที), RRDUpdate: %s (วินาที), Delete: %s (วินาที)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "ลดหน่วยความจำ MySQL/MariaDB ให้ต่ำกว่า 80% ของหน่วยความจำระบบ สงวนหน่วยความจำแคชเพิ่มเติมไว้สำหรับไฟล์ RRD หากฐานข้อมูลอยู่บนระบบเดียวกับไฟล์ RRD ดูผลรวม Core และ Client ด้านล่างสำหรับคำอธิบายวิธีการคำนวณ"
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "ลดหน่วยความจำ Client ทั้งหมด"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "ลดหน่วยความจำ Core ทั้งหมด"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "ช่วงเวลารีเฟรช"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "แหล่งข้อมูลที่เหลือ:"
-
-#: utilities.php
-msgid "Result"
-msgstr "ผลลัพธ์"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "การกำหนดค่าขณะรันไทม์"
-
-#: utilities.php
-msgid "Running"
-msgstr "กำลังทำงาน"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "โปรเซสที่กำลังทำงาน:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "แคช SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "บันทึกการแจ้งเตือน SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "เครื่องมืออรรถประโยชน์เอเจนต์ SNMP"
-
-#: utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "ผู้รับการแจ้งเตือน SNMP"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "เวอร์ชัน SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "สเกลาร์"
-
-#: utilities.php
-msgid "Script"
-msgstr "สคริปต์"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "เซิร์ฟเวอร์สคริปต์:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "เวลาหมดอายุสคริปต์"
-
-#: utilities.php
-msgid "Script:"
-msgstr "สคริปต์:"
-
-#: utilities.php
-msgid "Severity"
-msgstr "ระดับความรุนแรง"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "ระดับความรุนแรง: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "สถานะ: <span class=\"deviceRecovering\"><b>ว่าง</b></span>, PrevRuntime: %s (วินาที), PrevProcessed: %10s (ds rows)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "สถานะ: <span class=\"deviceUp\"><b>กำลังทำงาน</b></span>, เหลืออยู่: %s (dses), CurrentRuntime: %s (วินาที), PrevRuntime: %s (วินาที), PrevProcessed: %10s (ds rows)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "สำเร็จ - รหัสผ่าน"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "สำเร็จ - เปลี่ยนรหัสผ่าน"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "สำเร็จ - โทเค็น"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "หน่วยความจำระบบ"
-
-#: utilities.php
-msgid "TBD"
-msgstr "รอการกำหนด"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "การสนับสนุนทางเทคนิค [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "แคช Data Query จัดเก็บข้อมูลที่รวบรวมจากประเภทอินพุต Data Query ค่าจากฟิลด์เหล่านี้สามารถใช้ในพื้นที่ข้อความของกราฟสำหรับคำอธิบายสัญลักษณ์ ป้ายกำกับแนวตั้ง และ GPRINT รวมถึงใน CDEF ด้วย"
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "บันทึกของ Kadupul จัดเก็บสถิติ ข้อผิดพลาด และข้อความอื่นๆ ขึ้นอยู่กับการตั้งค่าระบบ ข้อมูลนี้สามารถใช้เพื่อระบุปัญหาเกี่ยวกับ Poller และแอปพลิเคชัน"
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "แคช Poller จะถูกสร้างใหม่หากคุณเลือกตัวเลือกนี้ ใช้ตัวเลือกนี้เฉพาะในกรณีที่ฐานข้อมูลขัดข้องหากคุณพบปัญหาหลังระบบขัดข้องและได้รันเครื่องมือซ่อมแซมฐานข้อมูลแล้ว หรือหากคุณมีปัญหากับอุปกรณ์เฉพาะ เพียงบันทึกอุปกรณ์นั้นใหม่เพื่อสร้างแคช Poller ของอุปกรณ์นั้นใหม่ นอกจากนี้ยังมีคำสั่งผ่านบรรทัดคำสั่งที่เทียบเท่าซึ่งแนะนำสำหรับระบบขนาดใหญ่"
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "แคช SNMP จะถูกล้างและสร้างใหม่หากคุณเลือกตัวเลือกนี้ โปรดทราบว่าต้องรอการทำงานของ Poller อีกรอบเพื่อกู้คืนแคช SNMP ให้สมบูรณ์"
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "ขั้นต่ำที่ต้องการอาจแตกต่างกันอย่างมากหากมีการดูกราฟของผู้ใช้จำนวนมาก"
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "นี่คือข้อมูลที่ถูกส่งไปยัง Poller ทุกครั้งที่ทำงาน จากนั้นข้อมูลนี้จะถูกนำไปประมวลผล/แปลผล และป้อนผลลัพธ์ลงในไฟล์ RRD เพื่อสร้างกราฟหรือลงในฐานข้อมูลเพื่อแสดงผล"
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "รายการเมนูนี้ช่วยให้คุณดูเหตุการณ์ล่าสุดที่เอเจนต์ SNMP ได้จัดการที่เกี่ยวข้องกับตัวรับการแจ้งเตือนที่ลงทะเบียนไว้"
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "รายการเมนูนี้ช่วยให้คุณดูการตั้งค่าและสถิติต่างๆ ของ boost ที่เชื่อมโยงกับการกำหนดค่า Boost ที่กำลังทำงานอยู่"
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "รายการเมนูนี้จะล้างสถิติแหล่งข้อมูลที่มีอยู่ทั้งหมดออกจากฐานข้อมูล หากเปิดใช้งานสถิติแหล่งข้อมูล การเก็บสถิติแหล่งข้อมูลจะเริ่มต้นใหม่อีกครั้งในรอบการทำงานถัดไปของตัวเก็บข้อมูล"
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "รายการนี้แสดงออบเจ็กต์ทั้งหมดที่เอเจนต์ SNMP กำลังจัดการอยู่"
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "ค่าหน่วยความจำที่แนะนำนี้คำนวณจากจำนวนแหล่งข้อมูลที่มีอยู่และใช้เป็นคำแนะนำเท่านั้น ค่าจริงอาจแตกต่างกันไปในแต่ละระบบขึ้นอยู่กับความต้องการ"
-
-#: utilities.php
-msgid "Threads: "
-msgstr "เธรด: "
-
-#: utilities.php
-msgid "Time"
-msgstr "เวลา"
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "หมดเวลา"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "เรคคอร์ด Boost ทั้งหมด:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "แหล่งข้อมูลทั้งหมด:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "รายการ Poller ทั้งหมด:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "ผลรวม: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "ไม่สามารถดึงสถานะตารางได้"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "ความถี่ในการอัปเดต:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "ใช้เครื่องมืออรรถประโยชน์นี้เพื่อแสดงปัญหาเกี่ยวกับไฟล์ rrd ที่หายไปหรือค่าที่หายไปในไฟล์ rrd คุณต้องเปิดใช้งาน rrdcheck ใน การกำหนดค่า->การตั้งค่า->ข้อมูล"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "ประวัติการเข้าสู่ระบบของผู้ใช้"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "การเข้าสู่ระบบของผู้ใช้"
-
-#: utilities.php
-msgid "User:"
-msgstr "ผู้ใช้:"
-
-#: utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "ชื่อตัวแปร"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "ดูสถานะ Boost"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "เมื่อใช้งานตัวเก็บข้อมูลหลายตัวใน Kadupul ระบบ Kadupul จะพยายามรักษาสถานะของไฟล์สำคัญบนตัวเก็บข้อมูลทั้งหมด ซึ่งรวมถึงไฟล์เว็บไซต์และปลั๊กอินหลักทั้งหมดที่ไม่เกี่ยวข้องกับการติดตั้ง เมื่อคุณบังคับสร้างแคชทรัพยากรใหม่ Kadupul จะล้างแคชทรัพยากรภายในเครื่อง แล้วสร้างใหม่เมื่อเริ่ม Poller ตามกำหนดการครั้งถัดไป ซึ่งจะกระตุ้นให้ตัวเก็บข้อมูลระยะไกลทั้งหมดตรวจสอบความสอดคล้องของไฟล์เว็บไซต์และปลั๊กอินอีกครั้ง"
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "เมื่อคุณลบแหล่งข้อมูลออกจาก Kadupul ไฟล์ RRD ที่เกี่ยวข้องจะไม่ถูกลบโดยอัตโนมัติ ใช้เครื่องมืออรรถประโยชน์นี้เพื่อช่วยลบไฟล์เก่าเหล่านี้"
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "คุณได้ตั้งค่าขีดจำกัดหน่วยความจำเป็น 'ไม่จำกัด'"
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

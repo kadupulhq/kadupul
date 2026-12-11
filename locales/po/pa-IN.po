@@ -114,7 +114,7 @@ msgstr "ਸਾਰੀਆਂ ਆਈਟਮਾਂ"
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "ਕੋਈ ਵੀ"
 
@@ -142,7 +142,7 @@ msgstr "ਸਾਫ਼ ਕਰੋ"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "ਫਿਲਟਰ ਸਾਫ਼ ਕਰੋ"
 
@@ -200,7 +200,7 @@ msgstr "ਏਗਰੀਗੇਟਾਂ ਤੋਂ ਨਵਾਂ ਏਗਰੀਗੇਟ
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "ਮੂਲ"
 
@@ -219,7 +219,7 @@ msgstr "ਗ੍ਰਾਫ਼ ਮਿਟਾਓ"
 msgid "Destination Branch:"
 msgstr "ਮੰਜ਼ਿਲ ਬ੍ਰਾਂਚ:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "ਵੇਰਵੇ"
 
@@ -250,7 +250,7 @@ msgstr "ਗ੍ਰਾਫ਼ ਦਾ ਸਿਰਲੇਖ"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "ਗ੍ਰਾਫ਼"
 
@@ -280,7 +280,7 @@ msgstr "ਹੇਠਾਂ ਦਿੱਤੇ ਏਗਰੀਗੇਟ ਗ੍ਰਾਫ਼
 msgid "Included in Aggregate"
 msgstr "ਏਗਰੀਗੇਟ ਵਿੱਚ ਸ਼ਾਮਲ"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "ਆਈਟਮਾਂ"
 
@@ -315,7 +315,7 @@ msgstr "ਕੋਈ ਗ੍ਰਾਫ਼ ਨਹੀਂ ਮਿਲਿਆ"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "ਕੋਈ ਨਹੀਂ"
 
@@ -376,14 +376,14 @@ msgstr "ਵਾਪਸ ਜਾਓ"
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "ਖੋਜੋ"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "ਫਿਲਟਰ ਸੈੱਟ/ਤਾਜ਼ਾ ਕਰੋ"
 
@@ -402,7 +402,7 @@ msgstr "ਆਕਾਰ"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "ਟੈਮਪਲੇਟ"
 
@@ -676,7 +676,7 @@ msgid "Email Address"
 msgstr "ਈਮੇਲ ਪਤਾ"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "ਪੂਰਾ ਨਾਮ"
 
@@ -771,7 +771,7 @@ msgstr "ਨਿਯਮ ਸੈਟਿੰਗਾਂ ਸੋਧੋ"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "ਸਮਰੱਥ"
 
@@ -865,6 +865,166 @@ msgstr "ਟ੍ਰੀ ਨਿਯਮ ਚੋਣ [ਸੋਧੋ: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "ਡਿਵਾਈਸ ਆਟੋਮੇਸ਼ਨ ਇੰਟਰਫੇਸ ਰਾਹੀਂ ਹੱਥੀਂ ਜੋੜਿਆ ਗਿਆ।"
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "ਡਾਟਾ ਸਰੋਤ ਅੰਕੜੇ ਸਾਫ਼ ਕੀਤੇ ਗਏ।"
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "ਪ੍ਰਸ਼ਾਸਕਾਂ ਨੂੰ ਉਪਭੋਗਤਾ ਲੌਗ ਬ੍ਰਾਊਜ਼ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ।  ਪ੍ਰਸ਼ਾਸਕ ਲੌਗ ਨੂੰ ਫਿਲਟਰ ਅਤੇ ਐਕਸਪੋਰਟ ਵੀ ਕਰ ਸਕਦੇ ਹਨ।"
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "ਪ੍ਰਸ਼ਾਸਕਾਂ ਨੂੰ SNMP ਸੂਚਨਾ ਪ੍ਰਾਪਤਕਰਤਾਵਾਂ ਦਾ ਪ੍ਰਬੰਧ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ।"
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "ਬੂਸਟ ਉਪਯੋਗਤਾਵਾਂ"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "ਉਪਭੋਗਤਾ ਲੌਗ ਸਾਫ਼ ਕਰੋ"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "ਡਾਟਾ ਸਰੋਤ ਅੰਕੜੇ ਉਪਯੋਗਤਾਵਾਂ"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Kadupul ਸਿਸਟਮ ਉਪਯੋਗਤਾਵਾਂ"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Kadupul ਤਕਨੀਕੀ ਸਹਾਇਤਾ ਪੰਨਾ।  ਵਿਕਾਸਕਾਰਾਂ ਅਤੇ ਤਕਨੀਕੀ ਸਹਾਇਤਾ ਵਿਅਕਤੀਆਂ ਵੱਲੋਂ Kadupul ਵਿੱਚ ਸਮੱਸਿਆਵਾਂ ਵਿੱਚ ਮਦਦ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।  ਇਸ ਵਿੱਚ ਆਮ ਸੰਰਚਨਾ ਸਮੱਸਿਆਵਾਂ ਲਈ ਜਾਂਚਾਂ ਸ਼ਾਮਲ ਹਨ।"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "ਲੌਗ ਪ੍ਰਸ਼ਾਸਨ"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "ਨੋਟ: ਵੱਡੇ ਸਿਸਟਮਾਂ ਉੱਤੇ, ਇਸ ਕਮਾਂਡ ਨੂੰ ਪੂਰਾ ਹੋਣ ਵਿੱਚ ਕਈ ਮਿੰਟ ਤੋਂ ਘੰਟੇ ਲੱਗ ਸਕਦੇ ਹਨ ਅਤੇ ਇਸ ਲਈ ਇਸ ਨੂੰ Kadupul UI ਤੋਂ ਨਹੀਂ ਚਲਾਉਣਾ ਚਾਹੀਦਾ।  ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ ਤੁਸੀਂ ਕਮਾਂਡ ਲਾਈਨ ਉੱਤੇ ਸਿਰਫ਼ 'php -q cli/rebuild_poller_cache.php --help' ਚਲਾ ਸਕਦੇ ਹੋ।"
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "ਪੋਲਰ ਕੈਸ਼ ਪ੍ਰਸ਼ਾਸਨ"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "ਡਾਟਾ ਸਰੋਤ ਅੰਕੜੇ ਪਰਜ ਕਰੋ"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "ਸੂਚਨਾ ਲੌਗ ਸਾਫ਼ ਕਰੋ"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "RRD ਉਪਯੋਗਤਾਵਾਂ"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "RRDfile ਜਾਂਚ ਟੂਲ"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "RRDfile ਸਫ਼ਾਈ ਟੂਲ"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "ਪੋਲਰ ਕੈਸ਼ ਮੁੜ ਬਣਾਓ"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "ਰਿਸੋਰਸ ਕੈਸ਼ ਮੁੜ ਬਣਾਓ"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "SNMP ਏਜੰਟ ਕੈਸ਼ ਮੁੜ ਬਣਾਓ"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "SNMP ਏਜੰਟ ਉਪਯੋਗਤਾਵਾਂ"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "SNMP ਸੂਚਨਾ ਪ੍ਰਾਪਤਕਰਤਾ"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "ਤਕਨੀਕੀ ਸਹਾਇਤਾ"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "ਡਾਟਾ ਕੁਏਰੀ ਕੈਸ਼ ਡਾਟਾ ਕੁਏਰੀ ਇਨਪੁੱਟ ਕਿਸਮਾਂ ਤੋਂ ਇਕੱਠੀ ਕੀਤੀ ਜਾਣਕਾਰੀ ਸਟੋਰ ਕਰਦਾ ਹੈ। ਇਨ੍ਹਾਂ ਖੇਤਰਾਂ ਦੇ ਮੁੱਲ ਗ੍ਰਾਫ਼ਾਂ ਦੇ ਟੈਕਸਟ ਖੇਤਰ ਵਿੱਚ ਲੈਜੰਡ, ਲੰਬਕਾਰੀ ਲੇਬਲ ਅਤੇ GPRINT ਦੇ ਨਾਲ-ਨਾਲ CDEF ਵਿੱਚ ਵੀ ਵਰਤੇ ਜਾ ਸਕਦੇ ਹਨ।"
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Kadupul ਲੌਗ ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਅਨੁਸਾਰ ਅੰਕੜੇ, ਗਲਤੀ ਅਤੇ ਹੋਰ ਸੁਨੇਹੇ ਸਟੋਰ ਕਰਦਾ ਹੈ।  ਇਹ ਜਾਣਕਾਰੀ ਪੋਲਰ ਅਤੇ ਐਪਲੀਕੇਸ਼ਨ ਨਾਲ ਸਮੱਸਿਆਵਾਂ ਦੀ ਪਛਾਣ ਲਈ ਵਰਤੀ ਜਾ ਸਕਦੀ ਹੈ।"
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "ਜੇ ਤੁਸੀਂ ਇਹ ਵਿਕਲਪ ਚੁਣਦੇ ਹੋ ਤਾਂ ਪੋਲਰ ਕੈਸ਼ ਮੁੜ ਤਿਆਰ ਕੀਤਾ ਜਾਵੇਗਾ। ਇਹ ਵਿਕਲਪ ਸਿਰਫ਼ ਡਾਟਾਬੇਸ ਕਰੈਸ਼ ਹੋਣ ਦੀ ਸੂਰਤ ਵਿੱਚ ਵਰਤੋ ਜੇ ਕਰੈਸ਼ ਤੋਂ ਬਾਅਦ ਤੁਹਾਨੂੰ ਸਮੱਸਿਆਵਾਂ ਆ ਰਹੀਆਂ ਹਨ ਅਤੇ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਡਾਟਾਬੇਸ ਮੁਰੰਮਤ ਟੂਲ ਚਲਾ ਚੁੱਕੇ ਹੋ।  ਇਸ ਤੋਂ ਇਲਾਵਾ, ਜੇ ਤੁਹਾਨੂੰ ਕਿਸੇ ਖਾਸ ਡਿਵਾਈਸ ਨਾਲ ਸਮੱਸਿਆਵਾਂ ਹਨ, ਤਾਂ ਉਸ ਦਾ ਪੋਲਰ ਕੈਸ਼ ਮੁੜ ਬਣਾਉਣ ਲਈ ਉਸ ਡਿਵਾਈਸ ਨੂੰ ਸਿਰਫ਼ ਮੁੜ-ਸੰਭਾਲੋ।  ਇਸ ਕਮਾਂਡ ਦੇ ਬਰਾਬਰ ਇੱਕ ਕਮਾਂਡ ਲਾਈਨ ਇੰਟਰਫੇਸ ਵੀ ਹੈ ਜਿਸ ਦੀ ਵੱਡੇ ਸਿਸਟਮਾਂ ਲਈ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।"
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "ਜੇ ਤੁਸੀਂ ਇਹ ਵਿਕਲਪ ਚੁਣਦੇ ਹੋ ਤਾਂ SNMP ਕੈਸ਼ ਸਾਫ਼ ਕਰਕੇ ਮੁੜ ਤਿਆਰ ਕੀਤਾ ਜਾਵੇਗਾ। ਧਿਆਨ ਦਿਓ ਕਿ SNMP ਕੈਸ਼ ਨੂੰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਬਹਾਲ ਕਰਨ ਲਈ ਇੱਕ ਹੋਰ ਪੋਲਰ ਚਾਲ ਲੱਗਦੀ ਹੈ।"
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "ਇਹ ਉਹ ਡਾਟਾ ਹੈ ਜੋ ਹਰ ਵਾਰ ਚੱਲਣ ਵੇਲੇ ਪੋਲਰ ਨੂੰ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ। ਇਹ ਡਾਟਾ ਫਿਰ ਚਲਾਇਆ/ਵਿਆਖਿਆ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਨਤੀਜੇ ਗ੍ਰਾਫ਼ਿੰਗ ਲਈ RRDfiles ਵਿੱਚ ਜਾਂ ਵਿਖਾਉਣ ਲਈ ਡਾਟਾਬੇਸ ਵਿੱਚ ਪਾਏ ਜਾਂਦੇ ਹਨ।"
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "ਇਹ ਮੀਨੂ ਚੋਣ ਤੁਹਾਨੂੰ ਰਜਿਸਟਰ ਕੀਤੇ ਸੂਚਨਾ ਪ੍ਰਾਪਤਕਰਤਾਵਾਂ ਦੇ ਸੰਬੰਧ ਵਿੱਚ SNMP ਏਜੰਟ ਵੱਲੋਂ ਸੰਭਾਲੀਆਂ ਸਭ ਤੋਂ ਤਾਜ਼ਾ ਘਟਨਾਵਾਂ ਵੇਖਣ ਦਿੰਦੀ ਹੈ।"
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "ਇਹ ਮੀਨੂ ਚੋਣ ਤੁਹਾਨੂੰ ਮੌਜੂਦਾ ਚੱਲ ਰਹੀ ਬੂਸਟ ਸੰਰਚਨਾ ਨਾਲ ਸੰਬੰਧਿਤ ਵੱਖ-ਵੱਖ ਬੂਸਟ ਸੈਟਿੰਗਾਂ ਅਤੇ ਅੰਕੜੇ ਵੇਖਣ ਦਿੰਦੀ ਹੈ।"
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "ਇਹ ਮੀਨੂ ਚੋਣ ਡਾਟਾਬੇਸ ਵਿੱਚੋਂ ਸਾਰੇ ਮੌਜੂਦਾ ਡਾਟਾ ਸਰੋਤ ਅੰਕੜੇ ਪਰਜ ਕਰ ਦੇਵੇਗੀ।  ਜੇ ਡਾਟਾ ਸਰੋਤ ਅੰਕੜੇ ਸਮਰੱਥ ਹਨ, ਤਾਂ ਡਾਟਾ ਸਰੋਤ ਅੰਕੜੇ ਅਗਲੇ ਡਾਟਾ ਕੁਲੈਕਟਰ ਪਾਸ ਉੱਤੇ ਦੁਬਾਰਾ ਇਕੱਤਰ ਹੋਣੇ ਸ਼ੁਰੂ ਹੋ ਜਾਣਗੇ।"
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "ਇਹ SNMP ਏਜੰਟ ਵੱਲੋਂ ਸੰਭਾਲੇ ਜਾ ਰਹੇ ਸਾਰੇ ਆਬਜੈਕਟ ਵਿਖਾਉਂਦਾ ਹੈ।"
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "ਗੁੰਮ rrd ਫਾਈਲਾਂ ਜਾਂ rrdfiles ਵਿੱਚ ਗੁੰਮ ਮੁੱਲਾਂ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਵਿਖਾਉਣ ਲਈ ਇਹ ਉਪਯੋਗਤਾ ਵਰਤੋ। ਤੁਹਾਨੂੰ Configuration->Settings->Data ਵਿੱਚ rrdcheck ਸਮਰੱਥ ਕਰਨਾ ਪਵੇਗਾ"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "ਬੂਸਟ ਸਥਿਤੀ ਵੇਖੋ"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "ਡਾਟਾ ਕੁਏਰੀ ਕੈਸ਼ ਵੇਖੋ"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "ਪੋਲਰ ਕੈਸ਼ ਵੇਖੋ"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "SNMP ਏਜੰਟ ਕੈਸ਼ ਵੇਖੋ"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "SNMP ਏਜੰਟ ਨੋਟੀਫਿਕੇਸ਼ਨ ਲੌਗ ਵੇਖੋ"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "ਉਪਭੋਗਤਾ ਲੌਗ ਵੇਖੋ"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Kadupul ਵਿੱਚ ਕਈ ਡਾਟਾ ਕੁਲੈਕਟਰ ਚਲਾਉਣ ਵੇਲੇ, Kadupul ਸਾਰੇ ਡਾਟਾ ਕੁਲੈਕਟਰਾਂ ਉੱਤੇ ਮੁੱਖ ਫਾਈਲਾਂ ਦੀ ਸਥਿਤੀ ਬਣਾਈ ਰੱਖਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੇਗਾ।  ਇਸ ਵਿੱਚ ਸਾਰੀਆਂ ਕੋਰ, ਗੈਰ-ਇੰਸਟਾਲੇਸ਼ਨ ਸੰਬੰਧੀ ਵੈੱਬਸਾਈਟ ਅਤੇ ਪਲੱਗਇਨ ਫਾਈਲਾਂ ਸ਼ਾਮਲ ਹਨ।  ਜਦੋਂ ਤੁਸੀਂ ਰਿਸੋਰਸ ਕੈਸ਼ ਮੁੜ ਬਣਾਉਣ ਲਈ ਮਜਬੂਰ ਕਰਦੇ ਹੋ, ਤਾਂ Kadupul ਲੋਕਲ ਰਿਸੋਰਸ ਕੈਸ਼ ਸਾਫ਼ ਕਰੇਗਾ, ਅਤੇ ਫਿਰ ਅਗਲੀ ਨਿਰਧਾਰਤ ਪੋਲਰ ਸ਼ੁਰੂਆਤ ਉੱਤੇ ਇਸ ਨੂੰ ਮੁੜ ਬਣਾਏਗਾ।  ਇਹ ਸਾਰੇ ਰਿਮੋਟ ਡਾਟਾ ਕੁਲੈਕਟਰਾਂ ਨੂੰ ਆਪਣੀਆਂ ਵੈੱਬਸਾਈਟ ਅਤੇ ਪਲੱਗਇਨ ਫਾਈਲਾਂ ਦੀ ਇਕਸਾਰਤਾ ਦੁਬਾਰਾ ਜਾਂਚਣ ਲਈ ਚਾਲੂ ਕਰੇਗਾ।"
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "ਜਦੋਂ ਤੁਸੀਂ Kadupul ਵਿੱਚੋਂ ਡਾਟਾ ਸਰੋਤ ਮਿਟਾਉਂਦੇ ਹੋ, ਤਾਂ ਸੰਬੰਧਿਤ RRDfiles ਆਪਣੇ-ਆਪ ਨਹੀਂ ਹਟਾਈਆਂ ਜਾਂਦੀਆਂ।  ਇਨ੍ਹਾਂ ਪੁਰਾਣੀਆਂ ਫਾਈਲਾਂ ਨੂੰ ਹਟਾਉਣ ਵਿੱਚ ਸਹੂਲਤ ਲਈ ਇਹ ਉਪਯੋਗਤਾ ਵਰਤੋ।"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1200,7 +1360,7 @@ msgstr "ਏਗਰੀਗੇਟ"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "ਸਭ"
 
@@ -1282,12 +1442,12 @@ msgstr "ਡਾਟਾ ਸਰੋਤ ਆਈਟਮ %s"
 msgid "Data Source Item Fields"
 msgstr "ਡਾਟਾ ਸਰੋਤ ਆਈਟਮ ਖੇਤਰ"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "ਡਾਟਾ ਸਰੋਤ ਦਾ ਨਾਮ"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "ਡਾਟਾ ਸਰੋਤ"
 
@@ -1337,7 +1497,6 @@ msgstr[1] "ਉਹ ਸਾਰੇ <strong>ਗ੍ਰਾਫ਼</strong> ਮਿਟਾ�
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "ਡਿਵਾਈਸ"
 
@@ -1359,7 +1518,7 @@ msgstr "ਡਾਟਾ ਸਰੋਤ ਅਸਮਰੱਥ ਕਰੋ।"
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "ਅਸਮਰੱਥ"
 
@@ -1469,7 +1628,6 @@ msgstr "ਚੁਣਿਆ ਡਾਟਾ ਟੈਮਪਲੇਟ"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-#: utilities.php
 msgid "Status"
 msgstr "ਸਥਿਤੀ"
 
@@ -1919,7 +2077,7 @@ msgstr "[ ਕਸਟਮ ਗ੍ਰਾਫ਼ ਸੂਚੀ ਲਾਗੂ ਹੈ - ਸ
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ ਕਸਟਮ ਗ੍ਰਾਫ਼ ਸੂਚੀ ਲਾਗੂ ਹੈ - ਸੂਚੀ ਵਿੱਚੋਂ ਫਿਲਟਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "ਮਿਤੀ"
 
@@ -2339,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "[ ਸਾਰੀਆਂ ਡਿਵਾਈਸਾਂ ] ਲਈ ਨਵੇਂ ਗ੍ਰਾਫ਼"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "ਕਤਾਰਾਂ"
 
@@ -2792,7 +2950,7 @@ msgstr "ਆਟੋਮੇਸ਼ਨ"
 msgid "Base Graph Order"
 msgstr "ਬੇਸ ਗ੍ਰਾਫ਼ ਕ੍ਰਮ"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "ਬੂਸਟ ਸਥਿਤੀ"
 
@@ -2851,10 +3009,6 @@ msgstr "ਕਲਾਸਿਕ"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "ਲੌਗ ਸਾਫ਼ ਕਰੋ"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "ਉਪਭੋਗਤਾ ਲੌਗ ਸਾਫ਼ ਕਰੋ"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3139,7 +3293,7 @@ msgid "Device Templates"
 msgstr "ਡਿਵਾਈਸ ਟੈਮਪਲੇਟ"
 
 #: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "ਡਿਵਾਈਸਾਂ"
 
@@ -3642,10 +3796,6 @@ msgstr "ਅਣਵਰਤੀਆਂ ਫਾਈਲਾਂ ਦੀ ਸੂਚੀ ਬਣ�
 msgid "Load Balancer"
 msgstr "ਲੋਡ ਬੈਲੈਂਸਰ"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "ਲੌਗ ਪ੍ਰਸ਼ਾਸਨ"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "ਲੌਗ ਵੇਖਣਾ"
@@ -4029,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4102,7 +4252,7 @@ msgstr "ਸੰਭਾਲਣਾ ਸਫਲ ਰਿਹਾ। ਸੈਟਿੰਗਾਂ
 msgid "Script Query"
 msgstr "ਸਕ੍ਰਿਪਟ ਕੁਏਰੀ"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "ਸਕ੍ਰਿਪਟ ਸਰਵਰ"
 
@@ -4243,10 +4393,6 @@ msgstr "TCP ਪਿੰਗ ਬੰਦ"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "ਮਾਲਕੀ ਲਓ"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "ਤਕਨੀਕੀ ਸਹਾਇਤਾ"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4415,7 +4561,7 @@ msgstr "ਨਿਰਧਾਰਤ ਨਹੀਂ"
 msgid "Unexpected error occurred"
 msgstr "ਅਣਕਿਆਸੀ ਗਲਤੀ ਹੋਈ"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "ਅਸੀਮਿਤ"
 
@@ -4516,33 +4662,13 @@ msgstr "ਸੰਸਕਰਣ %d"
 msgid "Vietnamese"
 msgstr "ਵੀਅਤਨਾਮੀ"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "ਡਾਟਾ ਕੁਏਰੀ ਕੈਸ਼ ਵੇਖੋ"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "ਲੌਗ ਵੇਖੋ"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "ਪੋਲਰ ਕੈਸ਼ ਵੇਖੋ"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "SNMP ਏਜੰਟ ਕੈਸ਼ ਵੇਖੋ"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "SNMP ਏਜੰਟ ਨੋਟੀਫਿਕੇਸ਼ਨ ਲੌਗ ਵੇਖੋ"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "SNMP ਨੋਟੀਫਿਕੇਸ਼ਨ ਪ੍ਰਾਪਤਕਰਤਾ ਵੇਖੋ"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "ਉਪਭੋਗਤਾ ਲੌਗ ਵੇਖੋ"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4917,7 +5043,7 @@ msgstr "ਈਮੇਲ ਪਤਾ ਜਿਸ ਉੱਤੇ ਉਪਭੋਗਤਾ ਨ�
 msgid "Any named color should be read only."
 msgstr "ਕੋਈ ਵੀ ਨਾਮੀ ਰੰਗ ਸਿਰਫ਼-ਪੜ੍ਹਨਯੋਗ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।"
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "ਪ੍ਰਮਾਣਿਕਤਾ ਰੀਅਲਮ"
 
@@ -5225,7 +5351,7 @@ msgstr "ਬਾਹਰੀ ID"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Kadupul ਡਾਟਾ ਨੂੰ ਬਾਹਰੀ ਨਿਗਰਾਨੀ ਪ੍ਰਣਾਲੀਆਂ ਨਾਲ ਜੋੜਨ ਲਈ ਬਾਹਰੀ ID।"
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "ਖੇਤਰ ਦਾ ਨਾਮ"
 
@@ -5509,7 +5635,7 @@ msgid "Must Change Password at Next Login"
 msgstr "ਅਗਲੇ ਲੌਗਇਨ ਉੱਤੇ ਪਾਸਵਰਡ ਬਦਲਣਾ ਲਾਜ਼ਮੀ"
 
 #: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php utilities.php
+#: user_domains.php
 msgid "Name"
 msgstr "ਨਾਮ"
 
@@ -6137,7 +6263,7 @@ msgstr "ਸਲੋਪ ਮੋਡ ਵਰਤਣ ਨਾਲ ਸਕ੍ਰੀਨ ਰੈ�
 msgid "VDEF Function"
 msgstr "VDEF ਫੰਕਸ਼ਨ"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "ਮੁੱਲ"
 
@@ -7042,7 +7168,7 @@ msgstr "ਰਿਵਰਸ ਲੁੱਕਅੱਪ ਲਈ ਵਰਤਣ ਵਾਲਾ �
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "ਰਿਵਰਸ ਲੁੱਕਅੱਪ ਲਈ ਵਰਤਣ ਵਾਲਾ ਸੈਕੰਡਰੀ DNS IP ਪਤਾ ਦਰਜ ਕਰੋ।"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "ਗਲਤੀਆਂ"
 
@@ -7346,7 +7472,7 @@ msgstr "ਜੇ ਤੁਸੀਂ ਇਹ ਚੋਣ ਚੁਣਦੇ ਹੋ, ਤਾ�
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "ਜੇ ਤੁਸੀਂ ਪੋਲਿੰਗ ਪ੍ਰਕਿਰਿਆ ਨੂੰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਰੋਕਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਇਸ ਬਾਕਸ ਨੂੰ ਅਣਚੁਣਿਆ ਕਰੋ।"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "ਚਿੱਤਰ ਕੈਸ਼ਿੰਗ"
 
@@ -7826,11 +7952,11 @@ msgstr "RRDtool ਪ੍ਰੌਕਸੀ ਸਰਵਰ"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "RRDtool ਪ੍ਰੌਕਸੀ ਸਰਵਰ - ਬੈਕਅੱਪ"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "RRDtool ਵਰਜ਼ਨ"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "RSA ਫਿੰਗਰਪ੍ਰਿੰਟ"
 
@@ -8202,7 +8328,7 @@ msgstr "ਡਿਵਾਈਸ ਡ੍ਰੌਪਡਾਊਨਾਂ ਵਿੱਚੋਂ 
 msgid "Structure RRDfile Paths"
 msgstr "RRDfile ਪਾਥ ਢਾਂਚਾਬੱਧ ਕਰੋ"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "ਸਾਰ"
 
@@ -8911,7 +9037,7 @@ msgstr "ਵੈਰੀਅੰਸ ਪ੍ਰਤੀਸ਼ਤ"
 msgid "Visual"
 msgstr "ਦ੍ਰਿਸ਼ ਰੂਪ"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "ਚੇਤਾਵਨੀਆਂ"
 
@@ -9124,7 +9250,7 @@ msgstr "ਟ੍ਰੀ ਬਣਾਉਣ ਦਾ ਨਿਯਮ (ਡਿਵਾਈਸ)"
 msgid "Create Tree Rule (Graph)"
 msgstr "ਟ੍ਰੀ ਬਣਾਉਣ ਦਾ ਨਿਯਮ (ਗ੍ਰਾਫ਼)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "ਡਿਵਾਈਸ ਵੇਰਵਾ"
 
@@ -9265,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "ਇਸ ਨਿਯਮ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਕੋਈ ਔਬਜੈਕਟ ਨਹੀਂ ਹੈ।"
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "ਕਿਸਮ"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "ਅਣਜਾਣ"
 
@@ -9474,7 +9599,7 @@ msgstr "%s Bytes"
 msgid "%s KBytes"
 msgstr "%s KBytes"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MBytes"
@@ -9491,7 +9616,7 @@ msgstr " - ਪ੍ਰਸ਼ਾਸਕ ਬਿਨਾਂ ਫਿਲਟਰ"
 msgid " - Admin view"
 msgstr " - ਪ੍ਰਸ਼ਾਸਕ ਦ੍ਰਿਸ਼"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI ਨੋਟ: Kadupul ਲੌਗ ਵੈੱਬ ਪ੍ਰਬੰਧਨ ਇੰਟਰਫ਼ੇਸ ਤੋਂ ਸਾਫ਼ ਕੀਤਾ ਗਿਆ।"
@@ -9508,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "ਲੌਗ ਫਾਈਲ ਸਾਫ਼ ਕਰਨ ਲਈ 'ਜਾਰੀ ਰੱਖੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।<br><br><br>ਨੋਟ: ਜੇ ਲੌਗਿੰਗ Kadupul ਅਤੇ Syslog ਦੋਵਾਂ ਉੱਤੇ ਸੈੱਟ ਹੈ, ਤਾਂ ਲੌਗ ਜਾਣਕਾਰੀ Syslog ਵਿੱਚ ਰਹੇਗੀ।"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "ਡੀਬੱਗ"
 
@@ -9524,7 +9649,7 @@ msgstr "ਡਿਸਪਲੇ"
 msgid "Does Not Match"
 msgstr "ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "ਐਂਟਰੀਆਂ"
 
@@ -9532,7 +9657,7 @@ msgstr "ਐਂਟਰੀਆਂ"
 msgid "Errors++"
 msgstr "ਗਲਤੀਆਂ++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "ਫਾਈਲ"
 
@@ -9540,7 +9665,7 @@ msgstr "ਫਾਈਲ"
 msgid "Head Lines"
 msgstr "ਸ਼ੁਰੂਆਤੀ ਲਾਈਨਾਂ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "ਲੌਗ ਫਿਲਟਰ"
 
@@ -9558,7 +9683,7 @@ msgstr "ਲੌਗ [ਕੁੱਲ ਲਾਈਨਾਂ: %d %s - ਬਿਨਾਂ ਫ�
 msgid "Matches"
 msgstr "ਮੇਲ ਖਾਂਦਾ ਹੈ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "ਸਭ ਤੋਂ ਨਵਾਂ ਪਹਿਲਾਂ"
 
@@ -9566,7 +9691,7 @@ msgstr "ਸਭ ਤੋਂ ਨਵਾਂ ਪਹਿਲਾਂ"
 msgid "Non Stats"
 msgstr "ਗੈਰ-ਅੰਕੜੇ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "ਸਭ ਤੋਂ ਪੁਰਾਣਾ ਪਹਿਲਾਂ"
 
@@ -9574,7 +9699,7 @@ msgstr "ਸਭ ਤੋਂ ਪੁਰਾਣਾ ਪਹਿਲਾਂ"
 msgid "Purge"
 msgstr "ਪਰਜ ਕਰੋ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "ਲੌਗ ਸਾਫ਼ ਕਰੋ"
 
@@ -9582,15 +9707,15 @@ msgstr "ਲੌਗ ਸਾਫ਼ ਕਰੋ"
 msgid "Recaches"
 msgstr "ਮੁੜ-ਕੈਸ਼"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "ਤਾਜ਼ਾ ਕਰੋ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL ਕਾਲਾਂ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "ਅੰਕੜੇ"
 
@@ -9598,7 +9723,7 @@ msgstr "ਅੰਕੜੇ"
 msgid "System Device"
 msgstr "ਸਿਸਟਮ ਡਿਵਾਈਸ"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "ਆਖ਼ਰੀ ਲਾਈਨਾਂ"
 
@@ -10190,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "ਵਿਧੀ: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "ਲਾਗੂ ਨਹੀਂ"
 
@@ -10741,7 +10866,7 @@ msgstr "ਟਾਈਮਸਟੈਂਪ"
 msgid "Use System Color"
 msgstr "ਸਿਸਟਮ ਰੰਗ ਵਰਤੋ"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "ਉਪਭੋਗਤਾ"
 
@@ -10911,7 +11036,7 @@ msgstr "ਗ੍ਰਾਫ਼ ਆਈਟਮਾਂ [ਟੈਮਪਲੇਟ: %s]"
 msgid "Graph [Template: %s]"
 msgstr "ਗ੍ਰਾਫ਼ [ਟੈਮਪਲੇਟ: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "ਅੰਤਰਾਲ"
 
@@ -11747,7 +11872,7 @@ msgstr "ਪ੍ਰਾਇਮਰੀ ਸਾਈਟ ਲਈ ਇਹ ਚੁਣੋ।"
 msgid "Cli"
 msgstr "CLI"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "ਕੋਲੇਸ਼ਨ"
 
@@ -11893,7 +12018,7 @@ msgstr "ਗਲਤੀ: v%s ਲਈ ਲੋੜੀਂਦੀ ਅੱਪਗ੍ਰੇਡ 
 msgid "EXAMPLE:"
 msgstr "ਉਦਾਹਰਨ:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "ਇੰਜਣ"
 
@@ -12089,7 +12214,7 @@ msgstr "ਇਹ ਪੁਰਜ਼ੋਰ ਸੁਝਾਅ ਹੈ ਕਿ ਤੁਸੀ�
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "ਸਕ੍ਰਿਪਟ ਨੂੰ ਕਾਲ ਕਰਨ ਵਾਲੀਆਂ Kadupul ਡਾਟਾ ਇਨਪੁੱਟ ਵਿਧੀਆਂ ਦਾ ਇਸ ਤਰ੍ਹਾਂ ਸ਼ੋਸ਼ਣ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ ਕਿ ਗੈਰ-ਪ੍ਰਸ਼ਾਸਕ ਉਪਭੋਗਤਾ ਪੋਲਰ ਖਾਤੇ ਦੀਆਂ ਫਾਈਲਾਂ ਨੂੰ ਨੁਕਸਾਨ ਪਹੁੰਚਾ ਸਕਦਾ ਹੈ, ਅਤੇ ਜਿੱਥੇ ਕੋਈ Kadupul ਪੋਲਰ ਨੂੰ root ਵਜੋਂ ਚਲਾਉਂਦਾ ਹੈ, ਓਪਰੇਟਿੰਗ ਸਿਸਟਮ ਨਾਲ ਸਮਝੌਤਾ ਕਰ ਸਕਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਹਮਲਾਵਰ ਤੁਹਾਡੇ ਬੁਨਿਆਦੀ ਢਾਂਚੇ ਦਾ ਸ਼ੋਸ਼ਣ ਕਰ ਸਕਦੇ ਹਨ।"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Kadupul ਵਰਜ਼ਨ"
 
@@ -12390,7 +12515,7 @@ msgstr "ਸਰੋਤ ਲਿਖਣਯੋਗ ਨਹੀਂ ਹੈ"
 msgid "Restart Required"
 msgstr "ਮੁੜ-ਚਾਲੂ ਕਰਨਾ ਲੋੜੀਂਦਾ ਹੈ"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "ਕਤਾਰ ਫਾਰਮੈਟ"
 
@@ -12670,7 +12795,7 @@ msgstr "<strong>%s</strong> ਤੋਂ <strong>%s</strong> ਵਿੱਚ ਅੱਪ
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "v%s (DB %s) ਤੋਂ v%s ਵਿੱਚ ਅੱਪਗ੍ਰੇਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "ਚੇਤਾਵਨੀ:"
 
@@ -13942,7 +14067,7 @@ msgstr "Kadupul ਤੋਂ ਲੌਗ ਆਊਟ ਕਰੋ"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਬ੍ਰਾਊਜ਼ਰ ਬੰਦ ਕਰੋ ਜਾਂ %sਦੁਬਾਰਾ ਲੌਗਇਨ ਕਰੋ%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "ਵਰਜ਼ਨ %s"
@@ -15235,853 +15360,6 @@ msgstr "ਉਪਭੋਗਤਾ ਸਮੂਹ ਪ੍ਰਬੰਧਨ [ਨਵਾਂ]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "ਜਦੋਂ ਇਸ ਉਪਭੋਗਤਾ ਸਮੂਹ ਦਾ ਕੋਈ ਉਪਭੋਗਤਾ ਲੌਗਇਨ ਕਰੇ ਤਾਂ ਕੀ ਕਰਨਾ ਹੈ।"
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "ਅੱਪਡੇਟ ਬਾਰੰਬਾਰਤਾ ਦਾ %0.2f ਪ੍ਰਤੀਸ਼ਤ)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d ਬਾਈਟ"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d ਮਿੰਟ"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d ਸਕਿੰਟ"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(ਉਪਭੋਗਤਾ ਹਟਾਇਆ ਗਿਆ)"
-
-#: utilities.php
-msgid "Action"
-msgstr "ਕਾਰਵਾਈ"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "ਕਾਰਵਾਈ[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "ਖੋਜ ਸ਼ਬਦ ਵਿੱਚ ਇੰਡੈਕਸ ਕਾਲਮ ਸ਼ਾਮਲ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿਓ"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "ਪ੍ਰਸ਼ਾਸਕਾਂ ਨੂੰ ਉਪਭੋਗਤਾ ਲੌਗ ਬ੍ਰਾਊਜ਼ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ।  ਪ੍ਰਸ਼ਾਸਕ ਲੌਗ ਨੂੰ ਫਿਲਟਰ ਅਤੇ ਐਕਸਪੋਰਟ ਵੀ ਕਰ ਸਕਦੇ ਹਨ।"
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "ਪ੍ਰਸ਼ਾਸਕਾਂ ਨੂੰ SNMP ਸੂਚਨਾ ਪ੍ਰਾਪਤਕਰਤਾਵਾਂ ਦਾ ਪ੍ਰਬੰਧ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ।"
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "ਪ੍ਰਕਿਰਿਆ ਅਧੀਨ ਲਗਭਗ:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "ਵੈੱਬ ਪੰਨੇ ਦੇ ਉਪਭੋਗਤਾਵਾਂ ਅਤੇ ਹੋਰ ਵੱਖ-ਵੱਖ ਕਨੈਕਸ਼ਨਾਂ ਲਈ 100 ਵਾਧੂ ਕਨੈਕਸ਼ਨ ਮੰਨੇ ਜਾਂਦੇ ਹਨ।"
-
-#: utilities.php
-msgid "Attempts"
-msgstr "ਕੋਸ਼ਿਸ਼ਾਂ"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "ਔਸਤ ਬਾਈਟ/ਰਿਕਾਰਡ:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "ਔਸਤ ਕਤਾਰ ਲੰਬਾਈ"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "ਬੂਸਟ ਮੰਗ ਅਨੁਸਾਰ ਅੱਪਡੇਟ:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "ਬੂਸਟ ਸਟੋਰੇਜ ਅੰਕੜੇ"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "ਬੂਸਟ ਉਪਯੋਗਤਾਵਾਂ"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "ਕੈਸ਼ ਡਾਇਰੈਕਟਰੀ:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "ਕੈਸ਼ ਕੀਤੀਆਂ ਫਾਈਲਾਂ ਦਾ ਆਕਾਰ:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "ਕੈਸ਼ ਕੀਤੀਆਂ ਫਾਈਲਾਂ:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "ਗਣਨਾ ਸੂਤਰ"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "ਡਾਇਰੈਕਟਰੀ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "ਤਬਦੀਲੀ ਲੌਗ"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "ਸਾਫ਼ ਕਰੋ"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Kadupul ਲੌਗ ਸਾਫ਼ ਕਰੋ"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "ਕਾਲਮ ਡਾਟਾ"
-
-#: utilities.php
-msgid "Comment"
-msgstr "ਟਿੱਪਣੀ"
-
-#: utilities.php
-msgid "Community:"
-msgstr "ਕਮਿਊਨਿਟੀ:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "ਇੱਕੋ ਸਮੇਂ ਦੀਆਂ ਪ੍ਰਕਿਰਿਆਵਾਂ"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "ਇੱਕੋ ਸਮੇਂ ਦੀਆਂ ਪ੍ਰਕਿਰਿਆਵਾਂ:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "ਸੰਰਚਨਾ ਸੈਟਿੰਗਾਂ"
-
-#: utilities.php
-msgid "Configured"
-msgstr "ਸੰਰਚਿਤ"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "ਮੌਜੂਦਾ ਬੂਸਟ ਸਥਿਤੀ"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "ਮੌਜੂਦਾ ਬੂਸਟ ਟੇਬਲ ਆਕਾਰ:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "ਡਾਟਾ ਲੰਬਾਈ"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "ਡਾਟਾ ਕੁਏਰੀ ਕੈਸ਼ ਆਈਟਮਾਂ"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "ਡਾਟਾ ਕੁਏਰੀ ਦਾ ਨਾਮ"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "ਡਾਟਾ ਸਰੋਤ ਅੰਕੜੇ ਸਾਫ਼ ਕੀਤੇ ਗਏ।"
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "ਡਾਟਾ ਸਰੋਤ ਅੰਕੜੇ ਉਪਯੋਗਤਾਵਾਂ"
-
-#: utilities.php
-msgid "Database"
-msgstr "ਡਾਟਾਬੇਸ"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "ਡਾਟਾਬੇਸ ਇੰਜਣ:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "ਡਾਟਾਬੇਸ ਸੈਟਿੰਗਾਂ"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "ਡਾਟਾਬੇਸ ਸਥਿਤੀ"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "ਮਿਟਾਇਆ/ਅਵੈਧ"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "ਵਿਸਤ੍ਰਿਤ ਰਨਟਾਈਮ ਅੰਕੜੇ"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Kadupul ਅਤੇ Spine ਦੇ ਵੱਖ-ਵੱਖ ਵਰਜ਼ਨ!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "ਡਾਇਰੈਕਟਰੀ ਮੌਜੂਦ ਨਹੀਂ ਹੈ!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "ਵਿਖਾਉਣ ਦਾ ਕ੍ਰਮ"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "ਗਲਤੀ: ਇੰਸਟਾਲ ਕੀਤਾ RRDtool ਵਰਜ਼ਨ ਸੰਰਚਿਤ ਵਰਜ਼ਨ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੈ।<br>ਕਿਰਪਾ ਕਰਕੇ %s ਵੇਖੋ ਅਤੇ ਸਹੀ RRDtool ਯੂਟਿਲਿਟੀ ਵਰਜ਼ਨ ਚੁਣੋ।"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "ਗਲਤੀ: RRDtool 1.2.x+ GIF ਚਿੱਤਰ ਫਾਰਮੈਟ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦਾ, ਪਰ %d ਗ੍ਰਾਫ਼ ਅਤੇ/ਜਾਂ ਟੈਮਪਲੇਟਾਂ ਵਿੱਚ ਚਿੱਤਰ ਫਾਰਮੈਟ ਵਜੋਂ GIF ਸੈੱਟ ਹੈ।"
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "ਬ੍ਰਾਊਜ਼ਰ ਅਨੁਸਾਰ ਹਰੇਕ ਬ੍ਰਾਊਜ਼ਰ ਟੈਬ 10 ਕਨੈਕਸ਼ਨਾਂ ਤੱਕ ਵਰਤ ਸਕਦੀ ਹੈ।"
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "ਗਲਤੀ: ਲੌਗ ਸਾਫ਼ ਕਰਨ ਵਿੱਚ ਅਸਫ਼ਲ, ਫਾਈਲ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।"
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "ਗਲਤੀ: ਲੌਗ ਸਾਫ਼ ਕਰਨ ਵਿੱਚ ਅਸਫ਼ਲ, ਲਿਖਣ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਨਹੀਂ ਹਨ।"
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "ਅਨੁਮਾਨਿਤ ਵੱਧ ਤੋਂ ਵੱਧ ਰਿਕਾਰਡ:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "ਫੇਲ੍ਹ ਹੋਇਆ"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "ਖੇਤਰ ਮੁੱਲ"
-
-#: utilities.php
-msgid "Found"
-msgstr "ਮਿਲਿਆ"
-
-#: utilities.php
-msgid "General Information"
-msgstr "ਆਮ ਜਾਣਕਾਰੀ"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "ਜਾਓ"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP ਪਤਾ"
-
-#: utilities.php
-msgid "Idle"
-msgstr "ਵਿਹਲਾ"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "ਚਿੱਤਰ ਕੈਸ਼ਿੰਗ ਸਥਿਤੀ:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "ਇੰਡੈਕਸ ਸ਼ਾਮਲ ਕਰੋ"
-
-#: utilities.php
-msgid "Index"
-msgstr "ਇੰਡੈਕਸ"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "ਇੰਡੈਕਸ ਲੰਬਾਈ"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "ਇੰਸਟਾਲ ਹੈ। <span class=\"deviceDown\">ਨੋਟ: ਜੇ ਤੁਸੀਂ SNMPv3 ਵਰਤਣ ਦੀ ਯੋਜਨਾ ਬਣਾ ਰਹੇ ਹੋ, ਤਾਂ ਤੁਹਾਨੂੰ php-snmp ਹਟਾਉਣਾ ਅਤੇ Net-SNMP ਟੂਲਸੈੱਟ ਵਰਤਣਾ ਪਵੇਗਾ।</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "ਪੁਰਜ਼ੋਰ ਸੁਝਾਅ ਹੈ ਕਿ ਤੁਸੀਂ ਆਪਣੀ php.ini memory_limit ਨੂੰ %s ਜਾਂ ਉਸ ਤੋਂ ਵੱਧ ਵਿੱਚ ਬਦਲੋ।"
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Kadupul ਲੌਗ ਸਾਫ਼ ਕੀਤਾ ਗਿਆ"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul OS"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Kadupul ਸਿਸਟਮ ਉਪਯੋਗਤਾਵਾਂ"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Kadupul ਤਕਨੀਕੀ ਸਹਾਇਤਾ ਪੰਨਾ।  ਵਿਕਾਸਕਾਰਾਂ ਅਤੇ ਤਕਨੀਕੀ ਸਹਾਇਤਾ ਵਿਅਕਤੀਆਂ ਵੱਲੋਂ Kadupul ਵਿੱਚ ਸਮੱਸਿਆਵਾਂ ਵਿੱਚ ਮਦਦ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।  ਇਸ ਵਿੱਚ ਆਮ ਸੰਰਚਨਾ ਸਮੱਸਿਆਵਾਂ ਲਈ ਜਾਂਚਾਂ ਸ਼ਾਮਲ ਹਨ।"
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "ਆਖਰੀ ਸਮਾਪਤੀ ਸਮਾਂ:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "ਆਖਰੀ ਚਾਲ ਦੀ ਮਿਆਦ:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "ਆਖਰੀ ਚਾਲ ਦੇ ਅੰਕੜੇ"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "ਆਖਰੀ ਸ਼ੁਰੂਆਤ ਸਮਾਂ:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "ਲੋਕਲ ਸਰਵਰ: ਮੌਜੂਦਾ: %s, ਘੱਟੋ-ਘੱਟ ਲੋੜੀਂਦਾ: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "ਲੌਗ ਐਂਟਰੀਆਂ"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "ਲੌਗ [ਕੁੱਲ ਲਾਈਨਾਂ: %d - ਸਾਰੀਆਂ ਆਈਟਮਾਂ ਵਿਖਾਈਆਂ ਗਈਆਂ]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "ਲੌਗ [ਕੁੱਲ ਲਾਈਨਾਂ: %d - ਮੇਲ ਨਾ ਖਾਂਦੀਆਂ ਆਈਟਮਾਂ ਲੁਕਾਈਆਂ ਗਈਆਂ]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBytes"
-
-#: utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "ਮੁੱਖ ਸਰਵਰ: ਮੌਜੂਦਾ: %s, ਘੱਟੋ-ਘੱਟ ਲੋੜੀਂਦਾ: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "ਵੱਧ ਤੋਂ ਵੱਧ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਬੂਸਟ ਟੇਬਲ ਆਕਾਰ:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "ਸੰਭਵ ਵੱਧ ਤੋਂ ਵੱਧ ਕਨੈਕਸ਼ਨ ਮੈਮੋਰੀ"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "ਸੰਭਵ ਵੱਧ ਤੋਂ ਵੱਧ ਕੋਰ ਮੈਮੋਰੀ"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "ਵੱਧ ਤੋਂ ਵੱਧ OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "ਪੋਲਰ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਮੈਮੋਰੀ:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "ਵੱਧ ਤੋਂ ਵੱਧ ਰਿਕਾਰਡ ਲੰਬਾਈ:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "ਵੱਧ ਤੋਂ ਵੱਧ ਥ੍ਰੈੱਡ"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "ਸੰਭਵ ਵੱਧ ਤੋਂ ਵੱਧ ਕੁੱਲ ਮੈਮੋਰੀ"
-
-#: utilities.php
-msgid "Max-Access"
-msgstr "ਵੱਧ ਤੋਂ ਵੱਧ ਪਹੁੰਚ"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "ਵੱਧ ਤੋਂ ਵੱਧ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਰਨਟਾਈਮ:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "ਵੱਧ ਤੋਂ ਵੱਧ ਰਿਕਾਰਡ:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "ਘੱਟੋ-ਘੱਟ ਕਨੈਕਸ਼ਨ:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "MySQL ਟੇਬਲ ਜਾਣਕਾਰੀ - ਆਕਾਰ KBytes ਵਿੱਚ"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "MySQL/MariaDB ਮੈਮੋਰੀ ਅੰਕੜੇ (ਸਰੋਤ: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ ਜਾਂ ਇਸ ਦੇ ਪਾਥ ਸੈੱਟ ਨਹੀਂ ਹਨ।  ਜੇ ਤੁਸੀਂ SNMP ਸਮਰੱਥ ਡਿਵਾਈਸਾਂ ਦੀ ਨਿਗਰਾਨੀ ਕਰਨੀ ਚਾਹੁੰਦੇ ਹੋ ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਇੰਸਟਾਲ ਕਰੋ।"
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "NET-SNMP ਵਰਜ਼ਨ"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "ਨੋਟ: ਵੱਡੇ ਸਿਸਟਮਾਂ ਉੱਤੇ, ਇਸ ਕਮਾਂਡ ਨੂੰ ਪੂਰਾ ਹੋਣ ਵਿੱਚ ਕਈ ਮਿੰਟ ਤੋਂ ਘੰਟੇ ਲੱਗ ਸਕਦੇ ਹਨ ਅਤੇ ਇਸ ਲਈ ਇਸ ਨੂੰ Kadupul UI ਤੋਂ ਨਹੀਂ ਚਲਾਉਣਾ ਚਾਹੀਦਾ।  ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ ਤੁਸੀਂ ਕਮਾਂਡ ਲਾਈਨ ਉੱਤੇ ਸਿਰਫ਼ 'php -q cli/rebuild_poller_cache.php --help' ਚਲਾ ਸਕਦੇ ਹੋ।"
-
-#: utilities.php
-msgid "Name: "
-msgstr "ਨਾਂ: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "ਕਦੇ ਨਹੀਂ ਚੱਲਿਆ"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "ਅਗਲਾ ਸ਼ੁਰੂਆਤ ਸਮਾਂ:"
-
-#: utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "ਕੋਈ SNMP ਸੂਚਨਾ ਲੌਗ ਐਂਟਰੀਆਂ ਨਹੀਂ"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "ਪੋਲ ਕਰਨ ਲਈ ਕੋਈ ਆਈਟਮ ਨਹੀਂ"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ"
-
-#: utilities.php
-msgid "Notification"
-msgstr "ਸੂਚਨਾ"
-
-#: utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OIDs"
-
-#: utilities.php
-msgid "Other"
-msgstr "ਹੋਰ"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "ਓਵਰਰਨ ਚੇਤਾਵਨੀ"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "PHP ਜਾਣਕਾਰੀ"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "PHP ਜਾਣਕਾਰੀ"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "PHP ਮੌਡਿਊਲ ਜਾਣਕਾਰੀ"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "PHP ਸਰਵਰ"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "PHP ਵਰਜ਼ਨ"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "ਮਜ਼ਬੂਤ ਪਾਸਵਰਡ ਹੈਸ਼ਿੰਗ ਸਹਾਇਤਾ ਕਾਰਨ PHP ਵਰਜ਼ਨ 5.5.0+ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।"
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "ਪੋਲਰ ਮੈਮੋਰੀ ਸਿਖਰ:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "ਪੋਲਰ ਕੈਸ਼ ਪ੍ਰਸ਼ਾਸਨ"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "ਪੋਲਰ ਕੈਸ਼ ਆਈਟਮਾਂ"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "ਪੋਲਰ ਜਾਣਕਾਰੀ"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "ਪਿਛਲੇ ਰਨਟਾਈਮ ਅੰਕੜੇ"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "ਪਿਛਲੇ ਰਨਟਾਈਮ ਟਾਈਮਰ:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "ਪ੍ਰਕਿਰਿਆ: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "ਪ੍ਰਕਿਰਿਆਵਾਂ: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "ਪਰਜ ਕਰੋ"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "ਡਾਟਾ ਸਰੋਤ ਅੰਕੜੇ ਪਰਜ ਕਰੋ"
-
-#: utilities.php
-msgid "Purge Notification Log"
-msgstr "ਸੂਚਨਾ ਲੌਗ ਸਾਫ਼ ਕਰੋ"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "ਉਪਭੋਗਤਾ ਲੌਗ ਪਰਜ ਕਰੋ"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "ਕੁਏਰੀ ਨਾਂ"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "ਕਤਾਰਬੱਧ ਬੂਸਟ ਰਿਕਾਰਡ:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "RRD ਅੱਪਡੇਟ:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "RRD ਉਪਯੋਗਤਾਵਾਂ"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "RRDfile ਜਾਂਚ ਟੂਲ"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "RRDfile ਸਫ਼ਾਈ ਟੂਲ"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "ਪੋਲਰ ਕੈਸ਼ ਮੁੜ ਬਣਾਓ"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "ਰਿਸੋਰਸ ਕੈਸ਼ ਮੁੜ ਬਣਾਓ"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "SNMP ਏਜੰਟ ਕੈਸ਼ ਮੁੜ ਬਣਾਓ"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "ਪ੍ਰਾਪਤਕਰਤਾ"
-
-#: utilities.php
-msgid "Records"
-msgstr "ਰਿਕਾਰਡ"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "ਰਿਕਾਰਡ: %s (ds ਕਤਾਰਾਂ), ਸਮਾਂ: %s (ਸਕਿੰਟ), GetRows: %s (ਸਕਿੰਟ), ResultsCycle: %s (ਸਕਿੰਟ), FileAndTemplate: %s (ਸਕਿੰਟ), LastUpdate: %s (ਸਕਿੰਟ), RRDUpdate: %s (ਸਕਿੰਟ), Delete: %s (ਸਕਿੰਟ)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "MySQL/MariaDB ਮੈਮੋਰੀ ਨੂੰ ਸਿਸਟਮ ਮੈਮੋਰੀ ਦੇ 80% ਤੋਂ ਘੱਟ ਕਰੋ।  ਜੇ ਡਾਟਾਬੇਸ RRDfiles ਵਾਲੇ ਸਿਸਟਮ ਉੱਤੇ ਹੀ ਹੈ ਤਾਂ RRDfiles ਲਈ ਵਾਧੂ ਕੈਸ਼ ਮੈਮੋਰੀ ਰਾਖਵੀਂ ਰੱਖੋ।  ਗਣਨਾ ਵਿਧੀ ਦੀ ਵਿਆਖਿਆ ਲਈ ਹੇਠਾਂ ਕੋਰ ਅਤੇ ਕਲਾਇੰਟ ਕੁੱਲ ਵੇਖੋ।"
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "ਕੁੱਲ ਕਲਾਇੰਟ ਮੈਮੋਰੀ ਘਟਾਓ"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "ਕੁੱਲ ਕੋਰ ਮੈਮੋਰੀ ਘਟਾਓ"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "ਤਾਜ਼ਾ ਕਰਨ ਦਾ ਅੰਤਰਾਲ"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "ਬਾਕੀ ਡਾਟਾ ਸਰੋਤ:"
-
-#: utilities.php
-msgid "Result"
-msgstr "ਨਤੀਜਾ"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "ਰਨ ਟਾਈਮ ਸੰਰਚਨਾ"
-
-#: utilities.php
-msgid "Running"
-msgstr "ਚੱਲ ਰਿਹਾ ਹੈ"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "ਚੱਲ ਰਹੀਆਂ ਪ੍ਰਕਿਰਿਆਵਾਂ:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "SNMP ਏਜੰਟ ਕੈਸ਼"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "SNMP ਏਜੰਟ ਸੂਚਨਾ ਲੌਗ"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "SNMP ਏਜੰਟ ਉਪਯੋਗਤਾਵਾਂ"
-
-#: utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "SNMP ਸੂਚਨਾ ਪ੍ਰਾਪਤਕਰਤਾ"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "SNMP ਵਰਜ਼ਨ:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "ਸਕੇਲਰ"
-
-#: utilities.php
-msgid "Script"
-msgstr "ਸਕ੍ਰਿਪਟ"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "ਸਕ੍ਰਿਪਟ ਸਰਵਰ:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "ਸਕ੍ਰਿਪਟ ਸਮਾਂ ਸੀਮਾ"
-
-#: utilities.php
-msgid "Script:"
-msgstr "ਸਕ੍ਰਿਪਟ:"
-
-#: utilities.php
-msgid "Severity"
-msgstr "ਗੰਭੀਰਤਾ"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "ਗੰਭੀਰਤਾ ਪੱਧਰ: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "ਸਥਿਤੀ: <span class=\"deviceRecovering\"><b>ਵਿਹਲਾ</b></span>, PrevRuntime: %s (ਸਕਿੰਟ), PrevProcessed: %10s (ds ਕਤਾਰਾਂ)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "ਸਥਿਤੀ: <span class=\"deviceUp\"><b>ਚੱਲ ਰਿਹਾ</b></span>, ਬਾਕੀ: %s (dses), CurrentRuntime: %s (ਸਕਿੰਟ), PrevRuntime: %s (ਸਕਿੰਟ), PrevProcessed: %10s (ds ਕਤਾਰਾਂ)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "ਸਫ਼ਲ - ਪਾਸਵਰਡ"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "ਸਫ਼ਲ - ਪਾਸਵਰਡ ਤਬਦੀਲੀ"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "ਸਫ਼ਲ - ਟੋਕਨ"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "ਸਿਸਟਮ ਮੈਮੋਰੀ"
-
-#: utilities.php
-msgid "TBD"
-msgstr "ਤੈਅ ਨਹੀਂ"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "ਤਕਨੀਕੀ ਸਹਾਇਤਾ [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "ਡਾਟਾ ਕੁਏਰੀ ਕੈਸ਼ ਡਾਟਾ ਕੁਏਰੀ ਇਨਪੁੱਟ ਕਿਸਮਾਂ ਤੋਂ ਇਕੱਠੀ ਕੀਤੀ ਜਾਣਕਾਰੀ ਸਟੋਰ ਕਰਦਾ ਹੈ। ਇਨ੍ਹਾਂ ਖੇਤਰਾਂ ਦੇ ਮੁੱਲ ਗ੍ਰਾਫ਼ਾਂ ਦੇ ਟੈਕਸਟ ਖੇਤਰ ਵਿੱਚ ਲੈਜੰਡ, ਲੰਬਕਾਰੀ ਲੇਬਲ ਅਤੇ GPRINT ਦੇ ਨਾਲ-ਨਾਲ CDEF ਵਿੱਚ ਵੀ ਵਰਤੇ ਜਾ ਸਕਦੇ ਹਨ।"
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Kadupul ਲੌਗ ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਅਨੁਸਾਰ ਅੰਕੜੇ, ਗਲਤੀ ਅਤੇ ਹੋਰ ਸੁਨੇਹੇ ਸਟੋਰ ਕਰਦਾ ਹੈ।  ਇਹ ਜਾਣਕਾਰੀ ਪੋਲਰ ਅਤੇ ਐਪਲੀਕੇਸ਼ਨ ਨਾਲ ਸਮੱਸਿਆਵਾਂ ਦੀ ਪਛਾਣ ਲਈ ਵਰਤੀ ਜਾ ਸਕਦੀ ਹੈ।"
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "ਜੇ ਤੁਸੀਂ ਇਹ ਵਿਕਲਪ ਚੁਣਦੇ ਹੋ ਤਾਂ ਪੋਲਰ ਕੈਸ਼ ਮੁੜ ਤਿਆਰ ਕੀਤਾ ਜਾਵੇਗਾ। ਇਹ ਵਿਕਲਪ ਸਿਰਫ਼ ਡਾਟਾਬੇਸ ਕਰੈਸ਼ ਹੋਣ ਦੀ ਸੂਰਤ ਵਿੱਚ ਵਰਤੋ ਜੇ ਕਰੈਸ਼ ਤੋਂ ਬਾਅਦ ਤੁਹਾਨੂੰ ਸਮੱਸਿਆਵਾਂ ਆ ਰਹੀਆਂ ਹਨ ਅਤੇ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਡਾਟਾਬੇਸ ਮੁਰੰਮਤ ਟੂਲ ਚਲਾ ਚੁੱਕੇ ਹੋ।  ਇਸ ਤੋਂ ਇਲਾਵਾ, ਜੇ ਤੁਹਾਨੂੰ ਕਿਸੇ ਖਾਸ ਡਿਵਾਈਸ ਨਾਲ ਸਮੱਸਿਆਵਾਂ ਹਨ, ਤਾਂ ਉਸ ਦਾ ਪੋਲਰ ਕੈਸ਼ ਮੁੜ ਬਣਾਉਣ ਲਈ ਉਸ ਡਿਵਾਈਸ ਨੂੰ ਸਿਰਫ਼ ਮੁੜ-ਸੰਭਾਲੋ।  ਇਸ ਕਮਾਂਡ ਦੇ ਬਰਾਬਰ ਇੱਕ ਕਮਾਂਡ ਲਾਈਨ ਇੰਟਰਫੇਸ ਵੀ ਹੈ ਜਿਸ ਦੀ ਵੱਡੇ ਸਿਸਟਮਾਂ ਲਈ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।"
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "ਜੇ ਤੁਸੀਂ ਇਹ ਵਿਕਲਪ ਚੁਣਦੇ ਹੋ ਤਾਂ SNMP ਕੈਸ਼ ਸਾਫ਼ ਕਰਕੇ ਮੁੜ ਤਿਆਰ ਕੀਤਾ ਜਾਵੇਗਾ। ਧਿਆਨ ਦਿਓ ਕਿ SNMP ਕੈਸ਼ ਨੂੰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਬਹਾਲ ਕਰਨ ਲਈ ਇੱਕ ਹੋਰ ਪੋਲਰ ਚਾਲ ਲੱਗਦੀ ਹੈ।"
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "ਜੇ ਉਪਭੋਗਤਾਵਾਂ ਵੱਲੋਂ ਗ੍ਰਾਫ਼ ਵੇਖਣ ਦੀ ਗਤੀਵਿਧੀ ਜ਼ਿਆਦਾ ਹੋਵੇ ਤਾਂ ਘੱਟੋ-ਘੱਟ ਲੋੜ ਬਹੁਤ ਵੱਧ ਸਕਦੀ ਹੈ।"
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "ਇਹ ਉਹ ਡਾਟਾ ਹੈ ਜੋ ਹਰ ਵਾਰ ਚੱਲਣ ਵੇਲੇ ਪੋਲਰ ਨੂੰ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ। ਇਹ ਡਾਟਾ ਫਿਰ ਚਲਾਇਆ/ਵਿਆਖਿਆ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਨਤੀਜੇ ਗ੍ਰਾਫ਼ਿੰਗ ਲਈ RRDfiles ਵਿੱਚ ਜਾਂ ਵਿਖਾਉਣ ਲਈ ਡਾਟਾਬੇਸ ਵਿੱਚ ਪਾਏ ਜਾਂਦੇ ਹਨ।"
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "ਇਹ ਮੀਨੂ ਚੋਣ ਤੁਹਾਨੂੰ ਰਜਿਸਟਰ ਕੀਤੇ ਸੂਚਨਾ ਪ੍ਰਾਪਤਕਰਤਾਵਾਂ ਦੇ ਸੰਬੰਧ ਵਿੱਚ SNMP ਏਜੰਟ ਵੱਲੋਂ ਸੰਭਾਲੀਆਂ ਸਭ ਤੋਂ ਤਾਜ਼ਾ ਘਟਨਾਵਾਂ ਵੇਖਣ ਦਿੰਦੀ ਹੈ।"
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "ਇਹ ਮੀਨੂ ਚੋਣ ਤੁਹਾਨੂੰ ਮੌਜੂਦਾ ਚੱਲ ਰਹੀ ਬੂਸਟ ਸੰਰਚਨਾ ਨਾਲ ਸੰਬੰਧਿਤ ਵੱਖ-ਵੱਖ ਬੂਸਟ ਸੈਟਿੰਗਾਂ ਅਤੇ ਅੰਕੜੇ ਵੇਖਣ ਦਿੰਦੀ ਹੈ।"
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "ਇਹ ਮੀਨੂ ਚੋਣ ਡਾਟਾਬੇਸ ਵਿੱਚੋਂ ਸਾਰੇ ਮੌਜੂਦਾ ਡਾਟਾ ਸਰੋਤ ਅੰਕੜੇ ਪਰਜ ਕਰ ਦੇਵੇਗੀ।  ਜੇ ਡਾਟਾ ਸਰੋਤ ਅੰਕੜੇ ਸਮਰੱਥ ਹਨ, ਤਾਂ ਡਾਟਾ ਸਰੋਤ ਅੰਕੜੇ ਅਗਲੇ ਡਾਟਾ ਕੁਲੈਕਟਰ ਪਾਸ ਉੱਤੇ ਦੁਬਾਰਾ ਇਕੱਤਰ ਹੋਣੇ ਸ਼ੁਰੂ ਹੋ ਜਾਣਗੇ।"
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "ਇਹ SNMP ਏਜੰਟ ਵੱਲੋਂ ਸੰਭਾਲੇ ਜਾ ਰਹੇ ਸਾਰੇ ਆਬਜੈਕਟ ਵਿਖਾਉਂਦਾ ਹੈ।"
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "ਇਹ ਸੁਝਾਇਆ ਮੈਮੋਰੀ ਮੁੱਲ ਮੌਜੂਦ ਡਾਟਾ ਸਰੋਤਾਂ ਦੀ ਗਿਣਤੀ ਦੇ ਆਧਾਰ ਉੱਤੇ ਗਿਣਿਆ ਗਿਆ ਹੈ ਅਤੇ ਸਿਰਫ਼ ਸੁਝਾਅ ਵਜੋਂ ਵਰਤਿਆ ਜਾਣਾ ਹੈ, ਅਸਲ ਮੁੱਲ ਲੋੜਾਂ ਅਨੁਸਾਰ ਸਿਸਟਮ ਤੋਂ ਸਿਸਟਮ ਵੱਖਰੇ ਹੋ ਸਕਦੇ ਹਨ।"
-
-#: utilities.php
-msgid "Threads: "
-msgstr "ਥ੍ਰੈੱਡ: "
-
-#: utilities.php
-msgid "Time"
-msgstr "ਸਮਾਂ"
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "ਸਮਾਂ ਸਮਾਪਤ"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "ਕੁੱਲ ਬੂਸਟ ਰਿਕਾਰਡ:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "ਕੁੱਲ ਡਾਟਾ ਸਰੋਤ:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "ਕੁੱਲ ਪੋਲਰ ਆਈਟਮਾਂ:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "ਕੁੱਲ: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "ਟੇਬਲ ਸਥਿਤੀ ਪ੍ਰਾਪਤ ਕਰਨ ਵਿੱਚ ਅਸਫ਼ਲ"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "ਅੱਪਡੇਟ ਬਾਰੰਬਾਰਤਾ:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "ਗੁੰਮ rrd ਫਾਈਲਾਂ ਜਾਂ rrdfiles ਵਿੱਚ ਗੁੰਮ ਮੁੱਲਾਂ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਵਿਖਾਉਣ ਲਈ ਇਹ ਉਪਯੋਗਤਾ ਵਰਤੋ। ਤੁਹਾਨੂੰ Configuration->Settings->Data ਵਿੱਚ rrdcheck ਸਮਰੱਥ ਕਰਨਾ ਪਵੇਗਾ"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "ਉਪਭੋਗਤਾ ਲੌਗਇਨ ਇਤਿਹਾਸ"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "ਉਪਭੋਗਤਾ ਲੌਗਇਨ"
-
-#: utilities.php
-msgid "User:"
-msgstr "ਉਪਭੋਗਤਾ:"
-
-#: utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "ਵੇਰੀਏਬਲ ਨਾਂ"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "ਬੂਸਟ ਸਥਿਤੀ ਵੇਖੋ"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Kadupul ਵਿੱਚ ਕਈ ਡਾਟਾ ਕੁਲੈਕਟਰ ਚਲਾਉਣ ਵੇਲੇ, Kadupul ਸਾਰੇ ਡਾਟਾ ਕੁਲੈਕਟਰਾਂ ਉੱਤੇ ਮੁੱਖ ਫਾਈਲਾਂ ਦੀ ਸਥਿਤੀ ਬਣਾਈ ਰੱਖਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੇਗਾ।  ਇਸ ਵਿੱਚ ਸਾਰੀਆਂ ਕੋਰ, ਗੈਰ-ਇੰਸਟਾਲੇਸ਼ਨ ਸੰਬੰਧੀ ਵੈੱਬਸਾਈਟ ਅਤੇ ਪਲੱਗਇਨ ਫਾਈਲਾਂ ਸ਼ਾਮਲ ਹਨ।  ਜਦੋਂ ਤੁਸੀਂ ਰਿਸੋਰਸ ਕੈਸ਼ ਮੁੜ ਬਣਾਉਣ ਲਈ ਮਜਬੂਰ ਕਰਦੇ ਹੋ, ਤਾਂ Kadupul ਲੋਕਲ ਰਿਸੋਰਸ ਕੈਸ਼ ਸਾਫ਼ ਕਰੇਗਾ, ਅਤੇ ਫਿਰ ਅਗਲੀ ਨਿਰਧਾਰਤ ਪੋਲਰ ਸ਼ੁਰੂਆਤ ਉੱਤੇ ਇਸ ਨੂੰ ਮੁੜ ਬਣਾਏਗਾ।  ਇਹ ਸਾਰੇ ਰਿਮੋਟ ਡਾਟਾ ਕੁਲੈਕਟਰਾਂ ਨੂੰ ਆਪਣੀਆਂ ਵੈੱਬਸਾਈਟ ਅਤੇ ਪਲੱਗਇਨ ਫਾਈਲਾਂ ਦੀ ਇਕਸਾਰਤਾ ਦੁਬਾਰਾ ਜਾਂਚਣ ਲਈ ਚਾਲੂ ਕਰੇਗਾ।"
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "ਜਦੋਂ ਤੁਸੀਂ Kadupul ਵਿੱਚੋਂ ਡਾਟਾ ਸਰੋਤ ਮਿਟਾਉਂਦੇ ਹੋ, ਤਾਂ ਸੰਬੰਧਿਤ RRDfiles ਆਪਣੇ-ਆਪ ਨਹੀਂ ਹਟਾਈਆਂ ਜਾਂਦੀਆਂ।  ਇਨ੍ਹਾਂ ਪੁਰਾਣੀਆਂ ਫਾਈਲਾਂ ਨੂੰ ਹਟਾਉਣ ਵਿੱਚ ਸਹੂਲਤ ਲਈ ਇਹ ਉਪਯੋਗਤਾ ਵਰਤੋ।"
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "ਤੁਸੀਂ ਮੈਮੋਰੀ ਸੀਮਾ 'unlimited' ਸੈੱਟ ਕੀਤੀ ਹੈ।"
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

@@ -221,7 +221,7 @@ final class LegacyConsoleMenu
                 if (isset($granted[$realm])) {
                     $destination = $online ? self::listPath($path) : $path;
                     if ($online && $path === 'utilities.php') {
-                        $destination = 'app.php/utilities/system';
+                        $destination = 'app.php/utilities';
                     }
                     $visible[] = ['label' => $this->translator->trans($label, [], 'menu'), 'path' => $destination];
                 }

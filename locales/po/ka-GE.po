@@ -114,7 +114,7 @@ msgstr "ყველა ელემენტი"
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "ნებისმიერი"
 
@@ -142,7 +142,7 @@ msgstr "გასუფთავება"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "ფილტრების გასუფთავება"
 
@@ -200,7 +200,7 @@ msgstr "ახალი აგრეგატის შექმნა აგრ
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "ნაგულისხმევი"
 
@@ -219,7 +219,7 @@ msgstr "გრაფიკ(ებ)ის წაშლა"
 msgid "Destination Branch:"
 msgstr "დანიშნულების ტოტი:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "დეტალები"
 
@@ -250,7 +250,7 @@ msgstr "გრაფიკის სათაური"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "გრაფიკები"
 
@@ -280,7 +280,7 @@ msgstr "იმისათვის, რომ ქვემოთ მოცე�
 msgid "Included in Aggregate"
 msgstr "აგრეგატში შედის"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "ელემენტები"
 
@@ -315,7 +315,7 @@ msgstr "გრაფიკები ვერ მოიძებნა"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "არცერთი"
 
@@ -376,14 +376,14 @@ msgstr "უკან დაბრუნება"
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "ძებნა"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "ფილტრების დაყენება/განახლება"
 
@@ -402,7 +402,7 @@ msgstr "ზომა"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "შაბლონი"
 
@@ -676,7 +676,7 @@ msgid "Email Address"
 msgstr "ელფოსტის მისამართი"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "სრული სახელი"
 
@@ -771,7 +771,7 @@ msgstr "წესის პარამეტრების რედაქტ�
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "ჩართულია"
 
@@ -865,6 +865,166 @@ msgstr "ხის წესის არჩევა [რედაქტირ�
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "დამატებულია ხელით მოწყობილობის ავტომატიზაციის ინტერფეისის საშუალებით."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "მონაცემთა წყაროს სტატისტიკა გასუფთავდა."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "ადმინისტრატორებს საშუალებას აძლევს დაათვალიერონ მომხმარებლის ჟურნალი.  ადმინისტრატორებს ასევე შეუძლიათ ჟურნალის გაფილტვრა და ექსპორტი."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "ადმინისტრატორებს საშუალებას აძლევს მართონ SNMP-ის შეტყობინებების მიმღებები."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Boost-ის სერვისები"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "მომხმარებლის ჟურნალის გასუფთავება"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "მონაცემთა წყაროს სტატისტიკის სერვისები"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Kadupul-ის სისტემური სერვისები"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Kadupul-ის ტექნიკური მხარდაჭერის გვერდი.  გამოიყენება დეველოპერებისა და ტექნიკური მხარდაჭერის პერსონალის მიერ Kadupul-ის პრობლემებში დასახმარებლად.  მოიცავს გავრცელებული კონფიგურაციის პრობლემების შემოწმებებს."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "ჟურნალების ადმინისტრირება"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "შენიშვნა: დიდ სისტემებზე ამ ბრძანების დასრულებას რამდენიმე წუთიდან საათამდე შეიძლება დასჭირდეს, ამიტომ ის Kadupul-ის UI-დან არ უნდა გაეშვას.  მეტი ინფორმაციისთვის ბრძანებათა ხაზზე შეგიძლიათ უბრალოდ გაუშვათ 'php -q cli/rebuild_poller_cache.php --help'."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "პოლერის ქეშის ადმინისტრირება"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "მონაცემთა წყაროს სტატისტიკის გასუფთავება"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "შეტყობინებების ჟურნალის გასუფთავება"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "RRD-ის სერვისები"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "RRDfile-ების შემმოწმებელი"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "RRDfile-ების გამწმენდი"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "პოლერის ქეშის ხელახალი აგება"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "რესურსების ქეშის ხელახალი აგება"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "SNMP-ის აგენტის ქეშის ხელახალი აგება"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "SNMP-ის აგენტის სერვისები"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "SNMP-ის შეტყობინებების მიმღებები"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "ტექნიკური მხარდაჭერა"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "მონაცემთა მოთხოვნის ქეში ინახავს მონაცემთა მოთხოვნის შეყვანის ტიპებიდან შეგროვებულ ინფორმაციას. ამ ველების მნიშვნელობები შეიძლება გამოყენებულ იქნეს გრაფიკების ტექსტურ არეში ლეგენდებისთვის, ვერტიკალური წარწერებისთვის და GPRINT-ებისთვის, ასევე CDEF-ებში."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Kadupul-ის ჟურნალი ინახავს სტატისტიკას, შეცდომებს და სხვა შეტყობინებებს სისტემის პარამეტრების მიხედვით.  ეს ინფორმაცია შეიძლება გამოყენებულ იქნეს პოლერისა და აპლიკაციის პრობლემების დასადგენად."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "თუ ამ პარამეტრს აირჩევთ, პოლერის ქეში ხელახლა გენერირდება. გამოიყენეთ ეს პარამეტრი მხოლოდ მონაცემთა ბაზის კრახის შემთხვევაში, თუ კრახის შემდეგ პრობლემები გაქვთ და მონაცემთა ბაზის აღდგენის ხელსაწყოები უკვე გაუშვით.  ალტერნატივის სახით, თუ პრობლემები კონკრეტულ მოწყობილობასთან გაქვთ, უბრალოდ ხელახლა შეინახეთ ეს მოწყობილობა მისი პოლერის ქეშის ხელახლა ასაგებად.  ამ ბრძანების ეკვივალენტი ბრძანებათა ხაზის ინტერფეისშიც არსებობს, რომელიც დიდი სისტემებისთვის რეკომენდებულია."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "თუ ამ პარამეტრს აირჩევთ, SNMP-ის ქეში გასუფთავდება და ხელახლა გენერირდება. გაითვალისწინეთ, რომ SNMP-ის ქეშის სრულად აღსადგენად პოლერის კიდევ ერთი გაშვებაა საჭირო."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "ეს არის მონაცემები, რომლებიც პოლერს ყოველი გაშვებისას გადაეცემა. ეს მონაცემები შემდეგ სრულდება/ინტერპრეტირდება და შედეგები გრაფიკებისთვის RRDfile-ებში ან ჩვენებისთვის მონაცემთა ბაზაში იწერება."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "ეს მენიუს პუნქტი საშუალებას გაძლევთ ნახოთ ბოლო მოვლენები, რომლებიც SNMP-ის აგენტმა დაამუშავა რეგისტრირებულ შეტყობინებების მიმღებებთან მიმართებით."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "ეს მენიუს პუნქტი საშუალებას გაძლევთ ნახოთ სხვადასხვა boost-ის პარამეტრი და სტატისტიკა, რომლებიც დაკავშირებულია მიმდინარე გაშვებულ Boost-ის კონფიგურაციასთან."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "ეს მენიუს პუნქტი მონაცემთა ბაზიდან წაშლის მონაცემთა წყაროს ყველა არსებულ სტატისტიკას.  თუ მონაცემთა წყაროს სტატისტიკა ჩართულია, მონაცემთა წყაროს სტატისტიკის შეგროვება ხელახლა დაიწყება მონაცემთა შემგროვებლის შემდეგ გავლაზე."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "ეს აჩვენებს ყველა ობიექტს, რომელსაც SNMP-ის აგენტი ამუშავებს."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "გამოიყენეთ ეს სერვისი rrd-ის დაკარგულ ფაილებთან ან rrdfile-ებში დაკარგულ მნიშვნელობებთან დაკავშირებული პრობლემების საჩვენებლად. rrdcheck უნდა ჩართოთ კონფიგურაცია->პარამეტრები->მონაცემები"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Boost-ის სტატუსის ნახვა"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "მონაცემთა მოთხოვნის ქეშის ნახვა"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "პოლერის ქეშის ნახვა"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "SNMP აგენტის ქეშის ნახვა"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "SNMP აგენტის შეტყობინებების ჟურნალის ნახვა"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "მომხმარებლის ჟურნალის ნახვა"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Kadupul-ში რამდენიმე მონაცემთა შემგროვებლის მუშაობისას Kadupul შეეცდება შეინარჩუნოს ძირითადი ფაილების მდგომარეობა ყველა მონაცემთა შემგროვებელზე.  ეს მოიცავს ვებსაიტის ყველა ბირთვულ, ინსტალაციასთან დაუკავშირებელ ფაილსა და პლაგინის ფაილს.  როცა რესურსების ქეშის ხელახალ აგებას აიძულებთ, Kadupul გაასუფთავებს ლოკალურ რესურსების ქეშს და შემდეგ ხელახლა ააგებს მას პოლერის შემდეგ დაგეგმილ გაშვებაზე.  ეს ყველა დაშორებულ მონაცემთა შემგროვებელს აიძულებს, ხელახლა შეამოწმოს თავისი ვებსაიტისა და პლაგინის ფაილები თანმიმდევრულობისთვის."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "როცა Kadupul-იდან მონაცემთა წყაროებს შლით, შესაბამისი RRDfile-ები ავტომატურად არ იშლება.  გამოიყენეთ ეს სერვისი ამ ძველი ფაილების წაშლის გასაადვილებლად."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1200,7 +1360,7 @@ msgstr "აგრეგატები"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "ყველა"
 
@@ -1282,12 +1442,12 @@ msgstr "მონაცემთა წყაროს ელემენტი 
 msgid "Data Source Item Fields"
 msgstr "მონაცემთა წყაროს ელემენტის ველები"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "მონაცემთა წყაროს სახელი"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "მონაცემთა წყაროები"
 
@@ -1337,7 +1497,6 @@ msgstr[1] "ყველა <strong>გრაფიკის</strong> წაშ�
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "მოწყობილობა"
 
@@ -1359,7 +1518,7 @@ msgstr "მონაცემთა წყაროს გამორთვა.
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "გამორთულია"
 
@@ -1469,7 +1628,6 @@ msgstr "არჩეული მონაცემთა შაბლონი"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-#: utilities.php
 msgid "Status"
 msgstr "სტატუსი"
 
@@ -1919,7 +2077,7 @@ msgstr "[ გამოყენებულია გრაფიკების
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ გამოყენებულია გრაფიკების მორგებული სია - ფილტრაცია სიიდან ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "თარიღი"
 
@@ -2339,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "ახალი გრაფიკები [ ყველა მოწყობილობისთვის ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "სტრიქონები"
 
@@ -2792,7 +2950,7 @@ msgstr "ავტომატიზაცია"
 msgid "Base Graph Order"
 msgstr "გრაფიკის საბაზო რიგითობა"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Boost-ის სტატუსი"
 
@@ -2851,10 +3009,6 @@ msgstr "კლასიკური"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "ჟურნალის გასუფთავება"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "მომხმარებლის ჟურნალის გასუფთავება"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3139,7 +3293,7 @@ msgid "Device Templates"
 msgstr "მოწყობილობის შაბლონები"
 
 #: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "მოწყობილობები"
 
@@ -3642,10 +3796,6 @@ msgstr "გამოუყენებელი ფაილების სი�
 msgid "Load Balancer"
 msgstr "დატვირთვის გამანაწილებელი"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "ჟურნალების ადმინისტრირება"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "ჟურნალების ნახვა"
@@ -4029,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4102,7 +4252,7 @@ msgstr "შენახვა წარმატებულია. პარა
 msgid "Script Query"
 msgstr "სკრიპტის მოთხოვნა"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "სკრიპტ-სერვერი"
 
@@ -4243,10 +4393,6 @@ msgstr "TCP Ping დახურული"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "მფლობელობის აღება"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "ტექნიკური მხარდაჭერა"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4415,7 +4561,7 @@ msgstr "მინიჭებული არ არის"
 msgid "Unexpected error occurred"
 msgstr "მოულოდნელი შეცდომა"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "შეუზღუდავი"
 
@@ -4516,33 +4662,13 @@ msgstr "ვერსია %d"
 msgid "Vietnamese"
 msgstr "ვიეტნამური"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "მონაცემთა მოთხოვნის ქეშის ნახვა"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "ჟურნალის ნახვა"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "პოლერის ქეშის ნახვა"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "SNMP აგენტის ქეშის ნახვა"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "SNMP აგენტის შეტყობინებების ჟურნალის ნახვა"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "SNMP შეტყობინებების მიმღებების ნახვა"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "მომხმარებლის ჟურნალის ნახვა"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4917,7 +5043,7 @@ msgstr "ელფოსტის მისამართი, რომელზ
 msgid "Any named color should be read only."
 msgstr "ნებისმიერი სახელიანი ფერი უნდა იყოს მხოლოდ კითხვადი."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "ავთენტიფიკაციის სფერო"
 
@@ -5225,7 +5351,7 @@ msgstr "გარე ID"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "გარე ID Kadupul-ის მონაცემების გარე მონიტორინგის სისტემებთან დასაკავშირებლად."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "ველის სახელი"
 
@@ -5509,7 +5635,7 @@ msgid "Must Change Password at Next Login"
 msgstr "შემდეგ შესვლაზე პაროლის შეცვლა სავალდებულოა"
 
 #: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php utilities.php
+#: user_domains.php
 msgid "Name"
 msgstr "სახელი"
 
@@ -6137,7 +6263,7 @@ msgstr "დახრის რეჟიმის გამოყენება 
 msgid "VDEF Function"
 msgstr "VDEF ფუნქცია"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "მნიშვნელობა"
 
@@ -7042,7 +7168,7 @@ msgstr "შეიყვანეთ ძირითადი DNS IP მისა
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "შეიყვანეთ მეორეული DNS IP მისამართი, რომელიც გამოიყენება უკუძიებისთვის."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "შეცდომები"
 
@@ -7346,7 +7472,7 @@ msgstr "თუ ამ პარამეტრს აირჩევთ, Kadupul
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "თუ გსურთ გამოკითხვის პროცესის სრულად შეჩერება, მოხსენით ეს ველი."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "გამოსახულებების ქეშირება"
 
@@ -7826,11 +7952,11 @@ msgstr "RRDtool პროქსი სერვერი"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "RRDtool პროქსი სერვერი - სარეზერვო"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "RRDtool-ის ვერსია"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "RSA თითის ანაბეჭდი"
 
@@ -8202,7 +8328,7 @@ msgstr "დომენების მოცილება მოწყობ�
 msgid "Structure RRDfile Paths"
 msgstr "RRDfile-ის გზების სტრუქტურირება"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "შეჯამება"
 
@@ -8911,7 +9037,7 @@ msgstr "დისპერსიის პროცენტი"
 msgid "Visual"
 msgstr "ვიზუალური"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "გაფრთხილებები"
 
@@ -9124,7 +9250,7 @@ msgstr "ხის შექმნის წესი (მოწყობილ�
 msgid "Create Tree Rule (Graph)"
 msgstr "ხის შექმნის წესი (გრაფიკი)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "მოწყობილობის აღწერა"
 
@@ -9265,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "ამ წესს არცერთი ობიექტი არ ემთხვევა."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "ტიპი"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "უცნობი"
 
@@ -9474,7 +9599,7 @@ msgstr "%s ბაიტი"
 msgid "%s KBytes"
 msgstr "%s კბაიტი"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s მბაიტი"
@@ -9491,7 +9616,7 @@ msgstr " - ადმინისტრატორის ფილტრის �
 msgid " - Admin view"
 msgstr " - ადმინისტრატორის ხედი"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI შენიშვნა: Kadupul-ის ჟურნალი გასუფთავდა ვებ მართვის ინტერფეისიდან."
@@ -9508,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "დააჭირეთ გაგრძელებას ჟურნალის ფაილის გასასუფთავებლად.<br><br><br>შენიშვნა: თუ ჟურნალირება დაყენებულია როგორც Kadupul-ზე, ისე Syslog-ზე, ჟურნალის ინფორმაცია Syslog-ში დარჩება."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "გამართვა"
 
@@ -9524,7 +9649,7 @@ msgstr "ჩვენება"
 msgid "Does Not Match"
 msgstr "არ ემთხვევა"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "ჩანაწერები"
 
@@ -9532,7 +9657,7 @@ msgstr "ჩანაწერები"
 msgid "Errors++"
 msgstr "შეცდომები++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "ფაილი"
 
@@ -9540,7 +9665,7 @@ msgstr "ფაილი"
 msgid "Head Lines"
 msgstr "დასაწყისის სტრიქონები"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "ჟურნალის ფილტრები"
 
@@ -9558,7 +9683,7 @@ msgstr "ჟურნალი [სულ სტრიქონები: %d %s -
 msgid "Matches"
 msgstr "ემთხვევა"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "ჯერ უახლესი"
 
@@ -9566,7 +9691,7 @@ msgstr "ჯერ უახლესი"
 msgid "Non Stats"
 msgstr "არასტატისტიკური"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "ჯერ უძველესი"
 
@@ -9574,7 +9699,7 @@ msgstr "ჯერ უძველესი"
 msgid "Purge"
 msgstr "გასუფთავება"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "ჟურნალის გასუფთავება"
 
@@ -9582,15 +9707,15 @@ msgstr "ჟურნალის გასუფთავება"
 msgid "Recaches"
 msgstr "ხელახალი ქეშირებები"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "განახლება"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL გამოძახებები"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "სტატისტიკა"
 
@@ -9598,7 +9723,7 @@ msgstr "სტატისტიკა"
 msgid "System Device"
 msgstr "სისტემური მოწყობილობა"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "ბოლოს სტრიქონები"
 
@@ -10190,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "მეთოდი: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "არ არის ხელმისაწვდომი"
 
@@ -10741,7 +10866,7 @@ msgstr "დროის ნიშნულები"
 msgid "Use System Color"
 msgstr "სისტემის ფერის გამოყენება"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "მომხმარებელი"
 
@@ -10911,7 +11036,7 @@ msgstr "გრაფიკის ელემენტები [შაბლო
 msgid "Graph [Template: %s]"
 msgstr "გრაფიკი [შაბლონი: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "ინტერვალი"
 
@@ -11747,7 +11872,7 @@ msgstr "აირჩიეთ ეს ძირითადი საიტის
 msgid "Cli"
 msgstr "ბრძანებათა ხაზი"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "კოლაცია"
 
@@ -11893,7 +12018,7 @@ msgstr "შეცდომა: v%s-ის აუცილებელი გა�
 msgid "EXAMPLE:"
 msgstr "მაგალითი:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "ძრავა"
 
@@ -12089,7 +12214,7 @@ msgstr "მტკიცედ გირჩევთ, განაახლოთ
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Kadupul-ის მონაცემთა შეყვანის მეთოდები, რომლებიც სკრიპტს იძახებს, შეიძლება ისე იქნეს გამოყენებული, რომ არაადმინისტრატორმა დააზიანოს პოლერის ანგარიშის საკუთრებაში არსებული ფაილები, ხოლო იმ შემთხვევაში, თუ ვინმე Kadupul-ის პოლერს root-ის სახელით უშვებს, საფრთხე შეუქმნას ოპერაციულ სისტემას და თავდამსხმელებს თქვენი ინფრასტრუქტურის ექსპლუატაციის საშუალება მისცეს."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Kadupul-ის ვერსია"
 
@@ -12390,7 +12515,7 @@ msgstr "რესურსზე ჩაწერა შეუძლებელ�
 msgid "Restart Required"
 msgstr "საჭიროა გადატვირთვა"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "სტრიქონის ფორმატი"
 
@@ -12670,7 +12795,7 @@ msgstr "განახლება <strong>%s</strong>-დან <strong>%s</st
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "განახლება v%s-დან (DB %s) v%s-ზე"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "გაფრთხილება:"
 
@@ -13942,7 +14067,7 @@ msgstr "Kadupul-იდან გასვლა"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "გთხოვთ, დახუროთ ბრაუზერი ან %sხელახლა შეხვიდეთ%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "ვერსია %s"
@@ -15235,853 +15360,6 @@ msgstr "მომხმარებელთა ჯგუფების მა�
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "რა უნდა მოხდეს, როცა ამ მომხმარებელთა ჯგუფის მომხმარებელი შედის სისტემაში."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "განახლების სიხშირის %0.2f პროცენტი)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d ბაიტი"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d წუთი"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d წამი"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(მომხმარებელი ამოშლილია)"
-
-#: utilities.php
-msgid "Action"
-msgstr "მოქმედება"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "მოქმედება[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "საძიებო ტერმინში ინდექსის სვეტის ჩართვის დაშვება"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "ადმინისტრატორებს საშუალებას აძლევს დაათვალიერონ მომხმარებლის ჟურნალი.  ადმინისტრატორებს ასევე შეუძლიათ ჟურნალის გაფილტვრა და ექსპორტი."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "ადმინისტრატორებს საშუალებას აძლევს მართონ SNMP-ის შეტყობინებების მიმღებები."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "დამუშავებაში არსებული დაახლოებით:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "ვარაუდობს 100 სათადარიგო კავშირს ვებგვერდის მომხმარებლებისა და სხვა სხვადასხვა კავშირებისთვის."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "მცდელობები"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "საშ. ბაიტი/ჩანაწერი:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "სტრიქონის საშუალო სიგრძე"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Boost-ის მოთხოვნით განახლება:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Boost-ის საცავის სტატისტიკა"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Boost-ის სერვისები"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "ქეშის დირექტორია:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "ქეშირებული ფაილების ზომა:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "ქეშირებული ფაილები:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "გამოთვლის ფორმულა"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "დირექტორიის გახსნა შეუძლებელია"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "ცვლილებების ჟურნალი"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "გასუფთავება"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Kadupul-ის ჟურნალის გასუფთავება"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "სვეტის მონაცემები"
-
-#: utilities.php
-msgid "Comment"
-msgstr "კომენტარი"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Community:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "პარალელური პროცესები"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "პარალელური პროცესები:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "კონფიგურაციის პარამეტრები"
-
-#: utilities.php
-msgid "Configured"
-msgstr "კონფიგურირებული"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Boost-ის მიმდინარე სტატუსი"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Boost-ის მიმდინარე ცხრილ(ებ)ის ზომა:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "მონაცემთა სიგრძე"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "მონაცემთა მოთხოვნის ქეშის ელემენტები"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "მონაცემთა მოთხოვნის სახელი"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "მონაცემთა წყაროს სტატისტიკა გასუფთავდა."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "მონაცემთა წყაროს სტატისტიკის სერვისები"
-
-#: utilities.php
-msgid "Database"
-msgstr "მონაცემთა ბაზა"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "მონაცემთა ბაზის ძრავა:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "მონაცემთა ბაზის პარამეტრები"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "მონაცემთა ბაზის სტატუსი"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "წაშლილი/არასწორი"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "გაშვების დეტალური სტატისტიკა"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Kadupul-ისა და Spine-ის ვერსიები განსხვავებულია!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "დირექტორია არ არსებობს!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "ჩვენების რიგი"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "შეცდომა: დაყენებული RRDtool-ის ვერსია არ აღემატება კონფიგურირებულ ვერსიას.<br>გთხოვთ, ეწვიოთ %s-ს და აირჩიოთ RRDtool-ის სწორი ვერსია."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "შეცდომა: RRDtool 1.2.x+ არ უჭერს მხარს GIF გამოსახულების ფორმატს, მაგრამ %d გრაფიკს და/ან შაბლონს გამოსახულების ფორმატად GIF აქვს დაყენებული."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "თითოეულ ბრაუზერის ჩანართს შეუძლია გამოიყენოს 10 კავშირამდე, ბრაუზერის მიხედვით."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "შეცდომა: ჟურნალის გასუფთავება ვერ მოხერხდა, ფაილი არ არსებობს."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "შეცდომა: ჟურნალის გასუფთავება ვერ მოხერხდა, ჩაწერის უფლება არ არის."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "სავარაუდო მაქსიმალური ჩანაწერები:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "ჩაიშალა"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "ველის მნიშვნელობა"
-
-#: utilities.php
-msgid "Found"
-msgstr "ნაპოვნია"
-
-#: utilities.php
-msgid "General Information"
-msgstr "ზოგადი ინფორმაცია"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "გადასვლა"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP-მისამართი"
-
-#: utilities.php
-msgid "Idle"
-msgstr "უქმია"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "გამოსახულებების ქეშირების სტატუსი:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "ინდექსის ჩართვა"
-
-#: utilities.php
-msgid "Index"
-msgstr "ინდექსი"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "ინდექსის სიგრძე"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "დაყენებულია. <span class=\"deviceDown\">შენიშვნა: თუ SNMPv3-ის გამოყენებას გეგმავთ, უნდა წაშალოთ php-snmp და გამოიყენოთ Net-SNMP-ის ხელსაწყოების ნაკრები.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "მტკიცედ გირჩევთ, რომ შეცვალოთ თქვენი php.ini-ს memory_limit %s-ზე ან მეტზე."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Kadupul-ის ჟურნალი გასუფთავდა"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul-ის OS"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Kadupul-ის სისტემური სერვისები"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Kadupul-ის ტექნიკური მხარდაჭერის გვერდი.  გამოიყენება დეველოპერებისა და ტექნიკური მხარდაჭერის პერსონალის მიერ Kadupul-ის პრობლემებში დასახმარებლად.  მოიცავს გავრცელებული კონფიგურაციის პრობლემების შემოწმებებს."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "ბოლო დასრულების დრო:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "ბოლო გაშვების ხანგრძლივობა:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "ბოლო გაშვების სტატისტიკა"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "ბოლო დაწყების დრო:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "ლოკალური სერვერი: მიმდინარე: %s, მინიმალური საჭირო: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "ჟურნალის ჩანაწერები"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "ჟურნალი [სულ ხაზები: %d - ყველა ელემენტი ნაჩვენებია]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "ჟურნალი [სულ ხაზები: %d - შეუსაბამო ელემენტები დამალულია]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "მეგაბაიტი"
-
-#: utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "ძირითადი სერვერი: მიმდინარე: %s, მინიმალური საჭირო: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Boost-ის ცხრილის დასაშვები მაქს. ზომა:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "შესაძლო მაქსიმალური კავშირის მეხსიერება"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "შესაძლო მაქსიმალური ბირთვის მეხსიერება"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "მაქს. OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "პოლერის დასაშვები მაქს. მეხსიერება:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "ჩანაწერის მაქს. სიგრძე:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "მაქს. ნაკადები"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "შესაძლო მაქსიმალური მთლიანი მეხსიერება"
-
-#: utilities.php
-msgid "Max-Access"
-msgstr "Max-Access"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "მაქსიმალური დასაშვები გაშვების დრო:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "მაქსიმალური ჩანაწერები:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "მინიმალური კავშირები:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "MySQL-ის ცხრილების ინფორმაცია - ზომები კილობაიტებში"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "MySQL/MariaDB-ის მეხსიერების სტატისტიკა (წყარო: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP დაყენებული არ არის ან მისი გზები არ არის დაყენებული.  გთხოვთ, დააყენოთ, თუ გსურთ SNMP-ის მქონე მოწყობილობების მონიტორინგი."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "NET-SNMP-ის ვერსია"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "შენიშვნა: დიდ სისტემებზე ამ ბრძანების დასრულებას რამდენიმე წუთიდან საათამდე შეიძლება დასჭირდეს, ამიტომ ის Kadupul-ის UI-დან არ უნდა გაეშვას.  მეტი ინფორმაციისთვის ბრძანებათა ხაზზე შეგიძლიათ უბრალოდ გაუშვათ 'php -q cli/rebuild_poller_cache.php --help'."
-
-#: utilities.php
-msgid "Name: "
-msgstr "სახელი: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "არასდროს გაშვებულა"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "შემდეგი დაწყების დრო:"
-
-#: utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "SNMP-ის შეტყობინებების ჟურნალის ჩანაწერები არ არის"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "გამოსაკითხი ელემენტები არ არის"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "დაყენებული არ არის"
-
-#: utilities.php
-msgid "Notification"
-msgstr "შეტყობინება"
-
-#: utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID-ები"
-
-#: utilities.php
-msgid "Other"
-msgstr "სხვა"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "გადაჭარბების გაფრთხილება"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "PHP-ის ინფორმაცია"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "PHP-ის ინფორმაცია"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "PHP-ის მოდულების ინფორმაცია"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP-ის OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP-ის SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "PHP-ის სერვერები"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "PHP-ის ვერსია"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "რეკომენდებულია PHP-ის ვერსია 5.5.0+ პაროლების ძლიერი ჰეშირების მხარდაჭერის გამო."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP-ის uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "პოლერის პიკური მეხსიერება:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "პოლერის ქეშის ადმინისტრირება"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "პოლერის ქეშის ელემენტები"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "პოლერის ინფორმაცია"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "წინა გაშვების სტატისტიკა"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "წინა გაშვების ტაიმერები:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "პროცესი: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "პროცესები: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "გასუფთავება"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "მონაცემთა წყაროს სტატისტიკის გასუფთავება"
-
-#: utilities.php
-msgid "Purge Notification Log"
-msgstr "შეტყობინებების ჟურნალის გასუფთავება"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "მომხმარებლის ჟურნალის გასუფთავება"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "მოთხოვნის სახელი"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "რიგში მდგომი Boost-ის ჩანაწერები:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "RRD-ის განახლებები:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "RRD-ის სერვისები"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "RRDfile-ების შემმოწმებელი"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "RRDfile-ების გამწმენდი"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "პოლერის ქეშის ხელახალი აგება"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "რესურსების ქეშის ხელახალი აგება"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "SNMP-ის აგენტის ქეშის ხელახალი აგება"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "მიმღები"
-
-#: utilities.php
-msgid "Records"
-msgstr "ჩანაწერები"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "ჩანაწერები: %s (ds სტრიქონი), დრო: %s (წმ), GetRows: %s (წმ), ResultsCycle: %s (წმ), FileAndTemplate: %s (წმ), LastUpdate: %s (წმ), RRDUpdate: %s (წმ), Delete: %s (წმ)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "შეამცირეთ MySQL/MariaDB-ის მეხსიერება სისტემური მეხსიერების 80%-ზე ნაკლებამდე.  თუ მონაცემთა ბაზა RRDfile-ების იმავე სისტემაზეა, დატოვეთ დამატებითი ქეშის მეხსიერება RRDfile-ებისთვის.  გამოთვლის მეთოდის ახსნისთვის იხილეთ ქვემოთ ბირთვისა და კლიენტების ჯამები."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "კლიენტის მთლიანი მეხსიერების შემცირება"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "ბირთვის მთლიანი მეხსიერების შემცირება"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "განახლების ინტერვალი"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "დარჩენილი მონაცემთა წყაროები:"
-
-#: utilities.php
-msgid "Result"
-msgstr "შედეგი"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "გაშვების კონფიგურაცია"
-
-#: utilities.php
-msgid "Running"
-msgstr "მიმდინარეობს"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "გაშვებული პროცესები:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "SNMP-ის აგენტის ქეში"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "SNMP-ის აგენტის შეტყობინებების ჟურნალი"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "SNMP-ის აგენტის სერვისები"
-
-#: utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "SNMP-ის შეტყობინებების მიმღებები"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "SNMP-ის ვერსია:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "სკალარი"
-
-#: utilities.php
-msgid "Script"
-msgstr "სკრიპტი"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "სკრიპტ-სერვერი:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "სკრიპტის ვადა"
-
-#: utilities.php
-msgid "Script:"
-msgstr "სკრიპტი:"
-
-#: utilities.php
-msgid "Severity"
-msgstr "სიმძიმე"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "სიმძიმის დონე: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "სტატუსი: <span class=\"deviceRecovering\"><b>უქმია</b></span>, PrevRuntime: %s (წმ), PrevProcessed: %10s (ds სტრიქონი)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "სტატუსი: <span class=\"deviceUp\"><b>გაშვებულია</b></span>, დარჩენილი: %s (ds), CurrentRuntime: %s (წმ), PrevRuntime: %s (წმ), PrevProcessed: %10s (ds სტრიქონი)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "წარმატება - პაროლი"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "წარმატება - პაროლის შეცვლა"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "წარმატება - ტოკენი"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "სისტემის მეხსიერება"
-
-#: utilities.php
-msgid "TBD"
-msgstr "გასარკვევია"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "ტექნიკური მხარდაჭერა [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "მონაცემთა მოთხოვნის ქეში ინახავს მონაცემთა მოთხოვნის შეყვანის ტიპებიდან შეგროვებულ ინფორმაციას. ამ ველების მნიშვნელობები შეიძლება გამოყენებულ იქნეს გრაფიკების ტექსტურ არეში ლეგენდებისთვის, ვერტიკალური წარწერებისთვის და GPRINT-ებისთვის, ასევე CDEF-ებში."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Kadupul-ის ჟურნალი ინახავს სტატისტიკას, შეცდომებს და სხვა შეტყობინებებს სისტემის პარამეტრების მიხედვით.  ეს ინფორმაცია შეიძლება გამოყენებულ იქნეს პოლერისა და აპლიკაციის პრობლემების დასადგენად."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "თუ ამ პარამეტრს აირჩევთ, პოლერის ქეში ხელახლა გენერირდება. გამოიყენეთ ეს პარამეტრი მხოლოდ მონაცემთა ბაზის კრახის შემთხვევაში, თუ კრახის შემდეგ პრობლემები გაქვთ და მონაცემთა ბაზის აღდგენის ხელსაწყოები უკვე გაუშვით.  ალტერნატივის სახით, თუ პრობლემები კონკრეტულ მოწყობილობასთან გაქვთ, უბრალოდ ხელახლა შეინახეთ ეს მოწყობილობა მისი პოლერის ქეშის ხელახლა ასაგებად.  ამ ბრძანების ეკვივალენტი ბრძანებათა ხაზის ინტერფეისშიც არსებობს, რომელიც დიდი სისტემებისთვის რეკომენდებულია."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "თუ ამ პარამეტრს აირჩევთ, SNMP-ის ქეში გასუფთავდება და ხელახლა გენერირდება. გაითვალისწინეთ, რომ SNMP-ის ქეშის სრულად აღსადგენად პოლერის კიდევ ერთი გაშვებაა საჭირო."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "მინიმალური საჭირო რაოდენობა შეიძლება მნიშვნელოვნად განსხვავდეს, თუ გრაფიკების ნახვის აქტივობა მაღალია."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "ეს არის მონაცემები, რომლებიც პოლერს ყოველი გაშვებისას გადაეცემა. ეს მონაცემები შემდეგ სრულდება/ინტერპრეტირდება და შედეგები გრაფიკებისთვის RRDfile-ებში ან ჩვენებისთვის მონაცემთა ბაზაში იწერება."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "ეს მენიუს პუნქტი საშუალებას გაძლევთ ნახოთ ბოლო მოვლენები, რომლებიც SNMP-ის აგენტმა დაამუშავა რეგისტრირებულ შეტყობინებების მიმღებებთან მიმართებით."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "ეს მენიუს პუნქტი საშუალებას გაძლევთ ნახოთ სხვადასხვა boost-ის პარამეტრი და სტატისტიკა, რომლებიც დაკავშირებულია მიმდინარე გაშვებულ Boost-ის კონფიგურაციასთან."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "ეს მენიუს პუნქტი მონაცემთა ბაზიდან წაშლის მონაცემთა წყაროს ყველა არსებულ სტატისტიკას.  თუ მონაცემთა წყაროს სტატისტიკა ჩართულია, მონაცემთა წყაროს სტატისტიკის შეგროვება ხელახლა დაიწყება მონაცემთა შემგროვებლის შემდეგ გავლაზე."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "ეს აჩვენებს ყველა ობიექტს, რომელსაც SNMP-ის აგენტი ამუშავებს."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "ეს რეკომენდებული მეხსიერების მნიშვნელობა გამოითვლება არსებული მონაცემთა წყაროების რაოდენობის მიხედვით და მხოლოდ რეკომენდაციად უნდა იქნეს გამოყენებული; რეალური მნიშვნელობები სისტემიდან სისტემამდე მოთხოვნების მიხედვით შეიძლება განსხვავდებოდეს."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "ნაკადები: "
-
-#: utilities.php
-msgid "Time"
-msgstr "დრო"
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "ვადა ამოიწურა"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Boost-ის ჩანაწერები სულ:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "მონაცემთა წყაროები სულ:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "პოლერის ელემენტები სულ:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "სულ: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "ცხრილის სტატუსის მიღება ვერ მოხერხდა"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "განახლების სიხშირე:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "გამოიყენეთ ეს სერვისი rrd-ის დაკარგულ ფაილებთან ან rrdfile-ებში დაკარგულ მნიშვნელობებთან დაკავშირებული პრობლემების საჩვენებლად. rrdcheck უნდა ჩართოთ კონფიგურაცია->პარამეტრები->მონაცემები"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "მომხმარებლის შესვლის ისტორია"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "მომხმარებლის შესვლები"
-
-#: utilities.php
-msgid "User:"
-msgstr "მომხმარებელი:"
-
-#: utilities.php
-msgid "Varbinds"
-msgstr "Varbind-ები"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "ცვლადის სახელი"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Boost-ის სტატუსის ნახვა"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Kadupul-ში რამდენიმე მონაცემთა შემგროვებლის მუშაობისას Kadupul შეეცდება შეინარჩუნოს ძირითადი ფაილების მდგომარეობა ყველა მონაცემთა შემგროვებელზე.  ეს მოიცავს ვებსაიტის ყველა ბირთვულ, ინსტალაციასთან დაუკავშირებელ ფაილსა და პლაგინის ფაილს.  როცა რესურსების ქეშის ხელახალ აგებას აიძულებთ, Kadupul გაასუფთავებს ლოკალურ რესურსების ქეშს და შემდეგ ხელახლა ააგებს მას პოლერის შემდეგ დაგეგმილ გაშვებაზე.  ეს ყველა დაშორებულ მონაცემთა შემგროვებელს აიძულებს, ხელახლა შეამოწმოს თავისი ვებსაიტისა და პლაგინის ფაილები თანმიმდევრულობისთვის."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "როცა Kadupul-იდან მონაცემთა წყაროებს შლით, შესაბამისი RRDfile-ები ავტომატურად არ იშლება.  გამოიყენეთ ეს სერვისი ამ ძველი ფაილების წაშლის გასაადვილებლად."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "მეხსიერების ლიმიტი დააყენეთ 'შეუზღუდავზე'."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

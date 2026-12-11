@@ -18,12 +18,6 @@ test('GHSA-6gr7-53g8-vchq: auth login redirect path no longer relies on referer 
 	expect($src)->toContain('cacti_validate_redirect');
 });
 
-test('GHSA-84q3-92xc-c3pf: ORDER BY inputs pass through allowlist validation helper', function () {
-	$src = file_get_contents(__DIR__ . '/../../utilities.php');
-
-	expect($src)->toContain('cacti_validate_sort_column(');
-});
-
 test('GHSA-84q3-92xc-c3pf: user_group_admin ORDER BY inputs pass through allowlist validation helper', function () {
 	$src = file_get_contents(__DIR__ . '/../../user_group_admin.php');
 

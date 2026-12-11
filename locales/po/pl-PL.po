@@ -115,7 +115,7 @@ msgstr "Wszystkie pozycje"
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Dowolny"
 
@@ -143,7 +143,7 @@ msgstr "Wyczyść"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Wyczyść filtry"
 
@@ -201,7 +201,7 @@ msgstr "Utwórz nowy wykres zbiorczy z wykresów zbiorczych"
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Domyślny"
 
@@ -220,7 +220,7 @@ msgstr "Usuń wykres(y)"
 msgid "Destination Branch:"
 msgstr "Oddział docelowy:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Szczegóły"
 
@@ -251,7 +251,7 @@ msgstr "Tytuł wykresu"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Wykresy"
 
@@ -281,7 +281,7 @@ msgstr "Aby zmigrować poniższe wykresy zagregowane do użycia szablonu zagrego
 msgid "Included in Aggregate"
 msgstr "Wchodzące w skład wykresu zagregowanego"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Produkty"
 
@@ -316,7 +316,7 @@ msgstr "Nie znaleziono wykresów"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Brak"
 
@@ -377,14 +377,14 @@ msgstr "Powróć"
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Szukaj"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Ustaw / odśwież filtry"
 
@@ -403,7 +403,7 @@ msgstr "Rozmiar"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Szablon"
 
@@ -677,7 +677,7 @@ msgid "Email Address"
 msgstr "Adres e-mail"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Imię i nazwisko"
 
@@ -772,7 +772,7 @@ msgstr "Edytuj ustawienia reguły"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Włączone"
 
@@ -866,6 +866,166 @@ msgstr "Wybór reguły drzewa [edytuj: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Dodane ręcznie poprzez interfejs automatyki urządzenia."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "Wyczyszczono statystyki źródła danych."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Umożliwia administratorom przeglądanie dziennika użytkownika.  Administratorzy mogą również filtrować i eksportować dziennik."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Umożliwia administratorom obsługę odbiorników powiadomień SNMP."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Zwiększenie użyteczności publicznej"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Wyczyść dziennik użytkownika"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Źródła danych Statystyka"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Narzędzia systemu Kadupul"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Strona wsparcia technicznego Kadupul.  Wykorzystywane przez programistów i osoby zajmujące się wsparciem technicznym do pomocy w kwestiach związanych z Kadupul.  Zawiera sprawdzenia wspólnych problemów konfiguracyjnych."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Administracja dzienników"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "UWAGA: W dużych systemach wykonanie tego polecenia może zająć od kilku minut do godzin i dlatego nie powinno być uruchamiane z interfejsu użytkownika Kadupul.  Możesz po prostu uruchomić 'php -q cli/rebuild_poller_cache.php --help' w wierszu poleceń, aby uzyskać więcej informacji."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Administracja Poller Cache"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Wyczyść statystyki źródeł danych"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Dziennik zawiadamiania o oczyszczeniu"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "Narzędzia RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "Środek czyszczący RRDfile"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "Środek czyszczący RRDfile"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Odbudować pamięć podręczną Pollera"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Odbudować pamięć podręczną zasobów"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Odbudować pamięć podręczną SNMPAgent"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "Narzędzia agenta SNMP"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "Odbiorniki powiadomień SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Pomoc techniczna"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "W pamięci podręcznej Data Query Cache przechowywane są informacje zebrane z typów danych wejściowych Data Query. Wartości z tych pól mogą być używane w obszarze tekstowym Graphs for Legends, Vertical Labels i GPRINTS, jak również w CDEF's."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Kadupul Log przechowuje statystyki, błędy i inne komunikaty w zależności od ustawień systemu.  Informacje te mogą być wykorzystane do identyfikacji problemów z ankieterami i aplikacją."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "Po wybraniu tej opcji Poller Cache zostanie wygenerowany ponownie. Użyj tej opcji tylko w przypadku awarii bazy danych, jeśli występują problemy po awarii i zostały już uruchomione narzędzia do naprawy bazy danych.  Alternatywnie, jeśli masz problemy z określonym urządzeniem, po prostu ponownie zapisz to urządzenie, aby odbudować pamięć podręczną Poller Cache.  Istnieje również interfejs wiersza poleceń odpowiadający tej komendzie, który jest zalecany dla dużych systemów."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "Po wybraniu tej opcji pamięć podręczna SNMP zostanie wyczyszczona i wygenerowana ponownie. Zauważ, że do całkowitego przywrócenia pamięci podręcznej SNMP potrzebny jest kolejny tester."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Są to dane, które są przekazywane do ankietera przy każdym uruchomieniu. Dane te są następnie wykonywane/interpretowane, a wyniki są wprowadzane do plików RRD do wykresów lub do bazy danych do wyświetlania."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Ten wybór menu pozwala na przeglądanie najnowszych zdarzeń obsługiwanych przez SNMPAgent w odniesieniu do zarejestrowanych odbiorników powiadomień."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Ten wybór menu pozwala na przeglądanie różnych ustawień wzmocnienia i statystyk związanych z bieżącą konfiguracją Boost."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Ten wybór menu usunie wszystkie istniejące statystyki źródła danych z bazy danych. Jeśli włączono statystyki źródła danych, statystyki źródeł danych zaczną ponownie zbierać dane przy następnym przejściu modułu gromadzącego dane."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Pokazuje to wszystkie obiekty obsługiwane przez SNMPAgent."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Użyj tego narzędzia, aby wyświetlić problemy z brakującymi plikami rrd lub brakującymi wartościami w plikach rrd. Musisz włączyć rrdcheck w Configuration->Settings->Data"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Wyświetlanie statusu Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Wyświetlanie zapytań o dane w pamięci podręcznej"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Zobacz pamięć podręczną Poller Cache"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Zobacz pamięć podręczną agenta SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Zobacz dziennik powiadomień agenta SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Wyświetlanie dziennika użytkownika"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Podczas pracy z wieloma kolektorami danych w Kadupul, Kadupul będzie starał się utrzymać stan plików kluczowych dla wszystkich kolektorów danych.  Obejmuje to wszystkie podstawowe, nie związane z instalacją strony internetowej i plików pluginów.  Kiedy wymusi się odbudowę pamięci podręcznej Resource Cache, Kadupul wyczyści lokalną pamięć podręczną Resource Cache, a następnie odbuduje ją przy następnym planowanym starcie ankietera.  Spowoduje to, że wszystkie zdalne zbieracze danych będą ponownie sprawdzać swoją stronę internetową i pliki pluginów pod kątem spójności."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Po usunięciu źródeł danych z Kadupul odpowiednie pliki RRD nie są automatycznie usuwane.  Użyj tego narzędzia, aby ułatwić usunięcie tych starych plików."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1205,7 +1365,7 @@ msgstr "Kruszywa"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "Wszystkie"
 
@@ -1292,12 +1452,12 @@ msgstr "Źródło danych Pozycja %s"
 msgid "Data Source Item Fields"
 msgstr "Dane Pozycja źródłowa Pola"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Nazwa źródła danych"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Źródła danych"
 
@@ -1350,7 +1510,6 @@ msgstr[2] "Usuń wszystkie <strong>wykresy</strong> odwołujące się do tych ź
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "Urządzenie"
 
@@ -1373,7 +1532,7 @@ msgstr "Wyłącz źródło danych."
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "Wyłączone"
 
@@ -1486,7 +1645,6 @@ msgstr "Wybrany szablon danych"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-#: utilities.php
 msgid "Status"
 msgstr "Status"
 
@@ -1937,7 +2095,7 @@ msgstr "[ Stosowana lista wykresów niestandardowych - filtr z listy ]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Zastosowano niestandardową listę wykresów - filtrowanie z listy ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Data"
 
@@ -2357,7 +2515,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Nowe wykresy dla [ Wszystkie urządzenia]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Wiersze"
 
@@ -2810,7 +2968,7 @@ msgstr "Automatyzacja"
 msgid "Base Graph Order"
 msgstr "Podstawowa kolejność wykresów"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Stan Boost"
 
@@ -2869,10 +3027,6 @@ msgstr "Klasyczny"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Wyczyść dziennik"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Wyczyść dziennik użytkownika"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3157,7 +3311,7 @@ msgid "Device Templates"
 msgstr "Szablony urządzeń"
 
 #: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Urządzenia"
 
@@ -3660,10 +3814,6 @@ msgstr "Lista niewykorzystanych plików"
 msgid "Load Balancer"
 msgstr "Bilansowanie obciążenia"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "Administracja dzienników"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "Przeglądanie dziennika"
@@ -4047,7 +4197,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "Agent SNMP"
 
@@ -4120,7 +4270,7 @@ msgstr "Zapisz pomyślnie. Ustawienia replikowane do Remote Data Collectors."
 msgid "Script Query"
 msgstr "Zapytanie skryptowe"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Serwer skryptów"
 
@@ -4261,10 +4411,6 @@ msgstr "Ping TCP zamknięty"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "Przejmij"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Pomoc techniczna"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4433,7 +4579,7 @@ msgstr "Nieprzypisany"
 msgid "Unexpected error occurred"
 msgstr "Wystąpił nieoczekiwany błąd"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Bez limitu"
 
@@ -4534,33 +4680,13 @@ msgstr "Wersja %d"
 msgid "Vietnamese"
 msgstr "Wietnamski"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Wyświetlanie zapytań o dane w pamięci podręcznej"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Zobacz log"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Zobacz pamięć podręczną Poller Cache"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "Zobacz pamięć podręczną agenta SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Zobacz dziennik powiadomień agenta SNMP"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Zobacz odbiorniki powiadomień SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Wyświetlanie dziennika użytkownika"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4935,7 +5061,7 @@ msgstr "Adres e-mail, pod który można się skontaktować z użytkownikiem."
 msgid "Any named color should be read only."
 msgstr "Każdy nazwany kolor powinien być tylko do odczytu."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Dziedzina uwierzytelniania"
 
@@ -5243,7 +5369,7 @@ msgstr "Zewnętrzne ID"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Zewnętrzny identyfikator do łączenia danych Kadupul z zewnętrznymi systemami monitorowania."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Nazwa pola"
 
@@ -5527,7 +5653,7 @@ msgid "Must Change Password at Next Login"
 msgstr "Musi zmienić hasło przy następnym logowaniu"
 
 #: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php utilities.php
+#: user_domains.php
 msgid "Name"
 msgstr "Nazwa"
 
@@ -6155,7 +6281,7 @@ msgstr "Korzystanie z trybu nachylenia wyrównuje kształt wykresów kosztem nie
 msgid "VDEF Function"
 msgstr "Funkcja VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Wartość"
 
@@ -7060,7 +7186,7 @@ msgstr "Wprowadź podstawowy adres IP DNS, aby użyć go do wyszukiwania wsteczn
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Wprowadź drugorzędny adres IP DNS, aby wykorzystać go do wyszukiwania wstecznego."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Błędy"
 
@@ -7364,7 +7490,7 @@ msgstr "Jeśli wybierzesz tę opcję, Kadupul sprawdzi, czy wyjście przekracza 
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Jeśli chcesz całkowicie zatrzymać proces ankietowania, odznacz to pole wyboru."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Buforowanie obrazu"
 
@@ -7844,11 +7970,11 @@ msgstr "Serwer proxy RRDtool"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "Serwer proxy RRDtool - Kopia zapasowa"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "Wersja RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "RSA Odcisk palca"
 
@@ -8220,7 +8346,7 @@ msgstr "Usuń domeny z menu rozwijanych urządzeń"
 msgid "Structure RRDfile Paths"
 msgstr "Strukturalne ścieżki RRD"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Podsumowanie"
 
@@ -8929,7 +9055,7 @@ msgstr "Różnica Procent"
 msgid "Visual"
 msgstr "Wizualny"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Uwaga"
 
@@ -9142,7 +9268,7 @@ msgstr "Tworzenie reguły drzewa (urządzenie)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Utwórz regułę drzewa (wykres)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Opis urządzenia"
 
@@ -9283,12 +9409,11 @@ msgid "There are no Objects that match this rule."
 msgstr "Nie ma obiektów odpowiadających tej zasadzie."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Typ"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Nieznany"
 
@@ -9492,7 +9617,7 @@ msgstr "%s bajtów"
 msgid "%s KBytes"
 msgstr "%s kilobajtów"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MB"
@@ -9509,7 +9634,7 @@ msgstr " - Administrator Niefiltrowany"
 msgid " - Admin view"
 msgstr " - Widok administratora"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - UWAGA WEBUI: dziennik Kadupul wyczyszczony z interfejsu zarządzania internetowego."
@@ -9526,7 +9651,7 @@ msgstr "Promuj"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Kliknij 'Kontynuuj', aby wyczyścić plik dziennika.<br><br><br>Uwaga: jeśli rejestrowanie jest ustawione zarówno dla Kadupul, jak i Syslog, wpisy dziennika pozostaną w usłudze Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Debugowanie"
 
@@ -9542,7 +9667,7 @@ msgstr "Wyświetl"
 msgid "Does Not Match"
 msgstr "Nie pasuje"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Wpisy"
 
@@ -9550,7 +9675,7 @@ msgstr "Wpisy"
 msgid "Errors++"
 msgstr "Błędy"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Plik"
 
@@ -9558,7 +9683,7 @@ msgstr "Plik"
 msgid "Head Lines"
 msgstr "Początkowe linie"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Filtry do kłód"
 
@@ -9576,7 +9701,7 @@ msgstr "Dziennik [Linie ogółem: %d %s - niefiltrowane]"
 msgid "Matches"
 msgstr "dopasowania"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Najpierw Najnowsze"
 
@@ -9584,7 +9709,7 @@ msgstr "Najpierw Najnowsze"
 msgid "Non Stats"
 msgstr "Nie podano"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Najpierw Najstarsze"
 
@@ -9592,7 +9717,7 @@ msgstr "Najpierw Najstarsze"
 msgid "Purge"
 msgstr "Oczyszczanie"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Wyczyść dziennik"
 
@@ -9600,15 +9725,15 @@ msgstr "Wyczyść dziennik"
 msgid "Recaches"
 msgstr "Odświeżenia pamięci podręcznej"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "Odśwież"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "Połączenia SQL"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Statystyki"
 
@@ -9616,7 +9741,7 @@ msgstr "Statystyki"
 msgid "System Device"
 msgstr "Urządzenie systemowe"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Linie ogonowe"
 
@@ -10208,7 +10333,7 @@ msgid "Method: SMTP"
 msgstr "Metoda: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "N/D"
 
@@ -10759,7 +10884,7 @@ msgstr "Znaczniki czasowe"
 msgid "Use System Color"
 msgstr "Kolor elementu"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Użytkownik"
 
@@ -10929,7 +11054,7 @@ msgstr "Elementy wykresu [Szablon: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Wykres [Szablon: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Okres"
 
@@ -11765,7 +11890,7 @@ msgstr "Wybierz to dla strony Primary."
 msgid "Cli"
 msgstr "cli"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Porządek alfabetyczny"
 
@@ -11911,7 +12036,7 @@ msgstr "BŁĄD: Nie znaleziono wymaganego pliku aktualizacji dla wersji v%s."
 msgid "EXAMPLE:"
 msgstr "PRZYKŁAD:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Silnik"
 
@@ -12107,7 +12232,7 @@ msgstr "Zdecydowanie zaleca się zaktualizowanie pliku config.php w celu włącz
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Metody wprowadzania danych Kadupul, które wywołują skrypt, mogą być wykorzystane w taki sposób, że użytkownik niebędący administratorem może wyrządzić szkody w plikach należących do konta poller, a w przypadkach, gdy ktoś uruchamia poller Kadupul jako root, może zagrozić systemowi operacyjnemu, umożliwiając atakującym wykorzystaj swoją infrastrukturę."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Wersja Kadupul"
 
@@ -12408,7 +12533,7 @@ msgstr "Zasoby nie podlegają odpisaniu"
 msgid "Restart Required"
 msgstr "Wymagane"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Surowy format"
 
@@ -12688,7 +12813,7 @@ msgstr "Podwyższenie z <strong>%s</strong> do <strong>%s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Aktualizacja z v%s (DB%s) do v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "OSTRZEŻENIE:"
 
@@ -13960,7 +14085,7 @@ msgstr "Wylogowanie Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Proszę zamknąć przeglądarkę lub %szalogować się ponownie%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Wersja %s"
@@ -15270,853 +15395,6 @@ msgstr "Zarządzanie grupą użytkowników [nowe]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Co robić, gdy zaloguje się Użytkownik z tej Grupy Użytkowników."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f procent częstotliwości aktualizacji)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d Bajty"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d minut"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d sekund"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GBytes"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(usunięty użytkownik)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Akcja"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Działanie[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Pozwól, aby szukany termin zawierał kolumnę indeksu"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Umożliwia administratorom przeglądanie dziennika użytkownika.  Administratorzy mogą również filtrować i eksportować dziennik."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Umożliwia administratorom obsługę odbiorników powiadomień SNMP."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Przybliżony w procesie:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Zakłada 100 zapasowych połączeń dla użytkowników stron WWW i innych różnych połączeń."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Próby"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Śr. bajtów/rekord:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Średni rząd Długość"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Aktualizacja Boost na żądanie:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Statystyki Boost Storage"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Zwiększenie użyteczności publicznej"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Katalog w pamięci podręcznej:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Rozmiar plików z buforowanymi plikami:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Pliki z buforowanymi plikami:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Formuła obliczeniowa"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Nie można otworzyć katalogu"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Dziennik zmian"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Wyczyść"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Przejrzysty rejestr Kadupul"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Kolumna Dane"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Komentarz"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Społeczność:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Procesy równoległe"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Procesy równoległe:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Ustawienia konfiguracyjne"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Skonfigurowano"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Aktualny status boost"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Aktualna tabela(-i) zwiększenia rozmiaru:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Data Length"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Pozycje pamięci podręcznej zapytania o dane"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Nazwa zapytania o dane"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "Wyczyszczono statystyki źródła danych."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Źródła danych Statystyka"
-
-#: utilities.php
-msgid "Database"
-msgstr "Baza danych"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Silnik bazy danych:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Ustawienia bazy danych"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Baza danych"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Skreślony/Nieważny"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Statystyki dotyczące czasu pracy"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Różne wersje Kadupul i Spine!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Katalog NIE istnieje!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Wyświetl zamówienie"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "ERROR: Zainstalowana wersja RRDtool nie przekracza skonfigurowanej wersji.<br>Wejdź na stronę %s i wybierz właściwą wersję RRDtool Utility Version."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "ERROR: RRDtool 1.2.x+ nie obsługuje formatu obrazów GIF, ale graf(y) %d\" i/lub szablony mają ustawiony GIF jako format obrazu."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Każda karta przeglądarki może używać do 10 połączeń w zależności od przeglądarki."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Błąd: Nie można wyczyścić dziennika, plik nie istnieje."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Błąd: Nie można wyczyścić dziennika, brak uprawnień do zapisu."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Szacowane rekordy maksymalne:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Błąd"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Wartość pola"
-
-#: utilities.php
-msgid "Found"
-msgstr "Znaleziono"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Informacje ogólne"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Idź"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "Adres IP"
-
-#: utilities.php
-msgid "Idle"
-msgstr "Bezczynny"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Status buforowania obrazu:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Uwzględnij Indeks"
-
-#: utilities.php
-msgid "Index"
-msgstr "Indeks"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Indeks Długość"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Zainstalowano <span class=\"deviceDown\">Uwaga: Jeśli planujesz używać SNMPv3, musisz usunąć php-snmp i użyć zestawu narzędzi Net-SNMP.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Jest wysoce zalecane, aby zmienić php.ini memory_limit na %s lub wyższy."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Wyczyszczono dziennik Kadupul"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul OS"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Narzędzia systemu Kadupul"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Strona wsparcia technicznego Kadupul.  Wykorzystywane przez programistów i osoby zajmujące się wsparciem technicznym do pomocy w kwestiach związanych z Kadupul.  Zawiera sprawdzenia wspólnych problemów konfiguracyjnych."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Ostatni czas zakończenia:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Czas trwania ostatniego badania:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Statystyki ostatniego uruchomienia"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Ostatnia godzina rozpoczęcia:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Bieżące: %s, min. wymagane: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Wpisy do rejestru"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Dziennik [Linie ogółem: %d - wszystkie wyświetlone pozycje]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Dziennik [Linie ogółem: %d - Pozycje niedopasowane ukryte]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBajty"
-
-#: utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Bieżące: %s, min. wymagane: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Maksymalny dozwolony rozmiar stołu Boost:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Maksymalna możliwa pamięć połączenia"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Maksymalna możliwa pamięć rdzenia"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "Max OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Max Poller Memory Allowed:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Maks. długość rekordu:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Maks. ilość gwintów"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Maksymalna możliwa pamięć całkowita"
-
-#: utilities.php
-msgid "Max-Access"
-msgstr "Maksymalny dostęp"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Maksymalny dozwolony czas rundy:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Maksymalna liczba rekordów:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Minimalna liczba połączeń:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "Informacje o tabeli MySQL - rozmiary w KBajtach"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "Statystyki pamięci MySQL/MariaDB (Źródło: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP Nie zainstalowany lub jego ścieżki nie są ustawione.  Proszę zainstalować, jeśli chcesz monitorować urządzenia z włączoną funkcją SNMP."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "Wersja NET-SNMP"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "UWAGA: W dużych systemach wykonanie tego polecenia może zająć od kilku minut do godzin i dlatego nie powinno być uruchamiane z interfejsu użytkownika Kadupul.  Możesz po prostu uruchomić 'php -q cli/rebuild_poller_cache.php --help' w wierszu poleceń, aby uzyskać więcej informacji."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Nazwa: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Nigdy nie uruchomiono"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Następna godzina rozpoczęcia:"
-
-#: utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Brak wpisów w dzienniku powiadomień SNMP"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Brak pozycji do ankietowania"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "Nie zainstalowane"
-
-#: utilities.php
-msgid "Notification"
-msgstr "Powiadomienie"
-
-#: utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID-y"
-
-#: utilities.php
-msgid "Other"
-msgstr "Inne"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Ostrzeżenie przed przekroczeniem"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "PHP Informacje"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "Informacje PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Informacje o module PHP"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PZP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "Serwery PHP"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "Wersja PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "PHP w wersji 5.5.0+ jest zalecana ze względu na silną obsługę haseł."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Pamięć Pollera Szczytowego:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Administracja Poller Cache"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Elementy pamięci podręcznej Poller Cache"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Informacje o pollerze"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Statystyki dotyczące czasu pracy"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Szczegółowe Timery Runtime:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Proces: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Procesy: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Oczyszczanie"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Wyczyść statystyki źródeł danych"
-
-#: utilities.php
-msgid "Purge Notification Log"
-msgstr "Dziennik zawiadamiania o oczyszczeniu"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Oczyszczanie dziennika użytkownika"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Nazwa zapytania"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Oczekujące rekordów Boost:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "Aktualizacje RRD:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "Narzędzia RRD"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "Środek czyszczący RRDfile"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "Środek czyszczący RRDfile"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Odbudować pamięć podręczną Pollera"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Odbudować pamięć podręczną zasobów"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Odbudować pamięć podręczną SNMPAgent"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Odbiorca"
-
-#: utilities.php
-msgid "Records"
-msgstr "Rekordy"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Rekordy: %s (wiersze ds), czas: %s (sekundy), GetRows: %s (sekundy), ResultsCycle: %s (sekundy), FileAndTemplate: %s (sekundy), LastUpdate: %s (sekundy), RRDUpdate: %s (sekundy), Delete: %s (sekundy)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Zmniejsz pamięć MySQL/MariaDB do mniej niż 80% operacyjnej pamięci systemu.  Zachowaj dodatkową pamięć podręczną dla plików RRD, jeśli baza danych znajduje się w tym samym systemie co pliki RRD.  Zapoznaj się z poniższymi sumami podstawowymi i sumami klientów, aby uzyskać wyjaśnienie metody obliczania."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Zmniejsz całkowitą pamięć klienta"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Zmniejsz całkowitą ilość pamięci rdzenia"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Interwał odświeżania"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Pozostałe źródła danych:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Wynik"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Konfiguracja czasu pracy"
-
-#: utilities.php
-msgid "Running"
-msgstr "Pracuje"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Uruchomione procesy:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "SNMPAgent Cache"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "Dziennik zgłoszeniowy SNMPAgent"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "Narzędzia agenta SNMP"
-
-#: utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "Odbiorniki powiadomień SNMP"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "Wersja SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Skalar"
-
-#: utilities.php
-msgid "Script"
-msgstr "Skrypt"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Serwer skryptów:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Czas trwania skryptu"
-
-#: utilities.php
-msgid "Script:"
-msgstr "tekst:"
-
-#: utilities.php
-msgid "Severity"
-msgstr "Istotność"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Poziom dotkliwości: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Status: <span class=\"deviceRecovering\"><b>Bezczynny</b></span>, PrevRuntime: %s (sek.), PrevProcessed: %10s (wiersze ds)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Sukces - hasło"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Sukces - zmiana hasła"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Sukces - Żeton"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Pamięć systemowa"
-
-#: utilities.php
-msgid "TBD"
-msgstr "Tbd"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Pomoc techniczna [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "W pamięci podręcznej Data Query Cache przechowywane są informacje zebrane z typów danych wejściowych Data Query. Wartości z tych pól mogą być używane w obszarze tekstowym Graphs for Legends, Vertical Labels i GPRINTS, jak również w CDEF's."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Kadupul Log przechowuje statystyki, błędy i inne komunikaty w zależności od ustawień systemu.  Informacje te mogą być wykorzystane do identyfikacji problemów z ankieterami i aplikacją."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "Po wybraniu tej opcji Poller Cache zostanie wygenerowany ponownie. Użyj tej opcji tylko w przypadku awarii bazy danych, jeśli występują problemy po awarii i zostały już uruchomione narzędzia do naprawy bazy danych.  Alternatywnie, jeśli masz problemy z określonym urządzeniem, po prostu ponownie zapisz to urządzenie, aby odbudować pamięć podręczną Poller Cache.  Istnieje również interfejs wiersza poleceń odpowiadający tej komendzie, który jest zalecany dla dużych systemów."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "Po wybraniu tej opcji pamięć podręczna SNMP zostanie wyczyszczona i wygenerowana ponownie. Zauważ, że do całkowitego przywrócenia pamięci podręcznej SNMP potrzebny jest kolejny tester."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Wymagane minimum może się znacznie różnić w przypadku intensywnej aktywności użytkownika związanej z wyświetlaniem wykresu."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Są to dane, które są przekazywane do ankietera przy każdym uruchomieniu. Dane te są następnie wykonywane/interpretowane, a wyniki są wprowadzane do plików RRD do wykresów lub do bazy danych do wyświetlania."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Ten wybór menu pozwala na przeglądanie najnowszych zdarzeń obsługiwanych przez SNMPAgent w odniesieniu do zarejestrowanych odbiorników powiadomień."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Ten wybór menu pozwala na przeglądanie różnych ustawień wzmocnienia i statystyk związanych z bieżącą konfiguracją Boost."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Ten wybór menu usunie wszystkie istniejące statystyki źródła danych z bazy danych. Jeśli włączono statystyki źródła danych, statystyki źródeł danych zaczną ponownie zbierać dane przy następnym przejściu modułu gromadzącego dane."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Pokazuje to wszystkie obiekty obsługiwane przez SNMPAgent."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Ta sugerowana wartość pamięci jest obliczana na podstawie liczby obecnych źródeł danych i ma być wykorzystywana jedynie jako sugestia, rzeczywiste wartości mogą różnić się w zależności od systemu w zależności od wymagań."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Wątki: "
-
-#: utilities.php
-msgid "Time"
-msgstr "Czas"
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Czas oczekiwania"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Total Boost Records:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Źródła danych ogółem:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Łączna liczba elementów pollera:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Suma: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Nie można odzyskać statusu tabeli"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Częstotliwość aktualizacji:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Użyj tego narzędzia, aby wyświetlić problemy z brakującymi plikami rrd lub brakującymi wartościami w plikach rrd. Musisz włączyć rrdcheck w Configuration->Settings->Data"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Historia logowania użytkownika"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Loginy użytkownika"
-
-#: utilities.php
-msgid "User:"
-msgstr "Użytkownik:"
-
-#: utilities.php
-msgid "Varbinds"
-msgstr "Warbindy"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Nazwa zmiennej"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Wyświetlanie statusu Boost"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Podczas pracy z wieloma kolektorami danych w Kadupul, Kadupul będzie starał się utrzymać stan plików kluczowych dla wszystkich kolektorów danych.  Obejmuje to wszystkie podstawowe, nie związane z instalacją strony internetowej i plików pluginów.  Kiedy wymusi się odbudowę pamięci podręcznej Resource Cache, Kadupul wyczyści lokalną pamięć podręczną Resource Cache, a następnie odbuduje ją przy następnym planowanym starcie ankietera.  Spowoduje to, że wszystkie zdalne zbieracze danych będą ponownie sprawdzać swoją stronę internetową i pliki pluginów pod kątem spójności."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Po usunięciu źródeł danych z Kadupul odpowiednie pliki RRD nie są automatycznie usuwane.  Użyj tego narzędzia, aby ułatwić usunięcie tych starych plików."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Ustawiłeś limit pamięci na \"nieograniczony\"."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

@@ -114,7 +114,7 @@ msgstr "Tots els elements"
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Qualsevol"
 
@@ -142,7 +142,7 @@ msgstr "Neteja"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Neteja els filtres"
 
@@ -200,7 +200,7 @@ msgstr "Crea un agregat nou a partir d'agregats"
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Per defecte"
 
@@ -219,7 +219,7 @@ msgstr "Suprimeix els gràfics"
 msgid "Destination Branch:"
 msgstr "Branca de destinació:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Detalls"
 
@@ -250,7 +250,7 @@ msgstr "Títol del gràfic"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Gràfics"
 
@@ -280,7 +280,7 @@ msgstr "Per migrar els gràfics agregats següents perquè utilitzin una plantil
 msgid "Included in Aggregate"
 msgstr "Inclòs a l'agregat"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Elements"
 
@@ -315,7 +315,7 @@ msgstr "No s'ha trobat cap gràfic"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Cap"
 
@@ -376,14 +376,14 @@ msgstr "Torna"
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Cerca"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Defineix/actualitza els filtres"
 
@@ -402,7 +402,7 @@ msgstr "Mida"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Plantilla"
 
@@ -676,7 +676,7 @@ msgid "Email Address"
 msgstr "Adreça de correu electrònic"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Nom complet"
 
@@ -771,7 +771,7 @@ msgstr "Edita els paràmetres de la regla"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Activat"
 
@@ -865,6 +865,166 @@ msgstr "Selecció de regla d'arbre [edita: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "S'ha afegit manualment mitjançant la interfície d'automatització de dispositius."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "S'han purgat les estadístiques de fonts de dades."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Permet als administradors explorar el registre d'usuaris.  Els administradors també poden filtrar i exportar el registre."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Permet als administradors mantenir els receptors de notificacions SNMP."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Utilitats de Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Esborra el registre d'usuari"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Utilitats d'estadístiques de fonts de dades"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Utilitats del sistema Kadupul"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Pàgina de suport tècnic de Kadupul.  Utilitzada pels desenvolupadors i el personal de suport tècnic per ajudar amb problemes de Kadupul.  Inclou comprovacions de problemes de configuració habituals."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Administració del registre"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "NOTA: en sistemes grans, aquesta ordre pot trigar de diversos minuts a hores a completar-se i, per tant, no s'hauria d'executar des de la interfície d'usuari de Kadupul.  Podeu executar simplement 'php -q cli/rebuild_poller_cache.php --help' a la línia d'ordres per obtenir més informació."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Administració de la memòria cau del poller"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Purga les estadístiques de fonts de dades"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Purga el registre de notificacions"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "Utilitats d'RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "Verificador de RRDfiles"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "Netejador de RRDfiles"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Reconstrueix la memòria cau del poller"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Reconstrueix la memòria cau de recursos"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Reconstrueix la memòria cau de l'agent SNMP"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "Utilitats de l'agent SNMP"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "Receptors de notificacions SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Assistència tècnica"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "La memòria cau de consultes de dades emmagatzema la informació recollida dels tipus d'entrada de consultes de dades. Els valors d'aquests camps es poden utilitzar a l'àrea de text dels gràfics per a llegendes, etiquetes verticals i GPRINT, així com en CDEF."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "El registre de Kadupul emmagatzema estadístiques, errors i altres missatges segons els paràmetres del sistema.  Aquesta informació es pot utilitzar per identificar problemes amb el poller i l'aplicació."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "La memòria cau del poller es tornarà a generar si seleccioneu aquesta opció. Utilitzeu aquesta opció només en cas d'una fallada de la base de dades si teniu problemes després de la fallada i ja heu executat les eines de reparació de la base de dades.  Alternativament, si teniu problemes amb un dispositiu concret, simplement torneu a desar aquest dispositiu per reconstruir-ne la memòria cau del poller.  També hi ha un equivalent d'aquesta ordre a la interfície de línia d'ordres, que es recomana per a sistemes grans."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "La memòria cau SNMP s'esborrarà i es tornarà a generar si seleccioneu aquesta opció. Tingueu en compte que cal una altra execució del poller per restaurar completament la memòria cau SNMP."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Aquestes són les dades que es passen al poller cada vegada que s'executa. Aquestes dades s'executen/interpreten i els resultats s'envien als RRDfiles per fer-ne gràfics o a la base de dades per mostrar-los."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Aquesta opció del menú us permet veure els últims esdeveniments gestionats per l'agent SNMP en relació amb els receptors de notificacions registrats."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Aquesta opció del menú us permet veure diversos paràmetres i estadístiques de boost associats a la configuració de Boost en execució."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Aquesta opció del menú purgarà totes les estadístiques de fonts de dades existents de la base de dades.  Si les estadístiques de fonts de dades estan activades, la recollida d'estadístiques de fonts de dades tornarà a començar a la següent passada del recol·lector de dades."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Això mostra tots els objectes gestionats per l'agent SNMP."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Utilitzeu aquesta utilitat per mostrar problemes amb fitxers rrd que falten o valors que falten als rrdfiles. Cal activar rrdcheck a Configuració->Paràmetres->Dades"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Mostra l'estat de Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Visualitza la memòria cau de consultes de dades"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Visualitza la memòria cau del poller"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Visualitza la memòria cau de l'agent SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Visualitza el registre de notificacions de l'agent SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Visualitza el registre d'usuari"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Quan s'utilitzen diversos recol·lectors de dades a Kadupul, Kadupul intentarà mantenir l'estat dels fitxers clau a tots els recol·lectors de dades.  Això inclou tots els fitxers del nucli, del lloc web no relacionats amb la instal·lació i dels connectors.  Quan forceu una reconstrucció de la memòria cau de recursos, Kadupul esborrarà la memòria cau de recursos local i la reconstruirà a la següent execució programada del poller.  Això farà que tots els recol·lectors de dades remots tornin a comprovar la coherència dels fitxers del seu lloc web i dels connectors."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Quan suprimiu fonts de dades de Kadupul, els RRDfiles corresponents no s'eliminen automàticament.  Utilitzeu aquesta utilitat per facilitar l'eliminació d'aquests fitxers antics."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1200,7 +1360,7 @@ msgstr "Agregats"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "Tot"
 
@@ -1282,12 +1442,12 @@ msgstr "Element de font de dades %s"
 msgid "Data Source Item Fields"
 msgstr "Camps de l'element de la font de dades"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Nom de la font de dades"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Fonts de dades"
 
@@ -1337,7 +1497,6 @@ msgstr[1] "Suprimeix tots els <strong>gràfics</strong> que fan referència a aq
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "Dispositiu"
 
@@ -1359,7 +1518,7 @@ msgstr "Desactiva la font de dades."
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "Desactivat"
 
@@ -1469,7 +1628,6 @@ msgstr "Plantilla de dades seleccionada"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-#: utilities.php
 msgid "Status"
 msgstr "Estat"
 
@@ -1919,7 +2077,7 @@ msgstr "[ S'ha aplicat una llista de gràfics personalitzada - Filtra DES de la 
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ S'ha aplicat una llista de gràfics personalitzada - Filtrant des de la llista ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Data"
 
@@ -2339,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Gràfics nous per a [ Tots els dispositius ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Files"
 
@@ -2792,7 +2950,7 @@ msgstr "Automatització"
 msgid "Base Graph Order"
 msgstr "Ordre base del gràfic"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Estat de Boost"
 
@@ -2851,10 +3009,6 @@ msgstr "Clàssic"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Esborra el registre"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Esborra el registre d'usuari"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3139,7 +3293,7 @@ msgid "Device Templates"
 msgstr "Plantilles de dispositiu"
 
 #: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Dispositius"
 
@@ -3642,10 +3796,6 @@ msgstr "Llista els fitxers no utilitzats"
 msgid "Load Balancer"
 msgstr "Balancejador de càrrega"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "Administració del registre"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "Visualització del registre"
@@ -4029,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4102,7 +4252,7 @@ msgstr "Desament correcte. La configuració s'ha replicat als recol·lectors de 
 msgid "Script Query"
 msgstr "Consulta d'script"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Servidor d'scripts"
 
@@ -4243,10 +4393,6 @@ msgstr "Ping TCP tancat"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "Pren la propietat"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Assistència tècnica"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4415,7 +4561,7 @@ msgstr "Sense assignar"
 msgid "Unexpected error occurred"
 msgstr "S'ha produït un error inesperat"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Il·limitat"
 
@@ -4516,33 +4662,13 @@ msgstr "Versió %d"
 msgid "Vietnamese"
 msgstr "Vietnamita"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Visualitza la memòria cau de consultes de dades"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Visualitza el registre"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Visualitza la memòria cau del poller"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "Visualitza la memòria cau de l'agent SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Visualitza el registre de notificacions de l'agent SNMP"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Visualitza els receptors de notificacions SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Visualitza el registre d'usuari"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4917,7 +5043,7 @@ msgstr "Una adreça electrònica on es pugui contactar amb l'usuari."
 msgid "Any named color should be read only."
 msgstr "Qualsevol color amb nom hauria de ser de només lectura."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Domini d'autenticació"
 
@@ -5225,7 +5351,7 @@ msgstr "ID extern"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "ID extern per vincular les dades de Kadupul amb sistemes de monitoratge externs."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Nom del camp"
 
@@ -5509,7 +5635,7 @@ msgid "Must Change Password at Next Login"
 msgstr "Ha de canviar la contrasenya en el proper inici de sessió"
 
 #: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php utilities.php
+#: user_domains.php
 msgid "Name"
 msgstr "Nom"
 
@@ -6137,7 +6263,7 @@ msgstr "Utilitzar el mode de pendent suavitza la forma dels gràfics a costa d'u
 msgid "VDEF Function"
 msgstr "Funció VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Valor"
 
@@ -7042,7 +7168,7 @@ msgstr "Introduïu l'adreça IP del DNS primari que s'utilitzarà per a les cerq
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Introduïu l'adreça IP del DNS secundari que s'utilitzarà per a les cerques inverses."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Errors"
 
@@ -7346,7 +7472,7 @@ msgstr "Si trieu aquesta opció, Kadupul comprovarà si hi ha una sortida que ex
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Si voleu aturar completament el procés de sondeig, desmarqueu aquesta casella."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Memòria cau d'imatges"
 
@@ -7826,11 +7952,11 @@ msgstr "Servidor intermediari de RRDtool"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "Servidor intermediari de RRDtool - còpia de seguretat"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "Versió de RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "Empremta digital RSA"
 
@@ -8202,7 +8328,7 @@ msgstr "Treu els dominis dels desplegables de dispositius"
 msgid "Structure RRDfile Paths"
 msgstr "Estructura els camins dels RRDfile"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Resum"
 
@@ -8911,7 +9037,7 @@ msgstr "Percentatge de variància"
 msgid "Visual"
 msgstr "Visual"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Advertències"
 
@@ -9124,7 +9250,7 @@ msgstr "Regla de creació d'arbres (dispositiu)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Regla de creació d'arbres (gràfic)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Descripció del dispositiu"
 
@@ -9265,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "No hi ha cap objecte que coincideixi amb aquesta regla."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Tipus"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Desconegut"
 
@@ -9474,7 +9599,7 @@ msgstr "%s Bytes"
 msgid "%s KBytes"
 msgstr "%s KBytes"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MBytes"
@@ -9491,7 +9616,7 @@ msgstr " - Administrador sense filtrar"
 msgid " - Admin view"
 msgstr " - Vista d'administrador"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - NOTA DE LA INTERFÍCIE WEB: el registre de Kadupul s'ha esborrat des de la interfície de gestió web."
@@ -9508,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Feu clic a «Continua» per purgar el fitxer de registre.<br><br><br>Nota: si el registre està configurat tant a Kadupul com a Syslog, la informació del registre es mantindrà a Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Depuració"
 
@@ -9524,7 +9649,7 @@ msgstr "Visualització"
 msgid "Does Not Match"
 msgstr "No coincideix"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Entrades"
 
@@ -9532,7 +9657,7 @@ msgstr "Entrades"
 msgid "Errors++"
 msgstr "Errors++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Fitxer"
 
@@ -9540,7 +9665,7 @@ msgstr "Fitxer"
 msgid "Head Lines"
 msgstr "Línies del principi"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Filtres del registre"
 
@@ -9558,7 +9683,7 @@ msgstr "Registre [Total de línies: %d %s - Sense filtrar]"
 msgid "Matches"
 msgstr "Coincideix"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Primer els més nous"
 
@@ -9566,7 +9691,7 @@ msgstr "Primer els més nous"
 msgid "Non Stats"
 msgstr "Sense estadístiques"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Primer els més antics"
 
@@ -9574,7 +9699,7 @@ msgstr "Primer els més antics"
 msgid "Purge"
 msgstr "Purga"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Purga el registre"
 
@@ -9582,15 +9707,15 @@ msgstr "Purga el registre"
 msgid "Recaches"
 msgstr "Recàrregues de memòria cau"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "Actualitza"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "Crides SQL"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Estadístiques"
 
@@ -9598,7 +9723,7 @@ msgstr "Estadístiques"
 msgid "System Device"
 msgstr "Dispositiu del sistema"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Línies del final"
 
@@ -10190,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "Mètode: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "N/D"
 
@@ -10741,7 +10866,7 @@ msgstr "Marques de temps"
 msgid "Use System Color"
 msgstr "Utilitza el color del sistema"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Usuari"
 
@@ -10911,7 +11036,7 @@ msgstr "Elements del gràfic [Plantilla: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Gràfic [Plantilla: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Interval"
 
@@ -11747,7 +11872,7 @@ msgstr "Trieu-ho per al lloc principal."
 msgid "Cli"
 msgstr "CLI"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Cotejament"
 
@@ -11893,7 +12018,7 @@ msgstr "ERROR: no s'ha trobat el fitxer d'actualització necessari per a la v%s.
 msgid "EXAMPLE:"
 msgstr "EXEMPLE:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Motor"
 
@@ -12089,7 +12214,7 @@ msgstr "Es recomana encaridament que actualitzeu config.php per activar aquesta 
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Els mètodes d'entrada de dades de Kadupul que invoquen un script es poden explotar de manera que un usuari no administrador pot causar danys als fitxers propietat del compte del poller i, en els casos en què algú executa el poller de Kadupul com a root, poden comprometre el sistema operatiu i permetre als atacants explotar la vostra infraestructura."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Versió de Kadupul"
 
@@ -12390,7 +12515,7 @@ msgstr "No es pot escriure al recurs"
 msgid "Restart Required"
 msgstr "Cal reiniciar"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Format de fila"
 
@@ -12670,7 +12795,7 @@ msgstr "Actualització de <strong>%s</strong> a <strong>%s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "S'està actualitzant de la v%s (BD %s) a la v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "AVÍS:"
 
@@ -13942,7 +14067,7 @@ msgstr "Surt de Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Tanqueu el navegador o %sinicieu la sessió de nou%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Versió %s"
@@ -15235,853 +15360,6 @@ msgstr "Gestió de grups d'usuaris [nou]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Què cal fer quan un usuari d'aquest grup d'usuaris inicia la sessió."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f per cent de la freqüència d'actualització)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d bytes"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d minuts"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d segons"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Usuari eliminat)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Acció"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Acció[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Permet que el terme de cerca inclogui la columna d'índex"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Permet als administradors explorar el registre d'usuaris.  Els administradors també poden filtrar i exportar el registre."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Permet als administradors mantenir els receptors de notificacions SNMP."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Aproximadament en procés:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Suposa 100 connexions de reserva per als usuaris de pàgines web i altres connexions diverses."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Intents"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Mitjana de bytes/registre:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Longitud mitjana de fila"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Actualització sota demanda de Boost:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Estadístiques d'emmagatzematge de Boost"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Utilitats de Boost"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Directori de la memòria cau:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Mida dels fitxers a la memòria cau:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Fitxers a la memòria cau:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Fórmula de càlcul"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "No es pot obrir el directori"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Registre de canvis"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Esborra"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Esborra el registre de Kadupul"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Dades de columna"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Comentari"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Comunitat:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Processos simultanis"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Processos simultanis:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Paràmetres de configuració"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Configurat"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Estat actual de Boost"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Mida actual de les taules de Boost:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Longitud de dades"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Elements de la memòria cau de consultes de dades"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Nom de la consulta de dades"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "S'han purgat les estadístiques de fonts de dades."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Utilitats d'estadístiques de fonts de dades"
-
-#: utilities.php
-msgid "Database"
-msgstr "Base de dades"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Motor de base de dades:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Paràmetres de la base de dades"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Estat de la base de dades"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Suprimit/no vàlid"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Estadístiques detallades d'execució"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Versions diferents de Kadupul i Spine!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "El directori NO existeix!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Ordre de visualització"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "ERROR: la versió instal·lada de RRDtool no supera la versió configurada.<br>Visiteu %s i seleccioneu la versió correcta de la utilitat RRDtool."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "ERROR: RRDtool 1.2.x+ no admet el format d'imatge GIF, però %d gràfics i/o plantilles tenen GIF definit com a format d'imatge."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Cada pestanya del navegador pot utilitzar fins a 10 connexions segons el navegador."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Error: no s'ha pogut esborrar el registre, el fitxer no existeix."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Error: no s'ha pogut esborrar el registre, no hi ha permisos d'escriptura."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Màxim de registres estimat:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Ha fallat"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Valor del camp"
-
-#: utilities.php
-msgid "Found"
-msgstr "Trobat"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Informació general"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Vés-hi"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "Adreça IP"
-
-#: utilities.php
-msgid "Idle"
-msgstr "Inactiu"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Estat de la memòria cau d'imatges:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Inclou l'índex"
-
-#: utilities.php
-msgid "Index"
-msgstr "Índex"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Longitud d'índex"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Instal·lat. <span class=\"deviceDown\">Nota: si teniu previst utilitzar SNMPv3, heu d'eliminar php-snmp i utilitzar el conjunt d'eines Net-SNMP.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Es recomana molt que canvieu el memory_limit de php.ini a %s o superior."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "S'ha esborrat el registre de Kadupul"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "SO de Kadupul"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Utilitats del sistema Kadupul"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Pàgina de suport tècnic de Kadupul.  Utilitzada pels desenvolupadors i el personal de suport tècnic per ajudar amb problemes de Kadupul.  Inclou comprovacions de problemes de configuració habituals."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Hora de final de l'última vegada:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Durada de l'última execució:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Estadístiques de l'última execució"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Hora d'inici de l'última vegada:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Servidor local: actual: %s, mínim necessari: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Entrades del registre"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Registre [línies totals: %d - tots els elements mostrats]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Registre [línies totals: %d - elements no coincidents amagats]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBytes"
-
-#: utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Servidor principal: actual: %s, mínim necessari: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Mida màxima permesa de les taules de Boost:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Memòria màxima possible de connexions"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Memòria màxima possible del nucli"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "OID màxim"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Memòria màxima permesa del poller:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Longitud màxima de registre:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Màx. de fils"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Memòria total màxima possible"
-
-#: utilities.php
-msgid "Max-Access"
-msgstr "Accés màxim"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Temps màxim d'execució permès:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Màxim de registres:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Connexions mínimes:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "Informació de les taules de MySQL - mides en KBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "Estadístiques de memòria de MySQL/MariaDB (font: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP no està instal·lat o no s'han definit els seus camins.  Instal·leu-lo si voleu monitorar dispositius amb SNMP activat."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "Versió de NET-SNMP"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "NOTA: en sistemes grans, aquesta ordre pot trigar de diversos minuts a hores a completar-se i, per tant, no s'hauria d'executar des de la interfície d'usuari de Kadupul.  Podeu executar simplement 'php -q cli/rebuild_poller_cache.php --help' a la línia d'ordres per obtenir més informació."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Nom: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Mai executat"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Hora del proper inici:"
-
-#: utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Cap entrada al registre de notificacions SNMP"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "No hi ha elements per sondejar"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "No instal·lat"
-
-#: utilities.php
-msgid "Notification"
-msgstr "Notificació"
-
-#: utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID"
-
-#: utilities.php
-msgid "Other"
-msgstr "Altres"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Avís de sobrecàrrega"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "Informació de PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "Informació de PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Informació dels mòduls de PHP"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "SO de PHP"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "SNMP de PHP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "Servidors PHP"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "Versió de PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "Es recomana PHP versió 5.5.0 o superior pel suport de xifratge de contrasenyes robust."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "uname de PHP"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Memòria màxima del poller utilitzada:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Administració de la memòria cau del poller"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Elements de la memòria cau del poller"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Informació del poller"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Estadístiques de l'execució anterior"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Temporitzadors de l'execució anterior:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Procés: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Proc.: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Purga"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Purga les estadístiques de fonts de dades"
-
-#: utilities.php
-msgid "Purge Notification Log"
-msgstr "Purga el registre de notificacions"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Purga el registre d'usuaris"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Nom de la consulta"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Registres de Boost en cua:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "Actualitzacions d'RRD:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "Utilitats d'RRD"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "Verificador de RRDfiles"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "Netejador de RRDfiles"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Reconstrueix la memòria cau del poller"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Reconstrueix la memòria cau de recursos"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Reconstrueix la memòria cau de l'agent SNMP"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Receptor"
-
-#: utilities.php
-msgid "Records"
-msgstr "Registres"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Registres: %s (files ds), temps: %s (s), GetRows: %s (s), ResultsCycle: %s (s), FileAndTemplate: %s (s), LastUpdate: %s (s), RRDUpdate: %s (s), Delete: %s (s)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Reduïu la memòria de MySQL/MariaDB a menys del 80% de la memòria del sistema.  Reserveu memòria cau addicional per als RRDfiles si la base de dades és al mateix sistema que els RRDfiles.  Vegeu els totals del nucli i del client a continuació per a l'explicació del mètode de càlcul."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Reduïu la memòria total del client"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Reduïu la memòria total del nucli"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Interval d'actualització"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Fonts de dades restants:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Resultat"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Configuració del temps d'execució"
-
-#: utilities.php
-msgid "Running"
-msgstr "En execució"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Processos en execució:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "Memòria cau de l'agent SNMP"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "Registre de notificacions de l'agent SNMP"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "Utilitats de l'agent SNMP"
-
-#: utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "Receptors de notificacions SNMP"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "Versió SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Escalar"
-
-#: utilities.php
-msgid "Script"
-msgstr "Script"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Servidor d'scripts:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Temps d'espera de l'script"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Script:"
-
-#: utilities.php
-msgid "Severity"
-msgstr "Gravetat"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Nivell de gravetat: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Estat: <span class=\"deviceRecovering\"><b>Inactiu</b></span>, temps d'execució anterior: %s (s), processats anteriorment: %10s (files ds)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Estat: <span class=\"deviceUp\"><b>En execució</b></span>, restant: %s (ds), temps d'execució actual: %s (s), temps d'execució anterior: %s (s), processats anteriorment: %10s (files ds)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Correcte - contrasenya"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Correcte - canvi de contrasenya"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Correcte - testimoni"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Memòria del sistema"
-
-#: utilities.php
-msgid "TBD"
-msgstr "Per determinar"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Suport tècnic [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "La memòria cau de consultes de dades emmagatzema la informació recollida dels tipus d'entrada de consultes de dades. Els valors d'aquests camps es poden utilitzar a l'àrea de text dels gràfics per a llegendes, etiquetes verticals i GPRINT, així com en CDEF."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "El registre de Kadupul emmagatzema estadístiques, errors i altres missatges segons els paràmetres del sistema.  Aquesta informació es pot utilitzar per identificar problemes amb el poller i l'aplicació."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "La memòria cau del poller es tornarà a generar si seleccioneu aquesta opció. Utilitzeu aquesta opció només en cas d'una fallada de la base de dades si teniu problemes després de la fallada i ja heu executat les eines de reparació de la base de dades.  Alternativament, si teniu problemes amb un dispositiu concret, simplement torneu a desar aquest dispositiu per reconstruir-ne la memòria cau del poller.  També hi ha un equivalent d'aquesta ordre a la interfície de línia d'ordres, que es recomana per a sistemes grans."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "La memòria cau SNMP s'esborrarà i es tornarà a generar si seleccioneu aquesta opció. Tingueu en compte que cal una altra execució del poller per restaurar completament la memòria cau SNMP."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "El mínim necessari pot variar molt si hi ha una activitat intensa de visualització de gràfics per part dels usuaris."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Aquestes són les dades que es passen al poller cada vegada que s'executa. Aquestes dades s'executen/interpreten i els resultats s'envien als RRDfiles per fer-ne gràfics o a la base de dades per mostrar-los."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Aquesta opció del menú us permet veure els últims esdeveniments gestionats per l'agent SNMP en relació amb els receptors de notificacions registrats."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Aquesta opció del menú us permet veure diversos paràmetres i estadístiques de boost associats a la configuració de Boost en execució."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Aquesta opció del menú purgarà totes les estadístiques de fonts de dades existents de la base de dades.  Si les estadístiques de fonts de dades estan activades, la recollida d'estadístiques de fonts de dades tornarà a començar a la següent passada del recol·lector de dades."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Això mostra tots els objectes gestionats per l'agent SNMP."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Aquest valor de memòria suggerit es calcula a partir del nombre de fonts de dades presents i només s'ha d'utilitzar com a suggeriment; els valors reals poden variar d'un sistema a un altre segons els requisits."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Fils: "
-
-#: utilities.php
-msgid "Time"
-msgstr "Hora"
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Temps d'espera esgotat"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Total de registres de Boost:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Total de fonts de dades:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Total d'elements del poller:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Total: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "No s'ha pogut obtenir l'estat de la taula"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Freqüència d'actualització:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Utilitzeu aquesta utilitat per mostrar problemes amb fitxers rrd que falten o valors que falten als rrdfiles. Cal activar rrdcheck a Configuració->Paràmetres->Dades"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Historial d'inicis de sessió d'usuaris"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Inicis de sessió d'usuaris"
-
-#: utilities.php
-msgid "User:"
-msgstr "Usuari:"
-
-#: utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Nom de la variable"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Mostra l'estat de Boost"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Quan s'utilitzen diversos recol·lectors de dades a Kadupul, Kadupul intentarà mantenir l'estat dels fitxers clau a tots els recol·lectors de dades.  Això inclou tots els fitxers del nucli, del lloc web no relacionats amb la instal·lació i dels connectors.  Quan forceu una reconstrucció de la memòria cau de recursos, Kadupul esborrarà la memòria cau de recursos local i la reconstruirà a la següent execució programada del poller.  Això farà que tots els recol·lectors de dades remots tornin a comprovar la coherència dels fitxers del seu lloc web i dels connectors."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Quan suprimiu fonts de dades de Kadupul, els RRDfiles corresponents no s'eliminen automàticament.  Utilitzeu aquesta utilitat per facilitar l'eliminació d'aquests fitxers antics."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Heu definit el límit de memòria a «unlimited»."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

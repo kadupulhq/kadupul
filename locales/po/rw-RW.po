@@ -114,7 +114,7 @@ msgstr "Ibintu byose"
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Icyo ari cyo cyose"
 
@@ -142,7 +142,7 @@ msgstr "Hanagura"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Hanagura imiyunguruzo"
 
@@ -200,7 +200,7 @@ msgstr "Kora Icyegeranyo Gishya uvanye mu Byegeranyo"
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Mburabuzi"
 
@@ -219,7 +219,7 @@ msgstr "Siba Ibishushanyo"
 msgid "Destination Branch:"
 msgstr "Ishami rishyirwamo:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Ibisobanuro birambuye"
 
@@ -250,7 +250,7 @@ msgstr "Umutwe w'igishushanyo"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Ibishushanyo"
 
@@ -280,7 +280,7 @@ msgstr "Kugira ngo wimure Ibishushanyo byegeranyijwe biri hasi bikoreshe Inyandi
 msgid "Included in Aggregate"
 msgstr "Birimo mu giteranyo"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Ibigize"
 
@@ -315,7 +315,7 @@ msgstr "Nta bishushanyo byabonetse"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Nta na kimwe"
 
@@ -376,14 +376,14 @@ msgstr "Subira inyuma"
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Shakisha"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Shiraho/Vugurura imiyunguruzo"
 
@@ -402,7 +402,7 @@ msgstr "Ingano"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Inyandikorugero"
 
@@ -676,7 +676,7 @@ msgid "Email Address"
 msgstr "Aderesi ya imeyili"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Amazina yose"
 
@@ -771,7 +771,7 @@ msgstr "Hindura amagenamiterere y'itegeko"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Birakora"
 
@@ -865,6 +865,166 @@ msgstr "Guhitamo Itegeko ry'Igiti [hindura: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Cyongereweho n'intoki binyuze mu buryo bwikora bw'ibikoresho."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "Imibare y'inkomoko y'amakuru yasibwe burundu."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Biha abayobozi ubushobozi bwo gushakisha mu nyandiko y'ibikorwa by'abakoresha. Abayobozi bashobora kandi kuyungurura no kohereza hanze iyo nyandiko y'ibikorwa."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Biha abayobozi ubushobozi bwo gucunga abakira ubutumwa bumenyesha bwa SNMP."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Ibikoresho bifasha bya Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Siba inyandiko z'ibikorwa by'umukoresha"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Ibikoresho bifasha by'ibarurishamibare ry'inkomoko y'amakuru"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Ibikoresho bya Sisitemu ya Kadupul"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Urupapuro rw'ubufasha bwa tekiniki bwa Kadupul. Rukoreshwa n'abashyiraho porogaramu n'abafasha mu bya tekiniki kugira ngo bafashe mu bibazo bya Kadupul. Harimo n'isuzuma ry'ibibazo bikunze kugaragara mu igenamiterere."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Imicungire y'inyandiko z'ibikorwa"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "ICYITONDERWA: Kuri sisitemu nini, iri tegeko rishobora gufata iminota myinshi kugeza ku masaha kugira ngo rirangire, bityo ntirikwiye gukorerwa mu isura ya Kadupul. Ushobora gukoresha 'php -q cli/rebuild_poller_cache.php --help' kuri CLI kugira ngo ubone amakuru arambuye."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Imicungire y'ububiko bw'agateganyo bwa Poller"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Siba byose mu ibarurishamibare ry'inkomoko y'amakuru"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Siba amateka y'imenyesha"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "Ibikoresho bifasha bya RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "Umugenzuzi wa dosiye za RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "Isukura rya RRDfile"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Ongera wubake ububiko bw'agateganyo bwa Poller"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Ongera wubake ububiko bw'agateganyo bw'ibikenerwa"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Ongera wubake ububiko bw'agateganyo bwa SNMP Agent"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "Ibikoresho bifasha bya SNMP Agent"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "Abakira imenyesha rya SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Ubufasha bwa tekiniki"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "Ububiko bw'agateganyo bw'ibaza ry'amakuru bubika amakuru yakusanyijwe avuye mu bwoko bw'iyinjiza ry'ibaza ry'amakuru. Uduciro tuva muri iyi myanya dushobora gukoreshwa ahagenewe inyandiko ku Bishushanyo nk'ibisobanuro, inyandiko zihagaritse, na GPRINT ndetse no muri CDEF."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Log ya Kadupul ibika imibare, amakosa n'ubundi butumwa bitewe n'igenamiterere rya sisitemu. Aya makuru ashobora gukoreshwa mu kumenya ibibazo biri mu ikusanyamakuru no muri porogaramu."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "Ububiko bw'agateganyo bwa Poller buzongera bukorwe nuhitamo ubu buryo. Koresha ubu buryo gusa mu gihe ububiko bw'amakuru bwagize ikibazo gikomeye ukaba ugihura n'ibibazo nyuma y'icyo kibazo kandi ukaba waramaze gukoresha ibikoresho bisana ububiko bw'amakuru. Ubundi buryo, niba ufite ibibazo ku Gikoresho runaka, ongera ubike icyo Gikoresho gusa kugira ngo wubake bundi bushya ububiko bwacyo bw'agateganyo bwa Poller. Hariho kandi uburyo bw'umurongo wa komande buhwanye n'iyi komande busabwa gukoreshwa kuri sisitemu nini."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "Ububiko bw'agateganyo bwa SNMP buzakurwaho kandi bwongere bukorwe nuhitamo ubu buryo. Menya ko bisaba irindi korwa rya poller kugira ngo ububiko bw'agateganyo bwa SNMP busubireho neza mu buryo bwuzuye."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Aya ni yo makuru yoherezwa kuri poller buri gihe ikoze. Aya makuru na yo arakoreshwa/agasobanurwa maze ibisubizo bigashyirwa muri RRDfiles kugira ngo bikorwemo ibishushanyo cyangwa mu bubiko bw'amakuru kugira ngo byerekanwe."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Iri hitamo ryo kuri menu rigufasha kureba ibikorwa biheruka SNMP Agent yatunganyije bijyanye n'abakira ubutumwa bumenyesha biyandikishije."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Iri hitamo ryo kuri menu rigufasha kureba igenamiterere ritandukanye rya Boost n'ibarurishamibare bijyanye n'igenamiterere rya Boost riri gukora ubu."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Iri hitamo ryo kuri menu rizasiba ibarurishamibare ryose ry'inkomoko y'amakuru riri mu bubiko bw'amakuru. Niba ibarurishamibare ry'inkomoko y'amakuru ryemejwe, ibarurishamibare ry'inkomoko y'amakuru rizongera gutangira gukusanywa mu rugendo rukurikira rw'Igikusanya amakuru."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Ibi byerekana ibintu byose biri gutunganywa na SNMP Agent."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Koresha iki gikoresho gifasha kugira ngo werekane ibibazo bya dosiye za rrd zibuze cyangwa uduciro tubuze muri rrdfiles. Ukeneye kwemeza rrdcheck muri Iboneza->Igenamiterere->Amakuru"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Reba imiterere ya Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Reba ububiko bw'agateganyo bw'ishakisha ry'amakuru"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Reba ububiko bw'agateganyo bwa Poller"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Reba ububiko bw'agateganyo bw'umukozi wa SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Reba inyandiko z'amenyesha z'umukozi wa SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Reba inyandiko z'ibikorwa by'umukoresha"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Iyo ukoresha Ibikusanyamakuru byinshi muri Kadupul, Kadupul izagerageza kubungabunga uko amadosiye y'ingenzi ameze ku Bikusanyamakuru byose. Ibi bikubiyemo amadosiye yose y'ingenzi y'urubuga n'ay'inyongera (plugins) adafitanye isano no kwinjiza porogaramu. Iyo uhatiye kubaka bundi bushya Ububiko bw'Ibikoresho bw'agateganyo (Resource Cache), Kadupul izahanagura Ububiko bw'agateganyo bw'imbere, hanyuma ibwubake bundi bushya mu itangira ritaha ry'ikusanyamakuru riteganyijwe. Ibi bizatuma Ibikusanyamakuru byose bya kure byongera kugenzura amadosiye yabyo y'urubuga n'ay'inyongera kugira ngo bihuzwe."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Iyo usibye Inkomoko y'amakuru muri Kadupul, amadosiye ya RRDfiles ajyana na yo ntabwo ahita asibwa ku buryo bwikora. Koresha iki gikoresho kugira ngo woroshye isibwa ry'aya madosiye ashaje."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1200,7 +1360,7 @@ msgstr "Ibiteranyo"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "Byose"
 
@@ -1282,12 +1442,12 @@ msgstr "Ikigize inkomoko y'amakuru %s"
 msgid "Data Source Item Fields"
 msgstr "Imyanya y'ikigize inkomoko y'amakuru"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Izina ry'inkomoko y'amakuru"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Inkomoko y'amakuru"
 
@@ -1337,7 +1497,6 @@ msgstr[1] "Siba <strong>Ibishushanyo</strong> byose byerekeza kuri izi nkomoko z
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "Igikoresho"
 
@@ -1359,7 +1518,7 @@ msgstr "Hagarika inkomoko y'amakuru."
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "Bihagaritswe"
 
@@ -1469,7 +1628,6 @@ msgstr "Icyitegererezo cy'amakuru cyahiswemo"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-#: utilities.php
 msgid "Status"
 msgstr "Imimerere"
 
@@ -1919,7 +2077,7 @@ msgstr "[ Urutonde rw'ibishushanyo rwihariye rwakoreshejwe - Shungura KUVA ku ru
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Urutonde rw'ibishushanyo rwihariye rwakoreshejwe - Gushungura ku rutonde ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Itariki"
 
@@ -2339,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Ibishushanyo bishya bya [ Ibikoresho byose ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Imirongo"
 
@@ -2792,7 +2950,7 @@ msgstr "Imikorere yikoresha"
 msgid "Base Graph Order"
 msgstr "Itondeka ry'ibishushanyo by'ibanze"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Imiterere ya Boost"
 
@@ -2851,10 +3009,6 @@ msgstr "Umwimerere"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Siba inyandiko z'ibikorwa"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Siba inyandiko z'ibikorwa by'umukoresha"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3139,7 +3293,7 @@ msgid "Device Templates"
 msgstr "Inyandikorugero z'ibikoresho"
 
 #: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Ibikoresho"
 
@@ -3642,10 +3796,6 @@ msgstr "Urutonde rw'amadosiye adakoreshwa"
 msgid "Load Balancer"
 msgstr "Igabanya umutwaro (Load Balancer)"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "Imicungire y'inyandiko z'ibikorwa"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "Kureba inyandiko z'ibikorwa"
@@ -4029,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4102,7 +4252,7 @@ msgstr "Kubika byagenze neza. Igenamiterere ryoherejwe ku bikusanyamakuru bya ku
 msgid "Script Query"
 msgstr "Ibaza rya Script"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Seriveri ya Script"
 
@@ -4243,10 +4393,6 @@ msgstr "TCP Ping Ifunze"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "Fata mu nshingano"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Ubufasha bwa tekiniki"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4415,7 +4561,7 @@ msgstr "Bitagenewe"
 msgid "Unexpected error occurred"
 msgstr "Habaye ikosa ritateganyijwe"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Nta mupaka"
 
@@ -4516,33 +4662,13 @@ msgstr "Verisiyo %d"
 msgid "Vietnamese"
 msgstr "Ikinyaviyetinamu"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Reba ububiko bw'agateganyo bw'ishakisha ry'amakuru"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Reba inyandiko z'ibikorwa"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Reba ububiko bw'agateganyo bwa Poller"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "Reba ububiko bw'agateganyo bw'umukozi wa SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Reba inyandiko z'amenyesha z'umukozi wa SNMP"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Reba abakira amamenyesha ya SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Reba inyandiko z'ibikorwa by'umukoresha"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4917,7 +5043,7 @@ msgstr "Aderesi ya imeyili Umukoresha ashobora kubonekeraho."
 msgid "Any named color should be read only."
 msgstr "Ibara ryose rifite izina rigomba kuba iryo gusomwa gusa."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Urwego rwo kwemeza umwirondoro"
 
@@ -5225,7 +5351,7 @@ msgstr "ID yo hanze"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Indangamuntu yo hanze yo guhuza amakuru ya Kadupul na sisitemu zo hanze zigenzura."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Izina ry'umwanya"
 
@@ -5509,7 +5635,7 @@ msgid "Must Change Password at Next Login"
 msgstr "Agomba guhindura ijambobanga mu kwinjira gutaha"
 
 #: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php utilities.php
+#: user_domains.php
 msgid "Name"
 msgstr "Izina"
 
@@ -6137,7 +6263,7 @@ msgstr "Gukoresha Uburyo bw'ubuhaname biringaniza imiterere y'ibishushanyo ariko
 msgid "VDEF Function"
 msgstr "Umukoro wa VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Agaciro"
 
@@ -7042,7 +7168,7 @@ msgstr "Andika aderesi ya IP y'ibanze ya DNS yo gukoresha mu ishakisha rigaruka.
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Andika aderesi ya IP ya kabiri ya DNS yo gukoresha mu ishakisha rigaruka."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Amakosa"
 
@@ -7346,7 +7472,7 @@ msgstr "Niba uhisemo iri genamiterere, Kadupul izasuzuma ibisohoka birengeje ubu
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Niba wifuza guhagarika burundu igikorwa cyo gukusanya amakuru (polling), kuraho aka kamenyetso."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Kubika amashusho by'agateganyo"
 
@@ -7826,11 +7952,11 @@ msgstr "Seriveri ya Proxy ya RRDtool"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "Seriveri ya Proxy ya RRDtool - Ingoboka"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "Verisiyo ya RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "Igikumwe cya RSA"
 
@@ -8202,7 +8328,7 @@ msgstr "Kuraho domain mu rutonde rumanuka rw'Ibikoresho"
 msgid "Structure RRDfile Paths"
 msgstr "Gutunganya inzira z'amadosiye ya RRD"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Incamake"
 
@@ -8911,7 +9037,7 @@ msgstr "Ijanisha ry'ihindagurika"
 msgid "Visual"
 msgstr "Imigaragarire"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Iburira"
 
@@ -9124,7 +9250,7 @@ msgstr "Itegeko ryo kurema igiti (Igikoresho)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Itegeko ryo kurema igiti (Igishushanyo)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Ibisobanuro by'igikoresho"
 
@@ -9265,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "Nta bintu bihuye n'iri tegeko."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Ubwoko"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Bitazwi"
 
@@ -9474,7 +9599,7 @@ msgstr "%s Bytes"
 msgid "%s KBytes"
 msgstr "%s KBytes"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MBytes"
@@ -9491,7 +9616,7 @@ msgstr " - Nta muyunguruzi y'Umuyobozi"
 msgid " - Admin view"
 msgstr " - Uko Umuyobozi abireba"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI NOTE: Inyandiko y'ibikorwa ya Kadupul yasibwe iturutse ku rubuga rw'imicungire."
@@ -9508,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Kanda 'Komeza' kugira ngo usibe burundu Dosiye y'inyandiko y'ibikorwa.<br><br><br>Icyitonderwa: Niba kwandika ibikorwa byashyizwe kuri Kadupul no kuri Syslog byombi, amakuru y'ibikorwa azaguma muri Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Igenzura ry'amakosa"
 
@@ -9524,7 +9649,7 @@ msgstr "Kugaragaza"
 msgid "Does Not Match"
 msgstr "Ntibihura na"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Ibyinjijwe"
 
@@ -9532,7 +9657,7 @@ msgstr "Ibyinjijwe"
 msgid "Errors++"
 msgstr "Amakosa++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Idosiye"
 
@@ -9540,7 +9665,7 @@ msgstr "Idosiye"
 msgid "Head Lines"
 msgstr "Imirongo yo hejuru"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Muyunguruzi z'igitabo cy'ibikorwa"
 
@@ -9558,7 +9683,7 @@ msgstr "Inyandiko y'ibikorwa [Imirongo yose: %d %s - Ntiyayunguruwe]"
 msgid "Matches"
 msgstr "Bihura na"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Ibishya mbere"
 
@@ -9566,7 +9691,7 @@ msgstr "Ibishya mbere"
 msgid "Non Stats"
 msgstr "Ibitari imibare"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Ibya kera mbere"
 
@@ -9574,7 +9699,7 @@ msgstr "Ibya kera mbere"
 msgid "Purge"
 msgstr "Siba burundu"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Siba burundu Igitabo cy'ibikorwa"
 
@@ -9582,15 +9707,15 @@ msgstr "Siba burundu Igitabo cy'ibikorwa"
 msgid "Recaches"
 msgstr "Isubiramo ry'ububiko bw'agateganyo"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "Vugurura"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "Amahamagara ya SQL"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Imibare"
 
@@ -9598,7 +9723,7 @@ msgstr "Imibare"
 msgid "System Device"
 msgstr "Igikoresho cya sisitemu"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Imirongo yo hasi"
 
@@ -10190,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "Uburyo: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "Ntibiboneka"
 
@@ -10741,7 +10866,7 @@ msgstr "Ibimenyetso by'igihe"
 msgid "Use System Color"
 msgstr "Koresha ibara rya sisitemu"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Ukoresha"
 
@@ -10911,7 +11036,7 @@ msgstr "Ibintu by'igishushanyo [Inyandikorugero: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Igishushanyo [Inyandikorugero: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Intera y'igihe"
 
@@ -11747,7 +11872,7 @@ msgstr "Hitamo ibi ku kicaro cy'ibanze."
 msgid "Cli"
 msgstr "CLI"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Itondekanwa"
 
@@ -11893,7 +12018,7 @@ msgstr "IKOSA: Idosiye yo kuvugurura ikenewe kuri v%s ntiyabonetse."
 msgid "EXAMPLE:"
 msgstr "URUGERO:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Moteri"
 
@@ -12089,7 +12214,7 @@ msgstr "Birasabwa cyane ko uvugurura config.php yawe kugira ngo ukoreshe iki gik
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Uburyo bwo Kwinjiza Amakuru bwa Kadupul buhamagara porogaramu ngufi bushobora gukoreshwa nabi ku buryo utari umuyobozi ashobora kwangiza amadosiye ya konti y'umukusanyamakuru, kandi mu gihe hari ukoresha umukusanyamakuru wa Kadupul nka root, bishobora guhungabanya sisitemu y'imikorere bigaha abagizi ba nabi uburyo bwo kwibasira ibikorwaremezo byawe."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Verisiyo ya Kadupul"
 
@@ -12390,7 +12515,7 @@ msgstr "Isoko ntiyandikwamo"
 msgid "Restart Required"
 msgstr "Bisaba kongera gutangiza"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Imiterere y'umurongo"
 
@@ -12670,7 +12795,7 @@ msgstr "Vugurura kuva kuri <strong>%s</strong> ujya kuri <strong>%s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Kuzamura verisiyo kuva kuri v%s (DB %s) kugera kuri v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "UMUBURO:"
 
@@ -13942,7 +14067,7 @@ msgstr "Gusohoka muri Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Nyamuneka funga mushakisha yawe cyangwa %sOngera winjire%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Verisiyo %s"
@@ -15235,853 +15360,6 @@ msgstr "Imicungire y'Amatsinda y'abakoresha [rishya]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Igikorwa gikorwa iyo Umukoresha wo muri iri Tsinda ry'abakoresha yinjira."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f ku ijana by'incuro zo kuvugurura)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "Bayiti %d"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "Iminota %d"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "Amasegonda %d"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Umukoresha yakuweho)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Igikorwa"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Igikorwa[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Emera ko ijambo rishakishwa rishyiramo inkingi y'indanga"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Biha abayobozi ubushobozi bwo gushakisha mu nyandiko y'ibikorwa by'abakoresha. Abayobozi bashobora kandi kuyungurura no kohereza hanze iyo nyandiko y'ibikorwa."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Biha abayobozi ubushobozi bwo gucunga abakira ubutumwa bumenyesha bwa SNMP."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Ikigereranyo cy'ibiri gutunganywa:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Bifata ihuza 100 ry'inyongera ku bakoresha b'urubuga n'irindi huza ritandukanye."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Ibigeragezo"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Impuzandengo ya Bytes/Inyandiko:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Uburebure buringaniye bw'umurongo"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Ivugurura rya Boost ku busabe:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Ibarurishamibare ry'ububiko bwa Boost"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Ibikoresho bifasha bya Boost"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Ububiko bw'ibibitswe by'agateganyo:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Ingano y'amadosiye abitswe by'agateganyo:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Amadosiye abitswe by'agateganyo:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Inzira yo kubara"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Ntibishoboka gufungura ububiko bw'amadosiye"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Urutonde rw'impinduka"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Kuraho"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Hanagura Log ya Kadupul"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Amakuru y'inkingi"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Igitekerezo"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Umuryango (Community):"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Ibikorwa bikorera icyarimwe"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Ibikorwa bikorera icyarimwe:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Igenamiterere ry'imikorere"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Byagenwe"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Imiterere ya Boost iriho ubu"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Ingano y'imbonerahamwe ya/za Boost iriho ubu:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Uburebure bw'amakuru"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Ibice by'ububiko bw'agateganyo bw'ibaza ry'amakuru"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Izina ry'ibaza ry'amakuru"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "Imibare y'inkomoko y'amakuru yasibwe burundu."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Ibikoresho bifasha by'ibarurishamibare ry'inkomoko y'amakuru"
-
-#: utilities.php
-msgid "Database"
-msgstr "Ububiko bw'amakuru"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Moteri y'ububiko bw'amakuru:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Igenamiterere ry'ububiko bw'amakuru"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Imimerere y'ububiko bw'amakuru"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Byasibwe/Ntibyemewe"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Imibare irambuye y'igihe cyo gukora"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Verisiyo ya Kadupul na Spine ntizihura!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Ububiko bw'amadosiye NTIBUBAHO!!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Urutonde rw'igaragazwa"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "IKOSA: Verisiyo ya RRDtool yashyizwemo ntisumbye verisiyo yagenwe.<br>Nyamuneka sura %s maze uhitemo verisiyo nyayo y'igikoresho cya RRDtool."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "IKOSA: RRDtool 1.2.x+ ntiyemera imiterere y'amashusho ya GIF, ariko ibishushanyo %d\" na/cyangwa inyandikorugero bifite GIF nk'imiterere y'ishusho."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Buri tabo ya mushakisha ishobora gukoresha kugeza ku ihuza 10 bitewe na mushakisha."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Ikosa: Ntibishoboka gusukura inyandiko y'ibikorwa, dosiye ntibaho."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Ikosa: Ntibishoboka gusukura inyandiko y'ibikorwa, nta burenganzira bwo kwandikamo buhari."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Umubare ntarengwa w'inyandiko uteganyijwe:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Byanze"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Agaciro k'umwanya"
-
-#: utilities.php
-msgid "Found"
-msgstr "Byabonetse"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Amakuru rusange"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Emeza"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "Aderesi ya IP"
-
-#: utilities.php
-msgid "Idle"
-msgstr "Biruhutse"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Imimerere yo kubika amashusho by'agateganyo:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Shyiramo indanga"
-
-#: utilities.php
-msgid "Index"
-msgstr "Indanga"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Uburebure bw'indangashakiro"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Yashyizwemo. <span class=\"deviceDown\">Icyitonderwa: Niba uteganya gukoresha SNMPv3, ugomba gukuraho php-snmp maze ugakoresha ibikoresho bya Net-SNMP.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Birasabwa cyane ko uhindura memory_limit muri php.ini ukayishyira kuri %s cyangwa hejuru yaho."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Log ya Kadupul yahanaguwe"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "OS ya Kadupul"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Ibikoresho bya Sisitemu ya Kadupul"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Urupapuro rw'ubufasha bwa tekiniki bwa Kadupul. Rukoreshwa n'abashyiraho porogaramu n'abafasha mu bya tekiniki kugira ngo bafashe mu bibazo bya Kadupul. Harimo n'isuzuma ry'ibibazo bikunze kugaragara mu igenamiterere."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Igihe giheruka kurangirira:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Igihe imikorere iheruka yamaze:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Imibare y'ikoresha riheruka"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Igihe giheruka gutangirira:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Seriveri y'aho: Ubu: %s, Bikenewe byibuze: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Inyandiko z'ibyakozwe"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Inyandiko y'ibikorwa [Imirongo yose: %d - Ibintu byose byerekanwe]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Inyandiko y'ibikorwa [Imirongo yose: %d - Ibitahuye byahishwe]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "Megabayiti"
-
-#: utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Seriveri nkuru: Ubu: %s, Bikenewe byibuze: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Ingano ntarengwa yemewe y'imbonerahamwe ya Boost:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Ububiko bw'ihuza ntarengwa bushoboka"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Ububiko bw'ibanze ntarengwa bushoboka"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "Umubare ntarengwa wa OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Ububiko ntarengwa bwemewe kuri Poller:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Uburebure ntarengwa bw'inyandiko:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Umubare ntarengwa w'imirongo y'ibikorwa"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Ububiko rusange ntarengwa bushoboka"
-
-#: utilities.php
-msgid "Max-Access"
-msgstr "Uburenganzira ntarengwa"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Igihe ntarengwa cyemewe cyo gukora:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Umubare ntarengwa w'inyandiko:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Ihuza rikenewe byibuze:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "Amakuru y'imbonerahamwe ya MySQL - Ingano muri KBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "Imibare y'ububiko bwa MySQL/MariaDB (Inkomoko: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP ntiyashyizwemo cyangwa inzira zayo ntizashyizweho.  Nyamuneka yishyiremo niba wifuza kugenzura ibikoresho bikoresha SNMP."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "Verisiyo ya NET-SNMP"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "ICYITONDERWA: Kuri sisitemu nini, iri tegeko rishobora gufata iminota myinshi kugeza ku masaha kugira ngo rirangire, bityo ntirikwiye gukorerwa mu isura ya Kadupul. Ushobora gukoresha 'php -q cli/rebuild_poller_cache.php --help' kuri CLI kugira ngo ubone amakuru arambuye."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Izina: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Ntabwo yigeze ikora"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Igihe gikurikira cyo gutangira:"
-
-#: utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Nta makuru mu mateka y'imenyesha rya SNMP"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Nta bintu byo gukusanyaho amakuru"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "Ntibishyizwemo"
-
-#: utilities.php
-msgid "Notification"
-msgstr "Imenyesha"
-
-#: utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OIDs"
-
-#: utilities.php
-msgid "Other"
-msgstr "Ibindi"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Iburira ry'igihe cyarenze"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "Amakuru ya PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "Amakuru ya PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Amakuru y'ibice bya PHP"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "Sisitemu ya PHP"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "Seriveri za PHP"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "Verisiyo ya PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "Verisiyo ya PHP 5.5.0+ irasabwa kubera ko ishyigikira umutekano ukomeye w'ijambobanga."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Ububiko bwinshi Poller yakoresheje:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Imicungire y'ububiko bw'agateganyo bwa Poller"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Ibice by'ububiko bw'agateganyo bwa Poller"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Amakuru ya Poller"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Imibare y'imikorere y'igihe gishize"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Ibipimo by'igihe by'imikorere iheruka:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Igikorwa: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Ibikorwa: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Siba byose"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Siba byose mu ibarurishamibare ry'inkomoko y'amakuru"
-
-#: utilities.php
-msgid "Purge Notification Log"
-msgstr "Siba amateka y'imenyesha"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Siba byose mu nyandiko y'ibikorwa by'abakoresha"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Izina ry'ibaza"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Inyandiko za Boost ziri ku murongo:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "Ivugurura rya RRD:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "Ibikoresho bifasha bya RRD"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "Umugenzuzi wa dosiye za RRD"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "Isukura rya RRDfile"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Ongera wubake ububiko bw'agateganyo bwa Poller"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Ongera wubake ububiko bw'agateganyo bw'ibikenerwa"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Ongera wubake ububiko bw'agateganyo bwa SNMP Agent"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Uwakira"
-
-#: utilities.php
-msgid "Records"
-msgstr "Inyandiko"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Inyandiko: %s (imirongo ya ds), Igihe: %s (amasegonda), GetRows: %s (amasegonda), ResultsCycle: %s (amasegonda), FileAndTemplate: %s (amasegonda), LastUpdate: %s (amasegonda), RRDUpdate: %s (amasegonda), Delete: %s (amasegonda)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Gabanya Ububiko bwa MySQL/MariaDB bube munsi ya 80% y'Ububiko bwa Sisitemu. Zigama ububiko bw'inyongera bwa Cache Memory bugenewe RRDfiles niba Ububiko bw'amakuru (Database) buri kuri sisitemu imwe na RRDfiles. Reba Core and Client Totals hasi aha kugira ngo ubone ibisobanuro by'uburyo bwo kubara."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Gabanya igiteranyo cy'ububiko bw'umukiriya"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Gabanya igiteranyo cy'ububiko bw'ibanze"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Igihe cyo kuvugurura"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Inkomoko z'amakuru zisigaye:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Igisubizo"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Igenamiterere ry'igihe cyo gukora"
-
-#: utilities.php
-msgid "Running"
-msgstr "Birimo gukora"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Ibikorwa biri gukora:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "Ububiko bw'agateganyo bwa SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "Inyandiko z'imenyesha za SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "Ibikoresho bifasha bya SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "Abakira imenyesha rya SNMP"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "Verisiyo ya SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Agaciro kamwe"
-
-#: utilities.php
-msgid "Script"
-msgstr "Script"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Seriveri ya Script:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Igihe ntarengwa cya script"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Script:"
-
-#: utilities.php
-msgid "Severity"
-msgstr "Uburemere"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Urwego rw'ubukana: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Imimerere: <span class=\"deviceRecovering\"><b>Ntacyo ikora</b></span>, PrevRuntime: %s (amasegonda), PrevProcessed: %10s (imirongo ya ds)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Imimerere: <span class=\"deviceUp\"><b>Irakora</b></span>, Ibisigaye: %s (dses), CurrentRuntime: %s (amasegonda), PrevRuntime: %s (amasegonda), PrevProcessed: %10s (imirongo ya ds)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Byagenze neza - Ijambobanga"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Byagenze neza - Guhindura ijambobanga"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Byagenze neza - Ikimenyetso (Token)"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Ububiko bwa sisitemu"
-
-#: utilities.php
-msgid "TBD"
-msgstr "Bizagenwa"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Ubufasha bwa tekiniki [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "Ububiko bw'agateganyo bw'ibaza ry'amakuru bubika amakuru yakusanyijwe avuye mu bwoko bw'iyinjiza ry'ibaza ry'amakuru. Uduciro tuva muri iyi myanya dushobora gukoreshwa ahagenewe inyandiko ku Bishushanyo nk'ibisobanuro, inyandiko zihagaritse, na GPRINT ndetse no muri CDEF."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Log ya Kadupul ibika imibare, amakosa n'ubundi butumwa bitewe n'igenamiterere rya sisitemu. Aya makuru ashobora gukoreshwa mu kumenya ibibazo biri mu ikusanyamakuru no muri porogaramu."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "Ububiko bw'agateganyo bwa Poller buzongera bukorwe nuhitamo ubu buryo. Koresha ubu buryo gusa mu gihe ububiko bw'amakuru bwagize ikibazo gikomeye ukaba ugihura n'ibibazo nyuma y'icyo kibazo kandi ukaba waramaze gukoresha ibikoresho bisana ububiko bw'amakuru. Ubundi buryo, niba ufite ibibazo ku Gikoresho runaka, ongera ubike icyo Gikoresho gusa kugira ngo wubake bundi bushya ububiko bwacyo bw'agateganyo bwa Poller. Hariho kandi uburyo bw'umurongo wa komande buhwanye n'iyi komande busabwa gukoreshwa kuri sisitemu nini."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "Ububiko bw'agateganyo bwa SNMP buzakurwaho kandi bwongere bukorwe nuhitamo ubu buryo. Menya ko bisaba irindi korwa rya poller kugira ngo ububiko bw'agateganyo bwa SNMP busubireho neza mu buryo bwuzuye."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Umubare muto ukenewe ushobora guhinduka cyane iyo hari ibikorwa byinshi by'abakoresha bareba ibishushanyo."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Aya ni yo makuru yoherezwa kuri poller buri gihe ikoze. Aya makuru na yo arakoreshwa/agasobanurwa maze ibisubizo bigashyirwa muri RRDfiles kugira ngo bikorwemo ibishushanyo cyangwa mu bubiko bw'amakuru kugira ngo byerekanwe."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Iri hitamo ryo kuri menu rigufasha kureba ibikorwa biheruka SNMP Agent yatunganyije bijyanye n'abakira ubutumwa bumenyesha biyandikishije."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Iri hitamo ryo kuri menu rigufasha kureba igenamiterere ritandukanye rya Boost n'ibarurishamibare bijyanye n'igenamiterere rya Boost riri gukora ubu."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Iri hitamo ryo kuri menu rizasiba ibarurishamibare ryose ry'inkomoko y'amakuru riri mu bubiko bw'amakuru. Niba ibarurishamibare ry'inkomoko y'amakuru ryemejwe, ibarurishamibare ry'inkomoko y'amakuru rizongera gutangira gukusanywa mu rugendo rukurikira rw'Igikusanya amakuru."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Ibi byerekana ibintu byose biri gutunganywa na SNMP Agent."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Iki gipimo cy'ububiko giteganijwe kibarwa hashingiwe ku mubare w'inkomoko y'amakuru zihari kandi kigomba gukoreshwa nk'igitekerezo gusa, ibipimo nyabyo bishobora gutandukana bitewe na buri sisitemu n'ibikenewe."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Imirongo y'ibikorwa: "
-
-#: utilities.php
-msgid "Time"
-msgstr "Igihe"
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Igihe cyarangiye"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Inyandiko zose za Boost:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Inkomoko z'amakuru zose:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Ibice byose bya Poller:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Igiteranyo: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Ntibishoboye kubona imimerere y'imbonerahamwe"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Incuro zo kuvugurura:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Koresha iki gikoresho gifasha kugira ngo werekane ibibazo bya dosiye za rrd zibuze cyangwa uduciro tubuze muri rrdfiles. Ukeneye kwemeza rrdcheck muri Iboneza->Igenamiterere->Amakuru"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Amateka yo kwinjira k'umukoresha"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Kwinjira kw'abakoresha"
-
-#: utilities.php
-msgid "User:"
-msgstr "Umukoresha:"
-
-#: utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Izina ry'igihinduka"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Reba imiterere ya Boost"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Iyo ukoresha Ibikusanyamakuru byinshi muri Kadupul, Kadupul izagerageza kubungabunga uko amadosiye y'ingenzi ameze ku Bikusanyamakuru byose. Ibi bikubiyemo amadosiye yose y'ingenzi y'urubuga n'ay'inyongera (plugins) adafitanye isano no kwinjiza porogaramu. Iyo uhatiye kubaka bundi bushya Ububiko bw'Ibikoresho bw'agateganyo (Resource Cache), Kadupul izahanagura Ububiko bw'agateganyo bw'imbere, hanyuma ibwubake bundi bushya mu itangira ritaha ry'ikusanyamakuru riteganyijwe. Ibi bizatuma Ibikusanyamakuru byose bya kure byongera kugenzura amadosiye yabyo y'urubuga n'ay'inyongera kugira ngo bihuzwe."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Iyo usibye Inkomoko y'amakuru muri Kadupul, amadosiye ya RRDfiles ajyana na yo ntabwo ahita asibwa ku buryo bwikora. Koresha iki gikoresho kugira ngo woroshye isibwa ry'aya madosiye ashaje."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Washyizeho umupaka w'ububiko kuri 'unlimited'."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

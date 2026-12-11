@@ -33,16 +33,19 @@ enum DiagnosticScreen: string
         };
     }
 
-    public function legacyQuery(): string
+    /** The view_tech tab of utilities.php this view replaced, for the screens that had one. */
+    public function technicalSupportTab(): ?string
     {
         return match ($this) {
-            self::Menu => '', self::Boost => '?action=view_boost_status',
-            self::PollerCache => '?action=view_poller_cache',
-            self::DataQueryCache => '?action=view_snmp_cache',
-            default => '?action=view_tech&tab=' . match ($this) {
-                self::DatabaseSettings => 'dbsettings', self::DatabaseStatus => 'dbstatus',
-                self::Php => 'phpinfo', default => $this->value,
-            },
+            self::Summary => 'summary', self::Database => 'database',
+            self::DatabaseSettings => 'dbsettings', self::DatabaseStatus => 'dbstatus',
+            self::Php => 'phpinfo', self::Changelog => 'changelog',
+            default => null,
         };
+    }
+
+    public static function fromTechnicalSupportTab(string $tab): ?self
+    {
+        return array_find(self::cases(), static fn(self $screen): bool => $screen->technicalSupportTab() === $tab);
     }
 }

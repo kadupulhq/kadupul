@@ -114,7 +114,7 @@ msgstr "Duk Abubuwa"
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Kowane"
 
@@ -142,7 +142,7 @@ msgstr "Share"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Share Tacewa"
 
@@ -200,7 +200,7 @@ msgstr "Ƙirƙiri Sabuwar Haɗaka daga Haɗaka"
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Na Asali"
 
@@ -219,7 +219,7 @@ msgstr "Goge Jadawali(Jadawalai)"
 msgid "Destination Branch:"
 msgstr "Reshen Makoma:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Cikakkun Bayanai"
 
@@ -250,7 +250,7 @@ msgstr "Taken Jadawali"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Jadawalai"
 
@@ -280,7 +280,7 @@ msgstr "Domin ƙaurar da Haɗaɗɗun Jadawalan da ke ƙasa su yi amfani da Samfu
 msgid "Included in Aggregate"
 msgstr "An Haɗa a Cikin Haɗaɗɗe"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Abubuwa"
 
@@ -315,7 +315,7 @@ msgstr "Ba a Sami Jadawalai Ba"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Babu"
 
@@ -376,14 +376,14 @@ msgstr "Koma"
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Bincika"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Saita/Sabunta Matatun"
 
@@ -402,7 +402,7 @@ msgstr "Girma"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Samfuri"
 
@@ -676,7 +676,7 @@ msgid "Email Address"
 msgstr "Adireshin Imel"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Cikakken Suna"
 
@@ -771,7 +771,7 @@ msgstr "Gyara Saitunan Doka"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "An Kunna"
 
@@ -865,6 +865,166 @@ msgstr "Zaɓin Ƙa'idar Bishiya [gyara: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "An ƙara da hannu ta hanyar sarrafa kansa na na'ura."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "An Share Ƙididdigar Tushen Bayanai."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Yana bai wa Masu Gudanarwa damar bincika log ɗin mai amfani. Masu Gudanarwa za su iya tacewa da fitar da log ɗin kuma."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Yana bai wa Masu Gudanarwa damar kula da masu karɓar sanarwar SNMP."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Kayan Aikin Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Share Log ɗin Mai Amfani"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Kayan Aikin Ƙididdigar Tushen Bayanai"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Kayan Aikin Tsarin Kadupul"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Shafin tallafin fasaha na Kadupul. Masu haɓakawa da masu ba da tallafin fasaha suna amfani da shi don taimakawa wajen magance matsaloli a Kadupul. Ya haɗa da bincike na matsalolin saiti da aka saba gani."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Gudanar da Rajista"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "LURA: A manyan tsare-tsare, wannan umarnin na iya ɗaukar mintuna zuwa sa'o'i don kammalawa saboda haka bai kamata a gudanar da shi daga fuskar Kadupul UI ba. Za ka iya kawai gudanar da 'php -q cli/rebuild_poller_cache.php --help' a layin umarni don ƙarin bayani."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Gudanar da Taskar Poller"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Share Ƙididdigar Tushen Bayanai"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Share Rajistar Sanarwa"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "Kayan Aikin RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "Mai Duba RRDfile"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "Mai Share RRDfile"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Sake Gina Taskar Poller"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Sake Gina Taskar Albarkatu"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Sake Gina Taskar SNMP Agent"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "Kayan Aikin SNMP Agent"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "Masu Karɓar Sanarwar SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Tallafin Fasaha"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "Ma'ajiyar Tambayar Bayanai tana adana bayanan da aka tattara daga nau'ikan shigarwar Tambayar Bayanai. Ana iya amfani da ƙimomi daga waɗannan filaye a yankin rubutu na Jadawalai don Maɓallan Bayani (Legends), Alamomi na Tsaye, da GPRINTS da kuma a cikin CDEF's."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Rajistar Kadupul Log tana adana ƙididdiga, kuskure da sauran saƙonni dangane da saitunan tsari.  Ana iya amfani da wannan bayanin don gano matsaloli tare da poller da manhaja."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "Za a sake ƙirƙirar Ma'ajiyar Poller idan ka zaɓi wannan zaɓin. Yi amfani da wannan zaɓin ne kawai idan rumbun bayanai ya faɗi idan kana fuskantar matsaloli bayan faɗuwar kuma ka riga ka gudanar da kayan aikin gyaran rumbun bayanai.  A madadin haka, idan kana samun matsaloli da wata takamaiman Na'ura, kawai sake ajiye wannan Na'urar don sake gina Ma'ajiyar Poller ɗinta.  Akwai kuma kwatankwacin wannan umarnin a layin umarni wanda aka ba da shawara ga manyan tsaruka."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "Za a share ma'ajiyar SNMP kuma a sake ƙirƙirarta idan ka zaɓi wannan zaɓin. Lura cewa yana ɗaukar wani gudanarwar poller don dawo da ma'ajiyar SNMP gabaɗaya."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Waɗannan su ne bayanan da ake miƙawa ga poller duk lokacin da ya yi aiki. Sa'an nan ana aiwatar da/fassara waɗannan bayanan kuma ana shigar da sakamakon cikin RRDfiles don zana jadawali ko rumbun bayanai don nunawa."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Wannan zaɓin menu yana ba ka damar duba sabbin abubuwan da Wakilin SNMP ya sarrafa dangane da masu karɓar sanarwa da aka yi rajista."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Wannan zaɓin menu yana ba ka damar duba saitunan boost daban-daban da ƙididdigar da ke da alaƙa da saitin Boost da ke gudana yanzu."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Wannan zaɓin menu zai share dukkan Ƙididdigar Tushen Bayanai da ke akwai daga Rumbun Bayanai.  Idan an kunna Ƙididdigar Tushen Bayanai, Ƙididdigar Tushen Bayanai za ta sake fara tattarawa a zagayen Mai Tara Bayanai na gaba."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Wannan yana nuna duk abubuwan da Wakilin SNMP ke sarrafawa."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Yi amfani da wannan kayan aikin don nuna matsaloli tare da fayilolin rrd da suka ɓace ko ƙimomin da suka ɓace a cikin rrdfiles. Kana buƙatar kunna rrdcheck a cikin Saituna->Saituna->Bayanai"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Duba Matsayin Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Duba Ma'ajiyar Tambayar Bayanai"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Duba Ma'ajiyar Poller"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Duba Ma'ajiyar Wakilin SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Duba Rajistar Sanarwar Wakilin SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Duba Rajistar Mai Amfani"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Lokacin gudanar da Masu Tara Bayanai da yawa a cikin Kadupul, Kadupul zai yi ƙoƙarin kiyaye yanayi don mahimman fayiloli a kan dukkan Masu Tara Bayanai.  Wannan ya haɗa da dukkan ainihin fayilolin shafin yanar gizo da plugin waɗanda ba na shigarwa ba.  Lokacin da ka tilasta sake gina Ma'ajiyar Albarkatu, Kadupul zai share Ma'ajiyar Albarkatu ta gida, sannan ya sake gina ta a farawar poller na gaba da aka tsara.  Wannan zai sa dukkan Masu Tara Bayanai na Nesa su sake duba fayilolin shafin yanar gizo da plugin ɗinsu don daidaito."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Lokacin da ka share Tushen Bayanai daga Kadupul, ba a cire RRDfiles masu dacewa ta atomatik ba.  Yi amfani da wannan kayan aikin don sauƙaƙa cire waɗannan tsofaffin fayilolin."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1200,7 +1360,7 @@ msgstr "Haɗaka"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "Duka"
 
@@ -1282,12 +1442,12 @@ msgstr "Abun Tushen Bayanai %s"
 msgid "Data Source Item Fields"
 msgstr "Filayen Abun Tushen Bayanai"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Sunan Tushen Bayanai"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Tushen Bayanai"
 
@@ -1337,7 +1497,6 @@ msgstr[1] "Goge duk <strong>Jadawalai</strong> waɗanda suka nuna waɗannan Tush
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "Na'ura"
 
@@ -1359,7 +1518,7 @@ msgstr "Kashe Tushen Bayanai."
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "An Kashe"
 
@@ -1469,7 +1628,6 @@ msgstr "Samfurin Bayanan da Aka Zaɓa"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-#: utilities.php
 msgid "Status"
 msgstr "Matsayi"
 
@@ -1919,7 +2077,7 @@ msgstr "[ An Aiwatar da Jerin Jadawali na Musamman - Tace DAGA Jeri ]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ An Aiwatar da Jerin Jadawali na Musamman - Ana Tacewa daga Jeri ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Kwanan Wata"
 
@@ -2339,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Sabbin Jadawalai don [ Duk Na'urori ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Layuka"
 
@@ -2792,7 +2950,7 @@ msgstr "Sarrafa Kansa"
 msgid "Base Graph Order"
 msgstr "Tsarin Jadawali na Asali"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Matsayin Boost"
 
@@ -2851,10 +3009,6 @@ msgstr "Na Gargajiya"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Share Log"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Share Log ɗin Mai Amfani"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3139,7 +3293,7 @@ msgid "Device Templates"
 msgstr "Samfuran Na'ura"
 
 #: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Na'urori"
 
@@ -3642,10 +3796,6 @@ msgstr "Lissafa Fayilolin da ba a yi amfani da su ba"
 msgid "Load Balancer"
 msgstr "Mai Daidaita Nauyi (Load Balancer)"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "Gudanar da Rajista"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "Kallon Rajista"
@@ -4029,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4102,7 +4252,7 @@ msgstr "Ajiye Ya Yi Nasara. An kwaikwayi saitunan zuwa Masu Tattara Bayanai na N
 msgid "Script Query"
 msgstr "Tambayar Script"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Sabar Script"
 
@@ -4243,10 +4393,6 @@ msgstr "Ping na TCP A Rufe"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "Karɓi Mallaka"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Tallafin Fasaha"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4415,7 +4561,7 @@ msgstr "Ba a Rarraba ba"
 msgid "Unexpected error occurred"
 msgstr "An sami kuskure da ba a zata ba"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Marar Iyaka"
 
@@ -4516,33 +4662,13 @@ msgstr "Siga %d"
 msgid "Vietnamese"
 msgstr "Harshen Vietnam"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Duba Ma'ajiyar Tambayar Bayanai"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Duba Rajistar Log"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Duba Ma'ajiyar Poller"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "Duba Ma'ajiyar Wakilin SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Duba Rajistar Sanarwar Wakilin SNMP"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Duba Masu Karɓar Sanarwar SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Duba Rajistar Mai Amfani"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4917,7 +5043,7 @@ msgstr "Adireshin Imel inda za a iya samun Mai Amfani."
 msgid "Any named color should be read only."
 msgstr "Kowane launi mai suna ya kamata ya zama na karatu kawai."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Yankin Tabbatarwa"
 
@@ -5225,7 +5351,7 @@ msgstr "ID na Waje"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "ID na Waje don haɗa bayanan Kadupul zuwa tsarin sa ido na waje."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Sunan Fage"
 
@@ -5509,7 +5635,7 @@ msgid "Must Change Password at Next Login"
 msgstr "Dole ne a Canja Kalmar Sirri a Shiga na Gaba"
 
 #: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php utilities.php
+#: user_domains.php
 msgid "Name"
 msgstr "Suna"
 
@@ -6137,7 +6263,7 @@ msgstr "Amfani da Yanayin Gangara yana daidaita siffar jadawalai a madadin wani 
 msgid "VDEF Function"
 msgstr "Aikin VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Ƙima"
 
@@ -7042,7 +7168,7 @@ msgstr "Shigar da Adireshin IP na DNS na farko don amfani da shi don neman juyaw
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Shigar da Adireshin IP na DNS na biyu don amfani da shi don neman juyawa."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Kurakurai"
 
@@ -7346,7 +7472,7 @@ msgstr "Idan ka zaɓi wannan zaɓin, Kadupul zai duba fitarwar da ta wuce ƙarfi
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Idan kana son dakatar da tsarin polling gaba ɗaya, cire zaɓin wannan akwatin."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Adana Hotuna a Taska (Image Caching)"
 
@@ -7826,11 +7952,11 @@ msgstr "Sabar Proxy ta RRDtool"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "Sabar Proxy ta RRDtool - Ajiyar Baya"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "Nau'in RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "Sawun Yatsa na RSA"
 
@@ -8202,7 +8328,7 @@ msgstr "Cire Yankuna (Domains) daga Zaɓuɓɓukan Na'ura"
 msgid "Structure RRDfile Paths"
 msgstr "Tsara Hanyoyin RRDfile"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Taƙaitawa"
 
@@ -8911,7 +9037,7 @@ msgstr "Kashi na Variance"
 msgid "Visual"
 msgstr "Na Gani"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Gargaɗi"
 
@@ -9124,7 +9250,7 @@ msgstr "Ƙirƙiri Dokar Bishiya (Na'ura)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Ƙirƙiri Dokar Bishiya (Jadawali)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Bayanin Na'ura"
 
@@ -9265,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "Babu Abubuwan da suka dace da wannan ƙa'idar."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Nau'i"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Ba a Sani ba"
 
@@ -9474,7 +9599,7 @@ msgstr "Bytes %s"
 msgid "%s KBytes"
 msgstr "KBytes %s"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "MBytes %s"
@@ -9491,7 +9616,7 @@ msgstr " - Admin Ba a Tace ba"
 msgid " - Admin view"
 msgstr " - Kallon Admin"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - BAYANIN WEBUI: An share Kadupul Log daga Tsarin Sarrafa Yanar Gizo."
@@ -9508,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Danna 'Ci gaba' don share Fayil ɗin Log.<br><br><br>Lura: Idan an saita yin rajista zuwa Kadupul da Syslog duka biyu, bayanan log za su ci gaba da kasancewa a cikin Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Debug"
 
@@ -9524,7 +9649,7 @@ msgstr "Nuna"
 msgid "Does Not Match"
 msgstr "Bai Dace Ba"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Shigarwa"
 
@@ -9532,7 +9657,7 @@ msgstr "Shigarwa"
 msgid "Errors++"
 msgstr "Kurakurai++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Fayil"
 
@@ -9540,7 +9665,7 @@ msgstr "Fayil"
 msgid "Head Lines"
 msgstr "Layukan Farko"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Matatan Rajista"
 
@@ -9558,7 +9683,7 @@ msgstr "Rajista [Jimlar Layuka: %d %s - Ba a tace ba]"
 msgid "Matches"
 msgstr "Daidaituwa"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Mafi Sabo Da Farko"
 
@@ -9566,7 +9691,7 @@ msgstr "Mafi Sabo Da Farko"
 msgid "Non Stats"
 msgstr "Ba Ƙididdiga Ba"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Mafi Tsoho Da Farko"
 
@@ -9574,7 +9699,7 @@ msgstr "Mafi Tsoho Da Farko"
 msgid "Purge"
 msgstr "Sharewa"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Share Rajista"
 
@@ -9582,15 +9707,15 @@ msgstr "Share Rajista"
 msgid "Recaches"
 msgstr "Sake adanawa a taska"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "Sabunta"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "Kiran SQL"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Ƙididdiga"
 
@@ -9598,7 +9723,7 @@ msgstr "Ƙididdiga"
 msgid "System Device"
 msgstr "Na'urar Tsari"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Layukan Ƙarshe"
 
@@ -10190,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "Hanya: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "Babu / Ba Ya Aiki"
 
@@ -10741,7 +10866,7 @@ msgstr "Alamomin Lokaci"
 msgid "Use System Color"
 msgstr "Yi Amfani da Launin Tsari"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Mai Amfani"
 
@@ -10911,7 +11036,7 @@ msgstr "Abubuwan Jadawali [Samfuri: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Jadawali [Samfuri: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Tazara"
 
@@ -11747,7 +11872,7 @@ msgstr "Zaɓi wannan don Wurin Farko."
 msgid "Cli"
 msgstr "Cli"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Haɗin Haruffa"
 
@@ -11893,7 +12018,7 @@ msgstr "KUSKURE: Ba a sami fayil ɗin haɓakawa da ake buƙata don v%s ba."
 msgid "EXAMPLE:"
 msgstr "MISALI:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Inji"
 
@@ -12089,7 +12214,7 @@ msgstr "Ana ba da shawara sosai cewa ka sabunta config.php ɗinka don kunna wann
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Hanyoyin Shigar da Bayanai na Kadupul da ke kiran rubutu za a iya yin amfani da su ta hanyar da wanda ba mai gudanarwa ba zai iya lalata fayilolin da asusun poller ya mallaka, kuma a lokutan da wani ke gudanar da Kadupul poller a matsayin root, zai iya lalata tsarin aiki ta hanyar ba wa mahara damar kutse cikin kayayyakin aikin ku."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Nau'in Kadupul"
 
@@ -12390,7 +12515,7 @@ msgstr "Albarkatu ba ya rubutu"
 msgid "Restart Required"
 msgstr "Ana Buƙatar Sake Kunna Tsari"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Tsarin Layi"
 
@@ -12670,7 +12795,7 @@ msgstr "Haɓaka daga <strong>%s</strong> zuwa <strong>%s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Ana haɓakawa daga v%s (DB %s) zuwa v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "GARGAƊI:"
 
@@ -13942,7 +14067,7 @@ msgstr "Fita daga Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Da fatan za a rufe burauzarka ko %sSake Shiga%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Siga %s"
@@ -15235,853 +15360,6 @@ msgstr "Gudanar da Rukunin Masu Amfani [sabo]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Abin da za a yi lokacin da Mai Amfani daga wannan Rukunin Masu Amfani ya shiga."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "kashi %0.2f cikin ɗari na yawan sabuntawa)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "Bytes %d"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "mintuna %d"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "daƙiƙa %d"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(An Cire Mai Amfani)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Aiki"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Aiki[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Bada damar kalmar bincike ta haɗa da rukunin fihirisa"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Yana bai wa Masu Gudanarwa damar bincika log ɗin mai amfani. Masu Gudanarwa za su iya tacewa da fitar da log ɗin kuma."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Yana bai wa Masu Gudanarwa damar kula da masu karɓar sanarwar SNMP."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Kimanin a cikin Tsari:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Yana ɗaukar haɗin gwiwa 100 na ajiya don masu amfani da shafin yanar gizo da sauran haɗin gwiwa daban-daban."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Yunƙuri"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Matsakaicin Bytes/Rikodi:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Matsakaicin Tsawon Layi"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Sabuntawa Bisa Buƙata na Boost:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Ƙididdigar Ajiyar Boost"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Kayan Aikin Boost"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Kundin Cache:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Girman Fayilolin da Aka Adana:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Fayilolin da Aka Adana:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Dabarar Lissafi"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Ba za a iya buɗe kundi ba"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Tarihin Canje-canje"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Share"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Share Kadupul Log"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Bayanan Rukuni"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Sharhi"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Al'umma:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Tsarukan Aiki Masu Gudana Tare"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Tsarukan Aiki Masu Gudana Tare:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Saitunan Saitawa"
-
-#: utilities.php
-msgid "Configured"
-msgstr "An Saita"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Matsayin Boost na Yanzu"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Girman Teburin(Teburan) Boost na Yanzu:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Tsawon Bayanai"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Abubuwan Cache na Tambayar Bayanai"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Sunan Tambayar Bayanai"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "An Share Ƙididdigar Tushen Bayanai."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Kayan Aikin Ƙididdigar Tushen Bayanai"
-
-#: utilities.php
-msgid "Database"
-msgstr "Rumbun Bayanai"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Injin Rumbun Bayanai:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Saitunan Rumbun Bayanai"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Matsayin Rumbun Bayanai"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "An Goge/Ba Daidai Ba"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Cikakkun Ƙididdigar Lokacin Gudanarwa"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Sigar Kadupul da Spine sun bambanta!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Kundi Ba Ya Wanzu!!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Tsarin Nuni"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "KUSKURE: Sigar RRDtool da aka shigar ba ta wuce sigar da aka saita ba.<br>Da fatan za a ziyarci %s kuma a zaɓi Sigar Kayan Aikin RRDtool daidai."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "KUSKURE: RRDtool 1.2.x+ ba ya goyan bayan tsarin hotunan GIF, amma jadawali(jadawalai) %d\" da/ko samfura suna da GIF a matsayin tsarin hoto."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Kowane shafin mai bincike yana iya amfani da har haɗin gwiwa 10 ya danganta da mai binciken."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Kuskure: Ba a iya share log ba, fayil ba ya wanzu."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Kuskure: Ba a iya share log ba, babu izinin rubutu."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Kimanin Matsakaicin Rikodi:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Ya Kasa"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Ƙimar Fage"
-
-#: utilities.php
-msgid "Found"
-msgstr "An Samu"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Bayanai Gaba ɗaya"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Je"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "Adireshin IP"
-
-#: utilities.php
-msgid "Idle"
-msgstr "A Tsaye"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Yanayin Adana Hotuna a Taska:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Haɗa da Fihirisa"
-
-#: utilities.php
-msgid "Index"
-msgstr "Fihirisa"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Tsawon Fihirisa"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "An Shigar. <span class=\"deviceDown\">Lura: Idan kuna shirin amfani da SNMPv3, dole ne ku cire php-snmp ku yi amfani da kayan aikin Net-SNMP.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Ana ba da shawara sosai cewa ka canja memory_limit na php.ini zuwa %s ko fiye."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "An Share Rajistar Kadupul"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul OS"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Kayan Aikin Tsarin Kadupul"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Shafin tallafin fasaha na Kadupul. Masu haɓakawa da masu ba da tallafin fasaha suna amfani da shi don taimakawa wajen magance matsaloli a Kadupul. Ya haɗa da bincike na matsalolin saiti da aka saba gani."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Lokacin Ƙarshe na Ƙarshe:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Tsawon Lokacin Aiki na Ƙarshe:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Ƙididdigar Aiki na Ƙarshe"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Lokacin Farawa na Ƙarshe:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Sabar Gida: Na Yanzu: %s, Mafi Ƙaranci da Ake Buƙata: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Shigarwar Rajista"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Rajista [Jimlar Layuka: %d - An Nuna Duk Abubuwa]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Rajista [Jimlar Layuka: %d - An Ɓoye Abubuwan da Ba Su Dace Ba]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBytes"
-
-#: utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Babbar Sabar: Na Yanzu: %s, Mafi Ƙaranci da Ake Buƙata: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Matsakaicin Girman Teburin Boost da Aka Yarda:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Matsakaicin Memory na Haɗi Mai Yiwuwa"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Matsakaicin Babban Memory Mai Yiwuwa"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "Matsakaicin OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Matsakaicin Memory na Poller da Aka Yarda:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Matsakaicin Tsawon Rikodi:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Matsakaicin Zare (Threads)"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Matsakaicin Jimlar Memory Mai Yiwuwa"
-
-#: utilities.php
-msgid "Max-Access"
-msgstr "Matsakaicin Shiga"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Matsakaicin Lokacin Aiki da Aka Yarda:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Matsakaicin Rikodi:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Mafi Ƙarancin Haɗin:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "Bayanin Teburin MySQL - Girma a Cikin KBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "Ƙididdigar Memory na MySQL/MariaDB (Tushe: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "Ba a shigar da NET-SNMP ba ko ba a saita hanyoyinsa ba. Da fatan za a shigar idan kuna son sa ido kan na'urori masu amfani da SNMP."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "Nau'in NET-SNMP"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "LURA: A manyan tsare-tsare, wannan umarnin na iya ɗaukar mintuna zuwa sa'o'i don kammalawa saboda haka bai kamata a gudanar da shi daga fuskar Kadupul UI ba. Za ka iya kawai gudanar da 'php -q cli/rebuild_poller_cache.php --help' a layin umarni don ƙarin bayani."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Suna: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Ba A Taɓa Gudanarwa Ba"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Lokacin Farawa na Gaba:"
-
-#: utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Babu Shigarwar Rajistar Sanarwar SNMP"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Babu abubuwa don poll"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "Ba a Shigar Ba"
-
-#: utilities.php
-msgid "Notification"
-msgstr "Sanarwa"
-
-#: utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OIDs"
-
-#: utilities.php
-msgid "Other"
-msgstr "Wani Daban"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Gargaɗin Wuce Gona da Iri"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "Bayanin PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "Bayanin PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Bayanin Module na PHP"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "Sabobin PHP"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "Nau'in PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "Ana ba da shawarar PHP Nau'in 5.5.0+ saboda ƙaƙƙarfan tallafin ɓoye kalmar sirri."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Kololuwar Memory na Poller:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Gudanar da Taskar Poller"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Abubuwan Taskar Poller"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Bayanin Poller"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Ƙididdigar Lokacin Aiki na Baya"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Masu Ƙidaya Lokacin Aiki na Baya:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Tsari: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Ayyuka: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Sharewa"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Share Ƙididdigar Tushen Bayanai"
-
-#: utilities.php
-msgid "Purge Notification Log"
-msgstr "Share Rajistar Sanarwa"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Share Rajistar Mai Amfani"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Sunan Tambaya"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Rikodin Boost da ke Cikin Layi:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "Sabuntawar RRD:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "Kayan Aikin RRD"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "Mai Duba RRDfile"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "Mai Share RRDfile"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Sake Gina Taskar Poller"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Sake Gina Taskar Albarkatu"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Sake Gina Taskar SNMP Agent"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Mai Karɓa"
-
-#: utilities.php
-msgid "Records"
-msgstr "Rikodi"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Rikodi: %s (ds rows), Lokaci: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Rage Memory na MySQL/MariaDB zuwa ƙasa da 80% na Memory na Tsari. Kiyaye ƙarin Cache Memory don RRDfiles idan Rumbun Bayanai yana kan tsari ɗaya da RRDfiles. Duba Jimlar Core da Client da ke ƙasa don bayanin hanyar lissafi."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Rage Jimlar Memory na Client"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Rage Jimlar Memory na Core"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Tazarar Sabuntawa"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Tusoshin Bayanai da Suka Rage:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Sakamako"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Saitin Lokacin Aiki"
-
-#: utilities.php
-msgid "Running"
-msgstr "Ana Gudanarwa"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Ayyukan da Ke Gudana:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "Taskar SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "Rajistar Sanarwar SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "Kayan Aikin SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "Masu Karɓar Sanarwar SNMP"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "Nau'in SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Scalar"
-
-#: utilities.php
-msgid "Script"
-msgstr "Rubutun Umarni (Script)"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Sabar Script:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Lokacin Karewar Script"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Script:"
-
-#: utilities.php
-msgid "Severity"
-msgstr "Tsanani"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Matakin Tsanani: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Matsayi: <span class=\"deviceRecovering\"><b>A Tsaye</b></span>, PrevRuntime: %s (sakan), PrevProcessed: %10s (layukan ds)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Matsayi: <span class=\"deviceUp\"><b>Yana Aiki</b></span>, Ragowa: %s (dses), CurrentRuntime: %s (sakan), PrevRuntime: %s (sakan), PrevProcessed: %10s (layukan ds)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Nasara - Kalmar Sirri"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Nasara - Sauya Kalmar Sirri"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Nasara - Alamar Tsaro (Token)"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Ƙwaƙwalwar Tsari"
-
-#: utilities.php
-msgid "TBD"
-msgstr "TBD"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Tallafin Fasaha [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "Ma'ajiyar Tambayar Bayanai tana adana bayanan da aka tattara daga nau'ikan shigarwar Tambayar Bayanai. Ana iya amfani da ƙimomi daga waɗannan filaye a yankin rubutu na Jadawalai don Maɓallan Bayani (Legends), Alamomi na Tsaye, da GPRINTS da kuma a cikin CDEF's."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Rajistar Kadupul Log tana adana ƙididdiga, kuskure da sauran saƙonni dangane da saitunan tsari.  Ana iya amfani da wannan bayanin don gano matsaloli tare da poller da manhaja."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "Za a sake ƙirƙirar Ma'ajiyar Poller idan ka zaɓi wannan zaɓin. Yi amfani da wannan zaɓin ne kawai idan rumbun bayanai ya faɗi idan kana fuskantar matsaloli bayan faɗuwar kuma ka riga ka gudanar da kayan aikin gyaran rumbun bayanai.  A madadin haka, idan kana samun matsaloli da wata takamaiman Na'ura, kawai sake ajiye wannan Na'urar don sake gina Ma'ajiyar Poller ɗinta.  Akwai kuma kwatankwacin wannan umarnin a layin umarni wanda aka ba da shawara ga manyan tsaruka."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "Za a share ma'ajiyar SNMP kuma a sake ƙirƙirarta idan ka zaɓi wannan zaɓin. Lura cewa yana ɗaukar wani gudanarwar poller don dawo da ma'ajiyar SNMP gabaɗaya."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Mafi ƙanƙantar da ake buƙata na iya bambanta sosai idan akwai yawan kallon Jadawali na masu amfani."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Waɗannan su ne bayanan da ake miƙawa ga poller duk lokacin da ya yi aiki. Sa'an nan ana aiwatar da/fassara waɗannan bayanan kuma ana shigar da sakamakon cikin RRDfiles don zana jadawali ko rumbun bayanai don nunawa."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Wannan zaɓin menu yana ba ka damar duba sabbin abubuwan da Wakilin SNMP ya sarrafa dangane da masu karɓar sanarwa da aka yi rajista."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Wannan zaɓin menu yana ba ka damar duba saitunan boost daban-daban da ƙididdigar da ke da alaƙa da saitin Boost da ke gudana yanzu."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Wannan zaɓin menu zai share dukkan Ƙididdigar Tushen Bayanai da ke akwai daga Rumbun Bayanai.  Idan an kunna Ƙididdigar Tushen Bayanai, Ƙididdigar Tushen Bayanai za ta sake fara tattarawa a zagayen Mai Tara Bayanai na gaba."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Wannan yana nuna duk abubuwan da Wakilin SNMP ke sarrafawa."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "An ƙididdige wannan ƙimar ƙwaƙwalwa da aka ba da shawara bisa adadin tushen bayanan da ke akwai kuma ana amfani da ita a matsayin shawara ne kawai, ainihin ƙimomi na iya bambanta daga tsari zuwa tsari bisa buƙatu."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Zaren Aiki: "
-
-#: utilities.php
-msgid "Time"
-msgstr "Lokaci"
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Lokaci Ya Ƙare"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Jimillar Bayanan Boost:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Jimillar Tushen Bayanai:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Jimillar Abubuwan Poller:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Jimilla: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "An kasa dawo da matsayin tebur"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Yawan Sabuntawa:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Yi amfani da wannan kayan aikin don nuna matsaloli tare da fayilolin rrd da suka ɓace ko ƙimomin da suka ɓace a cikin rrdfiles. Kana buƙatar kunna rrdcheck a cikin Saituna->Saituna->Bayanai"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Tarihin Shigar Mai Amfani"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Shigar Masu Amfani"
-
-#: utilities.php
-msgid "User:"
-msgstr "Mai Amfani:"
-
-#: utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Sunan Mai Canji"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Duba Matsayin Boost"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Lokacin gudanar da Masu Tara Bayanai da yawa a cikin Kadupul, Kadupul zai yi ƙoƙarin kiyaye yanayi don mahimman fayiloli a kan dukkan Masu Tara Bayanai.  Wannan ya haɗa da dukkan ainihin fayilolin shafin yanar gizo da plugin waɗanda ba na shigarwa ba.  Lokacin da ka tilasta sake gina Ma'ajiyar Albarkatu, Kadupul zai share Ma'ajiyar Albarkatu ta gida, sannan ya sake gina ta a farawar poller na gaba da aka tsara.  Wannan zai sa dukkan Masu Tara Bayanai na Nesa su sake duba fayilolin shafin yanar gizo da plugin ɗinsu don daidaito."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Lokacin da ka share Tushen Bayanai daga Kadupul, ba a cire RRDfiles masu dacewa ta atomatik ba.  Yi amfani da wannan kayan aikin don sauƙaƙa cire waɗannan tsofaffin fayilolin."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Ka saita iyakar ƙwaƙwalwa zuwa 'marar iyaka'."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

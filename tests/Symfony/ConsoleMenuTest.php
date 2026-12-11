@@ -93,11 +93,11 @@ final class ConsoleMenuTest extends TestCase
         }
     }
 
-    public function testUtilitiesRealmOpensTheNativeDiagnosticMenu(): void
+    public function testUtilitiesRealmOpensTheNativeSystemUtilitiesMenu(): void
     {
         $menu = self::menu(new Actor(7, 'operator'), [8, 15]);
         $paths = array_merge(...array_map(static fn(array $section): array => array_column($section['items'], 'path'), $menu->sections()));
-        self::assertContains('app.php/utilities/system', $paths);
+        self::assertContains('app.php/utilities', $paths);
         self::assertNotContains('utilities.php', $paths);
     }
 
@@ -119,7 +119,7 @@ final class ConsoleMenuTest extends TestCase
         self::assertSame('utilities.php', LegacyConsoleMenu::listPath('utilities.php'));
         $menu = self::menu(new Actor(7, 'operator'), [8, 15]);
         $paths = array_merge(...array_map(static fn(array $section): array => array_column($section['items'], 'path'), $menu->sections()));
-        self::assertContains('app.php/utilities/system', $paths);
+        self::assertContains('app.php/utilities', $paths);
         self::assertNotContains('app.php/management/snmp-mibs', $paths);
     }
 

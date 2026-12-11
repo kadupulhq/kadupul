@@ -9,7 +9,7 @@ if (defined('RRD_TEST_PARENT_COVERAGE_STACK')) {
     require_once $coverageRoot . '/tests/Symfony/NativeCoverageStack.php';
     if (!is_array(RRD_TEST_PARENT_COVERAGE_STACK)) throw new RuntimeException('Invalid parent coverage stack.');
     $testVendorPath = Kadupul\Tests\NativeCoverageStack::bootstrap($coverageRoot, RRD_TEST_PARENT_COVERAGE_STACK);
-} elseif (defined('POLLER_OUTPUT_TYPE_TEST_COVERAGE') || defined('LEGACY_COMMAND_OUTPUT_TEST_COVERAGE') || defined('AUDIT_TRAIL_TEST_COVERAGE') || defined('SYMFONY_SESSION_TEST_COVERAGE') || defined('DATA_INPUT_LIST_TEST_COVERAGE') || defined('UTILITY_LOG_TEST_COVERAGE') || defined('MEMBERSHIP_EPOCH_TEST_COVERAGE') || (defined('GROUP_COPY_TEST_COVERAGE') && !defined('GROUP_COPY_UNIT_TEST_COVERAGE')) || defined('USER_COPY_TEST_COVERAGE') || defined('CONSOLE_HANDOFF_TEST_COVERAGE') || defined('BROWSER_REALM_DENIAL_TEST_COVERAGE') || defined('PLUGIN_MANAGEMENT_TEST_COVERAGE') || defined('RRD_CLEANER_WORKER_TEST_COVERAGE')) {
+} elseif (defined('POLLER_OUTPUT_TYPE_TEST_COVERAGE') || defined('LEGACY_COMMAND_OUTPUT_TEST_COVERAGE') || defined('AUDIT_TRAIL_TEST_COVERAGE') || defined('SYMFONY_SESSION_TEST_COVERAGE') || defined('DATA_INPUT_LIST_TEST_COVERAGE') || defined('MEMBERSHIP_EPOCH_TEST_COVERAGE') || (defined('GROUP_COPY_TEST_COVERAGE') && !defined('GROUP_COPY_UNIT_TEST_COVERAGE')) || defined('USER_COPY_TEST_COVERAGE') || defined('CONSOLE_HANDOFF_TEST_COVERAGE') || defined('BROWSER_REALM_DENIAL_TEST_COVERAGE') || defined('PLUGIN_MANAGEMENT_TEST_COVERAGE') || defined('RRD_CLEANER_WORKER_TEST_COVERAGE')) {
     require_once $coverageRoot . '/include/vendor/autoload.php';
     // Symfony's module suite uses the application's coverage stack. Child
     // reports are serialized into that parent process, so they
@@ -166,21 +166,6 @@ if (defined('GRAPH_DATA_REMOVAL_TEST_COVERAGE')) {
 if (defined('HTML_REPORT_RENDER_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/html.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/reports.php');
-}
-if (defined('UTILITY_LOG_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/utilities.php');
-}
-if (defined('UTILITY_VIEW_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/utilities.php');
-    $coverageFilter->includeFile($coverageRoot . '/lib/html.php');
-    $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');
-    $coverageFilter->includeFile($coverageRoot . '/lib/functions.php');
-    $coverageFilter->includeFile($coverageRoot . '/lib/clog_webapi.php');
-    $coverageFilter->includeFile($coverageRoot . '/src/Platform/Infrastructure/Legacy/UtilityRows.php');
-}
-if (defined('UTILITY_CACHE_POLICY_NATIVE_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/lib/auth.php');
-    $coverageFilter->includeFile($coverageRoot . '/lib/html_validate.php');
 }
 if (defined('CSRF_CALLBACK_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/include/csrf.php');
@@ -362,7 +347,7 @@ if (defined('PAGE_FLAG_TEST_COVERAGE_SOURCE')) {
 }
 if (defined('AUTH_HARDENING_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');
-    foreach (array('include/csrf.php', 'lib/csrf_rotation.php', 'include/auth.php', 'include/global_session.php', 'lib/auth.php', 'lib/functions.php', 'lib/clog_webapi.php', 'logout.php', 'managers.php', 'utilities.php', 'rrdcleaner.php', 'cli/refresh_csrf.php', 'auth_changepassword.php', 'lib/ldap.php', 'install/functions.php', 'install/upgrades/1_2_31.php', 'install/upgrades/1_2_35.php', 'install/upgrades/1_2_36.php', 'install/upgrades/1_2_37.php', 'lib/schema_repair_integrity.php') as $coverageFile) {
+    foreach (array('include/csrf.php', 'lib/csrf_rotation.php', 'include/auth.php', 'include/global_session.php', 'lib/auth.php', 'lib/functions.php', 'lib/clog_webapi.php', 'logout.php', 'managers.php', 'rrdcleaner.php', 'cli/refresh_csrf.php', 'auth_changepassword.php', 'lib/ldap.php', 'install/functions.php', 'install/upgrades/1_2_31.php', 'install/upgrades/1_2_35.php', 'install/upgrades/1_2_36.php', 'install/upgrades/1_2_37.php', 'lib/schema_repair_integrity.php') as $coverageFile) {
         $coverageFilter->includeFile($coverageRoot . '/' . $coverageFile);
     }
 }
@@ -490,7 +475,7 @@ if (defined('DATA_INPUT_LIST_TEST_COVERAGE')) {
     $dataInputListEvidence = NativeChildCoverageEvidence::snapshot($coverageRoot, 'tests/Fixtures/data-input-list-native.php', DATA_INPUT_LIST_NATIVE_SCENARIO, $listSources);
 }
 // String predicates use their complete producer-specific receipt below.
-if (defined('MAINTENANCE_PURGE_TEST_COVERAGE') || defined('HTML_RENDERER_NATIVE_TEST_COVERAGE') || defined('PER_CS_REVIEW_TEST_COVERAGE') || defined('UTILITY_VIEW_TEST_COVERAGE') || defined('UTILITY_LOG_TEST_COVERAGE') || defined('HELPER_UNION_TEST_COVERAGE') || defined('PHP80_STRING_NATIVE_TEST_COVERAGE') || defined('CLOG_LINKS_NATIVE_TEST_COVERAGE')) {
+if (defined('MAINTENANCE_PURGE_TEST_COVERAGE') || defined('HTML_RENDERER_NATIVE_TEST_COVERAGE') || defined('PER_CS_REVIEW_TEST_COVERAGE') || defined('HELPER_UNION_TEST_COVERAGE') || defined('PHP80_STRING_NATIVE_TEST_COVERAGE') || defined('CLOG_LINKS_NATIVE_TEST_COVERAGE')) {
     require_once $coverageRoot . '/tests/Helpers/NativeChildCoverageEvidence.php';
     $nativeSources = array('composer.lock', 'tests/composer.lock', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php');
     foreach ($coverageFilter->files() as $file) {
@@ -498,7 +483,7 @@ if (defined('MAINTENANCE_PURGE_TEST_COVERAGE') || defined('HTML_RENDERER_NATIVE_
         $source = defined('RRD_TEST_CLI_COVERAGE_COPY') && $file === realpath(RRD_TEST_CLI_COVERAGE_COPY) ? RRD_TEST_CLI_COVERAGE_SOURCE : $file;
         $nativeSources[] = substr($source, strlen($coverageRoot) + 1);
     }
-    if (defined('HTML_RENDERER_NATIVE_TEST_COVERAGE') || defined('UTILITY_VIEW_TEST_COVERAGE')) {
+    if (defined('HTML_RENDERER_NATIVE_TEST_COVERAGE')) {
         $nativeSources = array_merge($nativeSources, array('config/icons.json', 'src/Platform/Contract/IconRegistry.php'));
         $coverageFilter->includeFile($coverageRoot . '/src/Platform/Contract/IconRegistry.php');
     }
@@ -518,15 +503,6 @@ if (defined('MAINTENANCE_PURGE_TEST_COVERAGE') || defined('HTML_RENDERER_NATIVE_
         $nativeSources[] = 'tests/Unit/PerCsReviewRegressionTest.php';
         $nativeProducer = 'tests/Fixtures/per-cs-review-native.php';
         $nativeScenario = json_encode(array($argv[1], $argv[3]), JSON_THROW_ON_ERROR);
-    } elseif (defined('UTILITY_VIEW_TEST_COVERAGE')) {
-        $nativeSources = array_merge($nativeSources, array('tests/Unit/UtilityViewNativeCoverageTest.php', 'include/global_constants.php', 'lib/html_form.php', 'lib/variables.php', 'src/Platform/Infrastructure/Legacy/HostDataSubstitution.php', 'lib/utility.php'));
-        $nativeProducer = 'tests/Fixtures/utility-view-native.php';
-        if (defined('UTILITY_CACHE_POLICY_NATIVE_TEST_COVERAGE')) {
-            $nativeSources = array_merge($nativeSources, array('tests/Fixtures/debug-purge-policy.php', 'tests/Fixtures/data-debug-records.php', 'lib/auth.php', 'include/csrf.php', 'tests/Helpers/PhpSource.php', 'lib/html_validate.php', 'cacti.sql'));
-        }
-    } elseif (defined('UTILITY_LOG_TEST_COVERAGE')) {
-        $nativeSources = array_merge($nativeSources, array('tests/Symfony/UtilityLogPersistenceTest.php', 'lib/html_utility.php', 'tests/Helpers/PhpSource.php'));
-        $nativeProducer = 'tests/Fixtures/utility-log-native.php';
     } elseif (defined('PHP80_STRING_NATIVE_TEST_COVERAGE')) {
         $nativeSources = array_merge($nativeSources, array('tests/Unit/Core/Helpers/Php80StringNativeTest.php', 'include/global_constants.php'));
         $nativeProducer = 'tests/Fixtures/php80-string-native.php';

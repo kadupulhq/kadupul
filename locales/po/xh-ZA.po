@@ -114,7 +114,7 @@ msgstr "Zonke iZinto"
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Nayiphi na"
 
@@ -142,7 +142,7 @@ msgstr "Coca"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Coca iZihluzo"
 
@@ -200,7 +200,7 @@ msgstr "Yila iDibaniso eNtsha kwiiDibaniso"
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Okusisiseko"
 
@@ -219,7 +219,7 @@ msgstr "Cima iiGrafu"
 msgid "Destination Branch:"
 msgstr "ISebe ekuya kulo:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Iinkcukacha"
 
@@ -250,7 +250,7 @@ msgstr "Isihloko seGrafu"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Iigrafu"
 
@@ -280,7 +280,7 @@ msgstr "Ukuze ufuduse iiGrafu ze-Aggregate ezingezantsi usebenzise iThempleyithi
 msgid "Included in Aggregate"
 msgstr "KuBandakanyiwe kwi-Aggregate"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Izinto"
 
@@ -315,7 +315,7 @@ msgstr "Akukho ziiGrafu ziFunyenweyo"
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Akukho nto"
 
@@ -376,14 +376,14 @@ msgstr "Buyela"
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Khangela"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Seta/Hlaziya izihluzi"
 
@@ -402,7 +402,7 @@ msgstr "Ubungakanani"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Itempleyithi"
 
@@ -676,7 +676,7 @@ msgid "Email Address"
 msgstr "Idilesi ye-Imeyili"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Igama eliPheleleyo"
 
@@ -771,7 +771,7 @@ msgstr "Hlela iiSetingi zoMgaqo"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Ivuliwe"
 
@@ -865,6 +865,166 @@ msgstr "Ukhetho lomgaqo womthi [hlela: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Yongezwe ngesandla ngokusebenzisa isijongano sozenzekelo sesixhobo."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "Iinkcukacha-manani zoMthombo weDatha ziCocwe."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Ivumela aBalawuli ukuba baphendle ilogi yomsebenzisi. Abalawuli banokuhluza kwaye bathumele ngaphandle ilogi kwakhona."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Ivumela aBalawuli ukuba bagcine abamkeli bezaziso ze-SNMP."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Izixhobo ze-Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Coca iLogi yoMsebenzisi"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Izixhobo zeeNkcukacha-manani zoMthombo weDatha"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Izixhobo zeNkqubo ye-Kadupul"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Iphepha lenkxaso yobuchwephesha le-Kadupul. Lisetyenziswa ngabaphuhlisi kunye nabantu benkxaso yobuchwephesha ukuncedisa ngeengxaki kwi-Kadupul. Liquka iitshekhi zemiba eqhelekileyo yolungiselelo."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "ULawulo lweLog"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "QAPHELA: Kwiinkqubo ezinkulu, lo myalelo unokuthatha imizuzu emininzi ukuya kwiiyure ukugqiba kwaye ngoko ke akufunekanga uqhutywe kwi-UI ye-Kadupul. Ungaqhuba nje 'php -q cli/rebuild_poller_cache.php --help' kumgca womyalelo ukuze ufumane ulwazi olungakumbi."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "ULawulo lwe-Cache ye-Poller"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Coca iinkcukacha-manani zoMthombo weDatha"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Coca iLog yeSaziso"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "Izixhobo ze-RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "UmJongi we-RRDfile"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "IsiCoca se-RRDfile"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Yakha kwakhona i-Cache ye-Poller"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Yakha kwakhona i-Cache yeZixhobo"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Yakha kwakhona i-Cache ye-SNMP Agent"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "Izixhobo ze-SNMP Agent"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "Abamkeli beSaziso se-SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Inkxaso yobuchwepheshe"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "I-Cache yoMbuzo weDatha igcina ulwazi oluqokelelwe kwiintlobo zegalelo loMbuzo weDatha. Amaxabiso avela kwezi ndawo angasetyenziswa kwindawo yombhalo yeeGrafu kwiincazelo, iiLebhile eziNkqonkqozayo, kunye ne-GPRINTS nakwi-CDEF."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Ilogi ye-Kadupul igcina iinkcukacha-manani, iimposiso neminye imiyalezo ngokweesetingi zenkqubo.  Olu lwazi lunokusetyenziswa ukuchonga iingxaki kwi-poller nakwi-aplikheyishini."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "I-Poller Cache iya kuphinda iveliswe ukuba ukhetha olu khetho. Sebenzisa olu khetho kuphela xa kuthe kwakho ukonakala kwesiseko sedatha ukuba ufumana iingxaki emva kokonakala kwaye sele uqhube izixhobo zokulungisa isiseko sedatha.  Okanye, ukuba uneengxaki ngesixhobo esithile, vele ugcine kwakhona eso Sixhobo ukuze wakhe ngokutsha i-Poller Cache yaso.  Kukwakho nomyalelo we-CLI olingana nalo myalelo ocetyiswayo kwiinkqubo ezinkulu."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "I-cache ye-SNMP iya kucinywa kwaye iphinde iveliswe ukuba ukhetha olu khetho. Qaphela ukuba kuthatha omnye umjikelo we-poller ukubuyisela i-cache ye-SNMP ngokupheleleyo."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Le yidatha edluliselwa kwi-poller ngalo lonke ixesha isebenza. Le datha iye iqhutywe/itolikwe kwaye iziphumo zifakwe kwii-RRDfile ukuze zenziwe igrafu okanye kwisiseko sedatha ukuze ziboniswe."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Olu khetho lwemenyu lukuvumela ukuba ujonge iziganeko zamva nje eziphathwe yi-SNMP Agent ngokunxulumene nabamkeli bezaziso ababhalisiweyo."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Olu khetho lwemenyu lukuvumela ukuba ujonge iisetingi ezahlukeneyo ze-boost kunye neenkcukacha-manani ezinxulumene noqwalaselo lwangoku olusebenzayo lwe-Boost."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Olu khetho lwemenyu luya kucima zonke iiNkcukacha-manani zoMthombo weDatha ezikhoyo kwiSiseko seDatha.  Ukuba iiNkcukacha-manani zoMthombo weDatha zivuliwe, iiNkcukacha-manani zeMithombo yeDatha ziya kuqala ukuqokelela kwakhona kumjikelo olandelayo woMqokeleli weDatha."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Oku kubonisa zonke izinto eziphathwa yi-SNMP Agent."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Sebenzisa esi sixhobo ukubonisa iingxaki zeefayile ze-rrd ezilahlekileyo okanye amaxabiso alahlekileyo kwiifayile ze-rrd. Kufuneka uvule i-rrdcheck kwi-Configuration->Settings->Data"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Jonga imeko ye-Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Jonga i-Cache yoMbuzo weDatha"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Jonga i-Poller Cache"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Jonga i-Cache ye-SNMP Agent"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Jonga iLogi yeZaziso ze-SNMP Agent"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Jonga ilogi yomsebenzisi"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Xa usebenzisa abaqokeleli bedatha abaninzi kwi-Kadupul, i-Kadupul iya kuzama ukugcina imeko yeefayile eziphambili kubo bonke abaqokeleli bedatha.  Oku kubandakanya zonke iifayile eziphambili, ezingezona ezofakelo zewebhusayithi nezee-plugin.  Xa unyanzela ukwakhiwa ngokutsha kwe-Resource Cache, i-Kadupul iya kucima i-Resource Cache yasekuhlaleni, uze emva koko iyakhe ngokutsha ekuqaleni kwe-poller elandelayo ecwangcisiweyo.  Oku kuya kubangela bonke abaqokeleli bedatha abakude baphinde bahlole iifayile zabo zewebhusayithi nezee-plugin ukuba ziyahambelana na."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Xa ucima iMithombo yeDatha kwi-Kadupul, ii-RRDfile ezihambelanayo azisuswa ngokuzenzekelayo.  Sebenzisa esi sixhobo ukuququzelela ukususwa kwezi fayile zindala."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1200,7 +1360,7 @@ msgstr "IiDibaniso"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "All"
 msgstr "Zonke"
 
@@ -1282,12 +1442,12 @@ msgstr "Into yoMthombo weDatha %s"
 msgid "Data Source Item Fields"
 msgstr "Iindawo zeNto yoMthombo weDatha"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Igama loMthombo weDatha"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Imithombo yeDatha"
 
@@ -1337,7 +1497,6 @@ msgstr[1] "Cima zonke <strong>iiGrafu</strong> ezibhekisa kule Mithombo yeDatha.
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "ISixhobo"
 
@@ -1359,7 +1518,7 @@ msgstr "Khubaza uMthombo weDatha."
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "Ikhubaziwe"
 
@@ -1469,7 +1628,6 @@ msgstr "Itempleyithi yedatha ekhethiweyo"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-#: utilities.php
 msgid "Status"
 msgstr "Imeko"
 
@@ -1919,7 +2077,7 @@ msgstr "[ Uluhlu lweeGrafu eziKhethiweyo luSetyenzisiwe - Isihluzi KULUHLU ]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Uluhlu lweeGrafu eziKhethiweyo luSetyenzisiwe - Ukuhluza kuLuhlu ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Umhla"
 
@@ -2339,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Iigrafu eziNtsha ze-[ Zonke iziXhobo ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Imiqolo"
 
@@ -2792,7 +2950,7 @@ msgstr "Uzenzekelo"
 msgid "Base Graph Order"
 msgstr "Ulandelelwano lweGrafu oluSisiseko"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Isimo se-Boost"
 
@@ -2851,10 +3009,6 @@ msgstr "Esiqhelekileyo"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Coca iLogi"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Coca iLogi yoMsebenzisi"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3139,7 +3293,7 @@ msgid "Device Templates"
 msgstr "IZakhelo zeSixhobo"
 
 #: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Izixhobo"
 
@@ -3642,10 +3796,6 @@ msgstr "Dwelisa iiFayile ezingasetyenziswayo"
 msgid "Load Balancer"
 msgstr "IsiLungelelanisi soMthwalo"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "ULawulo lweLog"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "Ukujongwa kweLog"
@@ -4029,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4102,7 +4252,7 @@ msgstr "Ukugcina kuPhumelele. Iisetingi ziphindaphindiwe kubaQokeleli beDatha ab
 msgid "Script Query"
 msgstr "Umbuzo weskripthi"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Iseva yeskripthi"
 
@@ -4243,10 +4393,6 @@ msgstr "I-TCP Ping Ivaliwe"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "Thatha ubunini"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Inkxaso yobuchwepheshe"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4415,7 +4561,7 @@ msgstr "Ayabelwanga"
 msgid "Unexpected error occurred"
 msgstr "Kwenzeke imposiso engalindelekanga"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Akukho mda"
 
@@ -4516,33 +4662,13 @@ msgstr "Uguqulelo %d"
 msgid "Vietnamese"
 msgstr "ISiVietnam"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Jonga i-Cache yoMbuzo weDatha"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Jonga ilogi"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Jonga i-Poller Cache"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "Jonga i-Cache ye-SNMP Agent"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Jonga iLogi yeZaziso ze-SNMP Agent"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Jonga abamkeli bezaziso ze-SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Jonga ilogi yomsebenzisi"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4917,7 +5043,7 @@ msgstr "Idilesi ye-imeyili apho uMsebenzisi anokufunyanwa khona."
 msgid "Any named color should be read only."
 msgstr "Nawuphi na umbala ogama lawo linikiweyo kufuneka ufundwe kuphela."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Ummandla woQinisekiso"
 
@@ -5225,7 +5351,7 @@ msgstr "I-ID yaNgaphandle"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "I-ID yaNgaphandle yokunxulumanisa idatha ye-Kadupul kwiinkqubo zokubeka esweni zangaphandle."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Igama loMhlaba"
 
@@ -5509,7 +5635,7 @@ msgid "Must Change Password at Next Login"
 msgstr "Kufuneka aTshintshe iPhasiwedi xa eNgena ngokuLandelayo"
 
 #: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php utilities.php
+#: user_domains.php
 msgid "Name"
 msgstr "Igama"
 
@@ -6137,7 +6263,7 @@ msgstr "Ukusebenzisa i-Slope Mode kwenza ukuba imilo yeegrafu igude ngexabiso lo
 msgid "VDEF Function"
 msgstr "Umsebenzi we-VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Ixabiso"
 
@@ -7042,7 +7168,7 @@ msgstr "Faka iDilesi ye-IP ye-DNS ephambili ezakusetyenziselwa i-reverse lookups
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Faka iDilesi ye-IP ye-DNS yesibini ezakusetyenziselwa i-reverse lookups."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Iimpazamo"
 
@@ -7346,7 +7472,7 @@ msgstr "Ukuba ukhetha olu khetho, i-Kadupul iya kujonga imveliso edlula amandla 
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Ukuba ufuna ukumisa inkqubo yokuphola ngokupheleleyo, susa ukhetho kwibhokisi."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "UkuGcinwa kwethutyana koMfanekiso"
 
@@ -7826,11 +7952,11 @@ msgstr "ISeva ye-Proxy ye-RRDtool"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "ISeva ye-Proxy ye-RRDtool - Backup"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "Uguqulelo lwe-RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "I-Fingerprint ye-RSA"
 
@@ -8202,7 +8328,7 @@ msgstr "Susa ii-domain kwizinto ezwehlayo zezixhobo"
 msgid "Structure RRDfile Paths"
 msgstr "Yakha imendo ye-RRDfile"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Isishwankathelo"
 
@@ -8911,7 +9037,7 @@ msgstr "Ipesenti ye-Variance"
 msgid "Visual"
 msgstr "Okubonakalayo"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Izilumkiso"
 
@@ -9124,7 +9250,7 @@ msgstr "Yila uMgaqo woMthi (ISixhobo)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Yila uMgaqo woMthi (IGrafu)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Inkcazelo yeSixhobo"
 
@@ -9265,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "Akukho Zinto zihambelana nalo mgaqo."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Uhlobo"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Ayaziwa"
 
@@ -9474,7 +9599,7 @@ msgstr "%s Iibhayithi"
 msgid "%s KBytes"
 msgstr "%s KBytes"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MBytes"
@@ -9491,7 +9616,7 @@ msgstr " - UMlawuli akahluzwanga"
 msgid " - Admin view"
 msgstr " - Imboniselo yoMlawuli"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - ISAZISO SE-WEBUI: Ilogi ye-Kadupul iCocwe kwisijongano soLawulo lweWebhu."
@@ -9508,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Cofa u-'Qhubeka' ukucoca iFayili yeLogi.<br><br><br>Qaphela: Ukuba ukwenza ilogi kusetelwe kokubini i-Kadupul ne-Syslog, ulwazi lwelogi luya kuhlala kwi-Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "I-Debug"
 
@@ -9524,7 +9649,7 @@ msgstr "Bonisa"
 msgid "Does Not Match"
 msgstr "Ayifani"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Amangenelo"
 
@@ -9532,7 +9657,7 @@ msgstr "Amangenelo"
 msgid "Errors++"
 msgstr "Iimpazamo++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Ifayile"
 
@@ -9540,7 +9665,7 @@ msgstr "Ifayile"
 msgid "Head Lines"
 msgstr "Imigca yokuQala"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Izihluzi zeLog"
 
@@ -9558,7 +9683,7 @@ msgstr "Ilog [Imigca ePheleleyo: %d %s - Ayihluzwanga]"
 msgid "Matches"
 msgstr "Iyahambelana"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Ezintsha kuQala"
 
@@ -9566,7 +9691,7 @@ msgstr "Ezintsha kuQala"
 msgid "Non Stats"
 msgstr "Engesiyo eyeNkcukacha-manani"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Ezindala kuQala"
 
@@ -9574,7 +9699,7 @@ msgstr "Ezindala kuQala"
 msgid "Purge"
 msgstr "Coca ngokupheleleyo"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Coca iLog"
 
@@ -9582,15 +9707,15 @@ msgstr "Coca iLog"
 msgid "Recaches"
 msgstr "Ii-Recache"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "Hlaziya"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "Iminxeba ye-SQL"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Iinkcukacha-manani"
 
@@ -9598,7 +9723,7 @@ msgstr "Iinkcukacha-manani"
 msgid "System Device"
 msgstr "Isixhobo senkqubo"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Imigca yokugqibela"
 
@@ -10190,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "Indlela: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -10741,7 +10866,7 @@ msgstr "Amaxesha okuphawula"
 msgid "Use System Color"
 msgstr "Sebenzisa umbala wenkqubo"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Umsebenzisi"
 
@@ -10911,7 +11036,7 @@ msgstr "Izinto zeGrafu [Ithempleyithi: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Igrafu [Ithempleyithi: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Ixesha eliphakathi"
 
@@ -11747,7 +11872,7 @@ msgstr "Khetha oku kwisiza esiPhambili."
 msgid "Cli"
 msgstr "Cli"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Uhlobo lokuhlela (Collation)"
 
@@ -11893,7 +12018,7 @@ msgstr "ERROR: Ifayili yophuculo efunekayo ye-v%s ayifunyanwanga."
 msgid "EXAMPLE:"
 msgstr "UMZEKELO:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Injini"
 
@@ -12089,7 +12214,7 @@ msgstr "Kucetyiswa kakhulu ukuba uhlaziye i-config.php yakho ukuvula eli nqaku n
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Iindlela ze-Kadupul Data Input ezibiza isikripthi zinokuxhatshazwa ngeendlela zokuba umsebenzisi ongeyena umlawuli angenza umonakalo kwii-fayile zomntu we-akhawunti ye-poller, kwaye kwiimeko apho umntu aqhuba i-Kadupul poller njenge-root, anokubeka esichengeni inkqubo yokusebenza evumela abahlaseli ukuba baxhaphaze iziseko zakho."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Uguqulelo lwe-Kadupul"
 
@@ -12390,7 +12515,7 @@ msgstr "Isixhobo asibhaleki"
 msgid "Restart Required"
 msgstr "UkuQalisa kwakhona Kuyafuneka"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "IFomathi yoMqolo"
 
@@ -12670,7 +12795,7 @@ msgstr "Phucula ukusuka ku-<strong>%s</strong> ukuya ku-<strong>%s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Iphucula ukusuka kwi-v%s (DB %s) ukuya kwi-v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "ISILUMKISO:"
 
@@ -13942,7 +14067,7 @@ msgstr "Phuma kwi-Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Nceda uvale ibhrawuza yakho okanye %sNgena Kwakhona%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Uguqulelo %s"
@@ -15235,853 +15360,6 @@ msgstr "Ulawulo lweQela loMsebenzisi [entsha]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Into ekufuneka yenziwe xa uMsebenzisi ovela kweli Qela loMsebenzisi engena."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f ipesenti yesantya sohlaziyo)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d Iibhayithi"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d imizuzu"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d imizuzwana"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(UMsebenzisi uSusiwe)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Inyathelo"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Inyathelo[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Vumela igama lokukhangela ukuba liquke ikholamu ye-index"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Ivumela aBalawuli ukuba baphendle ilogi yomsebenzisi. Abalawuli banokuhluza kwaye bathumele ngaphandle ilogi kwakhona."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Ivumela aBalawuli ukuba bagcine abamkeli bezaziso ze-SNMP."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Kuqikelelwa kwiNkqubo:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Kuthatha ukuba kukho uqhagamshelo olungama-100 olugciniweyo lwabasebenzisi bephepha leWebhu nolunye uqhagamshelo olwahlukeneyo."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Imizamo"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Umyinge weeBhayithi/iRekhodi:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Umyinge woBude boMqolo"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Uhlaziyo ngokweMfuno lwe-Boost:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Iinkcukacha-manani zoGcino lwe-Boost"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Izixhobo ze-Boost"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Uvimba weefayili we-Cache:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Ubungakanani beeFayili eziGciniweyo:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "IiFayili eziGciniweyo:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Ifomula yokuBala"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Ayikwazi ukuvula uvimba weefayili"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Ilogi yoTshintsho"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Coca"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Coca iLogi ye-Kadupul"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "IDatha yeKholamu"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Uphawulo"
-
-#: utilities.php
-msgid "Community:"
-msgstr "I-Community:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Iinkqubo eziQhuba kunye"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Iinkqubo eziQhuba kunye:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Iisetingi zoQwalaselo"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Iqwalaselwe"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Isimo saNgoku se-Boost"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Ubungakanani beeTheyibhile ze-Boost zaNgoku:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Ubude beDatha"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Izinto zoVimba woMbuzo weDatha"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Igama loMbuzo weDatha"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "Iinkcukacha-manani zoMthombo weDatha ziCocwe."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Izixhobo zeeNkcukacha-manani zoMthombo weDatha"
-
-#: utilities.php
-msgid "Database"
-msgstr "Isiseko sedatha"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Injini yeSiseko seDatha:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Iisetingi zeSiseko seDatha"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Isimo seSiseko seDatha"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Icinyiwe/Ayisebenzi"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Iinkcukacha-manani zeXesha lokuSebenza eziBanzi"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Uguqulelo olwahlukileyo lwe-Kadupul ne-Spine!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Uvimba weefayili akakho!!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Ulandelelwano lokuBonisa"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "ERROR: Uguqulelo lwe-RRDtool olufakiweyo aludluli kuguqulelo oluqwalaselweyo.<br>Nceda undwendwele i-%s uze ukhethe uGuqulelo oluChanekileyo lweSixhobo se-RRDtool."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "ERROR: I-RRDtool 1.2.x+ ayiyixhasi ifomathi yemifanekiso ye-GIF, kodwa iigrafu kunye/okanye izakhelo ezi-%d zine-GIF esetiweyo njengefomathi yomfanekiso."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Ithebhu nganye yesikhangeli inokusebenzisa ukuya kuthi ga ku-10 uqhagamshelo ngokuxhomekeke kwisikhangeli."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Imposiso: Ayikwazi ukucoca ilogi, ifayili ayikho."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Imposiso: Ayikwazi ukucoca ilogi, akukho mvume yokubhala."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Elona nani likhulu leeRekhodi eziQikelelwayo:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Ihlulekile"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Ixabiso loMhlaba"
-
-#: utilities.php
-msgid "Found"
-msgstr "Ifunyenwe"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Ulwazi ngokuBanzi"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Hamba"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "Idilesi ye-IP"
-
-#: utilities.php
-msgid "Idle"
-msgstr "Akusebenzi"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Imeko yokuGcinwa kwethutyana koMfanekiso:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Bandakanya i-Index"
-
-#: utilities.php
-msgid "Index"
-msgstr "Index"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Ubude be-Index"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "IFakiwe. <span class=\"deviceDown\">Qaphela: Ukuba uceba ukusebenzisa i-SNMPv3, kufuneka ususe i-php-snmp uze usebenzise isethi yesixhobo ye-Net-SNMP.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Kucetyiswa kakhulu ukuba utshintshe i-memory_limit yakho ye-php.ini ibe ngu-%s okanye ngaphezulu."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Ilog ye-Kadupul iCinyiwe"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "I-OS ye-Kadupul"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Izixhobo zeNkqubo ye-Kadupul"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Iphepha lenkxaso yobuchwephesha le-Kadupul. Lisetyenziswa ngabaphuhlisi kunye nabantu benkxaso yobuchwephesha ukuncedisa ngeengxaki kwi-Kadupul. Liquka iitshekhi zemiba eqhelekileyo yolungiselelo."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Ixesha lokuGqibela lokuPhela:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Ubude boQhuba lokugqibela:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Iinkcukacha-manani zoQhuba lokugqibela"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Ixesha lokuQala lokugqibela:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "ISeva yeNdawo: YaNgoku: %s, Ubuncinci obuFunekayo: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Amangenelo eLog"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Ilog [Imigca ePheleleyo: %d - Zonke iziNto ziBonisiwe]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Ilog [Imigca ePheleleyo: %d - Izinto ezingaHambelaniyo ziFihliwe]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBytes"
-
-#: utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "ISeva ePhambili: YaNgoku: %s, Ubuncinci obuFunekayo: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Owona Mlinganiselo uPhezulu weTafile ye-Boost oVumelekileyo:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Owona Mlinganiselo uPhezulu weMemori yoNxibelelwano oNokwenzeka"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Owona Mlinganiselo uPhezulu weMemori ePhambili oNokwenzeka"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "I-OID ephezulu"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Eyona Memori ye-Poller iVumelekileyo:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Owona Bude beRekhodi:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Iintambo eziPhezulu"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Eyona Memori iPheleleyo iNokwenzeka"
-
-#: utilities.php
-msgid "Max-Access"
-msgstr "UFikelelo oluPhezulu"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Elona Xesha liPhezulu loQhuba liVumelekileyo:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Owona Mlinganiselo uPhezulu weeRekhodi:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Owona Mlinganiselo uPhantsi woNxibelelwano:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "Ulwazi lweTafile ye-MySQL - Ubungakanani nge-KBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "Iinkcukacha-manani zeMemori ze-MySQL/MariaDB (Umthombo: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "I-NET-SNMP ayiFakwanga okanye iindlela zayo azisetwanga. Nceda ufake ukuba ufuna ukubeka iliso kwizixhobo ezivulwe i-SNMP."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "Uguqulelo lwe-NET-SNMP"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "QAPHELA: Kwiinkqubo ezinkulu, lo myalelo unokuthatha imizuzu emininzi ukuya kwiiyure ukugqiba kwaye ngoko ke akufunekanga uqhutywe kwi-UI ye-Kadupul. Ungaqhuba nje 'php -q cli/rebuild_poller_cache.php --help' kumgca womyalelo ukuze ufumane ulwazi olungakumbi."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Igama: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Ayizange iQhutywe"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Ixesha lokuQala elilandelayo:"
-
-#: utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Akukho Mangenelo eLog yeSaziso se-SNMP"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Akukho zinto zokuphola"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "AyiFakwanga"
-
-#: utilities.php
-msgid "Notification"
-msgstr "Isaziso"
-
-#: utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "Ii-OID"
-
-#: utilities.php
-msgid "Other"
-msgstr "Okunye"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "ISilumkiso sokuDlula iXesha"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "Ulwazi lwe-PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "Ulwazi lwe-PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Ulwazi lwe-PHP Module"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "I-PHP OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "I-PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "Iiseva ze-PHP"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "Uguqulelo lwe-PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "Uguqulelo lwe-PHP 5.5.0+ luyacetyiswa ngenxa yenkxaso eqinileyo ye-password hashing."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "I-PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Eyona Memori iPhezulu ye-Poller:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "ULawulo lwe-Cache ye-Poller"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Izinto ze-Cache ye-Poller"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Ulwazi lwe-Poller"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Iinkcukacha-manani zoQhuba lwaNgaphambili"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Iisibali-xesha zoQhuba lwaNgaphambili:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Inkqubo: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Iinkqubo: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Coca ngokupheleleyo"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Coca iinkcukacha-manani zoMthombo weDatha"
-
-#: utilities.php
-msgid "Purge Notification Log"
-msgstr "Coca iLog yeSaziso"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Coca iLog yoMsebenzisi"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Igama loMbuzo"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "IiRekhodi ze-Boost ezikuLuhlu lokuLinda:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "Uhlaziyo lwe-RRD:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "Izixhobo ze-RRD"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "UmJongi we-RRDfile"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "IsiCoca se-RRDfile"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Yakha kwakhona i-Cache ye-Poller"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Yakha kwakhona i-Cache yeZixhobo"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Yakha kwakhona i-Cache ye-SNMP Agent"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Umamkeli"
-
-#: utilities.php
-msgid "Records"
-msgstr "Iirekhodi"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Iirekhodi: %s (imiqolo ye-ds), Ixesha: %s (imizuzwana), GetRows: %s (imizuzwana), ResultsCycle: %s (imizuzwana), FileAndTemplate: %s (imizuzwana), LastUpdate: %s (imizuzwana), RRDUpdate: %s (imizuzwana), Delete: %s (imizuzwana)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Nciphisa iMemori ye-MySQL/MariaDB ibe ngaphantsi kwe-80% yeMemori yeNkqubo. Gcina iMemori ye-Cache eyongezelelweyo yee-RRDfiles ukuba iSiseko seDatha sikwinkqubo efanayo neyee-RRDfiles. Jonga ii-Core kunye nee-Client Totals ngezantsi ukuze ufumane inkcazo yendlela yokubala."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Nciphisa iMemori ePheleleyo yoMthengi"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Nciphisa iMemori ePheleleyo ePhambili"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Ixesha lokuHlaziya"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Imithombo yeDatha eSeleleyo:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Isiphumo"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Ulungiselelo lweXesha loQhuba"
-
-#: utilities.php
-msgid "Running"
-msgstr "Iyasebenza"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Iinkqubo eziSebenzayo:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "I-Cache ye-SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "Ilog yeSaziso se-SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "Izixhobo ze-SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "Abamkeli beSaziso se-SNMP"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "Uguqulelo lwe-SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "I-Scalar"
-
-#: utilities.php
-msgid "Script"
-msgstr "Iskripthi"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Iseva yeskripthi:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Ixesha lokuphelelwa kweskripthi"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Iskripthi:"
-
-#: utilities.php
-msgid "Severity"
-msgstr "Ubunzima"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Inqanaba lobunzima: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Imeko: <span class=\"deviceRecovering\"><b>Iphumle</b></span>, Ixesha elidlulileyo lokusebenza: %s (imizuzwana), Okusetyenzwe ngaphambili: %10s (imiqolo ye-ds)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Imeko: <span class=\"deviceUp\"><b>Iyasebenza</b></span>, Okuseleyo: %s (ii-ds), Ixesha langoku lokusebenza: %s (imizuzwana), Ixesha elidlulileyo lokusebenza: %s (imizuzwana), Okusetyenzwe ngaphambili: %10s (imiqolo ye-ds)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Impumelelo - Igama lokugqitha"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Impumelelo - Utshintsho lwegama lokugqitha"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Impumelelo - I-Token"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Imemori yenkqubo"
-
-#: utilities.php
-msgid "TBD"
-msgstr "Iza kuchazwa"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Inkxaso yobuchwepheshe [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "I-Cache yoMbuzo weDatha igcina ulwazi oluqokelelwe kwiintlobo zegalelo loMbuzo weDatha. Amaxabiso avela kwezi ndawo angasetyenziswa kwindawo yombhalo yeeGrafu kwiincazelo, iiLebhile eziNkqonkqozayo, kunye ne-GPRINTS nakwi-CDEF."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Ilogi ye-Kadupul igcina iinkcukacha-manani, iimposiso neminye imiyalezo ngokweesetingi zenkqubo.  Olu lwazi lunokusetyenziswa ukuchonga iingxaki kwi-poller nakwi-aplikheyishini."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "I-Poller Cache iya kuphinda iveliswe ukuba ukhetha olu khetho. Sebenzisa olu khetho kuphela xa kuthe kwakho ukonakala kwesiseko sedatha ukuba ufumana iingxaki emva kokonakala kwaye sele uqhube izixhobo zokulungisa isiseko sedatha.  Okanye, ukuba uneengxaki ngesixhobo esithile, vele ugcine kwakhona eso Sixhobo ukuze wakhe ngokutsha i-Poller Cache yaso.  Kukwakho nomyalelo we-CLI olingana nalo myalelo ocetyiswayo kwiinkqubo ezinkulu."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "I-cache ye-SNMP iya kucinywa kwaye iphinde iveliswe ukuba ukhetha olu khetho. Qaphela ukuba kuthatha omnye umjikelo we-poller ukubuyisela i-cache ye-SNMP ngokupheleleyo."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Ubuncinci obufunekayo bunokwahluka kakhulu ukuba kukho umsebenzi omkhulu wokubukela iigrafu ngabasebenzisi."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Le yidatha edluliselwa kwi-poller ngalo lonke ixesha isebenza. Le datha iye iqhutywe/itolikwe kwaye iziphumo zifakwe kwii-RRDfile ukuze zenziwe igrafu okanye kwisiseko sedatha ukuze ziboniswe."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Olu khetho lwemenyu lukuvumela ukuba ujonge iziganeko zamva nje eziphathwe yi-SNMP Agent ngokunxulumene nabamkeli bezaziso ababhalisiweyo."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Olu khetho lwemenyu lukuvumela ukuba ujonge iisetingi ezahlukeneyo ze-boost kunye neenkcukacha-manani ezinxulumene noqwalaselo lwangoku olusebenzayo lwe-Boost."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Olu khetho lwemenyu luya kucima zonke iiNkcukacha-manani zoMthombo weDatha ezikhoyo kwiSiseko seDatha.  Ukuba iiNkcukacha-manani zoMthombo weDatha zivuliwe, iiNkcukacha-manani zeMithombo yeDatha ziya kuqala ukuqokelela kwakhona kumjikelo olandelayo woMqokeleli weDatha."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Oku kubonisa zonke izinto eziphathwa yi-SNMP Agent."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Eli xabiso lememori elicetyiswayo libalwa ngokusekelwe kwinani lemithombo yedatha ekhoyo kwaye lisetyenziswa njengesiphakamiso kuphela, amaxabiso okwenyani anokwahluka kwinkqubo nenkqubo ngokweemfuno."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Ii-Thread: "
-
-#: utilities.php
-msgid "Time"
-msgstr "Ixesha"
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Iphelelwe lixesha"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Iirekhodi ze-Boost zizonke:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Imithombo yeDatha iyonke:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Izinto ze-Poller zizonke:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Iyonke: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Ayikwazi ukufumana imeko yetheyibhile"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Ixesha lohlaziyo:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Sebenzisa esi sixhobo ukubonisa iingxaki zeefayile ze-rrd ezilahlekileyo okanye amaxabiso alahlekileyo kwiifayile ze-rrd. Kufuneka uvule i-rrdcheck kwi-Configuration->Settings->Data"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Imbali yokungena komsebenzisi"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Ukungena kwabasebenzisi"
-
-#: utilities.php
-msgid "User:"
-msgstr "Umsebenzisi:"
-
-#: utilities.php
-msgid "Varbinds"
-msgstr "Ii-Varbind"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Igama lento etshintshayo"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Jonga imeko ye-Boost"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Xa usebenzisa abaqokeleli bedatha abaninzi kwi-Kadupul, i-Kadupul iya kuzama ukugcina imeko yeefayile eziphambili kubo bonke abaqokeleli bedatha.  Oku kubandakanya zonke iifayile eziphambili, ezingezona ezofakelo zewebhusayithi nezee-plugin.  Xa unyanzela ukwakhiwa ngokutsha kwe-Resource Cache, i-Kadupul iya kucima i-Resource Cache yasekuhlaleni, uze emva koko iyakhe ngokutsha ekuqaleni kwe-poller elandelayo ecwangcisiweyo.  Oku kuya kubangela bonke abaqokeleli bedatha abakude baphinde bahlole iifayile zabo zewebhusayithi nezee-plugin ukuba ziyahambelana na."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Xa ucima iMithombo yeDatha kwi-Kadupul, ii-RRDfile ezihambelanayo azisuswa ngokuzenzekelayo.  Sebenzisa esi sixhobo ukuququzelela ukususwa kwezi fayile zindala."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Usetele umda wememori ku-'unlimited'."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

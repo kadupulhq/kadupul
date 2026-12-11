@@ -30,7 +30,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 {# The order arrows move a tree past its neighbour in display order, so they show only while the list is in that order. #}
 {% set tree_order = screen.value == 'trees' and filters.sort_column == 'sequence' and filters.sort_direction == 'ASC' %}
 <h1>{{ screen.title|trans }}</h1>
-{% if not native %}<p>{{ 'Changes and advanced filters use the existing administration forms.'|trans }}</p>{% elseif native.create is not defined %}<p>{{ 'Changes use the existing administration forms.'|trans }}</p>{% endif %}
+{% if not native and screen.legacyScript != 'utilities.php' %}<p>{{ 'Changes and advanced filters use the existing administration forms.'|trans }}</p>{% elseif native.create is not defined %}<p>{{ 'Changes use the existing administration forms.'|trans }}</p>{% endif %}
 {% if screen.value == 'rrd-candidates' %}<p>{{ 'This view reads the last recorded scan. Refresh and cleanup use the existing RRD Cleaner.'|trans }}</p>{% endif %}
 <p>
     {% if screen.value == 'discovered-devices' %}
@@ -48,7 +48,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
     {% endif %}
     {% if not native %}
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned script; query values are URL encoded then attribute escaped. #}
-    <a href="{{ installation_path(screen.legacyScript) }}?{{ screen.legacyQuery|merge({filter: filters.filter, rows: filters.rows})|url_encode }}">{{ 'Bulk actions and advanced filters'|trans }}</a>
+    {% if screen.legacyScript != 'utilities.php' %}<a href="{{ installation_path(screen.legacyScript) }}?{{ screen.legacyQuery|merge({filter: filters.filter, rows: filters.rows})|url_encode }}">{{ 'Bulk actions and advanced filters'|trans }}</a>{% endif %}
     {% endif %}
 </p>
 {% set device_classes = {

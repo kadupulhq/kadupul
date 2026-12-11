@@ -20,19 +20,6 @@ function permissionTooltipBody(file) {
   return match[1];
 }
 
-// Returns the content callback of the SNMP notification log tooltip in
-// utilities.php.
-function notificationLogTooltipBody() {
-  const source = fs.readFileSync(path.join(root, 'utilities.php'), 'utf8');
-  const match = source.match(/\$\('\.tooltip'\)\.tooltip\(\{\s*track: true,\s*position: \{\s*collision: 'flipfit'\s*\},\s*content: function\(\)\s*\{([^}]*)\}/);
-
-  if (!match) {
-    throw new Error('No notification log tooltip in utilities.php');
-  }
-
-  return match[1];
-}
-
 // Returns tree.php's draggable() as the page prints it.
 function treeDraggable() {
   const source = fs.readFileSync(path.join(root, 'tree.php'), 'utf8');
@@ -205,27 +192,4 @@ test('SNMP notification names and descriptions on receiver logs show as text', a
   await expect(page.locator('#notification-receiver-logs pre')).toBeVisible();
   await page.waitForTimeout(100);
   expect(await state()).toEqual({ title: notification, description, images: 0, pwn: 0 });
-});
-
-test('SNMP notification log tooltips drop script from the title markup', async ({ page }) => {
-  await loadLayout(page);
-  await page.addScriptTag({ url: '/include/js/purify.js' });
-  await page.evaluate((body) => {
-    window.pwn = 0;
-    // The title as the browser decodes it from the escaped attribute.
-    const link = $('<a href="#" class="tooltip">coldStart</a>').attr('title', "<div class='header'>coldStart</div><div class='content preformatted'><img src=x onerror=window.pwn=1>Restarted</div>");
-    $('#sandbox').empty().append(link);
-    $('.tooltip').tooltip({ track: true, position: { collision: 'flipfit' }, content: new Function(body) });
-  }, notificationLogTooltipBody());
-  await page.locator('a.tooltip').hover();
-  await expect(page.locator('.ui-tooltip .header')).toHaveText('coldStart');
-  await page.waitForTimeout(100);
-
-  const state = await page.evaluate(() => ({
-    content: $('.ui-tooltip .content').text(),
-    handlers: $('.ui-tooltip [onerror]').length,
-    pwn: window.pwn,
-  }));
-
-  expect(state).toEqual({ content: 'Restarted', handlers: 0, pwn: 0 });
 });

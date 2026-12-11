@@ -244,7 +244,13 @@ final class AdministrationListRoutesTest extends TestCase
             } else {
                 self::assertStringNotContainsString('class="linkEditMain"', $html);
             }
-            self::assertContains('/monitor/' . $screen->legacyScript() . '?' . http_build_query($screen->legacyQuery() + ['filter' => 'Router', 'rows' => '10']), $links);
+            if ($screen->legacyScript() !== 'utilities.php') {
+                self::assertContains('/monitor/' . $screen->legacyScript() . '?' . http_build_query($screen->legacyQuery() + ['filter' => 'Router', 'rows' => '10']), $links);
+            } else {
+                // utilities.php only forwards to these lists now, so no link leads back to it.
+                self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
+                self::assertStringNotContainsString('utilities.php', $html);
+            }
         }
         self::assertSame(array_merge(...array_map(static fn(ListScreen $screen): array => [$screen, $screen], ListScreen::cases())), $this->authorized);
     }
@@ -721,7 +727,7 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringContainsString('Publier la sélection', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
                 self::assertStringContainsString('aria-label="Sélectionner Router &lt;img', (string) $response->getContent());
-            } else {
+            } elseif ($screen->legacyScript() !== 'utilities.php') {
                 self::assertStringContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
             }
             if ($screen->creatable()) {

@@ -303,6 +303,9 @@ platform_template_export_legacy	legacy	Kadupul\Platform\Infrastructure\Symfony\C
 platform_template_import	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\TemplateImportController::upload	imperative check in the action
 platform_template_import_confirm	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\TemplateImportController::confirm	imperative check in the action
 platform_template_import_legacy	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\LegacyTemplateExchangeController::__invoke	imperative check in the action
+platform_utilities	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\UtilitiesController::__invoke	imperative check in the action
+platform_utilities_legacy	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\LegacyUtilitiesController::__invoke	imperative check in the action
+platform_utility_maintenance	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\UtilityMaintenanceController::__invoke	imperative check in the action
 presentation_aggregate_axes	legacy	Kadupul\Navigation\Infrastructure\Symfony\Controller\GraphPresentationController::__invoke	imperative check in the action
 presentation_aggregate_grid	legacy	Kadupul\Navigation\Infrastructure\Symfony\Controller\GraphPresentationController::__invoke	imperative check in the action
 presentation_aggregate_legend	legacy	Kadupul\Navigation\Infrastructure\Symfony\Controller\GraphPresentationController::__invoke	imperative check in the action

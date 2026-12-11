@@ -4,6 +4,13 @@ SPDX-License-Identifier: GPL-3.0-or-later
 #}
 {% extends 'base.html.twig' %}
 {% trans_default_domain 'diagnostics' %}
+{% block head %}
+    {{ parent() }}
+    {% if not extensions.empty %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- The validated installation root; plugin output resolved its relative links against utilities.php there. #}
+        <base href="{{ installation_path('') }}">
+    {% endif %}
+{% endblock %}
 {% block title %}{{ screen.title|trans }} - Kadupul{% endblock %}
 {% block body %}
 <main id="system-diagnostics">
@@ -14,22 +21,23 @@ SPDX-License-Identifier: GPL-3.0-or-later
             {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum cases select only the ten fixed diagnostic routes; path() encodes the URL. #}
             <li><a href="{{ path('platform_diagnostics_' ~ item.value|replace({'-': '_'})) }}"{% if item == screen %} aria-current="page"{% endif %}>{{ item.title|trans }}</a></li>
         {% endfor %}
+        {# Trusted plugin tabs from utilities_tab, printed in the Technical Support tab list as before. #}
+        {{ extensions.tabs|raw }}
         </ul>
     </nav>
-    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- The enum supplies a fixed legacy script/query below the validated installation root. #}
-    <p><a href="{{ installation_path('utilities.php' ~ screen.legacyQuery) }}">{{ 'Advanced diagnostics and maintenance'|trans }}</a></p>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony generates the fixed platform_utilities route. #}
+    <p><a href="{{ path('platform_utilities') }}">{{ 'Advanced diagnostics and maintenance'|trans }}</a></p>
     {% if screen.value == 'menu' %}
         <p>{{ 'Choose a diagnostic view. Maintenance, exports and advanced filters remain available through the existing operation pages.'|trans }}</p>
         <ul>
             {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony generates the fixed management_snmp_mibs route without supplied URL or parameters. #}
             <li><a href="{{ path('management_snmp_mibs') }}">{{ 'Registered SNMP MIBs'|trans({}, 'management') }}</a></li>
-        {% for label, destination in {'Log Administration': 'utilities.php?action=view_logfile', 'View User Log': 'utilities.php?action=view_user_log', 'RRDfile Cleaner': 'rrdcleaner.php', 'RRDfile Checker': 'rrdcheck.php', 'SNMP Agent Cache': 'utilities.php?action=view_snmpagent_cache', 'SNMP Notification History': 'utilities.php?action=view_snmpagent_events', 'SNMP Notification Receivers': 'managers.php'} %}
+        {% for label, destination in {'Log Administration': 'clog.php', 'View User Log': 'app.php/utilities/login-history', 'RRDfile Cleaner': 'rrdcleaner.php', 'RRDfile Checker': 'rrdcheck.php', 'SNMP Agent Cache': 'app.php/utilities/snmp-objects', 'SNMP Notification History': 'app.php/utilities/snmp-notifications', 'SNMP Notification Receivers': 'managers.php'} %}
             {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Destinations are literals from this template, never supplied data. #}
             <li><a href="{{ installation_path(destination) }}">{{ label|trans }}</a></li>
         {% endfor %}
         </ul>
     {% else %}
-        {% if screen.value == 'summary' %}<p>{{ 'Recorded configuration and inventory counts. External tool probes and tuning recommendations are available in advanced diagnostics.'|trans }}</p>{% endif %}
         {% if screen.value == 'database-settings' or screen.value == 'php' %}<p>{{ 'Only approved diagnostic settings are displayed. Credentials and environment variables are excluded.'|trans }}</p>{% endif %}
         {% if screen.value == 'database-status' %}<p>{{ 'Numeric server counters are displayed.'|trans }}</p>{% endif %}
         {% if screen.value == 'poller-cache' %}<p>{{ 'Command arguments and SNMP credentials are excluded.'|trans }}</p>{% endif %}
@@ -57,6 +65,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
             <caption>{{ screen.title|trans }}</caption>
             <thead><tr>{% for column in page.columns %}<th scope="col">{{ column|trans }}</th>{% endfor %}</tr></thead>
             <tbody>
+            {# Trusted plugin rows from custom_version_info, ahead of the version row as on the legacy summary. #}
+            {{ extensions.versionRows|raw }}
             {% for row in page.rows %}
                 <tr>{% for cell in row %}<td>{% if loop.first and screen.value in ['summary', 'php', 'boost'] %}{{ cell|trans }}{% else %}{% if screen.value == 'php' and cell == 'Installed' %}{{ 'Installed'|trans }}{% else %}{{ cell }}{% endif %}{% endif %}</td>{% endfor %}</tr>
             {% else %}
