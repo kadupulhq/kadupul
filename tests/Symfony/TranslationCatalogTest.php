@@ -278,6 +278,28 @@ final class TranslationCatalogTest extends TestCase
     }
 
     /** @return list<string> */
+    /**
+     * The legacy catalogs carry "Class" with the translation of "Classic" (a theme name), so a device class filter copied from
+     * them reads as a style. A device class label must come from a message that means one, or stay English.
+     */
+    public function testTheDeviceClassFilterIsNotTheClassicThemeName(): void
+    {
+        $checked = 0;
+        foreach (self::translatedLocales() as $locale) {
+            $file = self::ROOT . '/locales/po/' . str_replace('_', '-', $locale) . '.po';
+            if (!is_file($file)) {
+                continue;
+            }
+            $po = (string) file_get_contents($file);
+            if (preg_match('/^msgid "Classic"\nmsgstr "(.+)"$/m', $po, $classic) !== 1) {
+                continue;
+            }
+            self::assertNotSame($classic[1], self::catalog('administration', $locale)['Class'] ?? null, $locale . ' names the device class filter after the Classic theme.');
+            ++$checked;
+        }
+        self::assertGreaterThan(40, $checked);
+    }
+
     private static function placeholders(string $message): array
     {
         preg_match_all('/%\w+%/', $message, $matches);

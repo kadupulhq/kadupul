@@ -16,7 +16,7 @@ if (!in_array($case, $cases, true) || !is_dir($directory)) {
     throw new RuntimeException('Unknown native graph creation scenario');
 }
 $scenarios = require $root . '/tests/Fixtures/legacy-form-golden-scenarios.php';
-$scenario = $scenarios['pages']['data_queries-edit'];
+$scenario = $scenarios['pages']['data_sources-ds_edit'];
 $scenario['page'] = 'graphs_new.php';
 $scenario['request'] = array('action' => 'ajax_save_filter','rows' => '10','graph_type' => '-1','header' => 'false');
 $bytes = json_encode($scenario, JSON_THROW_ON_ERROR);

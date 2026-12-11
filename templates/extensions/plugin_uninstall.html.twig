@@ -1,0 +1,22 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'plugins' %}
+{% block title %}{{ 'Are you sure you want to Uninstall?'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ 'Are you sure you want to Uninstall?'|trans }}</h1>
+    <p>{{ "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"|trans }}</p>
+    <p><strong>{{ 'Plugin Name'|trans }}:</strong> {{ plugin }}</p>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- UrlGenerator builds the fixed action route. #}
+    <form method="post" action="{{ path('extensions_plugin_action', {action: 'uninstall'}) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token(token) }}">
+        <input type="hidden" name="plugin" value="{{ plugin }}">
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- UrlGenerator builds the fixed list route. #}
+        <a href="{{ path('extensions_plugins') }}">{{ 'Cancel'|trans }}</a>
+        <button type="submit">{{ 'Uninstall'|trans }}</button>
+    </form>
+</main>
+{% endblock %}

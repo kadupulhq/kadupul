@@ -43,7 +43,9 @@ jobs:
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           RELEVANT_PATHS: |
             lib/headers_secure.php
-            lib/csp_report_endpoint.php
+            src/Platform/Domain/CspViolationReport.php
+            src/Platform/Infrastructure/Csp/*
+            src/Platform/Infrastructure/Symfony/Controller/CspReportController.php
             include/global.php
             include/global_settings.php
             csp_report.php
@@ -51,7 +53,6 @@ jobs:
             tests/e2e/*
             .github/workflows/csp-e2e.yml
             tests/Unit/HeadersSecureTest.php
-            tests/Unit/CspReportEndpointTest.php
             tests/Unit/HelpLocalDocumentationTest.php
             tests/Unit/HelpSsrFTest.php
             help.php
@@ -101,7 +102,7 @@ jobs:
         # database-free bootstrap and a run with no passing tests fails.
         run: |
           set -euo pipefail
-          for test in Unit/HeadersSecureTest.php Unit/CspReportEndpointTest.php Unit/HelpLocalDocumentationTest.php Unit/HelpSsrFTest.php; do
+          for test in Unit/HeadersSecureTest.php Unit/HelpLocalDocumentationTest.php Unit/HelpSsrFTest.php; do
             ./vendor/bin/pest --test-directory=. --fail-on-empty-test-suite --colors=never --bootstrap bootstrap-unit.php "$test" | tee "$RUNNER_TEMP/pest.log"
             grep -Eq 'Tests: +[1-9][0-9]* passed' "$RUNNER_TEMP/pest.log"
           done

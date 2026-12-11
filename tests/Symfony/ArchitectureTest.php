@@ -234,6 +234,7 @@ final class ArchitectureTest extends TestCase
             'LegacyWorkerProcess' => [
                 'src/Platform/Infrastructure/Legacy/LegacyWorkerProcess.php',
                 'src/Platform/Infrastructure/Legacy/LegacyInstallationUpgrade.php',
+                'src/Platform/Infrastructure/Legacy/WebLegacyWorkerProcess.php',
                 'config/services.yaml',
             ],
             'LegacyWorkerRunner' => [
@@ -242,6 +243,9 @@ final class ArchitectureTest extends TestCase
                 'src/Platform/Infrastructure/Legacy/LegacyInstallerClient.php',
                 'src/Platform/Infrastructure/Legacy/LegacyOperationalVerificationClient.php',
                 'src/Platform/Infrastructure/Legacy/OperationalVerificationProcess.php',
+                'src/Platform/Infrastructure/Legacy/LegacyTemplateExchangeWorker.php',
+                'src/Platform/Infrastructure/Legacy/LegacyRrdFileInventory.php',
+                'src/Platform/Infrastructure/Legacy/WebLegacyWorkerProcess.php',
                 'src/Alerting/Infrastructure/Legacy/LegacyNotificationDrain.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyBoostPartitionWriter.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyDataSourceTitleReapplier.php',
@@ -256,6 +260,7 @@ final class ArchitectureTest extends TestCase
                 'src/Graphing/Infrastructure/Legacy/LegacyPollerCacheRebuilder.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyRejectedSampleReplayer.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyGraphTitleReapplier.php',
+                'src/Graphing/Infrastructure/Legacy/LegacySpikeRemover.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyTreeWriter.php',
                 'src/Graphing/Infrastructure/Symfony/BoostRunHandler.php',
                 'src/IdentityAccess/Infrastructure/Legacy/LegacyItemPermissions.php',

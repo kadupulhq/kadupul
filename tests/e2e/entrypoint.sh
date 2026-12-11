@@ -147,9 +147,8 @@ done
 #    "installed but not active" and status=5 is "active" in lib/plugins.php;
 #    we use 1 because activating runs the plugin's install hook, which on
 #    thold and monitor reaches into rrdtool / poller paths the harness does
-#    not seed. Status=1 is enough for the plugin's index UI to render under
-#    plugins.php and exercise its inline scripts, which is what the CSP
-#    spec actually walks.
+#    not seed. Status=1 is enough for Plugin Management (plugins.php) to list
+#    the plugin's row, which is what the CSP spec walks.
 for plugin in thold monitor; do
     if [ ! -d "${CACTI_ROOT}/plugins/${plugin}" ]; then
         continue

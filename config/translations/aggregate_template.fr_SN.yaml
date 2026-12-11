@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Accès refusé."
+"Aggregate graphs using it: %count%": "Graphiques agrégés qui l’utilisent : %count%"
+"Cancel": "Annuler"
+"Click Continue to delete the following Aggregate Templates. The aggregate graphs that use them are kept and no longer follow a template.": "Cliquez sur Continuer pour supprimer les modèles d’agrégat suivants. Les graphiques agrégés qui les utilisent sont conservés et ne suivent plus aucun modèle."
+"Continue": "Continuer"
+"Delete Aggregate Templates": "Supprimer des modèles d’agrégat"
+"Delete outcome is uncertain. Check the Aggregate Template list before retrying.": "Le résultat de la suppression est incertain. Vérifiez la liste des modèles d’agrégat avant de réessayer."
+"Delete selected": "Supprimer la sélection"
+"Invalid Aggregate Template selection.": "Sélection de modèles d’agrégat non valide."
+"Invalid command.": "Commande non valide."
+"One or more selected Aggregate Templates no longer exist.": "Un ou plusieurs modèles d’agrégat sélectionnés n’existent plus."
+"Select": "Sélectionner"
+"Select %name%": "Sélectionner %name%"
+"Select at least one Aggregate Template.": "Sélectionnez au moins un modèle d’agrégat."
+"Select at most 100 Aggregate Templates at a time.": "Sélectionnez au plus 100 modèles d’agrégat à la fois."
+"Select up to %count% rows at a time.": "Sélectionnez jusqu’à %count% lignes à la fois."
+"The selected Aggregate Templates changed since you opened this page. Reload before retrying.": "Les modèles d’agrégat sélectionnés ont changé depuis l’ouverture de cette page. Rechargez avant de réessayer."
+"Unable to load the selected Aggregate Templates. Reload before retrying.": "Impossible de charger les modèles d’agrégat sélectionnés. Rechargez la page avant de réessayer."
+"Unexpected fields were submitted.": "Des champs inattendus ont été soumis."
