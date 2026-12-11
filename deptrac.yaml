@@ -491,6 +491,7 @@ deptrac:
       - Contract
       - PlatformContract
       - Collection.Legacy
+      - PersistenceSupport
     Collection.Legacy:
       - Collection.Domain
       - Collection.Application

@@ -108,12 +108,34 @@ test('the page title is printed as text', function (string $title) {
     'plain' => array('Graphs'),
 ));
 
-// The three headers are templates that need the whole page bootstrap, so this is a source check.
-test('the ajax title element in each page header is encoded', function (string $file) {
-    $source = file_get_contents(dirname(__DIR__, 3) . '/include/' . $file);
+test('the common head leaves the title to a caller that writes its own', function () {
+    $GLOBALS['config'] = array('url_path' => '/');
 
-    expect($source)->toContain('<title><?php print html_escape($page_title);?></title>')
-        ->and($source)->not->toContain('<title><?php print $page_title;?></title>');
+    ob_start();
+    try {
+        html_common_header('Graphs', '', false);
+    } finally {
+        $head = ob_get_clean();
+    }
+
+    expect($head)->not->toContain('<title')
+        ->and($head)->toContain("<meta name='robots' content='noindex,nofollow'>");
+});
+
+// The three headers are templates that need the whole page bootstrap, so this is a source check.
+// They share the page head, ajax title included, through include/top_header_common.php,
+// which writes the encoded <title> inside its own <head> and so asks the common head to omit it.
+test('the title elements in each page header are encoded', function (string $file) {
+    $include = dirname(__DIR__, 3) . '/include/';
+    $source = file_get_contents($include . $file);
+    $common = file_get_contents($include . 'top_header_common.php');
+    $title = '<title><?php print html_escape($page_title);?></title>';
+
+    expect($source)->toContain("include(__DIR__ . '/top_header_common.php');")
+        ->and($source)->not->toContain('<title>')
+        ->and(substr_count($common, $title))->toBe(2)
+        ->and($common)->toContain("<head>\n    " . $title . "\n    <?php html_common_header(\$page_title, '', false);?>\n</head>")
+        ->and($common)->not->toContain('<title><?php print $page_title;?></title>');
 })->with(array('top_header.php', 'top_general_header.php', 'top_graph_header.php'));
 
 require_once dirname(__DIR__, 2) . '/Helpers/GraphXport.php';

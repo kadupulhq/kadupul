@@ -1,0 +1,55 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'collector' %}
+{% block title %}{{ 'Data Collector [edit: %name%]'|trans({'%name%': collector.name}) }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ 'Data Collector [edit: %name%]'|trans({'%name%': collector.name}) }}</h1>
+    {% if saved %}<output>{{ 'Save Successful.'|trans }}</output>{% endif %}
+    {% if insecure %}<p role="alert">{{ 'WARNING: Use of Data Collector Hostname \'%hostname%\' is insecure! Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service'|trans({'%hostname%': collector.settings.hostname}) }}</p>{% endif %}
+    {% if connected is same as(true) %}<output id="collector-connection-result">{{ 'Connection Successful'|trans }}</output>{% elseif connected is same as(false) %}<p role="alert" id="collector-connection-result">{{ 'Connection Failed'|trans }}</p>{% endif %}
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        <fieldset>
+            <legend>{{ 'Data Collector Information'|trans }}</legend>
+            {{ form_row(form.name) }}
+            {{ form_row(form.hostname) }}
+            {{ form_row(form.timezone) }}
+            <datalist id="collector-timezones">{% for zone in timezones %}<option value="{{ zone }}"></option>{% endfor %}</datalist>
+            {{ form_row(form.notes) }}
+        </fieldset>
+        <fieldset>
+            <legend>{{ 'Collection Settings'|trans }}</legend>
+            {{ form_row(form.processes) }}
+            {{ form_row(form.threads) }}
+            {% if form.sync_interval is defined %}{{ form_row(form.sync_interval) }}{% endif %}
+        </fieldset>
+        {% if form.dbhost is defined %}
+        <fieldset>
+            <legend>{{ 'Remote Database Connection'|trans }}</legend>
+            {{ form_row(form.dbhost) }}
+            {{ form_row(form.dbdefault) }}
+            {{ form_row(form.dbuser) }}
+            {{ form_row(form.dbpass) }}
+            {{ form_row(form.dbpass_clear) }}
+            {{ form_row(form.dbport) }}
+            {{ form_row(form.dbretries) }}
+            {{ form_row(form.dbssl) }}
+            {{ form_row(form.dbsslkey) }}
+            {{ form_row(form.dbsslcert) }}
+            {{ form_row(form.dbsslca) }}
+            <p>{{ 'Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa. Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector.'|trans }}</p>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with the numeric collector ID. #}
+            <button type="submit" id="dbtest" formaction="{{ path('collection_collector_connection_test', {id: collector.id}) }}">{{ 'Test Connection'|trans }}</button>
+        </fieldset>
+        {% endif %}
+        {{ form_widget(form.revision) }}
+        <button type="submit">{{ 'Save'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
+        <a href="{{ path('admin_collectors') }}">{{ 'Return'|trans }}</a>
+    {{ form_end(form) }}
+</main>
+{% endblock %}

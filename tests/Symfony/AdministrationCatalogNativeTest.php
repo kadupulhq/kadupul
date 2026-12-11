@@ -17,6 +17,7 @@ use Doctrine\DBAL\DriverManager;
 use Kadupul\Automation\Infrastructure\Persistence\DbalAutomationAdministrationCatalog;
 use Kadupul\DataInput\Infrastructure\Persistence\DbalDataInputAdministrationCatalog;
 use Kadupul\Graphing\Infrastructure\Persistence\DbalGraphingAdministrationCatalog;
+use Kadupul\Graphing\Infrastructure\Persistence\DbalGraphTemplateResizeDefaults;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalIdentityAccessAdministrationCatalog;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
@@ -434,6 +435,30 @@ final class AdministrationCatalogNativeTest extends TestCase
         self::assertSame(['1'], array_map('strval', array_column($page, 'graphs')));
     }
 
+    public function testGraphTemplateHasGraphsHidesTemplatesNoGraphUses(): void
+    {
+        $screen = ListScreen::GraphTemplates;
+        $catalog = $this->catalog($screen);
+        foreach ([[1, 'Busy'], [2, 'Idle'], [3, 'Traffic roll-up']] as [$id, $name]) {
+            $this->insert('graph_templates', ['id' => $id, 'name' => $name]);
+            $this->insert('graph_templates_graph', ['id' => $id, 'graph_template_id' => $id, 'local_graph_id' => 0, 'height' => 100, 'width' => 200]);
+        }
+        foreach ([[1, 1], [2, 1], [3, 3]] as [$id, $template]) {
+            $this->insert('graph_local', ['id' => $id, 'graph_template_id' => $template]);
+        }
+        $names = fn(array $query): array => array_column($catalog->read($screen, ListFilters::fromQuery($screen, $query + ['sort_column' => 'id'])), 'name');
+
+        self::assertSame(['Busy', 'Idle', 'Traffic roll-up'], $names([]));
+        self::assertSame(['Busy', 'Idle', 'Traffic roll-up'], $names(['has_graphs' => 'false']));
+        self::assertSame(['Busy', 'Traffic roll-up'], $names(['has_graphs' => 'true']));
+        // The name search still applies, and a quoted value cannot widen the switch.
+        self::assertSame(['Traffic roll-up'], $names(['has_graphs' => 'true', 'filter' => 'roll']));
+        self::assertSame([], $names(['has_graphs' => 'true', 'filter' => "' OR 1=1 --"]));
+        $page = $catalog->read($screen, ListFilters::fromQuery($screen, ['rows' => '1', 'page' => '2', 'sort_column' => 'id', 'has_graphs' => 'true']));
+        self::assertSame(['Traffic roll-up'], array_column($page, 'name'));
+        self::assertSame(['1'], array_map('strval', array_column($page, 'graphs')));
+    }
+
     public function testPageSizeReadsTheRowsAndUsageSettingsLikeTheOldLists(): void
     {
         $size = new DbalListPageSize($this->database);
@@ -444,6 +469,17 @@ final class AdministrationCatalogNativeTest extends TestCase
         $this->database->update('settings', ['value' => ''], ['name' => 'default_has']);
         $this->database->update('settings', ['value' => '5001'], ['name' => 'num_rows_table']);
         self::assertSame([25, false], [$size->defaultRows(), $size->defaultHasItems()]);
+    }
+
+    public function testResizeDefaultsReadTheNewGraphTemplateSettingsAndFallBackToTheShippedOnes(): void
+    {
+        $defaults = new DbalGraphTemplateResizeDefaults($this->database);
+        self::assertSame(['width' => '700', 'height' => '200', 'image_format' => '3'], $defaults->read());
+        foreach (['default_graph_width' => '900', 'default_graph_height' => '', 'default_image_format' => '1', 'num_rows_table' => '40'] as $name => $value) {
+            $this->insert('settings', ['name' => $name, 'value' => $value]);
+        }
+        // A stored value wins, an empty one is the shipped default, and an unrelated setting is not read.
+        self::assertSame(['width' => '900', 'height' => '200', 'image_format' => '1'], $defaults->read());
     }
 
     /** Fill required columns from actual metadata, never from an invented schema. */

@@ -99,7 +99,7 @@ msgstr "Tsy nahomby ny fanavaozana ny kisary mitambatra. Mety efa voatahiry ny f
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Tsy voamarina ny fikirana kisary mitambatra. Mety efa voatahiry ny fikirana hafa; jereo tsara izany alohan'ny hanandrana indray."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Tsy voatahiry ireo singa mitambatra. Mety efa voatahiry ny fikirana kisary hafa; jereo tsara izany alohan'ny hanandrana indray."
 
@@ -107,14 +107,14 @@ msgstr "Tsy voatahiry ireo singa mitambatra. Mety efa voatahiry ny fikirana kisa
 msgid "Align"
 msgstr "Fampifanitsiana"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Singa Rehetra"
 
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Na inona na inona"
 
@@ -126,26 +126,23 @@ msgstr "Ampifandraiso ny Kisary"
 msgid "Associate with Aggregate"
 msgstr "Ampifandraiso amin'ny Kisary mitambatra"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Aoka ihany"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
+#: lib/html_tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Diovy"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Diovy ny Sivana"
 
@@ -181,10 +178,9 @@ msgstr "Tsindrio ny 'Tohizo' raha hanala ny fifandraisan'ireto Kisary manaraka i
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Tsindrio ny 'Tohizo' raha hametraka ireto Kisary mitambatra manaraka ireto ao ambanin'ny Sampan-kazo."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Tohizo"
 
@@ -200,20 +196,18 @@ msgstr "Avadiho ho Kisary tsotra"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Mamoròna Kisary mitambatra vaovao avy amin'ireo Kisary mitambatra"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Voafaritra mialoha"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Fafao"
 
@@ -225,7 +219,7 @@ msgstr "Fafao ny Kisary"
 msgid "Destination Branch:"
 msgstr "Sampana haleha:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Antsipiriany"
 
@@ -237,11 +231,10 @@ msgstr "Esory ny fifandraisan'ny Kisary"
 msgid "Disassociate with Aggregate"
 msgstr "Esory ny fifandraisana amin'ny Kisary mitambatra"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php user_admin.php
 msgid "Go"
 msgstr "Alefaso"
 
@@ -257,7 +250,7 @@ msgstr "Lohatenin'ny Kisary"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Kisary"
 
@@ -265,9 +258,8 @@ msgstr "Kisary"
 msgid "Hide Item Details"
 msgstr "Afeno ny Antsipirian'ny Singa"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -288,7 +280,7 @@ msgstr "Mba hamindrana ireto Kisary mitambatra eto ambany ireto hampiasa Modely 
 msgid "Included in Aggregate"
 msgstr "Tafiditra ao amin'ny Fitambarana"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Singa"
 
@@ -304,10 +296,9 @@ msgstr "Afindrao ny Kisary mitambatra hampiasa Modely"
 msgid "New Aggregate"
 msgstr "Kisary mitambatra vaovao"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Tsia"
 
@@ -323,8 +314,8 @@ msgstr "Tsy Nahitana Kisary"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_form.php lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Tsy misy"
 
@@ -353,7 +344,7 @@ msgstr "Apetraho ao amin'ny Hazo (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Tsindrio azafady ny 'Miverena' raha hanohy."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Sanda fanoloana tovona"
 
@@ -376,25 +367,23 @@ msgstr "Anaran'ny tatitra"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_tree_rules.php graphs.php
 #: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Miverena"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php settings.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Fikarohana"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Apetraho/Havaozy ny Sivana"
 
@@ -406,15 +395,14 @@ msgstr "Asehoy"
 msgid "Show Item Details"
 msgstr "Asehoy ny antsipirian'ny singa"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Habe"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Lasitra"
 
@@ -446,8 +434,7 @@ msgstr "Tsy misy Modely kisary mitambatra voafaritra amin'izao fotoana izao ho a
 msgid "Timespan"
 msgstr "Fari-potoana"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Fitambarany"
 
@@ -459,10 +446,10 @@ msgstr "Atsaharo ny fomba famahana olana ho an'ny Kisary"
 msgid "Turn On Graph Debug Mode"
 msgstr "Velomy ny fomba famahana olana ho an'ny Kisary"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Eny"
 
@@ -470,7 +457,7 @@ msgstr "Eny"
 msgid "You currently have no reports defined."
 msgstr "Tsy manana tatitra voafaritra ianao amin'izao fotoana izao."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Azonao ampiasaina ireo sanda fanoloana ireo ho an'ny Tovona ao amin'ny Kisary mitambatra"
 
@@ -478,70 +465,6 @@ msgstr "Azonao ampiasaina ireo sanda fanoloana ireo ho an'ny Tovona ao amin'ny K
 #, php-format
 msgid "[edit: %s]"
 msgstr "[ovaina: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Lasitra Fitambarana [fanovana: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Lasitra Fitambarana [vaovao]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Tsy hita ny Lasitra Fitambarana."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Lasitra Fitambarana"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Tsy azo Fafana ny Lasitra Fitambarana ampiasaina.  Ny hoe ampiasaina dia midika fa tondroin'ny Fitambarana iray."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Tsy nahomby ny fanavaozana ny kisary mitambatra. Mety efa voatahiry ny fikirana ny lasitra; jereo aloha ireo vao manandrana indray."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Tsy voamarina ny fikirana ny lasitra mitambatra. Jereo ny fikirana kisary vao manandrana indray."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Azo Fafana"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Lasitra Kisary"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Kisary Mampiasa"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Manana Kisary"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Tsy Nahitana Lasitra Fitambarana"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Lohatenin'ny Lasitra"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Lasitra"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -615,7 +538,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "Ampidiro azafady ny tenimiafina Kadupul vaovao."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Tahirizo"
 
@@ -753,12 +676,12 @@ msgid "Email Address"
 msgstr "Adiresy mailaka"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Anarana feno"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "Ankapobeny"
 
@@ -848,8 +771,7 @@ msgstr "Hanova ny fikirana fitsipika"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Mandeha"
 
@@ -944,6 +866,166 @@ msgstr "Fifidianana fitsipiky ny hazo [fanovana: %s]"
 msgid "Added manually through device automation interface."
 msgstr "Nampiana tanana tamin'ny alalan'ny seha-pandeha ho azy ho an'ny fitaovana."
 
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "Voafafa tanteraka ny antontanisan'ny loharanon-drakitra."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Mamela ny mpitantana hijery ny tatitry ny mpampiasa. Afaka manivana sy manondrana ny tatitra ihany koa ny mpitantana."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Mamela ny mpitantana hikojakoja ireo mpandray fampandrenesana SNMP."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Fitaovana fanampiny ho an'ny Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Diovy ny diarin'ny mpampiasa"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Fitaovana fanampiny ho an'ny antontan'isan'ny Loharanon-drakitra"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Fitaovan'ny Rafitra Kadupul"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Pejy fanohanana ara-teknika ho an'ny Kadupul. Ampiasain'ny mpamorona sy ny mpiasan'ny fanohanana ara-teknika hanampiana amin'ny olana ao amin'ny Kadupul. Tafiditra ao ny fanamarinana ireo olan'ny fikirana mahazatra."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Fitantanana ny firaketana"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "FANAMARIHANA: Amin'ny rafitra lehibe, mety haharitra minitra maromaro ka hatramin'ny ora maro vao vita ity baiko ity ka tsy tokony halefa avy ao amin'ny sahan'ny Kadupul. Azonao atao ny mandefa fotsiny ny 'php -q cli/rebuild_poller_cache.php --help' ao amin'ny baikon'ny rafitra raha mila fanazavana fanampiny."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Fitantanana ny tahiry vonjimaikan'ny Poller"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Fafao tanteraka ny antontan'isan'ny Loharanon-drakitra"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Diovy ny diarin'ny fampahafantarana"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "Fitaovana fanampiny ho an'ny RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "Mpanamarina rakitra RRD"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "Mpanadio rakitra RRD"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Amboary indray ny tahiry vonjimaikan'ny Poller"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Amboary indray ny tahiry vonjimaikan'ny loharano"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Amboary indray ny tahiry vonjimaikan'ny mpandraharaha SNMP"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "Fitaovana fanampiny ho an'ny mpandraharaha SNMP"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "Mpandray fampahafantarana SNMP"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Fanohanana ara-teknika"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "Mitahiry ny fampahalalana voaangona avy amin'ireo karazana fampidirana fangatahana angona ny tahiry vonjimaikan'ny fangatahana angona. Azo ampiasaina ao amin'ny faritra soratry ny Kisary ho an'ny fanazavana, marika mitsangana, ary GPRINT sy ao amin'ny CDEF ireo sanda avy amin'ireo saha ireo."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Ny Tati-nitrangan'ny Kadupul dia mitahiry antontan'isa, fahadisoana ary hafatra hafa arakaraka ny fikirana rafitra. Azo ampiasaina izany fampahalalana izany mba hamantarana ny olana amin'ny mpanangona sy ny fampiharana."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "Hovorina indray ny tahiry vonjimaikan'ny Poller raha misafidy ity safidy ity ianao. Aza ampiasaina ity safidy ity raha tsy misy fahasimban'ny tahirin-kevitra ary sendra olana ianao taorian'izay nefa efa nandefa ny fitaovana fanamboarana ny tahirin-kevitra. Etsy an-danin'izany, raha manana olana amin'ny Fitaovana iray manokana ianao dia tahirizo indray fotsiny izany Fitaovana izany mba hanamboarana indray ny tahiry vonjimaikan'ny Poller-ny. Misy ihany koa ny baiko mitovy amin'izany ao amin'ny tsipika baiko (CLI) izay soso-kevitra ho an'ny rafitra lehibe."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "Hodiovina ary hoforonina indray ny tahiry vonjimaikan'ny SNMP raha misafidy ity safidy ity ianao. Mariho fa mila fandalovan'ny Poller iray hafa vao tafaverina tanteraka ny tahiry vonjimaikan'ny SNMP."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Ity no angona ampitaina amin'ny Poller isaky ny mandeha izy. Tanterahina na adika avy eo izany angona izany ary alefa any amin'ny rakitra RRD ny vokatra mba hanaovana kisary na any amin'ny tahirin-kevitra mba haseho."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Ity safidy ao amin'ny menio ity dia ahafahanao mijery ireo hetsika farany nokarakarain'ny mpandraharaha SNMP mifandraika amin'ireo mpandray fampandrenesana voasoratra anarana."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Ity safidy ao amin'ny menio ity dia ahafahanao mijery ireo fikirana Boost samihafa sy ny antontan'isa mifandraika amin'ny fanamboarana Boost mandeha amin'izao fotoana izao."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Ity safidy ao amin'ny menio ity dia hamafa tanteraka ny antontan'isan'ny Loharanon-drakitra rehetra misy ao amin'ny tahirin-kevitra. Raha alefa ny antontan'isan'ny Loharanon-drakitra dia hanomboka hanangona indray amin'ny fandalovan'ny mpanangona angona manaraka izany."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Mampiseho ireo singa rehetra karakarain'ny mpandraharaha SNMP izany."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Ampiasao ity fitaovana ity hanehoana ireo olana momba ny rakitra RRD tsy hita na sanda tsy hita ao amin'ny rakitra RRD. Mila mampiasa ny rrdcheck ao amin'ny Fanamboarana->Fikirana->Angona ianao"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Jereo ny toetry ny Boost"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Hijery ny tahiry vonjimaika fangatahan-drakitra"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Jereo ny tahiry vonjimaikan'ny mpanangona"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Hijery ny tahiry vonjimaika SNMP Agent"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Hijery ny diarin'ny fampandrenesana SNMP Agent"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Hijery ny diarin'ny mpampiasa"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Rehefa mampiasa Mpanangona Angona maromaro ao amin'ny Kadupul, dia miezaka mitazona ny toetry ny rakitra fototra amin'ny Mpanangona Angona rehetra ny Kadupul. Tafiditra ao daholo ny rakitra fototry ny tranonkala sy ny fanitarana tsy misy ifandraisany amin'ny fametrahana. Rehefa manery fanarenana ny Tahiry vonjimaikan'ny loharano ianao, dia hodiovin'ny Kadupul ny Tahiry vonjimaikan'ny loharano an-toerana, ary haveriny aorina amin'ny fanombohan'ny mpanangona voalahatra manaraka. Hahatonga ny Mpanangona Angona Lavitra rehetra hanamarina indray ny fifanarahan'ny rakitry ny tranonkala sy ny fanitarany izany."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Rehefa mamafa Loharanon-drakitra avy ao amin'ny Kadupul ianao, dia tsy voafafa ho azy ny RRDfiles mifandraika aminy. Ampiasao ity fitaovana ity hanamorana ny famafana ireo rakitra tranainy ireo."
+
 #: cactid.php
 msgid "Kadupul System Notice"
 msgstr "Fampahafantarana avy amin'ny rafitra Kadupul"
@@ -961,12 +1043,12 @@ msgstr "Fampahafantarana: Kadupul Daemon PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "FAMPITANDREMANA: Kadupul Daemon PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Tsy nahomby ny fitahirizana ny fikirana ho any amin'ny Mpanangona angona %d."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Nodinganina ny fitahirizana ny fikirana ho any amin'ny Mpanangona angona %d noho ny heartbeat."
@@ -1246,13 +1328,11 @@ msgid "White List Verification Succeeded."
 msgstr "Nahomby ny fanamarinana ny lisitra fotsy."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d Minitra"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d segondra"
@@ -1279,8 +1359,8 @@ msgid "Aggregates"
 msgstr "Kisary mitambatra"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
+#: user_admin.php
 msgid "All"
 msgstr "Rehetra"
 
@@ -1362,12 +1442,12 @@ msgstr "Singan'ny loharanon-drakitra %s"
 msgid "Data Source Item Fields"
 msgstr "Sahan'ny singan'ny loharanon-drakitra"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Anaran'ny loharanon-drakitra"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Loharanon-drakitra"
 
@@ -1393,6 +1473,10 @@ msgstr "Fisafidianana lasitry ny loharanon-drakitra [fanovana: %s]"
 msgid "Data Template Selection [new]"
 msgstr "Fisafidianana lasitry ny loharanon-drakitra [vaovao]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "Azo Fafana"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1413,12 +1497,11 @@ msgstr[1] "Fafao ireo <strong>Kisary</strong> rehetra izay manondro ireto Lohara
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "Fitaovana"
 
-#: data_sources.php include/global_arrays.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disable"
 msgstr "Atsaharo"
 
@@ -1434,8 +1517,8 @@ msgstr "Atsaharo ny loharanon-drakitra."
 
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "Tsy mandeha"
 
@@ -1453,8 +1536,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Ovao ny kisary: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "Alefaso"
 
@@ -1545,8 +1627,7 @@ msgid "Selected Data Template"
 msgstr "Lasitry ny loharanon-drakitra voafidy"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php pollers.php
-#: user_admin.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Toe-javatra"
 
@@ -1682,7 +1763,7 @@ msgstr "Tsy azo fafana ny Modely angona izay ampiasaina. Ny hoe ampiasaina dia m
 msgid "Delete Data Template(s)"
 msgstr "Fafao ny lasitry ny loharanon-drakitra"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Ataovy dika mitovy"
 
@@ -1755,7 +1836,7 @@ msgstr "Tsy mandeha ity sanda ity satria avy amin'ny fitaovana izy ary vakiana i
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Tsy mandeha ity sanda ity satria na avy amin'ny fitaovana izy na avy amin'ny zavatra manokana Fangatahana angona izay manara-maso ny fifandraisana manan-danja amin'ny Fangatahana angona."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Endriky ny lohateny:"
 
@@ -1861,160 +1942,6 @@ msgstr "Tsy azo anoratana ny lahatahiry fitahirizana sary vonjimaika (Image Cach
 msgid "Thumbnails"
 msgstr "Sary kely"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Ovao ny Fikirana"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Mariho ity boaty ity raha tianao havela ny Mpampiasa hanolo ny sanda eo ankavanana mandritra ny famoronana Kisary."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Tsindrio ny 'Tohizo' hamafana ireto Modely kisary ireto. Ny Kisary rehetra mifandray amin'ireo Modely ireo dia ho lasa Kisary mahaleo tena."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Tsindrio ny 'Tohizo' handikana ireto Modely kisary ireto. Azonao atao ny manova ny endriky ny lohateny ho an'ireo Modely kisary vaovao raha tianao."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Tsindrio ny 'Tohizo' hanaovana Fampifanarahana tanteraka eo amin'ny Kisary sy ireo Modely kisary voafantina. Raha toa ka tsy mifanaraka amin'ny Modely kisary fotsiny ny Singan'ny Kisary, andramo aloha ny safidy Ampifanaraho haingana ny Kisary satria mandany fotoana kely kokoa izany. Ilaina ity fiasa ity raha manana Kisary avy amin'ny endrika samihafa amin'ny Modely kisary iray ianao ka tianao hitovy endrika daholo izy rehetra."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Tsindrio ny 'Tohizo' hanaovana Fampifanarahana haingana ny Kisary ho an'ireto Modely kisary ireto. Ampiasao ity safidy ity raha manana Singan'ny Kisary tsy mifanaraka amin'ny Modely kisary ny Kisarinao. Raha tsy mandeha ity safidy ity, ampiasao ny safidy Ampifanaraho tanteraka ny Kisary, izay mila fotoana bebe kokoa vao vita."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Tsindrio ny 'Tohizo' hanovana ny haben'ireto Modely kisary sy Kisary ireto araka ny Haavo sy ny Sakany eto ambany. Ny sanda mahazatra eto ambany dia voatahiry ao amin'ny Fikirana."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Fafao ny Modely kisary"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Adikao ny Modely kisary"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Ampifanaraho tanteraka ny Kisary"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Haavon'ny Kisary"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Fampidirana singan'ny Kisary"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Singan'ny Modely kisary [fanovana: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Anaran'ny Lasitra Kisary"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Safidin'ny Modely kisary"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Modely kisary [fanovana: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Modely kisary [vaovao]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Tsy hita ny Modely kisary."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Modely kisary"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Tsy azo fafana ny Lasitra kisary efa ampiasaina. Ny hoe ampiasaina dia midika fa misy Kisary mampiasa azy."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Sakan'ny Kisary"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Endriky ny sary"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Anarana"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Tsy nahitana Lasitra kisary"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Tsy misy fampidirana"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Ampifanaraho haingana ny Kisary"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Ovao ny haben'ny Modely kisary voafantina"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Ny fampifanarahana ny Modely kisary '%s' dia nahitana fanamboarana %s!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Ny fampifanarahana ny Modely kisary '%s' dia tsy nahitana fanamboarana."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Ampifanaraho amin'ny Modely kisary ny Kisary"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Ny endriky ny sary mahazatra ho an'ny Kisary vokarina."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Ny habe mahazatra ho an'ny Kisary vokarina."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Ny ID anatiny ho an'ity Lasitra kisary ity. Ilaina amin'ny fanaovana asa mandeha ho azy na ny fikarohana lesoka."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Ny anaran'ity Lasitra kisary ity."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Ny isan'ny Kisary mampiasa ity Lasitra kisary ity."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Ny marika mitsangana ho an'ny Kisary vokarina."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Marika mitsangana"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Sal.:"
@@ -2039,6 +1966,10 @@ msgstr "Avo indr.:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Iva indr.:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2146,7 +2077,7 @@ msgstr "[ Lisitra kisary manokana ampiharina - Sivana AVY AMIN'NY Lisitra ]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Lisitra kisary manokana ampiharina - Sivana avy amin'ny Lisitra ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Daty"
 
@@ -2193,6 +2124,10 @@ msgstr "Lohateny"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Fitambaran'ny andalana"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Marika mitsangana"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2350,6 +2285,11 @@ msgstr "Fitantanana kisary [ Tsy miorina amin'ny fitaovana ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Loharanon'ny kisary"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Lasitra Kisary"
 
 #: graphs.php
 #, php-format
@@ -2526,6 +2466,15 @@ msgstr "Avy eo ianao dia afaka mahazo fampahalalana bebe kokoa."
 msgid "Graph Template Based"
 msgstr "Miorina amin'ny môdelin-kisary"
 
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Anaran'ny Lasitra Kisary"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Modely kisary"
+
 #: graphs_new.php
 msgid "Graph Types"
 msgstr "Karazan-kisary"
@@ -2548,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Kisary vaovao ho an'ny [ Fitaovana rehetra ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Andalana"
 
@@ -2888,6 +2837,10 @@ msgid "Aggregate"
 msgstr "Fitambarana"
 
 #: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Lasitra Fitambarana"
+
+#: include/global_arrays.php
 msgid "Alert Incidents"
 msgstr "Trangam-pampitandremana"
 
@@ -2997,7 +2950,7 @@ msgstr "Fampandehanana ho azy"
 msgid "Base Graph Order"
 msgstr "Filaharan'ny kisary fototra"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Satan'ny Boost"
 
@@ -3056,10 +3009,6 @@ msgstr "Klasika"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Diovy ny diarin'asa"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Diovy ny diarin'ny mpampiasa"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3202,7 +3151,7 @@ msgstr "Tsy hita ny mpanangona rakitra raha nanandrana nampifanaraka"
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "Nampifanarahana ny mpanangona rakitra ho amin'ny fiasana tsy misy tambajotra"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "Mpanangona angona"
 
@@ -3343,8 +3292,8 @@ msgstr "Navaozina ny modely fitaovana. Tsarovy ny mampifanaraka ny fitaovana mba
 msgid "Device Templates"
 msgstr "Lasitra Fitaovana"
 
-#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Fitaovana"
 
@@ -3506,6 +3455,10 @@ msgstr "Alemana"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Kisary"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Fampidirana singan'ny Kisary"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -3842,10 +3795,6 @@ msgstr "Tanisao ny rakitra tsy ampiasaina"
 #: include/global_arrays.php
 msgid "Load Balancer"
 msgstr "Mpizara enta-mavesatra"
-
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "Fitantanana ny firaketana"
 
 #: include/global_arrays.php
 msgid "Log Viewing"
@@ -4230,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4303,7 +4252,7 @@ msgstr "Vita soa aman-tsara ny fitehirizana. Nadika tany amin'ireo mpanangona ra
 msgid "Script Query"
 msgstr "Fanontaniana script"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Mpizara Script"
 
@@ -4445,10 +4394,6 @@ msgstr "TCP Ping mihidy"
 msgid "Take Ownership"
 msgstr "Raiso ny fizakana"
 
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Fanohanana ara-teknika"
-
 #: include/global_arrays.php
 msgid "Telco Related"
 msgstr "Mifandraika amin'ny fifandraisan-davitra"
@@ -4456,6 +4401,11 @@ msgstr "Mifandraika amin'ny fifandraisan-davitra"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Mpanova lasitra"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Lasitra"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -4611,7 +4561,7 @@ msgstr "Tsy voatendry"
 msgid "Unexpected error occurred"
 msgstr "Nisy hadisoana tsy nampoizina nitranga"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Tsy voafetra"
 
@@ -4712,33 +4662,13 @@ msgstr "Kinova %d"
 msgid "Vietnamese"
 msgstr "Vietnamiana"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Hijery ny tahiry vonjimaika fangatahan-drakitra"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Hijery ny diarin'asa"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Jereo ny tahiry vonjimaikan'ny mpanangona"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "Hijery ny tahiry vonjimaika SNMP Agent"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Hijery ny diarin'ny fampandrenesana SNMP Agent"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Hijery ny mpandray fampandrenesana SNMP"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Hijery ny diarin'ny mpampiasa"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -5113,7 +5043,7 @@ msgstr "Adiresy mailaka azo anatonana ny Mpampiasa."
 msgid "Any named color should be read only."
 msgstr "Ny loko rehetra manana anarana dia tokony ho vakina ihany."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Sehatra fanamarinana"
 
@@ -5328,7 +5258,7 @@ msgid "Default Timespan"
 msgstr "Elanelam-potoana tsotra"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: managers.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Famaritana"
 
@@ -5421,7 +5351,7 @@ msgstr "ID ivelany"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Famantarana ivelany hampifandraisana ny angon-drakitra Kadupul amin'ny rafitra fanaraha-maso ivelany."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Anaran'ny saha"
 
@@ -5514,7 +5444,7 @@ msgstr "Safidin'ny makarakara"
 msgid "Header Type"
 msgstr "Karazana lohateny"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Heartbeat"
 
@@ -5526,8 +5456,8 @@ msgstr "Haavo (--height)"
 msgid "Hex Value"
 msgstr "Sanda Hex"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "Anaran'ny mpampiantrano"
 
@@ -5704,6 +5634,11 @@ msgstr "Fisehoana maromaro"
 msgid "Must Change Password at Next Login"
 msgstr "Tsy maintsy manova tenimiafina amin'ny fidirana manaraka"
 
+#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
+#: user_domains.php
+msgid "Name"
+msgstr "Anarana"
+
 #: include/global_form.php
 msgid "New Profile"
 msgstr "Mombamomba vaovao"
@@ -5720,7 +5655,7 @@ msgstr "Tsy misy fampifanarahana makarakara (--no-gridfit)"
 msgid "Not Selected"
 msgstr "Tsy voafidy"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "Fanamarihana"
 
@@ -6328,7 +6263,7 @@ msgstr "Ny fampiasana ny Fomba fironana dia mampalefaka ny endriky ny kisary sai
 msgid "VDEF Function"
 msgstr "Fiasan'ny VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Sandany"
 
@@ -6436,7 +6371,7 @@ msgstr "Tsanganana %d"
 msgid "%d High/Low Samples"
 msgstr "Santionany Ambony/Ambany %d"
 
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d Minitra"
@@ -7233,7 +7168,7 @@ msgstr "Ampidiro ny Adiresy IP DNS voalohany hampiasaina amin'ny fikarohana mive
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Ampidiro ny Adiresy IP DNS faharoa hampiasaina amin'ny fikarohana miverina (reverse lookups)."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Fahadisoana"
 
@@ -7537,7 +7472,7 @@ msgstr "Raha misafidy ity safidy ity ianao, i Kadupul dia hijery ny vokatra miho
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Raha te hampiato tanteraka ny fizotry ny poller ianao dia esory ny marika amin'ity boaty ity."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Fitahirizana sary vonjimaika"
 
@@ -8017,11 +7952,11 @@ msgstr "Lohamilina mpanelanelana RRDtool"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "Lohamilina mpanelanelana RRDtool - Fiandry"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "Kinovan'ny RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "Diantanana RSA"
 
@@ -8393,7 +8328,7 @@ msgstr "Esory ny anaran-tsehatra amin'ny lisitry ny Fitaovana"
 msgid "Structure RRDfile Paths"
 msgstr "Fandrafetana ny lalan'ny rakitra RRD"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Famintinana"
 
@@ -9102,7 +9037,7 @@ msgstr "Isan-jaton'ny Variance"
 msgid "Visual"
 msgstr "Fisehoana"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Fampitandremana"
 
@@ -9315,7 +9250,7 @@ msgstr "Fitsipika famoronana hazo (Fitaovana)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Fitsipika famoronana hazo (Kisary)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Famaritana ny Fitaovana"
 
@@ -9331,7 +9266,7 @@ msgstr "Satan'ny fitaovana"
 msgid "Device Template Name"
 msgstr "Anaran'ny Lasitra Fitaovana"
 
-#: lib/api_automation.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Down"
 msgstr "Tsy mandeha"
 
@@ -9425,7 +9360,7 @@ msgstr "Endrika"
 msgid "Propagate Change"
 msgstr "Ampielezo ny fanovana"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "Eo am-piverenana"
 
@@ -9456,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "Tsy misy zavatra mifanaraka amin'ity fitsipika ity."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Karazana"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Tsy fantatra"
 
@@ -9665,7 +9599,7 @@ msgstr "%s Bytes"
 msgid "%s KBytes"
 msgstr "%s KBytes"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MBytes"
@@ -9682,7 +9616,7 @@ msgstr " - Mpitantana tsy misy sivana"
 msgid " - Admin view"
 msgstr " - Fijerin'ny Mpitantana"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI NOTE: Nodiovina avy amin'ny Sehatra Fitantanana Web ny Diarin-drakitra Kadupul."
@@ -9699,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Tsindrio ny 'Tohizo' hanadiovana tanteraka ny Rakitra Diarin-drakitra.<br><br><br>Fanamarihana: Raha napetraka amin'ny Kadupul sy Syslog ny fanaovana diarin-drakitra, dia hijanona ao amin'ny Syslog ny fampahalalana ao amin'ny diarin-drakitra."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Fikarohana hadisoana"
 
@@ -9715,7 +9649,7 @@ msgstr "Fisehoana"
 msgid "Does Not Match"
 msgstr "Tsy mifanaraka"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Soritra"
 
@@ -9723,7 +9657,7 @@ msgstr "Soritra"
 msgid "Errors++"
 msgstr "Hadisoana++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Rakitra"
 
@@ -9731,7 +9665,7 @@ msgstr "Rakitra"
 msgid "Head Lines"
 msgstr "Andalana voalohany"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Sivan'ny diaria"
 
@@ -9749,7 +9683,7 @@ msgstr "Tatitra [Fitambaran'ny andalana: %d %s - Tsy misy sivana]"
 msgid "Matches"
 msgstr "Mifanaraka"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Vaovao indrindra aloha"
 
@@ -9757,15 +9691,15 @@ msgstr "Vaovao indrindra aloha"
 msgid "Non Stats"
 msgstr "Tsy antontan'isa"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Tranainy indrindra aloha"
 
-#: lib/clog_webapi.php managers.php
+#: lib/clog_webapi.php
 msgid "Purge"
 msgstr "Diovy tanteraka"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Diovy ny diaria"
 
@@ -9773,16 +9707,15 @@ msgstr "Diovy ny diaria"
 msgid "Recaches"
 msgstr "Famerenana tahiry vonjimaika"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "Havaozina"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "Antso SQL"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Antontan'isa"
 
@@ -9790,7 +9723,7 @@ msgstr "Antontan'isa"
 msgid "System Device"
 msgstr "Fitaovan'ny rafitra"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Andalana farany"
 
@@ -10382,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "Fomba: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: pollers.php user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "Tsy misy"
 
@@ -10619,11 +10552,11 @@ msgstr "Akatony"
 msgid "Compact Mode"
 msgstr "Fomba mirindra"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "Tsy nahomby ny fifandraisana"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "Nahomby ny fifandraisana"
 
@@ -10692,7 +10625,7 @@ msgstr "Ampidiro ny fanehoana mahazatra"
 msgid "Enter a search term"
 msgstr "Ampidiro ny teny karohina"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "Ampidiro ny teny fanalahidy"
 
@@ -10768,7 +10701,7 @@ msgstr "Fanesorana isaky ny RRA"
 msgid "Light Color Mode"
 msgstr "Fomba loko mazava"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "Rakitra tatitra"
 
@@ -10909,7 +10842,7 @@ msgstr "Fiviliana manara-penitra"
 msgid "Standard Mode"
 msgstr "Fomba mahazatra"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "Modely voafidy"
 
@@ -10933,7 +10866,7 @@ msgstr "Mari-potoana"
 msgid "Use System Color"
 msgstr "Ampiasao ny lokon'ny rafitra"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Mpampiasa"
 
@@ -11103,7 +11036,7 @@ msgstr "Singan-kisary [Modely: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Kisary [Modely: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Elanelam-potoana"
 
@@ -11330,6 +11263,10 @@ msgid "Graph Columns"
 msgstr "Tsanganana kisary"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Haavon'ny Kisary"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Kisary misy rohy"
 
@@ -11348,6 +11285,10 @@ msgstr "Hazon-kisary"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Sampan'ny Hazon-kisary"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Sakan'ny Kisary"
 
 #: lib/html_reports.php
 #, php-format
@@ -11931,7 +11872,7 @@ msgstr "Safidio ity ho an'ny toerana voalohany (Primary)."
 msgid "Cli"
 msgstr "CLI"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Fandaharana soratra"
 
@@ -12077,7 +12018,7 @@ msgstr "HADISOANA: Tsy hita ny rakitra fanavaozana ilaina ho an'ny v%s."
 msgid "EXAMPLE:"
 msgstr "OHATRA:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Motera"
 
@@ -12273,7 +12214,7 @@ msgstr "Tena soso-kevitra mafy ny hanavaozanao ny config.php mba hampandehanana 
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Ireo fomba fampidirana rakitra Kadupul izay miantso script dia azo hararaotina amin'ny fomba ahafahan'ny olona tsy mpitantana manimba ireo rakitra ananan'ny kaontin'ny poller, ary raha toa ka misy olona mampandeha ny poller Kadupul amin'ny maha-root azy, dia mety hanimba ny rafitra fiasana izany ka ahafahan'ny mpanafika manararaotra ny fotodrafitrasanao."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Kinova Kadupul"
 
@@ -12574,7 +12515,7 @@ msgstr "Tsy azo soratana ny loharano"
 msgid "Restart Required"
 msgstr "Ilaina ny famerenana mandefa"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Endriky ny andalana"
 
@@ -12654,7 +12595,7 @@ msgstr "Tabilao"
 msgid "Template Setup"
 msgstr "Fametrahana modely"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "Andramo ny fifandraisana"
 
@@ -12854,7 +12795,7 @@ msgstr "Fanavaozana avy amin'ny <strong>%s</strong> mankany amin'ny <strong>%s</
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Manavao avy amin'ny v%s (DB %s) ho amin'ny v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "FAMPITANDREMANA:"
 
@@ -13465,6 +13406,27 @@ msgstr "tsy misy"
 #: lib/schema_repair_integrity.php
 msgid "Forward schema repair could not be confirmed. Review the target schema and installer privileges before retrying."
 msgstr "Tsy voamarina ny fanamboarana mandroso ny rafitra angon-drakitra. Jereo ny rafitra lasibatra sy ny alalan'ny mpametraka alohan'ny hanandramana indray."
+
+#: lib/settings_worker.php
+#, php-format
+msgid "Kadupul Settings (%s)%s"
+msgstr "Fikirana Kadupul (%s)%s"
+
+#: lib/settings_worker.php
+msgid "NOTE: Path Settings on this Tab are only saved locally!"
+msgstr "FANAMARIHANA: An-toerana ihany no itahirizana ny fikirana lalana amin'ity takelaka ity!"
+
+#: lib/settings_worker.php
+msgid "Poller Interval must be less than Cron Interval"
+msgstr "Ny elanelam-potoanan'ny Poller dia tsy maintsy kely kokoa noho ny elanelam-potoanan'ny Cron"
+
+#: lib/settings_worker.php
+msgid "Send a Test Email"
+msgstr "Mandefasa mailaka andrana"
+
+#: lib/settings_worker.php
+msgid "Test Email Results"
+msgstr "Valin'ny mailaka andrana"
 
 #: lib/snmp.php
 #, php-format
@@ -14126,7 +14088,7 @@ msgstr "Fivoahana amin'ny Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Akatony azafady ny mpitety tranonkalanao na %sMidira indray%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Kinova %s"
@@ -14142,130 +14104,6 @@ msgstr "Navoaka tao amin'ny Kadupul ianao noho ny fahataperan'ny fe-potoanan'ny 
 #: logout.php
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "Navoaka tao amin'ny Kadupul ianao noho ny fampiantoana ny kaonty."
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s Mpandray fampahafantarana"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "Tsindrio ny 'Tohizo' hamafana ity Mpandray fampahafantarana manaraka ity"
-msgstr[1] "Tsindrio ny 'Tohizo' hamafana ireto Mpandray fampahafantarana manaraka ireto"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "Tsindrio ny 'Tohizo' hanajanonana ny fandefasana ireto Zavatra fampahafantarana manaraka ireto any amin'ity Mpandray fampahafantarana ity."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "Tsindrio ny 'Tohizo' hanajanonana ity Mpandray fampahafantarana manaraka ity"
-msgstr[1] "Tsindrio ny 'Tohizo' hanajanonana ireto Mpandray fampahafantarana manaraka ireto"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "Tsindrio ny 'Tohizo' handefasana ity Mpandray fampahafantarana manaraka ity"
-msgstr[1] "Tsindrio ny 'Tohizo' handefasana ireto Mpandray fampahafantarana manaraka ireto"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "Tsindrio ny 'Tohizo' handefasana ireto Zavatra fampahafantarana manaraka ireto any amin'ity Mpandray fampahafantarana ity."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "Ajanony ny Zavatra fampahafantarana"
-
-#: managers.php
-msgid "Id"
-msgstr "Famantarana"
-
-#: managers.php
-msgid "Kind"
-msgstr "Karazana"
-
-#: managers.php utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: managers.php utilities.php
-msgid "Max-Access"
-msgstr "Fidirana ambony indrindra"
-
-#: managers.php
-msgid "Monitored"
-msgstr "Arahi-maso"
-
-#: managers.php utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Tsy misy fidirana ao amin'ny diarin'ny fampahafantarana SNMP"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "Tsy misy Mpandray fampahafantarana SNMP"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "Tsy misy fampahafantarana SNMP"
-
-#: managers.php utilities.php
-msgid "Notification"
-msgstr "Fampahafantarana"
-
-#: managers.php
-msgid "Notifications"
-msgstr "Fampahafantarana"
-
-#: managers.php utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: managers.php utilities.php
-msgid "Purge Notification Log"
-msgstr "Diovy ny diarin'ny fampahafantarana"
-
-#: managers.php
-msgid "Receivers"
-msgstr "Mpandray"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "Mpandray fampahafantarana SNMP [fanovana: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "Mpandray fampahafantarana SNMP [vaovao]"
-
-#: managers.php utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "Mpandray fampahafantarana SNMP"
-
-#: managers.php utilities.php
-msgid "Severity"
-msgstr "Hamafiny"
-
-#: managers.php
-msgid "Severity Level"
-msgstr "Haavon'ny hamafiny"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "Lany daty ity taratasy fenoina ho an'ny Mpandray Fampandrenesana SNMP ity. Sokafy indray ilay mpandray ary ampiasao ny endriny ankehitriny."
-
-#: managers.php utilities.php
-msgid "Time"
-msgstr "Fotoana"
-
-#: managers.php utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "Tsy maintsy misafidy zavatra fampahafantarana iray farafahakeliny ianao."
 
 #: plugins.php
 #, php-format
@@ -14339,421 +14177,6 @@ msgstr "FAMPITANDREMANA: Tsy an-tserasera na eo am-panarenana ny tahiry angona f
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "FAMPITANDREMANA: Nahitana fihoaram-potoana tamin'ny Poller Boost, mety ho nisy fahasimban'ny Boost Poller"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "Salan'isa/Farany ambony"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "Fafao ny antontan'isa"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "Fafao ny antontan'isan'ny mpanangona angona"
-msgstr[1] "Fafao ny antontan'isan'ireo mpanangona angona"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "Tsindrio ny 'Tohizo' hamafana ny antontan'isan'ny mpanangona angona ho an'ny mpanangona angona."
-msgstr[1] "Tsindrio ny 'Tohizo' hamafana ny antontan'isan'ny mpanangona angona ho an'ireo mpanangona angona."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "Tsindrio ny 'Tohizo' hampifanarahana ny mpanangona angona lavitra ho an'ny fampiasana tsy an-tserasera."
-msgstr[1] "Tsindrio ny 'Tohizo' hampifanarahana ireo mpanangona angona lavitra ho an'ny fampiasana tsy an-tserasera."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "Tsindrio ny 'Tohizo' hamafana ity Mpanangona Angona manaraka ity. Mariho fa hesorina amin'ity Mpanangona Angona ity ny fitaovana rehetra ary haverina ampifandraisina amin'ny Mpanangona Angona Fototry ny Kadupul."
-msgstr[1] "Tsindrio ny 'Tohizo' hamafana ireto Mpanangona Angona manaraka rehetra ireto. Mariho fa hesorina amin'ireo Mpanangona Angona ireo ny fitaovana rehetra ary haverina ampifandraisina amin'ny Mpanangona Angona Fototry ny Kadupul."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "Tsindrio ny 'Tohizo' hampitsaharana ity mpanangona angona manaraka ity."
-msgstr[1] "Tsindrio ny 'Tohizo' hampitsaharana ireto mpanangona angona manaraka ireto."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "Tsindrio ny 'Tohizo' handefasana ity mpanangona angona manaraka ity."
-msgstr[1] "Tsindrio ny 'Tohizo' handefasana ireto mpanangona angona manaraka ireto."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "Fikirana fanangonana"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "Anaran'ny mpanangona"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "Mpanangona"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "Anarana mpampiantrano ny mpanangona angona"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "Fampahalalana momba ny mpanangona angona"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "Voafafa ny antontan'isan'ny mpanangona angona."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "Fafao ny mpanangona angona"
-msgstr[1] "Fafao ireo mpanangona angona"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "Atsaharo ny mpanangona angona"
-msgstr[1] "Atsaharo ireo mpanangona angona"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "Alefaso ny mpanangona angona"
-msgstr[1] "Alefaso ireo mpanangona angona"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "Fampifanarahana feno"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Tsy miasa"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "Raha mampiasa SSL ny angon-drakitra lavitra mba hifandraisana, mariho ny boaty fanamarinana eto ambany."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "Vita farany"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "Fampitoviana farany"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "Fanavaozana farany"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "Mpanangona angona vaovao"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "Vaovao/Tsy miasa"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "Tsy misy Mpanangona rakitra hita"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "Fanamarihana ho an'ny angon-drakitran'ity mpanangona angona ity."
-
-#: pollers.php
-msgid "Pollers"
-msgstr "Mpanangona angona"
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "Fotoana fanangonana"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Dingana/Kofehy"
-
-#: pollers.php
-msgid "Processes"
-msgstr "Dingana fiasa"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "Tsy maintsy afaka mifandray amin'ny mpanangona angona fototra ireo mpanangona angona lavitra, ary toy izany koa ny mifanohitra amin'izany. Ampiasao ity bokotra ity hanamarinana fa afaka mifandray amin'ity mpanangona angona lavitra ity ny mpanangona angona fototra."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "Fifandraisana amin'ny angon-drakitra lavitra"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "Anaran'ny angon-drakitra lavitra"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "Tenimiafin'ny angon-drakitra lavitra"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "Seranan'ny angon-drakitra lavitra"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "Fanandramana indray ny angon-drakitra lavitra"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "SSL ho an'ny angon-drakitra lavitra"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "Fahefana SSL ho an'ny angon-drakitra lavitra"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "Taratasy fanamarinana SSL ho an'ny angon-drakitra lavitra"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "Lakile SSL ho an'ny angon-drakitra lavitra"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "Mpampiasa ny angon-drakitra lavitra"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "Mandeha"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "Fakàna SNMP"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "Skripta"
-
-#: pollers.php
-msgid "Servers"
-msgstr "Mpizara"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "Toerana [fanovana: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "Toerana [vaovao]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "Elanelam-potoana fampifanarahana"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "Andramo ny fifandraisana amin'ny angon-drakitra"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "Ny fe-potoana salan'isa sy farany ambony ho an'ity mpanangona angona ity."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "Ny anarana mpampiantrano iasan'ny mpanangona angona."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "Ny anaran'ity mpanangona angona ity."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "Ny isan'ny dingana fiasa sy kofehin'ny Poller ho an'ity mpanangona angona ity."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "Ny satan'ity mpanangona angona ity."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "Ny seranana TCP hampiasaina hifandraisana amin'ny angon-drakitra lavitra."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "Ny faritra ora ho an'ny mpanangona angona."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "Ny rakitra misy ny Fahefana Fanamarinana SSL hampiasaina hifandraisana amin'ny angon-drakitra lavitra. Parametra tsy voatery izany fa mety ho takin'ny mpamatsy angon-drakitra raha nanomboka SSL tamin'ny safidy --ssl-mode=VERIFY_CA izy ireo."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "Ny rakitra misy ny taratasy fanamarinana SSL hampiasaina hifandraisana amin'ny angon-drakitra lavitra."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "Ny rakitra misy ny lakile SSL hampiasaina hifandraisana amin'ny angon-drakitra lavitra."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "Ny anarana mpampiantrano ho an'ny lohamilina angon-drakitra lavitra."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Ny anarana mpampiantrano ho an'ny mpanangona angona. Mety mila anarana sehatra feno izy io mba hahafahan'ny Poller lavitra mifandray aminy amin'ny asa toy ny fanavaozana fanondroana, fanaovana kisary amin'ny fotoana tena izy, sns."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "Ny fotoana fanangonana angona farany ho an'ity mpanangona angona ity."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "Ny fotoana farany nifandraisan'ity Mpanangona Angona ity tamin'ny tranonkala fototry ny Kadupul."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "Ny fotoana nahavitan'ity Mpanangona rakitra ity farany."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "Ny fotoana farany nampifanarahana feno ity Mpanangona Angona ity tamin'ny tranonkala fototry ny Kadupul."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "Ny anaran'ny angon-drakitra lavitra."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "Ny isan'ny dingana fiasan'ny mpanangona angona hatsangana."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "Ny isan'ny Fitaovana mifandraika amin'ity mpanangona angona ity."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "Ny isan'ny fangatahana SNMP get mifandraika amin'ity Mpanangona ity."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Ny isan'ny kofehy Spine hampiasaina isaky ny dingana fiasan'ny mpanangona angona."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "Ny isan'ny fiantsoana skripta mifandraika amin'ity Mpanangona rakitra ity."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "Ny isan'ny fiantsoana mpizara skripta mifandraika amin'ity Mpanangona rakitra ity."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "Ny isan'ny fanandramana indray hifandray amin'ny angon-drakitra lavitra."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "Ny elanelam-potoana fampifanarahana ampiasaina amin'ny fanangonana. Hisy fiantraikany amin'ny fahatetehan'ny fanamarinana sy ny fanavaozana ity poller ity io fikirana io."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "Ny anarana voalohany ho an'ity mpanangona angona ity."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "Ny famantarana tokana mifandraika amin'ity mpanangona angona ity."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "Ny anaran'ny mpampiasa hampiasaina hifandraisana amin'ny angon-drakitra lavitra."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "Ny tenimiafin'ny mpampiasa hampiasaina hifandraisana amin'ny angon-drakitra lavitra."
-
-#: pollers.php
-msgid "Threads"
-msgstr "Sampan'asa"
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "Faritra ora"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "FAMPITANDREMANA: Tsy azo antoka ny fampiasana ny anarana mpampiantrano mpanangona angona '%s'! Mampiasà anarana sehatra feno na adiresy IP mba hisorohana ny mpampiantrano mitovy anarana avy amin'ny sehatra hafa tsy hiditra amin'ity serivisy ity"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "Efa nampiasainao ity anarana mpampiantrano angon-drakitra '%s' ity. Ampidiro azafady ny anarana mpampiantrano angon-drakitra tsy miverimberina."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "Efa nampiasainao ity anarana mpampiantrano '%s' ity. Ampidiro azafady ny anarana mpampiantrano tsy miverimberina."
-
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "Rehefa manova ny môdely alalana amin'ny kisary ianao dia tokony hanamarina ny alalana tena izy ananan'ny Mpampiasa sy ny Vondrona mpampiasa amin'ny kisary mba hahazoana antoka fa mbola voafehinao tsara ny kisarinao. FANAMARIHANA: Raha te hameritra ny kisary rehetra ianao amin'ny môdely alalana kisary araka ny Fitaovana na araka ny Môdely kisary, ny fitsipika kisary fototra dia tokony hapetraka ho 'Mandà'."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "Voafidy daholo ny môdely"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "Fampitandremana amin'ny fanovana môdely alalana"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "Ny fanovana ny môdely alalana dia hanova ny alalana tena izy ananan'ny mpampiasa amin'ny kisary."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "Rakitra voafidy"
-
-#: settings.php
-#, php-format
-msgid "Kadupul Settings (%s)%s"
-msgstr "Fikirana Kadupul (%s)%s"
-
-#: settings.php
-msgid "NOTE: Path Settings on this Tab are only saved locally!"
-msgstr "FANAMARIHANA: An-toerana ihany no itahirizana ny fikirana lalana amin'ity takelaka ity!"
-
-#: settings.php
-msgid "Plugins Selected"
-msgstr "Tovana voafidy"
-
-#: settings.php
-msgid "Poller Interval must be less than Cron Interval"
-msgstr "Ny elanelam-potoanan'ny Poller dia tsy maintsy kely kokoa noho ny elanelam-potoanan'ny Cron"
-
-#: settings.php
-msgid "Select File(s)"
-msgstr "Mifidiana rakitra"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "Mifidiana tovana"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "Mifidiana môdely"
-
-#: settings.php
-msgid "Send a Test Email"
-msgstr "Mandefasa mailaka andrana"
-
-#: settings.php
-msgid "Test Email Results"
-msgstr "Valin'ny mailaka andrana"
 
 #: sites.php
 msgid "0 - 23"
@@ -15901,805 +15324,6 @@ msgstr "Fitantanana ny vondron'ny mpampiasa [vaovao]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Izay tokony hatao rehefa miditra ny mpampiasa iray avy amin'ity vondron'ny mpampiasa ity."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f isan-jaton'ny fatran'ny fanavaozana)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d Oktety"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d minitra"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d segondra"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Nesorina ny mpampiasa)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Hetsika"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Hetsika[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Avelao ho tafiditra ao amin'ny teny karohina ny tsanganana tondro"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Mamela ny mpitantana hijery ny tatitry ny mpampiasa. Afaka manivana sy manondrana ny tatitra ihany koa ny mpitantana."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Mamela ny mpitantana hikojakoja ireo mpandray fampandrenesana SNMP."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Tombanana eo am-panatanterahana:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Mihevitra fifandraisana fanampiny 100 ho an'ny mpampiasa pejy web sy fifandraisana hafa samihafa."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Fanandramana"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Salanisan'ny okte/firaketana:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Halavan'ny andalana antonony"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Fanavaozana Boost araka ny fangatahana:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Antontan'isan'ny fitahirizana Boost"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Fitaovana fanampiny ho an'ny Boost"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Lahatahirin'ny cache:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Haben'ny rakitra ao anaty cache:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Rakitra ao anaty cache:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Raikipohy fikajiana"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Tsy afaka manokatra ny lahatahiry"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Tantaran'ny fanovana"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Diovy"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Diovy ny Tati-nitrangan'ny Kadupul"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Angon'ny tsanganana"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Fanamarihana"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Vondrona (Community):"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Fizotra miaraka mandeha"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Fizaran'asa mandeha miaraka:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Fikiran'ny fanefena"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Voafikirina"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Toetry ny Boost amin'izao fotoana izao"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Haben'ny tabilao Boost amin'izao fotoana izao:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Halavan'ny angon-drakitra"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Singa ao amin'ny tahiry vonjimaikan'ny fangatahana angona"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Anaran'ny Fanontaniana angon-drakitra"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "Voafafa tanteraka ny antontanisan'ny loharanon-drakitra."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Fitaovana fanampiny ho an'ny antontan'isan'ny Loharanon-drakitra"
-
-#: utilities.php
-msgid "Database"
-msgstr "Tahirin-drakitra"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Motera tahirin-kevitra:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Fikiran'ny tahirin-drakitra"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Toetry ny tahirin-drakitra"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Voafafa/Tsy manan-kery"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Antontan'isa amin'ny antsipiriany momba ny fampandehanana"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Tsy mitovy ny kinovan'ny Kadupul sy ny Spine!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "TSY MISY ny lahatahiry!!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Filaharana fisehoana"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "HADISOANA: Ny dikan-tenin'ny RRDtool tafapetraka dia tsy mihoatra ny dikan-teny voafikirina.<br>Tsidiho azafady ny %s ary safidio ny dikan-tenin'ny fitaovana RRDtool marina."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "HADISOANA: Tsy manohana ny endrika sary GIF ny RRDtool 1.2.x+, kanefa misy kisary sy/na lasitra %d mampiasa ny GIF ho endriky ny sary."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Ny tabilao (tab) tsirairay amin'ny mpitety web dia mety hampiasa fifandraisana hatramin'ny 10 arakaraka ny mpitety web."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Hadisoana: Tsy afaka manadio ny tatitra, tsy misy ilay rakitra."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Hadisoana: Tsy afaka manadio ny tatitra, tsy misy alalana hanoratra."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Tomban'ny firaketana farany betsaka indrindra:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Tsy nahomby"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Sanda ao amin'ny saha"
-
-#: utilities.php
-msgid "Found"
-msgstr "Hita"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Fampahalalana ankapobeny"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Alefa"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "Adiresy IP"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Satan'ny fitahirizana sary vonjimaika:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Ampidiro ny tondro"
-
-#: utilities.php
-msgid "Index"
-msgstr "Tondro"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Halavan'ny fanondro (Index)"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Tafapetraka. <span class=\"deviceDown\">Fanamarihana: Raha mikasa ny hampiasa SNMPv3 ianao dia tsy maintsy esorinao ny php-snmp ary ny fitaovana Net-SNMP no ampiasaina.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Amporisihina mafy ianao hanova ny memory_limit ao amin'ny php.ini ho %s na ambony kokoa."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Voadio ny Tati-nitrangan'ny Kadupul"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Rafitra Fiasan'ny Kadupul"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Fitaovan'ny Rafitra Kadupul"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Pejy fanohanana ara-teknika ho an'ny Kadupul. Ampiasain'ny mpamorona sy ny mpiasan'ny fanohanana ara-teknika hanampiana amin'ny olana ao amin'ny Kadupul. Tafiditra ao ny fanamarinana ireo olan'ny fikirana mahazatra."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Fotoana nifaranana farany:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Faharetan'ny fampandehanana farany:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Antontanisan'ny fampandehanana farany"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Fotoana nanombohana farany:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Mpizara eo an-toerana: Ankehitriny: %s, Farany kely ilaina: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Firaketana an-tantara"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Tatitra [Fitambaran'ny andalana: %d - Aseho avokoa ireo singa rehetra]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Tatitra [Fitambaran'ny andalana: %d - Nafenina ireo singa tsy mifanaraka]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "Megaoktety"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Mpizara fototra: Ankehitriny: %s, Farany kely ilaina: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Haben'ny tabilao Boost farany azo ekena:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Fitadidiana fifandraisana farany ambony azo ampiasaina"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Fitadidiana fototra (Core) farany ambony azo ampiasaina"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "OID farany ambony"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Fitadidiana Poller farany azo ekena:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Halavan'ny firaketana farany indrindra:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Threads farany ambony"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Fitambaran'ny fitadidiana farany ambony azo ampiasaina"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Faharetan'ny fampandehanana farany azo ekena:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Firaketana farany betsaka indrindra:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Fifandraisana farany kely ilaina:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "Fampahalalana momba ny tabilaon'ny MySQL - Habeny amin'ny KBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "Antontanisan'ny fitadidian'ny MySQL/MariaDB (Loharano: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "Tsy tafapetraka ny NET-SNMP na tsy voafaritra ny lalany. Apetraho izany raha te hanara-maso ireo fitaovana mampiasa SNMP ianao."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "Dikan-tenin'ny NET-SNMP"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "FANAMARIHANA: Amin'ny rafitra lehibe, mety haharitra minitra maromaro ka hatramin'ny ora maro vao vita ity baiko ity ka tsy tokony halefa avy ao amin'ny sahan'ny Kadupul. Azonao atao ny mandefa fotsiny ny 'php -q cli/rebuild_poller_cache.php --help' ao amin'ny baikon'ny rafitra raha mila fanazavana fanampiny."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Anarana: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Tsy mbola nandeha"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Fotoana hanombohana manaraka:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Tsy misy singa hangonina"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "Tsy tafapetraka"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "Ireo OID"
-
-#: utilities.php
-msgid "Other"
-msgstr "Hafa"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Fampitandremana fihoaram-potoana"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "Fampahalalana PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "Fampahalalana momba ny PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Fampahalalana momba ny maody PHP"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "Rafitra fiasan'ny PHP"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "Mpizara PHP"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "Dikan-tenin'ny PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "Amporisihina ny dikan-teny PHP 5.5.0+ noho ny fanohanany ny fanafenana tenimiafina (hashing) matanjaka."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Fitadidiana Poller ambony indrindra:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Fitantanana ny tahiry vonjimaikan'ny Poller"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Singa ao amin'ny tahiry vonjimaikan'ny Poller"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Fampahalalana momba ny Poller"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Antontan'isa tamin'ny fampandehanana teo aloha"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Famantaranora tamin'ny fampandehanana teo aloha:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Fizaran'asa: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Fizotra: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Fafao tanteraka"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Fafao tanteraka ny antontan'isan'ny Loharanon-drakitra"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Fafao tanteraka ny tatitry ny mpampiasa"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Anaran'ny fangatahana"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Firaketana Boost miandry laharana:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "Fanavaozana RRD:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "Fitaovana fanampiny ho an'ny RRD"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "Mpanamarina rakitra RRD"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "Mpanadio rakitra RRD"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Amboary indray ny tahiry vonjimaikan'ny Poller"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Amboary indray ny tahiry vonjimaikan'ny loharano"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Amboary indray ny tahiry vonjimaikan'ny mpandraharaha SNMP"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Mpandray"
-
-#: utilities.php
-msgid "Records"
-msgstr "Firaketana"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Firaketana: %s (andalana ds), Fotoana: %s (seg), GetRows: %s (seg), ResultsCycle: %s (seg), FileAndTemplate: %s (seg), LastUpdate: %s (seg), RRDUpdate: %s (seg), Famafana: %s (seg)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Ahenao ho latsaky ny valopolo isan-jaton'ny fitadidian'ny rafitra ny fitadidian'ny MySQL/MariaDB.  Tehirizo ny fitadidiana cache fanampiny ho an'ny rakitra RRD raha ao amin'ny rafitra iray ihany ny angon-drakitra sy ny rakitra RRD.  Jereo etsy ambany ny Fitambaran'ny Core sy Client ho fanazavana ny fomba kajy."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Ahenao ny fitambaran'ny fitadidiana ho an'ny mpanjifa"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Ahenao ny fitambaran'ny fitadidiana fototra (Core)"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Elanelam-potoana fanavaozana"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Loharanon-drakitra sisa tavela:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Vokatra"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Fikirana mandritra ny fampandehanana"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Dingana mandeha:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "Cache an'ny SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "Tantaran'ny fampandrenesana SNMP Agent"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "Fitaovana fanampiny ho an'ny mpandraharaha SNMP"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "Kinovan'ny SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Skalera"
-
-#: utilities.php
-msgid "Script"
-msgstr "Skripta"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Mpizara skripta:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Fetr'andro ho an'ny script"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Skripta:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Haavon'ny hamafiny: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Sata: <span class=\"deviceRecovering\"><b>Miandry</b></span>, PrevRuntime: %s (seg), PrevProcessed: %10s (andalana ds)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Sata: <span class=\"deviceUp\"><b>Mandeha</b></span>, Sisa tavela: %s (ds), CurrentRuntime: %s (seg), PrevRuntime: %s (seg), PrevProcessed: %10s (andalana ds)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Fahombiazana - Tenimiafina"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Fahombiazana - Fanovana tenimiafina"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Fahombiazana - Token"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Fitadidian'ny rafitra"
-
-#: utilities.php
-msgid "TBD"
-msgstr "Mbola ho faritana"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Fanohanana ara-teknika [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "Mitahiry ny fampahalalana voaangona avy amin'ireo karazana fampidirana fangatahana angona ny tahiry vonjimaikan'ny fangatahana angona. Azo ampiasaina ao amin'ny faritra soratry ny Kisary ho an'ny fanazavana, marika mitsangana, ary GPRINT sy ao amin'ny CDEF ireo sanda avy amin'ireo saha ireo."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Ny Tati-nitrangan'ny Kadupul dia mitahiry antontan'isa, fahadisoana ary hafatra hafa arakaraka ny fikirana rafitra. Azo ampiasaina izany fampahalalana izany mba hamantarana ny olana amin'ny mpanangona sy ny fampiharana."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "Hovorina indray ny tahiry vonjimaikan'ny Poller raha misafidy ity safidy ity ianao. Aza ampiasaina ity safidy ity raha tsy misy fahasimban'ny tahirin-kevitra ary sendra olana ianao taorian'izay nefa efa nandefa ny fitaovana fanamboarana ny tahirin-kevitra. Etsy an-danin'izany, raha manana olana amin'ny Fitaovana iray manokana ianao dia tahirizo indray fotsiny izany Fitaovana izany mba hanamboarana indray ny tahiry vonjimaikan'ny Poller-ny. Misy ihany koa ny baiko mitovy amin'izany ao amin'ny tsipika baiko (CLI) izay soso-kevitra ho an'ny rafitra lehibe."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "Hodiovina ary hoforonina indray ny tahiry vonjimaikan'ny SNMP raha misafidy ity safidy ity ianao. Mariho fa mila fandalovan'ny Poller iray hafa vao tafaverina tanteraka ny tahiry vonjimaikan'ny SNMP."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Mety hiovaova be ny isa farany kely ilaina raha maro ny mpampiasa mijery kisary indray miaraka."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Ity no angona ampitaina amin'ny Poller isaky ny mandeha izy. Tanterahina na adika avy eo izany angona izany ary alefa any amin'ny rakitra RRD ny vokatra mba hanaovana kisary na any amin'ny tahirin-kevitra mba haseho."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Ity safidy ao amin'ny menio ity dia ahafahanao mijery ireo hetsika farany nokarakarain'ny mpandraharaha SNMP mifandraika amin'ireo mpandray fampandrenesana voasoratra anarana."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Ity safidy ao amin'ny menio ity dia ahafahanao mijery ireo fikirana Boost samihafa sy ny antontan'isa mifandraika amin'ny fanamboarana Boost mandeha amin'izao fotoana izao."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Ity safidy ao amin'ny menio ity dia hamafa tanteraka ny antontan'isan'ny Loharanon-drakitra rehetra misy ao amin'ny tahirin-kevitra. Raha alefa ny antontan'isan'ny Loharanon-drakitra dia hanomboka hanangona indray amin'ny fandalovan'ny mpanangona angona manaraka izany."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Mampiseho ireo singa rehetra karakarain'ny mpandraharaha SNMP izany."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Ity sandan'ny fitadidiana atolotra ity dia kajina araka ny isan'ny loharanon-drakitra misy ary natao ho soso-kevitra ihany; mety hiovaova arakaraka ny rafitra sy ny filana ny tena sanda ilaina."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Kofehy (Threads): "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Tapitra ny fe-potoana"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Fitambaran'ny firaketana Boost:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Fitambaran'ny Loharanon-drakitra:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Fitambaran'ny singan'ny Poller:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Fitambarany: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Tsy nahomby ny fakana ny toetry ny tabilao"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Fatran'ny fanavaozana:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Ampiasao ity fitaovana ity hanehoana ireo olana momba ny rakitra RRD tsy hita na sanda tsy hita ao amin'ny rakitra RRD. Mila mampiasa ny rrdcheck ao amin'ny Fanamboarana->Fikirana->Angona ianao"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Tantaran'ny fidiran'ny mpampiasa"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Fidiran'ny mpampiasa"
-
-#: utilities.php
-msgid "User:"
-msgstr "Mpampiasa:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Anaran'ny variable"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Jereo ny toetry ny Boost"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Rehefa mampiasa Mpanangona Angona maromaro ao amin'ny Kadupul, dia miezaka mitazona ny toetry ny rakitra fototra amin'ny Mpanangona Angona rehetra ny Kadupul. Tafiditra ao daholo ny rakitra fototry ny tranonkala sy ny fanitarana tsy misy ifandraisany amin'ny fametrahana. Rehefa manery fanarenana ny Tahiry vonjimaikan'ny loharano ianao, dia hodiovin'ny Kadupul ny Tahiry vonjimaikan'ny loharano an-toerana, ary haveriny aorina amin'ny fanombohan'ny mpanangona voalahatra manaraka. Hahatonga ny Mpanangona Angona Lavitra rehetra hanamarina indray ny fifanarahan'ny rakitry ny tranonkala sy ny fanitarany izany."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Rehefa mamafa Loharanon-drakitra avy ao amin'ny Kadupul ianao, dia tsy voafafa ho azy ny RRDfiles mifandraika aminy. Ampiasao ity fitaovana ity hanamorana ny famafana ireo rakitra tranainy ireo."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Nofaritanao ho 'tsy voafetra' (unlimited) ny fetran'ny fitadidiana."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

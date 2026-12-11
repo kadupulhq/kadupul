@@ -15,6 +15,15 @@ abstract class GraphItemOrderingContract extends TestCase
     public function testOrderingUsesRealSqlAndKeepsOtherScopesUnchanged(string $scenario): void
     {
         $state = $this->runNative($scenario);
+        if (str_starts_with($scenario, 'templates-') && !str_contains($scenario, 'save')) {
+            // The Symfony editor moves graph template items through its worker; the old page refuses the move and reads or writes nothing.
+            self::assertSame(409, $state['status']);
+            self::assertSame('This Graph Template form has expired. Open Graph Templates again and use the editor.', $state['output']);
+            self::assertSame(array(), $state['queries']);
+            self::assertSame(array(), $state['saved']);
+            self::assertSame($state['before'], $state['after']);
+            return;
+        }
         $local = str_starts_with($scenario, 'graphs-') || str_contains($scenario, 'local');
         $filters = $local ? array(3) : array(2, 0);
         if (str_starts_with($scenario, 'sequence-')) {

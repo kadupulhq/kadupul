@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Adgang nægtet."
+"Clear the stored value": "Ryd den gemte værdi"
+"Confirm %label%": "Bekræft %label%"
+"Invalid settings request.": "Ugyldig anmodning om indstillinger."
+"Leave blank to keep the stored value.": "Lad feltet stå tomt for at beholde den gemte værdi."
+"Save outcome is uncertain. Reload before retrying.": "Resultatet af lagringen er usikkert. Genindlæs, før du prøver igen."
+"Settings are unavailable until this Data Collector can reach the main database.": "Indstillingerne er ikke tilgængelige, før denne dataindsamler kan nå hoveddatabasen."
+"Settings tab not found.": "Indstillingsfanen blev ikke fundet."
+"Test email outcome is uncertain. Check the log before retrying.": "Resultatet af test-e-mailen er usikkert. Kontrollér loggen, før du prøver igen."
+"The form has expired. Reload the page and try again.": "Formularen er udløbet. Genindlæs siden, og prøv igen."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Indstillingerne blev gemt, men et opfølgende trin blev ikke fuldført. Kontrollér loggen."
+"Unable to load the settings. Reload before retrying.": "Indstillingerne kunne ikke indlæses. Genindlæs, før du prøver igen."
+"Use the Mail tab to send a test email.": "Brug fanen Mail til at sende en test-e-mail."

@@ -1,0 +1,50 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'reporting' %}
+{% set heading = item ? 'Report Item [edit Report: %name%]'|trans({'%name%': report.name}) : 'Report Item [new Report: %name%]'|trans({'%name%': report.name}) %}
+{% block title %}{{ heading }} - Kadupul{% endblock %}
+{% block body %}
+<main id="report-item-edit">
+<h1>{{ heading }}</h1>
+{% set tab = 'items' %}
+{% include 'reporting/_tabs.html.twig' %}
+{% if saved %}<p><output class="textInfo">{{ 'Save Successful.'|trans }}</output></p>{% endif %}
+{# The pickers search with the options route. #}
+{{ form_start(form, {attr: {
+    id: 'report-item',
+    'data-options': path('reporting_report_options', {scope: scope.value, kind: 'hosts'}),
+    'data-css': css ? '1' : '0'
+}}) }}
+{{ form_errors(form) }}
+{{ form_row(form.item_type) }}
+{{ form_row(form.tree_id) }}
+{{ form_row(form.branch_id) }}
+{{ form_row(form.tree_cascade) }}
+{{ form_row(form.graph_name_regexp) }}
+{{ form_row(form.site_id) }}
+{{ form_row(form.host_template_id) }}
+{% for field, label in {host_id: 'Device', graph_template_id: 'Graph Template', local_graph_id: 'Graph Name'} %}
+<div class="report-picker" data-picker="{{ field }}" data-kind="{{ {host_id: 'hosts', graph_template_id: 'graph-templates', local_graph_id: 'graphs'}[field] }}">
+    <label for="{{ field }}_search">{{ label|trans }}</label>
+    <input id="{{ field }}_search" type="search" list="{{ field }}_choices" value="{{ labels[field] in ['Any', 'None'] ? labels[field]|trans : labels[field] }}" maxlength="255" autocomplete="off">
+    <datalist id="{{ field }}_choices"></datalist>
+    {{ form_widget(form[field]) }}
+    {{ form_errors(form[field]) }}
+</div>
+{% endfor %}
+{{ form_row(form.timespan) }}
+{{ form_row(form.align) }}
+{{ form_row(form.item_text) }}
+{{ form_row(form.font_size) }}
+{% if item %}<p>{{ 'Sequence'|trans }}: {{ item.sequence }}</p>{% endif %}
+<button type="submit">{{ 'Save'|trans }}</button>
+{{ form_end(form) }}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() with a fixed route, the enum scope and the numeric id. #}
+<p><a href="{{ path('reporting_report_edit', {scope: scope.value, id: report.id, tab: 'items'}) }}">{{ 'Return'|trans }}</a></p>
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed script path below the validated installation root. #}
+<script src="{{ installation_path('public/js/reports.js') }}" defer></script>
+</main>
+{% endblock %}

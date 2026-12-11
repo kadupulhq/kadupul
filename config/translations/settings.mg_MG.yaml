@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Tsy nahazo alalana."
+"Clear the stored value": "Fafao ny sanda voatahiry"
+"Confirm %label%": "Hamafiso ny %label%"
+"Invalid settings request.": "Fangatahana fikirana tsy manan-kery."
+"Leave blank to keep the stored value.": "Avelao ho foana raha hitazona ny sanda voatahiry."
+"Save outcome is uncertain. Reload before retrying.": "Tsy azo antoka ny valin'ny fitahirizana. Havaozy alohan'ny hanandramana indray."
+"Settings are unavailable until this Data Collector can reach the main database.": "Tsy azo ampiasaina ny fikirana raha tsy tonga amin'ny tahiry angona lehibe ity Mpanangona Angona ity."
+"Settings tab not found.": "Tsy hita ny tabilao fikirana."
+"Test email outcome is uncertain. Check the log before retrying.": "Tsy azo antoka ny vokatry ny mailaka fitsapana. Jereo ny diary alohan'ny hanandramana indray."
+"The form has expired. Reload the page and try again.": "Lany daty ny taratasy fenoina. Avereno sokafana ny pejy ary andramo indray."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Voatahiry ny fikirana, saingy tsy vita ny dingana manaraka iray. Jereo ny diary."
+"Unable to load the settings. Reload before retrying.": "Tsy afaka nampiditra ny fikirana. Avereno sokafana alohan'ny hanandramana indray."
+"Use the Mail tab to send a test email.": "Ampiasao ny tabilao Mailaka handefasana mailaka fitsapana."

@@ -1,0 +1,20 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'collector' %}
+{% set heading = {
+    delete: t('Delete Data Collectors', {}, 'collector'),
+    disable: t('Disable Data Collectors', {}, 'collector'),
+    enable: t('Enable Data Collectors', {}, 'collector')
+}[operation] %}
+{% block title %}{{ heading|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ heading|trans }}</h1>
+    <p role="alert">{{ 'The change was saved, but a follow-up step failed. Check the log.'|trans }}</p>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
+    <p><a href="{{ path('admin_collectors') }}">{{ 'Return'|trans }}</a></p>
+</main>
+{% endblock %}

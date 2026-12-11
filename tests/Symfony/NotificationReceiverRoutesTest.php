@@ -102,15 +102,15 @@ final class NotificationReceiverRoutesTest extends TestCase
         foreach (['snmp_community', 'snmp_username', 'snmp_password', 'snmp_password_confirm', 'snmp_priv_passphrase', 'snmp_priv_passphrase_confirm'] as $field) {
             self::assertMatchesRegularExpression('/<input type="password"[^>]*name="notification_receiver\[' . $field . '\]"(?![^>]*value="[^"])/', $page, $field);
         }
-        self::assertStringContainsString('managers.php?action=edit&amp;id=7&amp;tab=notifications', $page);
-        self::assertStringContainsString('managers.php?action=edit&amp;id=7&amp;tab=logs', $page);
+        self::assertStringContainsString('href="/utilities/notification-receivers/7/notifications"', $page);
+        self::assertStringContainsString('href="/utilities/notification-receivers/7/logs"', $page);
         self::assertSame(404, $this->get('/utilities/notification-receivers/9/edit')->getStatusCode());
         self::assertSame(404, $this->get('/utilities/notification-receivers/0/edit')->getStatusCode());
         self::assertSame(404, $this->get('/utilities/notification-receivers/99999999999/edit')->getStatusCode());
         // A new receiver has no stored credentials, so the choice and the other tabs are absent.
         $new = (string) $this->get('/utilities/notification-receivers/new')->getContent();
         self::assertStringNotContainsString('keep_credentials', $new);
-        self::assertStringNotContainsString('tab=logs', $new);
+        self::assertStringNotContainsString('/logs"', $new);
         // An array where a flag is expected is ignored rather than raising an error.
         self::assertSame(200, $this->get('/utilities/notification-receivers/7/edit?saved[]=1')->getStatusCode());
         self::assertStringContainsString('Notification receiver saved.', (string) $this->get('/utilities/notification-receivers/7/edit?saved=1')->getContent());
