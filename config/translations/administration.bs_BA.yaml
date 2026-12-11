@@ -16,6 +16,7 @@ ALLOW: DOZVOLI
 Active: Aktivno
 'Active Directory': 'Active Directory'
 'Aggregate Templates': 'Predlošci agregata'
+'All': 'Sve'
 'Application Related': 'Povezano s aplikacijama'
 'At Subtree': 'U podstablu'
 'Authentication Realm': 'Autentifikacijsko područje'
@@ -26,6 +27,8 @@ Branches: Grane
 'CN eMail': 'CN e-pošta'
 CRITICAL: KRITIČNO
 'Changes and advanced filters use the existing administration forms.': 'Promjene i napredni filtri koriste postojeće administracijske obrasce.'
+'Changes use the existing administration forms.': 'Changes use the existing administration forms.'
+'Class': 'Klasa'
 Clear: Očisti
 Contact: Kontakt
 Create: Kreiraj
@@ -53,6 +56,7 @@ Device: Uređaj
 'Device Templates': 'Predlošci uređaja'
 Devices: Uređaji
 'Devices Using': 'Uređaji koji koriste'
+'Devices in use': 'Devices in use'
 Disabled: Onemogućeno
 'Discovered Devices': 'Otkriveni uređaji'
 Domain: Domena
@@ -79,6 +83,7 @@ Graphs: Grafovi
 'Graphs Using': 'Grafovi koji koriste'
 HIGH: VISOKO
 'HPC/Grid Computing': 'HPC/Grid računarstvo'
+'Has Graphs': 'Ima grafove'
 Header: Zaglavlje
 Heartbeat: Heartbeat
 'Hook into Tree': 'Dodaj u stablo'

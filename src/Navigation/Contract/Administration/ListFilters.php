@@ -19,13 +19,14 @@ final readonly class ListFilters
     /**
      * @param int $rows the effective page size
      * @param string $rowsParam the submitted value, '-1' when the configured default applies
+     * @param array<string, string> $extra the validated page-specific filters of the screen, empty for a screen without any
      */
-    private function __construct(public string $filter, public int $rows, public string $rowsParam, public int $page, public string $sortColumn, public string $sortDirection) {}
+    private function __construct(public string $filter, public int $rows, public string $rowsParam, public int $page, public string $sortColumn, public string $sortDirection, public array $extra = []) {}
 
     /** @param array<string, mixed> $query */
-    public static function fromQuery(ListScreen $screen, array $query, int $defaultRows = self::FALLBACK_ROWS): self
+    public static function fromQuery(ListScreen $screen, array $query, int $defaultRows = self::FALLBACK_ROWS, bool $defaultHasItems = false): self
     {
-        return self::fromColumns($screen->columns(), $query, $screen->defaultSortColumn(), $screen->defaultSortDirection(), $defaultRows);
+        return self::fromColumns($screen->columns(), $query, $screen->defaultSortColumn(), $screen->defaultSortDirection(), $defaultRows, $screen->extraFilters($defaultHasItems));
     }
 
     /**
@@ -34,10 +35,11 @@ final readonly class ListFilters
      *
      * @param array<string, string> $columns
      * @param array<string, mixed> $query
+     * @param array<string, array{pattern: string, default: string}> $extras page-specific filters: name => pattern of the valid values and the value used when absent
      */
-    public static function fromColumns(array $columns, array $query, string $defaultColumn = 'name', string $defaultDirection = 'ASC', int $defaultRows = self::FALLBACK_ROWS): self
+    public static function fromColumns(array $columns, array $query, string $defaultColumn = 'name', string $defaultDirection = 'ASC', int $defaultRows = self::FALLBACK_ROWS, array $extras = []): self
     {
-        if (array_diff(array_keys($query), ['filter', 'rows', 'page', 'sort_column', 'sort_direction']) !== []) {
+        if (array_diff(array_keys($query), ['filter', 'rows', 'page', 'sort_column', 'sort_direction', ...array_keys($extras)]) !== []) {
             throw new \InvalidArgumentException('Invalid list filters.');
         }
         foreach ($query as $value) {
@@ -57,12 +59,20 @@ final readonly class ListFilters
             throw new \InvalidArgumentException('Invalid list filters.');
         }
         $rows = $rowsParam === '-1' ? $defaultRows : (int) $rowsParam;
-        return new self($filter, $rows, $rowsParam, (int) $page, $column, $direction);
+        $extra = [];
+        foreach ($extras as $name => $definition) {
+            $value = $query[$name] ?? $definition['default'];
+            if (preg_match($definition['pattern'], $value) !== 1) {
+                throw new \InvalidArgumentException('Invalid list filters.');
+            }
+            $extra[$name] = $value;
+        }
+        return new self($filter, $rows, $rowsParam, (int) $page, $column, $direction, $extra);
     }
 
     /** @return array<string, string> */
     public function query(): array
     {
-        return ['filter' => $this->filter, 'rows' => $this->rowsParam, 'page' => (string) $this->page, 'sort_column' => $this->sortColumn, 'sort_direction' => $this->sortDirection];
+        return ['filter' => $this->filter, 'rows' => $this->rowsParam, 'page' => (string) $this->page, 'sort_column' => $this->sortColumn, 'sort_direction' => $this->sortDirection] + $this->extra;
     }
 }

@@ -183,6 +183,81 @@ jobs:
             php tests/security/global_statement_inventory.php --check
           fi
 
+  # docs/adr/0014-security-architecture-guardrails.md. Each baseline may only
+  # shrink: on a pull request or merge group it is compared with the base tip
+  # (HEAD^1), except in the change that first adds its checker.
+  guardrail-ratchets:
+    timeout-minutes: 20
+    name: security guardrail ratchets
+    needs: scope
+    if: ${{ needs.scope.outputs.code == 'true' }}
+    runs-on: ${{ vars.DO_RUNNERS_ENABLED == 'true' && github.actor != 'dependabot[bot]' && (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && fromJSON('["self-hosted","Linux","X64","kadupul-do"]') || 'ubuntu-latest' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Set up PHP
+        uses: ./.github/actions/setup-php # zizmor: ignore[self-repository]
+        with:
+          php-version: '8.4'
+          extensions: gd, gmp, intl, ldap, mbstring, pcntl, pdo_mysql, posix, sockets, xml
+          coverage: none
+          tools: composer
+
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --no-progress
+
+      - name: Record the PHP interpreter
+        run: echo "PHP=$(command -v php)" >> "$GITHUB_ENV"
+
+      - uses: ./.github/actions/setup-mise # zizmor: ignore[self-repository]
+        with:
+          install_args: python@3.12.12
+
+      - name: Check the string-built SQL rule cases
+        run: '"$PHP" include/vendor/bin/phpunit -c phpunit-symfony.xml --fail-on-empty-test-suite tests/Symfony/PHPStan'
+
+      - name: Resolve the PHPStan configuration
+        run: '"$PHP" include/vendor/bin/phpstan dump-parameters --json -c phpstan.neon > "$RUNNER_TEMP/phpstan-parameters.json"'
+
+      # Each checker runs from the head tree and, where the base tip has one,
+      # also from the base tip against the head tree, so a change cannot
+      # loosen a checker and grow its baseline in the same step.
+      - name: Verify each guardrail baseline only shrinks
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          ratchet() {
+            local checker=$1 runner=$2
+            shift 2
+            "$runner" "$checker" "$@"
+            if { [ "$EVENT" = pull_request ] || [ "$EVENT" = merge_group ]; } \
+              && git cat-file -e "HEAD^1:$checker" 2>/dev/null; then
+              local base
+              base="$RUNNER_TEMP/base-$(basename "$checker")"
+              git show "HEAD^1:$checker" > "$base"
+              "$runner" "$base" --root "$PWD" --base HEAD^1 "$@"
+              "$runner" "$checker" --base HEAD^1 "$@"
+            fi
+          }
+          python() { mise exec python@3.12.12 -- python "$@"; }
+          php() { "$PHP" "$@"; }
+          ratchet tests/security/check_sql_baseline.py python \
+            --parameters "$RUNNER_TEMP/phpstan-parameters.json" --php "$PHP"
+          ratchet tests/security/raw_output_inventory.py python --check
+          ratchet tests/security/route_authorization_inventory.php php --check
+
+      - name: Check the guardrail checkers
+        run: |
+          set -euo pipefail
+          for test in test_check_sql_baseline test_raw_output_inventory test_route_authorization_inventory; do
+            mise exec python@3.12.12 -- python "tests/security/$test.py"
+          done
+
   branding-migration-guard:
     permissions:
       contents: read
@@ -275,6 +350,7 @@ jobs:
       - sink-inventory-guard
       - entry-point-inventory
       - global-statement-ratchet
+      - guardrail-ratchets
       - branding-migration-guard
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -289,5 +365,5 @@ jobs:
       - name: Require every gating job to pass
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
-          ALLOWED_SKIPS: ${{ needs.scope.result == 'success' && needs.scope.outputs.code == 'false' && 'sink-inventory-guard entry-point-inventory global-statement-ratchet branding-migration-guard' || '' }}
+          ALLOWED_SKIPS: ${{ needs.scope.result == 'success' && needs.scope.outputs.code == 'false' && 'sink-inventory-guard entry-point-inventory global-statement-ratchet guardrail-ratchets branding-migration-guard' || '' }}
         run: bash tests/tools/require_job_results.sh

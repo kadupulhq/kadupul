@@ -4,15 +4,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 $scenario = json_decode(getenv('PLUGIN_COMPAT_SCENARIO'), true, 512, JSON_THROW_ON_ERROR);
-$config = array('base_path' => getenv('PLUGIN_COMPAT_DIRECTORY'), 'library_path' => getenv('PLUGIN_COMPAT_DIRECTORY') . '/lib', 'url_path' => '/', 'poller_id' => $scenario['poller_id'] ?? 1);
+$config = array('base_path' => getenv('PLUGIN_COMPAT_DIRECTORY'), 'library_path' => getenv('PLUGIN_COMPAT_DIRECTORY') . '/lib', 'url_path' => '/', 'poller_id' => 1);
 define('CACTI_VERSION', '1.3.0');
 define('MESSAGE_LEVEL_ERROR', 2);
 $db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
 $db->exec('CREATE TABLE plugin_config(id INTEGER PRIMARY KEY, directory TEXT, status INTEGER DEFAULT 0, name TEXT, author TEXT, webpage TEXT, version TEXT)');
-// Rendering an active plugin reads the column that lists what it requires.
-if (($scenario['mode'] ?? '') === 'render') {
-    $db->exec('ALTER TABLE plugin_config ADD COLUMN requires TEXT');
-}
 $writes = array();
 $messages = array();
 $plugins_integrated = array();
@@ -166,11 +162,6 @@ register_shutdown_function(function () {
     $report = array('writes' => $GLOBALS['writes'], 'messages' => $GLOBALS['messages'], 'setup' => file_exists($GLOBALS['config']['base_path'] . '/setup-ran'), 'install_defined' => defined('IN_CACTI_INSTALL'), 'installed' => $GLOBALS['db']->query('SELECT directory,status FROM plugin_config')->fetchAll(PDO::FETCH_ASSOC));
     file_put_contents($GLOBALS['config']['base_path'] . '/result.json', json_encode($report, JSON_THROW_ON_ERROR));
 });
-if (($scenario['mode'] ?? '') === 'render') {
-    echo plugin_actions($scenario['plugin_row'] ?? array('status' => 0, 'directory' => 'fixture', 'infoname' => 'Fixture'), 'plugin_config');
-    exit;
-}
-
 if (($scenario['mode'] ?? '') === 'api') {
     require getenv('PLUGIN_COMPAT_ROOT') . '/tests/Fixtures/plugin-api-native.php';
     exit;

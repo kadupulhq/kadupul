@@ -362,3 +362,409 @@ for (const theme of themes) {
     expect(errors).toEqual([]);
   });
 }
+for (const theme of themes) {
+  test(`${theme} renders ten template detail views with escaped text and native filters`, async ({ page }) => {
+    const { execFileSync } = require('node:child_process');
+    const pages = JSON.parse(execFileSync(process.env.PHP_BINARY || 'php',
+      [path.join(root, 'tests/Fixtures/template-details-render.php'), theme], { encoding: 'utf8' }));
+    expect(Object.keys(pages)).toHaveLength(10);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/template-details/**', route => {
+      const rendered = pages[new URL(route.request().url()).pathname];
+      if (!rendered) throw new Error('Missing catalog fixture');
+      return route.fulfill({ contentType: 'text/html', ...rendered });
+    });
+    for (const uri of Object.keys(pages)) {
+      const response = await page.goto(uri);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-security-policy']).toBeTruthy();
+      await expect(page.locator('#template-details')).toBeVisible();
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('main tbody img, main tbody script')).toHaveCount(0);
+      await expect(page.locator('main tbody')).toContainText('Router <img src=x onerror=alert(1)>');
+      expect(await page.evaluate(() => window.bad)).toBeUndefined();
+      await page.locator('#template-filter').focus();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#template-rows')).toBeFocused();
+      await page.locator('#template-filter').fill('router');
+      await Promise.all([
+        page.waitForURL(url => url.searchParams.get('filter') === 'router'),
+        page.getByRole('button', { name: 'Go', exact: true }).click(),
+      ]);
+      expect(new URL(page.url()).pathname).toBe(uri);
+      expect(new URL(page.url()).searchParams.get('rows')).toBe('-1');
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const theme of themes) {
+  test(`${theme} renders ten graph presentation views with escaped text and native filters`, async ({ page }) => {
+    const { execFileSync } = require('node:child_process');
+    const pages = JSON.parse(execFileSync(process.env.PHP_BINARY || 'php',
+      [path.join(root, 'tests/Fixtures/graph-presentation-render.php'), theme], { encoding: 'utf8' }));
+    expect(Object.keys(pages)).toHaveLength(10);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/graph-presentation/**', route => {
+      const rendered = pages[new URL(route.request().url()).pathname];
+      if (!rendered) throw new Error('Missing catalog fixture');
+      return route.fulfill({ contentType: 'text/html', ...rendered });
+    });
+    for (const uri of Object.keys(pages)) {
+      const response = await page.goto(uri);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-security-policy']).toBeTruthy();
+      await expect(page.locator('#graph-presentation')).toBeVisible();
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('main tbody img, main tbody script')).toHaveCount(0);
+      await expect(page.locator('main tbody')).toContainText('Router <img src=x onerror=alert(1)>');
+      expect(await page.evaluate(() => window.bad)).toBeUndefined();
+      await page.locator('#presentation-filter').focus();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#presentation-rows')).toBeFocused();
+      await page.locator('#presentation-filter').fill('router');
+      await Promise.all([
+        page.waitForURL(url => url.searchParams.get('filter') === 'router'),
+        page.getByRole('button', { name: 'Go', exact: true }).click(),
+      ]);
+      expect(new URL(page.url()).pathname).toBe(uri);
+      expect(new URL(page.url()).searchParams.get('rows')).toBe('-1');
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const theme of themes) {
+  test(`${theme} renders ten queue inspection views with escaped text and native filters`, async ({ page }) => {
+    const { execFileSync } = require('node:child_process');
+    const pages = JSON.parse(execFileSync(process.env.PHP_BINARY || 'php',
+      [path.join(root, 'tests/Fixtures/queue-inspection-render.php'), theme], { encoding: 'utf8' }));
+    expect(Object.keys(pages)).toHaveLength(10);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/queue-inspection/**', route => {
+      const rendered = pages[new URL(route.request().url()).pathname];
+      if (!rendered) throw new Error('Missing catalog fixture');
+      return route.fulfill({ contentType: 'text/html', ...rendered });
+    });
+    for (const uri of Object.keys(pages)) {
+      const response = await page.goto(uri);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-security-policy']).toBeTruthy();
+      await expect(page.locator('#queue-inspection')).toBeVisible();
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('main tbody img, main tbody script')).toHaveCount(0);
+      await expect(page.locator('main tbody')).toContainText('Router <img src=x onerror=alert(1)>');
+      expect(await page.evaluate(() => window.bad)).toBeUndefined();
+      await page.locator('#queue-filter').focus();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#queue-rows')).toBeFocused();
+      await page.locator('#queue-filter').fill('router');
+      await Promise.all([
+        page.waitForURL(url => url.searchParams.get('filter') === 'router'),
+        page.getByRole('button', { name: 'Go', exact: true }).click(),
+      ]);
+      expect(new URL(page.url()).pathname).toBe(uri);
+      expect(new URL(page.url()).searchParams.get('rows')).toBe('-1');
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const theme of themes) {
+  test(`${theme} renders ten collection reference views with escaped text and native filters`, async ({ page }) => {
+    const { execFileSync } = require('node:child_process');
+    const pages = JSON.parse(execFileSync(process.env.PHP_BINARY || 'php',
+      [path.join(root, 'tests/Fixtures/collection-details-render.php'), theme], { encoding: 'utf8' }));
+    expect(Object.keys(pages)).toHaveLength(10);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/collection-references/**', route => {
+      const rendered = pages[new URL(route.request().url()).pathname];
+      if (!rendered) throw new Error('Missing catalog fixture');
+      return route.fulfill({ contentType: 'text/html', ...rendered });
+    });
+    for (const uri of Object.keys(pages)) {
+      const response = await page.goto(uri);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-security-policy']).toBeTruthy();
+      await expect(page.locator('#collection-details')).toBeVisible();
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('main tbody img, main tbody script')).toHaveCount(0);
+      await expect(page.locator('main tbody')).toContainText('Router <img src=x onerror=alert(1)>');
+      expect(await page.evaluate(() => window.bad)).toBeUndefined();
+      await page.locator('#collection-filter').focus();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#collection-rows')).toBeFocused();
+      await page.locator('#collection-filter').fill('router');
+      await Promise.all([
+        page.waitForURL(url => url.searchParams.get('filter') === 'router'),
+        page.getByRole('button', { name: 'Go', exact: true }).click(),
+      ]);
+      expect(new URL(page.url()).pathname).toBe(uri);
+      expect(new URL(page.url()).searchParams.get('rows')).toBe('-1');
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const theme of themes) {
+  test(`${theme} renders ten function reference views with escaped text and native filters`, async ({ page }) => {
+    const { execFileSync } = require('node:child_process');
+    const pages = JSON.parse(execFileSync(process.env.PHP_BINARY || 'php',
+      [path.join(root, 'tests/Fixtures/function-references-render.php'), theme], { encoding: 'utf8' }));
+    expect(Object.keys(pages)).toHaveLength(10);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/function-references/**', route => {
+      const rendered = pages[new URL(route.request().url()).pathname];
+      if (!rendered) throw new Error('Missing catalog fixture');
+      return route.fulfill({ contentType: 'text/html', ...rendered });
+    });
+    for (const uri of Object.keys(pages)) {
+      const response = await page.goto(uri);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-security-policy']).toBeTruthy();
+      await expect(page.locator('#function-references')).toBeVisible();
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('main tbody img, main tbody script')).toHaveCount(0);
+      await expect(page.locator('main tbody')).toContainText('Router <img src=x onerror=alert(1)>');
+      expect(await page.evaluate(() => window.bad)).toBeUndefined();
+      await page.locator('#function-filter').focus();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#function-rows')).toBeFocused();
+      await page.locator('#function-filter').fill('router');
+      await Promise.all([
+        page.waitForURL(url => url.searchParams.get('filter') === 'router'),
+        page.getByRole('button', { name: 'Go', exact: true }).click(),
+      ]);
+      expect(new URL(page.url()).pathname).toBe(uri);
+      expect(new URL(page.url()).searchParams.get('rows')).toBe('-1');
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const theme of themes) {
+  test(`${theme} renders ten template dependency views with escaped text and native filters`, async ({ page }) => {
+    const { execFileSync } = require('node:child_process');
+    const pages = JSON.parse(execFileSync(process.env.PHP_BINARY || 'php',
+      [path.join(root, 'tests/Fixtures/template-dependencies-render.php'), theme], { encoding: 'utf8' }));
+    expect(Object.keys(pages)).toHaveLength(10);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/template-dependencies/**', route => {
+      const rendered = pages[new URL(route.request().url()).pathname];
+      if (!rendered) throw new Error('Missing catalog fixture');
+      return route.fulfill({ contentType: 'text/html', ...rendered });
+    });
+    for (const uri of Object.keys(pages)) {
+      const response = await page.goto(uri);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-security-policy']).toBeTruthy();
+      await expect(page.locator('#template-dependencies')).toBeVisible();
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('main tbody img, main tbody script')).toHaveCount(0);
+      await expect(page.locator('main tbody')).toContainText('Router <img src=x onerror=alert(1)>');
+      expect(await page.evaluate(() => window.bad)).toBeUndefined();
+      await page.locator('#dependency-filter').focus();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#dependency-rows')).toBeFocused();
+      await page.locator('#dependency-filter').fill('router');
+      await Promise.all([
+        page.waitForURL(url => url.searchParams.get('filter') === 'router'),
+        page.getByRole('button', { name: 'Go', exact: true }).click(),
+      ]);
+      expect(new URL(page.url()).pathname).toBe(uri);
+      expect(new URL(page.url()).searchParams.get('rows')).toBe('-1');
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const theme of themes) {
+  test(`${theme} renders ten account and template reference views with escaped text and native filters`, async ({ page }) => {
+    const { execFileSync } = require('node:child_process');
+    const pages = JSON.parse(execFileSync(process.env.PHP_BINARY || 'php',
+      [path.join(root, 'tests/Fixtures/reference-details-render.php'), theme], { encoding: 'utf8' }));
+    expect(Object.keys(pages)).toHaveLength(10);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/references/**', route => {
+      const rendered = pages[new URL(route.request().url()).pathname];
+      if (!rendered) throw new Error('Missing catalog fixture');
+      return route.fulfill({ contentType: 'text/html', ...rendered });
+    });
+    for (const uri of Object.keys(pages)) {
+      const response = await page.goto(uri);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-security-policy']).toBeTruthy();
+      await expect(page.locator('#reference-details')).toBeVisible();
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('main tbody img, main tbody script')).toHaveCount(0);
+      await expect(page.locator('main tbody')).toContainText('Router <img src=x onerror=alert(1)>');
+      expect(await page.evaluate(() => window.bad)).toBeUndefined();
+      await page.locator('#reference-filter').focus();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#reference-rows')).toBeFocused();
+      await page.locator('#reference-filter').fill('router');
+      await Promise.all([
+        page.waitForURL(url => url.searchParams.get('filter') === 'router'),
+        page.getByRole('button', { name: 'Go', exact: true }).click(),
+      ]);
+      expect(new URL(page.url()).pathname).toBe(uri);
+      expect(new URL(page.url()).searchParams.get('rows')).toBe('-1');
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const theme of themes) {
+  test(`${theme} renders ten operational status views with escaped text and native filters`, async ({ page }) => {
+    const { execFileSync } = require('node:child_process');
+    const pages = JSON.parse(execFileSync(process.env.PHP_BINARY || 'php',
+      [path.join(root, 'tests/Fixtures/operational-status-render.php'), theme], { encoding: 'utf8' }));
+    expect(Object.keys(pages)).toHaveLength(10);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/operations/**', route => {
+      const rendered = pages[new URL(route.request().url()).pathname];
+      if (!rendered) throw new Error('Missing catalog fixture');
+      return route.fulfill({ contentType: 'text/html', ...rendered });
+    });
+    for (const uri of Object.keys(pages)) {
+      const response = await page.goto(uri);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-security-policy']).toBeTruthy();
+      await expect(page.locator('#operational-status')).toBeVisible();
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('main tbody img, main tbody script')).toHaveCount(0);
+      await expect(page.locator('main tbody')).toContainText('Router <img src=x onerror=alert(1)>');
+      expect(await page.evaluate(() => window.bad)).toBeUndefined();
+      await page.locator('#operational-filter').focus();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#operational-rows')).toBeFocused();
+      await page.locator('#operational-filter').fill('router');
+      await Promise.all([
+        page.waitForURL(url => url.searchParams.get('filter') === 'router'),
+        page.getByRole('button', { name: 'Go', exact: true }).click(),
+      ]);
+      expect(new URL(page.url()).pathname).toBe(uri);
+      expect(new URL(page.url()).searchParams.get('rows')).toBe('-1');
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const theme of themes) {
+  test(`${theme} renders ten report and plugin views with escaped text and native filters`, async ({ page }) => {
+    const { execFileSync } = require('node:child_process');
+    const pages = JSON.parse(execFileSync(process.env.PHP_BINARY || 'php',
+      [path.join(root, 'tests/Fixtures/report-plugin-details-render.php'), theme], { encoding: 'utf8' }));
+    expect(Object.keys(pages)).toHaveLength(10);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/report-plugin/**', route => {
+      const rendered = pages[new URL(route.request().url()).pathname];
+      if (!rendered) throw new Error('Missing catalog fixture');
+      return route.fulfill({ contentType: 'text/html', ...rendered });
+    });
+    for (const uri of Object.keys(pages)) {
+      const response = await page.goto(uri);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-security-policy']).toBeTruthy();
+      await expect(page.locator('#report-plugin-details')).toBeVisible();
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('main tbody img, main tbody script')).toHaveCount(0);
+      await expect(page.locator('main tbody')).toContainText('Router <img src=x onerror=alert(1)>');
+      expect(await page.evaluate(() => window.bad)).toBeUndefined();
+      await page.locator('#report-plugin-filter').focus();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#report-plugin-rows')).toBeFocused();
+      await page.locator('#report-plugin-filter').fill('router');
+      await Promise.all([
+        page.waitForURL(url => url.searchParams.get('filter') === 'router'),
+        page.getByRole('button', { name: 'Go', exact: true }).click(),
+      ]);
+      expect(new URL(page.url()).pathname).toBe(uri);
+      expect(new URL(page.url()).searchParams.get('rows')).toBe('-1');
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const theme of themes) {
+  test(`${theme} renders ten usage views with escaped text and native filters`, async ({ page }) => {
+    const { execFileSync } = require('node:child_process');
+    const pages = JSON.parse(execFileSync(process.env.PHP_BINARY || 'php',
+      [path.join(root, 'tests/Fixtures/usage-details-render.php'), theme], { encoding: 'utf8' }));
+    expect(Object.keys(pages)).toHaveLength(10);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/usage/**', route => {
+      const rendered = pages[new URL(route.request().url()).pathname];
+      if (!rendered) throw new Error('Missing catalog fixture');
+      return route.fulfill({ contentType: 'text/html', ...rendered });
+    });
+    for (const uri of Object.keys(pages)) {
+      const response = await page.goto(uri);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-security-policy']).toBeTruthy();
+      await expect(page.locator('#usage-details')).toBeVisible();
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('main tbody img, main tbody script')).toHaveCount(0);
+      await expect(page.locator('main tbody')).toContainText('Router <img src=x onerror=alert(1)>');
+      expect(await page.evaluate(() => window.bad)).toBeUndefined();
+      await page.locator('#usage-filter').focus();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#usage-rows')).toBeFocused();
+      await page.locator('#usage-filter').fill('router');
+      await Promise.all([
+        page.waitForURL(url => url.searchParams.get('filter') === 'router'),
+        page.getByRole('button', { name: 'Go', exact: true }).click(),
+      ]);
+      expect(new URL(page.url()).pathname).toBe(uri);
+      expect(new URL(page.url()).searchParams.get('rows')).toBe('-1');
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const theme of themes) {
+  test(`${theme} renders ten configuration views with escaped text and native filters`, async ({ page }) => {
+    const { execFileSync } = require('node:child_process');
+    const pages = JSON.parse(execFileSync(process.env.PHP_BINARY || 'php',
+      [path.join(root, 'tests/Fixtures/configuration-details-render.php'), theme], { encoding: 'utf8' }));
+    expect(Object.keys(pages)).toHaveLength(10);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/configuration/**', route => {
+      const rendered = pages[new URL(route.request().url()).pathname];
+      if (!rendered) throw new Error('Missing catalog fixture');
+      return route.fulfill({ contentType: 'text/html', ...rendered });
+    });
+    for (const uri of Object.keys(pages)) {
+      const response = await page.goto(uri);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-security-policy']).toBeTruthy();
+      await expect(page.locator('#configuration-details')).toBeVisible();
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('main tbody img, main tbody script')).toHaveCount(0);
+      await expect(page.locator('main tbody')).toContainText('Router <img src=x onerror=alert(1)>');
+      expect(await page.evaluate(() => window.bad)).toBeUndefined();
+      await page.locator('#configuration-filter').focus();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#configuration-rows')).toBeFocused();
+      await page.locator('#configuration-filter').fill('router');
+      await Promise.all([
+        page.waitForURL(url => url.searchParams.get('filter') === 'router'),
+        page.getByRole('button', { name: 'Go', exact: true }).click(),
+      ]);
+      expect(new URL(page.url()).pathname).toBe(uri);
+      expect(new URL(page.url()).searchParams.get('rows')).toBe('-1');
+    }
+    expect(errors).toEqual([]);
+  });
+}
