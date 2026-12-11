@@ -50,7 +50,7 @@ return (new Configuration())
         'SchemaRepairIntegrity',
         'domDocument',
     ])
-    ->ignoreUnknownClassesRegex('/^(Cdef(Cli)?(Native)?(Probe)?CoverageRegistration|CredentialGenerationFaultStatement|DisableFailureConnection|NativeChildCoverageEvidence|Site(Creation|Lifecycle)FailureStatement|Kadupul\\\\Inventory\\\\Infrastructure\\\\Legacy\\\\MaintenanceProbeFixture)$/')
+    ->ignoreUnknownClassesRegex('/^(Cdef(Cli)?(Native)?(Probe)?CoverageRegistration|CredentialGenerationFaultStatement|DisableFailureConnection|NativeChildCoverageEvidence|Site(Creation|Lifecycle)FailureStatement|Kadupul\\\\Inventory\\\\Infrastructure\\\\Legacy\\\\MaintenanceProbeFixture|Kadupul\\\\Platform\\\\Infrastructure\\\\Package\\\\ImportStagingFault)$/')
 
     // Declared only to be verified by the installer; used through other
     // loaders than a class reference, so no symbol can be matched.
@@ -92,6 +92,8 @@ return (new Configuration())
     ], [ErrorType::SHADOW_DEPENDENCY])
     // phpunit pulls it in; only the tests reference it.
     ->ignoreErrorsOnPackage('phpunit/php-code-coverage', [ErrorType::SHADOW_DEPENDENCY])
+    // PHPStan hands its rules the syntax tree from its own bundled parser.
+    ->ignoreErrorsOnPackageAndPath('nikic/php-parser', dirname(__DIR__) . '/tools/phpstan', [ErrorType::SHADOW_DEPENDENCY])
     // The ext-* ignores depend on which extensions the runner loads, so an
     // ignore that never matches on one runner is not stale.
     ->disableReportingUnmatchedIgnores();

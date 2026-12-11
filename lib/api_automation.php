@@ -3981,10 +3981,7 @@ function automation_valid_snmp_device(&$device)
 function automation_get_dns_from_ip($ip, $dns, $timeout = 1000)
 {
     /* random transaction number (for routers etc to get the reply back) */
-    $data = rand(10, 99);
-
-    /* trim it to 2 bytes */
-    $data = substr($data, 0, 2);
+    $data = \Kadupul\Platform\Domain\Dns\DnsTransactionId::next();
 
     /* create request header */
     $data .= "\1\0\0\1\0\0\0\0\0\0";
@@ -4121,8 +4118,6 @@ function api_automation_is_time_to_start($network_id)
                 );
 
                 return true;
-
-                break;
             }
 
             return false;
@@ -4172,7 +4167,7 @@ function api_automation_is_time_to_start($network_id)
             break;
         case '4':
         case '5':
-            $next = calculateNextStart($net, $now);
+            $next = calculateNextStart($net);
 
             db_execute_prepared(
                 'UPDATE automation_networks

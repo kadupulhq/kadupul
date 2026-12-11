@@ -1,48 +1,50 @@
 <?php
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-function upgrade_to_1_2_19() {
-	// Correct name values in data input fields
-	db_install_execute("UPDATE data_input_fields
+function upgrade_to_1_2_19()
+{
+    // Correct name values in data input fields
+    db_install_execute("UPDATE data_input_fields
 		SET name='SNMP Authentication Protocol (v3)'
 		WHERE hash IN ('20832ce12f099c8e54140793a091af90', '2cf7129ad3ff819a7a7ac189bee48ce8')");
 
-	if (!db_column_exists('graph_templates', 'test_source')) {
-		db_install_execute("ALTER TABLE graph_templates
+    if (!db_column_exists('graph_templates', 'test_source')) {
+        db_install_execute("ALTER TABLE graph_templates
 		ADD COLUMN test_source CHAR(2) NOT NULL default '' AFTER multiple");
-	}
+    }
 
-	db_install_execute('ALTER TABLE graph_templates
+    db_install_execute('ALTER TABLE graph_templates
 		ENGINE=InnoDB ROW_FORMAT=Dynamic,
 		DROP INDEX multiple_name,
 		DROP INDEX name,
 		ADD INDEX multiple_name(multiple, name),
 		ADD INDEX name(name)');
 
-	// Add missing indexes to graph_templates_item table
-	$alter   = '';
-	$indexes = array('cdef_id', 'vdef_id', 'color_id', 'gprint_id', 'local_graph_template_item_id');
-	foreach($indexes as $i) {
-		if (!db_index_exists('graph_templates_item', $i, false)) {
-			$alter .= ($alter != '' ? ', ':'') . " ADD INDEX $i($i)";
-		}
-	}
+    // Add missing indexes to graph_templates_item table
+    $alter   = '';
+    $indexes = array('cdef_id', 'vdef_id', 'color_id', 'gprint_id', 'local_graph_template_item_id');
+    foreach ($indexes as $i) {
+        if (!db_index_exists('graph_templates_item', $i, false)) {
+            $alter .= ($alter != '' ? ', ' : '') . " ADD INDEX $i($i)";
+        }
+    }
 
-	if ($alter != '') {
-		db_install_execute('ALTER table graph_templates_item' . $alter);
-	}
+    if ($alter != '') {
+        db_install_execute('ALTER table graph_templates_item' . $alter);
+    }
 
-	if (!db_column_exists('poller', 'dbretries')) {
-		db_install_execute('ALTER TABLE poller
+    if (!db_column_exists('poller', 'dbretries')) {
+        db_install_execute('ALTER TABLE poller
 			ADD COLUMN dbretries int unsigned NOT NULL default "2" AFTER dbport');
-	}
+    }
 
-	db_install_execute('ALTER TABLE host
+    db_install_execute('ALTER TABLE host
 		MODIFY COLUMN snmp_sysUpTimeInstance bigint(20) unsigned not null default "0"');
 
-	db_install_execute('ALTER TABLE automation_devices
+    db_install_execute('ALTER TABLE automation_devices
 		MODIFY COLUMN sysUpTime bigint(20) unsigned not null default "0"');
 }

@@ -51,12 +51,3 @@ if (isset($scenario['state'])) {
     $db->prepare('UPDATE data_debug SET done=?,issue=? WHERE datasource=101')->execute(array($done, $issue));
 }
 $tables = array_merge($tables, array('sites', 'data_source_profiles', 'data_debug'));
-if ($cleanerView) {
-    $db->exec('CREATE TABLE data_source_purge_temp(id INTEGER PRIMARY KEY,name TEXT,name_cache TEXT,local_data_id INTEGER,data_template_id INTEGER,last_mod TEXT,size INTEGER,in_cacti INTEGER)');
-    $insert = $db->prepare('INSERT INTO data_source_purge_temp VALUES(?,?,?,?,?,?,?,?)');
-    $now = date('Y-m-d H:i:s');
-    $insert->execute(array(1, 'one.rrd', 'Alpha DS', 101, 10, $now, 1024, 0));
-    $insert->execute(array(2, 'two.rrd', 'Beta DS', 102, 10, $now, 2048, 0));
-    $insert->execute(array(3, 'owned.rrd', 'In use', 103, 20, $now, 4096, 1));
-    $tables[] = 'data_source_purge_temp';
-}

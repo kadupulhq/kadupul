@@ -9,7 +9,7 @@ if (defined('RRD_TEST_PARENT_COVERAGE_STACK')) {
     require_once $coverageRoot . '/tests/Symfony/NativeCoverageStack.php';
     if (!is_array(RRD_TEST_PARENT_COVERAGE_STACK)) throw new RuntimeException('Invalid parent coverage stack.');
     $testVendorPath = Kadupul\Tests\NativeCoverageStack::bootstrap($coverageRoot, RRD_TEST_PARENT_COVERAGE_STACK);
-} elseif (defined('POLLER_OUTPUT_TYPE_TEST_COVERAGE') || defined('LEGACY_COMMAND_OUTPUT_TEST_COVERAGE') || defined('AUDIT_TRAIL_TEST_COVERAGE') || defined('SYMFONY_SESSION_TEST_COVERAGE') || defined('DATA_INPUT_LIST_TEST_COVERAGE') || defined('UTILITY_LOG_TEST_COVERAGE') || defined('MEMBERSHIP_EPOCH_TEST_COVERAGE') || (defined('GROUP_COPY_TEST_COVERAGE') && !defined('GROUP_COPY_UNIT_TEST_COVERAGE')) || defined('USER_COPY_TEST_COVERAGE') || defined('CONSOLE_HANDOFF_TEST_COVERAGE') || defined('BROWSER_REALM_DENIAL_TEST_COVERAGE') || defined('SETTINGS_WORKER_TEST_COVERAGE')) {
+} elseif (defined('POLLER_OUTPUT_TYPE_TEST_COVERAGE') || defined('LEGACY_COMMAND_OUTPUT_TEST_COVERAGE') || defined('AUDIT_TRAIL_TEST_COVERAGE') || defined('SYMFONY_SESSION_TEST_COVERAGE') || defined('DATA_INPUT_LIST_TEST_COVERAGE') || defined('UTILITY_LOG_TEST_COVERAGE') || defined('MEMBERSHIP_EPOCH_TEST_COVERAGE') || (defined('GROUP_COPY_TEST_COVERAGE') && !defined('GROUP_COPY_UNIT_TEST_COVERAGE')) || defined('USER_COPY_TEST_COVERAGE') || defined('CONSOLE_HANDOFF_TEST_COVERAGE') || defined('BROWSER_REALM_DENIAL_TEST_COVERAGE') || defined('SETTINGS_WORKER_TEST_COVERAGE') || defined('PLUGIN_MANAGEMENT_TEST_COVERAGE') || defined('RRD_CLEANER_WORKER_TEST_COVERAGE')) {
     require_once $coverageRoot . '/include/vendor/autoload.php';
     // Symfony's module suite uses the application's coverage stack. Child
     // reports are serialized into that parent process, so they
@@ -109,7 +109,6 @@ if (defined('GRAPH_TEMPLATE_RENDER_NATIVE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/html_form.php');
 }
 if (defined('PER_CS_REVIEW_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/rrdcleaner.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/clog_webapi.php');
 }
 if (defined('DATA_INPUT_LIST_TEST_COVERAGE')) {
@@ -183,11 +182,6 @@ if (defined('UTILITY_VIEW_TEST_COVERAGE')) {
 if (defined('UTILITY_CACHE_POLICY_NATIVE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/auth.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html_validate.php');
-}
-if (defined('RRD_CLEANER_NATIVE_TEST_COVERAGE')) {
-    if (defined('DEBUG_POLICY_TEST_COVERAGE')) $coverageFilter->includeFile($coverageRoot . '/lib/html_validate.php');
-    $coverageFilter->includeFile($coverageRoot . '/lib/auth.php');
-    $coverageFilter->includeFile($coverageRoot . '/rrdcleaner.php');
 }
 if (defined('MANAGER_VIEW_NATIVE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/managers.php');
@@ -312,14 +306,7 @@ if (defined('WHITELIST_EXEC_TEST_COVERAGE')) {
 if (defined('AGGREGATE_QUERY_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/api_aggregate.php');
 }
-if (defined('SPIKE_CSRF_TEST_COVERAGE')) {
-    if (defined('SPIKE_CONTROLLER_VALIDATION_TEST_COVERAGE')) $coverageFilter->includeFile($coverageRoot . '/lib/html_validate.php');
-    $coverageFilter->includeFile($coverageRoot . '/spikekill.php');
-    $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');
-}
 if (defined('IMPORT_PREVIEW_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/package_import.php');
-    $coverageFilter->includeFile($coverageRoot . '/templates_import.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/import.php');
 }
 if (defined('HTML_AUTOMATION_LABEL_TEST_COVERAGE')) {
@@ -333,7 +320,6 @@ if (defined('BULK_CSRF_CONTROLLER')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');
 }
 if (defined('ADMIN_MUTATION_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/plugins.php');
     $coverageFilter->includeFile($coverageRoot . '/user_admin.php');
     $coverageFilter->includeFile($coverageRoot . '/user_group_admin.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');
@@ -619,6 +605,14 @@ if (defined('SETTINGS_WORKER_TEST_COVERAGE')) {
     $coverageFilter = new SebastianBergmann\CodeCoverage\Filter();
     foreach (SETTINGS_WORKER_TEST_COVERAGE as $settingsWorkerSource) $coverageFilter->includeFile($settingsWorkerSource);
     unset($settingsWorkerSource);
+}
+if (defined('PLUGIN_MANAGEMENT_TEST_COVERAGE')) {
+    $coverageFilter = new SebastianBergmann\CodeCoverage\Filter();
+    $coverageFilter->includeFile(PLUGIN_MANAGEMENT_TEST_COVERAGE);
+}
+if (defined('RRD_CLEANER_WORKER_TEST_COVERAGE')) {
+    // Only the started worker copy, added below, is measured.
+    $coverageFilter = new SebastianBergmann\CodeCoverage\Filter();
 }
 if (defined('WORKER_IO_COPY_TEST_COVERAGE')) {
     $coverageFilter = new SebastianBergmann\CodeCoverage\Filter();

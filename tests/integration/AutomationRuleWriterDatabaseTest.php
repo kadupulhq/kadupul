@@ -17,7 +17,8 @@ use PHPUnit\Framework\TestCase;
  * rule's criteria: the page's own functions, run against tables made from
  * cacti.sql. The rule settings forms and bulk actions already moved to Symfony;
  * these are the item saves, moves, removals and the single-rule removal that
- * remain, plus the realm that guards both pages. The Symfony item editors run
+ * remain (Device Selection writes of graph rules moved to Symfony too and are only
+ * checked to be refused), plus the realm that guards both pages. The Symfony item editors run
  * the same scenarios and assert the same rows, apart from the differences listed
  * in docs/migrations/automation-rules-batch.md.
  */
@@ -33,7 +34,7 @@ final class AutomationRuleWriterDatabaseTest extends TestCase
         'automation_tree_rules' => 'id',
         'automation_tree_rule_items' => 'id',
     ];
-    private const GRAPH_FUNCTIONS = ['save', 'automation_graph_rules_item_movedown', 'automation_graph_rules_item_moveup', 'automation_graph_rules_item_remove', 'automation_graph_rules_remove', 'graph_rule_settings_expired'];
+    private const GRAPH_FUNCTIONS = ['save', 'automation_graph_rules_item_movedown', 'automation_graph_rules_item_moveup', 'automation_graph_rules_item_remove', 'automation_graph_rules_remove', 'graph_rule_settings_expired', 'graph_rule_device_criteria_moved', 'graph_rule_device_item_moved'];
     private const TREE_FUNCTIONS = ['automation_tree_rules_form_save', 'automation_tree_rules_item_movedown', 'automation_tree_rules_item_moveup', 'automation_tree_rules_item_remove', 'automation_tree_rules_remove', 'tree_rule_settings_expired'];
     private string $schema;
     private PDO $admin;
@@ -81,6 +82,58 @@ final class AutomationRuleWriterDatabaseTest extends TestCase
             array_map('unlink', glob($this->directory . '/*') ?: []);
             rmdir($this->directory);
         }
+    }
+
+    public function testDeviceSelectionWritesOfAGraphRuleAreRefusedBecauseSymfonyOwnsThem(): void
+    {
+        $before = $this->snapshot();
+        $forms = [
+            ['id' => '1', 'item_id' => '0', 'sequence' => '3', 'operation' => '1', 'field' => 'h.hostname', 'operator' => '1', 'pattern' => 'edge', 'save_component_automation_match_item' => '1'],
+            ['id' => '1', 'item_id' => '1', 'sequence' => '1', 'operation' => '4', 'save_component_automation_match_item' => '1'],
+        ];
+        foreach ($forms as $post) {
+            $run = $this->graph('save', $post);
+            self::assertSame($before, $run['tables']);
+            self::assertSame(['Cache-Control: private, no-store'], $run['redirects']);
+            self::assertSame('This Graph Rule form has expired. Open the rule again and use its current form.', $run['output']);
+            self::assertSame([], $run['logs']);
+        }
+        foreach (['1', ' 1'] as $type) {
+            $run = $this->graph('graph_rule_device_criteria_moved', [], ['id' => '1', 'item_id' => '1', 'rule_type' => $type]);
+            self::assertSame($before, $run['tables']);
+            self::assertSame('This Graph Rule form has expired. Open the rule again and use its current form.', $run['output']);
+        }
+        // Graph Creation (rule type 2) and every other type still reach the legacy functions.
+        $run = $this->graph('graph_rule_device_criteria_moved', [], ['id' => '1', 'item_id' => '1', 'rule_type' => '2']);
+        self::assertSame('', $run['output']);
+        // The match rows are not reachable through the move and removal functions either.
+        foreach (['automation_graph_rules_item_movedown', 'automation_graph_rules_item_remove'] as $function) {
+            self::assertSame($before, $this->graph($function, [], ['id' => '1', 'item_id' => '1', 'rule_type' => '1'])['tables']);
+        }
+    }
+
+    public function testTheDispatchCallsTheDeviceSelectionGuardBeforeAnyWrite(): void
+    {
+        // The switch is top-level code of the page, which the fixture cannot run (it includes auth.php),
+        // so this reads its source: each Device Selection-capable action calls the guard first.
+        $source = (string) file_get_contents(dirname(__DIR__, 2) . '/automation_graph_rules.php');
+        foreach (['item_movedown' => 'automation_graph_rules_item_movedown', 'item_moveup' => 'automation_graph_rules_item_moveup', 'item_remove' => 'automation_graph_rules_item_remove'] as $action => $writer) {
+            self::assertSame(1, preg_match("/case '" . $action . "':\\s+graph_rule_device_criteria_moved\\(\\);\\s+" . $writer . '\\(\\);/', $source), $action);
+        }
+        self::assertSame(1, preg_match("/case 'item_edit':\\s+graph_rule_device_item_moved\\(\\);\\s+top_header\\(\\);/", $source));
+    }
+
+    public function testAnOldDeviceSelectionItemLinkOpensTheSymfonyEditor(): void
+    {
+        $edit = $this->graph('graph_rule_device_item_moved', [], ['id' => '1', 'item_id' => '2', 'rule_type' => '1']);
+        $new = $this->graph('graph_rule_device_item_moved', [], ['id' => '1', 'rule_type' => '1']);
+        $list = $this->graph('graph_rule_device_item_moved', [], ['rule_type' => '1']);
+        $other = $this->graph('graph_rule_device_item_moved', [], ['id' => '1', 'item_id' => '2', 'rule_type' => '2']);
+
+        self::assertSame(['Location: app.php/automation/graph-rules/1/criteria/device/2/edit'], $edit['redirects']);
+        self::assertSame(['Location: app.php/automation/graph-rules/1/criteria/device/new'], $new['redirects']);
+        self::assertSame(['Location: app.php/automation/graph-rules'], $list['redirects']);
+        self::assertSame([], $other['redirects']);
     }
 
     public function testBothPagesAreGuardedByTheAutomationRealm(): void
@@ -132,33 +185,6 @@ final class AutomationRuleWriterDatabaseTest extends TestCase
         $run = $this->graph('save', ['id' => '1', 'item_id' => '0', 'sequence' => '4', 'operation' => '0', 'field' => "if'Name", 'operator' => '7', 'pattern' => '', 'save_component_automation_graph_rule_item' => '1']);
 
         self::assertSame("if'Name", $this->row($run, 'automation_graph_rule_items', 5)['field']);
-    }
-
-    public function testAGraphMatchItemFieldWithStrayCharactersIsStoredAsTyped(): void
-    {
-        // The guard strips everything but letters, digits and underscores before it looks the column up,
-        // so the original text, not the checked name, is what is stored.
-        $run = $this->graph('save', ['id' => '1', 'item_id' => '0', 'sequence' => '3', 'operation' => '1', 'field' => "h.hostname'", 'operator' => '1', 'pattern' => 'x', 'save_component_automation_match_item' => '1']);
-
-        self::assertSame("h.hostname'", $this->row($run, 'automation_match_rule_items', 6)['field']);
-    }
-
-    public function testASavedGraphMatchItemIsStoredAsTypeOneForItsRule(): void
-    {
-        $run = $this->graph('save', ['id' => '1', 'item_id' => '0', 'sequence' => '3', 'operation' => '1', 'field' => 'h.hostname', 'operator' => '1', 'pattern' => 'edge', 'save_component_automation_match_item' => '1']);
-
-        self::assertSame(['6', '1', '1', '3', '1', 'h.hostname', '1', 'edge'], array_values($this->row($run, 'automation_match_rule_items', 6)));
-        self::assertSame(['Location: automation_graph_rules.php?header=false&action=edit&id=1&rule_type=1'], $run['redirects']);
-    }
-
-    public function testAGraphMatchItemWithAFieldNoTableHasIsRefusedAndLogged(): void
-    {
-        $before = $this->snapshot();
-        $run = $this->graph('save', ['id' => '1', 'item_id' => '0', 'sequence' => '3', 'operation' => '1', 'field' => 'h.nosuchcolumn', 'operator' => '1', 'pattern' => 'edge', 'save_component_automation_match_item' => '1']);
-
-        self::assertSame($before, $run['tables']);
-        self::assertSame(['Location: automation_graph_rules.php?header=false&action=edit&id=1&rule_type=2'], $run['redirects']);
-        self::assertStringContainsString('SQL Injection in Graph Automation', $run['logs'][0]);
     }
 
     public function testAnItemWithABadSequenceOrOperatorWritesNothingAndReopensTheEditor(): void
@@ -223,14 +249,6 @@ final class AutomationRuleWriterDatabaseTest extends TestCase
         self::assertSame($before, $this->sequences($last, 'automation_graph_rule_items'));
     }
 
-    public function testMovingAMatchItemStaysInsideItsRuleAndType(): void
-    {
-        $run = $this->graph('automation_graph_rules_item_movedown', [], ['id' => '1', 'item_id' => '1', 'rule_type' => '1']);
-
-        // Item 3 of rule 1 has type 3 and item 5 belongs to rule 2; neither moves.
-        self::assertSame([1 => 2, 2 => 1, 3 => 1, 4 => 2, 5 => 1], $this->sequences($run, 'automation_match_rule_items'));
-    }
-
     public function testMovingWithAnUnknownRuleTypeChangesNothing(): void
     {
         $before = $this->snapshot();
@@ -244,10 +262,6 @@ final class AutomationRuleWriterDatabaseTest extends TestCase
         $action = $this->graph('automation_graph_rules_item_remove', [], ['id' => '1', 'item_id' => '2', 'rule_type' => '2']);
         self::assertSame([1, 3, 4], $this->ids($action, 'automation_graph_rule_items'));
         self::assertCount(5, $action['tables']['automation_match_rule_items']);
-
-        $match = $this->graph('automation_graph_rules_item_remove', [], ['id' => '1', 'item_id' => '2', 'rule_type' => '1']);
-        self::assertSame([1, 3, 4, 5], $this->ids($match, 'automation_match_rule_items'));
-        self::assertCount(3, $match['tables']['automation_graph_rule_items']);
     }
 
     public function testRemovingAnItemDoesNotCheckThatItBelongsToTheRuleInTheRequest(): void
@@ -263,10 +277,6 @@ final class AutomationRuleWriterDatabaseTest extends TestCase
         // Item 4 belongs to rule 2. Naming rule 1 swaps its sequence with rule 1's item 2.
         $move = $this->graph('automation_graph_rules_item_movedown', [], ['id' => '1', 'item_id' => '4', 'rule_type' => '2']);
         self::assertSame([1 => 1, 2 => 1, 3 => 3, 4 => 2], $this->sequences($move, 'automation_graph_rule_items'));
-
-        // A type 3 match row is deleted by a request naming the graph kind, because the delete has no type filter.
-        $remove = $this->graph('automation_graph_rules_item_remove', [], ['id' => '1', 'item_id' => '3', 'rule_type' => '1']);
-        self::assertSame([1, 2, 4, 5], $this->ids($remove, 'automation_match_rule_items'));
 
         // A save naming another rule's item ID moves that row into the requested rule.
         $save = $this->graph('save', ['id' => '1', 'item_id' => '4', 'sequence' => '7', 'operation' => '0', 'field' => 'ifName', 'operator' => '7', 'pattern' => '', 'save_component_automation_graph_rule_item' => '1']);
@@ -384,16 +394,6 @@ final class AutomationRuleWriterDatabaseTest extends TestCase
         self::assertSame($before, $run['tables']);
         self::assertSame(['Location: automation_tree_rules.php?header=false&action=item_edit&id=2&item_id=0&rule_type=3'], $run['redirects']);
         self::assertStringContainsString('Tree automation', implode("\n", $run['logs']));
-    }
-
-    public function testAMatchItemWithNoFieldIsRefusedAsAnInjectionAttempt(): void
-    {
-        // A right bracket carries no field (the form disables it), and the guard then looks for a column named ''.
-        $before = $this->snapshot();
-        $run = $this->graph('save', ['id' => '1', 'item_id' => '0', 'sequence' => '3', 'operation' => '4', 'save_component_automation_match_item' => '1']);
-
-        self::assertSame($before, $run['tables']);
-        self::assertStringContainsString('SQL Injection in Graph Automation', $run['logs'][0]);
     }
 
     public function testAnOldTreeRuleSettingsFormAnswers409AndWritesNothing(): void
