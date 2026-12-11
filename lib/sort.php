@@ -1,4 +1,5 @@
 <?php
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-License-Identifier: GPL-2.0-or-later
@@ -12,36 +13,37 @@
    @arg $b - the second string to compare
    @returns - '1' if $a is greater than $b, '-1' if $a is less than $b, or '0' if
      $b is equal to $b */
-function usort_data_query_index($a, $b) {
-	/* split strings to be compared into chunks
-	 * that shall be compared separately,
-	 * e.g. for gi0/1, gi0/2, ... */
-	$arr_a = explode('/', $a);
-	$arr_b = explode('/', $b);
+function usort_data_query_index($a, $b)
+{
+    /* split strings to be compared into chunks
+     * that shall be compared separately,
+     * e.g. for gi0/1, gi0/2, ... */
+    $arr_a = explode('/', $a);
+    $arr_b = explode('/', $b);
 
-	for ($i=0; $i<min(cacti_count($arr_a), cacti_count($arr_b)); $i++) {
-		if ((is_numeric($arr_a[$i])) && (is_numeric($arr_b[$i]))) {
-			if (intval($arr_a[$i]) > intval($arr_b[$i])) {
-				return 1;
-			} elseif (intval($arr_a[$i]) < intval($arr_b[$i])) {
-				return -1;
-			}
-		} else {
-			$cmp = strcmp(strval($arr_a[$i]), strval($arr_b[$i]));
+    for ($i = 0; $i < min(cacti_count($arr_a), cacti_count($arr_b)); $i++) {
+        if ((is_numeric($arr_a[$i])) && (is_numeric($arr_b[$i]))) {
+            if (intval($arr_a[$i]) > intval($arr_b[$i])) {
+                return 1;
+            } elseif (intval($arr_a[$i]) < intval($arr_b[$i])) {
+                return -1;
+            }
+        } else {
+            $cmp = strcmp(strval($arr_a[$i]), strval($arr_b[$i]));
 
-			if (($cmp > 0) || ($cmp < 0)) {
-				return $cmp;
-			}
-		}
-	}
+            if (($cmp > 0) || ($cmp < 0)) {
+                return $cmp;
+            }
+        }
+    }
 
-	if (cacti_count($arr_a) < cacti_count($arr_b)) {
-		return 1;
-	} elseif (cacti_count($arr_a) > cacti_count($arr_b)) {
-		return -1;
-	}
+    if (cacti_count($arr_a) < cacti_count($arr_b)) {
+        return 1;
+    } elseif (cacti_count($arr_a) > cacti_count($arr_b)) {
+        return -1;
+    }
 
-	return 0;
+    return 0;
 }
 
 /* usort_numeric - sorts two values numerically (ie. 1, 34, 36, 76)
@@ -49,14 +51,15 @@ function usort_data_query_index($a, $b) {
    @arg $b - the second string to compare
    @returns - '1' if $a is greater than $b, '-1' if $a is less than $b, or '0' if
      $b is equal to $b */
-function usort_numeric($a, $b) {
-	if (intval($a) > intval($b)) {
-		return 1;
-	} elseif (intval($a) < intval($b)) {
-		return -1;
-	} else {
-		return 0;
-	}
+function usort_numeric($a, $b)
+{
+    if (intval($a) > intval($b)) {
+        return 1;
+    } elseif (intval($a) < intval($b)) {
+        return -1;
+    } else {
+        return 0;
+    }
 }
 
 /* usort_alphabetic - sorts two values alphabetically (ie. ab, by, ef, xy)
@@ -64,8 +67,9 @@ function usort_numeric($a, $b) {
    @arg $b - the second string to compare
    @returns - '1' if $a is greater than $b, '-1' if $a is less than $b, or '0' if
      $b is equal to $b */
-function usort_alphabetic($a, $b) {
-	return strcmp($a, $b);
+function usort_alphabetic($a, $b)
+{
+    return strcmp($a, $b);
 }
 
 /* usort_natural - sorts two values naturally (ie. ab1, ab2, ab7, ab10, ab20)
@@ -73,14 +77,16 @@ function usort_alphabetic($a, $b) {
    @arg $b - the second string to compare
    @returns - '1' if $a is greater than $b, '-1' if $a is less than $b, or '0' if
      $b is equal to $b */
-function usort_natural($a, $b) {
-	return strnatcmp($a, $b);
+function usort_natural($a, $b)
+{
+    return strnatcmp($a, $b);
 }
 
 /* sort_by_subkey - takes the list of templates and perform a final sort
    @returns - (array) an array of sorted templates */
-function sort_by_subkey(&$array, $subkey, $sort = SORT_ASC) {
-	$keys = array();
+function sort_by_subkey(&$array, $subkey, $sort = SORT_ASC)
+{
+    $keys = array();
 
     foreach ($array as $subarray) {
         $keys[] = $subarray[$subkey];
@@ -88,4 +94,3 @@ function sort_by_subkey(&$array, $subkey, $sort = SORT_ASC) {
 
     array_multisort($keys, $sort, $array);
 }
-

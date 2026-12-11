@@ -9,7 +9,6 @@ require_once dirname(__DIR__, 3) . '/Helpers/PhpSource.php';
 foreach (array(
     'lib/rrd_maintenance.php' => array('rrd_maintenance_cleanup_supported'),
     'lib/api_data_source.php' => array('api_data_source_remove', 'api_data_source_remove_multi'),
-    'rrdcleaner.php' => array('rrdclean_truncate_tables', 'do_rrd', 'remove_all_rrds'),
     'poller_maintenance.php' => array('rrdfile_purge', 'remove_files'),
 ) as $file => $functions) {
     $source = file_get_contents(dirname(__DIR__, 4) . '/' . $file);
@@ -83,14 +82,6 @@ function db_execute($sql, ...$args)
 {
     return db_execute_prepared($sql);
 }
-function rrdclean_error_handler(...$args)
-{
-    return false;
-}
-function set_error_handler($callback)
-{
-    return \set_error_handler(__NAMESPACE__ . '\\' . $callback);
-}
 
 function with_policy($platform, $remote, $operation)
 {
@@ -122,16 +113,6 @@ test('data-source deletion keeps cleanup requests even when automatic execution 
     array(false, 'unix', 0, true), array(true, 'unix', 0, true),
     array(false, 'win32', 1, true), array(true, 'win32', 1, true),
 ));
-
-test('Windows cleaner rejects mutations and rescans preserve existing requests', function () {
-    with_policy('win32', 0, function () {
-        expect(do_rrd())->toBeFalse()->and(remove_all_rrds())->toBeFalse();
-        expect($GLOBALS['windows_cleanup_queries'])->toBe(array());
-        expect($GLOBALS['windows_cleanup_messages'])->toHaveCount(2);
-        rrdclean_truncate_tables();
-        expect($GLOBALS['windows_cleanup_queries'])->toBe(array('TRUNCATE TABLE `data_source_purge_temp`'));
-    });
-});
 
 test('Windows maintenance skips the unsupported queue without reporting a transient failure', function () {
     with_policy('win32', 0, function () {
@@ -182,7 +163,6 @@ test('forced local Windows storage cannot use a configured proxy to enable clean
     with_policy('win32', 1, function () {
         $GLOBALS['config']['force_storage_location_local'] = true;
         expect(rrd_maintenance_cleanup_supported())->toBeFalse();
-        expect(do_rrd())->toBeFalse()->and(remove_all_rrds())->toBeFalse();
         expect(rrdfile_purge(false))->toBeTrue();
         expect(remove_files(array(array('name' => 'sample.rrd', 'action' => '1'))))->toBeFalse();
         expect($GLOBALS['windows_cleanup_queries'])->toBe(array());

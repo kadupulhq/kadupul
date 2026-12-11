@@ -3,8 +3,8 @@
     "name": "cacti_unserialize",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8786,
-        "end_line": 8793,
+        "start_line": 8783,
+        "end_line": 8790,
         "line_count": 8,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": false,
-        "fan_out": {"core": 8, "core_outside_functions_php": 8, "tests": 10, "plugins": 0},
+        "fan_out": {"core": 6, "core_outside_functions_php": 6, "tests": 11, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

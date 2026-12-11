@@ -14,6 +14,7 @@ already native; this batch moves what was still served by the legacy pages.
 | Page | Already native | Moved in this batch |
 | --- | --- | --- |
 | `automation_networks.php` | List, create and edit | Delete, Disable, Enable, Discover Now and Cancel Discovery |
+| `automation_devices.php` | List | Add Device, Delete Device, Export and Purge |
 
 ## Discovery networks
 
@@ -85,3 +86,70 @@ audited as `automation.discovery_network.discover`.
 Deploy the application, routes, templates and translation catalogs together.
 There is no schema or dependency change. Rolling back restores the legacy
 page; nothing written through the new routes needs conversion.
+
+## Discovered devices
+
+The Discovered Device list selects rows for
+`/automation/discovered-devices/actions/{add|delete}`, links to
+`/automation/discovered-devices/export`, which follows the list's search, and
+to `/automation/discovered-devices/purge`. `automation_devices.php` forwards
+to `/automation/discovered-devices/legacy`, which sends old list links to the
+list (mapping the legacy sort columns), `action=export` to the export and
+`action=purge` to the purge confirmation, and answers 409 to an old form
+posted again.
+
+### Authorization and integrity
+
+Every route checks console access and the Automation realm (23) before
+reading anything, as the Network actions do. Delete Device and Purge run in
+one audited transaction on the primary collector that rechecks the account
+and realm; Delete locks the selected rows and refuses the whole selection
+when any result changed (409) or is gone (404). Purge asks for confirmation
+with a CSRF token and an optional Network, and deletes that Network's results
+or all of them.
+
+Add Device opens on the Device Template and Availability Method that every
+selected result's Device Rule matches (`automation_find_os()`), as legacy
+did, with every Data Collector and Device Template to choose from. Its POST
+rechecks the account, refuses a result changed since the confirmation, and
+runs `bin/legacy-discovered-device-add.php`, a CLI-only worker that calls
+`automation_add_device()` with the legacy per-device settings (the chosen
+collector, template and availability method, the finding Network's ping
+options and the legacy note). `api_device_save()` and its plugin hooks
+therefore run unchanged. The worker reports one outcome per result, shown on
+a result page; the request is audited as `automation.discovered_device.add`.
+The worker is allowed 60 seconds plus 30 per result.
+
+Export streams `discovery_results.csv` with the legacy columns in address
+order. Operator-controlled text is kept literal in spreadsheets as
+`cacti_csv_safe()` does.
+
+### Differences from legacy
+
+- Purge asks for confirmation and a POST with a CSRF token; legacy deleted on
+  a GET. It deletes rows inside the audited transaction instead of
+  truncating the table. A Purge link naming a Network without results returns
+  to the list.
+- Add Device and Delete Device refuse a result changed since the confirmation
+  (409), take at most 100 results, and are audited. Add Device lists each
+  result's outcome on a result page instead of session messages.
+- Export takes the list's text search only; the list has no status, Network,
+  SNMP or OS filters. Fields are quoted as CSV requires; legacy wrote them
+  unquoted, so a comma split a field.
+- Posts of the old `automation_devices.php` bulk form answer 409 and write
+  nothing.
+
+### Verification
+
+- `DiscoveredDeviceStoreTest` (SQLite) checks Delete, Purge and Export
+  against the legacy table, audit events, stale and missing selections,
+  revoked access and literal search of `%` and `_`.
+- `DiscoveredDeviceRoutesTest` runs the real kernel: 401 and 403 before any
+  read, the Add Device choices and matched template, CSRF, invalid choices,
+  stale and revoked writes, uncertain adds, the CSV, Purge and the legacy
+  forwarder. It also checks the worker's marker parsing and the access
+  recheck.
+- `verify_discovered_devices` drives the installed application over HTTP on
+  MariaDB: the shim, the old purge link (which now deletes nothing), the old
+  bulk post, Export, Delete, Add Device through `automation_add_device()`,
+  Purge and realm revocation.

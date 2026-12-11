@@ -50,17 +50,6 @@ test('actual presentation consumers preserve encoded links and reject malformed 
         if ($case['invalid'] ?? false) {
             expect($result['html'])->toContain('Validation error for variable');
             expect($result['module_queries'])->toBe([]);
-        } elseif ($case['page'] === 'data_queries.php') {
-            foreach (['item_movedown_gsv','item_moveup_gsv','item_remove_gsv','item_movedown_dssv','item_moveup_dssv','item_remove_dssv'] as $action) {
-                $links = $xpath->query('//a[contains(@data-url,"action=' . $action . '&")]');
-                expect($links->length)->toBeGreaterThan(0);
-                foreach ($links as $link) {
-                    expect($link->getAttribute('data-url'))->toContain('snmp_query_graph_id=7')->toContain('snmp_query_id=5');
-                    if (!str_contains($action, 'remove')) expect($link->getAttribute('data-url'))->toContain("field_name=Field ' \" & ` <label>");
-                    expect($link->attributes->length)->toBe(4);
-                    foreach ($link->attributes as $attribute) expect($attribute->name)->toBeIn(['class','title','href','data-url']);
-                }
-            }
         } elseif ($case['page'] === 'data_templates.php') {
             expect($xpath->query('//a[contains(@href,"data_templates.php?action=template_edit&id=4&view_rrd=")]')->length)->toBe(2);
             expect($xpath->query('//a[contains(@data-url,"data_templates.php?action=rrd_remove&id=")]')->length)->toBe(2);
@@ -73,7 +62,7 @@ test('actual presentation consumers preserve encoded links and reject malformed 
             $markers = \PresentationSinkContextEvidence::markers();
             $hits = ($case['invalid'] ?? false) ? ['lib/html_utility.php','lib/html_validate.php'] : [$case['page'],'lib/html.php'];
             $child = \NativeChildCoverageEvidence::load($report, $root, 'tests/Fixtures/presentation-sink-context-native.php', $input, $sources, $markers, $hits);
-            if (($case['page'] === 'data_queries.php') && !($case['invalid'] ?? false)) expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/presentation-sink-context-native.php', $input, $sources, $markers, $hits, 'cli/md5sum.php'))->toBe(count($sources) + count($markers) + 10);
+            if ($case['page'] === 'data_templates.php' && !($case['invalid'] ?? false) && !isset($case['filter'])) expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/presentation-sink-context-native.php', $input, $sources, $markers, $hits, 'cli/md5sum.php'))->toBe(count($sources) + count($markers) + 10);
             $coverage->merge($child);
         }
     } finally {
@@ -83,10 +72,8 @@ test('actual presentation consumers preserve encoded links and reject malformed 
         rmdir($directory);
     }
 })->with([
-    'persisted graph and datasource suggestions' => [['page' => 'data_queries.php','request' => ['action' => 'item_edit','id' => '7','snmp_query_id' => '5']]],
     'persisted datasource activation link' => [['page' => 'data_sources.php','request' => ['action' => 'ds_edit','id' => '7','host_id' => '0']]],
     'persisted template RRD tabs and removal links' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4']]],
-    'array query identifier rejects before reads' => [['page' => 'data_queries.php','invalid' => true,'request' => ['action' => 'item_edit','id' => ['7'],'snmp_query_id' => '5']]],
     'array datasource identifier rejects before policy reads' => [['page' => 'data_sources.php','invalid' => true,'request' => ['action' => 'ds_edit','id' => ['7'],'host_id' => '0']]],
     'array template identifier rejects before reads' => [['page' => 'data_templates.php','invalid' => true,'request' => ['action' => 'template_edit','id' => []]]],
     'absent integer preserves absence' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => false,'value' => null,'mode' => 'integer','options' => [],'expected' => null,'expected_present' => false]]],

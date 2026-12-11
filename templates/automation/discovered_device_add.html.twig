@@ -1,0 +1,24 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+
+The outcome of Add Device for each selected Discovered Device, with the
+messages automation_devices.php raised.
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'automation' %}
+{% block title %}{{ 'Add Device'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ 'Add Device'|trans }}</h1>
+    <ul>
+    {% for row in outcomes %}
+        <li>{% if row.outcome == 'added' %}{{ 'Device %name% Added to Kadupul'|trans({'%name%': row.description}) }}
+        {% elseif row.outcome == 'failed' %}<strong>{{ 'Device %name% Not Added to Kadupul'|trans({'%name%': row.description}) }}</strong>
+        {% else %}{{ 'A selected Discovered Device no longer exists.'|trans }}{% endif %}</li>
+    {% endfor %}
+    </ul>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed routes. #}
+    <p><a href="{{ path('admin_discovered_devices') }}">{{ 'Back to Discovered Devices'|trans }}</a> · <a href="{{ path('inventory_devices') }}">{{ 'Devices'|trans }}</a></p>
+</main>
+{% endblock %}

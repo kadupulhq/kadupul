@@ -52,6 +52,7 @@ final class DataInputStorageNativeTest extends TestCase
             mkdir($this->directory . $folder, 0700);
         }
         copy($this->root . '/bin/legacy-data-input.php', $this->directory . '/bin/legacy-data-input.php');
+        copy($this->root . '/bin/worker-io.php', $this->directory . '/bin/worker-io.php');
         self::assertSame(hash_file('sha256', $this->root . '/bin/legacy-data-input.php'), hash_file('sha256', $this->directory . '/bin/legacy-data-input.php'));
         copy($this->root . '/tests/Fixtures/data-input-list-native.php', $this->directory . '/include/cli_check.php');
         file_put_contents($this->directory . '/source.json', json_encode($this->root, JSON_THROW_ON_ERROR));
