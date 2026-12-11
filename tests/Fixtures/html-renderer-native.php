@@ -55,6 +55,11 @@ function db_fetch_cell_prepared($sql, $params = array())
     $row = db_fetch_row_prepared($sql, $params);
     return $row ? reset($row) : false;
 }
+function db_table_exists($table)
+{
+    // No resource cache table: asset hashes come from the files themselves.
+    return false;
+}
 function db_fetch_assoc($sql)
 {
     return db_fetch_assoc_prepared($sql);
@@ -71,6 +76,10 @@ function __esc($text, ...$args)
 function is_realm_allowed($realm)
 {
     return in_array($realm, $GLOBALS['case']['realms'] ?? array(), true);
+}
+function is_view_allowed($view)
+{
+    return in_array($view, $GLOBALS['case']['views'] ?? array(), true);
 }
 function api_user_realm_auth($page)
 {
@@ -138,6 +147,20 @@ switch ($case['kind']) {
             html_graph_thumbnail_area($graphs, 'No Graphs', '', '', $case['columns'] ?? 2);
         }
         print '</table>';
+        break;
+    case 'head':
+        // The head reads this per-user setting; the session holds it as a logged-in page would.
+        $_SESSION['sess_user_config_array']['enable_hscroll'] = '';
+        // A source checkout has no npm-built assets. Their missing-file notice counts
+        // as already sent, so rendering the head neither writes settings nor mails.
+        preg_match_all("~get_md5_include_(?:css|js)\\('([^']+)'(?:\\s*\\.\\s*\\$\\w+\\s*\\.\\s*'([^']+)')?~", (string) file_get_contents($root . '/lib/html.php'), $includes, PREG_SET_ORDER);
+        foreach ($includes as $include) {
+            $asset = $include[1] . (isset($include[2]) ? $_SESSION['selected_theme'] . $include[2] : '');
+            if (!file_exists($root . '/' . $asset)) {
+                $config['config_options_array'][substr('debounce_missing:' . $asset, 0, 50)] = time();
+            }
+        }
+        html_common_header($case['title'], '', $case['print_title'] ?? true);
         break;
     default: throw new RuntimeException('Unknown native renderer case');
 }

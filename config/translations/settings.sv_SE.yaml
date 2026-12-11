@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Åtkomst nekad."
+"Clear the stored value": "Rensa det sparade värdet"
+"Confirm %label%": "Bekräfta %label%"
+"Invalid settings request.": "Ogiltig begäran om inställningar."
+"Leave blank to keep the stored value.": "Lämna tomt för att behålla det lagrade värdet."
+"Save outcome is uncertain. Reload before retrying.": "Resultatet av att spara är osäkert. Ladda om innan du försöker igen."
+"Settings are unavailable until this Data Collector can reach the main database.": "Inställningarna är inte tillgängliga förrän den här datainsamlaren kan nå huvuddatabasen."
+"Settings tab not found.": "Inställningsfliken hittades inte."
+"Test email outcome is uncertain. Check the log before retrying.": "Resultatet av testmejlet är osäkert. Kontrollera loggen innan du försöker igen."
+"The form has expired. Reload the page and try again.": "Formuläret har upphört att gälla. Läs in sidan igen och försök på nytt."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Inställningarna sparades, men ett uppföljande steg slutfördes inte. Kontrollera loggen."
+"Unable to load the settings. Reload before retrying.": "Det gick inte att läsa in inställningarna. Läs in igen innan du försöker på nytt."
+"Use the Mail tab to send a test email.": "Använd fliken E-post för att skicka ett testmejl."

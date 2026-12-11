@@ -3,8 +3,8 @@
     "name": "cacti_oid_numeric_format",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6657,
-        "end_line": 6664,
+        "start_line": 6658,
+        "end_line": 6665,
         "line_count": 8,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,
@@ -28,9 +28,9 @@
     "human": {
         "target_module": "Platform/Domain/Network",
         "wave": 1,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/cacti_oid_numeric_format.json",
+        "behavior_record": null,
         "notes": ""
     }
 }

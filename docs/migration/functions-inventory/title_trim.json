@@ -3,8 +3,8 @@
     "name": "title_trim",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 29,
-        "end_line": 36,
+        "start_line": 30,
+        "end_line": 37,
         "line_count": 8,
         "signature": {
             "parameters": [
@@ -31,7 +31,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 7, "core_outside_functions_php": 6, "tests": 1, "plugins": 0},
+        "fan_out": {"core": 6, "core_outside_functions_php": 5, "tests": 1, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

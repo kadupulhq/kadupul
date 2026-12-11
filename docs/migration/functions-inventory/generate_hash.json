@@ -3,12 +3,12 @@
     "name": "generate_hash",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 4962,
-        "end_line": 4965,
+        "start_line": 4963,
+        "end_line": 4966,
         "line_count": 4,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,
-        "fan_out": {"core": 25, "core_outside_functions_php": 7, "tests": 4, "plugins": 0},
+        "fan_out": {"core": 26, "core_outside_functions_php": 8, "tests": 5, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

@@ -4,6 +4,31 @@ Kadupul sets its full HTTP security-header set in one place: `lib/headers_secure
 `include/global.php` calls `CactiSecureHeaders::emitHeaders()` once per request,
 early in the pipeline, so every authenticated page gets the same policy.
 
+## Session cookie in the container image
+
+The container image marks the session and remember-me cookies `Secure`. The
+entrypoint sets `KADUPUL_SESSION_COOKIE_SECURE=1` and `docker/php.ini` reads it
+for `session.cookie_secure`. The application reads the same variable through
+one class, `SessionCookieSecurity`, wherever it sets one of these cookies: the
+legacy session and remember-me cookies in `lib/functions.php` and
+`include/global.php`, and the authentication session, shared session and
+remember-me cookies of the Symfony code. With the variable at `1` the flag is
+always set, including behind a proxy that ends TLS and hands PHP a plain
+request. The image terminates no TLS itself; put it behind a web server or proxy
+that serves HTTPS.
+
+A stack that serves the interface over plain HTTP, for example a local trial,
+must opt out by setting `KADUPUL_INSECURE_HTTP=1` in the container's
+environment. The entrypoint then sets the variable to `0`: the flag is no longer
+forced, and the application falls back to its normal rule of marking a cookie
+`Secure` only when the request itself arrived over HTTPS. Any other value of
+`KADUPUL_INSECURE_HTTP`, or none, keeps the cookies `Secure`. Do not use the
+opt-out on a stack that reaches users over a network: the session cookie would
+travel in clear text.
+
+A source installation outside the image does not set the variable, so nothing
+is forced and the HTTPS check applies as before.
+
 ## Forced HTTPS redirects
 
 When `force_https` is enabled, HTTP requests redirect to HTTPS using a validated

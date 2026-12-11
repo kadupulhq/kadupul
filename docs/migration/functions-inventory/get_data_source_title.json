@@ -3,8 +3,8 @@
     "name": "get_data_source_title",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 3295,
-        "end_line": 3326,
+        "start_line": 3296,
+        "end_line": 3327,
         "line_count": 32,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 10, "core_outside_functions_php": 9, "tests": 5, "plugins": 0},
+        "fan_out": {"core": 9, "core_outside_functions_php": 8, "tests": 6, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

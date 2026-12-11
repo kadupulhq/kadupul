@@ -3,8 +3,8 @@
     "name": "get_message_level",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 1201,
-        "end_line": 1219,
+        "start_line": 1202,
+        "end_line": 1220,
         "line_count": 19,
         "signature": {
             "parameters": [

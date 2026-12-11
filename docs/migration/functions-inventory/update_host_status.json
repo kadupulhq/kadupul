@@ -3,8 +3,8 @@
     "name": "update_host_status",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 1938,
-        "end_line": 2177,
+        "start_line": 1939,
+        "end_line": 2178,
         "line_count": 240,
         "signature": {
             "parameters": [

@@ -145,6 +145,11 @@ final class WorkerIoCoverageTest extends TestCase
             self::assertContains($source, $alerting);
         }
         self::assertNotContains('tests/Unit/Core/Cli/PollerDrainNativeTest.php', $alerting);
+        $sync = WorkerIoCoverage::sources('bin/legacy-collector-sync.php');
+        foreach (['tests/Unit/Core/Cli/CollectorSyncWorkerNativeTest.php', 'bin/legacy-collector-sync.php', 'bin/worker-io.php'] as $source) {
+            self::assertContains($source, $sync);
+        }
+        self::assertNotContains('tests/Unit/Core/Cli/AlertingDeliveryWorkerNativeTest.php', $sync);
         $this->expectExceptionMessage('Unknown copied worker coverage producer.');
         WorkerIoCoverage::sources('bin/legacy-unregistered.php');
     }

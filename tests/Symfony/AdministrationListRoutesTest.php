@@ -133,7 +133,7 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertTrue(@$dom->loadHTML($html));
             $xpath = new \DOMXPath($dom);
             self::assertSame(10, $xpath->query('//table[@id="administration-list"]/tbody/tr')->length);
-            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DataQueries, ListScreen::Trees, ListScreen::Networks, ListScreen::DeviceTemplates, ListScreen::AggregateTemplates, ListScreen::GraphTemplates, ListScreen::DiscoveredDevices], true);
+            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::NotificationReceivers, ListScreen::Collectors, ListScreen::DataQueries, ListScreen::Trees, ListScreen::Networks, ListScreen::DeviceTemplates, ListScreen::AggregateTemplates, ListScreen::GraphTemplates, ListScreen::DiscoveredDevices], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
             // The usage switch is a checkbox of the filter form on the three template lists that have one.
             self::assertSame(($native ? 10 : 0) + (in_array($screen, [ListScreen::DeviceTemplates, ListScreen::AggregateTemplates, ListScreen::GraphTemplates], true) ? 1 : 0), $xpath->query('//input[@type="checkbox"]')->length);
@@ -147,6 +147,20 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertContains('/automation/' . $screen->value . '/new', $links);
                 self::assertContains('/monitor/' . $screen->legacyScript() . '?action=edit&id=7', $links);
                 self::assertSame(['/monitor/' . $screen->legacyScript() . '?action=edit&id=7'], array_values(array_unique(array_filter($links, static fn(string $link): bool => str_contains($link, $screen->legacyScript())))));
+                self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
+                continue;
+            }
+            if ($screen === ListScreen::NotificationReceivers) {
+                self::assertContains('/utilities/notification-receivers/new', $links);
+                self::assertContains('/utilities/notification-receivers/7/edit', $links);
+            }
+            if ($screen === ListScreen::Collectors) {
+                // Collectors register themselves, so there is no Create link.
+                self::assertContains('/data-collection/collectors/7/edit', $links);
+                self::assertStringNotContainsString('>Create</a>', $html);
+            }
+            if (in_array($screen, [ListScreen::NotificationReceivers, ListScreen::Collectors], true)) {
+                self::assertStringNotContainsString($screen->legacyScript(), $html);
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
                 continue;
             }
@@ -230,7 +244,13 @@ final class AdministrationListRoutesTest extends TestCase
             } else {
                 self::assertStringNotContainsString('class="linkEditMain"', $html);
             }
-            self::assertContains('/monitor/' . $screen->legacyScript() . '?' . http_build_query($screen->legacyQuery() + ['filter' => 'Router', 'rows' => '10']), $links);
+            if ($screen->legacyScript() !== 'utilities.php') {
+                self::assertContains('/monitor/' . $screen->legacyScript() . '?' . http_build_query($screen->legacyQuery() + ['filter' => 'Router', 'rows' => '10']), $links);
+            } else {
+                // utilities.php only forwards to these lists now, so no link leads back to it.
+                self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
+                self::assertStringNotContainsString('utilities.php', $html);
+            }
         }
         self::assertSame(array_merge(...array_map(static fn(ListScreen $screen): array => [$screen, $screen], ListScreen::cases())), $this->authorized);
     }
@@ -324,7 +344,7 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertSame(1, $devicesPath->query('//a[@href="/monitor/app.php/automation/discovered-devices/purge"]')->length);
 
         // A list whose changes are still the PHP forms; device templates are selected for their Symfony actions.
-        $other = (string) $this->get(ListScreen::Collectors)->getContent();
+        $other = (string) $this->get(ListScreen::DataTemplates)->getContent();
         self::assertStringNotContainsString('type="checkbox"', $other);
         self::assertStringNotContainsString('Delete selected', $other);
         self::assertStringContainsString('Changes and advanced filters use the existing administration forms.', $other);
@@ -698,12 +718,16 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringContainsString('Dupliquer la sélection', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
                 self::assertStringContainsString('aria-label="Sélectionner Router &lt;img', (string) $response->getContent());
+            } elseif (in_array($screen, [ListScreen::NotificationReceivers, ListScreen::Collectors], true)) {
+                self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
+                self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
+                self::assertStringContainsString('aria-label="Sélectionner Router &lt;img', (string) $response->getContent());
             } elseif ($screen === ListScreen::Trees) {
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Publier la sélection', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
                 self::assertStringContainsString('aria-label="Sélectionner Router &lt;img', (string) $response->getContent());
-            } else {
+            } elseif ($screen->legacyScript() !== 'utilities.php') {
                 self::assertStringContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
             }
             if ($screen->creatable()) {

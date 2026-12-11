@@ -40,6 +40,12 @@ automation:
         namespace: Kadupul\Automation\Infrastructure\Symfony\Controller
     type: attribute
 
+collection:
+    resource:
+        path: '../src/Collection/Infrastructure/Symfony/Controller/'
+        namespace: Kadupul\Collection\Infrastructure\Symfony\Controller
+    type: attribute
+
 navigation:
     resource:
         path: '../src/Navigation/Infrastructure/Symfony/Controller/'
@@ -56,6 +62,12 @@ alerting:
     resource:
         path: '../src/Alerting/Infrastructure/Symfony/Controller/'
         namespace: Kadupul\Alerting\Infrastructure\Symfony\Controller
+    type: attribute
+
+reporting:
+    resource:
+        path: '../src/Reporting/Infrastructure/Symfony/Controller/'
+        namespace: Kadupul\Reporting\Infrastructure\Symfony\Controller
     type: attribute
 
 extensions:

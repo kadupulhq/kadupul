@@ -206,6 +206,23 @@ final class HtmlRendererNativeCoverageTest extends TestCase
         }
     }
 
+    public function testActualCommonHeadPrintsOneEncodedTitleUnlessTheCallerWritesIt(): void
+    {
+        $title = '</title><img src=x onerror=alert(1)> & "q"';
+        $state = $this->render(array('kind' => 'head', 'title' => $title));
+        self::assertSame(1, substr_count($state['html'], '<title>'));
+        self::assertStringContainsString('<title>&lt;/title&gt;&lt;img src=x onerror=alert(1)&gt; &amp; &quot;q&quot;</title>', $state['html']);
+        $xpath = $this->document('<html><head>' . $state['html'] . '</head></html>');
+        self::assertSame($title, $xpath->query('//title')->item(0)->textContent);
+        self::assertCount(0, $xpath->query('//img'));
+        self::assertSame(array(array('page_head', array())), $state['hooks']);
+
+        $omitted = $this->render(array('kind' => 'head', 'title' => $title, 'print_title' => false));
+        self::assertStringNotContainsString('<title', $omitted['html']);
+        self::assertStringContainsString("<meta name='robots' content='noindex,nofollow'>", $omitted['html']);
+        self::assertSame(array(array('page_head', array())), $omitted['hooks']);
+    }
+
     public static function headerCases(): array
     {
         return array(array('sort'), array('checkbox'));

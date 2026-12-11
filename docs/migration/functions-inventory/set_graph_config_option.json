@@ -3,8 +3,8 @@
     "name": "set_graph_config_option",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 87,
-        "end_line": 90,
+        "start_line": 88,
+        "end_line": 91,
         "line_count": 4,
         "signature": {
             "parameters": [

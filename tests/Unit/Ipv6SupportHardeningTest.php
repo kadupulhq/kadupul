@@ -41,14 +41,10 @@ test('binary SNMP source retains target normalization through the shared request
     }
 });
 
-test('ping.php is_ipaddress strips zone index', function () use ($pingSource) {
-    $start = strpos($pingSource, 'function is_ipaddress(');
-    $body = substr($pingSource, $start, 500);
-    expect($body)->toContain("explode('%', \$clean_ip, 2)");
+test('ping.php is_ipaddress validates through the shared address rule', function () use ($pingSource) {
+    expect(test_php_function_source($pingSource, 'is_ipaddress'))->toContain('NetworkAddress::tryIp(');
 });
 
-test('functions.php is_ipaddress strips zone index', function () use ($funcSource) {
-    $start = strpos($funcSource, 'function is_ipaddress(');
-    $body = substr($funcSource, $start, 500);
-    expect($body)->toContain("explode('%', \$clean_ip, 2)");
+test('functions.php is_ipaddress validates through the shared address rule', function () use ($funcSource) {
+    expect(test_php_function_source($funcSource, 'is_ipaddress'))->toContain('NetworkAddress::tryIp(');
 });

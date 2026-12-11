@@ -113,8 +113,8 @@ msgstr "تمام آئٹمز"
 
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "کوئی بھی"
 
@@ -128,22 +128,21 @@ msgstr "ایگریگیٹ کے ساتھ منسلک کریں"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "منسوخ کریں"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
+#: lib/html_tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "صاف کریں"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "فلٹرز صاف کریں"
 
@@ -180,8 +179,8 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "درج ذیل ایگریگیٹ گراف(س) کو ٹری برانچ کے نیچے رکھنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "جاری رکھیں"
 
@@ -199,16 +198,16 @@ msgstr "ایگریگیٹس سے نیا ایگریگیٹ بنائیں"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php pollers.php
+#: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "طے شدہ"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "حذف کریں"
 
@@ -220,7 +219,7 @@ msgstr "گراف(س) حذف کریں"
 msgid "Destination Branch:"
 msgstr "منزل برانچ:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "تفصیلات"
 
@@ -235,7 +234,7 @@ msgstr "ایگریگیٹ سے الگ کریں"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php
+#: lib/html_tree.php user_admin.php
 msgid "Go"
 msgstr "جائیں"
 
@@ -251,7 +250,7 @@ msgstr "گراف کا عنوان"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "گرافس"
 
@@ -260,7 +259,7 @@ msgid "Hide Item Details"
 msgstr "آئٹم کی تفصیلات چھپائیں"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
+#: lib/api_automation.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -281,7 +280,7 @@ msgstr "ذیل میں دیے گئے ایگریگیٹ گرافس کو ایگری�
 msgid "Included in Aggregate"
 msgstr "ایگریگیٹ میں شامل"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "آئٹمز"
 
@@ -315,8 +314,8 @@ msgstr "کوئی گرافس نہیں ملے"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_form.php lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "کوئی نہیں"
 
@@ -368,24 +367,23 @@ msgstr "رپورٹ کا نام"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_tree_rules.php graphs.php
 #: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "واپس"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php settings.php
+#: lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "تلاش کریں"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "فلٹرز مقرر/ریفریش کریں"
 
@@ -404,7 +402,7 @@ msgstr "سائز"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "ٹیمپلیٹ"
 
@@ -540,7 +538,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "براہ کرم اپنا نیا Kadupul پاس ورڈ درج کریں۔"
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "محفوظ کریں"
 
@@ -678,12 +676,12 @@ msgid "Email Address"
 msgstr "ای میل پتہ"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "پورا نام"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "عمومی"
 
@@ -773,8 +771,7 @@ msgstr "اصول کی ترتیبات میں ترمیم کریں"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "فعال"
 
@@ -869,6 +866,166 @@ msgstr "ٹری رول کا انتخاب [ترمیم: %s]"
 msgid "Added manually through device automation interface."
 msgstr "ڈیوائس آٹومیشن انٹرفیس کے ذریعے دستی طور پر شامل کیا گیا۔"
 
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "ڈیٹا سورس کے اعدادوشمار صاف کر دیے گئے۔"
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "منتظمین کو صارف لاگ براؤز کرنے کی اجازت دیتا ہے۔ منتظمین لاگ کو فلٹر اور برآمد بھی کر سکتے ہیں۔"
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "منتظمین کو SNMP نوٹیفکیشن ریسیورز برقرار رکھنے کی اجازت دیتا ہے۔"
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Boost یوٹیلیٹیز"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "صارف لاگ صاف کریں"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "ڈیٹا سورس اعدادوشمار یوٹیلیٹیز"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Kadupul سسٹم یوٹیلیٹیز"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Kadupul تکنیکی معاونت کا صفحہ۔ ڈویلپرز اور تکنیکی معاونت کے افراد Kadupul میں مسائل حل کرنے میں مدد کے لیے اسے استعمال کرتے ہیں۔ اس میں عام کنفیگریشن مسائل کی جانچ شامل ہے۔"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "لاگ کا انتظام"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "نوٹ: بڑے سسٹمز پر، اس کمانڈ کو مکمل ہونے میں کئی منٹ سے لے کر گھنٹے لگ سکتے ہیں اور اس لیے اسے Kadupul UI سے نہیں چلایا جانا چاہیے۔ مزید معلومات کے لیے آپ کمانڈ لائن پر صرف 'php -q cli/rebuild_poller_cache.php --help' چلا سکتے ہیں۔"
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "پولر کیش انتظامیہ"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Data Source کے اعدادوشمار صاف کریں"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "نوٹیفکیشن لاگ صاف کریں"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "RRD یوٹیلیٹیز"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "RRDfile چیکر"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "RRDfile کلینر"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "پولر کیش دوبارہ بنائیں"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "ریسورس کیش دوبارہ بنائیں"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "SNMP ایجنٹ کیش دوبارہ بنائیں"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "SNMP ایجنٹ یوٹیلیٹیز"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "SNMP نوٹیفکیشن وصول کنندگان"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "تکنیکی معاونت"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "Data Query Cache Data Query ان پٹ اقسام سے جمع کردہ معلومات محفوظ کرتا ہے۔ ان فیلڈز کی اقدار کو گرافس کے ٹیکسٹ ایریا میں لیجنڈز، عمودی لیبلز، اور GPRINTS کے ساتھ ساتھ CDEF's میں بھی استعمال کیا جا سکتا ہے۔"
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Kadupul لاگ سسٹم کی ترتیبات کے مطابق اعدادوشمار، خرابیاں اور دیگر پیغامات محفوظ کرتا ہے۔ اس معلومات کا استعمال پولر اور ایپلیکیشن کے مسائل کی نشاندہی کے لیے کیا جا سکتا ہے۔"
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "اگر آپ یہ آپشن منتخب کرتے ہیں تو پولر کیش دوبارہ تیار کیا جائے گا۔ یہ آپشن صرف ڈیٹابیس کریش ہونے کی صورت میں استعمال کریں اگر آپ کو کریش کے بعد مسائل کا سامنا ہو اور آپ پہلے ہی ڈیٹابیس کی مرمت کے ٹولز چلا چکے ہوں۔ متبادل طور پر، اگر آپ کو کسی مخصوص ڈیوائس کے ساتھ مسائل درپیش ہیں، تو اس کا پولر کیش دوبارہ بنانے کے لیے بس اس ڈیوائس کو دوبارہ محفوظ کریں۔ اس کمانڈ کے مساوی ایک کمانڈ لائن انٹرفیس بھی موجود ہے جو بڑے سسٹمز کے لیے تجویز کیا جاتا ہے۔"
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "اگر آپ یہ آپشن منتخب کرتے ہیں تو SNMP کیش صاف کر کے دوبارہ تیار کیا جائے گا۔ نوٹ کریں کہ SNMP کیش کو مکمل طور پر بحال کرنے کے لیے ایک اور پولر رن درکار ہوتا ہے۔"
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "یہ وہ ڈیٹا ہے جو ہر بار پولر چلنے پر اسے دیا جا رہا ہے۔ پھر اس ڈیٹا کو بالترتیب چلایا/تشریح کیا جاتا ہے اور نتائج کو گرافنگ کے لیے RRDfiles میں یا ڈسپلے کے لیے ڈیٹابیس میں ڈالا جاتا ہے۔"
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "یہ مینو انتخاب آپ کو رجسٹرڈ نوٹیفکیشن ریسیورز کے سلسلے میں SNMP ایجنٹ کے ذریعے سنبھالے گئے تازہ ترین ایونٹس دیکھنے کی اجازت دیتا ہے۔"
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "یہ مینو انتخاب آپ کو موجودہ چلنے والی Boost کنفیگریشن سے وابستہ مختلف boost ترتیبات اور اعدادوشمار دیکھنے کی اجازت دیتا ہے۔"
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "یہ مینو انتخاب ڈیٹابیس سے تمام موجودہ Data Source Statistics کو صاف کر دے گا۔ اگر Data Source Statistics فعال ہے، تو Data Sources Statistics اگلے Data Collector پاس پر دوبارہ جمع ہونا شروع ہو جائیں گے۔"
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "یہ SNMP ایجنٹ کے ذریعے سنبھالے جانے والے تمام آبجیکٹس دکھاتا ہے۔"
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "گمشدہ rrd فائلوں یا rrdfiles میں گمشدہ اقدار کے مسائل دکھانے کے لیے یہ یوٹیلیٹی استعمال کریں۔ آپ کو Configuration->Settings->Data میں rrdcheck فعال کرنے کی ضرورت ہے"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Boost کی حیثیت دیکھیں"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Data Query کیش دیکھیں"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "پولر کیش دیکھیں"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "SNMP ایجنٹ کیش دیکھیں"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "SNMP ایجنٹ نوٹیفکیشن لاگ دیکھیں"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "صارف لاگ دیکھیں"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Kadupul میں متعدد Data Collectors چلاتے وقت، Kadupul تمام Data Collectors پر کلیدی فائلوں کی حالت برقرار رکھنے کی کوشش کرے گا۔ اس میں تمام بنیادی، غیر انسٹال سے متعلق ویب سائٹ اور پلگ ان فائلیں شامل ہیں۔ جب آپ زبردستی Resource Cache دوبارہ بنواتے ہیں، تو Kadupul مقامی Resource Cache کو صاف کر دے گا، اور پھر اگلے شیڈول شدہ پولر آغاز پر اسے دوبارہ بنائے گا۔ اس سے تمام Remote Data Collectors اپنی ویب سائٹ اور پلگ ان فائلوں کی مطابقت کی دوبارہ جانچ کریں گے۔"
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "جب آپ Kadupul سے Data Sources حذف کرتے ہیں، تو متعلقہ RRDfiles خودکار طور پر نہیں ہٹتیں۔ ان پرانی فائلوں کو ہٹانے میں سہولت کے لیے اس یوٹیلیٹی کا استعمال کریں۔"
+
 #: cactid.php
 msgid "Kadupul System Notice"
 msgstr "Kadupul سسٹم نوٹس"
@@ -886,12 +1043,12 @@ msgstr "اطلاع: Kadupul ڈیمن PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "انتباہ: Kadupul ڈیمن PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Data Collector %d میں ترتیبات محفوظ کرنا ناکام رہا۔"
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "ہارٹ بیٹ کی وجہ سے Data Collector %d میں ترتیبات محفوظ کرنا نظرانداز کیا گیا۔"
@@ -1171,13 +1328,11 @@ msgid "White List Verification Succeeded."
 msgstr "وائٹ لسٹ کی تصدیق کامیاب رہی۔"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d منٹ"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d سیکنڈ"
@@ -1204,8 +1359,8 @@ msgid "Aggregates"
 msgstr "ایگریگیٹس"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
+#: user_admin.php
 msgid "All"
 msgstr "سب"
 
@@ -1287,12 +1442,12 @@ msgstr "ڈیٹا سورس آئٹم %s"
 msgid "Data Source Item Fields"
 msgstr "ڈیٹا سورس آئٹم فیلڈز"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "ڈیٹا سورس کا نام"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "ڈیٹا سورسز"
 
@@ -1342,12 +1497,11 @@ msgstr[1] "ان ڈیٹا سورسز کا حوالہ دینے والے تمام <
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "ڈیوائس"
 
-#: data_sources.php include/global_arrays.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disable"
 msgstr "غیر فعال کریں"
 
@@ -1363,8 +1517,8 @@ msgstr "ڈیٹا سورس غیر فعال کریں۔"
 
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "غیر فعال"
 
@@ -1382,8 +1536,7 @@ msgid "Edit Graph: '%s'."
 msgstr "گراف میں ترمیم کریں: '%s'۔"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "فعال کریں"
 
@@ -1474,8 +1627,7 @@ msgid "Selected Data Template"
 msgstr "منتخب شدہ Data Template"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php pollers.php
-#: user_admin.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "حیثیت"
 
@@ -1925,7 +2077,7 @@ msgstr "[ حسب ضرورت گراف فہرست لاگو - فہرست سے فل�
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ حسب ضرورت گراف فہرست لاگو - فہرست سے فلٹر کیا جا رہا ہے ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "تاریخ"
 
@@ -2345,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "[ تمام ڈیوائسز ] کے لیے نئے گرافس"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "قطاریں"
 
@@ -2798,7 +2950,7 @@ msgstr "آٹومیشن"
 msgid "Base Graph Order"
 msgstr "بنیادی گراف ترتیب"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Boost کی حیثیت"
 
@@ -2857,10 +3009,6 @@ msgstr "کلاسک"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "لاگ صاف کریں"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "صارف لاگ صاف کریں"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3003,7 +3151,7 @@ msgstr "ہم آہنگی کی کوشش کرتے وقت ڈیٹا کلیکٹر(ز) 
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "آف لائن آپریشن کے لیے ڈیٹا کلیکٹر(ز) کو ہم آہنگ کر دیا گیا"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "ڈیٹا کلیکٹرز"
 
@@ -3144,8 +3292,8 @@ msgstr "ڈیوائس ٹیمپلیٹ اپ ڈیٹ ہو گیا۔ اس ڈیوائس 
 msgid "Device Templates"
 msgstr "ڈیوائس ٹیمپلیٹس"
 
-#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "ڈیوائسز"
 
@@ -3648,10 +3796,6 @@ msgstr "غیر مستعمل فائلیں درج کریں"
 msgid "Load Balancer"
 msgstr "لوڈ بیلنسر"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "لاگ کا انتظام"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "لاگ دیکھنا"
@@ -4035,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4108,7 +4252,7 @@ msgstr "کامیابی سے محفوظ ہو گیا۔ ترتیبات ریموٹ �
 msgid "Script Query"
 msgstr "اسکرپٹ کوئری"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "اسکرپٹ سرور"
 
@@ -4249,10 +4393,6 @@ msgstr "TCP پنگ بند"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "ملکیت سنبھالیں"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "تکنیکی معاونت"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4421,7 +4561,7 @@ msgstr "غیر تفویض شدہ"
 msgid "Unexpected error occurred"
 msgstr "غیر متوقع خرابی پیش آ گئی"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "لامحدود"
 
@@ -4522,33 +4662,13 @@ msgstr "ورژن %d"
 msgid "Vietnamese"
 msgstr "ویتنامی"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Data Query کیش دیکھیں"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "لاگ دیکھیں"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "پولر کیش دیکھیں"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "SNMP ایجنٹ کیش دیکھیں"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "SNMP ایجنٹ نوٹیفکیشن لاگ دیکھیں"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "SNMP نوٹیفکیشن ریسیورز دیکھیں"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "صارف لاگ دیکھیں"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4923,7 +5043,7 @@ msgstr "ایک ای میل پتہ جہاں صارف سے رابطہ کیا جا 
 msgid "Any named color should be read only."
 msgstr "کوئی بھی نامزد رنگ صرف پڑھنے کے لیے ہونا چاہیے۔"
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "توثیق کا دائرہ"
 
@@ -5138,7 +5258,7 @@ msgid "Default Timespan"
 msgstr "طے شدہ دورانیہ"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: managers.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "تفصیل"
 
@@ -5231,7 +5351,7 @@ msgstr "بیرونی ID"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Kadupul ڈیٹا کو بیرونی مانیٹرنگ سسٹمز سے منسلک کرنے کے لیے بیرونی ID۔"
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "فیلڈ کا نام"
 
@@ -5324,7 +5444,7 @@ msgstr "گرڈ کے اختیارات"
 msgid "Header Type"
 msgstr "ہیڈر کی قسم"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "ہارٹ بیٹ"
 
@@ -5336,8 +5456,8 @@ msgstr "اونچائی (--height)"
 msgid "Hex Value"
 msgstr "ہیکس قدر"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "ہوسٹ نام"
 
@@ -5514,8 +5634,8 @@ msgstr "متعدد مثالیں"
 msgid "Must Change Password at Next Login"
 msgstr "اگلے لاگ ان پر پاس ورڈ تبدیل کرنا ضروری ہے"
 
-#: include/global_form.php lib/installer.php lib/vdef.php managers.php
-#: pollers.php user_admin.php user_domains.php utilities.php
+#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
+#: user_domains.php
 msgid "Name"
 msgstr "نام"
 
@@ -5535,7 +5655,7 @@ msgstr "گرڈ فٹ نہیں (--no-gridfit)"
 msgid "Not Selected"
 msgstr "منتخب نہیں"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "نوٹس"
 
@@ -6143,7 +6263,7 @@ msgstr "Slope Mode استعمال کرنے سے اسکرین پر کچھ ریز�
 msgid "VDEF Function"
 msgstr "VDEF فنکشن"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "قدر"
 
@@ -6251,7 +6371,7 @@ msgstr "%d کالمز"
 msgid "%d High/Low Samples"
 msgstr "%d ہائی/لو نمونے"
 
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d منٹ"
@@ -7048,7 +7168,7 @@ msgstr "ریورس لوک اپس کے لیے استعمال کرنے والا ب
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "ریورس لوک اپس کے لیے استعمال کرنے والا ثانوی DNS IP پتہ درج کریں۔"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "خرابیاں"
 
@@ -7352,7 +7472,7 @@ msgstr "اگر آپ یہ آپشن منتخب کرتے ہیں، تو Kadupul ای
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "اگر آپ پولنگ کے عمل کو مکمل طور پر روکنا چاہتے ہیں، تو اس باکس کو ان چیک کریں۔"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "امیج کیشنگ"
 
@@ -7832,11 +7952,11 @@ msgstr "RRDtool پراکسی سرور"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "RRDtool پراکسی سرور - بیک اپ"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "RRDtool ورژن"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "RSA فنگر پرنٹ"
 
@@ -8208,7 +8328,7 @@ msgstr "ڈیوائس ڈراپ ڈاؤنز سے ڈومینز ہٹائیں"
 msgid "Structure RRDfile Paths"
 msgstr "RRDfile پاتھس کی ساخت ترتیب دیں"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "خلاصہ"
 
@@ -8917,7 +9037,7 @@ msgstr "تغیر کا فیصد"
 msgid "Visual"
 msgstr "بصری"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "انتباہات"
 
@@ -9130,7 +9250,7 @@ msgstr "ٹری اصول بنائیں (ڈیوائس)"
 msgid "Create Tree Rule (Graph)"
 msgstr "ٹری اصول بنائیں (گراف)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "ڈیوائس کی تفصیل"
 
@@ -9146,7 +9266,7 @@ msgstr "ڈیوائس کی حالت"
 msgid "Device Template Name"
 msgstr "ڈیوائس ٹیمپلیٹ کا نام"
 
-#: lib/api_automation.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Down"
 msgstr "بند"
 
@@ -9240,7 +9360,7 @@ msgstr "پیٹرن"
 msgid "Propagate Change"
 msgstr "تبدیلی پھیلائیں"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "بحال کیا جا رہا ہے"
 
@@ -9271,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "اس قانون سے مطابقت رکھنے والا کوئی آبجیکٹ نہیں ہے۔"
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "قسم"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "نامعلوم"
 
@@ -9480,7 +9599,7 @@ msgstr "%s بائٹس"
 msgid "%s KBytes"
 msgstr "%s KBytes"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MBytes"
@@ -9497,7 +9616,7 @@ msgstr " - ایڈمن غیر فلٹر شدہ"
 msgid " - Admin view"
 msgstr " - ایڈمن منظر"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI نوٹ: ویب مینجمنٹ انٹرفیس سے Kadupul لاگ صاف کر دیا گیا۔"
@@ -9514,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "لاگ فائل صاف کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔<br><br><br>نوٹ: اگر لاگنگ Kadupul اور Syslog دونوں پر سیٹ ہے، تو لاگ کی معلومات Syslog میں باقی رہیں گی۔"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "ڈیبگ"
 
@@ -9530,7 +9649,7 @@ msgstr "ڈسپلے"
 msgid "Does Not Match"
 msgstr "مطابقت نہیں رکھتا"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "اندراجات"
 
@@ -9538,7 +9657,7 @@ msgstr "اندراجات"
 msgid "Errors++"
 msgstr "خرابیاں++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "فائل"
 
@@ -9546,7 +9665,7 @@ msgstr "فائل"
 msgid "Head Lines"
 msgstr "ابتدائی لائنیں"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "لاگ فلٹرز"
 
@@ -9564,7 +9683,7 @@ msgstr "لاگ [کل لائنیں: %d %s - غیر فلٹر شدہ]"
 msgid "Matches"
 msgstr "مطابقت رکھتا ہے"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "تازہ ترین پہلے"
 
@@ -9572,15 +9691,15 @@ msgstr "تازہ ترین پہلے"
 msgid "Non Stats"
 msgstr "غیر شماریاتی"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "سب سے پرانا پہلے"
 
-#: lib/clog_webapi.php managers.php
+#: lib/clog_webapi.php
 msgid "Purge"
 msgstr "مکمل صاف کریں"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "لاگ صاف کریں"
 
@@ -9588,16 +9707,15 @@ msgstr "لاگ صاف کریں"
 msgid "Recaches"
 msgstr "دوبارہ کیشنگ"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "ریفریش کریں"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL کالز"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "شماریات"
 
@@ -9605,7 +9723,7 @@ msgstr "شماریات"
 msgid "System Device"
 msgstr "سسٹم ڈیوائس"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "آخری سطریں (Tail Lines)"
 
@@ -10197,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "طریقہ: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: pollers.php user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "دستیاب نہیں"
 
@@ -10434,11 +10552,11 @@ msgstr "بند کریں"
 msgid "Compact Mode"
 msgstr "کمپیکٹ موڈ"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "کنکشن ناکام ہوگیا"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "کنکشن کامیاب"
 
@@ -10507,7 +10625,7 @@ msgstr "ایک ریگولر ایکسپریشن درج کریں"
 msgid "Enter a search term"
 msgstr "تلاش کی اصطلاح درج کریں"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "مطلوبہ لفظ درج کریں"
 
@@ -10583,7 +10701,7 @@ msgstr "فی RRA کِلز"
 msgid "Light Color Mode"
 msgstr "ہلکا رنگ موڈ"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "لاگز"
 
@@ -10724,7 +10842,7 @@ msgstr "معیاری انحرافات (Standard Deviations)"
 msgid "Standard Mode"
 msgstr "معیاری موڈ"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "منتخب کردہ ٹیمپلیٹس"
 
@@ -10748,7 +10866,7 @@ msgstr "ٹائم اسٹیمپس"
 msgid "Use System Color"
 msgstr "سسٹم کا رنگ استعمال کریں"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "صارف"
 
@@ -10918,7 +11036,7 @@ msgstr "گراف آئٹمز [ٹیمپلیٹ: %s]"
 msgid "Graph [Template: %s]"
 msgstr "گراف [ٹیمپلیٹ: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "وقفہ"
 
@@ -11754,7 +11872,7 @@ msgstr "بنیادی سائٹ کے لیے اسے منتخب کریں۔"
 msgid "Cli"
 msgstr "CLI"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "کولیشن"
 
@@ -11900,7 +12018,7 @@ msgstr "خرابی: v%s کے لیے مطلوبہ اپ گریڈ فائل نہیں
 msgid "EXAMPLE:"
 msgstr "مثال:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "انجن"
 
@@ -12096,7 +12214,7 @@ msgstr "یہ انتہائی تجویز کیا جاتا ہے کہ آپ ویب پ�
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "اسکرپٹ کو کال کرنے والے Kadupul ڈیٹا ان پٹ طریقوں کا اس طرح استحصال کیا جا سکتا ہے کہ ایک غیر منتظم پولر اکاؤنٹ کی ملکیت والی فائلوں کو نقصان پہنچا سکتا ہے، اور ایسے معاملات میں جہاں کوئی شخص Kadupul پولر کو root کے طور پر چلاتا ہے، آپریٹنگ سسٹم سے سمجھوتہ ہو سکتا ہے جس سے حملہ آور آپ کے بنیادی ڈھانچے کا استحصال کر سکتے ہیں۔"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Kadupul ورژن"
 
@@ -12397,7 +12515,7 @@ msgstr "ریسورس لکھنے کے قابل نہیں ہے"
 msgid "Restart Required"
 msgstr "دوبارہ شروع کرنا ضروری ہے"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "قطار کا فارمیٹ"
 
@@ -12477,7 +12595,7 @@ msgstr "ٹیبلز"
 msgid "Template Setup"
 msgstr "ٹیمپلیٹ کا سیٹ اپ"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "کنکشن ٹیسٹ کریں"
 
@@ -12677,7 +12795,7 @@ msgstr "<strong>%s</strong> سے <strong>%s</strong> پر اپ گریڈ کریں
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "v%s (DB %s) سے v%s پر اپ گریڈ کیا جا رہا ہے"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "انتباہ:"
 
@@ -13288,6 +13406,27 @@ msgstr "غیر دستیاب"
 #: lib/schema_repair_integrity.php
 msgid "Forward schema repair could not be confirmed. Review the target schema and installer privileges before retrying."
 msgstr "فارورڈ اسکیما مرمت کی تصدیق نہیں ہو سکی۔ دوبارہ کوشش کرنے سے پہلے ہدف اسکیما اور انسٹالر کے مراعات کا جائزہ لیں۔"
+
+#: lib/settings_worker.php
+#, php-format
+msgid "Kadupul Settings (%s)%s"
+msgstr "Kadupul ترتیبات (%s)%s"
+
+#: lib/settings_worker.php
+msgid "NOTE: Path Settings on this Tab are only saved locally!"
+msgstr "نوٹ: اس ٹیب پر پاتھ کی ترتیبات صرف مقامی طور پر محفوظ کی جاتی ہیں!"
+
+#: lib/settings_worker.php
+msgid "Poller Interval must be less than Cron Interval"
+msgstr "پولر کا وقفہ Cron کے وقفے سے کم ہونا ضروری ہے"
+
+#: lib/settings_worker.php
+msgid "Send a Test Email"
+msgstr "ٹیسٹ ای میل بھیجیں"
+
+#: lib/settings_worker.php
+msgid "Test Email Results"
+msgstr "ٹیسٹ ای میل کے نتائج"
 
 #: lib/snmp.php
 #, php-format
@@ -13949,7 +14088,7 @@ msgstr "Kadupul سے لاگ آؤٹ کریں"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "براہ کرم اپنا براؤزر بند کریں یا %sدوبارہ لاگ ان کریں%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "ورژن %s"
@@ -13965,130 +14104,6 @@ msgstr "سیشن کا وقت ختم ہونے کی وجہ سے آپ کو Kadupul 
 #: logout.php
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "اکاؤنٹ معطل ہونے کی وجہ سے آپ کو Kadupul سے لاگ آؤٹ کر دیا گیا ہے۔"
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s نوٹیفکیشن ریسیورز"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "درج ذیل نوٹیفکیشن ریسیور کو حذف کرنے کے لیے 'جاری رکھیں' پر کلک کریں"
-msgstr[1] "درج ذیل نوٹیفکیشن ریسیورز کو حذف کرنے کے لیے 'جاری رکھیں' پر کلک کریں"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "اس نوٹیفکیشن ریسیور کو درج ذیل نوٹیفکیشن آبجیکٹس بھیجنا غیر فعال کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "درج ذیل نوٹیفکیشن ریسیور کو غیر فعال کرنے کے لیے 'جاری رکھیں' پر کلک کریں"
-msgstr[1] "درج ذیل نوٹیفکیشن ریسیورز کو غیر فعال کرنے کے لیے 'جاری رکھیں' پر کلک کریں"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "درج ذیل نوٹیفکیشن ریسیور کو فعال کرنے کے لیے 'جاری رکھیں' پر کلک کریں"
-msgstr[1] "درج ذیل نوٹیفکیشن ریسیورز کو فعال کرنے کے لیے 'جاری رکھیں' پر کلک کریں"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "اس نوٹیفکیشن ریسیور کو درج ذیل نوٹیفکیشن آبجیکٹس بھیجنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "نوٹیفکیشن آبجیکٹس غیر فعال کریں"
-
-#: managers.php
-msgid "Id"
-msgstr "Id"
-
-#: managers.php
-msgid "Kind"
-msgstr "قسم"
-
-#: managers.php utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: managers.php utilities.php
-msgid "Max-Access"
-msgstr "زیادہ سے زیادہ رسائی"
-
-#: managers.php
-msgid "Monitored"
-msgstr "زیر نگرانی"
-
-#: managers.php utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "کوئی SNMP نوٹیفکیشن لاگ اندراجات نہیں"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "کوئی SNMP نوٹیفکیشن ریسیورز نہیں"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "کوئی SNMP نوٹیفکیشنز نہیں"
-
-#: managers.php utilities.php
-msgid "Notification"
-msgstr "نوٹیفکیشن"
-
-#: managers.php
-msgid "Notifications"
-msgstr "نوٹیفکیشنز"
-
-#: managers.php utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: managers.php utilities.php
-msgid "Purge Notification Log"
-msgstr "نوٹیفکیشن لاگ صاف کریں"
-
-#: managers.php
-msgid "Receivers"
-msgstr "ریسیورز"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "SNMP نوٹیفکیشن ریسیور [ترمیم: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "SNMP نوٹیفکیشن وصول کنندہ [نیا]"
-
-#: managers.php utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "SNMP نوٹیفکیشن وصول کنندگان"
-
-#: managers.php utilities.php
-msgid "Severity"
-msgstr "شدت"
-
-#: managers.php
-msgid "Severity Level"
-msgstr "شدت کی سطح"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "اس SNMP Notification Receiver فارم کی میعاد ختم ہو گئی ہے۔ ریسیور کو دوبارہ کھولیں اور اس کا موجودہ فارم استعمال کریں۔"
-
-#: managers.php utilities.php
-msgid "Time"
-msgstr "وقت"
-
-#: managers.php utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "آپ کو کم از کم ایک نوٹیفکیشن آبجیکٹ منتخب کرنا ہوگا۔"
 
 #: plugins.php
 #, php-format
@@ -14162,421 +14177,6 @@ msgstr "انتباہ: مرکزی Kadupul ڈیٹابیس %s آف لائن یا ب
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "انتباہ: Poller Boost اوور رن کا پتہ چلا، ممکنہ طور پر Boost Poller کریش ہوا ہے"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "اوسط/زیادہ سے زیادہ"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "اعدادوشمار صاف کریں"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "ڈیٹا کلیکٹر کے اعدادوشمار صاف کریں"
-msgstr[1] "ڈیٹا کلیکٹرز کے اعدادوشمار صاف کریں"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "ڈیٹا کلیکٹر کے لیے ڈیٹا کلیکٹر کے اعدادوشمار صاف کرنے کی خاطر 'جاری رکھیں' پر کلک کریں۔"
-msgstr[1] "ڈیٹا کلیکٹرز کے لیے ڈیٹا کلیکٹر کے اعدادوشمار صاف کرنے کی خاطر 'جاری رکھیں' پر کلک کریں۔"
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "ریموٹ ڈیٹا کلیکٹر کو آف لائن آپریشن کے لیے ہم آہنگ کرنے کی خاطر 'جاری رکھیں' پر کلک کریں۔"
-msgstr[1] "ریموٹ ڈیٹا کلیکٹرز کو آف لائن آپریشن کے لیے ہم آہنگ کرنے کی خاطر 'جاری رکھیں' پر کلک کریں۔"
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "درج ذیل ڈیٹا کلیکٹر کو حذف کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔ نوٹ، تمام ڈیوائسز کو اس ڈیٹا کلیکٹر سے الگ کر کے واپس مرکزی Kadupul ڈیٹا کلیکٹر پر میپ کر دیا جائے گا۔"
-msgstr[1] "درج ذیل تمام ڈیٹا کلیکٹرز کو حذف کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔ نوٹ، تمام ڈیوائسز کو ان ڈیٹا کلیکٹرز سے الگ کر کے واپس مرکزی Kadupul ڈیٹا کلیکٹر پر میپ کر دیا جائے گا۔"
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "درج ذیل ڈیٹا کلیکٹر کو غیر فعال کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
-msgstr[1] "درج ذیل ڈیٹا کلیکٹرز کو غیر فعال کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "درج ذیل ڈیٹا کلیکٹر کو فعال کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
-msgstr[1] "درج ذیل ڈیٹا کلیکٹرز کو فعال کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "ڈیٹا اکٹھا کرنے کی ترتیبات"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "کلیکٹر کا نام"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "کلیکٹرز"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "ڈیٹا کلیکٹر میزبان نام"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "ڈیٹا کلیکٹر کی معلومات"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "ڈیٹا کلیکٹر کے اعدادوشمار صاف کر دیے گئے۔"
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "ڈیٹا کلیکٹر حذف کریں"
-msgstr[1] "ڈیٹا کلیکٹرز حذف کریں"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "ڈیٹا کلیکٹر غیر فعال کریں"
-msgstr[1] "ڈیٹا کلیکٹرز غیر فعال کریں"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "ڈیٹا کلیکٹر فعال کریں"
-msgstr[1] "ڈیٹا کلیکٹرز فعال کریں"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "مکمل ہم آہنگی"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "خالی"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "اگر ریموٹ ڈیٹا بیس کنکٹ کرنے کے لیے SSL استعمال کرتا ہے، تو ذیل میں چیک باکس کو چیک کریں۔"
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "آخری تکمیل"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "آخری ہم آہنگی"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "آخری اپ ڈیٹ"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "نیا ڈیٹا کلیکٹر"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "نیا/خالی"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "کوئی ڈیٹا کلیکٹرز نہیں ملے"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "اس Data Collector کے ڈیٹابیس کے لیے نوٹس۔"
-
-#: pollers.php
-msgid "Pollers"
-msgstr "پولرز"
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "پولنگ کا وقت"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "پراسیس/تھریڈز"
-
-#: pollers.php
-msgid "Processes"
-msgstr "عمل"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "ریموٹ ڈیٹا کلیکٹرز کا مین ڈیٹا کلیکٹر سے رابطہ ہونا ضروری ہے، اور اس کے برعکس بھی۔ اس بٹن کا استعمال کر کے تصدیق کریں کہ مین ڈیٹا کلیکٹر اس ریموٹ ڈیٹا کلیکٹر سے رابطہ کر سکتا ہے۔"
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "ریموٹ ڈیٹابیس کنکشن"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "ریموٹ ڈیٹابیس کا نام"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "ریموٹ ڈیٹابیس پاس ورڈ"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "ریموٹ ڈیٹابیس پورٹ"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "ریموٹ ڈیٹابیس دوبارہ کوششیں"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "ریموٹ ڈیٹابیس SSL"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "ریموٹ ڈیٹابیس SSL اتھارٹی"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "ریموٹ ڈیٹابیس SSL سرٹیفکیٹ"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "ریموٹ ڈیٹابیس SSL کلید"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "ریموٹ ڈیٹابیس صارف"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "چل رہا ہے"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP Gets"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "اسکرپٹس"
-
-#: pollers.php
-msgid "Servers"
-msgstr "سرورز"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "سائٹ [ترمیم: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "سائٹ [نئی]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "مطابقت پذیری کا وقفہ"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "ڈیٹابیس کنکشن ٹیسٹ کریں"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "اس Data Collector کے لیے اوسط اور زیادہ سے زیادہ کلیکٹر اوقات۔"
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "وہ ہوسٹ نیم جہاں Data Collector چل رہا ہے۔"
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "اس Data Collector کا نام۔"
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "اس Data Collector کے لیے پولر پراسیسز اور تھریڈز کی تعداد۔"
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "اس Data Collector کی حیثیت۔"
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "ریموٹ ڈیٹابیس سے منسلک ہونے کے لیے استعمال ہونے والا TCP پورٹ۔"
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "Data Collector کے لیے ٹائم زون۔"
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "وہ فائل جس میں ریموٹ ڈیٹابیس سے منسلک ہونے کے لیے استعمال ہونے والی SSL Certificate Authority موجود ہے۔ یہ ایک اختیاری پیرامیٹر ہے جو ڈیٹابیس فراہم کنندہ کی طرف سے درکار ہو سکتا ہے اگر انہوں نے --ssl-mode=VERIFY_CA آپشن استعمال کرتے ہوئے SSL شروع کیا ہو۔"
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "وہ فائل جس میں ریموٹ ڈیٹابیس سے منسلک ہونے کے لیے استعمال ہونے والا SSL سرٹیفکیٹ موجود ہے۔"
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "وہ فائل جس میں ریموٹ ڈیٹابیس سے منسلک ہونے کے لیے استعمال ہونے والی SSL کلید موجود ہے۔"
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "ریموٹ ڈیٹابیس سرور کا ہوسٹ نیم۔"
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Data Collector کا ہوسٹ نیم۔ ریموٹ پولرز کے لیے دوبارہ انڈیکسنگ، ریئل ٹائم گرافنگ وغیرہ جیسی سرگرمیوں کے لیے اس سے رابطہ کرنے کے واسطے اسے Fully Qualified Domain name ہونا پڑ سکتا ہے۔"
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "اس Data Collector کے لیے آخری ڈیٹا جمع کرنے کا وقت۔"
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "آخری بار جب اس Data Collector نے مرکزی Kadupul سائٹ سے رابطہ (check in) کیا۔"
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "آخری بار جب یہ Data Collector مکمل ہوا۔"
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "آخری بار جب اس Data Collector کو مرکزی Kadupul سائٹ کے ساتھ مکمل طور پر مطابقت پذیر کیا گیا۔"
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "ریموٹ ڈیٹابیس کا نام۔"
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "شروع کرنے کے لیے استعمال ہونے والے Data Collector پراسیسز کی تعداد۔"
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "اس Data Collector سے منسلک ڈیوائسز کی تعداد۔"
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "اس کلیکٹر سے منسلک SNMP gets کی تعداد۔"
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "فی Data Collector پراسیس استعمال کرنے کے لیے Spine تھریڈز کی تعداد۔"
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "اس Data Collector سے منسلک اسکرپٹ کالز کی تعداد۔"
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "اس Data Collector سے منسلک اسکرپٹ سرور کالز کی تعداد۔"
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "ریموٹ ڈیٹابیس سے منسلک ہونے کے لیے دوبارہ کوشش کرنے کی تعداد۔"
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "استعمال میں موجود پولنگ مطابقت پذیری کا وقفہ۔ یہ ترتیب اس بات پر اثر انداز ہوگی کہ اس پولر کو کتنی بار چیک اور اپ ڈیٹ کیا جاتا ہے۔"
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "اس Data Collector کا بنیادی نام۔"
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "اس Data Collector سے منسلک منفرد ID۔"
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "ریموٹ ڈیٹابیس سے منسلک ہونے کے لیے استعمال ہونے والا صارف نام۔"
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "ریموٹ ڈیٹابیس سے منسلک ہونے کے لیے استعمال ہونے والا صارف پاس ورڈ۔"
-
-#: pollers.php
-msgid "Threads"
-msgstr "تھریڈز"
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "ٹائم زون"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "انتباہ: Data Collector ہوسٹ نیم '%s' کا استعمال غیر محفوظ ہے! دیگر ڈومینز کے مساوی ہوسٹس کو اس سروس تک رسائی سے روکنے کے لیے یا تو مکمل طور پر اہل ڈومین نام (FQDN) یا IP پتہ استعمال کریں"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "آپ یہ ڈیٹابیس ہوسٹ نیم '%s' پہلے ہی استعمال کر چکے ہیں۔ براہ کرم ایک غیر ڈپلیکیٹ ڈیٹابیس ہوسٹ نیم درج کریں۔"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "آپ یہ ہوسٹ نیم '%s' پہلے ہی استعمال کر چکے ہیں۔ براہ کرم ایک غیر ڈپلیکیٹ ہوسٹ نیم درج کریں۔"
-
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "گراف اجازت ماڈل تبدیل کرنے کے بعد آپ کو اپنے صارفین اور صارف گروپس کی مؤثر گراف اجازتوں کا آڈٹ کرنا چاہیے تاکہ یہ یقینی بنایا جا سکے کہ آپ کے پاس اپنے گرافس پر اب بھی مناسب کنٹرول موجود ہے۔ نوٹ: اگر آپ ڈیوائس یا گراف ٹیمپلیٹ گراف اجازت ماڈل پر تمام گرافس کو محدود کرنا چاہتے ہیں، تو ڈیفالٹ گراف پالیسی 'Deny' پر سیٹ ہونی چاہیے۔"
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "تمام ٹیمپلیٹس منتخب ہیں"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "اجازت ماڈل تبدیل کرنے کا انتباہ"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "اجازت ماڈل تبدیل کرنے سے صارفین کی مؤثر گراف اجازتیں بدل جائیں گی۔"
-
-#: settings.php
-msgid "Files Selected"
-msgstr "منتخب کردہ فائلیں"
-
-#: settings.php
-#, php-format
-msgid "Kadupul Settings (%s)%s"
-msgstr "Kadupul ترتیبات (%s)%s"
-
-#: settings.php
-msgid "NOTE: Path Settings on this Tab are only saved locally!"
-msgstr "نوٹ: اس ٹیب پر پاتھ کی ترتیبات صرف مقامی طور پر محفوظ کی جاتی ہیں!"
-
-#: settings.php
-msgid "Plugins Selected"
-msgstr "منتخب کردہ پلگ انز"
-
-#: settings.php
-msgid "Poller Interval must be less than Cron Interval"
-msgstr "پولر کا وقفہ Cron کے وقفے سے کم ہونا ضروری ہے"
-
-#: settings.php
-msgid "Select File(s)"
-msgstr "فائل(یں) منتخب کریں"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "پلگ ان(ز) منتخب کریں"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "ٹیمپلیٹ(س) منتخب کریں"
-
-#: settings.php
-msgid "Send a Test Email"
-msgstr "ٹیسٹ ای میل بھیجیں"
-
-#: settings.php
-msgid "Test Email Results"
-msgstr "ٹیسٹ ای میل کے نتائج"
 
 #: sites.php
 msgid "0 - 23"
@@ -15724,805 +15324,6 @@ msgstr "صارف گروپ مینجمنٹ [نیا]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "جب اس صارف گروپ سے کوئی صارف لاگ ان ہو تو کیا کرنا ہے۔"
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "اپ ڈیٹ فریکوئنسی کا %0.2f فیصد)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d بائٹس"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d منٹ"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d سیکنڈ"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(صارف حذف کر دیا گیا)"
-
-#: utilities.php
-msgid "Action"
-msgstr "عمل"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "کارروائی[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "تلاش کی اصطلاح میں انڈیکس کالم شامل کرنے کی اجازت دیں"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "منتظمین کو صارف لاگ براؤز کرنے کی اجازت دیتا ہے۔ منتظمین لاگ کو فلٹر اور برآمد بھی کر سکتے ہیں۔"
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "منتظمین کو SNMP نوٹیفکیشن ریسیورز برقرار رکھنے کی اجازت دیتا ہے۔"
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "زیرِ عمل تخمینہ:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "ویب صفحہ کے صارفین اور دیگر مختلف کنکشنز کے لیے 100 فالتو کنکشنز فرض کرتا ہے۔"
-
-#: utilities.php
-msgid "Attempts"
-msgstr "کوششیں"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "اوسط بائٹس/ریکارڈ:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "اوسط قطار کی لمبائی"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Boost آن ڈیمانڈ اپ ڈیٹنگ:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Boost اسٹوریج کے اعدادوشمار"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Boost یوٹیلیٹیز"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "کیشے ڈائریکٹری:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "کیشے شدہ فائلوں کا سائز:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "کیشے شدہ فائلیں:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "حساب کا فارمولا"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "ڈائریکٹری نہیں کھولی جا سکتی"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "تبدیلیوں کا لاگ"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "صاف کریں"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Kadupul لاگ صاف کریں"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "کالم ڈیٹا"
-
-#: utilities.php
-msgid "Comment"
-msgstr "تبصرہ"
-
-#: utilities.php
-msgid "Community:"
-msgstr "کمیونٹی:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "متوازی عمل"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "متوازی عمل:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "کنفیگریشن کی ترتیبات"
-
-#: utilities.php
-msgid "Configured"
-msgstr "کنفیگر شدہ"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "موجودہ Boost حالت"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "موجودہ Boost ٹیبل(ز) کا سائز:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "ڈیٹا کی لمبائی"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "ڈیٹا کوئری کیشے آئٹمز"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "ڈیٹا کوئری کا نام"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "ڈیٹا سورس کے اعدادوشمار صاف کر دیے گئے۔"
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "ڈیٹا سورس اعدادوشمار یوٹیلیٹیز"
-
-#: utilities.php
-msgid "Database"
-msgstr "ڈیٹا بیس"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "ڈیٹا بیس انجن:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "ڈیٹا بیس کی ترتیبات"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "ڈیٹا بیس کی حیثیت"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "حذف شدہ/غلط"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "تفصیلی رن ٹائم اعدادوشمار"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Kadupul اور Spine کا ورژن مختلف ہے!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "ڈائریکٹری موجود نہیں ہے!!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "ڈسپلے کی ترتیب"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "خرابی: انسٹال شدہ RRDtool ورژن کنفیگر شدہ ورژن سے زیادہ نہیں ہے۔<br>براہ کرم %s پر جائیں اور درست RRDtool یوٹیلیٹی ورژن منتخب کریں۔"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "خرابی: RRDtool 1.2.x+ GIF امیجز فارمیٹ کی معاونت نہیں کرتا، لیکن %d\" گراف(س) اور/یا ٹیمپلیٹس میں امیج فارمیٹ کے طور پر GIF سیٹ ہے۔"
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "براؤزر کے لحاظ سے ہر براؤزر ٹیب 10 تک کنکشنز استعمال کر سکتا ہے۔"
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "خرابی: لاگ صاف کرنے سے قاصر، فائل موجود نہیں ہے۔"
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "خرابی: لاگ صاف کرنے سے قاصر، لکھنے کی اجازت نہیں ہے۔"
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "تخمینی زیادہ سے زیادہ ریکارڈز:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "ناکام"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "فیلڈ کی قدر"
-
-#: utilities.php
-msgid "Found"
-msgstr "مل گیا"
-
-#: utilities.php
-msgid "General Information"
-msgstr "عمومی معلومات"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "جائیں"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP پتہ"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "امیج کیشنگ کی حالت:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "انڈیکس شامل کریں"
-
-#: utilities.php
-msgid "Index"
-msgstr "انڈیکس"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "انڈیکس کی لمبائی"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "انسٹال شدہ۔ <span class=\"deviceDown\">نوٹ: اگر آپ SNMPv3 استعمال کرنے کا ارادہ رکھتے ہیں، تو آپ کو php-snmp کو ہٹانا ہوگا اور Net-SNMP ٹول سیٹ استعمال کرنا ہوگا۔</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "یہ انتہائی تجویز کیا جاتا ہے کہ آپ اپنی php.ini کی memory_limit کو %s یا اس سے زیادہ پر تبدیل کریں۔"
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Kadupul لاگ صاف کر دیا گیا"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul OS"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Kadupul سسٹم یوٹیلیٹیز"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Kadupul تکنیکی معاونت کا صفحہ۔ ڈویلپرز اور تکنیکی معاونت کے افراد Kadupul میں مسائل حل کرنے میں مدد کے لیے اسے استعمال کرتے ہیں۔ اس میں عام کنفیگریشن مسائل کی جانچ شامل ہے۔"
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "آخری اختتامی وقت:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "آخری رن کا دورانیہ:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "آخری رن کے اعدادوشمار"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "آخری آغاز کا وقت:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "مقامی سرور: موجودہ: %s، کم از کم درکار: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "لاگ اندراجات"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "لاگ [کل لائنیں: %d - تمام آئٹمز دکھائے گئے]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "لاگ [کل لائنیں: %d - غیر مطابقت پذیر آئٹمز چھپائے گئے]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBytes"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "مین سرور: موجودہ: %s، کم از کم درکار: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "زیادہ سے زیادہ مجاز Boost ٹیبل سائز:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "ممکنہ زیادہ سے زیادہ کنکشن میموری"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "ممکنہ زیادہ سے زیادہ کور میموری"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "زیادہ سے زیادہ OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "زیادہ سے زیادہ مجاز پولر میموری:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "ریکارڈ کی زیادہ سے زیادہ لمبائی:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "زیادہ سے زیادہ تھریڈز"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "ممکنہ زیادہ سے زیادہ کل میموری"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "زیادہ سے زیادہ مجاز رن ٹائم:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "زیادہ سے زیادہ ریکارڈز:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "کم از کم کنکشنز:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "MySQL ٹیبل کی معلومات - سائز KBytes میں"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "MySQL/MariaDB میموری کے اعدادوشمار (ماخذ: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP انسٹال نہیں ہے یا اس کے پاتھ سیٹ نہیں ہیں۔ اگر آپ SNMP فعال ڈیوائسز کی نگرانی کرنا چاہتے ہیں تو براہ کرم انسٹال کریں۔"
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "NET-SNMP ورژن"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "نوٹ: بڑے سسٹمز پر، اس کمانڈ کو مکمل ہونے میں کئی منٹ سے لے کر گھنٹے لگ سکتے ہیں اور اس لیے اسے Kadupul UI سے نہیں چلایا جانا چاہیے۔ مزید معلومات کے لیے آپ کمانڈ لائن پر صرف 'php -q cli/rebuild_poller_cache.php --help' چلا سکتے ہیں۔"
-
-#: utilities.php
-msgid "Name: "
-msgstr "نام: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "کبھی نہیں چلا"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "اگلے آغاز کا وقت:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "پول کرنے کے لیے کوئی آئٹمز نہیں"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "نصب نہیں ہے"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OIDs"
-
-#: utilities.php
-msgid "Other"
-msgstr "دیگر"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "اوور رن وارننگ"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "PHP معلومات"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "PHP معلومات"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "PHP ماڈیول کی معلومات"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "PHP سرورز"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "PHP ورژن"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "مضبوط پاس ورڈ ہیشنگ سپورٹ کی وجہ سے PHP ورژن 5.5.0+ تجویز کیا جاتا ہے۔"
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "پولر کی زیادہ سے زیادہ میموری:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "پولر کیش انتظامیہ"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "پولر کیش آئٹمز"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "پولر کی معلومات"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "پچھلے رن ٹائم کے اعدادوشمار"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "پچھلے رن ٹائم ٹائمرز:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "پراسیس: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "پراسیسز: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "مکمل صاف کریں"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Data Source کے اعدادوشمار صاف کریں"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "صارف لاگ صاف کریں"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "کوئیری کا نام"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "قطار میں موجود Boost ریکارڈز:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "RRD اپ ڈیٹس:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "RRD یوٹیلیٹیز"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "RRDfile چیکر"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "RRDfile کلینر"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "پولر کیش دوبارہ بنائیں"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "ریسورس کیش دوبارہ بنائیں"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "SNMP ایجنٹ کیش دوبارہ بنائیں"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "وصول کنندہ"
-
-#: utilities.php
-msgid "Records"
-msgstr "ریکارڈز"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "ریکارڈز: %s (ds rows)، وقت: %s (سیکنڈز)، GetRows: %s (سیکنڈز)، ResultsCycle: %s (سیکنڈز)، FileAndTemplate: %s (سیکنڈز)، LastUpdate: %s (سیکنڈز)، RRDUpdate: %s (سیکنڈز)، Delete: %s (سیکنڈز)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "MySQL/MariaDB میموری کو سسٹم میموری کے 80% سے کم تک گھٹائیں۔ اگر ڈیٹابیس اسی سسٹم پر ہے جس پر RRDfiles ہیں، تو RRDfiles کے لیے اضافی کیش میموری محفوظ رکھیں۔ حساب کتاب کے طریقے کی وضاحت کے لیے ذیل میں کور اور کلائنٹ کے کل میزان دیکھیں۔"
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "کل کلائنٹ میموری کم کریں"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "کل کور میموری کم کریں"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "ریفریش کا وقفہ"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "باقی ماندہ Data Sources:"
-
-#: utilities.php
-msgid "Result"
-msgstr "نتیجہ"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "رن ٹائم کنفیگریشن"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "چلنے والے پراسیسز:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "SNMP ایجنٹ کیشے"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "SNMP ایجنٹ نوٹیفکیشن لاگ"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "SNMP ایجنٹ یوٹیلیٹیز"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "SNMP ورژن:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "اسکیلر"
-
-#: utilities.php
-msgid "Script"
-msgstr "اسکرپٹ"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "اسکرپٹ سرور:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "اسکرپٹ ٹائم آؤٹ"
-
-#: utilities.php
-msgid "Script:"
-msgstr "اسکرپٹ:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "شدت کی سطح: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "حیثیت: <span class=\"deviceRecovering\"><b>بیکار (Idle)</b></span>، پچھلا رن ٹائم: %s (سیکنڈز)، پچھلی کارروائی: %10s (ds rows)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "حیثیت: <span class=\"deviceUp\"><b>جاری (Running)</b></span>، باقی: %s (dses)، موجودہ رن ٹائم: %s (سیکنڈز)، پچھلا رن ٹائم: %s (سیکنڈز)، پچھلی کارروائی: %10s (ds rows)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "کامیابی - پاس ورڈ"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "کامیابی - پاس ورڈ تبدیلی"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "کامیابی - ٹوکن"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "سسٹم میموری"
-
-#: utilities.php
-msgid "TBD"
-msgstr "TBD"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "تکنیکی معاونت [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "Data Query Cache Data Query ان پٹ اقسام سے جمع کردہ معلومات محفوظ کرتا ہے۔ ان فیلڈز کی اقدار کو گرافس کے ٹیکسٹ ایریا میں لیجنڈز، عمودی لیبلز، اور GPRINTS کے ساتھ ساتھ CDEF's میں بھی استعمال کیا جا سکتا ہے۔"
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Kadupul لاگ سسٹم کی ترتیبات کے مطابق اعدادوشمار، خرابیاں اور دیگر پیغامات محفوظ کرتا ہے۔ اس معلومات کا استعمال پولر اور ایپلیکیشن کے مسائل کی نشاندہی کے لیے کیا جا سکتا ہے۔"
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "اگر آپ یہ آپشن منتخب کرتے ہیں تو پولر کیش دوبارہ تیار کیا جائے گا۔ یہ آپشن صرف ڈیٹابیس کریش ہونے کی صورت میں استعمال کریں اگر آپ کو کریش کے بعد مسائل کا سامنا ہو اور آپ پہلے ہی ڈیٹابیس کی مرمت کے ٹولز چلا چکے ہوں۔ متبادل طور پر، اگر آپ کو کسی مخصوص ڈیوائس کے ساتھ مسائل درپیش ہیں، تو اس کا پولر کیش دوبارہ بنانے کے لیے بس اس ڈیوائس کو دوبارہ محفوظ کریں۔ اس کمانڈ کے مساوی ایک کمانڈ لائن انٹرفیس بھی موجود ہے جو بڑے سسٹمز کے لیے تجویز کیا جاتا ہے۔"
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "اگر آپ یہ آپشن منتخب کرتے ہیں تو SNMP کیش صاف کر کے دوبارہ تیار کیا جائے گا۔ نوٹ کریں کہ SNMP کیش کو مکمل طور پر بحال کرنے کے لیے ایک اور پولر رن درکار ہوتا ہے۔"
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "اگر صارفین کی طرف سے گراف دیکھنے کی بھاری سرگرمی ہو تو کم از کم مطلوبہ مقدار میں بہت فرق ہو سکتا ہے۔"
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "یہ وہ ڈیٹا ہے جو ہر بار پولر چلنے پر اسے دیا جا رہا ہے۔ پھر اس ڈیٹا کو بالترتیب چلایا/تشریح کیا جاتا ہے اور نتائج کو گرافنگ کے لیے RRDfiles میں یا ڈسپلے کے لیے ڈیٹابیس میں ڈالا جاتا ہے۔"
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "یہ مینو انتخاب آپ کو رجسٹرڈ نوٹیفکیشن ریسیورز کے سلسلے میں SNMP ایجنٹ کے ذریعے سنبھالے گئے تازہ ترین ایونٹس دیکھنے کی اجازت دیتا ہے۔"
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "یہ مینو انتخاب آپ کو موجودہ چلنے والی Boost کنفیگریشن سے وابستہ مختلف boost ترتیبات اور اعدادوشمار دیکھنے کی اجازت دیتا ہے۔"
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "یہ مینو انتخاب ڈیٹابیس سے تمام موجودہ Data Source Statistics کو صاف کر دے گا۔ اگر Data Source Statistics فعال ہے، تو Data Sources Statistics اگلے Data Collector پاس پر دوبارہ جمع ہونا شروع ہو جائیں گے۔"
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "یہ SNMP ایجنٹ کے ذریعے سنبھالے جانے والے تمام آبجیکٹس دکھاتا ہے۔"
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "یہ مجوزہ میموری قدر موجود ڈیٹا سورسز کی تعداد کی بنیاد پر شمار کی گئی ہے اور اسے صرف ایک تجویز کے طور پر استعمال کیا جانا چاہیے، اصل اقدار ضروریات کی بنیاد پر سسٹم سے سسٹم تک مختلف ہو سکتی ہیں۔"
-
-#: utilities.php
-msgid "Threads: "
-msgstr "تھریڈز: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "وقت ختم ہو گیا"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "کل Boost ریکارڈز:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "کل Data Sources:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "کل پولر آئٹمز:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "کل: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "ٹیبل کی حیثیت حاصل کرنے سے قاصر"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "اپ ڈیٹ کی تعدد:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "گمشدہ rrd فائلوں یا rrdfiles میں گمشدہ اقدار کے مسائل دکھانے کے لیے یہ یوٹیلیٹی استعمال کریں۔ آپ کو Configuration->Settings->Data میں rrdcheck فعال کرنے کی ضرورت ہے"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "صارف لاگ ان ہسٹری"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "صارف لاگ انز"
-
-#: utilities.php
-msgid "User:"
-msgstr "صارف:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "متغیر کا نام"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Boost کی حیثیت دیکھیں"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Kadupul میں متعدد Data Collectors چلاتے وقت، Kadupul تمام Data Collectors پر کلیدی فائلوں کی حالت برقرار رکھنے کی کوشش کرے گا۔ اس میں تمام بنیادی، غیر انسٹال سے متعلق ویب سائٹ اور پلگ ان فائلیں شامل ہیں۔ جب آپ زبردستی Resource Cache دوبارہ بنواتے ہیں، تو Kadupul مقامی Resource Cache کو صاف کر دے گا، اور پھر اگلے شیڈول شدہ پولر آغاز پر اسے دوبارہ بنائے گا۔ اس سے تمام Remote Data Collectors اپنی ویب سائٹ اور پلگ ان فائلوں کی مطابقت کی دوبارہ جانچ کریں گے۔"
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "جب آپ Kadupul سے Data Sources حذف کرتے ہیں، تو متعلقہ RRDfiles خودکار طور پر نہیں ہٹتیں۔ ان پرانی فائلوں کو ہٹانے میں سہولت کے لیے اس یوٹیلیٹی کا استعمال کریں۔"
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "آپ نے میموری کی حد 'unlimited' پر سیٹ کی ہوئی ہے۔"
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

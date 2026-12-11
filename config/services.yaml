@@ -224,6 +224,10 @@ services:
     Kadupul\Platform\Application\Port\PermissionDeniedContent:
         alias: Kadupul\Platform\Infrastructure\Legacy\LegacyPermissionDeniedContent
 
+    # The ports' adapters carry #[AsAlias].
+    Kadupul\Platform\Application\Query\ViewUtilities: ~
+    Kadupul\Platform\Application\Command\RunUtilityMaintenance: ~
+
     Kadupul\IdentityAccess\Application\Port\AuthenticatedSession:
         alias: Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyAuthenticatedSession
 
@@ -786,6 +790,13 @@ services:
     # Reporting adapters bind their contracts with #[AsAlias].
     Kadupul\Reporting\Infrastructure\:
         resource: '../src/Reporting/Infrastructure/'
+        # The worker runtime runs only inside the legacy report workers.
+        exclude: '../src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php'
+    Kadupul\Reporting\Infrastructure\Symfony\Controller\:
+        resource: '../src/Reporting/Infrastructure/Symfony/Controller/'
+        tags: ['controller.service_arguments']
+    Kadupul\Reporting\Application\Command\SaveReport: ~
+    Kadupul\Reporting\Application\Command\SaveReportItem: ~
     Kadupul\Graphing\Contract\DeviceTreePlacement:
         alias: Kadupul\Graphing\Infrastructure\Legacy\LegacyDeviceTreePlacement
     Kadupul\Inventory\Application\Port\DevicePlacements:

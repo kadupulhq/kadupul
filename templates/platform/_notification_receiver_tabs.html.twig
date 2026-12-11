@@ -1,0 +1,16 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+
+The receiver's General, Notifications and Logs tabs; current names the open one.
+#}
+<nav aria-label="{{ 'Receiver sections'|trans({}, 'notification_receiver') }}">
+    <ul>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses fixed routes and encodes the numeric receiver ID. #}
+        <li><a href="{{ path('notification_receiver_edit', {id: receiver.id}) }}"{% if current == 'general' %} aria-current="page"{% endif %}>{{ 'General'|trans({}, 'notification_receiver') }}</a></li>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses fixed routes and encodes the numeric receiver ID. #}
+        <li><a href="{{ path('notification_receiver_notifications', {id: receiver.id}) }}"{% if current == 'notifications' %} aria-current="page"{% endif %}>{{ 'Notifications'|trans({}, 'notification_receiver') }}</a></li>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses fixed routes and encodes the numeric receiver ID. #}
+        <li><a href="{{ path('notification_receiver_logs', {id: receiver.id}) }}"{% if current == 'logs' %} aria-current="page"{% endif %}>{{ 'Logs'|trans({}, 'notification_receiver') }}</a></li>
+    </ul>
+</nav>

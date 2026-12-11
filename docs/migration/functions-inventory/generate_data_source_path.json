@@ -3,8 +3,8 @@
     "name": "generate_data_source_path",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 3509,
-        "end_line": 3588,
+        "start_line": 3510,
+        "end_line": 3589,
         "line_count": 80,
         "signature": {
             "parameters": [

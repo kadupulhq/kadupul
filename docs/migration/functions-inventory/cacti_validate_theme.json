@@ -3,8 +3,8 @@
     "name": "cacti_validate_theme",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 9045,
-        "end_line": 9094,
+        "start_line": 9021,
+        "end_line": 9070,
         "line_count": 50,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 7, "core_outside_functions_php": 6, "tests": 12, "plugins": 0},
+        "fan_out": {"core": 7, "core_outside_functions_php": 6, "tests": 13, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": ["valid_themes"],

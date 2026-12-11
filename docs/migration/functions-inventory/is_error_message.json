@@ -3,12 +3,12 @@
     "name": "is_error_message",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 1190,
-        "end_line": 1199,
+        "start_line": 1191,
+        "end_line": 1200,
         "line_count": 10,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,
-        "fan_out": {"core": 90, "core_outside_functions_php": 89, "tests": 26, "plugins": 0},
+        "fan_out": {"core": 71, "core_outside_functions_php": 70, "tests": 28, "plugins": 0},
         "body": {
             "uses_global": ["config", "messages"],
             "static_variables": [],

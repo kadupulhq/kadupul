@@ -3,8 +3,8 @@
     "name": "config_value_exists",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 742,
-        "end_line": 755,
+        "start_line": 743,
+        "end_line": 756,
         "line_count": 14,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 6, "core_outside_functions_php": 5, "tests": 1, "plugins": 0},
+        "fan_out": {"core": 4, "core_outside_functions_php": 3, "tests": 7, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": ["config_values"],

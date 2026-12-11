@@ -3591,7 +3591,8 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
                         break;
                     case GRAPH_ITEM_TYPE_TEXTALIGN:
                         if (!isset($graph_data_array['graph_nolegend'])) {
-                            if (!empty($graph_item['textalign'])) {
+                            /* imported templates store the value unchecked; pass only RRDtool's alignments */
+                            if (in_array($graph_item['textalign'], array('left', 'right', 'justified', 'center'), true)) {
                                 $txt_graph_items .= $graph_item_types[$graph_item['graph_type_id']] . ':' . $graph_item['textalign'];
                             }
                         }
@@ -3739,9 +3740,7 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
                             }
 
                             $txt_graph_items .= $graph_item_types[$graph_item['graph_type_id']] . ':' . $value . $graph_item_color_code . ':' . rrdtool_pipe_quote(rrdtool_escape_string(html_escape($graph_variables['text_format'][$graph_item_id])) . $hardreturn[$graph_item_id]) . $dash;
-                        } elseif (is_numeric($graph_item['value'])) {
-                            $value = $graph_item['value'];
-
+                        } elseif (($value = rrdtool_graph_item_numeric_value(trim((string) $graph_item['value']))) !== null && $value !== '') {
                             $txt_graph_items .= $graph_item_types[$graph_item['graph_type_id']] . ':' . $value . $graph_item_color_code . ':' . rrdtool_pipe_quote(rrdtool_escape_string(html_escape($graph_variables['text_format'][$graph_item_id])) . $hardreturn[$graph_item_id]) . $dash;
                         }
 
@@ -4874,7 +4873,7 @@ function rrdtool_tune($rrd_file, $diff, $show_source = true)
                 if (CACTI_CLI) {
                     print $line . PHP_EOL;
                 } else {
-                    print '<tr><td>' . $line . '</td></tr>';
+                    print '<tr><td>' . html_escape($line) . '</td></tr>';
                 }
             } else {
                 if ($key === 'tune') continue;
@@ -4911,7 +4910,7 @@ function rrdtool_tune($rrd_file, $diff, $show_source = true)
                 if (CACTI_CLI) {
                     print $rrd_path . ' tune ' . $line . PHP_EOL;
                 } else {
-                    print '<tr><td>' . $rrd_path . ' tune ' . $line . '</td></tr>';
+                    print '<tr><td>' . html_escape($rrd_path . ' tune ' . $line) . '</td></tr>';
                 }
             } elseif (strpbrk($line, "\r\n\0") !== false) {
                 cacti_log('ERROR: RRD tune command skipped. It contains a line break or NUL.', false, 'UTIL');
@@ -4929,8 +4928,8 @@ function rrdtool_tune($rrd_file, $diff, $show_source = true)
                     print read_config_option('path_rrdtool') . ' resize ' . $line . PHP_EOL;
                     print __('rename %s to %s', dirname($rrd_file) . '/resize.rrd', $rrd_file) . PHP_EOL;
                 } else {
-                    print '<tr><td>' . read_config_option('path_rrdtool') . ' resize ' . $line . '</td></tr>';
-                    print '<tr><td>' . __('rename %s to %s', dirname($rrd_file) . '/resize.rrd', $rrd_file) . '</td></tr>';
+                    print '<tr><td>' . html_escape(read_config_option('path_rrdtool') . ' resize ' . $line) . '</td></tr>';
+                    print '<tr><td>' . __esc('rename %s to %s', dirname($rrd_file) . '/resize.rrd', $rrd_file) . '</td></tr>';
                 }
             } elseif (strpbrk($line, "\r\n\0") !== false) {
                 cacti_log('ERROR: RRD resize command skipped. It contains a line break or NUL.', false, 'UTIL');

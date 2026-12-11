@@ -3,12 +3,12 @@
     "name": "email_test",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6205,
-        "end_line": 6287,
+        "start_line": 6206,
+        "end_line": 6288,
         "line_count": 83,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,
-        "fan_out": {"core": 1, "core_outside_functions_php": 1, "tests": 2, "plugins": 0},
+        "fan_out": {"core": 3, "core_outside_functions_php": 3, "tests": 5, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": [],

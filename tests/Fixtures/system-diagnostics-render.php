@@ -7,6 +7,12 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+use Kadupul\Platform\Application\Port\RrdCheckAccess;
+use Kadupul\Platform\Application\Port\UtilityExtensions;
+use Kadupul\Platform\Application\Query\ViewUtilities;
+use Kadupul\Platform\Application\ReadModel\TechnicalSupportExtensions;
+use Kadupul\Platform\Application\ReadModel\UtilityPage;
+
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
@@ -24,10 +30,16 @@ $container->set(Kadupul\IdentityAccess\Contract\ConsoleAccess::class, new class 
     public function consoleActor(): ?Kadupul\IdentityAccess\Contract\Actor { return new Kadupul\IdentityAccess\Contract\Actor(42, 'fixture'); }
     public function canManageDevices(Kadupul\IdentityAccess\Contract\Actor $actor): bool { return false; }
 });
-$container->set(Kadupul\Platform\Application\Port\RrdCheckAccess::class, new class implements Kadupul\Platform\Application\Port\RrdCheckAccess {
+$access = new class implements RrdCheckAccess {
     public function authorize(): Kadupul\IdentityAccess\Contract\Actor { return new Kadupul\IdentityAccess\Contract\Actor(42, 'fixture'); }
     public function assertCurrent(int $actorId): void {}
-});
+};
+$container->set(RrdCheckAccess::class, $access);
+$container->set(ViewUtilities::class, new ViewUtilities($access, new class implements UtilityExtensions {
+    public function technicalSupport(int $actorId, string $tab): TechnicalSupportExtensions { return new TechnicalSupportExtensions(); }
+    public function page(int $actorId, string $action): UtilityPage { throw new LogicException('Unexpected utilities menu request.'); }
+    public function deviceSuggestions(int $actorId, string $term, bool $includeAny): array { throw new LogicException('Unexpected device search.'); }
+}));
 $container->set(Kadupul\Platform\Application\Port\SystemDiagnostics::class, new class implements Kadupul\Platform\Application\Port\SystemDiagnostics {
     public function read(Kadupul\Platform\Domain\Diagnostics\DiagnosticScreen $screen, Kadupul\Platform\Domain\Diagnostics\DiagnosticFilters $filters, int $actorId): Kadupul\Platform\Application\ReadModel\DiagnosticPage {
         return new Kadupul\Platform\Application\ReadModel\DiagnosticPage(['Name', 'Value'], [['<script>window.bad = 1</script>', 'Escaped <b>'], ['Zero', 0]], true);

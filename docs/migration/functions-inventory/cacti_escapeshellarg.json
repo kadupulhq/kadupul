@@ -3,8 +3,8 @@
     "name": "cacti_escapeshellarg",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 5379,
-        "end_line": 5433,
+        "start_line": 5380,
+        "end_line": 5434,
         "line_count": 55,
         "signature": {
             "parameters": [
@@ -49,7 +49,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 112, "core_outside_functions_php": 107, "tests": 63, "plugins": 0},
+        "fan_out": {"core": 107, "core_outside_functions_php": 102, "tests": 70, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": [],

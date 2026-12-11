@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Piekļuve liegta."
+"Clear the stored value": "Notīrīt saglabāto vērtību"
+"Confirm %label%": "Apstipriniet %label%"
+"Invalid settings request.": "Nederīgs iestatījumu pieprasījums."
+"Leave blank to keep the stored value.": "Atstājiet tukšu, lai saglabātu saglabāto vērtību."
+"Save outcome is uncertain. Reload before retrying.": "Saglabāšanas iznākums nav skaidrs. Pirms atkārtota mēģinājuma pārlādējiet."
+"Settings are unavailable until this Data Collector can reach the main database.": "Iestatījumi nav pieejami, kamēr šis datu savācējs nevar sasniegt galveno datubāzi."
+"Settings tab not found.": "Iestatījumu cilne nav atrasta."
+"Test email outcome is uncertain. Check the log before retrying.": "Testa e-pasta rezultāts nav skaidrs. Pirms mēģināt vēlreiz, pārbaudiet žurnālu."
+"The form has expired. Reload the page and try again.": "Veidlapas derīgums ir beidzies. Pārlādējiet lapu un mēģiniet vēlreiz."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Iestatījumi tika saglabāti, bet nākamais solis netika pabeigts. Pārbaudiet žurnālu."
+"Unable to load the settings. Reload before retrying.": "Neizdevās ielādēt iestatījumus. Pirms mēģināt vēlreiz, pārlādējiet."
+"Use the Mail tab to send a test email.": "Lai nosūtītu testa e-pastu, izmantojiet cilni Pasts."

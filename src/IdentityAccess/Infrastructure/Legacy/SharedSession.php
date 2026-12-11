@@ -70,7 +70,7 @@ final class SharedSession
             'use_only_cookies' => true, 'use_trans_sid' => false,
             'cookie_httponly' => true, 'cookie_samesite' => 'Strict',
             'cookie_path' => $config['url_path'], 'cookie_domain' => $config['cookie_domain'],
-            'cookie_secure' => $request->isSecure()])) {
+            'cookie_secure' => SessionCookieSecurity::isSecure($request->isSecure())])) {
             throw new \RuntimeException('Shared session could not be opened.');
         }
         $snapshot = $_SESSION;
@@ -146,7 +146,7 @@ final class SharedSession
         $request = $this->requests->getCurrentRequest();
         setcookie('cacti_remembers', '', ['expires' => time() - 3600,
             'path' => $config['url_path'], 'domain' => $config['cookie_domain'],
-            'secure' => $request?->isSecure() ?? false, 'httponly' => true, 'samesite' => 'Strict']);
+            'secure' => SessionCookieSecurity::isSecure($request?->isSecure() ?? false), 'httponly' => true, 'samesite' => 'Strict']);
         unset($_COOKIE['cacti_remembers']);
         $request?->cookies->remove('cacti_remembers');
     }

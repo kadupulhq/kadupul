@@ -3,8 +3,8 @@
     "name": "get_graph_group",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 3883,
-        "end_line": 3953,
+        "start_line": 3884,
+        "end_line": 3954,
         "line_count": 71,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 5, "core_outside_functions_php": 3, "tests": 5, "plugins": 0},
+        "fan_out": {"core": 6, "core_outside_functions_php": 4, "tests": 5, "plugins": 0},
         "body": {
             "uses_global": ["graph_item_types"],
             "static_variables": [],

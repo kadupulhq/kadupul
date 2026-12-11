@@ -3,8 +3,8 @@
     "name": "ping_mail_server",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6158,
-        "end_line": 6203,
+        "start_line": 6159,
+        "end_line": 6204,
         "line_count": 46,
         "signature": {
             "parameters": [

@@ -19,6 +19,7 @@ $root = dirname(__DIR__, 4);
 if (!class_exists(\Kadupul\Platform\Contract\CollectorAddress::class) && is_file($root . '/src/Platform/Contract/CollectorAddress.php')) {
     require_once $root . '/src/Platform/Contract/CollectorAddress.php';
 }
+require_once $root . '/src/Platform/Contract/NetworkAddress.php';
 $source = \file_get_contents($root . '/lib/functions.php');
 if ($source === false) {
     throw new \RuntimeException('Unable to read lib/functions.php');

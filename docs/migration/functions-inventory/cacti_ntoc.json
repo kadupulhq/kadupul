@@ -3,8 +3,8 @@
     "name": "cacti_ntoc",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8039,
-        "end_line": 8052,
+        "start_line": 8031,
+        "end_line": 8044,
         "line_count": 14,
         "signature": {
             "parameters": [
@@ -51,9 +51,9 @@
     "human": {
         "target_module": "Platform/Domain/Network",
         "wave": 1,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/cacti_ntoc.json",
+        "behavior_record": null,
         "notes": ""
     }
 }

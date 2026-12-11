@@ -3,12 +3,12 @@
     "name": "get_cacti_version",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7359,
-        "end_line": 7368,
+        "start_line": 7351,
+        "end_line": 7360,
         "line_count": 10,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,
-        "fan_out": {"core": 27, "core_outside_functions_php": 25, "tests": 18, "plugins": 0},
+        "fan_out": {"core": 28, "core_outside_functions_php": 26, "tests": 22, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": ["version"],
@@ -28,9 +28,9 @@
     "human": {
         "target_module": "Platform/Application/Port/ProductVersion",
         "wave": 1,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/get_cacti_version.json",
+        "behavior_record": null,
         "notes": ""
     }
 }

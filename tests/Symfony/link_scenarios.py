@@ -33,6 +33,12 @@ def verify_links(harness, session, user_id, check):
         harness.sql(f'REPLACE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},15)')
         check(session.request('/links.php')['status'] == 200, 'links legacy listing forwards')
         check(post('/links.php', {'action': 'save'})[0] == 409, 'links expired legacy POST never mutates')
+        # The SNMP notification receiver shim needs the same realm 15.
+        receivers = session.request('/managers.php')
+        check(receivers['status'] == 200 and receivers['url'].split('?')[0].endswith('/utilities/notification-receivers'),
+              'legacy notification receiver URL forwards to the Symfony list')
+        check(post('/managers.php', {'action': 'save', 'id': '1'})[0] == 409,
+              'legacy notification receiver POST expires without replaying a save')
         form = get_form(base + '/new')
         check(form.new_section_value is not None, 'links new section uses the rendered creation choice')
         fields = form.fields | {'link[title]': 'Link <tag> 東京', 'link[style]': 'CONSOLE', 'link[filename]': '0', 'link[fileurl]': 'https://example.org/?x=1&y=2', 'link[consolesection]': form.new_section_value, 'link[consolenewsection]': '__NEW__', 'link[enabled]': '1', 'link[refresh]': '60'}

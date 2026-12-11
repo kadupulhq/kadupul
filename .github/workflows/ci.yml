@@ -331,6 +331,9 @@ jobs:
         KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
           KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
           php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/data-query-worker-phpunit.cache" Symfony/DataQueryWorkerNativeTest.php
+        # The settings worker test loads cacti.sql into its own random schemas
+        # and runs the worker against include/global_settings.php and a fixture plugin.
+        php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/settings-worker-phpunit.cache" Symfony/SettingsWorkerNativeTest.php
         # The device template worker test loads cacti.sql into its own random schema, too.
         KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
           KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
@@ -844,6 +847,8 @@ jobs:
         run: mise exec "php@$KADUPUL_OFFLINE_FIXTURE_PHP_VERSION" python@3.12.12 -- python tests/Symfony/gprint_preset_http.py
       - name: Verify RRD check through HTTP and MariaDB
         run: mise exec "php@$KADUPUL_OFFLINE_FIXTURE_PHP_VERSION" python@3.12.12 -- python tests/Symfony/rrdcheck_http.py
+      - name: Verify System Utilities through HTTP and MariaDB
+        run: mise exec "php@$KADUPUL_OFFLINE_FIXTURE_PHP_VERSION" python@3.12.12 -- python tests/Symfony/utilities_http.py
       - name: Verify the RRD Cleaner and spike removal through HTTP and MariaDB
         run: mise exec "php@$KADUPUL_OFFLINE_FIXTURE_PHP_VERSION" python@3.12.12 -- python tests/Symfony/rrd_cleaner_http.py
       - name: Verify CDEFs through HTTP and MariaDB

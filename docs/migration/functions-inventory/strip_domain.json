@@ -3,8 +3,8 @@
     "name": "strip_domain",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 2210,
-        "end_line": 2221,
+        "start_line": 2211,
+        "end_line": 2222,
         "line_count": 12,
         "signature": {
             "parameters": [

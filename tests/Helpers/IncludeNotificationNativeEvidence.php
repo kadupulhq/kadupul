@@ -22,9 +22,11 @@ final class IncludeNotificationNativeEvidence
         'src/Platform/Infrastructure/Legacy/LegacySettingsStorage.php',
         'src/Platform/Infrastructure/Legacy/LegacyLogText.php',
         'src/DataInput/Domain/InputStringSubstitution.php',
+        'src/IdentityAccess/Infrastructure/Legacy/SessionCookieSecurity.php',
     ];
     public const COPIES = [
         'src/DataInput/Domain/InputStringSubstitution.php' => 'src/DataInput/Domain/InputStringSubstitution.php',
+        'src/IdentityAccess/Infrastructure/Legacy/SessionCookieSecurity.php' => 'src/IdentityAccess/Infrastructure/Legacy/SessionCookieSecurity.php',
         'src/Platform/Infrastructure/Legacy/LegacyLockRetry.php' => 'src/Platform/Infrastructure/Legacy/LegacyLockRetry.php',
         'src/Platform/Infrastructure/Legacy/LegacySettingsStorage.php' => 'src/Platform/Infrastructure/Legacy/LegacySettingsStorage.php',
         'src/Platform/Infrastructure/Legacy/LegacyLogText.php' => 'src/Platform/Infrastructure/Legacy/LegacyLogText.php',
