@@ -151,6 +151,54 @@ class ReportStoreTest extends TestCase
         $this->store->apply(ReportOperation::Send, [$kept], 3, '');
     }
 
+    public function testSavingWritesEveryFormColumnAndIgnoresAnyOtherKey(): void
+    {
+        $fields = ['name' => 'Daily', 'email' => 'a@example.test', 'enabled' => 'on', 'cformat' => 'on', 'format_file' => 'x.format',
+            'font_size' => 9, 'alignment' => 2, 'graph_linked' => 'on', 'graph_columns' => 3, 'graph_width' => 500, 'graph_height' => 150,
+            'thumbnails' => 'on', 'intrvl' => 3, 'count' => 2, 'offset' => 60, 'mailtime' => 1700000000, 'subject' => 'Ops',
+            'from_name' => 'NOC', 'from_email' => 'noc@example.test', 'bcc' => 'b@example.test', 'attachment_type' => 2, 'lastsent' => 1690000000];
+        // Keys outside the form never reach the SQL: neither the key nor the owner, nor a column that does not exist.
+        $id = $this->store->save(null, 7, $fields + ['id' => 999, 'user_id' => 1, 'unknown' => 'x']);
+        self::assertNotSame(999, $id);
+        self::assertSame(self::text(['user_id' => 7] + $fields), self::text(array_diff_key($this->database->fetchAssociative('SELECT * FROM reports WHERE id = ?', [$id]) ?: [], ['id' => true])));
+
+        $revision = $this->store->find($id)['revision'] ?? '';
+        $this->store->save($id, 7, ['subject' => 'Changed', 'user_id' => 1, 'unknown' => 'x'], $revision);
+        self::assertSame(['Changed', '7'], self::text([$this->store->find($id)['subject'] ?? null, $this->store->find($id)['user_id'] ?? null]));
+        $item = $this->store->saveItem($id, null, ['item_text' => 'Hello', 'unknown' => 'x']);
+        self::assertSame('Hello', $this->store->item($id, $item)['item_text'] ?? null);
+    }
+
+    public function testDuplicatingCopiesTheFormColumnsAndEveryItemColumn(): void
+    {
+        $report = ['user_id' => 7, 'name' => 'Daily', 'cformat' => 'on', 'format_file' => 'x.format', 'font_size' => 9, 'alignment' => 2,
+            'graph_linked' => 'on', 'intrvl' => 3, 'count' => 2, 'offset' => 60, 'mailtime' => 1700000000, 'subject' => 'Ops', 'from_name' => 'NOC',
+            'from_email' => 'noc@example.test', 'email' => 'a@example.test', 'bcc' => 'b@example.test', 'attachment_type' => 2, 'graph_height' => 150,
+            'graph_width' => 500, 'graph_columns' => 3, 'thumbnails' => 'on', 'lastsent' => 1690000000, 'enabled' => 'on'];
+        $this->database->insert('reports', $report);
+        $source = (int) $this->database->lastInsertId();
+        $item = ['item_type' => 3, 'tree_id' => 11, 'branch_id' => 12, 'tree_cascade' => 'on', 'graph_name_regexp' => '^web', 'site_id' => 13,
+            'host_template_id' => 14, 'host_id' => 15, 'graph_template_id' => 16, 'local_graph_id' => 17, 'timespan' => 18, 'align' => 2,
+            'item_text' => 'Heading', 'font_size' => 19, 'sequence' => 4];
+        $this->database->insert('reports_items', ['report_id' => $source] + $item);
+        $this->database->insert('reports_items', ['report_id' => $source] + ['item_text' => 'Second', 'sequence' => 5] + $item);
+        // Every column of both tables carries a non-default value, so a column added to the schema must be added here and to the store.
+        $stored = $this->database->fetchAssociative('SELECT * FROM reports WHERE id = ?', [$source]) ?: [];
+        self::assertEqualsCanonicalizing(['id', ...array_keys($report)], array_keys($stored));
+        $items = $this->database->fetchAllAssociative('SELECT * FROM reports_items WHERE report_id = ? ORDER BY id', [$source]);
+        self::assertEqualsCanonicalizing(['id', 'report_id', ...array_keys($item)], array_keys($items[0]));
+
+        $this->store->apply(ReportOperation::Duplicate, [$source], 3, '<name> (copy)');
+        $copy = (int) $this->database->fetchOne("SELECT id FROM reports WHERE name = 'Daily (copy)'");
+        // duplicate_reports() copied the form's fields; the copy is disabled, owned by the actor, and has not been sent.
+        $expected = ['user_id' => 3, 'name' => 'Daily (copy)', 'offset' => 0, 'lastsent' => 0, 'enabled' => ''] + $report;
+        self::assertSame(self::text($expected), self::text(array_diff_key($this->database->fetchAssociative('SELECT * FROM reports WHERE id = ?', [$copy]) ?: [], ['id' => true])));
+        $copies = $this->database->fetchAllAssociative('SELECT * FROM reports_items WHERE report_id = ? ORDER BY id', [$copy]);
+        $strip = static fn(array $row): array => self::text(array_diff_key($row, ['id' => true, 'report_id' => true]));
+        self::assertSame(array_map($strip, $items), array_map($strip, $copies));
+        self::assertSame(2, (int) $this->database->fetchOne('SELECT COUNT(*) FROM reports_items WHERE report_id = ?', [$source]));
+    }
+
     public function testAReportThatIsGoneChangesNothing(): void
     {
         $daily = ReportSchema::report($this->database, 7, 'Daily');
@@ -180,6 +228,19 @@ class ReportStoreTest extends TestCase
         ReportSchema::item($this->database, $report, 1, ['host_id' => 4, 'local_graph_id' => 12, 'tree_id' => 2, 'branch_id' => 3]);
         $item = $this->store->items($report)[0];
         self::assertSame(['core <1>', 'Traffic', 'Main', 'Branch'], [$item['host_name'], $item['graph_name'], $item['tree_name'], $item['branch_name']]);
+    }
+
+    /**
+     * Values as text: MySQL and SQLite drivers return numbers differently.
+     *
+     * @param array<array-key, mixed> $row
+     * @return array<array-key, ?string>
+     */
+    private static function text(array $row): array
+    {
+        ksort($row);
+
+        return array_map(static fn(mixed $value): ?string => is_scalar($value) ? (string) $value : null, $row);
     }
 
     /** @return list<int> */

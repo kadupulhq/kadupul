@@ -94,7 +94,7 @@ final readonly class DbalCollectorEditor implements CollectorEditor
     public function save(int $actorId, int $id, CollectorChange $change, string $revision, CollectorAddresses $hostname, ?CollectorAddresses $databaseHost): void
     {
         $this->writes->run($actorId, 'edit', (string) $id, function () use ($id, $change, $revision, $hostname, $databaseHost): void {
-            $row = $this->database->fetchAssociative('SELECT ' . self::COLUMNS . ' FROM poller WHERE id = ?' . $this->lock(), [$id]);
+            $row = $this->database->fetchAssociative('SELECT ' . self::COLUMNS . ' FROM poller WHERE id = ?' . ($this->locks() ? ' FOR UPDATE' : ''), [$id]);
             if ($row === false) {
                 throw new \InvalidArgumentException('Data Collector not found.');
             }
@@ -124,7 +124,15 @@ final readonly class DbalCollectorEditor implements CollectorEditor
             if ($reasons !== []) {
                 throw new CollectorRefused($reasons);
             }
-            $this->database->update('poller', $change->columns(), ['id' => $id]);
+            // Column names are written into the SQL, so only the editor's columns are kept.
+            $settings = $change->columns();
+            $columns = [];
+            foreach ([...CollectorChange::COMMON, ...CollectorChange::REMOTE, 'dbpass'] as $column) {
+                if (array_key_exists($column, $settings)) {
+                    $columns[$column] = $settings[$column];
+                }
+            }
+            $this->database->update('poller', $columns, ['id' => $id]);
         });
     }
 
@@ -135,7 +143,7 @@ final readonly class DbalCollectorEditor implements CollectorEditor
             throw new \InvalidArgumentException(self::INVALID);
         }
         $this->writes->run($actorId, $operation, implode(',', $ids), function () use ($operation, $ids, $revisions): void {
-            $rows = $this->database->fetchAllAssociative('SELECT ' . self::COLUMNS . ' FROM poller WHERE id IN (?) ORDER BY id' . $this->lock(), [$ids], [ArrayParameterType::INTEGER]);
+            $rows = $this->database->fetchAllAssociative('SELECT ' . self::COLUMNS . ' FROM poller WHERE id IN (?) ORDER BY id' . ($this->locks() ? ' FOR UPDATE' : ''), [$ids], [ArrayParameterType::INTEGER]);
             if (count($rows) !== count($ids)) {
                 throw new \InvalidArgumentException(self::MISSING);
             }
@@ -212,6 +220,12 @@ final readonly class DbalCollectorEditor implements CollectorEditor
         if ($candidates->addresses === [] && $candidates->hostnames === []) {
             return false;
         }
+        // The column is written into the SQL, so it must be one of these two.
+        $column = match ($column) {
+            'hostname' => 'hostname',
+            'dbhost' => 'dbhost',
+            default => throw new \LogicException('Unexpected Data Collector address column.'),
+        };
         $conditions = [];
         $parameters = [$id];
         $types = [\Doctrine\DBAL\ParameterType::INTEGER];
@@ -235,9 +249,9 @@ final readonly class DbalCollectorEditor implements CollectorEditor
         return self::int($this->database->fetchOne("SELECT COUNT(*) FROM poller WHERE dbhost LIKE ? ESCAPE '!' AND id != ?", [strtr($host, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%', $id])) > 0;
     }
 
-    private function lock(): string
+    private function locks(): bool
     {
-        return $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' FOR UPDATE' : '';
+        return $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform;
     }
 
     /** @param array<string, mixed> $row */

@@ -28,8 +28,14 @@ final readonly class DbalReportStore implements ReportStore
         'graph_columns', 'graph_width', 'graph_height', 'thumbnails', 'mailtime', 'intrvl', 'count', 'subject', 'from_name',
         'from_email', 'email', 'bcc', 'attachment_type'];
 
+    /** The columns SaveReport writes: the form's fields plus the send schedule it resets. */
+    private const array SAVED = [...self::DUPLICATED, 'offset', 'lastsent'];
+
     private const array ITEM_COLUMNS = ['item_type', 'tree_id', 'branch_id', 'tree_cascade', 'graph_name_regexp', 'site_id',
         'host_template_id', 'host_id', 'graph_template_id', 'local_graph_id', 'timespan', 'align', 'item_text', 'font_size'];
+
+    /** Every reports_items column but id and report_id, which duplicate_reports() copied with SELECT *. */
+    private const array DUPLICATED_ITEM = [...self::ITEM_COLUMNS, 'sequence'];
 
     public function __construct(#[Autowire(service: 'doctrine.dbal.web_connection')] private Connection $database) {}
 
@@ -69,23 +75,30 @@ final readonly class DbalReportStore implements ReportStore
     #[\Override]
     public function save(?int $id, int $ownerId, array $fields, string $revision = ''): int
     {
-        return $this->database->transactional(function () use ($id, $ownerId, $fields, $revision): int {
+        // Column names are written into the SQL, so only allowlisted keys are kept.
+        $columns = [];
+        foreach (self::SAVED as $column) {
+            if (array_key_exists($column, $fields)) {
+                $columns[$column] = $fields[$column];
+            }
+        }
+        return $this->database->transactional(function () use ($id, $ownerId, $columns, $revision): int {
             if ($id === null) {
-                $this->database->insert('reports', ['user_id' => $ownerId] + $fields);
+                $this->database->insert('reports', ['user_id' => $ownerId] + $columns);
                 $created = (int) $this->database->lastInsertId();
                 if ($created < 1) {
                     throw new \RuntimeException('Report creation was not confirmed.');
                 }
                 return $created;
             }
-            $current = $this->database->fetchAssociative('SELECT * FROM reports WHERE id = ?' . $this->lock(), [$id]);
+            $current = $this->database->fetchAssociative('SELECT * FROM reports WHERE id = ?' . ($this->locks() ? ' FOR UPDATE' : ''), [$id]);
             if ($current === false) {
                 throw new \InvalidArgumentException('Report not found.');
             }
             if (!hash_equals(self::revision($current), $revision)) {
                 throw new ReportChanged('The report changed since you opened this form. Reload before saving.');
             }
-            $this->database->update('reports', $fields, ['id' => $id]);
+            $this->database->update('reports', $columns, ['id' => $id]);
             return $id;
         });
     }
@@ -117,27 +130,32 @@ final readonly class DbalReportStore implements ReportStore
     #[\Override]
     public function saveItem(int $reportId, ?int $itemId, array $fields, string $revision = ''): int
     {
-        $fields = array_intersect_key($fields, array_flip(self::ITEM_COLUMNS));
-        return $this->database->transactional(function () use ($reportId, $itemId, $fields, $revision): int {
-            if ($this->database->fetchOne('SELECT id FROM reports WHERE id = ?' . $this->lock(), [$reportId]) === false) {
+        $columns = [];
+        foreach (self::ITEM_COLUMNS as $column) {
+            if (array_key_exists($column, $fields)) {
+                $columns[$column] = $fields[$column];
+            }
+        }
+        return $this->database->transactional(function () use ($reportId, $itemId, $columns, $revision): int {
+            if ($this->database->fetchOne('SELECT id FROM reports WHERE id = ?' . ($this->locks() ? ' FOR UPDATE' : ''), [$reportId]) === false) {
                 throw new \InvalidArgumentException('Report not found.');
             }
             if ($itemId === null) {
                 $next = self::int($this->database->fetchOne('SELECT COALESCE(MAX(sequence), 0) + 1 FROM reports_items WHERE report_id = ?', [$reportId]));
-                $this->database->insert('reports_items', ['report_id' => $reportId, 'sequence' => $next] + $fields);
+                $this->database->insert('reports_items', ['report_id' => $reportId, 'sequence' => $next] + $columns);
                 $itemId = (int) $this->database->lastInsertId();
                 if ($itemId < 1) {
                     throw new \RuntimeException('Report item creation was not confirmed.');
                 }
             } else {
-                $current = $this->database->fetchAssociative('SELECT * FROM reports_items WHERE id = ? AND report_id = ?' . $this->lock(), [$itemId, $reportId]);
+                $current = $this->database->fetchAssociative('SELECT * FROM reports_items WHERE id = ? AND report_id = ?' . ($this->locks() ? ' FOR UPDATE' : ''), [$itemId, $reportId]);
                 if ($current === false) {
                     throw new \InvalidArgumentException('Report item not found.');
                 }
                 if (!hash_equals(self::revision($current), $revision)) {
                     throw new ReportChanged('The report changed since you opened this form. Reload before saving.');
                 }
-                $this->database->update('reports_items', $fields, ['id' => $itemId, 'report_id' => $reportId]);
+                $this->database->update('reports_items', $columns, ['id' => $itemId, 'report_id' => $reportId]);
             }
             $this->resequence($reportId);
             return $itemId;
@@ -148,7 +166,7 @@ final readonly class DbalReportStore implements ReportStore
     public function moveItem(int $reportId, int $itemId, bool $up): bool
     {
         return $this->database->transactional(function () use ($reportId, $itemId, $up): bool {
-            $items = $this->database->fetchAllNumeric('SELECT id, sequence FROM reports_items WHERE report_id = ? ORDER BY sequence, id' . $this->lock(), [$reportId]);
+            $items = $this->database->fetchAllNumeric('SELECT id, sequence FROM reports_items WHERE report_id = ? ORDER BY sequence, id' . ($this->locks() ? ' FOR UPDATE' : ''), [$reportId]);
             $ids = array_map(static fn(array $row): int => self::int($row[0]), $items);
             $sequences = array_combine($ids, array_map(static fn(array $row): int => self::int($row[1]), $items));
             $position = array_search($itemId, $ids, true);
@@ -205,7 +223,12 @@ final readonly class DbalReportStore implements ReportStore
         if ($report === false) {
             return 0;
         }
-        $copy = array_intersect_key($report, array_flip(self::DUPLICATED));
+        $copy = [];
+        foreach (self::DUPLICATED as $column) {
+            if (array_key_exists($column, $report)) {
+                $copy[$column] = $report[$column];
+            }
+        }
         $copy['name'] = str_replace('<name>', is_scalar($report['name']) ? (string) $report['name'] : '', $nameFormat);
         // Strict mode would refuse the row anyway; refusing first rolls back every earlier copy with a clear reason.
         if (mb_strlen($copy['name']) > ReportNameTooLong::LIMIT) {
@@ -220,9 +243,13 @@ final readonly class DbalReportStore implements ReportStore
             throw new \RuntimeException('Report duplication was not confirmed.');
         }
         foreach ($this->database->fetchAllAssociative('SELECT * FROM reports_items WHERE report_id = ? ORDER BY id', [$id]) as $item) {
-            unset($item['id']);
-            $item['report_id'] = $created;
-            $this->database->insert('reports_items', $item);
+            $itemCopy = ['report_id' => $created];
+            foreach (self::DUPLICATED_ITEM as $column) {
+                if (array_key_exists($column, $item)) {
+                    $itemCopy[$column] = $item[$column];
+                }
+            }
+            $this->database->insert('reports_items', $itemCopy);
         }
         return $created;
     }
@@ -247,9 +274,10 @@ final readonly class DbalReportStore implements ReportStore
         return hash('sha256', json_encode(array_map(static fn(mixed $value): ?string => is_scalar($value) ? (string) $value : null, $row), JSON_THROW_ON_ERROR));
     }
 
-    private function lock(): string
+    /** Whether to append FOR UPDATE: MySQL and MariaDB only, as SQLite has no row locks. */
+    private function locks(): bool
     {
-        return $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' FOR UPDATE' : '';
+        return $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform;
     }
 
     private static function int(mixed $value): int

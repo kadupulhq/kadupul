@@ -41,8 +41,8 @@ final readonly class DbalCollectorAccess implements CollectorAccess
         if ($actor === null) {
             throw new CollectorAccessDenied(true);
         }
-        if (!$this->accountAllows($actor->id, '') || !$this->hasRealm($actor->id, self::CONSOLE_REALM, '')
-            || !$this->hasRealm($actor->id, self::COLLECTOR_REALM, '')) {
+        if (!$this->accountAllows($actor->id, false) || !$this->hasRealm($actor->id, self::CONSOLE_REALM, false)
+            || !$this->hasRealm($actor->id, self::COLLECTOR_REALM, false)) {
             throw new CollectorAccessDenied(false);
         }
         return $actor;
@@ -53,7 +53,7 @@ final readonly class DbalCollectorAccess implements CollectorAccess
         if (!$this->database->isTransactionActive()) {
             throw new \LogicException('Write authorization requires an active transaction.');
         }
-        $lock = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' LOCK IN SHARE MODE' : '';
+        $lock = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform;
         $actor = $this->console->consoleActor();
         if ($actor === null || $actor->id !== $actorId || !$this->accountAllows($actorId, $lock)
             || !$this->hasRealm($actorId, self::CONSOLE_REALM, $lock) || !$this->hasRealm($actorId, self::COLLECTOR_REALM, $lock)) {
@@ -61,13 +61,13 @@ final readonly class DbalCollectorAccess implements CollectorAccess
         }
     }
 
-    private function accountAllows(int $actorId, string $lock): bool
+    private function accountAllows(int $actorId, bool $lock): bool
     {
-        $user = $this->database->fetchAssociative('SELECT username, enabled, locked, must_change_password FROM user_auth WHERE id = ?' . $lock, [$actorId]);
+        $user = $this->database->fetchAssociative('SELECT username, enabled, locked, must_change_password FROM user_auth WHERE id = ?' . ($lock ? ' LOCK IN SHARE MODE' : ''), [$actorId]);
         if ($user === false || $user['enabled'] !== 'on' || $user['locked'] === 'on' || $user['must_change_password'] === 'on') {
             return false;
         }
-        $settings = $this->database->fetchAllKeyValue("SELECT name, value FROM settings WHERE name IN ('auth_method', 'guest_user')" . $lock);
+        $settings = $this->database->fetchAllKeyValue("SELECT name, value FROM settings WHERE name IN ('auth_method', 'guest_user')" . ($lock ? ' LOCK IN SHARE MODE' : ''));
         if (isset($settings['auth_method']) && !in_array($settings['auth_method'], ['1', '2', '3', '4', 1, 2, 3, 4], true)) {
             return false;
         }
@@ -75,14 +75,14 @@ final readonly class DbalCollectorAccess implements CollectorAccess
         return $guest === null || ((string) $actorId !== (is_scalar($guest) ? (string) $guest : '') && $user['username'] !== $guest);
     }
 
-    private function hasRealm(int $actorId, int $realmId, string $lock): bool
+    private function hasRealm(int $actorId, int $realmId, bool $lock): bool
     {
-        if ($this->database->fetchOne('SELECT realm_id FROM user_auth_realm WHERE user_id = ? AND realm_id = ?' . $lock, [$actorId, $realmId]) !== false) {
+        if ($this->database->fetchOne('SELECT realm_id FROM user_auth_realm WHERE user_id = ? AND realm_id = ?' . ($lock ? ' LOCK IN SHARE MODE' : ''), [$actorId, $realmId]) !== false) {
             return true;
         }
         return $this->database->fetchOne("SELECT r.realm_id FROM user_auth_group_realm r
             INNER JOIN user_auth_group_members m ON m.group_id = r.group_id
             INNER JOIN user_auth_group g ON g.id = r.group_id
-            WHERE g.enabled = 'on' AND m.user_id = ? AND r.realm_id = ? LIMIT 1" . $lock, [$actorId, $realmId]) !== false;
+            WHERE g.enabled = 'on' AND m.user_id = ? AND r.realm_id = ? LIMIT 1" . ($lock ? ' LOCK IN SHARE MODE' : ''), [$actorId, $realmId]) !== false;
     }
 }

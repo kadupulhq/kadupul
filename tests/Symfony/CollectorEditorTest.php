@@ -139,6 +139,21 @@ final class CollectorEditorTest extends TestCase
         self::assertSame('new-secret', $this->database->fetchOne('SELECT dbpass FROM poller WHERE id = 2'));
     }
 
+    public function testARemoteSaveWritesEveryColumnTheEditorOwns(): void
+    {
+        $settings = ['name' => 'Edge 2', 'hostname' => '192.0.2.20', 'timezone' => 'UTC', 'notes' => 'rack 4', 'processes' => 3, 'threads' => 5,
+            'sync_interval' => 3600, 'dbdefault' => 'kadupul', 'dbhost' => '198.51.100.20', 'dbuser' => 'remote', 'dbport' => 3307, 'dbretries' => 4,
+            'dbssl' => 'on', 'dbsslkey' => '/k.pem', 'dbsslcert' => '/c.pem', 'dbsslca' => '/ca.pem'];
+        self::assertEqualsCanonicalizing([...CollectorChange::COMMON, ...CollectorChange::REMOTE], array_keys($settings));
+        $this->editor->save(7, 2, new CollectorChange($settings, 'new-secret'), $this->revision(2), $this->addresses('192.0.2.20'), $this->addresses('198.51.100.20'));
+        $row = $this->database->fetchAssociative('SELECT * FROM poller WHERE id = 2') ?: [];
+        $written = array_intersect_key($row, $settings + ['dbpass' => true]);
+        ksort($written);
+        $expected = $settings + ['dbpass' => 'new-secret'];
+        ksort($expected);
+        self::assertSame(array_map('strval', $expected), array_map('strval', $written));
+    }
+
     public function testDatabaseHostRulesMatchTheLegacyMessages(): void
     {
         foreach ([

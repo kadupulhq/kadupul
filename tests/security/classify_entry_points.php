@@ -4092,7 +4092,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Collection\\Application\\Port\\CollectorAccess',
         'adapter' => 'Kadupul\\Collection\\Infrastructure\\Persistence\\DbalCollectorAccess',
         'sources' => [
-            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => '6868664188f2119580c38583e37f24c06dcd90beffbb9fb9d7ec4c619d2cc296',
+            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => 'da779b7f2226068260acb662d31f4b6be48f4cb70f10b4a32c70dda1c6e8b66a',
         ],
     ],
     '/data-collection/collectors/legacy' => [
@@ -4101,7 +4101,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Collection\\Application\\Port\\CollectorAccess',
         'adapter' => 'Kadupul\\Collection\\Infrastructure\\Persistence\\DbalCollectorAccess',
         'sources' => [
-            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => '6868664188f2119580c38583e37f24c06dcd90beffbb9fb9d7ec4c619d2cc296',
+            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => 'da779b7f2226068260acb662d31f4b6be48f4cb70f10b4a32c70dda1c6e8b66a',
         ],
     ],
     '/data-collection/collectors/timezones' => [
@@ -4110,7 +4110,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Collection\\Application\\Port\\CollectorAccess',
         'adapter' => 'Kadupul\\Collection\\Infrastructure\\Persistence\\DbalCollectorAccess',
         'sources' => [
-            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => '6868664188f2119580c38583e37f24c06dcd90beffbb9fb9d7ec4c619d2cc296',
+            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => 'da779b7f2226068260acb662d31f4b6be48f4cb70f10b4a32c70dda1c6e8b66a',
         ],
     ],
     '/data-collection/collectors/{id}' => [
@@ -4119,7 +4119,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Collection\\Application\\Port\\CollectorAccess',
         'adapter' => 'Kadupul\\Collection\\Infrastructure\\Persistence\\DbalCollectorAccess',
         'sources' => [
-            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => '6868664188f2119580c38583e37f24c06dcd90beffbb9fb9d7ec4c619d2cc296',
+            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => 'da779b7f2226068260acb662d31f4b6be48f4cb70f10b4a32c70dda1c6e8b66a',
         ],
     ],
     '/data-collection/collectors' => [
