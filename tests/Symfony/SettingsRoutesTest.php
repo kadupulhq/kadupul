@@ -268,8 +268,9 @@ final class SettingsRoutesTest extends TestCase
         $page = (string) $response->getContent();
         self::assertSame(200, $response->getStatusCode());
         self::assertSame(1, $this->mails);
-        self::assertStringContainsString('Sending &lt;b&gt;Message&lt;/b&gt;', $page);
+        self::assertStringContainsString('<output>Checking Configuration...<br>Sending &lt;b&gt;Message&lt;/b&gt;</output>', $page);
         self::assertStringContainsString('Test Email Results', $page);
+        self::assertStringNotContainsString('role="status"', $page);
     }
 
     public function testLegacyLinksOpenTheSymfonyPageAndOldFormsChangeNothing(): void

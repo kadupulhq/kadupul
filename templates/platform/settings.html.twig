@@ -22,9 +22,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
         </div>
     {% endif %}
     {% if report is not null %}
-        <section role="status" aria-labelledby="test-email-results">
+        <section aria-labelledby="test-email-results">
             <h2 id="test-email-results">{{ page.labels.test_email_results }}</h2>
-            {% for line in report %}<p>{{ line }}</p>{% endfor %}
+            {# <output> is the status live region; it admits phrasing content only, so lines are separated by <br>. #}
+            <output>{% for line in report %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</output>
         </section>
     {% endif %}
     {% if page.localPaths %}<p>{{ page.labels.local_paths }}</p>{% endif %}
