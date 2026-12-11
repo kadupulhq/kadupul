@@ -90,7 +90,6 @@ final class PresentationMutationEvidence
     {
         return array_values(array_unique(array_merge(PresentationPageEvidence::sources(), array(
             'cacti.sql', 'color_templates_items.php', 'tests/Helpers/PresentationMutationEvidence.php',
-            'tests/Fixtures/presentation-mutations-native.php', 'tests/Unit/PresentationMutationNativeCoverageTest.php',
         ))));
     }
 

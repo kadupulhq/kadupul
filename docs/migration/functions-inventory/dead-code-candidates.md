@@ -20,7 +20,7 @@ or deprecating anything. Do not remove a function on the count alone.
 
 ## No references anywhere in tracked PHP
 
-`cacti_ntoc`, `cacti_ntop`, `cacti_ptoa`, `display_custom_error_message`, `get_dns_from_ip`, `get_timeinstate`, `get_validated_language`, `get_validated_theme`
+`cacti_ntoc`, `cacti_ntop`, `cacti_ptoa`, `display_custom_error_message`, `get_timeinstate`, `get_validated_language`, `get_validated_theme`, `is_function_enabled`
 
 ## Core references of 2 or fewer
 
@@ -30,10 +30,11 @@ or deprecating anything. Do not remove a function on the count alone.
 | `cacti_ntop` | 0 | 0 | 0 | 0 | Platform/Domain/Network |
 | `cacti_ptoa` | 0 | 0 | 0 | 0 | Platform/Domain/Network |
 | `display_custom_error_message` | 0 | 0 | 0 | 0 | Platform/Application/Port/FlashMessages |
-| `get_dns_from_ip` | 0 | 0 | 0 | 0 | Platform/Application/Port/NameResolver |
 | `get_timeinstate` | 0 | 0 | 0 | 0 | Platform/Domain/Time |
 | `get_validated_language` | 0 | 0 | 0 | 0 | Navigation |
 | `get_validated_theme` | 0 | 0 | 0 | 0 | Navigation |
+| `is_function_enabled` | 0 | 0 | 0 | 0 | Platform/Application/Port/ProcessRunner |
+| `get_dns_from_ip` | 0 | 0 | 1 | 0 | Platform/Application/Port/NameResolver |
 | `CactiShutdownHandler` | 1 | 1 | 0 | 0 | Platform/Infrastructure/Legacy |
 | `cacti_cookie_set` | 1 | 0 | 0 | 0 | IdentityAccess |
 | `cacti_pton` | 1 | 1 | 0 | 0 | Platform/Domain/Network |
@@ -47,6 +48,7 @@ or deprecating anything. Do not remove a function on the count alone.
 | `read_graph_config_option` | 1 | 0 | 0 | 0 | Platform/Application/Port/UserSettings |
 | `recursive_chown` | 1 | 0 | 0 | 0 | Platform/Application/Port/Filesystem |
 | `create_emailtext` | 1 | 0 | 1 | 0 | Alerting/Application/Port/MailSender |
+| `get_uptime` | 1 | 1 | 1 | 0 | Platform/Domain/Time |
 | `prime_common_config_settings` | 1 | 1 | 1 | 0 | Platform/Application/Port/ConfigurationSettings |
 | `disable_device_debug` | 1 | 0 | 2 | 0 | Inventory/Application |
 | `email_test` | 1 | 1 | 2 | 0 | Alerting/Application/Port/MailSender |
@@ -60,38 +62,39 @@ or deprecating anything. Do not remove a function on the count alone.
 | `cacti_temp_file` | 2 | 0 | 0 | 0 | Platform/Application/Port/Filesystem |
 | `get_daysfromtime` | 2 | 0 | 0 | 0 | Platform/Domain/Time |
 | `get_nearest_timespan` | 2 | 1 | 0 | 0 | Platform/Domain/Time |
+| `get_running_user` | 2 | 2 | 0 | 0 | Platform/Application/Port/Filesystem |
 | `is_base64_encoded` | 2 | 2 | 0 | 0 | Platform/Domain/Text |
-| `is_function_enabled` | 2 | 2 | 0 | 0 | Platform/Application/Port/ProcessRunner |
 | `sanitize_cdef` | 2 | 2 | 0 | 0 | Platform/Domain/Security |
 | `IgnoreErrorHandler` | 2 | 0 | 1 | 0 | Platform/Infrastructure/Legacy |
 | `cacti_browser_zone_set` | 2 | 0 | 1 | 0 | Platform/Domain/Time |
-| `clog_authorized` | 2 | 1 | 1 | 0 | IdentityAccess |
+| `clear_messages` | 2 | 0 | 1 | 0 | Platform/Application/Port/FlashMessages |
 | `get_execution_user` | 2 | 1 | 1 | 0 | Platform/Application/Port/Filesystem |
+| `get_graph_title_cache` | 2 | 1 | 1 | 0 | Graphing/Domain |
 | `get_message_max_type` | 2 | 0 | 1 | 0 | Platform/Application/Port/FlashMessages |
 | `get_rrd_cfs` | 2 | 0 | 1 | 0 | Graphing/Domain |
-| `get_uptime` | 2 | 2 | 1 | 0 | Platform/Domain/Time |
 | `is_device_debug_enabled` | 2 | 1 | 1 | 0 | Inventory/Application |
-| `is_mac_address` | 2 | 1 | 1 | 0 | Platform/Domain/Network |
 | `is_page_ajax` | 2 | 1 | 1 | 0 | Platform/Presentation/Http |
 | `is_valid_pathname` | 2 | 1 | 1 | 0 | Platform/Domain/Security |
 | `raise_ajax_permission_denied` | 2 | 2 | 1 | 0 | Platform/Presentation/Http |
-| `clog_admin` | 2 | 2 | 2 | 0 | IdentityAccess |
-| `send_mail` | 2 | 1 | 2 | 0 | Alerting/Application/Port/MailSender |
-| `check_changed` | 2 | 1 | 3 | 0 | legacy-retained |
+| `clog_authorized` | 2 | 1 | 2 | 0 | IdentityAccess |
+| `is_mac_address` | 2 | 1 | 2 | 0 | Platform/Domain/Network |
+| `clog_admin` | 2 | 2 | 3 | 0 | IdentityAccess |
 | `get_md5_hash` | 2 | 0 | 3 | 0 | Navigation |
+| `raise_message_javascript` | 2 | 1 | 3 | 0 | Platform/Application/Port/FlashMessages |
+| `check_changed` | 2 | 1 | 4 | 0 | legacy-retained |
 | `get_default_contextoption` | 2 | 0 | 4 | 0 | Platform/Presentation/Http |
 | `get_format_message_instance` | 2 | 0 | 4 | 0 | Platform/Application/Port/FlashMessages |
 | `get_selective_log_level` | 2 | 1 | 4 | 0 | Platform/Infrastructure/Legacy |
-| `normalize_poller_multi_value_result` | 2 | 1 | 4 | 0 | DataInput/Application |
 | `get_full_test_script_path` | 2 | 0 | 5 | 0 | DataInput/Application |
-| `is_hex_string` | 2 | 2 | 5 | 0 | Platform/Domain/Text |
-| `is_urlencoded` | 2 | 1 | 5 | 0 | Platform/Domain/Text |
-| `cacti_cookie_session_set` | 2 | 1 | 7 | 0 | IdentityAccess |
-| `CactiErrorHandler` | 2 | 2 | 8 | 0 | Platform/Infrastructure/Legacy |
-| `cacti_format_ipv6_colon` | 2 | 2 | 8 | 0 | Platform/Domain/Network |
+| `normalize_poller_multi_value_result` | 2 | 1 | 5 | 0 | DataInput/Application |
+| `cacti_cookie_session_set` | 2 | 1 | 8 | 0 | IdentityAccess |
+| `is_hex_string` | 2 | 2 | 8 | 0 | Platform/Domain/Text |
+| `CactiErrorHandler` | 2 | 2 | 9 | 0 | Platform/Infrastructure/Legacy |
 | `cacti_csv_safe` | 2 | 1 | 9 | 0 | Platform/Domain/Security |
-| `appendHeaderSuppression` | 2 | 2 | 11 | 0 | Navigation |
+| `cacti_format_ipv6_colon` | 2 | 2 | 9 | 0 | Platform/Domain/Network |
+| `is_urlencoded` | 2 | 1 | 10 | 0 | Platform/Domain/Text |
 | `graph_font_size` | 2 | 1 | 12 | 0 | Graphing/Domain |
+| `appendHeaderSuppression` | 2 | 2 | 14 | 0 | Navigation |
 | `clear_user_setting` | 2 | 0 | 15 | 0 | Platform/Application/Port/UserSettings |
 | `debounce_claim_notification` | 2 | 2 | 16 | 0 | Inventory/Application |
 | `get_include_relpath` | 2 | 0 | 23 | 0 | Platform/Application/Port/Filesystem |

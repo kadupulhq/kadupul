@@ -46,34 +46,28 @@ test('settings, RRD traffic, and template import/export work through the real pr
     });
 
     // Download a real template export, then upload that XML through Kadupul.
+    // The legacy page names still forward to the Symfony pages.
     await page.goto('/templates_export.php?export_type=host_template');
-    await page.locator('#export_item_id-button').click();
-    await page.getByRole('option', { name: templateName }).click();
+    await expect(page).toHaveURL(/\/templates\/export\?export_type=host_template$/);
+    await page.locator('#template_export_export_item_id').selectOption({ label: templateName });
     await page.getByText('Save File Locally', { exact: true }).click();
     const [download] = await Promise.all([
         page.waitForEvent('download'),
-        page.locator('#submit').click(),
+        page.getByRole('button', { name: 'Export', exact: true }).click(),
     ]);
+    expect(download.suggestedFilename()).toMatch(/^cacti_host_template_[a-z0-9_-]+\.xml$/);
     const exportedXml = await readFile((await download.path())!);
     expect(exportedXml.toString()).toContain(templateName);
 
     await page.goto('/templates_import.php');
-    await page.locator('#import_file').setInputFiles({
+    await expect(page).toHaveURL(/\/templates\/import$/);
+    await page.locator('#import_upload_import_file').setInputFiles({
         name: 'proxy-e2e-template.xml',
         mimeType: 'application/xml',
         buffer: exportedXml,
     });
-    await expect(page.locator('#contents')).toContainText(templateName);
-    await page.locator('#import').evaluate((form) => {
-        let input = form.querySelector<HTMLInputElement>('input[name="preview_only"]');
-        if (!input) {
-            input = document.createElement('input');
-            input.type = 'hidden';
-            input.name = 'preview_only';
-            form.append(input);
-        }
-        input.value = 'false';
-    });
-    await page.locator('#submit').click();
+    await page.getByRole('button', { name: 'Preview Import', exact: true }).click();
+    await expect(page.locator('main table').filter({ hasText: templateName })).toBeVisible();
+    await page.getByRole('button', { name: 'Import', exact: true }).click();
     await expect(page.getByText('The Template Import Succeeded.')).toBeVisible();
 });

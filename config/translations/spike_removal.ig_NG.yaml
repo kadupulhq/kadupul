@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Ajụrụ ohere."
+"FATAL: Spike Kill method '%method%' is Invalid": "NJEHIE DỊ OKE NJỌ: Ụzọ Spike Kill '%method%' adịghị mma"
+"Graph access denied": "Ajụrụ ohere eserese"
+"Spike removal did not run. Check the PHP binary path setting.": "Mwepụ spike agbaghị. Lelee ntọala ụzọ faịlụ PHP."
+"Spike removal outcome is unknown. Check the graph before retrying.": "A maghị nsonaazụ mwepụ spike. Lelee eserese ahụ tupu ịnwaa ọzọ."

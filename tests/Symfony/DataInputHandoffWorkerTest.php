@@ -26,6 +26,7 @@ final class DataInputHandoffWorkerTest extends TestCase
             $source = $script === 'legacy-data-input' && getenv('DATA_INPUT_FAIL_BEFORE_WORKER') ? getenv('DATA_INPUT_FAIL_BEFORE_WORKER') : $root . '/bin/' . $script . '.php';
             copy($source, $this->directory . '/bin/' . $script . '.php');
         }
+        copy($root . '/bin/worker-io.php', $this->directory . '/bin/worker-io.php');
         copy($root . '/tests/Fixtures/data-input-handoff-bootstrap.php', $this->directory . '/include/cli_check.php');
         file_put_contents($this->directory . '/source.json', json_encode($root, JSON_THROW_ON_ERROR));
         file_put_contents($this->directory . '/mode', 'ok');

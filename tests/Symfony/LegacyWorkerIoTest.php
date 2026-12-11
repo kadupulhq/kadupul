@@ -12,6 +12,7 @@ namespace Kadupul\Tests\Symfony;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+use function Kadupul\LegacyWorker\end_output_buffers;
 use function Kadupul\LegacyWorker\pass_through_output;
 use function Kadupul\LegacyWorker\read_json_command;
 
@@ -127,5 +128,53 @@ final class LegacyWorkerIoTest extends TestCase
         $output = ob_get_clean();
 
         self::assertSame($before . 'KADUPUL_TEST_RESULT={"status":"ok","reason":"\\ufffd"}' . PHP_EOL, $output);
+    }
+
+    /**
+     * PHPUnit's own buffer stands in for one that cannot be removed: $end
+     * refuses it, as ob_end_clean() refuses a buffer without
+     * PHP_OUTPUT_HANDLER_REMOVABLE. Every buffer above it still ends.
+     *
+     * @return iterable<string, array{bool, string}>
+     */
+    public static function endings(): iterable
+    {
+        yield 'discarded' => [false, ''];
+        yield 'flushed' => [true, 'outerinner'];
+    }
+
+    #[DataProvider('endings')]
+    public function testBuffersEndUntilOneCannotBeEnded(bool $flush, string $kept): void
+    {
+        $base = ob_get_level();
+        ob_start();
+        echo 'outer';
+        ob_start();
+        echo 'inner';
+        $calls = 0;
+        $end = static function () use ($base, $flush, &$calls): bool {
+            $calls++;
+
+            return ob_get_level() > $base && ($flush ? ob_end_flush() : ob_end_clean());
+        };
+
+        self::assertFalse(end_output_buffers($end));
+        self::assertSame($base, ob_get_level());
+        self::assertSame(3, $calls);
+        $this->expectOutputString($kept);
+    }
+
+    public function testABufferWhoseLevelDoesNotDropStopsTheLoop(): void
+    {
+        $level = ob_get_level();
+        $calls = 0;
+
+        self::assertFalse(end_output_buffers(static function () use (&$calls): bool {
+            $calls++;
+
+            return true;
+        }));
+        self::assertSame(1, $calls);
+        self::assertSame($level, ob_get_level());
     }
 }

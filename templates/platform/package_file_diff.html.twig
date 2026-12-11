@@ -1,0 +1,31 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'template_exchange' %}
+{% block title %}{{ 'File Differences for: %file%'|trans({'%file%': diff.file}) }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ 'File Differences for: %file%'|trans({'%file%': diff.file}) }}</h1>
+    {% if not diff.installed %}
+    <p>{{ 'Old file does not exist'|trans }}</p>
+    {% elseif not diff.packaged %}
+    <p>{{ 'New file does not exist'|trans }}</p>
+    {% elseif diff.groups is empty %}
+    <p>{{ 'The files are identical.'|trans }}</p>
+    {% else %}
+    <table class="cactiTable Differences DifferencesInline">
+        <thead><tr class="tableHeader"><th scope="col">{{ 'Installed'|trans }}</th><th scope="col">{{ 'Package'|trans }}</th></tr></thead>
+        {% for group in diff.groups %}
+        <tbody>
+            {% for block in group %}
+            {% for line in block.old %}<tr class="Change{{ block.tag|capitalize }}"><td>{% if block.tag != 'equal' %}<del>{{ line }}</del>{% else %}{{ line }}{% endif %}</td><td>{% if block.tag == 'equal' %}{{ line }}{% endif %}</td></tr>{% endfor %}
+            {% if block.tag != 'equal' %}{% for line in block.new %}<tr class="Change{{ block.tag|capitalize }}"><td></td><td><ins>{{ line }}</ins></td></tr>{% endfor %}{% endif %}
+            {% endfor %}
+        </tbody>
+        {% endfor %}
+    </table>
+    {% endif %}
+</main>
+{% endblock %}

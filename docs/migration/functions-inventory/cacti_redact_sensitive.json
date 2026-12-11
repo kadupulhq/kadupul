@@ -3,8 +3,8 @@
     "name": "cacti_redact_sensitive",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8945,
-        "end_line": 8960,
+        "start_line": 8942,
+        "end_line": 8957,
         "line_count": 16,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 3, "core_outside_functions_php": 0, "tests": 4, "plugins": 0},
+        "fan_out": {"core": 5, "core_outside_functions_php": 2, "tests": 8, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

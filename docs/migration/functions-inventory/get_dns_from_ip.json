@@ -4,8 +4,8 @@
     "static": {
         "file": "lib/functions.php",
         "start_line": 6293,
-        "end_line": 6397,
-        "line_count": 105,
+        "end_line": 6394,
+        "line_count": 102,
         "signature": {
             "parameters": [
                 {
@@ -40,7 +40,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 0, "core_outside_functions_php": 0, "tests": 0, "plugins": 0},
+        "fan_out": {"core": 0, "core_outside_functions_php": 0, "tests": 1, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],
