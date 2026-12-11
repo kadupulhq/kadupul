@@ -1359,6 +1359,42 @@ function is_usable_regex($regex, $open = null, $close = '')
     return regex_usable_error($regex, $open, $close) === null;
 }
 
+/**
+ * Match a user supplied regular expression at a bounded cost.
+ *
+ * The expression is held to the length validate_is_regex() allows and runs
+ * with a lowered backtracking limit, restored afterwards, so a pattern that
+ * backtracks without end fails quickly instead of holding the request. A
+ * filter must decide what a failure means: an inclusion filter treats it as
+ * no match, an exclusion filter hides the line.
+ *
+ * @param string $regex   The expression, usable as checked by is_usable_regex()
+ * @param string $subject The text to match
+ * @param string $open    Text put before the expression, as for regex_usable_error()
+ * @param string $close   Text put after the expression
+ *
+ * @return int|false 1 or 0 as preg_match() returns them, or false when the
+ *                   expression is too long or the match fails
+ */
+function bounded_preg_match($regex, $subject, $open = '', $close = '')
+{
+    if (strlen((string) $regex) > 50) {
+        return false;
+    }
+
+    $backtrack_limit = ini_set('pcre.backtrack_limit', (string) min(100000, (int) ini_get('pcre.backtrack_limit')));
+
+    try {
+        $matched = preg_match($open . $regex . $close, (string) $subject);
+    } finally {
+        if ($backtrack_limit !== false) {
+            ini_set('pcre.backtrack_limit', $backtrack_limit);
+        }
+    }
+
+    return preg_last_error() === PREG_NO_ERROR ? $matched : false;
+}
+
 /* load_current_session_value - finds the correct value of a variable that is being
      cached as a session variable on an HTML form
    @arg $request_var_name - the array index name for the request variable

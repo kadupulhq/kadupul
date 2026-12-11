@@ -89,7 +89,7 @@ function clog_validate_filename(&$file, &$filepath, &$filename, $filecheck = fal
  */
 function clog_line_is_excluded($exclude_regex, $line)
 {
-    return preg_match($exclude_regex, $line) !== 0;
+    return bounded_preg_match($exclude_regex, $line) !== 0;
 }
 
 function clog_purge_logfile()

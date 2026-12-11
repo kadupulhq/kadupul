@@ -318,6 +318,9 @@ if (defined('DEBUG_FILE_NATIVE_TEST_COVERAGE')) {
 if (defined('LDAP_SEARCH_PASSWORD_NATIVE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/user_domains.php');
 }
+if (defined('USABLE_REGEX_SETTINGS_TEST_COVERAGE')) {
+    $coverageFilter->includeFile($coverageRoot . '/settings.php');
+}
 if (defined('IMPORT_PREVIEW_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/import.php');
 }

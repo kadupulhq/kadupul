@@ -1906,14 +1906,14 @@ function determine_display_log_entry($message_type, $line, $filter, $matches = t
     /* match any lines that match the search string */
     if ($display === true && $filter != '') {
         if ($matches) {
-            if (is_usable_regex($filter, '/', '/i') && preg_match('/' . $filter . '/i', $line)) {
+            if (is_usable_regex($filter, '/', '/i') && bounded_preg_match($filter, $line, '/', '/i') === 1) {
                 return $line;
             } elseif (stripos($line, $filter) !== false) {
                 return $line;
             }
         } else {
             if (is_usable_regex($filter, '/', '/i')) {
-                if (!preg_match('/' . $filter . '/i', $line)) {
+                if (bounded_preg_match($filter, $line, '/', '/i') === 0) {
                     return $line;
                 }
             } elseif (!stripos($line, $filter) !== false) {

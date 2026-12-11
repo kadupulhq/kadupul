@@ -26,6 +26,8 @@ if (!function_exists(__NAMESPACE__ . '\clog_line_is_excluded')) {
     eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source(file_get_contents(dirname(__DIR__, 4) . '/lib/html_utility.php'), 'validate_is_regex')); // nosemgrep: php.lang.security.eval-use.eval-use
     // test-only eval of source read from this repository, not external input
     eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source(file_get_contents(dirname(__DIR__, 4) . '/lib/html_utility.php'), 'regex_usable_error')); // nosemgrep: php.lang.security.eval-use.eval-use
+    // test-only eval of source read from this repository, not external input
+    eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source(file_get_contents(dirname(__DIR__, 4) . '/lib/html_utility.php'), 'bounded_preg_match')); // nosemgrep: php.lang.security.eval-use.eval-use
 }
 
 function __($text, ...$arguments)
@@ -124,6 +126,8 @@ require_once $argv[1] . '/tests/Helpers/PhpSource.php';
 eval(test_php_function_source(file_get_contents($argv[1] . '/lib/html_utility.php'), 'validate_is_regex'));
 // test-only eval of source read from this repository, not external input
 eval(test_php_function_source(file_get_contents($argv[1] . '/lib/html_utility.php'), 'regex_usable_error'));
+// test-only eval of source read from this repository, not external input
+eval(test_php_function_source(file_get_contents($argv[1] . '/lib/html_utility.php'), 'bounded_preg_match'));
 class CactiSecureHeaders { public static function getNonceAttribute() { return ''; } }
 $log_tail_lines = array(50 => '50 Lines');
 $page_refresh_interval = array(0 => 'Never');

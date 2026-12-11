@@ -16,11 +16,12 @@
 namespace UsableRegexTest;
 
 require_once dirname(__DIR__, 3) . '/Helpers/PhpSource.php';
+require_once dirname(__DIR__, 3) . '/Helpers/ChildProcessCoverage.php';
 
 if (!function_exists(__NAMESPACE__ . '\is_usable_regex')) {
     $root = dirname(__DIR__, 4);
 
-    foreach (array(array('lib/html_utility.php', array('validate_is_regex', 'regex_usable_error', 'is_usable_regex')), array('lib/functions.php', array('determine_display_log_entry'))) as [$file, $names]) {
+    foreach (array(array('lib/html_utility.php', array('validate_is_regex', 'regex_usable_error', 'is_usable_regex', 'bounded_preg_match')), array('lib/functions.php', array('determine_display_log_entry'))) as [$file, $names]) {
         foreach ($names as $name) {
             // test-only eval of source read from this repository, not external input
             eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source(file_get_contents($root . '/' . $file), $name)); // nosemgrep: php.lang.security.eval-use.eval-use
@@ -70,23 +71,29 @@ test('the log tail filter treats an expression it can not apply as plain text', 
     'excluding with a usable expression' => array(false, 'a.c', 'abc', false),
 ));
 
-function usable_regex_child(string $program, array $input, string $directory): array
+/**
+ * Run $program in a child that measures $registration's sources when the
+ * parent collects coverage, and return what it printed.
+ */
+function usable_regex_child(array $command, array $registration, string $directory, string $input = ''): string
 {
     $process = proc_open(
-        array(PHP_BINARY, '-d', 'display_errors=stderr', '-d', 'error_reporting=-1', '-r', $program),
+        child_coverage_command($command, $coverage_dir, $registration),
         array(0 => array('pipe', 'r'), 1 => array('pipe', 'w'), 2 => array('pipe', 'w')),
         $pipes,
         $directory
     );
-    fwrite($pipes[0], json_encode($input));
+    expect(is_resource($process))->toBeTrue();
+    fwrite($pipes[0], $input);
     fclose($pipes[0]);
     $stdout = stream_get_contents($pipes[1]);
     $stderr = stream_get_contents($pipes[2]);
     fclose($pipes[1]);
     fclose($pipes[2]);
     expect(proc_close($process))->toBe(0, $stderr . $stdout)->and($stderr)->toBe('');
+    child_coverage_collect($coverage_dir);
 
-    return json_decode($stdout, true, 16, JSON_THROW_ON_ERROR);
+    return $stdout;
 }
 
 function usable_regex_functions(): string
@@ -95,7 +102,7 @@ function usable_regex_functions(): string
     $source = file_get_contents($root . '/lib/html_utility.php');
     $code = '';
 
-    foreach (array('validate_is_regex', 'regex_usable_error', 'is_usable_regex') as $name) {
+    foreach (array('validate_is_regex', 'regex_usable_error', 'is_usable_regex', 'bounded_preg_match') as $name) {
         $code .= \test_php_function_source($source, $name) . "\n";
     }
 
@@ -120,16 +127,18 @@ function usable_regex_cli(string $argument): string
         . 'function db_qstr($value) { return "\'" . addslashes($value) . "\'"; }' . "\n"
         . 'function db_qstr_rlike($value) { return "RLIKE " . db_qstr($value); }' . "\n"
         . 'function array_rekey($array, ...$arguments) { return array(); }' . "\n"
-        . 'function db_fetch_assoc($sql) { print $sql; return array(); }' . "\n"
+        /* the device query follows the filter, so reaching it means the filter ran */
+        . 'function db_fetch_assoc($sql) { $GLOBALS["nativeChildCoverageMarkers"][] = "automation-device-query"; print $sql; return array(); }' . "\n"
         . usable_regex_functions());
 
+    $copy = $directory . '/cli/apply_automation_rules.php';
+    $registration = child_coverage_registration(__FILE__, 'usable-regex-cli', array($argument), array('automation-device-query'), array('cli/apply_automation_rules.php'), array('cli/apply_automation_rules.php'));
+    /* the byte-identical copy is measured and reported as the shipped CLI */
+    $registration['collectorPrelude'] = 'define("RRD_TEST_CLI_COVERAGE_COPY", ' . var_export($copy, true) . ');'
+        . 'define("RRD_TEST_CLI_COVERAGE_SOURCE", ' . var_export($root . '/cli/apply_automation_rules.php', true) . ');';
+
     try {
-        $process = proc_open(array(PHP_BINARY, '-d', 'display_errors=stderr', '-d', 'error_reporting=-1', $directory . '/cli/apply_automation_rules.php', $argument), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes, $directory);
-        $stdout = stream_get_contents($pipes[1]);
-        $stderr = stream_get_contents($pipes[2]);
-        fclose($pipes[1]);
-        fclose($pipes[2]);
-        expect(proc_close($process))->toBe(0, $stderr . $stdout)->and($stderr)->toBe('');
+        $stdout = usable_regex_child(array(PHP_BINARY, '-d', 'display_errors=stderr', '-d', 'error_reporting=-1', '-r', '$_SERVER["argv"] = array($argv[1], $argv[2]); require $argv[1];', $copy, $argument), $registration, $directory);
     } finally {
         foreach (array('lib', 'include', 'cli') as $name) {
             foreach (glob($directory . '/' . $name . '/*.php') ?: array() as $file) {
@@ -169,7 +178,7 @@ function usable_regex_settings_save(string $value): array
         . '$_SESSION = array();' . "\n"
         . '$GLOBALS["calls"] = array("saved" => array(), "messages" => array());' . "\n"
         . '$settings = array("logging" => array("clog_exclude" => array("method" => "textarea", "regex" => true)));' . "\n"
-        . 'register_shutdown_function(function () { print json_encode(array("calls" => $GLOBALS["calls"], "error_fields" => array_keys($_SESSION["sess_error_fields"] ?? array()))); });' . "\n"
+        . 'register_shutdown_function(function () { $GLOBALS["nativeChildCoverageMarkers"][] = "settings-save-ran"; print json_encode(array("calls" => $GLOBALS["calls"], "error_fields" => array_keys($_SESSION["sess_error_fields"] ?? array()))); });' . "\n"
         . 'function __($text, ...$arguments) { return $text; }' . "\n"
         . 'function set_default_action($default = "") {}' . "\n"
         . 'function get_filter_request_var(...$args) { return "logging"; }' . "\n"
@@ -191,7 +200,11 @@ function usable_regex_settings_save(string $value): array
     file_put_contents($work . '/lib/poller.php', "<?php\n");
 
     try {
-        return usable_regex_child('require ' . var_export($root . '/settings.php', true) . ';', array('value' => $value), $work);
+        $registration = child_coverage_registration(__FILE__, 'usable-regex-settings', array($value), array('settings-save-ran'), array('settings.php'), array('settings.php'));
+        $registration['collectorPrelude'] = 'define("USABLE_REGEX_SETTINGS_TEST_COVERAGE", true);';
+        $stdout = usable_regex_child(array(PHP_BINARY, '-d', 'display_errors=stderr', '-d', 'error_reporting=-1', '-r', 'require ' . var_export($root . '/settings.php', true) . ';'), $registration, $work, json_encode(array('value' => $value)));
+
+        return json_decode($stdout, true, 16, JSON_THROW_ON_ERROR);
     } finally {
         unlink($work . '/include/auth.php');
         unlink($work . '/lib/poller.php');
