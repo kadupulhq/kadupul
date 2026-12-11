@@ -31,7 +31,10 @@ declare(strict_types=1);
  * sits directly under the top-level security section, and every rule under it
  * repeats a firewall declared beside it (the rule's path is the firewall's
  * pattern) and requires IS_AUTHENTICATED_FULLY: that can only deny, and
- * credits no route.
+ * credits no route. Rules that do more are accepted only in
+ * config/packages/security.yaml while classify_entry_points.php pins the
+ * file's bytes as reviewed; they credit no route either, so each route they
+ * open still needs its public row and its anonymous classification.
  *
  * Usage:
  *   php tests/security/route_authorization_inventory.php
@@ -63,6 +66,8 @@ use Symfony\Component\Yaml\Yaml;
 const BASELINE = 'tests/security/baselines/route_authorization.baseline.tsv';
 const ENTRY_POINTS = 'tests/security/baselines/entry_points.baseline.tsv';
 const CONFIG = 'config/packages';
+const SECURITY_CONFIGURATION = 'config/packages/security.yaml';
+const CLASSIFIER = 'tests/security/classify_entry_points.php';
 const HEADER = "route\tstatus\tcontroller\treason";
 const STATUSES = ['public', 'legacy'];
 const DECLARED = ['is-granted', 'deny-access-unless-granted'];
@@ -312,16 +317,32 @@ function access_control_keys(mixed $config): int
 }
 
 /**
+ * Whether the entry-point classifier pins these bytes of the security
+ * configuration as reviewed. Every pin it holds for the file must match, so
+ * changing any rule takes a reviewed change to classify_entry_points.php.
+ */
+function security_configuration_reviewed(string $root, string $text): bool
+{
+    $classifier = @file_get_contents($root . '/' . CLASSIFIER);
+    $pins = preg_match_all("~'" . preg_quote(SECURITY_CONFIGURATION, '~') . "' => '([0-9a-f]{64})'~", (string) $classifier, $matches);
+
+    return $pins > 0 && array_unique($matches[1]) === [hash('sha256', $text)];
+}
+
+/**
  * Files whose access control this inventory cannot account for. A YAML file
  * passes with no such key, or with exactly one, written once as
  * access_control directly under the top-level security section (so it holds
- * in every environment) and passing access_control_only_denies(). PHP and XML
+ * in every environment) and passing access_control_only_denies(). Rules that
+ * do more pass only in config/packages/security.yaml, under the same single
+ * top-level key, while security_configuration_reviewed() holds. PHP and XML
  * files are not parsed, so any mention fails.
  *
  * @return list<string>
  */
-function access_control_files(string $directory): array
+function access_control_files(string $root): array
 {
+    $directory = $root . '/' . CONFIG;
     $found = [];
     $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($directory, \FilesystemIterator::SKIP_DOTS));
     foreach ($files as $file) {
@@ -338,7 +359,9 @@ function access_control_files(string $directory): array
             }
             $keys = access_control_keys($config);
             $security = is_array($config) && is_array($config['security'] ?? null) ? $config['security'] : [];
-            $accepted = $keys === 1 && $mentions === 1 && array_key_exists('access_control', $security) && access_control_only_denies($security);
+            $accepted = $keys === 1 && $mentions === 1 && array_key_exists('access_control', $security)
+                && (access_control_only_denies($security)
+                    || ($file->getPathname() === $root . '/' . SECURITY_CONFIGURATION && security_configuration_reviewed($root, $text)));
             if (($keys > 0 || $mentions > 0) && !$accepted) {
                 $found[] = $file->getPathname();
             }
@@ -485,7 +508,7 @@ function main(array $argv): int
     $details = entry_point_details($entryPoints);
 
     $problems = problems($routes, $baseline, $details);
-    foreach (access_control_files($root . '/' . CONFIG) as $file) {
+    foreach (access_control_files($root) as $file) {
         $problems[] = "$file configures access_control, which this inventory does not credit yet";
     }
     if ($options['base'] !== null) {
