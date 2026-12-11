@@ -316,6 +316,11 @@ def data_source_debug(fixture):
     verify_data_source_debug(fixture.harness, fixture.session, fixture.user_id, check)
 
 
+def plugins(fixture):
+    from plugins_scenarios import verify_plugins
+    verify_plugins(fixture.harness, fixture.session, fixture.user_id, check)
+
+
 def session_cookie(session):
     cookies = next(handler.cookiejar for handler in session.opener.handlers if hasattr(handler, 'cookiejar'))
     return next(cookie.value for cookie in cookies if cookie.name == 'Cacti')
@@ -460,7 +465,7 @@ STEPS = (
     basic_authentication, local_authentication, login_policy, cdef_legacy_pages, data_inputs, about_authentication, about, inventory,
     data_source_profile_deletion, data_source_profile_heartbeat, site_edit, links,
     site_create, site_lifecycle, device_create, palette_colors, gprint_presets,
-    color_templates, vdefs, rrdcheck, rrd_cleaner, cdefs, automation_templates, data_query_templates, trees, data_source_debug,
+    color_templates, vdefs, rrdcheck, rrd_cleaner, cdefs, automation_templates, data_query_templates, trees, data_source_debug, plugins,
     # Revokes realms and finally deletes the admin account, so it runs last.
     account_lifecycle,
 )
@@ -502,6 +507,7 @@ LASTING_STATE = {
     'data_source_profile_deletion': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},9)',
     'site_edit': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},3)',
     'links': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},15)',
+    'plugins': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},101)',
     # The refused cases remove realm 15 or 1043 and put it back.
     'rrd_cleaner': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},8),({user_id},15),({user_id},1043)',
     'site_create': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},3)',
@@ -529,7 +535,7 @@ SHARDS = (
      'script_server', 'tree_cli', 'forged_session', 'legacy_strict_session', 'basic_authentication', 'local_authentication', 'login_policy', 'data_inputs',
      'about_authentication', 'about', 'data_source_profile_deletion', 'data_source_profile_heartbeat',
      'site_edit', 'links', 'site_create', 'site_lifecycle', 'palette_colors', 'gprint_presets',
-     'color_templates', 'vdefs', 'rrdcheck', 'rrd_cleaner', 'cdefs', 'automation_templates', 'data_query_templates', 'trees', 'data_source_debug', 'account_lifecycle'),
+     'color_templates', 'vdefs', 'rrdcheck', 'rrd_cleaner', 'cdefs', 'automation_templates', 'data_query_templates', 'trees', 'data_source_debug', 'plugins', 'account_lifecycle'),
     ('cli_parity',),
     ('user_parity', 'graph_parity'),
 )

@@ -128,7 +128,7 @@ msgstr "Jikọọ na Nchịkọta"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Kagbuo"
@@ -137,14 +137,13 @@ msgstr "Kagbuo"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Kpochaa"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Mepụta Nchịkọta Ọhụrụ site na Nchịkọta"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Wepụ njikọ na Nchịkọta"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Gaa"
 
@@ -387,7 +386,7 @@ msgstr "Laghachi"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -395,9 +394,8 @@ msgstr "Chọọ"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Tọọ/Megharịa Nzacha"
 
@@ -1269,7 +1267,7 @@ msgstr "(Site na Ngwaọrụ: %s)"
 msgid "1 Minute"
 msgstr "Nkeji 1"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Na-arụ ọrụ"
 
@@ -1278,8 +1276,8 @@ msgid "Aggregates"
 msgstr "Nchịkọta"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Niile"
 
@@ -1408,8 +1406,8 @@ msgstr[0] "Hichapụ <strong>Eserese</strong> niile na-ezo aka na Isi Data ndị
 msgid "Device"
 msgstr "Ngwaọrụ"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Gbanyụọ"
 
@@ -1443,7 +1441,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Dezie Eserese: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Gbanye"
@@ -1533,8 +1531,8 @@ msgstr "Atụmatụ Data Ahọpụtara"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: pollers.php templates_import.php user_admin.php user_group_admin.php
+#: utilities.php
 msgid "Status"
 msgstr "Ọnọdụ"
 
@@ -2619,7 +2617,7 @@ msgstr "Naanị Ndị Nchịkwa Kadupul nwere ikike Nwụnye/Nkwalite nwere ike 
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Enwere Ntinye ma ọ bụ Nkwalite na-aga n'ihu."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Ụdị"
@@ -2860,7 +2858,6 @@ msgid "Access Points, Controllers"
 msgstr "Ebe Nnweta, Ndị Njikwa"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Omume"
 
@@ -10372,7 +10369,7 @@ msgid "Method: SMTP"
 msgstr "Ụzọ: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Ọ dịghị"
 
@@ -11888,7 +11885,7 @@ msgstr "E gosipụtara ihe atụ nke otu esi eto ikike fọlda ebe a, n'agbanyeg
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Tebụl ọ bụla plọgin mepụtara nwere ike inwe nsogbu jikọtara na tebụl Isi Kadupul ma ọ bụrụ na collation adabaghị. Biko hụ na agbanwere nchekwa data gị ka ọ bụrụ 'utf8mb4_unicode_ci' site na ịgba ihe ndị a: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "Onye dere ya"
 
@@ -12213,7 +12210,7 @@ msgstr "Ọ bụrụ na enwee nsogbu, a na-atụ aro nke ukwuu ka ị kpochapụ
 msgid "Input Validation Whitelist Protection"
 msgstr "Nchedo Ndepụta Ọcha Nkwado Ntinye"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Wụnye"
 
@@ -12234,7 +12231,7 @@ msgstr "Nhọrọ nwụnye:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Amalitere nwụnye na %s, mechaa na %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Ewụnyere"
 
@@ -13137,7 +13134,7 @@ msgstr "Plugin INFO ga-ekwupụtarịrị ụdị compat ziri ezi"
 msgid "Plugin cannot be installed."
 msgstr "Enweghị ike ịwụnye Plugin."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Plugins"
 
@@ -14398,186 +14395,9 @@ msgid "You have not Trusted this Package Author.  If you wish to import, check t
 msgstr "Ị tụkwasịbeghị Onye Dere Ngwugwu a Obi. Ọ bụrụ na ịchọrọ ibubata, lelee igbe Tụkwasị Onye Odee Obi Na-akpaghị aka"
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Nkọwa nke onye dere Plọgin ahụ nyere Plọgin ahụ."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Omume dịnụ gụnyere 'Wụnye', 'Gbaa ọrụ', 'Gbanyụọ', 'Gbanye', 'Wepụ'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Na-arụ ọrụ/Etinyere"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Ị ji n'aka na ịchọrọ Iwepụ?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Na-eche Nhazi"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Na-eche Mmelite"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Nsogbu Nhazi"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Gbanyụọ Plọgin"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Gbanye Plọgin"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Gbanye Plọgin N'ime Ụlọ"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Wụnye Plugin"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Usoro Mbudata"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Ọnọdụ Isi / Dị N'ebe Dị Anya"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Ahụghị Plugins"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Ekwekọghị"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Ekwekọghị, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Ewụnyeghị"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Hazie Mgbe Plugin Ọzọ Gasịrị"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Hazie Tupu Plugin Gara Aga"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Nkọwa Plugin"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Njehie Plugin"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Nlekọta Plugin"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Aha Plugin"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Ndekọ plugin enweghị ike ịgụnye oghere"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Ndekọ plugin '%s' na-efu setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Ndekọ plugin na-efu!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Ndekọ plugin ezighi ezi. Kwesịrị ịbụ '%s' mana ọ bụ '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Ejikọtara plugin n'ime isi Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Plugin enweghị faịlụ INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Plugin ekwekọghị"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Plugin ekwekọghị (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Chọrọ"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Onye dere Plugin a."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Usoro ibu nke Plugin. I nwere ike ịgbanwe usoro ibu site na ibu ụzọ hazie site na ya, wee bugharịa Plugin elu ma ọ bụ ala."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Aha maka Plugin a. Ndekọ ebe o bi na-achịkwa aha ahụ."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Ọnọdụ nke Plugin a."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Ụdị nke Plugin a."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Plugin a chọrọ ka e buru ụzọ wụnye Plugins ndị a."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Enweghị ike Ịwụnye Plugin. A ga-ebu ụzọ wụnye Plugins ndị a: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Enweghị ike Ịwụnye Plugin: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Enweghị ike Iwepụ Ntinye. Plugin a chọrọ: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Wepụ Ntinye"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Wepụ Ntinye Plugin"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Iwepụ ntinye Plugin a ga-ewepụ Data Plugin na Ntọala niile. Ọ bụrụ na ịchọrọ n'ezie Iwepụ Ntinye Plugin ahụ, pịa 'Wepụ Ntinye' n'okpuru. Ma ọ bụghị ya, pịa 'Kagbuo'"
 
 #: poller.php
 #, php-format
@@ -16726,6 +16546,10 @@ msgstr "Oge Mmalite Ọzọ:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Enweghị ihe a ga-enyocha"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Ewụnyeghị"
 
 #: utilities.php
 msgid "OID:"

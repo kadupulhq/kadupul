@@ -759,15 +759,6 @@ header_redirect	./package_import.php:114	                header('Location: packa
 header_redirect	./package_import.php:120	            header('Location: package_import.php');
 header_redirect	./package_import.php:132	            header('Location: package_import?package_location=0');
 header_redirect	./package_import.php:220	            header('Location: package_import.php');
-header_redirect	./plugins.php:107	            header('Location: plugins.php' . ($option != '' ? '?' . $option : ''));
-header_redirect	./plugins.php:128	            header('Location: plugins.php' . ($option != '' ? '?' . $option : ''));
-header_redirect	./plugins.php:143	            header('Location: plugins.php' . ($option != '' ? '?' . $option : ''));
-header_redirect	./plugins.php:167	            header('Location: plugins.php' . ($option != '' ? '?' . $option : ''));
-header_redirect	./plugins.php:191	            header('Location: plugins.php' . ($option != '' ? '?' . $option : ''));
-header_redirect	./plugins.php:67	                header('Location: plugins.php?state=5' . ($option != '' ? '&' . $option : ''));
-header_redirect	./plugins.php:69	                header('Location: plugins.php' . ($option != '' ? '?' . $option : ''));
-header_redirect	./plugins.php:83	            header('Location: plugins.php' . ($option != '' ? '?' . $option : ''));
-header_redirect	./plugins.php:94	            header('Location: plugins.php' . ($option != '' ? '?' . $option : ''));
 header_redirect	./pollers.php:323			header('Location: pollers.php?header=false&action=edit&id=' . (empty($poller_id) ? get_nfilter_request_var('id') : $poller_id));
 header_redirect	./pollers.php:513			header('Location: pollers.php?header=false');
 header_redirect	./pollers.php:589			header('Location: pollers.php?header=false');

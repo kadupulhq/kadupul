@@ -128,7 +128,7 @@ msgstr "Husisha na Mjumuisho"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Ghairi"
@@ -137,14 +137,13 @@ msgstr "Ghairi"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Safisha"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Unda Mjumuisho Mpya kutoka Mijumuisho"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Tenganisha na Mjumuisho"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Nenda"
 
@@ -387,7 +386,7 @@ msgstr "Rudi"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -395,9 +394,8 @@ msgstr "Tafuta"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Weka/Onyesha Upya Vichujio"
 
@@ -1273,7 +1271,7 @@ msgstr "(Kutoka Kifaa: %s)"
 msgid "1 Minute"
 msgstr "Dakika 1"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Amilifu"
 
@@ -1282,8 +1280,8 @@ msgid "Aggregates"
 msgstr "Majumlisho"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Zote"
 
@@ -1420,8 +1418,8 @@ msgstr[1] "Futa <strong>Grafu zote</strong> zinazorejelea Vyanzo hivi vya Data."
 msgid "Device"
 msgstr "Kifaa"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Lemaza"
 
@@ -1456,7 +1454,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Hariri Grafu: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Wezesha"
@@ -1549,8 +1547,8 @@ msgstr "Kiolezo cha Data Kilichochaguliwa"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: pollers.php templates_import.php user_admin.php user_group_admin.php
+#: utilities.php
 msgid "Status"
 msgstr "Hali"
 
@@ -2636,7 +2634,7 @@ msgstr "Wasimamizi wa Kadupul wenye haki ya Kusakinisha/Kuboresha pekee ndio wan
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Kuna Usakinishaji au Uboreshaji unaoendelea."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Toleo"
@@ -2877,7 +2875,6 @@ msgid "Access Points, Controllers"
 msgstr "Pointi za Ufikiaji, Vidhibiti"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Vitendo"
 
@@ -10389,7 +10386,7 @@ msgid "Method: SMTP"
 msgstr "Mbinu: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Haipatikani"
 
@@ -11905,7 +11902,7 @@ msgstr "Mfano wa jinsi ya kuweka ruhusa za folda umeonyeshwa hapa, ingawa huenda
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Majedwali yoyote yaliyoundwa na programu-jalizi yanaweza kuwa na matatizo yakiunganishwa na majedwali ya Msingi ya Kadupul ikiwa collation hailingani. Tafadhali hakikisha hifadhidata yako imebadilishwa kuwa 'utf8mb4_unicode_ci' kwa kuendesha yafuatayo: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "Mwandishi"
 
@@ -12230,7 +12227,7 @@ msgstr "Ikitokea matatizo, Inapendekezwa sana usafishe hifadhi muda ya kivinjari
 msgid "Input Validation Whitelist Protection"
 msgstr "Ulinzi wa Orodha Iliyoidhinishwa ya Uthibitishaji wa Ingizo"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Sakinisha"
 
@@ -12251,7 +12248,7 @@ msgstr "Chaguo za usakinishaji:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Usakinishaji ulianza saa %s, ukakamilika saa %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Imesakinishwa"
 
@@ -13154,7 +13151,7 @@ msgstr "INFO ya Programu-jalizi ni lazima itangaze toleo halali linalooana"
 msgid "Plugin cannot be installed."
 msgstr "Programu-jalizi haiwezi kusakinishwa."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Programu-jalizi"
 
@@ -14418,186 +14415,9 @@ msgid "You have not Trusted this Package Author.  If you wish to import, check t
 msgstr "Hujamwamini Mwandishi huyu wa Kifurushi.  Ikiwa unataka kuleta, tia alama kwenye kisanduku cha Mwamini Mwandishi Kiotomatiki"
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Maelezo ambayo mwandishi wa Programu-jalizi ameipa Programu-jalizi hiyo."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Vitendo vinavyopatikana ni pamoja na 'Sakinisha', 'Amilisha', 'Lemaza', 'Wezesha', 'Ondoa Usakinishaji'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Hai/Imesakinishwa"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Una uhakika unataka Kuondoa Usakinishaji?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Inasubiri Usanidi"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Inasubiri Kupandishwa Toleo"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Matatizo ya Usanidi"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Lemaza Programu-jalizi"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Wezesha Programu-jalizi"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Wezesha Programu-jalizi Ndani ya Mfumo"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Sakinisha Programu-jalizi"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Mpangilio wa Kupakia"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Hali Kuu / ya Mbali"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Hakuna Programu-jalizi Zilizopatikana"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Haioani"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Haioani, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Haijasakinishwa"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Panga Baada ya Programu-jalizi Inayofuata"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Panga Kabla ya Programu-jalizi Iliyotangulia"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Maelezo ya Programu-jalizi"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Hitilafu ya Programu-jalizi"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Usimamizi wa Programu-jalizi"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Jina la Programu-jalizi"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Saraka za programu-jalizi haziwezi kujumuisha nafasi"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Saraka ya programu-jalizi '%s' imekosa setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Saraka ya programu-jalizi haipo!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Saraka ya programu-jalizi si sahihi.  Inapaswa kuwa '%s' lakini ni '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Programu-jalizi imeunganishwa kwenye kiini cha Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Programu-jalizi haina faili ya INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Programu-jalizi haioani"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Programu-jalizi haioani (Kabla ya 1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Inahitaji"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Mwandishi wa Programu-jalizi hii."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Mpangilio wa kupakia wa Programu-jalizi.  Unaweza kubadilisha mpangilio wa kupakia kwa kupanga kwanza kulingana nao, kisha kuhamisha Programu-jalizi kwenda juu au chini."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Jina la Programu-jalizi hii.  Jina linadhibitiwa na saraka iliyomo."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Hali ya Programu-jalizi hii."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Toleo la Programu-jalizi hii."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Programu-jalizi hii inahitaji Programu-jalizi zifuatazo zisakinishwe kwanza."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Imeshindwa Kusakinisha Programu-jalizi.  Programu-jalizi zifuatazo ni lazima zisakinishwe kwanza: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Imeshindwa Kusakinisha Programu-jalizi: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Imeshindwa Kuondoa Usakinishaji.  Programu-jalizi hii inahitajika na: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Ondoa Usakinishaji"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Ondoa Usakinishaji wa Programu-jalizi"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Kuondoa usakinishaji wa Programu-jalizi hii kutaondoa Data na Mipangilio yote ya Programu-jalizi.  Ikiwa kweli unataka Kuondoa Usakinishaji wa Programu-jalizi, bofya 'Ondoa Usakinishaji' hapa chini.  Vinginevyo bofya 'Ghairi'"
 
 #: poller.php
 #, php-format
@@ -16772,6 +16592,10 @@ msgstr "Muda wa Kuanza Ujao:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Hakuna vipengee vya kukusanya data"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Haijasakinishwa"
 
 #: utilities.php
 msgid "OID:"

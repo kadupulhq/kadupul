@@ -122,6 +122,10 @@ device_template_edit	legacy	Kadupul\Inventory\Infrastructure\Symfony\Controller\
 device_template_legacy	legacy	Kadupul\Inventory\Infrastructure\Symfony\Controller\LegacyDeviceTemplatesController::__invoke	imperative check in the action
 device_template_link	legacy	Kadupul\Inventory\Infrastructure\Symfony\Controller\DeviceTemplateEditController::link	imperative check in the action
 device_template_unlink	legacy	Kadupul\Inventory\Infrastructure\Symfony\Controller\DeviceTemplateEditController::unlink	imperative check in the action
+extensions_plugin_action	legacy	Kadupul\Extensions\Infrastructure\Symfony\Controller\PluginActionController::__invoke	imperative check in the action
+extensions_plugin_uninstall	legacy	Kadupul\Extensions\Infrastructure\Symfony\Controller\PluginActionController::__invoke	imperative check in the action
+extensions_plugins	legacy	Kadupul\Extensions\Infrastructure\Symfony\Controller\PluginListController::__invoke	imperative check in the action
+extensions_plugins_legacy	legacy	Kadupul\Extensions\Infrastructure\Symfony\Controller\LegacyPluginController::__invoke	imperative check in the action
 function_reference_aggregate_base_cdefs	legacy	Kadupul\Navigation\Infrastructure\Symfony\Controller\FunctionReferencesController::__invoke	imperative check in the action
 function_reference_aggregate_override_cdefs	legacy	Kadupul\Navigation\Infrastructure\Symfony\Controller\FunctionReferencesController::__invoke	imperative check in the action
 function_reference_data_template_cdefs	legacy	Kadupul\Navigation\Infrastructure\Symfony\Controller\FunctionReferencesController::__invoke	imperative check in the action

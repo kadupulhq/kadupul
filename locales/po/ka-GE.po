@@ -128,7 +128,7 @@ msgstr "აგრეგატთან ასოცირება"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "გაუქმება"
@@ -137,14 +137,13 @@ msgstr "გაუქმება"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "გასუფთავება"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "ახალი აგრეგატის შექმნა აგრ
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "აგრეგატთან ასოცირების გაუ�
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "გადასვლა"
 
@@ -387,7 +386,7 @@ msgstr "უკან დაბრუნება"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -395,9 +394,8 @@ msgstr "ძებნა"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ფილტრების დაყენება/განახლება"
 
@@ -1273,7 +1271,7 @@ msgstr "(მოწყობილობიდან: %s)"
 msgid "1 Minute"
 msgstr "1 წუთი"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "აქტიური"
 
@@ -1282,8 +1280,8 @@ msgid "Aggregates"
 msgstr "აგრეგატები"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "ყველა"
 
@@ -1420,8 +1418,8 @@ msgstr[1] "ყველა <strong>გრაფიკის</strong> წაშ�
 msgid "Device"
 msgstr "მოწყობილობა"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "გამორთვა"
 
@@ -1456,7 +1454,7 @@ msgid "Edit Graph: '%s'."
 msgstr "გრაფიკის რედაქტირება: „%s“."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "ჩართვა"
@@ -1549,8 +1547,8 @@ msgstr "არჩეული მონაცემთა შაბლონი"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: pollers.php templates_import.php user_admin.php user_group_admin.php
+#: utilities.php
 msgid "Status"
 msgstr "სტატუსი"
 
@@ -2636,7 +2634,7 @@ msgstr "ამჟამად სისტემაში შესვლა შ
 msgid "There is an Installation or Upgrade in progress."
 msgstr "მიმდინარეობს ინსტალაცია ან განახლება."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "ვერსია"
@@ -2877,7 +2875,6 @@ msgid "Access Points, Controllers"
 msgstr "წვდომის წერტილები, კონტროლერები"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "მოქმედებები"
 
@@ -10389,7 +10386,7 @@ msgid "Method: SMTP"
 msgstr "მეთოდი: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "არ არის ხელმისაწვდომი"
 
@@ -11905,7 +11902,7 @@ msgstr "ქვემოთ ნაჩვენებია საქაღალ�
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "თუ კოლაცია არ ემთხვევა, პლაგინების მიერ შექმნილ ცხრილებს Kadupul-ის ძირითად ცხრილებთან კავშირში პრობლემები შეიძლება ჰქონდეს.   გთხოვთ, დარწმუნდეთ, რომ თქვენი მონაცემთა ბაზა შეცვლილია 'utf8mb4_unicode_ci'-ზე შემდეგი ბრძანების გაშვებით: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "ავტორი"
 
@@ -12230,7 +12227,7 @@ msgstr "პრობლემების შემთხვევაში მ�
 msgid "Input Validation Whitelist Protection"
 msgstr "შეყვანის ვალიდაციის თეთრი სიით დაცვა"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "ინსტალაცია"
 
@@ -12251,7 +12248,7 @@ msgstr "ინსტალაციის პარამეტრები:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "ინსტალაცია დაიწყო %s-ზე, დასრულდა %s-ზე"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "დაყენებულია"
 
@@ -13154,7 +13151,7 @@ msgstr "პლაგინის INFO-ში უნდა იყოს მით
 msgid "Plugin cannot be installed."
 msgstr "პლაგინის დაყენება შეუძლებელია."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "პლაგინები"
 
@@ -14418,186 +14415,9 @@ msgid "You have not Trusted this Package Author.  If you wish to import, check t
 msgstr "თქვენ ამ პაკეტის ავტორს არ ენდობით.  თუ გსურთ იმპორტი, მონიშნეთ ავტორისადმი ავტომატური ნდობის ველი"
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "აღწერა, რომელიც პლაგინის ავტორმა პლაგინს მისცა."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "ხელმისაწვდომი მოქმედებებია 'დაყენება', 'გააქტიურება', 'გამორთვა', 'ჩართვა', 'წაშლა'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "აქტიური/დაყენებული"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "დარწმუნებული ხართ, რომ გსურთ წაშლა?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "ელოდება კონფიგურაციას"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "ელოდება განახლებას"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "კონფიგურაციის პრობლემები"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "პლაგინის გამორთვა"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "პლაგინის ჩართვა"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "პლაგინის ლოკალურად ჩართვა"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "პლაგინის დაყენება"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "ჩატვირთვის რიგი"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "მთავარი / დაშორებული სტატუსი"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "პლაგინები ვერ მოიძებნა"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "არათავსებადი"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "არათავსებადი, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "დაყენებული არ არის"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "შემდეგ პლაგინზე გვიან განთავსება"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "წინა პლაგინზე ადრე განთავსება"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "პლაგინის აღწერა"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "პლაგინის შეცდომა"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "პლაგინების მართვა"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "პლაგინის სახელი"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "პლაგინის დირექტორიების სახელები არ შეიძლება შეიცავდეს ჰარებს"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "პლაგინის დირექტორიას '%s' აკლია setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "პლაგინის დირექტორია არ არსებობს!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "პლაგინის დირექტორია არასწორია.  უნდა იყოს '%s', მაგრამ არის '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "პლაგინი ჩაშენებულია Kadupul-ის ბირთვში"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "პლაგინს აკლია INFO ფაილი"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "პლაგინი არათავსებადია"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "პლაგინი არათავსებადია (1.x-მდე)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "საჭიროებს"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "ამ პლაგინის ავტორი."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "პლაგინის ჩატვირთვის რიგი.  ჩატვირთვის რიგის შეცვლა შეგიძლიათ ჯერ მის მიხედვით დახარისხებით, შემდეგ კი პლაგინის ზევით ან ქვევით გადაადგილებით."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "ამ პლაგინის სახელი.  სახელს განსაზღვრავს დირექტორია, რომელშიც ის მდებარეობს."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "ამ პლაგინის სტატუსი."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "ამ პლაგინის ვერსია."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "ამ პლაგინს მოითხოვს, რომ ჯერ შემდეგი პლაგინები იყოს დაყენებული."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "პლაგინის დაყენება ვერ მოხერხდა.  ჯერ უნდა დაყენდეს შემდეგი პლაგინები: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "პლაგინის დაყენება ვერ მოხერხდა: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "წაშლა ვერ ხერხდება.  ეს პლაგინი საჭიროა შემდეგისთვის: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "წაშლა (დეინსტალაცია)"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "პლაგინის წაშლა"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "ამ პლაგინის წაშლა ამოშლის პლაგინის ყველა მონაცემსა და პარამეტრს.  თუ ნამდვილად გსურთ პლაგინის წაშლა, დააჭირეთ ქვემოთ 'წაშლას'.  წინააღმდეგ შემთხვევაში დააჭირეთ 'გაუქმებას'"
 
 #: poller.php
 #, php-format
@@ -16772,6 +16592,10 @@ msgstr "შემდეგი დაწყების დრო:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "გამოსაკითხი ელემენტები არ არის"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "დაყენებული არ არის"
 
 #: utilities.php
 msgid "OID:"

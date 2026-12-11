@@ -128,7 +128,7 @@ msgstr "એગ્રીગેટ સાથે સાંકળો"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "રદ કરો"
@@ -137,14 +137,13 @@ msgstr "રદ કરો"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "સાફ કરો"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "એગ્રીગેટમાંથી નવું એગ્રીગ�
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "એગ્રીગેટ સાથેનું જોડાણ દૂર
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "જાઓ"
 
@@ -387,7 +386,7 @@ msgstr "પાછા જાઓ"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -395,9 +394,8 @@ msgstr "શોધો"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ફિલ્ટર સેટ/રિફ્રેશ કરો"
 
@@ -1273,7 +1271,7 @@ msgstr "(ઉપકરણમાંથી: %s)"
 msgid "1 Minute"
 msgstr "1 મિનિટ"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "સક્રિય"
 
@@ -1282,8 +1280,8 @@ msgid "Aggregates"
 msgstr "એગ્રીગેટ"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "બધા"
 
@@ -1420,8 +1418,8 @@ msgstr[1] "આ ડેટા સ્રોતનો સંદર્ભ આપત�
 msgid "Device"
 msgstr "ઉપકરણ"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "અક્ષમ કરો"
 
@@ -1456,7 +1454,7 @@ msgid "Edit Graph: '%s'."
 msgstr "ગ્રાફ સંપાદિત કરો: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "સક્ષમ કરો"
@@ -1549,8 +1547,8 @@ msgstr "પસંદ કરેલ ડેટા ટેમ્પ્લેટ"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: pollers.php templates_import.php user_admin.php user_group_admin.php
+#: utilities.php
 msgid "Status"
 msgstr "સ્થિતિ"
 
@@ -2636,7 +2634,7 @@ msgstr "આ સમયે ફક્ત ઇન્સ્ટોલ/અપગ્ર�
 msgid "There is an Installation or Upgrade in progress."
 msgstr "ઇન્સ્ટોલેશન અથવા અપગ્રેડ ચાલુ છે."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "સંસ્કરણ"
@@ -2877,7 +2875,6 @@ msgid "Access Points, Controllers"
 msgstr "એક્સેસ પૉઇન્ટ, કંટ્રોલર"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "ક્રિયાઓ"
 
@@ -10389,7 +10386,7 @@ msgid "Method: SMTP"
 msgstr "પદ્ધતિ: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "લાગુ નથી"
 
@@ -11905,7 +11902,7 @@ msgstr "ફોલ્ડર પરવાનગીઓ કેવી રીતે �
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "જો કોલેશન મેળ ન ખાતું હોય તો પ્લગઇન્સ દ્વારા બનાવેલા કોઈપણ કોષ્ટકને Kadupul કોર કોષ્ટક સાથે જોડવામાં સમસ્યા થઈ શકે છે.   કૃપા કરીને નીચેનું ચલાવીને તમારો ડેટાબેઝ 'utf8mb4_unicode_ci' માં બદલાયેલ છે તેની ખાતરી કરો: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "લેખક"
 
@@ -12230,7 +12227,7 @@ msgstr "સમસ્યા થવાના કિસ્સામાં, Kadupul 
 msgid "Input Validation Whitelist Protection"
 msgstr "ઇનપુટ માન્યતા વ્હાઇટલિસ્ટ સુરક્ષા"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "ઇન્સ્ટોલ કરો"
 
@@ -12251,7 +12248,7 @@ msgstr "ઇન્સ્ટોલેશન વિકલ્પો:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "ઇન્સ્ટોલેશન %s પર શરૂ થયું હતું, %s પર પૂર્ણ થયું"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "ઇન્સ્ટોલ કરેલ"
 
@@ -13154,7 +13151,7 @@ msgstr "પ્લગઇન INFO એ માન્ય compat સંસ્કરણ
 msgid "Plugin cannot be installed."
 msgstr "પ્લગઇન ઇન્સ્ટોલ કરી શકાતું નથી."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "પ્લગઇન્સ"
 
@@ -14418,186 +14415,9 @@ msgid "You have not Trusted this Package Author.  If you wish to import, check t
 msgstr "તમે આ પેકેજ લેખકને વિશ્વસનીય માન્યો નથી.  જો તમે આયાત કરવા માંગતા હો, તો લેખકને આપમેળે વિશ્વસનીય ગણો ચેકબોક્સ ચેક કરો"
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "પ્લગઇનના લેખકે પ્લગઇનને આપેલું વર્ણન."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "ઉપલબ્ધ ક્રિયાઓમાં 'ઇન્સ્ટોલ કરો', 'સક્રિય કરો', 'અક્ષમ કરો', 'સક્ષમ કરો', 'અનઇન્સ્ટોલ કરો' શામેલ છે."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "સક્રિય/ઇન્સ્ટોલ કરેલ"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "શું તમે ખરેખર અનઇન્સ્ટોલ કરવા માંગો છો?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "રૂપરેખાંકનની રાહ જોઈ રહ્યું છે"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "અપગ્રેડની રાહ જોઈ રહ્યું છે"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "રૂપરેખાંકન સમસ્યાઓ"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "પ્લગઇન અક્ષમ કરો"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "પ્લગઇન સક્ષમ કરો"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "પ્લગઇન સ્થાનિક રીતે સક્ષમ કરો"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "પ્લગઇન ઇન્સ્ટોલ કરો"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "લોડ ક્રમ"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "મુખ્ય / રિમોટ સ્થિતિ"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "કોઈ પ્લગઇન મળ્યા નથી"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "સુસંગત નથી"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "સુસંગત નથી, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "ઇન્સ્ટોલ કરેલ નથી"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "આગળના પ્લગઇન પછી ક્રમમાં ગોઠવો"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "અગાઉના પ્લગઇન પહેલાં ક્રમમાં ગોઠવો"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "પ્લગઇન વર્ણન"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "પ્લગઇન ભૂલ"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "પ્લગઇન સંચાલન"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "પ્લગઇન નામ"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "પ્લગઇન ડિરેક્ટરીઓમાં સ્પેસ શામેલ ન હોઈ શકે"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "પ્લગઇન ડિરેક્ટરી '%s' માં setup.php ખૂટે છે"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "પ્લગઇન ડિરેક્ટરી ખૂટે છે!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "પ્લગઇન ડિરેક્ટરી સાચી નથી.  '%s' હોવી જોઈએ પરંતુ '%s' છે"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "પ્લગઇન Kadupul કોરમાં સંકલિત છે"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "પ્લગઇનમાં INFO ફાઇલ નથી"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "પ્લગઇન સુસંગત નથી"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "પ્લગઇન સુસંગત નથી (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "જરૂરી"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "આ પ્લગઇનના લેખક."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "પ્લગઇનનો લોડ ક્રમ.  તમે પહેલા તેના દ્વારા સૉર્ટ કરીને, પછી પ્લગઇનને ઉપર અથવા નીચે ખસેડીને લોડ ક્રમ બદલી શકો છો."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "આ પ્લગઇનનું નામ.  નામ તે જે ડિરેક્ટરીમાં રહે છે તેના દ્વારા નિયંત્રિત થાય છે."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "આ પ્લગઇનની સ્થિતિ."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "આ પ્લગઇનનું સંસ્કરણ."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "આ પ્લગઇન માટે નીચેના પ્લગઇન પહેલા ઇન્સ્ટોલ કરેલા હોવા જરૂરી છે."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "પ્લગઇન ઇન્સ્ટોલ કરવામાં અસમર્થ.  નીચેના પ્લગઇન પહેલા ઇન્સ્ટોલ કરેલા હોવા જોઈએ: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "પ્લગઇન ઇન્સ્ટોલ કરવામાં અસમર્થ: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "અનઇન્સ્ટોલ કરવામાં અસમર્થ.  આ પ્લગઇન આના દ્વારા જરૂરી છે: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "અનઇન્સ્ટોલ કરો"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "પ્લગઇન અનઇન્સ્ટોલ કરો"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "આ પ્લગઇન અનઇન્સ્ટોલ કરવાથી બધો પ્લગઇન ડેટા અને સેટિંગ્સ દૂર થશે.  જો તમે ખરેખર પ્લગઇન અનઇન્સ્ટોલ કરવા માંગતા હો, તો નીચે 'અનઇન્સ્ટોલ કરો' પર ક્લિક કરો.  અન્યથા 'રદ કરો' પર ક્લિક કરો"
 
 #: poller.php
 #, php-format
@@ -16772,6 +16592,10 @@ msgstr "આગલો પ્રારંભ સમય:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "પોલ કરવા માટે કોઈ આઇટમ નથી"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "ઇન્સ્ટોલ કરેલ નથી"
 
 #: utilities.php
 msgid "OID:"

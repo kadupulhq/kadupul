@@ -128,7 +128,7 @@ msgstr "Asociere cu agregatul"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Anulare"
@@ -137,14 +137,13 @@ msgstr "Anulare"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Golire"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Creare agregat nou din agregate"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Disociere de agregat"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Start"
 
@@ -387,7 +386,7 @@ msgstr "Revenire"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -395,9 +394,8 @@ msgstr "Căutare"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Setare/reîmprospătare filtre"
 
@@ -1277,7 +1275,7 @@ msgstr "(De la dispozitivul: %s)"
 msgid "1 Minute"
 msgstr "1 minut"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Activ"
 
@@ -1286,8 +1284,8 @@ msgid "Aggregates"
 msgstr "Agregate"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Toate"
 
@@ -1432,8 +1430,8 @@ msgstr[2] "Ștergeți toate <strong>graficele</strong> care fac referire la aces
 msgid "Device"
 msgstr "Dispozitiv"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Dezactivare"
 
@@ -1469,7 +1467,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Editare grafic: „%s”."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Activare"
@@ -1565,8 +1563,8 @@ msgstr "Șablon de date selectat"
 
 #: data_sources.php data_templates.php lib/api_automation.php
 #: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: pollers.php templates_import.php user_admin.php user_group_admin.php
+#: utilities.php
 msgid "Status"
 msgstr "Stare"
 
@@ -2653,7 +2651,7 @@ msgstr "În acest moment se pot autentifica doar administratorii Kadupul cu priv
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Este în curs o instalare sau o actualizare."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versiune"
@@ -2894,7 +2892,6 @@ msgid "Access Points, Controllers"
 msgstr "Puncte de acces, controlere"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Acțiuni"
 
@@ -10406,7 +10403,7 @@ msgid "Method: SMTP"
 msgstr "Metodă: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -11922,7 +11919,7 @@ msgstr "Aici este prezentat un exemplu de setare a permisiunilor folderelor, de�
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Orice tabele create de pluginuri pot avea probleme la legarea de tabelele de bază Kadupul dacă colaționarea nu este potrivită.   Asigurați-vă că baza de date este schimbată în 'utf8mb4_unicode_ci' rulând următoarele: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "Autor"
 
@@ -12247,7 +12244,7 @@ msgstr "În caz de probleme, se recomandă insistent să goliți memoria cache a
 msgid "Input Validation Whitelist Protection"
 msgstr "Protecție prin listă de permisiuni pentru validarea intrărilor"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Instalare"
 
@@ -12268,7 +12265,7 @@ msgstr "Opțiuni de instalare:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Instalarea a început la %s și s-a finalizat la %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Instalat"
 
@@ -13171,7 +13168,7 @@ msgstr "INFO-ul pluginului trebuie să declare o versiune de compatibilitate val
 msgid "Plugin cannot be installed."
 msgstr "Pluginul nu poate fi instalat."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Pluginuri"
 
@@ -14438,186 +14435,9 @@ msgid "You have not Trusted this Package Author.  If you wish to import, check t
 msgstr "Nu ați acordat încredere autorului acestui pachet.  Dacă doriți să importați, bifați caseta Acordă automat încredere autorului"
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "O descriere pe care autorul pluginului a dat-o acestuia."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Acțiunile disponibile includ 'Instalare', 'Activare', 'Dezactivare', 'Activare', 'Dezinstalare'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Activ/Instalat"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Sigur doriți să dezinstalați?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Se așteaptă configurarea"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Se așteaptă actualizarea"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Probleme de configurare"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Dezactivare plugin"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Activare plugin"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Activare plugin local"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Instalare plugin"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Ordinea de încărcare"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Stare principal / la distanță"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Nu s-a găsit niciun plugin"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Incompatibil"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Incompatibil, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Neinstalat"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Ordonare după pluginul următor"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Ordonare înaintea pluginului anterior"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Descrierea pluginului"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Eroare plugin"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Gestionarea pluginurilor"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Nume plugin"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Directoarele pluginurilor nu pot include spații"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Directorului pluginului '%s' îi lipsește setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Directorul pluginului lipsește!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Directorul pluginului nu este corect.  Ar trebui să fie '%s', dar este '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Pluginul este integrat în nucleul Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Pluginului îi lipsește un fișier INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Pluginul nu este compatibil"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Pluginul nu este compatibil (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Necesită"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Autorul acestui plugin."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Ordinea de încărcare a pluginului.  Puteți schimba ordinea de încărcare sortând mai întâi după ea, apoi mutând un plugin în sus sau în jos."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Numele acestui plugin.  Numele este controlat de directorul în care se află."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Starea acestui plugin."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Versiunea acestui plugin."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Acest plugin necesită ca următoarele pluginuri să fie instalate mai întâi."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Nu s-a putut instala pluginul.  Următoarele pluginuri trebuie instalate mai întâi: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Nu s-a putut instala pluginul: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Nu se poate dezinstala.  Acest plugin este necesar pentru: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Dezinstalare"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Dezinstalare plugin"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Dezinstalarea acestui plugin va elimina toate datele și setările pluginului.  Dacă doriți cu adevărat să dezinstalați pluginul, faceți clic pe 'Dezinstalare' mai jos.  Altfel, faceți clic pe 'Anulare'"
 
 #: poller.php
 #, php-format
@@ -16818,6 +16638,10 @@ msgstr "Ora următoarei porniri:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Niciun element de interogat"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Neinstalat"
 
 #: utilities.php
 msgid "OID:"
