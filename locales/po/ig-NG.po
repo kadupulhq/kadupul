@@ -323,9 +323,8 @@ msgstr "Ahụghị Eserese"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Ọ dịghị"
 
@@ -1468,7 +1467,7 @@ msgid "Leave the <strong>Graph</strong> untouched."
 msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Hapụ <strong>Eserese</strong> niile ka ha dị otu ha dị."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Ọhụrụ"
 
@@ -1530,9 +1529,8 @@ msgid "Selected Data Template"
 msgstr "Atụmatụ Data Ahọpụtara"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Ọnọdụ"
 
@@ -1540,8 +1538,7 @@ msgstr "Ọnọdụ"
 msgid "Supplemental Data Template Data"
 msgstr "Data Atụmatụ Data Mgbakwunye"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Aha Atụmatụ"
 
@@ -2617,7 +2614,7 @@ msgstr "Naanị Ndị Nchịkwa Kadupul nwere ikike Nwụnye/Nkwalite nwere ike 
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Enwere Ntinye ma ọ bụ Nkwalite na-aga n'ihu."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Ụdị"
@@ -3248,7 +3245,7 @@ msgstr "Ahụghị Ajụjụ Data n'oge Mbupụ. Biko gbaa skripụt nrụzi nch
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Mpaghara Ihe Isi Data nwere uru nke fọm Isi Data ga-ajụ."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Profaịlụ Isi Data"
 
@@ -3419,7 +3416,7 @@ msgstr "Usoro nnyocha ọ bụla, a ga-eme Ndozi Ndụkọta. Ọ dị oke ọn�
 msgid "Export Results"
 msgstr "Bupụ Nsonaazụ"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Bupụ Tẹmpletị"
 
@@ -5277,7 +5274,7 @@ msgstr "Ọrụ Nchịkọta"
 msgid "Consolidation Functions"
 msgstr "Ọrụ Nchịkọta"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Mepụta Ihe Ọhụrụ site na Tẹmpletị"
 
@@ -5297,7 +5294,7 @@ msgstr "Ndobe Data"
 msgid "Data Source Active"
 msgstr "Isi Data Na-arụ Ọrụ"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Nchịkwa Isi Data"
 
@@ -5476,19 +5473,19 @@ msgstr "Ụdị Ihe Eserese"
 msgid "Graph Options"
 msgstr "Nhọrọ Eserese"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Ogo Ndebiri Eserese"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Ụdị Onyonyo Ndebiri Eserese"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Obosara Ndebiri Eserese"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Nchịkwa Eserese/Ndebiri Data"
 
@@ -5549,7 +5546,7 @@ msgstr "Ọnụọgụgụ ole ka RRDtool kwesịrị iche na akara y-axis bụ?
 msgid "How many generations data is kept in the RRA."
 msgstr "Ọgbọ ole ka a na-edebe data na RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Ọ bụrụ na enyochara, Kadupul ga-ehichapụ Ihe Eserese ọ bụla site na ma Ndebiri Eserese ma Eserese metụtara nke na-esoghị na Ndebiri Eserese ebubatara."
 
@@ -5826,7 +5823,7 @@ msgstr "Ọgụgụ Naanị"
 msgid "Regular Expression Match"
 msgstr "Nkwekọ Okwu Mgbe Niile"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Wepụ Ihe Eserese Enweghị Nne na Nna"
 
@@ -5838,7 +5835,7 @@ msgstr "Ụdị Nhazigharị"
 msgid "Reordering of Graphs."
 msgstr "Nhazigharị nke Eserese."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Dochie Ụkpụrụ Uru A Tụrụ Aro nke Ajụjụ Data"
 
@@ -5946,7 +5943,7 @@ msgstr "Aha njirimara SNMP v3 maka ngwaọrụ a."
 msgid "Scaling Options"
 msgstr "Nhọrọ Nha (Scaling)"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Họrọ Profaịlụ Isi Iyi Data. Profaịlụ Isi Iyi Data na-achịkwa oge nchịkọta, nchịkọta data, na iwu njigide maka Isi Iyi Data ga-apụta."
 
@@ -6042,11 +6039,11 @@ msgstr "Aha Ogige a ga-eji maka Ihe Iwu a."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Atụmatụ Eserese nke Atụmatụ Nchịkọta a dabere na ya."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Ịdị elu a ga-eji mgbe a na-ebubata ma ọ bụ na-emelite Atụmatụ Eserese."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Ụdị Onyonyo a ga-eji mgbe a na-ebubata ma ọ bụ na-emelite Atụmatụ Eserese."
 
@@ -6066,7 +6063,7 @@ msgstr "Ụkpụrụ Eriri Ndochi maka ojiji dịka Isi Osisi.<br>Zọọ aka na
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Ụkpụrụ Eriri (Regular Expression) iji kwekọọ megide ya.<br>E kwesịghị <strong>ỊNYE</strong> '/' nke na-ekpuchi ya!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Obosara a ga-eji mgbe a na-ebubata ma ọ bụ na-emelite Atụmatụ Eserese."
 
@@ -7099,7 +7096,7 @@ msgstr "Aha Pụrụ Iche nke otu onye ọrụ ga-enwerịrị otu na ya."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Ị chọrọ iwepụ spikes na eserese gị site n'oge ruo n'oge? Ọ bụrụ otú ahụ, họrọ ugboro n'okpuru."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "Email"
 
@@ -9391,7 +9388,7 @@ msgstr "Enweghị Ngwaọrụ Kwekọrọ"
 msgid "No Tree Creation Criteria"
 msgstr "Enweghị Ụkpụrụ Mmepụta Osisi"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Ahụghị"
 
@@ -9447,8 +9444,7 @@ msgid "Type"
 msgstr "Ụdị"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Amaghị"
 
@@ -11748,7 +11744,7 @@ msgstr "Ndebiri Eserese Ọhụrụ: %s"
 msgid "Package Files"
 msgstr "Faịlụ Ngwugwu"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Agbanweghị"
 
@@ -11885,7 +11881,7 @@ msgstr "E gosipụtara ihe atụ nke otu esi eto ikike fọlda ebe a, n'agbanyeg
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Tebụl ọ bụla plọgin mepụtara nwere ike inwe nsogbu jikọtara na tebụl Isi Kadupul ma ọ bụrụ na collation adabaghị. Biko hụ na agbanwere nchekwa data gị ka ọ bụrụ 'utf8mb4_unicode_ci' site na ịgba ihe ndị a: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Onye dere ya"
 
@@ -12168,7 +12164,7 @@ msgstr "Nweta Enyemaka"
 msgid "Get Started"
 msgstr "Malite"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Ibe Mbụ"
 
@@ -12364,7 +12360,7 @@ msgstr "Ahụghị eserese ndebiri maka Ngwaọrụ Ndabara"
 msgid "No templates were selected for import"
 msgstr "Ahọpụtaghị ndebiri maka mbubata"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Enweghị Ike Ide"
 
@@ -12857,7 +12853,7 @@ msgstr "Ịdọ Aka Ná Ntị"
 msgid "Web"
 msgstr "Weebụ"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Enwere Ike Ide"
 
@@ -14251,149 +14247,6 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "Ị ga-ahọrọ opekata mpe otu ihe ọkwa."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Tụkwasị Onye Bịanyere Aka Obi Na-akpaghị Aka"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Mgbanwe/Ndịiche"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Lelee faịlụ nchekwa ngwugwu maka faịlụ kwesịrị ịdị ma chọta nke na-efu"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Ikike Nwebisiinka"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Klaasị ngwaọrụ"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Ndịiche"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Njehie na Ngwugwu"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Njehie: Ụzọ faịlụ abaghị uru."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Ndịiche Faịlụ maka: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Aha faịlụ"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Ọ bụrụ na enyochara, Kadupul ga-atụkwasị Onye Binyere Aka obi na-akpaghị aka maka nke a na Ngwugwu ọ bụla n'ọdịnihu nke onye dere ya."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Bubata Aha Faịlụ Ngwugwu [ Enweghị nke ahọpụtara na-ebubata niile, Lelee iji bubata n'ụzọ ahọpụtara ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Bubata Ndebiri Ngwugwu [ Enweghị nke ahọpụtara na-ebubata niile, Lelee iji bubata n'ụzọ ahọpụtara ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Iji jiri Plugin a, ị ga-ebu ụzọ gbaa script <b><i class=\"deviceUp\">genkey.php</i></b> na ndekọ plugin. Ozugbo nke ahụ gwụchara, ị ga-enwe igodo ọha na nke nzuzo eji abịanye aka na ngwugwu gị."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Achọrọ Mmepụta Igodo iji Jiri Plugin"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Faịlụ Mbubata Ngwugwu Mpaghara"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Ndị Enweghị Nne na Nna"
-
-#: package_import.php
-msgid "Package"
-msgstr "Ngwugwu"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Nkọwa Ngwugwu"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Mbubata Ngwugwu"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Ahụghị Ozi Igodo Ngwugwu"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Faịlụ XML Ngwugwu Mebiri Eme."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Dochie Ndekọ Uru A Tụrụ Aro nke Isi Iyi Data na Ndebiri Eserese. Eserese na Isi Iyi Data ga-ewere aha ọhụrụ mgbe Data Query Reindex gasịrị ma ọ bụ site n'iji usoro Dochie Uru A Tụrụ Aro amanyere."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Lee cacti.log maka ozi ndị ọzọ. O nwere ike ịbụ na ị nwere njehie API Key ma ọ bụ na e metụrụ ngwugwu ahụ aka, ma ọ bụ na ebe ahụ adịghị"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Lee cacti.log maka ozi ndị ọzọ. O nwere ike ịbụ na ị nwere njehie API Key ma ọ bụ na e metụrụ ngwugwu ahụ aka, ma ọ bụ na ebe ahụ adịghị."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Ụdị Atụmatụ"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Faịlụ *.xml.gz dị na igwe Mpaghara gị iji Bulite na Bubata."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Mbubata Ngwugwu %s Adaghị"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Ebubatala Ngwugwu %s Nke Ọma"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Faịlụ XML yiri ka ọ dịghị mma. Biko kpọtụrụ onye dere ngwugwu"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Faịlụ XML maka ngwugwu ahụ adịghị"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Nbudata ma ọ bụ nkwado ngwugwu \"%s\" adaghị"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Nbudata ma ọ bụ nkwado ngwugwu adaghị"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Enweghị ike imepụta faịlụ ngwugwu nwa oge."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Ị tụkwasịbeghị Onye Dere Ngwugwu a Obi. Ọ bụrụ na ịchọrọ ibubata, lelee igbe Tụkwasị Onye Odee Obi Na-akpaghị aka"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15158,127 +15011,6 @@ msgstr "Ọnọdụ Onye Nchịkọta Data Dị N'ebe Dị Anya:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Ị banyela na <a href=\"%s\"><b>Kadupul</b></a> ugbu a. I nwere ike iso nzọụkwụ ndị a dị mfe iji malite."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Tẹmpletị Dị [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Họrọ Tẹmpletị ị ga-ebupụ na XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Họrọ usoro ị ga-eji wepụta faịlụ XML ga-apụta."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Tẹmpletị Ngwaọrụ Ị Ga-ebupụ"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Gụnye Ndabere"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Ụdị Mmepụta"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Mmepụta na Ihe Nchọgharị (XML raw)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Mmepụta na Ihe Nchọgharị (n'ime Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Chekwaa Faịlụ na Mpaghara"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Họrọ ụdị Atụmatụ ị chọrọ ibupụ na Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Ụfọdụ atụmatụ dabere na ihe ndị ọzọ na Kadupul iji rụọ ọrụ nke ọma. A na-atụ aro nke ukwuu ka ị họrọ igbe a ma ọ bụghị ya, mbubata ga-apụta nwere ike ịda."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "ỊDỌ AKA NÁ NTỊ: E zutere Njehie Mbupụ. Bugharịa Windọ Ihe Nchọgharị maka Nkọwa!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Kedu ihe ị ga-achọ ibupụ?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Ndabere"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "NJEHIE"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Njehie na Tẹmpletị"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Ọ dị"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Ọ dara ịnweta fọlda nwa oge, agbanyụrụ ọrụ mbubata"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Aha Faịlụ"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Bubata Faịlụ [ Ọ bụrụ na Faịlụ na-efu, chọta ma wụnye tupu i jiri ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Bubata Ndebiri"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Bubata Ndebiri [ Enweghị nke ahọpụtara na-ebubata niile, Lelee iji bubata n'ụzọ ahọpụtara ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Zutere: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Enweghị Ike Ịgụ"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Lee cacti.log maka ozi ndị ọzọ, ma lelee faịlụ XML maka usoro okwu kwesịrị ekwesị. E gosipụtara nkọwa njehie n'okpuru.<br><br><b>Njehie:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Ụfọdụ Ihe CDEF agaghị ebubata n'ihi njehie mbupụ! Kpọtụrụ onye nyere Atụmatụ maka mbupụ emelitere."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Mbubata Atụmatụ Gara Nke Ọma."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Nkwado faịlụ XML Atụmatụ \"%s\" adaghị"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Emezughị: %d"
 
 #: tree.php
 msgid "Add Root Branch"

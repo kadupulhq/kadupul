@@ -324,9 +324,8 @@ msgstr "Nav atrasts neviens grafiks"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Neviena"
 
@@ -1499,7 +1498,7 @@ msgstr[0] "Atstāt visus <strong>grafikus</strong> neskartus."
 msgstr[1] "Atstāt <strong>grafiku</strong> neskartu."
 msgstr[2] "Atstāt visus <strong>grafikus</strong> neskartus."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Jauns"
 
@@ -1563,9 +1562,8 @@ msgid "Selected Data Template"
 msgstr "Atlasītā datu veidne"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Statuss"
 
@@ -1573,8 +1571,7 @@ msgstr "Statuss"
 msgid "Supplemental Data Template Data"
 msgstr "Papildu datu veidņu dati"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Veidnes nosaukums"
 
@@ -2652,7 +2649,7 @@ msgstr "Pašlaik var pieteikties tikai Kadupul administratori ar instalēšanas/
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Pašlaik notiek uzstādīšana vai atjaunināšana."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versija"
@@ -3283,7 +3280,7 @@ msgstr "Izgūšanas laikā netika atrasts neviens datu vaicājums.  Lūdzu, pala
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Datu avota vienuma laukā ir vērtība, kuru datu avota veidlapa noraidītu."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Datu avota profils"
 
@@ -3454,7 +3451,7 @@ msgstr "Katrā aptaujas ciklā tiks veikta atkārtota indeksēšana. Ļoti dārg
 msgid "Export Results"
 msgstr "Izgūt rezultātus"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Izgūt veidnes"
 
@@ -5312,7 +5309,7 @@ msgstr "Konsolidācijas funkcija"
 msgid "Consolidation Functions"
 msgstr "Konsolidācijas funkcijas"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Izveidot jaunu no veidnes"
 
@@ -5332,7 +5329,7 @@ msgstr "Datu saglabāšana"
 msgid "Data Source Active"
 msgstr "Datu avots ir aktīvs"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Datu avotu profili"
 
@@ -5511,19 +5508,19 @@ msgstr "Grafika elementa tips"
 msgid "Graph Options"
 msgstr "Grafika opcijas"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Grafika veidnes augstums"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Grafika veidnes attēla formāts"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Grafika veidnes platums"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Grafika veidnes opcijas"
 
@@ -5584,7 +5581,7 @@ msgstr "Cik cipariem RRDtool vajadzētu pieņemt, ka y ass etiķetes ir? Iespēj
 msgid "How many generations data is kept in the RRA."
 msgstr "Cik paaudžu dati tiek glabāti RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Ja šī izvēles rūtiņa ir atzīmēta, Kadupul izdzēsīs visus diagrammas vienumus gan no grafika veidnes, gan saistītajiem grafikiem, kas nav iekļauti importētajā grafika veidnē."
 
@@ -5861,7 +5858,7 @@ msgstr "Tikai lasīt"
 msgid "Regular Expression Match"
 msgstr "Regulārās izteiksmes atbilstība"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Noņemiet bāreņu diagrammas vienumus"
 
@@ -5873,7 +5870,7 @@ msgstr "Pārkārtošanas veids"
 msgid "Reordering of Graphs."
 msgstr "Grafiku pārkārtošana."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Aizstāt datu vaicājuma ieteiktos vērtību modeļus"
 
@@ -5981,7 +5978,7 @@ msgstr "SNMP v3 lietotājvārds šai ierīcei."
 msgid "Scaling Options"
 msgstr "Mērogošanas opcijas"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Atlasiet datu avota profilu. Datu avota profils kontrolē iegūto datu avotu aptaujas intervālu, datu apkopošanu un saglabāšanas politiku."
 
@@ -6077,11 +6074,11 @@ msgstr "Lauka nosaukums, kas jāizmanto šim kārtulas elementam."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Grafika veidne, uz kuras ir balstīta šī apkopotā veidne."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Augstums, kas tiks izmantots, importējot vai atjauninot grafiku veidnes."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Noklusējuma attēla formāts, kas jāizmanto visām jaunajām diagrammu veidnēm."
 
@@ -6101,7 +6098,7 @@ msgstr "Aizstāšanas virknes paraugs izmantošanai par koka galveni.<br>Atsauci
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Virknes raksts (regulārā izteiksme), ar kuru jāsaskaņo.<br> <strong>NEDRĪKST</strong> pievienot '/'!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Noklusējuma diagrammas platums, kas tiks izmantots visām jaunajām diagrammu veidnēm."
 
@@ -7134,7 +7131,7 @@ msgstr "Atšķirīgais tās grupas nosaukums, kurai lietotājam ir jābūt dalī
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Vai vēlaties periodiski noņemt tapas no saviem grafikiem? Ja tā, izvēlieties frekvenci zemāk."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "E-pasts"
 
@@ -9426,7 +9423,7 @@ msgstr "Nav atbilstošu ierīču"
 msgid "No Tree Creation Criteria"
 msgstr "Nav koku izveides kritēriju"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Nav atrasts"
 
@@ -9482,8 +9479,7 @@ msgid "Type"
 msgstr "Tips"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Nezināms"
 
@@ -11783,7 +11779,7 @@ msgstr ", Diagrammas veidne: %s"
 msgid "Package Files"
 msgstr "Pakešu faili"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Bez izmaiņām"
 
@@ -11920,7 +11916,7 @@ msgstr "Šeit ir parādīts mapju atļauju iestatīšanas piemērs, taču, iesp�
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Ja salīdzinājums nav saskaņots, spraudņu izveidotajām tabulām var būt problēmas, saistot tās ar Kadupul Core tabulām. Lūdzu, pārliecinieties, ka jūsu datubāze ir mainīta uz 'utf8mb4_unicode_ci', izpildot tālāk norādīto: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Autors"
 
@@ -12203,7 +12199,7 @@ msgstr "Iegūt palīdzību"
 msgid "Get Started"
 msgstr "Uzsākt"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Mājas lapa"
 
@@ -12399,7 +12395,7 @@ msgstr "Netika atrasts neviens no veidnes veidots grafiks noklusējuma ierīcei"
 msgid "No templates were selected for import"
 msgstr "Ievietošanai netika atlasīta neviena veidne"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Nav Rakstāms"
 
@@ -12892,7 +12888,7 @@ msgstr "Brīdinājums"
 msgid "Web"
 msgstr "Tīmeklis"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Rakstāms"
 
@@ -14292,149 +14288,6 @@ msgstr "Varbind vienumi"
 msgid "You must select at least one notification object."
 msgstr "Jums ir jāatlasa vismaz viens paziņojumu objekts."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Automātiski uzticēties parakstītājam"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Izmaiņas/atšķirības"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Pārbaudiet, vai pakotņu repozitorija failā nav failu, kuriem vajadzētu pastāvēt, un atrodiet trūkstošo failu"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Autortiesības"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Ierīces klase"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Atšķirības"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Kļūda pakotnē"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Kļūda: Nederīgs faila ceļš."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Failu atšķirības: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Faila nosaukums"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Ja šī opcija ir atzīmēta, Kadupul automātiski uzticēs parakstītājam šo un visas turpmākās šī autora pakotnes."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Importēt pakotnes failu nosaukumus [ Importē visus, ja neviens nav atlasīts. Importē atlasītos, ja ir izvēlēti. ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Importēt pakotnes veidnes [ Importē visas, ja neviena nav atlasīta. Importē atlasītās, ja ir izvēlētas. ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Lai izmantotu šo spraudni, vispirms jāpalaiž <b><i class=\"deviceUp\">genkey.php</i></b> skripts spraudņu mapē.  Kad skripts pabeigs savu darbu, jums būs pieejama publiskā un privātā kriptogrāfijas atslēga, ko izmantot, lai parakstītu pakotnes."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Lai izmantotu spraudni, nepieciešama atslēgas ģenerēšana"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Vietējās pakotnes ievietošanas datne"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Bāreņi"
-
-#: package_import.php
-msgid "Package"
-msgstr "Pakotne"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Pakotnes sīkāka informācija"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Pakotnes ievietošana"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Pakotnes kriptogrāfijas atslēgas informācija nav atrasta"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Pakotnes XML fails bojāts."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Aizstāt datu avota un diagrammas veidnes ieteicamās vērtības ierakstus.  Grafiki un datu avoti iegūs jaunus nosaukumus pēc datu vaicājuma atkārtotas indeksēšanas vai izmantojot piespiedu ieteikto vērtību aizstāšanas procesu."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Plašāku informāciju skati cacti.log.  Var gadīties, ka radās API atslēgas kļūda vai pakotne tika pielāgota, vai arī atrašanās vieta nav pieejama"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Plašāku informāciju skati cacti.log.  Iespējams, ka radās API atslēgas kļūda vai pakotne tika pielāgota, vai arī atrašanās vieta nav pieejama."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Veidnes tips"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "*.xml.gz datne, kas atrodas uz jūsu datora, ko augšupielādēt un ievietot."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Neizdevās ievietot %s pakotni"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "%s pakotne veiksmīgi importēta"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "XML faili šķiet nederīgi.  Lūdzu, sazinieties ar pakotnes autoru"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Pakotnes XML faili neeksistē"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Pakotnes \"%s\" lejupielāde vai validācija neizdevās"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Pakotnes lejupielāde vai validācija neizdevās"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Nevar izveidot pagaidu pakotnes failu."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Jūs neesat uzticējies šim pakotnes autoram.  Ja vēlaties importēt, atzīmējiet izvēles rūtiņu Automātiski uzticēties autoram"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15225,127 +15078,6 @@ msgstr "Attālā datu savācēja statuss:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Jūs tagad esat pieteicies <a href=\"%s\"><b>Kadupul</b></a> . Lai sāktu, varat veikt šīs pamata darbības."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Pieejamās veidnes [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Atlasiet veidni, kuru izgūt XML formātā."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Izvēlieties formātu, kurā izvadīt iegūto XML failu."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Ierīces veidne, kuru izgūt"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Iekļaut atkarības"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Izvades formāts"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Izvade pārlūkprogrammā (neapstrādāts XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Izvade pārlūkprogrammā (Kadupul ietvaros)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Saglabāt failu lokāli"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Atlasiet veidnes veidu, kuru vēlaties izgūt no Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Dažas veidnes ir atkarīgas no citiem Kadupul vienumiem, lai tie darbotos pareizi. Ir ļoti ieteicams atlasīt šo lodziņu, pretējā gadījumā importēšana var neizdoties."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "BRĪDINĀJUMS: Radušās izgūšanas kļūdas. Lai iegūtu plašāku informāciju, atsvaidziniet pārlūka logu!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Ko vēlaties izgūt?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Iekļaut atkarības"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "Kļūda"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Kļūda veidnē"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Pastāv"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Neizdevās piekļūt pagaidu mapei, ievietošanas funkcija ir atspējota"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Faila nosaukums"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Ievietot datnes [ Ja trūkst datņu, pirms lietošanas atrodiet un uzstādiet tos]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Ievietot veidni"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Ievietot veidnes [ Nav nekas atlasīts, ievieto visas, atzīmējiet šo izvēles rūtiņu, lai ievietotu selektīvi ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Izpildīti: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Nav lasāms"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Skatiet cacti.log, lai iegūtu papildinformāciju, un pārskatiet XML failu, lai iegūtu pareizu sintaksi. Sīkāka informācija par kļūdu ir parādīta zemāk.<br><br><b>Kļūdas:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Daži CDEF vienumi netiks ievietoti izgūšanas kļūdas dēļ! Sazinieties ar veidnes nodrošinātāju, lai saņemtu atjauninātu izgūšanas datni."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Veidnes ievietošana izdevās."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Veidnes XML faila \"%s\" validācija neizdevās"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Neapmierināts: %d"
 
 #: tree.php
 msgid "Add Root Branch"

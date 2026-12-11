@@ -323,9 +323,8 @@ msgstr "Akukho ziiGrafu ziFunyenweyo"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Akukho nto"
 
@@ -1483,7 +1482,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Shiya <strong>iGrafu</strong> ingachukunyiswanga."
 msgstr[1] "Shiya zonke <strong>iiGrafu</strong> zingachukunyiswanga."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Entsha"
 
@@ -1546,9 +1545,8 @@ msgid "Selected Data Template"
 msgstr "Itempleyithi yedatha ekhethiweyo"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Imeko"
 
@@ -1556,8 +1554,7 @@ msgstr "Imeko"
 msgid "Supplemental Data Template Data"
 msgstr "Idatha eyongezelelweyo yetempleyithi yedatha"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Igama letempleyithi"
 
@@ -2634,7 +2631,7 @@ msgstr "NgabaLawuli be-Kadupul kuphela abanelungelo lokuFaka/lokuPhucula abanoku
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Kukho uFakelo okanye uPhuculo oluqhubekayo."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Uguqulelo"
@@ -3265,7 +3262,7 @@ msgstr "UMbuzo weDatha awufunyanwanga ngexesha lokuThumela ngaphandle. Nceda uqh
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Indawo yeNto yoMthombo weDatha inexabiso elinokwaliwa yifomu yoMthombo weDatha."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Iprofayili yoMthombo weDatha"
 
@@ -3436,7 +3433,7 @@ msgstr "Umjikelo ngamnye we-polling, i-Re-Index iya kwenziwa. Iyabiza kakhulu."
 msgid "Export Results"
 msgstr "Thumela ngaphandle iZiphumo"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Thumela ngaphandle iZakhelo"
 
@@ -5294,7 +5291,7 @@ msgstr "Umsebenzi wokuDibanisa"
 msgid "Consolidation Functions"
 msgstr "Imisebenzi yokuDibanisa"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Yila eNtsha kwiSakhelo"
 
@@ -5314,7 +5311,7 @@ msgstr "Ukugcinwa kweDatha"
 msgid "Data Source Active"
 msgstr "UMthombo weDatha uyaSebenza"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Ugqithiso loMthombo weDatha"
 
@@ -5493,19 +5490,19 @@ msgstr "Uhlobo lweNto yeGrafu"
 msgid "Graph Options"
 msgstr "Ukhetho lweGrafu"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Ubude beThempleyithi yeGrafu"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "IFomathi yoMfanekiso yeThempleyithi yeGrafu"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Ububanzi beThempleyithi yeGrafu"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Ukutshintshwa kweThempleyithi yeGrafu/yeDatha"
 
@@ -5566,7 +5563,7 @@ msgstr "Mangaphi amanani ekufuneka i-RRDtool ithathe ukuba ziileyibhile ze-y-axi
 msgid "How many generations data is kept in the RRA."
 msgstr "Zingaphi izizukulwana zedatha ez igcinwa kwi-RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Ukuba ikhethiwe, i-Kadupul iya kucima naziphi na iziNto zeGrafu kuyo yomibini iThempleyithi yeGrafu kunye neeGrafu ezinxulumeneyo ezingafakwanga kwiThempleyithi yeGrafu engenisiweyo."
 
@@ -5843,7 +5840,7 @@ msgstr "Funda Kuphela"
 msgid "Regular Expression Match"
 msgstr "Ukuhambelana kwe-Regular Expression"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Susa iziNto zeGrafu ezingenaMzali"
 
@@ -5855,7 +5852,7 @@ msgstr "Uhlobo lokuHlela kwakhona"
 msgid "Reordering of Graphs."
 msgstr "Ukuhlelwa kwakhona kweeGrafu."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Buyisela iiPatheni zaMaxabiso aCetyiswayo oMbuzo weDatha"
 
@@ -5963,7 +5960,7 @@ msgstr "Igama lomsebenzisi le-SNMP v3 lesi sixhobo."
 msgid "Scaling Options"
 msgstr "Iinketho zokulinganisa isikali"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Khetha iProfayile yoMthombo weDatha.  IProfayile yoMthombo weDatha ilawula ixesha lokuqokelela, ukudityaniswa kwedatha, kunye nomgaqo-nkqubo wokugcina imithombo yedatha evelayo."
 
@@ -6059,11 +6056,11 @@ msgstr "Igama lendawo eliya kusetyenziselwa le Nto yoMgaqo."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "ITempleyithi yeGrafu esekelwe kuyo le Templeyithi ye-Aggregate."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Ubude obuya kusetyenziswa xa kungeniswa okanye kuhlaziywa iiTempleyithi zeeGrafu."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Ifomathi yomfanekiso eza kusetyenziswa xa kungeniswa okanye kuhlaziywa iiTempleyithi zeeGrafu."
 
@@ -6083,7 +6080,7 @@ msgstr "Iphethini yomxokomezelo wokutshintsha esetyenziswa njengeNtloko yoMthi.<
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Iphethini yomxokomezelo (Regular Expression) yokuthelekisa.<br>Ukuvalela '/' akufuneki <strong>HAYI</strong> kunikezelwe!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Ububanzi obuya kusetyenziswa xa kungeniswa okanye kuhlaziywa iiTempleyithi zeeGrafu."
 
@@ -7116,7 +7113,7 @@ msgstr "Igama eliBalaseleyo leqela ekufuneka umsebenzisi abe lilungu lalo."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Ngaba ufuna ukususa izikhwebu amaxesha ngamaxesha kwiigrafu zakho? Ukuba kunjalo, khetha isantya ngezantsi."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "I-imeyili"
 
@@ -9408,7 +9405,7 @@ msgstr "Akukho ziXhobo ziHambelanayo"
 msgid "No Tree Creation Criteria"
 msgstr "Akukho Miqathango yokuDala uMthi"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "AyiFumanekanga"
 
@@ -9464,8 +9461,7 @@ msgid "Type"
 msgstr "Uhlobo"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Ayaziwa"
 
@@ -11765,7 +11761,7 @@ msgstr "Ithempleyithi yeGrafu eNtsha: %s"
 msgid "Package Files"
 msgstr "IiFayile zePhakheji"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Ayitshintshanga"
 
@@ -11902,7 +11898,7 @@ msgstr "Umzekelo wendlela yokuseta iimvume zefolda ubonisiwe apha, nangona kunok
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Naziphi na iitheyibhile eziyilwe ziiplagini zingaba neengxaki xa zidibaniswa neetheyibhile eziPhambili ze-Kadupul ukuba i-collation ayihambelani. Nceda uqinisekise ukuba isiseko sakho sedatha sitshintshelwe ku-'utf8mb4_unicode_ci' ngokuqhuba oku kulandelayo: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Umbhali"
 
@@ -12185,7 +12181,7 @@ msgstr "Fumana uNcedo"
 msgid "Get Started"
 msgstr "Qalisa"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Iphepha laseKhaya"
 
@@ -12381,7 +12377,7 @@ msgstr "Akukho zigrafu zinethempleyithi ze-Default Device ezifunyenweyo"
 msgid "No templates were selected for import"
 msgstr "Akukho zithempleyithi zikhethelweyo ukungeniswa"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "AyiBhaleki"
 
@@ -12874,7 +12870,7 @@ msgstr "Isilumkiso"
 msgid "Web"
 msgstr "Iwebhu"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Iyabhaleka"
 
@@ -14271,149 +14267,6 @@ msgstr "Ii-Varbind"
 msgid "You must select at least one notification object."
 msgstr "Kufuneka ukhethe ubuncinane into yesaziso enye."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Thembela uMsayini ngokuzenzekelayo"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Utshintsho/Umahluko"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Hlola ifayili yokugcinwa kwephakheji yeefayili ekufuneka zikhona kwaye ufumane leyo ilahlekileyo"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Ilungelo lokushicilela"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Iklasi yesixhobo"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Umahluko"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Imposiso kwiPhakheji"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Imposiso: Umendo wefayili ongasebenziyo."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Umahluko weFayile we: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Igama lefayile"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Ukuba ikhethiwe, i-Kadupul iya kuMthemba ngokuzenzekelayo uMtayikishi kwezi kunye nakuzo naziphi na iiPhakheji ezizayo zaloo mbhali."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Ngenisa amaGama eeFayile zePhakheji [ Akukho nto ikhethiweyo ingenisa zonke, Khetha ukungenisa ngokukhethekileyo ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Ngenisa iiThempleyithi zePhakheji [ Akukho nto ikhethiweyo ingenisa zonke, Khetha ukungenisa ngokukhethekileyo ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Ukuze usebenzise le Plugin, kufuneka kuqala uqhube isikripthi se-<b><i class=\"deviceUp\">genkey.php</i></b> kulawulo lwe-plugin. Wakuba ugqibile oko, uya kuba ne-key kawonke-wonke neyabucala esetyenziselwa ukusayina iiphakheji zakho."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "UkuVeliswa kwe-Key Kuyafuneka ukuSebenzisa i-Plugin"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "IFayile yokuNgenisa iPhakheji yeNdawo"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "EzingenaMzali"
-
-#: package_import.php
-msgid "Package"
-msgstr "Iphakheji"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Iinkcukacha zeePhakheji"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Ukungenisa iPhakheji"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Ulwazi lwe-Key yePhakheji alufumanekanga"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "IFayile ye-XML yePhakheji iOnakele."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Buyisela iiRekhodi zaMaxabiso aCetyiswayo zoMthombo weDatha kunye neThempleyithi yeGrafu. Iigrafu kunye neMithombo yeDatha ziya kuthatha amagama amatsha nokuba kusemva kokuHlaziya i-Index yoMbuzo weDatha okanye ngokusebenzisa inkqubo enyanzelisiweyo ethi Replace Suggested Values."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Jonga i-cacti.log ukufumana ulwazi oluthe vetshe.  Kunokwenzeka ukuba ubunemposiso ye-API Key okanye ipakethe yonakaliswe, okanye indawo ayifumaneki"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Jonga i-cacti.log ukufumana ulwazi oluthe vetshe.  Kunokwenzeka ukuba ubunemposiso ye-API Key okanye ipakethe yonakaliswe, okanye indawo ayifumaneki."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Uhlobo lwetempleyithi"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Ifayile ye-*.xml.gz ekwikhompyutha yakho ekufuneka ilayishwe kwaye ingeniswe."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Ukungeniswa kwepakethe %s akuphumelelanga"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Ipakethe %s ingeniswe ngempumelelo"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Iifayile ze-XML zibonakala zingasebenzi.  Nceda uqhagamshelane nombhali wepakethe"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Iifayile ze-XML zepakethe azikho"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Ukukhuphela okanye ukuqinisekiswa kwepakethe \"%s\" akuphumelelanga"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Ukukhuphela okanye ukuqinisekiswa kwepakethe akuphumelelanga"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Ayikwazi ukudala ifayile yepakethe yexeshana."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Awumthembanga lo Mbhali wePakethe.  Ukuba ufuna ukungenisa, khetha ibhokisi yokuhlola ye-Automatically Trust Author"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15191,127 +15044,6 @@ msgstr "Imeko yoMqokeleli weDatha oKude:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Ngoku ungene kwi-<a href=\"%s\"><b>Kadupul</b></a>. Ungalandela la manyathelo asisiseko ukuze uqalise."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "IZakhelo eziFumanekayo [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Khetha iSakhelo esizakuthunyelwa ngaphandle kwi-XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Khetha ifomathi yokukhupha ifayili ye-XML esisiphumo."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "ISakhelo seSixhobo sokuthumela ngaphandle"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Bandakanya iZixhomekeko"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "IFomathi yeMveliso"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Imveliso kwiBhrawuza (i-XML ekrwada)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Imveliso kwiBhrawuza (ngaphakathi kwe-Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Gcina iFayile Endaweni"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Khetha uhlobo lwetempleyithi ofuna ukuluthumela ngaphandle ukusuka kwi-Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Ezinye iitempleyithi zixhomekeke kwezinye izinto ezikwi-Kadupul ukuze zisebenze ngokufanelekileyo. Kucetyiswa kakhulu ukuba ukhethe le bhokisi okanye ungeniso olulandelayo lunokungaphumeleli."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "ISILUMKISO: Kufunyenwe iimposiso zokuthumela ngaphandle. Hlaziya iFestile yeSikhangeli ukuze ufumane iinkcukacha!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Yintoni ongathanda ukuyithumela ngaphandle?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Ukuxhomekeka"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "ERROR"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Imposiso kwiSakhelo"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Ikhona"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Kuhlulekile ukufikelela kwifolda yethutyana, umsebenzi wokungenisa ukhubaziwe"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Igama leFayile"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Ngenisa iiFayile [ Ukuba iiFayile zilahlekile, zifumane uze uzifake ngaphambi kokusebenzisa ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Ngenisa iThempleyithi"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Ngenisa iiThempleyithi [ Akukho nto ikhethiweyo ingenisa zonke, Khetha ukungenisa ngokukhethekileyo ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Kufezekisiwe: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "AyiFundeki"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Jonga i-cacti.log ukufumana ulwazi oluthe vetshe, uze uhlole ifayile ye-XML ukuze uqinisekise isintaksi efanelekileyo.  Iinkcukacha zemposiso ziboniswe ngezantsi.<br><br><b>Iimposiso:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Ezinye izinto ze-CDEF aziyi kungeniswa ngenxa yemposiso yokuthumela ngaphandle! Qhagamshelana nomboneleli wetempleyithi ukuze ufumane uthumelo ngaphandle oluhlaziyiweyo."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Ukungeniswa kwetempleyithi kuphumelele."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Ukuqinisekiswa kwefayile ye-XML yetempleyithi \"%s\" akuphumelelanga"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Alifezekiswanga: %d"
 
 #: tree.php
 msgid "Add Root Branch"

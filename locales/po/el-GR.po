@@ -324,9 +324,8 @@ msgstr "Δεν βρέθηκαν γραφήματα"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Κανένα"
 
@@ -1484,7 +1483,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Αφήστε το <strong>γράφημα</strong> ανέπαφο."
 msgstr[1] "Αφήστε όλα τα <strong>γράμματα</strong> ανέπαφα."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Νέο"
 
@@ -1547,9 +1546,8 @@ msgid "Selected Data Template"
 msgstr "Επιλεγμένο πρότυπο δεδομένων"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Κατάσταση"
 
@@ -1557,8 +1555,7 @@ msgstr "Κατάσταση"
 msgid "Supplemental Data Template Data"
 msgstr "Συμπληρωματικά δεδομένα προτύπου δεδομένων"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Όνομα πρότυπου"
 
@@ -2635,7 +2632,7 @@ msgstr "Μόνο διαχειριστές του Kadupul με δικαίωμα �
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Υπάρχει μια εγκατάσταση ή αναβάθμιση σε εξέλιξη."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Έκδοση"
@@ -3266,7 +3263,7 @@ msgstr "Το ερώτημα δεδομένων δεν βρέθηκε κατά τ
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Το πεδίο στοιχείου πηγής δεδομένων περιέχει μια τιμή που η φόρμα πηγής δεδομένων θα απέρριπτε."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Προφίλ προέλευσης δεδομένων"
 
@@ -3437,7 +3434,7 @@ msgstr "Κάθε κύκλος δημοσκόπησης θα εκτελεστεί
 msgid "Export Results"
 msgstr "Εξαγωγή Αποτελεσμάτων"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Εξαγωγή προτύπων"
 
@@ -5295,7 +5292,7 @@ msgstr "Λειτουργία ενοποίησης"
 msgid "Consolidation Functions"
 msgstr "Λειτουργίες ενοποίησης"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Δημιουργία νέου από το πρότυπο"
 
@@ -5315,7 +5312,7 @@ msgstr "Διατήρηση Δεδομένων"
 msgid "Data Source Active"
 msgstr "Ενεργή πηγή δεδομένων"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Προφίλ πηγών δεδομένων"
 
@@ -5494,19 +5491,19 @@ msgstr "Τύπος στοιχείου γραφήματος"
 msgid "Graph Options"
 msgstr "Επιλογές γραφήματος"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Ύψος προτύπου γραφήματος"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Μορφή εικόνας προτύπου γραφήματος"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Πλάτος προτύπου γραφήματος"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Επιλογές προτύπου γραφήματος"
 
@@ -5567,7 +5564,7 @@ msgstr "Πόσα ψηφία πρέπει να έχει το RRDtool να υπο�
 msgid "How many generations data is kept in the RRA."
 msgstr "Πόσα δεδομένα γενεών διατηρούνται στο RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Εάν είναι επιλεγμένο, το Kadupul θα διαγράψει τα στοιχεία γραφήματος τόσο από το πρότυπο γραφήματος όσο και από τα σχετικά γραφήματα που δεν περιλαμβάνονται στο εισαγόμενο πρότυπο γραφήματος."
 
@@ -5844,7 +5841,7 @@ msgstr "Μόνο για ανάγνωση"
 msgid "Regular Expression Match"
 msgstr "Κανονικός Αγώνας Έκφρασης"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Καταργήστε τα στοιχεία ορφανικού γραφήματος"
 
@@ -5856,7 +5853,7 @@ msgstr "Τύπος αναδιοργάνωσης"
 msgid "Reordering of Graphs."
 msgstr "Αναδιάταξη γραφημάτων."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Αντικατάσταση προτεινόμενων μοτίβων τιμών ερωτήματος δεδομένων"
 
@@ -5964,7 +5961,7 @@ msgstr "Όνομα χρήστη SNMP v3 για αυτήν τη συσκευή."
 msgid "Scaling Options"
 msgstr "Επιλογές κλιμάκωσης"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Επιλέξτε το προφίλ προέλευσης δεδομένων. Το Προφίλ προέλευσης δεδομένων ελέγχει το διάστημα δημοσκόπησης, τη συνάθροιση δεδομένων και την πολιτική διατήρησης των πηγών δεδομένων που προκύπτουν."
 
@@ -6060,11 +6057,11 @@ msgstr "Το όνομα πεδίου που θα χρησιμοποιηθεί γ
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Το πρότυπο γραφήματος στο οποίο βασίζεται αυτό το πρότυπο αθροίσματος."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Το ύψος που θα χρησιμοποιείται κατά την εισαγωγή ή την ενημέρωση προτύπων γραφημάτων."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Η προεπιλεγμένη Μορφή εικόνας που θα χρησιμοποιηθεί για όλα τα νέα πρότυπα γραφήματος."
 
@@ -6084,7 +6081,7 @@ msgstr "Το μοτίβο συμβολοσειράς αντικατάσταση�
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Το μοτίβο συμβολοσειράς (κανονική έκφραση) για να ταιριάζει με αυτό. <br> <strong>Δεν</strong> πρέπει να παρέχεται συμπλήρωμα '/'!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Το προεπιλεγμένο πλάτος γραφήματος που χρησιμοποιείται για όλα τα νέα πρότυπα γραφήματος."
 
@@ -7117,7 +7114,7 @@ msgstr "Διακεκριμένο όνομα της ομάδας στην οπο�
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Θέλετε να αφαιρείτε περιοδικά αιχμές από τις γραφικές παραστάσεις σας; Αν ναι, επιλέξτε την παρακάτω συχνότητα."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "Email"
 
@@ -9409,7 +9406,7 @@ msgstr "Δεν υπάρχουν συσκευές που ταιριάζουν"
 msgid "No Tree Creation Criteria"
 msgstr "Δεν υπάρχουν κριτήρια δημιουργίας δέντρων"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Δεν βρέθηκε"
 
@@ -9465,8 +9462,7 @@ msgid "Type"
 msgstr "Τύπος"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Άγνωστο"
 
@@ -11766,7 +11762,7 @@ msgstr "Γράφημα [Πρότυπο: %s]"
 msgid "Package Files"
 msgstr "Αρχεία πακέτων"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Καμία αλλαγή"
 
@@ -11903,7 +11899,7 @@ msgstr "Ένα παράδειγμα του τρόπου ορισμού των δ
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Οι πίνακες που δημιουργούνται από τα πρόσθετα ενδέχεται να έχουν ζητήματα που συνδέονται με τους πίνακες Kadupul Core, εάν η αντιστοίχιση δεν συμφωνεί. Βεβαιωθείτε ότι η βάση δεδομένων σας έχει αλλάξει σε 'utf8mb4_unicode_ci' εκτελώντας τα εξής: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Συντάκτης"
 
@@ -12186,7 +12182,7 @@ msgstr "Λήψη βοήθειας"
 msgid "Get Started"
 msgstr "Ξεκίνα"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Αρχική σελίδα"
 
@@ -12382,7 +12378,7 @@ msgstr "Δεν βρέθηκαν πρότυπα γραφήματα για προ�
 msgid "No templates were selected for import"
 msgstr "Δεν επιλέχθηκαν πρότυπα για εισαγωγή"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Μη εγγράψιμο"
 
@@ -12875,7 +12871,7 @@ msgstr "Προσοχή"
 msgid "Web"
 msgstr "Ιστότοπος"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Εγγράψιμος"
 
@@ -14272,149 +14268,6 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "Πρέπει να επιλέξετε τουλάχιστον ένα αντικείμενο ειδοποίησης."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Αυτόματη εμπιστοσύνη υπογράφοντος"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Αλλαγές/Διαφορές"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Ελέγξτε το αρχείο αποθετηρίου πακέτων για αρχεία που πρέπει να υπάρχουν και βρείτε αυτό που λείπει"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "δεξιά"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Κανόνες συσκευών"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Διαφορές"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Σφάλμα στο ερώτημα δεδομένων"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Σφάλμα: Μη έγκυρη διαδρομή αρχείου."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Διαφορές αρχείων για: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Όνομα αρχείου"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Εάν επιλεγεί, η Kadupul θα Εμπιστεύεται αυτόματα τον Υπογράφοντα για αυτό και τυχόν μελλοντικά Πακέτα από αυτόν τον συγγραφέα."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Εισαγωγή ονομάτων αρχείων πακέτων [ Κανένα επιλεγμένο δεν εισάγει όλα, Έλεγχος για επιλεκτική εισαγωγή]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Εισαγωγή προτύπων πακέτων [ Κανένα επιλεγμένο δεν εισάγει όλα, Έλεγχος για επιλεκτική εισαγωγή]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Για να χρησιμοποιήσετε αυτό το πρόσθετο, πρέπει πρώτα να εκτελέσετε <b><i class=\"deviceUp\">το</i></b> σενάριο genkey.php στον κατάλογο πρόσθετων.  Μόλις ολοκληρωθεί, θα έχετε ένα δημόσιο και ιδιωτικό κλειδί που χρησιμοποιείται για την υπογραφή των πακέτων σας."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Απαιτείται δημιουργία κλειδιού για τη χρήση πρόσθετου"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Αρχεία πακέτων"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Ορφανά"
-
-#: package_import.php
-msgid "Package"
-msgstr "Αρχεία πακέτων"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Αρχεία πακέτων"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Εισαγωγή"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Δεν βρέθηκαν βασικές πληροφορίες πακέτου"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Το αρχείο XML του πακέτου είναι κατεστραμμένο."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Αντικαταστήστε τις εγγραφές προτεινόμενης τιμής προέλευσης δεδομένων και προτύπου γραφήματος. Τα γραφήματα και οι πηγές δεδομένων θα λάβουν νέα ονόματα είτε μετά από ένα Reindex ερωτήματος δεδομένων είτε χρησιμοποιώντας τη διαδικασία αναγκαστικής αντικατάστασης προτεινόμενων τιμών."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Ανατρέξτε στο cacti.log για περισσότερες πληροφορίες.  Θα μπορούσε να είναι ότι είχατε είτε ένα σφάλμα κλειδιού API είτε το πακέτο ήταν εξημερωμένο ή η τοποθεσία δεν είναι διαθέσιμη"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Ανατρέξτε στο cacti.log για περισσότερες πληροφορίες.  Θα μπορούσε να είναι ότι είχατε είτε ένα σφάλμα κλειδιού API είτε το πακέτο ήταν εξημερωμένο ή η τοποθεσία δεν είναι διαθέσιμη."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Τίτλος πρότυπου"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Το αρχείο * .xml.gz που βρίσκεται στο τοπικό σας μηχάνημα για μεταφόρτωση και εισαγωγή."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Η εισαγωγή του πακέτου %s απέτυχε"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Το πακέτο %s εισήχθη με επιτυχία"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Τα αρχεία XML φαίνεται να μην είναι έγκυρα.  Επικοινωνήστε με τον δημιουργό του πακέτου"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Τα αρχεία XML για το πακέτο δεν υπάρχουν"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Η λήψη ή η επικύρωση του πακέτου \"%s\" απέτυχε"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Η λήψη ή η επικύρωση του πακέτου απέτυχε"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Αδυναμία δημιουργίας προσωρινού αρχείου πακέτου."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Δεν έχετε εμπιστευτεί αυτόν τον Συγγραφέα Πακέτου.  Εάν θέλετε να εισαγάγετε, επιλέξτε το πλαίσιο ελέγχου Αυτόματη αξιοπιστία συντάκτη"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15192,127 +15045,6 @@ msgstr "Κατάσταση απομακρυσμένης συλλογής δεδ�
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Είστε συνδεδεμένοι στο <a href=\"%s\"><b>Kadupul</b></a> . Μπορείτε να ακολουθήσετε αυτά τα βασικά βήματα για να ξεκινήσετε."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Διαθέσιμα πρότυπα [ %s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Επιλέξτε το πρότυπο για εξαγωγή σε XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Επιλέξτε τη μορφή για την εξαγωγή του προκύπτοντος αρχείου XML στο."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Πρότυπο συσκευής για εξαγωγή"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Συμπεριλάβετε εξαρτήσεις"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Μορφή εξόδου"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Έξοδος στον Browser (raw XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Έξοδος στον Browser (εντός Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Αποθήκευση αρχείου τοπικά"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Επιλέξτε τον τύπο προτύπου που θέλετε να εξάγετε από τον Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Ορισμένα πρότυπα βασίζονται σε άλλα στοιχεία του Kadupul για να λειτουργούν σωστά. Συνιστάται ιδιαίτερα να επιλέξετε αυτό το πλαίσιο ή η εισαγωγή που ενδέχεται να αποτύχει."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Παρουσιάστηκαν σφάλματα εξαγωγής. Ανανεώστε το παράθυρο του προγράμματος περιήγησης για λεπτομέρειες!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Τι θα θέλατε να εξάγετε;"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Συμπεριλάβετε εξαρτήσεις"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "Σφάλμα"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Σφάλμα στο πρότυπο"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Υπάρχει"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Αποτυχία πρόσβασης στο προσωρινό φάκελο, η λειτουργία εισαγωγής είναι απενεργοποιημένη"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Όνομα αρχείου"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Εισαγωγή αρχείων [ Εάν λείπουν αρχεία, εντοπίστε και εγκαταστήστε πριν από τη χρήση ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Εισαγωγή προτύπου"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Εισαγωγή προτύπων [ Καμία επιλεγμένη εισαγωγή όλων, Έλεγχος για επιλεκτική εισαγωγή]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Ικανοποιήθηκαν: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Μη αναγνώσιμο"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Ανατρέξτε στο cacti.log για περισσότερες πληροφορίες και ελέγξτε το αρχείο XML για σωστή σύνταξη.  Τα στοιχεία σφάλματος εμφανίζονται παρακάτω.<br><br><b>Σφάλματα:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Ορισμένα στοιχεία CDEF δεν θα εισαχθούν λόγω σφάλματος εξαγωγής! Επικοινωνήστε με τον πάροχο προτύπων για μια ενημερωμένη εξαγωγή."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Η εισαγωγή προτύπου ολοκληρώθηκε με επιτυχία."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Η επικύρωση του προτύπου XML \"%s\" απέτυχε"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Ανεκπλήρωτο: %d"
 
 #: tree.php
 msgid "Add Root Branch"

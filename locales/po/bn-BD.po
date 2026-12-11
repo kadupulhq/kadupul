@@ -323,9 +323,8 @@ msgstr "কোনো গ্রাফ পাওয়া যায়নি"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "কোনোটিই নয়"
 
@@ -1483,7 +1482,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "<strong>Graph</strong>-টি অপরিবর্তিত রাখুন।"
 msgstr[1] "সকল <strong>Graphs</strong> অপরিবর্তিত রাখুন।"
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "নতুন"
 
@@ -1546,9 +1545,8 @@ msgid "Selected Data Template"
 msgstr "নির্বাচিত ডেটা টেমপ্লেট"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "অবস্থা"
 
@@ -1556,8 +1554,7 @@ msgstr "অবস্থা"
 msgid "Supplemental Data Template Data"
 msgstr "সম্পূরক ডেটা টেমপ্লেট ডেটা"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "টেমপ্লেটের নাম"
 
@@ -2634,7 +2631,7 @@ msgstr "এই মুহূর্তে শুধুমাত্র Install/Upgr
 msgid "There is an Installation or Upgrade in progress."
 msgstr "একটি ইনস্টলেশন বা আপগ্রেড প্রক্রিয়া চলমান রয়েছে।"
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "সংস্করণ"
@@ -3265,7 +3262,7 @@ msgstr "এক্সপোর্ট করার সময় ডেটা ক�
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "ডেটা সোর্স আইটেম ফিল্ডে এমন একটি মান রয়েছে যা ডেটা সোর্স ফর্ম প্রত্যাখ্যান করবে।"
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "ডেটা সোর্স প্রোফাইল"
 
@@ -3436,7 +3433,7 @@ msgstr "প্রতিটি পোলিং চক্রে একটি র�
 msgid "Export Results"
 msgstr "ফলাফল এক্সপোর্ট করুন"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "টেমপ্লেটসমূহ এক্সপোর্ট করুন"
 
@@ -5294,7 +5291,7 @@ msgstr "কনসোলিডেশন ফাংশন"
 msgid "Consolidation Functions"
 msgstr "কনসোলিডেশন ফাংশনসমূহ"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "টেমপ্লেট থেকে নতুন তৈরি করুন"
 
@@ -5314,7 +5311,7 @@ msgstr "ডেটা সংরক্ষণকাল"
 msgid "Data Source Active"
 msgstr "ডেটা সোর্স সক্রিয়"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "ডেটা সোর্স ওভাররাইডসমূহ"
 
@@ -5493,19 +5490,19 @@ msgstr "গ্রাফ আইটেমের ধরন"
 msgid "Graph Options"
 msgstr "গ্রাফ বিকল্পসমূহ"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "গ্রাফ টেমপ্লেটের উচ্চতা"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "গ্রাফ টেমপ্লেট ছবির ফরম্যাট"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "গ্রাফ টেমপ্লেটের প্রস্থ"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "গ্রাফ/ডেটা টেমপ্লেট ওভাররাইডসমূহ"
 
@@ -5566,7 +5563,7 @@ msgstr "RRDtool-এর y-অক্ষের লেবেলগুলো কত �
 msgid "How many generations data is kept in the RRA."
 msgstr "RRA-তে ডেটা কত প্রজন্ম ধরে রাখা হয়।"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "টিক দেওয়া থাকলে, Kadupul গ্রাফ টেমপ্লেট এবং সংশ্লিষ্ট গ্রাফ উভয় থেকেই এমন যেকোনো গ্রাফ আইটেম মুছে ফেলবে যা ইমপোর্ট করা গ্রাফ টেমপ্লেটে অন্তর্ভুক্ত নয়।"
 
@@ -5843,7 +5840,7 @@ msgstr "শুধুমাত্র পঠনযোগ্য"
 msgid "Regular Expression Match"
 msgstr "রেগুলার এক্সপ্রেশন মিল"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "অনাথ গ্রাফ আইটেম সরান"
 
@@ -5855,7 +5852,7 @@ msgstr "পুনর্বিন্যাসের ধরন"
 msgid "Reordering of Graphs."
 msgstr "গ্রাফসমূহের পুনর্বিন্যাস।"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "ডেটা কুয়েরির প্রস্তাবিত মানের প্যাটার্ন প্রতিস্থাপন করুন"
 
@@ -5963,7 +5960,7 @@ msgstr "এই ডিভাইসের জন্য SNMP v3 ব্যবহা�
 msgid "Scaling Options"
 msgstr "স্কেলিং অপশনসমূহ"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "ডেটা সোর্স প্রোফাইল নির্বাচন করুন। ডেটা সোর্স প্রোফাইলটি তৈরি হওয়া ডেটা সোর্সগুলোর পোলিং ব্যবধান, ডেটা অ্যাগ্রিগেশন এবং ধারণ নীতি নিয়ন্ত্রণ করে।"
 
@@ -6059,11 +6056,11 @@ msgstr "এই নিয়ম আইটেমের জন্য যে ফিল�
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "এই অ্যাগ্রিগেট টেমপ্লেটটি যে গ্রাফ টেমপ্লেটের ওপর ভিত্তি করে তৈরি।"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "গ্রাফ টেমপ্লেট ইমপোর্ট বা আপডেট করার সময় ব্যবহৃত উচ্চতা।"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "গ্রাফ টেমপ্লেট ইমপোর্ট বা আপডেট করার সময় ব্যবহৃত ইমেজ ফরম্যাট।"
 
@@ -6083,7 +6080,7 @@ msgstr "ট্রি হেডার হিসেবে ব্যবহারে
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "যার সাথে মিলানো হবে সেই স্ট্রিং প্যাটার্ন (রেগুলার এক্সপ্রেশন)।<br>বেষ্টনী '/' অবশ্যই দেওয়া <strong>যাবে না</strong>!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "গ্রাফ টেমপ্লেট ইমপোর্ট বা আপডেট করার সময় ব্যবহৃত প্রস্থ।"
 
@@ -7116,7 +7113,7 @@ msgstr "যে গ্রুপে ব্যবহারকারীর সদস
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "আপনি কি পর্যায়ক্রমে আপনার গ্রাফগুলো থেকে স্পাইক অপসারণ করতে চান? যদি তাই হয়, তবে নিচের ফ্রিকোয়েন্সি নির্বাচন করুন।"
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "ইমেইল"
 
@@ -9408,7 +9405,7 @@ msgstr "কোনো মিলে যাওয়া ডিভাইস নে�
 msgid "No Tree Creation Criteria"
 msgstr "কোনো ট্রি তৈরির মানদণ্ড নেই"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "পাওয়া যায়নি"
 
@@ -9464,8 +9461,7 @@ msgid "Type"
 msgstr "ধরন"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "অজানা"
 
@@ -11765,7 +11761,7 @@ msgstr "নতুন গ্রাফ টেমপ্লেট: %s"
 msgid "Package Files"
 msgstr "প্যাকেজ ফাইলসমূহ"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "অপরিবর্তিত"
 
@@ -11902,7 +11898,7 @@ msgstr "কীভাবে ফোল্ডারের অনুমতি নি
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "কোলেশন মেলানো না হলে প্লাগইন দ্বারা তৈরি যেকোনো টেবিল Kadupul কোর টেবিলের সাথে লিঙ্ক করতে সমস্যার সম্মুখীন হতে পারে। অনুগ্রহ করে নিচের কমান্ডটি চালিয়ে আপনার ডাটাবেস 'utf8mb4_unicode_ci'-তে পরিবর্তন করা হয়েছে কিনা নিশ্চিত করুন: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "লেখক"
 
@@ -12185,7 +12181,7 @@ msgstr "সহায়তা নিন"
 msgid "Get Started"
 msgstr "শুরু করুন"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "হোমপেজ"
 
@@ -12381,7 +12377,7 @@ msgstr "ডিফল্ট ডিভাইসের জন্য কোনো �
 msgid "No templates were selected for import"
 msgstr "ইমপোর্টের জন্য কোনো টেমপ্লেট নির্বাচিত হয়নি"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "লিখনযোগ্য নয়"
 
@@ -12874,7 +12870,7 @@ msgstr "সতর্কতা"
 msgid "Web"
 msgstr "ওয়েব"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "লিখনযোগ্য"
 
@@ -14271,149 +14267,6 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "আপনাকে অবশ্যই কমপক্ষে একটি বিজ্ঞপ্তি অবজেক্ট নির্বাচন করতে হবে।"
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "স্বাক্ষরকারীকে স্বয়ংক্রিয়ভাবে বিশ্বাস করুন"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "পরিবর্তন/পার্থক্যসমূহ"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "যে ফাইলগুলো থাকা উচিত সেগুলোর জন্য প্যাকেজ রিপোজিটরি ফাইল পরীক্ষা করুন এবং অনুপস্থিত ফাইলটি খুঁজে বের করুন"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "স্বত্ব"
-
-#: package_import.php
-msgid "Device class"
-msgstr "ডিভাইস ক্লাস"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "পার্থক্যসমূহ"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "প্যাকেজে ত্রুটি"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "ত্রুটি: অবৈধ ফাইল পাথ।"
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "ফাইলের পার্থক্যসমূহ: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "ফাইলনাম"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "টিক দেওয়া থাকলে, Kadupul এই এবং সেই লেখকের ভবিষ্যতের যেকোনো প্যাকেজের জন্য স্বাক্ষরকারীকে স্বয়ংক্রিয়ভাবে বিশ্বাস করবে।"
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "প্যাকেজ ফাইলনাম ইমপোর্ট করুন [ কোনোটি নির্বাচিত না থাকলে সব ইমপোর্ট হয়, বেছে বেছে ইমপোর্ট করতে টিক দিন ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "প্যাকেজ টেমপ্লেট ইমপোর্ট করুন [ কোনোটি নির্বাচিত না থাকলে সব ইমপোর্ট হয়, বেছে বেছে ইমপোর্ট করতে টিক দিন ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "এই প্লাগইনটি ব্যবহার করতে, আপনাকে প্রথমে প্লাগইন ডিরেক্টরিতে <b><i class=\"deviceUp\">genkey.php</i></b> স্ক্রিপ্টটি চালাতে হবে। এটি সম্পন্ন হলে, আপনার প্যাকেজগুলোতে স্বাক্ষর করার জন্য একটি পাবলিক এবং প্রাইভেট কী থাকবে।"
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "প্লাগইন ব্যবহারের জন্য কী তৈরি প্রয়োজন"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "স্থানীয় প্যাকেজ ইমপোর্ট ফাইল"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "অনাথসমূহ"
-
-#: package_import.php
-msgid "Package"
-msgstr "প্যাকেজ"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "প্যাকেজের বিস্তারিত"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "প্যাকেজ ইমপোর্ট"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "প্যাকেজ কী তথ্য পাওয়া যায়নি"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "প্যাকেজ XML ফাইল ক্ষতিগ্রস্ত।"
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "ডেটা সোর্স এবং গ্রাফ টেমপ্লেটের প্রস্তাবিত মানের রেকর্ড প্রতিস্থাপন করুন। ডেটা কুয়েরি পুনঃ-সূচীকরণ অথবা জোরপূর্বক প্রস্তাবিত মান প্রতিস্থাপন প্রক্রিয়া ব্যবহারের পর গ্রাফ এবং ডেটা সোর্সগুলো নতুন নাম ধারণ করবে।"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "আরও তথ্যের জন্য cacti.log দেখুন। এটি হতে পারে যে আপনার API Key-তে ত্রুটি ছিল বা প্যাকেজটি পরিবর্তন করা হয়েছিল, অথবা অবস্থানটি উপলব্ধ নয়"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "আরও তথ্যের জন্য cacti.log দেখুন। এটি হতে পারে যে আপনার API Key-তে ত্রুটি ছিল বা প্যাকেজটি পরিবর্তন করা হয়েছিল, অথবা অবস্থানটি উপলব্ধ নয়।"
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "টেমপ্লেটের ধরন"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "আপলোড এবং ইমপোর্ট করার জন্য আপনার স্থানীয় মেশিনে অবস্থিত *.xml.gz ফাইল।"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "প্যাকেজ %s ইমপোর্ট ব্যর্থ হয়েছে"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "প্যাকেজ %s সফলভাবে ইমপোর্ট হয়েছে"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "XML ফাইলটি অবৈধ বলে মনে হচ্ছে। অনুগ্রহ করে প্যাকেজ লেখকের সাথে যোগাযোগ করুন"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "প্যাকেজের জন্য XML ফাইল বিদ্যমান নেই"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "প্যাকেজ \"%s\" ডাউনলোড বা যাচাইকরণ ব্যর্থ হয়েছে"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "প্যাকেজ ডাউনলোড বা যাচাইকরণ ব্যর্থ হয়েছে"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "অস্থায়ী প্যাকেজ ফাইল তৈরি করতে অক্ষম।"
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "আপনি এই প্যাকেজ লেখককে বিশ্বস্ত (Trust) হিসেবে চিহ্নিত করেননি। আপনি যদি ইমপোর্ট করতে চান, তবে Automatically Trust Author চেকবক্সে টিক দিন"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15191,127 +15044,6 @@ msgstr "রিমোট ডেটা কালেক্টরের অবস্
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "আপনি এখন <a href=\"%s\"><b>Kadupul</b></a>-এ লগ ইন করেছেন। শুরু করতে আপনি এই মৌলিক ধাপগুলো অনুসরণ করতে পারেন।"
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "উপলব্ধ টেমপ্লেটসমূহ [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "XML-এ এক্সপোর্ট করার জন্য টেমপ্লেট নির্বাচন করুন।"
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "ফলাফলস্বরূপ XML ফাইলটি কোন ফরম্যাটে আউটপুট হবে তা নির্বাচন করুন।"
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "এক্সপোর্ট করার জন্য ডিভাইস টেমপ্লেট"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "নির্ভরতা অন্তর্ভুক্ত করুন"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "আউটপুট ফরম্যাট"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "ব্রাউজারে আউটপুট (raw XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "ব্রাউজারে আউটপুট (Kadupul-এর মধ্যে)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "ফাইল স্থানীয়ভাবে সংরক্ষণ করুন"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Kadupul থেকে আপনি যে টেমপ্লেট ধরনটি এক্সপোর্ট করতে চান তা নির্বাচন করুন।"
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "সঠিকভাবে কাজ করার জন্য কিছু টেমপ্লেট Kadupul-এর অন্যান্য আইটেমের ওপর নির্ভর করে। আপনি এই বক্সটি নির্বাচন করবেন বলে জোরালোভাবে সুপারিশ করা হচ্ছে, অন্যথায় ইমপোর্ট ব্যর্থ হতে পারে।"
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "সতর্কতা: এক্সপোর্ট ত্রুটির সম্মুখীন হয়েছে। বিস্তারিত জানতে ব্রাউজার উইন্ডো রিফ্রেশ করুন!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "আপনি কী এক্সপোর্ট করতে চান?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "নির্ভরতা"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "ত্রুটি"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "টেমপ্লেটে ত্রুটি"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "বিদ্যমান"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "অস্থায়ী ফোল্ডারে অ্যাক্সেস করতে ব্যর্থ, ইমপোর্ট কার্যকারিতা নিষ্ক্রিয় করা হয়েছে"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "ফাইলের নাম"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "ফাইল ইমপোর্ট করুন [ ফাইল অনুপস্থিত থাকলে, ব্যবহারের আগে খুঁজে বের করে ইনস্টল করুন ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "টেমপ্লেট ইমপোর্ট করুন"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "টেমপ্লেট ইমপোর্ট করুন [ কোনোটি নির্বাচিত না থাকলে সব ইমপোর্ট হয়, বেছে বেছে ইমপোর্ট করতে টিক দিন ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "পূরণকৃত: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "পঠনযোগ্য নয়"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "আরও তথ্যের জন্য cacti.log দেখুন, এবং সঠিক সিনট্যাক্সের জন্য XML ফাইলটি পর্যালোচনা করুন। ত্রুটির বিস্তারিত নিচে দেখানো হলো।<br><br><b>ত্রুটিসমূহ:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "এক্সপোর্ট ত্রুটির কারণে কিছু CDEF আইটেম ইমপোর্ট হবে না! আপডেট করা এক্সপোর্টের জন্য টেমপ্লেট প্রদানকারীর সাথে যোগাযোগ করুন।"
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "টেমপ্লেট ইমপোর্ট সফল হয়েছে।"
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "টেমপ্লেট XML ফাইল \"%s\" যাচাইকরণ ব্যর্থ হয়েছে"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "অপূরণীয়: %d"
 
 #: tree.php
 msgid "Add Root Branch"

@@ -134,7 +134,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
     'src/IdentityAccess/Infrastructure/Legacy/NativeSessionRevocation.php' => 'f2fdce34944fc5cd44f4f181b6fefdf2140d71d73a0d45306c2c9646e4375348',
     'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
-    'config/services.yaml' => '62c08588c454b5c34a1083410bd5450d6b9d3e73d3dd16c1ef5ca6c9d0ff4aa6',
+    'config/services.yaml' => '2e2b1a7e7888a51dc62b5af4fbd9363ebe95bd74037d13b5347da08c9003a4cc',
     'bin/legacy-installer.php' => '2dd7e716d0034718c1cc8bb351605125e2820101279929ed8bdfb4764d411a19',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => 'ab3dfe5d24d3299fa812959cedbae0371f7fa5091ad45dd607f23b27bd378f78',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
@@ -148,7 +148,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'bin/legacy-installer-verification.php' => 'cfa7b428cbf47633387211fbdaacf71cf72d4bdb7c09d8c126872399b05a9578',
     'src/Platform/Application/Installer/VerifyInstallationOperation.php' => '61a12e8468fa852d35686b98c02a64efb5a3ecd2530abb75dd717faf02fc1510',
     'src/Platform/Infrastructure/Legacy/NativeOperationalEvidence.php' => '8f213f004b5ae9df6ed20d3436502918c5b9b6dcfc5c198beff5aa885e217a4e',
-    'lib/installer.php' => 'ace8b16fba22e109b642df41165fdd7e35033d2e538decf413504d3becaf9bf2',
+    'lib/installer.php' => '6eb7030484a3c20b30446972cd8a6713ed7b4d413ef389c153d9e751e6cc4d2b',
     'src/Platform/Application/Installer/InstallationActions.php' => '9b588cab6c2b1a94683dc99c92ad6d82941ade2e832ef923caa1e21809802472',
     'src/Platform/Application/Installer/InstallationExecution.php' => 'f9db102b39cff8bcca6d2bb9fb6100aa51fd78c211ec08081db6ab466ff7602f',
     'src/Platform/Domain/Installer/InstallationMode.php' => '71e56d248203b9c4f5b832795dc07c929cbdd7a74260602fb912ce198da4956c',
@@ -168,7 +168,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106',
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => '62c08588c454b5c34a1083410bd5450d6b9d3e73d3dd16c1ef5ca6c9d0ff4aa6',
+    'config/services.yaml' => '2e2b1a7e7888a51dc62b5af4fbd9363ebe95bd74037d13b5347da08c9003a4cc',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -327,7 +327,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '772346742252566b3d5103159b0ed20d8bfa74d68c9337b286204942524d9b07',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
-    'config/services.yaml' => '62c08588c454b5c34a1083410bd5450d6b9d3e73d3dd16c1ef5ca6c9d0ff4aa6',
+    'config/services.yaml' => '2e2b1a7e7888a51dc62b5af4fbd9363ebe95bd74037d13b5347da08c9003a4cc',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -2340,7 +2340,7 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => 'f64f36cbe136637480d26dc8de7f62eee09488bf040a738cbef09e4ed540003c',
+    'config/packages/framework.yaml' => '435d51264be4b8ebc64feb099badff6cf649cd93f6df07d60d847ed8515fca74',
     'config/packages/security.yaml' => '7b18aa34dac8d1ed854559c5b0b28a975abc3f5c17862102200a00e737975764',
     'config/routes.yaml' => '54dbc3111840f6a89de8e4efc10bb58afc5facb67675f2caeeb9f66f734b6303',
     'src/Kernel.php' => '030b9f7a8b0bbd936cde923d58a1a652faeebedb4541de9116f89917325eb14b',
@@ -2350,7 +2350,7 @@ const NATIVE_SESSION_FIREWALL_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Controller/AboutController.php' => '1d37faf43b29a69b37b2059ff0e593f10784f1b85308a238293ecfe2cddbaac6',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php' => '7085680d76b359c646c97123aa78258117cb28347a7198faba1f86d8d1e93821',
     'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionAuthenticator.php' => '9aca9338880e00981350e7ce6a156aca83c9a55f733afad2cbc0ac46400640ba',
-    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '8ffdf44322d10def5ef34dea4a89be8d8c1841629966d9724a6af8fe84d90176',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '1889341c37f03887c80bd31abb295e78a1bb2c4fb24c6dc799fadc2d82af899f',
     'src/IdentityAccess/Infrastructure/Symfony/Security/RequestAuthenticationReset.php' => 'eb8b57257e4f913f9e7da76f9503d293c1776ff5f13d98841eeed525ad386f67',
     'src/IdentityAccess/Infrastructure/Symfony/Security/SessionIdentity.php' => '637fdf94d39497981f51144dd71ea4638830e036afd4723fd482e175070cf331',
 ];
@@ -2426,15 +2426,24 @@ const NATIVE_SESSION_FIREWALL_ROUTES = [
 ];
 
 // Routes decided by Symfony Security voters behind the native session firewall:
-// route name => [controller, path, grant]. The firewall is reviewed above; these
-// are the reviewed bytes of the controllers, their gate and the voters.
+// route name => [controller, path, grant, action method]. The firewall is reviewed
+// above; these are the reviewed bytes of the controllers, their gate and the voter.
 const VOTER_ROUTES = [
-    'platform_rrd_cleaner' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerController.php', '/utilities/rrd-cleaner', 'ConsoleAccess realm 8 + realm 15 (voter)'],
-    'platform_rrd_cleaner_action' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerActionController.php', '/utilities/rrd-cleaner/actions/{operation}', 'ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation'],
-    'platform_rrd_cleaner_rescan' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerRescanController.php', '/utilities/rrd-cleaner/rescan', 'ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation'],
-    'platform_rrd_cleaner_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyRrdCleanerController.php', '/utilities/rrd-cleaner/legacy', 'ConsoleAccess realm 8 + realm 15 (voter); never mutates'],
-    'graphing_spike_removal' => ['src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php', '/graphing/spike-removal', 'AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation'],
-    'graphing_spike_removal_legacy' => ['src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php', '/graphing/spike-removal/legacy', 'AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation'],
+    'platform_rrd_cleaner' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerController.php', '/utilities/rrd-cleaner', 'ConsoleAccess realm 8 + realm 15 (voter)', '__invoke'],
+    'platform_rrd_cleaner_action' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerActionController.php', '/utilities/rrd-cleaner/actions/{operation}', 'ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation', '__invoke'],
+    'platform_rrd_cleaner_rescan' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerRescanController.php', '/utilities/rrd-cleaner/rescan', 'ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation', '__invoke'],
+    'platform_rrd_cleaner_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyRrdCleanerController.php', '/utilities/rrd-cleaner/legacy', 'ConsoleAccess realm 8 + realm 15 (voter); never mutates', '__invoke'],
+    'graphing_spike_removal' => ['src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php', '/graphing/spike-removal', 'AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation', '__invoke'],
+    'graphing_spike_removal_legacy' => ['src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php', '/graphing/spike-removal/legacy', 'AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation', '__invoke'],
+    'platform_template_export' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateExportController.php', '/templates/export', 'ConsoleAccess realm 8 + realm 16 (voter); CSRF before export', '__invoke'],
+    'platform_template_export_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyTemplateExchangeController.php', '/templates/export/legacy', 'ConsoleAccess realm 8 + realm 16 (voter); never exports', '__invoke'],
+    'platform_template_import' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php', '/templates/import', 'ConsoleAccess realm 8 + realm 17 (voter); CSRF before staging', 'upload'],
+    'platform_template_import_confirm' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php', '/templates/import/confirm', 'ConsoleAccess realm 8 + realm 17 (voter); CSRF before mutation', 'confirm'],
+    'platform_template_import_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyTemplateExchangeController.php', '/templates/import/legacy', 'ConsoleAccess realm 8 + realm 17 (voter); never mutates', '__invoke'],
+    'platform_package_import' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php', '/templates/packages', 'ConsoleAccess realm 8 + realm 17 (voter); CSRF and signature before staging', 'upload'],
+    'platform_package_import_confirm' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php', '/templates/packages/confirm', 'ConsoleAccess realm 8 + realm 17 (voter); CSRF before mutation', 'confirm'],
+    'platform_package_import_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyTemplateExchangeController.php', '/templates/packages/legacy', 'ConsoleAccess realm 8 + realm 17 (voter); never mutates', '__invoke'],
+    'platform_package_diff' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php', '/templates/packages/diff', 'ConsoleAccess realm 8 + realm 17 (voter); read-only, own staged upload', 'diff'],
 ];
 
 const VOTER_ROUTE_SOURCES = [
@@ -2447,6 +2456,10 @@ const VOTER_ROUTE_SOURCES = [
     'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
     'src/IdentityAccess/Infrastructure/Symfony/Security/ResourceAccessVoter.php' => '71550c2bb78caa499cb33ae3d7e818b00cf9ccf4d38d647d37bc133a944042ab',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyResourceAccess.php' => 'bfc3368ae0923576a54ef13063776e1ee45f9621f76323c33204beb4c3b12457',
+    'src/Platform/Infrastructure/Symfony/TemplateExchangeGate.php' => 'd207eb3641199b87c3da1d08faec1b503d6d8f08d24efdd14923030be5f9bf8c',
+    'src/Platform/Infrastructure/Symfony/Controller/TemplateExportController.php' => '51a06000fbfd7677e50e9cefff0e9ea5fc34f6bb5c930cd04f76f71c4e71837f',
+    'src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php' => '2ac1e93ccdd3f738718bf4342985ce720060c24bb23282838a1958f49b4d3275',
+    'src/Platform/Infrastructure/Symfony/Controller/LegacyTemplateExchangeController.php' => '664cdfd91e50ae6cbdbd700bb910a51fc5c0dc8396cd64ecd7ad0568db3bcc86',
 ];
 
 function voter_routes_reviewed(string $root): bool
@@ -4489,7 +4502,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'sources' => [
             'src/Extensions/Infrastructure/Symfony/SecurityPluginManagementAccess.php' => 'f5655ee0704fe7785d8175d31518db6643423a277ffa58c337b3cad273f3008c',
             'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
-            'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '8ffdf44322d10def5ef34dea4a89be8d8c1841629966d9724a6af8fe84d90176',
+            'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '1889341c37f03887c80bd31abb295e78a1bb2c4fb24c6dc799fadc2d82af899f',
         ],
     ],
     '/utilities/rrd-check' => [
@@ -4985,9 +4998,9 @@ function symfony_routes(string $root, array $files): array
                             continue;
                         }
                         if (isset(VOTER_ROUTES[$route['name']])) {
-                            [$controller, $routePath, $grant] = VOTER_ROUTES[$route['name']];
+                            [$controller, $routePath, $grant, $action] = VOTER_ROUTES[$route['name']];
                             $valid = $path === $controller && $route['path'] === $routePath
-                                && $method->name->toString() === '__invoke' && voter_routes_reviewed($root);
+                                && $method->name->toString() === $action && voter_routes_reviewed($root);
                             $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:' . $route['name'] : 'unknown',
                                 $valid ? $route['detail'] . '; Symfony Security native session; ' . $grant
                                     : 'voter-gated route or its native session firewall changed or is incomplete'];

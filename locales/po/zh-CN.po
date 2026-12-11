@@ -324,9 +324,8 @@ msgstr "未找到图形"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "无"
 
@@ -1469,7 +1468,7 @@ msgid "Leave the <strong>Graph</strong> untouched."
 msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "保持<strong>图</strong>不变."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "新"
 
@@ -1531,9 +1530,8 @@ msgid "Selected Data Template"
 msgstr "选定的数据模板"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "状态"
 
@@ -1541,8 +1539,7 @@ msgstr "状态"
 msgid "Supplemental Data Template Data"
 msgstr "补充数据模板数据"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "模板名称"
 
@@ -2618,7 +2615,7 @@ msgstr "此时只有具有安装/升级权限的Kadupul 管理员才能登录"
 msgid "There is an Installation or Upgrade in progress."
 msgstr "正在进行安装或升级."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "版本"
@@ -3249,7 +3246,7 @@ msgstr "导出时未找到数据查询.  请运行数据库修复脚本来识别
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "数据源项目字段包含数据源表单将拒绝的值。"
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "数据源配置文件"
 
@@ -3420,7 +3417,7 @@ msgstr "每次采集都将执行重新索引. 非常费时."
 msgid "Export Results"
 msgstr "导出结果"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "导出模板"
 
@@ -5278,7 +5275,7 @@ msgstr "合并功能"
 msgid "Consolidation Functions"
 msgstr "合并功能"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "从模板新建"
 
@@ -5298,7 +5295,7 @@ msgstr "数据保留"
 msgid "Data Source Active"
 msgstr "数据源激活"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "数据源配置文件"
 
@@ -5477,19 +5474,19 @@ msgstr "图形项类型"
 msgid "Graph Options"
 msgstr "图形操作"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "图形模板高度"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "图形模板图像格式"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "图形模板宽度"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "图形模板选项"
 
@@ -5550,7 +5547,7 @@ msgstr "RRDtool假设y轴标签应该有多少位数? 一旦开始摆弄y轴标�
 msgid "How many generations data is kept in the RRA."
 msgstr "RRA 中保存了多少代数据."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "如果选中,Kadupul 将删除图形模板和关联图形中未包含在导入的图形模板中的任何图形项目."
 
@@ -5827,7 +5824,7 @@ msgstr "只读"
 msgid "Regular Expression Match"
 msgstr "正则表达式匹配"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "删除孤立的图形"
 
@@ -5839,7 +5836,7 @@ msgstr "重新排序类型"
 msgid "Reordering of Graphs."
 msgstr "图像的重新排序."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "替换数据查询建议值模式"
 
@@ -5947,7 +5944,7 @@ msgstr "设备的SNMPv3 用户名."
 msgid "Scaling Options"
 msgstr "缩放选项"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "选择数据源配置文件. 数据源配置文件控制结果数据源的采集周期,数据聚合和保留策略."
 
@@ -6043,11 +6040,11 @@ msgstr "应该用于此规则项目的字段名称."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "该聚合模板所基于的图形模板."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "导入或更新图形模板时使用的高度。"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "用于所有新图形模板的默认图像格式."
 
@@ -6067,7 +6064,7 @@ msgstr "用作树标题的替换字符串模式.<br>参考匹配例如.<strong>\
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "字符串模式(正则表达式)匹配.<br> '/'一定 <strong>不</strong>包含!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "用于所有新图形模板的默认图形宽度."
 
@@ -7100,7 +7097,7 @@ msgstr "用户必须具有成员资格的组的可分辨名称."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "您是否希望定期从图中删除峰值? 如果是,选择频率下面."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "邮箱"
 
@@ -9392,7 +9389,7 @@ msgstr "没有匹配的设备"
 msgid "No Tree Creation Criteria"
 msgstr "无树创建标准"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "未找到"
 
@@ -9448,8 +9445,7 @@ msgid "Type"
 msgstr "Type"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "未知"
 
@@ -11749,7 +11745,7 @@ msgstr "图形 [模板: %s]"
 msgid "Package Files"
 msgstr "包文件"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "[不变]"
 
@@ -11886,7 +11882,7 @@ msgstr "此处显示了如何设置文件夹权限的示例,但您可能需要�
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "如果排序规则不匹配,则插件创建的任何表都可能存在与Kadupul Core 表链接的问题.   请运行以下命令,确保将数据库更改为 'utf8mb4_unicode_ci': "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "作者"
 
@@ -12169,7 +12165,7 @@ msgstr "获取帮助"
 msgid "Get Started"
 msgstr "开始使用"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "主页"
 
@@ -12365,7 +12361,7 @@ msgstr "找不到默认设备的模板化图"
 msgid "No templates were selected for import"
 msgstr "未选择要导入的模板"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "不可写入"
 
@@ -12858,7 +12854,7 @@ msgstr "警告"
 msgid "Web"
 msgstr "网页"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "可写"
 
@@ -14252,149 +14248,6 @@ msgstr "变量绑定"
 msgid "You must select at least one notification object."
 msgstr "您必须至少选择一个通知对象."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "自动信任签名者"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "更改/差异"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "检查包存储库文件中是否有应该存在的文件，并找到缺少的文件"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "版权"
-
-#: package_import.php
-msgid "Device class"
-msgstr "设备规则"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "差异"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "数据查询出错"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "错误：无效的文件路径。"
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "文件差异: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "文件名"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "如果选中，Kadupul 将自动信任该作者的此包和任何未来包的签名者。"
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "导入包文件名 [ 未选择全部导入，选中以有选择地导入 ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "导入包模板 [ 未选择全部导入，选中以有选择地导入 ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "为了使用此插件，您必须首先在插件目录中运行 <b><i class=\"deviceUp\">genkey.php</i></b> 脚本。 完成后，您将拥有用于对包进行签名的公钥和私钥。"
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "使用插件所需的密钥生成"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "本地包文件导入"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "孤立的"
-
-#: package_import.php
-msgid "Package"
-msgstr "包文件"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "包文件"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "包导入"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "未找到包密钥信息"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "包文件XML损坏."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "替换数据源和图形模板建议值记录。 在数据查询重新索引或使用强制替换建议值过程后，图形和数据源将采用新名称。"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "有关详细信息，请参阅cacti.log。 可能是您遇到了 API 密钥错误，或者包被驯服了，或者位置不可用"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "有关详细信息，请参阅cacti.log。 可能是您遇到了 API 密钥错误，或者包被驯服了，或者位置不可用。"
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "模板标题"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "*.xml.gz位于本地计算机上要上传和导入的文件。"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "包%s导入失败"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "成功导入包%s"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "XML 文件似乎无效。 请联系软件包作者"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "包的 XML 文件不存在"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "软件包“%s”下载或验证失败"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "软件包下载或验证失败"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "无法创建临时包文件。"
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "您尚未信任此包作者。 如果要导入，请选中“自动信任作者”复选框"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15159,127 +15012,6 @@ msgstr "远程数据采集器状态:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "您已登录 <a href=\"%s\"><b>Kadupul</b></a>. 您可以从下列基本步骤开始."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "可用的模板 [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "选择模板导出为XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "选择格式以输出结果XML 文件."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "要导出的设备模板"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "包含依赖"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "输出方法"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "输出到浏览器(原始XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "输出到浏览器 (Kadupul 内)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "局部保存文件"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "选择您希望从Kadupul 导出的模板类型."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "有些模板依赖于Kadupul 中的其他项目才能正常工作. 强烈建议您选择此框否则可能导致导入失败."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "WARNING: 遇到导出错误. 请刷新浏览器窗口查看细节!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "你想导出什么?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "包含依赖"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "ERROR"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "模板错误"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "存在"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "无法访问临时文件夹,导入功能被禁用"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "文件名"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "导入文件 [如果缺少文件，请在使用前找到并安装]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "导入模板"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "导入模板 [ 未选择全部导入，选中以有选择地导入 ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "遇见： %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "不可读"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "有关详细信息，请参阅cacti.log，并查看 XML 文件的语法是否正确。 错误详细信息如下所示。<br><br><b>错误：</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "由于导出错误，某些CDEF项目将无法导入！请与模板提供商联系以获取更新的导出。"
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "模板导入成功。"
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "模板 XML 文件“%s”验证失败"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "未满足：%d"
 
 #: tree.php
 msgid "Add Root Branch"

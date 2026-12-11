@@ -323,9 +323,8 @@ msgstr "Kò Rí Àwọn Àtẹ àwòrán Kankan"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Kò sí"
 
@@ -1468,7 +1467,7 @@ msgid "Leave the <strong>Graph</strong> untouched."
 msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Fi <strong>Àwòrán ìtọ́ka</strong> sílẹ̀ láìfọwọ́kàn."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Tuntun"
 
@@ -1530,9 +1529,8 @@ msgid "Selected Data Template"
 msgstr "Àdàkọ Dátà Tí A Yàn"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Ipò"
 
@@ -1540,8 +1538,7 @@ msgstr "Ipò"
 msgid "Supplemental Data Template Data"
 msgstr "Dátà Àdàkọ Dátà Àfikún"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Orúkọ Àdàkọ"
 
@@ -2617,7 +2614,7 @@ msgstr "Àwọn Olùṣàkóso Kadupul tí wọ́n ní àǹfààní Ìfisori Ẹ
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Ìfi-sori-ẹ̀rọ tàbí Ìgbésókè kan ń lọ lọ́wọ́."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Ẹ̀dà"
@@ -3248,7 +3245,7 @@ msgstr "A kò rí Ìbéèrè Dátà nígbà Ìkójáde. Jọ̀wọ́ ṣiṣẹ�
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Pápá Ohun Orísun Dátà ní iye kan tí fọ́ọ̀mù Orísun Dátà yóò kọ̀."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Àkọsílẹ̀ Orísun Dátà"
 
@@ -3419,7 +3416,7 @@ msgstr "Ní gbogbo ìyípo ìṣàyẹ̀wò, a óò ṣe Àtún-tọ́ka kan. Ó
 msgid "Export Results"
 msgstr "Kó Àwọn Àbájáde Jáde"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Kó Àwọn Àdàkọ Jáde"
 
@@ -5277,7 +5274,7 @@ msgstr "Iṣẹ́ Àpapọ̀"
 msgid "Consolidation Functions"
 msgstr "Àwọn Iṣẹ́ Àpapọ̀"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Dá Tuntun sílẹ̀ láti Àdàkọ"
 
@@ -5297,7 +5294,7 @@ msgstr "Ìpamọ́ Dátà"
 msgid "Data Source Active"
 msgstr "Orísun Dátà Ń Ṣiṣẹ́"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Àwọn Ìborí Orísun Dátà"
 
@@ -5476,19 +5473,19 @@ msgstr "Irú Ohun Èlò Àtẹ àwòrán"
 msgid "Graph Options"
 msgstr "Àwọn Àṣàyàn Àtẹ àwòrán"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Gíga Àdàkọ Àtẹ àwòrán"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Ọ̀nà Ìṣètò Àwòrán ti Àdàkọ Àtẹ àwòrán"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Ìbú Àdàkọ Àtẹ àwòrán"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Àwọn Àtúnṣe Àtẹ àwòrán/Àdàkọ Dátà"
 
@@ -5549,7 +5546,7 @@ msgstr "Àwọn díjítì mélòó ni RRDtool yẹ kí ó gbà pé àwọn àmì
 msgid "How many generations data is kept in the RRA."
 msgstr "Ìran mélòó ni a máa ń pa dátà mọ́ nínú RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Tí a bá ṣàmì sí i, Kadupul yóò pa èyíkéyìí Àwọn Ohun Èlò Àtẹ àwòrán rẹ́ láti inú méjèèjì Àdàkọ Àtẹ àwòrán àti Àwọn Àtẹ àwòrán tí ó ní í ṣe pẹ̀lú rẹ̀ tí kò sí nínú Àdàkọ Àtẹ àwòrán tí a kó wọlé."
 
@@ -5826,7 +5823,7 @@ msgstr "Kíkà Nìkan"
 msgid "Regular Expression Match"
 msgstr "Ìbámu Regular Expression"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Yọ Àwọn Ohun Èlò Àtẹ àwòrán Àìlólùtọ́jú Kúrò"
 
@@ -5838,7 +5835,7 @@ msgstr "Irú Àtúntò"
 msgid "Reordering of Graphs."
 msgstr "Àtúntò Àwọn Àtẹ àwòrán."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Rọ́pò Àwọn Àpẹẹrẹ Ìníyelórí Àbá Ìbéèrè Dátà"
 
@@ -5946,7 +5943,7 @@ msgstr "Orúkọ olùmúlò SNMP v3 fún ẹ̀rọ yìí."
 msgid "Scaling Options"
 msgstr "Àwọn Àṣàyàn Ìwọ̀n-ìtànkálẹ̀"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Yan Púrófáìlì Orísun Dátà. Púrófáìlì Orísun Dátà ń darí àkókò ìṣàkójọ, ìkójọpọ̀ dátà, àti ìlànà ìtọ́jú fún Àwọn Orísun Dátà tó jáde."
 
@@ -6042,11 +6039,11 @@ msgstr "Orúkọ Ààyè tí a ó lò fún Ohun Òfin yìí."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Àdàkọ Gíráfù tí Àdàkọ Àpapọ̀ yìí dá lé lórí."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Gíga láti lò nígbà tí a bá ń gbé wọlé tàbí ṣàtúnṣe Àwọn Àdàkọ Gíráfù."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Ìtòlẹ́sẹẹsẹ Àwòrán láti lò nígbà tí a bá ń gbé wọlé tàbí ṣàtúnṣe Àwọn Àdàkọ Gíráfù."
 
@@ -6066,7 +6063,7 @@ msgstr "Àpẹẹrẹ Ọ̀rọ̀ Ìrọ́pò fún lílò gẹ́gẹ́ bí Orí 
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Àpẹẹrẹ Ọ̀rọ̀ (Regular Expression) láti báramu sí.<br>A kò <strong>GBỌ́DỌ̀</strong> fi '/' tí ó ń sé mọ́ sí i!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Ìbú láti lò nígbà tí a bá ń gbé wọlé tàbí ṣàtúnṣe Àwọn Àdàkọ Gíráfù."
 
@@ -7099,7 +7096,7 @@ msgstr "Orúkọ Ìyàtọ̀ ti ẹgbẹ́ tí olùlò gbọ́dọ̀ jẹ́ ọm
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Ṣé o fẹ́ máa yọ àwọn ìgòkè àìlẹ́tọ̀ọ́ kúrò lórí àwọn àwòrán ìtọ́ka rẹ nígbà gbogbo? Tí ó bá rí bẹ́ẹ̀, yan ìgbà nísàlẹ̀."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "Ímeèlì"
 
@@ -9391,7 +9388,7 @@ msgstr "Kò Sí Àwọn Ẹ̀rọ Tí Ó Báramu"
 msgid "No Tree Creation Criteria"
 msgstr "Kò Sí Àwọn Ìlànà Ìṣẹ̀dá Igi"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Kò Rí I"
 
@@ -9447,8 +9444,7 @@ msgid "Type"
 msgstr "Irú"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Àìmọ̀"
 
@@ -11748,7 +11744,7 @@ msgstr "Àdàkọ Àtẹ àwòrán Tuntun: %s"
 msgid "Package Files"
 msgstr "Àwọn Fáìlì Páàkẹ́ẹ̀tì"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Kò Yí Padà"
 
@@ -11885,7 +11881,7 @@ msgstr "Àpẹẹrẹ bí a ṣe lè ṣètò àwọn àṣẹ àpò ni a fi hà
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Àwọn tábìlì èyíkéyìí tí àwọn àfikún bá dá sílẹ̀ lè ní ìṣòro tí a bá so wọ́n pọ̀ mọ́ àwọn tábìlì Pàtàkì Kadupul tí collation kò bá bára mu. Jọ̀wọ́ rí i dájú pé a yí ilé-ìkópamọ́ dátà rẹ padà sí 'utf8mb4_unicode_ci' nípa ṣíṣe èyí: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Olùkọ̀wé"
 
@@ -12168,7 +12164,7 @@ msgstr "Gba Ìrànlọ́wọ́"
 msgid "Get Started"
 msgstr "Bẹ̀rẹ̀"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Ojú-ewé Àkọ́kọ́"
 
@@ -12364,7 +12360,7 @@ msgstr "Kò rí àwọn àtẹ àwòrán olú-àdàkọ kankan fún Ẹ̀rọ À
 msgid "No templates were selected for import"
 msgstr "Kò sí àwọn àdàkọ tí a yàn fún ìkówọlé"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Kò Ṣe É Kọ Sí"
 
@@ -12857,7 +12853,7 @@ msgstr "Ìkìlọ̀"
 msgid "Web"
 msgstr "Wẹ́ẹ̀bù"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Ṣeé Kọ̀wé Sí"
 
@@ -14251,149 +14247,6 @@ msgstr "Àwọn Varbind"
 msgid "You must select at least one notification object."
 msgstr "O gbọ́dọ̀ yan ó kéré jù ohun ìfitọ́nilétí kan."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Gbẹ́kẹ̀lé Olùfọwọ́sí Lọ́nà Aládàáṣe"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Àwọn Àtúnṣe/Ìyàtọ̀"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Ṣàyẹ̀wò fáìlì ibi-ìpamọ́ àpò fún àwọn fáìlì tí ó yẹ kí ó wà kí o sì wá èyí tí ó sọnù"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Ẹ̀tọ́ Àdàkọ"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Ìsọ̀rí ẹ̀rọ"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Àwọn Ìyàtọ̀"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Àṣìṣe nínú Àpò"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Àṣìṣe: Ipa-ọ̀nà fáìlì tí kò tọ́."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Ìyàtọ̀ Fáìlì fún: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Orúkọ fáìlì"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Tí a bá ṣàmì sí i, Kadupul yóò Gbẹ́kẹ̀lé Olùfọwọ́sí láìfọwọ́ṣe fún èyí àti èyíkéyìí Àwọn Páàkẹ́ẹ̀tì ọjọ́ iwájú láti ọwọ́ òǹkọ̀wé yẹn."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Kó Àwọn Orúkọ Fáìlì Páàkẹ́ẹ̀tì Wọlé [ Tí a kò bá yan èyíkéyìí yóò kó gbogbo rẹ̀ wọlé, Ṣàmì láti kó wọlé ní àṣàyàn ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Kó Àwọn Àdàkọ Páàkẹ́ẹ̀tì Wọlé [ Tí a kò bá yan èyíkéyìí yóò kó gbogbo rẹ̀ wọlé, Ṣàmì láti kó wọlé ní àṣàyàn ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Láti lo Àfikún yìí, o gbọ́dọ̀ kọ́kọ́ ṣiṣẹ́ ìwé-àṣẹ <b><i class=\"deviceUp\">genkey.php</i></b> nínú fódà àfikún. Ní kété tí èyí bá parí, ìwọ yóò ní kọ́kọ́rọ́ gbogbo ènìyàn àti ti àdáni tí a lò láti fọwọ́ sí àwọn páàkẹ́ẹ̀tì rẹ."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Ìṣẹ̀dá Kọ́kọ́rọ́ Pọn Dandan Láti Lo Àfikún"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Fáìlì Ìkówọlé Páàkẹ́ẹ̀tì Abẹ́lé"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Àwọn Àìlólùtọ́jú"
-
-#: package_import.php
-msgid "Package"
-msgstr "Páàkẹ́ẹ̀tì"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Àlàyé Kíkún Àwọn Páàkẹ́ẹ̀tì"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Ìkówọlé Páàkẹ́ẹ̀tì"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "A Kò Rí Àlàyé Kọ́kọ́rọ́ Páàkẹ́ẹ̀tì"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Fáìlì XML Páàkẹ́ẹ̀tì Ti Bàjẹ́."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Rọ́pò Àwọn Àkọsílẹ̀ Ìníyelórí Àbá Orísun Dátà àti Àdàkọ Àtẹ àwòrán. Àwọn Àtẹ àwòrán àti Àwọn Orísun Dátà yóò gba àwọn orúkọ tuntun lẹ́yìn yálà Àtún-àtọ́ka Ìbéèrè Dátà kan tàbí nípa lílo ìṣiṣẹ́ Rọ́pò Àwọn Ìníyelórí Àbá tí a fi agbára mú."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Wo cacti.log fún àlàyé sí i. Ó ṣeé ṣe kí o ní àṣìṣe Kọ́kọ́rọ́ API tàbí kí a ti ba ìdìpọ̀ náà jẹ́, tàbí kí ipò náà máà sí"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Wo cacti.log fún àlàyé sí i. Ó ṣeé ṣe kí o ní àṣìṣe Kọ́kọ́rọ́ API tàbí kí a ti ba ìdìpọ̀ náà jẹ́, tàbí kí ipò náà máà sí."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Irú Àdàkọ"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Fáìlì *.xml.gz tó wà lórí ẹ̀rọ Àdúgbò rẹ láti Gbé Sókè àti Gbé Wọlé."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Ìgbéwọlé Ìdìpọ̀ %s Kùnà"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "A ti Gbé Ìdìpọ̀ %s Wọlé Ní Àṣeyọrí"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Àwọn fáìlì XML dà bí ẹni pé kò péye. Jọ̀wọ́ kàn sí olùkọ ìdìpọ̀"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Àwọn fáìlì XML fún ìdìpọ̀ náà kò sí"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Ìgbàsílẹ̀ tàbí ìfìdí múlẹ̀ ìdìpọ̀ \"%s\" kùnà"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Ìgbàsílẹ̀ tàbí ìfìdí múlẹ̀ ìdìpọ̀ kùnà"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Kò ṣeé ṣe láti ṣẹ̀dá fáìlì ìdìpọ̀ ìgbà díẹ̀."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "O kò ì Gbẹ́kẹ̀lé Olùkọ Ìdìpọ̀ yìí. Tí o bá fẹ́ gbé wọlé, ṣàmì sí àpótí Gbẹ́kẹ̀lé Olùkọ Fúnra Rẹ̀"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15158,127 +15011,6 @@ msgstr "Ipò Olùkó Dátà Òkèèrè:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "O ti wọ inú <a href=\"%s\"><b>Kadupul</b></a> báyìí. O lè tẹ̀lé àwọn ìgbésẹ̀ ìpilẹ̀ wọ̀nyí láti bẹ̀rẹ̀."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Àwọn Àdàkọ Tó Wà [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Yan Àdàkọ láti kó jáde sí XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Yan ọ̀nà láti gbé fáìlì XML tó jáde sí."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Àdàkọ Ẹ̀rọ láti Kó Jáde"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Fi Àwọn Ìgbẹ́kẹ̀lé Kún Un"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Ọ̀nà Ìṣètò Àbájáde"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Àbájáde sí Aṣàwárí (raw XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Àbájáde sí Aṣàwárí (nínú Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Fipamọ́ Fáìlì Ní Abẹ́lé"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Yan irú Àdàkọ tí o fẹ́ gbé jáde láti Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Àwọn àdàkọ kan gbẹ́kẹ̀lé àwọn ohun mìíràn nínú Kadupul láti ṣiṣẹ́ dáadáa. A gbà ọ́ níyànjú gidigidi láti yan àpótí yìí tàbí kí ìgbéwọlé náà kùnà."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "ÌKÌLỌ̀: A Pàdé Àwọn Àṣìṣe Ìgbéjáde. Tún Fèrèsé Aṣàwárí Sọ Dọ̀tun fún Ẹ̀kúnrẹ́rẹ́!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Kí ni o fẹ́ gbé jáde?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Àwọn ìgbẹ́kẹ̀lé"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "ÀṢÌṢE"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Àṣìṣe nínú Àdàkọ"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Ó Wà"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Kùnà láti wọlé sí àpò ìgbà díẹ̀, iṣẹ́ ìkówọlé ti wà ní pípa"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Orúkọ Fáìlì"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Kó Àwọn Fáìlì Wọlé [ Tí Àwọn Fáìlì bá sọnù, wá wọn kí o sì fi wọ́n sori ẹ̀rọ kí o tó lò ó ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Kó Àdàkọ Wọlé"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Kó Àwọn Àdàkọ Wọlé [ Tí a kò bá yan èyíkéyìí yóò kó gbogbo rẹ̀ wọlé, Ṣàmì láti kó wọlé ní àṣàyàn ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Ti pàdé: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Kò Ṣe É Kà"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Wo cacti.log fún àlàyé sí i, kí o sì ṣàyẹ̀wò fáìlì XML fún ìtòlẹ́sẹẹsẹ tó tọ́. Àwọn àlàyé àṣìṣe wà ní ìsàlẹ̀.<br><br><b>Àwọn Àṣìṣe:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Àwọn Ohun CDEF Kan kò ní gbé wọlé nítorí àṣìṣe ìgbéjáde! Kàn sí olùpèsè Àdàkọ fún ìgbéjáde tuntun."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Ìgbéwọlé Àdàkọ Yọrí Sí Rere."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Ìfìdí múlẹ̀ fáìlì XML Àdàkọ \"%s\" kùnà"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Tí Kò Pé: %d"
 
 #: tree.php
 msgid "Add Root Branch"

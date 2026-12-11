@@ -323,9 +323,8 @@ msgstr "Fant ingen grafer"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Ingen"
 
@@ -1483,7 +1482,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "La <strong>grafen</strong> være urørt."
 msgstr[1] "La alle <strong>grafer</strong> være urørt."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Ny"
 
@@ -1546,9 +1545,8 @@ msgid "Selected Data Template"
 msgstr "Valgt datamal"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
 
@@ -1556,8 +1554,7 @@ msgstr "Status"
 msgid "Supplemental Data Template Data"
 msgstr "Tilleggsdata for datamal"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Malnavn"
 
@@ -2634,7 +2631,7 @@ msgstr "Bare Kadupul-administratorer med installasjons-/oppgraderingsrettighet k
 msgid "There is an Installation or Upgrade in progress."
 msgstr "En installasjon eller oppgradering pågår."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versjon"
@@ -3265,7 +3262,7 @@ msgstr "Fant ikke dataspørringen under eksport.  Kjør databasereparasjonsskrip
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Feltet for datakildeelement inneholder en verdi som datakildeskjemaet ville avvist."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Datakildeprofil"
 
@@ -3436,7 +3433,7 @@ msgstr "Ved hver pollingsyklus utføres en reindeksering.  Veldig kostbart."
 msgid "Export Results"
 msgstr "Eksporter resultater"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Eksporter maler"
 
@@ -5294,7 +5291,7 @@ msgstr "Konsolideringsfunksjon"
 msgid "Consolidation Functions"
 msgstr "Konsolideringsfunksjoner"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Opprett ny fra mal"
 
@@ -5314,7 +5311,7 @@ msgstr "Dataoppbevaring"
 msgid "Data Source Active"
 msgstr "Datakilde aktiv"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Overstyringer for datakilde"
 
@@ -5493,19 +5490,19 @@ msgstr "Type grafelement"
 msgid "Graph Options"
 msgstr "Grafvalg"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Høyde for grafmal"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Bildeformat for grafmal"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Bredde for grafmal"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Overstyringer for graf-/datamal"
 
@@ -5566,7 +5563,7 @@ msgstr "Hvor mange sifre skal RRDtool anta at etikettene på y-aksen har? Du må
 msgid "How many generations data is kept in the RRA."
 msgstr "Hvor mange generasjoner data som oppbevares i RRA-en."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Hvis dette er valgt, sletter Kadupul alle grafelementer fra både grafmalen og tilknyttede grafer som ikke er med i den importerte grafmalen."
 
@@ -5843,7 +5840,7 @@ msgstr "Skrivebeskyttet"
 msgid "Regular Expression Match"
 msgstr "Samsvar med regulært uttrykk"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Fjern foreldreløse grafelementer"
 
@@ -5855,7 +5852,7 @@ msgstr "Omordningstype"
 msgid "Reordering of Graphs."
 msgstr "Omordning av grafer."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Erstatt foreslåtte verdimønstre for dataspørring"
 
@@ -5963,7 +5960,7 @@ msgstr "SNMP v3-brukernavn for denne enheten."
 msgid "Scaling Options"
 msgstr "Skaleringsalternativer"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Velg datakildeprofilen.  Datakildeprofilen styrer pollingintervall, dataaggregering og oppbevaringspolicy for de resulterende datakildene."
 
@@ -6059,11 +6056,11 @@ msgstr "Feltnavnet som skal brukes for dette regelelementet."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Grafmalen denne aggregerte malen er basert på."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Høyden som skal brukes ved import eller oppdatering av grafmaler."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Bildeformatet som skal brukes ved import eller oppdatering av grafmaler."
 
@@ -6083,7 +6080,7 @@ msgstr "Erstatningsstrengmønsteret som skal brukes som treoverskrift.<br>Refere
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Strengmønsteret (regulært uttrykk) det skal samsvares mot.<br>Omsluttende '/' må <strong>IKKE</strong> oppgis!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Bredden som skal brukes ved import eller oppdatering av grafmaler."
 
@@ -7116,7 +7113,7 @@ msgstr "Distinguished Name for gruppen brukeren må være medlem av."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Vil du fjerne topper fra grafene dine med jevne mellomrom?  Hvis ja, velg hyppigheten nedenfor."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "E-post"
 
@@ -9408,7 +9405,7 @@ msgstr "Ingen samsvarende enheter"
 msgid "No Tree Creation Criteria"
 msgstr "Ingen kriterier for treopprettelse"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Ikke funnet"
 
@@ -9464,8 +9461,7 @@ msgid "Type"
 msgstr "Type"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Ukjent"
 
@@ -11765,7 +11761,7 @@ msgstr "Ny grafmal: %s"
 msgid "Package Files"
 msgstr "Pakkefiler"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Uendret"
 
@@ -11902,7 +11898,7 @@ msgstr "Et eksempel på hvordan du angir mappetillatelser vises her, men du må 
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Tabeller som opprettes av programtillegg, kan få problemer i forbindelse med Kadupuls kjernetabeller hvis sorteringen ikke samsvarer.   Sørg for at databasen endres til 'utf8mb4_unicode_ci' ved å kjøre følgende: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Forfatter"
 
@@ -12185,7 +12181,7 @@ msgstr "Få hjelp"
 msgid "Get Started"
 msgstr "Kom i gang"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Hjemmeside"
 
@@ -12381,7 +12377,7 @@ msgstr "Fant ingen malbaserte grafer for standardenheten"
 msgid "No templates were selected for import"
 msgstr "Ingen maler ble valgt for import"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Ikke skrivbar"
 
@@ -12874,7 +12870,7 @@ msgstr "Advarsel"
 msgid "Web"
 msgstr "Web"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Skrivbar"
 
@@ -14271,149 +14267,6 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "Du må velge minst ett varselobjekt."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Stol automatisk på signerer"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Endringer/forskjeller"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Sjekk pakkelagerfilen for filer som bør finnes, og finn den som mangler"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Opphavsrett"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Enhetsklasse"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Forskjeller"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Feil i pakke"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Feil: Ugyldig filbane."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Filforskjeller for: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Filnavn"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Hvis det er merket av, stoler Kadupul automatisk på signereren for denne og alle fremtidige pakker fra denne forfatteren."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Importer pakkefilnavn [ Hvis ingen er valgt, importeres alle; merk av for selektiv import ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Importer pakkemaler [ Hvis ingen er valgt, importeres alle; merk av for selektiv import ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "For å bruke dette programtillegget må du først kjøre skriptet <b><i class=\"deviceUp\">genkey.php</i></b> i programtilleggskatalogen.  Når det er gjort, har du en offentlig og en privat nøkkel som brukes til å signere pakkene dine."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Nøkkelgenerering kreves for å bruke programtillegg"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Lokal pakkeimportfil"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Foreldreløse"
-
-#: package_import.php
-msgid "Package"
-msgstr "Pakke"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Pakkedetaljer"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Pakkeimport"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Fant ikke nøkkelinformasjon for pakken"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "XML-filen for pakken er skadet."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Erstatt foreslåtte verdiposter for datakilde- og grafmaler.  Grafer og datakilder får nye navn etter enten en reindeksering av dataspørringen eller ved å bruke den tvungne prosessen for erstatning av foreslåtte verdier."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Se cacti.log for mer informasjon.  Det kan skyldes enten en API-nøkkelfeil eller at pakken er tuklet med, eller at plasseringen ikke er tilgjengelig"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Se cacti.log for mer informasjon.  Det kan skyldes enten en API-nøkkelfeil eller at pakken er tuklet med, eller at plasseringen ikke er tilgjengelig."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Maltype"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Filen *.xml.gz på din lokale maskin som skal lastes opp og importeres."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Import av pakken %s mislyktes"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Pakken %s ble importert"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "XML-filen ser ut til å være ugyldig.  Kontakt pakkeforfatteren"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "XML-filene for pakken finnes ikke"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Nedlasting eller validering av pakken \"%s\" mislyktes"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Nedlasting eller validering av pakken mislyktes"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Kan ikke opprette midlertidig pakkefil."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Du har ikke tillit til denne pakkeforfatteren.  Hvis du vil importere, merker du av for Stol automatisk på forfatter"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15191,127 +15044,6 @@ msgstr "Status for ekstern datainnsamler:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Du er nå logget inn i <a href=\"%s\"><b>Kadupul</b></a>. Du kan følge disse grunnleggende trinnene for å komme i gang."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Tilgjengelige maler [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Velg malen som skal eksporteres til XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Velg formatet den resulterende XML-filen skal ha."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Enhetsmal som skal eksporteres"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Inkluder avhengigheter"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Utdataformat"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Utdata til nettleseren (rå XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Utdata til nettleseren (i Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Lagre fil lokalt"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Velg maltypen du vil eksportere fra Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Noen maler er avhengige av andre elementer i Kadupul for å fungere som de skal. Det anbefales sterkt å merke av for dette, ellers kan den resulterende importen mislykkes."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "ADVARSEL: Det oppstod eksportfeil. Oppdater nettleservinduet for detaljer!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Hva vil du eksportere?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Avhengigheter"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "FEIL"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Feil i mal"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Finnes"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Kunne ikke få tilgang til den midlertidige mappen, importfunksjonen er deaktivert"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Filnavn"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Importer filer [ Hvis filer mangler, finn og installer dem før bruk ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Importer mal"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Importer maler [ Hvis ingen er valgt, importeres alle; merk av for selektiv import ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Oppfylt: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Ikke lesbar"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Se cacti.log for mer informasjon, og se gjennom XML-filen for riktig syntaks.  Feildetaljene vises nedenfor.<br><br><b>Feil:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Enkelte CDEF-elementer importeres ikke på grunn av en eksportfeil! Kontakt malleverandøren for en oppdatert eksport."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Malimporten lyktes."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Valideringen av mal-XML-filen \"%s\" mislyktes"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Uoppfylt: %d"
 
 #: tree.php
 msgid "Add Root Branch"

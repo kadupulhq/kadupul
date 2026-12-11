@@ -323,9 +323,8 @@ msgstr "کوئی گرافس نہیں ملے"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "کوئی نہیں"
 
@@ -1483,7 +1482,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "<strong>گراف</strong> کو بغیر چھیڑے چھوڑ دیں۔"
 msgstr[1] "تمام <strong>گرافس</strong> کو بغیر چھیڑے چھوڑ دیں۔"
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "نیا"
 
@@ -1546,9 +1545,8 @@ msgid "Selected Data Template"
 msgstr "منتخب شدہ Data Template"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "حیثیت"
 
@@ -1556,8 +1554,7 @@ msgstr "حیثیت"
 msgid "Supplemental Data Template Data"
 msgstr "اضافی Data Template ڈیٹا"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "ٹیمپلیٹ کا نام"
 
@@ -2634,7 +2631,7 @@ msgstr "اس وقت صرف Install/Upgrade اختیار رکھنے والے Kadu
 msgid "There is an Installation or Upgrade in progress."
 msgstr "ایک انسٹالیشن یا اپ گریڈ جاری ہے۔"
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "ورژن"
@@ -3265,7 +3262,7 @@ msgstr "برآمد کے دوران ڈیٹا کوئری نہیں ملی۔ شنا�
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "ڈیٹا سورس آئٹم فیلڈ میں ایسی قدر موجود ہے جسے ڈیٹا سورس فارم مسترد کر دے گا۔"
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "ڈیٹا سورس پروفائل"
 
@@ -3436,7 +3433,7 @@ msgstr "ہر پولنگ سائیکل میں ایک ری انڈیکس انجام 
 msgid "Export Results"
 msgstr "نتائج برآمد کریں"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "ٹیمپلیٹس برآمد کریں"
 
@@ -5294,7 +5291,7 @@ msgstr "کنسولیڈیشن فنکشن"
 msgid "Consolidation Functions"
 msgstr "کنسولیڈیشن فنکشنز"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "ٹیمپلیٹ سے نیا بنائیں"
 
@@ -5314,7 +5311,7 @@ msgstr "ڈیٹا برقرار رکھنے کی مدت"
 msgid "Data Source Active"
 msgstr "ڈیٹا سورس فعال ہے"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "ڈیٹا سورس اوور رائیڈز"
 
@@ -5493,19 +5490,19 @@ msgstr "گراف آئٹم کی قسم"
 msgid "Graph Options"
 msgstr "گراف کے اختیارات"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "گراف ٹیمپلیٹ کی اونچائی"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "گراف ٹیمپلیٹ امیج فارمیٹ"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "گراف ٹیمپلیٹ کی چوڑائی"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "گراف/ڈیٹا ٹیمپلیٹ اوور رائیڈز"
 
@@ -5566,7 +5563,7 @@ msgstr "RRDtool کو y-axis لیبلز کتنے ہندسوں کا فرض کرن�
 msgid "How many generations data is kept in the RRA."
 msgstr "RRA میں ڈیٹا کی کتنی نسلیں رکھی جاتی ہیں۔"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "اگر چیک ہو، تو Kadupul گراف ٹیمپلیٹ اور منسلک گرافس دونوں سے کوئی بھی ایسے گراف آئٹمز حذف کر دے گا جو درآمد کردہ گراف ٹیمپلیٹ میں شامل نہ ہوں۔"
 
@@ -5843,7 +5840,7 @@ msgstr "صرف پڑھنے کے لیے"
 msgid "Regular Expression Match"
 msgstr "ریگولر ایکسپریشن مماثلت"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "یتیم گراف آئٹمز ہٹائیں"
 
@@ -5855,7 +5852,7 @@ msgstr "دوبارہ ترتیب دینے کی قسم"
 msgid "Reordering of Graphs."
 msgstr "گرافس کی دوبارہ ترتیب۔"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Data Query مجوزہ قدر کے پیٹرنز تبدیل کریں"
 
@@ -5963,7 +5960,7 @@ msgstr "اس ڈیوائس کے لیے SNMP v3 صارف نام۔"
 msgid "Scaling Options"
 msgstr "اسکیلنگ کے اختیارات"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Data Source Profile منتخب کریں۔ Data Source Profile نتیجے میں بننے والے Data Sources کے لیے پولنگ کا وقفہ، ڈیٹا ایگریگیشن اور برقراری کی پالیسی کو کنٹرول کرتا ہے۔"
 
@@ -6059,11 +6056,11 @@ msgstr "وہ فیلڈ نام جو اس قانون کے آئٹم کے لیے اس
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "وہ Graph Template جس پر یہ Aggregate Template مبنی ہے۔"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Graph Templates درآمد یا اپ ڈیٹ کرتے وقت استعمال کی جانے والی اونچائی۔"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Graph Templates درآمد یا اپ ڈیٹ کرتے وقت استعمال کیا جانے والا تصویری فارمیٹ۔"
 
@@ -6083,7 +6080,7 @@ msgstr "ٹری ہیڈر کے طور پر استعمال کے لیے تبدیلی
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "مطابقت جانچنے کے لیے سٹرنگ پیٹرن (ریگولر ایکسپریشن)۔<br>احاطہ کرنے والا '/' <strong>ہرگز نہیں</strong> دیا جانا چاہیے!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Graph Templates درآمد یا اپ ڈیٹ کرتے وقت استعمال کی جانے والی چوڑائی۔"
 
@@ -7116,7 +7113,7 @@ msgstr "اس گروپ کا Distinguished Name جس کی رکنیت صارف کے
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "کیا آپ وقتاً فوقتاً اپنے گرافس سے اسپائکس ہٹانا چاہتے ہیں؟ اگر ہاں، تو ذیل میں تعدد منتخب کریں۔"
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "ای میل"
 
@@ -9408,7 +9405,7 @@ msgstr "کوئی مطابقت پذیر ڈیوائسز نہیں"
 msgid "No Tree Creation Criteria"
 msgstr "ٹری بنانے کا کوئی معیار نہیں"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "نہیں ملا"
 
@@ -9464,8 +9461,7 @@ msgid "Type"
 msgstr "قسم"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "نامعلوم"
 
@@ -11765,7 +11761,7 @@ msgstr "نیا گراف ٹیمپلیٹ: %s"
 msgid "Package Files"
 msgstr "پیکیج فائلیں"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "غیر تبدیل شدہ"
 
@@ -11902,7 +11898,7 @@ msgstr "فولڈر کی اجازتیں سیٹ کرنے کی ایک مثال یہ
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "اگر کولیشن مماثل نہ ہو تو پلگ انز کے بنائے گئے کسی بھی ٹیبل کو Kadupul کے بنیادی ٹیبلز سے منسلک ہونے میں مسائل ہو سکتے ہیں۔ براہ کرم درج ذیل چلا کر یقینی بنائیں کہ آپ کا ڈیٹا بیس 'utf8mb4_unicode_ci' میں تبدیل ہو گیا ہے: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "مصنف"
 
@@ -12185,7 +12181,7 @@ msgstr "مدد حاصل کریں"
 msgid "Get Started"
 msgstr "شروع کریں"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "ہوم پیج"
 
@@ -12381,7 +12377,7 @@ msgstr "Default Device کے لیے کوئی ٹیمپلیٹ شدہ گرافس ن�
 msgid "No templates were selected for import"
 msgstr "درآمد کے لیے کوئی ٹیمپلیٹس منتخب نہیں کیے گئے"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "لکھنے کے قابل نہیں"
 
@@ -12874,7 +12870,7 @@ msgstr "انتباہ"
 msgid "Web"
 msgstr "ویب"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "لکھنے کے قابل"
 
@@ -14271,149 +14267,6 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "آپ کو کم از کم ایک نوٹیفکیشن آبجیکٹ منتخب کرنا ہوگا۔"
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "خودکار طور پر دستخط کنندہ پر بھروسہ کریں"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "تبدیلیاں/اختلافات"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "ان فائلوں کے لیے پیکج ریپوزٹری فائل چیک کریں جو موجود ہونی چاہئیں اور غائب فائل تلاش کریں"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "کاپی رائٹ"
-
-#: package_import.php
-msgid "Device class"
-msgstr "ڈیوائس کلاس"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "اختلافات"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "پیکج میں خرابی"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "خرابی: غلط فائل پاتھ۔"
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "فائل کے اختلافات برائے: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "فائل نام"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "اگر چیک ہو، تو Kadupul اس پیکج اور اس مصنف کے مستقبل کے کسی بھی پیکج کے لیے خودکار طور پر دستخط کنندہ پر بھروسہ کرے گا۔"
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "پیکج فائل نام درآمد کریں [ کوئی منتخب نہ ہونے پر سب درآمد ہوں گے، منتخب طور پر درآمد کرنے کے لیے چیک کریں ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "پیکج ٹیمپلیٹس درآمد کریں [ کوئی منتخب نہ ہونے پر سب درآمد ہوں گے، منتخب طور پر درآمد کرنے کے لیے چیک کریں ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "اس پلگ ان کو استعمال کرنے کے لیے، آپ کو پہلے پلگ ان ڈائریکٹری میں <b><i class=\"deviceUp\">genkey.php</i></b> اسکرپٹ چلانا ہوگا۔ ایک بار جب یہ مکمل ہو جائے، تو آپ کے پاس اپنے پیکجز پر دستخط کرنے کے لیے ایک عوامی اور نجی کلید ہوگی۔"
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "پلگ ان استعمال کرنے کے لیے کلید بنانا ضروری ہے"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "مقامی پیکج درآمد فائل"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "یتیم فائلیں (Orphans)"
-
-#: package_import.php
-msgid "Package"
-msgstr "پیکیج"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "پیکیجز کی تفصیلات"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "پیکیج درآمد"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "پیکیج کی کلیدی معلومات نہیں ملیں"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "پیکیج XML فائل خراب ہے۔"
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Data Source اور Graph Template مجوزہ قدر کے ریکارڈز تبدیل کریں۔ گرافس اور Data Sources یا تو Data Query Reindex کے بعد یا جبری Replace Suggested Values کے عمل کے ذریعے نئے نام اختیار کریں گے۔"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "مزید معلومات کے لیے cacti.log دیکھیں۔ ہو سکتا ہے کہ آپ کو API Key کی خرابی پیش آئی ہو یا پیکیج کے ساتھ چھیڑ چھاڑ کی گئی ہو، یا مقام دستیاب نہ ہو"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "مزید معلومات کے لیے cacti.log دیکھیں۔ ہو سکتا ہے کہ آپ کو API Key کی خرابی پیش آئی ہو یا پیکیج کے ساتھ چھیڑ چھاڑ کی گئی ہو، یا مقام دستیاب نہ ہو۔"
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "ٹیمپلیٹ کی قسم"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "اپ لوڈ اور درآمد کرنے کے لیے آپ کی مقامی مشین پر موجود *.xml.gz فائل۔"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "پیکیج %s کی درآمد ناکام ہو گئی"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "پیکیج %s کامیابی سے درآمد ہو گیا"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "XML فائلیں غلط معلوم ہوتی ہیں۔ براہ کرم پیکیج کے مصنف سے رابطہ کریں"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "پیکیج کے لیے XML فائلیں موجود نہیں ہیں"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "پیکیج \"%s\" کی ڈاؤن لوڈ یا توثیق ناکام ہو گئی"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "پیکیج کی ڈاؤن لوڈ یا توثیق ناکام ہو گئی"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "عارضی پیکیج فائل بنانے سے قاصر۔"
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "آپ نے اس Package Author پر اعتماد نہیں کیا ہے۔ اگر آپ درآمد کرنا چاہتے ہیں، تو Automatically Trust Author چیک باکس کو چیک کریں"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15191,127 +15044,6 @@ msgstr "ریموٹ ڈیٹا کلیکٹر کی حیثیت:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "آپ اب <a href=\"%s\"><b>Kadupul</b></a> میں لاگ ان ہو چکے ہیں۔ شروع کرنے کے لیے آپ ان بنیادی مراحل پر عمل کر سکتے ہیں۔"
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "دستیاب ٹیمپلیٹس [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "XML میں برآمد کرنے کے لیے ٹیمپلیٹ منتخب کریں۔"
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "وہ فارمیٹ منتخب کریں جس میں نتیجے میں آنے والی XML فائل آؤٹ پٹ کرنی ہے۔"
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "برآمد کرنے کے لیے ڈیوائس ٹیمپلیٹ"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "انحصار شامل کریں"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "آؤٹ پٹ فارمیٹ"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "براؤزر میں آؤٹ پٹ (خام XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "براؤزر میں آؤٹ پٹ (Kadupul کے اندر)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "فائل مقامی طور پر محفوظ کریں"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "اس ٹیمپلیٹ کی قسم منتخب کریں جسے آپ Kadupul سے برآمد کرنا چاہتے ہیں۔"
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "کچھ ٹیمپلیٹس صحیح طریقے سے کام کرنے کے لیے Kadupul میں موجود دیگر آئٹمز پر انحصار کرتے ہیں۔ پرزور سفارش کی جاتی ہے کہ آپ اس باکس کو منتخب کریں ورنہ نتیجے میں آنے والی درآمد ناکام ہو سکتی ہے۔"
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "انتباہ: برآمد کی خرابیوں کا سامنا ہوا۔ تفصیلات کے لیے براؤزر ونڈو ریفریش کریں!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "آپ کیا برآمد کرنا چاہیں گے؟"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "انحصار"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "خرابی"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "ٹیمپلیٹ میں خرابی"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "موجود ہے"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "عارضی فولڈر تک رسائی میں ناکامی، درآمد کی فعالیت غیر فعال ہے"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "فائل کا نام"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "فائلیں درآمد کریں [ اگر فائلیں غائب ہوں، تو استعمال کرنے سے پہلے تلاش کر کے انسٹال کریں ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "ٹیمپلیٹ درآمد کریں"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "ٹیمپلیٹس درآمد کریں [ کوئی منتخب نہ ہونے پر سب درآمد ہوں گے، منتخب طور پر درآمد کرنے کے لیے چیک کریں ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "ملا: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "پڑھنے کے قابل نہیں"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "مزید معلومات کے لیے cacti.log دیکھیں، اور درست نحو کے لیے XML فائل کا جائزہ لیں۔ خرابی کی تفصیلات ذیل میں دکھائی گئی ہیں۔<br><br><b>خرابیاں:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "برآمد کی خرابی کی وجہ سے کچھ CDEF آئٹمز درآمد نہیں ہوں گے! اپ ڈیٹ شدہ برآمد کے لیے ٹیمپلیٹ فراہم کنندہ سے رابطہ کریں۔"
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "ٹیمپلیٹ کی درآمد کامیاب رہی۔"
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "ٹیمپلیٹ XML فائل \"%s\" کی توثیق ناکام ہو گئی"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "ناپوری شدہ: %d"
 
 #: tree.php
 msgid "Add Root Branch"

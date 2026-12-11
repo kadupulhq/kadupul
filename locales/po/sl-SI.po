@@ -323,9 +323,8 @@ msgstr "Ni najdenih grafov"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Brez"
 
@@ -1513,7 +1512,7 @@ msgstr[1] "Pusti <strong>grafa</strong> nedotaknjena."
 msgstr[2] "Pusti vse <strong>grafe</strong> nedotaknjene."
 msgstr[3] "Pusti vse <strong>grafe</strong> nedotaknjene."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Novo"
 
@@ -1578,9 +1577,8 @@ msgid "Selected Data Template"
 msgstr "Izbrana predloga podatkov"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Stanje"
 
@@ -1588,8 +1586,7 @@ msgstr "Stanje"
 msgid "Supplemental Data Template Data"
 msgstr "Dodatni podatki predloge podatkov"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Ime predloge"
 
@@ -2668,7 +2665,7 @@ msgstr "Trenutno se lahko prijavijo samo skrbniki sistema Kadupul s pravico za n
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Poteka namestitev ali nadgradnja."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Različica"
@@ -3299,7 +3296,7 @@ msgstr "Podatkovna poizvedba ni bila najdena med izvozom.  Zaženite skript za p
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Polje elementa vira podatkov vsebuje vrednost, ki bi jo obrazec vira podatkov zavrnil."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Profil vira podatkov"
 
@@ -3470,7 +3467,7 @@ msgstr "V vsakem ciklu zbiranja se izvede ponovno indeksiranje.  Zelo drago."
 msgid "Export Results"
 msgstr "Izvozi rezultate"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Izvozi predloge"
 
@@ -5328,7 +5325,7 @@ msgstr "Funkcija konsolidacije"
 msgid "Consolidation Functions"
 msgstr "Funkcije konsolidacije"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Ustvari novo iz predloge"
 
@@ -5348,7 +5345,7 @@ msgstr "Hramba podatkov"
 msgid "Data Source Active"
 msgstr "Vir podatkov aktiven"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Preglasitve virov podatkov"
 
@@ -5527,19 +5524,19 @@ msgstr "Vrsta elementa grafa"
 msgid "Graph Options"
 msgstr "Možnosti grafov"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Višina predloge grafa"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Oblika slike predloge grafa"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Širina predloge grafa"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Preglasitve predlog grafov/podatkov"
 
@@ -5600,7 +5597,7 @@ msgstr "Koliko števk naj RRDtool predpostavi za oznake osi Y? Morda boste moral
 msgid "How many generations data is kept in the RRA."
 msgstr "Koliko generacij podatkov se hrani v RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Če je označeno, bo Kadupul izbrisal vse elemente grafov iz predloge grafa in povezanih grafov, ki niso vključeni v uvoženo predlogo grafa."
 
@@ -5877,7 +5874,7 @@ msgstr "Samo za branje"
 msgid "Regular Expression Match"
 msgstr "Ujemanje z regularnim izrazom"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Odstrani osirotele elemente grafov"
 
@@ -5889,7 +5886,7 @@ msgstr "Vrsta preurejanja"
 msgid "Reordering of Graphs."
 msgstr "Preurejanje grafov."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Zamenjaj vzorce predlaganih vrednosti podatkovne poizvedbe"
 
@@ -5997,7 +5994,7 @@ msgstr "Uporabniško ime SNMP v3 za to napravo."
 msgid "Scaling Options"
 msgstr "Možnosti merila"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Izberite profil vira podatkov.  Profil vira podatkov nadzira interval zbiranja, združevanje podatkov in pravilnik hrambe za nastale vire podatkov."
 
@@ -6093,11 +6090,11 @@ msgstr "Ime polja, ki se uporabi za ta element pravila."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Predloga grafa, na kateri temelji ta agregatna predloga."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Višina, ki se uporabi pri uvozu ali posodabljanju predlog grafov."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Oblika slike, ki se uporabi pri uvozu ali posodabljanju predlog grafov."
 
@@ -6117,7 +6114,7 @@ msgstr "Vzorec niza zamenjave za uporabo kot glava drevesa.<br>Na ujemanje se sk
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Vzorec niza (regularni izraz), s katerim se išče ujemanje.<br>Obdajajoče »/« <strong>NI</strong> dovoljeno podati!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Širina, ki se uporabi pri uvozu ali posodabljanju predlog grafov."
 
@@ -7150,7 +7147,7 @@ msgstr "Razločevalno ime skupine, katere član mora biti uporabnik."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Ali želite občasno odstranjevati konice z vaših grafov?  Če da, spodaj izberite pogostost."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "E-pošta"
 
@@ -9442,7 +9439,7 @@ msgstr "Ni ustreznih naprav"
 msgid "No Tree Creation Criteria"
 msgstr "Ni meril za ustvarjanje drevesa"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Ni najdeno"
 
@@ -9498,8 +9495,7 @@ msgid "Type"
 msgstr "Vrsta"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Neznano"
 
@@ -11799,7 +11795,7 @@ msgstr "Nova predloga grafa: %s"
 msgid "Package Files"
 msgstr "Datoteke paketa"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Nespremenjeno"
 
@@ -11936,7 +11932,7 @@ msgstr "Spodaj je prikazan primer nastavitve dovoljenj map, čeprav jih boste mo
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Vse tabele, ki jih ustvarijo vtičniki, imajo lahko težave s povezavo s tabelami jedra Kadupula, če se primerjava znakov ne ujema.   Zagotovite, da je vaša zbirka podatkov spremenjena v 'utf8mb4_unicode_ci', tako da zaženete naslednje: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Avtor"
 
@@ -12219,7 +12215,7 @@ msgstr "Poiščite pomoč"
 msgid "Get Started"
 msgstr "Začnite"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Domača stran"
 
@@ -12415,7 +12411,7 @@ msgstr "Za privzeto napravo ni bilo najdenih grafov na osnovi predlog"
 msgid "No templates were selected for import"
 msgstr "Za uvoz ni bila izbrana nobena predloga"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Ni zapisljivo"
 
@@ -12908,7 +12904,7 @@ msgstr "Opozorilo"
 msgid "Web"
 msgstr "Splet"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Zapisljivo"
 
@@ -14311,149 +14307,6 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "Izbrati morate vsaj en objekt obvestil."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Samodejno zaupaj podpisniku"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Spremembe/razlike"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "V datoteki repozitorija paketa preverite datoteke, ki bi morale obstajati, in poiščite manjkajočo"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Avtorske pravice"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Razred naprave"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Razlike"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Napaka v paketu"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Napaka: Neveljavna pot datoteke."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Razlike datotek za: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Ime datoteke"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Če je označeno, bo Kadupul samodejno zaupal podpisniku tega in vseh prihodnjih paketov tega avtorja."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Uvozi imena datotek paketa [ Če ni nič izbrano, se uvozi vse, označite za izbirni uvoz ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Uvozi predloge paketa [ Če ni nič izbrano, se uvozi vse, označite za izbirni uvoz ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Za uporabo tega vtičnika morate najprej zagnati skripto <b><i class=\"deviceUp\">genkey.php</i></b> v imeniku vtičnika.  Ko je to končano, boste imeli javni in zasebni ključ, ki se uporabljata za podpisovanje vaših paketov."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Za uporabo vtičnika je potrebna ustvaritev ključa"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Lokalna datoteka za uvoz paketa"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Sirote"
-
-#: package_import.php
-msgid "Package"
-msgstr "Paket"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Podrobnosti paketa"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Uvoz paketa"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Informacije o ključu paketa niso najdene"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Datoteka XML paketa je poškodovana."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Zamenjaj zapise predlaganih vrednosti predlog virov podatkov in grafov.  Grafi in viri podatkov bodo dobili nova imena po ponovnem indeksiranju podatkovne poizvedbe ali z uporabo vsiljenega postopka zamenjave predlaganih vrednosti."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Za več informacij glejte cacti.log.  Morda je prišlo do napake ključa API ali pa je bil paket ponarejen ali lokacija ni na voljo"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Za več informacij glejte cacti.log.  Morda je prišlo do napake ključa API ali pa je bil paket ponarejen ali lokacija ni na voljo."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Vrsta predloge"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Datoteka *.xml.gz na vašem lokalnem računalniku za nalaganje in uvoz."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Uvoz paketa %s ni uspel"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Paket %s je bil uspešno uvožen"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Datoteka XML je videti neveljavna.  Obrnite se na avtorja paketa"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Datoteke XML za paket ne obstajajo"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Prenos ali preverjanje paketa \"%s\" ni uspelo"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Prenos ali preverjanje paketa ni uspelo"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Začasne datoteke paketa ni mogoče ustvariti."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Temu avtorju paketa še niste zaupali.  Če želite uvoziti, označite potrditveno polje Samodejno zaupaj avtorju"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15257,127 +15110,6 @@ msgstr "Stanje oddaljenega zbiralnika podatkov:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Zdaj ste prijavljeni v <a href=\"%s\"><b>Kadupul</b></a>. Za začetek lahko sledite tem osnovnim korakom."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Razpoložljive predloge [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Izberite predlogo za izvoz v XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Izberite obliko, v kateri bo izpisana nastala datoteka XML."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Predloga naprave za izvoz"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Vključi odvisnosti"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Izhodna oblika"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Izpis v brskalnik (surov XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Izpis v brskalnik (znotraj Kadupula)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Shrani datoteko lokalno"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Izberite vrsto predloge, ki jo želite izvoziti iz Kadupula."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Nekatere predloge so za pravilno delovanje odvisne od drugih elementov v Kadupulu. Zelo priporočamo, da označite to polje, sicer lahko uvoz ne uspe."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "OPOZORILO: Prišlo je do napak pri izvozu. Osvežite okno brskalnika za podrobnosti!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Kaj želite izvoziti?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Odvisnosti"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "NAPAKA"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Napaka v predlogi"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Obstaja"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Dostop do začasne mape ni uspel, funkcija uvoza je onemogočena"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Ime datoteke"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Uvozi datoteke [ Če datoteke manjkajo, jih poiščite in namestite pred uporabo ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Uvozi predlogo"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Uvozi predloge [ Če ni nič izbrano, se uvozi vse, označite za izbirni uvoz ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Izpolnjeno: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Ni berljivo"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Za več informacij glejte cacti.log in preglejte datoteko XML za pravilno sintakso.  Podrobnosti napake so prikazane spodaj.<br><br><b>Napake:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Nekateri elementi CDEF se zaradi napake pri izvozu ne bodo uvozili! Za posodobljen izvoz se obrnite na ponudnika predloge."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Uvoz predloge je uspel."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Preverjanje datoteke XML predloge \"%s\" ni uspelo"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Neizpolnjeno: %d"
 
 #: tree.php
 msgid "Add Root Branch"

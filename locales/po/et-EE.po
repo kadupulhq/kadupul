@@ -323,9 +323,8 @@ msgstr "Graafikuid ei leitud"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Puudub"
 
@@ -1483,7 +1482,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Jäta <strong>graafik</strong> puutumata."
 msgstr[1] "Jäta kõik <strong>graafikud</strong> puutumata."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Uus"
 
@@ -1546,9 +1545,8 @@ msgid "Selected Data Template"
 msgstr "Valitud andmemall"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Olek"
 
@@ -1556,8 +1554,7 @@ msgstr "Olek"
 msgid "Supplemental Data Template Data"
 msgstr "Andmemalli lisaandmed"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Malli nimi"
 
@@ -2634,7 +2631,7 @@ msgstr "Praegu saavad sisse logida ainult Kadupul'i administraatorid, kellel on 
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Käimas on paigaldus või uuendus."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versioon"
@@ -3265,7 +3262,7 @@ msgstr "Andmepäringut ei leitud eksportimisel.  Tuvastamiseks käivita andmebaa
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Andmeallika kirje väli sisaldab väärtust, mille andmeallika vorm tagasi lükkaks."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Andmeallika profiil"
 
@@ -3436,7 +3433,7 @@ msgstr "Igal pollimistsüklil tehakse uuesti indekseerimine.  Väga kulukas."
 msgid "Export Results"
 msgstr "Ekspordi tulemused"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Ekspordi mallid"
 
@@ -5294,7 +5291,7 @@ msgstr "Konsolideerimisfunktsioon"
 msgid "Consolidation Functions"
 msgstr "Konsolideerimisfunktsioonid"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Loo mallist uus"
 
@@ -5314,7 +5311,7 @@ msgstr "Andmete säilitamine"
 msgid "Data Source Active"
 msgstr "Andmeallikas aktiivne"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Andmeallika ülekirjutused"
 
@@ -5493,19 +5490,19 @@ msgstr "Graafiku kirje tüüp"
 msgid "Graph Options"
 msgstr "Graafiku valikud"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Graafikumalli kõrgus"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Graafikumalli pildivorming"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Graafikumalli laius"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Graafiku-/andmemalli ülekirjutused"
 
@@ -5566,7 +5563,7 @@ msgstr "Mitu numbrit peaks RRDtool y-telje siltidele eeldama? Selle valiku kasut
 msgid "How many generations data is kept in the RRA."
 msgstr "Mitu põlvkonda andmeid RRA-s hoitakse."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Kui see on märgitud, kustutab Kadupul kõik graafiku kirjed nii graafikumallist kui ka seotud graafikutest, mida imporditud graafikumall ei sisalda."
 
@@ -5843,7 +5840,7 @@ msgstr "Kirjutuskaitstud"
 msgid "Regular Expression Match"
 msgstr "Regulaaravaldise vaste"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Eemalda orvuks jäänud graafiku kirjed"
 
@@ -5855,7 +5852,7 @@ msgstr "Ümberjärjestamise tüüp"
 msgid "Reordering of Graphs."
 msgstr "Graafikute ümberjärjestamine."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Asenda andmepäringu soovitatud väärtuste mustrid"
 
@@ -5963,7 +5960,7 @@ msgstr "Selle seadme SNMP v3 kasutajanimi."
 msgid "Scaling Options"
 msgstr "Skaleerimisvalikud"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Vali andmeallika profiil.  Andmeallika profiil juhib tekkivate andmeallikate pollimisintervalli, andmete agregeerimist ja säilitamispoliitikat."
 
@@ -6059,11 +6056,11 @@ msgstr "Selle reegli kirje jaoks kasutatav välja nimi."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Graafikumall, millel see koondmall põhineb."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Graafikumallide importimisel või uuendamisel kasutatav kõrgus."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Graafikumallide importimisel või uuendamisel kasutatav pildivorming."
 
@@ -6083,7 +6080,7 @@ msgstr "Puupäisena kasutatav asendussõne muster.<br>Sobitusele viitamiseks kas
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Sõne muster (regulaaravaldis), millega sobitada.<br>Ümbritsevaid '/' <strong>EI TOHI</strong> lisada!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Graafikumallide importimisel või uuendamisel kasutatav laius."
 
@@ -7116,7 +7113,7 @@ msgstr "Rühma eristusnimi, mille liige kasutaja peab olema."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Kas soovid oma graafikutelt piike perioodiliselt eemaldada?  Kui jah, vali allpool sagedus."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "E-post"
 
@@ -9408,7 +9405,7 @@ msgstr "Sobivaid seadmeid pole"
 msgid "No Tree Creation Criteria"
 msgstr "Puu loomise kriteeriume pole"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Ei leitud"
 
@@ -9464,8 +9461,7 @@ msgid "Type"
 msgstr "Tüüp"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Teadmata"
 
@@ -11765,7 +11761,7 @@ msgstr "Uus graafikumall: %s"
 msgid "Package Files"
 msgstr "Paketi failid"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Muutmata"
 
@@ -11902,7 +11898,7 @@ msgstr "Siin on näide kaustaõiguste määramisest, kuigi võib olla vaja seda 
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Pistikprogrammide loodud tabelitel võib esineda probleeme Kadupuli põhitabelitega sidumisel, kui kollatsioon ei ühti.   Palun veendu, et sinu andmebaas muudetakse kollatsiooniks 'utf8mb4_unicode_ci', käivitades järgmise: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Autor"
 
@@ -12185,7 +12181,7 @@ msgstr "Abi"
 msgid "Get Started"
 msgstr "Alusta"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Koduleht"
 
@@ -12381,7 +12377,7 @@ msgstr "Vaikeseadme jaoks ei leitud mallipõhiseid graafikuid"
 msgid "No templates were selected for import"
 msgstr "Importimiseks ei valitud ühtegi malli"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Ei ole kirjutatav"
 
@@ -12874,7 +12870,7 @@ msgstr "Hoiatus"
 msgid "Web"
 msgstr "Veeb"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Kirjutatav"
 
@@ -14271,149 +14267,6 @@ msgstr "Varbind'id"
 msgid "You must select at least one notification object."
 msgstr "Pead valima vähemalt ühe teavitusobjekti."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Usalda allkirjastajat automaatselt"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Muudatused/erinevused"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Kontrolli paketi hoidlafailist faile, mis peaksid olemas olema, ja leia puuduv"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Autoriõigus"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Seadme klass"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Erinevused"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Viga paketis"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Viga: kehtetu failitee."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Failide erinevused: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Failinimi"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Kui märgitud, usaldab Kadupul selle ja kõigi selle autori tulevaste pakettide allkirjastajat automaatselt."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Impordi paketi failinimed [ Ühegi valimata jätmine impordib kõik, märgi valikuliseks importimiseks ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Impordi paketi mallid [ Ühegi valimata jätmine impordib kõik, märgi valikuliseks importimiseks ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Selle pistikprogrammi kasutamiseks pead esmalt käivitama pistikprogrammi kataloogis skripti <b><i class=\"deviceUp\">genkey.php</i></b>.  Kui see on tehtud, on sul avalik ja privaatne võti, mida kasutatakse sinu pakettide allkirjastamiseks."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Pistikprogrammi kasutamiseks on vajalik võtmete genereerimine"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Kohaliku paketi impordifail"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Orvud"
-
-#: package_import.php
-msgid "Package"
-msgstr "Pakett"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Paketi üksikasjad"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Paketi import"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Paketi võtmeteavet ei leitud"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Paketi XML-fail on kahjustatud."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Asenda andmeallika ja graafikumalli soovitatud väärtuste kirjed.  Graafikud ja andmeallikad saavad uued nimed pärast kas andmepäringu uuesti indekseerimist või sunnitud soovitatud väärtuste asendamise protsessi kasutamist."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Lisateabe saamiseks vaata faili cacti.log.  Põhjuseks võib olla kas API-võtme viga, paketti on rikutud või asukoht ei ole saadaval"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Lisateabe saamiseks vaata faili cacti.log.  Põhjuseks võib olla kas API-võtme viga, paketti on rikutud või asukoht ei ole saadaval."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Malli tüüp"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Sinu kohalikus masinas asuv *.xml.gz fail üleslaadimiseks ja importimiseks."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Paketi %s import ebaõnnestus"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Pakett %s imporditi edukalt"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "XML-fail paistab olevat kehtetu.  Palun võta ühendust paketi autoriga"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Paketi XML-faile ei ole olemas"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Paketi \"%s\" allalaadimine või valideerimine ebaõnnestus"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Paketi allalaadimine või valideerimine ebaõnnestus"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Ajutist paketifaili ei saanud luua."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Sa ei ole selle paketi autorit usaldusväärseks märkinud.  Kui soovid importida, märgi ruut Usalda autorit automaatselt"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15191,127 +15044,6 @@ msgstr "Kaugandmekoguja olek:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Oled nüüd sisse logitud <a href=\"%s\"><b>Kadupuli</b></a>.  Alustamiseks võid järgida neid põhisamme."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Saadaolevad mallid [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Vali XML-i eksporditav mall."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Vali vorming, milles tulemuseks olev XML-fail väljastatakse."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Eksporditav seadme mall"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Kaasa sõltuvused"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Väljundvorming"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Väljasta brauserisse (toores XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Väljasta brauserisse (Kadupuli sees)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Salvesta fail lokaalselt"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Vali malli tüüp, mida soovid Kadupulist eksportida."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Mõned mallid sõltuvad nõuetekohaseks toimimiseks muudest Kadupuli üksustest. On tungivalt soovitatav see ruut märkida, vastasel juhul võib tulemuseks olev import ebaõnnestuda."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "HOIATUS: Ilmnes eksportimisvigu. Üksikasjade nägemiseks värskenda brauseri akent!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Mida soovid eksportida?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Sõltuvused"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "VIGA"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Viga mallis"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Eksisteerib"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Ajutisele kaustale juurdepääs ebaõnnestus, impordifunktsioon on keelatud"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Failinimi"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Impordi failid [ Kui faile puudub, leia ja paigalda need enne kasutamist ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Impordi mall"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Impordi mallid [ Ühegi valimata jätmine impordib kõik, märgi valikuliseks importimiseks ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Täidetud: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Ei ole loetav"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Lisateabe saamiseks vaata faili cacti.log ja kontrolli XML-faili süntaksit.  Vea üksikasjad on allpool.<br><br><b>Vead:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Mõned CDEF-i üksused ei impordi ekspordivea tõttu! Võta ühendust malli pakkujaga uuendatud ekspordi saamiseks."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Malli import õnnestus."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Malli XML-faili \"%s\" valideerimine ebaõnnestus"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Täitmata: %d"
 
 #: tree.php
 msgid "Add Root Branch"

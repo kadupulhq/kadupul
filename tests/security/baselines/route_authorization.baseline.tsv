@@ -264,6 +264,10 @@ platform_diagnostics_summary	legacy	Kadupul\Platform\Infrastructure\Symfony\Cont
 platform_help	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\HelpController::__invoke	imperative check in the action
 platform_installer	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\InstallerController::__invoke	imperative check in the action
 platform_logout_message	public	Kadupul\Platform\Infrastructure\Symfony\Controller\LogoutMessageController::__invoke	shown after logout; renders only the native logout presentation object
+platform_package_diff	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\TemplateImportController::diff	imperative check in the action
+platform_package_import	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\TemplateImportController::upload	imperative check in the action
+platform_package_import_confirm	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\TemplateImportController::confirm	imperative check in the action
+platform_package_import_legacy	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\LegacyTemplateExchangeController::__invoke	imperative check in the action
 platform_permission_denied	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\PermissionDeniedController::__invoke	imperative check in the action
 platform_rrd_check_legacy	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\LegacyRrdCheckController::__invoke	imperative check in the action
 platform_rrd_check_purge	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\RrdCheckPurgeController::__invoke	imperative check in the action
@@ -272,6 +276,11 @@ platform_rrd_cleaner	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\R
 platform_rrd_cleaner_action	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\RrdCleanerActionController::__invoke	imperative check in the action
 platform_rrd_cleaner_legacy	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\LegacyRrdCleanerController::__invoke	imperative check in the action
 platform_rrd_cleaner_rescan	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\RrdCleanerRescanController::__invoke	imperative check in the action
+platform_template_export	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\TemplateExportController::__invoke	imperative check in the action
+platform_template_export_legacy	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\LegacyTemplateExchangeController::__invoke	imperative check in the action
+platform_template_import	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\TemplateImportController::upload	imperative check in the action
+platform_template_import_confirm	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\TemplateImportController::confirm	imperative check in the action
+platform_template_import_legacy	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\LegacyTemplateExchangeController::__invoke	imperative check in the action
 presentation_aggregate_axes	legacy	Kadupul\Navigation\Infrastructure\Symfony\Controller\GraphPresentationController::__invoke	imperative check in the action
 presentation_aggregate_grid	legacy	Kadupul\Navigation\Infrastructure\Symfony\Controller\GraphPresentationController::__invoke	imperative check in the action
 presentation_aggregate_legend	legacy	Kadupul\Navigation\Infrastructure\Symfony\Controller\GraphPresentationController::__invoke	imperative check in the action

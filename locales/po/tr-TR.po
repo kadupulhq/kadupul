@@ -324,9 +324,8 @@ msgstr "Grafik Bulunamadı"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Yok"
 
@@ -1484,7 +1483,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "<strong>Grafiği</strong> dokunmadan bırakın."
 msgstr[1] "Tüm <strong>Grafikleri</strong> dokunmadan bırakın."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Yeni"
 
@@ -1547,9 +1546,8 @@ msgid "Selected Data Template"
 msgstr "Seçilmiş Veri Şablonu"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Durum"
 
@@ -1557,8 +1555,7 @@ msgstr "Durum"
 msgid "Supplemental Data Template Data"
 msgstr "Ek Veri Şablon Verileri"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Şablon Adı"
 
@@ -2635,7 +2632,7 @@ msgstr "Şu anda yalnızca Yükleme / Yükseltme ayrıcalıklarına sahip Kadupu
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Devam eden bir Kurulum veya Yükseltme var."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versiyon"
@@ -3266,7 +3263,7 @@ msgstr "Verme Sorgusu Verme sırasında bulunamadı. Lütfen tanımlamak için v
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Veri Kaynağı Öğesi alanı, Veri Kaynağı formunun reddedeceği bir değer tutuyor."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Veri Kaynağı Profili"
 
@@ -3437,7 +3434,7 @@ msgstr "Her yoklama döngüsünde, bir Yeniden İndeks yapılacaktır. Çok paha
 msgid "Export Results"
 msgstr "Dışa aktarma sonuçları"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Şablonları Dışa Aktar"
 
@@ -5295,7 +5292,7 @@ msgstr "Birleştirme İşlevi"
 msgid "Consolidation Functions"
 msgstr "Birleştirme İşlevleri"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Şablondan Yeni Yarat"
 
@@ -5315,7 +5312,7 @@ msgstr "Verilerin Saklanması"
 msgid "Data Source Active"
 msgstr "Veri Kaynağı Aktif"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Veri Kaynağı Profilleri"
 
@@ -5494,19 +5491,19 @@ msgstr "Grafik Öğe Türü"
 msgid "Graph Options"
 msgstr "Grafik Seçenekleri"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Grafik Şablon Yüksekliği"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Grafik Şablonu Resim Biçimi"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Grafik Şablon Genişliği"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Grafik Şablonu Seçenekleri"
 
@@ -5567,7 +5564,7 @@ msgstr "RRDtool, y ekseni etiketlerinin kaç basamak olduğunu varsaymalıdır? 
 msgid "How many generations data is kept in the RRA."
 msgstr "RRA'da kaç nesil veri tutulur."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "İşaretlenirse, Kadupul, hem Grafik Şablonundan hem de İçe Aktarılan Grafik Şablonunda bulunmayan ilişkili Grafiklerden Grafik Öğelerini siler."
 
@@ -5844,7 +5841,7 @@ msgstr "Sadece oku"
 msgid "Regular Expression Match"
 msgstr "Normal İfade Eşlemesi"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Artık Grafik Öğelerini Kaldır"
 
@@ -5856,7 +5853,7 @@ msgstr "Sipariş Türü"
 msgid "Reordering of Graphs."
 msgstr "Grafiklerin Yeniden Sıralanması."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Veri Sorgusu Önerilen Değer Kalıplarını Değiştir"
 
@@ -5964,7 +5961,7 @@ msgstr "Bu cihaz için SNMP v3 kullanıcı adı."
 msgid "Scaling Options"
 msgstr "Ölçeklendirme Seçenekleri"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Veri Kaynağı Profilini seçin. Veri Kaynağı Profili, ortaya çıkan Veri Kaynakları için yoklama aralığını, veri toplanmasını ve saklama ilkesini kontrol eder."
 
@@ -6060,11 +6057,11 @@ msgstr "Bu Kural Öğesi için kullanılacak Alan Adı."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Bu Toplam Şablonun dayandığı Grafik Şablonu."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Grafik Şablonları içe aktarılırken veya güncellenirken kullanılacak Yükseklik."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Tüm yeni Grafik Şablonları için kullanılacak varsayılan Görüntü Formatı."
 
@@ -6084,7 +6081,7 @@ msgstr "Ağaç Başlığı olarak kullanılacak Değiştirme Dizesi Kalıbı.<br
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Eşleştirilecek Dize Deseni (Normal İfade). <br> Çevreleyen '/' sağlanmalıdır <strong>DEĞİL</strong> gerekir!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Tüm yeni Grafik Şablonları için kullanılacak varsayılan Grafik Genişliği."
 
@@ -7117,7 +7114,7 @@ msgstr "Üyenin sahip olması gereken grubun ayırt edici adı."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Çivileri periyodik olarak grafiklerinizden çıkarmak ister misiniz? Eğer öyleyse, aşağıdaki frekansı seçin."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "E-posta"
 
@@ -9409,7 +9406,7 @@ msgstr "Eşleşen Cihaz Yok"
 msgid "No Tree Creation Criteria"
 msgstr "Ağaç Yaratma Kriteri Yok"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Bulunamadı"
 
@@ -9465,8 +9462,7 @@ msgid "Type"
 msgstr "Tip"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Bilinmeyen"
 
@@ -11766,7 +11762,7 @@ msgstr "Grafik [Şablon: %s]"
 msgid "Package Files"
 msgstr "Paket Dosyaları"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Değişemedi"
 
@@ -11903,7 +11899,7 @@ msgstr "Klasör izinlerini nasıl ayarlayacağınıza dair bir örnek burada gö
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Eklentiler tarafından oluşturulan tabloların, harmanlamanın eşleşmemesi durumunda Kadupul Core tablolarıyla ilgili sorunları olabilir. Lütfen aşağıdakileri çalıştırarak veritabanınızın 'utf8mb4_unicode_ci' olarak değiştirildiğinden emin olun: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Yazar"
 
@@ -12186,7 +12182,7 @@ msgstr "Yardım İste"
 msgid "Get Started"
 msgstr "Şimdi Başlayın"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Anasayfa"
 
@@ -12382,7 +12378,7 @@ msgstr "Varsayılan Cihaz için şablon grafik bulunamadı"
 msgid "No templates were selected for import"
 msgstr "İçe aktarma için şablon seçilmedi"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Yazılabilir değil"
 
@@ -12875,7 +12871,7 @@ msgstr "Uyarı"
 msgid "Web"
 msgstr "Web"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Yazılabilir"
 
@@ -14272,149 +14268,6 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "En az bir bildirim nesnesi seçmelisiniz."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "İmzalayana Otomatik Olarak Güven"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Değişiklikler/Farklar"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Bulunması gereken dosyalar için paket deposu dosyasını kontrol edin ve eksik olanı bulun"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Telif Hakkı"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Cihaz Kuralları"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Farklılıklar"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Pakette Hata"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Hata: Geçersiz dosya yolu."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Dosya Farklılıkları: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Dosya Adı"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "İşaretlenirse, Kadupul bu Paket ve o yazar tarafından oluşturulacak gelecekteki tüm Paketler için İmzalayana otomatik olarak Güvenir."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Paket Dosya Adlarını İçe Aktar [ Hiçbiri seçilmezse tümünü içe aktarır, seçmeli içe aktarmak için işaretleyin ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Paket Şablonlarını İçe Aktar [ Hiçbiri seçilmezse tümünü içe aktarır, seçmeli içe aktarmak için işaretleyin ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Bu Eklentiyi kullanabilmek için önce eklenti dizininde <b><i class=\"deviceUp\">genkey.php</i></b> betiğini çalıştırmanız gerekir. Bu tamamlandığında, paketlerinizi imzalamak için kullanılan bir ortak ve özel anahtarınız olacaktır."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Eklentiyi Kullanmak İçin Anahtar Oluşturma Gerekli"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Yerel Paket İçe Aktarma Dosyası"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Öksüz ve yetim"
-
-#: package_import.php
-msgid "Package"
-msgstr "Paket Dosyaları"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Paket Ayrıntıları"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "İçe Aktar"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Paket Anahtar Bilgileri Bulunamadı"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Paket XML Dosyası Hasarlı."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Veri Kaynağı ve Grafik Şablonu Önerilen Değer Kayıtlarını Değiştir. Grafikler ve Veri Kaynakları, bir Veri Sorgusu Yeniden Dizinlemesi sonrasında veya zorunlu Önerilen Değerleri Değiştir işlemi kullanılarak yeni adlar alacaktır."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Daha fazla bilgi için cacti.log dosyasına bakın. API Anahtarı hatası olmuş, paket kurcalanmış veya konum kullanılamıyor olabilir"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Daha fazla bilgi için cacti.log dosyasına bakın. API Anahtarı hatası olmuş, paket kurcalanmış veya konum kullanılamıyor olabilir."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Şablon Başlığı"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Yerel makinenizde bulunan ve Yüklenip İçe Aktarılacak *.xml.gz dosyası."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "%s Paketi İçe Aktarılamadı"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "%s Paketi Başarıyla İçe Aktarıldı"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "XML dosyaları geçersiz görünüyor. Lütfen paket yazarıyla iletişime geçin"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Paket için XML dosyaları mevcut değil"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "\"%s\" paketinin indirilmesi veya doğrulanması başarısız oldu"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Paket indirme veya doğrulama başarısız oldu"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Geçici paket dosyası oluşturulamıyor."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Bu Paket Yazarına Güvenmediniz. İçe aktarmak istiyorsanız Yazara Otomatik Olarak Güven onay kutusunu işaretleyin"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15192,127 +15045,6 @@ msgstr "Uzaktan Veri Toplayıcı Durumu:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Artık Kadupul'lere giriş <a href=\"%s\"><b>yaptınız</b></a>. Başlamak için bu temel adımları takip edebilirsiniz."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Mevcut Şablonlar [ %s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "XML'e dışa aktarılacak Şablonu seçin."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Sonuçta ortaya çıkan XML dosyasını çıktı almak için formatı seçin."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Verilecek Aygıt Şablonu"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Bağımlılıkları Dahil Et"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Çıkış biçimi"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Tarayıcıya Çıktı (ham XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Tarayıcıya Çıktı (Kadupul içinde)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Dosyayı Yerel Olarak Kaydet"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Kadupul'den vermek istediğiniz Şablon türünü seçin."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Bazı şablonlar, düzgün çalışması için Kadupul'deki diğer öğelere dayanır. Bu kutuyu seçmeniz şiddetle tavsiye edilir, aksi takdirde elde edilen içe aktarma başarısız olabilir."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "UYARI: Karşılaşılan Hataları Verin. Ayrıntılar için Tarayıcı Penceresini Yenile!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Ne ihraç etmek istiyorsunuz?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Bağımlılıkları Dahil Et"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "HATA"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Şablonda Hata"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Varoluş"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Geçici klasöre erişilemedi, içe aktarma işlevi devre dışı bırakıldı"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Dosya Adı"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Dosyaları İçe Aktar [ Dosyalar eksikse, kullanmadan önce bulun ve kurun ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Şablon içe aktar"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Şablonları İçe Aktar [ Hiçbiri seçilmezse tümünü içe aktarır, seçmeli içe aktarmak için işaretleyin ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Karşılanan: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Okunabilir Değil"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Daha fazla bilgi için cacti.log dosyasına bakın ve uygun sözdizimi açısından XML dosyasını inceleyin. Hata ayrıntıları aşağıda gösterilmiştir.<br><br><b>Hatalar:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Bir dışa aktarma hatası nedeniyle bazı CDEF Öğeleri içe aktarılmayacaktır! Güncellenmiş bir dışa aktarma için Şablon sağlayıcısıyla iletişime geçin."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Şablon İçe Aktarma Başarılı Oldu."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "\"%s\" Şablon XML dosyası doğrulaması başarısız oldu"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Karşılanmayan: %d"
 
 #: tree.php
 msgid "Add Root Branch"

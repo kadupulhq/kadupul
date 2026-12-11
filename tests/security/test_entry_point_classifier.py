@@ -1129,7 +1129,16 @@ def verify_native_session_firewall_pins():
         for path in paths + voter_paths:
             (root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(project / path, root / path)
-        voter_entries = {'app.php/utilities/rrd-cleaner': 'symfony:platform_rrd_cleaner',
+        voter_entries = {'app.php/templates/export': 'symfony:platform_template_export',
+                         'app.php/templates/export/legacy': 'symfony:platform_template_export_legacy',
+                         'app.php/templates/import': 'symfony:platform_template_import',
+                         'app.php/templates/import/confirm': 'symfony:platform_template_import_confirm',
+                         'app.php/templates/import/legacy': 'symfony:platform_template_import_legacy',
+                         'app.php/templates/packages': 'symfony:platform_package_import',
+                         'app.php/templates/packages/confirm': 'symfony:platform_package_import_confirm',
+                         'app.php/templates/packages/legacy': 'symfony:platform_package_import_legacy',
+                         'app.php/templates/packages/diff': 'symfony:platform_package_diff',
+                         'app.php/utilities/rrd-cleaner': 'symfony:platform_rrd_cleaner',
                          'app.php/utilities/rrd-cleaner/actions/{operation}': 'symfony:platform_rrd_cleaner_action',
                          'app.php/utilities/rrd-cleaner/rescan': 'symfony:platform_rrd_cleaner_rescan',
                          'app.php/utilities/rrd-cleaner/legacy': 'symfony:platform_rrd_cleaner_legacy',

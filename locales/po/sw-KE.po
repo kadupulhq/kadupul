@@ -323,9 +323,8 @@ msgstr "Hakuna Grafu Zilizopatikana"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Hakuna"
 
@@ -1483,7 +1482,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Acha <strong>Grafu</strong> bila kubadilishwa."
 msgstr[1] "Acha <strong>Grafu zote</strong> bila kubadilishwa."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Mpya"
 
@@ -1546,9 +1545,8 @@ msgid "Selected Data Template"
 msgstr "Kiolezo cha Data Kilichochaguliwa"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Hali"
 
@@ -1556,8 +1554,7 @@ msgstr "Hali"
 msgid "Supplemental Data Template Data"
 msgstr "Data ya Ziada ya Kiolezo cha Data"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Jina la Kiolezo"
 
@@ -2634,7 +2631,7 @@ msgstr "Wasimamizi wa Kadupul wenye haki ya Kusakinisha/Kuboresha pekee ndio wan
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Kuna Usakinishaji au Uboreshaji unaoendelea."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Toleo"
@@ -3265,7 +3262,7 @@ msgstr "Hoja ya Data haikupatikana wakati wa Kuhamisha. Tafadhali endesha hati y
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Uga wa Kipengee cha Chanzo cha Data una thamani ambayo fomu ya Chanzo cha Data ingeikataa."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Wasifu wa Chanzo cha Data"
 
@@ -3436,7 +3433,7 @@ msgstr "Kila mzunguko wa polling, Ufahirisi Upya utafanywa. Ni ghali sana."
 msgid "Export Results"
 msgstr "Hamisha Matokeo"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Hamisha Violezo"
 
@@ -5294,7 +5291,7 @@ msgstr "Kitendakazi cha Ujumuishaji"
 msgid "Consolidation Functions"
 msgstr "Vitendaji vya Uunganishaji"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Unda Mpya kutoka Kiolezo"
 
@@ -5314,7 +5311,7 @@ msgstr "Uhifadhi wa Data"
 msgid "Data Source Active"
 msgstr "Chanzo cha Data Kinatumika"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Ubatilishaji wa Chanzo cha Data"
 
@@ -5493,19 +5490,19 @@ msgstr "Aina ya Kipengee cha Grafu"
 msgid "Graph Options"
 msgstr "Chaguo za Grafu"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Kimo cha Kiolezo cha Grafu"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Umbizo la Picha la Kiolezo cha Grafu"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Upana wa Kiolezo cha Grafu"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Ubatilishaji wa Kiolezo cha Grafu/Data"
 
@@ -5566,7 +5563,7 @@ msgstr "Ni tarakimu ngapi RRDtool inapaswa kudhani lebo za mhimili wa y kuwa naz
 msgid "How many generations data is kept in the RRA."
 msgstr "Ni vizazi vingapi data huhifadhiwa katika RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Ikiwa imetiwa tiki, Kadupul itafuta Vipengee vyovyote vya Grafu kutoka Kiolezo cha Grafu na Grafu zinazohusishwa ambavyo havijajumuishwa katika Kiolezo cha Grafu kilicholetwa."
 
@@ -5843,7 +5840,7 @@ msgstr "Ya Kusoma Tu"
 msgid "Regular Expression Match"
 msgstr "Upatanisho wa Semi za Kawaida (Regular Expression)"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Ondoa Vipengee vya Grafu Vilivyobaki Pekee"
 
@@ -5855,7 +5852,7 @@ msgstr "Aina ya Kupanga Upya"
 msgid "Reordering of Graphs."
 msgstr "Kupanga Upya Grafu."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Badilisha Miundo ya Thamani Zilizopendekezwa za Hoja ya Data"
 
@@ -5963,7 +5960,7 @@ msgstr "Jina la mtumiaji la SNMP v3 kwa kifaa hiki."
 msgid "Scaling Options"
 msgstr "Chaguo za Kipimo"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Chagua Wasifu wa Chanzo cha Data.  Wasifu wa Chanzo cha Data hudhibiti muda wa kukusanya data, uunganishaji wa data, na sera ya uhifadhi kwa Vyanzo vya Data vinavyotokana."
 
@@ -6059,11 +6056,11 @@ msgstr "Jina la Sehemu litakalotumika kwa Kipengee hiki cha Kanuni."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Kiolezo cha Grafu ambacho Kiolezo hiki cha Jumlisho kinategemea."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Kimo kitakachotumika wakati wa kuleta au kusasisha Violezo vya Grafu."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Umbizo la Picha litakalotumika wakati wa kuleta au kusasisha Violezo vya Grafu."
 
@@ -6083,7 +6080,7 @@ msgstr "Muundo wa Mfuatano wa Kubadilisha wa kutumia kama Kichwa cha Mti.<br>Rej
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Muundo wa Mfuatano (Semi ya Kawaida) wa kulinganisha nao.<br>'/' inayofunga <strong>HAIFAI</strong> kutolewa!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Upana utakaotumika wakati wa kuleta au kusasisha Violezo vya Grafu."
 
@@ -7116,7 +7113,7 @@ msgstr "Distinguished Name ya kikundi ambacho mtumiaji lazima awe mwanachama wak
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Je, ungependa kuondoa vilele mara kwa mara kutoka kwenye grafu zako? Ikiwa ndivyo, chagua marudio hapa chini."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "Barua pepe"
 
@@ -9408,7 +9405,7 @@ msgstr "Hakuna Vifaa Vinavyolingana"
 msgid "No Tree Creation Criteria"
 msgstr "Hakuna Vigezo vya Kuunda Mti"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Haijapatikana"
 
@@ -9464,8 +9461,7 @@ msgid "Type"
 msgstr "Aina"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Haijulikani"
 
@@ -11765,7 +11761,7 @@ msgstr "Kiolezo Kipya cha Grafu: %s"
 msgid "Package Files"
 msgstr "Faili za Kifurushi"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Haijabadilishwa"
 
@@ -11902,7 +11898,7 @@ msgstr "Mfano wa jinsi ya kuweka ruhusa za folda umeonyeshwa hapa, ingawa huenda
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Majedwali yoyote yaliyoundwa na programu-jalizi yanaweza kuwa na matatizo yakiunganishwa na majedwali ya Msingi ya Kadupul ikiwa collation hailingani. Tafadhali hakikisha hifadhidata yako imebadilishwa kuwa 'utf8mb4_unicode_ci' kwa kuendesha yafuatayo: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Mwandishi"
 
@@ -12185,7 +12181,7 @@ msgstr "Pata Usaidizi"
 msgid "Get Started"
 msgstr "Anza"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Ukurasa wa Mwanzo"
 
@@ -12381,7 +12377,7 @@ msgstr "Hakuna grafu zenye violezo za Kifaa Chaguo-msingi zilizopatikana"
 msgid "No templates were selected for import"
 msgstr "Hakuna violezo vilivyochaguliwa kuletwa"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Haiandikiki"
 
@@ -12874,7 +12870,7 @@ msgstr "Onyo"
 msgid "Web"
 msgstr "Wavuti"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Inaandikika"
 
@@ -14271,149 +14267,6 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "Lazima uchague angalau kipengee kimoja cha arifa."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Mwamini Mtia Saini Kiotomatiki"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Mabadiliko/Tofauti"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Kagua faili ya hazina ya kifurushi kwa faili zinazopaswa kuwepo na utafute ile iliyokosekana"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Hakimiliki"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Daraja la kifaa"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Tofauti"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Hitilafu katika Kifurushi"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Hitilafu: Njia ya faili batili."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Tofauti za Faili kwa: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Jina la faili"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Ikiwa imetiwa tiki, Kadupul itamwamini Mtia Saini kiotomatiki kwa Kifurushi hiki na Vifurushi vyovyote vya baadaye vya mwandishi huyo."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Leta Majina ya Faili ya Kifurushi [ Hakuna kilichochaguliwa huleta zote, Weka tiki kuleta kwa kuchagua ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Leta Violezo vya Kifurushi [ Hakuna kilichochaguliwa huleta vyote, Weka tiki kuleta kwa kuchagua ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Ili kutumia Programu-jalizi hii, lazima kwanza uendeshe hati ya <b><i class=\"deviceUp\">genkey.php</i></b> katika saraka ya programu-jalizi. Mara tu hilo litakapokamilika, utakuwa na ufunguo wa umma na wa faragha unaotumika kutia saini vifurushi vyako."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Uundaji wa Ufunguo Unahitajika Ili Kutumia Programu-jalizi"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Faili ya Kuleta Kifurushi cha Ndani"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Zilizobaki Pekee (Orphans)"
-
-#: package_import.php
-msgid "Package"
-msgstr "Kifurushi"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Maelezo ya Vifurushi"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Uletaji wa Kifurushi"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Maelezo Muhimu ya Kifurushi Hayakupatikana"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Faili ya XML ya Kifurushi Imeharibika."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Badilisha Rekodi za Thamani Zilizopendekezwa za Chanzo cha Data na Kiolezo cha Grafu.  Grafu na Vyanzo vya Data vitachukua majina mapya baada ya Kuweka Faharasa Upya kwa Hoja ya Data au kwa kutumia mchakato wa kulazimishwa wa Badilisha Thamani Zilizopendekezwa."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Tazama cacti.log kwa maelezo zaidi.  Inaweza kuwa ulikuwa na hitilafu ya Ufunguo wa API au kifurushi kilichezewa, au eneo halipatikani"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Tazama cacti.log kwa maelezo zaidi.  Inaweza kuwa ulikuwa na hitilafu ya Ufunguo wa API au kifurushi kilichezewa, au eneo halipatikani."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Aina ya Kiolezo"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Faili ya *.xml.gz iliyoko kwenye mashine yako ya Ndani ya Kupakia na Kuleta."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Uletaji wa Kifurushi %s Umeshingikana"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Kifurushi %s Kimeletwa kwa Mafanikio"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Faili za XML zinaonekana kuwa si halali.  Tafadhali wasiliana na mwandishi wa kifurushi"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Faili za XML za kifurushi hazipo"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Upakuaji au uthibitishaji wa kifurushi \"%s\" umeshindikana"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Upakuaji au uthibitishaji wa kifurushi umeshindikana"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Imeshindwa kuunda faili ya muda ya kifurushi."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Hujamwamini Mwandishi huyu wa Kifurushi.  Ikiwa unataka kuleta, tia alama kwenye kisanduku cha Mwamini Mwandishi Kiotomatiki"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15191,127 +15044,6 @@ msgstr "Hali ya Kikusanyaji Data cha Mbali:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Sasa umeingia katika <a href=\"%s\"><b>Kadupul</b></a>. Unaweza kufuata hatua hizi za msingi ili kuanza."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Violezo Vinavyopatikana [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Chagua Kiolezo cha kuhamisha kwenda XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Chagua umbizo la kutoa faili ya XML inayotokana."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Kiolezo cha Kifaa cha Kuhamisha"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Jumuisha Vitegemezi"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Umbizo la Towe"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Towe kwenye Kivinjari (XML ghafi)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Towe kwenye Kivinjari (ndani ya Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Hifadhi Faili Ndani ya Kifaa"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Chagua aina ya Kiolezo unayotaka kuhamisha kutoka Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Baadhi ya violezo hutegemea vipengee vingine katika Kadupul ili kufanya kazi ipasavyo. Inapendekezwa sana uteue kisanduku hiki la sivyo uletaji unaotokana unaweza kushindwa."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "ONYO: Hitilafu za Kuhamisha Zimekutwa. Onyesha Upya Dirisha la Kivinjari kwa Maelezo!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Ungependa kuhamisha nini?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Vitegemezi"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "HITILAFU"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Hitilafu katika Kiolezo"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Ipo"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Imeshindwa kufikia folda ya muda, kipengele cha kuleta kimelemazwa"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Jina la Faili"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Leta Faili [ Ikiwa Faili zimekosekana, zitafute na uzisakinishe kabla ya kutumia ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Leta Kiolezo"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Leta Violezo [ Hakuna kilichochaguliwa huleta vyote, Weka tiki kuleta kwa kuchagua ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Imetimizwa: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Haisomeki"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Tazama cacti.log kwa maelezo zaidi, na ukague faili ya XML kwa sintaksia sahihi.  Maelezo ya hitilafu yanaonyeshwa hapa chini.<br><br><b>Hitilafu:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Baadhi ya Vipengee vya CDEF havitaletwa kutokana na hitilafu ya kuhamisha! Wasiliana na mtoa Kiolezo kwa uhamishaji uliosasishwa."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Uletaji wa Kiolezo Umefaulu."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Uthibitishaji wa faili ya XML ya Kiolezo \"%s\" umeshindikana"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Haikukidhiwa: %d"
 
 #: tree.php
 msgid "Add Root Branch"

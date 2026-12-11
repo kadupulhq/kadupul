@@ -113,7 +113,6 @@ lib/vdef.php	1	2
 link.php	1	1
 logout.php	1	1
 managers.php	4	9
-package_import.php	8	11
 poller.php	6	10
 poller_automation.php	2	9
 poller_boost.php	9	36
@@ -139,8 +138,6 @@ src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php	2	3
 src/Platform/Infrastructure/Legacy/Dbal/LegacyDatabaseCall.php	2	2
 src/Platform/Infrastructure/Legacy/Dbal/LegacyDatabaseConnection.php	1	4
 src/Platform/Infrastructure/Legacy/LegacyUpgradePluginLifecycle.php	2	2
-templates_export.php	2	3
-templates_import.php	4	7
 user_admin.php	6	13
 user_domains.php	3	8
 user_group_admin.php	8	14

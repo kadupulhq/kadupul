@@ -323,9 +323,8 @@ msgstr "Nenašli sa žiadne grafy"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Žiadne"
 
@@ -1498,7 +1497,7 @@ msgstr[0] "Nechať <strong>graf</strong> bez zmeny."
 msgstr[1] "Nechať všetky <strong>grafy</strong> bez zmeny."
 msgstr[2] "Nechať všetky <strong>grafy</strong> bez zmeny."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Nové"
 
@@ -1562,9 +1561,8 @@ msgid "Selected Data Template"
 msgstr "Vybraná šablóna dát"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Stav"
 
@@ -1572,8 +1570,7 @@ msgstr "Stav"
 msgid "Supplemental Data Template Data"
 msgstr "Doplnkové dáta šablóny dát"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Názov šablóny"
 
@@ -2651,7 +2648,7 @@ msgstr "V tomto čase sa môžu prihlásiť iba správcovia Kadupul s oprávnen�
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Prebieha inštalácia alebo aktualizácia."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Verzia"
@@ -3282,7 +3279,7 @@ msgstr "Dotaz na dáta sa pri exporte nenašiel.  Spustite skript na opravu data
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Pole položky zdroja dát obsahuje hodnotu, ktorú by formulár zdroja dát odmietol."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Profil zdroja dát"
 
@@ -3453,7 +3450,7 @@ msgstr "V každom cykle pollingu sa vykoná reindexovanie.  Veľmi náročné."
 msgid "Export Results"
 msgstr "Exportovať výsledky"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Exportovať šablóny"
 
@@ -5311,7 +5308,7 @@ msgstr "Konsolidačná funkcia"
 msgid "Consolidation Functions"
 msgstr "Konsolidačné funkcie"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Vytvoriť novú zo šablóny"
 
@@ -5331,7 +5328,7 @@ msgstr "Uchovávanie dát"
 msgid "Data Source Active"
 msgstr "Zdroj dát aktívny"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Prepísania zdroja dát"
 
@@ -5510,19 +5507,19 @@ msgstr "Typ položky grafu"
 msgid "Graph Options"
 msgstr "Možnosti grafov"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Výška šablóny grafu"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Formát obrázka šablóny grafu"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Šírka šablóny grafu"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Prepísania šablón grafov/dát"
 
@@ -5583,7 +5580,7 @@ msgstr "Koľko číslic má RRDtool predpokladať pre popisky osi Y? Túto možn
 msgid "How many generations data is kept in the RRA."
 msgstr "Koľko generácií dát sa v RRA uchováva."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Ak je zaškrtnuté, Kadupul odstráni všetky položky grafu zo šablóny grafu aj zo súvisiacich grafov, ktoré nie sú zahrnuté v importovanej šablóne grafu."
 
@@ -5860,7 +5857,7 @@ msgstr "Len na čítanie"
 msgid "Regular Expression Match"
 msgstr "Zhoda s regulárnym výrazom"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Odstrániť osirelé položky grafu"
 
@@ -5872,7 +5869,7 @@ msgstr "Typ zmeny poradia"
 msgid "Reordering of Graphs."
 msgstr "Zmena poradia grafov."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Nahradiť vzory navrhovaných hodnôt dotazu na dáta"
 
@@ -5980,7 +5977,7 @@ msgstr "Používateľské meno SNMP v3 pre toto zariadenie."
 msgid "Scaling Options"
 msgstr "Možnosti škálovania"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Vyberte profil zdroja dát.  Profil zdroja dát riadi interval pollingu, agregáciu dát a politiku uchovávania pre výsledné zdroje dát."
 
@@ -6076,11 +6073,11 @@ msgstr "Názov poľa, ktoré sa použije pre túto položku pravidla."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Šablóna grafu, na ktorej je táto agregovaná šablóna založená."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Výška použitá pri importe alebo aktualizácii šablón grafov."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Formát obrázka použitý pri importe alebo aktualizácii šablón grafov."
 
@@ -6100,7 +6097,7 @@ msgstr "Nahrádzajúci reťazcový vzor na použitie ako hlavička stromu.<br>Na
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Reťazcový vzor (regulárny výraz), s ktorým sa porovnáva.<br>Ohraničujúce '/' sa <strong>NESMÚ</strong> zadávať!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Šírka použitá pri importe alebo aktualizácii šablón grafov."
 
@@ -7133,7 +7130,7 @@ msgstr "Rozlišovacie meno skupiny, v ktorej musí byť používateľ členom."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Chcete pravidelne odstraňovať špičky z vašich grafov?  Ak áno, vyberte nižšie frekvenciu."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "E-mail"
 
@@ -9425,7 +9422,7 @@ msgstr "Žiadne zodpovedajúce zariadenia"
 msgid "No Tree Creation Criteria"
 msgstr "Žiadne kritériá vytvárania stromu"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Nenájdené"
 
@@ -9481,8 +9478,7 @@ msgid "Type"
 msgstr "Typ"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Neznáme"
 
@@ -11782,7 +11778,7 @@ msgstr "Nová šablóna grafu: %s"
 msgid "Package Files"
 msgstr "Súbory balíka"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Nezmenené"
 
@@ -11919,7 +11915,7 @@ msgstr "Tu je príklad nastavenia oprávnení priečinkov, hoci ho možno budete
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Všetky tabuľky vytvorené doplnkami môžu mať problémy s prepojením na základné tabuľky Kadupul, ak sa porovnávanie nezhoduje.   Uistite sa, že vaša databáza je zmenená na 'utf8mb4_unicode_ci' spustením nasledujúceho: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Autor"
 
@@ -12202,7 +12198,7 @@ msgstr "Získať pomoc"
 msgid "Get Started"
 msgstr "Začíname"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Domovská stránka"
 
@@ -12398,7 +12394,7 @@ msgstr "Nenašli sa žiadne grafy zo šablón pre predvolené zariadenie"
 msgid "No templates were selected for import"
 msgstr "Na import neboli vybrané žiadne šablóny"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Nezapisovateľné"
 
@@ -12891,7 +12887,7 @@ msgstr "Upozornenie"
 msgid "Web"
 msgstr "Web"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Zapisovateľné"
 
@@ -14291,149 +14287,6 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "Musíte vybrať aspoň jeden objekt oznámenia."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Automaticky dôverovať podpisovateľovi"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Zmeny/rozdiely"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Skontrolujte súbor úložiska balíka na súbory, ktoré by mali existovať, a nájdite ten, ktorý chýba"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Autorské práva"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Trieda zariadenia"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Rozdiely"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Chyba v balíku"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Chyba: Neplatná cesta k súboru."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Rozdiely súborov pre: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Názov súboru"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Ak je zaškrtnuté, Kadupul bude automaticky dôverovať podpisovateľovi pre tento a všetky budúce balíky od tohto autora."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Importovať názvy súborov balíka [ Ak nie je nič vybrané, importuje sa všetko, zaškrtnutím importujete selektívne ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Importovať šablóny balíka [ Ak nie je nič vybrané, importuje sa všetko, zaškrtnutím importujete selektívne ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Ak chcete tento doplnok používať, musíte najprv spustiť skript <b><i class=\"deviceUp\">genkey.php</i></b> v adresári doplnku.  Po dokončení budete mať verejný a súkromný kľúč používaný na podpisovanie vašich balíkov."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Na používanie doplnku je potrebné vygenerovať kľúč"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Lokálny importný súbor balíka"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Osirelé"
-
-#: package_import.php
-msgid "Package"
-msgstr "Balík"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Podrobnosti balíka"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Import balíka"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Informácie o kľúči balíka sa nenašli"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Súbor XML balíka je poškodený."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Nahradiť záznamy navrhovaných hodnôt zdroja dát a šablóny grafu.  Grafy a zdroje dát získajú nové názvy po opätovnom indexovaní dotazu na dáta alebo pomocou vynúteného procesu nahradenia navrhovaných hodnôt."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Ďalšie informácie nájdete v cacti.log.  Mohlo ísť o chybu kľúča API, balík mohol byť zmanipulovaný alebo umiestnenie nie je dostupné"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Ďalšie informácie nájdete v cacti.log.  Mohlo ísť o chybu kľúča API, balík mohol byť zmanipulovaný alebo umiestnenie nie je dostupné."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Typ šablóny"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Súbor *.xml.gz nachádzajúci sa na vašom lokálnom počítači na nahratie a import."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Import balíka %s zlyhal"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Balík %s bol úspešne importovaný"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Súbor XML sa zdá byť neplatný.  Kontaktujte autora balíka"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Súbory XML balíka neexistujú"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Stiahnutie alebo overenie balíka \"%s\" zlyhalo"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Stiahnutie alebo overenie balíka zlyhalo"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Nepodarilo sa vytvoriť dočasný súbor balíka."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Tomuto autorovi balíka ste nedôverovali.  Ak chcete importovať, zaškrtnite políčko Automaticky dôverovať autorovi"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15224,127 +15077,6 @@ msgstr "Stav vzdialeného zberača dát:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Teraz ste prihlásený do <a href=\"%s\"><b>Kadupul</b></a>. Na začiatok môžete postupovať podľa týchto základných krokov."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Dostupné šablóny [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Vyberte šablónu na export do XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Vyberte formát, v ktorom sa vypíše výsledný súbor XML."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Šablóna zariadenia na export"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Zahrnúť závislosti"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Výstupný formát"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Výstup do prehliadača (surové XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Výstup do prehliadača (v rámci Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Uložiť súbor lokálne"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Vyberte typ šablóny, ktorý chcete exportovať z Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Niektoré šablóny sa spoliehajú na iné položky v Kadupul, aby fungovali správne. Dôrazne sa odporúča toto políčko zaškrtnúť, inak môže import zlyhať."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "UPOZORNENIE: Vyskytli sa chyby exportu. Podrobnosti zobrazíte obnovením okna prehliadača!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Čo chcete exportovať?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Závislosti"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "CHYBA"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Chyba v šablóne"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Existuje"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Nepodarilo sa získať prístup k dočasnému priečinku, funkcia importu je zakázaná"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Názov súboru"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Importovať súbory [ Ak súbory chýbajú, vyhľadajte ich a nainštalujte pred použitím ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Importovať šablónu"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Importovať šablóny [ Ak nie je nič vybrané, importuje sa všetko, zaškrtnutím importujete selektívne ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Splnené: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Nie je čitateľné"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Ďalšie informácie nájdete v cacti.log a skontrolujte správnosť syntaxe súboru XML.  Podrobnosti chyby sú zobrazené nižšie.<br><br><b>Chyby:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Niektoré položky CDEF sa neimportujú kvôli chybe exportu! Kontaktujte poskytovateľa šablóny kvôli aktualizovanému exportu."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Import šablóny bol úspešný."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Overenie súboru XML šablóny \"%s\" zlyhalo"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Nesplnené: %d"
 
 #: tree.php
 msgid "Add Root Branch"

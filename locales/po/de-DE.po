@@ -333,9 +333,8 @@ msgstr "Kein Graph gefunden"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Nichts"
 
@@ -1493,7 +1492,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Lassen Sie die <strong>Grafik</strong> unberührt."
 msgstr[1] "Lassen Sie alle <strong>Grafiken</strong> unberührt."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Neu"
 
@@ -1556,9 +1555,8 @@ msgid "Selected Data Template"
 msgstr "Ausgewählte Datenvorlage"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
 
@@ -1566,8 +1564,7 @@ msgstr "Status"
 msgid "Supplemental Data Template Data"
 msgstr "Ergänzende Datenvorlagendaten"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Template Name"
 
@@ -2645,7 +2642,7 @@ msgstr "Derzeit dürfen sich nur Kadupul-Administratoren mit Installations-/Upgr
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Es ist eine Installation oder ein Upgrade im Gange."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Version"
@@ -3277,7 +3274,7 @@ msgstr "Datenabfrage beim Export nicht gefunden.  Bitte führen Sie das Datenban
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Das Datenquellenelement-Feld enthält einen Wert, den das Datenquellen-Formular ablehnen würde."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Datenquellenprofil"
 
@@ -3449,7 +3446,7 @@ msgstr "Bei jedem Pollingzyklus wird ein Re-Index durchgeführt.  Sehr teuer."
 msgid "Export Results"
 msgstr "Ergebnisse exportieren"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Vorlage exportieren"
 
@@ -5307,7 +5304,7 @@ msgstr "Konsolidierungsfunktion"
 msgid "Consolidation Functions"
 msgstr "Konsolidierungsfunktionen"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Neue aus Vorlage erstellen"
 
@@ -5327,7 +5324,7 @@ msgstr "Datenaufbewahrung"
 msgid "Data Source Active"
 msgstr "Datenquelle aktiv"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Datenquellen-Überschreibungen"
 
@@ -5506,19 +5503,19 @@ msgstr "Graph Element Typ"
 msgid "Graph Options"
 msgstr "Graph-Optionen"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Höhe der Diagrammvorlage"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Grafikvorlage Bildformat"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Diagrammvorlagenbreite"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Optionen für Diagrammvorlagen"
 
@@ -5579,7 +5576,7 @@ msgstr "Wie viele Ziffern sollte RRDtool annehmen, dass die Beschriftungen der y
 msgid "How many generations data is kept in the RRA."
 msgstr "Wie viele Generationen von Daten werden im RRA gespeichert."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Wenn dieses Kontrollkästchen aktiviert ist, löscht Kadupul alle Grafikelemente sowohl aus der Grafikvorlage als auch aus den zugehörigen Grafiken, die nicht in der importierten Grafikvorlage enthalten sind."
 
@@ -5856,7 +5853,7 @@ msgstr "Schreibgeschützt"
 msgid "Regular Expression Match"
 msgstr "Regulärer Ausdruck Treffer"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Verwaiste Grafikelemente entfernen"
 
@@ -5868,7 +5865,7 @@ msgstr "Reorder-Typ"
 msgid "Reordering of Graphs."
 msgstr "Neuordnung von Graphen."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Datenabfrage-Vorschlagswertmuster ersetzen"
 
@@ -5976,7 +5973,7 @@ msgstr "SNMPv3 Benutzername für dieses Endgerät."
 msgid "Scaling Options"
 msgstr "Skalierungsoptionen"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Wählen Sie das Datenquellenprofil aus.  Das Datenquellenprofil steuert das Abfrageintervall, die Datenaggregation und die Aufbewahrungsrichtlinie für die resultierenden Datenquellen."
 
@@ -6072,11 +6069,11 @@ msgstr "Der Feldname, der für dieses Regelelement verwendet werden soll."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Die Grafikvorlage, auf der diese Aggregatvorlage basiert."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Die Höhe, die beim Importieren oder Aktualisieren von Diagrammvorlagen verwendet werden soll."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Das Standardbildformat, das für alle neuen Grafikvorlagen verwendet werden soll."
 
@@ -6096,7 +6093,7 @@ msgstr "Das Ersetzungszeichenkettenmuster zur Verwendung als Baumüberschrift.<b
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Das Zeichenkettenmuster (regulärer Ausdruck), gegen das abgeglichen werden soll.<br>Umschließende '/' dürfen <strong>NICHT</strong> angegeben werden!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Die Standard-Diagrammbreite, die für alle neuen Diagrammvorlagen verwendet wird."
 
@@ -7129,7 +7126,7 @@ msgstr "Distinguished Name der Gruppe, zu der der Benutzer eine Mitgliedschaft h
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Möchten Sie regelmäßig Spikes aus Ihren Diagrammen entfernen?  Wenn ja, wählen Sie die untenstehende Frequenz."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "E-Mail"
 
@@ -9421,7 +9418,7 @@ msgstr "Keine passenden Geräte"
 msgid "No Tree Creation Criteria"
 msgstr "Keine Kriterien für die Erstellung von Bäumen"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Nicht gefunden"
 
@@ -9477,8 +9474,7 @@ msgid "Type"
 msgstr "Typ"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Unbekannt"
 
@@ -11779,7 +11775,7 @@ msgstr "Diagramm [Vorlage: %s]"
 msgid "Package Files"
 msgstr "Paketdateien"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "[Unverändert]"
 
@@ -11916,7 +11912,7 @@ msgstr "Ein Beispiel für das Festlegen von Ordnerrechten ist hier dargestellt, 
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Alle Tabellen, die von Plugins erstellt werden, können Probleme mit Kadupul Core Tabellen haben, wenn die Sortierung nicht übereinstimmt.   Bitte stellen Sie sicher, dass Ihre Datenbank auf'utf8mb4_unicode_ci' geändert wird, indem Sie Folgendes ausführen: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Autor"
 
@@ -12199,7 +12195,7 @@ msgstr "Hilfe erhalten"
 msgid "Get Started"
 msgstr "Jetzt loslegen"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Startseite"
 
@@ -12395,7 +12391,7 @@ msgstr "Es wurden keine Vorlagengrafiken für das Standardgerät gefunden"
 msgid "No templates were selected for import"
 msgstr "Für den Import wurden keine Vorlagen ausgewählt"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Nicht beschreibbar"
 
@@ -12888,7 +12884,7 @@ msgstr "Warnung"
 msgid "Web"
 msgstr "Web"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Schreibbar"
 
@@ -14285,149 +14281,6 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "Sie müssen mindestens ein Benachrichtigungsobjekt auswählen."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Signierer automatisch vertrauen"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Änderungen/Unterschiede"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Überprüfen Sie die Paket-Repository-Datei auf Dateien, die vorhanden sein sollten, und finden Sie die, die fehlt"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "rechts"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Geräteregeln"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Differenz"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Fehler im Paket"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Fehler: Ungültiger Dateipfad."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Dateidifferenzen für: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Dateiname"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Wenn diese Option aktiviert ist, vertraut Kadupul dem Unterzeichner automatisch für dieses und alle zukünftigen Pakete dieses Autors."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Paketdateinamen importieren [ Keine ausgewählt importiert alle, Aktivieren, um selektiv zu importieren]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Paketvorlagen importieren [ Keine ausgewählt importiert alle, Aktivieren, um selektiv zu importieren]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Um dieses Plugin verwenden zu können, müssen Sie zuerst das <b><i class=\"deviceUp\">Skript</i></b> genkey.php im Plugin-Verzeichnis ausführen.  Sobald dies abgeschlossen ist, haben Sie einen öffentlichen und privaten Schlüssel, mit dem Sie Ihre Pakete signieren."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Schlüsselgenerierung erforderlich, um das Plugin zu verwenden"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Paketdateien"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Waise"
-
-#: package_import.php
-msgid "Package"
-msgstr "Paketdateien"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Paketdateien"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Daten importieren"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Paketschlüsselinformationen nicht gefunden"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Paket-XML-Datei beschädigt."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Ersetzen Sie Datenquellen- und Diagrammvorlagen-Vorschlagswertdatensätze.  Diagramme und Datenquellen erhalten nach einer Neuindizierung der Datenabfrage oder mithilfe des erzwungenen Prozesses Vorgeschlagene Werte ersetzen neue Namen."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Weitere Informationen finden Sie im cacti.log.  Es könnte sein, dass Sie entweder einen API-Schlüsselfehler hatten oder das Paket gezähmt wurde oder der Speicherort nicht verfügbar ist"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Weitere Informationen finden Sie im cacti.log.  Es könnte sein, dass Sie entweder einen API-Schlüsselfehler hatten oder das Paket gezähmt wurde oder der Speicherort nicht verfügbar ist."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Überschrift des Templates"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Die Datei *.xml.gz auf Ihrem lokalen Computer zum Hochladen und Importieren."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Import des Pakets %s fehlgeschlagen"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Das Paket %s wurde erfolgreich importiert"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Die XML-Dateien scheinen ungültig zu sein.  Bitte kontaktieren Sie den Autor des Pakets"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Die XML-Dateien für das Paket sind nicht vorhanden"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Der Download oder die Validierung des Pakets \"%s\" ist fehlgeschlagen"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Der Paket-Download oder die Validierung ist fehlgeschlagen"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Temporäre Paketdatei konnte nicht erstellt werden."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Sie haben diesem Paketautor nicht vertraut.  Wenn Sie importieren möchten, aktivieren Sie das Kontrollkästchen Autor automatisch vertrauen"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15205,127 +15058,6 @@ msgstr "Status des entfernten Datensammlers:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Sie sind jetzt bei <a href=\"%s\"><b>Kadupul</b></a> angemeldet. Sie können diesen grundlegenden Schritten folgen, um zu beginnen."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Verfügbare Vorlagen[%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Wählen Sie die Vorlage für den Export nach XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Wählen Sie wie die resultierende XML Datei ausgegeben werden soll."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Gerätevorlage für den Export"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Abhängigkeiten einbeziehen"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Ausgabeformat"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Ausgabe an den Browser (XML Rohdaten)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Ausgabe im Browser (innerhalb Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Speichern als lokale Datei"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Wählen Sie den Vorlagentyp aus, den Sie aus Kadupul exportieren möchten."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Manche Schablonen sind auf andere Kadupul-Elemente angewiesen um korrekt zu funktionieren. Es wird dringend empfohlen, dass Sie diese Auswahlbox markieren. Ansonsten kann der resultierende Import-Vorgang fehlschlagen."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "WARNUNG: Exportfehler aufgetreten. Browserfenster für Details aktualisieren!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Was würden Sie gerne exportieren?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Abhängigkeiten einbeziehen"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "FEHLER"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Fehler in der Vorlage"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Existiert"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Der Zugriff auf den temporären Ordner ist fehlgeschlagen, die Importfunktionalität ist deaktiviert"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Dateiname"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Dateien importieren [ Wenn Dateien fehlen, suchen und installieren Sie sie vor der Verwendung ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Import Template"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Vorlagen importieren [ Keine ausgewählt importiert alle, Aktivieren, um selektiv zu importieren]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Erfüllt: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Nicht lesbar"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Weitere Informationen finden Sie im cacti.log und in der XML-Datei finden Sie die richtige Syntax.  Die Fehlerdetails sind unten dargestellt.<br><br><b>Fehler:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Einige CDEF-Elemente werden aufgrund eines Exportfehlers nicht importiert! Wenden Sie sich an den Vorlagenanbieter, um einen aktualisierten Export zu erhalten."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Der Vorlagenimport war erfolgreich."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Die Validierung der XML-Vorlagendatei \"%s\" ist fehlgeschlagen"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Nicht erfüllt: %d"
 
 #: tree.php
 msgid "Add Root Branch"

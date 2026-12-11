@@ -324,7 +324,7 @@ dynamic_include	./lib/html_tree.php:842	    include_once($config['library_path']
 dynamic_include	./lib/html_tree.php:843	    include_once($config['library_path'] . '/html_utility.php');
 dynamic_include	./lib/html_tree.php:85	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/import.php:16	    include_once($config['library_path'] . '/xml.php');
-dynamic_include	./lib/import.php:2369	    include_once($config['library_path'] . '/vdef.php');
+dynamic_include	./lib/import.php:2304	    include_once($config['library_path'] . '/vdef.php');
 dynamic_include	./lib/installer.php:3985	                include_once($upgrade_file);
 dynamic_include	./lib/mib_cache.php:42	        include_once($config['include_path'] . '/vendor/phpsnmp/mib_parser.php');
 dynamic_include	./lib/plugins.php:145	                        include_once($plugin_include);
@@ -471,7 +471,7 @@ dynamic_include	./reports_user.php:9	include_once($config['library_path'] . '/re
 dynamic_include	./script_server.php:348	            include_once($include_file);
 dynamic_include	./scripts/ss_netsnmp_lmsensors.php:26		include($config['base_path'] . '/lib/snmp.php');
 dynamic_include	./snmpagent_persist.php:164	            include($path_mibcache);
-dynamic_include	./src/Platform/Infrastructure/Legacy/InstallationConfiguration.php:148	        require $path;
+dynamic_include	./src/Platform/Infrastructure/Legacy/InstallationConfiguration.php:163	        require $path;
 dynamic_include	./tools/verify-offline.php:17	$kernel = require $root . '/config/bootstrap.php';
 host_header	./lib/html_utility.php:1126	    } elseif (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] != '') {
 host_header	./lib/html_utility.php:1127	        $srv_host = preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']);

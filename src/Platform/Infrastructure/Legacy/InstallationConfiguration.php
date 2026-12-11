@@ -8,6 +8,7 @@
 namespace Kadupul\Platform\Infrastructure\Legacy;
 
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use Kadupul\Platform\Infrastructure\Package\PackageVerifier;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 final class InstallationConfiguration implements LegacyConfiguration
@@ -117,6 +118,20 @@ final class InstallationConfiguration implements LegacyConfiguration
         }
 
         return rtrim($path, '/');
+    }
+
+    /**
+     * The package verifier, with the expanded-size limit lib/import.php uses:
+     * include/config.php may raise it with IMPORT_PACKAGE_MAX_EXPANDED_BYTES.
+     */
+    public function packageVerifier(): PackageVerifier
+    {
+        $this->load();
+        $limit = defined('IMPORT_PACKAGE_MAX_EXPANDED_BYTES') ? constant('IMPORT_PACKAGE_MAX_EXPANDED_BYTES') : null;
+        // lib/import.php casts the constant to an integer; a value that is not a number keeps the default.
+        $limit = is_numeric($limit) ? (int) $limit : PackageVerifier::DEFAULT_MAX_EXPANDED_BYTES;
+
+        return new PackageVerifier(maxExpandedBytes: $limit);
     }
 
     /**

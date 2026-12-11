@@ -323,9 +323,8 @@ msgstr "Jaantusyo Lama Helin"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Midna"
 
@@ -1483,7 +1482,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Ka tag <strong>Jaantuska</strong> sidii uu ahaa."
 msgstr[1] "Ka tag dhammaan <strong>Jaantusyada</strong> sidii ay ahaayeen."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Cusub"
 
@@ -1546,9 +1545,8 @@ msgid "Selected Data Template"
 msgstr "Qaab-dhismeedka Xogta ee La Doortay"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Xaaladda"
 
@@ -1556,8 +1554,7 @@ msgstr "Xaaladda"
 msgid "Supplemental Data Template Data"
 msgstr "Xogta Dheeriga ah ee Qaab-dhismeedka Xogta"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Magaca Qaab-dhismeedka"
 
@@ -2634,7 +2631,7 @@ msgstr "Kaliya Maamulayaasha Kadupul ee leh mudnaanta Rakibidda/Cusboonaysiinta 
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Waxaa socota Rakibid ama Casriyayn."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Nooca"
@@ -3265,7 +3262,7 @@ msgstr "Waydiinta Xogta lama helin intii lagu jiray Dhoofinta. Fadlan orod qoraa
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Meesha Shayga Isha Xogta waxay haysaa qiimo uu diidi lahaa foomka Isha Xogta."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Astaanta Isha Xogta"
 
@@ -3436,7 +3433,7 @@ msgstr "Wareeg kasta oo xog-ururin ah, Dib-u-tusmayn ayaa la samayn doonaa. Aad 
 msgid "Export Results"
 msgstr "Dhoofi Natiijooyinka"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Dhoofi Qaababka"
 
@@ -5294,7 +5291,7 @@ msgstr "Hawl-qabadka Isku-darka"
 msgid "Consolidation Functions"
 msgstr "Hawlaha Isku-darka Xogta"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Ka Abuur Mid Cusub Qaab-dhismeedka"
 
@@ -5314,7 +5311,7 @@ msgstr "Haynta Xogta"
 msgid "Data Source Active"
 msgstr "Isha Xogta oo Firfircoon"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Ka-gudubka Ilaha Xogta"
 
@@ -5493,19 +5490,19 @@ msgstr "Nooca Shayga Jaantuska"
 msgid "Graph Options"
 msgstr "Doorashooyinka Jaantuska"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Dhererka Qaab-dhismeedka Jaantuska"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Qaabka Sawirka ee Qaab-dhismeedka Jaantuska"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Ballaca Qaab-dhismeedka Jaantuska"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Ka-gudubka Qaab-dhismeedka Jaantuska/Xogta"
 
@@ -5566,7 +5563,7 @@ msgstr "Immisa godad ayay tahay in RRDtool u qaadato inay yihiin summadaha dhidi
 msgid "How many generations data is kept in the RRA."
 msgstr "Imisa jiil oo xog ah ayaa lagu hayaa RRA-ga."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Haddii la calaamadeeyo, Kadupul waxay tirtiri doontaa wax kasta oo ka mid ah Walxaha Jaantuska ee ku jira Qaabka Jaantuska iyo Jaantusyada la xiriira ee aan ku jirin Qaabka Jaantuska ee la soo dejiyay."
 
@@ -5843,7 +5840,7 @@ msgstr "La Akhrin Karo oo Keliya"
 msgid "Regular Expression Match"
 msgstr "Iswaafajinta Muujinta Caadiga ah (RegEx)"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Ka Saar Walxaha Jaantuska ee Agoonta ah"
 
@@ -5855,7 +5852,7 @@ msgstr "Nooca Dib-u-habaynta"
 msgid "Reordering of Graphs."
 msgstr "Dib-u-habaynta Jaantusyada."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Beddel Qaababka Qiimaha la Soo Jeediyay ee Weydiinta Xogta"
 
@@ -5963,7 +5960,7 @@ msgstr "Magaca isticmaalaha SNMP v3 ee qalabkan."
 msgid "Scaling Options"
 msgstr "Ikhtiyaarrada Qiyaasaynta"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Dooro Astaanta Isha Xogta. Astaanta Isha Xogta waxay maamushaa muddada u dhexeysa ururinta, isku-darka xogta, iyo siyaasadda haynta ee Ilaha Xogta ee ka soo baxa."
 
@@ -6059,11 +6056,11 @@ msgstr "Magaca Goobta ee loo adeegsan doono Walaxdan Xeerka."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Qaab-dhismeedka Jaantuska ee uu ku salaysan yahay Qaab-dhismeedkan la Isku Daray."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Dhererka la adeegsanayo marka la soo dejinayo ama la cusboonaysiinayo Qaab-dhismeedyada Jaantuska."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Qaabka Sawirka ee la adeegsanayo marka la soo dejinayo ama la cusboonaysiinayo Qaab-dhismeedyada Jaantuska."
 
@@ -6083,7 +6080,7 @@ msgstr "Qaabka Xargaha Beddelka ee loo isticmaalo Madaxa Geedka.<br>U tixraac Is
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Qaabka Xargaha (Regular Expression) ee la iswaafajinayo.<br>Xadka '/' waa in <strong>AAN</strong> la bixin!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Ballaca la adeegsanayo marka la soo dejinayo ama la cusboonaysiinayo Qaab-dhismeedyada Jaantuska."
 
@@ -7116,7 +7113,7 @@ msgstr "Magaca La Aqoonsan Karo (DN) ee kooxda ay tahay in isticmaaluhu xubin ka
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Ma rabtaa inaad si joogto ah jaantusyadaada uga saarto kororka degdegga ah? Haddii ay haa tahay, hoos ka dooro inta jeer."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "Iimaylka"
 
@@ -9408,7 +9405,7 @@ msgstr "Ma jiro Qalab is-waafaqaya"
 msgid "No Tree Creation Criteria"
 msgstr "Shuruudaha Abuurista Geedka Ma Jiraan"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Lama Helin"
 
@@ -9464,8 +9461,7 @@ msgid "Type"
 msgstr "Nooca"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Aan La Aqoon"
 
@@ -11765,7 +11761,7 @@ msgstr "Qaab-dhismeedka Jaantuska Cusub: %s"
 msgid "Package Files"
 msgstr "Faylasha Xirmada"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Aan isbeddelin"
 
@@ -11902,7 +11898,7 @@ msgstr "Tusaale ku saabsan sida loo dejiyo ogolaanshaha galka ayaa halkan lagu m
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Shax kasta oo ay abuureen plugins waxay yeelan kartaa dhibaatooyin la xiriira shaxaha Xudunta Kadupul haddii isbarbardhigga (collation) uusan isku mid ahayn. Fadlan hubi in kaydkaaga xogta (database) loo beddelay 'utf8mb4_unicode_ci' adigoo ordaya kuwan soo socda: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Qoraa"
 
@@ -12185,7 +12181,7 @@ msgstr "Hel Caawimo"
 msgid "Get Started"
 msgstr "Bilow"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Bogga Hore"
 
@@ -12381,7 +12377,7 @@ msgstr "Lama helin wax jaantusyo qaabaysan oo loogu talagalay Qalabka Caadiga ah
 msgid "No templates were selected for import"
 msgstr "Wax qaabab ah looma dooran soo dejinta"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Lama Qori Karo"
 
@@ -12874,7 +12870,7 @@ msgstr "Digniin"
 msgid "Web"
 msgstr "Web"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "La qori karo"
 
@@ -14271,149 +14267,6 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "Waa inaad doorataa ugu yaraan hal shay oo ogeysiis ah."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Si Toos ah u Aamin Saxeexaha"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Isbeddellada/Farqiyada"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Ka eeg faylka kaydka xirmada faylasha ay tahay inay jiraan oo hel kan maqan"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Xuquuqda daabacaadda"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Qaybta qalabka"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Farqiyada"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Cilad ku jirta Xirmada"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Cilad: Dariiqa faylku ma aha mid sax ah."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Farqiyada Faylka ee: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Magaca faylka"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Haddii la calaamadeeyo, Kadupul wuxuu si toos ah u Aamini doonaa Saxeexaha xidhmadan iyo wixii Xidhmooyin mustaqbal ah ee qoraagaas."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Soo deji Magacyada Faylasha Xirmada [ Haddii aan waxba la dooran waxaa la soo dejinayaa dhammaan, Calaamadeyso si aad u soo dejiso xulasho gaar ah ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Soo deji Qaab-dhismeedyada Xirmada [ Haddii aan waxba la dooran waxaa la soo dejinayaa dhammaan, Calaamadeyso si aad u soo dejiso xulasho gaar ah ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Si aad u isticmaasho Plugin-kan, waa inaad marka hore ku socodsiisaa qoraalka <b><i class=\"deviceUp\">genkey.php</i></b> galka plugin-ka dhexdiisa. Marka taasi dhammaato, waxaad heli doontaa fure guud iyo fure gaar ah oo loo isticmaalo in lagu saxeexo xirmooyinkaaga."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Soo-saarista Furaha ayaa Loo Baahan Yahay si Loo Isticmaalo Plugin-ka"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Faylka Soo Dejinta Xirmada Gudaha"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Kuwa go'doonsan"
-
-#: package_import.php
-msgid "Package"
-msgstr "Xirmo"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Faahfaahinta Xirmooyinka"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Soo Dejinta Xirmada"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Macluumaadka Furaha Xirmada Lama Helin"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Faylka XML ee Xirmada waa dhaawacmay."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Beddel Diiwaannada Qiimaha la Soo Jeediyay ee Isha Xogta iyo Qaab-dhismeedka Jaantuska. Jaantusyada iyo Ilaha Xogta waxay qaadan doonaan magacyo cusub ka dib dib-u-tusmaynta Weydiinta Xogta ama iyadoo la adeegsanayo habka qasabka ah ee Beddelidda Qiimaha la Soo Jeediyay."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Eeg cacti.log si aad u hesho macluumaad dheeraad ah. Waxay noqon kartaa inaad la kulantay khalad Furaha API, ama xirmada la farageliyay, ama goobta lama heli karo"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Eeg cacti.log si aad u hesho macluumaad dheeraad ah. Waxay noqon kartaa inaad qabtay cilad Fure API ah ama xirmada la farageliyay, ama goobtu aysan diyaar ahayn."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Nooca Qaab-dhismeedka"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Faylka *.xml.gz ee ku yaalla mishiinkaaga Gudaha si loo Geliyo loona Soo Dejiyo."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Soo Dejinta Xirmada %s Way Fashilantay"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Xirmada %s Si Guul Leh Ayaa Loo Soo Dejiyay"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Faylasha XML waxay u muuqdaan kuwo aan sax ahayn. Fadlan la xiriir qoraaga xirmada"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Faylasha XML ee xirmada ma jiraan"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Soo dejinta ama xaqiijinta xirmada \"%s\" way fashilantay"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Soo dejinta ama xaqiijinta xirmada way fashilantay"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Lama samayn karo faylka xirmada ku meel gaarka ah."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Ma aadan aaminin Qoraaga Xidhmadan. Haddii aad rabto inaad soo dejiso, calaamadee sanduuqa hubinta ee Si Toos ah u Aamin Qoraaga"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15191,127 +15044,6 @@ msgstr "Xaaladda Ururiyaha Xogta ee Fog:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Hadda waxaad ku soo gashay <a href=\"%s\"><b>Kadupul</b></a>. Waxaad raaci kartaa tallaabooyinkan aasaasiga ah si aad u bilowdo."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Qaab-dhismeedyada La Heli Karo [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Dooro Qaab-dhismeedka loo dhoofinayo XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Dooro qaabka loo soo saarayo faylka XML ee ka soo baxa."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Qaab-dhismeedka Qalabka la Dhoofinayo"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Ku dar Ku-tiirsanaanta"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Qaabka Soo-saarka"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "U soo saar Biraawsarka (XML cayriin ah)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "U soo saar Biraawsarka (gudaha Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Ku Kaydi Faylka Gudaha"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Dooro nooca Qaab-dhismeedka ee aad rabto inaad ka dhoofiso Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Qaab-dhismeedyada qaarkood waxay ku tiirsan yihiin waxyaabo kale oo ku jira Kadupul si ay si sax ah ugu shaqeeyaan. Waxaa si adag lagugula talinayaa inaad calaamadiso sanduuqan ama soo-dejinta ka dhalata way fashilmi kartaa."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "DIGNIIN: Khaladaad Dhoofin ah ayaa dhacay. Dib u cusbooneysii daaqadda biraawsarka si aad u aragto faahfaahinta!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Maxaad jeclaan lahayd inaad dhoofiso?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Ku-tiirsanaanta"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "KHALAD"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Khalad ayaa ku jira Qaab-dhismeedka"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Waa jiraa"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Lama geli karo galka ku-meelgaarka ah, shaqada soo-dejintu waa la joojiyey"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Magaca Faylka"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Soo Deji Faylasha [ Haddii faylal maqan yihiin, raadi oo rakib ka hor intaadan isticmaalin ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Soo Deji Qaab-dhismeedka"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Soo Deji Qaab-dhismeedyada [ Haddii aan waxba la xulan waxaa la soo dejinayaa dhammaan, Calaamadi si aad u soo dejiso kuwo la xushay ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "La buuxiyey: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Lama Akhriyi Karo"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Eeg cacti.log si aad u hesho macluumaad dheeraad ah, oo dib u eeg faylka XML si loo hubiyo qaab-dhismeedka saxda ah. Faahfaahinta khaladka waxaa lagu muujiyey hoos.<br><br><b>Khaladaadka:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Qaybaha CDEF qaar lama soo dejin doono khalad dhoofin awgiis! La xiriir bixiyaha Qaab-dhismeedka si aad u hesho dhoofin la cusbooneysiiyey."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Soo-dejinta Qaab-dhismeedku Way Guuleysatay."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Xaqiijinta faylka XML ee Qaab-dhismeedka \"%s\" way fashilantay"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Aan la buuxin: %d"
 
 #: tree.php
 msgid "Add Root Branch"

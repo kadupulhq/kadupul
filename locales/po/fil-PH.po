@@ -323,9 +323,8 @@ msgstr "Walang Nakitang Graph"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Wala"
 
@@ -1483,7 +1482,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Iwanang hindi ginagalaw ang <strong>Graph</strong>."
 msgstr[1] "Iwanang hindi ginagalaw ang lahat ng <strong>Graph</strong>."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Bago"
 
@@ -1546,9 +1545,8 @@ msgid "Selected Data Template"
 msgstr "Napiling Data Template"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Katayuan"
 
@@ -1556,8 +1554,7 @@ msgstr "Katayuan"
 msgid "Supplemental Data Template Data"
 msgstr "Karagdagang Data ng Data Template"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Pangalan ng Template"
 
@@ -2634,7 +2631,7 @@ msgstr "Mga Kadupul Administrator lamang na may Install/Upgrade privilege ang ma
 msgid "There is an Installation or Upgrade in progress."
 msgstr "May isinasagawang Installation o Upgrade."
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Bersyon"
@@ -3265,7 +3262,7 @@ msgstr "Hindi nakita ang Data Query habang nag-e-export.  Patakbuhin ang databas
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "May halaga ang field ng Data Source Item na tatanggihan ng Data Source form."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Profile ng Data Source"
 
@@ -3436,7 +3433,7 @@ msgstr "Sa bawat polling cycle, magsasagawa ng Re-Index.  Napakamahal."
 msgid "Export Results"
 msgstr "Mga Resulta ng Export"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Mag-export ng mga Template"
 
@@ -5294,7 +5291,7 @@ msgstr "Function ng Konsolidasyon"
 msgid "Consolidation Functions"
 msgstr "Mga Consolidation Function"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Lumikha ng Bago mula sa Template"
 
@@ -5314,7 +5311,7 @@ msgstr "Pagpapanatili ng Data"
 msgid "Data Source Active"
 msgstr "Aktibo ang Data Source"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Mga Override ng Data Source"
 
@@ -5493,19 +5490,19 @@ msgstr "Uri ng Graph Item"
 msgid "Graph Options"
 msgstr "Mga Opsyon sa Graph"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Taas ng Graph Template"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Image Format ng Graph Template"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Lapad ng Graph Template"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Mga Override ng Graph/Data Template"
 
@@ -5566,7 +5563,7 @@ msgstr "Ilang digit ang dapat ipalagay ng RRDtool para sa mga label ng y-axis? M
 msgid "How many generations data is kept in the RRA."
 msgstr "Ilang henerasyon ng data ang pinapanatili sa RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Kung naka-check, buburahin ng Kadupul ang anumang Graph Item mula sa Graph Template at mga kaugnay na Graph na hindi kasama sa na-import na Graph Template."
 
@@ -5843,7 +5840,7 @@ msgstr "Pagbasa Lamang"
 msgid "Regular Expression Match"
 msgstr "Tugma sa Regular Expression"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Alisin ang mga Orphaned na Graph Item"
 
@@ -5855,7 +5852,7 @@ msgstr "Uri ng Reorder"
 msgid "Reordering of Graphs."
 msgstr "Pag-aayos muli ng pagkakasunod-sunod ng mga Graph."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Palitan ang Data Query Suggested Value Patterns"
 
@@ -5963,7 +5960,7 @@ msgstr "SNMP v3 username para sa device na ito."
 msgid "Scaling Options"
 msgstr "Mga Opsyon sa Scaling"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Piliin ang Data Source Profile.  Kinokontrol ng Data Source Profile ang polling interval, ang data aggregation, at ang retention policy para sa mga nagreresultang Data Source."
 
@@ -6059,11 +6056,11 @@ msgstr "Ang Field Name na gagamitin para sa Rule Item na ito."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Ang Graph Template na pinagbabatayan ng Aggregate Template na ito."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Ang Taas na gagamitin kapag nag-i-import o nag-a-update ng mga Graph Template."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Ang Image Format na gagamitin kapag nag-i-import o nag-a-update ng mga Graph Template."
 
@@ -6083,7 +6080,7 @@ msgstr "Ang Replacement String Pattern na gagamitin bilang Tree Header.<br>Tukuy
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Ang String Pattern (Regular Expression) na ihahambing.<br>Ang nakapaligid na '/' ay <strong>HINDI</strong> dapat ibigay!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Ang Lapad na gagamitin kapag nag-i-import o nag-a-update ng mga Graph Template."
 
@@ -7116,7 +7113,7 @@ msgstr "Distinguished Name ng group na dapat kinabibilangan ng user."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Nais mo bang pana-panahong alisin ang mga spike mula sa iyong mga graph?  Kung oo, piliin ang dalas sa ibaba."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "Email"
 
@@ -9408,7 +9405,7 @@ msgstr "Walang Tumutugmang Device"
 msgid "No Tree Creation Criteria"
 msgstr "Walang Pamantayan sa Paglikha ng Tree"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Hindi Nakita"
 
@@ -9464,8 +9461,7 @@ msgid "Type"
 msgstr "Uri"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Hindi Alam"
 
@@ -11765,7 +11761,7 @@ msgstr "Bagong Graph Template: %s"
 msgid "Package Files"
 msgstr "Mga File ng Package"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Walang Pagbabago"
 
@@ -11902,7 +11898,7 @@ msgstr "Ipinapakita rito ang halimbawa kung paano magtakda ng mga pahintulot sa 
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Ang anumang table na nilikha ng mga plugin ay maaaring magkaroon ng mga isyu kaugnay ng mga Core table ng Kadupul kung hindi magkatugma ang collation.   Pakisiguro na nabago ang iyong database sa 'utf8mb4_unicode_ci' sa pamamagitan ng pagpapatakbo ng sumusunod: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "May-akda"
 
@@ -12185,7 +12181,7 @@ msgstr "Humingi ng Tulong"
 msgid "Get Started"
 msgstr "Magsimula"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Pangunahing Pahina"
 
@@ -12381,7 +12377,7 @@ msgstr "Walang nahanap na mga templated graph para sa Default na Device"
 msgid "No templates were selected for import"
 msgstr "Walang template na napili para i-import"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Hindi Maisusulat"
 
@@ -12874,7 +12870,7 @@ msgstr "Babala"
 msgid "Web"
 msgstr "Pang-web"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Maisusulat"
 
@@ -14271,149 +14267,6 @@ msgstr "Mga Varbind"
 msgid "You must select at least one notification object."
 msgstr "Dapat kang pumili ng kahit isang notification object."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Awtomatikong Pagkatiwalaan ang Lumagda"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Mga Pagbabago/Pagkakaiba"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Suriin ang package repository file para sa mga file na dapat umiiral at hanapin ang nawawala"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Karapatang-ari"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Klase ng Device"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Mga Pagkakaiba"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Error sa Package"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Error: Di-wastong path ng file."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Mga Pagkakaiba ng File para sa: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Pangalan ng File"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Kung may tsek, awtomatikong pagkakatiwalaan ng Kadupul ang Lumagda para sa Package na ito at sa anumang susunod na Package ng may-akdang iyon."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Mga Filename ng Pag-import ng Package [ Kung walang napili, ii-import lahat; lagyan ng tsek para pumili ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Mga Template ng Pag-import ng Package [ Kung walang napili, ii-import lahat; lagyan ng tsek para pumili ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Upang magamit ang Plugin na ito, dapat mo munang patakbuhin ang <b><i class=\"deviceUp\">genkey.php</i></b> na script sa plugin directory.  Kapag tapos na iyon, magkakaroon ka ng public at private key na ginagamit upang lagdaan ang iyong mga package."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Kailangan ang Key Generation upang Magamit ang Plugin"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Local na Package Import File"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Mga Orphan"
-
-#: package_import.php
-msgid "Package"
-msgstr "Pakete"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Mga Detalye ng Package"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Pag-import ng Package"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Hindi Nahanap ang Impormasyon ng Package Key"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Nasira ang XML File ng Package."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Palitan ang mga Suggested Value Record ng Data Source at Graph Template.  Magkakaroon ng mga bagong pangalan ang mga Graph at Data Source pagkatapos ng alinman sa Data Query Reindex o sa paggamit ng sapilitang proseso ng Replace Suggested Values."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Tingnan ang cacti.log para sa karagdagang impormasyon.  Maaaring may error sa API Key, nabago ang package nang walang pahintulot, o hindi available ang lokasyon"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Tingnan ang cacti.log para sa karagdagang impormasyon.  Maaaring may error sa API Key, nabago ang package nang walang pahintulot, o hindi available ang lokasyon."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Uri ng Template"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Ang *.xml.gz na file na nasa iyong Local na makina na ia-upload at i-import."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Nabigo ang Pag-import ng Package na %s"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Matagumpay na Na-import ang Package na %s"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Mukhang di-wasto ang XML file.  Mangyaring makipag-ugnayan sa may-akda ng package"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Walang XML file para sa package"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Nabigo ang pag-download o pagpapatunay ng package na \"%s\""
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Nabigo ang pag-download o pagpapatunay ng package"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Hindi makalikha ng pansamantalang package file."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Hindi mo pa Pinagkakatiwalaan ang May-akda ng Package na ito.  Kung nais mong mag-import, lagyan ng tsek ang Automatically Trust Author na checkbox"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15191,127 +15044,6 @@ msgstr "Katayuan ng Remote Data Collector:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Naka-login ka na ngayon sa <a href=\"%s\"><b>Kadupul</b></a>. Maaari mong sundin ang mga pangunahing hakbang na ito upang magsimula."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Mga Available na Template [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Piliin ang Template na ie-export sa XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Piliin ang format ng output ng resultang XML file."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Device Template na I-e-export"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Isama ang mga Dependency"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Format ng Output"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "I-output sa Browser (raw XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "I-output sa Browser (sa loob ng Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "I-save ang File nang Lokal"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Piliin ang uri ng Template na nais mong i-export mula sa Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Umaasa ang ilang template sa iba pang item sa Kadupul upang gumana nang maayos. Lubos na inirerekomendang piliin ang kahong ito o maaaring mabigo ang resultang pag-import."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "BABALA: May Nakitang mga Error sa Pag-export. I-refresh ang Browser Window para sa mga Detalye!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Ano ang nais mong i-export?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Mga Dependency"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "ERROR"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Error sa Template"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Umiiral"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Nabigong ma-access ang temporary folder, naka-disable ang functionality ng pag-import"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Pangalan ng File"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Mga Import File [ Kung may nawawalang File, hanapin at i-install bago gamitin ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "I-import ang Template"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Mga Import Template [ Kung walang napili, ii-import lahat; lagyan ng tsek para pumili ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Natugunan: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Hindi Mabasa"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Tingnan ang cacti.log para sa karagdagang impormasyon, at suriin ang XML file para sa wastong syntax.  Ipinapakita sa ibaba ang mga detalye ng error.<br><br><b>Mga Error:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Hindi ma-import ang ilang CDEF Item dahil sa error sa pag-export! Makipag-ugnayan sa provider ng Template para sa na-update na export."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Matagumpay ang Pag-import ng Template."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Nabigo ang pagpapatunay ng Template XML file na \"%s\""
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Hindi Natugunan: %d"
 
 #: tree.php
 msgid "Add Root Branch"

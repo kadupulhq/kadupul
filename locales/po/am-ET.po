@@ -323,9 +323,8 @@ msgstr "ምንም ግራፎች አልተገኙም"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "ምንም"
 
@@ -1483,7 +1482,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "<strong>ግራፉን</strong> እንዳለ ተው።"
 msgstr[1] "ሁሉንም <strong>ግራፎች</strong> እንዳሉ ተው።"
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "አዲስ"
 
@@ -1546,9 +1545,8 @@ msgid "Selected Data Template"
 msgstr "የተመረጠ የውሂብ አብነት"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: pollers.php templates_import.php user_admin.php user_group_admin.php
-#: utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "ሁኔታ"
 
@@ -1556,8 +1554,7 @@ msgstr "ሁኔታ"
 msgid "Supplemental Data Template Data"
 msgstr "ተጨማሪ የውሂብ አብነት ውሂብ"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "የአብነት ስም"
 
@@ -2634,7 +2631,7 @@ msgstr "በዚህ ጊዜ የመጫኛ/ማሻሻያ መብት ያላቸው የKad
 msgid "There is an Installation or Upgrade in progress."
 msgstr "በሂደት ላይ ያለ መጫን ወይም ማሻሻያ አለ።"
 
-#: include/auth.php include/global_settings.php package_import.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "ስሪት"
@@ -3265,7 +3262,7 @@ msgstr "በመላክ ጊዜ የውሂብ መጠይቅ አልተገኘም። እ�
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "የውሂብ ምንጭ ንጥል መስክ የውሂብ ምንጭ ቅጹ ውድቅ የሚያደርገውን እሴት ይዟል።"
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "የውሂብ ምንጭ መገለጫ"
 
@@ -3436,7 +3433,7 @@ msgstr "በእያንዳንዱ የፖሊንግ ዑደት፣ ዳግም ኢንዴ�
 msgid "Export Results"
 msgstr "ውጤቶችን ወደ ውጭ ላክ"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "አብነቶችን ወደ ውጭ ላክ"
 
@@ -5294,7 +5291,7 @@ msgstr "የማጠናከሪያ ተግባር"
 msgid "Consolidation Functions"
 msgstr "የማጠናከሪያ ተግባራት"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "ከአብነት አዲስ ፍጠር"
 
@@ -5314,7 +5311,7 @@ msgstr "የውሂብ ማቆያ"
 msgid "Data Source Active"
 msgstr "የውሂብ ምንጭ ንቁ ነው"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "የውሂብ ምንጭ መሻሪያዎች"
 
@@ -5493,19 +5490,19 @@ msgstr "የግራፍ ንጥል ዓይነት"
 msgid "Graph Options"
 msgstr "የግራፍ አማራጮች"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "የግራፍ አብነት ቁመት"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "የግራፍ አብነት ምስል ቅርጸት"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "የግራፍ አብነት ስፋት"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "የግራፍ/ውሂብ አብነት መሻሪያዎች"
 
@@ -5566,7 +5563,7 @@ msgstr "RRDtool የy-ዘንግ መሰየሚያዎች ስንት አሃዞች እ�
 msgid "How many generations data is kept in the RRA."
 msgstr "በRRA ውስጥ ውሂብ ለስንት ትውልዶች ይቀመጣል።"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "ከተመረጠ Kadupul ከገባው የግራፍ አብነት ውስጥ ያልተካተቱ ማናቸውንም የግራፍ ንጥሎች ከግራፍ አብነቱም ሆነ ከተያያዙ ግራፎች ይሰርዛል።"
 
@@ -5843,7 +5840,7 @@ msgstr "ተነባቢ ብቻ"
 msgid "Regular Expression Match"
 msgstr "መደበኛ አገላለጽ ማዛመድ"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "ወላጅ አልባ የግራፍ ንጥሎችን አስወግድ"
 
@@ -5855,7 +5852,7 @@ msgstr "የድጋሚ መደርደሪያ ዓይነት"
 msgid "Reordering of Graphs."
 msgstr "የግራፎች ድጋሚ መደርደር።"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "የውሂብ መጠይቅ የተጠቆመ እሴት ንድፎችን ተካ"
 
@@ -5963,7 +5960,7 @@ msgstr "ለዚህ መሣሪያ የSNMP v3 የተጠቃሚ ስም።"
 msgid "Scaling Options"
 msgstr "የመጠን ማስተካከያ አማራጮች"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "የውሂብ ምንጭ መገለጫውን ይምረጡ። የውሂብ ምንጭ መገለጫው ለሚፈጠሩት የውሂብ ምንጮች የመጠየቂያ ክፍተትን፣ የውሂብ ማጠቃለያን እና የማቆያ መመሪያን ይቆጣጠራል።"
 
@@ -6059,11 +6056,11 @@ msgstr "ለዚህ የደንብ ንጥል ጥቅም ላይ የሚውለው የመ
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "ይህ የጥምር አብነት የተመሰረተበት የግራፍ አብነት።"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "የግራፍ አብነቶችን ሲያስመጡ ወይም ሲያዘምኑ ጥቅም ላይ የሚውለው ቁመት።"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "የግራፍ አብነቶችን ሲያስመጡ ወይም ሲያዘምኑ ጥቅም ላይ የሚውለው የምስል ቅርጸት።"
 
@@ -6083,7 +6080,7 @@ msgstr "እንደ የዛፍ ራስጌ የሚያገለግል የምትክ ሕብ�
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "የሚዛመድበት የሕብረቁምፊ ንድፍ (መደበኛ አገላለጽ)።<br>የሚያቅፍ '/' መሰጠት <strong>የለበትም</strong>!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "የግራፍ አብነቶችን ሲያስመጡ ወይም ሲያዘምኑ ጥቅም ላይ የሚውለው ስፋት።"
 
@@ -7116,7 +7113,7 @@ msgstr "ተጠቃሚው አባልነት ሊኖረው የሚገባው የቡድ�
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "ከግራፎችዎ ስፓይኮችን በየጊዜው ማስወገድ ይፈልጋሉ? ከሆነ፣ ከታች ያለውን ድግግሞሽ ይምረጡ።"
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "ኢሜይል"
 
@@ -9408,7 +9405,7 @@ msgstr "ምንም የሚዛመዱ መሣሪያዎች የሉም"
 msgid "No Tree Creation Criteria"
 msgstr "ምንም የዛፍ መፍጠሪያ መስፈርቶች የሉም"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "አልተገኘም"
 
@@ -9464,8 +9461,7 @@ msgid "Type"
 msgstr "ዓይነት"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "ያልታወቀ"
 
@@ -11765,7 +11761,7 @@ msgstr "አዲስ የግራፍ አብነት: %s"
 msgid "Package Files"
 msgstr "የጥቅል ፋይሎች"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "ያልተለወጠ"
 
@@ -11902,7 +11898,7 @@ msgstr "የአቃፊ ፈቃዶችን እንዴት ማዘጋጀት እንደሚ�
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "መደርደሪያው ካልተዛመደ በተሰኪዎች የተፈጠሩ ማናቸውም ሰንጠረዦች ከ Kadupul Core ሰንጠረዦች ጋር ሲገናኙ ችግር ሊኖራቸው ይችላል። እባክዎ የሚከተለውን በማስኬድ ዳታቤዝዎ ወደ 'utf8mb4_unicode_ci' መቀየሩን ያረጋግጡ: "
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Author"
 msgstr "ደራሲ"
 
@@ -12185,7 +12181,7 @@ msgstr "እገዛ ያግኙ"
 msgid "Get Started"
 msgstr "ይጀምሩ"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "መነሻ ገጽ"
 
@@ -12381,7 +12377,7 @@ msgstr "ለነባሪ መሣሪያ ምንም በአብነት የተሠሩ ግራ�
 msgid "No templates were selected for import"
 msgstr "ለማስመጣት ምንም አብነቶች አልተመረጡም"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "ሊጻፍበት የማይችል"
 
@@ -12874,7 +12870,7 @@ msgstr "ማስጠንቀቂያ"
 msgid "Web"
 msgstr "ድር"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "ሊጻፍበት የሚችል"
 
@@ -14271,149 +14267,6 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "ቢያንስ አንድ የማሳወቂያ ነገር መምረጥ አለብዎት።"
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "ፈራሚውን በራስ-ሰር እመን"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "ለውጦች/ልዩነቶች"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "መኖር ያለባቸውን ፋይሎች ለማግኘት የጥቅል ማከማቻ ፋይሉን ይፈትሹ እና የጎደለውን ያግኙ"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "የቅጂ መብት"
-
-#: package_import.php
-msgid "Device class"
-msgstr "የመሣሪያ ክፍል"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "ልዩነቶች"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "በጥቅሉ ውስጥ ስህተት"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "ስህተት: ልክ ያልሆነ የፋይል መንገድ።"
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "የፋይል ልዩነቶች ለ: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "የፋይል ስም"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "ከተመረጠ Kadupul ለዚህ እና በዚያ ደራሲ ለሚቀርቡ ማናቸውም የወደፊት ጥቅሎች ፈራሚውን በራስ-ሰር ያምናል።"
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "የጥቅል ፋይል ስሞችን አስመጣ [ ምንም ካልተመረጠ ሁሉንም ያስመጣል፣ በምርጫ ለማስመጣት ምልክት ያድርጉ ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "የጥቅል አብነቶችን አስመጣ [ ምንም ካልተመረጠ ሁሉንም ያስመጣል፣ በምርጫ ለማስመጣት ምልክት ያድርጉ ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "ይህን ተሰኪ ለመጠቀም በመጀመሪያ በተሰኪው ማውጫ ውስጥ ያለውን <b><i class=\"deviceUp\">genkey.php</i></b> ስክሪፕት ማሄድ አለብዎት። ያ ከተጠናቀቀ በኋላ ጥቅሎችዎን ለመፈረም የሚያገለግል የህዝብ እና የግል ቁልፍ ይኖርዎታል።"
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "ተሰኪን ለመጠቀም ቁልፍ ማመንጨት ያስፈልጋል"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "አካባቢያዊ ጥቅል ማስመጫ ፋይል"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "ወላጅ አልባዎች"
-
-#: package_import.php
-msgid "Package"
-msgstr "ጥቅል"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "የጥቅሎች ዝርዝሮች"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "ጥቅል ማስመጣት"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "የጥቅል ቁልፍ መረጃ አልተገኘም"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "የጥቅል XML ፋይል ተጎድቷል።"
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "የውሂብ ምንጭ እና የግራፍ አብነት የተጠቆመ እሴት መዝገቦችን ተካ። ግራፎች እና የውሂብ ምንጮች ከውሂብ መጠይቅ ድጋሚ ማውጫ በኋላ ወይም የግዳጅ Replace Suggested Values ሂደትን በመጠቀም አዲስ ስሞችን ይይዛሉ።"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "ለተጨማሪ መረጃ cacti.log ን ይመልከቱ። የAPI ቁልፍ ስህተት አጋጥሞዎት ወይም ጥቅሉ ተነካክቶ ወይም አካባቢው ላይገኝ ይችላል"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "ለተጨማሪ መረጃ cacti.log ን ይመልከቱ። የAPI ቁልፍ ስህተት አጋጥሞዎት ወይም ጥቅሉ ተነካክቶ ወይም አካባቢው ላይገኝ ይችላል።"
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "የአብነት ዓይነት"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "ለመስቀል እና ለማስመጣት በአካባቢያዊ ማሽንዎ ላይ የሚገኘው *.xml.gz ፋይል።"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "የጥቅል %s ማስመጣት አልተሳካም"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "ጥቅል %s በተሳካ ሁኔታ ገብቷል"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "የXML ፋይሎቹ ልክ ያልሆኑ ይመስላሉ። እባክዎ የጥቅሉን ደራሲ ያግኙ"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "ለጥቅሉ የXML ፋይሎች የሉም"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "የጥቅል \"%s\" ማውረድ ወይም ማረጋገጫ አልተሳካም"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "የጥቅል ማውረድ ወይም ማረጋገጫ አልተሳካም"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "ጊዜያዊ የጥቅል ፋይል መፍጠር አልተቻለም።"
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "ይህን የጥቅል ደራሲ አላመኑትም። ማስመጣት ከፈለጉ፣ በራስ-ሰር ደራሲን እመን የሚለውን አመልካች ሳጥን ምልክት ያድርጉ"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
@@ -15191,127 +15044,6 @@ msgstr "የርቀት ውሂብ ሰብሳቢ ሁኔታ:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "አሁን ወደ <a href=\"%s\"><b>Kadupul</b></a> ገብተዋል። ለመጀመር እነዚህን መሠረታዊ ደረጃዎች መከተል ይችላሉ።"
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "የሚገኙ አብነቶች [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "ወደ XML የሚላከውን አብነት ይምረጡ።"
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "የሚወጣውን የ XML ፋይል የሚላክበትን ቅርጸት ይምረጡ።"
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "የሚላክ የመሣሪያ አብነት"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "ጥገኝነቶችን አካትት"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "የውጤት ቅርጸት"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "ውጤት ወደ አሳሽ (ጥሬ XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "ውጤት ወደ አሳሽ (በKadupul ውስጥ)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "ፋይልን በአካባቢያዊ ሁኔታ አስቀምጥ"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "ከKadupul ወደ ውጭ መላክ የሚፈልጉትን የአብነት ዓይነት ይምረጡ።"
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "አንዳንድ አብነቶች በትክክል ለመስራት በKadupul ውስጥ ባሉ ሌሎች ንጥሎች ላይ ይመሰረታሉ። ይህን ሳጥን እንዲመርጡ በጥብቅ ይመከራል አለበለዚያ ማስመጣቱ ላይሳካ ይችላል።"
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "ማስጠንቀቂያ: የመላክ ስህተቶች አጋጥመዋል። ለዝርዝሮች የአሳሽ መስኮቱን ያድሱ!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "ምን ወደ ውጭ መላክ ይፈልጋሉ?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "ጥገኝነቶች"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "ስህተት"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "በአብነቱ ውስጥ ስህተት"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "አለ"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "ጊዜያዊ አቃፊውን መድረስ አልተቻለም፣ የማስመጣት ተግባር ተቦዝኗል"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "የፋይል ስም"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "ፋይሎችን አስመጣ [ ፋይሎች ከጎደሉ ከመጠቀምዎ በፊት ያግኙ እና ይጫኑ ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "አብነት አስመጣ"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "አብነቶችን አስመጣ [ ምንም ካልተመረጠ ሁሉንም ያስመጣል፣ በምርጫ ለማስመጣት ምልክት ያድርጉ ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "ተሟልቷል: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "ሊነበብ የማይችል"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "ለተጨማሪ መረጃ cacti.log ን ይመልከቱ እና የXML ፋይሉን ለትክክለኛ አገባብ ይገምግሙ። የስህተት ዝርዝሮቹ ከታች ይታያሉ።<br><br><b>ስህተቶች:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "በመላክ ስህተት ምክንያት አንዳንድ የCDEF ንጥሎች አይመጡም! ለዘመነ መላክ የአብነት አቅራቢውን ያግኙ።"
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "የአብነት ማስመጣቱ ተሳክቷል።"
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "የአብነት XML ፋይል \"%s\" ማረጋገጫ አልተሳካም"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "ያልተሟላ: %d"
 
 #: tree.php
 msgid "Add Root Branch"

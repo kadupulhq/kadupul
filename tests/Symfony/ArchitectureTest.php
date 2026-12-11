@@ -243,6 +243,7 @@ final class ArchitectureTest extends TestCase
                 'src/Platform/Infrastructure/Legacy/LegacyInstallerClient.php',
                 'src/Platform/Infrastructure/Legacy/LegacyOperationalVerificationClient.php',
                 'src/Platform/Infrastructure/Legacy/OperationalVerificationProcess.php',
+                'src/Platform/Infrastructure/Legacy/LegacyTemplateExchangeWorker.php',
                 'src/Platform/Infrastructure/Legacy/LegacyRrdFileInventory.php',
                 'src/Platform/Infrastructure/Legacy/WebLegacyWorkerProcess.php',
                 'src/Alerting/Infrastructure/Legacy/LegacyNotificationDrain.php',

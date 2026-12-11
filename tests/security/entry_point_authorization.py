@@ -186,6 +186,7 @@ def has_feature_realm(entry):
     legacy = {'gprint_presets.php', 'vdef.php', 'cdef.php', 'automation_templates.php', 'automation_snmp.php', 'automation_networks.php', 'automation_devices.php', 'color_templates.php',
               'color_templates_items.php', 'aggregate_templates.php', 'host_templates.php',
               'color.php', 'links.php', 'data_input.php', 'rrdcheck.php', 'data_source_profiles.php', 'graph_templates_inputs.php',
+              'templates_export.php', 'templates_import.php', 'package_import.php',
               'data_queries.php', 'data_debug.php', 'rrdcleaner.php', 'spikekill.php'}
     prefixes = ('queue-inspection', 'graph-presentation', 'collection-references', 'function-references',
                 'template-dependencies', 'references', 'operations', 'report-plugin', 'usage',
@@ -196,6 +197,7 @@ def has_feature_realm(entry):
                 'inventory/device-templates', 'graphing/colors', 'links', 'data-inputs',
                 'utilities/rrd-check', 'utilities/rrd-cleaner', 'graphing/spike-removal', 'utilities/system', 'graphing/data-source-profiles', 'graphing/data-source-debug', 'graphing/graph-templates', 'management',
                 'templates/devices', 'templates/graphs', 'templates/data-sources', 'templates/aggregates',
+                'templates/export', 'templates/import', 'templates/packages',
                 'data-collection/queries', 'automation/snmp-options', 'automation/graph-rules',
                 'automation/tree-rules', 'automation/networks', 'utilities/notification-receivers',
                 'administration/users', 'administration/user-groups', 'administration/domains', 'automation/discovered-devices', 'data-collection/collectors', 'graphing/trees', 'utilities/rrd-candidates', 'utilities/snmp-objects', 'utilities/snmp-notifications', 'utilities/login-history', 'alerting')
