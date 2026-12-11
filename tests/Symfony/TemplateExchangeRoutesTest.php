@@ -465,7 +465,7 @@ final class TemplateExchangeRoutesTest extends TestCase
         self::assertSame([], $this->calls[0][6]);
         self::assertSame([], $this->staged());
         self::assertSame([], glob($this->directory . '/staging/*.claimed') ?: []);
-        self::assertStringContainsString('The Template Import Succeeded.', (string) $this->get('/templates/import?imported=1')->getContent());
+        self::assertStringContainsString('<output>The Template Import Succeeded.</output>', (string) $this->get('/templates/import?imported=1')->getContent());
         self::assertSame(409, $this->confirm('/templates/import/confirm', $token, [])->getStatusCode(), 'An upload imports once');
     }
 
