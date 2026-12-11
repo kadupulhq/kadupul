@@ -17,7 +17,7 @@ use Symfony\Component\PasswordHasher\PasswordHasherInterface;
  * Used only as a migrate_from hasher: a successful login rehashes to the
  * current format, and this class never produces a hash.
  */
-final readonly class LegacyMd5PasswordHasher implements PasswordHasherInterface
+final readonly class LegacyDigestPasswordHasher implements PasswordHasherInterface
 {
     #[\Override]
     public function hash(#[\SensitiveParameter] string $plainPassword): string

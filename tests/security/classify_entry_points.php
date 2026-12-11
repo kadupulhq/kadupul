@@ -2363,7 +2363,7 @@ function authenticated_access_adapter(string $root): string
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
     'config/packages/framework.yaml' => 'bd9e1c25e34a14fe47c0c9b0f8989441f8e92b1e98f33f16294c1faa79b2fabc',
-    'config/packages/security.yaml' => '9c608ecf7db9728a72f5927ebed9278d9e63715bf95f1bb3a364d5430e43e710',
+    'config/packages/security.yaml' => 'de92d826d9c515742de74a90b58975dacfba2e05e310709f2517470671c4057a',
     'config/routes.yaml' => '54dbc3111840f6a89de8e4efc10bb58afc5facb67675f2caeeb9f66f734b6303',
     'src/Kernel.php' => '06d4d69cc5d4ed412a706bf7987eb8b6ce2d75853a1d9fc306fe6498cab0f477',
     'src/IdentityAccess/Application/Query/CurrentActor.php' => '30e90e34b52f2112794ae68c894fc3fb8ff599ff75fe0d49a90727de153f7a73',
@@ -2456,7 +2456,7 @@ const NATIVE_SESSION_FIREWALL_ROUTES = [
 const SIGN_IN_FIREWALL_SOURCES = [
     'config/routes/identity_access_security.yaml' => '682fb2f6780c6a41c4aaa3eb9f5a20548f52ce67a1e95f939ed020b5294de3a7',
     'config/services.yaml' => '41c13f8d938df88a32ab4a5d3099256c6bcc03b98f1f68968cc2d840bcd468cd',
-    'config/packages/security.yaml' => '9c608ecf7db9728a72f5927ebed9278d9e63715bf95f1bb3a364d5430e43e710',
+    'config/packages/security.yaml' => 'de92d826d9c515742de74a90b58975dacfba2e05e310709f2517470671c4057a',
     'src/IdentityAccess/Infrastructure/Symfony/Security/AuthenticationGate.php' => 'afd133309c34ed55e644142aa8c3cee054f1e29942a72072f1677d936e94b38e',
     'src/IdentityAccess/Infrastructure/Symfony/Security/ClientAddress.php' => '7b8f6268253544dfeb1b6dbec0524d8b5fa958ce61345fa623af3e07d1f86921',
     'src/IdentityAccess/Infrastructure/Symfony/Security/LoginPage.php' => '4ca88b46612ad4f7c22be4d03097344fe2f7bd0cf106c9860e4df7632a95f99a',

@@ -18,7 +18,7 @@ use Symfony\Component\PasswordHasher\PasswordHasherInterface;
  * Symfony's "auto" hasher is not used because it prehashes long or
  * NUL-containing bcrypt input, which older releases could not verify after a
  * rollback (ADR 0015, decision 5). Unsalted MD5 is verified by
- * LegacyMd5PasswordHasher through migrate_from.
+ * LegacyDigestPasswordHasher through migrate_from.
  */
 final class PhpPasswordHasher implements PasswordHasherInterface
 {

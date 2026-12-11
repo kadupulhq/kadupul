@@ -12,7 +12,7 @@ namespace Kadupul\Tests\IdentityAccess;
 use Kadupul\IdentityAccess\Domain\CredentialGeneration;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyPasswordHasher;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUser;
-use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LegacyMd5PasswordHasher;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LegacyDigestPasswordHasher;
 use Kadupul\Kernel;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -98,10 +98,17 @@ final class AccountSecurityConfigurationTest extends TestCase
         $this->assertFalse($this->accountHasher()->needsRehash($hash));
     }
 
+    public function testMd5RecordsAlwaysAskForARehash(): void
+    {
+        // The migrating hasher asks only the current hasher, so the legacy
+        // one is asked directly: an MD5 record is never left in place.
+        $this->assertTrue((new LegacyDigestPasswordHasher())->needsRehash(md5('secret')));
+    }
+
     public function testMd5IsNeverProduced(): void
     {
         $this->expectException(\LogicException::class);
-        (new LegacyMd5PasswordHasher())->hash('secret');
+        (new LegacyDigestPasswordHasher())->hash('secret');
     }
 
     /**
@@ -151,6 +158,54 @@ final class AccountSecurityConfigurationTest extends TestCase
         $this->assertInstanceOf(AccountUser::class, $restored);
         $this->assertNull($restored->getPassword());
         $this->assertTrue($restored->isEqualTo($user));
+    }
+
+    public function testAnAccountNeedsAPositiveId(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        new AccountUser(0, 'operator', 0, 'hash', true, false, false, CredentialGeneration::fromHex(str_repeat('a', 64)));
+    }
+
+    /** @return iterable<string, array{array<string, mixed>}> */
+    public static function malformedSessions(): iterable
+    {
+        $valid = ['id' => 7, 'username' => 'operator', 'accountRealm' => 0, 'enabled' => true, 'locked' => false, 'guest' => false, 'credentialGeneration' => str_repeat('a', 64)];
+        yield 'zero id' => [['id' => 0] + $valid];
+        yield 'string id' => [['id' => '7'] + $valid];
+        yield 'missing username' => [array_diff_key($valid, ['username' => true])];
+        yield 'string realm' => [['accountRealm' => '0'] + $valid];
+        yield 'missing generation' => [array_diff_key($valid, ['credentialGeneration' => true])];
+    }
+
+    /** @param array<string, mixed> $data */
+    #[DataProvider('malformedSessions')]
+    public function testAMalformedStoredAccountIsRefused(array $data): void
+    {
+        $user = (new \ReflectionClass(AccountUser::class))->newInstanceWithoutConstructor();
+
+        $this->expectException(\UnexpectedValueException::class);
+        $user->__unserialize($data);
+    }
+
+    public function testErasingCredentialsIsADeprecatedNoOpThatKeepsTheHash(): void
+    {
+        $hash = password_hash('secret', PASSWORD_DEFAULT);
+        $user = new AccountUser(7, 'operator', 0, $hash, true, false, false, CredentialGeneration::fromHex(str_repeat('a', 64)));
+        $deprecations = [];
+        // Symfony skips a #[\Deprecated] eraseCredentials(); the password upgrade after sign-in still needs the hash.
+        set_error_handler(static function (int $level, string $message) use (&$deprecations): bool {
+            $deprecations[] = $message;
+
+            return true;
+        }, E_USER_DEPRECATED);
+        try {
+            $user->eraseCredentials();
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertCount(1, $deprecations);
+        $this->assertSame($hash, $user->getPassword());
     }
 
     private function accountHasher(): PasswordHasherInterface
