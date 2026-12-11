@@ -1,0 +1,16 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'device_template' %}
+{% block title %}{{ 'Sync Devices'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ 'Sync Devices'|trans }}</h1>
+    <p>{{ 'The devices were synchronized.'|trans }}</p>
+    <p role="alert">{{ 'Some devices are on collectors that could not be reached (%count%). Run a full sync once those collectors are up again.'|trans({'%count%': warnings}) }}</p>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route. #}
+    <a href="{{ path('admin_device_templates') }}">{{ 'Back to Device Templates'|trans }}</a>
+</main>
+{% endblock %}

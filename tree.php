@@ -16,13 +16,6 @@ include_once('./lib/api_tree.php');
 include_once('./lib/html_tree.php');
 include_once('./lib/data_query.php');
 
-$tree_actions = array(
-    1 => __x('dropdown action', 'Delete'),
-    2 => __x('dropdown action', 'Publish'),
-    3 => __x('dropdown action', 'Un-Publish'),
-    4 => __x('dropdown action', 'Un-Lock')
-);
-
 /* set default action */
 set_default_action();
 
@@ -47,7 +40,7 @@ if (get_request_var('action') != '') {
         ),
         'parent' => array(
             'filter' => FILTER_VALIDATE_REGEXP,
-            'options' => array('options' => array('regexp' => '/([_\-a-z:0-9#]+)/')),
+            'options' => array('options' => array('regexp' => '/\A[_\-a-z:0-9#]+\z/')),
             'pageset' => true,
             'default' => ''
         ),
@@ -57,13 +50,13 @@ if (get_request_var('action') != '') {
         ),
         'nodeid' => array(
             'filter' => FILTER_VALIDATE_REGEXP,
-            'options' => array('options' => array('regexp' => '/([_\-a-z:0-9#]+)/')),
+            'options' => array('options' => array('regexp' => '/\A[_\-a-z:0-9#]+\z/')),
             'pageset' => true,
             'default' => ''
         ),
         'id' => array(
             'filter' => FILTER_VALIDATE_REGEXP,
-            'options' => array('options' => array('regexp' => '/([_\-a-z:0-9#]+)/')),
+            'options' => array('options' => array('regexp' => '/\A[_\-a-z:0-9#]+\z/')),
             'pageset' => true,
             'default' => ''
         )
@@ -73,22 +66,34 @@ if (get_request_var('action') != '') {
     /* ================= input validation ================= */
 }
 
+// The tree list, its bulk actions and order, the tree settings and the editing
+// lock moved to Symfony. Their old forms and links must not write here.
+$tree_settings_moved = array('save', 'actions', 'sortasc', 'sortdesc', 'tree_up', 'tree_down', 'ajax_dnd', 'lock', 'unlock');
+
+// Every item editor request names its tree; refuse one the account may not see before reading or changing it.
+$tree_item_actions = array('copy_node', 'create_node', 'delete_node', 'move_node', 'rename_node', 'get_node', 'get_host_sort', 'set_host_sort', 'get_branch_sort', 'set_branch_sort');
+
+if (in_array(get_request_var('action'), $tree_settings_moved, true)) {
+    tree_settings_expired();
+} elseif (in_array(get_request_var('action'), $tree_item_actions, true)) {
+    tree_require_item_access();
+}
+
 switch (get_request_var('action')) {
-    case 'save':
-        form_save();
-        break;
-    case 'actions':
-        form_actions();
-        break;
-    case 'sortasc':
-        tree_sort_name_asc();
-        header('Location: tree.php?header=false');
-        break;
-    case 'sortdesc':
-        tree_sort_name_desc();
-        header('Location: tree.php?header=false');
-        break;
     case 'edit':
+        if (isempty_request_var('id')) {
+            // Symfony creates trees. A relative target keeps subdirectory installations working.
+            header('Location: app.php/graphing/trees/new', true, 302);
+            exit;
+        }
+        tree_require_access(get_filter_request_var('id'));
+
+        // Redirect before top_header() prints anything, or the header is lost.
+        if (!db_fetch_cell_prepared('SELECT id FROM graph_tree WHERE id = ?', array(get_request_var('id')))) {
+            header('Location: app.php/graphing/trees', true, 302);
+            exit;
+        }
+
         top_header();
         tree_edit();
         bottom_footer();
@@ -101,23 +106,6 @@ switch (get_request_var('action')) {
         break;
     case 'graphs':
         display_graphs();
-        break;
-    case 'tree_up':
-        tree_up();
-        break;
-    case 'tree_down':
-        tree_down();
-        break;
-    case 'ajax_dnd':
-        tree_dnd();
-        break;
-    case 'lock':
-        api_tree_lock(get_request_var('id'), $_SESSION['sess_user_id']);
-        tree_edit(true);
-        break;
-    case 'unlock':
-        api_tree_unlock(get_request_var('id'), $_SESSION['sess_user_id']);
-        tree_edit(true);
         break;
     case 'copy_node':
         api_tree_copy_node(get_request_var('tree_id'), get_request_var('id'), get_request_var('parent'), get_request_var('position'));
@@ -150,164 +138,88 @@ switch (get_request_var('action')) {
         set_branch_sort_type();
         break;
     default:
-        top_header();
-        tree();
-        bottom_footer();
+        tree_list_moved();
         break;
 }
 
-function tree_get_max_sequence()
+/**
+ * Forward the tree list to Symfony, keeping the filters an old bookmark carries.
+ */
+function tree_list_moved()
 {
-    $max_seq = db_fetch_cell('SELECT MAX(sequence) FROM graph_tree');
+    $query = array();
 
-    if ($max_seq == NULL) {
-        return 0;
-    }
-
-    return $max_seq;
-}
-
-function tree_check_sequences()
-{
-    $bad_seq = db_fetch_cell('SELECT COUNT(sequence)
-		FROM graph_tree
-		WHERE sequence <= 0');
-
-    $dup_seq = db_fetch_cell('SELECT SUM(count)
-		FROM (
-			SELECT sequence, COUNT(sequence) AS count
-			FROM graph_tree
-			GROUP BY sequence
-		) AS t
-		WHERE t.count > 1');
-
-    // report any bad or duplicate sequences to the log for reporting purposes
-    if ($bad_seq > 0) {
-        cacti_log('WARN: Found ' . $bad_seq . ' Sequences in graph_tree Table', false, 'TREE', POLLER_VERBOSITY_HIGH);
-    }
-
-    if ($dup_seq > 0) {
-        cacti_log('WARN: Found ' . $dup_seq . ' Sequences in graph_tree Table', false, 'TREE', POLLER_VERBOSITY_HIGH);
-    }
-
-    if ($bad_seq > 0 || $dup_seq > 0) {
-        // resequence the list so it has no gaps, and 0 values will appear at the top
-        // since that's where they would have been displayed
-        db_execute('SET @seq = 0; UPDATE graph_tree SET sequence = (@seq:=@seq+1) ORDER BY sequence, id;');
-    }
-}
-
-function tree_sort_name_asc()
-{
-    // resequence the list so it has no gaps, alphabetically ascending
-    db_execute('SET @seq = 0; UPDATE graph_tree SET sequence = (@seq:=@seq+1) ORDER BY name;');
-}
-
-function tree_sort_name_desc()
-{
-    // resequence the list so it has no gaps, alphabetically ascending
-    db_execute('SET @seq = 0; UPDATE graph_tree SET sequence = (@seq:=@seq+1) ORDER BY name DESC;');
-}
-
-function tree_down(): never
-{
-    tree_check_sequences();
-
-    $tree_id = get_filter_request_var('id');
-
-    $seq = db_fetch_cell_prepared(
-        'SELECT sequence
-		FROM graph_tree
-		WHERE id = ?',
-        array($tree_id)
-    );
-
-    $new_seq = $seq + 1;
-
-    /* update the old tree first */
-    db_execute_prepared(
-        'UPDATE graph_tree
-		SET sequence = ?
-		WHERE sequence = ?',
-        array($seq, $new_seq)
-    );
-
-    /* update the tree in question */
-    db_execute_prepared(
-        'UPDATE graph_tree
-		SET sequence = ?
-		WHERE id = ?',
-        array($new_seq, $tree_id)
-    );
-
-    header('Location: tree.php?header=false');
-    exit;
-}
-
-function tree_up(): never
-{
-    tree_check_sequences();
-
-    $tree_id = get_filter_request_var('id');
-
-    $seq = db_fetch_cell_prepared(
-        'SELECT sequence
-		FROM graph_tree
-		WHERE id = ?',
-        array($tree_id)
-    );
-
-    $new_seq = $seq - 1;
-
-    /* update the old tree first */
-    db_execute_prepared(
-        'UPDATE graph_tree
-		SET sequence = ?
-		WHERE sequence = ?',
-        array($seq, $new_seq)
-    );
-
-    /* update the tree in question */
-    db_execute_prepared(
-        'UPDATE graph_tree
-		SET sequence = ?
-		WHERE id = ?',
-        array($new_seq, $tree_id)
-    );
-
-    header('Location: tree.php?header=false');
-    exit;
-}
-
-function tree_dnd(): never
-{
-    if (isset_request_var('tree_ids') && is_array(get_nfilter_request_var('tree_ids'))) {
-        $tids     = get_nfilter_request_var('tree_ids');
-        $sequence = 1;
-
-        foreach ($tids as $id) {
-            $id = str_replace('line', '', $id);
-            input_validate_input_number($id);
-
-            db_execute_prepared(
-                'UPDATE graph_tree
-				SET sequence = ?
-				WHERE id = ?',
-                array($sequence, $id)
-            );
-
-            $sequence++;
+    if (!isset_request_var('clear')) {
+        foreach (array('filter', 'rows', 'page', 'sort_column', 'sort_direction') as $name) {
+            if (isset_request_var($name) && is_string(get_nfilter_request_var($name))) {
+                $query[$name] = get_nfilter_request_var($name);
+            }
         }
-
-        /**
-          * Save the last time a tree branch was created/updated
-         * for Caching.
-         */
-        set_config_option('time_last_change_branch', time());
     }
 
-    header('Location: tree.php?header=false');
+    // A relative target keeps subdirectory installations working.
+    header('Location: app.php/graphing/trees' . (cacti_sizeof($query) ? '?' . http_build_query($query) : ''), true, 302);
+
     exit;
+}
+
+/**
+ * Answer an old tree form, bulk action, order change or lock request, which
+ * Symfony now handles, without writing.
+ */
+function tree_settings_expired()
+{
+    http_response_code(409);
+    header('Cache-Control: private, no-store');
+    print html_escape(__('This Tree form has expired. Open the tree again and use its current form.'));
+
+    exit;
+}
+
+/**
+ * Refuse a tree the account's tree permissions exclude, as graph view does.
+ */
+function tree_require_access($tree_id)
+{
+    if (!is_numeric($tree_id) || $tree_id <= 0 || !is_tree_allowed($tree_id)) {
+        http_response_code(403);
+        header('Cache-Control: private, no-store');
+        print html_escape(__('Permission Denied'));
+
+        exit;
+    }
+}
+
+/**
+ * The item editor passes its tree as tree_id; the sort type requests name
+ * branch items instead, as "tbranch:<item>" parts joined by "_".
+ */
+function tree_require_item_access()
+{
+    if (!in_array(get_request_var('action'), array('get_host_sort', 'set_host_sort', 'get_branch_sort', 'set_branch_sort'), true)) {
+        tree_require_access(get_request_var('tree_id'));
+
+        return;
+    }
+
+    // Read the branches as the handlers do, and require every one to be in a tree the account may see.
+    $branches = array();
+
+    foreach (explode('_', get_request_var('nodeid')) as $part) {
+        $parts = explode(':', $part);
+
+        if ($parts[0] == 'tbranch') {
+            $branches[] = $parts[1] ?? '';
+        }
+    }
+
+    if (!cacti_sizeof($branches)) {
+        tree_require_access(0);
+    }
+
+    foreach ($branches as $branch) {
+        tree_require_access(is_numeric($branch) ? db_fetch_cell_prepared('SELECT graph_tree_id FROM graph_tree_items WHERE id = ?', array($branch)) : 0);
+    }
 }
 
 function get_host_sort_type()
@@ -532,313 +444,12 @@ function set_branch_sort_type()
     }
 }
 
-/* --------------------------
-    The Save Function
-   -------------------------- */
-function form_save()
-{
-    /* clear graph tree cache on save - affects current user only, other users should see changes in <5 minutes */
-    if (isset($_SESSION['dhtml_tree'])) {
-        unset($_SESSION['dhtml_tree']);
-    }
-
-    if (isset_request_var('save_component_tree')) {
-        /* ================= input validation ================= */
-        get_filter_request_var('id');
-        get_filter_request_var('sequence');
-        /* ==================================================== */
-
-        /* Block edits to trees the caller does not own (admin realm 1 bypasses) */
-        if (get_filter_request_var('id') > 0
-            && !cacti_authorize_resource($_SESSION['sess_user_id'], (int) get_request_var('id'), 'graph_tree')) {
-            raise_message('tree_idor', __('You do not have permission to modify this tree.'), MESSAGE_LEVEL_ERROR);
-            header('Location: tree.php');
-            exit;
-        }
-
-        if (get_filter_request_var('id') > 0) {
-            $prev_order = db_fetch_cell_prepared(
-                'SELECT sort_type
-				FROM graph_tree
-				WHERE id = ?',
-                array(get_request_var('id'))
-            );
-        } else {
-            $prev_order = 1;
-        }
-
-        $save['id']            = get_request_var('id');
-        $save['name']          = form_input_validate(get_nfilter_request_var('name'), 'name', '', false, 3);
-        $save['sort_type']     = form_input_validate(get_nfilter_request_var('sort_type'), 'sort_type', '', true, 3);
-        $save['last_modified'] = date('Y-m-d H:i:s', time());
-        $save['enabled']       = get_request_var('enabled') == 'true' || get_request_var('enabled') == 'on' ? 'on' : 'off';
-        $save['modified_by']   = $_SESSION['sess_user_id'];
-
-        if (isempty_request_var('sequence')) {
-            $save['sequence'] = tree_get_max_sequence() + 1;
-        } else {
-            $save['sequence'] = get_request_var('sequence');
-        }
-
-        if (empty($save['id'])) {
-            $save['user_id'] = $_SESSION['sess_user_id'];
-        }
-
-        if (!is_error_message()) {
-            $tree_id = sql_save($save, 'graph_tree');
-
-            if ($tree_id) {
-                raise_message(1);
-
-                /* sort the tree using the algorithm chosen by the user */
-                if ($save['sort_type'] != $prev_order) {
-                    if ($save['sort_type'] != TREE_ORDERING_NONE) {
-                        sort_recursive(0, $tree_id);
-                    }
-                }
-
-                if (empty($save['id'])) {
-                    /**
-                      * Save the last time a tree was created/updated
-                     * for Caching.
-                     */
-                    set_config_option('time_last_change_tree', time());
-                }
-            } else {
-                raise_message(2);
-            }
-        }
-
-        header("Location: tree.php?header=false&action=edit&id=$tree_id");
-        exit;
-    }
-}
-
-function sort_recursive($branch, $tree_id)
-{
-    $leaves = db_fetch_assoc_prepared(
-        'SELECT *
-		FROM graph_tree_items
-		WHERE graph_tree_id = ?
-		AND parent = ?
-		AND local_graph_id = 0
-		AND host_id = 0',
-        array($tree_id, $branch)
-    );
-
-    if (cacti_sizeof($leaves)) {
-        foreach ($leaves as $leaf) {
-            if ($leaf['sort_children_type'] == TREE_ORDERING_INHERIT) {
-                $first_child = db_fetch_cell_prepared(
-                    'SELECT id
-					FROM graph_tree_items
-					WHERE parent = ?',
-                    array($leaf['id'])
-                );
-
-                if (!empty($first_child)) {
-                    api_tree_sort_branch($first_child, $tree_id);
-
-                    if (leaves_exist($leaf['id'], $tree_id)) {
-                        sort_recursive($first_child, $tree_id);
-                    }
-                }
-            }
-        }
-    }
-}
-
-function leaves_exist($parent, $tree_id)
-{
-    return db_fetch_assoc_prepared(
-        'SELECT COUNT(*)
-		FROM graph_tree_items
-		WHERE graph_tree_id = ?
-		AND parent = ?
-		AND local_graph_id = 0
-		AND host_id = 0',
-        array($tree_id, $parent)
-    );
-}
-
-/* -----------------------
-    Tree Item Functions
-   ----------------------- */
-function form_actions()
-{
-    global $tree_actions;
-
-    /* ================= input validation ================= */
-    get_filter_request_var('drp_action', FILTER_VALIDATE_REGEXP, array('options' => array('regexp' => '/^([a-zA-Z0-9_]+)$/')));
-    /* ==================================================== */
-
-    /* if we are to save this form, instead of display it */
-    if (isset_request_var('selected_items')) {
-        $selected_items = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
-
-        /* Drop any tree id the current user is not authorised to mutate so
-         * every action branch below runs only on rows owned by the caller or
-         * accessible to a system admin (realm 1). */
-        if (is_array($selected_items)) {
-            $selected_items = array_values(array_filter(
-                $selected_items,
-                function ($tid) {
-                    return cacti_authorize_resource($_SESSION['sess_user_id'], (int) $tid, 'graph_tree');
-                }
-            ));
-
-            if (cacti_sizeof($selected_items) === 0) {
-                $selected_items = false;
-            }
-        }
-
-        if ($selected_items != false) {
-            if (get_nfilter_request_var('drp_action') == '1') { // delete
-                db_execute('DELETE FROM graph_tree WHERE ' . array_to_sql_or($selected_items, 'id'));
-                db_execute('DELETE FROM graph_tree_items WHERE ' . array_to_sql_or($selected_items, 'graph_tree_id'));
-
-                /**
-                  * Save the last time a tree or branch was created/updated
-                 * for Caching.
-                 */
-                set_config_option('time_last_change_tree', time());
-                set_config_option('time_last_change_branch', time());
-            } elseif (get_nfilter_request_var('drp_action') == '2') { // publish
-                db_execute("UPDATE graph_tree
-					SET enabled='on',
-					last_modified=NOW(),
-					modified_by=" . $_SESSION['sess_user_id'] . '
-					WHERE ' . array_to_sql_or($selected_items, 'id'));
-
-                /**
-                  * Save the last time a tree or branch was created/updated
-                 * for Caching.
-                 */
-                set_config_option('time_last_change_tree', time());
-                set_config_option('time_last_change_branch', time());
-            } elseif (get_nfilter_request_var('drp_action') == '3') { // un-publish
-                db_execute("UPDATE graph_tree
-					SET enabled='off',
-					last_modified=NOW(),
-					modified_by=" . $_SESSION['sess_user_id'] . '
-					WHERE ' . array_to_sql_or($selected_items, 'id'));
-
-                /**
-                  * Save the last time a tree or branch was created/updated
-                 * for Caching.
-                 */
-                set_config_option('time_last_change_tree', time());
-                set_config_option('time_last_change_branch', time());
-            } elseif (get_nfilter_request_var('drp_action') == '4') { // un-lock
-                db_execute("UPDATE graph_tree
-					SET locked=0,
-					last_modified=NOW(),
-					modified_by=" . $_SESSION['sess_user_id'] . '
-					WHERE ' . array_to_sql_or($selected_items, 'id'));
-            }
-        }
-
-        header('Location: tree.php?header=false');
-        exit;
-    }
-
-    /* setup some variables */
-    $tree_list = '';
-    $i = 0;
-
-    /* loop through each of the selected items */
-    foreach ($_POST as $var => $val) {
-        if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
-            /* ================= input validation ================= */
-            input_validate_input_number($matches[1]);
-            /* ==================================================== */
-
-            /* Do not disclose names for trees the caller cannot mutate. */
-            if (!cacti_authorize_resource($_SESSION['sess_user_id'], (int) $matches[1], 'graph_tree')) {
-                continue;
-            }
-
-            $tree_list .= '<li>' . html_escape(db_fetch_cell_prepared('SELECT name FROM graph_tree WHERE id = ?', array($matches[1]))) . '</li>';
-            $tree_array[$i] = $matches[1];
-
-            $i++;
-        }
-    }
-
-    top_header();
-
-    form_start('tree.php');
-
-    html_start_box(escape_page_action($tree_actions, get_nfilter_request_var('drp_action')), '60%', '', '3', 'center', '');
-
-    if (isset($tree_array) && cacti_sizeof($tree_array)) {
-        if (get_nfilter_request_var('drp_action') == '1') { // delete
-            print "<tr>
-				<td class='textArea' class='odd'>
-					<p>" . __n('Click \'Continue\' to delete the following Tree.', 'Click \'Continue\' to delete the following Trees.', cacti_sizeof($tree_array)) . "</p>
-					<div class='itemlist'><ul>$tree_list</ul></div>
-				</td>
-			</tr>\n";
-
-            $save_html = "<input type='button' class='ui-button ui-corner-all ui-widget cactiReturnTo' value='" . __esc('Cancel') . "'>&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue') . "' title='" . __n('Delete Tree', 'Delete Trees', cacti_sizeof($tree_array)) . "'>";
-        } elseif (get_nfilter_request_var('drp_action') == '2') { // publish
-            print "<tr>
-				<td class='textArea' class='odd'>
-					<p>" . __n('Click \'Continue\' to publish the following Tree.', 'Click \'Continue\' to publish the following Trees.', cacti_sizeof($tree_array)) . "</p>
-					<div class='itemlist'><ul>$tree_list</ul></div>
-				</td>
-			</tr>\n";
-
-            $save_html = "<input type='button' class='ui-button ui-corner-all ui-widget cactiReturnTo' value='" . __esc('Cancel') . "'>&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue') . "' title='" . __n('Publish Tree', 'Publish Trees', cacti_sizeof($tree_array)) . "'>";
-        } elseif (get_nfilter_request_var('drp_action') == '3') { // un-publish
-            print "<tr>
-				<td class='textArea' class='odd'>
-					<p>" . __n('Click \'Continue\' to un-publish the following Tree.', 'Click \'Continue\' to un-publish the following Trees.', cacti_sizeof($tree_array)) . "</p>
-					<div class='itemlist'><ul>$tree_list</ul></div>
-				</td>
-			</tr>\n";
-
-            $save_html = "<input type='button' class='ui-button ui-corner-all ui-widget cactiReturnTo' value='" . __esc('Cancel') . "'>&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue') . "' title='" . __n('Un-publish Tree', 'Un-publish Trees', cacti_sizeof($tree_array)) . "'>";
-        } elseif (get_nfilter_request_var('drp_action') == '4') { // un-lock
-            print "<tr>
-				<td class='textArea' class='odd'>
-					<p>" . __n('Click \'Continue\' to un-lock the following Tree.', 'Click \'Continue\' to un-lock the following Trees.', cacti_sizeof($tree_array)) . "</p>
-					<div class='itemlist'><ul>$tree_list</ul></div>
-				</td>
-			</tr>\n";
-
-            $save_html = "<input type='button' class='ui-button ui-corner-all ui-widget cactiReturnTo' value='" . __esc('Cancel') . "'>&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue') . "' title='" . __n('Un-lock Tree', 'Un-lock Trees', cacti_sizeof($tree_array)) . "'>";
-        }
-    } else {
-        raise_message(40);
-        header('Location: tree.php?header=false');
-        exit;
-    }
-
-    print "<tr>
-		<td class='saveRow'>
-			<input type='hidden' name='action' value='actions'>
-			<input type='hidden' name='selected_items' value='" . (isset($tree_array) ? serialize($tree_array) : '') . "'>
-			<input type='hidden' name='drp_action' value='" . html_escape(get_nfilter_request_var('drp_action')) . "'>
-			$save_html
-		</td>
-	</tr>\n";
-
-    html_end_box();
-
-    form_end();
-
-    bottom_footer();
-}
-
 /* ---------------------
     Tree Functions
    --------------------- */
 
-function tree_edit($partial = false)
+function tree_edit()
 {
-    global $fields_tree_edit;
-
     /* ================= input validation ================= */
     get_filter_request_var('id');
     get_filter_request_var('type');
@@ -846,83 +457,52 @@ function tree_edit($partial = false)
 
     load_current_session_value('type', 'sess_tree_edit_type', '0');
 
-    if (!isempty_request_var('id')) {
-        $tree = db_fetch_row_prepared(
-            'SELECT *
-			FROM graph_tree
-			WHERE id = ?',
-            array(get_request_var('id'))
-        );
+    // The dispatcher has checked that the tree exists and the account may see it.
+    $tree = db_fetch_row_prepared(
+        'SELECT *
+		FROM graph_tree
+		WHERE id = ?',
+        array(get_request_var('id'))
+    );
 
-        $header_label = __esc('Trees [edit: %s]', $tree['name']);
+    $header_label = __esc('Trees [edit: %s]', $tree['name']);
 
-        // Reset the cookie state if tree id has changed
-        if (isset($_SESSION['sess_tree_id']) && $_SESSION['sess_tree_id'] != get_request_var('id')) {
-            $select_first = true;
-        } else {
-            $select_first = false;
-        }
-
-        $_SESSION['sess_tree_id'] = get_request_var('id');
+    // Reset the cookie state if tree id has changed
+    if (isset($_SESSION['sess_tree_id']) && $_SESSION['sess_tree_id'] != get_request_var('id')) {
+        $select_first = true;
     } else {
-        $tree = array();
-
-        $header_label = __('Trees [new]');
+        $select_first = false;
     }
+
+    $_SESSION['sess_tree_id'] = get_request_var('id');
 
     print '<div id="tree_edit_container">';
 
-    form_start('tree.php', 'tree_edit');
-
-    // Remove inherit from the main tree option
-    unset($fields_tree_edit['sort_type']['array'][0]);
-
+    // The settings and the editing lock moved to Symfony; this page keeps the item editor.
     html_start_box($header_label, '100%', true, '3', 'center', '');
-
-    if (!cacti_sizeof($tree)) {
-        unset($fields_tree_edit['enabled']);
-    }
-
-    draw_edit_form(
-        array(
-            'config' => array('no_form_tag' => true),
-            'fields' => inject_form_variables($fields_tree_edit, (isset($tree) ? $tree : array()))
-        )
-    );
-
+    print "<tr class='even'><td><a class='linkEditMain' href='" . html_escape('app.php/graphing/trees/' . (int) $tree['id'] . '/edit') . "'>" . __esc('Edit Tree') . '</a></td></tr>';
     html_end_box(true, true);
 
-    $lockdiv  = '';
-    $editable = true;
-
-    if (isset($tree['locked']) && $tree['locked'] == 0) {
-        $lockdiv = "<div style='padding:5px 5px 5px 0px'><table><tr><td><input type='button' class='ui-button ui-corner-all ui-widget' id='lock' value='" . __esc('Edit Tree') . "'></td><td style='font-weight:bold;'>" . __('To Edit this tree, you must first lock it by pressing the Edit Tree button.') . "</td></tr></table></div>\n";
-        $editable = false;
-    } elseif (isset($tree['locked']) && $tree['locked'] == 1) {
-        $lockdiv = "<div style='padding:5px 5px 5px 0px'><table><tr><td><input type='button' class='ui-button ui-corner-all ui-widget' id='unlock' value='" . __esc('Finish Editing Tree') . "'></td><td><input type='button' class='ui-button ui-corner-all ui-widget' id='addbranch' value='" . __esc('Add Root Branch') . "' onClick='createNode()'></td><td style='font-weight:bold;'>" . __('This tree has been locked for Editing on %s by %s.', $tree['locked_date'], get_username($tree['modified_by']));
-        if ($tree['modified_by'] == $_SESSION['sess_user_id']) {
-            $lockdiv .= '</td></tr></table></div>';
-        } else {
-            $editable = false;
-            $lockdiv .= __('To edit the tree, you must first unlock it and then lock it as yourself') . '</td></tr></table></div>';
-        }
-    } else {
-        $tree['id'] = 0;
-    }
+    // The script reads the lock state from a #lock or #unlock element: #lock leaves the items read-only.
+    $editable = $tree['locked'] == 1 && $tree['modified_by'] == $_SESSION['sess_user_id'];
+    $lockdiv  = "<div style='padding:5px 5px 5px 0px'><table><tr><td><span id='" . ($editable ? 'unlock' : 'lock') . "' hidden></span>";
 
     if ($editable) {
-        form_save_button('tree.php', 'return');
+        $lockdiv .= "<input type='button' class='ui-button ui-corner-all ui-widget' id='addbranch' value='" . __esc('Add Root Branch') . "' onClick='createNode()'></td><td>";
     }
 
-    if (!isempty_request_var('id')) {
-        print $lockdiv;
+    if ($tree['locked'] == 0) {
+        $lockdiv .= "</td><td style='font-weight:bold;'>" . __('To Edit this tree, you must first lock it by pressing the Edit Tree button.');
+    } else {
+        $lockdiv .= "</td><td style='font-weight:bold;'>" . __('This tree has been locked for Editing on %s by %s.', html_escape($tree['locked_date']), html_escape(get_username($tree['modified_by'])));
+
+        if (!$editable) {
+            $lockdiv .= __('To edit the tree, you must first unlock it and then lock it as yourself');
+        }
     }
 
+    print $lockdiv . '</td></tr></table></div>';
     print '</div>';
-
-    if ($partial) {
-        return;
-    }
 
     if (!isempty_request_var('id')) {
         print "<table class='treeTable' style='width:100%;'>\n";
@@ -2052,12 +1632,13 @@ function display_hosts()
     $site_ids = get_filter_request_var('site_id', FILTER_VALIDATE_IS_NUMERIC_LIST);
 
     if (get_nfilter_request_var('filter') != '') {
-        $sql_where .= 'h.hostname LIKE ' . db_qstr('%' . get_nfilter_request_var('filter') . '%') . '
-			OR h.description LIKE ' . db_qstr('%' . get_nfilter_request_var('filter') . '%');
+        // Grouped so the site condition below applies to both name matches.
+        $sql_where .= '(h.hostname LIKE ' . db_qstr('%' . get_nfilter_request_var('filter') . '%') . '
+			OR h.description LIKE ' . db_qstr('%' . get_nfilter_request_var('filter') . '%') . ')';
     }
 
     if ($site_ids != '') {
-        $sql_where .= ($sql_where != '' ? ' AND ' : '') . 'h.site_id IN( ' . $site_ids . ')';
+        $sql_where .= ($sql_where != '' ? ' AND ' : '') . 'h.site_id IN( ' . implode(',', array_map('intval', explode(',', $site_ids))) . ')';
     }
 
     $hosts = get_allowed_devices($sql_where, 'description', read_config_option('autocomplete_rows'));
@@ -2086,11 +1667,11 @@ function display_graphs()
     }
 
     if ($site_ids != '') {
-        $sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . 'h.site_id IN( ' . $site_ids . ')';
+        $sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . 'h.site_id IN( ' . implode(',', array_map('intval', explode(',', $site_ids))) . ')';
     }
 
     if ($host_ids != '') {
-        $sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . 'gl.host_id IN( ' . $host_ids . ')';
+        $sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . 'gl.host_id IN( ' . implode(',', array_map('intval', explode(',', $host_ids))) . ')';
     }
 
     $graphs = db_fetch_assoc("SELECT
@@ -2114,355 +1695,5 @@ function display_graphs()
                 print "<ul><li id='tgraph:" . $g['id'] . "' data-jstree='{ \"type\": \"graph\" }'>" . html_escape($g['title']) . '</li></ul>';
             }
         }
-    }
-}
-
-function tree()
-{
-    global $tree_actions, $item_rows;
-
-    /* ================= input validation and session storage ================= */
-    $filters = array(
-        'rows' => array(
-            'filter' => FILTER_VALIDATE_INT,
-            'pageset' => true,
-            'default' => '-1'
-        ),
-        'page' => array(
-            'filter' => FILTER_VALIDATE_INT,
-            'default' => '1'
-        ),
-        'filter' => array(
-            'filter' => FILTER_CALLBACK,
-            'default' => '',
-            'options' => array('options' => 'sanitize_search_string')
-        ),
-        'sort_column' => array(
-            'filter' => FILTER_CALLBACK,
-            'default' => 'sequence',
-            'options' => array('options' => 'sanitize_search_string')
-        ),
-        'sort_direction' => array(
-            'filter' => FILTER_CALLBACK,
-            'default' => 'ASC',
-            'options' => array('options' => 'sanitize_search_string')
-        )
-    );
-
-    validate_store_request_vars($filters, 'sess_tree');
-    /* ================= input validation ================= */
-
-    /* if the number of rows is -1, set it to the default */
-    if (get_request_var('rows') == -1) {
-        $rows = read_config_option('num_rows_table');
-    } else {
-        $rows = get_request_var('rows');
-    }
-
-    ?>
-	<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
-	function applyFilter() {
-		strURL  = 'tree.php?rows=' + $('#rows').val();
-		strURL += '&filter=' + $('#filter').val();
-		strURL += '&header=false';
-		loadPageNoHeader(strURL);
-	}
-
-	function clearFilter() {
-		strURL = 'tree.php?clear=1&header=false';
-		loadPageNoHeader(strURL);
-	}
-
-	$(function() {
-		$('#refresh').on('click', function() {
-			applyFilter();
-		});
-
-		$('#rows').on('change', function() {
-			applyFilter();
-		});
-
-		$('#clear').on('click', function() {
-			clearFilter();
-		});
-
-		$('#sorta').on('click', function() {
-			loadPage('tree.php?action=sortasc', false, true);
-		});
-
-		$('#sortd').on('click', function() {
-			loadPage('tree.php?action=sortdesc', false, true);
-		});
-
-		$('#form_tree').on('submit', function(event) {
-			event.preventDefault();
-			applyFilter();
-		});
-	});
-	</script>
-
-	<?php
-
-    $buttons = array(
-        array(
-            'href'     => 'tree.php?action=edit',
-            'callback' => true,
-            'title'    => __esc('Add Tree'),
-            'class'    => 'fa fa-plus'
-        ),
-        array(
-            'href'     => 'tree.php?action=sortasc',
-            'post'     => true,
-            'callback' => true,
-            'title'    => __esc('Sort Trees Ascending'),
-            'class'    => 'fa fa-sort-alpha-down'
-        ),
-        array(
-            'href'     => 'tree.php?action=sortdesc',
-            'post'     => true,
-            'callback' => true,
-            'title'    => __esc('Sort Trees Descending'),
-            'class'    => 'fa fa-sort-alpha-up'
-        )
-    );
-
-    html_start_box(__('Trees'), '100%', '', '3', 'center', $buttons);
-
-    ?>
-	<tr class='even noprint'>
-		<td>
-		<form id='form_tree' action='tree.php'>
-			<table class='filterTable'>
-				<tr>
-					<td>
-						<?php print __('Search'); ?>
-					</td>
-					<td>
-						<input type='text' class='ui-state-default ui-corner-all' id='filter' size='25' value='<?php print html_escape_request_var('filter');?>'>
-					</td>
-					<td>
-						<?php print __('Trees'); ?>
-					</td>
-					<td>
-						<select id='rows'>
-							<option value='-1'<?php print (get_request_var('rows') == '-1' ? ' selected>' : '>') . __('Default');?></option>
-							<?php
-                            if (cacti_sizeof($item_rows)) {
-                                foreach ($item_rows as $key => $value) {
-                                    print "<option value='" . $key . "'";
-                                    if (get_request_var('rows') == $key) {
-                                        print ' selected';
-                                    } print '>' . html_escape($value) . "</option>\n";
-                                }
-                            }
-    ?>
-						</select>
-					</td>
-					<td>
-						<span>
-							<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
-							<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __esc('Clear');?>' title='<?php print __esc('Clear Filters');?>'>
-							<button type='button' class='ui-button ui-corner-all ui-widget' id='sorta' title='<?php print __esc('Sort Trees Ascending');?>'><i class='fa fa-sort-alpha-down'></i></button>
-							<button type='button' class='ui-button ui-corner-all ui-widget' id='sortd' title='<?php print __esc('Sort Trees Descending');?>'><i class='fa fa-sort-alpha-up'></i></button>
-						</span>
-					</td>
-				</tr>
-			</table>
-		</form>
-		</td>
-	</tr>
-	<?php
-
-    html_end_box();
-
-    /* form the 'where' clause for our main sql query */
-    if (get_request_var('filter') != '') {
-        $sql_where = 'WHERE (
-			t.name LIKE ' . db_qstr('%' . get_request_var('filter') . '%') . '
-			OR ti.title LIKE ' . db_qstr('%' . get_request_var('filter') . '%') . ')';
-    } else {
-        $sql_where = '';
-    }
-
-    $sql_order = get_order_string();
-    $sql_limit = ' LIMIT ' . ($rows * (get_request_var('page') - 1)) . ',' . $rows;
-
-    $trees = db_fetch_assoc("SELECT t.*,
-		SUM(CASE WHEN ti.host_id > 0 THEN 1 ELSE 0 END) AS hosts,
-		SUM(CASE WHEN ti.local_graph_id > 0 THEN 1 ELSE 0 END) AS graphs,
-		SUM(CASE WHEN ti.local_graph_id = 0 AND host_id = 0 AND site_id = 0 THEN 1 ELSE 0 END) AS branches,
-		SUM(CASE WHEN ti.site_id > 0 THEN 1 ELSE 0 END) AS sites
-		FROM graph_tree AS t
-		LEFT JOIN graph_tree_items AS ti
-		ON t.id=ti.graph_tree_id
-		$sql_where
-		GROUP BY t.id
-		$sql_order
-		$sql_limit");
-
-    $sql = "SELECT COUNT(DISTINCT(t.id))
-		FROM graph_tree AS t
-		LEFT JOIN graph_tree_items AS ti
-		ON t.id=ti.graph_tree_id
-		$sql_where";
-
-    $total_rows = get_total_row_data($_SESSION['sess_user_id'], $sql, array(), 'tree');
-
-    $nav = html_nav_bar('tree.php?filter=' . get_request_var('filter'), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 11, __('Trees'), 'page', 'main');
-
-    form_start('tree.php', 'chk');
-
-    print $nav;
-
-    html_start_box('', '100%', '', '3', 'center', '');
-
-    $display_text = array(
-        'name' => array(
-            'display' => __('Tree Name'),
-            'align' => 'left',
-            'sort' => 'ASC',
-            'tip' => __('The name by which this Tree will be referred to.')
-        ),
-        'id' => array(
-            'display' => __('ID'),
-            'align' => 'right',
-            'sort' => 'ASC',
-            'tip' => __('The internal database ID for this Tree.  Useful when performing automation or debugging.')
-        ),
-        'enabled' => array(
-            'display' => __('Published'),
-            'align' => 'left',
-            'sort' => 'ASC',
-            'tip' => __('Unpublished Trees cannot be viewed from the Graph tab')
-        ),
-        'locked' => array(
-            'display' => __('Locked'),
-            'align' => 'left',
-            'sort' => 'ASC',
-            'tip' => __('A Tree must be locked in order to be edited.')
-        ),
-        'user_id' => array(
-            'display' => __('Owner'),
-            'align' => 'left',
-            'sort' => 'ASC',
-            'tip' => __('The original author of this Tree.')
-        ),
-        'sequence' => array(
-            'display' => __('Order'),
-            'align' => 'center',
-            'sort' => 'ASC',
-            'tip' => __('To change the order of the trees, first sort by this column, press the up or down arrows once they appear.')
-        ),
-        'last_modified' => array(
-            'display' => __('Last Edited'),
-            'align' => 'right',
-            'sort' => 'ASC',
-            'tip' => __('The date that this Tree was last edited.')
-        ),
-        'modified_by' => array(
-            'display' => __('Edited By'),
-            'align' => 'right',
-            'sort' => 'ASC',
-            'tip' => __('The last user to have modified this Tree.')
-        ),
-        'sites' => array(
-            'display' => __('Sites'),
-            'align' => 'right',
-            'sort' => 'DESC',
-            'tip' => __('The total number of Site Branches in this Tree.')
-        ),
-        'branches' => array(
-            'display' => __('Branches'),
-            'align' => 'right',
-            'sort' => 'DESC',
-            'tip' => __('The total number of Branches in this Tree.')
-        ),
-        'hosts' => array(
-            'display' => __('Devices'),
-            'align' => 'right',
-            'sort' => 'DESC',
-            'tip' => __('The total number of individual Devices in this Tree.')
-        ),
-        'graphs' => array(
-            'display' => __('Graphs'),
-            'align' => 'right',
-            'sort' => 'DESC',
-            'tip' => __('The total number of individual Graphs in this Tree.')
-        )
-    );
-
-    html_header_sort_checkbox($display_text, get_request_var('sort_column'), get_request_var('sort_direction'), false);
-
-    $i = 1;
-    if (cacti_sizeof($trees)) {
-        foreach ($trees as $tree) {
-            $sequence = '';
-            if (get_request_var('sort_column') == 'sequence' && get_request_var('sort_direction') == 'ASC') {
-                if ($i == 1 && cacti_sizeof($trees) == 1) {
-                    $sequence .= '<span class="moveArrowNone"></span>';
-                    $sequence .= '<span class="moveArrowNone"></span>';
-                } elseif ($i == 1) {
-                    $sequence .= '<a class="pic fa fa-caret-down moveArrow cactiPostAction" href="#" data-url="' . html_escape('tree.php?action=tree_down&id=' . $tree['id']) . '" title="' . __esc('Move Down') . '"></a>';
-                    $sequence .= '<span class="moveArrowNone"></span>';
-                } elseif ($i == cacti_sizeof($trees)) {
-                    $sequence .= '<span class="moveArrowNone"></span>';
-                    $sequence .= '<a class="pic fa fa-caret-up moveArrow cactiPostAction" href="#" data-url="' . html_escape('tree.php?action=tree_up&id=' . $tree['id']) . '" title="' . __esc('Move Up') . '"></a>';
-
-                } else {
-                    $sequence .= '<a class="pic fa fa-caret-down moveArrow cactiPostAction" href="#" data-url="' . html_escape('tree.php?action=tree_down&id=' . $tree['id']) . '" title="' . __esc('Move Down') . '"></a>';
-                    $sequence .= '<a class="pic fa fa-caret-up moveArrow cactiPostAction" href="#" data-url="' . html_escape('tree.php?action=tree_up&id=' . $tree['id']) . '" title="' . __esc('Move Up') . '"></a>';
-                }
-            }
-
-            form_alternate_row('line' . $tree['id'], true);
-            form_selectable_cell(filter_value($tree['name'], get_request_var('filter'), 'tree.php?action=edit&id=' . $tree['id']), $tree['id']);
-            form_selectable_cell($tree['id'], $tree['id'], '', 'right');
-            form_selectable_cell($tree['enabled'] == 'on' ? __('Yes') : __('No'), $tree['id']);
-            form_selectable_cell($tree['locked'] == '1' ? __('Yes') : __('No'), $tree['id']);
-            form_selectable_cell(get_username($tree['user_id']), $tree['id']);
-            form_selectable_cell($sequence, $tree['id'], '', 'nowrap center');
-            form_selectable_cell(substr($tree['last_modified'], 0, 16), $tree['id'], '', 'right');
-            form_selectable_cell(get_username($tree['modified_by']), $tree['id'], '', 'right');
-            form_selectable_cell($tree['sites'] > 0 ? number_format_i18n($tree['sites'], '-1') : '-', $tree['id'], '', 'right');
-            form_selectable_cell($tree['branches'] > 0 ? number_format_i18n($tree['branches'], '-1') : '-', $tree['id'], '', 'right');
-            form_selectable_cell($tree['hosts'] > 0 ? number_format_i18n($tree['hosts'], '-1') : '-', $tree['id'], '', 'right');
-            form_selectable_cell($tree['graphs'] > 0 ? number_format_i18n($tree['graphs'], '-1') : '-', $tree['id'], '', 'right');
-            form_checkbox_cell($tree['name'], $tree['id']);
-            form_end_row();
-
-            $i++;
-        }
-    } else {
-        print "<tr class='tableRow'><td colspan='" . (cacti_sizeof($display_text) + 1) . "'><em>" . __('No Trees Found') . "</em></td></tr>";
-    }
-    html_end_box(false);
-
-    if (cacti_sizeof($trees)) {
-        print $nav;
-    }
-
-    /* draw the dropdown containing a list of available actions for this form */
-    draw_actions_dropdown($tree_actions);
-
-    form_end();
-
-    if (get_request_var('sort_column') == 'sequence' && get_request_var('sort_direction') == 'ASC') {
-        ?>
-		<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
-		$(function() {
-			$('#tree2_child').attr('id', 'tree_ids');
-
-			<?php if (read_config_option('drag_and_drop') == 'on') { ?>
-			$('#tree_ids').find('tr:first').addClass('nodrag').addClass('nodrop');
-
-			$('#tree_ids').tableDnD({
-				onDrop: function(table, row) {
-					loadPageUsingPost('tree.php?action=ajax_dnd', $.tableDnD.serialize() + '&__csrf_magic=' + encodeURIComponent(csrfMagicToken));
-				}
-			});
-			<?php } ?>
-		});
-		</script>
-		<?php
     }
 }

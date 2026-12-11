@@ -1,0 +1,33 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'plugins' %}
+{% block title %}{{ 'Plugin Management'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ 'Plugin Management'|trans }}</h1>
+    <p><strong>{{ 'Plugin Name'|trans }}:</strong> {{ plugin }}</p>
+    {% if result.outcome == 'unknown' %}
+        <p role="alert">{{ 'Invalid selection.'|trans }}</p>
+    {% elseif result.outcome == 'integrated' %}
+        <p role="alert">{{ 'Plugin is integrated into Kadupul core'|trans }}</p>
+    {% elseif result.outcome == 'not_collector' %}
+        <p role="alert">{{ 'Collector plugin status can only change on a Remote Data Collector.'|trans }}</p>
+    {% elseif result.outcome == 'failed' and not result.messages %}
+        <p role="alert">{{ 'Plugin Error'|trans }}</p>
+    {% endif %}
+    {% if result.outcome == 'refused' and not result.messages %}
+        <p role="alert">{{ 'Plugin is not compatible'|trans }}</p>
+    {% endif %}
+    {% if result.messages %}
+        <ul class="pluginMessages">
+            {# Messages come from lib/plugins.php or the plugin as text; Twig escapes them. #}
+            {% for message in result.messages %}<li{% if message.level == 3 %} role="alert"{% endif %}>{% if result.outcome == 'refused' %}{{ 'Unable to Install Plugin: %reason%'|trans({'%reason%': message.text}) }}{% else %}{{ message.text }}{% endif %}</li>{% endfor %}
+        </ul>
+    {% endif %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- UrlGenerator builds the fixed list route. #}
+    <p><a href="{{ path('extensions_plugins', list) }}">{{ 'Back to %name%'|trans({'%name%': 'Plugin Management'|trans}) }}</a></p>
+</main>
+{% endblock %}

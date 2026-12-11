@@ -32,6 +32,7 @@ $catalog = new class implements Kadupul\Navigation\Contract\RelationshipCatalog 
 };
 $container->set(Kadupul\Navigation\Application\Query\ViewRelationships::class, new Kadupul\Navigation\Application\Query\ViewRelationships([$catalog], $access, new class implements Kadupul\Navigation\Application\Port\ListPageSize {
     public function defaultRows(): int { return 25; }
+    public function defaultHasItems(): bool { return false; }
 }));
 $container->set(Kadupul\Platform\Contract\LegacyConfiguration::class, new class implements Kadupul\Platform\Contract\LegacyConfiguration {
     public function values(): array { return ['collector_id' => 1, 'url_path' => '/']; }

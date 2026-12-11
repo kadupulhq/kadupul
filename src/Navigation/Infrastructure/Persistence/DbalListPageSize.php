@@ -36,4 +36,10 @@ final readonly class DbalListPageSize implements ListPageSize
 
         return $rows === false ? ListFilters::FALLBACK_ROWS : $rows;
     }
+
+    /** True when the default_has setting is on, as the old template lists read it. */
+    public function defaultHasItems(): bool
+    {
+        return $this->database->fetchOne("SELECT value FROM settings WHERE name = 'default_has'") === 'on';
+    }
 }

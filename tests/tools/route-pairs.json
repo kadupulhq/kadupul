@@ -8,6 +8,10 @@
     "symfony": "app.php/automation/networks/legacy"
   },
   {
+    "legacy": "automation_devices.php",
+    "symfony": "app.php/automation/discovered-devices/legacy"
+  },
+  {
     "legacy": "automation_snmp.php",
     "symfony": "app.php/automation/snmp-options/legacy"
   },
@@ -40,6 +44,10 @@
     "symfony": "app.php/data-inputs/legacy"
   },
   {
+    "legacy": "data_queries.php",
+    "symfony": "app.php/data-collection/queries/legacy"
+  },
+  {
     "legacy": "data_source_profiles.php",
     "symfony": "app.php/graphing/data-source-profiles/legacy"
   },
@@ -52,6 +60,10 @@
     "symfony": "app.php/inventory/devices/legacy"
   },
   {
+    "legacy": "host_templates.php",
+    "symfony": "app.php/templates/devices/legacy"
+  },
+  {
     "legacy": "index.php",
     "symfony": "app.php/console"
   },
@@ -60,16 +72,36 @@
     "symfony": "app.php/links/legacy"
   },
   {
+    "legacy": "package_import.php",
+    "symfony": "app.php/templates/packages/legacy"
+  },
+  {
     "legacy": "permission_denied.php",
     "symfony": "app.php/permission-denied"
+  },
+  {
+    "legacy": "plugins.php",
+    "symfony": "app.php/plugins/legacy"
   },
   {
     "legacy": "rrdcheck.php",
     "symfony": "app.php/utilities/rrd-check/legacy"
   },
   {
+    "legacy": "rrdcleaner.php",
+    "symfony": "app.php/utilities/rrd-cleaner/legacy"
+  },
+  {
     "legacy": "sites.php",
     "symfony": "app.php/inventory/sites/legacy"
+  },
+  {
+    "legacy": "templates_export.php",
+    "symfony": "app.php/templates/export/legacy"
+  },
+  {
+    "legacy": "templates_import.php",
+    "symfony": "app.php/templates/import/legacy"
   },
   {
     "legacy": "vdef.php",

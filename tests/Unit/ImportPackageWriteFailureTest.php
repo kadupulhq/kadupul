@@ -13,8 +13,9 @@ namespace ImportPackageWriteFailureTest;
  * the CLI exited 0. The real import_package() runs here against a temp
  * directory with signature checks, logging and XML import stubbed, and with
  * fwrite()/fclose() stubbed for one named file so a short write or failed
- * close can be simulated. The page's form_save() and the CLI import block run
- * in a child process because both end in exit.
+ * close can be simulated. The CLI import block runs in a child process
+ * because it ends in exit. The web page's keep-on-failure and
+ * discard-on-success contract is covered by tests/Symfony/TemplateExchangeRoutesTest.php.
  */
 
 if (!defined('POLLER_VERBOSITY_LOW')) {
@@ -178,48 +179,12 @@ function run_child($base, $block, $prologue, array $files, $mode = '', $target =
     return array('status' => proc_close($process), 'stdout' => $stdout, 'stderr' => $stderr, 'dir' => $dir);
 }
 
-function run_page($base, array $files, $mode = '', $target = '')
-{
-    $prologue = <<<'PHP'
-        function validate_request_vars() {}
-        function isset_request_var($name) { return $name === 'save_component_import'; }
-        function get_filter_request_var($name) { return '1'; }
-        function get_request_var($name) { return '1'; }
-        function get_nfilter_request_var($name) { return ''; }
-        function package_validate_signature($xmlfile) { return true; }
-        function import_package_get_name($xmlfile) { return 'Test Package'; }
-        function import_package_get_details($xmlfile) { return array('class' => ''); }
-        function html_escape($text) { return $text; }
-        function raise_message($id, $message, $level) { $GLOBALS['page']['messages'][] = array($id, $message); }
-        function header($value) { $GLOBALS['page']['header'] = $value; }
-
-        $_SESSION = array();
-        $_POST    = array();
-        $_FILES   = array('import_file' => array('tmp_name' => getenv('OUT') . '/upload.xml'));
-        $preview_only = false;
-
-        file_put_contents(getenv('OUT') . '/upload.xml', 'uploaded package');
-
-        register_shutdown_function(function () {
-            $GLOBALS['page']['session'] = isset($_SESSION['sess_import_package']);
-            file_put_contents(getenv('OUT') . '/page.json', json_encode($GLOBALS['page']));
-        });
-        PHP;
-
-    $root   = dirname(__DIR__, 2);
-    $result = run_child($base, extract_functions($root . '/package_import.php', array('package_import_normalize_selected_file', 'form_save')) . 'form_save();', $prologue, $files, $mode, $target);
-
-    $result['page']   = json_decode((string) @file_get_contents($result['dir'] . '/page.json'), true);
-    $result['upload'] = file_exists($result['dir'] . '/upload.xml');
-
-    return $result;
-}
-
 function run_cli($base, array $files, $mode = '', $target = '')
 {
     $source = file_get_contents(dirname(__DIR__, 2) . '/cli/import_package.php');
 
-    expect(preg_match('/^\tif \(\$filename != \'\'\) \{.*?^\t\}\R/ms', $source, $match))->toBe(1);
+    // The block sits one level deep; match its indentation, tab or four spaces, so the closing brace is its own.
+    expect(preg_match('/^(\t| {4})if \(\$filename != \'\'\) \{.*?^\1\}\R/ms', $source, $match))->toBe(1);
 
     $prologue = 'function import_display_results($debug, $filestatus, $web, $preview) { print "RESULTS " . json_encode($filestatus) . PHP_EOL; }' . "\n"
         . 'function display_help() {}' . "\n"
@@ -313,27 +278,6 @@ test('a retry after a short write overwrites the files with the full content', f
     $result = run_import($this->files);
 
     expect($result)->toBeArray();
-
-    foreach ($this->files as $name => $content) {
-        expect(file_get_contents($this->base . '/' . $name))->toBe($content);
-    }
-});
-
-test('the page keeps the uploaded package and reports a failed import', function () {
-    $result = run_page($this->base, $this->files, 'short', 'query.xml');
-
-    expect($result['page']['messages'])->toBe(array(array('import_fail', 'The Package Test Package Import Failed')))
-        ->and($result['page']['header'])->toBe('Location: package_import.php')
-        ->and($result['page']['session'])->toBeTrue()
-        ->and($result['upload'])->toBeTrue();
-});
-
-test('the page removes the uploaded package after a successful import', function () {
-    $result = run_page($this->base, $this->files);
-
-    expect($result['page']['messages'])->toBe(array(array('import_success', 'The Package Test Package Imported Successfully')))
-        ->and($result['page']['session'])->toBeFalse()
-        ->and($result['upload'])->toBeFalse();
 
     foreach ($this->files as $name => $content) {
         expect(file_get_contents($this->base . '/' . $name))->toBe($content);

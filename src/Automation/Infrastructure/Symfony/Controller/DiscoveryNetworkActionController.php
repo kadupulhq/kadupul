@@ -48,7 +48,7 @@ final readonly class DiscoveryNetworkActionController
             routeParameters: ['operation' => $operation],
             returnRoute: 'admin_networks',
             formOptions: ['csrf_token_id' => 'automation_network_action', 'debug' => $operation === 'discover'],
-            formData: [],
+            formData: static fn(): array => [],
             template: 'automation/automation_bulk_action.html.twig',
             templateParameters: ['operation' => $operation, 'noun' => 'networks', 'cancel_route' => 'admin_networks'],
             maxSelection: DiscoveryNetworkStore::MAX_SELECTION,
