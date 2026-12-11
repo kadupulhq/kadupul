@@ -482,10 +482,9 @@ function domain_edit() {
 			),
 		'specific_password_clear' => array(
 			'method' => 'checkbox',
-			'friendly_name' => __('Clear Stored Search Password'),
-			'description' => __('Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value.'),
 			'value' => '',
-			'default' => ''
+			'friendly_name' => __('Clear Stored Search Password'),
+			'description' => __('Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value.')
 			),
 		'cn_header' => array(
 			'friendly_name' => __('LDAP CN Settings'),
