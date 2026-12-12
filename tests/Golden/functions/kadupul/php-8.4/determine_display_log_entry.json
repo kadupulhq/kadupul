@@ -335,34 +335,12 @@
     {
       "args": [-1, "ERROR: disk Full\n", "(", true],
       "id": "filter_match_invalid_regex",
-      "result": {
-        "diagnostics": [
-          {
-            "count": 1,
-            "file": "lib/functions.php",
-            "message": "preg_match(): Compilation failed: missing closing parenthesis at offset 1",
-            "severity": "E_WARNING",
-            "suppressed": false
-          }
-        ],
-        "returned": {"type": "bool", "value": false}
-      }
+      "result": {"returned": {"type": "bool", "value": false}}
     },
     {
       "args": [-1, "ERROR: disk Full\n", "a/b", true],
       "id": "filter_match_slash_modifier",
-      "result": {
-        "diagnostics": [
-          {
-            "count": 1,
-            "file": "lib/functions.php",
-            "message": "preg_match(): Unknown modifier 'b'",
-            "severity": "E_WARNING",
-            "suppressed": false
-          }
-        ],
-        "returned": {"type": "bool", "value": false}
-      }
+      "result": {"returned": {"type": "bool", "value": false}}
     },
     {
       "args": [
@@ -429,35 +407,13 @@
     {
       "args": [-1, "ERROR: disk Full\n", "(", false],
       "id": "filter_inverted_invalid_regex",
-      "result": {
-        "diagnostics": [
-          {
-            "count": 1,
-            "file": "lib/functions.php",
-            "message": "preg_match(): Compilation failed: missing closing parenthesis at offset 1",
-            "severity": "E_WARNING",
-            "suppressed": false
-          }
-        ],
-        "returned": {"type": "string", "value": "ERROR: disk Full\n"}
-      }
+      "result": {"returned": {"type": "string", "value": "ERROR: disk Full\n"}}
     },
     {
       "args": [-1, "ERROR: a(b\n", "(", true],
       "id": "filter_match_invalid_regex_literal_hit",
       "note": "an invalid pattern falls through to the literal stripos() test",
-      "result": {
-        "diagnostics": [
-          {
-            "count": 1,
-            "file": "lib/functions.php",
-            "message": "preg_match(): Compilation failed: missing closing parenthesis at offset 1",
-            "severity": "E_WARNING",
-            "suppressed": false
-          }
-        ],
-        "returned": {"type": "string", "value": "ERROR: a(b\n"}
-      }
+      "result": {"returned": {"type": "string", "value": "ERROR: a(b\n"}}
     },
     {
       "args": [4, "WARNING: w\n", "w"],

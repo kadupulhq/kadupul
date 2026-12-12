@@ -494,7 +494,7 @@ include/global_constants.php	anonymous-allowed	fragment without bootstrap, revie
 include/global_form.php	anonymous-allowed	fragment without bootstrap, reviewed at 68011fc3b2dc; included by include/global.php
 include/global_languages.php	anonymous-allowed	fragment without bootstrap, reviewed at 251fe2830232; included by include/global.php
 include/global_session.php	anonymous-allowed	fragment without bootstrap, reviewed at e66eb6f808d1; included by auth_changepassword.php, auth_login.php, graph_realtime.php
-include/global_settings.php	anonymous-allowed	fragment without bootstrap, reviewed at e78c0ea5155a; included by include/global.php
+include/global_settings.php	anonymous-allowed	fragment without bootstrap, reviewed at f4eec92f6e8f; included by include/global.php
 include/index.php	anonymous-allowed	redirect-only
 include/js/LC_MESSAGES/index.php	anonymous-allowed	redirect-only
 include/js/index.php	anonymous-allowed	redirect-only

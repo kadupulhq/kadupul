@@ -6537,10 +6537,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "帳號將在此分鐘數後自動解鎖。即使輸入正確密碼，在達到此時間限制前帳號仍不會解鎖。上限為 1440 分鐘（1 天）"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "任何符合此正規表示式的字串將從使用者顯示中排除。<strong>例如，若您想排除包含 'Admin' 或 'Login' 字詞的所有日誌行，請輸入 '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "任何高於平均值達此標準差倍數的數值將被排除。合適的數值取決於所處理的資料類型。我們建議不低於 5 個標準差。"
 
@@ -7583,6 +7579,10 @@ msgstr "日誌即時追蹤重新整理"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "日誌檢視器設定"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11619,6 +11619,14 @@ msgid "Selected"
 msgstr "已選取"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "正規表示式 \"%s\" 無效。錯誤為 %s"
@@ -14967,6 +14975,10 @@ msgid "Choose what type of domain this is."
 msgstr "選擇此網域的類型。"
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "單擊“繼續”以刪除以下用戶域。"
@@ -15055,6 +15067,10 @@ msgstr "未選取任何項目"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "伺服器支援的通訊協定版本。"
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

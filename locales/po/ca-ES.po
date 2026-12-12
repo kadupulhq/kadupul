@@ -6553,10 +6553,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "Un compte es desbloquejarà automàticament després d'aquest nombre de minuts.  Fins i tot si s'introdueix la contrasenya correcta, el compte no es desbloquejarà fins que s'hagi complert aquest límit de temps.  Màxim de 1440 minuts (1 dia)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Qualsevol cadena que coincideixi amb aquesta expressió regular s'exclourà de la visualització de l'usuari.  <strong>Per exemple, si voleu excloure totes les línies de registre que incloguin les paraules 'Admin' o 'Login', escriuríeu '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Qualsevol valor que estigui per sobre de la mitjana per aquest nombre de desviacions estàndard serà exclòs.  Un bon nombre dependrà del tipus de dades sobre les quals s'operi.  Recomanem un nombre no inferior a 5 desviacions estàndard."
 
@@ -7599,6 +7595,10 @@ msgstr "Actualització de la cua del registre"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "Configuració del visor de registres"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11635,6 +11635,14 @@ msgid "Selected"
 msgstr "Seleccionat"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "L'expressió regular \"%s\" no és vàlida. L'error és %s"
@@ -14987,6 +14995,10 @@ msgid "Choose what type of domain this is."
 msgstr "Trieu de quin tipus és aquest domini."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "Feu clic a «Continua» per suprimir el domini d'usuaris següent."
@@ -15080,6 +15092,10 @@ msgstr "Cap seleccionat"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "Versió del protocol que admet el servidor."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

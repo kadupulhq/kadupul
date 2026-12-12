@@ -105,7 +105,7 @@ if ($hostname != '') {
     $sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . '(';
     $regex = false;
 
-    if (validate_is_regex($hostname)) {
+    if (is_usable_regex($hostname)) {
         $regex = true;
         $sql_where .= 'h.hostname ' . db_qstr_rlike($hostname);
     }
@@ -119,7 +119,7 @@ if ($description != '') {
     $sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . '(';
     $regex = false;
 
-    if (validate_is_regex($description)) {
+    if (is_usable_regex($description)) {
         $regex = true;
         $sql_where .= 'h.description ' . db_qstr_rlike($description);
     }

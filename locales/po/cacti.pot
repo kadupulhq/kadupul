@@ -7109,7 +7109,7 @@ msgid "Exclusion Regex"
 msgstr ""
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
 msgstr ""
 
 #: include/global_settings.php
@@ -11311,6 +11311,14 @@ msgid "Bad UTF-8 offset error!"
 msgstr ""
 
 #: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
 msgid "Down (Thold)"
 msgstr ""
 
@@ -14298,6 +14306,14 @@ msgstr ""
 
 #: user_domains.php
 msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
+msgstr ""
+
+#: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
 msgstr ""
 
 #: user_domains.php

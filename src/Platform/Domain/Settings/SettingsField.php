@@ -31,6 +31,7 @@ final readonly class SettingsField
      * @param list<array{value: string, label: string}>|null $options choices for drop-downs and drop_multi
      * @param list<array{name: string, label: string, value: string}> $items the members of a checkbox_group
      * @param array<string, mixed> $filterOptions the filter_var() options the declaration named
+     * @param bool $regex the declaration's 'regex' flag: a non-empty value must be an expression usable as written
      */
     public function __construct(
         public string $name,
@@ -49,6 +50,7 @@ final readonly class SettingsField
         public bool $locked = false,
         public int $rows = 5,
         public int $columns = 50,
+        public bool $regex = false,
     ) {
         if (!self::isName($name) || preg_match('/\A[a-z_]{1,32}\z/D', $method) !== 1) {
             throw new \InvalidArgumentException('Invalid settings field.');
@@ -75,7 +77,7 @@ final readonly class SettingsField
      */
     public static function fromArray(mixed $row): self
     {
-        $keys = ['name', 'method', 'label', 'description', 'value', 'stored', 'options', 'items', 'max_length', 'secret', 'filter', 'filter_options', 'binary', 'locked', 'rows', 'columns'];
+        $keys = ['name', 'method', 'label', 'description', 'value', 'stored', 'options', 'items', 'max_length', 'secret', 'filter', 'filter_options', 'binary', 'locked', 'rows', 'columns', 'regex'];
         if (!is_array($row) || array_keys($row) !== $keys) {
             throw new \InvalidArgumentException('Invalid settings field.');
         }
@@ -105,7 +107,7 @@ final readonly class SettingsField
         }
         if (!is_array($row['items']) || !array_is_list($row['items']) || !is_array($row['filter_options'])
             || !is_int($row['max_length']) && $row['max_length'] !== null || !is_int($row['filter']) && $row['filter'] !== null
-            || !is_bool($row['secret']) || !is_bool($row['binary']) || !is_bool($row['locked']) || !is_int($row['rows']) || !is_int($row['columns'])) {
+            || !is_bool($row['secret']) || !is_bool($row['binary']) || !is_bool($row['locked']) || !is_bool($row['regex']) || !is_int($row['rows']) || !is_int($row['columns'])) {
             throw new \InvalidArgumentException('Invalid settings field.');
         }
         $filterOptions = [];
@@ -142,6 +144,7 @@ final readonly class SettingsField
             $row['locked'],
             $row['rows'],
             $row['columns'],
+            $row['regex'],
         );
     }
 
@@ -153,6 +156,7 @@ final readonly class SettingsField
             'value' => $this->value, 'stored' => $this->stored, 'options' => $this->options, 'items' => $this->items,
             'max_length' => $this->maxLength, 'secret' => $this->secret, 'filter' => $this->filter, 'filter_options' => $this->filterOptions,
             'binary' => $this->binary, 'locked' => $this->locked, 'rows' => $this->rows, 'columns' => $this->columns,
+            'regex' => $this->regex,
         ];
     }
 

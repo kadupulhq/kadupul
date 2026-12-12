@@ -6587,10 +6587,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "Račun bo samodejno odklenjen po tolikšnem številu minut.  Tudi če je vneseno pravilno geslo, se račun ne bo odklenil, dokler ta časovna omejitev ni dosežena.  Največ 1440 minut (1 dan)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Vsi nizi, ki ustrezajo temu regularnemu izrazu, bodo izključeni iz uporabniškega prikaza.  <strong>Na primer, če želite izključiti vse vrstice dnevnika, ki vsebujejo besedi 'Admin' ali 'Login', vnesite '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Vsaka vrednost, ki je za toliko standardnih odklonov nad povprečjem, bo izključena.  Dobro število je odvisno od vrste podatkov, ki se obdelujejo.  Priporočamo število, ki ni nižje od 5 standardnih odklonov."
 
@@ -7633,6 +7629,10 @@ msgstr "Osveževanje konca dnevnika"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "Nastavitve pregledovalnika dnevnika"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11669,6 +11669,14 @@ msgid "Selected"
 msgstr "Izbrano"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "Regularni izraz \"%s\" ni veljaven. Napaka je %s"
@@ -15029,6 +15037,10 @@ msgid "Choose what type of domain this is."
 msgstr "Izberite, kakšne vrste je ta domena."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "Kliknite 'Nadaljuj', da izbrišete naslednjo uporabniško domeno."
@@ -15132,6 +15144,10 @@ msgstr "Nič izbrano"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "Različica protokola, ki jo strežnik podpira."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

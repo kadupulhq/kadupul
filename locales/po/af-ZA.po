@@ -6553,10 +6553,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "'n Rekening sal outomaties ná hierdie aantal minute ontsluit word. Selfs al word die korrekte wagwoord ingevoer, sal die rekening nie ontsluit voordat hierdie tydlimiet bereik is nie. Maksimum van 1440 minute (1 dag)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Enige stringe wat by hierdie regex pas, sal uit die gebruikersvertoning uitgesluit word. <strong>Byvoorbeeld, as jy alle logboekreëls wil uitsluit wat die woorde 'Admin' of 'Login' insluit, sal jy '(Admin || Login)' tik</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Enige waarde wat soveel standaardafwykings bo die gemiddeld is, sal uitgesluit word. 'n Goeie getal hang af van die tipe data waarop gewerk word. Ons beveel 'n getal nie laer as 5 standaardafwykings aan nie."
 
@@ -7599,6 +7595,10 @@ msgstr "Logstert-verfrissing"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "Logkyker-instellings"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11635,6 +11635,14 @@ msgid "Selected"
 msgstr "Gekies"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "Die gereelde uitdrukking \"%s\" is nie geldig nie. Fout is %s"
@@ -14987,6 +14995,10 @@ msgid "Choose what type of domain this is."
 msgstr "Kies watter tipe domein dit is."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "Klik op 'Gaan voort' om die volgende gebruikersdomein te skrap."
@@ -15080,6 +15092,10 @@ msgstr "Geen gekies"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "Protokolweergawe wat die bediener ondersteun."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

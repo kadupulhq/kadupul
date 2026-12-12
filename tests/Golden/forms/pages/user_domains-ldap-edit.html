@@ -1,0 +1,158 @@
+<form action="user_domains.php" autocomplete="off" class="cactiFormStart" id="form1" method="post" name="form1">
+  <div class="cactiTable" id="user_domains_edit1" style="width:100%;text-align:center;"><div><div class="cactiTableTitle"><span>User Domain [edit: Corp &lt;ldap&gt;]</span></div><div class="cactiTableButton"><span class="cactiHelp" title="Get Page Help"><a aria-label="Get Page Help" class="linkOverDark helpPage" data-page="User-Domains.html" href="#"><i aria-hidden="true" class="far fa-question-circle"></i></a></span><span></span></div></div>
+    <div class="cactiTable" id="user_domains_edit1_child">
+      <div class="formRow odd" id="row_domain_name"><div class="formColumnLeft"><div class="formFieldName">Name<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Enter a meaningful name for this domain. This will be the name that appears in the Login Realm during login.</span></div></div></div></div><div class="formColumnRight"><div class="formData"><input class="ui-state-default ui-corner-all" id="domain_name" maxlength="255" name="domain_name" off="" size="40" type="text" value="Corp &lt;ldap&gt;"></div></div></div>
+      <div class="formRow even" id="row_type"><div class="formColumnLeft"><div class="formFieldName">Domain Type<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Choose what type of domain this is.</span></div></div></div></div><div class="formColumnRight"><div class="formData">
+        <select id="type" name="type">
+          <option selected="" value="1">LDAP</option>
+          <option value="2">Active Directory</option>
+        </select>
+        </div>
+        </div>
+      </div>
+      <div class="formRow odd" id="row_user_id"><div class="formColumnLeft"><div class="formFieldName">User Template<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">The name of the user that Kadupul will use as a template for new user accounts.</span></div></div></div></div><div class="formColumnRight"><div class="formData">
+        <select id="user_id" name="user_id">
+          <option selected="" value="0">No User</option>
+        </select>
+        </div>
+        </div>
+      </div>
+      <div class="formRow even" id="row_enabled"><div class="formColumnLeft"><div class="formFieldName">Enabled<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">If this checkbox is checked, users will be able to log in using this domain.</span></div></div></div></div><div class="formColumnRight"><div class="formData"><span class="nowrap"><label class="checkboxSwitch" title="Enabled"><input aria-checked="true" checked="" class="formCheckbox" id="enabled" name="enabled" title="Enabled" type="checkbox"><span class="checkboxSlider checkboxRound"></span></label><label class="checkboxLabel" for="enabled">Enabled</label></span></div></div></div>
+      <div class="hidden formRow"><div style="display:none;"><input id="domain_id" name="domain_id" style="height:0px;" type="hidden" value="3"></div></div><div class="hidden formRow"><div style="display:none;"><input id="save_component_domain" name="save_component_domain" style="height:0px;" type="hidden" value="1"></div></div>
+    </div>
+  </div>
+  <div class="break"></div>
+  <div class="cactiTable" id="user_domains_edit2" style="width:100%;text-align:center;"><div><div class="cactiTableTitle"><span>Domain Properties</span></div><div class="cactiTableButton"><span></span></div></div>
+    <div class="cactiTable" id="user_domains_edit2_child">
+      <div class="formRow odd" id="row_server"><div class="formColumnLeft"><div class="formFieldName">Server(s)<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">A space delimited list of DNS hostnames or IP addresses for valid LDAP servers. Kadupul will attempt to use the LDAP servers from left to right to authenticate a user.</span></div></div></div></div><div class="formColumnRight"><div class="formData"><input class="ui-state-default ui-corner-all" id="server" maxlength="255" name="server" off="" size="80" type="text" value="ldap.example.test"></div></div></div>
+      <div class="formRow even" id="row_port"><div class="formColumnLeft"><div class="formFieldName">Port Standard<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">TCP/UDP port for Non SSL communications.</span></div></div></div></div><div class="formColumnRight"><div class="formData"><input class="ui-state-default ui-corner-all" id="port" maxlength="5" name="port" off="" size="5" type="text" value="389"></div></div></div>
+      <div class="formRow odd" id="row_port_ssl"><div class="formColumnLeft"><div class="formFieldName">Port SSL<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">TCP/UDP port for SSL communications.</span></div></div></div></div><div class="formColumnRight"><div class="formData"><input class="ui-state-default ui-corner-all" id="port_ssl" maxlength="5" name="port_ssl" off="" size="5" type="text" value="636"></div></div></div>
+      <div class="formRow even" id="row_proto_version"><div class="formColumnLeft"><div class="formFieldName">Protocol Version<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Protocol Version that the server supports.</span></div></div></div></div><div class="formColumnRight"><div class="formData">
+        <select id="proto_version" name="proto_version">
+          <option value="2">Version 2</option>
+          <option selected="" value="3">Version 3</option>
+        </select>
+        </div>
+        </div>
+      </div>
+      <div class="formRow odd" id="row_encryption"><div class="formColumnLeft"><div class="formFieldName">Encryption<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Encryption that the server supports. TLS is only supported by Protocol Version 3.</span></div></div></div></div><div class="formColumnRight"><div class="formData">
+        <select id="encryption" name="encryption">
+          <option selected="" value="0">None</option>
+          <option value="1">LDAPS</option>
+          <option value="2">LDAP + TLS</option>
+        </select>
+        </div>
+        </div>
+      </div>
+      <div class="formRow even" id="row_referrals"><div class="formColumnLeft"><div class="formFieldName">Referrals<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Enable or Disable LDAP referrals. If disabled, it may increase the speed of searches.</span></div></div></div></div><div class="formColumnRight"><div class="formData">
+        <select id="referrals" name="referrals">
+          <option selected="" value="0">Disabled</option>
+          <option value="1">Enable</option>
+        </select>
+        </div>
+        </div>
+      </div>
+      <div class="formRow odd" id="row_mode"><div class="formColumnLeft"><div class="formFieldName">Mode<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Mode which cacti will attempt to authenticate against the LDAP server.<blockquote><i>No Searching</i> - No Distinguished Name (DN) searching occurs, just attempt to bind with the provided Distinguished Name (DN) format.<br><br><i>Anonymous Searching</i> - Attempts to search for username against LDAP directory via anonymous binding to locate the user's Distinguished Name (DN).<br><br><i>Specific Searching</i> - Attempts to search for username against LDAP directory via Specific Distinguished Name (DN) and Specific Password for binding to locate the user's Distinguished Name (DN).</blockquote></span></div></div></div></div><div class="formColumnRight"><div class="formData">
+        <select id="mode" name="mode">
+          <option value="0">No Searching</option>
+          <option value="1">Anonymous Searching</option>
+          <option selected="" value="2">Specific Searching</option>
+        </select>
+        </div>
+        </div>
+      </div>
+      <div class="formRow even" id="row_dn"><div class="formColumnLeft"><div class="formFieldName">Distinguished Name (DN)<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">The "Distinguished Name" syntax, applicable for both OpenLDAP and Windows AD configurations, offers flexibility in defining user identity. For OpenLDAP, the format follows this structure: <i>"uid=&lt;username&gt;,ou=people,dc=domain,dc=local"</i>. Windows AD provides an alternative syntax: <i>"&lt;username&gt;@win2kdomain.local"</i>, commonly known as "userPrincipalName (UPN)". In this context, "&lt;username&gt;" represents the specific username provided during the login prompt. This is particularly pertinent when operating in "No Searching" mode, or "Require Group Membership" enabled.</span></div></div></div></div><div class="formColumnRight"><div class="formData"><input class="ui-state-default ui-corner-all" id="dn" maxlength="255" name="dn" off="" size="100" type="text" value="&lt;username&gt;@example.test"></div></div></div>
+      <div class="formRow odd" id="row_group_require"><div class="formColumnLeft"><div class="formFieldName">Require Group Membership<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Require user to be member of group to authenticate. Group settings must be set for this to work, enabling without proper group settings will cause authentication failure.</span></div></div></div></div><div class="formColumnRight"><div class="formData"><span class="nowrap"><label class="checkboxSwitch" title="Require Group Membership"><input aria-checked="false" class="formCheckbox" id="group_require" name="group_require" title="Require Group Membership" type="checkbox"><span class="checkboxSlider checkboxRound"></span></label><label class="checkboxLabel" for="group_require">Require Group Membership</label></span></div></div></div>
+      <div class="spacer formHeader" id="row_group_header"><div class="formHeaderText">LDAP Group Settings<div class="formTooltip"></div></div></div>
+      <div class="formRow even" id="row_group_dn"><div class="formColumnLeft"><div class="formFieldName">Group Distinguished Name (DN)<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Distinguished Name of the group that user must have membership.</span></div></div></div></div><div class="formColumnRight"><div class="formData"><input class="ui-state-default ui-corner-all" id="group_dn" maxlength="255" name="group_dn" off="" size="40" type="text" value=""></div></div></div>
+      <div class="formRow odd" id="row_group_attrib"><div class="formColumnLeft"><div class="formFieldName">Group Member Attribute<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">This refers to the specific attribute within the LDAP directory that holds the usernames of group members. It is crucial to ensure that the attribute value aligns with the configuration specified in the "Distinguished Name" or that the actual attribute value is searchable using the settings outlined in the "Distinguished Name".</span></div></div></div></div><div class="formColumnRight"><div class="formData"><input class="ui-state-default ui-corner-all" id="group_attrib" maxlength="255" name="group_attrib" off="" size="40" type="text" value=""></div></div></div>
+      <div class="formRow even" id="row_group_member_type"><div class="formColumnLeft"><div class="formFieldName">Group Member Type<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Defines if users use full Distinguished Name or just Username in the defined Group Member Attribute.</span></div></div></div></div><div class="formColumnRight"><div class="formData">
+        <select id="group_member_type" name="group_member_type">
+          <option selected="" value="1">Distinguished Name</option>
+          <option value="2">Username</option>
+        </select>
+        </div>
+        </div>
+      </div>
+      <div class="spacer formHeader" id="row_search_base_header"><div class="formHeaderText">LDAP Specific Search Settings<div class="formTooltip"></div></div></div>
+      <div class="formRow odd" id="row_search_base"><div class="formColumnLeft"><div class="formFieldName">Search Base<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Search base for searching the LDAP directory, such as <i>"dc=win2kdomain,dc=local"</i> or <i>"ou=people,dc=domain,dc=local"</i>.</span></div></div></div></div><div class="formColumnRight"><div class="formData"><input class="ui-state-default ui-corner-all" id="search_base" maxlength="255" name="search_base" off="" size="40" type="text" value="dc=example,dc=test"></div></div></div>
+      <div class="formRow even" id="row_search_filter"><div class="formColumnLeft"><div class="formFieldName">Search Filter<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Search filter to use to locate the user in the LDAP directory, such as for windows: <i>"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))"</i> or for OpenLDAP: <i>"(&amp;(objectClass=account)(uid=&lt;username&amp;gt))"</i>. "&lt;username&amp;gt" is replaced with the username that was supplied at the login prompt.</span></div></div></div></div><div class="formColumnRight"><div class="formData"><input class="ui-state-default ui-corner-all" id="search_filter" maxlength="512" name="search_filter" off="" size="40" type="text" value="(uid=&lt;username&gt;)"></div></div></div>
+      <div class="formRow odd" id="row_specific_dn"><div class="formColumnLeft"><div class="formFieldName">Search Distinguished Name (DN)<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Distinguished Name for Specific Searching binding to the LDAP directory.</span></div></div></div></div><div class="formColumnRight"><div class="formData"><input class="ui-state-default ui-corner-all" id="specific_dn" maxlength="255" name="specific_dn" off="" size="40" type="text" value="cn=search,dc=example,dc=test"></div></div></div>
+      <div class="formRow even" id="row_specific_password"><div class="formColumnLeft"><div class="formFieldName">Search Password<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Password for Specific Searching binding to the LDAP directory.</span></div></div></div></div><div class="formColumnRight"><div class="formData"><input style="display:none" type="text" value=""><input autocomplete="current-password" style="display:none" type="password" value=""><input autocomplete="current-password" class="ui-state-default ui-corner-all" id="specific_password" maxlength="255" name="specific_password" size="40" type="password" value=""><br><input style="display:none" type="text" value=""><input autocomplete="current-password" style="display:none" type="password" value=""><input autocomplete="current-password" class="ui-state-default ui-corner-all" id="specific_password_confirm" maxlength="255" name="specific_password_confirm" size="40" type="password" value=""></div></div></div>
+      <div class="formRow odd" id="row_specific_password_clear"><div class="formColumnLeft"><div class="formFieldName">Clear Stored Search Password<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value.</span></div></div></div></div><div class="formColumnRight"><div class="formData"><span class="nowrap"><label class="checkboxSwitch" title="Clear Stored Search Password"><input aria-checked="false" class="formCheckbox" id="specific_password_clear" name="specific_password_clear" title="Clear Stored Search Password" type="checkbox"><span class="checkboxSlider checkboxRound"></span></label><label class="checkboxLabel" for="specific_password_clear">Clear Stored Search Password</label></span></div></div></div>
+      <div class="spacer formHeader" id="row_cn_header"><div class="formHeaderText">LDAP CN Settings<div class="formTooltip"></div></div></div>
+      <div class="formRow even" id="row_cn_full_name"><div class="formColumnLeft"><div class="formFieldName">Full Name<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) </span></div></div></div></div><div class="formColumnRight"><div class="formData"><input class="ui-state-default ui-corner-all" id="cn_full_name" maxlength="255" name="cn_full_name" off="" size="40" type="text" value=""></div></div></div>
+      <div class="formRow odd" id="row_cn_email"><div class="formColumnLeft"><div class="formFieldName">eMail<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Field that will replace the email taken from LDAP. (on windows: mail) </span></div></div></div></div><div class="formColumnRight"><div class="formData"><input class="ui-state-default ui-corner-all" id="cn_email" maxlength="255" name="cn_email" off="" size="40" type="text" value=""></div></div></div>
+      <div class="hidden formRow"><div style="display:none;"><input id="save_component_domain_ldap" name="save_component_domain_ldap" style="height:0px;" type="hidden" value="1"></div></div>
+    </div>
+  </div>
+  <div class="break"></div>
+  <script nonce="&lt;NONCE&gt;" type="text/javascript">
+	function initGroupMember() {
+		if ($('#group_require').is(':checked')) {
+			$('#row_group_header').show();
+			$('#row_group_dn').show();
+			$('#row_group_attrib').show();
+			$('#row_group_member_type').show();
+		} else {
+			$('#row_group_header').hide();
+			$('#row_group_dn').hide();
+			$('#row_group_attrib').hide();
+			$('#row_group_member_type').hide();
+		}
+	}
+
+	function initSearch() {
+		switch($('#mode').val()) {
+		case '0':
+			$('#row_search_base_header').hide();
+			$('#row_search_base').hide();
+			$('#row_search_filter').hide();
+			$('#row_specific_dn').hide();
+			$('#row_specific_password').hide();
+			$('#row_cn_header').hide();
+			$('#row_cn_full_name').hide();
+			$('#row_cn_email').hide();
+			break;
+		case '1':
+			$('#row_search_base_header').show();
+			$('#row_search_base').show();
+			$('#row_search_filter').show();
+			$('#row_specific_dn').hide();
+			$('#row_specific_password').hide();
+			$('#row_cn_header').hide();
+			$('#row_cn_full_name').hide();
+			$('#row_cn_email').hide();
+			break;
+		case '2':
+			$('#row_search_base_header').show();
+			$('#row_search_base').show();
+			$('#row_search_filter').show();
+			$('#row_specific_dn').show();
+			$('#row_specific_password').show();
+			$('#row_cn_header').show();
+			$('#row_cn_full_name').show();
+			$('#row_cn_email').show();
+			break;
+		}
+	}
+
+	$(function() {
+		initSearch();
+		initGroupMember();
+
+		$('#mode').on('change', function() {
+			initSearch();
+		});
+
+		$('#group_require').on('change', function() {
+			initGroupMember();
+		});
+	});
+	</script>
+  <table style="width:100%;text-align:center;">
+    <tbody>
+      <tr><td class="saveRow"><input name="action" type="hidden" value="save"><input class="ui-button ui-corner-all ui-widget cactiReturnTo" data-url="user_domains.php" type="button" value="Return"><input class="return ui-button ui-corner-all ui-widget" id="submit" type="submit" value="Save"></td></tr>
+    </tbody>
+  </table>
+</form>

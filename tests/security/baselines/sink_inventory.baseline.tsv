@@ -9,7 +9,7 @@ cmd_exec	./cli/float_rrdfiles.php:677	    return proc_open($args, array(0 => STD
 cmd_exec	./cli/push_out_hosts.php:51	    passthru($command, $exit_code);
 cmd_exec	./cli/splice_rrd.php:227	$response = shell_exec($rrdtool);
 cmd_exec	./cli/update_heartbeat.php:272	            $result = exec($command, $output, $return_code);
-cmd_exec	./lib/database.php:2796	    $process = proc_open(trim($cmd_string), $descriptors, $pipes, null, $env);
+cmd_exec	./lib/database.php:2826	    $process = proc_open(trim($cmd_string), $descriptors, $pipes, null, $env);
 cmd_exec	./lib/dsstats.php:1111	    $process = proc_open($command, $fds, $pipes);
 cmd_exec	./lib/functions.php:2601	                $output = shell_exec($script_path);
 cmd_exec	./lib/functions.php:2619	                    $output = shell_exec($php . ' -q ' . $script);
@@ -298,7 +298,7 @@ dynamic_include	./lib/data_query.php:93	    include_once($config['library_path']
 dynamic_include	./lib/data_query.php:94	    include_once($config['library_path'] . '/api_data_source.php');
 dynamic_include	./lib/data_query.php:95	    include_once($config['library_path'] . '/utility.php');
 dynamic_include	./lib/data_query.php:970	    include_once($config['library_path'] . '/snmp.php');
-dynamic_include	./lib/database.php:291	        include($config['base_path'] . '/include/config.php');
+dynamic_include	./lib/database.php:289	        include($config['base_path'] . '/include/config.php');
 dynamic_include	./lib/dsstats.php:1014	        include_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./lib/dsstats.php:1058	        include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/export.php:447		include_once($config['library_path'] . '/vdef.php');
@@ -360,10 +360,10 @@ dynamic_include	./lib/rrd.php:2812	    include_once($config['library_path'] . '/
 dynamic_include	./lib/rrd.php:2813	    include_once($config['library_path'] . '/boost.php');
 dynamic_include	./lib/rrd.php:2814	    include_once($config['library_path'] . '/xml.php');
 dynamic_include	./lib/rrd.php:2815	    include($config['include_path'] . '/global_arrays.php');
-dynamic_include	./lib/rrd.php:4041	        include($rrdtheme);
-dynamic_include	./lib/rrd.php:4111	    include($rrdtheme);
-dynamic_include	./lib/rrd.php:4718	    include_once($config['library_path'] . '/time.php');
-dynamic_include	./lib/rrd.php:5627	        include($themefile);
+dynamic_include	./lib/rrd.php:4045	        include($rrdtheme);
+dynamic_include	./lib/rrd.php:4115	    include($rrdtheme);
+dynamic_include	./lib/rrd.php:4722	    include_once($config['library_path'] . '/time.php');
+dynamic_include	./lib/rrd.php:5631	        include($themefile);
 dynamic_include	./lib/rrdcheck.php:771	        include_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./lib/rrdcheck.php:802	        include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/snmp.php:33	    include_once($config['include_path'] . '/vendor/phpsnmp/extension.php');
@@ -481,20 +481,14 @@ fs_write	./include/global_languages.php:981	        file_put_contents($config['i
 fs_write	./lib/api_device.php:3187	                        file_put_contents($new_xmlfile, $data);
 fs_write	./lib/boost.php:611	                            if ($fileptr = fopen($cache_file, 'rb')) {
 fs_write	./lib/boost.php:741	                        $handle    = @fopen($temp_file, 'xb');
-fs_write	./lib/clog_webapi.php:108	                $log_fh = fopen($logfile, 'w');
-fs_write	./lib/database.php:108	                file_put_contents(
-fs_write	./lib/database.php:242	                file_put_contents(
-fs_write	./lib/database.php:2607	    file_put_contents(sys_get_temp_dir() . '/cacti-sql.log', get_debug_prefix() . $line, FILE_APPEND);
-fs_write	./lib/database.php:2855	    if (!chmod($path, 0600) || file_put_contents($path, $contents) !== strlen($contents)) {
+fs_write	./lib/clog_webapi.php:123	                $log_fh = fopen($logfile, 'w');
+fs_write	./lib/database.php:2637	    @file_put_contents($path, $text, FILE_APPEND | LOCK_EX);
+fs_write	./lib/database.php:2885	    if (!chmod($path, 0600) || file_put_contents($path, $contents) !== strlen($contents)) {
 fs_write	./lib/functions.php:1661	        $fp = @fopen($logfile, 'a');
 fs_write	./lib/functions.php:1739	    $fp = fopen($file_name, 'r');
-fs_write	./lib/functions.php:729	        file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() . cacti_debug_backtrace($config_name, false, false, 0, 1) . "\n", FILE_APPEND);
 fs_write	./lib/functions.php:7689	        if (($f = @fopen($path, 'a'))) {
 fs_write	./lib/functions.php:7698	    if (($f = @fopen($path, 'w'))) {
 fs_write	./lib/functions.php:7777	            file_put_contents($tmp_file, 'cacti');
-fs_write	./lib/functions.php:942	        file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() . cacti_debug_backtrace($config_name, false, false, 0, 1) . "\n", FILE_APPEND);
-fs_write	./lib/functions.php:954	            file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() .
-fs_write	./lib/functions.php:963	                file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() .
 fs_write	./lib/import.php:689	                        $file = fopen($filename, 'wb');
 fs_write	./lib/input_whitelist.php:115	        $stream = @fopen($temporary, 'x+b');
 fs_write	./lib/input_whitelist.php:41	            $lock = @fopen($lockPath, 'x+b');
@@ -517,11 +511,8 @@ fs_write	./lib/spikekill.php:1184	        $source_handle = fopen($source, 'rb');
 fs_write	./lib/spikekill.php:1276	            $handle    = @fopen($candidate, 'xb+');
 fs_write	./lib/spikekill.php:526	        $source_handle = @fopen($this->rrdfile, 'rb');
 fs_write	./lib/spikekill.php:947	        $original = @fopen($rrdfile, 'rb');
-fs_write	./lib/utility.php:774	            file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() . cacti_debug_backtrace('time_last_change_poller_item', false, false, 0, 1) . "\n", FILE_APPEND);
 fs_write	./script_server.php:38	    define('STDIN', fopen('php://stdin', 'r'));
 fs_write	./script_server.php:39	    define('STDOUT', fopen('php://stdout', 'w'));
-fs_write	./scripts/ss_net_snmp_disk_bytes.php:209			file_put_contents("$tmpdir/$tmpfile", $data);
-fs_write	./scripts/ss_net_snmp_disk_io.php:208			file_put_contents("$tmpdir/$tmpfile", $data);
 fs_write	./snmpagent_mibcachechild.php:75	    $lock = fopen($path_mibcache_lock, 'w');
 fs_write	./snmpagent_mibcachechild.php:79	        file_put_contents($path_mibcache, '<?php $cache = ' . var_export($cache, true) . ';', LOCK_EX);
 fs_write	./src/AssetManagement/Infrastructure/Console/AssetCommand.php:60	                $stream = fopen('php://stdin', 'rb');
@@ -537,6 +528,8 @@ fs_write	./src/Platform/Infrastructure/Legacy/InstallerLogger.php:112	        if
 fs_write	./src/Platform/Infrastructure/Legacy/InstallerMigrationProgress.php:64	        if (@file_put_contents($canonical, $line . PHP_EOL, FILE_APPEND | LOCK_EX) !== strlen($line . PHP_EOL)) {
 fs_write	./src/Platform/Infrastructure/Legacy/LegacyCommandOutput.php:76	        $stderr = fopen('php://stderr', 'wb');
 fs_write	./src/Platform/Infrastructure/Legacy/LegacyOperatorLog.php:87	                    $this->filesystem->appendToFile($file, $this->clock->now()->format($format) . ' - ' . $environ . ' ' . $text . PHP_EOL, true);
+fs_write	./src/Platform/Infrastructure/Legacy/PrivateStateStore.php:160	        $handle = @fopen($path, 'rb');
+fs_write	./src/Platform/Infrastructure/Legacy/PrivateStateStore.php:198	        if (@file_put_contents($temporary, $data) !== strlen($data) || !@rename($temporary, $path)) {
 fs_write	./src/Platform/Infrastructure/Package/FilesystemImportStaging.php:44	        $handle = @fopen($path, 'xb');
 fs_write	./src/Platform/Infrastructure/Package/PackageVerifier.php:43	        $handle = is_file($path) ? @fopen('compress.zlib://' . $path, 'rb') : false;
 fs_write	./src/Platform/Infrastructure/Persistence/DbalAuditBaselineStore.php:276	            $this->filesystem->dumpFile($path, $process->getOutput());
@@ -700,7 +693,7 @@ header_redirect	./lib/auth.php:5601	                header('Location: ' . $confi
 header_redirect	./lib/auth.php:5603	                header('Location: ' . $config['url_path'] . 'index.php' . ($newtheme ? '?newtheme=1' : ''));
 header_redirect	./lib/auth.php:5608	            header('Location: ' . $config['url_path'] . 'graph_view.php' . ($newtheme ? '?newtheme=1' : ''));
 header_redirect	./lib/auth.php:5819	        header('Location: ' . $config['url_path'] . 'auth_changepassword.php?action=force&ref=' . urlencode(validate_redirect_url(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'index.php')));
-header_redirect	./lib/clog_webapi.php:88	        header('Location: ' . get_current_page());
+header_redirect	./lib/clog_webapi.php:103	        header('Location: ' . get_current_page());
 header_redirect	./lib/functions.php:8873	    header('Location: ' . $save_url);
 header_redirect	./lib/functions.php:8897	    header('Location: ' . $safe_url, true, $status);
 header_redirect	./lib/graph_data_removal.php:481	    header('Location: ' . ($resource === 'graph' ? 'graphs.php' : 'data_sources.php') . '?header=false');
@@ -744,9 +737,9 @@ header_redirect	./user_admin.php:85	    header('Location: user_admin.php?action=
 header_redirect	./user_admin.php:870	                header('Location: user_admin.php&header=false');
 header_redirect	./user_admin.php:96	        header('Location: user_admin.php?action=user_edit&header=false&tab=' . $association_tab . '&id=' . get_nfilter_request_var('id'));
 header_redirect	./user_admin.php:967	                header('Location: user_admin.php&header=false');
-header_redirect	./user_domains.php:150		header('Location: user_domains.php?header=false&action=edit&domain_id=' . (empty($domain_id) ? get_filter_request_var('domain_id') : $domain_id));
-header_redirect	./user_domains.php:184			header('Location: user_domains.php?header=false');
-header_redirect	./user_domains.php:250			header('Location: user_domains.php?header=false');
+header_redirect	./user_domains.php:156		header('Location: user_domains.php?header=false&action=edit&domain_id=' . (empty($domain_id) ? get_filter_request_var('domain_id') : $domain_id));
+header_redirect	./user_domains.php:190			header('Location: user_domains.php?header=false');
+header_redirect	./user_domains.php:256			header('Location: user_domains.php?header=false');
 header_redirect	./user_group_admin.php:185	    header('Location: user_group_admin.php?header=false');
 header_redirect	./user_group_admin.php:1850	                header('Location: user_group_admin.php&header=false');
 header_redirect	./user_group_admin.php:1858	                header('Location: user_group_admin.php&header=false');

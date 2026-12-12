@@ -6553,10 +6553,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "Koontada si toos ah ayaa loo furi doonaa daqiiqadahan ka dib. Xitaa haddii la geliyo erayga sirta ah ee saxda ah, koontadu ma furmi doonto ilaa xadka wakhtigan la buuxiyo. Ugu badnaan 1440 daqiiqo (1 Maalin)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Xarfo kasta oo waafaqsan regex-kan waxaa laga reebi doonaa muuqaalka isticmaalaha.  <strong>Tusaale ahaan, haddii aad rabto inaad ka reebto dhammaan sadarrada diiwaanka ee ay ku jiraan ereyada 'Admin' ama 'Login' waxaad qori lahayd '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Qiime kasta oo intaas oo weecasho caadi ah ka sarreeya celceliska waa laga reebi doonaa. Tiro wanaagsan waxay ku xirnaan doontaa nooca xogta la maamulayo. Waxaan ku talinaynaa tiro aan ka yarayn 5 Weecasho Caadi ah."
 
@@ -7599,6 +7595,10 @@ msgstr "Cusboonaysiinta Dhammaadka Diiwaanka"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "Dejinta Eegaha Diiwaanka"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11635,6 +11635,14 @@ msgid "Selected"
 msgstr "La doortay"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "Muujinta caadiga ah \"%s\" ma aha mid sax ah. Khaladku waa %s"
@@ -14987,6 +14995,10 @@ msgid "Choose what type of domain this is."
 msgstr "Dooro nooca domain-kani uu yahay."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "Guji 'Sii wad' si aad u tirtirto Domain-ka Isticmaalaha ee soo socda."
@@ -15080,6 +15092,10 @@ msgstr "Midna Lama Dooran"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "Nooca Borotokoolka ee uu server-ku taageero."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

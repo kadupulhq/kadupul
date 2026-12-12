@@ -3953,6 +3953,10 @@ function rrd_substituted_text_placeholder(&$quoted_text, $option, $text, $graph)
 
 function rrdtool_escape_string($text, $ignore_percent = true)
 {
+    /* RRDtool reads a backslash before ':' as an escaped colon, so a trailing
+     * backslash would swallow the separator the caller appends next. */
+    $text = rtrim((string) $text, '\\');
+
     if ($ignore_percent) {
         return str_replace(array('"', ':'), array('\"', '\:'), $text);
     } else {

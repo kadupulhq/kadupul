@@ -100,6 +100,18 @@ final class AggregateGraphConfirmationXssTest extends TestCase
         );
     }
 
+    public function testItemsFilterIsAppliedAsARegularExpressionWhenItIsUsable(): void
+    {
+        $listed = array();
+        foreach (array('Gr.ph t', 'Oth.r') as $filter) {
+            $html = $this->runController(array('action' => 'edit', 'tab' => 'items', 'id' => 42, 'rows' => 10, 'matching' => 'false', 'rfilter' => $filter))['html'];
+            self::assertStringNotContainsString('Warning:', $html);
+            $listed[$filter] = array(str_contains($html, 'Graph title'), str_contains($html, 'Other graph'));
+        }
+
+        self::assertSame(array('Gr.ph t' => array(true, false), 'Oth.r' => array(false, true)), $listed);
+    }
+
     public function testSaveHandsOffValidatedParametersAndUpdatesOnlyTheSelectedAggregateTitle(): void
     {
         $result = $this->runController(array('action' => 'save', 'save_component_graph' => '1', 'local_graph_id' => '42', 'graph_template_id' => '3', 'aggregate_template_id' => '2', 'title_format' => 'Updated aggregate', 'template_propogation' => 'on'));

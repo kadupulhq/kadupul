@@ -1306,6 +1306,95 @@ function validate_is_regex($regex): bool|string
     return $errors[$error] ?? $error_message;
 }
 
+/**
+ * Why a regular expression can not be used, or null when it can.
+ *
+ * validate_is_regex() returns true or an error message, never false, so its
+ * result must be compared with true. It also checks the expression as a bare
+ * pattern body, so a caller that wraps the text before matching passes the
+ * wrapper too and the pair is compiled as it will be applied.
+ *
+ * @param string      $regex The expression
+ * @param string|null $open  Text put before the expression when it is matched
+ *                           with PHP, for example '/'; the empty string for an
+ *                           expression used as written; null when it is not
+ *                           matched with PHP (a SQL RLIKE) and only the
+ *                           validation applies
+ * @param string      $close Text put after the expression, for example '/i'
+ *
+ * @return string|null
+ */
+function regex_usable_error($regex, $open = null, $close = '')
+{
+    $valid = validate_is_regex($regex);
+
+    if ($valid !== true) {
+        return is_string($valid) ? $valid : __('The expression is not valid.');
+    }
+
+    if ($open === null || $regex == '') {
+        return null;
+    }
+
+    /* the compile warning is the answer here, not something to report for the request */
+    set_error_handler(static fn($severity, $message) => str_starts_with($message, 'preg_match():'));
+
+    try {
+        $compiled = preg_match($open . $regex . $close, '');
+    } finally {
+        restore_error_handler();
+    }
+
+    return $compiled === false ? __('The expression could not be compiled as it is applied.') : null;
+}
+
+/**
+ * Whether a regular expression can be used as the caller applies it. See
+ * regex_usable_error() for the parameters.
+ *
+ * @return bool
+ */
+function is_usable_regex($regex, $open = null, $close = '')
+{
+    return regex_usable_error($regex, $open, $close) === null;
+}
+
+/**
+ * Match a user supplied regular expression at a bounded cost.
+ *
+ * The expression is held to the length validate_is_regex() allows and runs
+ * with a lowered backtracking limit, restored afterwards, so a pattern that
+ * backtracks without end fails quickly instead of holding the request. A
+ * filter must decide what a failure means: an inclusion filter treats it as
+ * no match, an exclusion filter hides the line.
+ *
+ * @param string $regex   The expression, usable as checked by is_usable_regex()
+ * @param string $subject The text to match
+ * @param string $open    Text put before the expression, as for regex_usable_error()
+ * @param string $close   Text put after the expression
+ *
+ * @return int|false 1 or 0 as preg_match() returns them, or false when the
+ *                   expression is too long or the match fails
+ */
+function bounded_preg_match($regex, $subject, $open = '', $close = '')
+{
+    if (strlen((string) $regex) > 50) {
+        return false;
+    }
+
+    $backtrack_limit = ini_set('pcre.backtrack_limit', (string) min(100000, (int) ini_get('pcre.backtrack_limit')));
+
+    try {
+        $matched = preg_match($open . $regex . $close, (string) $subject);
+    } finally {
+        if ($backtrack_limit !== false) {
+            ini_set('pcre.backtrack_limit', $backtrack_limit);
+        }
+    }
+
+    return preg_last_error() === PREG_NO_ERROR ? $matched : false;
+}
+
 /* load_current_session_value - finds the correct value of a variable that is being
      cached as a session variable on an HTML form
    @arg $request_var_name - the array index name for the request variable

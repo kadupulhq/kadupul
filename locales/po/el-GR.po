@@ -6554,10 +6554,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "Ένας λογαριασμός θα ξεκλειδωθεί αυτόματα μετά από αυτά τα πολλά λεπτά. Ακόμη και αν έχει εισαχθεί ο σωστός κωδικός πρόσβασης, ο λογαριασμός δεν θα ξεκλειδώσει μέχρι να τηρηθεί αυτό το χρονικό όριο. Μέγιστος αριθμός 1440 λεπτών (1 ημέρα)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Οποιεσδήποτε συμβολοσειρές που ταιριάζουν με αυτό το regex θα αποκλειστούν από την οθόνη του χρήστη. <strong>Για παράδειγμα, εάν θέλετε να εξαιρέσετε όλες τις γραμμές καταγραφής που περιέχουν τις λέξεις 'Admin' ή 'Login', πληκτρολογήστε '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Οποιαδήποτε τιμή είναι αυτή πολλές τυπικές αποκλίσεις πάνω από το μέσο όρο θα αποκλειστεί. Ένας καλός αριθμός θα εξαρτάται από τον τύπο των δεδομένων που θα λειτουργούν. Συνιστούμε έναν αριθμό όχι μικρότερο από 5 τυπικές αποκλίσεις."
 
@@ -7600,6 +7596,10 @@ msgstr "Ανανέωση ουράς αρχείων"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "Ρυθμίσεις Προβολής Log"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11636,6 +11636,14 @@ msgid "Selected"
 msgstr "Επιλεγμένο"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "Ο όρος αναζήτησης \" %s\" δεν είναι έγκυρος. Το σφάλμα είναι %s"
@@ -14988,6 +14996,10 @@ msgid "Choose what type of domain this is."
 msgstr "Επιλέξτε τον τύπο του τομέα αυτού."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να διαγράψετε τον ακόλουθο τομέα χρήστη."
@@ -15081,6 +15093,10 @@ msgstr "Καμία επιλογή"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "Έκδοση πρωτοκόλλου που υποστηρίζει ο διακομιστής."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

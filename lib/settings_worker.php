@@ -59,6 +59,11 @@ function settings_worker_run(array $command): array
             return $branches;
         }
 
+        public function usableRegex(string $expression): bool
+        {
+            return is_usable_regex($expression, '');
+        }
+
         public function collectors(): int
         {
             return (int) db_fetch_cell("SELECT COUNT(*) FROM poller WHERE disabled = ''");

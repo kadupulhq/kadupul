@@ -1,0 +1,24 @@
+{
+    "session": [],
+    "diagnostics": [],
+    "log": [],
+    "elements_outside_forms": [],
+    "script_ids": [
+        "form1",
+        "group_require",
+        "mode",
+        "row_cn_email",
+        "row_cn_full_name",
+        "row_cn_header",
+        "row_group_attrib",
+        "row_group_dn",
+        "row_group_header",
+        "row_group_member_type",
+        "row_search_base",
+        "row_search_base_header",
+        "row_search_filter",
+        "row_specific_dn",
+        "row_specific_password"
+    ],
+    "script_names": []
+}

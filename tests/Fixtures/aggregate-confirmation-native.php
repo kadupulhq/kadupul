@@ -81,6 +81,8 @@ $db->exec("CREATE TABLE graph_tree(id INTEGER,name TEXT);
     INSERT INTO graph_tree VALUES(6,'Tree');
     INSERT INTO graph_tree_items VALUES(8,'Branch',0,6,0,0,1);");
 $db->createFunction('UNIX_TIMESTAMP', static fn($value) => strtotime($value), 1);
+// MySQL's RLIKE is SQLite's REGEXP operator, which calls regexp(pattern, value).
+$db->createFunction('regexp', static fn($pattern, $value) => preg_match('~' . str_replace('~', '\\~', $pattern) . '~i', (string) $value), 2);
 $db->createFunction('FROM_UNIXTIME', static fn($value) => gmdate('Y-m-d H:i:s', $value), 1);
 function __($text, ...$arguments)
 {
@@ -153,6 +155,10 @@ function db_fetch_cell($sql)
 function db_qstr($value)
 {
     return $GLOBALS['db']->quote((string) $value);
+}
+function db_qstr_rlike($value)
+{
+    return 'REGEXP ' . db_qstr($value);
 }
 function db_execute_prepared($sql, $params)
 {
