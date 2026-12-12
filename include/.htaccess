@@ -17,7 +17,7 @@
 </FilesMatch>
 
 # include/vendor is rebuilt by Composer, so its deny lives here. Only the
-# static types the interface loads (flag-icons CSS and images, csrf-magic.js)
+# static types the interface loads (flag-icons CSS and images)
 # stay served, and not under a name such as x.php.css, which a server that
 # maps handlers with AddHandler runs as PHP. The test runs on the mapped file,
 # not the request URI, which keeps repeated slashes from reaching vendor PHP

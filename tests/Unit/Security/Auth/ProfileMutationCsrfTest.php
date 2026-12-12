@@ -19,13 +19,8 @@ test('profile mutations require unambiguous actions and a valid POST token', fun
     }
     $program = <<<'PHP'
 $root = $argv[1];
-function csrf_startup() {
-    csrf_conf('rewrite', false);
-    csrf_conf('defer', true);
-    csrf_conf('auto-session', false);
-    csrf_conf('secret', 'isolated-test-secret');
-}
-require $root . '/include/vendor/csrf/csrf-magic.php';
+require $root . '/include/vendor/autoload.php';
+require $root . '/include/csrf.php';
 require $root . '/lib/html_utility.php';
 function read_config_option($key) { return '0'; }
 function db_execute_prepared(...$args) { echo 'MUTATION'; exit; }
@@ -41,7 +36,11 @@ function get_client_addr() { return '127.0.0.1'; }
 function settings_value_passes_filter(...$args) { return true; }
 function auth_session_credentials_valid(...$args) { return true; }
 $config = array('url_path' => '/');
+ini_set('session.use_cookies', '0');
+session_save_path(sys_get_temp_dir());
 session_id('profile-csrf-test-session');
+session_start();
+register_shutdown_function(static function () { if (session_status() === PHP_SESSION_ACTIVE) session_destroy(); });
 $_SESSION = array('sess_user_id' => 42);
 $_SERVER['REQUEST_METHOD'] = $argv[3];
 $field = $argv[4] === 'scalar' ? 'action' : ($argv[4] === 'array' ? 'action[]' : 'action[x][]');
@@ -49,13 +48,15 @@ parse_str($field . '=' . $argv[2] . '&tab=general&name=full_name&value=test&full
 $_GET = $_SERVER['REQUEST_METHOD'] === 'GET' ? $_REQUEST : array();
 $_POST = $_SERVER['REQUEST_METHOD'] === 'POST' ? $_REQUEST : array();
 if ($argv[5] === 'valid') {
-    $_POST['__csrf_magic'] = csrf_get_tokens();
+    $_POST['_csrf_token'] = kadupul_csrf_token();
+} elseif ($argv[5] === 'legacy') {
+    $_POST['__csrf_magic'] = kadupul_csrf_token();
 } elseif ($argv[5] === 'forged') {
-    $_POST['__csrf_magic'] = 'sid:forged,1';
+    $_POST['_csrf_token'] = 'forged-token';
 } elseif ($argv[5] === 'query') {
-    $_GET['__csrf_magic'] = $_REQUEST['__csrf_magic'] = csrf_get_tokens();
+    $_GET['_csrf_token'] = $_REQUEST['_csrf_token'] = kadupul_csrf_token();
 } elseif ($argv[5] === 'array') {
-    $_POST['__csrf_magic'] = array('invalid');
+    $_POST['_csrf_token'] = array('invalid');
 }
 register_shutdown_function(function () { echo 'STATUS:' . (http_response_code() ?: 200); });
 require $root . ($argv[2] === 'changepassword' ? '/auth_changepassword.php' : '/auth_profile.php');
@@ -104,6 +105,7 @@ PHP;
         'query token' => array('POST', 'scalar', 'query', 403),
         'array token' => array('POST', 'scalar', 'array', 403),
         'valid POST' => array('POST', 'scalar', 'valid', 200),
+        'deprecated __csrf_magic field' => array('POST', 'scalar', 'legacy', 200),
     ));
 
 test('profile browser mutations send explicit POST tokens', function () {
@@ -149,18 +151,21 @@ $config = array('include_path' => $argv[1] . '/include', 'is_web' => true, 'url_
 $_SERVER['REQUEST_METHOD'] = 'POST';
 $_SERVER['REQUEST_URI'] = '/auth_profile.php';
 $_REQUEST = array('action' => 'save');
-$_POST = $argv[2] === 'missing' ? array() : array('__csrf_magic' => 'invalid');
+$_POST = $argv[2] === 'missing' ? array() : array('_csrf_token' => 'invalid');
 $events = array();
 function raise_message($name) { $GLOBALS['events'][] = $name; }
 function is_urlencoded($value) { return urldecode($value) !== $value; }
 function sanitize_uri($value) { return $value; }
-function read_config_option($name, $force = false) { return $name === 'csrf_secret' ? str_repeat('ab', 32) : ''; }
+function read_config_option($name, $force = false) { return ''; }
 function set_config_option($name, $value, $remote = false) {}
 function cacti_log($message, $output = false, $environ = 'CMDPHP', $level = '') {}
 session_start();
 require $argv[1] . '/lib/html_utility.php';
 register_shutdown_function(function () { echo json_encode($GLOBALS['events']); session_destroy(); });
+define('POLLER_VERBOSITY_DEBUG', 5);
+require $argv[1] . '/include/vendor/autoload.php';
 require $argv[1] . '/include/csrf.php';
+kadupul_csrf_enforce();
 $events[] = 'guard-reached';
 cacti_require_post_actions(array('save'));
 $events[] = 'mutation-reached';

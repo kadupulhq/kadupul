@@ -3,8 +3,8 @@
     "name": "cacti_cookie_session_logout",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8513,
-        "end_line": 8539,
+        "start_line": 8519,
+        "end_line": 8545,
         "line_count": 27,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,

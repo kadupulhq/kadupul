@@ -9,6 +9,7 @@ declare(strict_types=1);
  */
 
 use Kadupul\Platform\Infrastructure\Legacy\UtilityFragments;
+use Kadupul\Platform\Infrastructure\Symfony\Csrf\CsrfTokenIds;
 
 // worker-io.php refuses a non-CLI request before anything else runs.
 require_once __DIR__ . '/worker-io.php';
@@ -82,7 +83,7 @@ function kadupul_utilities_tech(string $tab): array
     // view_tech ran this hook, with no argument, only on the summary tab.
     $fragments['version'] = $tab === 'summary' ? UtilityFragments::capture(static fn() => api_plugin_hook_function('custom_version_info')) : '';
 
-    return kadupul_utilities_protect($fragments);
+    return $fragments;
 }
 
 /** @return array<string, mixed> */
@@ -100,7 +101,7 @@ function kadupul_utilities_page(string $action): array
     // utilities.php drew the menu only when the hook returned a false value;
     // otherwise the plugin's own output was the whole page.
     if ($handled) {
-        return kadupul_utilities_protect(['document' => $output]);
+        return ['document' => $output];
     }
 
     $GLOBALS['utilities'] = kadupul_utilities_define(is_array($GLOBALS['utilities'] ?? null) ? $GLOBALS['utilities'] : [], (int) $config['poller_id'] === 1, snmpagent_enabled());
@@ -136,17 +137,18 @@ function kadupul_utilities_page(string $action): array
     // utilities_list printed rows into the menu table after the last entry.
     $after = UtilityFragments::capture(static fn() => api_plugin_hook('utilities_list'));
 
-    $csrf = ['name' => '', 'token' => ''];
-    if (empty($GLOBALS['csrf']['disable'])) {
-        $csrf = ['name' => (string) $GLOBALS['csrf']['input-name'], 'token' => (string) csrf_get_tokens()];
-    }
-
+    // The page token that legacy pages accept: the menu prints it on local plugin
+    // POST entries, and include/csrf.js adds it to forms in the plugin fragments.
+    // The nonce lets the menu load that script under the legacy policy.
     return [
         'heading' => __('Kadupul System Utilities'),
         'sections' => $sections,
         'messages' => kadupul_utilities_messages(),
-        'csrf' => $csrf,
-    ] + kadupul_utilities_protect(['before' => $before, 'after' => $after]);
+        'csrf' => ['name' => CsrfTokenIds::FIELD, 'token' => kadupul_csrf_token()],
+        'nonce' => CactiSecureHeaders::getNonce(),
+        'before' => $before,
+        'after' => $after,
+    ];
 }
 
 /**
@@ -171,19 +173,6 @@ function kadupul_utilities_messages(): array
     clear_messages();
 
     return $messages;
-}
-
-/**
- * @param array<string, string> $fragments
- * @return array<string, string>
- */
-function kadupul_utilities_protect(array $fragments): array
-{
-    if (!empty($GLOBALS['csrf']['disable']) || empty($GLOBALS['csrf']['rewrite'])) {
-        return $fragments;
-    }
-
-    return UtilityFragments::protect($fragments, static fn(string $html): string => csrf_ob_handler($html, PHP_OUTPUT_HANDLER_FINAL));
 }
 
 /**

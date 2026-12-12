@@ -58,12 +58,11 @@ function utilities_parity_array()
         __('Parity Online') => ['link' => 'plugins/utilities_parity/online.php', 'mode' => 'online', 'description' => __('Online only.')],
     ];
     if (get_nfilter_request_var('action') === 'parity_malformed') {
-        // Plugins written for the legacy array may leave entries that are not arrays, a stored message that is a
-        // string, and the CSRF rewriter off; the menu must survive each of them.
+        // Plugins written for the legacy array may leave entries that are not arrays and a stored message that is
+        // a string; the menu must survive each of them.
         $utilities[__('Parity Malformed')] = 'not a section';
         $utilities[__('Parity <Tools>')][__('Parity Bad')] = 'not an entry';
         $_SESSION['sess_messages'] = 'Parity stored message';
-        $GLOBALS['csrf']['disable'] = true;
     }
     if (get_nfilter_request_var('action') === 'parity_unflushable') {
         // A buffer that is neither flushable nor removable: the page cannot collect this plugin's output.

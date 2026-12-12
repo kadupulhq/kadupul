@@ -90,8 +90,8 @@ or deprecating anything. Do not remove a function on the count alone.
 | `CactiErrorHandler` | 2 | 2 | 9 | 0 | Platform/Infrastructure/Legacy |
 | `cacti_csv_safe` | 2 | 1 | 9 | 0 | Platform/Domain/Security |
 | `cacti_format_ipv6_colon` | 2 | 2 | 9 | 0 | Platform/Domain/Network |
-| `is_urlencoded` | 2 | 1 | 9 | 0 | Platform/Domain/Text |
 | `cacti_cookie_session_set` | 2 | 1 | 10 | 0 | IdentityAccess |
+| `is_urlencoded` | 2 | 1 | 11 | 0 | Platform/Domain/Text |
 | `graph_font_size` | 2 | 1 | 12 | 0 | Graphing/Domain |
 | `appendHeaderSuppression` | 2 | 2 | 14 | 0 | Navigation |
 | `clear_user_setting` | 2 | 0 | 15 | 0 | Platform/Application/Port/UserSettings |

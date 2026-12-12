@@ -77,6 +77,11 @@ function get_md5_include_js($path, $defer = false)
 
 function api_plugin_hook($hook) {}
 
+function kadupul_csrf_token()
+{
+    return 'page-token';
+}
+
 function __esc($text, ...$args)
 {
     return htmlspecialchars(vsprintf($text, $args), ENT_QUOTES);

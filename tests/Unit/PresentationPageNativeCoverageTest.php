@@ -52,7 +52,7 @@ final class PresentationPageNativeCoverageTest extends TestCase
                 $report = $directory . '/page.coverage';
                 $child = NativeChildCoverageEvidence::load($report, $root, 'tests/Fixtures/presentation-pages-native.php', $name, $sources, $markers, $hits);
                 if ($name === 'graphs-graph_edit') {
-                    self::assertSame(count($sources) + count($markers) + 10, NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/presentation-pages-native.php', $name, $sources, $markers, $hits, 'cli/refresh_csrf.php'));
+                    self::assertSame(count($sources) + count($markers) + 10, NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/presentation-pages-native.php', $name, $sources, $markers, $hits, 'cli/md5sum.php'));
                 }
                 $coverage->merge($child);
             }

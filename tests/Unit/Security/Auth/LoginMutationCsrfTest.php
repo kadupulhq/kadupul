@@ -15,28 +15,38 @@ test('form login validates method and token before reading credentials', functio
             . 'require ' . var_export($root . '/tests/Fixtures/rrd-process-coverage.php', true) . ';';
     }
     $program = <<<'PHP'
-function csrf_startup() {
-    csrf_conf('rewrite', false);
-    csrf_conf('defer', true);
-    csrf_conf('auto-session', false);
-    csrf_conf('secret', 'isolated-login-test-secret');
-}
 require $argv[1] . '/lib/html_utility.php';
-require $argv[1] . '/include/vendor/csrf/csrf-magic.php';
+require $argv[1] . '/include/vendor/autoload.php';
+require $argv[1] . '/include/csrf.php';
 function read_config_option($key) { return $key === 'auth_method' ? $GLOBALS['argv'][2] : '0'; }
 // Stop at the credential boundary: this test cannot log in or contact LDAP.
 function auth_get_username() { echo 'CREDENTIAL_BOUNDARY:'; exit; }
-session_id('login-csrf-test-session');
+$_SERVER['HTTP_HOST'] = $_SERVER['SERVER_NAME'] = 'kadupul.test';
 $_SERVER['REQUEST_METHOD'] = $argv[3];
 parse_str($argv[4], $_REQUEST);
 $_GET = $argv[3] === 'GET' ? $_REQUEST : array();
 $_POST = $argv[3] === 'POST' ? $_REQUEST : array();
-if ($argv[5] === 'valid') {
-    $_POST['__csrf_magic'] = csrf_get_tokens();
+// The login form's token is the stateless 'authenticate' token: it needs
+// same-origin evidence from the browser and no signed-in session.
+$login = in_array($argv[5], array('valid', 'origin', 'referer', 'cross', 'cross-origin', 'no-evidence', 'signed-in'), true);
+if ($login) {
+    if ($argv[5] === 'valid') $_SERVER['HTTP_SEC_FETCH_SITE'] = 'same-origin';
+    if ($argv[5] === 'origin') $_SERVER['HTTP_ORIGIN'] = 'http://kadupul.test';
+    if ($argv[5] === 'referer') $_SERVER['HTTP_REFERER'] = 'http://kadupul.test/index.php';
+    if ($argv[5] === 'cross') $_SERVER['HTTP_SEC_FETCH_SITE'] = 'cross-site';
+    if ($argv[5] === 'cross-origin') $_SERVER['HTTP_ORIGIN'] = 'http://attacker.example';
+    if ($argv[5] === 'signed-in') { $_SERVER['HTTP_SEC_FETCH_SITE'] = 'same-origin'; $_SESSION = array('sess_user_id' => 42); }
+    // The request object is built from $_SERVER on the first token call.
+    $_POST['_csrf_token'] = kadupul_csrf_login_token();
 } elseif ($argv[5] === 'invalid') {
-    $_POST['__csrf_magic'] = 'invalid';
+    $_POST['_csrf_token'] = 'invalid';
+    $_SERVER['HTTP_SEC_FETCH_SITE'] = 'same-origin';
+} elseif ($argv[5] === 'legacy') {
+    $_SERVER['HTTP_SEC_FETCH_SITE'] = 'same-origin';
+    $_POST['__csrf_magic'] = kadupul_csrf_login_token();
 } elseif ($argv[5] === 'query') {
-    $_GET['__csrf_magic'] = $_REQUEST['__csrf_magic'] = csrf_get_tokens();
+    $_SERVER['HTTP_SEC_FETCH_SITE'] = 'same-origin';
+    $_GET['_csrf_token'] = $_REQUEST['_csrf_token'] = kadupul_csrf_login_token();
 }
 register_shutdown_function(function () { echo http_response_code() ?: 200; });
 require $argv[1] . '/auth_login.php';
@@ -78,6 +88,13 @@ PHP;
     'missing token' => array('1', 'POST', 'action=login', 'missing', 403),
     'invalid token' => array('1', 'POST', 'action=login', 'invalid', 403),
     'query token' => array('1', 'POST', 'action=login', 'query', 403),
+    'referer evidence' => array('1', 'POST', 'action=login', 'referer', 200),
+    'origin evidence' => array('1', 'POST', 'action=login', 'origin', 200),
+    'deprecated __csrf_magic field' => array('1', 'POST', 'action=login', 'legacy', 200),
+    'cross-site Sec-Fetch-Site' => array('1', 'POST', 'action=login', 'cross', 403),
+    'cross-site Origin' => array('1', 'POST', 'action=login', 'cross-origin', 403),
+    'no same-origin evidence' => array('1', 'POST', 'action=login', 'no-evidence', 403),
+    'signed-in session' => array('1', 'POST', 'action=login', 'signed-in', 403),
     'valid local POST' => array('1', 'POST', 'action=login', 'valid', 200),
     'valid LDAP POST' => array('3', 'POST', 'action=login', 'valid', 200),
     'valid domains POST' => array('4', 'POST', 'action=login', 'valid', 200),

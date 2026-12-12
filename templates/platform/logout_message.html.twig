@@ -18,7 +18,7 @@
             {# Absolute same-origin target is produced by the native HTTP boundary. #}
             <form method="post" action="{{ page.confirmation.target }}" id="logout-confirmation">
                 <input type="hidden" name="action" value="{{ page.confirmation.action }}">
-                <input type="hidden" name="__csrf_magic" value="{{ page.confirmation.token }}">
+                <input type="hidden" name="_csrf_token" value="{{ page.confirmation.token }}">
                 <button type="submit">{{ page.confirmation.label }}</button>
             </form>
             {% else %}

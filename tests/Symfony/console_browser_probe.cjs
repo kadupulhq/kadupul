@@ -50,8 +50,8 @@ async function main(input) {
         assert.equal(await page.locator('#breadCrumbBar a[href$="/logout.php"]').count(), 1);
         assert.equal(await page.locator('#console-fixture-before').count(), 1);
         assert.equal(await page.locator('#console-fixture-bottom').count(), 1);
-        assert.equal(await page.locator('#console-fixture-form input[name="__csrf_magic"]').count(), 1);
-        assert.equal(await page.locator('#console-fixture-foreign input[name="__csrf_magic"]').count(), 0);
+        assert.equal(await page.locator('#console-fixture-form input[name="_csrf_token"]').count(), 1);
+        assert.equal(await page.locator('#console-fixture-foreign input[name="_csrf_token"]').count(), 0);
         const frame = page.locator('#main iframe.content').first();
         await frame.waitFor();
         await page.waitForFunction(() => document.querySelector('#main iframe.content').style.width !== '');

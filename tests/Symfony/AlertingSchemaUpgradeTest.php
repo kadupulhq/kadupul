@@ -65,8 +65,8 @@ final class AlertingSchemaUpgradeTest extends TestCase
     public function testTheStepAddsOnlyTablesAndIsReachableAboveTheDeployedRelease(): void
     {
         $root = dirname(__DIR__, 2);
-        self::assertSame('1.2.42', trim((string) file_get_contents($root . '/include/cacti_version')));
-        self::assertMatchesRegularExpression("/^\\s*'1\\.2\\.39'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.40'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.41'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.42'\\s*=>\\s*'0103',\\n\\);/m", (string) file_get_contents($root . '/include/global_arrays.php'));
+        self::assertSame('1.2.43', trim((string) file_get_contents($root . '/include/cacti_version')));
+        self::assertMatchesRegularExpression("/^\\s*'1\\.2\\.39'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.40'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.41'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.42'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.43'\\s*=>\\s*'0103',\\n\\);/m", (string) file_get_contents($root . '/include/global_arrays.php'));
         // Off by default (decision 10): the step writes no setting, rule or
         // row; its only write is the realm grant of decision 12.
         $source = (string) file_get_contents($root . '/install/upgrades/1_2_40.php');

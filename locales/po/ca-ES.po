@@ -1043,16 +1043,6 @@ msgstr "Avís: PID del dimoni de Kadupul["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "ADVERTÈNCIA: PID del dimoni de Kadupul["
 
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d Failed."
-msgstr "Ha fallat el desament de la configuració al recol·lector de dades %d."
-
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d skipped due to heartbeat."
-msgstr "S'ha omès el desament de la configuració al recol·lector de dades %d a causa del senyal de vida."
-
 #: color.php
 msgid "<strong>hex</strong> - The Hex Value"
 msgstr "<strong>hex</strong> - el valor hexadecimal"
@@ -10352,6 +10342,16 @@ msgid "Sending Message..."
 msgstr "S'està enviant el missatge..."
 
 #: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d Failed."
+msgstr "Ha fallat el desament de la configuració al recol·lector de dades %d."
+
+#: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d skipped due to heartbeat."
+msgstr "S'ha omès el desament de la configuració al recol·lector de dades %d a causa del senyal de vida."
+
+#: lib/functions.php
 msgid "Success"
 msgstr "Correcte"
 
@@ -12341,10 +12341,6 @@ msgstr "A Windows, heu de seguir les instruccions d'aquí <a target='_blank' hre
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "En comptades ocasions, hem rebut informes d'usuaris que experimenten alguns problemes menors a causa de canvis al codi.  Aquests problemes els causa el navegador, que conserva codi d'abans de l'actualització, i tot i que hem pres mesures per minimitzar-ne la probabilitat, encara pot passar.  Si necessiteu instruccions sobre com esborrar la memòria cau del navegador, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> és un bon punt de partida."
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Un cop completada la instal·lació, el camí CSRF s'hauria de definir com a només lectura."
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

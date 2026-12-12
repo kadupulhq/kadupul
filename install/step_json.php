@@ -16,8 +16,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 ob_start();
 
-// Reject malformed tokens before the authentication bootstrap invokes CSRF.
-if (!is_string($_POST['__csrf_magic'] ?? null)) {
+// Refuse a missing or non-string token with 403 before the bootstrap, whose
+// CSRF check redirects a refused non-XHR request instead.
+if (!is_string($_SERVER['HTTP_X_CSRF_TOKEN'] ?? $_POST['_csrf_token'] ?? $_POST['__csrf_magic'] ?? null)) {
 	http_response_code(403);
 	exit;
 }
@@ -33,7 +34,7 @@ set_request_var('json', true);
 $auth_json = true;
 
 include('include/auth.php');
-if (!is_string($_POST['__csrf_magic'] ?? null) || !csrf_check(false)) {
+if (!kadupul_csrf_request_is_valid()) {
 	http_response_code(403);
 	exit;
 }

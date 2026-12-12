@@ -10,17 +10,22 @@ declare(strict_types=1);
 namespace Kadupul\IdentityAccess\Application\Command;
 
 use Kadupul\IdentityAccess\Application\Port\Clock;
+use Kadupul\IdentityAccess\Application\Port\LoginActivity;
 use Kadupul\IdentityAccess\Application\Port\PasswordCredentialStore;
 use Kadupul\IdentityAccess\Application\Port\PasswordVerifier;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
+use Kadupul\IdentityAccess\Domain\AuthenticationLogResult;
 use Kadupul\IdentityAccess\Domain\CredentialGeneration;
 use Kadupul\IdentityAccess\Domain\Event\CredentialsRevoked;
 use Kadupul\IdentityAccess\Domain\PasswordComplexity;
 
 /**
- * Validates and persists a local password change, rotating the account's
- * credential generation so existing sessions and remembered cookies are revoked.
+ * The local password change of auth_changepassword.php, in its order: the
+ * current password first (a miss counts toward the lockout, since every
+ * later check also tests a guess against the stored hash), then complexity,
+ * history, confirmation and reuse. A change rotates the credential
+ * generation, which ends every other session and remembered login.
  */
 final readonly class ChangePassword
 {
@@ -30,6 +35,8 @@ final readonly class ChangePassword
         private PasswordComplexity $complexity,
         private AuditTrail $audit,
         private Clock $clock,
+        private RecordLocalLoginFailure $recordFailure,
+        private LoginActivity $activity,
     ) {}
 
     public function __invoke(
@@ -38,7 +45,9 @@ final readonly class ChangePassword
         string $currentPassword,
         #[\SensitiveParameter]
         string $newPassword,
-        bool $requireCurrentPassword = true,
+        #[\SensitiveParameter]
+        string $confirmPassword,
+        string $address,
     ): PasswordChangeResult {
         $account = $this->store->findAccountById($userId);
         if ($account === null || !$account->user->isEligibleForLogin($account->isGuestAccount)) {
@@ -48,20 +57,32 @@ final readonly class ChangePassword
             return PasswordChangeResult::notAllowed();
         }
 
-        if ($requireCurrentPassword && !$this->verifier->verify($account->storedPasswordHash(), $currentPassword)) {
-            return PasswordChangeResult::currentPasswordInvalid();
+        $storedHash = $account->storedPasswordHash();
+        // An account without a stored password and an empty answer skip the check, as legacy did.
+        if (($storedHash !== '' || $currentPassword !== '') && !$this->verifier->verify($storedHash, $currentPassword)) {
+            $failure = ($this->recordFailure)($account->user->username, 0, $this->clock->now()->getTimestamp(), $address);
+
+            return $failure !== null && $failure->locked
+                ? PasswordChangeResult::accountLocked()
+                : PasswordChangeResult::currentPasswordInvalid();
         }
 
         if ($newPassword === '') {
             return PasswordChangeResult::complexityViolation(['min_length']);
         }
-
         $violations = $this->store->complexityPolicy()->violations($newPassword, $this->complexity);
         if ($violations !== []) {
             return PasswordChangeResult::complexityViolation($violations);
         }
 
-        if ($this->verifier->verify($account->storedPasswordHash(), $newPassword)) {
+        $depth = $this->store->passwordHistoryDepth();
+        if ($depth > 0 && $this->inHistory($userId, $storedHash, $newPassword, $depth)) {
+            return PasswordChangeResult::passwordInHistory();
+        }
+        if (!hash_equals($newPassword, $confirmPassword)) {
+            return PasswordChangeResult::confirmationMismatch();
+        }
+        if ($this->verifier->verify($storedHash, $newPassword)) {
             return PasswordChangeResult::passwordReused();
         }
 
@@ -73,9 +94,11 @@ final readonly class ChangePassword
 
         $changed = $this->store->changePasswordAndRotateGeneration(
             $userId,
-            $account->storedPasswordHash(),
+            $storedHash,
             $newHash,
             $nextGeneration,
+            $depth,
+            $this->store->expiresPasswords(),
         );
         $now = $this->clock->now();
         $this->audit->record(new AuditEvent(
@@ -92,10 +115,27 @@ final readonly class ChangePassword
         if (!$changed) {
             return PasswordChangeResult::conflict();
         }
+        // auth_changepassword.php wrote this row without the account id.
+        $this->activity->recordAttempt($account->user->username, 0, AuthenticationLogResult::PasswordChange, $address);
 
         return PasswordChangeResult::changed(
             $nextGeneration,
             new CredentialsRevoked($userId, $nextGeneration, 'password_changed', $now),
         );
+    }
+
+    /** secpass_check_history(): the current password and the last $depth earlier ones. */
+    private function inHistory(int $userId, string $storedHash, #[\SensitiveParameter] string $password, int $depth): bool
+    {
+        if ($this->verifier->verify($storedHash, $password)) {
+            return true;
+        }
+        foreach (array_slice($this->store->passwordHistory($userId), -$depth) as $hash) {
+            if ($hash !== '' && $this->verifier->verify($hash, $password)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

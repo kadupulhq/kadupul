@@ -78,8 +78,10 @@ function confirm(array|false $tables): array
 
 test('cacti.sql declares the core tables the check expects', function () {
     // ADR 0011: the native alerting tables are core schema, so a missing one fails the check too.
-    expect(core_tables())->toHaveCount(126)
+    // ADR 0015: so are the three second-factor tables.
+    expect(core_tables())->toHaveCount(129)
         ->and(array_values(array_intersect(['alert_baseline_sample', 'alert_rule', 'alert_rule_state', 'alert_incident', 'alert_notification'], core_tables())))->toBe(['alert_baseline_sample', 'alert_rule', 'alert_rule_state', 'alert_incident', 'alert_notification'])
+        ->and(array_values(array_intersect(['user_auth_two_factor', 'user_auth_two_factor_recovery', 'user_auth_two_factor_policy'], core_tables())))->toBe(['user_auth_two_factor', 'user_auth_two_factor_recovery', 'user_auth_two_factor_policy'])
         ->and(Installer::coreSchemaTables("CREATE TABLE `Host` (\nCREATE TABLE IF NOT EXISTS poller (\n-- CREATE TABLE skipped (\n"))->toBe(['host', 'poller']);
 });
 

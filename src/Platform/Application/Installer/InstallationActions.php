@@ -22,9 +22,6 @@ interface InstallationActions
     /** Record the native start message and initial progress. */
     public function beginInstallation(string $process): void;
 
-    /** Initialize the shared secret before schema conversion. */
-    public function initializeInstallationSecret(): void;
-
     /** Convert selected tables using the native maintenance contract. */
     public function convertInstallationTables(): void;
 

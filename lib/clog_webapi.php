@@ -243,7 +243,7 @@ function clog_view_logfile()
 						purge_continue: 1,
 						header: 'false',
 						filename: '" . basename($logfile) . "',
-						__csrf_magic: csrfMagicToken
+						_csrf_token: csrfToken
 					});
 				});
 

@@ -89,7 +89,7 @@ test('automation controllers render real SQL records and preserve declared mutat
             $child = \NativeChildCoverageEvidence::load($report, $root, 'tests/Fixtures/automation-presentation-native.php', $input, $sources, $markers, $hits);
             // The negative self-test runs once, on the tree rule editor, the read-only page with the fewest required hits.
             if ($case['page'] === 'automation_tree_rules.php' && ($case['request']['action'] ?? '') === 'edit') {
-                expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/automation-presentation-native.php', $input, $sources, $markers, $hits, 'cli/refresh_csrf.php'))
+                expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/automation-presentation-native.php', $input, $sources, $markers, $hits, 'cli/md5sum.php'))
                     ->toBe(count($sources) + count($markers) + 10);
             }
             $coverage->merge($child);

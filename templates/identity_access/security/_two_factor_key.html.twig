@@ -1,0 +1,9 @@
+{# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors #}
+{# SPDX-License-Identifier: GPL-3.0-or-later #}
+{% trans_default_domain 'authentication' %}
+<dl class="twoFactorKey">
+    <dt>{{ 'Key'|trans }}</dt>
+    <dd><code id="two_factor_key">{{ challenge.uri.groupedKey() }}</code></dd>
+    <dt>{{ 'Setup URI'|trans }}</dt>
+    <dd><code id="two_factor_uri">{{ challenge.uri.uri }}</code></dd>
+</dl>

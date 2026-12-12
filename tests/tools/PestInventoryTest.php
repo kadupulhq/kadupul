@@ -156,7 +156,7 @@ final class PestInventoryTest extends TestCase
             self::assertSame(strlen($source), fwrite($handle, $source));
             fclose($handle);
             self::assertNotFalse($configuration);
-            $pest = 'Unit/Security/Auth/CsrfTokenFormatTest.php';
+            $pest = 'Unit/Core/PathHelpersTest.php';
             $nativeSelector = 'Unit/' . $name . '.php';
             file_put_contents($configuration, '<phpunit bootstrap="bootstrap-unit.php"><testsuites><testsuite name="mixed"><file>' . $pest . '</file><file>' . $nativeSelector . '</file></testsuite></testsuites></phpunit>');
             $report = $this->directory . '/mixed.xml';
@@ -193,11 +193,11 @@ final class PestInventoryTest extends TestCase
         $configuration = tempnam($root . '/tests', 'pest-inventory-');
         self::assertNotFalse($configuration);
         try {
-            file_put_contents($configuration, '<phpunit bootstrap="bootstrap-unit.php"><testsuites><testsuite name="probe"><file>Unit/Security/Auth/CsrfTokenFormatTest.php</file><file>Unit/Security/Auth/CsrfSecretSourceTest.php</file></testsuite></testsuites></phpunit>');
+            file_put_contents($configuration, '<phpunit bootstrap="bootstrap-unit.php"><testsuites><testsuite name="probe"><file>Unit/Core/PathHelpersTest.php</file><file>Unit/PhpStatementSourceTest.php</file></testsuite></testsuites></phpunit>');
             $report = $this->directory . '/native.xml';
             $command = [PHP_BINARY, 'vendor/bin/pest', '--test-directory=.', '--configuration=' . $configuration, '--fail-on-empty-test-suite', '--colors=never', '--log-junit=' . $report];
             if ($partial) {
-                $command[] = 'Unit/Security/Auth/CsrfTokenFormatTest.php';
+                $command[] = 'Unit/Core/PathHelpersTest.php';
             }
             $run = new Process($command, $root . '/tests');
             $run->setTimeout(30);

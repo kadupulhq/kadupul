@@ -126,6 +126,8 @@ final readonly class DbalPasswordCredentialStore implements PasswordCredentialSt
         #[\SensitiveParameter]
         string $newStoredHash,
         CredentialGeneration $nextGeneration,
+        int $historyDepth = 0,
+        bool $recordChangeTime = false,
     ): bool {
         if ($userId < 1 || $this->database->isTransactionActive()) {
             return false;
@@ -135,11 +137,32 @@ final readonly class DbalPasswordCredentialStore implements PasswordCredentialSt
 
         try {
             $lock = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' FOR UPDATE' : '';
-            $currentHash = $this->database->fetchOne('SELECT password FROM user_auth WHERE id = ?' . $lock, [$userId]);
+            $current = $this->database->fetchAssociative('SELECT password, password_history FROM user_auth WHERE id = ?' . $lock, [$userId]);
+            $currentHash = $current['password'] ?? null;
             if (!is_string($currentHash) || !hash_equals($expectedStoredHash, $currentHash)) {
                 $this->database->rollBack();
 
                 return false;
+            }
+
+            // auth_changepassword.php: history and lastchange only for an
+            // enabled local account, before the password itself changes.
+            if ($recordChangeTime) {
+                $this->database->executeStatement(
+                    "UPDATE user_auth SET lastchange = ? WHERE id = ? AND realm = 0 AND enabled = 'on'",
+                    [time(), $userId],
+                );
+            }
+            if ($historyDepth > 0) {
+                $history = explode('|', is_string($current['password_history'] ?? null) ? $current['password_history'] : '');
+                while (count($history) > $historyDepth - 1) {
+                    array_shift($history);
+                }
+                $history[] = $currentHash;
+                $this->database->executeStatement(
+                    "UPDATE user_auth SET password_history = ? WHERE id = ? AND realm = 0 AND enabled = 'on'",
+                    [implode('|', $history), $userId],
+                );
             }
 
             $updated = $this->database->executeStatement(
@@ -176,6 +199,32 @@ final readonly class DbalPasswordCredentialStore implements PasswordCredentialSt
     }
 
     #[\Override]
+    public function passwordHistory(int $userId): array
+    {
+        $history = $this->database->fetchOne('SELECT password_history FROM user_auth WHERE id = ? AND realm = 0', [$userId]);
+
+        return is_string($history) ? explode('|', $history) : [];
+    }
+
+    #[\Override]
+    public function passwordHistoryDepth(): int
+    {
+        // intval(read_config_option('secpass_history')).
+        $depth = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'secpass_history'");
+
+        return is_string($depth) ? max(0, (int) $depth) : 0;
+    }
+
+    #[\Override]
+    public function expiresPasswords(): bool
+    {
+        // read_config_option('secpass_expirepass') > 0, compared loosely.
+        $expiry = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'secpass_expirepass'");
+
+        return is_string($expiry) && $expiry > 0;
+    }
+
+    #[\Override]
     public function requirePasswordChange(int $userId): void
     {
         $this->database->executeStatement(
@@ -205,8 +254,13 @@ final readonly class DbalPasswordCredentialStore implements PasswordCredentialSt
     #[\Override]
     public function complexityPolicy(): PasswordComplexityPolicy
     {
-        $enforced = $this->stringSetting('secpass_forcecomplex', '') === 'on';
-        $minLength = $this->intSetting('secpass_minlen', 8);
+        // secpass_check_pass() always applies these rules to a new password;
+        // secpass_forceold alone decides whether a login re-checks an old one.
+        $enforced = true;
+        $minimum = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'secpass_minlen'");
+        // An unset option reads as its default of 8. A stored non-numeric
+        // value compared as a string in legacy and so imposed no minimum.
+        $minLength = $minimum === false || $minimum === null ? 8 : (is_numeric($minimum) ? (int) $minimum : 0);
         $reqNum = $this->stringSetting('secpass_reqnum', 'on') === 'on';
         $reqMixCase = $this->stringSetting('secpass_reqmixcase', 'on') === 'on';
         $reqSpec = $this->stringSetting('secpass_reqspec', 'on') === 'on';

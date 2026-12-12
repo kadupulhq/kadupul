@@ -48,6 +48,8 @@ final class InstallationConfiguration implements LegacyConfiguration
             'cookie_domain' => $settings['cacti_cookie_domain'] ?? '', 'url_path' => $settings['url_path'] ?? '/',
             'proxy_headers' => $settings['proxy_headers'] ?? [],
             'proxy_trusted_addresses' => $settings['proxy_trusted_addresses'] ?? [],
+            'auth_login_timing_floor_ms' => $settings['auth_login_timing_floor_ms'] ?? null,
+            'path_two_factor_key' => $settings['path_two_factor_key'] ?? null,
         ];
         if ($values['collector_id'] < 1) {
             throw new \RuntimeException('Invalid collector identity.');

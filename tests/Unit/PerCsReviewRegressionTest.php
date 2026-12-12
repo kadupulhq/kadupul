@@ -15,7 +15,6 @@ function per_cs_review_run($test, string $mode, string $argument = ''): array
     foreach (array('include/auth.php', 'include/cli_check.php', 'lib/functions.php', 'lib/rrd.php', 'lib/poller.php', 'lib/utility.php') as $file) {
         file_put_contents($directory . '/' . $file, '<?php');
     }
-    copy($root . '/cli/refresh_csrf.php', $directory . '/cli/refresh_csrf.php');
     $coverage = $test->getTestResultObject()->getCodeCoverage();
     try {
         $process = proc_open(array(PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'error_reporting=24575', '-d', 'display_errors=stderr', '-d', 'pcov.directory=/', '-d', 'pcov.exclude=~/(include/vendor|tests)/~', $root . '/tests/Fixtures/per-cs-review-native.php', $mode, $directory, $argument, $coverage === null ? '' : 'coverage'), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes);
@@ -28,11 +27,8 @@ function per_cs_review_run($test, string $mode, string $argument = ''): array
             $reports = glob($directory . '/*.coverage');
             $test->assertCount(1, $reports);
             $sources = array('composer.lock', 'tests/composer.lock', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php', 'tests/Unit/PerCsReviewRegressionTest.php', 'lib/clog_webapi.php');
-            if ($mode === 'csrf') {
-                $sources[] = 'cli/refresh_csrf.php';
-            }
             $markers = array($mode . '-production-observed');
-            $hitSources = array($mode === 'csrf' ? 'cli/refresh_csrf.php' : 'lib/clog_webapi.php');
+            $hitSources = array('lib/clog_webapi.php');
             $scenario = json_encode(array($mode, $argument), JSON_THROW_ON_ERROR);
             $child = NativeChildCoverageEvidence::load($reports[0], $root, 'tests/Fixtures/per-cs-review-native.php', $scenario, $sources, $markers, $hitSources);
             if ($mode === 'clog') {
@@ -51,12 +47,6 @@ function per_cs_review_run($test, string $mode, string $argument = ''): array
         rmdir($directory);
     }
 }
-
-test('CSRF metadata identifies its utility and never rotates a secret', function ($argument) {
-    list($status, $output, $error) = per_cs_review_run($this, 'csrf', $argument);
-    expect($status)->toBe(0)->and($error)->toBe('')->and($output)->toContain('Kadupul CSRF Refresh Utility, Version fixture-version');
-    expect($output)->not->toContain('Rebuild Poller Cache', 'on a the', 'Updating csrf_secret file');
-})->with(array('--version', '--help'));
 
 test('clog title caching accepts repeated scalar and list identifiers without warnings', function () {
     list($status, $output, $error) = per_cs_review_run($this, 'clog');

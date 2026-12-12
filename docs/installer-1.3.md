@@ -240,7 +240,7 @@ migration read, including reads initiated inside another service method.
 | Default values and local configuration writes | `InstallerDefaultSettings`, `InstallerConfigurationWriter` |
 | Migration statements, status values and progress | `InstallerMigrationDatabase`, `InstallerMigrationProgress`, domain `MigrationStatus` |
 | Native diagnostics and installation logs | `InstallerDatabaseDiagnostics`, `InstallerLogger` |
-| Secret initialization, colors and automation repair | `InstallerCsrfSecret`, `InstallerColorImport`, `InstallerAutomationRepair` |
+| Colors and automation repair | `InstallerColorImport`, `InstallerAutomationRepair` |
 | Collector registration and synchronization | `InstallerCollectorConfiguration`, `InstallerCollectorSynchronization` |
 
 Symfony discovers the services through the existing infrastructure resource.

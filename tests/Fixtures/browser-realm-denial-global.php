@@ -72,8 +72,9 @@ require_once $sourceRoot . '/include/global_settings.php';
 if (PHP_SAPI === 'cli-server') {
     require_once $sourceRoot . '/lib/headers_secure.php';
     CactiSecureHeaders::emitHeaders();
-    require_once $sourceRoot . '/include/csrf.php';
 }
+// include/global.php loads this for every request; html_common_header() renders the page token.
+require_once $sourceRoot . '/include/csrf.php';
 
 
 // Actual installed internal plugin dispatcher probe, only registered by the test.

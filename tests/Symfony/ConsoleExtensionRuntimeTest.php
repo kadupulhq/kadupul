@@ -71,7 +71,7 @@ function kill_session_var($name) { unset($_SESSION[$name]); }
 function debug_log_clear() {}
 function sanitize_uri($uri) { return $uri; }
 function display_output_messages($output) { return '[]'; }
-function csrf_get_tokens() { return 'fixture'; }
+function kadupul_csrf_token(): string { return 'fixture'; }
 function __($text, ...$values) { return $values === [] ? $text : sprintf($text, ...$values); }
 function __esc($text, ...$values) { return html_escape(__($text, ...$values)); }
 class CactiSecureHeaders {

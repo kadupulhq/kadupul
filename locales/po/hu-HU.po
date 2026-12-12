@@ -1043,16 +1043,6 @@ msgstr "Értesítés: Kadupul démon PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "FIGYELMEZTETÉS: Kadupul démon PID["
 
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d Failed."
-msgstr "A(z) %d adatgyűjtőre mentés sikertelen volt."
-
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d skipped due to heartbeat."
-msgstr "A(z) %d adatgyűjtőre mentés a heartbeat miatt kimaradt."
-
 #: color.php
 msgid "<strong>hex</strong> - The Hex Value"
 msgstr "<strong>hex</strong> - A hexadecimális érték"
@@ -10352,6 +10342,16 @@ msgid "Sending Message..."
 msgstr "Üzenet küldése..."
 
 #: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d Failed."
+msgstr "A(z) %d adatgyűjtőre mentés sikertelen volt."
+
+#: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d skipped due to heartbeat."
+msgstr "A(z) %d adatgyűjtőre mentés a heartbeat miatt kimaradt."
+
+#: lib/functions.php
 msgid "Success"
 msgstr "Sikeres"
 
@@ -12341,10 +12341,6 @@ msgstr "Windows rendszeren kövesse az itt található utasításokat: <a target
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "Ritkán előfordult, hogy felhasználók kisebb problémákról számoltak be a kód változásai miatt.  Ezeket az okozza, hogy a böngésző megőrzi a frissítés előtti kódot, és bár megtettünk lépéseket ennek esélyének csökkentésére, még előfordulhat.  Ha útmutatást keres a böngésző gyorsítótárának törléséhez, jó kiindulópont a <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> oldal."
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "A telepítés befejezése után a CSRF útvonalat csak olvashatóra kell állítani."
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

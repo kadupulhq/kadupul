@@ -60,7 +60,7 @@ function harness() {
       body: { appendChild(form) { state.forms.push(form); } },
     },
     HTMLFormElement: { prototype: { submit() { this.submitted = true; } } },
-    csrfMagicToken: 'sid:token,123',
+    csrfToken: 'page-token',
     checkFormStatus: (href, type) => { state.formStatus.push(type); return true; },
     closeDateFilters() {}, clearAllTimeouts() {}, applySkin() {}, handleConsole() {}, cleanHeader: href => href,
     stripHeaderSuppression: href => href, basename: path => path.split('/').pop(), escapeString: value => value,
@@ -126,11 +126,11 @@ test('refreshing the page keeps one post action handler per link', () => {
 
 test('the post request carries the query as form fields and one CSRF token', () => {
   const { scope } = harness();
-  const request = scope.cactiPreparePostRequestFromUrl('cdef.php?action=item_remove&id=4&__csrf_magic=stale&cdef_id=2');
+  const request = scope.cactiPreparePostRequestFromUrl('cdef.php?action=item_remove&id=4&__csrf_magic=stale&_csrf_token=stale&cdef_id=2');
   const fields = [...new URLSearchParams(request.data)];
 
   assert.equal(request.url, 'https://example.test/kadupul/cdef.php');
-  assert.deepEqual(fields, [['__csrf_magic', 'sid:token,123'], ['action', 'item_remove'], ['id', '4'], ['cdef_id', '2']]);
+  assert.deepEqual(fields, [['_csrf_token', 'page-token'], ['action', 'item_remove'], ['id', '4'], ['cdef_id', '2']]);
 });
 
 test('the CSRF token never goes to another origin', () => {
@@ -156,7 +156,7 @@ test('loadPage posts a post action and keeps it out of history and redirects', (
   assert.equal(state.posts.length, 1);
   assert.equal(state.posts[0].url, 'https://example.test/kadupul/tree.php');
   assert.deepEqual([...new URLSearchParams(state.posts[0].data)],
-    [['__csrf_magic', 'sid:token,123'], ['action', 'tree_down'], ['id', '3']]);
+    [['_csrf_token', 'page-token'], ['action', 'tree_down'], ['id', '3']]);
 
   request.done('<div>tree list</div>');
   assert.deepEqual(state.pushed, []);
@@ -225,14 +225,14 @@ test('cross-page action links use browser POST navigation instead of an AJAX fra
 
 test('browser POST navigation submits action fields and a current token outside the URL', () => {
   const { scope, state } = harness();
-  scope.navigateUsingPost('host.php?action=query_verbose&header=true&id=4&host_id=2&__csrf_magic=stale');
+  scope.navigateUsingPost('host.php?action=query_verbose&header=true&id=4&host_id=2&__csrf_magic=stale&_csrf_token=stale');
   assert.equal(state.forms.length, 1);
   const form = state.forms[0];
   assert.equal(form.method, 'post');
   assert.equal(form.action, 'https://example.test/kadupul/host.php');
   assert.equal(form.submitted, true);
   assert.deepEqual(form.fields.map(input => [input.name, input.value]), [
-    ['__csrf_magic', 'sid:token,123'], ['action', 'query_verbose'], ['header', 'true'], ['id', '4'], ['host_id', '2'],
+    ['_csrf_token', 'page-token'], ['action', 'query_verbose'], ['header', 'true'], ['id', '4'], ['host_id', '2'],
   ]);
   assert.ok(form.fields.every(input => input.type === 'hidden'));
   assert.deepEqual(state.posts, []);

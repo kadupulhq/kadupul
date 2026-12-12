@@ -1,0 +1,62 @@
+{# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors #}
+{# SPDX-License-Identifier: GPL-3.0-or-later #}
+{# Shared gettext identities, so the native page's translations still apply. #}
+{% trans_default_domain 'console' %}
+{# LoginPage renders these blocks in order and prints the LoginFormEvent plugin
+   markup (login_before, login_after) between them itself: plugins are trusted
+   in-process code that escapes its own output. Everything here is escaped. #}
+{% block top %}
+<!DOCTYPE html>
+{% set html_locale = (app.request ? app.request.locale : 'en')|replace({'_': '-'}) %}
+<html lang="{{ html_locale }}"{% if locale_direction(html_locale) == 'rtl' %} dir="rtl"{% endif %}>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ form.title }}</title>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- asset() resolves a fixed path below an installed theme directory. #}
+        <link href="{{ asset(theme_stylesheet(), 'legacy') }}" type="text/css" rel="stylesheet">
+    </head>
+    <body class="loginBody">
+<div class="loginLeft"></div>
+<div class="loginCenter">
+    <div class="loginArea">
+        <div class="cactiLoginLogo"></div>
+        <h1 class="loginHeading">{{ 'User Login'|trans }}</h1>
+        <form id="login" name="login" method="post" action="{{ path('identity_login') }}">
+{% endblock %}
+{% block credentials %}
+            <div class="loginTitle"><p>{{ 'Enter your Username and Password below'|trans }}</p></div>
+            <div class="cactiLogin">
+                <table class="cactiLoginTable" role="presentation">
+                    <tr>
+                        <td><label for="login_username">{{ 'Username'|trans }}</label></td>
+                        <td><input type="text" class="ui-state-default ui-corner-all" id="login_username" name="login_username" value="{{ last_username }}" autocomplete="username" required{% if last_username is empty %} autofocus{% endif %}></td>
+                    </tr>
+                    <tr>
+                        <td><label for="login_password">{{ 'Password'|trans }}</label></td>
+                        <td><input type="password" class="ui-state-default ui-corner-all" id="login_password" name="login_password" autocomplete="current-password"{% if last_username is not empty %} autofocus{% endif %}></td>
+                    </tr>
+                    {% if form.realms is not empty %}
+                    <tr>
+                        <td><label for="realm">{{ 'Realm'|trans }}</label></td>
+                        <td><select id="realm" name="realm" class="ui-state-default ui-corner-all">
+                            {% for value, realm in form.realms %}
+                            <option value="{{ value }}"{% if realm.selected %} selected{% endif %}>{{ realm.name }}</option>
+                            {% endfor %}
+                        </select></td>
+                    </tr>
+                    {% endif %}
+                    <tr><td colspan="2"><input type="submit" class="ui-button ui-corner-all ui-widget" value="{{ 'Login'|trans }}"></td></tr>
+                </table>
+            </div>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+{% endblock %}
+{% block bottom %}
+        </form>
+        <div class="loginErrors" role="alert">{{ form.error }}</div>
+    </div>
+</div>
+<div class="loginRight"></div>
+    </body>
+</html>
+{% endblock %}

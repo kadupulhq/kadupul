@@ -1043,16 +1043,6 @@ msgstr "Isaziso: I-Kadupul Daemon PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "ISEXWAYISO: Kadupul Daemon PID["
 
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d Failed."
-msgstr "Ukulondolozwa kwezilungiselelo kuMqoqi Wedatha %d Kuhlulekile."
-
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d skipped due to heartbeat."
-msgstr "Ukulondolozwa kwezilungiselelo kuMqoqi Wedatha %d kweqiwe ngenxa yokushaya kwenhliziyo."
-
 #: color.php
 msgid "<strong>hex</strong> - The Hex Value"
 msgstr "<strong>hex</strong> - Inani le-Hex"
@@ -10352,6 +10342,16 @@ msgid "Sending Message..."
 msgstr "Kuthunyelwa Umlayezo..."
 
 #: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d Failed."
+msgstr "Ukulondolozwa kwezilungiselelo kuMqoqi Wedatha %d Kuhlulekile."
+
+#: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d skipped due to heartbeat."
+msgstr "Ukulondolozwa kwezilungiselelo kuMqoqi Wedatha %d kweqiwe ngenxa yokushaya kwenhliziyo."
+
+#: lib/functions.php
 msgid "Success"
 msgstr "Impumelelo"
 
@@ -12341,10 +12341,6 @@ msgstr "Ku-Windows, kufanele ulandele imiyalelo elapha <a target='_blank' href='
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "Ezimeni ezingavamile, sithole imibiko evela kubasebenzisi ababhekana nezinkinga ezincane ngenxa yezinguquko kukhodi. Lezi zinkinga zibangelwa isiphequluli esigcina ikhodi yangaphambi kokuthuthukisa futhi nakuba sithathe izinyathelo zokunciphisa amathuba alokhu, kungase kwenzeke. Uma udinga imiyalelo yokuthi ungayisula kanjani i-cache yesiphequluli sakho, i-<a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> iyisiqalo esihle."
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Uma ukufaka sekuqediwe indlela ye-CSRF, kufanele isethwe ekufundweni kuphela."
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

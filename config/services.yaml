@@ -29,6 +29,8 @@ parameters:
     # 4800), or it would kill the worker while the child is still inside its
     # own deadline. 3 * 4800 + 600. default_dsn adds 600 for redeliver_timeout.
     kadupul.boost.partition_timeout: 15000
+    # ADR 0015 stage b: the session firewall and its routes stay off until stage e1.
+    kadupul.security.session_firewall: false
 
 services:
     _defaults:
@@ -36,6 +38,13 @@ services:
         autoconfigure: true
         bind:
             string $projectDir: '%kernel.project_dir%'
+
+    # One CSRF token manager for Symfony Forms, the authentication forms and
+    # legacy pages; CsrfTokenManagerConfiguration (registered by the Kernel) adds
+    # its native-session storage. See docs/migrations/csrf-symfony.md.
+    Kadupul\Platform\Application\Port\RequestForgeryProtection:
+        alias: Kadupul\Platform\Infrastructure\Symfony\Csrf\SymfonyRequestForgeryProtection
+        public: true
 
     Kadupul\Platform\Application\Installer\InstallerWorkflow:
         public: true
@@ -140,6 +149,16 @@ services:
     Kadupul\Platform\Infrastructure\Legacy\InstallerTableConversion:
         public: true
 
+    # ADR 0015 stage b: the session of the session firewall, unused while
+    # kadupul.security.session_firewall is false. It is PHP's native session, so
+    # the shared CSRF token storage (NativeSessionTokenStorage) binds the
+    # password-change and second-factor tokens to it. SessionFirewallSession
+    # sends the cookie itself, so PHP must not send one or a cache header.
+    kadupul.security.session_storage_factory:
+        class: Symfony\Component\HttpFoundation\Session\Storage\NativeSessionStorageFactory
+        arguments:
+            - { use_cookies: 0, cache_limiter: '' }
+
     Kadupul\IdentityAccess\Infrastructure\:
         resource: '../src/IdentityAccess/Infrastructure/'
         # Native workers construct this policy with their exact mutation PDO.
@@ -147,8 +166,36 @@ services:
 
     Kadupul\IdentityAccess\Domain\PasswordComplexity: ~
 
+    # The legacy login builds these with the native adapters itself; container
+    # callers run inside the kernel and use the DBAL ones.
     Kadupul\IdentityAccess\Application\Command\RecoverExpiredLockout: ~
     Kadupul\IdentityAccess\Application\Command\RecordLocalLoginFailure: ~
+    Kadupul\IdentityAccess\Application\Command\AdmitLocalLogin: ~
+    # ADR 0015, decision 8: the second factor.
+    Kadupul\IdentityAccess\Application\Command\VerifySecondFactor: ~
+    Kadupul\IdentityAccess\Application\Command\BeginSecondFactorEnrolment: ~
+    Kadupul\IdentityAccess\Application\Command\ConfirmSecondFactorEnrolment: ~
+    Kadupul\IdentityAccess\Application\Command\RegenerateRecoveryCodes: ~
+    Kadupul\IdentityAccess\Application\Command\RemoveSecondFactor: ~
+    Kadupul\IdentityAccess\Application\Command\ResetSecondFactor: ~
+    Kadupul\IdentityAccess\Application\Command\SetSecondFactorPolicy: ~
+    Kadupul\IdentityAccess\Application\Command\RotateSecondFactorKey: ~
+    Kadupul\IdentityAccess\Application\Query\SecondFactorStatus: ~
+    Kadupul\IdentityAccess\Application\Port\TwoFactorCredentials:
+        alias: Kadupul\IdentityAccess\Infrastructure\Persistence\DbalTwoFactorCredentials
+    Kadupul\IdentityAccess\Application\Port\TwoFactorPolicies:
+        alias: Kadupul\IdentityAccess\Infrastructure\Persistence\DbalTwoFactorPolicies
+    Kadupul\IdentityAccess\Application\Port\SecretCipher:
+        alias: Kadupul\IdentityAccess\Infrastructure\Crypto\SodiumSecretCipher
+    Kadupul\IdentityAccess\Application\Port\RecoveryCodeHasher:
+        alias: Kadupul\IdentityAccess\Infrastructure\Crypto\PasswordRecoveryCodeHasher
+    Kadupul\IdentityAccess\Application\Port\SecondFactorAttemptLimiter:
+        alias: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\SymfonySecondFactorAttemptLimiter
+    Kadupul\IdentityAccess\Application\Port\TwoFactorKeyRing:
+        alias: Kadupul\IdentityAccess\Infrastructure\Crypto\TwoFactorKeyFile
+    # The dedicated key file ($path_two_factor_key), never APP_SECRET.
+    Kadupul\IdentityAccess\Infrastructure\Crypto\TwoFactorKeyFile:
+        factory: ['@Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorKeyFileFactory', 'create']
     Kadupul\IdentityAccess\Application\Command\TransitionAuthenticationSession: ~
     Kadupul\IdentityAccess\Application\Port\AuthenticationTransitionAccounts:
         alias: Kadupul\IdentityAccess\Infrastructure\Legacy\NativeAuthenticationTransitionAccounts
@@ -157,13 +204,13 @@ services:
     Kadupul\IdentityAccess\Application\Port\Clock:
         alias: Kadupul\IdentityAccess\Infrastructure\Symfony\IdentityAccessClock
     Kadupul\IdentityAccess\Application\Port\AccountLockoutFailure:
-        alias: Kadupul\IdentityAccess\Infrastructure\Legacy\NativeAccountLockoutFailure
+        alias: Kadupul\IdentityAccess\Infrastructure\Persistence\DbalAccountLockoutFailure
     Kadupul\IdentityAccess\Application\Port\AccountLockoutRecovery:
-        alias: Kadupul\IdentityAccess\Infrastructure\Legacy\NativeAccountLockoutRecovery
+        alias: Kadupul\IdentityAccess\Infrastructure\Persistence\DbalAccountLockout
 
     Kadupul\IdentityAccess\Application\Query\IsAccountLocked: ~
     Kadupul\IdentityAccess\Application\Port\AccountLockoutStatus:
-        alias: Kadupul\IdentityAccess\Infrastructure\Legacy\NativeAccountLockoutStatus
+        alias: Kadupul\IdentityAccess\Infrastructure\Persistence\DbalAccountLockout
 
     Kadupul\IdentityAccess\Application\Command\ApplyLocalLoginPolicy: ~
     Kadupul\IdentityAccess\Application\Port\LocalLoginPolicy:
@@ -1034,7 +1081,20 @@ services:
         alias: Kadupul\Collection\Application\UseCase\InvalidatePollerCache
 
 when@test:
+    parameters:
+        kadupul.security.session_firewall: true
     services:
+        # The same native session as production, with its own name,
+        # so the tests bind CSRF tokens exactly as production does.
+        kadupul.security.session_storage_factory:
+            class: Symfony\Component\HttpFoundation\Session\Storage\NativeSessionStorageFactory
+            arguments:
+                - { use_cookies: 0, cache_limiter: '', name: 'KadupulTestSession' }
+                # PHP's configured session.save_path: a path argument would make the
+                # constructor ini_set() it, which PHP refuses while a legacy
+                # session is active in the same process.
+                - !service
+                    class: Symfony\Component\HttpFoundation\Session\Storage\Handler\NativeFileSessionHandler
         test.platform.database_target:
             alias: Kadupul\Platform\Contract\DatabaseTarget
             public: true

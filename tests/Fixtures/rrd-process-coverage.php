@@ -361,7 +361,7 @@ if (defined('PAGE_FLAG_TEST_COVERAGE_SOURCE')) {
 }
 if (defined('AUTH_HARDENING_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');
-    foreach (array('include/csrf.php', 'lib/csrf_rotation.php', 'include/auth.php', 'include/global_session.php', 'lib/auth.php', 'lib/functions.php', 'lib/clog_webapi.php', 'logout.php', 'managers.php', 'rrdcleaner.php', 'cli/refresh_csrf.php', 'auth_changepassword.php', 'lib/ldap.php', 'install/functions.php', 'install/upgrades/1_2_31.php', 'install/upgrades/1_2_35.php', 'install/upgrades/1_2_36.php', 'install/upgrades/1_2_37.php', 'lib/schema_repair_integrity.php') as $coverageFile) {
+    foreach (array('include/csrf.php', 'include/auth.php', 'include/global_session.php', 'lib/auth.php', 'lib/functions.php', 'lib/clog_webapi.php', 'logout.php', 'managers.php', 'rrdcleaner.php', 'auth_changepassword.php', 'lib/ldap.php', 'install/functions.php', 'install/upgrades/1_2_31.php', 'install/upgrades/1_2_35.php', 'install/upgrades/1_2_36.php', 'install/upgrades/1_2_37.php', 'lib/schema_repair_integrity.php') as $coverageFile) {
         $coverageFilter->includeFile($coverageRoot . '/' . $coverageFile);
     }
 }
@@ -777,10 +777,6 @@ register_shutdown_function(function () use ($childCoverage, $childCoverageFile, 
             if (file_put_contents($childCoverageFile . '.json', $json) !== strlen($json)) {
                 throw new RuntimeException('Predicate coverage evidence missing');
             }
-        }
-        if (defined('CSRF_ROTATION_TEST_COVERAGE')) {
-            require_once dirname(__DIR__) . '/Helpers/CsrfRotationCoverage.php';
-            CsrfRotationCoverage::record($childCoverageFile, dirname(__DIR__, 2));
         }
     });
 });

@@ -37,13 +37,7 @@ final class PermissionDeniedRuntime
             }
         }
 
-        $replacement = null;
-        if ($reskin) {
-            // The native page ran this output through csrf-magic's buffer.
-            $replacement = empty($GLOBALS['csrf']['disable']) && !empty($GLOBALS['csrf']['rewrite'])
-                ? csrf_ob_handler($printed, PHP_OUTPUT_HANDLER_FINAL)
-                : $printed;
-        }
+        $replacement = $reskin ? $printed : null;
         $referer = $_SERVER['HTTP_REFERER'] ?? null;
 
         return [

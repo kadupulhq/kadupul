@@ -36,7 +36,9 @@ interface PasswordCredentialStore
 
     /**
      * Updates a user's password hash, clears must_change_password, rotates
-     * auth_credential_generation, and removes persisted remembered tokens/sessions.
+     * auth_credential_generation, and removes persisted remembered tokens/sessions,
+     * in one transaction. A non-zero history depth appends the replaced hash
+     * to password_history, keeping that many; recordChangeTime sets lastchange.
      */
     public function changePasswordAndRotateGeneration(
         int $userId,
@@ -45,7 +47,22 @@ interface PasswordCredentialStore
         #[\SensitiveParameter]
         string $newStoredHash,
         CredentialGeneration $nextGeneration,
+        int $historyDepth = 0,
+        bool $recordChangeTime = false,
     ): bool;
+
+    /**
+     * The hashes of earlier passwords, oldest first (password_history).
+     *
+     * @return list<string>
+     */
+    public function passwordHistory(int $userId): array;
+
+    /** secpass_history: how many earlier passwords may not be reused; 0 is off. */
+    public function passwordHistoryDepth(): int;
+
+    /** secpass_expirepass > 0: a change records lastchange for the expiry check. */
+    public function expiresPasswords(): bool;
 
     public function requirePasswordChange(int $userId): void;
 

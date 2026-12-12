@@ -210,8 +210,8 @@ function db_fetch_cell_prepared($sql, $params = array()) {
 function db_fetch_assoc_prepared(...$args) { return array(); }
 $_REQUEST = json_decode($argv[2], true) + array('local_graph_id' => '1', 'host_id_prev' => '1', 'host_id' => '1', 'graph_template_graph_id' => '10', 'local_graph_template_graph_id' => '0', 'graph_template_id' => '0', 'graph_template_id_prev' => '0');
 // The bulk action path requires a POST that passed its CSRF check.
-function csrf_check($fatal) { return true; }
-$_POST = $_REQUEST + array('__csrf_magic' => 'token');
+function kadupul_csrf_request_is_valid() { return true; }
+$_POST = $_REQUEST + array('_csrf_token' => 'token');
 $_SERVER['REQUEST_METHOD'] = 'POST';
 require $argv[1] . '/graphs.php';
 PHP;

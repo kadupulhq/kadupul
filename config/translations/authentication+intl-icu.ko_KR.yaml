@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "로그인 시도가 너무 많습니다. {count, plural, other {{number}분}} 후에 다시 시도하세요."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "입력한 코드가 너무 많습니다. {count, plural, other {{number}분}} 후에 다시 시도하세요."

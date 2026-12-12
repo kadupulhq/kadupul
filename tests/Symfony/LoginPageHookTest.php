@@ -128,7 +128,8 @@ final class LoginPageHookTest extends TestCase
             function get_auth_realms(bool \$login = false): array { return []; }
             \$config = ['url_path' => '/kadupul/', 'cacti_version' => '1.3.0', 'cacti_server_os' => 'unix'];
             function display_output_messages(\$refresh = false): string { return "''"; }
-            function csrf_get_tokens(): string { return 'token'; }
+            function kadupul_csrf_login_token(): string { return 'token'; }
+            function kadupul_csrf_token(): string { return 'page-token'; }
             function get_filter_request_var(string \$name, \$filter = 0, \$options = []) { return ''; }
             class CactiSecureHeaders {
                 public static function getNonceAttribute(): string { return ''; }

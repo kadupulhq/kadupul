@@ -725,7 +725,7 @@ function user_remove($user_id)
         if (!db_execute_prepared('DELETE FROM user_auth WHERE id = ?', array($user_id))) {
             throw new RuntimeException('Unable to remove user');
         }
-        foreach (array('user_auth_realm', 'user_auth_cache', 'user_auth_perms', 'user_auth_row_cache', 'user_auth_group_members', 'settings_user', 'settings_tree', 'sessions') as $table) {
+        foreach (array('user_auth_realm', 'user_auth_cache', 'user_auth_perms', 'user_auth_row_cache', 'user_auth_group_members', 'settings_user', 'settings_tree', 'sessions', 'user_auth_two_factor', 'user_auth_two_factor_recovery') as $table) {
             if (!db_execute_prepared('DELETE FROM ' . $table . ' WHERE user_id = ?', array($user_id))) {
                 throw new RuntimeException('Unable to remove user data');
             }
@@ -819,7 +819,7 @@ function auth_membership_begin($tables = array(), ?PDO $connection = null)
                 throw new RuntimeException('Unsupported membership database driver');
             }
             foreach (array_unique($tables) as $table) {
-                if (!in_array($table, array('user_auth', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm', 'user_auth_group_perms', 'user_auth_perms', 'user_auth_realm', 'settings_user', 'settings_tree'), true)) {
+                if (!in_array($table, array('user_auth', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm', 'user_auth_group_perms', 'user_auth_two_factor_policy', 'user_auth_perms', 'user_auth_realm', 'settings_user', 'settings_tree'), true)) {
                     throw new RuntimeException('Unsupported membership table');
                 }
                 // Verify this session's actual tables while retaining metadata locks.

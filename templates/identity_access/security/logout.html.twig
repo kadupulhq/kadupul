@@ -1,0 +1,20 @@
+{# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors #}
+{# SPDX-License-Identifier: GPL-3.0-or-later #}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'console' %}
+{% block title %}{{ 'Logout of Kadupul'|trans }}{% endblock %}
+{% block body_attributes %} class="logoutBody"{% endblock %}
+{% block page %}
+<div class="logoutLeft"></div>
+<div class="logoutCenter">
+    <div class="logoutArea">
+        <div class="cactiLogoutLogo"></div>
+        <h1 class="loginHeading">{{ 'Logout of Kadupul'|trans }}</h1>
+        <form method="post" action="{{ path('identity_logout') }}">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+            <p class="center"><input type="submit" class="ui-button ui-corner-all ui-widget" value="{{ 'Logout'|trans }}"></p>
+        </form>
+    </div>
+</div>
+<div class="logoutRight"></div>
+{% endblock %}

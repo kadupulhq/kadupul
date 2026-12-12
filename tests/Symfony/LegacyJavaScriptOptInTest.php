@@ -323,6 +323,7 @@ final class LegacyJavaScriptOptInTest extends TestCase
             [null, 'include/fa/css/all.css', 'css'],
             [null, 'include/vendor/flag-icons/css/flag-icons.css', 'css'],
             [null, $t . 'main.css', 'css'],
+            [null, 'include/csrf.js', 'sync'],
             [null, 'include/js/screenfull.js', 'sync'],
             [null, 'include/js/jquery.js', 'sync'],
             [null, 'include/js/jquery-migrate.js', 'sync'],

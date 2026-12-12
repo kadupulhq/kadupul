@@ -25,10 +25,9 @@ async function setTheme(page: Page, theme: string): Promise<void> {
     await page.evaluate(async (value) => {
         const w = window as unknown as {
             jQuery: { post: (url: string, data: object) => Promise<unknown> };
-            csrfMagicToken: string;
         };
+        // include/csrf.js adds the X-CSRF-Token header to this same-origin POST.
         await w.jQuery.post('auth_profile.php?tab=general&action=update_data', {
-            __csrf_magic: w.csrfMagicToken,
             name: 'selected_theme',
             value,
         });

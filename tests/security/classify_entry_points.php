@@ -115,11 +115,11 @@ const REVIEWED_ROUTES = [
 // than the normal Symfony identity adapter. Pin the complete reviewed handoff;
 // an edit to any enforcing source must become unknown until reviewed again.
 const INSTALLER_AUTHENTICATION_SOURCES = [
-    'install/install.php' => '1df3a504b3dbca8b1c894412621d5e3fcc842414ce92dbfa231f4d1102d633b9',
+    'install/install.php' => '4eed8d3fb1466cecceb898096bb13649c142b0b6e1befce98d8ad0f651d75433',
     'install/background.php' => 'e5f6566d90a88eae13d0fa05c7d818a876f968bb75a37083f570d86642bbf237',
     'install/installer-bootstrap.php' => '1dc2ba4f219239ebf06e6f1da1d0423ef1203314244cec3a27b21a013b596793',
     'include/auth.php' => 'f741e672a88463b8869e07c0638ef81ecf7d87b25172568ceeeb06e7b76e9697',
-    'lib/auth.php' => '2bf6bb942e715cd1671319a38529249c73e626ecc2e485d8dc1ab47a66f08429',
+    'lib/auth.php' => '4b9bd3148eca49c8419e89fb3e47b3e43ad7a8ef14422494d3ae344af26ef63b',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => 'b22d6e89f46d464025af19df88131ec7c7ab3537a7541f9f75b43e697b504602',
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd',
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f',
@@ -133,24 +133,29 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Application/Query/IsAccountLocked.php' => 'cdf547461024111a7f55f5613717404f916a53f0c8e613a755f6a764d1492eed',
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
     'src/IdentityAccess/Infrastructure/Legacy/NativeSessionRevocation.php' => 'f2fdce34944fc5cd44f4f181b6fefdf2140d71d73a0d45306c2c9646e4375348',
-    'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
-    'config/services.yaml' => '4c5da7b1f2d5d68c71814d5e55636cbe9cd423565987775da3c3d8498982f81b',
+    'include/csrf.php' => 'd7cecaee4112b168dc3801c05689b223e313af418ce71b0576173cdd9281f509',
+    'src/Platform/Application/Port/RequestForgeryProtection.php' => 'c3f99ca535ea2f9c52d718ce47337cea5a9edc6db80955d1c660b9bae8cbf4b1',
+    'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php' => '260a539e53d2c490d1adf22f2b78b87ca2fcfbb15747b79c42972821570f26ee',
+    'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php' => '0d7782b359b446f8c03ec2b7c02d07d482c3fdccf49428c10b460380815bb60d',
+    'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php' => '682f08fe072fb22a422919a8805f54618574506d7e18e3dff396b44562e2e91f',
+    'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenManagerConfiguration.php' => '494cc5926eff7d2a0ce2da8af7e1f3082be1f58bfe1e4e65108e9ce8490f4cac',
+    'config/services.yaml' => '3106dd50f7e1608fd5890f56a77f00db03e27e268d426652e0e4b9a277bfea52',
     'bin/legacy-installer.php' => '2dd7e716d0034718c1cc8bb351605125e2820101279929ed8bdfb4764d411a19',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => 'ab3dfe5d24d3299fa812959cedbae0371f7fa5091ad45dd607f23b27bd378f78',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
     'src/Platform/Infrastructure/Legacy/NativeInstallerBackend.php' => '6b11ad7d441289c208055c5f0ebc8ddf339b03c56d169d5c406a5f5b5755c584',
-    'src/Platform/Infrastructure/Legacy/NativeInstallerFunctions.php' => '4ba6e7b49584b6c36df9198e2d84ddfb6f73a905746763de4e72bd7d3d35c067',
-    'src/Platform/Infrastructure/Legacy/NativeInstallerWebContext.php' => '3c2760cf1232ff99fd67e96dd28e855de28061a5fe174f7fedbfcb1116e1e9c5',
+    'src/Platform/Infrastructure/Legacy/NativeInstallerFunctions.php' => 'dcfe857232fd2c30139e501dcc0f65c78e821743b8e60a83a2a1e46c38c5bdbf',
+    'src/Platform/Infrastructure/Legacy/NativeInstallerWebContext.php' => '860dc53cb4f601a5b5e9794341872a76f988389bc3ebc9458b916cd2de4b3f90',
     'src/Platform/Infrastructure/Legacy/InstallerReviewSigner.php' => '8b65ff4392619b813b3cd43b8f2c8028e13ed38697ec858254f9c901cc759124',
     'src/Platform/Infrastructure/Symfony/InstallerWebContext.php' => 'f41b35432ad9702c688b86283a474cd3bc11a39a6f68cae7f5169b5db539a725',
     'src/Platform/Infrastructure/Symfony/Controller/InstallerController.php' => 'ceb30d4a494fa90f949aef9ae67aaee3502ef2e4c4f2fec0be41ba5c5c9ccbf7',
-    'include/global.php' => '3e1fa878208fc64f4c29690354e751463a1e05329f0f7988959436d65d688861',
+    'include/global.php' => 'fefb82a4c22d43addb472d02d9956239656c46e19e60f8be0b1bca1d608cb0a0',
     'bin/legacy-installer-verification.php' => 'cfa7b428cbf47633387211fbdaacf71cf72d4bdb7c09d8c126872399b05a9578',
     'src/Platform/Application/Installer/VerifyInstallationOperation.php' => '61a12e8468fa852d35686b98c02a64efb5a3ecd2530abb75dd717faf02fc1510',
     'src/Platform/Infrastructure/Legacy/NativeOperationalEvidence.php' => '8f213f004b5ae9df6ed20d3436502918c5b9b6dcfc5c198beff5aa885e217a4e',
-    'lib/installer.php' => '6eb7030484a3c20b30446972cd8a6713ed7b4d413ef389c153d9e751e6cc4d2b',
-    'src/Platform/Application/Installer/InstallationActions.php' => '9b588cab6c2b1a94683dc99c92ad6d82941ade2e832ef923caa1e21809802472',
-    'src/Platform/Application/Installer/InstallationExecution.php' => 'f9db102b39cff8bcca6d2bb9fb6100aa51fd78c211ec08081db6ab466ff7602f',
+    'lib/installer.php' => 'fe4372f7794a7290dc7609328d6d64610203ccdecb47b9c334b1a75662feb43c',
+    'src/Platform/Application/Installer/InstallationActions.php' => '1386b0ce92389bb0b6bea0908bff0ed1dd650f42a17262d83e49c28d45aedb94',
+    'src/Platform/Application/Installer/InstallationExecution.php' => 'e7ea59b92aed263d059ba7e30693b913de96f34d33cd0cb57b0757918e2f6087',
     'src/Platform/Domain/Installer/InstallationMode.php' => '71e56d248203b9c4f5b832795dc07c929cbdd7a74260602fb912ce198da4956c',
     'src/Platform/Infrastructure/Persistence/InstallerVersionWriter.php' => '36cd2dfb4f20fba829a26b274b107e77ee21c8313cf8a4e5602f77c6b54daf40',
 ];
@@ -168,7 +173,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106',
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => '4c5da7b1f2d5d68c71814d5e55636cbe9cd423565987775da3c3d8498982f81b',
+    'config/services.yaml' => '3106dd50f7e1608fd5890f56a77f00db03e27e268d426652e0e4b9a277bfea52',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -223,13 +228,6 @@ const REVIEWED_GLOBALS = [
         'original_memory_limit' => 'saves ini_get(\'memory_limit\') for the memory report in lib/utility.php; no gate reads it',
     ],
 ];
-// Fragment requires that end a direct request, traced by hand: the path is
-// built from $config, which only the bootstrap defines, so without it the
-// require names a file under / and PHP stops. Nothing after it runs.
-const HALTING_REQUIRES = [
-    'include/csrf.php' => 'include/vendor/csrf/csrf-conf.php',
-];
-
 const SIDE_EFFECT_CALLS = [
     'file_put_contents', 'fputs', 'unlink', 'rename', 'copy', 'mkdir', 'rmdir', 'touch', 'chmod', 'chown', 'symlink',
     'move_uploaded_file', 'exec', 'shell_exec', 'system', 'passthru', 'proc_open', 'popen', 'pcntl_exec', 'mail',
@@ -263,9 +261,6 @@ const REVIEWED_FRAGMENT_CALLS = [
     'include/global_languages.php' => [
         ['get_list_of_locales()', 'declared in the same file; returns the KnownLocales class constant, a literal locale map'],
         ["i18n_locale_input(read_config_option('i18n_language_support'), read_config_option('i18n_auto_detection'), read_config_option('i18n_default_language'))", 'declared in the same file; its arguments call read_config_option(), which only the bootstrap declares, so a direct request stops before it runs'],
-    ],
-    'include/csrf.php' => [
-        ["csrf_token_is_well_formed(\$_POST['__csrf_magic'])", 'declared in the same file; splits the posted token string and returns whether its times are digits, writing nothing'],
     ],
     'include/global_settings.php' => [
         ['$dir->read()', 'lists the theme directory opened by dir() on a fixed path'],
@@ -305,7 +300,7 @@ const ABOUT_ACCESS_ADAPTER = 'Kadupul\IdentityAccess\Infrastructure\Legacy\Legac
 // service binding. A changed helper or binding must be reviewed again.
 const ABOUT_AUTHENTICATION_SOURCES = [
     'lib/session_metadata.php' => '5f6dbc41496610da1404620d84494c3833485be60ab4ec90091540d29230c5e3',
-    'lib/auth.php' => '2bf6bb942e715cd1671319a38529249c73e626ecc2e485d8dc1ab47a66f08429',
+    'lib/auth.php' => '4b9bd3148eca49c8419e89fb3e47b3e43ad7a8ef14422494d3ae344af26ef63b',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => 'b22d6e89f46d464025af19df88131ec7c7ab3537a7541f9f75b43e697b504602',
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd',
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f',
@@ -327,7 +322,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '8614e8519ad950f55cf467a4f8d48a25df2b2d0a0c9a72e48289e67be4c2c076',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
-    'config/services.yaml' => '4c5da7b1f2d5d68c71814d5e55636cbe9cd423565987775da3c3d8498982f81b',
+    'config/services.yaml' => '3106dd50f7e1608fd5890f56a77f00db03e27e268d426652e0e4b9a277bfea52',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -864,9 +859,14 @@ function is_refusal_condition(Expr $cond): bool
             && is_string_node($cond->right, '/\A[A-Z]+\z/');
     }
 
-    return $cond instanceof Expr\BooleanNot && is_call($cond->expr, 'is_string', [
-        fn(Expr $e) => $field($e, '_POST', '/\A\w+\z/') && is_const($e->right, 'null'),
-    ]);
+    // !is_string($_POST['k'] ?? null), or a chain such as the CSRF token's
+    // $_SERVER['HTTP_X_CSRF_TOKEN'] ?? $_POST['k'] ?? $_POST['k2'] ?? null.
+    $chain = function (Expr $e) use (&$chain, $field): bool {
+        return ($field($e, '_POST', '/\A\w+\z/') || $field($e, '_SERVER', '/\AHTTP_\w+\z/'))
+            && (is_const($e->right, 'null') || $chain($e->right));
+    };
+
+    return $cond instanceof Expr\BooleanNot && is_call($cond->expr, 'is_string', [$chain]);
 }
 
 // if (function_exists('pcntl_async_signals')) { pcntl_async_signals(true); } else { declare(ticks = N); }
@@ -1546,10 +1546,8 @@ function fragment(string $root, string $path, array $active, array $by, array $f
         && array_intersect($functions[$name], $reached) === [];
     foreach ($active as $stmt) {
         $head = $stmt instanceof Stmt\If_ ? $stmt->cond : ($stmt instanceof Stmt\Expression ? $stmt->expr : null);
-        $halts = $head instanceof Expr\Include_ && in_array($head->type, [Expr\Include_::TYPE_REQUIRE, Expr\Include_::TYPE_REQUIRE_ONCE], true)
-            && isset(HALTING_REQUIRES[$path]) && resolve($head->expr, $root, $path) === HALTING_REQUIRES[$path]
-            && array_filter(iterator_to_array(walk($head->expr), false), fn(Node $n) => is_variable($n, 'config')) !== [];
-        foreach ($halts || $head === null ? [] : always_calls($head) as $call) {
+        $halts = false;
+        foreach ($head === null ? [] : always_calls($head) as $call) {
             $name = call_name($call);
             if ($name !== null && !function_exists($name) && $stops($name)) {
                 $halts = true;
@@ -2364,10 +2362,10 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => '3e93aba9de57507bb072e0f5ed57c0f1ba5fef7fa5bef8304d4d7cbc72ac3bd9',
-    'config/packages/security.yaml' => '7b18aa34dac8d1ed854559c5b0b28a975abc3f5c17862102200a00e737975764',
+    'config/packages/framework.yaml' => '45d8688f935915b1c5358a593b1deba2e5e680aab1f9743462105ad1e6a5a0ee',
+    'config/packages/security.yaml' => 'de92d826d9c515742de74a90b58975dacfba2e05e310709f2517470671c4057a',
     'config/routes.yaml' => '769caeaa867b184cb918e4a20bf4563b42f0c3115d7bdf4293f48ce27c662eb6',
-    'src/Kernel.php' => '030b9f7a8b0bbd936cde923d58a1a652faeebedb4541de9116f89917325eb14b',
+    'src/Kernel.php' => '06d4d69cc5d4ed412a706bf7987eb8b6ce2d75853a1d9fc306fe6498cab0f477',
     'src/IdentityAccess/Application/Query/CurrentActor.php' => '30e90e34b52f2112794ae68c894fc3fb8ff599ff75fe0d49a90727de153f7a73',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
     'src/IdentityAccess/Infrastructure/Symfony/Controller/SessionController.php' => '01f99f2bba9cf4d2aae8bf46e92fd42cc9a7f4fd236442898d1910dcfade2c0f',
@@ -2435,18 +2433,23 @@ function report_gate_admits(Stmt\ClassMethod $method): bool
 
 // This route renders only an in-process native logout presentation object.
 const LOGOUT_PRESENTATION_SOURCES = [
-    'logout.php' => '257d8d832baf728b01ad5884aae862d6a5ce9e3752f4f0fb693afe632885203b',
-    'src/Platform/Infrastructure/Symfony/LegacyLogoutPage.php' => '49a1a9f5ca2b68442eaa237b24964a11093b40ee1c9cebbc1e88e562719e2cb7',
+    'logout.php' => '865552a0c437764fc8355025ec0bb1f85d98192dbe9a532f7efb823cb4d19fc0',
+    'src/Platform/Infrastructure/Symfony/LegacyLogoutPage.php' => 'f04ba795dc6a316cdced97d8d691e7e5f29d94d574f294e9d2e13dd778973178',
     'src/Platform/Infrastructure/Symfony/NativeLogoutPage.php' => '8f52f7476673b9a3c1d3e148274696f5e506875b0b9b146f34dfde216d8977a7',
     'src/Platform/Infrastructure/Symfony/Controller/LogoutMessageController.php' => '20a13f081e47d27cad5832203b3acfcd75930167b2d21a6547ca6f63a9675eba',
     'src/Platform/Infrastructure/Symfony/LegacyPageForwarder.php' => 'd709a29dd12cdc0b138266dd01a016d2e0481eeedd62d41c554eacef549c6843',
     'src/Platform/Infrastructure/Symfony/ConsoleHomeResponse.php' => '29e1d07cce24ff7340adfe54be46bfa226c4dc2c679d09a8d64bbbe6af14638a',
     'src/Platform/Infrastructure/Symfony/SecurityHeaders.php' => 'a7f7a96445ef2c9eabe5f274a34e6f817a8bf811ea3834ed0d47144085d9e387',
-    'templates/platform/logout_message.html.twig' => '2152ed3bac35d1e62b9461f2d295ba5ec05a28363552c2f3127f678c8f325966',
+    'templates/platform/logout_message.html.twig' => 'd9fc15148873c0bded05bada3f811a74eb77daf970fc77654a4a155388c43125',
     'include/auth.php' => 'f741e672a88463b8869e07c0638ef81ecf7d87b25172568ceeeb06e7b76e9697',
-    'include/global.php' => '3e1fa878208fc64f4c29690354e751463a1e05329f0f7988959436d65d688861',
-    'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
-    'lib/auth.php' => '2bf6bb942e715cd1671319a38529249c73e626ecc2e485d8dc1ab47a66f08429',
+    'include/global.php' => 'fefb82a4c22d43addb472d02d9956239656c46e19e60f8be0b1bca1d608cb0a0',
+    'include/csrf.php' => 'd7cecaee4112b168dc3801c05689b223e313af418ce71b0576173cdd9281f509',
+    'src/Platform/Application/Port/RequestForgeryProtection.php' => 'c3f99ca535ea2f9c52d718ce47337cea5a9edc6db80955d1c660b9bae8cbf4b1',
+    'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php' => '260a539e53d2c490d1adf22f2b78b87ca2fcfbb15747b79c42972821570f26ee',
+    'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php' => '0d7782b359b446f8c03ec2b7c02d07d482c3fdccf49428c10b460380815bb60d',
+    'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php' => '682f08fe072fb22a422919a8805f54618574506d7e18e3dff396b44562e2e91f',
+    'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenManagerConfiguration.php' => '494cc5926eff7d2a0ce2da8af7e1f3082be1f58bfe1e4e65108e9ce8490f4cac',
+    'lib/auth.php' => '4b9bd3148eca49c8419e89fb3e47b3e43ad7a8ef14422494d3ae344af26ef63b',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => 'b22d6e89f46d464025af19df88131ec7c7ab3537a7541f9f75b43e697b504602',
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd',
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f',
@@ -2459,9 +2462,7 @@ const LOGOUT_PRESENTATION_SOURCES = [
     'src/IdentityAccess/Application/Port/AccountLockoutStatus.php' => '54d4a8d16b5df9320d99752c35e5173e96ceac8500eab86945115809e41c1e32',
     'src/IdentityAccess/Application/Query/IsAccountLocked.php' => 'cdf547461024111a7f55f5613717404f916a53f0c8e613a755f6a764d1492eed',
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
-    'include/layout.js' => 'd860fdeb7e2e387785e29898f39238fdcdd1fa49d765f442c157b1345c86c323',
-    'include/vendor/csrf/csrf-magic.php' => '4159c4d545c18181fbda73c99d00722de5dc9138ad1e75830d45740ce09511f0',
-    'include/vendor/csrf/csrf-conf.php' => '61034f42285445bda52e24bb14d53697909553c96eec7f6a9d93247b28689514',
+    'include/layout.js' => '00687f0c81ea0df121862feaefb65515817954aa10ab880f4f7d0fcfd3a8a688',
 ];
 
 function logout_presentation_reviewed(string $root): bool
@@ -2502,6 +2503,82 @@ const NATIVE_SESSION_FIREWALL_ROUTES = [
     'platform_about' => ['src/Platform/Infrastructure/Symfony/Controller/AboutController.php', '/about'],
     'platform_about_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php', '/about/legacy'],
 ];
+
+// ADR 0015 stage b sign-in firewall. The routes are served only while
+// kadupul.security.session_firewall is true (the test environment until
+// stage e); the pins cover the authenticator, its gate and the controllers.
+const SIGN_IN_FIREWALL_SOURCES = [
+    'config/routes/identity_access_security.yaml' => '682fb2f6780c6a41c4aaa3eb9f5a20548f52ce67a1e95f939ed020b5294de3a7',
+    'config/services.yaml' => '3106dd50f7e1608fd5890f56a77f00db03e27e268d426652e0e4b9a277bfea52',
+    'config/packages/security.yaml' => 'de92d826d9c515742de74a90b58975dacfba2e05e310709f2517470671c4057a',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/AuthenticationGate.php' => '06b8e13b3d0ed844f179d05e2e221b34dac169ecbbed55ccf9ed0de5d74f0674',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/ClientAddress.php' => '7b8f6268253544dfeb1b6dbec0524d8b5fa958ce61345fa623af3e07d1f86921',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/LoginPage.php' => '4ca88b46612ad4f7c22be4d03097344fe2f7bd0cf106c9860e4df7632a95f99a',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/LoginRedirect.php' => '41ddaeb00b0503770a5aaf0afdb96e623f3ec18bcdfe57b8943002e42929bee8',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/LoginThrottlingLimiter.php' => '948c7fbbf9a4861ec806f360153cbf45adf899e05866a23079581c18c6a4b66c',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/LoginTimingFloor.php' => '662563dc6c5426310ede9491e1e83d362e311c8887d9b05492cd85aab6d242d1',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/LocalLoginAuthenticator.php' => '3a78ad8f86b8ae3dc21fdf9ed17841d0deb46a2f14de923ae010c9bfcec336c6',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/SessionFirewallRoutes.php' => 'b9b1bfe1188296ca1dfb19149465859459492423196dd987d6a488ead75d81c0',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/SessionFirewallSession.php' => '98399b281d97b2378db76ac4084a65f202cfbf1d4524a8d9e5a3740afccaa7e0',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/Controller/LoginController.php' => 'b9d9192992b5a95fb38dbd8b89abd5003eb2f225b3b79b71c0fc51924482b996',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/Controller/LogoutController.php' => '6e9c6973838d0ff003be51c7f0142d65c76e284de0431a5705bb2b9300830e8b',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/Controller/PasswordChangeController.php' => 'ad0674c3b4e60afd299799fac737beffbf75f95f450f395e54a536646b6f8850',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/Controller/TwoFactorController.php' => 'af3f608dbf98e85c53dd646740732f3ddbf560e97123389a642afd8457d4235b',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/Controller/AccountTwoFactorController.php' => 'f4f28dc4e27534ba141becbba854fea485a530d7ee2310fcd079a4ef0787c61a',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/TwoFactor/TwoFactorAuthenticator.php' => '0620aab3a0320c8805cda53ce63b62f5550a3cac1bbb36634dd693f08dadad5f',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/TwoFactor/TwoFactorPendingToken.php' => 'b1c27968b92a4d40731cb95e3813150603f1b2ccdcbfcc379f42861773013d81',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/TwoFactor/TwoFactorPendingVoter.php' => 'e78d8d6316c32d812320317fd54bd296b7446a6b3b349e0fd81cea8482bec57c',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/TwoFactor/TwoFactorTrustResolver.php' => 'f1d996d5aa12237c5eba031e3fe918567093e379fe5967607dd0f966ae8a4495',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/TwoFactor/SessionFirewallEntryPoint.php' => '9ed6ae98432327ba388518d96632d24d9e608d3f84ac23dda72ee2ed1bf7765f',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/TwoFactor/TwoFactorPage.php' => '93ba2983bc412cdf0c6e6ccfb89a28258f6748f9272f60e10f621c4485331be4',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/TwoFactor/SymfonySecondFactorAttemptLimiter.php' => 'b217b2aa0c02d2a2970e51f0fdcc7ba19066aa03e3cfbf17ba09625e53768c02',
+    'src/IdentityAccess/Application/Command/VerifySecondFactor.php' => '732975fad391b396affd9b5870b7795fe071f1d6334874f30a9ab6103d7006b8',
+    'config/packages/rate_limiter.yaml' => '22b027577665b170af457dcf07fe21b4eaa56de9c1ffdb6b81b52a0a08ba26be',
+    'src/IdentityAccess/Application/Query/SecondFactorStatus.php' => 'e34d880ca0e24b83e0fc47a1ff62e4994cd239705c83d1fb13708887f02991b5',
+    'src/IdentityAccess/Domain/TwoFactor/TwoFactorPolicy.php' => 'e598cd99045f311d17efa089b9cba0270d076be57711e18cadca83bc18c2f3f5',
+    'src/IdentityAccess/Infrastructure/Persistence/DbalTwoFactorPolicies.php' => 'e45dfe8317004872de7e6bf2b6980e8bd22ec7bc8af2c1372f5c5ecf980dfbdf',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/AccountUser.php' => '14b863795488958b84f9b254c8e6b0bc98536989467668ad02618c6b46817115',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/AccountUserProvider.php' => 'f4b04f186f27137d29594a9a6e7e36988f672d5f2bf138b94fc3fcad54386c15',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/AccountUserChecker.php' => 'daf2e06654ef2dd7f2903499377dcdc5904dd638255644e6506403d2afce53b5',
+    'src/IdentityAccess/Application/Command/ConfirmSecondFactorEnrolment.php' => '25012da791e9dc6114205f0c26e121946c2e8951628fe027bb4a89755dbe3056',
+    'src/IdentityAccess/Application/Command/BeginSecondFactorEnrolment.php' => 'c935c3de704c89868bd66fdf05bf32ee2db0ef5d5750157310c046fdd2c3599e',
+    'src/IdentityAccess/Domain/TwoFactor/Totp.php' => '6f83f6fa59727bd51954910687c30a240daa439da9dcc99f8b8075f525a798bd',
+    'src/IdentityAccess/Domain/TwoFactor/RecoveryCodes.php' => '2c11345eb133d188e625755a421afaa2e16c1bdfc3461427c430fd857360c5ca',
+    'src/IdentityAccess/Infrastructure/Persistence/DbalTwoFactorCredentials.php' => 'c4c5c29d304a56c20e59e86b5470bbf9252bc43510eefb526b5f7d98ce360ce1',
+    'src/IdentityAccess/Application/Command/RemoveSecondFactor.php' => '8f5d24129fad47f0315f4f876814ab139e286f41114d13b88ae40f2cc2c3df39',
+    'src/IdentityAccess/Application/Command/RegenerateRecoveryCodes.php' => 'd80c0bf1ebc86da5226aadab2a62331ce114969f5b5421005cfd085f42dafd01',
+    'src/IdentityAccess/Infrastructure/Crypto/SodiumSecretCipher.php' => '28a584099009bbb56d377f068117a2bb4939a2997f8330f755f504a07dce0d32',
+    'src/IdentityAccess/Infrastructure/Crypto/TwoFactorKeyFile.php' => '02986455d10faa13590ec7a34576b0341029085464ef8561246639c7060b95da',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/TwoFactor/TwoFactorKeyFileFactory.php' => '4c61af146155f7977099c878e600cd74003030dbc1e429318552125e6f826117',
+];
+
+/** @var array<string, array{0: string, 1: string, 2: string, 3: string}> */
+const SIGN_IN_FIREWALL_ROUTES = [
+    'identity_login' => ['src/IdentityAccess/Infrastructure/Symfony/Security/Controller/LoginController.php', '/login', '__invoke',
+        'anonymous-allowed: sign-in form; LocalLoginAuthenticator checks CSRF, rate limit and lockout before the password'],
+    'identity_logout_confirm' => ['src/IdentityAccess/Infrastructure/Symfony/Security/Controller/LogoutController.php', '/logout/confirm', 'confirm',
+        'anonymous-allowed: confirmation form only; no session mutation'],
+    'identity_logout' => ['src/IdentityAccess/Infrastructure/Symfony/Security/Controller/LogoutController.php', '/logout', 'logout',
+        'Symfony logout listener; CSRF before session invalidation'],
+    'identity_password' => ['src/IdentityAccess/Infrastructure/Symfony/Security/Controller/PasswordChangeController.php', '/account/password', '__invoke',
+        'signed-in account (IS_AUTHENTICATED_REMEMBERED); CSRF before mutation; no realm required'],
+    'identity_two_factor' => ['src/IdentityAccess/Infrastructure/Symfony/Security/Controller/TwoFactorController.php', '/login/two-factor', '__invoke',
+        'pending second factor only (PUBLIC_ACCESS rule; authenticator and controller require TwoFactorPendingToken); verify: expiry, session-bound CSRF, attempt limit, lockout; enrol: expiry, CSRF, attempt limit; skip: grace period re-checked; GET in enrol mode stores a pending key'],
+    'identity_account_two_factor' => ['src/IdentityAccess/Infrastructure/Symfony/Security/Controller/AccountTwoFactorController.php', '/account/two-factor', '__invoke',
+        'signed-in account (IS_AUTHENTICATED_FULLY); session-bound CSRF before mutation; a current code before a change; no realm required'],
+];
+
+function sign_in_firewall_reviewed(string $root): bool
+{
+    foreach (SIGN_IN_FIREWALL_SOURCES as $relative => $hash) {
+        $path = $root . '/' . $relative;
+        if (!is_file($path) || hash_file('sha256', $path) !== $hash) {
+            return false;
+        }
+    }
+
+    return native_session_firewall_reviewed($root);
+}
 
 // Routes decided by Symfony Security voters behind the native session firewall:
 // route name => [controller, path, grant, action method]. The firewall is reviewed
@@ -5195,6 +5272,15 @@ function symfony_routes(string $root, array $files): array
                             $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:platform_installer' : 'unknown',
                                 $valid ? $route['detail'] . '; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at ' . $review
                                     : 'native installer authentication handoff changed or is incomplete'];
+                            continue;
+                        }
+                        if (isset(SIGN_IN_FIREWALL_ROUTES[$route['name']])) {
+                            [$controller, $routePath, $action, $grant] = SIGN_IN_FIREWALL_ROUTES[$route['name']];
+                            $valid = $path === $controller && $route['path'] === $routePath
+                                && $method->name->toString() === $action && sign_in_firewall_reviewed($root);
+                            $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:' . $route['name'] : 'unknown',
+                                $valid ? $route['detail'] . '; Symfony Security session firewall; ' . $grant
+                                    : 'sign-in firewall handoff changed or is incomplete'];
                             continue;
                         }
                         if (isset(NATIVE_SESSION_FIREWALL_ROUTES[$route['name']]) && is_file($root . '/config/packages/security.yaml')) {

@@ -2849,6 +2849,43 @@ CREATE TABLE `user_auth_group_realm` (
 --
 
 --
+-- Table structure for table `user_auth_two_factor`
+--
+
+CREATE TABLE user_auth_two_factor (
+  user_id int(10) unsigned NOT NULL,
+  secret varbinary(255) DEFAULT NULL,
+  confirmed tinyint(3) unsigned NOT NULL DEFAULT 0,
+  must_enrol tinyint(3) unsigned NOT NULL DEFAULT 0,
+  last_step bigint(20) unsigned DEFAULT NULL,
+  updated int(10) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=Dynamic;
+
+--
+-- Table structure for table `user_auth_two_factor_recovery`
+--
+
+CREATE TABLE user_auth_two_factor_recovery (
+  id int(10) unsigned NOT NULL AUTO_INCREMENT,
+  user_id int(10) unsigned NOT NULL,
+  code_hash varchar(255) NOT NULL,
+  used int(10) unsigned DEFAULT NULL,
+  PRIMARY KEY (id),
+  KEY user_id (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=Dynamic;
+
+--
+-- Table structure for table `user_auth_two_factor_policy`
+--
+
+CREATE TABLE user_auth_two_factor_policy (
+  group_id int(10) unsigned NOT NULL,
+  enrol_by int(10) unsigned NOT NULL,
+  PRIMARY KEY (group_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=Dynamic;
+
+--
 -- Table structure for table `user_auth_perms`
 --
 

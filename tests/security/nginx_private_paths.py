@@ -52,7 +52,7 @@ def main():
             path = stage / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text('<?php echo "PUBLIC:" . ($_SERVER["PATH_INFO"] ?? "");')
-        assets = ['include/js/public.js', 'include/themes/public.css', 'include/vendor/csrf/csrf-magic.js',
+        assets = ['include/js/public.js', 'include/themes/public.css', 'include/csrf.js', 'include/vendor/example/library.js',
                   'include/vendor/flag-icons/flags/4x3/us.svg']
         for relative in assets:
             path = stage / relative

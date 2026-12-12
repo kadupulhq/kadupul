@@ -140,7 +140,7 @@ final class AuditNativeContractTest extends TestCase
             chmod($client, 0700);
             $coverage = $this->getTestResultObject()->getCodeCoverage();
             $auditScenario = json_encode(array($case, $option, $expected), JSON_THROW_ON_ERROR);
-            $auditSources = array('cli/audit_database.php', 'cli/refresh_csrf.php', 'src/Platform/Infrastructure/Legacy/LegacyUpgradePluginLifecycle.php',
+            $auditSources = array('cli/audit_database.php', 'cli/md5sum.php', 'src/Platform/Infrastructure/Legacy/LegacyUpgradePluginLifecycle.php',
                 'tests/Fixtures/audit-native-bootstrap.php', 'tests/Fixtures/audit-native-client.php',
                 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Helpers/PhpSource.php',
                 'composer.lock', 'tests/composer.lock');
@@ -278,7 +278,7 @@ final class AuditNativeContractTest extends TestCase
                                 $auditSources,
                                 $markers,
                                 $hits,
-                                'cli/refresh_csrf.php'
+                                'cli/md5sum.php'
                             )
                         );
                     }

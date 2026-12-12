@@ -89,7 +89,7 @@ test('tree presentation retains persisted ordering selections and edit controls'
             // the physical HTML helpers rather than an included-but-unused file.
             $hitSources = isset($expected['response']) ? ['tree.php'] : ['tree.php', 'lib/html.php'];
             $child = \NativeChildCoverageEvidence::load($report, $root, 'tests/Fixtures/tree-presentation-native.php', $input, $sources, $markers, $hitSources);
-            if (!empty($expected['controls'])) expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/tree-presentation-native.php', $input, $sources, $markers, $hitSources, 'cli/refresh_csrf.php'))->toBe(count($sources) + count($markers) + 10);
+            if (!empty($expected['controls'])) expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/tree-presentation-native.php', $input, $sources, $markers, $hitSources, 'cli/md5sum.php'))->toBe(count($sources) + count($markers) + 10);
             $coverage->merge($child);
         }
     } finally {

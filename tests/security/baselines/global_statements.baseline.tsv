@@ -32,7 +32,7 @@ graphs.php	5	10
 graphs_items.php	4	6
 graphs_new.php	1	2
 include/auth.php	1	1
-include/csrf.php	4	4
+include/csrf.php	1	1
 include/global.php	1	3
 include/global_arrays.php	1	3
 include/global_languages.php	21	32
@@ -89,7 +89,7 @@ lib/html_tree.php	10	17
 lib/html_utility.php	5	5
 lib/html_validate.php	1	1
 lib/import.php	24	67
-lib/installer.php	42	72
+lib/installer.php	41	71
 lib/ldap.php	1	1
 lib/mib_cache.php	1	1
 lib/ping.php	3	3

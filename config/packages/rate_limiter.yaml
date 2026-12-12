@@ -13,6 +13,12 @@ framework:
             limit: 10
             interval: '1 minute'
             cache_pool: cache.login_rate_limiter
+        # ADR 0015, decision 8: five wrong second-factor codes per account in 15 minutes.
+        identity_two_factor_account:
+            policy: sliding_window
+            limit: 5
+            interval: '15 minutes'
+            cache_pool: cache.login_rate_limiter
         # Unauthenticated CSP violation reports: 30 logged per client address
         # and minute; the endpoint answers 204 either way.
         csp_report:

@@ -20,7 +20,7 @@ the helpers in `lib/functions.php` that the login flow calls (see "Not covered")
 | `include/auth.php` (363) | The gate included by protected legacy pages | See below |
 | `lib/auth.php` (6362) | Credential, lockout, LDAP, domain, permission and session-binding functions | |
 | `include/session.php` (135) | Database session handler, loaded when configured | Skipped for CLI |
-| `include/csrf.php` (404) | csrf-magic bootstrap, secret loading, cross-site refusal | |
+| `include/csrf.php` | Symfony CSRF bootstrap check, deprecated csrf-magic shims, cross-site refusal | |
 | `public/index.php` | Symfony front controller | The target docroot |
 
 ### The `include/auth.php` gate
@@ -149,11 +149,12 @@ Symfony LDAP and RateLimiter remain uninstalled pending their consumers.
 
 ## CSRF
 
-Legacy pages use csrf-magic (`include/csrf.php`, `include/vendor/csrf/`) with a
-secret loaded by `cacti_csrf_load_secret()`, a malformed-token pre-check, a
-cross-site refusal for page flags and GET, and `cacti_csrf_rotate()` at
-boundaries. Symfony pages use stateless CSRF that needs the form token and
-same-origin browser evidence (`docs/symfony-migration.md`).
+Legacy pages use Symfony's CSRF token manager through `include/csrf.php` and
+`LegacyRequestForgeryGuard`: one session-bound token, replaced when the session
+ID changes at login, plus a cross-site refusal for page flags and GET. The login
+form uses the stateless `authenticate` ID. Symfony Forms use stateless CSRF that
+needs the form token and same-origin browser evidence. See
+[CSRF with Symfony](csrf-symfony.md).
 
 ## Plugin hooks
 
@@ -201,10 +202,10 @@ removing or renaming one, or changing what it is passed, forces a major release.
 `RememberMePasswordChangeTest`, `PasswordChangeEndsSessionsTest`,
 `ChangePasswordLockoutTest`, `NoAuthenticationRecoveryTest`,
 `BasicAuthAuthorizationTest`, `GuestProfileAccessTest`, `AuthCookieNativeCoverageTest`,
-`AuthControllerNativeCoverageTest`, `CsrfRotationConcurrencyTest`, the Csrf* tests
+`AuthControllerNativeCoverageTest`, the Csrf* and *MutationCsrfTest tests
 and the permission tests beside them.
 
-`tests/Symfony/`: `LegacyBrowserAuthenticationTest`, `NativeAuthenticationSessionTest`,
+`tests/Symfony/`: `RequestForgeryProtectionTest`, `LegacyBrowserAuthenticationTest`, `NativeAuthenticationSessionTest`,
 `SessionCredentialBindingTest`, `CredentialGenerationReadTest`,
 `BrowserAuthenticationSqlTest`, `AboutAuthenticationStorageTest`,
 `about_authentication_review_http.py`, `about_native_authentication.py`,
@@ -284,7 +285,7 @@ compatibility evidence and the remaining policy/issuer migration.
 hooks. Hook arguments, echoed output, mutation of later display values and early
 plugin exit stay in native scope. `custom_login` reskin mode returns before
 Symfony boots. The existing entry still owns authentication, credential writes,
-realm selection, native headers/footer and csrf-magic insertion. The form keeps
+realm selection and native headers/footer, and passes the stateless login CSRF token. The form keeps
 its relative target, method and control names. No new HTTP login route exists.
 
 Local characterization covers the original and migrated form DOM in 13 scenarios,

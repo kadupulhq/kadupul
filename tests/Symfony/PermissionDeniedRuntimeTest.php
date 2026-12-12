@@ -28,11 +28,10 @@ final class PermissionDeniedRuntimeTest extends TestCase
     }
 
     /** @param mixed $hookResult what custom_denied returns @param ?string $printed what it prints */
-    private static function capture(array $server, mixed $hookResult = null, ?string $printed = null, bool $rewrite = false, bool $close = false): array
+    private static function capture(array $server, mixed $hookResult = null, ?string $printed = null, bool $close = false): array
     {
         $root = dirname(__DIR__, 2);
         $GLOBALS['denied_fixture'] = ['result' => $hookResult ?? OPER_MODE_NATIVE, 'printed' => $printed, 'close' => $close, 'calls' => []];
-        $GLOBALS['csrf'] = ['disable' => false, 'rewrite' => $rewrite];
         eval(<<<'PHP'
             class CactiSecureHeaders
             {
@@ -56,11 +55,6 @@ final class PermissionDeniedRuntimeTest extends TestCase
             function db_fetch_cell($sql)
             {
                 return " 1.3.0\n";
-            }
-
-            function csrf_ob_handler($buffer, $flags)
-            {
-                return '<!--csrf-->' . $buffer;
             }
             PHP);
         // Execute the production helpers so the redirect rules are the real ones.
@@ -102,10 +96,12 @@ final class PermissionDeniedRuntimeTest extends TestCase
 
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
-    public function testReskinReturnsThePrintedPageThroughTheCsrfRewriter(): void
+    public function testReskinReturnsThePrintedPageUnchanged(): void
     {
-        $result = self::capture(['HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest'], OPER_MODE_RESKIN, '<html><form></form></html>', true);
-        self::assertSame('<!--csrf--><html><form></form></html>', $result['replacement']);
+        // Forms get their CSRF token from include/csrf.js in the browser; the
+        // printed page is no longer rewritten on the server.
+        $result = self::capture(['HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest'], OPER_MODE_RESKIN, '<html><form></form></html>');
+        self::assertSame('<html><form></form></html>', $result['replacement']);
         self::assertTrue($result['ajax']);
         self::assertSame(['Content-Security-Policy' => "default-src 'self'; script-src 'nonce-fixture'"], $result['policies']);
     }
@@ -133,7 +129,7 @@ final class PermissionDeniedRuntimeTest extends TestCase
     {
         $level = ob_get_level();
         try {
-            self::capture([], OPER_MODE_RESKIN, '<p>partial</p>', false, true);
+            self::capture([], OPER_MODE_RESKIN, '<p>partial</p>', true);
             self::fail('A hook that ends the runtime buffer must not produce a page.');
         } catch (\RuntimeException $error) {
             self::assertStringContainsString('output boundary', $error->getMessage());

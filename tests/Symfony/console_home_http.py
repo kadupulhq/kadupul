@@ -101,8 +101,12 @@ def verify_console_home(harness, check):
         check(f'data-visits="{visits + 1}"' in page(session)[1], 'plugin session mutations persist across Symfony requests')
         forms = Forms()
         forms.feed(body)
-        check(bool(forms.forms['console-fixture-form'].get('__csrf_magic')), 'native plugin POST form retains CSRF protection')
-        check('__csrf_magic' not in forms.forms['console-fixture-foreign'], 'native CSRF token is withheld from foreign plugin forms')
+        # The browser adds the token from the page's meta tag (console_browser_probe.cjs);
+        # the server no longer rewrites plugin forms.
+        check(re.search(r"<meta name='csrf-token' content='[^']+'>", body) is not None and 'include/csrf.js' in body,
+              'console renders the page CSRF token and the script that adds it to plugin forms')
+        check(not any(name in forms.forms['console-fixture-' + form] for form in ('form', 'foreign') for name in ('__csrf_magic', '_csrf_token')),
+              'the server does not rewrite native plugin forms')
         check('Content-Security-Policy' in headers, 'console retains the configured native security policy')
         for mode in ('default', 'nonce'):
             harness.sql("REPLACE INTO settings(name,value) VALUES ('content_security_policy_script','" + ('' if mode == 'default' else 'nonce') + "')")

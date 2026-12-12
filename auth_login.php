@@ -331,7 +331,7 @@ $loginRenderer = $loginKernel->getContainer()->get(\Kadupul\IdentityAccess\Infra
 $loginCharset = html_escape_charset();
 print $loginRenderer->begin(new \Twig\Markup((string) html_escape(CACTI_LOCALE), $loginCharset));
 html_common_header(api_plugin_hook_function('login_title', __('Login to Kadupul')));
-print $loginRenderer->formStart(__('User Login'), (string) get_current_page());
+print $loginRenderer->formStart(__('User Login'), (string) get_current_page(), kadupul_csrf_login_token());
 api_plugin_hook_function(
     'login_before',
     array(

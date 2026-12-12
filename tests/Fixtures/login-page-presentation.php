@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Render the shipped entry and CSRF output filter with isolated native services.
+// Render the shipped entry and its CSRF token with isolated native services.
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
@@ -184,29 +184,25 @@ function get_filter_request_var($name, $filter = 0, $options = [])
     return '';
 }
 require_once $root . '/lib/headers_secure.php';
-function csrf_startup(): void
-{
-    csrf_conf('secret', bin2hex(random_bytes(32)));
-    csrf_conf('defer', true);
-    csrf_conf('allow-ip', false);
-    csrf_conf('rewrite-js', false);
-    csrf_conf('frame-breaker', false);
-}
 $directory = sys_get_temp_dir() . '/login-presentation-' . bin2hex(random_bytes(8));
 mkdir($directory, 0700);
 session_save_path($directory);
 session_start(['use_cookies' => false]);
 $_SESSION['fixture_state'] = 'retained';
 ob_start();
-require $root . '/include/vendor/csrf/csrf-magic.php';
+require_once $root . '/include/vendor/autoload.php';
+require_once $root . '/include/csrf.php';
 register_shutdown_function(static function () use ($directory): void {
-    ob_end_flush(); // Exercise the installed native CSRF rewriting boundary.
     $page = ob_get_clean();
     $token = '';
-    if (preg_match('/name=[\'"]__csrf_magic[\'"] value="([^"]+)"/', $page, $match)) {
-        $token = $match[1];
+    if (preg_match('/name=[\'"]_csrf_token[\'"] value=[\'"]([^\'"]+)[\'"]/', $page, $match)) {
+        $token = html_entity_decode($match[1], ENT_QUOTES);
     }
-    $result = ['page' => $page, 'csp' => CactiSecureHeaders::buildCspPolicy($GLOBALS['scenario']['csp'] ?? 'nonce', CactiSecureHeaders::getNonce(), ''), 'hooks' => $GLOBALS['hooks'], 'observations' => $GLOBALS['observations'], 'session' => $_SESSION, 'token_valid' => $token !== '' && csrf_check_tokens($token)];
+    // Submit it back as a same-origin, signed-out login, as the bootstrap checks it.
+    $server = ['REQUEST_METHOD' => 'POST', 'HTTP_SEC_FETCH_SITE' => 'same-origin'];
+    $post = ['action' => 'login', '_csrf_token' => $token];
+    $guard = \Kadupul\Platform\Infrastructure\Legacy\LegacyRequestForgeryGuard::create(new \Symfony\Component\HttpFoundation\Request([], $post, [], [], [], $server));
+    $result = ['page' => $page, 'csp' => CactiSecureHeaders::buildCspPolicy($GLOBALS['scenario']['csp'] ?? 'nonce', CactiSecureHeaders::getNonce(), ''), 'hooks' => $GLOBALS['hooks'], 'observations' => $GLOBALS['observations'], 'session' => $_SESSION, 'token_valid' => $token !== '' && \Kadupul\Platform\Infrastructure\Legacy\LegacyRequestForgeryGuard::admits($server, $post, false, $guard)];
     session_abort();
     foreach (glob($directory . '/sess_*') as $file) {
         unlink($file);

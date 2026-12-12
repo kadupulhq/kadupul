@@ -36,5 +36,5 @@ test('csrf.php Location header does not use sanitize_uri on REQUEST_URI', functi
 });
 
 test('csrf.php uses validate_redirect_url in log call too', function () use ($src) {
-    expect($src)->toContain('validate_redirect_url($_SERVER[\'REQUEST_URI\'])');
+    expect($src)->toContain('validate_redirect_url($_SERVER[\'REQUEST_URI\']');
 });

@@ -57,24 +57,4 @@ final class UtilityFragmentsTest extends TestCase
         }
         self::assertSame($level, ob_get_level());
     }
-
-    public function testProtectRewritesFormsThatSpanFragmentsOnce(): void
-    {
-        $seen = [];
-        $rewrite = static function (string $html) use (&$seen): string {
-            $seen[] = $html;
-
-            return str_replace('</form>', '<input name="token"></form>', $html);
-        };
-        $result = UtilityFragments::protect(['before' => '<form method="post">', 'after' => '</form><p>x</p>'], $rewrite);
-        self::assertCount(1, $seen);
-        self::assertStringStartsWith('<html><head></head><body>', $seen[0]);
-        self::assertSame(['before' => '<form method="post">', 'after' => '<input name="token"></form><p>x</p>'], $result);
-    }
-
-    public function testProtectRefusesARewriteThatLosesAFragmentBoundary(): void
-    {
-        $this->expectExceptionMessage('Utilities CSRF rewriting could not be confirmed.');
-        UtilityFragments::protect(['document' => '<p>x</p>'], static fn(string $html): string => '<html></html>');
-    }
 }

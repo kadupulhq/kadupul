@@ -21,7 +21,6 @@ final readonly class InstallationExecution
         $actions->checkInstallationStorage();
         $actions->refreshInstallationCache();
         $actions->beginInstallation($mode->processName());
-        $actions->initializeInstallationSecret();
         $actions->convertInstallationTables();
         $failure = '';
         if ($mode === InstallationMode::Collector) {

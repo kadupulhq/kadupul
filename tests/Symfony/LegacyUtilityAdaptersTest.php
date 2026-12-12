@@ -24,6 +24,8 @@ use PHPUnit\Framework\TestCase;
 final class LegacyUtilityAdaptersTest extends TestCase
 {
     private const array POLICY = ['Content-Security-Policy' => "default-src 'self'"];
+    /** The shape of CactiSecureHeaders::getNonce(). */
+    private const string NONCE = 'AbCdEfGhIjKlMnOpQrSt_-12';
 
     private string $directory;
     /** @var array<string, mixed>|\Throwable */
@@ -73,7 +75,8 @@ final class LegacyUtilityAdaptersTest extends TestCase
         self::assertSame([['legacy-utilities.php', ['page_path' => '/monitoring/utilities.php', 'mode' => 'page', 'action' => ''], 42, 60.0, true, BrowserWorkerMode::Read]], $this->runs);
         self::assertNull($page->document);
         self::assertSame('Kadupul System Utilities', $page->heading);
-        self::assertSame(['__csrf_magic', 'sid:abc,123'], [$page->csrfName, $page->csrfToken]);
+        self::assertSame(['_csrf_token', 'page-token_1'], [$page->csrfName, $page->csrfToken]);
+        self::assertSame(self::NONCE, $page->nonce);
         self::assertSame([['text' => 'Purged.', 'error' => false]], $page->messages);
         $entries = $page->sections[0]->entries;
         self::assertSame(['/monitoring/app.php/utilities/system/summary', false, null], [$entries[0]->href, $entries[0]->post, $entries[0]->operation]);
@@ -132,6 +135,9 @@ final class LegacyUtilityAdaptersTest extends TestCase
         yield 'csrf name' => ['page', ['csrf' => ['name' => 'a b', 'token' => 'x']] + $menu];
         yield 'csrf token' => ['page', ['csrf' => ['name' => 'a', 'token' => "x\ny"]] + $menu];
         yield 'csrf half' => ['page', ['csrf' => ['name' => '', 'token' => 'x']] + $menu];
+        yield 'csrf empty' => ['page', ['csrf' => ['name' => '', 'token' => '']] + $menu];
+        yield 'no nonce' => ['page', array_diff_key($menu, ['nonce' => true])];
+        yield 'nonce' => ['page', ['nonce' => substr(self::NONCE, 1) . '+'] + $menu];
         yield 'fragment' => ['page', ['before' => str_repeat('x', UtilityFragments::LIMIT * 2 + 1)] + $menu];
         yield 'document' => ['page', ['document' => 5, 'policies' => self::POLICY]];
         yield 'tabs' => ['tech', ['tabs' => null, 'version' => '', 'policies' => self::POLICY]];
@@ -219,7 +225,8 @@ final class LegacyUtilityAdaptersTest extends TestCase
                 $entry('Unparseable POST', 'http://example.test:99999/x', true),
             ]]],
             'messages' => [['text' => 'Purged.', 'error' => false]],
-            'csrf' => ['name' => '__csrf_magic', 'token' => 'sid:abc,123'],
+            'csrf' => ['name' => '_csrf_token', 'token' => 'page-token_1'],
+            'nonce' => self::NONCE,
             'before' => '',
             'after' => '',
             'policies' => self::POLICY,

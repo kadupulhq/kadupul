@@ -71,7 +71,7 @@ function display_output_messages($refresh = false)
 {
     return "''";
 }
-function csrf_get_tokens()
+function kadupul_csrf_token()
 {
     return 'fixture-only-token';
 }

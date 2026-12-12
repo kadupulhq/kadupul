@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Çok fazla oturum açma denemesi. {count, plural, one {{number} dakika} other {{number} dakika}} bekleyip yeniden deneyin."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Çok fazla kod girildi. {count, plural, one {{number} dakika} other {{number} dakika}} bekleyip yeniden deneyin."

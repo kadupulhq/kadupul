@@ -626,14 +626,10 @@ step retrieves only those files from a pinned Kadupul source archive and checks
 every selected file before writing. Existing matching files need no download.
 A file listed under `patches` is checked against its archived source digest,
 receives its recorded replacements, and is then checked against its installed digest.
-PHPMailer, CSRF Magic and some old translation/SNMP/diff helpers contain local
+PHPMailer and some old translation/SNMP/diff helpers contain local
 behavior or security fixes; this preserves those fixes without tracking their
 entire distributions. These snapshots are **not** independently updated or
 audited by Composer or Dependabot. Replace them feature by feature below.
-
-No installation CSRF secret is downloaded or included in a release. Existing
-installation secrets are left alone; the legacy application initializes fresh
-installation state through its existing setup path.
 
 The npm build preserves the checked-in DOMPurify, D3 and jQuery UI patch recipes
 and upstream checksums in `tools/dependencies/assets.json`. Font Awesome retains
@@ -663,15 +659,13 @@ directory, builds npm assets, verifies the Symfony container, compiles
 `public/assets/`, and writes
 `dist/kadupul-offline.tar.gz` and its SHA-256 checksum. It includes dependency
 licenses, lockfiles and a source hash manifest, but no `node_modules`, development
-PHP test runner, database configuration, compiled cache or CSRF secret.
+PHP test runner, database configuration or compiled cache.
 
 Transfer the archive and checksum to the disconnected host, verify the checksum,
 and extract it. Neither Composer nor Node nor internet access is needed on that
 host. PHP and its extensions, MySQL/MariaDB, RRDtool and net-snmp are still host
 prerequisites; the archive does not bundle operating-system packages. Configure
 the legacy installer and writable state directories as for a normal installation.
-The web installer must be able to create its installation-specific secret in
-`include/vendor/csrf/` (or the configured `path_csrf_secret` location).
 
 `tools/verify-offline.php`, run from the extracted directory, verifies framework
 boot, PHP autoloading, compatibility file hashes and browser assets. CI runs it
@@ -690,7 +684,7 @@ moved: the statements of the settings functions run through Platform ports and D
 
 | Existing dependency | Destination | Migration condition |
 | --- | --- | --- |
-| CSRF Magic | Symfony Security CSRF and Forms | Shared identity/session ownership and mutation tests |
+| CSRF Magic | Symfony Security CSRF and Forms | Done on `main`; see [CSRF with Symfony](migrations/csrf-symfony.md) |
 | PHPMailer | Symfony Mailer and Mime | SMTP, sendmail, attachments and failure behavior reproduced |
 | gettext helpers | Symfony Translation | Existing catalogs, plural forms and locale fallback verified (module domains use YAML files; legacy helpers remain) |
 | HTML Purifier | Evaluate Symfony HTML Sanitizer | Existing accepted markup and security fixtures reproduced |
@@ -2667,7 +2661,7 @@ The `custom_denied` hook, the Referer check and the version line run in the
 console's native browser worker (`bin/legacy-permission-denied.php`), so the
 hook keeps its name, argument and strict `OPER_MODE_RESKIN` comparison, and
 `validate_redirect_url()` still decides the Return link. A reskinned page is
-returned as printed, after csrf-magic's rewriter, under the native CSP its
+returned as printed, under the native CSP its
 nonces match. Otherwise an AJAX request gets the 401 text of
 `raise_ajax_permission_denied()` and a page request gets the Twig page, which
 uses the existing gettext messages and moves the history-back handler to

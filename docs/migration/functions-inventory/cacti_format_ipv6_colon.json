@@ -3,8 +3,8 @@
     "name": "cacti_format_ipv6_colon",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8762,
-        "end_line": 8777,
+        "start_line": 8768,
+        "end_line": 8783,
         "line_count": 16,
         "signature": {
             "parameters": [

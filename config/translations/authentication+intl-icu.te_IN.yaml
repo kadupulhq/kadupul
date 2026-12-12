@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "లాగిన్ ప్రయత్నాలు చాలా ఎక్కువయ్యాయి. {count, plural, one {{number} నిమిషం} other {{number} నిమిషాలు}} వేచి ఉండి మళ్లీ ప్రయత్నించండి."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "చాలా ఎక్కువ కోడ్‌లు నమోదు చేయబడ్డాయి. {count, plural, one {{number} నిమిషం} other {{number} నిమిషాలు}} వేచి ఉండి మళ్లీ ప్రయత్నించండి."

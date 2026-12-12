@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Majaribio mengi mno ya kuingia. Subiri {count, plural, one {dakika {number}} other {dakika {number}}} kisha ujaribu tena."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Misimbo mingi mno imeingizwa. Subiri {count, plural, one {dakika {number}} other {dakika {number}}} kisha ujaribu tena."

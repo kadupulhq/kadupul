@@ -58,6 +58,9 @@ function webRequest(string $url, string $cookies, ?array $fields = null): array
         CURLOPT_COOKIEJAR => $cookies, CURLOPT_TIMEOUT => 30, CURLOPT_FOLLOWLOCATION => false]);
     if ($fields !== null) {
         curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query($fields));
+        // A browser sends Origin with every POST; the login token is checked against it.
+        $origin = parse_url($url, PHP_URL_SCHEME) . '://' . parse_url($url, PHP_URL_HOST) . ':' . parse_url($url, PHP_URL_PORT);
+        curl_setopt($curl, CURLOPT_HTTPHEADER, ['Origin: ' . $origin]);
     }
     $body = curl_exec($curl);
     $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
@@ -68,13 +71,22 @@ function webRequest(string $url, string $cookies, ?array $fields = null): array
     return [$status, $body];
 }
 
+/** The first form's _csrf_token field, as the browser submits it. */
 function webToken(string $body): string
 {
-    if (preg_match('/name=["\x27]__csrf_magic["\x27]\s+value=["\x27]([^"\x27]+)/', $body, $match)
-        || preg_match('/csrfMagicToken\s*=\s*["\x27]([^"\x27]+)/', $body, $match)) {
+    if (preg_match('/name=["\x27]_csrf_token["\x27]\s+value=["\x27]([^"\x27]+)/', $body, $match)) {
         return html_entity_decode($match[1], ENT_QUOTES);
     }
     throw new RuntimeException('The real rendered form did not supply a CSRF token.');
+}
+
+/** The session page token that the layout publishes for forms and AJAX. */
+function webPageToken(string $body): string
+{
+    if (preg_match('/<meta name=["\x27]csrf-token["\x27] content=["\x27]([^"\x27]+)/', $body, $match)) {
+        return html_entity_decode($match[1], ENT_QUOTES);
+    }
+    throw new RuntimeException('The real rendered page did not publish a CSRF page token.');
 }
 
 /** Read successful controls from the shipped form, retaining duplicate hidden/checkbox order. */
@@ -223,7 +235,7 @@ $currentVersion = trim($currentVersionSource);
 if (strlen($currentVersion) > 32 || preg_match('/\A[0-9]+(?:\.[0-9]+){2}(?:[-a-zA-Z0-9]+)?\z/', $currentVersion) !== 1) {
     throw new RuntimeException('The current installer version has an unsupported format.');
 }
-$lastConfirmedVersion = '1.2.41';
+$lastConfirmedVersion = '1.2.42';
 if ($failureUpgrade) {
     installerAssert(version_compare($currentVersion, $lastConfirmedVersion, '>'), 'the final web version follows the admitted intermediate migration');
 }
@@ -304,7 +316,7 @@ try {
     [$status, $body] = webRequest($base . 'install.php', $cookies);
     installerAssert($status === 200 && str_contains($body, 'login_username'), 'actual installer renders normal anonymous login form');
     $token = webToken($body);
-    [$status, $anonymousBody] = webRequest($base . 'step_json.php', $cookies, ['__csrf_magic' => $token, 'data' => ['Step' => 97]]);
+    [$status, $anonymousBody] = webRequest($base . 'step_json.php', $cookies, ['_csrf_token' => webPageToken($body), 'data' => ['Step' => 97]]);
     $anonymous = json_decode($anonymousBody, true);
     installerAssert(
         $status === 200 && is_array($anonymous) && ($anonymous['status'] ?? null) === '500'
@@ -312,7 +324,7 @@ try {
         'actual web installer refuses anonymous valid-CSRF mutation without starting installation'
     );
     [$status] = webRequest($base . 'install.php', $cookies, ['action' => 'login', 'login_username' => 'admin',
-        'login_password' => $password, '__csrf_magic' => $token]);
+        'login_password' => $password, '_csrf_token' => $token]);
     installerAssert($status === 302, 'actual local authentication establishes installer session');
     [$status, $body] = webRequest($base . 'install.php', $cookies);
     installerAssert($status === 200 && !str_contains($body, 'login_username'), 'authenticated installer page uses genuine cookie session');
@@ -332,8 +344,8 @@ try {
                 === 'The primary CDEF reference contract could not be installed. Review the schema and installer privileges before retrying.',
                 'actual web background upgrade reports native contract failure'
             );
-            // The actual 1.2.41 migration is confirmed before the final CDEF
-            // contract refuses 1.2.42; preserve that last successful marker.
+            // The installer records intermediate migrations before the final
+            // CDEF contract runs. Its refusal must preserve the last marker.
             $failedVersion = $database->query('SELECT cacti FROM version')->fetchColumn();
             $observedVersion = is_string($failedVersion) && strlen($failedVersion) <= 32
                 && preg_match('/\A[0-9]+(?:\.[0-9]+){2}\z/', $failedVersion) === 1 ? $failedVersion : 'unexpected';

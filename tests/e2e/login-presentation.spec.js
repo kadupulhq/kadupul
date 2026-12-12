@@ -36,12 +36,12 @@ for (const csp of ['', 'nonce']) {
     await page.locator('#login_password').fill('fixture-password');
     await page.locator('#realm').selectOption('1');
     await page.locator('#remember_me').check();
-    const token = await page.locator('input[name="__csrf_magic"]').inputValue();
+    const token = await page.locator('input[name="_csrf_token"]').inputValue();
     const request = page.waitForRequest(request => request.url().endsWith('/monitoring/login.php') && request.method() === 'POST');
     await page.locator('#login_password').press('Enter');
     const fields = new URLSearchParams((await request).postData());
     expect(Object.fromEntries(fields)).toEqual({ action: 'login', plugin_value: 'retained',
-      login_username: 'alice', login_password: 'fixture-password', realm: '1', remember_me: 'on', __csrf_magic: token });
+      login_username: 'alice', login_password: 'fixture-password', realm: '1', remember_me: 'on', _csrf_token: token });
     await expect(page.getByText('Submission received')).toBeVisible();
     await page.goto('/monitoring/login.php');
     await expect(page.locator('#realm')).toHaveValue('1');
@@ -59,7 +59,7 @@ test('native Twig login preserves plugin changes and focus without rendering err
   await expect(page.locator('#realm')).toHaveValue('7');
   await expect(page.locator('.loginErrors')).toHaveText('after <script>not markup</script> & `');
   await expect(page.locator('.loginErrors script')).toHaveCount(0);
-  await expect(page.locator('input[name="__csrf_magic"]')).toHaveCount(1);
+  await expect(page.locator('input[name="_csrf_token"]')).toHaveCount(1);
   await expect(page.locator('#login_password')).toHaveValue('');
 });
 

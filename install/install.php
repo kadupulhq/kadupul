@@ -13,7 +13,8 @@ if (!in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD', 'POST'], true)) 
     http_response_code(405);
     exit;
 }
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && !is_string($_POST['__csrf_magic'] ?? null)) {
+// The bootstrap validates the token; refuse a missing or non-string one first.
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && !is_string($_SERVER['HTTP_X_CSRF_TOKEN'] ?? $_POST['_csrf_token'] ?? $_POST['__csrf_magic'] ?? null)) {
     http_response_code(403);
     exit;
 }

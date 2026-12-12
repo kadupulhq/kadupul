@@ -128,5 +128,10 @@ if (read_config_option('auth_method') == 2) {
 	var urlPath='<?php print $config['url_path'];?>';
 	var previousPage='';
 	var sessionMessage=<?php print display_output_messages(false);?>;
-	var csrfMagicToken='<?php print csrf_get_tokens();?>';
+	var csrfToken=<?php print json_encode(kadupul_csrf_token(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR);?>;
+	// Deprecated csrf-magic name, kept for third-party plugins.
+	var csrfMagicToken=csrfToken;
+	if (window.kadupulCsrf) {
+		kadupulCsrf.update(csrfToken);
+	}
 </script>

@@ -47,7 +47,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
         <p>{{ 'This explicitly starts a short read-only PHP probe. It does not reserve an installer, write files or contact devices.'|trans }}</p>
         <p>{{ 'The probe inherits this web process and uses the configured installer PHP interpreter. It does not inspect a separate scheduler or service.'|trans }}</p>
         <form method="post" action="{{ view.action }}">
-            <input type="hidden" name="__csrf_magic" value="{{ view.csrf }}">
+            <input type="hidden" name="_csrf_token" value="{{ view.csrf }}">
             <input type="hidden" name="action" value="compare_runtime">
             <label><input type="checkbox" name="runtime_confirmed" value="1" required> {{ 'I authorize the read-only worker runtime comparison.'|trans }}</label>
             <button type="submit">{{ 'Compare runtimes'|trans }}</button>
@@ -102,7 +102,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
         <details class="recovery"><summary>{{ 'Recover a stopped worker'|trans }}</summary>
         <p>{{ 'Use recovery only after confirming that this attempt is no longer running. Recovery does not stop a process.'|trans }}</p>
         <form method="post" action="{{ view.action }}" data-installer-form>
-            <input type="hidden" name="__csrf_magic" value="{{ view.csrf }}">
+            <input type="hidden" name="_csrf_token" value="{{ view.csrf }}">
             <input type="hidden" name="action" value="recover">
             <input type="hidden" name="attempt" value="{{ plan.job.attempt }}">
             <label><input type="checkbox" name="recovery_confirmed" value="1" required> {{ 'I checked the log and confirmed that the previous worker and its child processes have stopped'|trans }}</label>
@@ -114,7 +114,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
         <section aria-labelledby="configure">
             <h2 id="configure">{{ 'Configure'|trans }}</h2>
             <form method="post" action="{{ view.action }}" data-installer-form>
-                <input type="hidden" name="__csrf_magic" value="{{ view.csrf }}">
+                <input type="hidden" name="_csrf_token" value="{{ view.csrf }}">
                 <input type="hidden" name="action" value="configure">
                 <label for="profile">{{ 'Collection profile'|trans }}</label>
                 <select id="profile" name="options[Profile]" required>
@@ -188,7 +188,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
             </ul>
             <p>{{ 'Back up the database, RRD files, configuration and keys. Database upgrades may commit changes that application rollback cannot undo.'|trans }}</p>
             <form method="post" action="{{ view.action }}" data-installer-form>
-                <input type="hidden" name="__csrf_magic" value="{{ view.csrf }}">
+                <input type="hidden" name="_csrf_token" value="{{ view.csrf }}">
                 <input type="hidden" name="revision" value="{{ plan.revision }}">
                 <input type="hidden" name="action" value="{{ plan.job.state == 'not_started' ? 'start' : 'retry' }}">
                 <label><input type="checkbox" name="confirmed" value="1" required> {{ 'I reviewed this plan and have the required backups'|trans }}</label>

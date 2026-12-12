@@ -1043,16 +1043,6 @@ msgstr "Sanarwa: Kadupul Daemon PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "GARGAƊI: Kadupul Daemon PID["
 
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d Failed."
-msgstr "Ajiye Saituna zuwa Mai Tara Bayanai %d Ya Kasa."
-
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d skipped due to heartbeat."
-msgstr "An tsallake ajiye Saituna zuwa Mai Tara Bayanai %d saboda bugun zuciya (heartbeat)."
-
 #: color.php
 msgid "<strong>hex</strong> - The Hex Value"
 msgstr "<strong>hex</strong> - Ƙimar Hex"
@@ -10352,6 +10342,16 @@ msgid "Sending Message..."
 msgstr "Ana Aika Saƙo..."
 
 #: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d Failed."
+msgstr "Ajiye Saituna zuwa Mai Tara Bayanai %d Ya Kasa."
+
+#: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d skipped due to heartbeat."
+msgstr "An tsallake ajiye Saituna zuwa Mai Tara Bayanai %d saboda bugun zuciya (heartbeat)."
+
+#: lib/functions.php
 msgid "Success"
 msgstr "Nasara"
 
@@ -12341,10 +12341,6 @@ msgstr "A kan Windows, dole ne ka bi umarnin da ke nan <a target='_blank' href='
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "A lokuta na musamman, mun sami rahotanni daga masu amfani waɗanda suka fuskanci wasu ƙananan matsaloli saboda sauye-sauye a lambar shirin. Waɗannan matsaloli suna faruwa ne saboda burauzar tana riƙe da lambar kafin haɓakawa kuma duk da mun ɗauki matakai don rage yiwuwar hakan, har yanzu yana iya faruwa. Idan kana buƙatar umarni kan yadda za a share cache na burauzarka, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> wuri ne mai kyau na farawa."
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Da zarar an kammala shigarwa hanyar CSRF, ya kamata a saita ta zuwa karatu kawai."
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

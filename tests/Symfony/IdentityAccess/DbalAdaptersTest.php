@@ -15,11 +15,17 @@ use Kadupul\IdentityAccess\Domain\CredentialGeneration;
 use Kadupul\IdentityAccess\Domain\DirectoryType;
 use Kadupul\IdentityAccess\Domain\LdapEncryption;
 use Kadupul\IdentityAccess\Domain\LdapTlsCertRequirement;
+use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalAccountLockout;
+use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalAccountLockoutFailure;
 use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalAuthDomainRepository;
+use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalLoginActivity;
 use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalPasswordCredentialStore;
 use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalRealmAccessChecker;
 use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalSessionCredentialGeneration;
 use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalSessionRevocation;
+use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalTwoFactorCredentials;
+use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalTwoFactorPolicies;
+use Kadupul\Platform\Contract\OperatorLog;
 use PHPUnit\Framework\TestCase;
 
 final class DbalAdaptersTest extends TestCase
@@ -43,6 +49,8 @@ final class DbalAdaptersTest extends TestCase
             failed_attempts INTEGER NOT NULL DEFAULT 0,
             lastfail INTEGER NOT NULL DEFAULT 0,
             lastlogin INTEGER NOT NULL DEFAULT -1,
+            lastchange INTEGER NOT NULL DEFAULT -1,
+            password_history TEXT NOT NULL DEFAULT "-1",
             full_name TEXT NOT NULL DEFAULT "",
             email_address TEXT NOT NULL DEFAULT ""
         )');
@@ -89,7 +97,6 @@ final class DbalAdaptersTest extends TestCase
         $this->database->insert('user_auth_cache', ['user_id' => 9, 'hostname' => '127.0.0.1', 'last_update' => '2026-11-26 00:00:00', 'token' => 'tok']);
         $this->database->insert('settings', ['name' => 'secpass_lockfailed', 'value' => '4']);
         $this->database->insert('settings', ['name' => 'secpass_unlocktime', 'value' => '30']);
-        $this->database->insert('settings', ['name' => 'secpass_forcecomplex', 'value' => 'on']);
 
         $store = new DbalPasswordCredentialStore($this->database);
         $account = $store->findLocalAccountByUsername('bob');
@@ -141,5 +148,68 @@ final class DbalAdaptersTest extends TestCase
         $this->assertTrue($realms->hasRealm(5, 15, true));
         $this->assertFalse($realms->hasRealm(5, 15, false));
         $this->assertFalse($realms->hasRealm(5, 29));
+    }
+
+    public function testAPasswordChangeKeepsOnlyTheConfiguredNumberOfEarlierHashes(): void
+    {
+        $this->database->insert('user_auth', ['id' => 9, 'username' => 'bob', 'realm' => 0, 'password' => 'hash-4', 'password_history' => 'hash-1|hash-2|hash-3']);
+        $store = new DbalPasswordCredentialStore($this->database);
+
+        $this->assertTrue($store->changePasswordAndRotateGeneration(9, 'hash-4', 'hash-5', CredentialGeneration::generate(), 3));
+
+        // The oldest hash leaves as the replaced one joins, so the depth is kept.
+        $this->assertSame('hash-2|hash-3|hash-4', $this->database->fetchOne('SELECT password_history FROM user_auth WHERE id = 9'));
+    }
+
+    public function testLockoutAdaptersIgnoreAnUnknownAccountAndRefuseAnUnreadableCounter(): void
+    {
+        $failure = new DbalAccountLockoutFailure($this->database, $this->createStub(OperatorLog::class));
+        $this->assertNull($failure->find('nobody', 0));
+
+        // A counter that is not a number fails closed rather than unlocking the account.
+        $this->database->insert('user_auth', ['id' => 3, 'username' => 'carol', 'realm' => 0, 'password' => 'hash', 'lastfail' => 'not-a-time']);
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Account lockout state is invalid.');
+        (new DbalAccountLockout($this->database))->find('carol', 0);
+    }
+
+    public function testLastLoginIsRecordedOnlyWhileAccountExpiryIsConfigured(): void
+    {
+        $this->database->insert('user_auth', ['id' => 4, 'username' => 'dave', 'realm' => 0, 'password' => 'hash']);
+        $this->database->insert('user_auth', ['id' => 5, 'username' => 'erin', 'realm' => 0, 'password' => 'hash', 'enabled' => '']);
+        $activity = new DbalLoginActivity($this->database);
+
+        $activity->recordLastLogin(4);
+        $this->assertSame(-1, (int) $this->database->fetchOne('SELECT lastlogin FROM user_auth WHERE id = 4'));
+
+        $this->database->insert('settings', ['name' => 'secpass_expireaccount', 'value' => '90']);
+        $before = time();
+        $activity->recordLastLogin(4);
+        $activity->recordLastLogin(5);
+
+        $this->assertGreaterThanOrEqual($before, (int) $this->database->fetchOne('SELECT lastlogin FROM user_auth WHERE id = 4'));
+        $this->assertSame(-1, (int) $this->database->fetchOne('SELECT lastlogin FROM user_auth WHERE id = 5'), 'a disabled account keeps its last login');
+    }
+
+    public function testTurningAGroupPolicyOffRemovesOnlyThatGroupsDeadline(): void
+    {
+        $this->database->executeStatement('CREATE TABLE user_auth_two_factor_policy (group_id INTEGER PRIMARY KEY, enrol_by INTEGER NOT NULL)');
+        $this->database->insert('user_auth_two_factor_policy', ['group_id' => 1, 'enrol_by' => 1_800_000_000]);
+        $this->database->insert('user_auth_two_factor_policy', ['group_id' => 2, 'enrol_by' => 1_800_000_500]);
+        $policies = new DbalTwoFactorPolicies($this->database);
+
+        $this->assertTrue($policies->setGroupDeadline(1, null));
+
+        $this->assertNull($policies->groupDeadline(1));
+        $this->assertSame(1_800_000_500, $policies->groupDeadline(2));
+    }
+
+    public function testARecoveryCodeRowWithoutAHashFailsClosed(): void
+    {
+        $this->database->executeStatement('CREATE TABLE user_auth_two_factor_recovery (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, code_hash TEXT, used INTEGER)');
+        $this->database->insert('user_auth_two_factor_recovery', ['id' => 1, 'user_id' => 7, 'code_hash' => null]);
+
+        $this->expectException(\UnexpectedValueException::class);
+        (new DbalTwoFactorCredentials($this->database))->unusedRecoveryCodes(7);
     }
 }

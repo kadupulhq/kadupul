@@ -8367,6 +8367,12 @@ function cacti_session_start($regenerate = false)
 function cacti_session_regenerate()
 {
     if (session_status() === PHP_SESSION_ACTIVE) {
+        // A token issued before the session ID changed, for example to an
+        // anonymous visitor before login, must not survive into the new session.
+        if (function_exists('kadupul_csrf_reset')) {
+            kadupul_csrf_reset();
+        }
+
         $session_data = $_SESSION;
     } else {
         $session_data = array();

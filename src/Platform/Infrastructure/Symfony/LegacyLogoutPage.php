@@ -59,7 +59,7 @@ final class LegacyLogoutPage
         $root = dirname(__DIR__, 4);
         $request = self::request(Request::createFromGlobals(), $root, $page);
         $response = $kernel->handle($request);
-        // Keep the native output buffers (including csrf-magic) and shutdown
+        // Keep the native output buffers and shutdown
         // hooks in charge of final flushing, just as on the legacy page.
         $response->send(false);
         $kernel->terminate($request, $response);

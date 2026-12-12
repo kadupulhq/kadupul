@@ -288,7 +288,9 @@ A stale-token POST passes through the CSRF callback, which moves the session to 
 new identifier and discards the stored session under the old one. Its target is an absolute same-origin URL, independent
 of a document's base element, and carries the reason in its query string. Without
 a token it navigates to that URL by GET. A stale token fails CSRF, and the native
-callback redirects to the same URL by GET. `logout.php?action=timeout` then ends a
+callback redirects a signed-in session to the same URL by GET (with nobody
+signed in it goes to `login.php` instead, so a stale suspension or logout POST
+from a signed-out visitor never reaches `logout.php`). `logout.php?action=timeout` then ends a
 live session when `csrf_request_is_same_origin()` shows the GET came from this
 site, as the collector pages do, and redirects to the timeout message; otherwise
 it shows confirmation. With no authenticated session left it shows the timeout
@@ -688,7 +690,7 @@ overwrite plugin globals. A custom reskin returns before Symfony boots. The rend
 access the database; no new route or credential issuer is introduced.
 
 The native entry still owns POST validation, authentication, realm selection,
-credential persistence, native header/footer and csrf-magic output rewriting.
+credential persistence, native header/footer and the login CSRF token.
 There is one active write path. Form names, selectors, relative submission URL,
 remember choice, realm storage and keyboard focus remain compatible. Passwords
 are never copied into the rendered form. Existing native escaping is retained
@@ -947,6 +949,215 @@ to globals/session state. Capturing printed markup alone does not preserve those
 effects. The current hook inventory is useful source evidence, not that runtime
 characterization. Keep hook ownership in the existing path until the full
 handoff contract is tested.
+
+## ADR 0015 stage b: sign-in firewall
+
+The `main` firewall in `config/packages/security.yaml` signs local accounts in
+with `LocalLoginAuthenticator`, logs out on a POST to `/logout` and changes
+passwords at `/account/password`. `SessionFirewallRoutes` matches nothing
+unless `kadupul.security.session_firewall` is true, and the routes are
+configured only under `when@test`, so production keeps the native login until
+stage e. `SessionFirewallSession` attaches a Symfony session only to the four
+sign-in paths; every other route keeps running without one, as before.
+
+Kept from the native login, in its order: the expired lockout is recovered, a
+locked account is refused before its password is checked, a disabled account
+is refused without counting a failure, an unknown account costs a dummy hash,
+an empty or wrong password counts toward `secpass_lockfailed`, and a verified
+password still passes `secpass_forceold` and `auth_user_has_access()`. Every
+attempt, a throttled one included, takes the `auth_login_timing_floor_ms`
+floor, including a request that ends in an unexpected error. `user_log` rows, AUTH log lines and the `login_opts` landing page match
+the native ones. The rate limiter answers 429 with `Retry-After` and never
+writes the lockout columns or `user_log`.
+
+Before stage e enables this firewall outside the test environment:
+
+- The `password_change` and `two_factor` CSRF IDs are session-bound through
+  the shared CSRF manager (`CsrfTokenIds`); the test environment uses the
+  native session storage, so a token belongs to the session that rendered it.
+- `kadupul.security.session_storage_factory` must get `use_cookies` off, a
+  session name distinct from the native session's, a chosen save handler and
+  the `Secure` flag behind TLS-terminating proxies.
+
+Intentional differences:
+
+- A password change keeps the current session under a new ID; the native
+  page ended it. Other sessions end through the credential generation.
+- A `login_opts` value with no landing page lands on the default page instead
+  of a blank response. The `login_options_navigate` hook becomes a
+  `LoginSuccessEvent` listener in the events stage.
+- The rate-limited and expired-form refusals have their own messages in the
+  `authentication` translation domains.
+- Returning to the requested page after login checks only that it is a local
+  path below the installation; the page itself still checks its realm. The
+  native redirect also tested `api_user_realm_auth()` first.
+- An account that may no longer change its password, or whose record is gone,
+  is told so on a GET of the password page; only a POST with a valid token ends
+  the session, as the native page did on every request.
+- A counted wrong password writes the "Local Login Failed" AUTH line once; the
+  native login wrote it twice. A wrong current password on the password page
+  writes the lockout progress lines but no "Local Login Failed" line.
+- `AuthenticateLocalUser`, which only tests construct, now sees complexity as
+  always enforced, like `secpass_check_pass()`; sign-in admission goes through
+  `AdmitLocalLogin`, which still honours `secpass_forceold`.
+
+### Services for other batches
+
+| Need | Service |
+| --- | --- |
+| Verify or hash a password | `Application\Port\PasswordVerifier` (`verify`, `hash`, `needsRehash`) |
+| Complexity rules and messages | `PasswordCredentialStore::complexityPolicy()` with `Domain\PasswordComplexity` |
+| Password history | `PasswordCredentialStore::passwordHistoryDepth()` and `passwordHistory()` |
+| Change a password and end other sessions | `Application\Command\ChangePassword` |
+| Count a failed attempt and lock | `Application\Command\RecordLocalLoginFailure` |
+| Recover an expired lock, test a lock | `Application\Command\RecoverExpiredLockout`, `Application\Query\IsAccountLocked` |
+| Admission after a verified password | `Application\Command\AdmitLocalLogin` |
+| `user_log` rows | `Application\Port\LoginActivity::recordAttempt()` |
+
+Inside the kernel the lockout ports resolve to the DBAL adapters
+(`DbalAccountLockout`, `DbalAccountLockoutFailure`); native pages keep the
+native adapters.
+
+## ADR 0015 stage b2: second factor
+
+Accounts may add a time-based one-time password (RFC 6238: HMAC-SHA1, six
+digits, 30-second steps, one step of clock skew either way). A used step and
+every earlier step are refused, so a code works once.
+
+Sign-in with a second factor:
+
+- The password step ends with a `TwoFactorPendingToken` and a 303 to
+  `/login/two-factor`. The session ID rotates at this step and again when the
+  code verifies. The pending token carries only `ROLE_TWO_FACTOR_PENDING`.
+  `TwoFactorPendingVoter` refuses every `IS_AUTHENTICATED*` attribute to it,
+  and `TwoFactorTrustResolver` reports it as neither fully authenticated nor
+  remembered, so a protected route sends it back to the code form. The token
+  expires 300 seconds after the password step; an expired step signs out and
+  starts again at `/login`. The session listener checks the account on every
+  request with `AccountUser::isEqualTo()`, so disabling or locking the account,
+  or changing its password between the steps, drops the pending token.
+- `TwoFactorAuthenticator` is the only way to a full token. It needs the
+  session-bound `two_factor` CSRF token and an action that matches the step
+  (`verify`, `enrol`, or `skip` within a grace period).
+- Five codes per account per 15 minutes (`identity_two_factor_account`,
+  sliding window, consumed on every attempt and reset on success). A limited
+  attempt answers 429 and is not counted. A wrong code counts toward
+  `secpass_lockfailed`. Reaching the lockout ends the pending step. The
+  attempt limiter uses each node's filesystem cache, like the login limiters,
+  so the limit applies separately on every web node; the lockout is shared.
+- Ten recovery codes (80 random bits each, shown as four groups of four
+  base32 characters) are shown once, stored with `password_hash()`, and each
+  signs in once. The account page regenerates them after a current code.
+
+Enrolment policy:
+
+- `kadupul:user:two-factor-policy --site|--group=ID --state=on|off
+  [--grace-days=N] [--as=USER]` requires enrolment for every account or for a
+  group's members. Turning a policy on fixes one deadline (now plus the grace
+  period, at most 365 days) for everyone in scope; turning it on again keeps
+  that deadline. The site deadline is the `two_factor_enrol_by` setting; group
+  deadlines are in `user_auth_two_factor_policy`. A group policy applies even
+  while the group is disabled. The earliest deadline that covers an account
+  wins.
+- Before the deadline an unenrolled account may choose "Not now". After it,
+  the password step leads to the enrolment page: the key and the `otpauth://`
+  URI are shown as text (no QR code). The account is signed in only after a
+  valid code, and the recovery codes are shown then.
+- While a policy covers an account, it cannot remove its second factor.
+- `kadupul:user:two-factor-reset USER_ID [--as=USER]` lets an administrator
+  reset an account. The account must enrol again at its next sign-in, with a
+  new key. Both commands need User Management (realm 1) and are audited
+  through `UserCommandAccess`. Web administration of the policy and the reset
+  is planned for the administration stage. A reset does not end existing
+  sessions, and the next sign-in can enrol with the password alone: after a
+  lost or compromised device, also reset the password, which ends the
+  account's other sessions.
+- Removing an account removes its second-factor rows, and deleting a group
+  removes its policy in the same transaction, after the group row is locked.
+  Both need the 1.2.43 tables: until the upgrade runs, account removal and
+  group deletion fail and roll back. Under READ COMMITTED a policy set while
+  its group is being deleted can still leave an orphan policy row; it names
+  no members and has no effect.
+
+### Key file
+
+Secrets are encrypted with XChaCha20-Poly1305. A random nonce is used for
+each secret, and the account ID is bound as associated data. The key is a
+dedicated file and is never derived from `APP_SECRET`.
+
+- `$path_two_factor_key` in `include/config.php` (default
+  `/etc/kadupul/two-factor.key`) must be an absolute path. It must be outside
+  the installation and the served document root, without `.` or `..`
+  components, and readable by the web server account only. A key that its
+  group or other users can access is refused.
+- Installation and the 1.2.43 upgrade create the key on the primary when it
+  is missing, in a 0700 directory, with mode 0600. An existing key is never
+  replaced. If the key cannot be created, the upgrade still completes: the
+  installer log names the command to run, and second-factor sign-in fails
+  closed (503) until the key exists. Accounts without a second factor and
+  without a policy still sign in with the password.
+- A key created by root (a CLI upgrade or the command run as root) belongs to
+  root and the web server cannot read it, so the second factor fails closed;
+  the command and the installer log warn when this happens. Change the owner to the web server
+  account in that case.
+- Create it by hand as the web server account:
+  `php bin/console kadupul:security:two-factor-key generate`. `status` reports
+  whether it can be read.
+- Remote collectors that serve the web interface need the same file at the
+  same path. Copy it from the primary with mode 0600 after it is created and
+  after every rotation. Collectors never create a key.
+- Back up the key with the database. Secrets cannot be read without it. The
+  only recovery is an administrator reset of every enrolled account.
+
+Rotation (`kadupul:security:two-factor-key rotate`):
+
+1. The command creates `PATH.next` (0600) and re-encrypts each secret under
+   it. Each update is a compare-and-set, so a concurrent enrolment is not
+   overwritten. During the run, both keys decrypt and new secrets use the next
+   key.
+2. If the run is interrupted (or `--limit=N` stops it), the old key stays in
+   place and the run can be repeated. A repeated run keeps the same next key
+   and resumes.
+3. When no secret is left under the old key, `PATH.next` is renamed over
+   `PATH`. Copy the new file to the collectors.
+
+A request that read the key files before a rotation started and that writes a
+secret after the rotation finished would leave that secret under the removed
+key. `SodiumSecretCipher` reads the files again before each encryption, and the
+rotation checks again before removing the old key, so this window is limited
+to one in-flight write. A remote collector that writes a secret with the old
+file after the rotation completes has the same effect. If it happens, run an
+administrator reset for the account. A secret that no longer decrypts stops
+the rotation until that account is reset.
+
+### Schema 1.2.43
+
+- New tables: `user_auth_two_factor` (one row per account: secret, confirmed,
+  `must_enrol`, last used step), `user_auth_two_factor_recovery` and
+  `user_auth_two_factor_policy`.
+- They are in `cacti.sql` and `docs/audit_schema.sql`.
+  `install/upgrades/1_2_43.php` creates them with `CREATE TABLE IF NOT
+  EXISTS` and confirms the engine, collation, columns and primary key. Any
+  other shape stops the upgrade before the version is written, so a rerun
+  starts from the same place.
+- Rollback: the tables are additive. Older code ignores them, and dropping
+  them removes every enrolment.
+
+### Intentional differences
+
+- The `user_log` success row and the "authenticated" log line are still
+  written at the password step. Completing the second factor adds the AUTH
+  line "verified the second factor". A wrong code writes the legacy lockout
+  lines through `RecordLocalLoginFailure`.
+- A wrong code while enrolling, from the login step or the account page,
+  counts toward the attempt limit but not toward the lockout. Nothing is
+  protected yet at that point.
+- Regenerating recovery codes or removing the second factor from the account
+  page needs a current code.
+- A code is refused before it is checked when the lockout policy reports the
+  account locked. With `secpass_lockfailed` at 0 that check is off, so a
+  manually locked account can still spend a recovery code before the account
+  check refuses the sign-in.
 
 ## Logout presentation verification (historical source snapshot)
 

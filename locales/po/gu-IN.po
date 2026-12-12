@@ -1043,16 +1043,6 @@ msgstr "સૂચના: Kadupul ડિમન PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "ચેતવણી: Kadupul ડિમન PID["
 
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d Failed."
-msgstr "ડેટા કલેક્ટર %d પર સેટિંગ્સ સાચવવામાં નિષ્ફળ."
-
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d skipped due to heartbeat."
-msgstr "હાર્ટબીટને કારણે ડેટા કલેક્ટર %d પર સેટિંગ્સ સાચવવાનું છોડી દેવાયું."
-
 #: color.php
 msgid "<strong>hex</strong> - The Hex Value"
 msgstr "<strong>hex</strong> - હેક્સ મૂલ્ય"
@@ -10352,6 +10342,16 @@ msgid "Sending Message..."
 msgstr "સંદેશ મોકલી રહ્યા છીએ..."
 
 #: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d Failed."
+msgstr "ડેટા કલેક્ટર %d પર સેટિંગ્સ સાચવવામાં નિષ્ફળ."
+
+#: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d skipped due to heartbeat."
+msgstr "હાર્ટબીટને કારણે ડેટા કલેક્ટર %d પર સેટિંગ્સ સાચવવાનું છોડી દેવાયું."
+
+#: lib/functions.php
 msgid "Success"
 msgstr "સફળ"
 
@@ -12341,10 +12341,6 @@ msgstr "Windows પર, તમારે અહીંની સૂચનાઓ �
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "ક્યારેક, કોડમાં થયેલા ફેરફારોને કારણે કેટલાક નાની સમસ્યાઓ અનુભવતા વપરાશકર્તાઓ તરફથી અમને અહેવાલ મળ્યા છે.  આ સમસ્યાઓ બ્રાઉઝર અપગ્રેડ પહેલાંનો કોડ જાળવી રાખવાને કારણે થાય છે અને તેની શક્યતા ઘટાડવા માટે અમે પગલાં લીધાં હોવા છતાં, તે હજી પણ થઈ શકે છે.  જો તમને તમારા બ્રાઉઝરની કેશ કેવી રીતે સાફ કરવી તેની સૂચનાઓ જોઈતી હોય, તો <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> સારું શરૂઆતનું સ્થાન છે."
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "ઇન્સ્ટોલેશન પૂર્ણ થઈ જાય પછી, CSRF પાથ ફક્ત-વાંચવા માટે સેટ કરવો જોઈએ."
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

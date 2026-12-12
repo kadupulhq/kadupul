@@ -19,13 +19,8 @@ function runItemActionRequest($test, $controller, $method, $token, $action, $fie
     // Controllers include ./lib/ relative to the working directory.
     symlink($root . '/lib', $dir . '/lib');
     $program = <<<'PHP'
-function csrf_startup() {
-    csrf_conf('rewrite', false);
-    csrf_conf('defer', true);
-    csrf_conf('auto-session', false);
-    csrf_conf('secret', 'isolated-item-test-secret');
-}
-require $argv[1] . '/include/vendor/csrf/csrf-magic.php';
+require $argv[1] . '/include/vendor/autoload.php';
+require $argv[1] . '/include/csrf.php';
 require $argv[1] . '/lib/html_utility.php';
 require_once $argv[1] . '/tests/Helpers/PhpSource.php';
 eval(test_php_function_source(file_get_contents($argv[1] . '/lib/auth.php'), 'auth_resource_id'));
@@ -103,7 +98,11 @@ function enable_device_debug($host_id) { handler_reached(); }
 function disable_device_debug($host_id) { handler_reached(); }
 function snmpagent_cache_rebuilt() { handler_reached(); }
 function color_remove() { handler_reached(); }
+ini_set('session.use_cookies', '0');
+session_save_path(sys_get_temp_dir());
 session_id('item-csrf-test');
+session_start();
+register_shutdown_function(static function () { if (session_status() === PHP_SESSION_ACTIVE) session_destroy(); });
 $_SESSION = array('sess_user_id' => 42);
 $_SERVER['REQUEST_METHOD'] = $argv[3];
 $_REQUEST = array_merge(array('id' => '1', 'item_id' => '2', 'order' => '2', 'rule_type' => '4', 'field_name' => 'name',
@@ -112,9 +111,10 @@ $_REQUEST = array_merge(array('id' => '1', 'item_id' => '2', 'order' => '2', 'ru
     'graph_template_id' => '1', 'host_template_id' => '1'), json_decode($argv[6], true), array('action' => $argv[5]));
 $_POST = $argv[3] === 'POST' ? $_REQUEST : array();
 $_GET = $argv[3] === 'GET' ? $_REQUEST : array();
-if ($argv[4] === 'valid') $_POST['__csrf_magic'] = csrf_get_tokens();
-if ($argv[4] === 'query') $_GET['__csrf_magic'] = $_REQUEST['__csrf_magic'] = csrf_get_tokens();
-if ($argv[4] === 'forged') $_POST['__csrf_magic'] = 'sid:forged,1';
+if ($argv[4] === 'valid') $_POST['_csrf_token'] = kadupul_csrf_token();
+if ($argv[4] === 'legacy') $_POST['__csrf_magic'] = kadupul_csrf_token();
+if ($argv[4] === 'query') $_GET['_csrf_token'] = $_REQUEST['_csrf_token'] = kadupul_csrf_token();
+if ($argv[4] === 'forged') $_POST['_csrf_token'] = 'forged-token';
 register_shutdown_function(function () { echo 'STATUS:' . (http_response_code() ?: 200); });
 require $argv[1] . '/' . $argv[2];
 PHP;

@@ -43,11 +43,11 @@ final class NativeInstallerWebContext implements InstallerWebContext
         }
         $locale = is_string($locale) && preg_match('/\A[a-z]{2}(?:[-_][a-zA-Z]{2})?\z/D', $locale) === 1 ? str_replace('_', '-', $locale) : 'en';
         return ['action' => rtrim($root, '/') . '/install/install.php', 'root' => rtrim($root, '/'),
-            'csrf' => $this->functions->text($this->functions->call('csrf_get_tokens')), 'locale' => $locale];
+            'csrf' => $this->functions->text($this->functions->call('kadupul_csrf_token')), 'locale' => $locale];
     }
 
     public function validPost(): bool
     {
-        return defined('KADUPUL_INSTALLER_WEB') && is_string($_POST['__csrf_magic'] ?? null) && $this->functions->call('csrf_check', false) === true;
+        return defined('KADUPUL_INSTALLER_WEB') && $this->functions->call('kadupul_csrf_request_is_valid') === true;
     }
 }

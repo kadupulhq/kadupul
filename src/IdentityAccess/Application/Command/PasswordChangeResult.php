@@ -24,6 +24,10 @@ final readonly class PasswordChangeResult
     public const string STATUS_COMPLEXITY_VIOLATION = 'complexity_violation';
     public const string STATUS_PASSWORD_REUSED = 'password_reused';
     public const string STATUS_CONFLICT = 'conflict';
+    /** The wrong current password reached secpass_lockfailed; the session must end. */
+    public const string STATUS_ACCOUNT_LOCKED = 'account_locked';
+    public const string STATUS_PASSWORD_IN_HISTORY = 'password_in_history';
+    public const string STATUS_CONFIRMATION_MISMATCH = 'confirmation_mismatch';
 
     /** @param list<string> $complexityViolations */
     private function __construct(
@@ -62,6 +66,21 @@ final readonly class PasswordChangeResult
     public static function passwordReused(): self
     {
         return new self(self::STATUS_PASSWORD_REUSED);
+    }
+
+    public static function accountLocked(): self
+    {
+        return new self(self::STATUS_ACCOUNT_LOCKED);
+    }
+
+    public static function passwordInHistory(): self
+    {
+        return new self(self::STATUS_PASSWORD_IN_HISTORY);
+    }
+
+    public static function confirmationMismatch(): self
+    {
+        return new self(self::STATUS_CONFIRMATION_MISMATCH);
     }
 
     public static function conflict(): self

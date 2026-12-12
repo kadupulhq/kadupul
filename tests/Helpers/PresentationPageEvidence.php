@@ -22,7 +22,7 @@ final class PresentationPageEvidence
         $scenarios = require dirname(__DIR__) . '/Fixtures/legacy-form-golden-scenarios.php';
         $goldens = array_map(static fn($name) => 'tests/Golden/forms/pages/' . $name . '.html', array_keys($scenarios['pages']));
         return array_values(array_unique(array_merge(self::measuredSources(), $goldens, array(
-            'composer.json', 'composer.lock', 'tests/composer.json', 'tests/composer.lock', 'config/icons.json', 'cli/refresh_csrf.php',
+            'composer.json', 'composer.lock', 'tests/composer.json', 'tests/composer.lock', 'config/icons.json', 'cli/md5sum.php',
             'include/vendor/composer/installed.json', 'tests/vendor/composer/installed.json',
             'include/runtime.php', 'lib/database.php', 'src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php',
             'src/Platform/Infrastructure/Legacy/LegacyDatabaseFailureScope.php',
@@ -30,7 +30,7 @@ final class PresentationPageEvidence
             'lib/html_validate.php', 'include/global_languages.php', 'lib/auth.php', 'lib/plugins.php',
             'include/plugins.php', 'include/global_arrays.php', 'lib/variables.php', 'lib/mib_cache.php',
             'lib/poller.php', 'lib/snmpagent.php', 'lib/aggregate.php', 'lib/api_automation.php', 'include/csrf.php',
-            'include/vendor/csrf/csrf-magic.php', 'include/vendor/csrf/csrf-conf.php',
+            'src/Platform/Application/Port/RequestForgeryProtection.php', 'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php', 'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php', 'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php',
             'lib/graph_fonts.php', 'src/Graphing/Domain/Font/GraphFontMethod.php', 'src/Graphing/Domain/Font/GraphFont.php',
             'src/Graphing/Domain/Font/GraphFontProfile.php', 'src/Graphing/Domain/Font/GraphFontResolver.php',
             'src/Graphing/Infrastructure/Fontconfig/InstalledFontFamilies.php',

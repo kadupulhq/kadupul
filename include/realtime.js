@@ -39,7 +39,7 @@ function realtimeDetectBrowser() {
 }
 
 /* graph_realtime.php saves the interval, window, size and thumbnail choice
- * only from a POST, which csrf-magic checks. Post when the choice changes and
+ * only from a POST, which carries the page's CSRF token. Post when the choice changes and
  * keep the periodic refresh a GET, so a token that expires while the page
  * stays open does not stop the graph. A choice counts as saved only once its
  * POST succeeds, so a rejected save is posted again on the next refresh. */
@@ -50,7 +50,6 @@ function realtimeRequest(url, options, dataType) {
 		return $.ajax({
 			url: url,
 			type: 'POST',
-			data: { __csrf_magic: csrfMagicToken },
 			dataType: dataType,
 			success: function() {
 				realtimeSaved = options;

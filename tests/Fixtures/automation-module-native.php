@@ -184,7 +184,7 @@ function __esc($text, ...$values)
 {
     return html_escape(__($text, ...$values));
 }
-function csrf_check($fatal = true)
+function kadupul_csrf_request_is_valid(): bool
 {
     return true;
 }
@@ -195,10 +195,6 @@ function get_installed_locales()
 function get_new_user_default_language()
 {
     return 'en-US';
-}
-function csrf_check_valid()
-{
-    return true;
 }
 function __($text, ...$values)
 {

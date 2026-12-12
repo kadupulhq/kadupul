@@ -46,7 +46,7 @@ const fs = require('node:fs');
         verify(posts === 0, 'Untouched form does not submit or start a worker');
         const expired = await page.request.post(endpoint, {
             headers: { 'X-Requested-With': 'XMLHttpRequest' },
-            form: { action: 'configure', __csrf_magic: 'sid:forged,1', form_complete: '1' },
+            form: { action: 'configure', _csrf_token: 'sid:forged,1', form_complete: '1' },
         });
         verify(expired.status() === 403 && (await expired.json()).error === 'csrf_expired', 'Expired CSRF is rejected before dispatch');
         verify((await status()).state === 'not_started', 'CSRF rejection leaves installation untouched');
@@ -74,7 +74,7 @@ const fs = require('node:fs');
         await summary.press('Enter');
         await form.locator('[name="options[Paths][path_php_binary]"]').fill(process.env.INSTALLER_TEST_PHP_BINARY || '/usr/local/bin/php');
         const beforeConfigure = posts;
-        await form.locator('[name=__csrf_magic]').evaluate(input => { input.value = 'sid:forged,1'; });
+        await form.locator('[name=_csrf_token]').evaluate(input => { input.value = 'sid:forged,1'; });
         await Promise.all([page.waitForNavigation(), form.locator('button[type=submit]').click()]);
         verify(posts === beforeConfigure + 2, 'Shipped script refreshes rejected CSRF once before configuring');
         verify(await page.locator('#review').count() === 1, 'Saved configuration reaches executable review');
@@ -86,21 +86,21 @@ const fs = require('node:fs');
         const runtimeForm = page.locator('form').filter({ has: page.locator('input[name=action][value=compare_runtime]') });
         verify(await runtimeForm.count() === 1 && await runtimeForm.getAttribute('data-installer-form') === null,
             'Runtime comparison has a separate native opt-in form');
-        const runtimeToken = await runtimeForm.locator('[name=__csrf_magic]').inputValue();
+        const runtimeToken = await runtimeForm.locator('[name=_csrf_token]').inputValue();
         const noRuntimeConsent = await page.request.post(endpoint, {
             headers: { 'X-Requested-With': 'XMLHttpRequest' },
-            form: { action: 'compare_runtime', __csrf_magic: runtimeToken },
+            form: { action: 'compare_runtime', _csrf_token: runtimeToken },
         });
         verify(noRuntimeConsent.status() === 422, 'Runtime comparison requires explicit consent');
         const noRuntimeCsrf = await page.request.post(endpoint, {
             headers: { 'X-Requested-With': 'XMLHttpRequest' },
-            form: { action: 'compare_runtime', runtime_confirmed: '1', __csrf_magic: 'sid:forged,1' },
+            form: { action: 'compare_runtime', runtime_confirmed: '1', _csrf_token: 'sid:forged,1' },
         });
         const runtimeRefresh = await noRuntimeCsrf.json();
         verify(noRuntimeCsrf.status() === 403 && runtimeRefresh.error === 'csrf_expired', 'Runtime comparison enforces native CSRF before dispatch');
         const runtimeResult = await page.request.post(endpoint, {
             headers: { 'X-Requested-With': 'XMLHttpRequest' },
-            form: { action: 'compare_runtime', runtime_confirmed: '1', __csrf_magic: runtimeRefresh.token },
+            form: { action: 'compare_runtime', runtime_confirmed: '1', _csrf_token: runtimeRefresh.token },
         });
         const runtimeText = await runtimeResult.text();
         const runtimeReport = JSON.parse(runtimeText);
@@ -115,14 +115,14 @@ const fs = require('node:fs');
             'Comparison and rejected requests never reserve an installer');
         await runtimeForm.locator('xpath=..').locator('summary').click();
         await runtimeForm.locator('[name=runtime_confirmed]').check();
-        await runtimeForm.locator('[name=__csrf_magic]').evaluate((input, token) => { input.value = token; }, runtimeRefresh.token);
+        await runtimeForm.locator('[name=_csrf_token]').evaluate((input, token) => { input.value = token; }, runtimeRefresh.token);
         await Promise.all([page.waitForNavigation(), runtimeForm.locator('button[type=submit]').click()]);
         verify(await page.locator('#runtime-comparison').count() === 1, 'Native comparison form renders its safe results without JavaScript');
         verify(await review.locator('[name=revision]').inputValue() === revision && (await status()).state === 'not_started',
             'Comparison preserves the saved review and installation state');
         const denied = await page.request.post(endpoint, {
             headers: { 'X-Requested-With': 'XMLHttpRequest' },
-            form: { action: 'start', revision, __csrf_magic: await review.locator('[name=__csrf_magic]').inputValue() },
+            form: { action: 'start', revision, _csrf_token: await review.locator('[name=_csrf_token]').inputValue() },
         });
         verify(denied.status() === 422, 'Missing execution consent is rejected');
         verify((await status()).state === 'not_started', 'Rejected start does not reserve a worker');
@@ -154,16 +154,16 @@ const fs = require('node:fs');
         verify(diagnostic.format_version === 1 && diagnostic.execution.state === 'succeeded'
             && diagnostic.schema === state.schema, 'Downloaded diagnostics describe the completed installation');
         verify(!diagnosticText.includes(password) && !diagnosticText.includes(revision)
-            && !diagnosticText.includes('__csrf_magic') && !diagnosticText.includes('password'), 'Diagnostics omit credentials and review/session tokens');
+            && !diagnosticText.includes('_csrf_token') && !diagnosticText.includes('password'), 'Diagnostics omit credentials and review/session tokens');
         const refresh = await page.request.post(endpoint, {
             headers: { 'X-Requested-With': 'XMLHttpRequest' },
-            form: { __csrf_magic: 'sid:forged,1' },
+            form: { _csrf_token: 'sid:forged,1' },
         });
         const freshToken = (await refresh.json()).token;
         const invalid = await page.request.post(endpoint, {
             headers: { 'X-Requested-With': 'XMLHttpRequest' },
             form: { action: 'configure', form_complete: '1', 'options[Profile]': '1',
-                __csrf_magic: freshToken },
+                _csrf_token: freshToken },
         });
         verify(invalid.status() === 422 && (await invalid.json()).error === 'Acceptez la licence avant d’enregistrer le plan d’installation.', 'Native locale selection translates validation errors');
         await page.context().clearCookies();

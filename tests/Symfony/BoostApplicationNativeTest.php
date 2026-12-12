@@ -299,7 +299,7 @@ final class BoostApplicationNativeTest extends TestCase
 
         $upgrade = $this->process(['cli/upgrade_database.php']);
         self::assertSame(0, $upgrade->getExitCode(), $upgrade->getOutput() . $upgrade->getErrorOutput());
-        self::assertSame('1.2.42', $this->db->query('SELECT cacti FROM version')->fetchColumn());
+        self::assertSame('1.2.43', $this->db->query('SELECT cacti FROM version')->fetchColumn());
         self::assertSame(['InnoDB'], $this->db->query("SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'poller_output_boost_local_data_ids'")->fetchAll(\PDO::FETCH_COLUMN));
         self::assertSame(['process_handler', 'local_data_id'], $this->db->query("SELECT COLUMN_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'poller_output_boost_local_data_ids' AND INDEX_NAME = 'PRIMARY' ORDER BY SEQ_IN_INDEX")->fetchAll(\PDO::FETCH_COLUMN));
         self::assertSame(['7' => '1', '8' => '0', '9' => '2'], $this->db->query('SELECT local_data_id, process_handler FROM poller_output_boost_local_data_ids ORDER BY local_data_id')->fetchAll(\PDO::FETCH_KEY_PAIR));

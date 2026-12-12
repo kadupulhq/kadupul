@@ -1,0 +1,22 @@
+{# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors #}
+{# SPDX-License-Identifier: GPL-3.0-or-later #}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'authentication' %}
+{% block title %}{{ 'Recovery codes'|trans }}{% endblock %}
+{% block body_attributes %} class="loginBody"{% endblock %}
+{% block page %}
+<div class="loginLeft"></div>
+<div class="loginCenter">
+    <div class="loginArea">
+        <div class="cactiLoginLogo"></div>
+        <h1 class="loginHeading">{{ 'Recovery codes'|trans }}</h1>
+        <p>{{ 'Each code signs you in once if you cannot use your authenticator application. Store them somewhere safe; they are shown only now.'|trans }}</p>
+        <ol id="recovery_codes">
+            {% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}
+        </ol>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- continue is path() output or LoginRedirect's local target: a same-origin path with a single leading slash and no backslash or control characters. #}
+        <p><a class="ui-button ui-corner-all ui-widget" id="recovery_codes_continue" href="{{ continue }}">{{ 'Continue'|trans }}</a></p>
+    </div>
+</div>
+<div class="loginRight"></div>
+{% endblock %}

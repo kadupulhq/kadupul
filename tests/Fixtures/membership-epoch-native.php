@@ -166,13 +166,14 @@ if (!$mysql) {
     $db->createFunction('RAND', static fn() => 0.5);
     $db->createFunction('FLOOR', static fn($value) => floor($value));
 }
-$tables = array('user_auth', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm', 'user_auth_group_perms', 'user_auth_cache', 'caller_work');
+$tables = array('user_auth', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm', 'user_auth_group_perms', 'user_auth_two_factor_policy', 'user_auth_cache', 'caller_work');
 try {
     $db->exec('CREATE TABLE user_auth(id INTEGER PRIMARY KEY, reset_perms ' . ($mysql ? 'INT UNSIGNED' : 'INTEGER') . ' NOT NULL)' . $engine);
     $db->exec('CREATE TABLE user_auth_group(id INTEGER PRIMARY KEY)' . $engine);
     $db->exec('CREATE TABLE user_auth_group_members(group_id INTEGER,user_id INTEGER,PRIMARY KEY(group_id,user_id))' . $engine);
     $db->exec('CREATE TABLE user_auth_group_realm(group_id INTEGER,realm_id INTEGER)' . $engine);
     $db->exec('CREATE TABLE user_auth_group_perms(group_id INTEGER,item_id INTEGER,type INTEGER)' . $engine);
+    $db->exec('CREATE TABLE user_auth_two_factor_policy(group_id INTEGER PRIMARY KEY,enrol_by INTEGER NOT NULL)' . $engine);
     $db->exec('CREATE TABLE user_auth_cache(user_id INTEGER, token VARCHAR(191))' . $engine);
     $db->exec('CREATE TABLE caller_work(id INTEGER PRIMARY KEY)' . $engine);
     $db->exec('INSERT INTO user_auth VALUES(7,13),(42,' . (str_contains($scenario, 'wrap') ? '4294967295' : '7') . '),(43,0),(44,99)');
@@ -180,8 +181,10 @@ try {
     $db->exec('INSERT INTO user_auth_group_members VALUES(1,42),(1,43),(1,999),(2,7),(3,44)');
     $db->exec('INSERT INTO user_auth_group_realm VALUES(1,8)');
     $db->exec('INSERT INTO user_auth_group_perms VALUES(1,9,1)');
+    $db->exec('INSERT INTO user_auth_two_factor_policy VALUES(1,1700000000)');
     if (str_contains($scenario, 'absent-group')) {
         $db->exec('DELETE FROM user_auth_group WHERE id=' . (str_starts_with($scenario, 'remove') ? '1' : '2'));
+        $db->exec('DELETE FROM user_auth_two_factor_policy WHERE group_id=' . (str_starts_with($scenario, 'remove') ? '1' : '2'));
     }
     if (str_contains($scenario, 'empty') || str_contains($scenario, 'orphan')) {
         $db->exec('DELETE FROM user_auth_group_members WHERE group_id=1');
@@ -261,7 +264,7 @@ try {
     if ($mysql && str_contains($scenario, 'temporary')) {
         $db->exec('DROP TEMPORARY TABLE user_auth_group_members');
     }
-    $read = static fn() => array('groups' => array_map('intval', $db->query('SELECT group_id FROM user_auth_group_members WHERE user_id=42 ORDER BY group_id')->fetchAll(PDO::FETCH_COLUMN)), 'parent' => (int) $db->query('SELECT COUNT(*) FROM user_auth_group WHERE id=1')->fetchColumn(), 'epochs' => $db->query('SELECT id, reset_perms FROM user_auth ORDER BY id')->fetchAll(PDO::FETCH_KEY_PAIR), 'caller' => (int) $db->query('SELECT COUNT(*) FROM caller_work')->fetchColumn());
+    $read = static fn() => array('groups' => array_map('intval', $db->query('SELECT group_id FROM user_auth_group_members WHERE user_id=42 ORDER BY group_id')->fetchAll(PDO::FETCH_COLUMN)), 'parent' => (int) $db->query('SELECT COUNT(*) FROM user_auth_group WHERE id=1')->fetchColumn(), 'policy' => (int) $db->query('SELECT COUNT(*) FROM user_auth_two_factor_policy WHERE group_id=1')->fetchColumn(), 'epochs' => $db->query('SELECT id, reset_perms FROM user_auth ORDER BY id')->fetchAll(PDO::FETCH_KEY_PAIR), 'caller' => (int) $db->query('SELECT COUNT(*) FROM caller_work')->fetchColumn());
     $state = $read();
     $state['status'] = $status;
     $state['transaction'] = $db->inTransaction();

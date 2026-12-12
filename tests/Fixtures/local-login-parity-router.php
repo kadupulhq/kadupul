@@ -126,14 +126,20 @@ function html_escape_charset(): string
 }
 
 // The login form's CSRF contract has its own suite (LoginMutationCsrfTest).
-function csrf_check($fatal = true)
+function kadupul_csrf_request_is_valid(): bool
 {
     return true;
 }
 
-function csrf_get_tokens()
+function kadupul_csrf_token(): string
 {
     return 'fixture';
+}
+
+// The stateless login token is a constant (include/csrf.php).
+function kadupul_csrf_login_token(): string
+{
+    return 'csrf-token';
 }
 
 require_once $root . '/lib/html_utility.php';

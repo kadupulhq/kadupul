@@ -4,11 +4,11 @@
     "static": {
         "file": "lib/functions.php",
         "start_line": 8367,
-        "end_line": 8378,
-        "line_count": 12,
+        "end_line": 8384,
+        "line_count": 18,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,
-        "fan_out": {"core": 3, "core_outside_functions_php": 1, "tests": 2, "plugins": 0},
+        "fan_out": {"core": 4, "core_outside_functions_php": 2, "tests": 4, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],
