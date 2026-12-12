@@ -37,6 +37,9 @@ interface SettingsBackend
     /** @return array<int, string> branch id => title of one tree's branches, as grow_dropdown_tree() lists them */
     public function treeBranches(int $treeId): array;
 
+    /** is_usable_regex($expression, ''): whether an expression a 'regex' field holds can be applied as written. */
+    public function usableRegex(string $expression): bool;
+
     /** Number of enabled data collectors. */
     public function collectors(): int;
 

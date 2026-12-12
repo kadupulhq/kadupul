@@ -9,8 +9,8 @@
  * validate_is_regex() returns true or an error message, never false. Every
  * caller asks is_usable_regex() instead, which also compiles the expression
  * the way the caller applies it. The tail filter runs in this namespace; the
- * automation CLI and the settings save run the shipped files in a child
- * process.
+ * automation CLI runs the shipped file in a child process, and the settings
+ * save runs the Symfony settings runtime there with the shipped helpers.
  */
 
 namespace UsableRegexTest;
@@ -166,59 +166,57 @@ test('the automation CLI matches a device name as a regex only when the expressi
     'unusable description' => array('--description=web;x', false),
 ));
 
+/**
+ * Save an exclusion expression through the settings runtime the Symfony
+ * settings page uses, with the shipped regex helpers behind its backend.
+ */
 function usable_regex_settings_save(string $value): array
 {
     $root = dirname(__DIR__, 4);
-    $work = realpath(sys_get_temp_dir()) . '/usable-regex-settings-' . bin2hex(random_bytes(6));
-    mkdir($work . '/include', 0700, true);
-    mkdir($work . '/lib', 0700);
-
-    file_put_contents($work . '/include/auth.php', '<?php' . "\n"
-        . '$GLOBALS["input"] = json_decode(stream_get_contents(STDIN), true);' . "\n"
-        . '$config = array("poller_id" => 1);' . "\n"
-        . '$_SESSION = array();' . "\n"
-        . '$GLOBALS["calls"] = array("saved" => array(), "messages" => array());' . "\n"
-        . '$settings = array("logging" => array("clog_exclude" => array("method" => "textarea", "regex" => true)));' . "\n"
-        . 'register_shutdown_function(function () { $GLOBALS["nativeChildCoverageMarkers"][] = "settings-save-ran"; print json_encode(array("calls" => $GLOBALS["calls"], "error_fields" => array_keys($_SESSION["sess_error_fields"] ?? array()))); });' . "\n"
+    $program = 'require ' . var_export($root . '/include/vendor/autoload.php', true) . ';' . "\n"
         . 'function __($text, ...$arguments) { return $text; }' . "\n"
-        . 'function set_default_action($default = "") {}' . "\n"
-        . 'function get_filter_request_var(...$args) { return "logging"; }' . "\n"
-        . 'function get_request_var($name) { return array("action" => "save", "tab" => "logging")[$name] ?? ""; }' . "\n"
-        . 'function isset_request_var($name) { return $name === "clog_exclude"; }' . "\n"
-        . 'function get_nfilter_request_var($name, $default = "") { return $name === "clog_exclude" ? $GLOBALS["input"]["value"] : $default; }' . "\n"
-        . 'function read_config_option($name, $force = false) { return $name === "poller_interval" ? 300 : ""; }' . "\n"
-        . 'function db_qstr($value) { return "\'" . addslashes((string) $value) . "\'"; }' . "\n"
-        . 'function db_execute_prepared($sql, $params = array(), ...$rest) { $GLOBALS["calls"]["saved"][] = $params; return true; }' . "\n"
-        . 'function db_execute(...$args) { return true; }' . "\n"
-        . 'function db_fetch_assoc(...$args) { return array(); }' . "\n"
-        . 'function array_rekey($array, ...$args) { return array(); }' . "\n"
-        . 'function snmpagent_global_settings_update() {}' . "\n"
-        . 'function api_plugin_hook_function($name, $data = null) { return $data; }' . "\n"
-        . 'function raise_message($id, ...$args) { $GLOBALS["calls"]["messages"][] = $id; }' . "\n"
-        . 'function kill_session_var($name) {}' . "\n"
-        . 'function cacti_sizeof($array) { return is_array($array) ? count($array) : 0; }' . "\n"
-        . usable_regex_functions());
-    file_put_contents($work . '/lib/poller.php', "<?php\n");
+        . usable_regex_functions()
+        . <<<'PHP'
+$backend = new class implements \Kadupul\Platform\Infrastructure\Legacy\SettingsBackend {
+    public array $writes = array();
+    public function stored(string $name, bool $local): ?string { return null; }
+    public function rows(string $sql): array { return array(); }
+    public function languages(): array { return array(); }
+    public function colors(): array { return array(); }
+    public function treeBranches(int $treeId): array { return array(); }
+    public function usableRegex(string $expression): bool { return is_usable_regex($expression, ''); }
+    public function collectors(): int { return 1; }
+    public function save(\Kadupul\Platform\Domain\Settings\SettingsChange $change): void { $this->writes = $change->writes; }
+    public function afterSave(): void {}
+    public function replicate(array $rows): array { return array(); }
+    public function forgetCachedSettings(): void {}
+    public function phrases(string $tabLabel): array { return array(); }
+    public function translate(string $message, int|string ...$arguments): string { return $message; }
+};
+$paths = new class implements \Kadupul\Platform\Domain\Settings\SettingsPaths {
+    public function isDirectory(string $path): bool { return false; }
+    public function exists(string $path): bool { return false; }
+};
+$settings = array('visual' => array('clog_exclude' => array('method' => 'textarea', 'regex' => true)));
+$result = (new \Kadupul\Platform\Infrastructure\Legacy\SettingsRuntime($backend, 1))->save($settings, 'visual', array('clog_exclude' => $argv[1]), $paths, static fn(): array => array());
+print json_encode(array('saved' => array_map(static fn(array $write): array => array($write['name'], $write['value']), $backend->writes), 'error_fields' => $result['invalid']));
+PHP;
 
-    try {
-        $registration = child_coverage_registration(__FILE__, 'usable-regex-settings', array($value), array('settings-save-ran'), array('settings.php'), array('settings.php'));
-        $registration['collectorPrelude'] = 'define("USABLE_REGEX_SETTINGS_TEST_COVERAGE", true);';
-        $stdout = usable_regex_child(array(PHP_BINARY, '-d', 'display_errors=stderr', '-d', 'error_reporting=-1', '-r', 'require ' . var_export($root . '/settings.php', true) . ';'), $registration, $work, json_encode(array('value' => $value)));
+    $process = proc_open(array(PHP_BINARY, '-d', 'display_errors=stderr', '-d', 'error_reporting=-1', '-r', $program, '--', $value), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes);
+    expect(is_resource($process))->toBeTrue();
+    $stdout = stream_get_contents($pipes[1]);
+    $stderr = stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    expect(proc_close($process))->toBe(0, $stderr . $stdout)->and($stderr)->toBe('');
 
-        return json_decode($stdout, true, 16, JSON_THROW_ON_ERROR);
-    } finally {
-        unlink($work . '/include/auth.php');
-        unlink($work . '/lib/poller.php');
-        rmdir($work . '/include');
-        rmdir($work . '/lib');
-        rmdir($work);
-    }
+    return json_decode($stdout, true, 16, JSON_THROW_ON_ERROR);
 }
 
 test('the settings save keeps a usable exclusion expression and refuses one that can not be applied', function (string $value, bool $saved) {
     $result = usable_regex_settings_save($value);
 
-    expect($result['calls']['saved'])->toBe($saved ? array(array('clog_exclude', $value)) : array())
+    expect($result['saved'])->toBe($saved ? array(array('clog_exclude', $value)) : array())
         ->and($result['error_fields'])->toBe($saved ? array() : array('clog_exclude'));
 })->with(array(
     'blank clears the filter' => array('', true),

@@ -20,6 +20,8 @@ final class SettingsSubmissionTest extends TestCase
 {
     /** @var list<string> */
     private array $probes = [];
+    /** @var list<string> the expressions the save asked about */
+    private array $expressions = [];
 
     public function testAnUntouchedTabRewritesOnlyWhatTheBrowserSends(): void
     {
@@ -141,7 +143,7 @@ final class SettingsSubmissionTest extends TestCase
 
     public function testPathsOnACollectorPathTabStayLocal(): void
     {
-        $submission = new SettingsSubmission($this->paths(), static fn(string $name): bool => $name === 'path_rra');
+        $submission = new SettingsSubmission($this->paths(), static fn(string $name): bool => $name === 'path_rra', $this->usableRegex());
         $change = $submission->evaluate(
             [new SettingsField('path_rra', 'dirpath', 'RRA', '', '', ''), new SettingsField('site', 'textbox', 'Site', '', '', '')],
             ['path_rra' => '/var/lib/rra', 'site' => 'x'],
@@ -196,9 +198,9 @@ final class SettingsSubmissionTest extends TestCase
             filterOptions: ['options' => static fn(string $value): string|false => $value === 'DejaVu Sans' ? $value : false]
         );
 
-        self::assertTrue((new SettingsSubmission($this->paths(), static fn(): bool => false))->evaluate([$font], ['title_font' => 'Roboto'], '1')->valid());
-        self::assertSame([SettingsChange::INPUT], (new SettingsSubmission($this->paths(), static fn(): bool => false))->evaluate([$font], ['title_font' => 'Roboto'], '0')->errors);
-        self::assertSame([SettingsChange::INPUT], (new SettingsSubmission($this->paths(), static fn(): bool => false))->evaluate([$font], ['title_font' => 'Roboto Mono'], '1')->errors);
+        self::assertTrue((new SettingsSubmission($this->paths(), static fn(): bool => false, $this->usableRegex()))->evaluate([$font], ['title_font' => 'Roboto'], '1')->valid());
+        self::assertSame([SettingsChange::INPUT], (new SettingsSubmission($this->paths(), static fn(): bool => false, $this->usableRegex()))->evaluate([$font], ['title_font' => 'Roboto'], '0')->errors);
+        self::assertSame([SettingsChange::INPUT], (new SettingsSubmission($this->paths(), static fn(): bool => false, $this->usableRegex()))->evaluate([$font], ['title_font' => 'Roboto Mono'], '1')->errors);
     }
 
     public function testSideEffectsFollowTheSavedValues(): void
@@ -238,6 +240,39 @@ final class SettingsSubmissionTest extends TestCase
             ['name' => 'selective_plugin_debug', 'value' => '', 'local' => false]], $this->submit($fields, ['log_verbosity' => '2'])->writes);
     }
 
+    public function testAnExpressionFieldSavesOnlyAUsableExpression(): void
+    {
+        $fields = [new SettingsField('clog_exclude', 'textarea', 'Exclusion Regex', '', '', '', regex: true),
+            new SettingsField('site', 'textbox', 'Site', '', 'NOC', 'NOC')];
+
+        self::assertSame([['name' => 'clog_exclude', 'value' => '/(Admin|Login)/', 'local' => false]], $this->submit($fields, ['clog_exclude' => '/(Admin|Login)/'])->writes);
+        self::assertSame(['/(Admin|Login)/'], $this->expressions);
+
+        // An expression that cannot be applied as written marks the field and writes nothing, even for valid neighbours.
+        $refused = $this->submit($fields, ['clog_exclude' => 'Admin|Login', 'site' => 'Edge']);
+        self::assertSame([[], [SettingsChange::INPUT], ['clog_exclude']], [$refused->writes, $refused->errors, $refused->invalid]);
+        self::assertSame(['Admin|Login'], $this->expressions);
+
+        // The flag holds whatever control the declaration uses.
+        $hidden = $this->submit([new SettingsField('pattern_secret', 'textbox', 'Pattern', '', null, '', secret: true, regex: true)], ['pattern_secret' => 'Admin|Login']);
+        self::assertSame([[], ['pattern_secret']], [$hidden->writes, $hidden->invalid]);
+
+        // Clearing the expression turns the exclusion off without asking about it.
+        self::assertSame([['name' => 'clog_exclude', 'value' => '', 'local' => false]], $this->submit($fields, ['clog_exclude' => ''])->writes);
+        self::assertSame([], $this->expressions);
+    }
+
+    public function testAFieldWithoutTheExpressionFlagIsNotCheckedAsOne(): void
+    {
+        $fields = [new SettingsField('site', 'textbox', 'Site', '', 'NOC', 'NOC'), new SettingsField('notes', 'textarea', 'Notes', '', '', '')];
+
+        self::assertSame(
+            [['name' => 'site', 'value' => '(Admin|Login)', 'local' => false], ['name' => 'notes', 'value' => '[', 'local' => false]],
+            $this->submit($fields, ['site' => '(Admin|Login)', 'notes' => '['])->writes
+        );
+        self::assertSame([], $this->expressions);
+    }
+
     /**
      * @param list<SettingsField> $fields
      * @param array<string, string|list<string>> $posted
@@ -245,8 +280,19 @@ final class SettingsSubmissionTest extends TestCase
     private function submit(array $fields, array $posted): SettingsChange
     {
         $this->probes = [];
+        $this->expressions = [];
 
-        return (new SettingsSubmission($this->paths(), static fn(): bool => false))->evaluate($fields, $posted, '0');
+        return (new SettingsSubmission($this->paths(), static fn(): bool => false, $this->usableRegex()))->evaluate($fields, $posted, '0');
+    }
+
+    /** Stands in for is_usable_regex($value, ''): only a delimited expression is usable. */
+    private function usableRegex(): \Closure
+    {
+        return function (string $expression): bool {
+            $this->expressions[] = $expression;
+
+            return preg_match('#\A/.+/[a-z]*\z#sD', $expression) === 1;
+        };
     }
 
     private function paths(): SettingsPaths

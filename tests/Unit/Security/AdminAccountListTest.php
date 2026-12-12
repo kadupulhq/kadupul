@@ -154,6 +154,7 @@ $backend = new class implements \Kadupul\Platform\Infrastructure\Legacy\Settings
     public function languages(): array { return array(); }
     public function colors(): array { return array(); }
     public function treeBranches(int $treeId): array { return array(); }
+    public function usableRegex(string $expression): bool { return true; }
     public function collectors(): int { return 1; }
     public function save(\Kadupul\Platform\Domain\Settings\SettingsChange $change): void { $this->writes = array_column($change->writes, 'value', 'name'); }
     public function afterSave(): void {}

@@ -297,6 +297,20 @@ final class SettingsWorkerNativeTest extends TestCase
         self::assertSame([], $this->calls());
     }
 
+    public function testTheExclusionExpressionIsSavedOnlyWhenItCanBeAppliedAsWritten(): void
+    {
+        // include/global_settings.php flags the setting; lib/html_utility.php decides what is usable.
+        $refused = $this->answer(['operation' => 'save', 'tab' => 'visual', 'fields' => ['clog_exclude' => 'Admin|Login']]);
+        self::assertSame(['invalid', ['clog_exclude']], [$refused['result']['status'], $refused['result']['invalid']]);
+        self::assertContains(['level' => 'error', 'text' => 'Save Failed due to field input errors (Check red fields).'], $refused['result']['messages']);
+        self::assertSame([], $this->settings($this->schema, 'clog_exclude'));
+        self::assertSame([], $this->calls());
+
+        $saved = $this->answer(['operation' => 'save', 'tab' => 'visual', 'fields' => ['clog_exclude' => '/(Admin|Login)/']]);
+        self::assertSame('saved', $saved['result']['status'], json_encode($saved['result'], JSON_THROW_ON_ERROR));
+        self::assertSame(['clog_exclude' => '/(Admin|Login)/'], $this->settings($this->schema, 'clog_exclude'));
+    }
+
     /** @param list<string>|null $tables null for every cacti.sql table */
     private function createSchema(string $schema, ?array $tables): void
     {

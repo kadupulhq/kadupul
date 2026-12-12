@@ -91,7 +91,11 @@ final readonly class SettingsRuntime
     {
         $fields = $this->fields($settings, $tab, $spikeTemplates);
         $fontMethod = $posted['font_method'] ?? $this->backend->stored('font_method', false) ?? '';
-        $submission = new SettingsSubmission($paths, fn(string $name): bool => $this->collectorId > 1 && $tab === 'path' && self::isPathSetting($name));
+        $submission = new SettingsSubmission(
+            $paths,
+            fn(string $name): bool => $this->collectorId > 1 && $tab === 'path' && self::isPathSetting($name),
+            $this->backend->usableRegex(...),
+        );
         $change = $submission->evaluate($fields, $posted, is_string($fontMethod) ? $fontMethod : '');
         if (!$change->valid()) {
             $messages = [['level' => 'error', 'text' => $this->message(35)]];
@@ -250,6 +254,7 @@ final readonly class SettingsRuntime
             $locked,
             is_numeric($declaration['textarea_rows'] ?? null) ? max(1, min(100, (int) $declaration['textarea_rows'])) : 5,
             is_numeric($declaration['textarea_cols'] ?? null) ? max(1, min(500, (int) $declaration['textarea_cols'])) : 50,
+            (bool) ($declaration['regex'] ?? false),
         );
     }
 

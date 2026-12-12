@@ -275,6 +275,29 @@ final class SettingsRuntimeTest extends TestCase
         self::assertSame([], $this->events);
     }
 
+    public function testAnExpressionSettingIsCheckedAsItIsApplied(): void
+    {
+        $settings = ['visual' => [
+            'clog_exclude' => ['friendly_name' => 'Exclusion Regex', 'method' => 'textarea', 'regex' => true],
+            'clog_lines' => ['friendly_name' => 'Lines', 'method' => 'textarea'],
+        ]];
+        $page = $this->runtime()->page($settings, ['visual' => 'Visual'], 'visual', self::noTemplates());
+        self::assertSame([true, false], [$page->fields[0]->regex, $page->fields[1]->regex]);
+
+        $refused = $this->runtime()->save($settings, 'visual', ['clog_exclude' => 'Admin|Login', 'clog_lines' => '('], $this->paths(), self::noTemplates());
+        self::assertSame(['status' => 'invalid', 'messages' => [
+            ['level' => 'error', 'text' => 'Some settings not saved. Check messages below.  Check red fields for errors.'],
+            ['level' => 'error', 'text' => 'Save Failed due to field input errors (Check red fields).'],
+        ], 'invalid' => ['clog_exclude'], 'followup' => false], $refused);
+        self::assertSame([], $this->saved);
+        self::assertSame(['regex:Admin|Login'], $this->events);
+
+        $this->events = [];
+        self::assertSame('saved', $this->runtime()->save($settings, 'visual', ['clog_exclude' => '/(Admin|Login)/'], $this->paths(), self::noTemplates())['status']);
+        self::assertSame([['name' => 'clog_exclude', 'value' => '/(Admin|Login)/', 'local' => false]], $this->saved[0]->writes);
+        self::assertSame(['regex:/(Admin|Login)/', 'save', 'hook', 'forget'], $this->events);
+    }
+
     public function testTheSpikesTabUsesTheCachedTemplateList(): void
     {
         $settings = ['spikes' => ['spikekill_templates' => ['method' => 'drop_multi', 'array' => []]]];
@@ -369,6 +392,11 @@ final class SettingsRuntimeTest extends TestCase
                 return $treeId === 2 ? [5 => 'Branch <5>'] : [];
             }
 
+            public function usableRegex(string $expression): bool
+            {
+                return $this->test->usableExpression($expression);
+            }
+
             public function collectors(): int
             {
                 return $this->test->collectorCount();
@@ -410,6 +438,13 @@ final class SettingsRuntimeTest extends TestCase
     public function storedValue(string $name, bool $local): ?string
     {
         return $local ? $this->local[$name] ?? null : $this->stored[$name] ?? null;
+    }
+
+    public function usableExpression(string $expression): bool
+    {
+        $this->events[] = 'regex:' . $expression;
+
+        return str_starts_with($expression, '/');
     }
 
     public function collectorCount(): int

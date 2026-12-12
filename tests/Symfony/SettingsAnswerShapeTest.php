@@ -29,6 +29,7 @@ final class SettingsAnswerShapeTest extends TestCase
         self::assertSame($row, $field->toArray());
         self::assertSame(['a', 'b'], $field->value);
         self::assertSame(['min_range' => 1], $field->filterOptions);
+        self::assertTrue($field->regex);
         self::assertSame([['name' => 'item_one', 'label' => 'One', 'value' => 'on']], $field->items);
     }
 
@@ -45,6 +46,7 @@ final class SettingsAnswerShapeTest extends TestCase
         yield 'options that are a map' => [array_replace($row, ['options' => ['x' => ['value' => 'a', 'label' => 'A']]])];
         yield 'option without a label' => [array_replace($row, ['options' => [['value' => 'a']]])];
         yield 'secret that is not a flag' => [array_replace($row, ['secret' => 'yes'])];
+        yield 'expression flag that is not a flag' => [array_replace($row, ['regex' => 'on'])];
         yield 'filter option with a numeric key' => [array_replace($row, ['filter_options' => [1]])];
         yield 'item without a value' => [array_replace($row, ['items' => [['name' => 'item_one', 'label' => 'One']]])];
         yield 'item with an unusable name' => [array_replace($row, ['items' => [['name' => '../x', 'label' => 'One', 'value' => 'on']]])];
@@ -119,6 +121,7 @@ final class SettingsAnswerShapeTest extends TestCase
             'options' => [['value' => 'a', 'label' => 'A'], ['value' => 'b', 'label' => 'B']],
             'items' => [['name' => 'item_one', 'label' => 'One', 'value' => 'on']], 'max_length' => null, 'secret' => false,
             'filter' => FILTER_VALIDATE_INT, 'filter_options' => ['min_range' => 1], 'binary' => false, 'locked' => false, 'rows' => 5, 'columns' => 50,
+            'regex' => true,
         ];
     }
 
