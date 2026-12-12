@@ -93,6 +93,11 @@ final class AutomationEditSubmissionTest extends TestCase
             self::assertSame([$status, 'denied!'], [$refused->getStatusCode(), $refused->getContent()]);
         }
 
+        // A store that rechecks the actor refuses the same way as the access check.
+        $revoked = AutomationEditSubmission::load($console(new Actor(42, 'operator')), $access, $messages, static fn(): never => throw new AutomationTemplateAccessDenied());
+        self::assertInstanceOf(Response::class, $revoked);
+        self::assertSame([403, 'denied!'], [$revoked->getStatusCode(), $revoked->getContent()]);
+
         $failed = AutomationEditSubmission::load($console(new Actor(42, 'operator')), $access, $messages, static fn(): never => throw new \RuntimeException('connection lost'));
         self::assertInstanceOf(Response::class, $failed);
         self::assertSame([502, 'unavailable!', 'no-store, private'], [$failed->getStatusCode(), $failed->getContent(), $failed->headers->get('Cache-Control')]);
