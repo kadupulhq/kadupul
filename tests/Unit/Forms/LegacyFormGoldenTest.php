@@ -43,6 +43,22 @@ final class LegacyFormGoldenTest extends TestCase
         $this->assertGolden('pages/' . $name, $scenario, true);
     }
 
+    public function testKeptSecretMaskShowsOnlyWhenAValueIsStored(): void
+    {
+        $scenarios = self::scenarios()['methods'];
+        $stored = $this->render($scenarios['textbox_password-keep-stored'])['html'];
+        $empty = $this->render($scenarios['textbox_password-keep-stored-empty'])['html'];
+
+        self::assertSame(2, preg_match_all('/placeholder=["\']\*{8}["\']/', $stored));
+        self::assertStringNotContainsString('placeholder', $empty);
+
+        // The same holds on a page: an LDAP domain saved without a search password.
+        $page = $this->render(self::scenarios()['pages']['user_domains-ldap-edit'])['html'];
+        self::assertSame(1, preg_match('/<input[^>]*\bid=["\']specific_password["\'][^>]*>/', $page, $field));
+        self::assertSame(1, preg_match('/<input[^>]*\bid=["\']specific_password_confirm["\'][^>]*>/', $page, $confirm));
+        self::assertStringNotContainsString('placeholder', $field[0] . $confirm[0]);
+    }
+
     public function testEveryFieldMethodOnMainHasAGolden(): void
     {
         $covered = array();
@@ -173,6 +189,14 @@ final class LegacyFormGoldenTest extends TestCase
             foreach ($allowlist[$file] ?? array() as $entry) {
                 self::assertStringContainsString($entry['golden'], $golden, $file . ': allowlist entry no longer matches the golden (' . $entry['reason'] . ')');
                 $golden = str_replace($entry['golden'], $entry['rendered'], $golden);
+            }
+            if ($file === 'pages/user_domains-ldap-edit.html') {
+                // The legacy LDAP help omits the semicolon after &gt. libxml
+                // versions either preserve that entity as text or decode it.
+                // Canonicalize only this placeholder, leaving form values and
+                // the rest of the captured help text under exact comparison.
+                $golden = str_replace('&lt;username&amp;gt', '&lt;username&gt;', $golden);
+                $contents = str_replace('&lt;username&amp;gt', '&lt;username&gt;', $contents);
             }
             self::assertSame($golden, $contents, 'Golden ' . $file);
         }

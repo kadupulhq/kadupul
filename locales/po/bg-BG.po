@@ -6541,10 +6541,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "Профилът автоматично ще бъде отключен след толкова минути. Дори ако въведете правилната парола, сметката няма да се отключи, докато този срок не бъде спазен. Максимум 1440 минути (1 ден)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Всички низове, които съвпадат с този regex, ще бъдат изключени от потребителския дисплей. <strong>Например, ако искате да изключите всички редове в дневника, които включват думите „Admin“ или „Login“, трябва да въведете „(Admin || Login)“</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Всяка стойност, която е тази много стандартни отклонения над средната стойност, ще бъде изключена. Добър брой ще зависи от вида на данните, с които ще се работи. Препоръчваме номер не по-малък от 5 стандартни отклонения."
 
@@ -7587,6 +7583,10 @@ msgstr "Обновяване на опашката на регистрацион
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "Настройки на прегледа на дневника"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11633,6 +11633,14 @@ msgid "Selected"
 msgstr "Избран"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "Терминът „ %s“ не е валиден. Грешка е %s"
@@ -14981,6 +14989,10 @@ msgid "Choose what type of domain this is."
 msgstr "Изберете какъв тип домейн е този."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "Кликнете върху „Напред“, за да изтриете следния потребителски домейн."
@@ -15074,6 +15086,10 @@ msgstr "Няма маркирано"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "Версия на протокола, която сървърът поддържа."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

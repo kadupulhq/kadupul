@@ -6543,10 +6543,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "En konto låses automatisk opp etter så mange minutter.  Selv om riktig passord oppgis, låses ikke kontoen opp før denne tidsgrensen er nådd.  Maks 1440 minutter (1 dag)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Alle strenger som samsvarer med dette regulære uttrykket utelates fra brukervisningen.  <strong>Hvis du for eksempel vil utelate alle loggrader som inneholder ordene 'Admin' eller 'Login', skriver du '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Alle verdier som er så mange standardavvik over gjennomsnittet utelates.  Et godt tall avhenger av typen data som behandles.  Vi anbefaler et tall som ikke er lavere enn 5 standardavvik."
 
@@ -7589,6 +7585,10 @@ msgstr "Oppdatering av loggslutt"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "Innstillinger for loggviser"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11635,6 +11635,14 @@ msgid "Selected"
 msgstr "Valgt"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "Det regulære uttrykket \"%s\" er ikke gyldig. Feilen er %s"
@@ -14983,6 +14991,10 @@ msgid "Choose what type of domain this is."
 msgstr "Velg hvilken type domene dette er."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "Klikk 'Fortsett' for å slette følgende brukerdomene."
@@ -15076,6 +15088,10 @@ msgstr "Ingen valgt"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "Protokollversjonen serveren støtter."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

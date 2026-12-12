@@ -6560,10 +6560,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "Paskyra bus automatiškai atrakinta po tiek minučių.  Net jei įvedamas teisingas slaptažodis, paskyra nebus atrakinta, kol nepraeis šis laikas.  Daugiausia 1440 minučių (1 diena)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Visos eilutės, atitinkančios šią reguliariąją išraišką, bus pašalintos iš naudotojui rodomo turinio.  <strong>Pavyzdžiui, jei norite pašalinti visas žurnalo eilutes, kuriose yra žodžiai „Admin“ arba „Login“, įveskite „(Admin || Login)“</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Bet kuri reikšmė, kuri yra tiek standartinių nuokrypių virš vidurkio, bus neįtraukta.  Tinkamas skaičius priklausys nuo apdorojamų duomenų tipo.  Rekomenduojame skaičių ne mažesnį nei 5 standartiniai nuokrypiai."
 
@@ -7606,6 +7602,10 @@ msgstr "Žurnalo uodegos atnaujinimas"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "Žurnalo peržiūros nustatymai"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11652,6 +11652,14 @@ msgid "Selected"
 msgstr "Pasirinkta"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "Reguliarioji išraiška \"%s\" netinkama. Klaida: %s"
@@ -15004,6 +15012,10 @@ msgid "Choose what type of domain this is."
 msgstr "Pasirinkite, kokio tipo yra šis domenas."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "Spustelėkite „Tęsti“, kad ištrintumėte šį naudotojų domeną."
@@ -15102,6 +15114,10 @@ msgstr "Nepasirinkta"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "Serverio palaikoma protokolo versija."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

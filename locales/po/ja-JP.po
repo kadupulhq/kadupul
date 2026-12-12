@@ -6524,10 +6524,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "この数分後にアカウントのロックが自動的に解除されます。正しいパスワードを入力しても、この制限時間が経過するまでアカウントはロック解除されません。最長1440分（1日）"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "この正規表現に一致するすべての文字列はユーザー表示から除外されます。 <strong>たとえば、「Admin」または「Login」という単語を含むすべてのログ行を除外する場合は、「（Admin || Login）」と入力します。</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "平均を超えるこの多くの標準偏差である値はすべて除外されます。適切な数は、操作するデータの種類によって異なります。 5標準偏差以上の数値をお勧めします。"
 
@@ -7570,6 +7566,10 @@ msgstr "ログテールリフレッシュ"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "ログビューア設定"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11616,6 +11616,14 @@ msgid "Selected"
 msgstr "選択中"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "正規表現\"%s\"は無効です。エラーは%sです"
@@ -14960,6 +14968,10 @@ msgid "Choose what type of domain this is."
 msgstr "これがどんな種類のドメインであるか選択してください。"
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "次のユーザードメインを削除するには、[続行]をクリックします。"
@@ -15048,6 +15060,10 @@ msgstr "None Selected"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "サーバーがサポートするプロトコルのバージョンです。"
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

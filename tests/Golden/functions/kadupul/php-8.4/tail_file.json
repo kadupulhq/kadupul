@@ -732,15 +732,6 @@
           "page_nr": {"type": "int", "value": 1},
           "total_rows": {"type": "int", "value": 0}
         },
-        "diagnostics": [
-          {
-            "count": 20,
-            "file": "lib/functions.php",
-            "message": "preg_match(): Compilation failed: missing closing parenthesis at offset 1",
-            "severity": "E_WARNING",
-            "suppressed": false
-          }
-        ],
         "returned": {"type": "array", "value": []}
       }
     },
@@ -753,15 +744,6 @@
           "page_nr": {"type": "int", "value": 1},
           "total_rows": {"type": "int", "value": 0}
         },
-        "diagnostics": [
-          {
-            "count": 20,
-            "file": "lib/functions.php",
-            "message": "preg_match(): Unknown modifier 'b'",
-            "severity": "E_WARNING",
-            "suppressed": false
-          }
-        ],
         "returned": {"type": "array", "value": []}
       }
     },

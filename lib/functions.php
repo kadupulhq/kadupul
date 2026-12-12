@@ -726,7 +726,7 @@ function set_config_option($config_name, $value, $remote = false)
     }
 
     if (!empty($config['DEBUG_SET_CONFIG_OPTION'])) {
-        file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() . cacti_debug_backtrace($config_name, false, false, 0, 1) . "\n", FILE_APPEND);
+        cacti_debug_file_append('cacti-option.log', get_debug_prefix() . cacti_debug_backtrace($config_name, false, false, 0, 1) . "\n");
     }
 
     return $success;
@@ -939,7 +939,7 @@ function read_config_option($config_name, $force = false)
     }
 
     if (!empty($config['DEBUG_READ_CONFIG_OPTION'])) {
-        file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() . cacti_debug_backtrace($config_name, false, false, 0, 1) . "\n", FILE_APPEND);
+        cacti_debug_file_append('cacti-option.log', get_debug_prefix() . cacti_debug_backtrace($config_name, false, false, 0, 1) . "\n");
     }
 
     // Do we have a value already stored in the array, or
@@ -951,17 +951,17 @@ function read_config_option($config_name, $force = false)
         $value = read_default_config_option($config_name);
 
         if (!empty($config['DEBUG_READ_CONFIG_OPTION'])) {
-            file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() .
+            cacti_debug_file_append('cacti-option.log', get_debug_prefix() .
                 " $config_name: " .
                 ' dh: ' . isset($database_hostname) .
                 ' dp: ' . isset($database_port) .
                 ' dd: ' . isset($database_default) .
                 ' ds: ' . isset($database_sessions["$database_hostname:$database_port:$database_default"]) .
-                "\n", FILE_APPEND);
+                "\n");
 
             if (isset($database_hostname) && isset($database_port) && isset($database_default)) {
-                file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() .
-                    " $config_name: [$database_hostname:$database_port:$database_default]\n", FILE_APPEND);
+                cacti_debug_file_append('cacti-option.log', get_debug_prefix() .
+                    " $config_name: [$database_hostname:$database_port:$database_default]\n");
             }
         }
 
@@ -1907,14 +1907,14 @@ function determine_display_log_entry($message_type, $line, $filter, $matches = t
     /* match any lines that match the search string */
     if ($display === true && $filter != '') {
         if ($matches) {
-            if (validate_is_regex($filter) && preg_match('/' . $filter . '/i', $line)) {
+            if (is_usable_regex($filter, '/', '/i') && bounded_preg_match($filter, $line, '/', '/i') === 1) {
                 return $line;
             } elseif (stripos($line, $filter) !== false) {
                 return $line;
             }
         } else {
-            if (validate_is_regex($filter)) {
-                if (!preg_match('/' . $filter . '/i', $line)) {
+            if (is_usable_regex($filter, '/', '/i')) {
+                if (bounded_preg_match($filter, $line, '/', '/i') === 0) {
                     return $line;
                 }
             } elseif (!stripos($line, $filter) !== false) {

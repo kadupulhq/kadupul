@@ -6543,10 +6543,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "Hovahana ho azy ny kaonty aorian'izao isan'ny minitra izao. Na dia ampidirina aza ny tenimiafina marina dia tsy hivoha ny kaonty raha tsy feno io fe-potoana io. Farafahabetsany 1440 minitra (1 Andro)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Izay lahatsoratra mifanaraka amin'ity RegEx ity dia hesorina tsy haseho amin'ny mpampiasa.  <strong>Ohatra, raha te hanilika ny andalana diarin-tatitra rehetra misy ny teny 'Admin' na 'Login' ianao dia soraty hoe '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Izay sanda mihoatra io isan'ny fiviliana manara-penitra io ambonin'ny salanisa dia hesorina. Miankina amin'ny karazan'ny angona karakaraina ny isa tsara. Manoro hevitra izahay tsy hampiasa isa latsaky ny Fiviliana Manara-penitra 5."
 
@@ -7589,6 +7585,10 @@ msgstr "Fanavaozana ny andalana farany amin'ny diarin-tatitra"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "Fikiran'ny mpijery diarin-tatitra"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11635,6 +11635,14 @@ msgid "Selected"
 msgstr "Voafidy"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "Tsy manan-kery ny fiteny manara-drafitra \"%s\". Ny hadisoana dia %s"
@@ -14983,6 +14991,10 @@ msgid "Choose what type of domain this is."
 msgstr "Fidio ny karazan'ity sehatra ity."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "Tsindrio ny 'Tohizo' hamafana ity Domenan'ny Mpampiasa manaraka ity."
@@ -15076,6 +15088,10 @@ msgstr "Tsy misy voafidy"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "Kinovan'ny prôtôkôly tohanan'ny mpizara."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

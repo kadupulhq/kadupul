@@ -6526,10 +6526,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "A ga-akpọghe akaụntụ na-akpaghị aka mgbe nkeji ole a gasịrị. Ọ bụrụgodị na etinyere okwuntụghe ziri ezi, akaụntụ ahụ agaghị emeghe ruo mgbe oge a zuru. Kachasị nkeji 1440 (Ụbọchị 1)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Eriri ọ bụla dakọtara na regex a ga-ewepụ na ngosi onye ọrụ. <strong>Dịka ọmụmaatụ, ọ bụrụ na ịchọrọ iwepụ ahịrị ndekọ niile nwere okwu 'Admin' ma ọ bụ 'Login' ị ga-ede '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Ọnụọgụ ọ bụla karịrị nkezi site na ndịiche ọkọlọtọ ole a ga-ewepụ. Ọnụọgụ dị mma ga-adabere n'ụdị data a ga-arụ ọrụ na ya. Anyị na-akwado ọnụọgụ na-adịghị ala karịa Ndịiche Ọkọlọtọ 5."
 
@@ -7572,6 +7568,10 @@ msgstr "Megharịa Ọdụ Log"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "Ntọala Onye Nlele Log"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11618,6 +11618,14 @@ msgid "Selected"
 msgstr "Ahọpụtara"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "Regular expression \"%s\" adịghị mma. Njehie bụ %s"
@@ -14962,6 +14970,10 @@ msgid "Choose what type of domain this is."
 msgstr "Họrọ ụdị dọmenị nke a bụ."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "Pịa 'Gaa n'ihu' iji hichapụ Dọmenị Onye Ọrụ ndị a."
@@ -15050,6 +15062,10 @@ msgstr "Ahọpụtaghị Nke Ọ Bụla"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "Ụdị Usoro nke seva na-akwado."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

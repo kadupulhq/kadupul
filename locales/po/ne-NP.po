@@ -6543,10 +6543,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "यति मिनेटपछि खाता स्वचालित रूपमा अनलक हुनेछ।  सही पासवर्ड प्रविष्ट गरे पनि, यो समय सीमा पूरा नभएसम्म खाता अनलक हुनेछैन।  अधिकतम 1440 मिनेट (1 दिन)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "यो regex सँग मेल खाने कुनै पनि स्ट्रिङ प्रयोगकर्ता प्रदर्शनबाट बहिष्कृत हुनेछन्।  <strong>उदाहरणका लागि, 'Admin' वा 'Login' शब्दहरू समावेश भएका सबै लग रेखाहरू बहिष्कार गर्न चाहनुहुन्छ भने तपाईँले '(Admin || Login)' टाइप गर्नुहुनेछ</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "औसतभन्दा माथि यति मानक विचलन भएको कुनै पनि मान बहिष्कृत हुनेछ।  राम्रो सङ्ख्या सञ्चालन गरिने डेटाको प्रकारमा निर्भर हुनेछ।  हामी 5 मानक विचलनभन्दा कम नभएको सङ्ख्या सिफारिस गर्छौँ।"
 
@@ -7589,6 +7585,10 @@ msgstr "लग टेल रिफ्रेस"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "लग भ्युअर सेटिङहरू"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11635,6 +11635,14 @@ msgid "Selected"
 msgstr "चयन गरिएको"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "नियमित अभिव्यक्ति \"%s\" मान्य छैन। त्रुटि %s हो"
@@ -14983,6 +14991,10 @@ msgid "Choose what type of domain this is."
 msgstr "यो कुन प्रकारको डोमेन हो छान्नुहोस्।"
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "निम्न प्रयोगकर्ता डोमेन मेट्न 'जारी राख्नुहोस्' मा क्लिक गर्नुहोस्।"
@@ -15076,6 +15088,10 @@ msgstr "कुनै चयन गरिएको छैन"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "सर्भरले समर्थन गर्ने प्रोटोकल संस्करण।"
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

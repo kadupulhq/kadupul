@@ -77,6 +77,21 @@ function clog_validate_filename(&$file, &$filepath, &$filename, $filecheck = fal
     return ($filecheck ? file_exists($filefull) : !empty($filefull));
 }
 
+/**
+ * clog_line_is_excluded - whether the exclusion filter hides a log line from
+ *   users who are not log administrators. A pattern that fails on the line,
+ *   for example by reaching the backtracking limit, hides the line.
+ *
+ * @param string $exclude_regex The validated exclusion pattern
+ * @param string $line          The log line
+ *
+ * @return bool
+ */
+function clog_line_is_excluded($exclude_regex, $line)
+{
+    return bounded_preg_match($exclude_regex, $line) !== 0;
+}
+
 function clog_purge_logfile()
 {
     global $config;
@@ -123,8 +138,6 @@ function clog_purge_logfile()
 function clog_view_logfile()
 {
     global $config;
-
-    $exclude_reported = false;
 
     $clogAdmin = clog_admin();
 
@@ -308,21 +321,28 @@ function clog_view_logfile()
         $hostDescriptions[$host['id']] = html_escape($host['description']);
     }
 
+    /* a pattern that can not be applied is reported once, not for each line */
+    $exclude_error = null;
+
+    if ($exclude_regex != '' && !$clogAdmin) {
+        /* the pattern is applied as written, delimiters included */
+        $exclude_error = regex_usable_error($exclude_regex, '');
+
+        if ($exclude_error !== null) {
+            cacti_log('ERROR: The Log Exclusion Regex "' . $exclude_regex . '" can not be used: ' . $exclude_error . ' Write it with delimiters, for example /(Admin|Login)/. Log lines stay hidden from users who are not log administrators until it is corrected.', false, 'CLOG');
+        }
+    }
+
     $regex_array = clog_get_regex_array();
     foreach ($logcontents as $item) {
         $new_item = html_escape($item);
 
         $new_item = preg_replace_callback($regex_array['complete'], 'clog_regex_parser', $new_item);
 
-        /* respect the exclusion filter */
+        /* respect the exclusion filter; one that can not be applied hides every line rather than none */
         if ($exclude_regex != '' && !$clogAdmin) {
-            if (validate_is_regex($exclude_regex)) {
-                if (preg_match($exclude_regex, $new_item)) {
-                    continue;
-                }
-            } elseif (!$exclude_reported) {
-                cacti_log('Kadupul Log Exclude Regex "' . $exclude_regex . '" is Invalid.  Update your Exclude Regex to be valid!');
-                $exclude_reported = true;
+            if ($exclude_error !== null || clog_line_is_excluded($exclude_regex, $new_item)) {
+                continue;
             }
         }
 

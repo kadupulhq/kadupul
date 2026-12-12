@@ -6543,10 +6543,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "ანგარიში ავტომატურად განიბლოკება ამდენი წუთის შემდეგ.  სწორი პაროლის შეყვანის შემთხვევაშიც კი, ანგარიში არ განიბლოკება, სანამ ეს დროის ლიმიტი არ გავა.  მაქსიმუმ 1440 წუთი (1 დღე)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "ნებისმიერი სტრიქონი, რომელიც ამ რეგულარულ გამოსახულებას ემთხვევა, მომხმარებლის ჩვენებიდან გამოირიცხება.  <strong>მაგალითად, თუ გსურთ ყველა ჟურნალის სტრიქონის გამორიცხვა, რომელიც შეიცავს სიტყვებს 'Admin' ან 'Login', ჩაწერეთ '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "ნებისმიერი მნიშვნელობა, რომელიც საშუალოზე ამდენი სტანდარტული გადახრით მაღლაა, გამოირიცხება.  კარგი რიცხვი დამოკიდებული იქნება დასამუშავებელი მონაცემების ტიპზე.  ვურჩევთ რიცხვს, რომელიც 5 სტანდარტულ გადახრაზე დაბალი არ არის."
 
@@ -7589,6 +7585,10 @@ msgstr "ჟურნალის ბოლოს განახლება"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "ჟურნალის მნახველის პარამეტრები"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11635,6 +11635,14 @@ msgid "Selected"
 msgstr "არჩეული"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "რეგულარული გამოსახულება \"%s\" არასწორია. შეცდომა: %s"
@@ -14983,6 +14991,10 @@ msgid "Choose what type of domain this is."
 msgstr "აირჩიეთ, რა ტიპისაა ეს დომენი."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "დააჭირეთ 'გაგრძელებას' შემდეგი მომხმარებელთა დომენის წასაშლელად."
@@ -15076,6 +15088,10 @@ msgstr "არაფერია არჩეული"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "პროტოკოლის ვერსია, რომელსაც სერვერი მხარს უჭერს."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

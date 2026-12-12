@@ -10,7 +10,7 @@ cmd_exec	./cli/float_rrdfiles.php:677	    return proc_open($args, array(0 => STD
 cmd_exec	./cli/push_out_hosts.php:51	    passthru($command, $exit_code);
 cmd_exec	./cli/splice_rrd.php:227	$response = shell_exec($rrdtool);
 cmd_exec	./cli/update_heartbeat.php:272	            $result = exec($command, $output, $return_code);
-cmd_exec	./lib/database.php:2796	    $process = proc_open(trim($cmd_string), $descriptors, $pipes, null, $env);
+cmd_exec	./lib/database.php:2826	    $process = proc_open(trim($cmd_string), $descriptors, $pipes, null, $env);
 cmd_exec	./lib/dsstats.php:1111	    $process = proc_open($command, $fds, $pipes);
 cmd_exec	./lib/functions.php:2601	                $output = shell_exec($script_path);
 cmd_exec	./lib/functions.php:2619	                    $output = shell_exec($php . ' -q ' . $script);
@@ -293,7 +293,7 @@ dynamic_include	./lib/data_query.php:93	    include_once($config['library_path']
 dynamic_include	./lib/data_query.php:94	    include_once($config['library_path'] . '/api_data_source.php');
 dynamic_include	./lib/data_query.php:95	    include_once($config['library_path'] . '/utility.php');
 dynamic_include	./lib/data_query.php:970	    include_once($config['library_path'] . '/snmp.php');
-dynamic_include	./lib/database.php:291	        include($config['base_path'] . '/include/config.php');
+dynamic_include	./lib/database.php:289	        include($config['base_path'] . '/include/config.php');
 dynamic_include	./lib/dsstats.php:1014	        include_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./lib/dsstats.php:1058	        include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/export.php:447		include_once($config['library_path'] . '/vdef.php');
@@ -355,10 +355,10 @@ dynamic_include	./lib/rrd.php:2812	    include_once($config['library_path'] . '/
 dynamic_include	./lib/rrd.php:2813	    include_once($config['library_path'] . '/boost.php');
 dynamic_include	./lib/rrd.php:2814	    include_once($config['library_path'] . '/xml.php');
 dynamic_include	./lib/rrd.php:2815	    include($config['include_path'] . '/global_arrays.php');
-dynamic_include	./lib/rrd.php:4041	        include($rrdtheme);
-dynamic_include	./lib/rrd.php:4111	    include($rrdtheme);
-dynamic_include	./lib/rrd.php:4718	    include_once($config['library_path'] . '/time.php');
-dynamic_include	./lib/rrd.php:5627	        include($themefile);
+dynamic_include	./lib/rrd.php:4045	        include($rrdtheme);
+dynamic_include	./lib/rrd.php:4115	    include($rrdtheme);
+dynamic_include	./lib/rrd.php:4722	    include_once($config['library_path'] . '/time.php');
+dynamic_include	./lib/rrd.php:5631	        include($themefile);
 dynamic_include	./lib/rrdcheck.php:771	        include_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./lib/rrdcheck.php:802	        include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/snmp.php:33	    include_once($config['include_path'] . '/vendor/phpsnmp/extension.php');

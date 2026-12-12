@@ -26,10 +26,12 @@ final readonly class SettingsSubmission
 
     /**
      * @param \Closure(string): bool $local whether a Paths value stays on this collector (is_remote_path_setting())
+     * @param \Closure(string): bool $usableRegex whether an expression can be applied as written, with its own delimiters (is_usable_regex($value, ''))
      */
     public function __construct(
         private SettingsPaths $paths,
         private \Closure $local,
+        private \Closure $usableRegex,
     ) {}
 
     /**
@@ -64,6 +66,10 @@ final readonly class SettingsSubmission
                 case $field->kind() === 'section' || $field->kind() === 'fixed' || $field->kind() === 'hidden':
                     // Nothing to save: spacers carry no value, and rows the page
                     // only displays keep what is stored.
+                    break;
+                case $field->regex && $value !== '' && !($this->usableRegex)($value):
+                    // A field flagged 'regex' is applied as written, whatever its control; one that cannot be used is not saved.
+                    $refuse(SettingsChange::INPUT, $name);
                     break;
                 case $field->method === 'checkbox' && $field->locked:
                     // A locked box is already on and stays as stored.

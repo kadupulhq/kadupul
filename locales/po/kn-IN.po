@@ -6543,10 +6543,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "ಇಷ್ಟು ನಿಮಿಷಗಳ ನಂತರ ಖಾತೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅನ್‌ಲಾಕ್ ಮಾಡಲಾಗುತ್ತದೆ.  ಸರಿಯಾದ ಗುಪ್ತಪದವನ್ನು ನಮೂದಿಸಿದರೂ, ಈ ಸಮಯ ಮಿತಿ ಪೂರೈಸುವವರೆಗೆ ಖಾತೆ ಅನ್‌ಲಾಕ್ ಆಗುವುದಿಲ್ಲ.  ಗರಿಷ್ಠ 1440 ನಿಮಿಷಗಳು (1 ದಿನ)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "ಈ ರೆಜೆಕ್ಸ್‌ಗೆ ಹೊಂದುವ ಯಾವುದೇ ಸ್ಟ್ರಿಂಗ್‌ಗಳನ್ನು ಬಳಕೆದಾರ ಪ್ರದರ್ಶನದಿಂದ ಹೊರಗಿಡಲಾಗುತ್ತದೆ.  <strong>ಉದಾಹರಣೆಗೆ, 'Admin' ಅಥವಾ 'Login' ಪದಗಳನ್ನು ಒಳಗೊಂಡ ಎಲ್ಲಾ ಲಾಗ್ ಸಾಲುಗಳನ್ನು ಹೊರಗಿಡಲು ಬಯಸಿದರೆ ನೀವು '(Admin || Login)' ಎಂದು ಟೈಪ್ ಮಾಡುತ್ತೀರಿ</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "ಸರಾಸರಿಗಿಂತ ಇಷ್ಟು ಪ್ರಮಾಣಿತ ವಿಚಲನಗಳಷ್ಟು ಹೆಚ್ಚಿರುವ ಯಾವುದೇ ಮೌಲ್ಯವನ್ನು ಹೊರಗಿಡಲಾಗುತ್ತದೆ.  ಉತ್ತಮ ಸಂಖ್ಯೆಯು ಕಾರ್ಯನಿರ್ವಹಿಸಬೇಕಾದ ಡೇಟಾದ ಪ್ರಕಾರವನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ.  5 ಪ್ರಮಾಣಿತ ವಿಚಲನಗಳಿಗಿಂತ ಕಡಿಮೆಯಿಲ್ಲದ ಸಂಖ್ಯೆಯನ್ನು ನಾವು ಶಿಫಾರಸು ಮಾಡುತ್ತೇವೆ."
 
@@ -7589,6 +7585,10 @@ msgstr "ಲಾಗ್ ಟೈಲ್ ರಿಫ್ರೆಶ್"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "ಲಾಗ್ ವೀಕ್ಷಕ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11635,6 +11635,14 @@ msgid "Selected"
 msgstr "ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "ನಿಯಮಿತ ಅಭಿವ್ಯಕ್ತಿ \"%s\" ಅಮಾನ್ಯವಾಗಿದೆ. ದೋಷ: %s"
@@ -14983,6 +14991,10 @@ msgid "Choose what type of domain this is."
 msgstr "ಇದು ಯಾವ ಪ್ರಕಾರದ ಡೊಮೇನ್ ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "ಕೆಳಗಿನ ಬಳಕೆದಾರ ಡೊಮೇನ್ ಅನ್ನು ಅಳಿಸಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
@@ -15076,6 +15088,10 @@ msgstr "ಯಾವುದನ್ನೂ ಆಯ್ಕೆಮಾಡಿಲ್ಲ"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "ಸರ್ವರ್ ಬೆಂಬಲಿಸುವ ಪ್ರೋಟೋಕಾಲ್ ಆವೃತ್ತಿ."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."

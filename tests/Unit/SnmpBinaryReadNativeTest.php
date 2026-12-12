@@ -116,8 +116,9 @@ test('native binary SNMP readers preserve execution and caller-specific output c
         $arguments = array('-O', $options, '-c', 'ordinary community', '-v', '2c', '-t', '2', '-r', '2', '--', 'udp6:[2001:db8::1]:1161', '.1.3.6.1');
         expect($actual['commands'])->toBe(array($arguments))->and($actual['reads'])->toBe(array($index === 2 ? 'path_snmpgetnext' : 'path_snmpget'));
         if ($session) {
-            $logged = implode(' ', array_map('escapeshellarg', array('<owned-binary>', ...$arguments)));
-            expect($actual['debug'])->toBe(array(array('data_query', 'SNMP Command is: ' . $logged)));
+            $logged = implode(' ', array_map(static fn(string $argument): string => $argument === 'ordinary community' ? '********' : escapeshellarg($argument), array('<owned-binary>', ...$arguments)));
+            expect($actual['debug'])->toBe(array(array('data_query', 'SNMP Command is: ' . $logged)))
+                ->and($actual['debug'][0][1])->not->toContain('ordinary community');
         } else {
             expect($actual['debug'])->toBe(array());
         }
@@ -134,3 +135,20 @@ test('native binary SNMP readers preserve execution and caller-specific output c
     'hex output flags' => array(array("Hex-STRING: 00 11 22 33 44 55\n", 3, 2, array('00:11:22:33:44:55', 'Hex-STRING: 00 11 22 33 44 55', '00:11:22:33:44:55'))),
     'unsupported version never executes' => array(array("unused\n", 1, 4, array(null, null, null))),
 ))->with(array('without session' => false, 'with session' => true));
+
+test('the SNMP debug command line hides the community and the v3 passphrases', function () {
+    $root = dirname(__DIR__, 2);
+    require_once $root . '/tests/Helpers/PhpSource.php';
+    $source = file_get_contents($root . '/lib/snmp.php');
+    expect($source)->toBeString();
+    if (!function_exists('Kadupul\\Tests\\SnmpBinaryReadNative\\logString')) {
+        eval('namespace Kadupul\\Tests\\SnmpBinaryReadNative; function cacti_escapeshellarg($value) { return escapeshellarg((string) $value); } '
+            . str_replace('function cacti_snmp_command_log_string(', 'function logString(', test_php_function_source($source, 'cacti_snmp_command_log_string'))); // nosemgrep: php.lang.security.eval-use.eval-use
+    }
+    $logged = logString(array('/usr/bin/snmpget', '-O', 'fntevU', '-u', 'operator', '-l', 'authPriv', '-a', 'SHA', '-A', 'auth secret', '-X', 'privacy secret', '-x', 'AES', '-c', 'community secret', '-v', '3', 'udp:192.0.2.1:161', '.1.3.6.1'));
+
+    expect($logged)->not->toContain('auth secret')
+        ->and($logged)->not->toContain('privacy secret')
+        ->and($logged)->not->toContain('community secret')
+        ->and($logged)->toBe("'/usr/bin/snmpget' '-O' 'fntevU' '-u' 'operator' '-l' 'authPriv' '-a' 'SHA' '-A' ******** '-X' ******** '-x' 'AES' '-c' ******** '-v' '3' 'udp:192.0.2.1:161' '.1.3.6.1'");
+});

@@ -6578,10 +6578,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "חשבון ישוחרר מנעילה באופן אוטומטי לאחר מספר דקות זה. גם אם הוזנה הסיסמה הנכונה, נעילת החשבון לא תוסר עד שיעבור פרק זמן זה. מקסימום 1440 דקות (יום אחד)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "כל מחרוזות התואמות את הביטוי הרגולרי הזה לא ייכללו בתצוגת המשתמש. <strong>לדוגמה, אם ברצונך לא לכלול את כל שורות היומן הכוללות את המילים 'מנהל' או 'התחברות', עליך להקליד '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "כל ערך שהוא זה סטיות תקן רבות מעל הממוצע לא ייכללו. מספר טוב יהיה תלוי בסוג הנתונים להיות מופעל על. אנו ממליצים על מספר לא קטן מ -5 סטיות תקן."
 
@@ -7624,6 +7620,10 @@ msgstr "התחבר זנב רענון"
 #: include/global_settings.php
 msgid "Log Viewer Settings"
 msgstr "הגדרות תצוגת יומן"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Logging"
@@ -11670,6 +11670,14 @@ msgid "Selected"
 msgstr "נבחר"
 
 #: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/html_utility.php
 #, php-format
 msgid "The regular expression \"%s\" is not valid. Error is %s"
 msgstr "מונח החיפוש \" %s\" אינו חוקי. השגיאה היא %s"
@@ -15026,6 +15034,10 @@ msgid "Choose what type of domain this is."
 msgstr "בחר איזה סוג של דומיין זה."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "לחץ על 'המשך' כדי למחוק את דומיין המשתמשים הבא."
@@ -15129,6 +15141,10 @@ msgstr "לא נבחר"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "גרסת פרוטוקול כי השרת תומך."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
