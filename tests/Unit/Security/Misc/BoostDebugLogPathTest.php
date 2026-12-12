@@ -62,7 +62,7 @@ function boost_log_settings_save(string $value): array
             public function exists(string $path): bool { return false; }
         };
         $field = new \Kadupul\Platform\Domain\Settings\SettingsField("path_boost_log", "filepath", "Boost debug log", "", "", "");
-        $change = (new \Kadupul\Platform\Domain\Settings\SettingsSubmission($paths, static fn(): bool => false))->evaluate(array($field), array("path_boost_log" => $value), "");
+        $change = (new \Kadupul\Platform\Domain\Settings\SettingsSubmission($paths, static fn(): bool => false, static fn(): bool => true))->evaluate(array($field), array("path_boost_log" => $value), "");
         print json_encode(array(
             "calls" => array(
                 "saved" => array_map(static fn(array $write): array => array($write["name"], $write["value"]), $change->writes),
