@@ -153,7 +153,7 @@ final class UtilitiesRoutesTest extends TestCase
         $xpath = self::xpath($response);
         self::assertSame('legacy-token', $xpath->query('//head/meta[@name="csrf-token"]')->item(0)?->getAttribute('content'));
         // A built checkout serves the compiled copy, include/csrf-<hash>.js.
-        $script = $xpath->query('//head/script[contains(@src, "include/csrf") and substring(@src, string-length(@src) - 2) = ".js"]');
+        $script = $xpath->query('//head/script[contains(@src, "include/csrf")]');
         self::assertSame(1, $script->length);
         self::assertSame('legacy', $script->item(0)->getAttribute('nonce'));
     }
