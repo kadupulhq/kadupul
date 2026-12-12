@@ -128,4 +128,48 @@ final class ExplicitMembershipConnectionTest extends TestCase
         \auth_membership_finish($unit, true);
         self::assertFalse($this->default->inTransaction());
     }
+
+    public function testMysqlMembershipAdmitsThePolicyTableAndRefusesUnlistedOrShadowedTables(): void
+    {
+        $dsn = getenv('KADUPUL_TEST_MYSQL_DSN');
+        if (!$dsn) {
+            self::markTestSkipped('KADUPUL_TEST_MYSQL_DSN is required for the MySQL membership table checks.');
+        }
+        $user = getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ?: (getenv('KADUPUL_TEST_MYSQL_USER') ?: 'root');
+        $password = getenv('KADUPUL_TEST_MYSQL_ADMIN_PASSWORD') ?: (getenv('KADUPUL_TEST_MYSQL_PASSWORD') ?: '');
+        $schema = 'membership_tables_' . bin2hex(random_bytes(8));
+        $administrator = new \PDO($dsn, $user, $password, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
+        $administrator->exec('CREATE DATABASE `' . $schema . '`');
+        try {
+            $database = new \PDO(preg_replace('/;dbname=[^;]*/', '', $dsn) . ';dbname=' . $schema, $user, $password, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_SILENT]);
+            $sql = file_get_contents(dirname(__DIR__, 2) . '/cacti.sql');
+            self::assertIsString($sql);
+            self::assertSame(1, preg_match('/^CREATE TABLE `?user_auth_two_factor_policy`? \(.*?\n\s*\) ENGINE=[^;]*;/ms', $sql, $match));
+            self::assertNotFalse($database->exec($match[0]));
+            self::assertNotFalse($database->exec('CREATE TABLE user_log (username VARCHAR(50) NOT NULL) ENGINE=InnoDB'));
+
+            $unit = \auth_membership_begin(['user_auth_two_factor_policy'], $database);
+            self::assertTrue($database->inTransaction());
+            \auth_membership_finish($unit, true);
+
+            $this->assertMembershipRefused($database, ['user_log'], 'Unsupported membership table');
+            // A temporary table of the same name would take this session's writes out of the transaction.
+            self::assertNotFalse($database->exec('CREATE TEMPORARY TABLE user_auth_two_factor_policy (group_id INT UNSIGNED NOT NULL) ENGINE=InnoDB'));
+            $this->assertMembershipRefused($database, ['user_auth_two_factor_policy'], 'Membership changes require persistent InnoDB tables');
+        } finally {
+            $administrator->exec('DROP DATABASE `' . $schema . '`');
+        }
+    }
+
+    /** @param list<string> $tables */
+    private function assertMembershipRefused(\PDO $database, array $tables, string $message): void
+    {
+        try {
+            \auth_membership_begin($tables, $database);
+            self::fail('The membership unit began on ' . implode(', ', $tables) . '.');
+        } catch (\RuntimeException $error) {
+            self::assertSame($message, $error->getMessage());
+        }
+        self::assertFalse($database->inTransaction());
+    }
 }

@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "অনেক বেশি লগইন প্রচেষ্টা হয়েছে। {count, plural, one {{number} মিনিট} other {{number} মিনিট}} অপেক্ষা করে আবার চেষ্টা করুন।"
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "অনেক বেশি কোড দেওয়া হয়েছে। {count, plural, one {{number} মিনিট} other {{number} মিনিট}} অপেক্ষা করে আবার চেষ্টা করুন।"

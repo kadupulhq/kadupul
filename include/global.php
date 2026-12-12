@@ -183,16 +183,8 @@ $colors = array();
 /* this should be auto-detected, set it manually if needed */
 $config['cacti_server_os'] = (strstr(PHP_OS, 'WIN')) ? 'win32' : 'unix';
 
-if (!empty($path_csrf_secret)) {
-    $config['path_csrf_secret'] = $path_csrf_secret;
-}
-
 if (isset($auth_login_timing_floor_ms)) {
     $config['auth_login_timing_floor_ms'] = $auth_login_timing_floor_ms;
-}
-
-if (!empty($path_csrf_web_root)) {
-    $config['path_csrf_web_root'] = $path_csrf_web_root;
 }
 
 /* built-in snmp support */
@@ -559,12 +551,20 @@ include_once($config['library_path'] . '/poller.php');
 include_once($config['library_path'] . '/snmpagent.php');
 include_once($config['library_path'] . '/aggregate.php');
 include_once($config['library_path'] . '/api_automation.php');
-include_once($config['include_path'] . '/csrf.php');
 include_once($config['include_path'] . '/vendor/autoload.php');
+include_once($config['include_path'] . '/csrf.php');
 include_once($config['include_path'] . '/request_profile.php');
 kadupul_register_request_profile();
 
+/* Refuse an unsafe web request without a valid CSRF token before any page code or session write. */
+kadupul_csrf_enforce();
+
 if ($config['is_web']) {
+    /* Buffer the whole response, as csrf-magic's rewriting buffer did. Pages
+     * still send headers after their markup has started, such as the
+     * permission_denied.php redirect in graph_view.php or a session cookie. */
+    ob_start();
+
     /* raise a message and perform a page refresh if we've changed modes */
     if ($config['poller_id'] > 1) {
         if (isset($_SESSION['connection_mode'])) {

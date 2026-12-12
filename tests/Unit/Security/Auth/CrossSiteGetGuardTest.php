@@ -24,6 +24,7 @@ foreach (json_decode($argv[4], true) as $name => $value) {
 parse_str($argv[3], $_REQUEST);
 register_shutdown_function(function () { echo http_response_code() ?: 200; $GLOBALS['nativeChildCoverageMarkers'][] = 'response-status-readback'; });
 require $argv[1] . '/lib/html_utility.php';
+require $argv[1] . '/include/vendor/autoload.php';
 require $argv[1] . '/include/csrf.php';
 cacti_require_post_actions(array('save', 'update_data', 'changepassword'));
 if (function_exists('csrf_refuse_cross_site_actions')) {
@@ -71,10 +72,10 @@ function cross_site_bootstrap_run(array $headers, string $query): array
             file_put_contents($directory . '/include/' . $module . '.php', '<?php');
         }
         file_put_contents($directory . '/include/global_constants.php', '<?php require ' . var_export($root . '/include/global_constants.php', true) . ';');
-        file_put_contents($directory . '/include/vendor/autoload.php', '<?php');
+        // The real include/csrf.php builds Symfony's token manager from the Composer autoloader.
+        file_put_contents($directory . '/include/vendor/autoload.php', '<?php require ' . var_export($root . '/include/vendor/autoload.php', true) . ';');
         file_put_contents($directory . '/include/request_profile.php', '<?php function kadupul_register_request_profile(): void {}');
         // The actual CSRF implementation and its dependencies are retained.
-        symlink($root . '/include/vendor/csrf', $directory . '/include/vendor/csrf');
         file_put_contents($directory . '/include/csrf.php', '<?php require ' . var_export($root . '/include/csrf.php', true) . ';');
         $program = <<<'PHP'
 $scenario = array('force' => '');
@@ -101,7 +102,6 @@ PHP;
         child_coverage_collect($coverage_dir);
         return array('stdout' => $output, 'stderr' => $error);
     } finally {
-        unlink($directory . '/include/vendor/csrf');
         $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
         foreach ($files as $file) {
             $file->isDir() ? rmdir($file->getPathname()) : unlink($file->getPathname());
@@ -134,6 +134,9 @@ test('a cross-site GET cannot run a state-changing action', function (string $qu
     'table purge' => array('action=purge', array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
     'table purge, foreign Origin' => array('action=purge', array('HTTP_ORIGIN' => 'https://attacker.example.net')),
     'rule quick edit' => array('action=qedit&id=1&name=x', array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
+    'spike removal save' => array('action=spikesave&local_graph_id=1', array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
+    'tree branch expand state' => array('hide=1&branch_id=3', array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
+    'tree branch expand state, foreign Origin' => array('action=tree_content&hide=0&branch_id=3', array('HTTP_ORIGIN' => 'https://attacker.example.net')),
 ));
 
 test('a state-changing action by a method other than GET or POST is refused', function (string $method) {
@@ -152,6 +155,8 @@ test('same-origin and header-less GET requests still reach the page', function (
     'own Referer with port' => array('action=unlock&id=1', array('HTTP_REFERER' => 'https://kadupul.example.com:8443/tree.php')),
     'own Origin' => array('action=item_remove&id=1', array('HTTP_ORIGIN' => 'https://KADUPUL.example.com')),
     'same-origin table purge' => array('action=purge', array('HTTP_SEC_FETCH_SITE' => 'same-origin')),
+    'same-origin spike removal save' => array('action=spikesave&local_graph_id=1', array('HTTP_SEC_FETCH_SITE' => 'same-origin')),
+    'same-origin tree branch expand state' => array('hide=1&branch_id=3', array('HTTP_SEC_FETCH_SITE' => 'same-origin')),
     'own Referer rule quick edit' => array('action=qedit&id=1', array('HTTP_REFERER' => 'https://kadupul.example.com/automation_graph_rules.php')),
     'read-only action cross-site' => array('action=edit&id=1', array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
     'bulk confirmation page cross-site' => array('action=actions', array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
@@ -198,6 +203,7 @@ function remote_collector_logout_run(string $page, string $method, array $header
             . '$_SESSION = array("sess_user_id" => 42);' . "\n"
             . '$GLOBALS["events"] = array();' . "\n"
             . 'require ' . var_export($root . '/lib/html_utility.php', true) . ';' . "\n"
+            . 'require ' . var_export($root . '/include/vendor/autoload.php', true) . ';' . "\n"
             . 'require ' . var_export($root . '/include/csrf.php', true) . ';' . "\n"
             . 'function api_plugin_hook($name) { $GLOBALS["events"][] = $name; }' . "\n"
             . 'function clear_auth_cookie() { $GLOBALS["events"][] = "clear_auth_cookie"; }' . "\n"

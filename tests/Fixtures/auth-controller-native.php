@@ -16,7 +16,7 @@ $mode = $scenario['mode'] ?? 'login';
 define('CACTI_LOCALE', 'en-US');
 require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
 if (isset($argv[3])) {
-    $coverageSources = array('tests/Unit/Security/Auth/AuthControllerNativeCoverageTest.php', 'composer.lock', 'tests/composer.lock', 'include/vendor/csrf/csrf-magic.php', 'tests/Fixtures/auth-controller-native.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/auth.php', 'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php', 'src/IdentityAccess/Application/Port/LocalCredentials.php', 'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeLocalCredentials.php', 'src/IdentityAccess/Application/Port/LocalLoginPolicy.php', 'src/IdentityAccess/Application/Command/ApplyLocalLoginPolicy.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php', 'src/IdentityAccess/Domain/PasswordComplexity.php', 'src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php', 'src/IdentityAccess/Application/Port/AccountLockoutStatus.php', 'src/IdentityAccess/Application/Query/IsAccountLocked.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php', 'src/IdentityAccess/Application/Command/TransitionAuthenticationSession.php', 'src/IdentityAccess/Application/Port/AuthenticationTransitionAccounts.php', 'src/IdentityAccess/Application/Port/AuthenticationTransitionSession.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationTransitionAccounts.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationTransitionSession.php', 'auth_login.php', 'src/IdentityAccess/Infrastructure/Symfony/LoginPageRenderer.php', 'templates/identity_access/login.html.twig', 'config/services.yaml', 'auth_changepassword.php', 'logout.php', 'src/Platform/Infrastructure/Symfony/LegacyLogoutPage.php', 'src/Platform/Infrastructure/Symfony/NativeLogoutPage.php', 'src/Platform/Infrastructure/Symfony/Controller/LogoutMessageController.php', 'templates/platform/logout_message.html.twig', 'lib/ldap.php', 'include/global_constants.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
+    $coverageSources = array('tests/Unit/Security/Auth/AuthControllerNativeCoverageTest.php', 'composer.lock', 'tests/composer.lock', 'include/csrf.php', 'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php', 'src/Platform/Application/Port/RequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php', 'tests/Fixtures/auth-controller-native.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/auth.php', 'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php', 'src/IdentityAccess/Application/Port/LocalCredentials.php', 'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeLocalCredentials.php', 'src/IdentityAccess/Application/Port/LocalLoginPolicy.php', 'src/IdentityAccess/Application/Command/ApplyLocalLoginPolicy.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php', 'src/IdentityAccess/Domain/PasswordComplexity.php', 'src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php', 'src/IdentityAccess/Application/Port/AccountLockoutStatus.php', 'src/IdentityAccess/Application/Query/IsAccountLocked.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php', 'src/IdentityAccess/Application/Command/TransitionAuthenticationSession.php', 'src/IdentityAccess/Application/Port/AuthenticationTransitionAccounts.php', 'src/IdentityAccess/Application/Port/AuthenticationTransitionSession.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationTransitionAccounts.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationTransitionSession.php', 'auth_login.php', 'src/IdentityAccess/Infrastructure/Symfony/LoginPageRenderer.php', 'templates/identity_access/login.html.twig', 'config/services.yaml', 'auth_changepassword.php', 'logout.php', 'src/Platform/Infrastructure/Symfony/LegacyLogoutPage.php', 'src/Platform/Infrastructure/Symfony/NativeLogoutPage.php', 'src/Platform/Infrastructure/Symfony/Controller/LogoutMessageController.php', 'templates/platform/logout_message.html.twig', 'lib/ldap.php', 'include/global_constants.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
     $GLOBALS['nativeCoverageEvidence'] = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/auth-controller-native.php', $argv[1], $coverageSources);
 }
 chdir($directory);
@@ -281,6 +281,10 @@ if (isset($argv[3])) {
     define('AUTH_CONTROLLER_TEST_COVERAGE', true);
     require __DIR__ . '/rrd-process-coverage.php';
 }
+// The real CSRF implementation decides: session-bound tokens, the login token
+// and the Sec-Fetch-Site rule come from include/csrf.php.
+require $root . '/include/vendor/autoload.php';
+require $root . '/include/csrf.php';
 require $root . '/lib/auth.php';
 ob_start();
 register_shutdown_function(static function () use ($db, $mode) {
@@ -312,26 +316,16 @@ if ($mode === 'logout') {
     if (isset($scenario['site'])) {
         $_SERVER['HTTP_SEC_FETCH_SITE'] = $scenario['site'];
     }
-    // include/csrf.php is not loaded here; mirror its Sec-Fetch-Site rule.
-    // Without the header the fixture has no Origin or Referer, so it is false.
-    function csrf_request_is_same_origin()
-    {
-        return strtolower(trim($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '')) === 'same-origin';
-    }
-    function csrf_startup()
-    {
-        csrf_conf('secret', bin2hex(random_bytes(32)));
-        csrf_conf('rewrite', false);
-        csrf_conf('defer', true);
-        csrf_conf('allow-ip', false);
-        csrf_conf('expires', 7200);
-    }
-    require $root . '/include/vendor/csrf/csrf-magic.php';
     $token = $scenario['csrf'] ?? 'valid';
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && $token !== 'missing') {
-        $_POST['__csrf_magic'] = match ($token) {
-            'valid' => csrf_get_tokens(),
-            'expired' => 'sid:' . csrf_hash(session_id(), time() - 7201),
+        $_POST['_csrf_token'] = match ($token) {
+            'valid' => kadupul_csrf_token(),
+            // A token that the session no longer holds, as after a login rotates it.
+            'expired' => (static function (): string {
+                $old = kadupul_csrf_token();
+                kadupul_csrf_reset();
+                return $old;
+            })(),
             default => 'invalid',
         };
     }

@@ -22,19 +22,18 @@ final class CsrfFailureSessionRotationTest extends TestCase
     // Runs in a child process: one request signs in and stores its session,
     // the next posts a logout with an expired token to the configured callback.
     // argv: repository root, session engine, scratch directory for the files
-    // engine, the CSRF secret and the result.
+    // engine and the result.
     private const CHILD = <<<'PHP'
 [, $root, $engine, $scratch] = $argv;
 $config = ['base_path' => $root, 'library_path' => $root . '/lib', 'include_path' => $root . '/include',
-    'url_path' => '/kadupul/', 'is_web' => true, 'proxy_headers' => [], 'path_csrf_web_root' => $root,
-    'path_csrf_secret' => $scratch . '/secret.php', 'config_options_array' => ['log_verbosity' => 0, 'selective_debug' => '']];
+    'url_path' => '/kadupul/', 'is_web' => true, 'proxy_headers' => [], 'config_options_array' => ['log_verbosity' => 0, 'selective_debug' => '']];
 $database_total_queries = 0;
+require $root . '/include/vendor/autoload.php';
 require $root . '/include/global_constants.php';
 require $root . '/lib/functions.php';
 require $root . '/lib/html_utility.php';
 function __($message) { return $message; }
 $messages = ['csrf_timeout' => ['message' => 'Session expired', 'type' => 'error']];
-file_put_contents($config['path_csrf_secret'], '<?php $secret = ' . var_export(str_repeat('c', 64), true) . ';');
 $_SERVER['REMOTE_ADDR'] = '127.0.0.1';
 $_SERVER['SERVER_NAME'] = 'example.test';
 $_SERVER['SERVER_PORT'] = 80;
@@ -71,19 +70,17 @@ $_SESSION = ['sess_user_id' => 42, 'sess_user_credential' => str_repeat('a', 64)
 session_write_close();
 $before = $stored($previous);
 
-// The logout POST, arriving with that identifier and an expired token. The
-// library checks POSTs as it loads, so it loads first and the request becomes
-// a POST once the token can be computed.
-$_SERVER['REQUEST_METHOD'] = 'GET';
+// The logout POST, arriving with that identifier and a token that the session
+// no longer holds, as after a login elsewhere replaced it.
+$_SERVER['REQUEST_METHOD'] = 'POST';
 $_SERVER['REQUEST_URI'] = '/kadupul/logout.php';
 $_GET = [];
-$_POST = [];
 session_id($previous);
 session_start();
 require $root . '/include/csrf.php';
-csrf_conf('log_file', $scratch . '/csrf.log');
-$_SERVER['REQUEST_METHOD'] = 'POST';
-$_POST = ['action' => '', '__csrf_magic' => 'sid:' . csrf_hash($previous, time() - $GLOBALS['csrf']['expires'] - 3600)];
+$expired = kadupul_csrf_token();
+kadupul_csrf_reset();
+$_POST = ['action' => '', '_csrf_token' => $expired];
 
 register_shutdown_function(static function () use ($previous, $before, $stored, $engine, $schema, $scratch): void {
     $current = session_id();
@@ -109,7 +106,7 @@ register_shutdown_function(static function () use ($previous, $before, $stored, 
     // The callback's redirect discards page output, so report through a file.
     file_put_contents($scratch . '/result.json', json_encode($result, JSON_THROW_ON_ERROR));
 });
-csrf_check();
+kadupul_csrf_enforce();
 PHP;
 
     public static function engines(): iterable

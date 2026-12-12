@@ -128,15 +128,16 @@ $disable_log_rotation = false;
 //$php_snmp_support = false;
 
 /**
- * Optional parameter to define the path of the csrf_secret.php path.  This
- * variable is for packagers who wish to specify an alternate location of
- * the CSRF secret file. The file must be outside every served document root.
- * For CLI rotation/installation or web requests without DOCUMENT_ROOT, configure the trusted served root below;
- * external file use fails closed when that root cannot be established.
+ * The key file that encrypts second-factor (TOTP) secrets. It must be outside
+ * the installation and every served document root, readable only by the web
+ * server account (mode 0600), and the same file on the primary and on every
+ * remote collector that serves the web interface. The installer and the
+ * upgrade create it when it is missing; without it the second factor fails
+ * closed. Rotate it with: php bin/console kadupul:security:two-factor-key rotate
+ * Default: /etc/kadupul/two-factor.key
  */
 
-//$path_csrf_secret = '/etc/kadupul/csrf-secret.php';
-//$path_csrf_web_root = '/var/www/html';
+//$path_two_factor_key = '/etc/kadupul/two-factor.key';
 
 /**
  * Minimum complete local-login duration in milliseconds. Default: 1000.

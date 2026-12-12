@@ -118,11 +118,13 @@ final class UtilitiesRoutesTest extends TestCase
         $forms = $xpath->query('//main//form[@method="post"]');
         self::assertSame(2, $forms->length);
         self::assertSame('/monitoring/plugins/demo/tool.php', $forms->item(0)->getAttribute('action'));
-        self::assertSame('legacy-token', $xpath->query('.//input[@name="__csrf_magic"]', $forms->item(0))->item(0)->getAttribute('value'));
+        self::assertSame('legacy-token', $xpath->query('.//input[@name="_csrf_token"]', $forms->item(0))->item(0)->getAttribute('value'));
         self::assertSame(0, $xpath->query('.//input[@name="utility_maintenance[_token]"]', $forms->item(0))->length);
         self::assertSame('/utilities/maintenance/poller-cache', $forms->item(1)->getAttribute('action'));
         self::assertSame(1, $xpath->query('.//input[@name="utility_maintenance[_token]"]', $forms->item(1))->length);
-        self::assertSame(0, $xpath->query('.//input[@name="__csrf_magic"]', $forms->item(1))->length);
+        self::assertSame(0, $xpath->query('.//input[@name="_csrf_token"]', $forms->item(1))->length);
+        // Without plugin markup there are no plugin forms for include/csrf.js to complete.
+        self::assertSame(0, $xpath->query('//meta[@name="csrf-token"] | //script[contains(@src, "include/csrf.js")]')->length);
         self::assertSame('/monitoring/app.php/utilities/system/summary', $xpath->query('//main//a[@class="hyperLink"]')->item(0)->getAttribute('href'));
         // An external POST entry never receives a token; it is shown as text.
         self::assertSame(0, $xpath->query('//main//form[contains(@action, "example.test")] | //main//a[contains(@href, "example.test")]')->length);
@@ -147,6 +149,13 @@ final class UtilitiesRoutesTest extends TestCase
         self::assertStringContainsString('<p id="plugin-before">demo</p>', $html);
         self::assertStringContainsString('<tr id="plugin-after">', $html);
         self::assertStringContainsString('<base href="/monitoring/">', $html);
+        // As the legacy head did, the page token and include/csrf.js reach the plugin's forms, the script under the legacy nonce.
+        $xpath = self::xpath($response);
+        self::assertSame('legacy-token', $xpath->query('//head/meta[@name="csrf-token"]')->item(0)?->getAttribute('content'));
+        // A built checkout serves the compiled copy, include/csrf-<hash>.js.
+        $script = $xpath->query('//head/script[contains(@src, "include/csrf")]');
+        self::assertSame(1, $script->length);
+        self::assertSame('legacy', $script->item(0)->getAttribute('nonce'));
     }
 
     public function testAuthorizationPrecedesEveryReadAndWrite(): void
@@ -435,9 +444,10 @@ final class UtilitiesRoutesTest extends TestCase
             [['text' => 'Data Source Statistics Purged.', 'error' => false]],
             $plugin,
             $plugin === '' ? '' : '<tr id="plugin-after"><td>demo</td></tr>',
-            '__csrf_magic',
+            '_csrf_token',
             'legacy-token',
             self::POLICY,
+            'legacy',
         );
     }
 

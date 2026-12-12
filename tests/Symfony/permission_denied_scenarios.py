@@ -91,7 +91,7 @@ def verify_permission_denied(harness, check, prefix=''):
                 status, body, response = page(session, '/permission_denied.php', headers)
                 check(status == 200 and 'id="denied-fixture"' in body and 'You are not permitted' not in body,
                       'custom_denied reskin replaces the page' + (' before the AJAX answer' if headers else '') + (' under nonce CSP' if mode else ''))
-                check(re.search(r'<form id="denied-fixture-form"[^>]*>.*?name=.__csrf_magic.', body, re.S) is not None,
+                check(re.search(r'<form id="denied-fixture-form"[^>]*>.*?name="__csrf_magic" value="[^"]+"', body, re.S) is not None,
                       'reskinned page forms keep CSRF protection' + (' under nonce CSP' if mode else ''))
                 policy = response.get('Content-Security-Policy', '') + response.get('Content-Security-Policy-Report-Only', '')
                 if mode:

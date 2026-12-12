@@ -1,0 +1,42 @@
+{# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors #}
+{# SPDX-License-Identifier: GPL-3.0-or-later #}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'authentication' %}
+{% block title %}{{ 'Two-Factor Authentication'|trans }}{% endblock %}
+{% block body_attributes %} class="loginBody"{% endblock %}
+{% block page %}
+<div class="loginLeft"></div>
+<div class="loginCenter">
+    <div class="loginArea">
+        <div class="cactiLoginLogo"></div>
+        <h1 class="loginHeading">{{ 'Two-Factor Authentication'|trans }}</h1>
+        {% if challenge %}
+        <div class="loginTitle"><p>{{ 'Add this key to your authenticator application, then enter the six-digit code it shows.'|trans }}</p></div>
+        {% include 'identity_access/security/_two_factor_key.html.twig' %}
+        {% if deadline %}<p>{{ 'You must set this up by %date%.'|trans({'%date%': deadline|date('Y-m-d H:i')}) }}</p>{% endif %}
+        {% else %}
+        <div class="loginTitle"><p>{{ 'Enter the six-digit code from your authenticator application, or one of your recovery codes.'|trans }}</p></div>
+        {% endif %}
+        <form id="two_factor" method="post" action="{{ path('identity_two_factor') }}">
+            <table class="cactiLoginTable" role="presentation">
+                <tr>
+                    <td><label for="code">{{ 'Code'|trans }}</label></td>
+                    <td><input type="text" class="ui-state-default ui-corner-all" id="code" name="code" autocomplete="one-time-code" spellcheck="false" maxlength="32" required></td>
+                </tr>
+                <tr><td colspan="2"><button type="submit" class="ui-button ui-corner-all ui-widget">{{ 'Verify'|trans }}</button></td></tr>
+            </table>
+            <input type="hidden" name="action" value="{{ challenge ? 'enrol' : 'verify' }}">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('two_factor') }}">
+        </form>
+        {% if challenge and deadline %}
+        <form id="two_factor_skip" method="post" action="{{ path('identity_two_factor') }}">
+            <input type="hidden" name="action" value="skip">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('two_factor') }}">
+            <button type="submit" class="ui-button ui-corner-all ui-widget">{{ 'Not now'|trans }}</button>
+        </form>
+        {% endif %}
+        <div class="loginErrors" role="alert">{{ error }}</div>
+    </div>
+</div>
+<div class="loginRight"></div>
+{% endblock %}

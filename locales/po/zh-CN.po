@@ -1044,16 +1044,6 @@ msgstr "注意：Kadupul 守护进程 PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "警告：Kadupul 守护进程 PID["
 
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d Failed."
-msgstr "设置保存到数据采集器 %d 失败."
-
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d skipped due to heartbeat."
-msgstr "由于心跳检测，已跳过将设置保存到数据采集器 %d。"
-
 #: color.php
 msgid "<strong>hex</strong> - The Hex Value"
 msgstr "<strong>十六进制</strong> - 十六进制值"
@@ -10336,6 +10326,16 @@ msgid "Sending Message..."
 msgstr "正在发送消息..."
 
 #: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d Failed."
+msgstr "设置保存到数据采集器 %d 失败."
+
+#: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d skipped due to heartbeat."
+msgstr "由于心跳检测，已跳过将设置保存到数据采集器 %d。"
+
+#: lib/functions.php
 msgid "Success"
 msgstr "成功"
 
@@ -12325,10 +12325,6 @@ msgstr "在Windows 上,您必须按照 <a target='_blank' href='https://dev.mysq
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "在极少数情况下,我们收到了由于代码更改而遇到一些小问题的用户的报告.这些问题是由浏览器保留升级前代码引起的,虽然我们已采取措施尽量减少这种情况,但仍可能发生.如果您需要有关如何清除浏览器缓存的说明, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a>是一个很好的起点."
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "安装完成后，CSRF路径应设置为只读。"
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

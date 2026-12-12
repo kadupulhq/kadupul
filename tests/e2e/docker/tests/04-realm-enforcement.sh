@@ -38,20 +38,22 @@ run_curl() {
     "${DC[@]}" exec -T cacti-master curl -sS -b /tmp/c04.jar -c /tmp/c04.jar "$@"
 }
 
-# GET /index.php to prime the PHP session and collect the CSRF token.
+# GET /index.php to collect the login form's _csrf_token field. The login POST must also
+# carry same-origin evidence (an Origin matching the host, or Sec-Fetch-Site: same-origin).
 run_curl -L -o /tmp/c04_form 'http://127.0.0.1/index.php'
-CSRF=$("${DC[@]}" exec -T cacti-master sh -c "grep -oE 'name=.__csrf_magic. value=\"[^\"]+\"' /tmp/c04_form | head -1 | sed 's|.*value=\"\\([^\"]*\\)\"|\\1|'")
+CSRF=$("${DC[@]}" exec -T cacti-master sh -c "grep -oE 'name=._csrf_token. value=\"[^\"]+\"' /tmp/c04_form | head -1 | sed 's|.*value=\"\\([^\"]*\\)\"|\\1|'")
 if [ -z "$CSRF" ]; then
-    echo "FAIL: could not extract __csrf_magic token from index.php" >&2
+    echo "FAIL: could not extract _csrf_token token from index.php" >&2
     exit 1
 fi
 
 # Authenticate via /index.php (auth_login.php does not load global.php on its own).
 run_curl -o /dev/null \
+    -H "Origin: http://127.0.0.1" \
     --data-urlencode "action=login" \
     --data-urlencode "login_username=lowpriv" \
     --data-urlencode "login_password=cacti-e2e-lowpriv" \
-    --data-urlencode "__csrf_magic=$CSRF" \
+    --data-urlencode "_csrf_token=$CSRF" \
     --data-urlencode "realm=local" \
     'http://127.0.0.1/index.php'
 

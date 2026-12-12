@@ -21,7 +21,7 @@ direct web access to the command directory.
 | Data sources and queries | `add_datasource.php`, `add_data_query.php`, `reorder_data_query.php`, `poller_data_sources_reapply_names.php`, `rebuild_poller_cache.php`, `poller_output_empty.php`, `poller_replicate.php`, `replay_rejected_samples.php` | In progress: `poller_data_sources_reapply_names.php` merged in #1278, `reorder_data_query.php` merged in #1301, `add_data_query.php` merged in #1309, `add_datasource.php` merged in #1312, `rebuild_poller_cache.php` in review, `poller_output_empty.php` in review, `replay_rejected_samples.php` in review |
 | Templates, import and automation | `import_template.php`, `import_package.php`, `repair_templates.php`, `input_whitelist.php`, `apply_automation_rules.php` | Planned |
 | RRD tools | `splice_rrd.php`, `float_rrdfiles.php`, `batchgapfix.php`, `removespikes.php`, `structure_rra_paths.php`, `update_heartbeat.php` | Planned |
-| Miscellaneous | `plugin_manage.php`, `md5sum.php`, `refresh_csrf.php`, `sqltable_to_php.php` | Planned |
+| Miscellaneous | `plugin_manage.php`, `md5sum.php`, `sqltable_to_php.php` | Planned |
 | Install and upgrade | `install_cacti.php`, `upgrade_database.php` | Installer workflow implemented in #1304 with `kadupul:install` and a legacy argument shim; the standalone upgrade utility remains native. The parity harness exercises genuine fresh installation, upgrade, failure and retry paths. |
 | Devices | `add_device.php`, `change_device.php`, `remove_device.php`, `host_update_template.php`, `poller_reindex_hosts.php`, `push_out_hosts.php` | After the open Inventory stack (#288 to #316) merges |
 

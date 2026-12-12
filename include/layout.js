@@ -949,7 +949,9 @@ function applySkin() {
 
 	setupPageTimeout();
 
-	CsrfMagic.end();
+	if (window.kadupulCsrf) {
+		kadupulCsrf.protectForms();
+	}
 
 	setupSpecialKeys();
 
@@ -1058,7 +1060,6 @@ function renderLanguages() {
 				var page  = basename(location.pathname);
 				if (page == 'auth_profile.php') {
 					$.post('auth_profile.php?tab='+currentTab+'&action=update_data', {
-						__csrf_magic: csrfMagicToken,
 						name: name,
 						value: value
 						}, function() {
@@ -1311,7 +1312,6 @@ function makeFiltersResponsive() {
 							hScroll = !hScroll;
 
 							$.post(urlPath + 'auth_profile.php?tab=general&action=update_data', {
-								__csrf_magic: csrfMagicToken,
 								name: 'enable_hscroll',
 								value: hScroll ? 'on':''
 								}, function() {
@@ -2375,9 +2375,9 @@ function cactiPreparePostRequestFromUrl(href) {
 		throw new Error('Refusing to send a CSRF token to a different origin');
 	}
 
-	var fields = [{name: '__csrf_magic', value: csrfMagicToken}];
+	var fields = [{name: '_csrf_token', value: csrfToken}];
 	target.searchParams.forEach(function(value, name) {
-		if (name !== '__csrf_magic') {
+		if (name !== '_csrf_token' && name !== '__csrf_magic') {
 			fields.push({name: name, value: value});
 		}
 	});
@@ -2884,7 +2884,7 @@ function checkFormStatus(href, type, scroll_or_id) {
 				$.each(submitData, function(index, value) {
 					if (typeof formData[index] != 'undefined') {
 						if (formData[index] != value) {
-							if (index == 'settings_sendmail_path' || index == 'rrd_archive' || index == '__csrf_magicSubmit' || index == '__csrf_magic' || index == 'settings_smtp_password' || index == 'settings_smtp_password_confirm') {
+							if (index == 'settings_sendmail_path' || index == 'rrd_archive' || index == '_csrf_token' || index == '__csrf_magic' || index == 'settings_smtp_password' || index == 'settings_smtp_password_confirm') {
 								// Ignore this entry
 							} else if (index.indexOf('[]') > 0) {
 								// Ignore this entry
@@ -3224,7 +3224,7 @@ function stripHeaderSuppression(url) {
 	return url.replace('headercontent=true', '').replace('?&', '?').replace('&&', '&');
 }
 
-/** Submit a logout ('' or an automatic reason) with the current native CSRF binding. */
+/** Submit a logout ('' or an automatic reason) with the page's CSRF token. */
 function submitLogout(action) {
 	if (!['', 'timeout', 'disabled', 'remote'].includes(action)) {
 		return false;
@@ -3238,7 +3238,7 @@ function submitLogout(action) {
 		// so the reason must survive in the query to keep its message.
 		target.searchParams.set('action', action);
 	}
-	if (action === 'timeout' || typeof csrfMagicToken !== 'string' || csrfMagicToken === '') {
+	if (action === 'timeout' || typeof csrfToken !== 'string' || csrfToken === '') {
 		// logout.php ends a timed-out session on this same-origin GET, which
 		// needs no token; an idle page's token has usually expired by then.
 		// Other actions without a token get a fresh confirmation page.
@@ -3249,7 +3249,7 @@ function submitLogout(action) {
 	form.method = 'post';
 	form.action = target.href;
 	form.hidden = true;
-	for (const [name, value] of [['action', action], ['__csrf_magic', csrfMagicToken]]) {
+	for (const [name, value] of [['action', action], ['_csrf_token', csrfToken]]) {
 		const field = document.createElement('input');
 		field.type = 'hidden';
 		field.name = name;
@@ -3685,8 +3685,7 @@ function saveGraphFilter(section) {
 		graph_template_id: $('#graph_template_id').val(),
 		predefined_timespan: $('#predefined_timespan').val(),
 		predefined_timeshift: $('#predefined_timeshift').val(),
-		thumbnails: $('#thumbnails').is(':checked'),
-		__csrf_magic: csrfMagicToken
+		thumbnails: $('#thumbnails').is(':checked')
 		}).done(function(data) {
 			checkForRedirects(data);
 
@@ -3816,8 +3815,7 @@ function refreshGraphTimespanFilter() {
 		rfilter: base64_encode($('#rfilter').val()),
 		date2: $('#date2').val(),
 		predefined_timespan: $('#predefined_timespan').val(),
-		predefined_timeshift: $('#predefined_timeshift').val(),
-		__csrf_magic: csrfMagicToken
+		predefined_timeshift: $('#predefined_timeshift').val()
 	};
 
 	var href = appendHeaderSuppression(graphPage+'?action='+pageAction);
@@ -3842,8 +3840,7 @@ function timeshiftGraphFilterLeft() {
 		date1: $('#date1').val(),
 		date2: $('#date2').val(),
 		predefined_timespan: $('#predefined_timespan').val(),
-		predefined_timeshift: $('#predefined_timeshift').val(),
-		__csrf_magic: csrfMagicToken
+		predefined_timeshift: $('#predefined_timeshift').val()
 	};
 
 	var href = appendHeaderSuppression(graphPage+'?action='+pageAction);
@@ -3868,8 +3865,7 @@ function timeshiftGraphFilterRight() {
 		date1: $('#date1').val(),
 		date2: $('#date2').val(),
 		predefined_timespan: $('#predefined_timespan').val(),
-		predefined_timeshift: $('#predefined_timeshift').val(),
-		__csrf_magic: csrfMagicToken
+		predefined_timeshift: $('#predefined_timeshift').val()
 	};
 
 	var href = appendHeaderSuppression(graphPage+'?action='+pageAction);
@@ -3893,8 +3889,7 @@ function clearGraphTimespanFilter() {
 		date1: $('#date1').val(),
 		date2: $('#date2').val(),
 		predefined_timespan: $('#predefined_timespan').val(),
-		predefined_timeshift: $('#predefined_timeshift').val(),
-		__csrf_magic: csrfMagicToken
+		predefined_timeshift: $('#predefined_timeshift').val()
 	};
 
 	var href = appendHeaderSuppression(graphPage+'?action='+pageAction);
@@ -3934,7 +3929,7 @@ function removeSpikes(method, dryrun, local_graph_id) {
 		url: href,
 		type: 'POST',
 		dataType: 'json',
-		data: { __csrf_magic: csrfMagicToken }
+		data: {}
 	})
 		.done(function(data) {
 			checkForRedirects(data, href);

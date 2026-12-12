@@ -113,6 +113,23 @@ final class ReportPersistenceNativeCoverageTest extends TestCase
         self::assertContains('reports_graph_not_found', $state['messages']);
     }
 
+    public function testLegacyTabAndItemLinksPostThePageToken(): void
+    {
+        $rendered = $this->runReport(array('operation' => 'legacy-item-links'))['rendered'];
+        self::assertStringNotContainsString('csrfMagic', $rendered);
+        self::assertStringNotContainsString('__csrf_magic', $rendered);
+        self::assertStringContainsString('{action:"send", id:7, tab:"items", _csrf_token:csrfToken}', $rendered);
+        // First, middle and last rows: down only, both arrows, up only; each row has its remove link.
+        foreach (array(70 => array('item_movedown'), 71 => array('item_movedown', 'item_moveup'), 72 => array('item_moveup')) as $item => $moves) {
+            foreach (array_merge($moves, array('item_remove')) as $action) {
+                self::assertSame(1, substr_count($rendered, "{action:'" . $action . "', item_id:" . $item . ', id:7, _csrf_token:csrfToken}'), $action . ' ' . $item);
+            }
+        }
+        self::assertSame(2, substr_count($rendered, "action:'item_movedown'"));
+        self::assertSame(2, substr_count($rendered, "action:'item_moveup'"));
+        self::assertStringContainsString('Third &lt;note&gt;', $rendered);
+    }
+
     public function testLegacyPrepareListsOnlyTheActualCurrentUsersReports(): void
     {
         $state = $this->runReport(array('operation' => 'legacy-prepare'));

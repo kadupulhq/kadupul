@@ -3,8 +3,8 @@
     "name": "debounce_claim_notification",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8719,
-        "end_line": 8751,
+        "start_line": 8725,
+        "end_line": 8757,
         "line_count": 33,
         "signature": {
             "parameters": [

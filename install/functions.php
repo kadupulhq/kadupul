@@ -51,18 +51,6 @@ function prime_ldap_tls_default($default)
 }
 
 /** Bind native installation state at the compatibility boundary. */
-function install_create_csrf_secret($file)
-{
-    if (!class_exists(\Kadupul\Platform\Infrastructure\Legacy\InstallerCsrfSecret::class)) {
-        require_once dirname(__DIR__) . '/src/Platform/Infrastructure/Legacy/InstallerCsrfSecret.php';
-    }
-    if (!class_exists(\Kadupul\Platform\Infrastructure\Legacy\NativeInstallerFunctions::class)) {
-        require_once dirname(__DIR__) . '/src/Platform/Infrastructure/Legacy/NativeInstallerFunctions.php';
-    }
-    return (new \Kadupul\Platform\Infrastructure\Legacy\InstallerCsrfSecret(new \Kadupul\Platform\Infrastructure\Legacy\NativeInstallerFunctions()))->create($file);
-}
-
-/** Bind native installation state at the compatibility boundary. */
 function install_test_local_database_connection()
 {
     global $database_type, $database_hostname, $database_username, $database_password, $database_default, $database_type, $database_port, $database_retries, $database_ssl, $database_ssl_key, $database_ssl_cert, $database_ssl_ca;

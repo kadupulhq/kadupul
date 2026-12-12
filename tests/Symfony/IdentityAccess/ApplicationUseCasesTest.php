@@ -12,6 +12,11 @@ namespace Kadupul\Tests\IdentityAccess;
 use Kadupul\IdentityAccess\Application\Command\AuthenticateDirectoryUser;
 use Kadupul\IdentityAccess\Application\Command\AuthenticateLocalUser;
 use Kadupul\IdentityAccess\Application\Command\ChangePassword;
+use Kadupul\IdentityAccess\Domain\AuthenticationLogResult;
+use Kadupul\IdentityAccess\Application\Command\RecordLocalLoginFailure;
+use Kadupul\IdentityAccess\Application\Port\LoginActivity;
+use Kadupul\IdentityAccess\Application\Port\AccountLockoutFailure;
+use Kadupul\IdentityAccess\Application\Port\AccountLockoutStatus;
 use Kadupul\IdentityAccess\Application\Command\DirectoryLoginOutcome;
 use Kadupul\IdentityAccess\Application\Command\LocalAuthenticationResult;
 use Kadupul\IdentityAccess\Application\Command\PasswordChangeResult;
@@ -146,21 +151,69 @@ final class ApplicationUseCasesTest extends TestCase
             }
         };
 
-        $useCase = new ChangePassword($store, $verifier, new PasswordComplexity(), $audit, $clock);
+        $status = $this->createStub(AccountLockoutStatus::class);
+        $status->method('failureLimit')->willReturn(0);
+        $activity = $this->createMock(LoginActivity::class);
+        $activity->expects($this->once())->method('recordAttempt')->with('bob', 0, AuthenticationLogResult::PasswordChange, '192.0.2.4');
+        $useCase = new ChangePassword(
+            $store,
+            $verifier,
+            new PasswordComplexity(),
+            $audit,
+            $clock,
+            new RecordLocalLoginFailure($status, $this->createStub(AccountLockoutFailure::class)),
+            $activity
+        );
 
-        $badCurrent = $useCase(9, 'wrong', 'NewPass2!');
+        $badCurrent = $useCase(9, 'wrong', 'NewPass2!', 'NewPass2!', '192.0.2.4');
         $this->assertSame(PasswordChangeResult::STATUS_CURRENT_PASSWORD_INVALID, $badCurrent->status);
 
-        $weak = $useCase(9, 'OldPass1!', 'weak');
+        $weak = $useCase(9, 'OldPass1!', 'weak', 'weak', '192.0.2.4');
         $this->assertSame(PasswordChangeResult::STATUS_COMPLEXITY_VIOLATION, $weak->status);
 
-        $reused = $useCase(9, 'OldPass1!', 'OldPass1!');
+        $mismatch = $useCase(9, 'OldPass1!', 'StrongPass2!', 'StrongPass3!', '192.0.2.4');
+        $this->assertSame(PasswordChangeResult::STATUS_CONFIRMATION_MISMATCH, $mismatch->status);
+
+        $reused = $useCase(9, 'OldPass1!', 'OldPass1!', 'OldPass1!', '192.0.2.4');
         $this->assertSame(PasswordChangeResult::STATUS_PASSWORD_REUSED, $reused->status);
 
-        $ok = $useCase(9, 'OldPass1!', 'StrongPass2!');
+        $ok = $useCase(9, 'OldPass1!', 'StrongPass2!', 'StrongPass2!', '192.0.2.4');
         $this->assertTrue($ok->isChanged());
         $this->assertNotNull($ok->newGeneration);
         $this->assertNotNull($ok->event);
+    }
+
+    public function testChangePasswordRefusesOnlyTheEarlierPasswordsWithinTheHistoryDepth(): void
+    {
+        $gen = CredentialGeneration::generate();
+        $user = new User(id: 9, username: 'bob', accountRealm: 0, credentialGeneration: $gen, passwordChangeAllowed: true);
+        $store = $this->createMock(PasswordCredentialStore::class);
+        $store->method('findAccountById')->willReturn(new LocalPasswordAccount($user, 'current-hash', false, $gen));
+        $store->method('complexityPolicy')->willReturn(new PasswordComplexityPolicy(false, 1, false, false, false));
+        $store->method('passwordHistoryDepth')->willReturn(2);
+        // Oldest first; only the last two are within the depth.
+        $store->method('passwordHistory')->with(9)->willReturn(['hash-of-Oldest1', '', 'hash-of-Recent1']);
+        $store->expects($this->once())->method('changePasswordAndRotateGeneration')->willReturn(true);
+        $verifier = $this->createStub(PasswordVerifier::class);
+        $verifier->method('verify')->willReturnCallback(static fn(string $hash, string $plain): bool => $hash === 'hash-of-' . $plain || ($hash === 'current-hash' && $plain === 'Current1'));
+        $verifier->method('hash')->willReturn('new-hash');
+        $clock = $this->createStub(Clock::class);
+        $clock->method('now')->willReturn(new \DateTimeImmutable('2026-11-26T15:00:00Z'));
+        $status = $this->createStub(AccountLockoutStatus::class);
+        $status->method('failureLimit')->willReturn(0);
+        $useCase = new ChangePassword(
+            $store,
+            $verifier,
+            new PasswordComplexity(),
+            $this->createStub(AuditTrail::class),
+            $clock,
+            new RecordLocalLoginFailure($status, $this->createStub(AccountLockoutFailure::class)),
+            $this->createStub(LoginActivity::class)
+        );
+
+        $this->assertSame(PasswordChangeResult::STATUS_PASSWORD_IN_HISTORY, $useCase(9, 'Current1', 'Current1', 'Current1', '192.0.2.4')->status);
+        $this->assertSame(PasswordChangeResult::STATUS_PASSWORD_IN_HISTORY, $useCase(9, 'Current1', 'Recent1', 'Recent1', '192.0.2.4')->status);
+        $this->assertTrue($useCase(9, 'Current1', 'Oldest1', 'Oldest1', '192.0.2.4')->isChanged());
     }
 
     public function testAuthenticateLocalUserHandlesPaddingRehashAndForcedChange(): void

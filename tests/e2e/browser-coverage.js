@@ -8,7 +8,7 @@ const { createCoverageMap } = require('istanbul-lib-coverage');
 
 const root = path.resolve(__dirname, '../..');
 
-const measuredSources = ['include/js/console-home.js', 'public/js/vdef-item.js', 'public/js/reports.js', 'include/realtime.js', 'include/layout.js', 'include/themes/classic/main.js', 'include/themes/modern/main.js',
+const measuredSources = ['include/csrf.js', 'include/js/console-home.js', 'public/js/vdef-item.js', 'public/js/reports.js', 'include/realtime.js', 'include/layout.js', 'include/themes/classic/main.js', 'include/themes/modern/main.js',
   'include/themes/midwinter/main.js', 'include/themes/paw/main.js', 'include/themes/sunrise/main.js',
   'include/themes/paper-plane/main.js', 'include/themes/dark/main.js'];
 
@@ -22,6 +22,7 @@ const sourceHashes = sources => Object.fromEntries(sources.map(source => [source
 // own required inventory rather than trusting the report's claimed sources.
 function producerSources() {
   return ['tests/Symfony/console_browser_probe.cjs', 'tests/Symfony/console_home_http.py', 'tests/Symfony/vdef_browser_probe.cjs', 'tests/Symfony/vdef_scenarios.py', 'tests/Symfony/report_browser_probe.cjs', 'tests/Symfony/report_scenarios.py', 'tests/Symfony/session_bridge.py', 'package-lock.json', 'tests/e2e/package-lock.json', 'tests/e2e/browser-coverage.js',
+    'tests/e2e/csrf-token.spec.js', 'tests/e2e/csrf-token-endpoint.php', 'include/csrf.php', 'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php',
     'tests/e2e/midwinter-listeners.spec.js', 'tests/e2e/layout-interactions.spec.js', 'tests/e2e/html-sink-escaping.spec.js', 'tests/e2e/theme-smoke.html', 'tests/e2e/playwright.config.js',
     'user_admin.php', 'user_group_admin.php', 'tree.php', 'include/js/jstree.js',
     'tests/Fixtures/notification-receiver-logs-render.php', 'templates/platform/notification_receiver_logs.html.twig', 'src/Platform/Infrastructure/Symfony/Controller/NotificationReceiverTabController.php',
@@ -34,6 +35,7 @@ function producerSources() {
 }
 
 const mergerSources = ['tests/Symfony/console_browser_probe.cjs', 'tests/Symfony/console_home_http.py', 'include/js/console-home.js', 'tests/Symfony/vdef_browser_probe.cjs', 'tests/Symfony/vdef_scenarios.py', 'tests/Symfony/session_bridge.py', 'public/js/vdef-item.js', 'tests/Symfony/report_browser_probe.cjs', 'tests/Symfony/report_scenarios.py', 'public/js/reports.js', 'package-lock.json', 'tests/e2e/package-lock.json', 'tests/e2e/browser-coverage.js',
+  'tests/e2e/csrf-token.spec.js', 'tests/e2e/csrf-token-endpoint.php', 'include/csrf.php', 'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php',
   'tests/e2e/midwinter-listeners.spec.js', 'tests/e2e/layout-interactions.spec.js', 'tests/e2e/html-sink-escaping.spec.js', 'tests/e2e/theme-smoke.html', 'tests/e2e/playwright.config.js',
   'user_admin.php', 'user_group_admin.php', 'tree.php', 'include/js/jstree.js',
   'tests/Fixtures/notification-receiver-logs-render.php', 'templates/platform/notification_receiver_logs.html.twig', 'src/Platform/Infrastructure/Symfony/Controller/NotificationReceiverTabController.php',
@@ -43,11 +45,11 @@ const mergerSources = ['tests/Symfony/console_browser_probe.cjs', 'tests/Symfony
   'include/themes/dark/main.css', 'include/themes/classic/jquery-ui.css', 'include/fa/css/all.css', 'include/fa/webfonts/fa-solid-900.woff2',
   'include/themes/midwinter/vendor/mark/jquery.mark.js', 'include/themes/midwinter/vendor/hotkeys/hotkeys.js',
   'include/themes/midwinter/vendor/ua-parser/ua-parser.js',
-  'include/realtime.js', 'include/layout.js', 'include/themes/classic/main.js', 'include/themes/modern/main.js',
+  'include/csrf.js', 'include/realtime.js', 'include/layout.js', 'include/themes/classic/main.js', 'include/themes/modern/main.js',
   'include/themes/midwinter/main.js', 'include/themes/paw/main.js', 'include/themes/sunrise/main.js',
   'include/themes/paper-plane/main.js', 'include/themes/dark/main.js'];
 
-const mergerMeasuredSources = ['include/js/console-home.js', 'public/js/vdef-item.js', 'public/js/reports.js', 'include/realtime.js', 'include/layout.js', 'include/themes/classic/main.js', 'include/themes/modern/main.js',
+const mergerMeasuredSources = ['include/csrf.js', 'include/js/console-home.js', 'public/js/vdef-item.js', 'public/js/reports.js', 'include/realtime.js', 'include/layout.js', 'include/themes/classic/main.js', 'include/themes/modern/main.js',
   'include/themes/midwinter/main.js', 'include/themes/paw/main.js', 'include/themes/sunrise/main.js',
   'include/themes/paper-plane/main.js', 'include/themes/dark/main.js'];
 
@@ -111,6 +113,17 @@ const scenarios = {
     'automatic logout without a CSRF token navigates by GET',
     'logout refuses a foreign destination or unknown reason before creating a form',
     'hiding the menu stores its state under the page last set by setGraphTabs',
+  ],
+  'csrf-token.spec.js': [
+    'a same-origin POST form submits the page token and the server accepts it',
+    'a form without the token, or with a stale one, is refused by the server',
+    'jQuery and fetch requests carry the header only for unsafe same-origin calls',
+    'a submitter formaction decides the destination in both directions',
+    'a <base> pointing elsewhere moves relative targets off-origin, and the token stays home',
+    'a same-origin <base> keeps relative targets local and tokened',
+    'content replaced by AJAX and a second copy of the script keep one working set of wrappers',
+    'under the shipped CSP a foreign <base> is ignored, so relative targets stay local and keep the token',
+    'a programmatic submit() is protected and causes no CSP violation',
   ],
   'html-sink-escaping.spec.js': [
     'a color name with markup stays inside the color dropdown input',
@@ -176,6 +189,7 @@ function loadEvidence(file, expectedProducer, expectedScenario) {
     ? ['include/layout.js', 'include/themes/dark/main.js']
     : expectedProducer.endsWith('midwinter-listeners.spec.js')
     ? ['include/themes/midwinter/main.js']
+    : expectedProducer.endsWith('csrf-token.spec.js') ? ['include/csrf.js']
     : expectedProducer.endsWith('console_browser_probe.cjs') ? ['include/js/console-home.js']
     : expectedProducer.endsWith('vdef_browser_probe.cjs') ? ['public/js/vdef-item.js']
     : expectedProducer.endsWith('report_browser_probe.cjs') ? ['public/js/reports.js'] : ['include/layout.js'];
@@ -312,7 +326,7 @@ function collectThemeCoverage(test) {
     for (const entry of await page.coverage.stopJSCoverage()) {
       if (!/^https?:\/\//.test(entry.url)) continue;
       const pathname = new URL(entry.url).pathname;
-      if (pathname !== '/include/layout.js' && pathname !== '/include/realtime.js' && !/^\/include\/themes\/[a-z0-9_-]+\/main\.js$/.test(pathname)) continue;
+      if (pathname !== '/include/csrf.js' && pathname !== '/include/layout.js' && pathname !== '/include/realtime.js' && !/^\/include\/themes\/[a-z0-9_-]+\/main\.js$/.test(pathname)) continue;
       const sourceFile = path.join(root, pathname);
       if (entry.source !== fs.readFileSync(sourceFile, 'utf8')) {
         throw new Error(`Browser coverage source differs from checkout: ${pathname}`);

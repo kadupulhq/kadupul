@@ -1,0 +1,63 @@
+{# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors #}
+{# SPDX-License-Identifier: GPL-3.0-or-later #}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'authentication' %}
+{% block title %}{{ 'Two-Factor Authentication'|trans }}{% endblock %}
+{% block body_attributes %} class="loginBody"{% endblock %}
+{% block page %}
+<div class="loginLeft"></div>
+<div class="loginCenter">
+    <div class="loginArea">
+        <div class="cactiLoginLogo"></div>
+        <h1 class="loginHeading">{{ 'Two-Factor Authentication'|trans }}</h1>
+        {% if deadline %}<p>{{ 'Your administrator requires two-factor authentication for your account.'|trans }}</p>{% endif %}
+        {% if enrolled %}
+        <p id="two_factor_state">{{ 'Two-factor authentication is on for your account.'|trans }}</p>
+        <p id="two_factor_confirm">{{ 'Enter a current code to confirm.'|trans }}</p>
+        <form id="two_factor_regenerate" method="post" action="{{ path('identity_account_two_factor') }}">
+            <table class="cactiLoginTable" role="presentation">
+                <tr>
+                    <td><label for="code_regenerate">{{ 'Code'|trans }}</label></td>
+                    <td><input type="text" class="ui-state-default ui-corner-all" id="code_regenerate" name="code" autocomplete="one-time-code" spellcheck="false" maxlength="32" aria-describedby="two_factor_confirm" required></td>
+                </tr>
+            </table>
+            <input type="hidden" name="action" value="regenerate">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('two_factor') }}">
+            <button type="submit" class="ui-button ui-corner-all ui-widget">{{ 'Generate new recovery codes'|trans }}</button>
+        </form>
+        {% if removable %}
+        <form id="two_factor_remove" method="post" action="{{ path('identity_account_two_factor') }}">
+            <table class="cactiLoginTable" role="presentation">
+                <tr>
+                    <td><label for="code_remove">{{ 'Code'|trans }}</label></td>
+                    <td><input type="text" class="ui-state-default ui-corner-all" id="code_remove" name="code" autocomplete="one-time-code" spellcheck="false" maxlength="32" aria-describedby="two_factor_confirm" required></td>
+                </tr>
+            </table>
+            <input type="hidden" name="action" value="remove">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('two_factor') }}">
+            <button type="submit" class="ui-button ui-corner-all ui-widget">{{ 'Remove two-factor authentication'|trans }}</button>
+        </form>
+        {% endif %}
+        {% else %}
+        <p id="two_factor_state">{{ 'Two-factor authentication is off for your account.'|trans }}</p>
+        {% if challenge %}
+        <p>{{ 'Add this key to your authenticator application, then enter the six-digit code it shows.'|trans }}</p>
+        {% include 'identity_access/security/_two_factor_key.html.twig' %}
+        <form id="two_factor_enrol" method="post" action="{{ path('identity_account_two_factor') }}">
+            <table class="cactiLoginTable" role="presentation">
+                <tr>
+                    <td><label for="code">{{ 'Code'|trans }}</label></td>
+                    <td><input type="text" class="ui-state-default ui-corner-all" id="code" name="code" autocomplete="one-time-code" spellcheck="false" maxlength="32" required></td>
+                </tr>
+                <tr><td colspan="2"><button type="submit" class="ui-button ui-corner-all ui-widget">{{ 'Verify'|trans }}</button></td></tr>
+            </table>
+            <input type="hidden" name="action" value="enrol">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('two_factor') }}">
+        </form>
+        {% endif %}
+        {% endif %}
+        <div class="loginErrors" role="alert">{{ error }}</div>
+    </div>
+</div>
+<div class="loginRight"></div>
+{% endblock %}

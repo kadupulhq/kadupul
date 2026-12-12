@@ -24,7 +24,7 @@ function removeUser(array $scenario): array
             CREATE TABLE user_auth_group (id INTEGER PRIMARY KEY); INSERT INTO user_auth_group VALUES (5);
             CREATE TABLE user_auth_group_members (group_id INTEGER, user_id INTEGER); INSERT INTO user_auth_group_members VALUES (5,42), (5,43);');
         $db->exec('CREATE TABLE user_domains (id INTEGER, user_id INTEGER);');
-        $children = array('user_auth_realm', 'user_auth_cache', 'user_auth_perms', 'user_auth_row_cache', 'settings_user', 'settings_tree', 'sessions');
+        $children = array('user_auth_realm', 'user_auth_cache', 'user_auth_perms', 'user_auth_row_cache', 'settings_user', 'settings_tree', 'sessions', 'user_auth_two_factor', 'user_auth_two_factor_recovery');
         foreach ($children as $table) {
             $db->exec('CREATE TABLE ' . $table . ' (user_id INTEGER); INSERT INTO ' . $table . ' VALUES (42), (43)');
         }
@@ -54,7 +54,7 @@ function removeUser(array $scenario): array
         function state() {
             $result = array('user_auth' => $GLOBALS['db']->query('SELECT id FROM user_auth ORDER BY id')->fetchAll(PDO::FETCH_COLUMN),
                 'groups' => $GLOBALS['db']->query('SELECT id FROM user_auth_group ORDER BY id')->fetchAll(PDO::FETCH_COLUMN));
-            foreach (array('user_auth_group_members', 'user_auth_realm', 'user_auth_cache', 'user_auth_perms', 'user_auth_row_cache', 'settings_user', 'settings_tree', 'sessions') as $table) {
+            foreach (array('user_auth_group_members', 'user_auth_realm', 'user_auth_cache', 'user_auth_perms', 'user_auth_row_cache', 'settings_user', 'settings_tree', 'sessions', 'user_auth_two_factor', 'user_auth_two_factor_recovery') as $table) {
                 $result[$table] = $GLOBALS['db']->query('SELECT * FROM ' . $table . ' ORDER BY user_id')->fetchAll(PDO::FETCH_ASSOC);
             }
             return $result;
@@ -124,7 +124,8 @@ test('native user removal failure restores every row and caller-owned work', fun
         ->and($state['after'])->toBe($state['before'])->and($state['active'])->toBe($caller)
         ->and($state['hooks'])->toBe(array());
 })->with(array('first delete fails' => array('user_auth', false), 'late child delete fails' => array('settings_tree', false),
-    'late failure retains caller write' => array('settings_tree', true)));
+    'late failure retains caller write' => array('settings_tree', true),
+    'second-factor delete fails' => array('user_auth_two_factor_recovery', false)));
 
 test('native protected-account removal preserves all rows', function () {
     $state = removeUser(array('protected' => true));

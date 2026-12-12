@@ -64,19 +64,19 @@ $config = ['base_path' => $directory, 'library_path' => $directory . '/lib', 'in
 $_SESSION = ['sess_user_id' => 42] + ($scenario['session'] ?? []);
 $item_rows = [10 => '10'];
 $fields_host_edit = [];
-function csrf_startup()
-{
-    csrf_conf('cookie', false);
-    csrf_conf('rewrite', false);
-    csrf_conf('defer', true);
-    csrf_conf('auto-session', false);
-    csrf_conf('secret', 'owned-device-caller-fixture');
-}
 $nativePostedFields = $_POST;
 $_POST = [];
-require_once $root . '/include/vendor/csrf/csrf-magic.php';
+require_once $root . '/include/vendor/autoload.php';
+require_once $root . '/include/csrf.php';
+$nativeSession = $_SESSION ?? [];
+ini_set('session.use_cookies', '0');
+session_save_path(sys_get_temp_dir());
+session_id('device-graph-caller-native');
+session_start();
+register_shutdown_function(static function () { if (session_status() === PHP_SESSION_ACTIVE) session_destroy(); });
+$_SESSION = $nativeSession;
 $_POST = $nativePostedFields;
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') $_POST['__csrf_magic'] = csrf_get_tokens();
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') $_POST['_csrf_token'] = kadupul_csrf_token();
 function __($text, ...$args)
 {
     return $args ? vsprintf($text, $args) : $text;

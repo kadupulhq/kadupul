@@ -189,7 +189,9 @@ function compatibility_denied($mode)
         return $mode;
     }
     print '<!DOCTYPE html><html><head><title>Custom denied</title></head><body><h1 id="denied-fixture">Custom denied</h1>';
-    print '<form id="denied-fixture-form" method="post" action="utilities.php"><button>Local action</button></form>';
+    // A full page a plugin prints itself has no include/csrf.js, so its form
+    // carries the token through the deprecated csrf-magic function.
+    print '<form id="denied-fixture-form" method="post" action="utilities.php"><input type="hidden" name="__csrf_magic" value="' . html_escape(csrf_get_tokens()) . '"><button>Local action</button></form>';
     print '<script ' . CactiSecureHeaders::getNonceAttribute() . '>window.deniedFixture = true;</script></body></html>';
     return OPER_MODE_RESKIN;
 }

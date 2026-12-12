@@ -339,7 +339,7 @@ function cacti_require_post_request()
         exit;
     }
 
-    if (!is_string($_POST['__csrf_magic'] ?? null) || !csrf_check(false)) {
+    if (!kadupul_csrf_request_is_valid()) {
         http_response_code(403);
         exit;
     }

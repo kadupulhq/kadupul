@@ -1043,16 +1043,6 @@ msgstr "ประกาศ: Kadupul Daemon PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "คำเตือน: Kadupul Daemon PID["
 
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d Failed."
-msgstr "บันทึกการตั้งค่าไปยังตัวเก็บข้อมูล %d ล้มเหลว"
-
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d skipped due to heartbeat."
-msgstr "ข้ามการบันทึกการตั้งค่าไปยังตัวเก็บข้อมูล %d เนื่องจาก heartbeat"
-
 #: color.php
 msgid "<strong>hex</strong> - The Hex Value"
 msgstr "<strong>hex</strong> - ค่าฐานสิบหก (Hex)"
@@ -10335,6 +10325,16 @@ msgid "Sending Message..."
 msgstr "กำลังส่งข้อความ..."
 
 #: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d Failed."
+msgstr "บันทึกการตั้งค่าไปยังตัวเก็บข้อมูล %d ล้มเหลว"
+
+#: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d skipped due to heartbeat."
+msgstr "ข้ามการบันทึกการตั้งค่าไปยังตัวเก็บข้อมูล %d เนื่องจาก heartbeat"
+
+#: lib/functions.php
 msgid "Success"
 msgstr "สำเร็จ"
 
@@ -12324,10 +12324,6 @@ msgstr "บน Windows คุณต้องทำตามคำแนะนำ
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "ในบางกรณีที่พบได้ยาก มีรายงานจากผู้ใช้ที่พบปัญหาเล็กน้อยเนื่องจากการเปลี่ยนแปลงในโค้ด ปัญหาเหล่านี้เกิดจากเบราว์เซอร์ยังคงเก็บโค้ดก่อนการอัปเกรดไว้ และแม้ว่าเราจะดำเนินการเพื่อลดโอกาสเกิดปัญหานี้แล้ว แต่ก็ยังอาจเกิดขึ้นได้ หากคุณต้องการคำแนะนำในการล้างแคชของเบราว์เซอร์ <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> เป็นจุดเริ่มต้นที่ดี"
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "เมื่อการติดตั้งเสร็จสมบูรณ์ ควรตั้งค่าพาธ CSRF เป็นแบบอ่านอย่างเดียว"
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

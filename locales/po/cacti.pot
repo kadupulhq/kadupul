@@ -1,4 +1,4 @@
-# #-#-#-#-#  cacti.pot (Kadupul 1.2.42)  #-#-#-#-#
+# #-#-#-#-#  cacti.pot (Kadupul 1.2.43)  #-#-#-#-#
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR The Cacti Group
 # This file is distributed under the same license as the Kadupul package.
@@ -7,8 +7,8 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"#-#-#-#-#  cacti.pot (Kadupul 1.2.42)  #-#-#-#-#\n"
-"Project-Id-Version: Kadupul 1.2.42\n"
+"#-#-#-#-#  cacti.pot (Kadupul 1.2.43)  #-#-#-#-#\n"
+"Project-Id-Version: Kadupul 1.2.43\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
@@ -1022,16 +1022,6 @@ msgstr ""
 
 #: cactid.php
 msgid "Notice: Kadupul Daemon PID["
-msgstr ""
-
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d skipped due to heartbeat."
-msgstr ""
-
-#: cli/refresh_csrf.php lib/functions.php
-#, php-format
-msgid "Settings save to Data Collector %d Failed."
 msgstr ""
 
 #: data_sources.php graphs.php
@@ -9887,6 +9877,16 @@ msgid "RRDfile not created yet"
 msgstr ""
 
 #: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d skipped due to heartbeat."
+msgstr ""
+
+#: lib/functions.php
+#, php-format
+msgid "Settings save to Data Collector %d Failed."
+msgstr ""
+
+#: lib/functions.php
 msgid "Message Not Found."
 msgstr ""
 
@@ -11979,10 +11979,6 @@ msgstr ""
 
 #: lib/installer.php
 msgid "EXAMPLE:"
-msgstr ""
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
 msgstr ""
 
 #: lib/installer.php

@@ -3,8 +3,8 @@
     "name": "cacti_header",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8869,
-        "end_line": 8875,
+        "start_line": 8875,
+        "end_line": 8881,
         "line_count": 7,
         "signature": {
             "parameters": [

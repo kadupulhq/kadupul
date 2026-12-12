@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "ಹಲವು ಲಾಗಿನ್ ಪ್ರಯತ್ನಗಳು ನಡೆದಿವೆ. {count, plural, one {{number} ನಿಮಿಷ} other {{number} ನಿಮಿಷ}} ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "ಹಲವು ಕೋಡ್‌ಗಳನ್ನು ನಮೂದಿಸಲಾಗಿದೆ. {count, plural, one {{number} ನಿಮಿಷ} other {{number} ನಿಮಿಷ}} ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."

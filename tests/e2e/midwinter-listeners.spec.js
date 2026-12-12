@@ -74,10 +74,10 @@ test('the compact logout icon submits CSRF by POST instead of opening confirmati
   await loadNativeNavigation(page);
   await page.route('**/logout.php*', route => route.fulfill({ status: 204 }));
   const request = page.waitForRequest(request => new URL(request.url()).pathname === '/logout.php');
-  await page.evaluate(() => { window.csrfMagicToken = 'sid:fixture-token,123456'; $('#compact_user_menu .mdw_logout').trigger('click'); });
+  await page.evaluate(() => { window.csrfToken = 'fixture-token'; $('#compact_user_menu .mdw_logout').trigger('click'); });
   const sent = await request;
   expect(sent.method()).toBe('POST');
-  expect(Object.fromEntries(new URLSearchParams(sent.postData()))).toEqual({ action: '', __csrf_magic: 'sid:fixture-token,123456' });
+  expect(Object.fromEntries(new URLSearchParams(sent.postData()))).toEqual({ action: '', _csrf_token: 'fixture-token' });
 });
 
 const clientProfiles = [

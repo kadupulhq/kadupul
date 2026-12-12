@@ -38,6 +38,8 @@ final class MembershipEpochTransactionTest extends TestCase
             $absent = str_contains($scenario, 'absent-group');
             self::assertSame($refused || $remove && $absent ? array(1) : ($remove || $absent ? array() : array(2)), $state['groups']);
             self::assertSame($remove && (!$refused || $absent) ? 0 : 1, $state['parent']);
+            // The group's second-factor policy goes with the group, atomically.
+            self::assertSame($state['parent'], $state['policy']);
             $unaffected = str_contains($scenario, 'empty') || str_contains($scenario, 'orphan') || $remove && $absent;
             self::assertSame($refused || $unaffected ? (str_contains($scenario, 'wrap') ? 4294967295 : 7) : (str_contains($scenario, 'wrap') ? 1 : 8), (int) $state['epochs'][42]);
             self::assertSame($remove && !$refused && !$unaffected ? 1 : 0, (int) $state['epochs'][43]);

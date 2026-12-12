@@ -99,9 +99,6 @@
       <file>Unit/Security/Auth/ProfileMutationCsrfTest.php</file>
       <file>Unit/Security/Auth/BulkMutationCsrfTest.php</file>
       <file>Unit/Security/Auth/LoginMutationCsrfTest.php</file>
-      <file>Unit/Security/CsrfMagicFormRewriteTest.php</file>
-      <file>Unit/Security/CsrfMagicLocaleTest.php</file>
-      <file>Unit/Security/CsrfMagicTokenCheckTest.php</file>
       <file>Unit/ImportPackageFileDestinationTest.php</file>
       <file>Unit/ImportPackageKeepExistingFilesTest.php</file>
       <file>Unit/ImportPackageWriteFailureTest.php</file>
@@ -162,11 +159,6 @@
       <file>Unit/Security/Auth/LoginPageRefreshTest.php</file>
       <file>Unit/Security/Auth/CrossSiteGetGuardTest.php</file>
       <file>Unit/Security/Auth/PageFlagCrossSiteGuardTest.php</file>
-      <file>Unit/Security/Auth/CsrfTokenFormatTest.php</file>
-      <file>Unit/Security/Auth/CsrfSecretSourceTest.php</file>
-      <file>Unit/Security/Auth/CsrfSecretInitializationRaceTest.php</file>
-      <file>Unit/Security/Auth/CsrfIpTokenTest.php</file>
-      <file>Unit/Security/Auth/RefreshCsrfSecretTest.php</file>
       <file>Unit/Security/Auth/LdapTlsRequirementTest.php</file>
       <file>Unit/Security/Auth/PasswordChangeEndsSessionsTest.php</file>
       <file>Unit/Security/Auth/LocalLoginPolicyTest.php</file>

@@ -57,7 +57,8 @@ function db_fetch_cell_prepared($sql, $params = array())
 }
 function db_table_exists($table)
 {
-    // No resource cache table: asset hashes come from the files themselves.
+    // No resource cache or settings_user table: asset hashes come from the files
+    // themselves and user settings fall back to their defaults.
     return false;
 }
 function db_fetch_assoc($sql)
@@ -101,6 +102,11 @@ function aggregate_build_children_url($id)
 function api_plugin_hook_function($hook, $value)
 {
     return $value;
+}
+function kadupul_csrf_token(): string
+{
+    // The page token boundary; include/csrf.php has its own native test.
+    return 'native-page-token&1';
 }
 function api_plugin_hook($hook, $arguments = array())
 {
@@ -160,7 +166,7 @@ switch ($case['kind']) {
                 $config['config_options_array'][substr('debounce_missing:' . $asset, 0, 50)] = time();
             }
         }
-        html_common_header($case['title'], '', $case['print_title'] ?? true);
+        html_common_header($case['title'] ?? 'Native & Title', $case['theme'] ?? '', $case['print_title'] ?? true);
         break;
     default: throw new RuntimeException('Unknown native renderer case');
 }

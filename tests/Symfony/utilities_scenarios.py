@@ -7,6 +7,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request
 from urllib.error import HTTPError
 import json
+import re
 from harness import Session
 
 
@@ -199,8 +200,13 @@ def verify_utilities_plugin_hooks(harness, session, check):
         forms = MenuForms()
         forms.feed(body)
         local = {urlsplit(action).path: fields for action, fields in forms.forms.items()}
-        check('/plugins/utilities_parity/tool.php' in local and '__csrf_magic' in local['/plugins/utilities_parity/tool.php'],
-              'a local plugin POST entry posts with the legacy token')
+        # Plugin markup gets the legacy head's token script; the menu prints the same page token on local plugin entries.
+        meta = re.search(r'<meta name="csrf-token" content="([^"]+)">', body)
+        check(meta is not None and re.search(r'<script src="[^"]*include/csrf[^"]*\.js[^"]*" nonce="[A-Za-z0-9_-]{24}"></script>', body) is not None,
+              'plugin markup renders the page CSRF token and the script that adds it to plugin forms')
+        check('/plugins/utilities_parity/tool.php' in local and meta is not None
+              and local['/plugins/utilities_parity/tool.php'].get('_csrf_token') == meta.group(1),
+              'a local plugin POST entry posts with the page token')
         check(not any('parity.example.invalid' in action for action in forms.forms), 'a remote plugin POST entry gets no form or token')
         check(not any(urlsplit(action).path.endswith('/utilities.php') for action in forms.forms) and 'Parity Legacy Post' in body,
               'a plugin POST entry aimed at utilities.php, which refuses POST, shows as text without a form')
@@ -211,7 +217,8 @@ def verify_utilities_plugin_hooks(harness, session, check):
         status, body, _ = fetch('/utilities.php?action=parity_page&probe=%3Cb%3Eforwarded%3C%2Fb%3E')
         check(status == 200 and '<p id="parity-page">&lt;b&gt;forwarded&lt;/b&gt;</p>' in body and 'cactiTable' not in body,
               'utilities_action claims its action, reads its own query and replaces the menu')
-        check('__csrf_magic' in body, 'utilities_action page forms carry the legacy token')
+        # The plugin printed the whole page; its own head loads include/csrf.js, as on any legacy page.
+        check('_csrf_token' not in body and '__csrf_magic' not in body, 'the server does not rewrite utilities_action page forms')
         check(fetch('/utilities.php', {'action': 'parity_page'})[0] == 409, 'a POST to a plugin action is refused, never replayed')
         status, body, _ = fetch('/utilities.php?action=parity_unknown')
         check(status == 200 and 'cactiTable' not in body, 'an action no plugin claims prints the empty page, as before')
@@ -223,8 +230,6 @@ def verify_utilities_plugin_hooks(harness, session, check):
         check(status == 200 and 'cactiTable' in body and 'Parity Bad' not in body and 'Parity Malformed' not in body and 'Parity Post' in body,
               'plugin menu entries that are not arrays are skipped and the rest of the menu renders')
         check('<output class="textError">Parity stored message</output>' in body, 'a stored message that is a string shows as an error message')
-        check('/plugins/utilities_parity/tool.php' in local and '__csrf_magic' not in local['/plugins/utilities_parity/tool.php'],
-              'with the CSRF rewriter off the plugin fragments are served as printed')
 
         status, body, _ = fetch('/utilities.php?action=parity_unflushable')
         check(status >= 500 and 'parity-array' not in body and 'cactiTable' not in body,

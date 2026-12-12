@@ -160,6 +160,10 @@ function cacti_sizeof($value)
 {
     return is_countable($value) ? count($value) : 0;
 }
+function cacti_count($value)
+{
+    return cacti_sizeof($value);
+}
 function __($text, ...$args)
 {
     return $args ? vsprintf($text, $args) : $text;
@@ -292,6 +296,20 @@ switch ($operation) {
     case 'legacy-prepare':
         ob_start();
         $result = reports_graphs_action_prepare(array('drp_action' => $scenario['action'] ?? 'reports', 'graph_list' => '<ul><li>Owned graph 200</li></ul>'));
+        $rendered = ob_get_clean();
+        break;
+    case 'legacy-item-links':
+        // The tab and item links post the page token csrf.js publishes.
+        $db->exec("INSERT INTO reports_items (id, report_id, item_type, item_text, sequence) VALUES (72, 7, 2, 'Third <note>', 3)");
+        $db->exec("UPDATE reports_items SET item_type = 2, item_text = 'Note' WHERE report_id = 7 AND id < 72");
+        $item_types = array(REPORTS_ITEM_TEXT => 'Text');
+        // get_reports_page() asks the real realm check, which reads the account's permission epoch.
+        $config['cacti_db_version'] = '1.3.0';
+        $db->exec('CREATE TABLE user_auth(id INTEGER PRIMARY KEY, reset_perms INTEGER NOT NULL DEFAULT 0)');
+        $db->exec('INSERT INTO user_auth(id) VALUES(42)');
+        ob_start();
+        reports_tabs(7);
+        display_reports_items(7);
         $rendered = ob_get_clean();
         break;
     case 'legacy-execute':

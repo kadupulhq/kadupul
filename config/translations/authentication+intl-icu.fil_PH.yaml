@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Masyadong maraming pagtatangka sa pag-login. Maghintay ng {count, plural, one {{number} minuto} other {{number} minuto}} at subukan muli."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Masyadong maraming code ang nailagay. Maghintay ng {count, plural, one {{number} minuto} other {{number} minuto}} at subukan muli."

@@ -104,7 +104,13 @@ ob_start();
 require $argv[1] . '/graph_realtime.php';
 PHP;
 
-    $registration = child_coverage_registration(__FILE__, 'realtime-controller', $options, array('realtime-state-readback'), array('graph_realtime.php', 'include/csrf.php', 'lib/html_utility.php'), array('include/global_constants.php', 'graph_realtime.php', 'lib/headers_secure.php'));
+    // include/csrf.php only declares functions, so it records executed lines
+    // only when graph_realtime.php reaches its cross-site GET guard.
+    $polling = array('init', 'timespan', 'interval', 'countdown');
+    $guarded = in_array($options['action'], $polling, true)
+        || ($options['action'] !== 'view' && array_intersect_key($options['request'], array_flip(array('ds_step', 'graph_start', 'size', 'graph_nolegend'))) !== array());
+    $hits = $guarded ? array('graph_realtime.php', 'include/csrf.php', 'lib/html_utility.php') : array('graph_realtime.php', 'lib/html_utility.php');
+    $registration = child_coverage_registration(__FILE__, 'realtime-controller', $options, array('realtime-state-readback'), $hits, array('include/global_constants.php', 'graph_realtime.php', 'lib/headers_secure.php'));
     $registration['collectorPrelude'] = 'define("REALTIME_AUTH_TEST_COVERAGE", true);';
     try {
         $process = proc_open(
@@ -215,9 +221,9 @@ test('the real-time page tells a user without the realm that permission is denie
 
 /*
  * The four real-time preferences were saved on every request, and
- * include/realtime.js sent them all by GET. csrf-magic checks the token only
- * on POST, so another site could rewrite a user's saved preferences. Polling
- * a graph stays a GET; only a POST, which has passed csrf-magic, saves.
+ * include/realtime.js sent them all by GET. The CSRF check applies only to
+ * POST, so another site could rewrite a user's saved preferences. Polling
+ * a graph stays a GET; only a POST, which has passed the CSRF check, saves.
  */
 dataset('preference request', array(
     array(array('ds_step' => '30', 'graph_start' => '-300', 'size' => '50', 'graph_nolegend' => 'true')),
