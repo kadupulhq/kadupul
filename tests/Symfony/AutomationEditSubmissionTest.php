@@ -9,9 +9,12 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\GraphRuleRejected;
 use Kadupul\Automation\Infrastructure\Symfony\AutomationEditSubmission;
+use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -21,6 +24,8 @@ use Symfony\Component\Form\Forms;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Twig\Environment;
+use Twig\Loader\ArrayLoader;
 
 /** The outcome contract the automation edit pages share, at each stage a save can stop. */
 final class AutomationEditSubmissionTest extends TestCase
@@ -66,6 +71,47 @@ final class AutomationEditSubmissionTest extends TestCase
         // Any other failure leaves the outcome unknown: the page says so and never reports success.
         [$outcome, $form] = $this->handle($this->post(['name' => 'x']), static fn(array $data): Response => throw new \RuntimeException('connection lost'));
         self::assertSame([502, ['uncertain!']], [$outcome, self::errors($form)]);
+    }
+
+    public function testLoadingStopsAtTheFirstRefusalAndOtherwiseReturnsTheActorWithWhatWasLoaded(): void
+    {
+        $messages = ['denied' => 'denied!', 'unavailable' => 'unavailable!'];
+        $never = static fn(): never => throw new \LogicException('Nothing is loaded for a refused actor.');
+        $console = fn(?Actor $actor): ConsoleAccess => $this->createConfiguredStub(ConsoleAccess::class, ['consoleActor' => $actor]);
+        $access = $this->createStub(AutomationTemplateAccess::class);
+        $access->method('authorize')->willReturn(new Actor(42, 'operator'));
+
+        $signedOut = AutomationEditSubmission::load($console(null), $access, $messages, $never);
+        self::assertInstanceOf(Response::class, $signedOut);
+        self::assertSame([401, 'denied!'], [$signedOut->getStatusCode(), $signedOut->getContent()]);
+
+        foreach ([[false, 403], [true, 401]] as [$unauthenticated, $status]) {
+            $refusing = $this->createStub(AutomationTemplateAccess::class);
+            $refusing->method('authorize')->willThrowException(new AutomationTemplateAccessDenied($unauthenticated));
+            $refused = AutomationEditSubmission::load($console(new Actor(42, 'operator')), $refusing, $messages, $never);
+            self::assertInstanceOf(Response::class, $refused);
+            self::assertSame([$status, 'denied!'], [$refused->getStatusCode(), $refused->getContent()]);
+        }
+
+        $failed = AutomationEditSubmission::load($console(new Actor(42, 'operator')), $access, $messages, static fn(): never => throw new \RuntimeException('connection lost'));
+        self::assertInstanceOf(Response::class, $failed);
+        self::assertSame([502, 'unavailable!', 'no-store, private'], [$failed->getStatusCode(), $failed->getContent(), $failed->headers->get('Cache-Control')]);
+
+        self::assertSame([42, ['rule' => 7]], AutomationEditSubmission::load($console(new Actor(42, 'operator')), $access, $messages, static fn(): array => ['rule' => 7]));
+    }
+
+    public function testThePageRendersItsFormAndSavedFlagAndHeadGetsNoBody(): void
+    {
+        $twig = new Environment(new ArrayLoader(['edit.html.twig' => '{{ rule }}|{{ saved ? "saved" : "open" }}|{{ form.vars.name }}']));
+        [, $form] = $this->handle(Request::create('/edit'), static fn(array $data): Response => new Response());
+
+        $shown = AutomationEditSubmission::page(Request::create('/edit', 'GET', ['saved' => '1']), $twig, 'edit.html.twig', ['rule' => 'Traffic'], $form, 200);
+        self::assertSame([200, 'Traffic|saved|rule', 'no-store, private'], [$shown->getStatusCode(), $shown->getContent(), $shown->headers->get('Cache-Control')]);
+        // An array for the flag is not the flag.
+        self::assertSame('Traffic|open|rule', AutomationEditSubmission::page(Request::create('/edit', 'GET', ['saved' => ['1']]), $twig, 'edit.html.twig', ['rule' => 'Traffic'], $form, 200)->getContent());
+
+        $head = AutomationEditSubmission::page(Request::create('/edit', 'HEAD'), $twig, 'edit.html.twig', ['rule' => 'Traffic'], $form, 422);
+        self::assertSame([422, ''], [$head->getStatusCode(), $head->getContent()]);
     }
 
     public function testAFormWithoutArrayDataIsRefused(): void

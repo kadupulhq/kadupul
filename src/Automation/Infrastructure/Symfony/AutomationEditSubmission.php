@@ -9,17 +9,60 @@ declare(strict_types=1);
 
 namespace Kadupul\Automation\Infrastructure\Symfony;
 
+use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\EditRejected;
+use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Twig\Environment;
 
 /** The submission of an automation edit form: one outcome contract for every page that saves through a store. */
 final class AutomationEditSubmission
 {
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];
+
+    /**
+     * Authorize the actor, then load what the page edits.
+     *
+     * @template T
+     * @param array{denied: string, unavailable: string} $messages the page's own translations
+     * @param callable(): T $load
+     * @return Response|array{int, T} the refusal to send, or the actor's ID and what was loaded
+     */
+    public static function load(ConsoleAccess $console, AutomationTemplateAccess $access, array $messages, callable $load): Response|array
+    {
+        if ($console->consoleActor() === null) {
+            return new Response($messages['denied'], 401, self::HEADERS);
+        }
+        try {
+            $actor = $access->authorize();
+
+            return [$actor->id, $load()];
+        } catch (AutomationTemplateAccessDenied $error) {
+            return new Response($messages['denied'], $error->unauthenticated ? 401 : 403, self::HEADERS);
+        } catch (\Throwable) {
+            return new Response($messages['unavailable'], 502, self::HEADERS);
+        }
+    }
+
+    /**
+     * The edit page with its form, or an empty body for HEAD.
+     *
+     * @template T
+     * @param array<string, mixed> $context
+     * @param FormInterface<T> $form
+     */
+    public static function page(Request $request, Environment $twig, string $template, array $context, FormInterface $form, int $status): Response
+    {
+        return new Response($request->isMethod('HEAD') ? '' : $twig->render($template, $context + [
+            'form' => $form->createView(),
+            // Read without InputBag::get(), which throws on arrays.
+            'saved' => ($request->query->all()['saved'] ?? null) === '1',
+        ]), $status, self::HEADERS);
+    }
 
     /**
      * Bind the request and, when the form is valid, save it.
