@@ -8,6 +8,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
     {% if page.hasPluginMarkup %}
         {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- The validated installation root; plugin output resolved its relative links against utilities.php there. #}
         <base href="{{ installation_path('') }}">
+        {# As in the legacy head: include/csrf.js adds this page token to the local POST forms the plugins printed. #}
+        <meta name="csrf-token" content="{{ page.csrfToken }}">
+        <script src="{{ asset('include/csrf.js', 'legacy') }}" nonce="{{ page.nonce }}"></script>
     {% endif %}
 {% endblock %}
 {% block title %}{{ page.heading }} · Kadupul{% endblock %}
@@ -19,7 +22,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <output class="{{ message.error ? 'textError' : 'textInfo' }}">{{ message.text }}</output><br>
     {% endfor %}
     {% endif %}
-    {# Trusted plugin output (utilities_action, utilities_array), printed before the menu as utilities.php did; its local forms carry the legacy CSRF token. #}
+    {# Trusted plugin output (utilities_action, utilities_array), printed before the menu as utilities.php did; include/csrf.js gives its local forms the page token. #}
     {{ page.before|raw }}
     <table class="cactiTable">
         <tbody>

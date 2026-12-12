@@ -60,9 +60,14 @@ final readonly class LegacyUtilityExtensions implements UtilityExtensions
         }
         $csrf = $result['csrf'] ?? null;
         if (!is_array($csrf) || !is_string($csrf['name'] ?? null) || !is_string($csrf['token'] ?? null)
-            || ($csrf['name'] !== '' || $csrf['token'] !== '') && (preg_match('/\A[A-Za-z0-9_]{1,64}\z/D', $csrf['name']) !== 1
-                || preg_match('/\A[\x21-\x7e]{1,1024}\z/D', $csrf['token']) !== 1)) {
+            || preg_match('/\A[A-Za-z0-9_]{1,64}\z/D', $csrf['name']) !== 1
+            || preg_match('/\A[\x21-\x7e]{1,1024}\z/D', $csrf['token']) !== 1) {
             throw new \RuntimeException('Invalid System Utilities form token.');
+        }
+        // CactiSecureHeaders::getNonce(): 18 bytes, base64url without padding.
+        $nonce = $result['nonce'] ?? null;
+        if (!is_string($nonce) || preg_match('/\A[A-Za-z0-9_-]{24}\z/D', $nonce) !== 1) {
+            throw new \RuntimeException('Invalid System Utilities script nonce.');
         }
 
         return new UtilityPage(
@@ -75,6 +80,7 @@ final readonly class LegacyUtilityExtensions implements UtilityExtensions
             $csrf['name'],
             $csrf['token'],
             $policies,
+            $nonce,
         );
     }
 
