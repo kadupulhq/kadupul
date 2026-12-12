@@ -102,7 +102,8 @@ final class AccountSecurityConfigurationTest extends TestCase
     {
         // The migrating hasher asks only the current hasher, so the legacy
         // one is asked directly: an MD5 record is never left in place.
-        $this->assertTrue((new LegacyDigestPasswordHasher())->needsRehash(md5('secret')));
+        // A stored legacy record: the MD5 digest of "secret".
+        $this->assertTrue((new LegacyDigestPasswordHasher())->needsRehash('5ebe2294ecd0e0f08eab7690d2a6ee69'));
     }
 
     public function testMd5IsNeverProduced(): void
