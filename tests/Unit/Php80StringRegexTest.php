@@ -37,6 +37,7 @@ foreach ([
 }
 
 $root = dirname(__DIR__, 2);
+require_once $root . '/src/Platform/Contract/NetworkAddress.php';
 foreach ([
     'lib/functions.php' => ['form_input_validate', 'get_message_level', 'get_format_message_instance',
         'date_time_format', 'determine_display_log_entry', 'is_hex_string', 'is_ipaddress',

@@ -51,6 +51,17 @@ def verify_site_create(harness, session, user_id, check):
             check(session.request(path)['status'] == 403 and post(fields)[0] == 403, 'site creation requires site administration realm for reads and writes')
         finally:
             harness.sql(f'REPLACE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},3)')
+        # The Data Collector shim needs the same realm 3.
+        collectors = session.request('/pollers.php')
+        check(collectors['status'] == 200 and collectors['url'].split('?')[0].endswith('/data-collection/collectors'),
+              'legacy Data Collector URL forwards to the Symfony list')
+        expired = Request(harness.base + '/pollers.php', data=urlencode({'action': 'save', 'id': '1'}).encode(), headers={'Origin': harness.base})
+        try:
+            response = session.opener.open(expired)
+        except HTTPError as error:
+            response = error
+        with response:
+            check(response.status == 409, 'legacy Data Collector POST expires without replaying a save')
         check(int(harness.sql('SELECT COUNT(*) FROM sites').strip()) == before, 'rejected creations leave all sites unchanged')
         harness.sql("REPLACE INTO settings (name,value) VALUES ('time_last_change_site','1'),('time_last_change_site_device','1')")
         status, body, url = post(fields)

@@ -12,18 +12,18 @@ cmd_exec	./cli/splice_rrd.php:227	$response = shell_exec($rrdtool);
 cmd_exec	./cli/update_heartbeat.php:272	            $result = exec($command, $output, $return_code);
 cmd_exec	./lib/database.php:2796	    $process = proc_open(trim($cmd_string), $descriptors, $pipes, null, $env);
 cmd_exec	./lib/dsstats.php:1111	    $process = proc_open($command, $fds, $pipes);
-cmd_exec	./lib/functions.php:2600	                $output = shell_exec($script_path);
-cmd_exec	./lib/functions.php:2618	                    $output = shell_exec($php . ' -q ' . $script);
-cmd_exec	./lib/functions.php:2938	                        $output = shell_exec($script_path);
-cmd_exec	./lib/functions.php:3497	        return exec('whoami');
-cmd_exec	./lib/functions.php:4225	        exec($command_line, $out, $err);
-cmd_exec	./lib/functions.php:7549	            $shell = shell_exec(cacti_escapeshellcmd(read_config_option('path_rrdtool')) . ' -v');
-cmd_exec	./lib/functions.php:7551	            $shell = shell_exec(cacti_escapeshellcmd(read_config_option('path_rrdtool')) . ' -v 2>&1');
-cmd_exec	./lib/functions.php:7808	            exec('id -nu', $o, $r);
-cmd_exec	./lib/functions.php:7818	            exec(sprintf('grep :%s: /etc/passwd | cut -d: -f1', (int) $uid), $o, $r);
-cmd_exec	./lib/functions.php:8160	 * shell_exec() callers that already assemble the command string.
-cmd_exec	./lib/functions.php:8202	    $process = proc_open($argv, $descriptors, $pipes);
-cmd_exec	./lib/functions.php:8271	 * shell_exec() and expect a string return value.
+cmd_exec	./lib/functions.php:2601	                $output = shell_exec($script_path);
+cmd_exec	./lib/functions.php:2619	                    $output = shell_exec($php . ' -q ' . $script);
+cmd_exec	./lib/functions.php:2939	                        $output = shell_exec($script_path);
+cmd_exec	./lib/functions.php:3498	        return exec('whoami');
+cmd_exec	./lib/functions.php:4226	        exec($command_line, $out, $err);
+cmd_exec	./lib/functions.php:7541	            $shell = shell_exec(cacti_escapeshellcmd(read_config_option('path_rrdtool')) . ' -v');
+cmd_exec	./lib/functions.php:7543	            $shell = shell_exec(cacti_escapeshellcmd(read_config_option('path_rrdtool')) . ' -v 2>&1');
+cmd_exec	./lib/functions.php:7800	            exec('id -nu', $o, $r);
+cmd_exec	./lib/functions.php:7810	            exec(sprintf('grep :%s: /etc/passwd | cut -d: -f1', (int) $uid), $o, $r);
+cmd_exec	./lib/functions.php:8152	 * shell_exec() callers that already assemble the command string.
+cmd_exec	./lib/functions.php:8194	    $process = proc_open($argv, $descriptors, $pipes);
+cmd_exec	./lib/functions.php:8263	 * shell_exec() and expect a string return value.
 cmd_exec	./lib/installer.php:3780	            $results = shell_exec(cacti_escapeshellcmd(read_config_option('path_php_binary')) . ' -q ' .
 cmd_exec	./lib/installer.php:841	            $process = @proc_open(
 cmd_exec	./lib/ping.php:159	                $result = shell_exec('ping ' . cacti_escapeshellarg($this->host['hostname']));
@@ -86,11 +86,9 @@ cmd_exec	./src/Graphing/Infrastructure/Rrd/WindowsOneShotRrdtool.php:51	        
 cmd_exec	./src/Platform/Infrastructure/Legacy/Dbal/SharedPdoConnection.php:65	    public function exec(string $sql): int|string
 cmd_exec	./src/Platform/Infrastructure/Legacy/LegacyCommandOutput.php:35	            exec($commandLine, $lines, $status);
 cmd_exec	./tools/functions-inventory.php:627	    $process     = proc_open(['git', '-C', $root, 'ls-files', '-z', '--', '*.php'], $descriptors, $pipes);
-cmd_exec	./utilities.php:219	                exec(cacti_escapeshellcmd(read_config_option('path_rrdtool')), $out_array);
-cmd_exec	./utilities.php:237	            $snmp_version = shell_exec(cacti_escapeshellcmd(read_config_option('path_snmpget')) . ' -V 2>&1');
-cmd_exec	./utilities.php:257	            exec(cacti_escapeshellcmd(read_config_option('path_spine')) . ' --version', $out_array);
 dynamic_include	./bin/legacy-audit-upgrade.php:129	                        include_once($plugin . '/setup.php');
 dynamic_include	./bin/legacy-audit-upgrade.php:131	                            include_once($plugin . '/includes/database.php');
+dynamic_include	./bin/legacy-collector-sync.php:26	require_once $config['base_path'] . '/lib/poller.php';
 dynamic_include	./bin/legacy-data-query-associate.php:21	    require_once $config['base_path'] . '/lib/' . $library . '.php';
 dynamic_include	./bin/legacy-data-query-reorder.php:19	require_once $config['base_path'] . '/lib/snmp.php';
 dynamic_include	./bin/legacy-data-query-reorder.php:20	require_once $config['base_path'] . '/lib/data_query.php';
@@ -299,18 +297,18 @@ dynamic_include	./lib/database.php:291	        include($config['base_path'] . '/
 dynamic_include	./lib/dsstats.php:1014	        include_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./lib/dsstats.php:1058	        include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/export.php:447		include_once($config['library_path'] . '/vdef.php');
-dynamic_include	./lib/functions.php:5469	    include_once($config['base_path'] . '/include/global_session.php');
-dynamic_include	./lib/functions.php:5472	        include_once($config['base_path'] . '/include/bottom_footer.php');
-dynamic_include	./lib/functions.php:5498	        include_once($config['base_path'] . '/include/top_header.php');
-dynamic_include	./lib/functions.php:5506	        include_once($config['base_path'] . '/include/top_graph_header.php');
-dynamic_include	./lib/functions.php:5514	        include_once($config['base_path'] . '/include/top_general_header.php');
-dynamic_include	./lib/functions.php:5647	    require_once($config['include_path'] . '/vendor/phpmailer/src/Exception.php');
-dynamic_include	./lib/functions.php:5648	    require_once($config['include_path'] . '/vendor/phpmailer/src/PHPMailer.php');
-dynamic_include	./lib/functions.php:5649	    require_once($config['include_path'] . '/vendor/phpmailer/src/SMTP.php');
-dynamic_include	./lib/functions.php:6162	    require_once($config['include_path'] . '/vendor/phpmailer/src/Exception.php');
-dynamic_include	./lib/functions.php:6163	    require_once($config['include_path'] . '/vendor/phpmailer/src/PHPMailer.php');
-dynamic_include	./lib/functions.php:6164	    require_once($config['include_path'] . '/vendor/phpmailer/src/SMTP.php');
-dynamic_include	./lib/functions.php:662	    include_once($config['base_path'] . '/lib/poller.php');
+dynamic_include	./lib/functions.php:5470	    include_once($config['base_path'] . '/include/global_session.php');
+dynamic_include	./lib/functions.php:5473	        include_once($config['base_path'] . '/include/bottom_footer.php');
+dynamic_include	./lib/functions.php:5499	        include_once($config['base_path'] . '/include/top_header.php');
+dynamic_include	./lib/functions.php:5507	        include_once($config['base_path'] . '/include/top_graph_header.php');
+dynamic_include	./lib/functions.php:5515	        include_once($config['base_path'] . '/include/top_general_header.php');
+dynamic_include	./lib/functions.php:5648	    require_once($config['include_path'] . '/vendor/phpmailer/src/Exception.php');
+dynamic_include	./lib/functions.php:5649	    require_once($config['include_path'] . '/vendor/phpmailer/src/PHPMailer.php');
+dynamic_include	./lib/functions.php:5650	    require_once($config['include_path'] . '/vendor/phpmailer/src/SMTP.php');
+dynamic_include	./lib/functions.php:6163	    require_once($config['include_path'] . '/vendor/phpmailer/src/Exception.php');
+dynamic_include	./lib/functions.php:6164	    require_once($config['include_path'] . '/vendor/phpmailer/src/PHPMailer.php');
+dynamic_include	./lib/functions.php:6165	    require_once($config['include_path'] . '/vendor/phpmailer/src/SMTP.php');
+dynamic_include	./lib/functions.php:663	    include_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./lib/graph_variables.php:50	    include_once($config['library_path'] . '/rrd.php');
 dynamic_include	./lib/html.php:1359	    include($config['include_path'] . '/global_arrays.php');
 dynamic_include	./lib/html_tree.php:485	    include_once($config['base_path'] . '/lib/data_query.php');
@@ -357,10 +355,10 @@ dynamic_include	./lib/rrd.php:2812	    include_once($config['library_path'] . '/
 dynamic_include	./lib/rrd.php:2813	    include_once($config['library_path'] . '/boost.php');
 dynamic_include	./lib/rrd.php:2814	    include_once($config['library_path'] . '/xml.php');
 dynamic_include	./lib/rrd.php:2815	    include($config['include_path'] . '/global_arrays.php');
-dynamic_include	./lib/rrd.php:4042	        include($rrdtheme);
-dynamic_include	./lib/rrd.php:4112	    include($rrdtheme);
-dynamic_include	./lib/rrd.php:4719	    include_once($config['library_path'] . '/time.php');
-dynamic_include	./lib/rrd.php:5628	        include($themefile);
+dynamic_include	./lib/rrd.php:4041	        include($rrdtheme);
+dynamic_include	./lib/rrd.php:4111	    include($rrdtheme);
+dynamic_include	./lib/rrd.php:4718	    include_once($config['library_path'] . '/time.php');
+dynamic_include	./lib/rrd.php:5627	        include($themefile);
 dynamic_include	./lib/rrdcheck.php:771	        include_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./lib/rrdcheck.php:802	        include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/snmp.php:33	    include_once($config['include_path'] . '/vendor/phpsnmp/extension.php');
@@ -442,7 +440,6 @@ dynamic_include	./poller_rrdcheck.php:20	require_once($config['base_path'] . '/l
 dynamic_include	./poller_rrdcheck.php:21	require_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./poller_rrdcheck.php:22	require_once($config['base_path'] . '/lib/rrdcheck.php');
 dynamic_include	./poller_spikekill.php:11	require_once($config['base_path'] . '/lib/rrd.php');
-dynamic_include	./pollers.php:11	require_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./remote_agent.php:10	require_once($config['base_path'] . '/lib/api_data_source.php');
 dynamic_include	./remote_agent.php:11	include_once($config['base_path'] . '/lib/data_query.php');
 dynamic_include	./remote_agent.php:12	require_once($config['base_path'] . '/lib/api_graph.php');
@@ -457,12 +454,6 @@ dynamic_include	./remote_agent.php:20	require_once($config['base_path'] . '/lib/
 dynamic_include	./remote_agent.php:21	require_once($config['base_path'] . '/lib/template.php');
 dynamic_include	./remote_agent.php:22	require_once($config['base_path'] . '/lib/utility.php');
 dynamic_include	./remote_agent.php:9	require_once($config['base_path'] . '/lib/api_device.php');
-dynamic_include	./reports_admin.php:10	include_once($config['library_path'] . '/html_reports.php');
-dynamic_include	./reports_admin.php:11	include_once($config['library_path'] . '/timespan_settings.php');
-dynamic_include	./reports_admin.php:9	include_once($config['library_path'] . '/reports.php');
-dynamic_include	./reports_user.php:10	include_once($config['library_path'] . '/html_reports.php');
-dynamic_include	./reports_user.php:11	include_once($config['library_path'] . '/timespan_settings.php');
-dynamic_include	./reports_user.php:9	include_once($config['library_path'] . '/reports.php');
 dynamic_include	./script_server.php:348	            include_once($include_file);
 dynamic_include	./scripts/ss_netsnmp_lmsensors.php:26		include($config['base_path'] . '/lib/snmp.php');
 dynamic_include	./snmpagent_persist.php:164	            include($path_mibcache);

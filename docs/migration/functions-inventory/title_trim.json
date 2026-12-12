@@ -3,8 +3,8 @@
     "name": "title_trim",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 29,
-        "end_line": 36,
+        "start_line": 30,
+        "end_line": 37,
         "line_count": 8,
         "signature": {
             "parameters": [

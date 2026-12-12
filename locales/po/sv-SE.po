@@ -111,8 +111,8 @@ msgstr "Alla objekt"
 
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Alla"
 
@@ -126,22 +126,21 @@ msgstr "Associera med Aggregat"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Avbryt"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
+#: lib/html_tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Rensa"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Töm filter"
 
@@ -178,8 +177,8 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Klicka på 'Fortsätt' för att placera följande aggregatgraf(er) under trädgrenen."
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Fortsätt"
 
@@ -197,16 +196,16 @@ msgstr "Skapa nytt aggregat från aggregat"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php pollers.php
+#: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Standard"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Ta bort"
 
@@ -218,7 +217,7 @@ msgstr "Ta bort diagram"
 msgid "Destination Branch:"
 msgstr "Destination Branch:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Detaljer"
 
@@ -233,7 +232,7 @@ msgstr "Koppla bort från aggregat"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php
+#: lib/html_tree.php user_admin.php
 msgid "Go"
 msgstr "Start"
 
@@ -249,7 +248,7 @@ msgstr "Grafens titel"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Diagram"
 
@@ -258,7 +257,7 @@ msgid "Hide Item Details"
 msgstr "Dölj artikeldetaljer"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
+#: lib/api_automation.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -279,7 +278,7 @@ msgstr "För att migrera aggregatgraferna nedan till att använda en aggregatmal
 msgid "Included in Aggregate"
 msgstr "Ingår i aggregerat belopp"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Objekt"
 
@@ -313,8 +312,8 @@ msgstr "Inga grafer hittades"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_form.php lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Ingen"
 
@@ -366,24 +365,23 @@ msgstr "Rapportnamn"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_tree_rules.php graphs.php
 #: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Tillbaka"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php settings.php
+#: lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Sök"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Ställ in/uppdatera filter"
 
@@ -402,7 +400,7 @@ msgstr "Storlek"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Mall"
 
@@ -538,7 +536,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "Vänligen ange ditt nya lösenord för Kadupul."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Spara"
 
@@ -676,12 +674,12 @@ msgid "Email Address"
 msgstr "E-postadress"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Fullständigt namn"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "Allmänt"
 
@@ -771,8 +769,7 @@ msgstr "Redigera regelinställningar"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Aktiverad"
 
@@ -866,6 +863,166 @@ msgstr "Val av trädregel [edit: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Läggs till manuellt via enhetens automatiseringsgränssnitt."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "Statistiken för datakällan rensad."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Ger administratörer möjlighet att bläddra i användarloggen.  Administratörer kan även filtrera och exportera loggen."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Tillåter administratörer att behålla SNMP-mottagningsmottagare."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Boost Verktyg"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Rensa användarlogg"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Verktyg för datakälla och statistik"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Kadupul System Verktyg"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Sidan för teknisk support för Kadupul.  Används av utvecklare och teknisk support för att hjälpa till med problem i Kadupul.  Innehåller kontroller för vanliga konfigurationsproblem."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Administration av loggar"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "OBS: På stora system kan det här kommandot ta flera minuter till timmar att slutföra och bör därför inte köras från Kadupul UI.  Du kan helt enkelt köra \"php -q cli/rebuild_poller_cache.php --help\" på kommandoraden för mer information."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Administration av Poller Cache"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Rensning av datakällans statistik"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Rensning av meddelandelogg"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "RRD Utilities"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "RRDfile-kontroll"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "RRDfile Cleaner"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Återuppbygga Poller Cache"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Återuppbygga resurscache"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Återskapa SNMP Agent Cache"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "SNMP Agent Verktyg"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "SNMP-meddelandemottagare"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Teknisk support"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "Data Query Cache lagrar information som samlats in från Data Query-ingångstyper. Värdena från dessa fält kan användas i textområdet i grafer för Legends, Vertical Labels och GPRINTS samt i CDEF:er."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Kadupul Log lagrar statistik, felmeddelanden och andra meddelanden beroende på systeminställningarna.  Denna information kan användas för att identifiera problem med pollern och programmet."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "Poller-cachen kommer att genereras på nytt om du väljer detta alternativ. Använd detta alternativ endast i händelse av en databaskrasch om du upplever problem efter kraschen och redan har kört databasreparationsverktygen.  Alternativt, om du har problem med en viss enhet, kan du helt enkelt spara om den enheten för att återuppbygga dess Poller Cache.  Det finns också ett kommandoradsgränssnitt som motsvarar detta kommando och som rekommenderas för stora system."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "SNMP-cachen rensas och genereras på nytt om du väljer det här alternativet. Observera att det tar ytterligare en pollerkörning innan SNMP-cachen är helt återställd."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Detta är de data som skickas till pollern varje gång den körs. Dessa data exekveras/tolkas sedan i sin tur och resultaten matas in i RRD-filerna för grafisk framställning eller i databasen för visning."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Med detta menyval kan du visa de senaste händelserna som SNMP Agent har hanterat i förhållande till de registrerade meddelandemottagarna."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Med detta menyval kan du visa olika Boost-inställningar och statistik som är kopplade till den aktuella Boost-konfigurationen."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Detta menyval rensar bort all befintlig datakällstatistik från databasen.  Om Data Source Statistics är aktiverat kommer Data Sources Statistics att börja samlas in igen vid nästa passering av datainsamlaren."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Här visas alla objekt som hanteras av SNMP-agenten."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Använd det här verktyget för att visa problem med saknade rrd-filer eller saknade värden i rrdfiler. Du måste aktivera rrdcheck i Konfiguration->Inställningar->Data"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Visa Boost-status"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Visa data Query Cache"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Visa Poller Cache"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Visa SNMP Agent Cache"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Visa SNMP-agentens anmälningslogg"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Visa användarlogg"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "När du använder flera datainsamlare i Kadupul kommer Kadupul att försöka upprätthålla tillståndet för nyckelfiler på alla datainsamlare.  Detta inkluderar alla kärnfiler, icke-installationsrelaterade plats- och insticksmodul-filer.  När du tvingar fram en återuppbyggnad av resurscachen kommer Kadupul att rensa den lokala resurscachen och sedan återuppbygga den vid nästa schemalagda pollerstart.  Detta kommer att få alla fjärrdatainsamlare att kontrollera att deras plats- och insticksmodul-filer är konsekventa."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "När du tar bort datakällor från Kadupul tas inte motsvarande RRD-filer automatiskt bort. Använd det här verktyget för att underlätta avlägsnandet av dessa gamla filer."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1159,13 +1316,11 @@ msgid "White List Verification Succeeded."
 msgstr "Vitlistverifiering lyckades."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minuter"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d Sekunder"
@@ -1192,8 +1347,8 @@ msgid "Aggregates"
 msgstr "Aggregat"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
+#: user_admin.php
 msgid "All"
 msgstr "Alla"
 
@@ -1275,12 +1430,12 @@ msgstr "Datakällans artikel %s"
 msgid "Data Source Item Fields"
 msgstr "Fält för datakällans objekt"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Datakällans namn"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Källor"
 
@@ -1330,12 +1485,11 @@ msgstr[1] "Ta bort alla <strong>grafer</strong> som refererar till dessa datakä
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "Enhet"
 
-#: data_sources.php include/global_arrays.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disable"
 msgstr "Inaktivera"
 
@@ -1351,8 +1505,8 @@ msgstr "Inaktivera datakälla."
 
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "Inaktiverad"
 
@@ -1370,8 +1524,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Redigera graf: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "Aktivera"
 
@@ -1462,8 +1615,7 @@ msgid "Selected Data Template"
 msgstr "Mall för utvalda data"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php pollers.php
-#: user_admin.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Status"
 
@@ -1913,7 +2065,7 @@ msgstr "[ Anpassad graflista tillämpas - Filtrera från listan ]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Anpassad graflista tillämpas - filtrering från lista ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Datum"
 
@@ -2333,7 +2485,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Nya grafer för [ Alla enheter ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Rader"
 
@@ -2786,7 +2938,7 @@ msgstr "Automatisering"
 msgid "Base Graph Order"
 msgstr "Basgraf Beställning"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Boost-status"
 
@@ -2845,10 +2997,6 @@ msgstr "Klassisk"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Töm logg"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Rensa användarlogg"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -2991,7 +3139,7 @@ msgstr "Data Collector(s) hittades inte vid försök till synkronisering"
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "Data Collector(s) synkroniserad för offline-drift"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "Datainsamlare"
 
@@ -3132,8 +3280,8 @@ msgstr "Enhetsmall uppdaterad.  Kom ihåg att synkronisera enheter för att skic
 msgid "Device Templates"
 msgstr "Enhetsmallar"
 
-#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Enheter"
 
@@ -3636,10 +3784,6 @@ msgstr "Lista oanvända filer"
 msgid "Load Balancer"
 msgstr "Lastbalanserare"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "Administration av loggar"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "Visning av loggar"
@@ -4023,7 +4167,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4096,7 +4240,7 @@ msgstr "Spara lyckades. Inställningar replikerade till fjärranslutna datainsam
 msgid "Script Query"
 msgstr "Skriptfråga"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Skriptserver"
 
@@ -4237,10 +4381,6 @@ msgstr "TCP Ping stängd"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "Ta ägandeskap"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Teknisk support"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4409,7 +4549,7 @@ msgstr "Icke tilldelade"
 msgid "Unexpected error occurred"
 msgstr "Ett oväntat fel inträffade"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Obegränsad"
 
@@ -4510,33 +4650,13 @@ msgstr "Version %d"
 msgid "Vietnamese"
 msgstr "Vietnamesisk"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Visa data Query Cache"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Visa logg"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Visa Poller Cache"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "Visa SNMP Agent Cache"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Visa SNMP-agentens anmälningslogg"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Visa SNMP-meddelandemottagare"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Visa användarlogg"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4911,7 +5031,7 @@ msgstr "En e-postadress där användaren kan nås."
 msgid "Any named color should be read only."
 msgstr "Alla namngivna färger ska vara skrivskyddade."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Authentication Realm"
 
@@ -5126,7 +5246,7 @@ msgid "Default Timespan"
 msgstr "Standard tidsintervall"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: managers.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Beskrivning"
 
@@ -5219,7 +5339,7 @@ msgstr "Externt ID"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Externt ID för att länka Kadupul-data till externa övervakningssystem."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Fältnamn"
 
@@ -5312,7 +5432,7 @@ msgstr "Alternativ för rutnät"
 msgid "Header Type"
 msgstr "Sidhuvud"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Hjärtslag"
 
@@ -5324,8 +5444,8 @@ msgstr "Höjd (--height)"
 msgid "Hex Value"
 msgstr "Hex-värde"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "Värdnamn"
 
@@ -5502,8 +5622,8 @@ msgstr "Flera instanser"
 msgid "Must Change Password at Next Login"
 msgstr "Måste byta lösenord vid nästa inloggning"
 
-#: include/global_form.php lib/installer.php lib/vdef.php managers.php
-#: pollers.php user_admin.php user_domains.php utilities.php
+#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
+#: user_domains.php
 msgid "Name"
 msgstr "Namn"
 
@@ -5523,7 +5643,7 @@ msgstr "Ingen Gridfit (--no-gridfit)"
 msgid "Not Selected"
 msgstr "Inte valt"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "Anteckningar"
 
@@ -6131,7 +6251,7 @@ msgstr "Slope Mode jämnar ut formen på graferna på bekostnad av en viss uppl�
 msgid "VDEF Function"
 msgstr "VDEF-funktion"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Värde"
 
@@ -6239,7 +6359,7 @@ msgstr "%d Kolumner"
 msgid "%d High/Low Samples"
 msgstr "%d Hög/Låg provtagning"
 
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d Minut"
@@ -7036,7 +7156,7 @@ msgstr "Ange den primära DNS-IP-adressen som ska användas för omvända sökni
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Ange den sekundära DNS-IP-adressen som ska användas för omvända sökningar."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Fel"
 
@@ -7340,7 +7460,7 @@ msgstr "Om du väljer det här alternativet kommer Kadupul att söka efter utdat
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Om du vill stoppa pollingprocessen helt och hållet avmarkerar du den här rutan."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Cachelagring av bilder"
 
@@ -7820,11 +7940,11 @@ msgstr "RRDtool Proxyserver"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "RRDtool Proxy Server - Säkerhetskopiering"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "RRDtool Version"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "RSA fingeravtryck"
 
@@ -8196,7 +8316,7 @@ msgstr "Avlägsna domäner från enhetens rullgardinsmeny"
 msgid "Structure RRDfile Paths"
 msgstr "Struktur RRDfil sökvägar"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Sammanfattning"
 
@@ -8905,7 +9025,7 @@ msgstr "Avvikelse Procent"
 msgid "Visual"
 msgstr "Visuell"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Varningar"
 
@@ -9118,7 +9238,7 @@ msgstr "Skapa trädregel (enhet)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Skapa trädregel (graf)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Beskrivning av enhet"
 
@@ -9134,7 +9254,7 @@ msgstr "Status för enhet"
 msgid "Device Template Name"
 msgstr "Namn på enhetsmall"
 
-#: lib/api_automation.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Down"
 msgstr "Ner"
 
@@ -9228,7 +9348,7 @@ msgstr "Mönster"
 msgid "Propagate Change"
 msgstr "Sprida förändring"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "Återhämtar"
 
@@ -9259,12 +9379,11 @@ msgid "There are no Objects that match this rule."
 msgstr "Det finns inga objekt som matchar den här regeln."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Typ"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Okänd"
 
@@ -9468,7 +9587,7 @@ msgstr "%s Byte"
 msgid "%s KBytes"
 msgstr "%s KByte"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MByte"
@@ -9485,7 +9604,7 @@ msgstr " - Admin ofiltrerad"
 msgid " - Admin view"
 msgstr " - Adminvy"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI OBS: Kadupul-loggen rensades från gränssnittet för webbhantering."
@@ -9502,7 +9621,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Klicka på \"Fortsätt\" för att rensa loggfilen.<br><br><br>Obs: Om loggning är inställd på både Kadupul och Syslog kommer logginformationen att finnas kvar i Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Debugg"
 
@@ -9518,7 +9637,7 @@ msgstr "Visa"
 msgid "Does Not Match"
 msgstr "Matchar inte"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Poster"
 
@@ -9526,7 +9645,7 @@ msgstr "Poster"
 msgid "Errors++"
 msgstr "Fel ++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Fil"
 
@@ -9534,7 +9653,7 @@ msgstr "Fil"
 msgid "Head Lines"
 msgstr "Huvudlinjer"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Loggfilter"
 
@@ -9552,7 +9671,7 @@ msgstr "Logga [Totalt antal rader: %d %s - Ofiltrerad]"
 msgid "Matches"
 msgstr "Matcher"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Nyast först"
 
@@ -9560,15 +9679,15 @@ msgstr "Nyast först"
 msgid "Non Stats"
 msgstr "Icke statistik"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Äldst först"
 
-#: lib/clog_webapi.php managers.php
+#: lib/clog_webapi.php
 msgid "Purge"
 msgstr "Rensa"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Rensning av logg"
 
@@ -9576,16 +9695,15 @@ msgstr "Rensning av logg"
 msgid "Recaches"
 msgstr "Återvinningar"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "Uppdatera"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL-anrop"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Statistik"
 
@@ -9593,7 +9711,7 @@ msgstr "Statistik"
 msgid "System Device"
 msgstr "System Enhet"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Bakre linjer"
 
@@ -10185,7 +10303,7 @@ msgid "Method: SMTP"
 msgstr "Metod: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: pollers.php user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "Inte tillgänglig"
 
@@ -10221,12 +10339,12 @@ msgstr "Säkerhet"
 msgid "Sending Message..."
 msgstr "Sänder meddelande..."
 
-#: lib/functions.php settings.php
+#: lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Inställningar sparas i datainsamlaren %d Misslyckades."
 
-#: lib/functions.php settings.php
+#: lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Inställningar sparas till datainsamlare %d hoppades över på grund av hjärtslag."
@@ -10432,11 +10550,11 @@ msgstr "Stäng"
 msgid "Compact Mode"
 msgstr "Kompakt läge"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "Anslutningen misslyckades"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "Anslutningen lyckades"
 
@@ -10505,7 +10623,7 @@ msgstr "Ange ett reguljärt uttryck"
 msgid "Enter a search term"
 msgstr "Ange en sökterm"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "Ange sökord"
 
@@ -10581,7 +10699,7 @@ msgstr "Dödade per RRA"
 msgid "Light Color Mode"
 msgstr "Ljusfärgsläge"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "Loggar"
 
@@ -10722,7 +10840,7 @@ msgstr "Standardavvikelser"
 msgid "Standard Mode"
 msgstr "Standardläge"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "Valda mallar"
 
@@ -10746,7 +10864,7 @@ msgstr "Tidsstämplar"
 msgid "Use System Color"
 msgstr "Använd systemfärg"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Användare"
 
@@ -10916,7 +11034,7 @@ msgstr "Grafobjekt [Mall: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Graf [Mall: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Intervall"
 
@@ -11752,7 +11870,7 @@ msgstr "Välj detta för den primära platsen."
 msgid "Cli"
 msgstr "Cli"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Kollation"
 
@@ -11898,7 +12016,7 @@ msgstr "FEL: Nödvändig uppgraderingsfil för v%s hittades inte."
 msgid "EXAMPLE:"
 msgstr "EXEMPEL:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Motor"
 
@@ -12094,7 +12212,7 @@ msgstr "Vi rekommenderar starkt att du uppdaterar din config.php för att aktive
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Kadupul Data Input-metoder som anropar ett skript kan utnyttjas på ett sätt som gör att en icke-administratör kan skada antingen filer som ägs av poller-kontot, och i de fall någon kör Kadupul-pollern som root, kan operativsystemet äventyras så att angripare kan utnyttja din infrastruktur."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Kadupul-version"
 
@@ -12391,7 +12509,7 @@ msgstr "Resursen är inte skrivbar"
 msgid "Restart Required"
 msgstr "Omstart krävs"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Radformat"
 
@@ -12471,7 +12589,7 @@ msgstr "Tabeller"
 msgid "Template Setup"
 msgstr "Inställning av mall"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "Testa anslutning"
 
@@ -12671,7 +12789,7 @@ msgstr "Uppgradera från <strong>%s</strong> till <strong>%s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Uppgradering från v%s (DB %s) till v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "VARNING:"
 
@@ -13282,6 +13400,27 @@ msgstr "otillgänglig"
 #: lib/schema_repair_integrity.php
 msgid "Forward schema repair could not be confirmed. Review the target schema and installer privileges before retrying."
 msgstr "Framåtreparation av schemat kunde inte bekräftas. Kontrollera målschemat och installationsprogrammets behörigheter innan du försöker igen."
+
+#: lib/settings_worker.php
+#, php-format
+msgid "Kadupul Settings (%s)%s"
+msgstr "Inställningar för Kadupul (%s)%s"
+
+#: lib/settings_worker.php
+msgid "NOTE: Path Settings on this Tab are only saved locally!"
+msgstr "OBS: Inställningar för sökväg på denna flik sparas endast lokalt!"
+
+#: lib/settings_worker.php
+msgid "Poller Interval must be less than Cron Interval"
+msgstr "Poller Interval måste vara mindre än Cron Interval"
+
+#: lib/settings_worker.php
+msgid "Send a Test Email"
+msgstr "Skicka ett testmeddelande"
+
+#: lib/settings_worker.php
+msgid "Test Email Results"
+msgstr "Test av e-postresultat"
 
 #: lib/snmp.php
 #, php-format
@@ -13943,7 +14082,7 @@ msgstr "Logga ut från Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Stäng din webbläsare eller %sLogga in igen%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Version %s"
@@ -13959,130 +14098,6 @@ msgstr "Du har blivit utloggad av Kadupul på grund av en session timeout."
 #: logout.php
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "Du har blivit utloggad från Kadupul på grund av en kontoavstängning."
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s Meddelande mottagare"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "Klicka på \"Fortsätt\" för att radera följande aviseringsmottagare"
-msgstr[1] "Klicka på \"Fortsätt\" för att radera följande aviseringsmottagare"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "Klicka på Fortsätt för att inaktivera vidarebefordran av följande anmälningsobjekt till den här meddelandemottagaren."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "Klicka på 'Fortsätt' för att inaktivera följande meddelandemottagare"
-msgstr[1] "Klicka på 'Fortsätt' för att inaktivera följande meddelandemottagare"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "Klicka på 'Fortsätt' för att aktivera följande meddelandemottagare"
-msgstr[1] "Klicka på 'Fortsätt' för att aktivera följande meddelandemottagare"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "Klicka på \"Fortsätt\" för att vidarebefordra följande anmälningsobjekt till den här meddelandemottagaren."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "Inaktivera anmälningsobjekt"
-
-#: managers.php
-msgid "Id"
-msgstr "Id"
-
-#: managers.php
-msgid "Kind"
-msgstr "Typ"
-
-#: managers.php utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: managers.php utilities.php
-msgid "Max-Access"
-msgstr "Max-åtkomst"
-
-#: managers.php
-msgid "Monitored"
-msgstr "Övervakad"
-
-#: managers.php utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Inga loggposter för SNMP-meddelanden"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "Inga SNMP-meddelandemottagare"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "Inga SNMP-meddelanden"
-
-#: managers.php utilities.php
-msgid "Notification"
-msgstr "Avisering"
-
-#: managers.php
-msgid "Notifications"
-msgstr "Aviseringar"
-
-#: managers.php utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: managers.php utilities.php
-msgid "Purge Notification Log"
-msgstr "Rensning av meddelandelogg"
-
-#: managers.php
-msgid "Receivers"
-msgstr "Mottagare"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "SNMP-meddelandemottagare [redigera: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "SNMP-meddelandemottagare [ny]"
-
-#: managers.php utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "SNMP-meddelandemottagare"
-
-#: managers.php utilities.php
-msgid "Severity"
-msgstr "Allvarlighetsgrad"
-
-#: managers.php
-msgid "Severity Level"
-msgstr "Allvarlighetsgrad"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "Detta formulär för SNMP-aviseringsmottagare har upphört att gälla. Öppna mottagaren igen och använd dess aktuella formulär."
-
-#: managers.php utilities.php
-msgid "Time"
-msgstr "Tid"
-
-#: managers.php utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "Du måste välja minst ett anmälningsobjekt."
 
 #: plugins.php
 #, php-format
@@ -14156,421 +14171,6 @@ msgstr "VARNING: Huvuddatabasen för Kadupul %s offline eller under återställn
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "VARNING: Detekterad Poller Boost-överskridning, möjlig krasch av Poller Boost"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "Genom/Max"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "Rensa statistik"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "Rensa statistik för datainsamlare"
-msgstr[1] "Rensa statistik för datainsamlare"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "Klicka på 'Fortsätt' för att rensa datainsamlarstatistik för datainsamlaren."
-msgstr[1] "Klicka på 'Fortsätt' för att rensa datainsamlarstatistik för datainsamlarna."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "Klicka på 'Fortsätt' för att synkronisera fjärrdatainsamlaren för offlineanvändning."
-msgstr[1] "Klicka på 'Fortsätt' för att synkronisera fjärrdatainsamlarna för offlineanvändning."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "Klicka på \"Fortsätt\" för att radera följande datasamlare.  Obs! Alla enheter kommer att kopplas bort från denna datasamlare och mappas tillbaka till Main Kadupul Data Collector."
-msgstr[1] "Klicka på \"Fortsätt\" för att radera alla följande datainsamlare.  Obs! Alla enheter kommer att kopplas bort från dessa datainsamlare och mappas tillbaka till Main Kadupul Data Collector."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "Klicka på 'Fortsätt' för att inaktivera följande datainsamlare."
-msgstr[1] "Klicka på 'Fortsätt' för att inaktivera följande datainsamlare."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "Klicka på 'Fortsätt' för att aktivera följande datainsamlare."
-msgstr[1] "Klicka på 'Fortsätt' för att aktivera följande datainsamlare."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "Inställningar för insamling"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "Namn på insamlare"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "Samlare"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "Datainsamlarens värdnamn"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "Information om datainsamlaren"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "Datainsamlarens statistik rensad."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "Ta bort datasamlare"
-msgstr[1] "Ta bort datainsamlare"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "Inaktivera datasamlare"
-msgstr[1] "Inaktivera datainsamlare"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "Aktivera datasamlare"
-msgstr[1] "Aktivera datainsamlare"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "Full synkronisering"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Overksam"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "Om fjärrdatabasen använder SSL för att ansluta, markera kryssrutan nedan."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "Senast avslutade"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "Senaste synkronisering"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "Senast uppdaterad"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "Ny datainsamlare"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "Ny/Overksam"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "Inga datainsamlare hittades"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "Anteckningar för denna datainsamlares databas."
-
-#: pollers.php
-msgid "Pollers"
-msgstr "Datainsamlare"
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "Pollningstid"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Proc/Trådar"
-
-#: pollers.php
-msgid "Processes"
-msgstr "Processer"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "Fjärrdatainsamlare måste kunna kommunicera med huvuddatainsamlaren och vice versa.  Använd den här knappen för att verifiera att huvuddatainsamlaren kan kommunicera med den här fjärrdatainsamlaren."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "Fjärranslutning till databas"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "Namn på fjärrdatabas"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "Lösenord för fjärrdatabas"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "Port för fjärrdatabas"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "Fjärrdatabasen försöker igen"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "Fjärrdatabas SSL"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "SSL-auktoritet för fjärrdatabas"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "SSL-certifikat för fjärrdatabas"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "SSL-nyckel för fjärrdatabas"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "Användare av fjärrdatabas"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "Kör"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP hämtar"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "Script"
-
-#: pollers.php
-msgid "Servers"
-msgstr "Servrar"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "Webbplats [redigera: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "Webbplats [ny]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "Synkroniseringsintervall"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "Testa databasanslutning"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "Genomsnittlig och maximal tid för datainsamlaren för denna datainsamlare."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "Det värdnamn där datainsamlaren körs."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "Namnet på denna datainsamlare."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "Antal pollerprocesser och -trådar för denna datainsamlare."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "Status för denna datainsamlare."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "Den TCP-port som ska användas för att ansluta till fjärrdatabasen."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "Tidszon för datainsamlaren."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "Filen som innehåller den SSL-certifikatutfärdare som ska användas för att ansluta till fjärrdatabasen.  Detta är en valfri parameter som kan krävas av databasleverantören om de har startat SSL med alternativet --ssl-mode=VERIFY_CA."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "Filen som innehåller SSL-certifikatet som ska användas för att ansluta till fjärrdatabasen."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "Filen som innehåller den SSL-nyckel som ska användas för att ansluta till fjärrdatabasen."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "Värdnamnet för fjärrdatabasens server."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Värdnamnet för datainsamlaren.  Det kan behöva vara ett fullständigt kvalificerat domännamn för att fjärravläsarna ska kunna kontakta den för aktiviteter som omindexering, realtidsgrafik osv."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "Den senaste datainsamlingstiden för denna datainsamlare."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "Förra gången denna datainsamlare checkade in på huvudsidan för Kadupul."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "Den senaste gången denna datainsamlare slutfördes."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "Förra gången var denna datainsamlare helt synkroniserad med den huvudsakliga Kadupul-platsen."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "Namnet på fjärrdatabasen."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "Antalet Data Collector-processer som ska användas för att starta."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "Antal enheter som är associerade med denna datainsamlare."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "Antalet SNMP-meddelanden som är associerade med denna Collector."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Antalet Spine-trådar som ska användas per datainsamlingsprocess."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "Antalet skriptanrop som är kopplade till denna datainsamlare."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "Antalet skriptserveranrop som är kopplade till denna datainsamlare."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "Antalet gånger som man ska försöka ansluta till fjärrdatabasen igen."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "Det synkroniseringsintervall för pollning som används.  Den här inställningen påverkar hur ofta den här pollern kontrolleras och uppdateras."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "Det primära namnet för denna datainsamlare."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "Det unika id som är kopplat till denna datainsamlare."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "Det användarnamn som ska användas för att ansluta till fjärrdatabasen."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "Användarlösenordet som ska användas för att ansluta till fjärrdatabasen."
-
-#: pollers.php
-msgid "Threads"
-msgstr "Trådar"
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "Tidszon"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "VARNING: Användning av datainsamlarens värdnamn '%s' är osäkert!  Använd antingen ett fullständigt domännamn eller en IP-adress för att undvika att motsvarande värdar från andra domäner får åtkomst till denna tjänst"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "Du har redan använt det här databasvärdnamnet '%s'.  Ange ett icke-duplicerat värdnamn för databasen."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "Du har redan använt det här värdnamnet '%s'.  Ange ett icke-duplikat värdnamn."
-
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "När du har ändrat grafbehörighetsmodellen bör du granska dina användares och användargruppers effektiva grafbehörighet för att säkerställa att du fortfarande har tillräcklig kontroll över dina grafer. OBS: Om du vill begränsa alla grafer i enhetens eller grafmallens grafbehörighetsmodell ska standardpolicyn för grafer vara inställd på 'Neka'."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "Alla mallar valda"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "Ändra behörighetsmodell Varning"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "Om du ändrar behörighetsmodell ändras en användares effektiva Graph-behörigheter."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "Valda filer"
-
-#: settings.php
-#, php-format
-msgid "Kadupul Settings (%s)%s"
-msgstr "Inställningar för Kadupul (%s)%s"
-
-#: settings.php
-msgid "NOTE: Path Settings on this Tab are only saved locally!"
-msgstr "OBS: Inställningar för sökväg på denna flik sparas endast lokalt!"
-
-#: settings.php
-msgid "Plugins Selected"
-msgstr "Insticksmoduler valda"
-
-#: settings.php
-msgid "Poller Interval must be less than Cron Interval"
-msgstr "Poller Interval måste vara mindre än Cron Interval"
-
-#: settings.php
-msgid "Select File(s)"
-msgstr "Välj fil(er)"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "Välj Insticksmodul(s)"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "Välj mall(ar)"
-
-#: settings.php
-msgid "Send a Test Email"
-msgstr "Skicka ett testmeddelande"
-
-#: settings.php
-msgid "Test Email Results"
-msgstr "Test av e-postresultat"
 
 #: sites.php
 msgid "0 - 23"
@@ -15718,805 +15318,6 @@ msgstr "Hantering av användargrupper [ny]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Vad som ska göras när en användare från den här användargruppen loggar in."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f procent av uppdateringsfrekvensen)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d Byte"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d minuter"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d sekunder"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Användare borttagen)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Åtgärd"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Åtgärd[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Tillåt att söktermen inkluderar indexkolumnen"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Ger administratörer möjlighet att bläddra i användarloggen.  Administratörer kan även filtrera och exportera loggen."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Tillåter administratörer att behålla SNMP-mottagningsmottagare."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Ungefärlig i process:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Förutsätter 100 extra anslutningar för användare av webbsidor och andra olika anslutningar."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Försök"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Genomsnittligt antal byte/rekord:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Genomsnittlig radlängd"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Öka uppdatering på begäran:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Öka lagringsstatistiken"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Boost Verktyg"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Cache-katalog:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Cachade filer Storlek:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Cachade filer:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Beräkningsformel"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Det går inte att öppna katalogen"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Ändringslogg"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Rensa"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Töm Kadupul-logg"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Kolumn Data"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Kommentar"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Gemenskap:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Samtidiga processer"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Samtidiga processer:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Konfigurationsinställningar"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Konfigurerad"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Aktuell Boost-status"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Nuvarande Boost Table(s) Storlek:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Datalängd"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Cache-objekt för datafrågor"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Namn på datafråga"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "Statistiken för datakällan rensad."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Verktyg för datakälla och statistik"
-
-#: utilities.php
-msgid "Database"
-msgstr "Databas"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Databasmotor:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Databas-inställningar"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Databasens status"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Raderad/ Ogiltig"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Detaljerad körtidsstatistik"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "En annan version av Kadupul and Spine!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Directory existerar INTE!!!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Visa ordning"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "ERROR: Installerad RRDtool-version överstiger inte konfigurerad version.<br>Besök %s och välj rätt RRDtool Utility-version."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "FEL: RRDtool 1.2.x+ stöder inte GIF-bildformatet, men %d\" graf(er) och/eller mallar har GIF inställt som bildformat."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Varje webbläsarflik kan använda upp till 10 anslutningar beroende på webbläsaren."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Felmeddelande: Det går inte att rensa loggen, filen finns inte."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Felmeddelande: Det går inte att rensa loggen, inga skrivbehörigheter."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Beräknad maximal registrering:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Misslyckades"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Fältvärde"
-
-#: utilities.php
-msgid "Found"
-msgstr "Hittade"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Allmän information"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Start"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP-adress"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Cachelagring av bilder Status:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Inkludera index"
-
-#: utilities.php
-msgid "Index"
-msgstr "Index"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Index Längd"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Installerad. <span class=\"deviceDown\">Obs: Om du planerar att använda SNMPv3 måste du ta bort php-snmp och använda Net-SNMP toolset.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Det rekommenderas starkt att du ändrar php.ini memory_limit till %s eller högre."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Kadupul-logg tömd"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul OS"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Kadupul System Verktyg"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Sidan för teknisk support för Kadupul.  Används av utvecklare och teknisk support för att hjälpa till med problem i Kadupul.  Innehåller kontroller för vanliga konfigurationsproblem."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Sista sluttid:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Sista körningen Varaktighet:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Statistik över senaste körningen"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Senaste starttid:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Lokal server: Aktuell: %s, Min krävs: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "App loggnoteringar"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Logga [Totalt antal rader: %d - Alla objekt visas]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Logga [Totalt antal rader: %d - Icke-matchande objekt dolda]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MByte"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Huvudserver: Aktuell: %s, Min krävs: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Max tillåten storlek på Boost Table:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Max anslutningsminne möjligt"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Max kärnminne möjligt"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "Max OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Max tillåtet minne för poller:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Max inspelningslängd:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Max trådar"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Max Totalt Minne Möjligt"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Maximal tillåten körtid:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Maximalt antal poster:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Minsta antal anslutningar:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "MySQL-tabellinformation - Storlekar i KBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "MySQL/MariaDB-minnesstatistik (Källa: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP är inte installerat eller dess sökvägar är inte inställda.  Installera om du vill övervaka SNMP-aktiverade enheter."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "NET-SNMP Version"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "OBS: På stora system kan det här kommandot ta flera minuter till timmar att slutföra och bör därför inte köras från Kadupul UI.  Du kan helt enkelt köra \"php -q cli/rebuild_poller_cache.php --help\" på kommandoraden för mer information."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Namn: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Kör aldrig"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Nästa starttid:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Inga objekt till undersökningen"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "Inte installerad"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID:er"
-
-#: utilities.php
-msgid "Other"
-msgstr "Annat"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Varning för överkörning"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "PHP-info"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "PHP-information"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Information om PHP-modulen"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "PHP-servrar"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "PHP-version"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "PHP version 5.5.0+ rekommenderas på grund av stöd för stark lösenordshashing."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Peak Poller Memory:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Administration av Poller Cache"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Poller Cache-objekt"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Pollareinformation"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Föregående körtidsstatistik"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Föregående Runtime Timers:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Process: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Procs: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Rensa"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Rensning av datakällans statistik"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Rensning av användarlogg"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Frågans namn"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Köade Boost-poster:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "RRD uppdateringar:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "RRD Utilities"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "RRDfile-kontroll"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "RRDfile Cleaner"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Återuppbygga Poller Cache"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Återuppbygga resurscache"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Återskapa SNMP Agent Cache"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Mottagare"
-
-#: utilities.php
-msgid "Records"
-msgstr "Poster"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Poster: %s (ds rader), Tid: %s (sekunder), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (sekunder)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Minska MySQL/MariaDB-minnet till mindre än 80% av systemminnet.  Bevara ytterligare cacheminne för RRD-filer om databasen finns på samma system som RRD-filerna.  Se Core och Client Totals nedan för en förklaring av beräkningsmetoden."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Minska det totala klientminnet"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Minska totalt kärnminne"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Ladda om interval"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Återstående datakällor:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Resultat"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Konfiguration av körtid"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Löpande processer:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "SNMP Agent Cache"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "SNMP Agent Notifieringslogg"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "SNMP Agent Verktyg"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "SNMP-version:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Skalär"
-
-#: utilities.php
-msgid "Script"
-msgstr "Skript"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Script Server:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Timeout för skript"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Skript:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Allvarlighetsgrad: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Status: <span class=\"deviceRecovering\"><b>Inaktiv</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Status: <span class=\"deviceUp\"><b>Körs</b></span>, Återstår: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Framgång - Lösenord"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Framgång - Lösenordsbyte"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Lyckades - Token"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Systemets minne"
-
-#: utilities.php
-msgid "TBD"
-msgstr "TBD"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Teknisk support [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "Data Query Cache lagrar information som samlats in från Data Query-ingångstyper. Värdena från dessa fält kan användas i textområdet i grafer för Legends, Vertical Labels och GPRINTS samt i CDEF:er."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Kadupul Log lagrar statistik, felmeddelanden och andra meddelanden beroende på systeminställningarna.  Denna information kan användas för att identifiera problem med pollern och programmet."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "Poller-cachen kommer att genereras på nytt om du väljer detta alternativ. Använd detta alternativ endast i händelse av en databaskrasch om du upplever problem efter kraschen och redan har kört databasreparationsverktygen.  Alternativt, om du har problem med en viss enhet, kan du helt enkelt spara om den enheten för att återuppbygga dess Poller Cache.  Det finns också ett kommandoradsgränssnitt som motsvarar detta kommando och som rekommenderas för stora system."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "SNMP-cachen rensas och genereras på nytt om du väljer det här alternativet. Observera att det tar ytterligare en pollerkörning innan SNMP-cachen är helt återställd."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Minimikravet kan variera kraftigt om det finns många användare som tittar på grafen."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Detta är de data som skickas till pollern varje gång den körs. Dessa data exekveras/tolkas sedan i sin tur och resultaten matas in i RRD-filerna för grafisk framställning eller i databasen för visning."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Med detta menyval kan du visa de senaste händelserna som SNMP Agent har hanterat i förhållande till de registrerade meddelandemottagarna."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Med detta menyval kan du visa olika Boost-inställningar och statistik som är kopplade till den aktuella Boost-konfigurationen."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Detta menyval rensar bort all befintlig datakällstatistik från databasen.  Om Data Source Statistics är aktiverat kommer Data Sources Statistics att börja samlas in igen vid nästa passering av datainsamlaren."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Här visas alla objekt som hanteras av SNMP-agenten."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Det här föreslagna minnesvärdet beräknas utifrån antalet datakällor som finns och ska endast användas som ett förslag. De faktiska värdena kan variera från system till system beroende på kraven."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Trådar: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Tidsgräns överskreds"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Totalt antal Boost-poster:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Totalt Datakällor:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Totalt Poller-artiklar:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Totalt: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Det går inte att hämta tabellstatus"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Uppdateringsfrekvens:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Använd det här verktyget för att visa problem med saknade rrd-filer eller saknade värden i rrdfiler. Du måste aktivera rrdcheck i Konfiguration->Inställningar->Data"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Användarinloggningshistorik"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Användarinloggningar"
-
-#: utilities.php
-msgid "User:"
-msgstr "Användare:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Variabelnamn"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Visa Boost-status"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "När du använder flera datainsamlare i Kadupul kommer Kadupul att försöka upprätthålla tillståndet för nyckelfiler på alla datainsamlare.  Detta inkluderar alla kärnfiler, icke-installationsrelaterade plats- och insticksmodul-filer.  När du tvingar fram en återuppbyggnad av resurscachen kommer Kadupul att rensa den lokala resurscachen och sedan återuppbygga den vid nästa schemalagda pollerstart.  Detta kommer att få alla fjärrdatainsamlare att kontrollera att deras plats- och insticksmodul-filer är konsekventa."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "När du tar bort datakällor från Kadupul tas inte motsvarande RRD-filer automatiskt bort. Använd det här verktyget för att underlätta avlägsnandet av dessa gamla filer."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Du har ställt in minnesgränsen till \"obegränsad\"."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

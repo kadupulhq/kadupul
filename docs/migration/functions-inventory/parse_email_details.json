@@ -3,8 +3,8 @@
     "name": "parse_email_details",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6031,
-        "end_line": 6085,
+        "start_line": 6032,
+        "end_line": 6086,
         "line_count": 55,
         "signature": {
             "parameters": [

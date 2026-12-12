@@ -113,8 +113,8 @@ msgstr "Visi elementai"
 
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Bet koks"
 
@@ -128,22 +128,21 @@ msgstr "Susieti su agregatu"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Atšaukti"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
+#: lib/html_tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Išvalyti"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Išvalyti filtrus"
 
@@ -180,8 +179,8 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Spustelėkite „Tęsti“, kad šie agregato grafikai būtų įdėti po medžio šaka."
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Tęsti"
 
@@ -199,16 +198,16 @@ msgstr "Sukurti naują agregatą iš agregatų"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php pollers.php
+#: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Numatytasis"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Ištrinti"
 
@@ -220,7 +219,7 @@ msgstr "Ištrinti grafikus"
 msgid "Destination Branch:"
 msgstr "Paskirties šaka:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Išsami informacija"
 
@@ -235,7 +234,7 @@ msgstr "Atsieti nuo agregato"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php
+#: lib/html_tree.php user_admin.php
 msgid "Go"
 msgstr "Eiti"
 
@@ -251,7 +250,7 @@ msgstr "Grafiko pavadinimas"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Grafikai"
 
@@ -260,7 +259,7 @@ msgid "Hide Item Details"
 msgstr "Slėpti elemento informaciją"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
+#: lib/api_automation.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -281,7 +280,7 @@ msgstr "Norint perkelti toliau pateiktus agregato grafikus naudoti agregato šab
 msgid "Included in Aggregate"
 msgstr "Įtraukta į agregatą"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Elementai"
 
@@ -315,8 +314,8 @@ msgstr "Grafikų nerasta"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_form.php lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Nėra"
 
@@ -368,24 +367,23 @@ msgstr "Ataskaitos pavadinimas"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_tree_rules.php graphs.php
 #: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Grįžti"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php settings.php
+#: lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Ieškoti"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Nustatyti / atnaujinti filtrus"
 
@@ -404,7 +402,7 @@ msgstr "Dydis"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Šablonas"
 
@@ -540,7 +538,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "Įveskite naująjį Kadupul slaptažodį."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Išsaugoti"
 
@@ -678,12 +676,12 @@ msgid "Email Address"
 msgstr "El. pašto adresas"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Pilnas vardas"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "Bendra"
 
@@ -773,8 +771,7 @@ msgstr "Redaguoti taisyklės nustatymus"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Įjungta"
 
@@ -868,6 +865,166 @@ msgstr "Medžio taisyklės pasirinkimas [redaguoti: %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Pridėta rankiniu būdu per įrenginių automatizavimo sąsają."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "Duomenų šaltinių statistika išvalyta."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Leidžia administratoriams naršyti naudotojų žurnalą.  Administratoriai taip pat gali filtruoti ir eksportuoti žurnalą."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Leidžia administratoriams tvarkyti SNMP pranešimų gavėjus."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Boost paslaugų programos"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Išvalyti naudotojo žurnalą"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Duomenų šaltinių statistikos paslaugų programos"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Kadupul sistemos paslaugų programos"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Kadupul techninės pagalbos puslapis.  Kūrėjai ir techninės pagalbos specialistai jį naudoja padėdami spręsti Kadupul problemas.  Apima dažniausių konfigūracijos problemų patikras."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Žurnalų administravimas"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "PASTABA: didelėse sistemose ši komanda gali užtrukti nuo kelių minučių iki valandų, todėl jos nereikėtų vykdyti iš Kadupul vartotojo sąsajos.  Daugiau informacijos gausite komandų eilutėje tiesiog įvykdę 'php -q cli/rebuild_poller_cache.php --help'."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Apklausiklio talpyklos administravimas"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Išvalyti duomenų šaltinių statistiką"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Išvalyti pranešimų žurnalą"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "RRD paslaugų programos"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "RRDfile tikrintuvas"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "RRDfile valymo įrankis"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Perkurti apklausiklio talpyklą"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Perkurti išteklių talpyklą"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Perkurti SNMP agento talpyklą"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "SNMP agento paslaugų programos"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "SNMP pranešimų gavėjai"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Techninė pagalba"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "Duomenų užklausos talpykloje saugoma informacija, surinkta iš duomenų užklausos įvesties tipų. Šių laukų reikšmes galima naudoti grafikų teksto srityje legendoms, vertikalioms etiketėms ir GPRINT bei CDEF."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Kadupul žurnale saugoma statistika, klaidos ir kiti pranešimai, priklausomai nuo sistemos nustatymų.  Šią informaciją galima naudoti apklausiklio ir programos problemoms nustatyti."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "Pasirinkus šią parinktį apklausiklio talpykla bus sugeneruota iš naujo. Naudokite šią parinktį tik įvykus duomenų bazės gedimui, jei po gedimo kyla problemų ir jau paleidote duomenų bazės taisymo įrankius.  Arba, jei problemos kyla su konkrečiu įrenginiu, tiesiog iš naujo išsaugokite tą įrenginį, kad būtų perkurta jo apklausiklio talpykla.  Yra ir šios komandos komandų eilutės sąsajos atitikmuo, kurį rekomenduojama naudoti didelėse sistemose."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "Pasirinkus šią parinktį SNMP talpykla bus išvalyta ir sugeneruota iš naujo. Atkreipkite dėmesį, kad norint visiškai atkurti SNMP talpyklą reikia dar vieno apklausiklio paleidimo."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Tai duomenys, kurie perduodami apklausikliui kiekvieną kartą jį paleidus. Šie duomenys vykdomi / interpretuojami, o rezultatai perduodami į RRDfile grafikams braižyti arba į duomenų bazę rodymui."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Šis meniu punktas leidžia peržiūrėti naujausius įvykius, kuriuos SNMP agentas apdorojo registruotų pranešimų gavėjų atžvilgiu."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Šis meniu punktas leidžia peržiūrėti įvairius boost nustatymus ir statistiką, susijusią su šiuo metu veikiančia Boost konfigūracija."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Šis meniu punktas išvalys visą esamą duomenų šaltinių statistiką iš duomenų bazės.  Jei duomenų šaltinių statistika įjungta, duomenų šaltinių statistikos rinkimas vėl prasidės kito duomenų rinkiklio praėjimo metu."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Tai rodo visus SNMP agento tvarkomus objektus."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Naudokite šią paslaugų programą problemoms dėl trūkstamų rrd failų ar trūkstamų reikšmių rrdfile failuose rodyti. Turite įjungti rrdcheck skiltyje Konfigūracija->Nustatymai->Duomenys"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Peržiūrėti Boost būseną"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Peržiūrėti duomenų užklausos talpyklą"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Peržiūrėti apklausos talpyklą"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Peržiūrėti SNMP agento talpyklą"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Peržiūrėti SNMP agento pranešimų žurnalą"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Peržiūrėti naudotojo žurnalą"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Kai Kadupul naudojami keli duomenų rinkikliai, Kadupul stengiasi išlaikyti pagrindinių failų būseną visuose duomenų rinkikliuose.  Tai apima visus pagrindinius, su diegimu nesusijusius svetainės ir papildinių failus.  Priverstinai perkūrus išteklių talpyklą, Kadupul išvalys vietinę išteklių talpyklą ir perkurs ją kitą kartą paleidus apklausiklį pagal tvarkaraštį.  Tai privers visus nuotolinius duomenų rinkiklius iš naujo patikrinti savo svetainės ir papildinių failų nuoseklumą."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Ištrynus duomenų šaltinius iš Kadupul, atitinkami RRDfile automatiškai nepašalinami.  Naudokite šią paslaugų programą šiems seniems failams pašalinti."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1165,13 +1322,11 @@ msgid "White List Verification Succeeded."
 msgstr "Baltojo sąrašo patikra pavyko."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d min"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d sek"
@@ -1198,8 +1353,8 @@ msgid "Aggregates"
 msgstr "Agregatai"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
+#: user_admin.php
 msgid "All"
 msgstr "Visi"
 
@@ -1286,12 +1441,12 @@ msgstr "Duomenų šaltinio elementas %s"
 msgid "Data Source Item Fields"
 msgstr "Duomenų šaltinio elemento laukai"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Duomenų šaltinio pavadinimas"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Duomenų šaltiniai"
 
@@ -1344,12 +1499,11 @@ msgstr[2] "Ištrinti visus <strong>grafikus</strong>, kurie nurodo į šiuos duo
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "Įrenginys"
 
-#: data_sources.php include/global_arrays.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disable"
 msgstr "Išjungti"
 
@@ -1366,8 +1520,8 @@ msgstr "Išjungti duomenų šaltinį."
 
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "Išjungta"
 
@@ -1385,8 +1539,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Redaguoti grafiką: „%s“."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "Įjungti"
 
@@ -1480,8 +1633,7 @@ msgid "Selected Data Template"
 msgstr "Pasirinktas duomenų šablonas"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php pollers.php
-#: user_admin.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Būsena"
 
@@ -1932,7 +2084,7 @@ msgstr "[ Pritaikytas pasirinktinis grafikų sąrašas – filtruoti IŠ sąraš
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Pritaikytas pasirinktinis grafikų sąrašas – filtruojama iš sąrašo ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Data"
 
@@ -2352,7 +2504,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Nauji grafikai [ visiems įrenginiams ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Eilutės"
 
@@ -2805,7 +2957,7 @@ msgstr "Automatizavimas"
 msgid "Base Graph Order"
 msgstr "Pagrindinė grafikų tvarka"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Boost būsena"
 
@@ -2864,10 +3016,6 @@ msgstr "Klasikinė"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Išvalyti žurnalą"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Išvalyti naudotojo žurnalą"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3010,7 +3158,7 @@ msgstr "Bandant sinchronizuoti nerasta duomenų rinkiklių"
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "Duomenų rinkikliai sinchronizuoti darbui neprisijungus"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "Duomenų rinkikliai"
 
@@ -3151,8 +3299,8 @@ msgstr "Įrenginio šablonas atnaujintas.  Nepamirškite sinchronizuoti įrengin
 msgid "Device Templates"
 msgstr "Įrenginių šablonai"
 
-#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Įrenginiai"
 
@@ -3655,10 +3803,6 @@ msgstr "Rodyti nenaudojamus failus"
 msgid "Load Balancer"
 msgstr "Apkrovos balansuotuvas"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "Žurnalų administravimas"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "Žurnalų peržiūra"
@@ -4042,7 +4186,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4115,7 +4259,7 @@ msgstr "Išsaugota sėkmingai. Nustatymai replikuoti į nuotolinius duomenų rin
 msgid "Script Query"
 msgstr "Scenarijaus užklausa"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Scenarijų serveris"
 
@@ -4256,10 +4400,6 @@ msgstr "TCP Ping uždarytas"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "Perimti nuosavybę"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Techninė pagalba"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4428,7 +4568,7 @@ msgstr "Nepriskirta"
 msgid "Unexpected error occurred"
 msgstr "Įvyko netikėta klaida"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Neribota"
 
@@ -4529,33 +4669,13 @@ msgstr "Versija %d"
 msgid "Vietnamese"
 msgstr "Vietnamiečių"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Peržiūrėti duomenų užklausos talpyklą"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Peržiūrėti žurnalą"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Peržiūrėti apklausos talpyklą"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "Peržiūrėti SNMP agento talpyklą"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Peržiūrėti SNMP agento pranešimų žurnalą"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Peržiūrėti SNMP pranešimų gavėjus"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Peržiūrėti naudotojo žurnalą"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4930,7 +5050,7 @@ msgstr "El. pašto adresas, kuriuo galima susisiekti su naudotoju."
 msgid "Any named color should be read only."
 msgstr "Bet kuri pavadinta spalva turėtų būti tik skaitoma."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Autentifikavimo sritis"
 
@@ -5145,7 +5265,7 @@ msgid "Default Timespan"
 msgstr "Numatytasis laikotarpis"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: managers.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Aprašas"
 
@@ -5238,7 +5358,7 @@ msgstr "Išorinis ID"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Išorinis ID, skirtas susieti Kadupul duomenis su išorinėmis stebėsenos sistemomis."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Lauko pavadinimas"
 
@@ -5331,7 +5451,7 @@ msgstr "Tinklelio parinktys"
 msgid "Header Type"
 msgstr "Antraštės tipas"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Širdies plakimas"
 
@@ -5343,8 +5463,8 @@ msgstr "Aukštis (--height)"
 msgid "Hex Value"
 msgstr "Šešioliktainė reikšmė"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "Pagrindinio kompiuterio vardas"
 
@@ -5521,8 +5641,8 @@ msgstr "Keli egzemplioriai"
 msgid "Must Change Password at Next Login"
 msgstr "Privalo pakeisti slaptažodį kitą kartą prisijungiant"
 
-#: include/global_form.php lib/installer.php lib/vdef.php managers.php
-#: pollers.php user_admin.php user_domains.php utilities.php
+#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
+#: user_domains.php
 msgid "Name"
 msgstr "Pavadinimas"
 
@@ -5542,7 +5662,7 @@ msgstr "Be tinklelio pritaikymo (--no-gridfit)"
 msgid "Not Selected"
 msgstr "Nepasirinkta"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "Pastabos"
 
@@ -6150,7 +6270,7 @@ msgstr "Naudojant nuolydžio režimą grafikų forma išlyginama sumažinant ekr
 msgid "VDEF Function"
 msgstr "VDEF funkcija"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Reikšmė"
 
@@ -6258,7 +6378,7 @@ msgstr "%d stulpeliai"
 msgid "%d High/Low Samples"
 msgstr "%d didelės/mažos reikšmės mėginiai"
 
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d minutė"
@@ -7055,7 +7175,7 @@ msgstr "Įveskite pirminį DNS IP adresą, naudojamą atvirkštinėms paieškoms
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Įveskite antrinį DNS IP adresą, naudojamą atvirkštinėms paieškoms."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Klaidos"
 
@@ -7359,7 +7479,7 @@ msgstr "Pasirinkus šią parinktį, Kadupul patikrins, ar išvestis viršija Kad
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Jei norite visiškai sustabdyti apklausos procesą, panaikinkite šio langelio žymėjimą."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Paveikslėlių talpinimas talpykloje"
 
@@ -7839,11 +7959,11 @@ msgstr "RRDtool tarpinis serveris"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "RRDtool tarpinis serveris – atsarginis"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "RRDtool versija"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "RSA kontrolinis kodas"
 
@@ -8215,7 +8335,7 @@ msgstr "Pašalinti domenus iš įrenginių išskleidžiamųjų sąrašų"
 msgid "Structure RRDfile Paths"
 msgstr "Struktūrizuoti RRDfile kelius"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Santrauka"
 
@@ -8924,7 +9044,7 @@ msgstr "Dispersijos procentas"
 msgid "Visual"
 msgstr "Vaizdas"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Įspėjimai"
 
@@ -9137,7 +9257,7 @@ msgstr "Medžio kūrimo taisyklė (įrenginys)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Medžio kūrimo taisyklė (grafikas)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Įrenginio aprašymas"
 
@@ -9153,7 +9273,7 @@ msgstr "Įrenginio būsena"
 msgid "Device Template Name"
 msgstr "Įrenginio šablono pavadinimas"
 
-#: lib/api_automation.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Down"
 msgstr "Neveikia"
 
@@ -9247,7 +9367,7 @@ msgstr "Šablonas"
 msgid "Propagate Change"
 msgstr "Skleisti pakeitimą"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "Atsigauna"
 
@@ -9278,12 +9398,11 @@ msgid "There are no Objects that match this rule."
 msgstr "Nėra objektų, atitinkančių šią taisyklę."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Tipas"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Nežinoma"
 
@@ -9487,7 +9606,7 @@ msgstr "%s B"
 msgid "%s KBytes"
 msgstr "%s KB"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MB"
@@ -9504,7 +9623,7 @@ msgstr " - Admin nefiltruota"
 msgid " - Admin view"
 msgstr " - Admin rodinys"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI PASTABA: Kadupul žurnalas išvalytas iš žiniatinklio valdymo sąsajos."
@@ -9521,7 +9640,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Spustelėkite „Tęsti“, kad išvalytumėte žurnalo failą.<br><br><br>Pastaba: jei žurnalo vedimas nustatytas ir Kadupul, ir Syslog, žurnalo informacija liks Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Derinimas"
 
@@ -9537,7 +9656,7 @@ msgstr "Rodymas"
 msgid "Does Not Match"
 msgstr "Neatitinka"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Įrašai"
 
@@ -9545,7 +9664,7 @@ msgstr "Įrašai"
 msgid "Errors++"
 msgstr "Klaidos++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Failas"
 
@@ -9553,7 +9672,7 @@ msgstr "Failas"
 msgid "Head Lines"
 msgstr "Pradžios eilutės"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Žurnalo filtrai"
 
@@ -9571,7 +9690,7 @@ msgstr "Žurnalas [Iš viso eilučių: %d %s – nefiltruota]"
 msgid "Matches"
 msgstr "Atitinka"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Naujausi pirmiausia"
 
@@ -9579,15 +9698,15 @@ msgstr "Naujausi pirmiausia"
 msgid "Non Stats"
 msgstr "Ne statistika"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Seniausi pirmiausia"
 
-#: lib/clog_webapi.php managers.php
+#: lib/clog_webapi.php
 msgid "Purge"
 msgstr "Išvalyti"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Valyti žurnalą"
 
@@ -9595,16 +9714,15 @@ msgstr "Valyti žurnalą"
 msgid "Recaches"
 msgstr "Pakartotinis talpinimas"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "Atnaujinti"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL iškvietimai"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Statistika"
 
@@ -9612,7 +9730,7 @@ msgstr "Statistika"
 msgid "System Device"
 msgstr "Sistemos įrenginys"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Pabaigos eilutės"
 
@@ -10204,7 +10322,7 @@ msgid "Method: SMTP"
 msgstr "Metodas: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: pollers.php user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "Nėra"
 
@@ -10240,12 +10358,12 @@ msgstr "Sauga"
 msgid "Sending Message..."
 msgstr "Siunčiamas pranešimas..."
 
-#: lib/functions.php settings.php
+#: lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Nepavyko išsaugoti nustatymų duomenų rinkikliui %d."
 
-#: lib/functions.php settings.php
+#: lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Nustatymų išsaugojimas duomenų rinkikliui %d praleistas dėl širdies plakimo signalo."
@@ -10451,11 +10569,11 @@ msgstr "Uždaryti"
 msgid "Compact Mode"
 msgstr "Kompaktiškas režimas"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "Ryšys nepavyko"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "Ryšys sėkmingas"
 
@@ -10524,7 +10642,7 @@ msgstr "Įveskite reguliariąją išraišką"
 msgid "Enter a search term"
 msgstr "Įveskite paieškos terminą"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "Įveskite raktažodį"
 
@@ -10600,7 +10718,7 @@ msgstr "Šalinimai vienam RRA"
 msgid "Light Color Mode"
 msgstr "Šviesių spalvų režimas"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "Žurnalai"
 
@@ -10741,7 +10859,7 @@ msgstr "Standartiniai nuokrypiai"
 msgid "Standard Mode"
 msgstr "Standartinis režimas"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "Pasirinkti šablonai"
 
@@ -10765,7 +10883,7 @@ msgstr "Laiko žymos"
 msgid "Use System Color"
 msgstr "Naudoti sistemos spalvą"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Naudotojas"
 
@@ -10935,7 +11053,7 @@ msgstr "Grafiko elementai [šablonas: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Grafikas [šablonas: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Intervalas"
 
@@ -11771,7 +11889,7 @@ msgstr "Pasirinkite tai pagrindinei svetainei."
 msgid "Cli"
 msgstr "Cli"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Palyginimo tvarka"
 
@@ -11917,7 +12035,7 @@ msgstr "KLAIDA: nerastas reikalingas v%s naujinimo failas."
 msgid "EXAMPLE:"
 msgstr "PAVYZDYS:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Variklis"
 
@@ -12113,7 +12231,7 @@ msgstr "Primygtinai rekomenduojama atnaujinti config.php, kad ši funkcija būt�
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Kadupul duomenų įvesties metodus, kurie iškviečia scenarijų, galima išnaudoti taip, kad ne administratorius galėtų pakenkti apklausiklio paskyrai priklausantiems failams, o jei kas nors paleidžia Kadupul apklausiklį kaip root, gali būti pažeista operacinė sistema ir užpuolikai gali išnaudoti jūsų infrastruktūrą."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Kadupul versija"
 
@@ -12410,7 +12528,7 @@ msgstr "Išteklius nerašomas"
 msgid "Restart Required"
 msgstr "Reikia paleisti iš naujo"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Eilutės formatas"
 
@@ -12490,7 +12608,7 @@ msgstr "Lentelės"
 msgid "Template Setup"
 msgstr "Šablonų nustatymas"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "Tikrinti ryšį"
 
@@ -12690,7 +12808,7 @@ msgstr "Naujinimas iš <strong>%s</strong> į <strong>%s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Naujinama iš v%s (DB %s) į v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "ĮSPĖJIMAS:"
 
@@ -13301,6 +13419,27 @@ msgstr "nepasiekiama"
 #: lib/schema_repair_integrity.php
 msgid "Forward schema repair could not be confirmed. Review the target schema and installer privileges before retrying."
 msgstr "Nepavyko patvirtinti schemos taisymo į priekį. Prieš bandydami dar kartą peržiūrėkite tikslinę schemą ir diegimo programos privilegijas."
+
+#: lib/settings_worker.php
+#, php-format
+msgid "Kadupul Settings (%s)%s"
+msgstr "Kadupul nustatymai (%s)%s"
+
+#: lib/settings_worker.php
+msgid "NOTE: Path Settings on this Tab are only saved locally!"
+msgstr "PASTABA: šio skirtuko kelių nustatymai išsaugomi tik vietoje!"
+
+#: lib/settings_worker.php
+msgid "Poller Interval must be less than Cron Interval"
+msgstr "Apklausiklio intervalas turi būti mažesnis nei Cron intervalas"
+
+#: lib/settings_worker.php
+msgid "Send a Test Email"
+msgstr "Siųsti bandomąjį el. laišką"
+
+#: lib/settings_worker.php
+msgid "Test Email Results"
+msgstr "Bandomojo el. laiško rezultatai"
 
 #: lib/snmp.php
 #, php-format
@@ -13962,7 +14101,7 @@ msgstr "Atsijungti nuo Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Uždarykite naršyklę arba %sprisijunkite iš naujo%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Versija %s"
@@ -13978,133 +14117,6 @@ msgstr "Buvote atjungtas nuo Kadupul dėl sesijos skirtojo laiko pabaigos."
 #: logout.php
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "Buvote atjungtas nuo Kadupul dėl paskyros sustabdymo."
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s pranešimų gavėjai"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "Spustelėkite „Tęsti“, kad ištrintumėte šį pranešimų gavėją"
-msgstr[1] "Spustelėkite „Tęsti“, kad ištrintumėte šiuos pranešimų gavėjus"
-msgstr[2] "Spustelėkite „Tęsti“, kad ištrintumėte šiuos pranešimų gavėjus"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "Spustelėkite „Tęsti“, kad išjungtumėte šių pranešimų objektų persiuntimą šiam pranešimų gavėjui."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "Spustelėkite „Tęsti“, kad išjungtumėte šį pranešimų gavėją"
-msgstr[1] "Spustelėkite „Tęsti“, kad išjungtumėte šiuos pranešimų gavėjus"
-msgstr[2] "Spustelėkite „Tęsti“, kad išjungtumėte šiuos pranešimų gavėjus"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "Spustelėkite „Tęsti“, kad įjungtumėte šį pranešimų gavėją"
-msgstr[1] "Spustelėkite „Tęsti“, kad įjungtumėte šiuos pranešimų gavėjus"
-msgstr[2] "Spustelėkite „Tęsti“, kad įjungtumėte šiuos pranešimų gavėjus"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "Spustelėkite „Tęsti“, kad persiųstumėte šiuos pranešimų objektus šiam pranešimų gavėjui."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "Išjungti pranešimų objektus"
-
-#: managers.php
-msgid "Id"
-msgstr "Id"
-
-#: managers.php
-msgid "Kind"
-msgstr "Rūšis"
-
-#: managers.php utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: managers.php utilities.php
-msgid "Max-Access"
-msgstr "Max-Access"
-
-#: managers.php
-msgid "Monitored"
-msgstr "Stebima"
-
-#: managers.php utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Nėra SNMP pranešimų žurnalo įrašų"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "Nėra SNMP pranešimų gavėjų"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "Nėra SNMP pranešimų"
-
-#: managers.php utilities.php
-msgid "Notification"
-msgstr "Pranešimas"
-
-#: managers.php
-msgid "Notifications"
-msgstr "Pranešimai"
-
-#: managers.php utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: managers.php utilities.php
-msgid "Purge Notification Log"
-msgstr "Išvalyti pranešimų žurnalą"
-
-#: managers.php
-msgid "Receivers"
-msgstr "Gavėjai"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "SNMP pranešimų gavėjas [redaguoti: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "SNMP pranešimų gavėjas [naujas]"
-
-#: managers.php utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "SNMP pranešimų gavėjai"
-
-#: managers.php utilities.php
-msgid "Severity"
-msgstr "Svarba"
-
-#: managers.php
-msgid "Severity Level"
-msgstr "Svarbos lygis"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "Ši SNMP pranešimų gavėjo forma nebegalioja. Atidarykite gavėją iš naujo ir naudokite jo dabartinę formą."
-
-#: managers.php utilities.php
-msgid "Time"
-msgstr "Laikas"
-
-#: managers.php utilities.php
-msgid "Varbinds"
-msgstr "Varbind"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "Turite pasirinkti bent vieną pranešimų objektą."
 
 #: plugins.php
 #, php-format
@@ -14178,430 +14190,6 @@ msgstr "ĮSPĖJIMAS: pagrindinė Kadupul duomenų bazė %s neprisijungusi arba a
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "ĮSPĖJIMAS: aptiktas apklausiklio Boost perviršis, galimas Boost apklausiklio gedimas"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "Vid. / maks."
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "Išvalyti statistiką"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "Išvalyti duomenų rinkiklio statistiką"
-msgstr[1] "Išvalyti duomenų rinkiklių statistiką"
-msgstr[2] "Išvalyti duomenų rinkiklių statistiką"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "Spustelėkite „Tęsti“, kad išvalytumėte šio duomenų rinkiklio statistiką."
-msgstr[1] "Spustelėkite „Tęsti“, kad išvalytumėte šių duomenų rinkiklių statistiką."
-msgstr[2] "Spustelėkite „Tęsti“, kad išvalytumėte šių duomenų rinkiklių statistiką."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "Spustelėkite „Tęsti“, kad sinchronizuotumėte nuotolinį duomenų rinkiklį darbui neprisijungus."
-msgstr[1] "Spustelėkite „Tęsti“, kad sinchronizuotumėte nuotolinius duomenų rinkiklius darbui neprisijungus."
-msgstr[2] "Spustelėkite „Tęsti“, kad sinchronizuotumėte nuotolinius duomenų rinkiklius darbui neprisijungus."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "Spustelėkite „Tęsti“, kad ištrintumėte šį duomenų rinkiklį.  Atkreipkite dėmesį, kad visi įrenginiai bus atskirti nuo šio duomenų rinkiklio ir vėl priskirti pagrindiniam Kadupul duomenų rinkikliui."
-msgstr[1] "Spustelėkite „Tęsti“, kad ištrintumėte visus šiuos duomenų rinkiklius.  Atkreipkite dėmesį, kad visi įrenginiai bus atskirti nuo šių duomenų rinkiklių ir vėl priskirti pagrindiniam Kadupul duomenų rinkikliui."
-msgstr[2] "Spustelėkite „Tęsti“, kad ištrintumėte visus šiuos duomenų rinkiklius.  Atkreipkite dėmesį, kad visi įrenginiai bus atskirti nuo šių duomenų rinkiklių ir vėl priskirti pagrindiniam Kadupul duomenų rinkikliui."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "Spustelėkite „Tęsti“, kad išjungtumėte šį duomenų rinkiklį."
-msgstr[1] "Spustelėkite „Tęsti“, kad išjungtumėte šiuos duomenų rinkiklius."
-msgstr[2] "Spustelėkite „Tęsti“, kad išjungtumėte šiuos duomenų rinkiklius."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "Spustelėkite „Tęsti“, kad įjungtumėte šį duomenų rinkiklį."
-msgstr[1] "Spustelėkite „Tęsti“, kad įjungtumėte šiuos duomenų rinkiklius."
-msgstr[2] "Spustelėkite „Tęsti“, kad įjungtumėte šiuos duomenų rinkiklius."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "Rinkimo nustatymai"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "Rinkiklio pavadinimas"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "Rinkikliai"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "Duomenų rinkiklio pagrindinio kompiuterio vardas"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "Duomenų rinkiklio informacija"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "Duomenų rinkiklio statistika išvalyta."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "Ištrinti duomenų rinkiklį"
-msgstr[1] "Ištrinti duomenų rinkiklius"
-msgstr[2] "Ištrinti duomenų rinkiklius"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "Išjungti duomenų rinkiklį"
-msgstr[1] "Išjungti duomenų rinkiklius"
-msgstr[2] "Išjungti duomenų rinkiklius"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "Įjungti duomenų rinkiklį"
-msgstr[1] "Įjungti duomenų rinkiklius"
-msgstr[2] "Įjungti duomenų rinkiklius"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "Pilnas sinchronizavimas"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Laisva"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "Jei nuotolinė duomenų bazė jungiasi naudodama SSL, pažymėkite toliau esantį žymimąjį langelį."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "Paskutinį kartą baigta"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "Paskutinis sinchronizavimas"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "Paskutinis atnaujinimas"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "Naujas duomenų rinkiklis"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "Naujas / neveikiantis"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "Duomenų rinkiklių nerasta"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "Šio duomenų rinkiklio duomenų bazės pastabos."
-
-#: pollers.php
-msgid "Pollers"
-msgstr "Apklausikliai"
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "Apklausos laikas"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Proc. / gijos"
-
-#: pollers.php
-msgid "Processes"
-msgstr "Procesai"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "Nuotoliniai duomenų rinkikliai turi galėti susisiekti su pagrindiniu duomenų rinkikliu ir atvirkščiai.  Šiuo mygtuku patikrinkite, ar pagrindinis duomenų rinkiklis gali susisiekti su šiuo nuotoliniu duomenų rinkikliu."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "Nuotolinės duomenų bazės ryšys"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "Nuotolinės duomenų bazės pavadinimas"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "Nuotolinės duomenų bazės slaptažodis"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "Nuotolinės duomenų bazės prievadas"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "Nuotolinės duomenų bazės bandymai"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "Nuotolinės duomenų bazės SSL"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "Nuotolinės duomenų bazės SSL institucija"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "Nuotolinės duomenų bazės SSL sertifikatas"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "Nuotolinės duomenų bazės SSL raktas"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "Nuotolinės duomenų bazės naudotojas"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "Vykdoma"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP Get"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "Scenarijai"
-
-#: pollers.php
-msgid "Servers"
-msgstr "Serveriai"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "Vietovė [redaguoti: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "Vietovė [nauja]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "Sinchronizavimo intervalas"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "Tikrinti ryšį su duomenų baze"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "Šio duomenų rinkiklio vidutinė ir didžiausia rinkimo trukmė."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "Pagrindinio kompiuterio vardas, kuriame veikia duomenų rinkiklis."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "Šio duomenų rinkiklio pavadinimas."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "Šio duomenų rinkiklio apklausiklio procesų ir gijų skaičius."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "Šio duomenų rinkiklio būsena."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "TCP prievadas, naudojamas prisijungti prie nuotolinės duomenų bazės."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "Duomenų rinkiklio laiko juosta."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "Failas su SSL sertifikavimo institucijos sertifikatu, naudojamu prisijungti prie nuotolinės duomenų bazės.  Tai pasirenkamas parametras, kurio gali reikalauti duomenų bazės teikėjas, jei jis paleido SSL naudodamas parinktį --ssl-mode=VERIFY_CA."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "Failas su SSL sertifikatu, naudojamu prisijungti prie nuotolinės duomenų bazės."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "Failas su SSL raktu, naudojamu prisijungti prie nuotolinės duomenų bazės."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "Nuotolinės duomenų bazės serverio pagrindinio kompiuterio vardas."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Šio duomenų rinkiklio pagrindinio kompiuterio vardas.  Gali tekti naudoti visiškai kvalifikuotą domeno vardą, kad nuotoliniai apklausikliai galėtų su juo susisiekti tokioms veikloms kaip perindeksavimas, realaus laiko grafikai ir kt."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "Paskutinis šio duomenų rinkiklio duomenų rinkimo laikas."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "Paskutinį kartą, kai šis duomenų rinkiklis užsiregistravo pagrindinėje Kadupul svetainėje."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "Paskutinį kartą, kai šis duomenų rinkiklis baigė darbą."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "Paskutinį kartą, kai šis duomenų rinkiklis buvo visiškai sinchronizuotas su pagrindine Kadupul svetaine."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "Nuotolinės duomenų bazės pavadinimas."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "Paleidžiamų duomenų rinkiklio procesų skaičius."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "Su šiuo duomenų rinkikliu susietų įrenginių skaičius."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "Su šiuo rinkikliu susietų SNMP get užklausų skaičius."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Spine gijų skaičius vienam duomenų rinkiklio procesui."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "Su šiuo duomenų rinkikliu susietų scenarijų iškvietimų skaičius."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "Su šiuo duomenų rinkikliu susietų scenarijų serverio iškvietimų skaičius."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "Bandymų prisijungti prie nuotolinės duomenų bazės skaičius."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "Naudojamas apklausos sinchronizavimo intervalas.  Šis nustatymas lemia, kaip dažnai šis apklausiklis tikrinamas ir atnaujinamas."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "Pagrindinis šio duomenų rinkiklio pavadinimas."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "Unikalus su šiuo duomenų rinkikliu susietas id."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "Naudotojo vardas, naudojamas prisijungti prie nuotolinės duomenų bazės."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "Naudotojo slaptažodis, naudojamas prisijungti prie nuotolinės duomenų bazės."
-
-#: pollers.php
-msgid "Threads"
-msgstr "Gijos"
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "Laiko juosta"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "ĮSPĖJIMAS: duomenų rinkiklio pagrindinio kompiuterio vardas „%s“ nesaugus!  Naudokite visiškai kvalifikuotą domeno vardą arba IP adresą, kad ekvivalentūs kitų domenų kompiuteriai negalėtų pasiekti šios paslaugos"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "Jau naudojote šį duomenų bazės pagrindinio kompiuterio vardą „%s“.  Įveskite nesikartojantį duomenų bazės pagrindinio kompiuterio vardą."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "Jau naudojote šį pagrindinio kompiuterio vardą „%s“.  Įveskite nesikartojantį pagrindinio kompiuterio vardą."
-
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "Pakeitę grafikų leidimų modelį, turėtumėte peržiūrėti savo naudotojų ir naudotojų grupių efektyvias grafikų teises, kad įsitikintumėte, jog vis dar pakankamai kontroliuojate savo grafikus.  PASTABA: jei norite apriboti visus grafikus įrenginio arba grafiko šablono grafikų leidimų modelyje, numatytoji grafikų politika turėtų būti nustatyta į „Drausti“."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "Pasirinkti visi šablonai"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "Leidimų modelio keitimo įspėjimas"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "Pakeitus leidimų modelį pasikeis efektyvios naudotojo grafikų teisės."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "Pasirinkti failai"
-
-#: settings.php
-#, php-format
-msgid "Kadupul Settings (%s)%s"
-msgstr "Kadupul nustatymai (%s)%s"
-
-#: settings.php
-msgid "NOTE: Path Settings on this Tab are only saved locally!"
-msgstr "PASTABA: šio skirtuko kelių nustatymai išsaugomi tik vietoje!"
-
-#: settings.php
-msgid "Plugins Selected"
-msgstr "Pasirinkti papildiniai"
-
-#: settings.php
-msgid "Poller Interval must be less than Cron Interval"
-msgstr "Apklausiklio intervalas turi būti mažesnis nei Cron intervalas"
-
-#: settings.php
-msgid "Select File(s)"
-msgstr "Pasirinkti failus"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "Pasirinkti papildinius"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "Pasirinkti šablonus"
-
-#: settings.php
-msgid "Send a Test Email"
-msgstr "Siųsti bandomąjį el. laišką"
-
-#: settings.php
-msgid "Test Email Results"
-msgstr "Bandomojo el. laiško rezultatai"
 
 #: sites.php
 msgid "0 - 23"
@@ -15766,805 +15354,6 @@ msgstr "Naudotojų grupių valdymas [naujas]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Ką daryti, kai prisijungia šios naudotojų grupės naudotojas."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f procento atnaujinimo dažnio)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d baitų"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d min."
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d sek."
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Naudotojas pašalintas)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Veiksmas"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Veiksmas[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Leisti paieškos terminui apimti indekso stulpelį"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Leidžia administratoriams naršyti naudotojų žurnalą.  Administratoriai taip pat gali filtruoti ir eksportuoti žurnalą."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Leidžia administratoriams tvarkyti SNMP pranešimų gavėjus."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Apytiksliai vykdoma:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Daroma prielaida, kad žiniatinklio puslapių naudotojams ir kitiems ryšiams paliekama 100 laisvų ryšių."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Bandymai"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Vid. baitų / įrašą:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Vid. eilutės ilgis"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Boost atnaujinimas pagal poreikį:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Boost saugyklos statistika"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Boost paslaugų programos"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Talpyklos katalogas:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Talpykloje esančių failų dydis:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Talpykloje esantys failai:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Skaičiavimo formulė"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Nepavyksta atidaryti katalogo"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Pakeitimų žurnalas"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Išvalyti"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Išvalyti Kadupul žurnalą"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Stulpelio duomenys"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Komentaras"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Bendruomenė:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Lygiagretūs procesai"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Lygiagretūs procesai:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Konfigūracijos nustatymai"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Sukonfigūruota"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Dabartinė Boost būsena"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Dabartinis Boost lentelės (-ių) dydis:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Duomenų ilgis"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Duomenų užklausos talpyklos elementai"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Duomenų užklausos pavadinimas"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "Duomenų šaltinių statistika išvalyta."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Duomenų šaltinių statistikos paslaugų programos"
-
-#: utilities.php
-msgid "Database"
-msgstr "Duomenų bazė"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Duomenų bazės variklis:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Duomenų bazės nustatymai"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Duomenų bazės būsena"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Ištrinta / neteisinga"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Išsami vykdymo statistika"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Skirtingos Kadupul ir Spine versijos!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Katalogas NEEGZISTUOJA!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Rodymo tvarka"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "KLAIDA: įdiegta RRDtool versija neviršija sukonfigūruotos versijos.<br>Apsilankykite %s ir pasirinkite teisingą RRDtool paslaugų programos versiją."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "KLAIDA: RRDtool 1.2.x+ nepalaiko GIF vaizdo formato, bet %d grafiko (-ų) ir (arba) šablonų turi nustatytą GIF vaizdo formatą."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Kiekvienas naršyklės skirtukas, priklausomai nuo naršyklės, gali naudoti iki 10 ryšių."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Klaida: nepavyko išvalyti žurnalo, failas neegzistuoja."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Klaida: nepavyko išvalyti žurnalo, nėra rašymo teisių."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Numatomas didžiausias įrašų skaičius:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Nepavyko"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Lauko reikšmė"
-
-#: utilities.php
-msgid "Found"
-msgstr "Rasta"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Bendroji informacija"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Eiti"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP adresas"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Vaizdų talpyklos būsena:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Įtraukti indeksą"
-
-#: utilities.php
-msgid "Index"
-msgstr "Indeksas"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Indekso ilgis"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Įdiegta. <span class=\"deviceDown\">Pastaba: jei planuojate naudoti SNMPv3, turite pašalinti php-snmp ir naudoti Net-SNMP įrankių rinkinį.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Primygtinai rekomenduojama savo php.ini memory_limit pakeisti į %s arba didesnį."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Kadupul žurnalas išvalytas"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul OS"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Kadupul sistemos paslaugų programos"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Kadupul techninės pagalbos puslapis.  Kūrėjai ir techninės pagalbos specialistai jį naudoja padėdami spręsti Kadupul problemas.  Apima dažniausių konfigūracijos problemų patikras."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Paskutinis pabaigos laikas:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Paskutinio vykdymo trukmė:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Paskutinio paleidimo statistika"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Paskutinis pradžios laikas:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Vietinis serveris: dabartinis: %s, mažiausiai reikalinga: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Žurnalo įrašai"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Žurnalas [iš viso eilučių: %d – rodomi visi elementai]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Žurnalas [iš viso eilučių: %d – neatitinkantys elementai paslėpti]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MB"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Pagrindinis serveris: dabartinis: %s, mažiausiai reikalinga: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Maks. leidžiamas Boost lentelės dydis:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Didžiausia galima ryšių atmintis"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Didžiausia galima branduolio atmintis"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "Maks. OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Maks. leidžiama apklausiklio atmintis:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Maks. įrašo ilgis:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Maks. gijų"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Didžiausia galima bendra atmintis"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Maksimali leidžiama vykdymo trukmė:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Maksimalus įrašų skaičius:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Mažiausias ryšių skaičius:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "MySQL lentelių informacija – dydžiai KB"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "MySQL/MariaDB atminties statistika (šaltinis: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP neįdiegtas arba jo keliai nenustatyti.  Įdiekite, jei norite stebėti SNMP palaikančius įrenginius."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "NET-SNMP versija"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "PASTABA: didelėse sistemose ši komanda gali užtrukti nuo kelių minučių iki valandų, todėl jos nereikėtų vykdyti iš Kadupul vartotojo sąsajos.  Daugiau informacijos gausite komandų eilutėje tiesiog įvykdę 'php -q cli/rebuild_poller_cache.php --help'."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Pavadinimas: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Niekada nevykdyta"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Kito paleidimo laikas:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Nėra apklausiamų elementų"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "Neįdiegta"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID"
-
-#: utilities.php
-msgid "Other"
-msgstr "Kita"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Perviršio įspėjimas"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "PHP informacija"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "PHP informacija"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "PHP modulių informacija"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "PHP serveriai"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "PHP versija"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "Rekomenduojama PHP versija 5.5.0+, nes ji palaiko stiprų slaptažodžių maišymą."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Didžiausia apklausiklio atmintis:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Apklausiklio talpyklos administravimas"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Apklausiklio talpyklos elementai"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Apklausiklio informacija"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Ankstesnio vykdymo statistika"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Ankstesnio vykdymo laikmačiai:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Procesas: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Proc.: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Išvalyti žurnalą"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Išvalyti duomenų šaltinių statistiką"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Išvalyti naudotojų žurnalą"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Užklausos pavadinimas"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Eilėje esantys Boost įrašai:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "RRD atnaujinimai:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "RRD paslaugų programos"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "RRDfile tikrintuvas"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "RRDfile valymo įrankis"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Perkurti apklausiklio talpyklą"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Perkurti išteklių talpyklą"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Perkurti SNMP agento talpyklą"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Gavėjas"
-
-#: utilities.php
-msgid "Records"
-msgstr "Įrašai"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Įrašai: %s (ds eilutės), laikas: %s (sek.), GetRows: %s (sek.), ResultsCycle: %s (sek.), FileAndTemplate: %s (sek.), LastUpdate: %s (sek.), RRDUpdate: %s (sek.), Delete: %s (sek.)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Sumažinkite MySQL/MariaDB atmintį iki mažiau nei sistemos atminties 80%.  Jei duomenų bazė yra toje pačioje sistemoje kaip ir RRDfile, palikite papildomos talpyklos atminties RRDfile failams.  Skaičiavimo metodo paaiškinimą žr. toliau pateiktose branduolio ir kliento sumose."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Sumažinti bendrą kliento atmintį"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Sumažinti bendrą branduolio atmintį"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Atnaujinimo intervalas"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Likę duomenų šaltiniai:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Rezultatas"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Vykdymo konfigūracija"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Veikiantys procesai:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "SNMP agento talpykla"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "SNMP agento pranešimų žurnalas"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "SNMP agento paslaugų programos"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "SNMP versija:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Skaliaras"
-
-#: utilities.php
-msgid "Script"
-msgstr "Scenarijus"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Scenarijų serveris:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Scenarijaus skirtasis laikas"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Scenarijus:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Svarbos lygis: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Būsena: <span class=\"deviceRecovering\"><b>Laukia</b></span>, ankstesnė trukmė: %s (sek.), anksčiau apdorota: %10s (ds eilutės)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Būsena: <span class=\"deviceUp\"><b>Veikia</b></span>, liko: %s (ds), dabartinė trukmė: %s (sek.), ankstesnė trukmė: %s (sek.), anksčiau apdorota: %10s (ds eilutės)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Sėkmė – slaptažodis"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Sėkmė – slaptažodžio keitimas"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Sėkmė – prieigos raktas"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Sistemos atmintis"
-
-#: utilities.php
-msgid "TBD"
-msgstr "Nenustatyta"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Techninė pagalba [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "Duomenų užklausos talpykloje saugoma informacija, surinkta iš duomenų užklausos įvesties tipų. Šių laukų reikšmes galima naudoti grafikų teksto srityje legendoms, vertikalioms etiketėms ir GPRINT bei CDEF."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Kadupul žurnale saugoma statistika, klaidos ir kiti pranešimai, priklausomai nuo sistemos nustatymų.  Šią informaciją galima naudoti apklausiklio ir programos problemoms nustatyti."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "Pasirinkus šią parinktį apklausiklio talpykla bus sugeneruota iš naujo. Naudokite šią parinktį tik įvykus duomenų bazės gedimui, jei po gedimo kyla problemų ir jau paleidote duomenų bazės taisymo įrankius.  Arba, jei problemos kyla su konkrečiu įrenginiu, tiesiog iš naujo išsaugokite tą įrenginį, kad būtų perkurta jo apklausiklio talpykla.  Yra ir šios komandos komandų eilutės sąsajos atitikmuo, kurį rekomenduojama naudoti didelėse sistemose."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "Pasirinkus šią parinktį SNMP talpykla bus išvalyta ir sugeneruota iš naujo. Atkreipkite dėmesį, kad norint visiškai atkurti SNMP talpyklą reikia dar vieno apklausiklio paleidimo."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Mažiausias reikalingas skaičius gali labai skirtis, jei intensyviai peržiūrimi grafikai."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Tai duomenys, kurie perduodami apklausikliui kiekvieną kartą jį paleidus. Šie duomenys vykdomi / interpretuojami, o rezultatai perduodami į RRDfile grafikams braižyti arba į duomenų bazę rodymui."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Šis meniu punktas leidžia peržiūrėti naujausius įvykius, kuriuos SNMP agentas apdorojo registruotų pranešimų gavėjų atžvilgiu."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Šis meniu punktas leidžia peržiūrėti įvairius boost nustatymus ir statistiką, susijusią su šiuo metu veikiančia Boost konfigūracija."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Šis meniu punktas išvalys visą esamą duomenų šaltinių statistiką iš duomenų bazės.  Jei duomenų šaltinių statistika įjungta, duomenų šaltinių statistikos rinkimas vėl prasidės kito duomenų rinkiklio praėjimo metu."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Tai rodo visus SNMP agento tvarkomus objektus."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Ši siūloma atminties reikšmė apskaičiuojama pagal esamų duomenų šaltinių skaičių ir yra tik pasiūlymas; faktinės reikšmės gali skirtis kiekvienoje sistemoje pagal poreikius."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Gijos: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Baigėsi laikas"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Iš viso Boost įrašų:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Iš viso duomenų šaltinių:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Iš viso apklausiklio elementų:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Iš viso: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Nepavyko gauti lentelės būsenos"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Atnaujinimo dažnis:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Naudokite šią paslaugų programą problemoms dėl trūkstamų rrd failų ar trūkstamų reikšmių rrdfile failuose rodyti. Turite įjungti rrdcheck skiltyje Konfigūracija->Nustatymai->Duomenys"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Naudotojų prisijungimų istorija"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Naudotojų prisijungimai"
-
-#: utilities.php
-msgid "User:"
-msgstr "Naudotojas:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Kintamojo pavadinimas"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Peržiūrėti Boost būseną"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Kai Kadupul naudojami keli duomenų rinkikliai, Kadupul stengiasi išlaikyti pagrindinių failų būseną visuose duomenų rinkikliuose.  Tai apima visus pagrindinius, su diegimu nesusijusius svetainės ir papildinių failus.  Priverstinai perkūrus išteklių talpyklą, Kadupul išvalys vietinę išteklių talpyklą ir perkurs ją kitą kartą paleidus apklausiklį pagal tvarkaraštį.  Tai privers visus nuotolinius duomenų rinkiklius iš naujo patikrinti savo svetainės ir papildinių failų nuoseklumą."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Ištrynus duomenų šaltinius iš Kadupul, atitinkami RRDfile automatiškai nepašalinami.  Naudokite šią paslaugų programą šiems seniems failams pašalinti."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Atminties ribą nustatėte į „unlimited“."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

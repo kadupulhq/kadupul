@@ -3,8 +3,8 @@
     "name": "raise_message",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 1286,
-        "end_line": 1331,
+        "start_line": 1287,
+        "end_line": 1332,
         "line_count": 46,
         "signature": {
             "parameters": [
@@ -40,7 +40,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 292, "core_outside_functions_php": 285, "tests": 85, "plugins": 0},
+        "fan_out": {"core": 258, "core_outside_functions_php": 251, "tests": 82, "plugins": 0},
         "body": {
             "uses_global": ["config", "messages", "no_http_headers"],
             "static_variables": [],

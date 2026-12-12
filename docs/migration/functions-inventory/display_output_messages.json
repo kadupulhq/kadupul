@@ -3,8 +3,8 @@
     "name": "display_output_messages",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 1368,
-        "end_line": 1401,
+        "start_line": 1369,
+        "end_line": 1402,
         "line_count": 34,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,

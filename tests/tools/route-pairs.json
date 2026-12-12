@@ -80,6 +80,10 @@
     "symfony": "app.php/links/legacy"
   },
   {
+    "legacy": "managers.php",
+    "symfony": "app.php/utilities/notification-receivers/legacy"
+  },
+  {
     "legacy": "package_import.php",
     "symfony": "app.php/templates/packages/legacy"
   },
@@ -88,12 +92,28 @@
     "symfony": "app.php/permission-denied"
   },
   {
+    "legacy": "reports_admin.php",
+    "symfony": "app.php/reports/admin/legacy"
+  },
+  {
+    "legacy": "reports_user.php",
+    "symfony": "app.php/reports/user/legacy"
+  },
+  {
+    "legacy": "pollers.php",
+    "symfony": "app.php/data-collection/collectors/legacy"
+  },
+  {
     "legacy": "plugins.php",
     "symfony": "app.php/plugins/legacy"
   },
   {
     "legacy": "rrdcheck.php",
     "symfony": "app.php/utilities/rrd-check/legacy"
+  },
+  {
+    "legacy": "settings.php",
+    "symfony": "app.php/legacy/settings"
   },
   {
     "legacy": "rrdcleaner.php",
@@ -110,6 +130,10 @@
   {
     "legacy": "templates_import.php",
     "symfony": "app.php/templates/import/legacy"
+  },
+  {
+    "legacy": "utilities.php",
+    "symfony": "app.php/utilities/legacy"
   },
   {
     "legacy": "vdef.php",

@@ -3,8 +3,8 @@
     "name": "kill_session_var",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 1435,
-        "end_line": 1448,
+        "start_line": 1436,
+        "end_line": 1449,
         "line_count": 14,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 85, "core_outside_functions_php": 80, "tests": 44, "plugins": 0},
+        "fan_out": {"core": 85, "core_outside_functions_php": 80, "tests": 42, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

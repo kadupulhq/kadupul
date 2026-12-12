@@ -3,8 +3,8 @@
     "name": "sanitize_unserialize_selected_items",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 5315,
-        "end_line": 5343,
+        "start_line": 5316,
+        "end_line": 5344,
         "line_count": 29,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 14, "core_outside_functions_php": 14, "tests": 13, "plugins": 0},
+        "fan_out": {"core": 11, "core_outside_functions_php": 11, "tests": 10, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

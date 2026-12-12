@@ -3,8 +3,8 @@
     "name": "normalize_poller_multi_value_result",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 2289,
-        "end_line": 2306,
+        "start_line": 2290,
+        "end_line": 2307,
         "line_count": 18,
         "signature": {
             "parameters": [

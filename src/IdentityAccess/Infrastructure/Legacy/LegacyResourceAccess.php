@@ -31,6 +31,7 @@ final readonly class LegacyResourceAccess implements ResourceAccess
     }
     public function canManageReport(int $actorId, int $ownerId): bool
     {
+        // The owner matters only as "the actor or not": ReportGate::manageable() relies on that to decide bulk selections once.
         return $this->realm($actorId, 1, false) || $this->realm($actorId, 21)
             || ($this->realm($actorId, 22) && $actorId === $ownerId);
     }

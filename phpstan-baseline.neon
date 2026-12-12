@@ -739,12 +739,6 @@ parameters:
 			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
 
 		-
-			message: '#^Function set_request_var not found\.$#'
-			identifier: function.notFound
-			count: 2
-			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
-
-		-
 			message: '#^Function validate_store_request_vars not found\.$#'
 			identifier: function.notFound
 			count: 1
@@ -10291,36 +10285,6 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/PermissionDeniedRuntime.php
 
 		-
-			message: '#^Binary operation "\." between ''\<option value\=\\'''' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/UtilityRows.php
-
-		-
-			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/UtilityRows.php
-
-		-
-			message: '#^Cannot cast mixed to string\.$#'
-			identifier: cast.string
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/UtilityRows.php
-
-		-
-			message: '#^Function html_escape not found\.$#'
-			identifier: function.notFound
-			count: 2
-			path: src/Platform/Infrastructure/Legacy/UtilityRows.php
-
-		-
-			message: '#^Method Kadupul\\Platform\\Infrastructure\\Legacy\\UtilityRows\:\:renderOptions\(\) has parameter \$choices with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/UtilityRows.php
-
-		-
 			message: '#^Argument of an invalid type DOMNodeList\<DOMNameSpaceNode\|DOMNode\>\|false supplied for foreach, only iterables are supported\.$#'
 			identifier: foreach.nonIterable
 			count: 1
@@ -10817,6 +10781,36 @@ parameters:
 			identifier: booleanNot.exprNotBoolean
 			count: 1
 			path: src/Platform/Infrastructure/Symfony/LegacyPageForwarder.php
+
+		-
+			message: '#^Function db_fetch_assoc not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php
+
+		-
+			message: '#^Function db_fetch_assoc_prepared not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php
+
+		-
+			message: '#^Function db_fetch_cell_prepared not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php
+
+		-
+			message: '#^Function db_fetch_row_prepared not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php
+
+		-
+			message: '#^Function read_config_option not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php
 
 		-
 			message: '#^Instanceof between Kadupul\\Telemetry\\Contract\\CounterWidth and Kadupul\\Telemetry\\Contract\\CounterWidth will always evaluate to true\.$#'

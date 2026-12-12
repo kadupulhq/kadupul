@@ -130,6 +130,7 @@ final class PresentationSinkContextEvidence
             'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php',
             // lib/functions.php loads the data input substitution scanner directly.
             'src/DataInput/Domain/InputStringSubstitution.php',
+            'src/IdentityAccess/Infrastructure/Legacy/SessionCookieSecurity.php',
             // include/global_languages.php selects the locale through these.
             'src/Platform/Application/Locale/KnownLocales.php',
             'src/Platform/Application/Locale/LocaleInput.php',

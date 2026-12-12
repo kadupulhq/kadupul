@@ -20,28 +20,6 @@ function permissionTooltipBody(file) {
   return match[1];
 }
 
-// Returns the script manager_logs() prints, with its PHP tags filled in.
-function managerLogsScript() {
-  const source = fs.readFileSync(path.join(root, 'managers.php'), 'utf8');
-  const logs = source.slice(source.indexOf('\nfunction manager_logs('));
-  const start = logs.indexOf('function applyFilter(');
-
-  return logs.slice(start, logs.indexOf('</script>', start)).replace(/<\?php[\s\S]*?\?>/g, '0');
-}
-
-// Returns the content callback of the SNMP notification log tooltip in
-// utilities.php.
-function notificationLogTooltipBody() {
-  const source = fs.readFileSync(path.join(root, 'utilities.php'), 'utf8');
-  const match = source.match(/\$\('\.tooltip'\)\.tooltip\(\{\s*track: true,\s*position: \{\s*collision: 'flipfit'\s*\},\s*content: function\(\)\s*\{([^}]*)\}/);
-
-  if (!match) {
-    throw new Error('No notification log tooltip in utilities.php');
-  }
-
-  return match[1];
-}
-
 // Returns tree.php's draggable() as the page prints it.
 function treeDraggable() {
   const source = fs.readFileSync(path.join(root, 'tree.php'), 'utf8');
@@ -187,59 +165,31 @@ test('rebuilding a tree list keeps escaped names as text', async ({ page }) => {
   }
 });
 
-test('SNMP notification tooltips on manager logs show names and descriptions as text', async ({ page }) => {
+// The receiver Logs tab replaced the managers.php hover tooltip with a
+// <details> element. Render it through the real route and Twig, insert it the
+// way an AJAX page load does, and open it.
+test('SNMP notification names and descriptions on receiver logs show as text', async ({ page }) => {
+  const { execFileSync } = require('node:child_process');
   const notification = '<img src=x onerror=window.pwn=1>';
   const description = 'Line one\n</pre><img src=x onerror=window.pwn=1>';
+  const rendered = execFileSync(process.env.PHP_BINARY || 'php',
+    [path.join(root, 'tests/Fixtures/notification-receiver-logs-render.php'), notification, description], { encoding: 'utf8' });
+  const table = rendered.match(/<table class="cactiTable" id="notification-receiver-logs">[\s\S]*?<\/table>/);
+  if (!table) throw new Error('The rendered Logs tab has no log table');
 
   await loadLayout(page);
-  await page.evaluate(({ title, desc }) => {
-    window.pwn = 0;
-    const link = $('<a href="#" class="snmpagentNotification">Trap</a>').attr('data-notification', title).attr('data-description', desc);
-    $('#sandbox').empty().append(link, '<div style="display:none" id="snmpagentTooltip"></div>');
-  }, { title: notification, desc: description });
-  await page.evaluate((code) => { (0, eval)(code); }, managerLogsScript());
-
-  const tooltipState = () => page.evaluate(() => ({
-    title: $('#snmpagentTooltip b').text(),
-    description: $('#snmpagentTooltip pre').text(),
-    images: $('#snmpagentTooltip img').length,
+  await page.evaluate((markup) => { window.pwn = 0; $('#sandbox').empty().html(markup); }, table[0]);
+  const state = () => page.evaluate(() => ({
+    title: $('#notification-receiver-logs summary').text(),
+    description: $('#notification-receiver-logs pre').text(),
+    images: $('#notification-receiver-logs img').length,
     pwn: window.pwn,
   }));
 
-  await page.evaluate(({ title, desc }) => {
-    showTooltip({ clientX: 10, clientY: 10 }, document.getElementById('snmpagentTooltip'), title, desc);
-  }, { title: notification, desc: description });
+  await expect(page.locator('#notification-receiver-logs pre')).toBeHidden();
+  expect(await state()).toEqual({ title: notification, description, images: 0, pwn: 0 });
+  await page.locator('#notification-receiver-logs summary').click();
+  await expect(page.locator('#notification-receiver-logs pre')).toBeVisible();
   await page.waitForTimeout(100);
-  expect(await tooltipState()).toEqual({ title: notification, description, images: 0, pwn: 0 });
-
-  await page.evaluate(() => { hideTooltip(document.getElementById('snmpagentTooltip')); $('#snmpagentTooltip').empty(); });
-  await page.locator('a.snmpagentNotification').hover();
-  await expect(page.locator('#snmpagentTooltip')).toBeVisible();
-  expect(await tooltipState()).toEqual({ title: notification, description, images: 0, pwn: 0 });
-
-  await page.mouse.move(0, 0);
-  await expect(page.locator('#snmpagentTooltip')).toBeHidden();
-});
-
-test('SNMP notification log tooltips drop script from the title markup', async ({ page }) => {
-  await loadLayout(page);
-  await page.addScriptTag({ url: '/include/js/purify.js' });
-  await page.evaluate((body) => {
-    window.pwn = 0;
-    // The title as the browser decodes it from the escaped attribute.
-    const link = $('<a href="#" class="tooltip">coldStart</a>').attr('title', "<div class='header'>coldStart</div><div class='content preformatted'><img src=x onerror=window.pwn=1>Restarted</div>");
-    $('#sandbox').empty().append(link);
-    $('.tooltip').tooltip({ track: true, position: { collision: 'flipfit' }, content: new Function(body) });
-  }, notificationLogTooltipBody());
-  await page.locator('a.tooltip').hover();
-  await expect(page.locator('.ui-tooltip .header')).toHaveText('coldStart');
-  await page.waitForTimeout(100);
-
-  const state = await page.evaluate(() => ({
-    content: $('.ui-tooltip .content').text(),
-    handlers: $('.ui-tooltip [onerror]').length,
-    pwn: window.pwn,
-  }));
-
-  expect(state).toEqual({ content: 'Restarted', handlers: 0, pwn: 0 });
+  expect(await state()).toEqual({ title: notification, description, images: 0, pwn: 0 });
 });

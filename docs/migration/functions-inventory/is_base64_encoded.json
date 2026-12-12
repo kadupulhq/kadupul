@@ -3,8 +3,8 @@
     "name": "is_base64_encoded",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 5181,
-        "end_line": 5200,
+        "start_line": 5182,
+        "end_line": 5201,
         "line_count": 20,
         "signature": {
             "parameters": [

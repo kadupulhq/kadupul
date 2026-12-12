@@ -3,8 +3,8 @@
     "name": "save_user_settings",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 258,
-        "end_line": 323,
+        "start_line": 259,
+        "end_line": 324,
         "line_count": 66,
         "signature": {
             "parameters": [

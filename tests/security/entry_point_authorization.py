@@ -234,7 +234,11 @@ def sample(entry, detail, ids):
         if name in requirements:
             return requirements[name].split('|')[0]
         raise ValueError('Missing concrete route fixture: ' + entry + ' {' + name + '}')
-    return re.sub(r'\{(\w+)(?:<[^>]+>)?\}', value, entry)
+    url = re.sub(r'\{(\w+)(?:<[^>]+>)?\}', value, entry)
+    # Some GET confirmations need a selection to render; a fixture may bind
+    # a fixed query to one route template (pairs, so oids[] stays a list).
+    query = parameters.get('query', {}).get(entry)
+    return url + '?' + urllib.parse.urlencode(query) if query else url
 
 
 def route_fixtures(rig, rows, ids):
@@ -245,6 +249,9 @@ def route_fixtures(rig, rows, ids):
     def present(prefix):
         return any(entry.startswith('app.php/' + prefix) for entry, _, _ in rows)
 
+    if present('utilities/maintenance/'):
+        # Hyphenated operations escape the requirements sampler; every probe here must be refused.
+        ids['utilities/maintenance'] = {'operation': 'resource-cache'}
     if present('graphing/gprint-presets'):
         ids['graphing/gprint-presets'] = {'id': int(rig.sql('SELECT MIN(id) FROM graph_templates_gprint').strip())}
     if present('graphing/data-source-profiles'):
@@ -268,6 +275,16 @@ def route_fixtures(rig, rows, ids):
         if present('graph-definitions/' + kind + 's'):
             parent, child = map(int, rig.sql('SELECT ' + kind + '_id,id FROM ' + kind + '_items ORDER BY id LIMIT 1').split())
             ids['graph-definitions/' + kind + 's'] = {'id': parent, kind + 'Id': parent, 'itemId': child}
+    if present('settings/{tab}'):
+        # Every installation has the General tab; the route needs no row.
+        ids['settings'] = {'tab': 'general'}
+    if present('reports/{scope}/{id}'):
+        # A disabled report with one text item: nothing is mailed or rendered from it.
+        report = rig.sql("SELECT MIN(r.id) FROM reports r INNER JOIN user_auth u ON u.id = r.user_id WHERE u.username = 'admin'").strip()
+        if not report.isdecimal() or int(report) < 1:
+            report = rig.sql("INSERT INTO reports (user_id,name,from_name,from_email,email,bcc,enabled) SELECT id,'entry-sweep','','','','','' FROM user_auth WHERE username = 'admin'; SELECT LAST_INSERT_ID()").strip()
+        item = rig.sql("INSERT INTO reports_items (report_id,item_type,item_text,sequence) VALUES (%d,2,'entry-sweep',1); SELECT LAST_INSERT_ID()" % int(report)).strip()
+        ids['reports'] = {'id': int(report), 'item': int(item)}
     if present('automation/templates'):
         template = int(rig.sql("INSERT INTO automation_templates (host_template,availability_method,sysDescr,sequence) SELECT MIN(id),2,'entry-sweep',1 FROM host_template; SELECT LAST_INSERT_ID()").strip())
         ids['automation/templates'] = {'id': template}
@@ -327,6 +344,24 @@ def route_fixtures(rig, rows, ids):
     if present('utilities/notification-receivers/'):
         receiver = int(rig.sql("INSERT INTO snmpagent_managers (hostname,description,disabled,max_log_size,snmp_username,snmp_password,snmp_auth_protocol,snmp_priv_passphrase,snmp_priv_protocol,snmp_message_type) VALUES ('127.0.0.1','entry-sweep','on',10,'','','','','',1); SELECT LAST_INSERT_ID()").strip())
         ids['utilities/notification-receivers'] = {'id': receiver}
+        forwarding = 'app.php/utilities/notification-receivers/{id}/notifications/{operation}'
+        if any(entry == forwarding for entry, _, _ in rows):
+            # The forward/stop confirmation needs a real cached notification.
+            # The installer's MIB cache stores OIDs with a leading dot; if the
+            # cache is empty, add one in that form under the net-snmp test arc.
+            oid = rig.sql("SELECT MIN(oid) FROM snmpagent_cache WHERE kind = 'Notification'").strip()
+            if oid == 'NULL' or oid == '':
+                oid = rig.sql("INSERT INTO snmpagent_cache (oid,name,mib,kind) VALUES ('.1.3.6.1.4.1.8072.9999.9999.1','entrySweepNotification','ENTRY-SWEEP-MIB','Notification'); SELECT oid FROM snmpagent_cache WHERE oid = '.1.3.6.1.4.1.8072.9999.9999.1'").strip()
+            if len(oid) > 50 or not re.fullmatch(r'\.?[0-9]+(?:\.[0-9]+)*', oid):
+                raise RuntimeError('Missing concrete notification oid')
+            ids['utilities/notification-receivers']['query'] = {forwarding: [('oids[]', oid)]}
+    if present('data-collection/collectors/'):
+        # Fresh installs always have the main collector; reuse it rather than
+        # seeding a remote one the sweep could try to reach.
+        collector = rig.sql('SELECT MIN(id) FROM poller').strip()
+        if not collector.isdecimal() or int(collector) < 1:
+            raise RuntimeError('Missing concrete collector')
+        ids['data-collection/collectors'] = {'id': int(collector)}
     if present('graphing/trees/'):
         ids['graphing/trees'] = {'id': int(rig.sql('SELECT MIN(id) FROM graph_tree').strip())}
     if present('graphing/colors'):
@@ -620,6 +655,25 @@ def probe_guarded_fragment(url, clients, failures, observed):
     return count
 
 
+def forward_target(routes, target):
+    """The gate of the route a forwarder reaches. A shim may forward to one
+    value of a route placeholder, matched under the route's requirements."""
+    if target in routes:
+        return routes[target]
+    matches = []
+    for entry, (gate, detail) in routes.items():
+        if '{' not in entry:
+            continue
+        text = detail.split('requirements=', 1)[1].split(';', 1)[0] if 'requirements=' in detail else ''
+        requirements = dict(part.split('=', 1) for part in re.split(r',(?=\w+=)', text) if '=' in part)
+        pattern = re.sub(r'\\\{(\w+)\\\}', lambda m: '(?:' + requirements.get(m[1], '[^/]+') + ')', re.escape(entry))
+        if re.fullmatch(pattern, target):
+            matches.append((gate, detail))
+    if len(matches) != 1:
+        raise KeyError(target)
+    return matches[0]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project', default='kadupul-entry-auth')
@@ -739,7 +793,7 @@ def main():
         for entry, gate, detail in rows:
             if gate == 'symfony:forward':
                 # A compatibility forwarder carries its target route's gate.
-                gate, detail = routes['app.php' + detail.rsplit('app.php', 1)[1]]
+                gate, detail = forward_target(routes, 'app.php' + detail.rsplit('app.php', 1)[1])
             # Without a guest user a guest-or-* page is gated like the rest.
             gate = gate.removeprefix('guest-or-')
             protected = gate.startswith('realm:') or gate == 'authenticated' or (gate.startswith('symfony:') and any(contract in detail for contract in ('ConsoleAccess', 'AuthenticatedAccess')))
@@ -851,7 +905,7 @@ def main():
                                    "WHERE u.username = 'guest'").split())
         for entry, gate, detail in rows:
             if gate == 'symfony:forward':
-                gate, detail = routes['app.php' + detail.rsplit('app.php', 1)[1]]
+                gate, detail = forward_target(routes, 'app.php' + detail.rsplit('app.php', 1)[1])
             if gate == 'guarded-fragment':
                 counted += probe_guarded_fragment(entry, (('guest', Client(base)),), failures, observed)
                 continue

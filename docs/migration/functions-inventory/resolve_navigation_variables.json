@@ -3,8 +3,8 @@
     "name": "resolve_navigation_variables",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 4548,
-        "end_line": 4563,
+        "start_line": 4549,
+        "end_line": 4564,
         "line_count": 16,
         "signature": {
             "parameters": [

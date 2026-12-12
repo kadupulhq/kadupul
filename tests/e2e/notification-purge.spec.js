@@ -13,8 +13,6 @@ const postHelper = layout.match(/^function loadPageUsingPost\([^]*?^\}/m)?.[0];
 if (!postHelper) throw new Error('Unable to load the shipped POST helper');
 
 for (const scenario of [
-  { view: 'manager', path: '/managers.php', button: '#purge', fields: { action: 'edit', tab: 'logs', id: '3', purge: '1', header: 'false' }, tokenField: '__csrf_magic' },
-  { view: 'utilities', path: '/utilities.php', button: '#purge', fields: { action: 'view_snmpagent_events', purge: '1', header: 'false' }, tokenField: '__csrf_magic' },
   { view: 'clog', path: '/clog.php', button: '#pc', fields: { purge_continue: '1', header: 'false', filename: 'cacti.log' }, tokenField: '_csrf_token' },
 ]) {
   test(`the rendered ${scenario.view} purge control sends a POST carrying the session token`, async ({ page }) => {
@@ -27,8 +25,8 @@ for (const scenario of [
     await page.addScriptTag({ path: path.join(root, 'include/js/purify.js') });
     await page.addScriptTag({ content: postHelper });
     await page.evaluate(() => {
-      // html_common_header() defines the token and its deprecated alias; the manager and
-      // utilities pages still send the alias in the body, the log viewer sends _csrf_token.
+      // html_common_header() defines the token and its deprecated alias; the log viewer
+      // sends _csrf_token in the body.
       window.csrfToken = 'isolated-browser-token';
       window.csrfMagicToken = window.csrfToken;
       window.applySkin = () => {};

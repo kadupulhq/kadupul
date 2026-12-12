@@ -3,8 +3,8 @@
     "name": "get_data_source_path",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 3145,
-        "end_line": 3184,
+        "start_line": 3146,
+        "end_line": 3185,
         "line_count": 40,
         "signature": {
             "parameters": [
@@ -31,7 +31,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 17, "core_outside_functions_php": 15, "tests": 16, "plugins": 0},
+        "fan_out": {"core": 17, "core_outside_functions_php": 15, "tests": 14, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": ["data_source_path_cache"],

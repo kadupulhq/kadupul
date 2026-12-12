@@ -139,7 +139,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php' => '0d7782b359b446f8c03ec2b7c02d07d482c3fdccf49428c10b460380815bb60d',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php' => '682f08fe072fb22a422919a8805f54618574506d7e18e3dff396b44562e2e91f',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenManagerConfiguration.php' => '494cc5926eff7d2a0ce2da8af7e1f3082be1f58bfe1e4e65108e9ce8490f4cac',
-    'config/services.yaml' => '41c13f8d938df88a32ab4a5d3099256c6bcc03b98f1f68968cc2d840bcd468cd',
+    'config/services.yaml' => '3106dd50f7e1608fd5890f56a77f00db03e27e268d426652e0e4b9a277bfea52',
     'bin/legacy-installer.php' => '2dd7e716d0034718c1cc8bb351605125e2820101279929ed8bdfb4764d411a19',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => 'ab3dfe5d24d3299fa812959cedbae0371f7fa5091ad45dd607f23b27bd378f78',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
@@ -149,7 +149,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/Platform/Infrastructure/Legacy/InstallerReviewSigner.php' => '8b65ff4392619b813b3cd43b8f2c8028e13ed38697ec858254f9c901cc759124',
     'src/Platform/Infrastructure/Symfony/InstallerWebContext.php' => 'f41b35432ad9702c688b86283a474cd3bc11a39a6f68cae7f5169b5db539a725',
     'src/Platform/Infrastructure/Symfony/Controller/InstallerController.php' => 'ceb30d4a494fa90f949aef9ae67aaee3502ef2e4c4f2fec0be41ba5c5c9ccbf7',
-    'include/global.php' => '5c8de6acf0313ac081675e0334c74aa85bb591250a572751d5b8b8f55ca45cba',
+    'include/global.php' => 'fefb82a4c22d43addb472d02d9956239656c46e19e60f8be0b1bca1d608cb0a0',
     'bin/legacy-installer-verification.php' => 'cfa7b428cbf47633387211fbdaacf71cf72d4bdb7c09d8c126872399b05a9578',
     'src/Platform/Application/Installer/VerifyInstallationOperation.php' => '61a12e8468fa852d35686b98c02a64efb5a3ecd2530abb75dd717faf02fc1510',
     'src/Platform/Infrastructure/Legacy/NativeOperationalEvidence.php' => '8f213f004b5ae9df6ed20d3436502918c5b9b6dcfc5c198beff5aa885e217a4e',
@@ -173,7 +173,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106',
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => '41c13f8d938df88a32ab4a5d3099256c6bcc03b98f1f68968cc2d840bcd468cd',
+    'config/services.yaml' => '3106dd50f7e1608fd5890f56a77f00db03e27e268d426652e0e4b9a277bfea52',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -315,14 +315,14 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
     'src/IdentityAccess/Infrastructure/Legacy/NativeSessionRevocation.php' => 'f2fdce34944fc5cd44f4f181b6fefdf2140d71d73a0d45306c2c9646e4375348',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAboutAccess.php' => 'b405b4eabee2e7caf495e64710711eb152a2b6b4cffb60821f1fdd7fe17096c8',
-    'src/IdentityAccess/Infrastructure/Legacy/LegacyBrowserAuthentication.php' => '6b4f4628955a249f17f1ddd86fa89607efbeb5ac0954eb38957dff2a89f52b71',
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyBrowserAuthentication.php' => '058e1ead78431bf387d9b5889e99cc59f2683ad60be3debe2188e2e6deb844fa',
     'src/IdentityAccess/Infrastructure/Legacy/BrowserAuthenticationSql.php' => '4ea5051e7f3c5a3811fc5a451cf29caa5cb448c74bdfcfbd3fb7544076d89146',
-    'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php' => '99fc9466a26a1acbdd3063dc16193cf7020c885eab30be97c962e17b59f9b2bf',
+    'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php' => '359e5a678ceb697e45f5d6b006262b9aca108009dc9a623fdd79099526d632fd',
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationFileSessionHandler.php' => '941e8b6a6673a9a6956a1c6bf15397428f66a515c6b12fe812a31b1419b33a2a',
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
-    'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '772346742252566b3d5103159b0ed20d8bfa74d68c9337b286204942524d9b07',
+    'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '8614e8519ad950f55cf467a4f8d48a25df2b2d0a0c9a72e48289e67be4c2c076',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
-    'config/services.yaml' => '41c13f8d938df88a32ab4a5d3099256c6bcc03b98f1f68968cc2d840bcd468cd',
+    'config/services.yaml' => '3106dd50f7e1608fd5890f56a77f00db03e27e268d426652e0e4b9a277bfea52',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -2362,9 +2362,9 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => 'bd9e1c25e34a14fe47c0c9b0f8989441f8e92b1e98f33f16294c1faa79b2fabc',
+    'config/packages/framework.yaml' => '45d8688f935915b1c5358a593b1deba2e5e680aab1f9743462105ad1e6a5a0ee',
     'config/packages/security.yaml' => 'de92d826d9c515742de74a90b58975dacfba2e05e310709f2517470671c4057a',
-    'config/routes.yaml' => '54dbc3111840f6a89de8e4efc10bb58afc5facb67675f2caeeb9f66f734b6303',
+    'config/routes.yaml' => '769caeaa867b184cb918e4a20bf4563b42f0c3115d7bdf4293f48ce27c662eb6',
     'src/Kernel.php' => '06d4d69cc5d4ed412a706bf7987eb8b6ce2d75853a1d9fc306fe6498cab0f477',
     'src/IdentityAccess/Application/Query/CurrentActor.php' => '30e90e34b52f2112794ae68c894fc3fb8ff599ff75fe0d49a90727de153f7a73',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
@@ -2372,10 +2372,64 @@ const NATIVE_SESSION_FIREWALL_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Controller/AboutController.php' => '1d37faf43b29a69b37b2059ff0e593f10784f1b85308a238293ecfe2cddbaac6',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php' => '7085680d76b359c646c97123aa78258117cb28347a7198faba1f86d8d1e93821',
     'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionAuthenticator.php' => '9aca9338880e00981350e7ce6a156aca83c9a55f733afad2cbc0ac46400640ba',
-    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '1889341c37f03887c80bd31abb295e78a1bb2c4fb24c6dc799fadc2d82af899f',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '7a698b2c545ad6b5eacb18ee7a601eece56fadd5ecb9148224b492f5b9bfc776',
     'src/IdentityAccess/Infrastructure/Symfony/Security/RequestAuthenticationReset.php' => 'eb8b57257e4f913f9e7da76f9503d293c1776ff5f13d98841eeed525ad386f67',
     'src/IdentityAccess/Infrastructure/Symfony/Security/SessionIdentity.php' => '637fdf94d39497981f51144dd71ea4638830e036afd4723fd482e175070cf331',
 ];
+
+// Report routes admit through ReportGate::admit(): AuthenticatedAccess, then
+// the Security realm voter for realm 21 (admin scope) or 22 (user scope); each
+// report is then checked by the resource voter. The gate, voters and their
+// adapters are pinned together with the native session firewall, and every
+// action must open with the exact admission statements checked below.
+const REPORT_GATE_CLASS = 'Kadupul\\Reporting\\Infrastructure\\Symfony\\ReportGate';
+const REPORT_GATE_ROUTES = [
+    'reporting_reports_admin', 'reporting_reports_user', 'reporting_report_create', 'reporting_report_edit', 'reporting_report_preview',
+    'reporting_report_send', 'reporting_report_item_create', 'reporting_report_item_edit', 'reporting_report_item_operation',
+    'reporting_report_options', 'reporting_report_action', 'reporting_reports_legacy',
+];
+const REPORT_GATE_SOURCES = [
+    'src/Reporting/Infrastructure/Symfony/ReportGate.php' => 'aed331f053b2fda489a98244cc547eb38c8d9bb78ddb29ee6218c4c6f05636ae',
+    'src/Reporting/Domain/ReportScope.php' => '8937c8d24a2a38a3b5cec61e314ed5bbb219196e7ba3dee270ac4d836e5967b3',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/ResourceAccessVoter.php' => '71550c2bb78caa499cb33ae3d7e818b00cf9ccf4d38d647d37bc133a944042ab',
+    'src/IdentityAccess/Infrastructure/Persistence/DbalRealmAccessChecker.php' => 'ca890ee51dbfc884eecbb2d63b3af3401653abcecf0d0422ca812c6aeb45b230',
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyResourceAccess.php' => '31c73647a62089af495b5a28c8050bbf9a770c196352d7ed90165605776090ab',
+    'src/IdentityAccess/Domain/AuthRealm.php' => 'b7990690fb8252e06df82d2bd733343501ab3eeec592c256c222fa0913ca1f95',
+];
+
+function report_gate_reviewed(string $root): bool
+{
+    foreach (REPORT_GATE_SOURCES + NATIVE_SESSION_FIREWALL_SOURCES as $relative => $hash) {
+        if (!is_file($root . '/' . $relative) || hash_file('sha256', $root . '/' . $relative) !== $hash) {
+            return false;
+        }
+    }
+    return glob($root . '/config/services_*.yaml') === [];
+}
+
+/** The action opens with $actor = $gate->admit($scope); if ($actor instanceof Response) { return $actor; }. */
+function report_gate_admits(Stmt\ClassMethod $method): bool
+{
+    $gate = false;
+    foreach ($method->params as $param) {
+        if ($param->var instanceof Expr\Variable && $param->var->name === 'gate') {
+            $gate = type_name($param->type) === REPORT_GATE_CLASS;
+        }
+    }
+    [$first, $second] = array_pad($method->stmts ?? [], 2, null);
+    $call = $first instanceof Stmt\Expression && $first->expr instanceof Expr\Assign && is_variable($first->expr->var, 'actor') ? $first->expr->expr : null;
+    $admits = $call instanceof Expr\MethodCall && is_variable($call->var, 'gate') && $call->name instanceof Node\Identifier
+        && $call->name->toString() === 'admit' && count($call->args) === 1 && $call->args[0] instanceof Node\Arg
+        && !$call->args[0]->unpack && $call->args[0]->name === null && is_variable($call->args[0]->value, 'scope');
+    $returns = $second instanceof Stmt\If_ && $second->elseifs === [] && $second->else === null
+        && $second->cond instanceof Expr\Instanceof_ && is_variable($second->cond->expr, 'actor')
+        && $second->cond->class instanceof Name && $second->cond->class->toString() === 'Symfony\\Component\\HttpFoundation\\Response'
+        && count($second->stmts) === 1 && $second->stmts[0] instanceof Stmt\Return_ && $second->stmts[0]->expr !== null
+        && is_variable($second->stmts[0]->expr, 'actor');
+
+    return $gate && $admits && $returns;
+}
 
 // This route renders only an in-process native logout presentation object.
 const LOGOUT_PRESENTATION_SOURCES = [
@@ -2385,10 +2439,10 @@ const LOGOUT_PRESENTATION_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Controller/LogoutMessageController.php' => '20a13f081e47d27cad5832203b3acfcd75930167b2d21a6547ca6f63a9675eba',
     'src/Platform/Infrastructure/Symfony/LegacyPageForwarder.php' => 'd709a29dd12cdc0b138266dd01a016d2e0481eeedd62d41c554eacef549c6843',
     'src/Platform/Infrastructure/Symfony/ConsoleHomeResponse.php' => '29e1d07cce24ff7340adfe54be46bfa226c4dc2c679d09a8d64bbbe6af14638a',
-    'src/Platform/Infrastructure/Symfony/SecurityHeaders.php' => 'd3b6032a8e78e34e7693ddaae0d9924286aee5891ec6b647ba3f04d4f5d58598',
+    'src/Platform/Infrastructure/Symfony/SecurityHeaders.php' => 'a7f7a96445ef2c9eabe5f274a34e6f817a8bf811ea3834ed0d47144085d9e387',
     'templates/platform/logout_message.html.twig' => 'd9fc15148873c0bded05bada3f811a74eb77daf970fc77654a4a155388c43125',
     'include/auth.php' => 'f741e672a88463b8869e07c0638ef81ecf7d87b25172568ceeeb06e7b76e9697',
-    'include/global.php' => '5c8de6acf0313ac081675e0334c74aa85bb591250a572751d5b8b8f55ca45cba',
+    'include/global.php' => 'fefb82a4c22d43addb472d02d9956239656c46e19e60f8be0b1bca1d608cb0a0',
     'include/csrf.php' => 'd7cecaee4112b168dc3801c05689b223e313af418ce71b0576173cdd9281f509',
     'src/Platform/Application/Port/RequestForgeryProtection.php' => 'c3f99ca535ea2f9c52d718ce47337cea5a9edc6db80955d1c660b9bae8cbf4b1',
     'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php' => '260a539e53d2c490d1adf22f2b78b87ca2fcfbb15747b79c42972821570f26ee',
@@ -2455,7 +2509,7 @@ const NATIVE_SESSION_FIREWALL_ROUTES = [
 // stage e); the pins cover the authenticator, its gate and the controllers.
 const SIGN_IN_FIREWALL_SOURCES = [
     'config/routes/identity_access_security.yaml' => '682fb2f6780c6a41c4aaa3eb9f5a20548f52ce67a1e95f939ed020b5294de3a7',
-    'config/services.yaml' => '41c13f8d938df88a32ab4a5d3099256c6bcc03b98f1f68968cc2d840bcd468cd',
+    'config/services.yaml' => '3106dd50f7e1608fd5890f56a77f00db03e27e268d426652e0e4b9a277bfea52',
     'config/packages/security.yaml' => 'de92d826d9c515742de74a90b58975dacfba2e05e310709f2517470671c4057a',
     'src/IdentityAccess/Infrastructure/Symfony/Security/AuthenticationGate.php' => '06b8e13b3d0ed844f179d05e2e221b34dac169ecbbed55ccf9ed0de5d74f0674',
     'src/IdentityAccess/Infrastructure/Symfony/Security/ClientAddress.php' => '7b8f6268253544dfeb1b6dbec0524d8b5fa958ce61345fa623af3e07d1f86921',
@@ -2556,7 +2610,7 @@ const VOTER_ROUTE_SOURCES = [
     'src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php' => '05c9561d7c9ba0f7ed0773e0049251d11e69cf0a1f7478acd2ea6e6a44f5a09a',
     'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
     'src/IdentityAccess/Infrastructure/Symfony/Security/ResourceAccessVoter.php' => '71550c2bb78caa499cb33ae3d7e818b00cf9ccf4d38d647d37bc133a944042ab',
-    'src/IdentityAccess/Infrastructure/Legacy/LegacyResourceAccess.php' => 'bfc3368ae0923576a54ef13063776e1ee45f9621f76323c33204beb4c3b12457',
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyResourceAccess.php' => '31c73647a62089af495b5a28c8050bbf9a770c196352d7ed90165605776090ab',
     'src/Platform/Infrastructure/Symfony/TemplateExchangeGate.php' => 'd207eb3641199b87c3da1d08faec1b503d6d8f08d24efdd14923030be5f9bf8c',
     'src/Platform/Infrastructure/Symfony/Controller/TemplateExportController.php' => '51a06000fbfd7677e50e9cefff0e9ea5fc34f6bb5c930cd04f76f71c4e71837f',
     'src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php' => '2ac1e93ccdd3f738718bf4342985ce720060c24bb23282838a1958f49b4d3275',
@@ -4107,6 +4161,44 @@ const REVIEWED_FEATURE_ACCESS = [
         'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\DbalAdministrationListAccess',
         'sources' => ADMINISTRATION_LIST_ACCESS_SOURCES,
     ],
+    // The collector editor, bulk actions and legacy URLs use the reviewed
+    // Data Collector realm check; these keys precede the list page's prefix.
+    '/data-collection/collectors/actions' => [
+        'label' => 'Data Collector',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Collection\\Application\\Port\\CollectorAccess',
+        'adapter' => 'Kadupul\\Collection\\Infrastructure\\Persistence\\DbalCollectorAccess',
+        'sources' => [
+            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => 'da779b7f2226068260acb662d31f4b6be48f4cb70f10b4a32c70dda1c6e8b66a',
+        ],
+    ],
+    '/data-collection/collectors/legacy' => [
+        'label' => 'Data Collector',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Collection\\Application\\Port\\CollectorAccess',
+        'adapter' => 'Kadupul\\Collection\\Infrastructure\\Persistence\\DbalCollectorAccess',
+        'sources' => [
+            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => 'da779b7f2226068260acb662d31f4b6be48f4cb70f10b4a32c70dda1c6e8b66a',
+        ],
+    ],
+    '/data-collection/collectors/timezones' => [
+        'label' => 'Data Collector',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Collection\\Application\\Port\\CollectorAccess',
+        'adapter' => 'Kadupul\\Collection\\Infrastructure\\Persistence\\DbalCollectorAccess',
+        'sources' => [
+            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => 'da779b7f2226068260acb662d31f4b6be48f4cb70f10b4a32c70dda1c6e8b66a',
+        ],
+    ],
+    '/data-collection/collectors/{id}' => [
+        'label' => 'Data Collector',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Collection\\Application\\Port\\CollectorAccess',
+        'adapter' => 'Kadupul\\Collection\\Infrastructure\\Persistence\\DbalCollectorAccess',
+        'sources' => [
+            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => 'da779b7f2226068260acb662d31f4b6be48f4cb70f10b4a32c70dda1c6e8b66a',
+        ],
+    ],
     '/data-collection/collectors' => [
         'label' => 'administration list',
         'realm' => 3,
@@ -4555,6 +4647,26 @@ const REVIEWED_FEATURE_ACCESS = [
     ],
     // The receiver editor delegates to the reviewed Utilities realm check; these
     // keys precede the list page's prefix, which uses AdministrationListAccess.
+    '/utilities/notification-receivers/actions' => [
+        'label' => 'notification receiver',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\NotificationReceiverAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalNotificationReceiverAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalNotificationReceiverAccess.php' => '5b2013e9eefbb9159906dcf43a9030dafa674da6ea964f9d9b65365ee4214ee3',
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
+        ],
+    ],
+    '/utilities/notification-receivers/legacy' => [
+        'label' => 'notification receiver',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\NotificationReceiverAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalNotificationReceiverAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalNotificationReceiverAccess.php' => '5b2013e9eefbb9159906dcf43a9030dafa674da6ea964f9d9b65365ee4214ee3',
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
+        ],
+    ],
     '/utilities/notification-receivers/new' => [
         'label' => 'notification receiver',
         'realm' => 15,
@@ -4618,6 +4730,27 @@ const REVIEWED_FEATURE_ACCESS = [
             'src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php' => '27296cf4d8f2097ff73c9807b0fb9aa0eb0d73aad85f26fd5fd5f55f822da6c7',
         ],
     ],
+    // Settings delegate to the reviewed RRD check realm 15 policy.
+    '/settings' => [
+        'label' => 'settings',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\SettingsAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalSettingsAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalSettingsAccess.php' => '44f6bf650ae70eba3d223dc184f4e8873a5784deb5bf00cb441ac1648c0096b0',
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
+        ],
+    ],
+    '/legacy/settings' => [
+        'label' => 'settings',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\SettingsAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalSettingsAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalSettingsAccess.php' => '44f6bf650ae70eba3d223dc184f4e8873a5784deb5bf00cb441ac1648c0096b0',
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
+        ],
+    ],
     // Plugin Management: RealmVoter realms 8 and 101 before the list or any plugin worker.
     '/plugins' => [
         'label' => 'plugin management',
@@ -4627,7 +4760,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'sources' => [
             'src/Extensions/Infrastructure/Symfony/SecurityPluginManagementAccess.php' => 'f5655ee0704fe7785d8175d31518db6643423a277ffa58c337b3cad273f3008c',
             'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
-            'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '1889341c37f03887c80bd31abb295e78a1bb2c4fb24c6dc799fadc2d82af899f',
+            'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '7a698b2c545ad6b5eacb18ee7a601eece56fadd5ecb9148224b492f5b9bfc776',
         ],
     ],
     '/utilities/rrd-check' => [
@@ -4641,6 +4774,33 @@ const REVIEWED_FEATURE_ACCESS = [
     ],
     '/utilities/system' => [
         'label' => 'system diagnostics',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\RrdCheckAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalRrdCheckAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
+        ],
+    ],
+    '/utilities/legacy' => [
+        'label' => 'System Utilities legacy entry',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\RrdCheckAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalRrdCheckAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
+        ],
+    ],
+    '/utilities/maintenance' => [
+        'label' => 'System Utilities maintenance',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\RrdCheckAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalRrdCheckAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
+        ],
+    ],
+    '/utilities' => [
+        'label' => 'System Utilities menu',
         'realm' => 15,
         'contract' => 'Kadupul\\Platform\\Application\\Port\\RrdCheckAccess',
         'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalRrdCheckAccess',
@@ -5093,6 +5253,15 @@ function symfony_routes(string $root, array $files): array
                             $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:asset_register' : 'unknown',
                                 $valid ? $route['detail'] . '; opt-in; primary collector; ConsoleAccess realm 8 + realm 15; CSRF before mutation; reviewed at ' . $review
                                     : 'asset authentication handoff changed or is incomplete'];
+                            continue;
+                        }
+                        if (in_array($route['name'], REPORT_GATE_ROUTES, true)) {
+                            $valid = str_starts_with($path, 'src/Reporting/Infrastructure/Symfony/Controller/')
+                                && str_starts_with($name, 'Kadupul\\Reporting\\Infrastructure\\Symfony\\Controller\\')
+                                && str_starts_with($route['path'], '/reports/') && report_gate_admits($method) && report_gate_reviewed($root);
+                            $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:' . $route['name'] : 'unknown',
+                                $valid ? $route['detail'] . '; Symfony Security native session; AuthenticatedAccess signed-in account + realm 21 (admin) or 22 (user) by scope; per-report resource voter'
+                                    : 'report gate admission changed or is incomplete'];
                             continue;
                         }
                         if ($route['name'] === 'platform_installer') {

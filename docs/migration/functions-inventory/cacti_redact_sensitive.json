@@ -3,8 +3,8 @@
     "name": "cacti_redact_sensitive",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8942,
-        "end_line": 8957,
+        "start_line": 8918,
+        "end_line": 8933,
         "line_count": 16,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 5, "core_outside_functions_php": 2, "tests": 8, "plugins": 0},
+        "fan_out": {"core": 5, "core_outside_functions_php": 2, "tests": 7, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],
@@ -42,9 +42,9 @@
     "human": {
         "target_module": "Platform/Domain/Security",
         "wave": 3,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/cacti_redact_sensitive.json",
+        "behavior_record": null,
         "notes": "Hard-stop domain: delegate and verify at the thorough tier."
     }
 }

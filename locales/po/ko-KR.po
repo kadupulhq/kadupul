@@ -114,8 +114,8 @@ msgstr "모든 항목"
 
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "일부"
 
@@ -129,22 +129,21 @@ msgstr "집계와 연결"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "취소"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
+#: lib/html_tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "지우기"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "필터 지우기"
 
@@ -181,8 +180,8 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "트리 분기 아래에 다음 집계 그래프를 배치하려면 '계속'을 클릭하십시오."
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "계속"
 
@@ -200,16 +199,16 @@ msgstr "집계에서 새 집계 만들기"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php pollers.php
+#: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "기본값"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "삭제"
 
@@ -221,7 +220,7 @@ msgstr "그래프 삭제"
 msgid "Destination Branch:"
 msgstr "대상 브랜치:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "상세정보"
 
@@ -236,7 +235,7 @@ msgstr "집계와의 연관성 해제"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php
+#: lib/html_tree.php user_admin.php
 msgid "Go"
 msgstr "가기"
 
@@ -252,7 +251,7 @@ msgstr "그래프 제목"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "그래프"
 
@@ -261,7 +260,7 @@ msgid "Hide Item Details"
 msgstr "상품 세부 정보 숨기기"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
+#: lib/api_automation.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -282,7 +281,7 @@ msgstr "아래의 집계 그래프를 집계 템플릿을 사용하도록 마이
 msgid "Included in Aggregate"
 msgstr "집계에 포함됨"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "아이템"
 
@@ -316,8 +315,8 @@ msgstr "그래프가 없습니다"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_form.php lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "없음"
 
@@ -369,24 +368,23 @@ msgstr "이름 보고"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_tree_rules.php graphs.php
 #: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "반환"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php settings.php
+#: lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "검색"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "필터 설정 / 새로 고침"
 
@@ -405,7 +403,7 @@ msgstr "크기"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "템플릿"
 
@@ -541,7 +539,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "새 Kadupul 비밀번호를 입력하세요."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "저장"
 
@@ -679,12 +677,12 @@ msgid "Email Address"
 msgstr "이메일 주소"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "성명"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "일반"
 
@@ -774,8 +772,7 @@ msgstr "규칙 설정 편집"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "활성화"
 
@@ -869,6 +866,166 @@ msgstr "트리 규칙 선택 [편집 : %s]"
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "장치 자동화 인터페이스를 통해 수동으로 추가되었습니다."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "데이터 소스 통계가 삭제되었습니다."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "관리자가 사용자 로그를 탐색 할 수 있습니다. 관리자는 로그를 필터링하고 내보낼 수도 있습니다."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "관리자가 SNMP 알림 수신자를 유지 관리 할 수 있습니다."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "부스트 유틸리티"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "사용자 로그 지우기"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "데이터 출처 통계"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Kadupul 시스템 유틸리티"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Kadupul 기술 지원 페이지입니다. 개발자와 기술 지원 담당자가 Kadupul의 문제를 지원하는 데 사용합니다. 일반적인 구성 문제에 대한 검사가 포함됩니다."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "로그 관리"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "참고: 대형 시스템에서 이 명령을 완료하는 데 몇 분에서 몇 시간이 걸릴 수 있으므로 Kadupul UI에서 실행해서는 안 됩니다. 자세한 내용은 명령줄에서 'php -q cli/rebuild_poller_cache.php --help' 를 실행하면 됩니다."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "폴러 캐시 관리"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "데이터 소스 통계 삭제"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "알림 로그 제거"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "RRD 유틸리티"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "RRDfile 클리너"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "RRDfile 클리너"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "폴러 캐시 다시 작성"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "리소스 캐시 다시 작성"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "SNMPAgent 캐시 다시 작성"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "SNMP 에이전트 유틸리티"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "SNMP 알림 수신자"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "기술 지원"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "데이터 쿼리 캐시는 데이터 쿼리 입력 유형에서 수집 된 정보를 저장합니다. 이 필드의 값은 CDEF뿐만 아니라 범례 그래프, 수직 레이블 및 GPRINTS의 텍스트 영역에서 사용할 수 있습니다."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Kadupul Log는 시스템 설정에 따라 통계, 오류 및 기타 메시지를 저장합니다. 이 정보는 폴러 및 응용 프로그램의 문제점을 식별하는 데 사용할 수 있습니다."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "이 옵션을 선택하면 폴러 캐시가 다시 생성됩니다. 충돌 후 문제가 발생하고 데이터베이스 복구 도구를 이미 실행한 경우 데이터베이스 충돌 시에만 이 옵션을 사용하십시오. 또는 특정 장치에 문제가 있는 경우 해당 장치를 다시 저장하여 폴러 캐시를 다시 작성하기만 하면 됩니다. 대형 시스템에 권장되는 이 명령과 동일한 명령 행 인터페이스도 있습니다."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "이 옵션을 선택하면 SNMP 캐시가 지워지고 다시 생성됩니다. SNMP 캐시를 완전히 복원하려면 폴러를 다시 실행해야합니다."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "이것은 폴러가 실행될 때마다 폴러로 전달되는 데이터입니다. 이 데이터는 차례로 실행 / 해석되고 결과는 그래픽 또는 그래프를 표시하기 위해 RRD 파일로 보내집니다."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "이 메뉴 선택을 사용하면 SNMPAgent가 등록 된 알림 수신자와 관련하여 처리 한 최신 이벤트를 볼 수 있습니다."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "이 메뉴 선택을 사용하여 현재 실행중인 Boost 구성과 관련된 다양한 부스트 설정 및 통계를 볼 수 있습니다."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "이 메뉴 선택은 데이터베이스에서 모든 기존 데이터 소스 통계를 제거합니다. 데이터 소스 통계가 사용 가능한 경우, 데이터 소스 통계는 다음 데이터 콜렉터 패스에서 다시 수집을 시작합니다."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "SNMPAgent가 처리하는 모든 개체를 표시합니다."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "이 유틸리티를 사용하여 rrd 파일에서 누락된 rrd 파일 또는 누락된 값이 있는 문제를 표시합니다. 구성- > 설정- > 데이터에서 rrdcheck를 활성화해야 합니다"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "부스트 상태보기"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "데이터 쿼리 캐시보기"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "폴러 캐시보기"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "SNMP 에이전트 캐시보기"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "SNMP 에이전트 알림 로그보기"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "사용자 로그보기"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Kadupul에서 여러 데이터 수집기를 운영 할 때 Kadupul는 모든 Data Collector에서 주요 파일의 상태를 유지하려고 시도합니다. 여기에는 모든 핵심 설치되지 않은 웹 사이트 및 플러그인 파일이 포함됩니다. 리소스 캐시 재 작성을 강제하면 Kadupul는 로컬 리소스 캐시를 지운 다음 다음 예약 폴러 시작시 다시 작성합니다. 이렇게하면 모든 원격 데이터 수집기가 웹 사이트 및 플러그인 파일의 일관성을 다시 검사하도록 트리거합니다."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Kadupul에서 데이터 소스를 삭제하면 해당 RRD 파일이 자동으로 제거되지 않습니다. 이 유틸리티를 사용하여 이러한 오래된 파일을 쉽게 제거 할 수 있습니다."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1158,13 +1315,11 @@ msgid "White List Verification Succeeded."
 msgstr "화이트리스트 확인이 성공했습니다."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d 분"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d 초"
@@ -1191,8 +1346,8 @@ msgid "Aggregates"
 msgstr "집합"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
+#: user_admin.php
 msgid "All"
 msgstr "모두"
 
@@ -1269,12 +1424,12 @@ msgstr "데이터 소스 항목 %s"
 msgid "Data Source Item Fields"
 msgstr "데이터 소스 항목 필드"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "데이터 원본 이름"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "데이터 원본"
 
@@ -1321,12 +1476,11 @@ msgstr[0] "이 데이터 소스를 참조하는 모든 <strong>그래프</strong
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "장치"
 
-#: data_sources.php include/global_arrays.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disable"
 msgstr "비활성화"
 
@@ -1341,8 +1495,8 @@ msgstr "데이터 원본 사용 안 함."
 
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "비활성화"
 
@@ -1360,8 +1514,7 @@ msgid "Edit Graph: '%s'."
 msgstr "그래프 편집: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "활성화"
 
@@ -1449,8 +1602,7 @@ msgid "Selected Data Template"
 msgstr "선택한 데이터 템플릿"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php pollers.php
-#: user_admin.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "상태"
 
@@ -1899,7 +2051,7 @@ msgstr "[ 사용자 정의 그래프 목록 적용 - 목록에서 필터링 ]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[맞춤 그래프 목록 적용 - 목록에서 필터링]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "날짜"
 
@@ -2319,7 +2471,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "[모든 장치]의 새로운 그래프"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "행"
 
@@ -2772,7 +2924,7 @@ msgstr "자동화"
 msgid "Base Graph Order"
 msgstr "그래프 있음"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "부스트 상태"
 
@@ -2831,10 +2983,6 @@ msgstr "클래식"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "로그 지우기"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "사용자 로그 지우기"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -2977,7 +3125,7 @@ msgstr "동기화를 시도 할 때 데이터 수집기를 찾을 수 없습니�
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "오프라인 작동을 위해 데이터 수집기 동기화"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "데이터 수집기"
 
@@ -3118,8 +3266,8 @@ msgstr "기기 템플릿이 업데이트되었습니다. 템플릿을 동기화�
 msgid "Device Templates"
 msgstr "장치 템플릿"
 
-#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "장치"
 
@@ -3622,10 +3770,6 @@ msgstr "사용하지 않는 파일 나열"
 msgid "Load Balancer"
 msgstr "내결함성"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "로그 관리"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "로그보기"
@@ -4009,7 +4153,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4082,7 +4226,7 @@ msgstr "저장 성공. 설정이 원격 데이터 수집기에 복제되었습�
 msgid "Script Query"
 msgstr "스크립트 쿼리"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "스크립트 서버"
 
@@ -4223,10 +4367,6 @@ msgstr "TCP Ping 닫힘"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "소유권 가져 오기"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "기술 지원"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4395,7 +4535,7 @@ msgstr "할당되지 않음"
 msgid "Unexpected error occurred"
 msgstr "예기치 않은 오류가 발생했습니다"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "무제한"
 
@@ -4496,33 +4636,13 @@ msgstr "버전 %d"
 msgid "Vietnamese"
 msgstr "베트남어"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "데이터 쿼리 캐시보기"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "로그 보기"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "폴러 캐시보기"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "SNMP 에이전트 캐시보기"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "SNMP 에이전트 알림 로그보기"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "SNMP 알림 수신자보기"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "사용자 로그보기"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4897,7 +5017,7 @@ msgstr "사용자에게 연락 할 수있는 전자 메일 주소입니다."
 msgid "Any named color should be read only."
 msgstr "모든 명명 된 색상은 읽기 전용이어야합니다."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "인증 영역"
 
@@ -5112,7 +5232,7 @@ msgid "Default Timespan"
 msgstr "기본 시간 간격"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: managers.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "설명"
 
@@ -5205,7 +5325,7 @@ msgstr "외부 ID"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Kadupul 데이터를 외부 모니터링 시스템에 연결하기위한 외부 ID입니다."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Field Name"
 
@@ -5298,7 +5418,7 @@ msgstr "그리드 옵션"
 msgid "Header Type"
 msgstr "헤더 타입"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "하트비트"
 
@@ -5310,8 +5430,8 @@ msgstr "높이 (--height)"
 msgid "Hex Value"
 msgstr "색상 값"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "호스트명"
 
@@ -5488,8 +5608,8 @@ msgstr "다중 인스턴스"
 msgid "Must Change Password at Next Login"
 msgstr "다음 로그인시 암호를 변경해야합니다"
 
-#: include/global_form.php lib/installer.php lib/vdef.php managers.php
-#: pollers.php user_admin.php user_domains.php utilities.php
+#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
+#: user_domains.php
 msgid "Name"
 msgstr "이름"
 
@@ -5509,7 +5629,7 @@ msgstr "Gridfit 없음 (--no-gridfit)"
 msgid "Not Selected"
 msgstr "선택되지 않은"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "노트"
 
@@ -6117,7 +6237,7 @@ msgstr "기울기 모드를 사용하면 그래프의 모양이 균일 해지고
 msgid "VDEF Function"
 msgstr "VDEF 기능"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "값"
 
@@ -6225,7 +6345,7 @@ msgstr "%d 열"
 msgid "%d High/Low Samples"
 msgstr "%d 높음 / 낮음 샘플"
 
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d 분"
@@ -7022,7 +7142,7 @@ msgstr "역방향 조회에 사용할 기본 DNS IP 주소를 입력하십시오
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "역방향 조회에 사용할 보조 DNS IP 주소를 입력하십시오."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "오류"
 
@@ -7326,7 +7446,7 @@ msgstr "이 옵션을 선택하면 Kadupul는 Kadupul의 저장 능력을 초과
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "폴링 프로세스를 완전히 중지하려면이 상자를 선택 취소하십시오."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "이미지 캐싱"
 
@@ -7806,11 +7926,11 @@ msgstr "RRDtool 프록시 서버"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "RRDtool 프록시 서버 - 백업"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "RRDtool 버전"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "RSA 지문"
 
@@ -8182,7 +8302,7 @@ msgstr "장치 드롭 다운에서 도메인 제거"
 msgid "Structure RRDfile Paths"
 msgstr "구조화 된 RRD 경로"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "요약"
 
@@ -8891,7 +9011,7 @@ msgstr "분산 비율"
 msgid "Visual"
 msgstr "시각적"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "경고"
 
@@ -9104,7 +9224,7 @@ msgstr "트리 규칙 생성 (장치)"
 msgid "Create Tree Rule (Graph)"
 msgstr "트리 규칙 생성 (그래프)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "장치 설명"
 
@@ -9120,7 +9240,7 @@ msgstr "장치 상태"
 msgid "Device Template Name"
 msgstr "기기 템플릿 이름"
 
-#: lib/api_automation.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Down"
 msgstr "아래로"
 
@@ -9214,7 +9334,7 @@ msgstr "패턴"
 msgid "Propagate Change"
 msgstr "변경 전파"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "복구 중"
 
@@ -9245,12 +9365,11 @@ msgid "There are no Objects that match this rule."
 msgstr "이 규칙과 일치하는 개체가 없습니다."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "유형"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "알 수 없음"
 
@@ -9454,7 +9573,7 @@ msgstr "%s 바이트"
 msgid "%s KBytes"
 msgstr "%s K바이트"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MBytes"
@@ -9471,7 +9590,7 @@ msgstr " - 관리되지 않은 필터"
 msgid " - Admin view"
 msgstr " - 관리자보기"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI 참고 : 웹 관리 인터페이스에서 Kadupul 로그를 지 웠습니다."
@@ -9488,7 +9607,7 @@ msgstr "상승"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "로그 파일을 제거하려면 '계속'을 클릭하십시오. <br><br><br> 참고 : 로깅이 Kadupul 및 Syslog로 설정된 경우 로그 정보는 Syslog에 남아 있습니다."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "디버그"
 
@@ -9504,7 +9623,7 @@ msgstr "표시"
 msgid "Does Not Match"
 msgstr "비밀번호가 일치하지 않습니다"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "입력 항목"
 
@@ -9512,7 +9631,7 @@ msgstr "입력 항목"
 msgid "Errors++"
 msgstr "오류"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "파일"
 
@@ -9520,7 +9639,7 @@ msgstr "파일"
 msgid "Head Lines"
 msgstr "상위 줄 수"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "로그 필터"
 
@@ -9538,7 +9657,7 @@ msgstr "로그 [총선 : %d %s - 필터링되지 않음]"
 msgid "Matches"
 msgstr "일치"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "최근 순"
 
@@ -9546,15 +9665,15 @@ msgstr "최근 순"
 msgid "Non Stats"
 msgstr "통계 없음"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "오래된 순"
 
-#: lib/clog_webapi.php managers.php
+#: lib/clog_webapi.php
 msgid "Purge"
 msgstr "숙청"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "로그 제거"
 
@@ -9562,16 +9681,15 @@ msgstr "로그 제거"
 msgid "Recaches"
 msgstr "일치"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "새로고침"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL 호출"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "진행 상태"
 
@@ -9579,7 +9697,7 @@ msgstr "진행 상태"
 msgid "System Device"
 msgstr "동기 장치"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "테일 라인"
 
@@ -10171,7 +10289,7 @@ msgid "Method: SMTP"
 msgstr "방법 : SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: pollers.php user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -10207,12 +10325,12 @@ msgstr "보안"
 msgid "Sending Message..."
 msgstr "메시지를 보내는 중 ..."
 
-#: lib/functions.php settings.php
+#: lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "데이터 수집기 %d에 설정이 저장되지 않았습니다."
 
-#: lib/functions.php settings.php
+#: lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "하트비트로 인해 데이터 수집기 %d에 대한 설정 저장을 건너뛰었습니다."
@@ -10418,11 +10536,11 @@ msgstr "닫기"
 msgid "Compact Mode"
 msgstr "줌 모드"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "연결 실패"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "작업 성공"
 
@@ -10491,7 +10609,7 @@ msgstr "정규 표현식 입력"
 msgid "Enter a search term"
 msgstr "검색어 입력"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "키워드 입력"
 
@@ -10567,7 +10685,7 @@ msgstr "RRA 당 Kills"
 msgid "Light Color Mode"
 msgstr "라이트 색상 모드"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "로그"
 
@@ -10708,7 +10826,7 @@ msgstr "표준 편차"
 msgid "Standard Mode"
 msgstr "스캔 모드"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "선택한 템플릿"
 
@@ -10732,7 +10850,7 @@ msgstr "타임스탬프"
 msgid "Use System Color"
 msgstr "시스템 색상 사용"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "사용자"
 
@@ -10902,7 +11020,7 @@ msgstr "그래프 항목 [템플릿 : %s]"
 msgid "Graph [Template: %s]"
 msgstr "그래프 [템플릿 : %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "간격"
 
@@ -11738,7 +11856,7 @@ msgstr "기본 사이트에 대해 이것을 선택하십시오."
 msgid "Cli"
 msgstr "CLI"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "대조"
 
@@ -11884,7 +12002,7 @@ msgstr "오류: v%s에 필요한 업그레이드 파일을 찾을 수 없습니�
 msgid "EXAMPLE:"
 msgstr "예:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "기관"
 
@@ -12080,7 +12198,7 @@ msgstr "<b>$input_whitelist</b> 변수를 주석 해제 한 다음 웹 기반 �
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "스크립트를 호출하는 Kadupul 데이터 입력 방법은 관리자가 아닌 사람이 폴러 계정이 소유 한 파일을 손상시킬 수있는 방식으로 악용 될 수 있으며 누군가 Kadupul 폴러를 루트로 실행하는 경우 운영 체제를 손상시켜 공격자가 인프라를 활용하십시오."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Kadupul 버전"
 
@@ -12377,7 +12495,7 @@ msgstr "리소스에 쓸 수 없습니다"
 msgid "Restart Required"
 msgstr "필수"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "원시 형식"
 
@@ -12457,7 +12575,7 @@ msgstr "표"
 msgid "Template Setup"
 msgstr "템플릿 설정"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "연결 테스트"
 
@@ -12657,7 +12775,7 @@ msgstr "<strong>%s</strong> 에서 <strong>%s</strong> (으) 로 업그레이드
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "v %s (DB %s)에서 v %s로 업그레이드"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "경고:"
 
@@ -13268,6 +13386,27 @@ msgstr "사용할 수 없음"
 #: lib/schema_repair_integrity.php
 msgid "Forward schema repair could not be confirmed. Review the target schema and installer privileges before retrying."
 msgstr "전방향 스키마 복구를 확인할 수 없습니다. 다시 시도하기 전에 대상 스키마와 설치 프로그램 권한을 검토하세요."
+
+#: lib/settings_worker.php
+#, php-format
+msgid "Kadupul Settings (%s)%s"
+msgstr "Kadupul 설정 (%s)%s"
+
+#: lib/settings_worker.php
+msgid "NOTE: Path Settings on this Tab are only saved locally!"
+msgstr "참고 :이 탭의 경로 설정은 로컬에만 저장됩니다!"
+
+#: lib/settings_worker.php
+msgid "Poller Interval must be less than Cron Interval"
+msgstr "폴러 간격은 크론 간격보다 작아야 합니다"
+
+#: lib/settings_worker.php
+msgid "Send a Test Email"
+msgstr "테스트 이메일 보내기"
+
+#: lib/settings_worker.php
+msgid "Test Email Results"
+msgstr "전자 메일 결과 테스트"
 
 #: lib/snmp.php
 #, php-format
@@ -13929,7 +14068,7 @@ msgstr "Kadupul에서 로그아웃"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "브라우저를 닫거나 %s 다시 로그인하십시오 %s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "버전 %s"
@@ -13945,127 +14084,6 @@ msgstr "Kadupul에서 세션 시간 초과로 인해 로그 아웃되었습니�
 #: logout.php
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "계정 정지로 인해 Kadupul에서 로그아웃되었습니다."
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "알림 수신기 %s 개"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "다음 알림 수신기를 삭제하려면 '계속'을 클릭하십시오"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "다음 알림 개체를이 알림 수신자로 전달하지 않으려면 '계속'을 클릭하십시오."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "다음 알림 수신기를 사용 중지하려면 '계속'을 클릭하십시오"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "다음 알림 수신기를 사용하도록 설정하려면 '계속'을 클릭하십시오"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "다음 알림 개체를이 알림 수신자로 전달하려면 '계속'을 클릭하십시오."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "알림 개체 사용 안 함"
-
-#: managers.php
-msgid "Id"
-msgstr "ID"
-
-#: managers.php
-msgid "Kind"
-msgstr "종류"
-
-#: managers.php utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: managers.php utilities.php
-msgid "Max-Access"
-msgstr "최대 액세스"
-
-#: managers.php
-msgid "Monitored"
-msgstr "모니터링 됨"
-
-#: managers.php utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "SNMP 알림 로그 항목 없음"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "SNMP 알림 수신자 없음"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "SNMP 알림 없음"
-
-#: managers.php utilities.php
-msgid "Notification"
-msgstr "알림"
-
-#: managers.php
-msgid "Notifications"
-msgstr "알림"
-
-#: managers.php utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: managers.php utilities.php
-msgid "Purge Notification Log"
-msgstr "알림 로그 제거"
-
-#: managers.php
-msgid "Receivers"
-msgstr "수신자"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "SNMP 알림 수신자 [편집 : %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "SNMP 알림 수신기 [신규]"
-
-#: managers.php utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "SNMP 알림 수신자"
-
-#: managers.php utilities.php
-msgid "Severity"
-msgstr "중요도"
-
-#: managers.php
-msgid "Severity Level"
-msgstr "심각도 수준"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "이 SNMP 알림 수신기 양식이 만료되었습니다. 수신기를 다시 열고 현재 양식을 사용하세요."
-
-#: managers.php utilities.php
-msgid "Time"
-msgstr "시간"
-
-#: managers.php utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "하나 이상의 알림 개체를 선택해야합니다."
 
 #: plugins.php
 #, php-format
@@ -14139,412 +14157,6 @@ msgstr "경고: 주 Kadupul 데이터베이스 %s이(가) 오프라인이거나 
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "경고: 감지된 폴러 부스트 오버런, 가능한 부스트 폴러 충돌"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "평균 / 최대"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "통계 지우기"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "데이터 수집기 통계 지우기"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "해당 데이터 수집기의 통계를 지우려면 '계속'을 클릭하십시오."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "오프라인 데이터 수집을 위해 원격 데이터 수집기를 동기화하려면 '계속'을 클릭하십시오."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "다음 데이터 수집기를 삭제하려면 '계속'을 클릭하십시오. 모든 장치는이 Data Collector와의 연결을 끊고 Main Kadupul Data Collector에 매핑됩니다."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "다음 데이터 수집기를 비활성화하려면 '계속'을 클릭하십시오."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "'계속'을 클릭하여 다음 데이터 수집기를 활성화하십시오."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "컬렉션 설정"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "수집기 이름"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "수집가"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "데이터 수집기 호스트 이름"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "데이터 수집기 정보"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "데이터 수집기 통계가 지워졌습니다."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "데이터 수집기 삭제"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "데이터 수집기 사용 안 함"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "데이터 수집기 사용"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "전체 동기화"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "게으른"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "원격 데이터베이스가 SSL을 사용하여 연결하는 경우, 아래의 확인란을 선택하십시오."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "마지막으로 완료된"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "마지막 동기화"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "마지막 업데이트"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "새로운 데이터 수집기"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "신규 / 유휴"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "데이터 수집기 없음"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "이 데이터 수집기 데이터베이스에 대한 참고 사항."
-
-#: pollers.php
-msgid "Pollers"
-msgstr "폴러"
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "폴링 시간"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Proc / Threads"
-
-#: pollers.php
-msgid "Processes"
-msgstr "프로세스"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "원격 데이터 수집기는 주 데이터 수집기와 통신 할 수 있어야하며 반대의 경우도 마찬가지입니다. 이 단추를 사용하여 주 데이터 수집기가이 원격 데이터 수집기와 통신 할 수 있는지 확인하십시오."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "원격 데이터베이스 연결"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "원격 데이터베이스 이름"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "원격 데이터베이스 암호"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "원격 데이터베이스 포트"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "원격 데이터베이스 재시도 횟수"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "원격 데이터베이스 SSL"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "원격 데이터베이스 SSL 기관"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "원격 데이터베이스 SSL 인증서"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "원격 데이터베이스 SSL 키"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "원격 데이터베이스 사용자"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "실행 중"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP 가져 오기"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "스크립트"
-
-#: pollers.php
-msgid "Servers"
-msgstr "서버"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "사이트 [편집 : %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "사이트 [신규]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "동기화 간격"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "데이터베이스 연결 테스트"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "이 데이터 수집기의 평균 및 최대 수집기 타이밍."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "데이터 수집기가 실행중인 호스트 이름."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "이 데이터 수집기의 이름입니다."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "이 데이터 수집기의 폴러 프로세스 및 스레드 수입니다."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "이 데이터 수집기의 상태."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "원격 데이터베이스에 연결하는 데 사용할 TCP 포트."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "데이터 수집기의 TimeZone입니다."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "원격 데이터베이스에 연결하는 데 사용할 SSL 인증 기관이있는 파일입니다. --ssl-mode = VERIFY_CA 옵션을 사용하여 SSL을 시작한 경우 데이터베이스 공급자가 요구할 수있는 선택적 매개 변수입니다."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "원격 데이터베이스에 연결하는 데 사용할 SSL 인증서가있는 파일입니다."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "원격 데이터베이스에 연결하는 데 사용할 SSL 키가있는 파일입니다."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "원격 데이터베이스 서버의 호스트 이름."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "데이터 수집기의 호스트 이름입니다. 원격 폴러가 재 인덱싱, 실시간 그래프 작성 등과 같은 활동을 위해 원격 폴러에게 연락하는 데는 정규화 된 도메인 이름이어야합니다."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "이 데이터 수집기의 마지막 데이터 수집 시간입니다."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "이 데이터 수집기가 주요 Kadupul 사이트에 마지막으로 체크인 한 시간입니다."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "이 데이터 수집기가 마지막으로 완료 한 시간."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "이 데이터 수집기가 Kadupul 주요 사이트와 완전히 동기화 된 마지막 시간입니다."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "원격 데이터베이스의 이름."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "생성에 사용할 데이터 수집기 프로세스 수입니다."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "이 데이터 수집기와 연결된 장치 수입니다."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "이 Collector와 연관된 SNMP의 수입니다."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Data Collector 프로세스 당 사용할 Spine Threads 수입니다."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "이 Data Collector와 연관된 스크립트 호출 수입니다."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "이 Data Collector와 연관된 스크립트 서버 호출 수입니다."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "원격 데이터베이스에 연결을 다시 시도할 횟수입니다."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "사용중인 폴링 동기화 간격입니다. 이 설정은이 폴러가 확인되고 업데이트되는 빈도에 영향을줍니다."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "이 데이터 수집기의 기본 이름입니다."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "이 데이터 수집기와 연관된 고유 ID입니다."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "원격 데이터베이스에 연결할 때 사용할 사용자 이름입니다."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "원격 데이터베이스에 연결하는 데 사용할 사용자 암호."
-
-#: pollers.php
-msgid "Threads"
-msgstr "참여글"
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "시간대"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "경고: 데이터 수집기 호스트 이름 '%s' 사용은 안전하지 않습니다! 다른 도메인의 동일한 호스트가 이 서비스에 접근하는 것을 방지하려면 FQDN(정규화된 도메인 이름) 또는 IP 주소를 사용하세요"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "이 데이터베이스 호스트 이름 '%s'을 (를) 이미 사용했습니다. 중복되지 않는 데이터베이스 호스트 이름을 입력하십시오."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "이 호스트 이름 '%s'을 (를) 이미 사용했습니다. 중복되지 않는 호스트 이름을 입력하십시오."
-
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "그래프 사용 권한 모델을 변경한 후에도 그래프를 적절히 제어할 수 있도록 사용자 및 사용자 그룹 유효 그래프 사용 권한을 감사해야 합니다. 참고: 장치 또는 그래프 템플릿 그래프 사용 권한 모델의 모든 그래프를 제한하려면 기본 그래프 정책을 '거부' 로 설정해야 합니다."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "모든 템플릿 선택됨"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "권한 모델 변경 경고"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "권한 모델을 변경하면 사용자에게 유효한 그래프 권한이 변경됩니다."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "선택한 파일"
-
-#: settings.php
-#, php-format
-msgid "Kadupul Settings (%s)%s"
-msgstr "Kadupul 설정 (%s)%s"
-
-#: settings.php
-msgid "NOTE: Path Settings on this Tab are only saved locally!"
-msgstr "참고 :이 탭의 경로 설정은 로컬에만 저장됩니다!"
-
-#: settings.php
-msgid "Plugins Selected"
-msgstr "선택한 플러그인"
-
-#: settings.php
-msgid "Poller Interval must be less than Cron Interval"
-msgstr "폴러 간격은 크론 간격보다 작아야 합니다"
-
-#: settings.php
-msgid "Select File(s)"
-msgstr "파일 선택"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "플러그인 선택"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "템플릿 선택"
-
-#: settings.php
-msgid "Send a Test Email"
-msgstr "테스트 이메일 보내기"
-
-#: settings.php
-msgid "Test Email Results"
-msgstr "전자 메일 결과 테스트"
 
 #: sites.php
 msgid "0 - 23"
@@ -15675,805 +15287,6 @@ msgstr "사용자 그룹 관리 [신규]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "이 사용자 그룹의 사용자가 로그인 할 때 수행 할 작업."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "업데이트 빈도의 %0.2f 퍼센트)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d 바이트"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d 분"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d 초"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GBytes"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(사용자 제거됨)"
-
-#: utilities.php
-msgid "Action"
-msgstr "실행"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "조치 [%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "검색 용어가 색인 열을 포함하도록 허용"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "관리자가 사용자 로그를 탐색 할 수 있습니다. 관리자는 로그를 필터링하고 내보낼 수도 있습니다."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "관리자가 SNMP 알림 수신자를 유지 관리 할 수 있습니다."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "대략적인 진행 중:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "웹 페이지 사용자 및 기타 다양한 연결을 위해 100개의 예비 연결을 가정합니다."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "시도"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "평균 바이트 / 레코드 :"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "평균 행 길이"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "주문형 업데이트 부스트 :"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "스토리지 통계 향상"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "부스트 유틸리티"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "캐시 디렉토리 :"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "캐시 된 파일 크기 :"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "캐시 된 파일 :"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "계산 수식"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "디렉토리를 열 수 없습니다"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "ChangeLogLanguage"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "지우기"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Kadupul 로그 지우기"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "열 데이터"
-
-#: utilities.php
-msgid "Comment"
-msgstr "댓글"
-
-#: utilities.php
-msgid "Community:"
-msgstr "커뮤니티:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "동시 프로세스"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "동시 프로세스:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "구성 설정"
-
-#: utilities.php
-msgid "Configured"
-msgstr "구성됨"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "현재 부스트 상태"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "현재 부스트 테이블 크기 :"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "데이터 길이"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "데이터 쿼리 캐시 항목"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "데이터 쿼리 이름"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "데이터 소스 통계가 삭제되었습니다."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "데이터 출처 통계"
-
-#: utilities.php
-msgid "Database"
-msgstr "데이터베이스"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "데이터베이스 엔진 :"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "데이터베이스 세팅"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "데이터베이스"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "삭제됨 / 잘못됨"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "런타임 통계"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Kadupul와 Spine의 다른 버전!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "디렉토리가 존재하지 않습니다 !!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "표시 순서"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "오류 : 설치된 RRDtool 버전이 구성된 버전을 초과하지 않습니다. <br> %s을 (를) 방문하여 올바른 RRDtool 유틸리티 버전을 선택하십시오."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "오류 : RRDtool 1.2.x +는 GIF 이미지 형식을 지원하지 않지만 %d \"그래프 및 / 또는 템플릿에는 GIF가 이미지 형식으로 설정되어 있습니다."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "각 브라우저 탭은 브라우저에 따라 최대 10개의 연결을 사용할 수 있습니다."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "오류 : 로그를 지울 수 없습니다. 파일이 없습니다."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "오류 : 로그를 지울 수없고 쓰기 권한도 없습니다."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "예상 최대 레코드 수 :"
-
-#: utilities.php
-msgid "Failed"
-msgstr "실패"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "필드값"
-
-#: utilities.php
-msgid "Found"
-msgstr "찾다"
-
-#: utilities.php
-msgid "General Information"
-msgstr "일반 정보"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "가기"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP 주소"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "이미지 캐싱 상태 :"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "인덱스 포함"
-
-#: utilities.php
-msgid "Index"
-msgstr "Index"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "색인 길이"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "설치되었습니다. <span class=\"deviceDown\">참고 : SNMPv3을 사용하려는 경우 php-snmp를 제거하고 Net-SNMP 도구 세트를 사용해야합니다.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "php.ini memory_limit를 %s 이상으로 변경하는 것이 좋습니다."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Kadupul 로그 지워짐"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul OS"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Kadupul 시스템 유틸리티"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Kadupul 기술 지원 페이지입니다. 개발자와 기술 지원 담당자가 Kadupul의 문제를 지원하는 데 사용합니다. 일반적인 구성 문제에 대한 검사가 포함됩니다."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "마지막 종료 시간:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "마지막 실행 시간 :"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "마지막 실행 통계"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "마지막 시작 시간 :"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "현재: %s, 최소 필수: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "로그 항목"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "로그 [총선 : %d - 표시된 모든 항목]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "로그 [총선 수 : %d - 일치하지 않는 항목 숨김]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBytes"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "현재: %s, 최소 필수: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "최대 허용 부스트 테이블 크기 :"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "최대 연결 메모리 가능"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "사용 가능한 최대 코어 메모리"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "최대 OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "허용되는 최대 폴러 메모리 :"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "최대 레코드 길이 :"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "최대 스레드"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "사용 가능한 최대 총 메모리"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "최대 허용 런타임 :"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "최대 기록 :"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "최소 연결 수:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "MySQL 테이블 정보 - 크기 (KB)"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "MySQL/MariaDB 메모리 통계 (출처: MySQL 튜너)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP가 설치되지 않았거나 경로가 설정되지 않았습니다. SNMP 지원 장치를 모니터링하려면 설치하십시오."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "NET-SNMP 버전"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "참고: 대형 시스템에서 이 명령을 완료하는 데 몇 분에서 몇 시간이 걸릴 수 있으므로 Kadupul UI에서 실행해서는 안 됩니다. 자세한 내용은 명령줄에서 'php -q cli/rebuild_poller_cache.php --help' 를 실행하면 됩니다."
-
-#: utilities.php
-msgid "Name: "
-msgstr "이름: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "실행 안 함"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "다음 시작 시간 :"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "설문 조사 할 항목 없음"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "설치되지 않음"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID :"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID"
-
-#: utilities.php
-msgid "Other"
-msgstr "기타"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "오버런 경고"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "PHP 정보"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "PHP 정보"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "PHP 모듈 정보"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "PHP 서버"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "PHP 버전"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "강력한 암호 해시 지원으로 인해 PHP 버전 5.5.0 이상이 권장됩니다."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "피크 폴러 메모리 :"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "폴러 캐시 관리"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "폴러 캐시 항목"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "폴러 정보"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "런타임 통계"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "자세한 런타임 타이머 :"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "프로세스: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "프로세스: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "숙청"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "데이터 소스 통계 삭제"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "사용자 로그 삭제"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "쿼리 이름"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "보류중인 보류 기록 :"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "RRD 업데이트 :"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "RRD 유틸리티"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD :"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "RRDfile 클리너"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "RRDfile 클리너"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "폴러 캐시 다시 작성"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "리소스 캐시 다시 작성"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "SNMPAgent 캐시 다시 작성"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "받는 사람"
-
-#: utilities.php
-msgid "Records"
-msgstr "기록"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "레코드: %s (ds rows), 시간: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), 삭제: %s (secs)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "MySQL/MariaDB 메모리를 80 % o f 미만의 시스템 메모리로 줄입니다. 데이터베이스가 RRD 파일과 동일한 시스템에 있는 경우 RRD 파일에 대한 추가 캐시 메모리를 보존합니다. 계산 방법에 대한 설명은 아래의 핵심 및 고객 합계를 참조하십시오."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "전체 클라이언트 메모리 감소"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "총 코어 메모리 감소"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "새로 고침 간격"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "남은 데이터 소스:"
-
-#: utilities.php
-msgid "Result"
-msgstr "결과"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "런타임 구성"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "실행 중인 프로세스:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "SNMPAgent 캐시"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "SNMPAgent 알림 로그"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "SNMP 에이전트 유틸리티"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "SNMP 버전 :"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "스칼라"
-
-#: utilities.php
-msgid "Script"
-msgstr "스크립트"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "스크립트 서버 :"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "스크립트 시간 초과"
-
-#: utilities.php
-msgid "Script:"
-msgstr "스크립트:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "심각도 수준 : %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "상태: <span class=\"deviceRecovering\"><b>유휴</b></span>, PrevRuntime: %s (초), PrevProcessed: %10s (ds 행)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "상태: <span class=\"deviceUp\"><b>실행 중</b></span>, 남은 수: %s (데이터 소스), 현재 실행 시간: %s (초), 이전 실행 시간: %s (초), 이전 처리량: %10s (데이터 소스 행)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "성공 - 비밀번호"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "성공 - Pswd"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "성공 토큰"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "시스템 메모리"
-
-#: utilities.php
-msgid "TBD"
-msgstr "추후 결정"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "기술 지원 [ %s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "데이터 쿼리 캐시는 데이터 쿼리 입력 유형에서 수집 된 정보를 저장합니다. 이 필드의 값은 CDEF뿐만 아니라 범례 그래프, 수직 레이블 및 GPRINTS의 텍스트 영역에서 사용할 수 있습니다."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Kadupul Log는 시스템 설정에 따라 통계, 오류 및 기타 메시지를 저장합니다. 이 정보는 폴러 및 응용 프로그램의 문제점을 식별하는 데 사용할 수 있습니다."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "이 옵션을 선택하면 폴러 캐시가 다시 생성됩니다. 충돌 후 문제가 발생하고 데이터베이스 복구 도구를 이미 실행한 경우 데이터베이스 충돌 시에만 이 옵션을 사용하십시오. 또는 특정 장치에 문제가 있는 경우 해당 장치를 다시 저장하여 폴러 캐시를 다시 작성하기만 하면 됩니다. 대형 시스템에 권장되는 이 명령과 동일한 명령 행 인터페이스도 있습니다."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "이 옵션을 선택하면 SNMP 캐시가 지워지고 다시 생성됩니다. SNMP 캐시를 완전히 복원하려면 폴러를 다시 실행해야합니다."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "사용자 그래프 보기 활동이 많은 경우 필요한 최소값은 크게 다를 수 있습니다."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "이것은 폴러가 실행될 때마다 폴러로 전달되는 데이터입니다. 이 데이터는 차례로 실행 / 해석되고 결과는 그래픽 또는 그래프를 표시하기 위해 RRD 파일로 보내집니다."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "이 메뉴 선택을 사용하면 SNMPAgent가 등록 된 알림 수신자와 관련하여 처리 한 최신 이벤트를 볼 수 있습니다."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "이 메뉴 선택을 사용하여 현재 실행중인 Boost 구성과 관련된 다양한 부스트 설정 및 통계를 볼 수 있습니다."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "이 메뉴 선택은 데이터베이스에서 모든 기존 데이터 소스 통계를 제거합니다. 데이터 소스 통계가 사용 가능한 경우, 데이터 소스 통계는 다음 데이터 콜렉터 패스에서 다시 수집을 시작합니다."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "SNMPAgent가 처리하는 모든 개체를 표시합니다."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "이 제안 된 메모리 값은 현재 데이터 소스 수에 따라 계산되며 제안으로 만 사용되며 실제 값은 요구 사항에 따라 시스템에 따라 다를 수 있습니다."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "스레드: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "시간 초과"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "총 부스트 기록 :"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "총 데이터 출처 :"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "전체 폴러 항목:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "총계 : %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "테이블 상태를 검색 할 수 없습니다"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "업데이트 빈도 :"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "이 유틸리티를 사용하여 rrd 파일에서 누락된 rrd 파일 또는 누락된 값이 있는 문제를 표시합니다. 구성- > 설정- > 데이터에서 rrdcheck를 활성화해야 합니다"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "이용자 로그인 기록"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "사용자 로그인"
-
-#: utilities.php
-msgid "User:"
-msgstr "회원:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "변수 이름"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "부스트 상태보기"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Kadupul에서 여러 데이터 수집기를 운영 할 때 Kadupul는 모든 Data Collector에서 주요 파일의 상태를 유지하려고 시도합니다. 여기에는 모든 핵심 설치되지 않은 웹 사이트 및 플러그인 파일이 포함됩니다. 리소스 캐시 재 작성을 강제하면 Kadupul는 로컬 리소스 캐시를 지운 다음 다음 예약 폴러 시작시 다시 작성합니다. 이렇게하면 모든 원격 데이터 수집기가 웹 사이트 및 플러그인 파일의 일관성을 다시 검사하도록 트리거합니다."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Kadupul에서 데이터 소스를 삭제하면 해당 RRD 파일이 자동으로 제거되지 않습니다. 이 유틸리티를 사용하여 이러한 오래된 파일을 쉽게 제거 할 수 있습니다."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "메모리 제한을 '무제한'으로 설정했습니다."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

@@ -3,8 +3,8 @@
     "name": "cacti_time_zone_set",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8626,
-        "end_line": 8722,
+        "start_line": 8602,
+        "end_line": 8698,
         "line_count": 97,
         "signature": {
             "parameters": [

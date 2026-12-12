@@ -45,6 +45,8 @@
             <file>lib/data_input_worker.php</file>
             <file>color.php</file>
             <file>vdef.php</file>
+            <file>reports_admin.php</file>
+            <file>reports_user.php</file>
             <file>links.php</file>
             <file>link.php</file>
             <file>lib/auth.php</file>

@@ -1,7 +1,7 @@
 {
     "html": {
         "returned": null,
-        "printed": "<tr class='tableHeader '><th colspan='1' >Errors Found</th></tr><tr><td>Step <i>300</i> expected</td></tr><tr><td>Type <script>x</script> differs</td></tr><tr><td>Heartbeat & 600</td></tr><tr><td>Rows \"700\"</td></tr></table></div><div class='break'></div><tr class='tableHeader '><th colspan='1' >Optional Tuning Recommendations</th></tr><tr><td>./rrdtool tune rra/<b>router</b>_11.rrd --heartbeat <b>in</b>:600</td></tr><tr><td>./rrdtool resize rra/<b>router</b>_11.rrd 1 GROW 100</td></tr><tr><td>rename rra/<b>router</resize.rrd to rra/<b>router</b>_11.rrd</td></tr></table></div><div class='break'></div>",
+        "printed": "<tr class='tableHeader '><th colspan='1' >Errors Found</th></tr><tr><td>Step &lt;i&gt;300&lt;/i&gt; expected</td></tr><tr><td>Type &lt;script&gt;x&lt;/script&gt; differs</td></tr><tr><td>Heartbeat &amp; 600</td></tr><tr><td>Rows &quot;700&quot;</td></tr></table></div><div class='break'></div><tr class='tableHeader '><th colspan='1' >Optional Tuning Recommendations</th></tr><tr><td>./rrdtool tune rra/&lt;b&gt;router&lt;/b&gt;_11.rrd --heartbeat &lt;b&gt;in&lt;/b&gt;:600</td></tr><tr><td>./rrdtool resize rra/&lt;b&gt;router&lt;/b&gt;_11.rrd 1 GROW 100</td></tr><tr><td>rename rra/&lt;b&gt;router&lt;/resize.rrd to rra/&lt;b&gt;router&lt;/b&gt;_11.rrd</td></tr></table></div><div class='break'></div>",
         "diagnostics": []
     },
     "cli": {

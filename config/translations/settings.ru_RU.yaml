@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Доступ запрещён."
+"Clear the stored value": "Очистить сохранённое значение"
+"Confirm %label%": "Подтвердите %label%"
+"Invalid settings request.": "Недопустимый запрос настроек."
+"Leave blank to keep the stored value.": "Оставьте пустым, чтобы сохранить сохранённое значение."
+"Save outcome is uncertain. Reload before retrying.": "Результат сохранения не определён. Перезагрузите страницу перед повторной попыткой."
+"Settings are unavailable until this Data Collector can reach the main database.": "Настройки недоступны, пока этот сборщик данных не сможет подключиться к основной базе данных."
+"Settings tab not found.": "Вкладка настроек не найдена."
+"Test email outcome is uncertain. Check the log before retrying.": "Результат тестового письма неизвестен. Проверьте журнал перед повторной попыткой."
+"The form has expired. Reload the page and try again.": "Срок действия формы истёк. Перезагрузите страницу и повторите попытку."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Настройки сохранены, но последующий шаг не завершён. Проверьте журнал."
+"Unable to load the settings. Reload before retrying.": "Не удалось загрузить настройки. Перезагрузите страницу перед повторной попыткой."
+"Use the Mail tab to send a test email.": "Чтобы отправить тестовое письмо, используйте вкладку «Почта»."

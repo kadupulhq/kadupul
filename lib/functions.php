@@ -12,6 +12,7 @@ require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/LegacyLockRetry.p
 require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/LegacySettingsStorage.php';
 require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/LegacyLogText.php';
 require_once __DIR__ . '/../src/DataInput/Domain/InputStringSubstitution.php';
+require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/SessionCookieSecurity.php';
 require_once __DIR__ . '/path_helpers.php';
 require_once __DIR__ . '/graph_fonts.php';
 
@@ -7296,26 +7297,17 @@ if (isset($config['cacti_server_os']) && $config['cacti_server_os'] == 'win32' &
 
 function is_ipaddress($ip_address = '')
 {
-    /* Strip IPv6 Scope ID (Zone Index) for validation, as
-       filter_var rejects valid link-local addresses like fe80::1%eth0 */
-    $clean_ip = $ip_address;
-    if (str_contains($clean_ip, '%')) {
-        $parts = explode('%', $clean_ip, 2);
-        $clean_ip = $parts[0];
-    }
-
-    /* check for ipv4/v6 */
-    if (function_exists('filter_var')) {
-        if (filter_var($clean_ip, FILTER_VALIDATE_IP) !== false) {
-            return true;
-        } else {
-            return false;
-        }
-    } elseif (@inet_pton($clean_ip) !== false) {
-        return true;
-    } else {
+    if (!is_scalar($ip_address) && $ip_address !== null) {
         return false;
     }
+
+    if (!class_exists(\Kadupul\Platform\Contract\NetworkAddress::class)) {
+        require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/LegacyComponentAutoloader.php';
+        \Kadupul\Platform\Infrastructure\Legacy\LegacyComponentAutoloader::register(dirname(__DIR__));
+    }
+
+    /* the whole string is checked: an IPv6 zone index must name an interface */
+    return \Kadupul\Platform\Contract\NetworkAddress::tryIp((string) $ip_address) !== null;
 }
 
 /**
@@ -8429,11 +8421,7 @@ function cacti_cookie_set($session, $val)
         $domain = '';
     }
 
-    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') {
-        $secure = true;
-    } else {
-        $secure = false;
-    }
+    $secure = \Kadupul\IdentityAccess\Infrastructure\Legacy\SessionCookieSecurity::forServer($_SERVER);
 
     if (version_compare(PHP_VERSION, '7.3', '>=')) {
         $options = array(
@@ -8466,11 +8454,7 @@ function cacti_cookie_logout()
         $domain = '';
     }
 
-    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') {
-        $secure = true;
-    } else {
-        $secure = false;
-    }
+    $secure = \Kadupul\IdentityAccess\Infrastructure\Legacy\SessionCookieSecurity::forServer($_SERVER);
 
     if (version_compare(PHP_VERSION, '7.3', '>=')) {
         $options = array(
@@ -8507,11 +8491,7 @@ function cacti_cookie_session_set($user, $realm, $nssecret)
         $domain = '';
     }
 
-    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') {
-        $secure = true;
-    } else {
-        $secure = false;
-    }
+    $secure = \Kadupul\IdentityAccess\Infrastructure\Legacy\SessionCookieSecurity::forServer($_SERVER);
 
     $_SESSION['cacti_remembers'] = true;
 
@@ -8546,11 +8526,7 @@ function cacti_cookie_session_logout()
         $domain = '';
     }
 
-    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') {
-        $secure = true;
-    } else {
-        $secure = false;
-    }
+    $secure = \Kadupul\IdentityAccess\Infrastructure\Legacy\SessionCookieSecurity::forServer($_SERVER);
 
     if (version_compare(PHP_VERSION, '7.3', '>=')) {
         $options = array(
