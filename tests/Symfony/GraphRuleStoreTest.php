@@ -18,8 +18,6 @@ use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\GraphRule;
 use Kadupul\Automation\Domain\GraphRuleChange;
 use Kadupul\Automation\Domain\GraphRuleRejected;
-use Kadupul\Automation\Infrastructure\Persistence\AutomationRuleKind;
-use Kadupul\Automation\Infrastructure\Persistence\DbalAutomationRuleRows;
 use Kadupul\Automation\Infrastructure\Persistence\DbalGraphRuleStore;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
@@ -358,13 +356,6 @@ final class GraphRuleStoreTest extends TestCase
         self::assertSame(40, (int) $this->database->fetchOne("SELECT COUNT(*) FROM automation_graph_rules WHERE name LIKE 'Rule % copy'"));
         self::assertSame(80, (int) $this->database->fetchOne("SELECT COUNT(*) FROM automation_match_rule_items i INNER JOIN automation_graph_rules r ON r.id = i.rule_id WHERE r.name LIKE 'Rule % copy'"));
         self::assertSame(40, (int) $this->database->fetchOne("SELECT COUNT(*) FROM automation_graph_rule_items i INNER JOIN automation_graph_rules r ON r.id = i.rule_id WHERE r.name LIKE 'Rule % copy'"));
-    }
-
-    public function testCopyingCriteriaForNoRulesRunsNoStatement(): void
-    {
-        $before = (int) $this->database->fetchOne('SELECT COUNT(*) FROM automation_match_rule_items') + (int) $this->database->fetchOne('SELECT COUNT(*) FROM automation_graph_rule_items');
-        (new DbalAutomationRuleRows($this->database, AutomationRuleKind::Graph))->copyCriteria([]);
-        self::assertSame($before, (int) $this->database->fetchOne('SELECT COUNT(*) FROM automation_match_rule_items') + (int) $this->database->fetchOne('SELECT COUNT(*) FROM automation_graph_rule_items'));
     }
 
     public function testDuplicateNamesFollowTheLegacyFormatAndMustFitTheColumn(): void

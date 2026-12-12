@@ -13,12 +13,17 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
+use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Domain\GraphRule;
 use Kadupul\Automation\Domain\TreeRule;
+use Kadupul\IdentityAccess\Contract\AuditTrail;
+use Kadupul\Platform\Contract\LegacyConfiguration;
+use Kadupul\Platform\Infrastructure\Persistence\AuditedPrimaryWrite;
 
 /**
- * The statements Graph Rules and Tree Rules run alike on their own tables.
- * Every method belongs inside the calling store's audited write.
+ * What Graph Rules and Tree Rules do alike on their own tables: the audited
+ * write, the lookups, and the bulk delete, duplicate, enable and disable. A
+ * bulk action locks its rules in ID order.
  */
 final readonly class DbalAutomationRuleRows
 {
@@ -27,7 +32,98 @@ final readonly class DbalAutomationRuleRows
     private const array TREE_ITEM_COLUMNS = ['sequence', 'field', 'sort_type', 'propagate_changes', 'search_pattern', 'replace_pattern'];
     private const array MATCH_ITEM_COLUMNS = ['rule_type', 'sequence', 'operation', 'field', 'operator', 'pattern'];
 
-    public function __construct(private Connection $database, private AutomationRuleKind $kind) {}
+    /** Both rule ID columns are unsigned mediumint. */
+    private const int MAX_ID = 16777215;
+    /** GraphRuleStore::MAX_SELECTION and TreeRuleStore::MAX_SELECTION. */
+    private const int MAX_SELECTION = 100;
+
+    private function __construct(private Connection $database, private AutomationRuleKind $kind, private AuditedPrimaryWrite $writes) {}
+
+    /**
+     * Both kinds share the automation realm, so the Device Rules recheck applies unchanged.
+     *
+     * @param list<string> $references the tables a save of this kind also locks
+     */
+    public static function create(AutomationRuleKind $kind, Connection $database, AutomationTemplateAccess $access, AuditTrail $audit, LegacyConfiguration $configuration, array $references): self
+    {
+        // Every table a write changes or locks, with the permission tables the actor recheck reads.
+        $tables = [$kind->value . 's', $kind->value . '_items', 'automation_match_rule_items', ...$references,
+            'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_realm', 'user_auth_group_members', 'settings'];
+
+        return new self($database, $kind, new AuditedPrimaryWrite($database, $audit, $configuration, $access->assertCurrent(...), $tables, $kind->label(), $kind->plural(), $kind->auditAction(), $kind->value));
+    }
+
+    /**
+     * @template T
+     * @param callable(): T $operation
+     * @return T
+     */
+    public function write(int $actorId, string $action, callable $operation): mixed
+    {
+        return $this->writes->run($actorId, $action, $this->kind->value, $operation);
+    }
+
+    /**
+     * The stored row of a rule being edited, locked and compared with the revision the form showed.
+     *
+     * @return array<string, mixed>
+     */
+    public function lockForEdit(int $id, ?string $revision): array
+    {
+        $row = $this->find($id, true);
+        if ($row === false) {
+            throw new \InvalidArgumentException($this->kind->notFound());
+        }
+        if ($revision === null || !hash_equals($this->kind->revisionOf($row), $revision)) {
+            throw new \InvalidArgumentException($this->kind->stale());
+        }
+        return $row;
+    }
+
+    /**
+     * @param array<mixed> $ids
+     * @param array<mixed> $revisions
+     */
+    public function deleteRules(int $actorId, array $ids, array $revisions): void
+    {
+        $this->assertSelection($ids, $revisions);
+        $this->write($actorId, 'delete', function () use ($ids, $revisions): void {
+            $this->lockAll($ids, $revisions);
+            $this->delete($ids);
+        });
+    }
+
+    /**
+     * @param array<mixed> $ids
+     * @param array<mixed> $revisions
+     * @param \Closure(array<string, mixed>): void $insertCopy inserts the copy of one locked rule
+     */
+    public function duplicateRules(int $actorId, array $ids, array $revisions, \Closure $insertCopy): void
+    {
+        $this->assertSelection($ids, $revisions);
+        $this->write($actorId, 'duplicate', function () use ($ids, $revisions, $insertCopy): void {
+            $pairs = [];
+            foreach ($this->lockAll($ids, $revisions) as $id => $row) {
+                // One insert per copy: the new ID is only reliable for a single-row insert.
+                $insertCopy($row);
+                array_push($pairs, $id, $this->insertedId($this->kind->label() . ' duplication was not confirmed.'));
+            }
+            $this->copyCriteria($pairs);
+        });
+    }
+
+    /**
+     * @param array<mixed> $ids
+     * @param array<mixed> $revisions
+     */
+    public function setEnabled(int $actorId, array $ids, array $revisions, bool $enabled): void
+    {
+        $this->assertSelection($ids, $revisions);
+        $this->write($actorId, $enabled ? 'enable' : 'disable', function () use ($ids, $revisions, $enabled): void {
+            $this->lockAll($ids, $revisions);
+            $this->enable($ids, $enabled);
+        });
+    }
 
     /** @return array<string, mixed>|false */
     public function find(int $id, bool $forUpdate = false): array|false
@@ -64,18 +160,18 @@ final readonly class DbalAutomationRuleRows
      * @param array<int, string> $revisions
      * @return array<int, array<string, mixed>> ID => stored row
      */
-    public function lockAll(array $ids, array $revisions, string $stale, string $missing): array
+    private function lockAll(array $ids, array $revisions): array
     {
         $rows = [];
         foreach ($this->findAll($ids, true) as $row) {
             $id = is_numeric($row['id']) ? (int) $row['id'] : 0;
             if (!hash_equals($this->kind->revisionOf($row), $revisions[$id] ?? '')) {
-                throw new \InvalidArgumentException($stale);
+                throw new \InvalidArgumentException($this->kind->stale());
             }
             $rows[$id] = $row;
         }
         if (count($rows) !== count($ids)) {
-            throw new \InvalidArgumentException($missing);
+            throw new \InvalidArgumentException($this->kind->selectionMissing());
         }
         return $rows;
     }
@@ -96,7 +192,7 @@ final readonly class DbalAutomationRuleRows
      *
      * @param non-empty-list<int> $ids locked rules
      */
-    public function delete(array $ids): void
+    private function delete(array $ids): void
     {
         $this->database->executeStatement(
             'DELETE FROM automation_match_rule_items WHERE rule_id IN (?) AND rule_type = ?',
@@ -113,13 +209,10 @@ final readonly class DbalAutomationRuleRows
      * Give each copy the criteria of its source; each kind of criteria is
      * copied for every selected rule by one statement.
      *
-     * @param list<int> $pairs source ID, copy ID, source ID, copy ID, ...
+     * @param list<int> $pairs source ID, copy ID, source ID, copy ID, ...; never empty, as every selected rule is locked first
      */
-    public function copyCriteria(array $pairs): void
+    private function copyCriteria(array $pairs): void
     {
-        if ($pairs === []) {
-            return;
-        }
         $copies = intdiv(count($pairs), 2);
         $types = array_fill(0, count($pairs), ParameterType::INTEGER);
         $this->database->executeStatement(
@@ -155,13 +248,24 @@ final readonly class DbalAutomationRuleRows
      *
      * @param non-empty-list<int> $ids locked rules
      */
-    public function setEnabled(array $ids, bool $enabled): void
+    private function enable(array $ids, bool $enabled): void
     {
         $this->database->executeStatement(
             'UPDATE ' . $this->kind->value . 's SET enabled = ? WHERE id IN (?)',
             [$enabled ? 'on' : '', $ids],
             [ParameterType::STRING, ArrayParameterType::INTEGER],
         );
+    }
+
+    /**
+     * @param array<mixed> $ids
+     * @param array<mixed> $revisions
+     * @phpstan-assert non-empty-list<int> $ids
+     * @phpstan-assert array<int, string> $revisions
+     */
+    public function assertSelection(array $ids, array $revisions): void
+    {
+        AuditedPrimaryWrite::assertSelection($ids, $revisions, self::MAX_SELECTION, self::MAX_ID, $this->kind->selectionInvalid(), $this->kind->stale());
     }
 
     /** Row locks exist on MySQL and MariaDB; the SQLite test schema has none. */

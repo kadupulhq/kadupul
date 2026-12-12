@@ -48,4 +48,52 @@ enum AutomationRuleKind: string
             self::Tree => TreeRule::revisionOf($row),
         };
     }
+
+    public function plural(): string
+    {
+        return match ($this) {
+            self::Graph => 'Graph Rules',
+            self::Tree => 'Tree Rules',
+        };
+    }
+
+    public function auditAction(): string
+    {
+        return match ($this) {
+            self::Graph => 'automation.graph_rule',
+            self::Tree => 'automation.tree_rule',
+        };
+    }
+
+    public function stale(): string
+    {
+        return match ($this) {
+            self::Graph => 'The graph rule changed since you opened this form. Reload before saving.',
+            self::Tree => 'The tree rule changed since you opened this form. Reload before saving.',
+        };
+    }
+
+    public function notFound(): string
+    {
+        return match ($this) {
+            self::Graph => 'Graph rule not found.',
+            self::Tree => 'Tree rule not found.',
+        };
+    }
+
+    public function selectionInvalid(): string
+    {
+        return match ($this) {
+            self::Graph => 'Invalid Graph Rule selection.',
+            self::Tree => 'Invalid Tree Rule selection.',
+        };
+    }
+
+    public function selectionMissing(): string
+    {
+        return match ($this) {
+            self::Graph => 'One or more selected Graph Rules no longer exist.',
+            self::Tree => 'One or more selected Tree Rules no longer exist.',
+        };
+    }
 }

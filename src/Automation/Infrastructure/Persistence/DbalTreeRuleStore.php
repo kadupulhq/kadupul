@@ -18,7 +18,6 @@ use Kadupul\Automation\Domain\TreeRuleChange;
 use Kadupul\Automation\Domain\TreeRuleRejected;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\LegacyConfiguration;
-use Kadupul\Platform\Infrastructure\Persistence\AuditedPrimaryWrite;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
@@ -37,16 +36,7 @@ final readonly class DbalTreeRuleStore implements TreeRuleStore
     private const int TREE_MATCH = 3;
     /** Criteria on graph and graph template columns, which Device leaves cannot evaluate. */
     private const string GRAPH_FIELD = "(field LIKE 'gtg.%' OR field LIKE 'gt.%')";
-    // Every table a write changes or locks, with the permission tables the actor recheck reads.
-    private const array WRITE_TABLES = ['automation_tree_rules', 'automation_tree_rule_items', 'automation_match_rule_items', 'graph_tree', 'graph_tree_items',
-        'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_realm', 'user_auth_group_members', 'settings'];
-    private const string STALE = 'The tree rule changed since you opened this form. Reload before saving.';
-    private const string SELECTION_INVALID = 'Invalid Tree Rule selection.';
-    private const string SELECTION_MISSING = 'One or more selected Tree Rules no longer exist.';
-    /** automation_tree_rules.id is an unsigned mediumint column. */
-    private const int MAX_ID = 16777215;
 
-    private AuditedPrimaryWrite $writes;
     private DbalAutomationRuleRows $rows;
 
     public function __construct(
@@ -56,19 +46,7 @@ final readonly class DbalTreeRuleStore implements TreeRuleStore
         AuditTrail $audit,
         LegacyConfiguration $configuration,
     ) {
-        // Tree Rules share the automation realm, so the Device Rules recheck applies unchanged.
-        $this->writes = new AuditedPrimaryWrite(
-            $database,
-            $audit,
-            $configuration,
-            $access->assertCurrent(...),
-            self::WRITE_TABLES,
-            'Tree Rule',
-            'Tree Rules',
-            'automation.tree_rule',
-            AutomationRuleKind::Tree->value
-        );
-        $this->rows = new DbalAutomationRuleRows($database, AutomationRuleKind::Tree);
+        $this->rows = DbalAutomationRuleRows::create(AutomationRuleKind::Tree, $database, $access, $audit, $configuration, ['graph_tree', 'graph_tree_items']);
     }
 
     public function choices(): array
@@ -124,19 +102,13 @@ final readonly class DbalTreeRuleStore implements TreeRuleStore
 
     public function save(int $actorId, ?int $id, TreeRuleChange $change, ?string $revision): int
     {
-        return $this->writes->run($actorId, $id === null ? 'create' : 'edit', 'automation_tree_rule', function () use ($id, $change, $revision): int {
+        return $this->rows->write($actorId, $id === null ? 'create' : 'edit', function () use ($id, $change, $revision): int {
             $this->assertPlacement($change);
             if ($id === null) {
                 $this->database->insert('automation_tree_rules', $change->columns());
                 return $this->rows->insertedId('Tree rule creation was not confirmed.');
             }
-            $row = $this->rows->find($id, true);
-            if ($row === false) {
-                throw new \InvalidArgumentException('Tree rule not found.');
-            }
-            if ($revision === null || !hash_equals(TreeRule::revisionOf($row), $revision)) {
-                throw new \InvalidArgumentException(self::STALE);
-            }
+            $row = $this->rows->lockForEdit($id, $revision);
             if ($change->leafType === TreeRuleChange::LEAF_DEVICE && self::int($row['leaf_type']) !== TreeRuleChange::LEAF_DEVICE) {
                 $this->removeGraphCriteria($id, $change->removeGraphCriteria);
             }
@@ -147,60 +119,30 @@ final readonly class DbalTreeRuleStore implements TreeRuleStore
 
     public function deleteRules(int $actorId, array $ids, array $revisions): void
     {
-        AuditedPrimaryWrite::assertSelection($ids, $revisions, self::MAX_SELECTION, self::MAX_ID, self::SELECTION_INVALID, self::STALE);
-        $this->writes->run($actorId, 'delete', 'automation_tree_rule', function () use ($ids, $revisions): void {
-            $this->lockRules($ids, $revisions);
-            $this->rows->delete($ids);
-        });
+        $this->rows->deleteRules($actorId, $ids, $revisions);
     }
 
     public function duplicateRules(int $actorId, array $ids, array $revisions, string $nameFormat): void
     {
-        AuditedPrimaryWrite::assertSelection($ids, $revisions, self::MAX_SELECTION, self::MAX_ID, self::SELECTION_INVALID, self::STALE);
+        $this->rows->assertSelection($ids, $revisions);
         // Refuse a malformed format before the transaction; the names it produces are checked under the lock.
         TreeRule::copyName($nameFormat, 'x');
-        $this->writes->run($actorId, 'duplicate', 'automation_tree_rule', function () use ($ids, $revisions, $nameFormat): void {
-            $copies = [];
-            foreach ($this->lockRules($ids, $revisions) as $id => $row) {
-                $copies[$id] = [
-                    'name' => TreeRule::copyName($nameFormat, self::text($row['name'])),
-                    'tree_id' => self::int($row['tree_id']),
-                    'tree_item_id' => self::int($row['tree_item_id']),
-                    'leaf_type' => self::int($row['leaf_type']),
-                    'host_grouping_type' => self::int($row['host_grouping_type']),
-                    // As on the legacy page, no copy takes action before it is reviewed.
-                    'enabled' => '',
-                ];
-            }
-            $pairs = [];
-            foreach ($copies as $id => $columns) {
-                // One insert per copy: the new ID is only reliable for a single-row insert.
-                $this->database->insert('automation_tree_rules', $columns);
-                array_push($pairs, $id, $this->rows->insertedId('Tree Rule duplication was not confirmed.'));
-            }
-            $this->rows->copyCriteria($pairs);
+        $this->rows->duplicateRules($actorId, $ids, $revisions, function (array $row) use ($nameFormat): void {
+            $this->database->insert('automation_tree_rules', [
+                'name' => TreeRule::copyName($nameFormat, self::text($row['name'])),
+                'tree_id' => self::int($row['tree_id']),
+                'tree_item_id' => self::int($row['tree_item_id']),
+                'leaf_type' => self::int($row['leaf_type']),
+                'host_grouping_type' => self::int($row['host_grouping_type']),
+                // As on the legacy page, no copy takes action before it is reviewed.
+                'enabled' => '',
+            ]);
         });
     }
 
     public function setEnabled(int $actorId, array $ids, array $revisions, bool $enabled): void
     {
-        AuditedPrimaryWrite::assertSelection($ids, $revisions, self::MAX_SELECTION, self::MAX_ID, self::SELECTION_INVALID, self::STALE);
-        $this->writes->run($actorId, $enabled ? 'enable' : 'disable', 'automation_tree_rule', function () use ($ids, $revisions, $enabled): void {
-            $this->lockRules($ids, $revisions);
-            $this->rows->setEnabled($ids, $enabled);
-        });
-    }
-
-    /**
-     * Lock the selected rules in ID order and compare each with the revision the form showed.
-     *
-     * @param non-empty-list<int> $ids
-     * @param array<int, string> $revisions
-     * @return array<int, array<string, mixed>> ID => stored row
-     */
-    private function lockRules(array $ids, array $revisions): array
-    {
-        return $this->rows->lockAll($ids, $revisions, self::STALE, self::SELECTION_MISSING);
+        $this->rows->setEnabled($actorId, $ids, $revisions, $enabled);
     }
 
     /** @param array<string, mixed> $row */
