@@ -9,8 +9,11 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests\Symfony\IdentityAccess;
 
+use Kadupul\IdentityAccess\Domain\CredentialGeneration;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUser;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AuthenticationGate;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LocalLoginAuthenticator;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorPendingToken;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -59,6 +62,27 @@ final class AuthenticationGateTest extends TestCase
         $anonymous = $this->event('POST', 'some_mutation', pending: false);
         (new AuthenticationGate(new TokenStorage(), $this->urls()))->onRequest($anonymous);
         self::assertNull($anonymous->getResponse());
+    }
+
+    #[DataProvider('requests')]
+    public function testATokenAwaitingItsSecondFactorIsLeftToAccessControl(string $method, string $route): void
+    {
+        // The forced change applies to the token the second factor issues, so the
+        // code form stays reachable instead of bouncing to the password page.
+        $pending = new TwoFactorPendingToken(
+            new AccountUser(1, 'admin', 0, 'hash', true, false, false, CredentialGeneration::generate()),
+            'main',
+            100,
+            false,
+        );
+        $pending->setAttribute(LocalLoginAuthenticator::PASSWORD_CHANGE_REQUIRED, true);
+        $storage = new TokenStorage();
+        $storage->setToken($pending);
+        $event = $this->event($method, $route, pending: true);
+
+        (new AuthenticationGate($storage, $this->urls()))->onRequest($event);
+
+        self::assertNull($event->getResponse());
     }
 
     private function event(string $method, string $route, bool $pending): RequestEvent
