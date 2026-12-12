@@ -113,8 +113,8 @@ msgstr "Kaikki kohteet"
 
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Mikä tahansa"
 
@@ -128,22 +128,21 @@ msgstr "Liitä koontiin"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Peruuta"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
+#: lib/html_tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Tyhjennä"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Tyhjennä suodattimet"
 
@@ -180,8 +179,8 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Aseta seuraavat koontikaaviot puun haaran alle valitsemalla 'Jatka'."
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Jatka"
 
@@ -199,16 +198,16 @@ msgstr "Luo uusi koonti koonneista"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php pollers.php
+#: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Oletus"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Poista"
 
@@ -220,7 +219,7 @@ msgstr "Poista kaaviot"
 msgid "Destination Branch:"
 msgstr "Kohdehaara:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Tiedot"
 
@@ -235,7 +234,7 @@ msgstr "Irrota koonnista"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php
+#: lib/html_tree.php user_admin.php
 msgid "Go"
 msgstr "Siirry"
 
@@ -251,7 +250,7 @@ msgstr "Kaavion otsikko"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Kaaviot"
 
@@ -260,7 +259,7 @@ msgid "Hide Item Details"
 msgstr "Piilota kohteen tiedot"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
+#: lib/api_automation.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "Tunnus"
 
@@ -281,7 +280,7 @@ msgstr "Jotta alla olevat koontikaaviot voidaan siirtää käyttämään koontim
 msgid "Included in Aggregate"
 msgstr "Sisältyy koontiin"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Kohteet"
 
@@ -315,8 +314,8 @@ msgstr "Kaavioita ei löytynyt"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_form.php lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Ei mitään"
 
@@ -368,24 +367,23 @@ msgstr "Raportin nimi"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_tree_rules.php graphs.php
 #: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Takaisin"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php settings.php
+#: lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Haku"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Aseta/päivitä suodattimet"
 
@@ -404,7 +402,7 @@ msgstr "Koko"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Malli"
 
@@ -540,7 +538,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "Anna uusi Kadupul-salasanasi."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Tallenna"
 
@@ -678,12 +676,12 @@ msgid "Email Address"
 msgstr "Sähköpostiosoite"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Koko nimi"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "Yleiset"
 
@@ -773,8 +771,7 @@ msgstr "Muokkaa säännön asetuksia"
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Käytössä"
 
@@ -869,6 +866,166 @@ msgstr "Puusäännön valinta [muokkaa: %s]"
 msgid "Added manually through device automation interface."
 msgstr "Lisätty manuaalisesti laitteiden automaatiokäyttöliittymän kautta."
 
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "Tietolähteen tilastot tyhjennetty."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Antaa ylläpitäjille mahdollisuuden selata käyttäjälokia.  Ylläpitäjät voivat myös suodattaa ja viedä lokin."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Antaa ylläpitäjille mahdollisuuden ylläpitää SNMP-ilmoitusten vastaanottajia."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Boost-työkalut"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Tyhjennä käyttäjäloki"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Tietolähteen tilastojen työkalut"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Kadupulin järjestelmätyökalut"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Kadupulin tekninen tukisivu.  Kehittäjät ja tekninen tuki käyttävät sitä Kadupulin ongelmien selvittämiseen.  Sisältää tarkistukset yleisille määritysongelmille."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Lokien hallinta"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "HUOMAA: Suurissa järjestelmissä tämä komento voi kestää useita minuutteja tai tunteja, joten sitä ei tulisi ajaa Kadupulin käyttöliittymästä.  Voit ajaa komentoriviltä komennon 'php -q cli/rebuild_poller_cache.php --help' saadaksesi lisätietoja."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Pollaajan välimuistin hallinta"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Tyhjennä tietolähteen tilastot"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "Tyhjennä ilmoituslokki"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "RRD-työkalut"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "RRDfile-tarkistin"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "RRDfile-siivooja"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Rakenna pollaajan välimuisti uudelleen"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Rakenna resurssivälimuisti uudelleen"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Rakenna SNMP-agentin välimuisti uudelleen"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "SNMP-agentin työkalut"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "SNMP-ilmoitusten vastaanottajat"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Tekninen tuki"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "Tietokyselyn välimuisti tallentaa tietokyselyn syöttötyypeistä kerättyjä tietoja. Näiden kenttien arvoja voidaan käyttää kaavioiden tekstialueella selitteissä, pystyakselin otsikoissa ja GPRINT-kohteissa sekä CDEF-kohteissa."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Kadupul-loki tallentaa tilastoja, virheitä ja muita viestejä järjestelmän asetusten mukaan.  Näitä tietoja voidaan käyttää pollaajan ja sovelluksen ongelmien tunnistamiseen."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "Pollaajan välimuisti luodaan uudelleen, jos valitset tämän vaihtoehdon. Käytä tätä vaihtoehtoa vain tietokannan kaatumisen yhteydessä, jos kaatumisen jälkeen ilmenee ongelmia ja olet jo ajanut tietokannan korjaustyökalut.  Vaihtoehtoisesti, jos sinulla on ongelmia tietyn laitteen kanssa, tallenna kyseinen laite uudelleen sen pollaajan välimuistin uudelleenrakentamiseksi.  Tälle komennolle on myös komentoriviltä käytettävä vastine, jota suositellaan suurille järjestelmille."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "SNMP-välimuisti tyhjennetään ja luodaan uudelleen, jos valitset tämän vaihtoehdon. Huomaa, että SNMP-välimuistin täydelliseen palauttamiseen tarvitaan vielä yksi pollaajan ajo."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Tämä on data, joka välitetään pollaajalle joka kerta, kun se ajetaan. Tämä data suoritetaan/tulkitaan ja tulokset syötetään RRDfile-tiedostoihin kaaviointia varten tai tietokantaan näyttämistä varten."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Tämän valikkokohdan avulla voit tarkastella viimeisimpiä tapahtumia, joita SNMP-agentti on käsitellyt rekisteröityjen ilmoitusten vastaanottajien osalta."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Tämän valikkokohdan avulla voit tarkastella erilaisia boost-asetuksia ja tilastoja, jotka liittyvät käynnissä olevaan Boost-määritykseen."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Tämä valikkokohta tyhjentää kaikki tietokannan tietolähteen tilastot.  Jos tietolähteen tilastot ovat käytössä, tietolähteen tilastojen keruu alkaa uudelleen tiedonkerääjän seuraavalla kierroksella."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Tämä näyttää kaikki SNMP-agentin käsittelemät objektit."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Käytä tätä työkalua näyttääksesi puuttuvien rrd-tiedostojen tai rrd-tiedostoista puuttuvien arvojen ongelmat. Sinun on otettava rrdcheck käyttöön kohdassa Configuration->Settings->Data"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Näytä Boostin tila"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Näytä tietokyselyn välimuisti"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Näytä pollaajan välimuisti"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Näytä SNMP-agentin välimuisti"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Näytä SNMP-agentin ilmoituslokit"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Näytä käyttäjäloki"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Kun Kadupulissa käytetään useita tiedonkerääjiä, Kadupul yrittää ylläpitää avaintiedostojen tilaa kaikilla tiedonkerääjillä.  Tähän kuuluvat kaikki ydin- ja ei-asennukseen liittyvät verkkosivuston ja lisäosien tiedostot.  Kun pakotat resurssivälimuistin uudelleenrakentamisen, Kadupul tyhjentää paikallisen resurssivälimuistin ja rakentaa sen uudelleen seuraavan ajastetun pollaajan käynnistyksen yhteydessä.  Tämä saa kaikki etätiedonkerääjät tarkistamaan verkkosivustonsa ja lisäosiensa tiedostojen johdonmukaisuuden uudelleen."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Kun poistat tietolähteitä Kadupulista, vastaavia RRDfile-tiedostoja ei poisteta automaattisesti.  Käytä tätä työkalua näiden vanhojen tiedostojen poistamisen helpottamiseen."
+
 #: cactid.php
 msgid "Kadupul System Notice"
 msgstr "Kadupulin järjestelmäilmoitus"
@@ -886,12 +1043,12 @@ msgstr "Huomautus: Kadupul-daemonin PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "VAROITUS: Kadupul-daemonin PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Asetusten tallennus tiedonkerääjälle %d epäonnistui."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Asetusten tallennus tiedonkerääjälle %d ohitettiin sykesignaalin vuoksi."
@@ -1171,13 +1328,11 @@ msgid "White List Verification Succeeded."
 msgstr "Sallittujen luettelon varmennus onnistui."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minuuttia"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d sekuntia"
@@ -1204,8 +1359,8 @@ msgid "Aggregates"
 msgstr "Koonnit"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
+#: user_admin.php
 msgid "All"
 msgstr "Kaikki"
 
@@ -1287,12 +1442,12 @@ msgstr "Tietolähteen kohde %s"
 msgid "Data Source Item Fields"
 msgstr "Tietolähteen kohteen kentät"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Tietolähteen nimi"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Tietolähteet"
 
@@ -1342,12 +1497,11 @@ msgstr[1] "Poista kaikki <strong>kaaviot</strong>, jotka viittaavat näihin tiet
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "Laite"
 
-#: data_sources.php include/global_arrays.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disable"
 msgstr "Poista käytöstä"
 
@@ -1363,8 +1517,8 @@ msgstr "Poista tietolähde käytöstä."
 
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "Poistettu käytöstä"
 
@@ -1382,8 +1536,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Muokkaa kaaviota: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "Ota käyttöön"
 
@@ -1474,8 +1627,7 @@ msgid "Selected Data Template"
 msgstr "Valittu tietomalli"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php pollers.php
-#: user_admin.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Tila"
 
@@ -1925,7 +2077,7 @@ msgstr "[ Mukautettu kaaviolista käytössä - suodata LISTASTA ]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Mukautettu kaaviolista käytössä - suodatus listasta ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Päivämäärä"
 
@@ -2345,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "Uudet kaaviot [ Kaikki laitteet ]"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Rivit"
 
@@ -2798,7 +2950,7 @@ msgstr "Automaatio"
 msgid "Base Graph Order"
 msgstr "Kaavion perusjärjestys"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Boostin tila"
 
@@ -2857,10 +3009,6 @@ msgstr "Klassinen"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Tyhjennä loki"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Tyhjennä käyttäjäloki"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3003,7 +3151,7 @@ msgstr "Tiedonkerääjiä ei löytynyt synkronointia yritettäessä"
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "Tiedonkerääjät synkronoitu offline-käyttöä varten"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "Tiedonkerääjät"
 
@@ -3144,8 +3292,8 @@ msgstr "Laitemalli päivitetty.  Muista synkronoida laitteet, jotta kaikki muuto
 msgid "Device Templates"
 msgstr "Laitemallit"
 
-#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "Laitteet"
 
@@ -3648,10 +3796,6 @@ msgstr "Luettele käyttämättömät tiedostot"
 msgid "Load Balancer"
 msgstr "Kuormantasaaja"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "Lokien hallinta"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "Lokien katselu"
@@ -4035,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4108,7 +4252,7 @@ msgstr "Tallennus onnistui. Asetukset replikoitu etätiedonkerääjille."
 msgid "Script Query"
 msgstr "Komentosarjakysely"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Komentosarjapalvelin"
 
@@ -4249,10 +4393,6 @@ msgstr "TCP-ping suljettu"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "Ota omistajuus"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "Tekninen tuki"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4421,7 +4561,7 @@ msgstr "Osoittamaton"
 msgid "Unexpected error occurred"
 msgstr "Odottamaton virhe"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Rajoittamaton"
 
@@ -4522,33 +4662,13 @@ msgstr "Versio %d"
 msgid "Vietnamese"
 msgstr "Vietnam"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "Näytä tietokyselyn välimuisti"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Näytä loki"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Näytä pollaajan välimuisti"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "Näytä SNMP-agentin välimuisti"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Näytä SNMP-agentin ilmoituslokit"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Näytä SNMP-ilmoitusten vastaanottajat"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "Näytä käyttäjäloki"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4923,7 +5043,7 @@ msgstr "Sähköpostiosoite, josta käyttäjä tavoitetaan."
 msgid "Any named color should be read only."
 msgstr "Jokaisen nimetyn värin tulisi olla vain luku -tilassa."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Todennusalue"
 
@@ -5138,7 +5258,7 @@ msgid "Default Timespan"
 msgstr "Oletusaikaväli"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: managers.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Kuvaus"
 
@@ -5231,7 +5351,7 @@ msgstr "Ulkoinen tunnus"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Ulkoinen tunnus, jolla Kadupulin tiedot yhdistetään ulkoisiin valvontajärjestelmiin."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "Kentän nimi"
 
@@ -5324,7 +5444,7 @@ msgstr "Ruudukon asetukset"
 msgid "Header Type"
 msgstr "Otsikon tyyppi"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Sykesignaali"
 
@@ -5336,8 +5456,8 @@ msgstr "Korkeus (--height)"
 msgid "Hex Value"
 msgstr "Heksa-arvo"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "Isäntänimi"
 
@@ -5514,8 +5634,8 @@ msgstr "Useita esiintymiä"
 msgid "Must Change Password at Next Login"
 msgstr "Salasana on vaihdettava seuraavassa kirjautumisessa"
 
-#: include/global_form.php lib/installer.php lib/vdef.php managers.php
-#: pollers.php user_admin.php user_domains.php utilities.php
+#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
+#: user_domains.php
 msgid "Name"
 msgstr "Nimi"
 
@@ -5535,7 +5655,7 @@ msgstr "Ei ruudukkoon sovitusta (--no-gridfit)"
 msgid "Not Selected"
 msgstr "Ei valittu"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "Muistiinpanot"
 
@@ -6143,7 +6263,7 @@ msgstr "Kaltevuustila tasoittaa kaavioiden muotoa jonkin verran näyttötarkkuud
 msgid "VDEF Function"
 msgstr "VDEF-funktio"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Arvo"
 
@@ -6251,7 +6371,7 @@ msgstr "%d saraketta"
 msgid "%d High/Low Samples"
 msgstr "%d korkeaa/matalaa näytettä"
 
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d minuutti"
@@ -7044,7 +7164,7 @@ msgstr "Anna käänteishakuihin käytettävän ensisijaisen DNS:n IP-osoite."
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Anna käänteishakuihin käytettävän toissijaisen DNS:n IP-osoite."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Virheet"
 
@@ -7348,7 +7468,7 @@ msgstr "Jos valitset tämän asetuksen, Kadupul tarkistaa tulosteen, joka ylitt�
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Jos haluat pysäyttää pollausprosessin kokonaan, poista tämän ruudun valinta."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Kuvien välimuisti"
 
@@ -7832,11 +7952,11 @@ msgstr "RRDtool-välityspalvelin"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "RRDtool-välityspalvelin - varmuuskopio"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "RRDtoolin versio"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "RSA-sormenjälki"
 
@@ -8208,7 +8328,7 @@ msgstr "Poista verkkotunnukset laitteiden avattavista luetteloista"
 msgid "Structure RRDfile Paths"
 msgstr "Jäsennä RRDfile-polut"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Yhteenveto"
 
@@ -8917,7 +9037,7 @@ msgstr "Varianssiprosentti"
 msgid "Visual"
 msgstr "Ulkoasu"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Varoitukset"
 
@@ -9130,7 +9250,7 @@ msgstr "Puun luontisääntö (laite)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Puun luontisääntö (kaavio)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Laitteen kuvaus"
 
@@ -9146,7 +9266,7 @@ msgstr "Laitteen tila"
 msgid "Device Template Name"
 msgstr "Laitemallin nimi"
 
-#: lib/api_automation.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Down"
 msgstr "Alhaalla"
 
@@ -9240,7 +9360,7 @@ msgstr "Kaava"
 msgid "Propagate Change"
 msgstr "Välitä muutos"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "Toipuu"
 
@@ -9271,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "Tätä sääntöä vastaavia objekteja ei ole."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Tyyppi"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Tuntematon"
 
@@ -9480,7 +9599,7 @@ msgstr "%s tavua"
 msgid "%s KBytes"
 msgstr "%s kt"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s Mt"
@@ -9497,7 +9616,7 @@ msgstr " - Ylläpitäjä, suodattamaton"
 msgid " - Admin view"
 msgstr " - Ylläpitäjän näkymä"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI NOTE: Kadupulin loki tyhjennetty verkkohallintakäyttöliittymästä."
@@ -9514,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Poista lokitiedosto valitsemalla 'Jatka'.<br><br><br>Huomautus: jos lokitus on asetettu sekä Kadupuliin että Syslogiin, lokitiedot säilyvät Syslogissa."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Virheenkorjaus"
 
@@ -9530,7 +9649,7 @@ msgstr "Näytä"
 msgid "Does Not Match"
 msgstr "Ei vastaa"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Merkinnät"
 
@@ -9538,7 +9657,7 @@ msgstr "Merkinnät"
 msgid "Errors++"
 msgstr "Virheet++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Tiedosto"
 
@@ -9546,7 +9665,7 @@ msgstr "Tiedosto"
 msgid "Head Lines"
 msgstr "Alkurivit"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Lokisuodattimet"
 
@@ -9564,7 +9683,7 @@ msgstr "Loki [Rivejä yhteensä: %d %s - Suodattamaton]"
 msgid "Matches"
 msgstr "Vastaa"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Uusin ensin"
 
@@ -9572,15 +9691,15 @@ msgstr "Uusin ensin"
 msgid "Non Stats"
 msgstr "Ei-tilastot"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Vanhin ensin"
 
-#: lib/clog_webapi.php managers.php
+#: lib/clog_webapi.php
 msgid "Purge"
 msgstr "Tyhjennä"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Tyhjennä loki"
 
@@ -9588,16 +9707,15 @@ msgstr "Tyhjennä loki"
 msgid "Recaches"
 msgstr "Välimuistin uudelleenluonnit"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "Päivitä"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL-kutsut"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Tilastot"
 
@@ -9605,7 +9723,7 @@ msgstr "Tilastot"
 msgid "System Device"
 msgstr "Järjestelmälaite"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Loppurivit"
 
@@ -10197,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "Menetelmä: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: pollers.php user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "Ei saatavilla"
 
@@ -10434,11 +10552,11 @@ msgstr "Sulje"
 msgid "Compact Mode"
 msgstr "Kompakti tila"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "Yhteys epäonnistui"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "Yhteys onnistui"
 
@@ -10507,7 +10625,7 @@ msgstr "Anna säännöllinen lauseke"
 msgid "Enter a search term"
 msgstr "Anna hakusana"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "Anna hakusana"
 
@@ -10583,7 +10701,7 @@ msgstr "Poistoja RRA:ta kohden"
 msgid "Light Color Mode"
 msgstr "Vaalea värimaailma"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "Lokit"
 
@@ -10724,7 +10842,7 @@ msgstr "Keskihajonnat"
 msgid "Standard Mode"
 msgstr "Vakiotila"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "Valitut mallit"
 
@@ -10748,7 +10866,7 @@ msgstr "Aikaleimat"
 msgid "Use System Color"
 msgstr "Käytä järjestelmän väriä"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Käyttäjä"
 
@@ -10918,7 +11036,7 @@ msgstr "Kaaviokohteet [Malli: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Kaavio [Malli: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Väli"
 
@@ -11762,7 +11880,7 @@ msgstr "Valitse tämä ensisijaiselle sivustolle."
 msgid "Cli"
 msgstr "Cli"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Vertailujärjestys"
 
@@ -11908,7 +12026,7 @@ msgstr "VIRHE: Vaadittua päivitystiedostoa versiolle v%s ei löytynyt."
 msgid "EXAMPLE:"
 msgstr "ESIMERKKI:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Moottori"
 
@@ -12104,7 +12222,7 @@ msgstr "On vahvasti suositeltavaa päivittää config.php ottamaan tämä ominai
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Kadupulin tiedonsyöttömenetelmiä, jotka kutsuvat skriptiä, voidaan hyödyntää tavoilla, joilla ei-ylläpitäjä voi vahingoittaa joko pollaajatilin omistamia tiedostoja tai, jos joku ajaa Kadupulin pollaajaa root-käyttäjänä, vaarantaa käyttöjärjestelmän, jolloin hyökkääjät voivat hyödyntää infrastruktuuriasi."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Kadupulin versio"
 
@@ -12405,7 +12523,7 @@ msgstr "Resurssi ei ole kirjoitettavissa"
 msgid "Restart Required"
 msgstr "Uudelleenkäynnistys vaaditaan"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Rivimuoto"
 
@@ -12485,7 +12603,7 @@ msgstr "Taulut"
 msgid "Template Setup"
 msgstr "Mallien asetukset"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "Testaa yhteys"
 
@@ -12685,7 +12803,7 @@ msgstr "Päivitys versiosta <strong>%s</strong> versioon <strong>%s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Päivitetään versiosta v%s (tietokanta %s) versioon v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "VAROITUS:"
 
@@ -13296,6 +13414,27 @@ msgstr "ei saatavilla"
 #: lib/schema_repair_integrity.php
 msgid "Forward schema repair could not be confirmed. Review the target schema and installer privileges before retrying."
 msgstr "Skeeman eteenpäinkorjausta ei voitu vahvistaa. Tarkista kohdeskeema ja asennusohjelman oikeudet ennen uudelleenyritystä."
+
+#: lib/settings_worker.php
+#, php-format
+msgid "Kadupul Settings (%s)%s"
+msgstr "Kadupulin asetukset (%s)%s"
+
+#: lib/settings_worker.php
+msgid "NOTE: Path Settings on this Tab are only saved locally!"
+msgstr "HUOMAA: Tämän välilehden polkuasetukset tallennetaan vain paikallisesti!"
+
+#: lib/settings_worker.php
+msgid "Poller Interval must be less than Cron Interval"
+msgstr "Pollausvälin on oltava pienempi kuin Cron-väli"
+
+#: lib/settings_worker.php
+msgid "Send a Test Email"
+msgstr "Lähetä testisähköposti"
+
+#: lib/settings_worker.php
+msgid "Test Email Results"
+msgstr "Testisähköpostin tulokset"
 
 #: lib/snmp.php
 #, php-format
@@ -13957,7 +14096,7 @@ msgstr "Kirjaudu ulos Kadupulista"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Sulje selaimesi tai %sKirjaudu sisään uudelleen%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Versio %s"
@@ -13973,130 +14112,6 @@ msgstr "Sinut on kirjattu ulos Kadupulista istunnon aikakatkaisun vuoksi."
 #: logout.php
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "Sinut on kirjattu ulos Kadupulista tilin keskeyttämisen vuoksi."
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s ilmoitusten vastaanottajaa"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "Napsauta 'Jatka' poistaaksesi seuraavan ilmoitusten vastaanottajan"
-msgstr[1] "Napsauta 'Jatka' poistaaksesi seuraavat ilmoitusten vastaanottajat"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "Napsauta 'Jatka' lopettaaksesi seuraavien ilmoituskohteiden välittämisen tälle ilmoitusten vastaanottajalle."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "Napsauta 'Jatka' poistaaksesi käytöstä seuraavan ilmoitusten vastaanottajan"
-msgstr[1] "Napsauta 'Jatka' poistaaksesi käytöstä seuraavat ilmoitusten vastaanottajat"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "Napsauta 'Jatka' ottaaksesi käyttöön seuraavan ilmoitusten vastaanottajan"
-msgstr[1] "Napsauta 'Jatka' ottaaksesi käyttöön seuraavat ilmoitusten vastaanottajat"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "Napsauta 'Jatka' välittääksesi seuraavat ilmoituskohteet tälle ilmoitusten vastaanottajalle."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "Poista ilmoituskohteet käytöstä"
-
-#: managers.php
-msgid "Id"
-msgstr "Tunnus"
-
-#: managers.php
-msgid "Kind"
-msgstr "Laji"
-
-#: managers.php utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: managers.php utilities.php
-msgid "Max-Access"
-msgstr "Max-Access"
-
-#: managers.php
-msgid "Monitored"
-msgstr "Valvottu"
-
-#: managers.php utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "Ei SNMP-ilmoituslokin merkintöjä"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "Ei SNMP-ilmoitusten vastaanottajia"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "Ei SNMP-ilmoituksia"
-
-#: managers.php utilities.php
-msgid "Notification"
-msgstr "Ilmoitus"
-
-#: managers.php
-msgid "Notifications"
-msgstr "Ilmoitukset"
-
-#: managers.php utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: managers.php utilities.php
-msgid "Purge Notification Log"
-msgstr "Tyhjennä ilmoituslokki"
-
-#: managers.php
-msgid "Receivers"
-msgstr "Vastaanottajat"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "SNMP-ilmoitusten vastaanottaja [muokkaa: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "SNMP-ilmoitusten vastaanottaja [uusi]"
-
-#: managers.php utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "SNMP-ilmoitusten vastaanottajat"
-
-#: managers.php utilities.php
-msgid "Severity"
-msgstr "Vakavuus"
-
-#: managers.php
-msgid "Severity Level"
-msgstr "Vakavuustaso"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "Tämä SNMP-ilmoitusten vastaanottajan lomake on vanhentunut. Avaa vastaanottaja uudelleen ja käytä sen nykyistä lomaketta."
-
-#: managers.php utilities.php
-msgid "Time"
-msgstr "Aika"
-
-#: managers.php utilities.php
-msgid "Varbinds"
-msgstr "Varbindit"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "Sinun on valittava vähintään yksi ilmoituskohde."
 
 #: plugins.php
 #, php-format
@@ -14170,421 +14185,6 @@ msgstr "VAROITUS: Kadupulin päätietokanta %s on offline-tilassa tai palautukse
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "VAROITUS: Pollaajan boost-ylitys havaittu, mahdollinen boost-pollaajan kaatuminen"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "Keskiarvo/max"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "Tyhjennä tilastot"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "Tyhjennä tiedonkerääjän tilastot"
-msgstr[1] "Tyhjennä tiedonkerääjien tilastot"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "Napsauta 'Jatka' tyhjentääksesi tiedonkerääjän tilastot."
-msgstr[1] "Napsauta 'Jatka' tyhjentääksesi tiedonkerääjien tilastot."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "Napsauta 'Jatka' synkronoidaksesi etätiedonkerääjän offline-käyttöä varten."
-msgstr[1] "Napsauta 'Jatka' synkronoidaksesi etätiedonkerääjät offline-käyttöä varten."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "Napsauta 'Jatka' poistaaksesi seuraavan tiedonkerääjän.  Huomaa, että kaikkien laitteiden yhteys tähän tiedonkerääjään puretaan ja ne yhdistetään takaisin Kadupulin pääasialliseen tiedonkerääjään."
-msgstr[1] "Napsauta 'Jatka' poistaaksesi kaikki seuraavat tiedonkerääjät.  Huomaa, että kaikkien laitteiden yhteys näihin tiedonkerääjiin puretaan ja ne yhdistetään takaisin Kadupulin pääasialliseen tiedonkerääjään."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "Napsauta 'Jatka' poistaaksesi käytöstä seuraavan tiedonkerääjän."
-msgstr[1] "Napsauta 'Jatka' poistaaksesi käytöstä seuraavat tiedonkerääjät."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "Napsauta 'Jatka' ottaaksesi käyttöön seuraavan tiedonkerääjän."
-msgstr[1] "Napsauta 'Jatka' ottaaksesi käyttöön seuraavat tiedonkerääjät."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "Keruun asetukset"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "Keräimen nimi"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "Keräimet"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "Tiedonkerääjän isäntänimi"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "Tiedonkerääjän tiedot"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "Tiedonkerääjän tilastot tyhjennetty."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "Poista tiedonkerääjä"
-msgstr[1] "Poista tiedonkerääjät"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "Poista tiedonkerääjä käytöstä"
-msgstr[1] "Poista tiedonkerääjät käytöstä"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "Ota tiedonkerääjä käyttöön"
-msgstr[1] "Ota tiedonkerääjät käyttöön"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "Täysi synkronointi"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Joutilas"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "Jos etätietokanta käyttää yhteydessä SSL:ää, valitse alla oleva valintaruutu."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "Viimeksi valmistunut"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "Viimeisin synkronointi"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "Viimeisin päivitys"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "Uusi tiedonkerääjä"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "Uusi/joutilas"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "Tiedonkerääjiä ei löytynyt"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "Muistiinpanoja tämän tiedonkerääjän tietokannasta."
-
-#: pollers.php
-msgid "Pollers"
-msgstr "Pollaajat"
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "Pollausaika"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Prosessit/säikeet"
-
-#: pollers.php
-msgid "Processes"
-msgstr "Prosessit"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "Etätiedonkerääjien on voitava kommunikoida pääasiallisen tiedonkerääjän kanssa ja päinvastoin.  Tällä painikkeella voit varmistaa, että pääasiallinen tiedonkerääjä voi kommunikoida tämän etätiedonkerääjän kanssa."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "Etätietokantayhteys"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "Etätietokannan nimi"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "Etätietokannan salasana"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "Etätietokannan portti"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "Etätietokannan uudelleenyritykset"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "Etätietokannan SSL"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "Etätietokannan SSL-varmentaja"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "Etätietokannan SSL-varmenne"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "Etätietokannan SSL-avain"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "Etätietokannan käyttäjä"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "Käynnissä"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP-haut"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "Skriptit"
-
-#: pollers.php
-msgid "Servers"
-msgstr "Palvelimet"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "Toimipaikka [muokkaa: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "Toimipaikka [uusi]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "Synkronointiväli"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "Testaa tietokantayhteys"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "Tämän tiedonkerääjän keräimen keskimääräiset ja enimmäisajat."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "Isäntänimi, jossa tiedonkerääjä on käynnissä."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "Tämän tiedonkerääjän nimi."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "Tämän tiedonkerääjän pollaajaprosessien ja säikeiden määrä."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "Tämän tiedonkerääjän tila."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "Etätietokantaan yhdistämiseen käytettävä TCP-portti."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "Tiedonkerääjän aikavyöhyke."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "Tiedosto, joka sisältää etätietokantaan yhdistämiseen käytettävän SSL-varmentajan.  Tämä on valinnainen parametri, jota tietokannan tarjoaja voi vaatia, jos se on käynnistänyt SSL:n --ssl-mode=VERIFY_CA-asetuksella."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "Tiedosto, joka sisältää etätietokantaan yhdistämiseen käytettävän SSL-varmenteen."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "Tiedosto, joka sisältää etätietokantaan yhdistämiseen käytettävän SSL-avaimen."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "Etätietokantapalvelimen isäntänimi."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Tämän tiedonkerääjän isäntänimi.  Sen on ehkä oltava täysin määritelty verkkotunnus, jotta etäpollaajat voivat ottaa siihen yhteyttä esimerkiksi uudelleenindeksointia ja reaaliaikaista kaaviointia varten."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "Tämän tiedonkerääjän viimeisin tiedonkeruuaika."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "Viimeisin kerta, kun tämä tiedonkerääjä kirjautui Kadupulin pääsivustolle."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "Viimeisin kerta, kun tämä tiedonkerääjä valmistui."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "Viimeisin kerta, kun tämä tiedonkerääjä synkronoitiin täysin Kadupulin pääsivuston kanssa."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "Etätietokannan nimi."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "Käynnistettävien tiedonkerääjäprosessien määrä."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "Tähän tiedonkerääjään liittyvien laitteiden määrä."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "Tähän keräimeen liittyvien SNMP-hakujen määrä."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Spine-säikeiden määrä tiedonkerääjäprosessia kohti."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "Tähän tiedonkerääjään liittyvien skriptikutsujen määrä."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "Tähän tiedonkerääjään liittyvien skriptipalvelinkutsujen määrä."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "Etätietokantaan yhdistämisen uudelleenyritysten määrä."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "Käytössä oleva pollauksen synkronointiväli.  Tämä asetus vaikuttaa siihen, kuinka usein tämä pollaaja tarkistetaan ja päivitetään."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "Tämän tiedonkerääjän ensisijainen nimi."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "Tähän tiedonkerääjään liittyvä yksilöllinen tunnus."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "Etätietokantaan yhdistämiseen käytettävä käyttäjätunnus."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "Etätietokantaan yhdistämiseen käytettävä käyttäjän salasana."
-
-#: pollers.php
-msgid "Threads"
-msgstr "Säikeet"
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "Aikavyöhyke"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "VAROITUS: Tiedonkerääjän isäntänimen '%s' käyttö on turvatonta!  Käytä joko täysin määriteltyä verkkotunnusta tai IP-osoitetta, jotta muiden verkkotunnusten vastaavat isännät eivät pääse käyttämään tätä palvelua"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "Olet jo käyttänyt tätä tietokannan isäntänimeä '%s'.  Anna tietokannan isäntänimi, joka ei ole kaksoiskappale."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "Olet jo käyttänyt tätä isäntänimeä '%s'.  Anna isäntänimi, joka ei ole kaksoiskappale."
-
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "Kaavioiden käyttöoikeusmallin vaihtamisen jälkeen sinun tulisi tarkastaa käyttäjiesi ja käyttäjäryhmiesi tehokkaat kaavioiden käyttöoikeudet varmistaaksesi, että sinulla on edelleen riittävä hallinta kaavioihisi.  HUOMAA: Jos haluat rajoittaa kaikkia kaavioita laitteen tai kaaviomallin kaavioiden käyttöoikeusmallin tasolla, oletuskaaviokäytännön tulisi olla 'Estä'."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "Kaikki mallit valittu"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "Käyttöoikeusmallin vaihtamisen varoitus"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "Käyttöoikeusmallin vaihtaminen muuttaa käyttäjän tehokkaita kaavioiden käyttöoikeuksia."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "Valitut tiedostot"
-
-#: settings.php
-#, php-format
-msgid "Kadupul Settings (%s)%s"
-msgstr "Kadupulin asetukset (%s)%s"
-
-#: settings.php
-msgid "NOTE: Path Settings on this Tab are only saved locally!"
-msgstr "HUOMAA: Tämän välilehden polkuasetukset tallennetaan vain paikallisesti!"
-
-#: settings.php
-msgid "Plugins Selected"
-msgstr "Valitut lisäosat"
-
-#: settings.php
-msgid "Poller Interval must be less than Cron Interval"
-msgstr "Pollausvälin on oltava pienempi kuin Cron-väli"
-
-#: settings.php
-msgid "Select File(s)"
-msgstr "Valitse tiedostot"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "Valitse lisäosat"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "Valitse mallit"
-
-#: settings.php
-msgid "Send a Test Email"
-msgstr "Lähetä testisähköposti"
-
-#: settings.php
-msgid "Test Email Results"
-msgstr "Testisähköpostin tulokset"
 
 #: sites.php
 msgid "0 - 23"
@@ -15740,805 +15340,6 @@ msgstr "Käyttäjäryhmien hallinta [uusi]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Mitä tehdään, kun tämän käyttäjäryhmän käyttäjä kirjautuu sisään."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f prosenttia päivitystiheydestä)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d tavua"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d minuuttia"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d sekuntia"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s Gt"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Käyttäjä poistettu)"
-
-#: utilities.php
-msgid "Action"
-msgstr "Toiminto"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Toiminto[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Salli hakutermin sisältää indeksisarake"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Antaa ylläpitäjille mahdollisuuden selata käyttäjälokia.  Ylläpitäjät voivat myös suodattaa ja viedä lokin."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Antaa ylläpitäjille mahdollisuuden ylläpitää SNMP-ilmoitusten vastaanottajia."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Arviolta käsiteltävänä:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Olettaa 100 varayhteyttä verkkosivun käyttäjille ja muille erilaisille yhteyksille."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Yritykset"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Keskim. tavua/tietue:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Rivin keskipituus"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Boostin tarvepohjainen päivitys:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Boostin tallennustilastot"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Boost-työkalut"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Välimuistihakemisto:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Välimuistissa olevien tiedostojen koko:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Välimuistissa olevat tiedostot:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Laskentakaava"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Hakemistoa ei voi avata"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Muutosloki"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Tyhjennä"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Tyhjennä Kadupul-loki"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Sarakedata"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Kommentti"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Yhteisö:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Samanaikaiset prosessit"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Samanaikaiset prosessit:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Määritysasetukset"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Määritetty"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Boostin nykyinen tila"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Nykyisten Boost-taulujen koko:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Datan pituus"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Tietokyselyn välimuistin kohteet"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Tietokyselyn nimi"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "Tietolähteen tilastot tyhjennetty."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Tietolähteen tilastojen työkalut"
-
-#: utilities.php
-msgid "Database"
-msgstr "Tietokanta"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Tietokantamoottori:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Tietokannan asetukset"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Tietokannan tila"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Poistettu/virheellinen"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Yksityiskohtaiset ajotilastot"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Kadupulin ja Spinen versiot ovat eri!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Hakemistoa EI ole olemassa!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Näyttöjärjestys"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "VIRHE: Asennettu RRDtool-versio ei ylitä määritettyä versiota.<br>Siirry kohtaan %s ja valitse oikea RRDtool-työkaluversio."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "VIRHE: RRDtool 1.2.x+ ei tue GIF-kuvamuotoa, mutta %d kaaviolla ja/tai mallilla on kuvamuotona GIF."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Jokainen selaimen välilehti voi käyttää jopa 10 yhteyttä selaimesta riippuen."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Virhe: Lokin tyhjennys ei onnistu, tiedostoa ei ole olemassa."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Virhe: Lokin tyhjennys ei onnistu, ei kirjoitusoikeuksia."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Arvioitu tietueiden enimmäismäärä:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Epäonnistui"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Kentän arvo"
-
-#: utilities.php
-msgid "Found"
-msgstr "Löytyi"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Yleistiedot"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Siirry"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP-osoite"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Kuvien välimuistin tila:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Sisällytä indeksi"
-
-#: utilities.php
-msgid "Index"
-msgstr "Indeksi"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Indeksin pituus"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Asennettu. <span class=\"deviceDown\">Huomautus: Jos aiot käyttää SNMPv3:a, sinun on poistettava php-snmp ja käytettävä Net-SNMP-työkalusarjaa.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "On erittäin suositeltavaa muuttaa php.ini-tiedoston memory_limit-arvoksi %s tai suurempi."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Kadupul-loki tyhjennetty"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupulin käyttöjärjestelmä"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Kadupulin järjestelmätyökalut"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Kadupulin tekninen tukisivu.  Kehittäjät ja tekninen tuki käyttävät sitä Kadupulin ongelmien selvittämiseen.  Sisältää tarkistukset yleisille määritysongelmille."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Viimeisin päättymisaika:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Viimeisimmän ajon kesto:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Viimeisen ajon tilastot"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Viimeisin aloitusaika:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Paikallinen palvelin: Nykyinen: %s, vähimmäisvaatimus: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Lokimerkinnät"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Loki [rivejä yhteensä: %d - kaikki kohteet näytetään]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Loki [rivejä yhteensä: %d - ei-vastaavat kohteet piilotettu]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "Mt"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Pääpalvelin: Nykyinen: %s, vähimmäisvaatimus: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Boost-taulun sallittu enimmäiskoko:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Mahdollinen yhteysmuisti enintään"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Mahdollinen ydinmuisti enintään"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "Max OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Pollaajan sallittu enimmäismuisti:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Tietueen enimmäispituus:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Säikeitä enintään"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Mahdollinen muisti enintään yhteensä"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Sallittu enimmäisajoaika:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Tietueita enintään:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Yhteyksiä vähintään:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "MySQL-taulutiedot - koot kilotavuina"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "MySQL/MariaDB-muistitilastot (lähde: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP ei ole asennettu tai sen polkuja ei ole asetettu.  Asenna se, jos haluat valvoa SNMP-yhteensopivia laitteita."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "NET-SNMP-versio"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "HUOMAA: Suurissa järjestelmissä tämä komento voi kestää useita minuutteja tai tunteja, joten sitä ei tulisi ajaa Kadupulin käyttöliittymästä.  Voit ajaa komentoriviltä komennon 'php -q cli/rebuild_poller_cache.php --help' saadaksesi lisätietoja."
-
-#: utilities.php
-msgid "Name: "
-msgstr "Nimi: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Ei ole ajettu"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Seuraava aloitusaika:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Ei pollattavia kohteita"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "Ei asennettu"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID:t"
-
-#: utilities.php
-msgid "Other"
-msgstr "Muu"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Ylitysvaroitus"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "PHP-tiedot"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "PHP-tiedot"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "PHP-moduulin tiedot"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP:n käyttöjärjestelmä"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "PHP-palvelimet"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "PHP-versio"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "PHP-versiota 5.5.0+ suositellaan vahvan salasanojen tiivistyksen tuen vuoksi."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Pollaajan huippumuisti:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Pollaajan välimuistin hallinta"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Pollaajan välimuistin kohteet"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Pollaajan tiedot"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Edellisen ajon tilastot"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Edellisen ajon ajastimet:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Prosessi: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Prosesseja: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Tyhjennä lopullisesti"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Tyhjennä tietolähteen tilastot"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Tyhjennä käyttäjälokin tiedot"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Kyselyn nimi"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Jonossa olevat Boost-tietueet:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "RRD-päivitykset:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "RRD-työkalut"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "RRDfile-tarkistin"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "RRDfile-siivooja"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Rakenna pollaajan välimuisti uudelleen"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Rakenna resurssivälimuisti uudelleen"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Rakenna SNMP-agentin välimuisti uudelleen"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "Vastaanottaja"
-
-#: utilities.php
-msgid "Records"
-msgstr "Tietueet"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Tietueita: %s (ds-riviä), aika: %s (s), GetRows: %s (s), ResultsCycle: %s (s), FileAndTemplate: %s (s), LastUpdate: %s (s), RRDUpdate: %s (s), Delete: %s (s)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Pienennä MySQL/MariaDB:n muistia alle 80 %:iin järjestelmämuistista.  Säilytä lisää välimuistimuistia RRDfile-tiedostoille, jos tietokanta on samassa järjestelmässä kuin RRDfile-tiedostot.  Katso laskentatavan selitys alla olevista Ydin- ja Asiakasyhteenvedoista."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Pienennä asiakasmuistia yhteensä"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Pienennä ydinmuistia yhteensä"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Päivitysväli"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Jäljellä olevat tietolähteet:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Tulos"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Ajoaikainen määritys"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Käynnissä olevat prosessit:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "SNMP-agentin välimuisti"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "SNMP-agentin ilmoituslokki"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "SNMP-agentin työkalut"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "SNMP-versio:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Skalaari"
-
-#: utilities.php
-msgid "Script"
-msgstr "Skripti"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Skriptipalvelin:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Skriptin aikakatkaisu"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Skripti:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Vakavuustaso: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Tila: <span class=\"deviceRecovering\"><b>Joutilas</b></span>, edellinen ajoaika: %s (s), edellinen käsitelty: %10s (ds-riviä)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Tila: <span class=\"deviceUp\"><b>Käynnissä</b></span>, jäljellä: %s (dsiä), nykyinen ajoaika: %s (s), edellinen ajoaika: %s (s), edellinen käsitelty: %10s (ds-riviä)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Onnistui - salasana"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Onnistui - salasanan vaihto"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Onnistui - tunniste"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Järjestelmämuisti"
-
-#: utilities.php
-msgid "TBD"
-msgstr "Ei määritetty"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Tekninen tuki [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "Tietokyselyn välimuisti tallentaa tietokyselyn syöttötyypeistä kerättyjä tietoja. Näiden kenttien arvoja voidaan käyttää kaavioiden tekstialueella selitteissä, pystyakselin otsikoissa ja GPRINT-kohteissa sekä CDEF-kohteissa."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Kadupul-loki tallentaa tilastoja, virheitä ja muita viestejä järjestelmän asetusten mukaan.  Näitä tietoja voidaan käyttää pollaajan ja sovelluksen ongelmien tunnistamiseen."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "Pollaajan välimuisti luodaan uudelleen, jos valitset tämän vaihtoehdon. Käytä tätä vaihtoehtoa vain tietokannan kaatumisen yhteydessä, jos kaatumisen jälkeen ilmenee ongelmia ja olet jo ajanut tietokannan korjaustyökalut.  Vaihtoehtoisesti, jos sinulla on ongelmia tietyn laitteen kanssa, tallenna kyseinen laite uudelleen sen pollaajan välimuistin uudelleenrakentamiseksi.  Tälle komennolle on myös komentoriviltä käytettävä vastine, jota suositellaan suurille järjestelmille."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "SNMP-välimuisti tyhjennetään ja luodaan uudelleen, jos valitset tämän vaihtoehdon. Huomaa, että SNMP-välimuistin täydelliseen palauttamiseen tarvitaan vielä yksi pollaajan ajo."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Vähimmäisvaatimus voi vaihdella suuresti, jos kaavioiden katselu on vilkasta."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Tämä on data, joka välitetään pollaajalle joka kerta, kun se ajetaan. Tämä data suoritetaan/tulkitaan ja tulokset syötetään RRDfile-tiedostoihin kaaviointia varten tai tietokantaan näyttämistä varten."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Tämän valikkokohdan avulla voit tarkastella viimeisimpiä tapahtumia, joita SNMP-agentti on käsitellyt rekisteröityjen ilmoitusten vastaanottajien osalta."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Tämän valikkokohdan avulla voit tarkastella erilaisia boost-asetuksia ja tilastoja, jotka liittyvät käynnissä olevaan Boost-määritykseen."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Tämä valikkokohta tyhjentää kaikki tietokannan tietolähteen tilastot.  Jos tietolähteen tilastot ovat käytössä, tietolähteen tilastojen keruu alkaa uudelleen tiedonkerääjän seuraavalla kierroksella."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Tämä näyttää kaikki SNMP-agentin käsittelemät objektit."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Tämä ehdotettu muistiarvo lasketaan olemassa olevien tietolähteiden määrän perusteella ja on tarkoitettu vain ehdotukseksi; todelliset arvot voivat vaihdella järjestelmästä toiseen vaatimusten mukaan."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Säikeitä: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Aikakatkaistu"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Boost-tietueita yhteensä:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Tietolähteitä yhteensä:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Pollaajan kohteita yhteensä:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Yhteensä: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Taulun tilan hakeminen ei onnistu"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Päivitystiheys:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Käytä tätä työkalua näyttääksesi puuttuvien rrd-tiedostojen tai rrd-tiedostoista puuttuvien arvojen ongelmat. Sinun on otettava rrdcheck käyttöön kohdassa Configuration->Settings->Data"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "Käyttäjän kirjautumishistoria"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Käyttäjien kirjautumiset"
-
-#: utilities.php
-msgid "User:"
-msgstr "Käyttäjä:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Muuttujan nimi"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Näytä Boostin tila"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Kun Kadupulissa käytetään useita tiedonkerääjiä, Kadupul yrittää ylläpitää avaintiedostojen tilaa kaikilla tiedonkerääjillä.  Tähän kuuluvat kaikki ydin- ja ei-asennukseen liittyvät verkkosivuston ja lisäosien tiedostot.  Kun pakotat resurssivälimuistin uudelleenrakentamisen, Kadupul tyhjentää paikallisen resurssivälimuistin ja rakentaa sen uudelleen seuraavan ajastetun pollaajan käynnistyksen yhteydessä.  Tämä saa kaikki etätiedonkerääjät tarkistamaan verkkosivustonsa ja lisäosiensa tiedostojen johdonmukaisuuden uudelleen."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Kun poistat tietolähteitä Kadupulista, vastaavia RRDfile-tiedostoja ei poisteta automaattisesti.  Käytä tätä työkalua näiden vanhojen tiedostojen poistamisen helpottamiseen."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Olet asettanut muistirajaksi 'unlimited'."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

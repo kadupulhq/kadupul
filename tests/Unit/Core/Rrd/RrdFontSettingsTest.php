@@ -377,55 +377,48 @@ test('every loaded graph font setting checks its font name', function () {
 });
 
 /**
- * Post each request in $requests to settings.php over a site that stores
- * $stored, and return the writes, messages and error fields of each save.
+ * Save each request in $requests through the settings runtime over a site
+ * that stores $stored, and return the writes, messages and error fields of
+ * each save. The declarations carry the same font filters as
+ * include/global_settings.php.
  */
 function rrd_font_settings_save(array $requests, array $stored): array
 {
     $root = dirname(__DIR__, 4);
     $directory = rrd_font_settings_fc_list();
-    mkdir($directory . '/site/include', 0700, true);
-    mkdir($directory . '/site/lib', 0700);
-    file_put_contents($directory . '/site/lib/poller.php', '<?php');
-    // settings.php includes these relative to the working directory.
-    file_put_contents($directory . '/site/include/auth.php', '<?php
-        $config = array("poller_id" => 1);
-        $local_db_cnn_id = false;
-        $writes = array();
+    $script = rrd_font_settings_name_filter($root) . '
+        $request = json_decode($argv[1], true);
         $stored = json_decode($argv[2], true);
-        $_SESSION = array();
-        function set_default_action() {}
-        function get_filter_request_var($name) { return $_REQUEST[$name]; }
-        function get_request_var($name) { return $_REQUEST[$name] ?? ""; }
-        function get_nfilter_request_var($name) { return $_REQUEST[$name] ?? ""; }
-        function isset_request_var($name) { return isset($_REQUEST[$name]); }
-        function db_qstr($value) { return "\'" . $value . "\'"; }
-        function db_execute_prepared($sql, $params) { $GLOBALS["writes"][$params[0]] = $params[1]; }
-        function db_execute($sql) {}
-        function db_fetch_assoc($sql) { return array(); }
-        function array_rekey($array) { return $array; }
-        function cacti_sizeof($array) { return count($array); }
-        function read_config_option($name, $force = false) { return $GLOBALS["stored"][$name] ?? ($name == "poller_interval" ? 300 : ""); }
-        function snmpagent_global_settings_update() {}
-        function api_plugin_hook_function($name) {}
-        function kill_session_var($name) {}
-        function raise_message($id) { $GLOBALS["messages"][] = $id; }
-        function __($text) { return $text; }
+        $writes = array();
         $settings = array("visual" => array(
-            "font_method" => array("method" => "drop_array"),
+            "font_method" => array("method" => "drop_array", "array" => array("0" => "System", "1" => "Theme")),
             "path_rrdtool_default_font" => array("method" => "font", "filter" => FILTER_CALLBACK, "options" => array("options" => "graph_font_name_filter")),
             "title_font" => array("method" => "font", "filter" => FILTER_CALLBACK, "options" => array("options" => "graph_font_name_filter")),
             "title_size" => array("method" => "textbox", "filter" => FILTER_CALLBACK, "options" => array("options" => "graph_font_size_filter")),
         ));
-        register_shutdown_function(function () {
-            echo json_encode(array($GLOBALS["writes"], $GLOBALS["messages"], $_SESSION["sess_error_fields"] ?? array()), JSON_THROW_ON_ERROR);
-            $GLOBALS["nativeChildCoverageMarkers"] = array("settings-controller-executed", "font-write-outcome-captured");
-        });
-        ');
-    $script = rrd_font_settings_name_filter($root) . '
-        $_REQUEST = json_decode($argv[1], true) + array("action" => "save", "tab" => "visual");
-        chdir(' . var_export($directory . '/site', true) . ');
-        require ' . var_export($root . '/settings.php', true) . ';';
+        $backend = new class ($stored, $writes) implements \Kadupul\Platform\Infrastructure\Legacy\SettingsBackend {
+            public function __construct(private array $values, private array &$writes) {}
+            public function stored(string $name, bool $local): ?string { return $this->values[$name] ?? null; }
+            public function rows(string $sql): array { return array(); }
+            public function languages(): array { return array(); }
+            public function colors(): array { return array(); }
+            public function treeBranches(int $treeId): array { return array(); }
+            public function collectors(): int { return 1; }
+            public function save(\Kadupul\Platform\Domain\Settings\SettingsChange $change): void { $this->writes = array_column($change->writes, "value", "name"); }
+            public function afterSave(): void {}
+            public function replicate(array $rows): array { return array(); }
+            public function forgetCachedSettings(): void {}
+            public function phrases(string $tabLabel): array { return array(); }
+            public function translate(string $message, int|string ...$arguments): string { return $message; }
+        };
+        $paths = new class implements \Kadupul\Platform\Domain\Settings\SettingsPaths {
+            public function isDirectory(string $path): bool { return false; }
+            public function exists(string $path): bool { return false; }
+        };
+        $result = (new \Kadupul\Platform\Infrastructure\Legacy\SettingsRuntime($backend, 1))->save($settings, "visual", $request, $paths, static fn(): array => array());
+        $codes = array_map(static fn(array $message): int|false => array_search($message["text"], \Kadupul\Platform\Infrastructure\Legacy\SettingsRuntime::MESSAGES, true), $result["messages"]);
+        $GLOBALS["nativeChildCoverageMarkers"] = array("settings-controller-executed", "font-write-outcome-captured");
+        echo json_encode(array($writes, $codes, array_combine($result["invalid"], $result["invalid"]) ?: array()), JSON_THROW_ON_ERROR);';
 
     $saves = array();
     try {
@@ -435,9 +428,9 @@ function rrd_font_settings_save(array $requests, array $stored): array
                 'font-settings-native-save',
                 array($request, $stored),
                 array('settings-controller-executed', 'font-write-outcome-captured'),
-                array('settings.php'),
+                array('src/Platform/Domain/Settings/SettingsSubmission.php'),
                 array(
-                    'tests/Helpers/PhpSource.php', 'settings.php', 'lib/graph_fonts.php',
+                    'tests/Helpers/PhpSource.php', 'src/Platform/Domain/Settings/SettingsSubmission.php', 'src/Platform/Infrastructure/Legacy/SettingsRuntime.php', 'lib/graph_fonts.php',
                     'src/Graphing/Domain/Font/GraphFontMethod.php', 'src/Graphing/Domain/Font/GraphFont.php',
                     'src/Graphing/Domain/Font/GraphFontProfile.php', 'src/Graphing/Domain/Font/GraphFontResolver.php',
                     'src/Graphing/Infrastructure/Fontconfig/InstalledFontFamilies.php',
@@ -447,11 +440,6 @@ function rrd_font_settings_save(array $requests, array $stored): array
             $saves[] = rrd_font_settings_php($script, $directory, array(json_encode($request), json_encode($stored)), $registration);
         }
     } finally {
-        unlink($directory . '/site/include/auth.php');
-        unlink($directory . '/site/lib/poller.php');
-        rmdir($directory . '/site/include');
-        rmdir($directory . '/site/lib');
-        rmdir($directory . '/site');
         unlink($directory . '/fc-list');
         rmdir($directory);
     }
@@ -468,8 +456,9 @@ test('System settings refuse a font that is not installed and save one that is',
     ), array('font_method' => '0', 'path_rrdtool_default_font' => '/usr/share/fonts/DejaVuSans.ttf', 'title_font' => 'DejaVu Sans'));
 
     expect($saved)->toBe(array(array('font_method' => '0', 'path_rrdtool_default_font' => 'DejaVu Sans', 'title_font' => 'DejaVu Sans Mono Bold', 'title_size' => '10'), array(1), array()))
-        ->and($refused)->toBe(array(array('font_method' => '0', 'title_size' => '10'), array(35, 3), array('path_rrdtool_default_font' => 'path_rrdtool_default_font', 'title_font' => 'title_font')))
-        ->and($unchanged)->toBe(array(array('font_method' => '0', 'title_font' => 'DejaVu Sans', 'title_size' => '10'), array(35, 3), array('path_rrdtool_default_font' => 'path_rrdtool_default_font')));
+        // A refused save writes none of the tab's fields.
+        ->and($refused)->toBe(array(array(), array(35, 3), array('path_rrdtool_default_font' => 'path_rrdtool_default_font', 'title_font' => 'title_font')))
+        ->and($unchanged)->toBe(array(array(), array(35, 3), array('path_rrdtool_default_font' => 'path_rrdtool_default_font')));
 });
 
 // Theme mode hides the font rows, but the browser still posts their stored values.
@@ -484,9 +473,9 @@ test('Theme settings save the hidden fonts they already store, installed or not'
 
     expect($unchanged)->toBe(array(array('font_method' => '1', 'path_rrdtool_default_font' => '/usr/share/fonts/DejaVuSans.ttf', 'title_font' => 'Roboto', 'title_size' => '10'), array(1), array()))
         // A value that differs from the stored one did not come from the hidden row, so it is still checked.
-        ->and($changed)->toBe(array(array('font_method' => '1', 'path_rrdtool_default_font' => '/usr/share/fonts/DejaVuSans.ttf', 'title_size' => '10'), array(35, 3), array('title_font' => 'title_font')))
+        ->and($changed)->toBe(array(array(), array(35, 3), array('title_font' => 'title_font')))
         // Switching to System shows the rows, so the stored fonts are checked.
-        ->and($switched)->toBe(array(array('font_method' => '0', 'title_size' => '10'), array(35, 3), array('path_rrdtool_default_font' => 'path_rrdtool_default_font', 'title_font' => 'title_font')));
+        ->and($switched)->toBe(array(array(), array(35, 3), array('path_rrdtool_default_font' => 'path_rrdtool_default_font', 'title_font' => 'title_font')));
 });
 
 test('user and group graph settings keep a font that is not installed unsaved', function () {

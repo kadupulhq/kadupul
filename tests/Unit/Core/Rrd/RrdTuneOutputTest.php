@@ -23,7 +23,7 @@ function rrd_tune_output_calls(bool $cli): array
     );
 }
 
-test('known defect: rrdtool_tune prints file paths and messages into HTML unescaped', function () {
+test('rrdtool_tune encodes file paths and messages in its HTML report', function () {
     $observed = array();
     foreach (array('html' => false, 'cli' => true) as $mode => $cli) {
         $output = rrd_characterization_run($this, array('options' => rrd_characterization_options(), 'calls' => rrd_tune_output_calls($cli)));
@@ -32,8 +32,10 @@ test('known defect: rrdtool_tune prints file paths and messages into HTML unesca
         $observed[$mode] = array('returned' => $result['returned'], 'printed' => $result['printed'], 'diagnostics' => $result['diagnostics']);
     }
 
-    expect($observed['html']['printed'])->toContain('<tr><td>Type <script>x</script> differs</td></tr>')
-        ->and($observed['html']['printed'])->toContain('<b>router</b>_11.rrd');
+    expect($observed['html']['printed'])->toContain('<tr><td>Type &lt;script&gt;x&lt;/script&gt; differs</td></tr>')
+        ->and($observed['html']['printed'])->toContain('&lt;b&gt;router&lt;/b&gt;_11.rrd')
+        ->and($observed['html']['printed'])->not->toContain('<script>')
+        ->and($observed['cli']['printed'])->toContain('<b>router</b>_11.rrd');
     rrd_characterization_golden('tune-report', $observed);
 });
 

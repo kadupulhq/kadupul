@@ -1,0 +1,22 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'notification_receiver' %}
+{% set heading = 'SNMP Notification Receiver [edit: %name%]'|trans({'%name%': receiver.description}) %}
+{% block title %}{{ heading }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ heading }}</h1>
+    <p>{% if operation == 'forward' %}{{ 'Click \'Continue\' to forward the following Notification Objects to this Notification Receiver.'|trans }}{% else %}{{ 'Click \'Continue\' to disable forwarding the following Notification Objects to this Notification Receiver.'|trans }}{% endif %}</p>
+    <ul>{% for notification in notifications %}<li>{{ notification.name }} ({{ notification.mib }})</li>{% endfor %}</ul>
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_widget(form.selection) }}
+        <button type="submit">{{ 'Continue'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with the numeric receiver ID. #}
+        <a href="{{ path('notification_receiver_notifications', {id: receiver.id}) }}">{{ 'Cancel'|trans }}</a>
+    {{ form_end(form) }}
+</main>
+{% endblock %}

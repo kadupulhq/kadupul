@@ -83,13 +83,6 @@
           {
             "count": 1,
             "file": "lib/functions.php",
-            "message": "str_contains(): Passing null to parameter #1 ($haystack) of type string is deprecated",
-            "severity": "E_DEPRECATED",
-            "suppressed": false
-          },
-          {
-            "count": 1,
-            "file": "lib/functions.php",
             "message": "explode(): Passing null to parameter #2 ($string) of type string is deprecated",
             "severity": "E_DEPRECATED",
             "suppressed": false
@@ -112,7 +105,7 @@
         "exception": {
           "class": "TypeError",
           "code": 0,
-          "message": "str_contains(): Argument #1 ($haystack) must be of type string, array given"
+          "message": "explode(): Argument #2 ($string) must be of type string, array given"
         }
       }
     },

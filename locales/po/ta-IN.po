@@ -113,8 +113,8 @@ msgstr "அனைத்து உருப்படிகளும்"
 
 #: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
 #: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "ஏதேனும்"
 
@@ -128,22 +128,21 @@ msgstr "ஒருங்கிணைப்புடன் தொடர்பு�
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ரத்துசெய்"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
+#: lib/html_tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "அழி"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "வடிகட்டிகளை அழி"
 
@@ -180,8 +179,8 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "மரக் கிளையின் கீழ் பின்வரும் ஒருங்கிணைந்த வரைபட(ங்கள்) ஐ வைக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "தொடர்"
 
@@ -199,16 +198,16 @@ msgstr "ஒருங்கிணைப்புகளிலிருந்து
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php pollers.php
+#: lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "இயல்புநிலை"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "நீக்கு"
 
@@ -220,7 +219,7 @@ msgstr "வரைபட(ங்கள்) ஐ நீக்கு"
 msgid "Destination Branch:"
 msgstr "இலக்குக் கிளை:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "விவரங்கள்"
 
@@ -235,7 +234,7 @@ msgstr "ஒருங்கிணைப்பிலிருந்து தொ�
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php user_admin.php
+#: lib/html_tree.php user_admin.php
 msgid "Go"
 msgstr "செல்"
 
@@ -251,7 +250,7 @@ msgstr "வரைபடத் தலைப்பு"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "வரைபடங்கள்"
 
@@ -260,7 +259,7 @@ msgid "Hide Item Details"
 msgstr "உருப்படி விவரங்களை மறை"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
+#: lib/api_automation.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -281,7 +280,7 @@ msgstr "கீழே உள்ள ஒருங்கிணைந்த வரை
 msgid "Included in Aggregate"
 msgstr "ஒருங்கிணைப்பில் சேர்க்கப்பட்டது"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "உருப்படிகள்"
 
@@ -315,8 +314,8 @@ msgstr "வரைபடங்கள் எதுவும் கிடைக்�
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/html_form.php lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "ஏதுமில்லை"
 
@@ -368,24 +367,23 @@ msgstr "அறிக்கை பெயர்"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_tree_rules.php graphs.php
 #: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "திரும்பு"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php pollers.php settings.php
+#: lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "தேடு"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: graphs.php graphs_new.php lib/html_graph.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "வடிப்பான்களை அமை/புதுப்பி"
 
@@ -404,7 +402,7 @@ msgstr "அளவு"
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "வார்ப்புரு"
 
@@ -540,7 +538,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "உங்கள் புதிய Kadupul கடவுச்சொல்லை உள்ளிடவும்."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "சேமி"
 
@@ -678,12 +676,12 @@ msgid "Email Address"
 msgstr "மின்னஞ்சல் முகவரி"
 
 #: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "முழுப் பெயர்"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "பொது"
 
@@ -773,8 +771,7 @@ msgstr "விதி அமைப்புகளைத் திருத்த�
 #: automation_graph_rules.php automation_tree_rules.php data_sources.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "இயக்கப்பட்டது"
 
@@ -869,6 +866,166 @@ msgstr "மரம் விதித் தேர்வு [திருத்�
 msgid "Added manually through device automation interface."
 msgstr "சாதன தானியக்கமாக்கல் இடைமுகம் மூலம் கைமுறையாகச் சேர்க்கப்பட்டது."
 
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "தரவு மூலப் புள்ளிவிவரங்கள் துடைக்கப்பட்டன."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "பயனர் பதிவை உலாவ நிர்வாகிகளை அனுமதிக்கிறது. நிர்வாகிகள் பதிவை வடிகட்டவும் ஏற்றுமதி செய்யவும் முடியும்."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "SNMP அறிவிப்பு பெறுநர்களைப் பராமரிக்க நிர்வாகிகளை அனுமதிக்கிறது."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Boost பயன்பாட்டுக் கருவிகள்"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "பயனர் பதிவை அழி"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "தரவு மூலப் புள்ளிவிவரப் பயன்பாட்டுக் கருவிகள்"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Kadupul கணினி பயன்பாட்டுக் கருவிகள்"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Kadupul தொழில்நுட்ப ஆதரவுப் பக்கம். Kadupul இல் உள்ள சிக்கல்களுக்கு உதவ உருவாக்குநர்கள் மற்றும் தொழில்நுட்ப ஆதரவு நபர்களால் பயன்படுத்தப்படுகிறது. பொதுவான கட்டமைப்புச் சிக்கல்களுக்கான சோதனைகளை உள்ளடக்கியது."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "பதிவு நிர்வாகம்"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "குறிப்பு: பெரிய கணினிகளில், இந்தக் கட்டளை முடிவதற்குப் பல நிமிடங்கள் முதல் மணிநேரங்கள் வரை ஆகலாம், எனவே Kadupul UI இலிருந்து இயக்கப்படக்கூடாது. மேலும் தகவலுக்கு கட்டளை வரியில் 'php -q cli/rebuild_poller_cache.php --help' என்பதை இயக்கலாம்."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Poller தற்காலிக சேமிப்பு நிர்வாகம்"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "தரவு மூலப் புள்ளிவிவரங்களை அழி"
+
+#: bin/legacy-utilities.php
+msgid "Purge Notification Log"
+msgstr "அறிவிப்புப் பதிவை அழி"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "RRD பயன்பாடுகள்"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "RRDfile சரிபார்ப்பான்"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "RRDfile சுத்திகரிப்பான்"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Poller தற்காலிக சேமிப்பை மீண்டும் உருவாக்கு"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "வளத் தற்காலிக சேமிப்பை மீண்டும் உருவாக்கு"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "SNMP முகவர் தற்காலிக சேமிப்பை மீண்டும் உருவாக்கு"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "SNMP முகவர் பயன்பாடுகள்"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "SNMP அறிவிப்புப் பெறுநர்கள்"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "தொழில்நுட்ப ஆதரவு"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "தரவு வினவல் உள்ளீட்டு வகைகளிலிருந்து சேகரிக்கப்பட்ட தகவலைத் தரவு வினவல் தற்காலிக சேமிப்பு சேமிக்கிறது. இந்தப் புலங்களிலிருந்து வரும் மதிப்புகளை விளக்கவுரைகள், செங்குத்து லேபிள்கள் மற்றும் GPRINTS ஆகியவற்றிற்கான வரைபடங்களின் உரைப் பகுதியிலும், CDEF-களிலும் பயன்படுத்தலாம்."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "அமைப்பு அமைப்புகளைப் பொறுத்துப் புள்ளிவிவரம், பிழை மற்றும் பிற செய்திகளை Kadupul பதிவு சேமிக்கிறது. poller மற்றும் பயன்பாட்டில் உள்ள சிக்கல்களைக் கண்டறிய இந்தத் தகவல் பயன்படுத்தப்படலாம்."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "இந்த விருப்பத்தைத் தேர்ந்தெடுத்தால் Poller தற்காலிக சேமிப்பு மீண்டும் உருவாக்கப்படும். தரவுத்தளச் செயலிழப்பு ஏற்பட்டு, ஏற்கனவே தரவுத்தளப் பழுதுபார்ப்புக் கருவிகளை இயக்கிய பிறகும் சிக்கல்களை எதிர்கொண்டால் மட்டுமே இந்த விருப்பத்தைப் பயன்படுத்தவும். மாற்றாக, குறிப்பிட்ட சாதனத்தில் சிக்கல்கள் இருந்தால், அதன் Poller தற்காலிக சேமிப்பை மீண்டும் உருவாக்க அந்தச் சாதனத்தை மீண்டும் சேமிக்கவும். பெரிய அமைப்புகளுக்குப் பரிந்துரைக்கப்படும் இந்தக் கட்டளைக்கு இணையான கட்டளை வரி இடைமுகமும் உள்ளது."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "இந்த விருப்பத்தைத் தேர்ந்தெடுத்தால் SNMP தற்காலிக சேமிப்பு அழிக்கப்பட்டு மீண்டும் உருவாக்கப்படும். SNMP தற்காலிக சேமிப்பை முழுமையாக மீட்டெடுக்க மற்றொரு poller இயக்கம் தேவைப்படும் என்பதைக் கவனிக்கவும்."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "poller ஒவ்வொரு முறை இயங்கும்போதும் அதற்கு அனுப்பப்படும் தரவு இது. இந்தத் தரவு பின்னர் இயக்கப்பட்டு/விளக்கப்பட்டு முடிவுகள் வரைபடமாக்கலுக்காக RRDfiles-இலோ அல்லது காட்சிக்காகத் தரவுத்தளத்திலோ செலுத்தப்படுகின்றன."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "பதிவுசெய்யப்பட்ட அறிவிப்புப் பெறுநர்கள் தொடர்பாக SNMP முகவர் கையாண்ட சமீபத்திய நிகழ்வுகளைப் பார்க்க இந்த மெனுத் தேர்வு உங்களை அனுமதிக்கிறது."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "தற்போது இயங்கும் Boost கட்டமைப்புடன் தொடர்புடைய பல்வேறு boost அமைப்புகள் மற்றும் புள்ளிவிவரங்களைப் பார்க்க இந்த மெனுத் தேர்வு உங்களை அனுமதிக்கிறது."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "தரவுத்தளத்திலிருந்து ஏற்கனவே உள்ள அனைத்துத் தரவு மூலப் புள்ளிவிவரங்களையும் இந்த மெனுத் தேர்வு அழிக்கும். தரவு மூலப் புள்ளிவிவரங்கள் இயக்கப்பட்டிருந்தால், அடுத்த தரவு சேகரிப்பாளர் சுழற்சியில் தரவு மூலப் புள்ளிவிவரங்கள் மீண்டும் சேகரிப்பைத் தொடங்கும்."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "இது SNMP முகவரால் கையாளப்படும் அனைத்துப் பொருள்களையும் காட்டுகிறது."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "காணாமல் போன rrd கோப்புகள் அல்லது rrdfiles-இல் உள்ள விடுபட்ட மதிப்புகளில் உள்ள சிக்கல்களைக் காட்ட இந்தப் பயன்பாட்டைப் பயன்படுத்தவும். Configuration->Settings->Data-இல் rrdcheck-ஐ இயக்க வேண்டும்"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Boost நிலையைப் பார்"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "தரவு வினவல் தற்காலிக சேமிப்பைப் பார்"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Poller தற்காலிக சேமிப்பைப் பார்"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "SNMP முகவர் தற்காலிக சேமிப்பைப் பார்"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "SNMP முகவர் அறிவிப்புப் பதிவைப் பார்"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "பயனர் பதிவைப் பார்"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Kadupul-இல் பல தரவு சேகரிப்பாளர்களை இயக்கும்போது, அனைத்துத் தரவு சேகரிப்பாளர்களிலும் உள்ள முக்கியக் கோப்புகளுக்கான நிலையைப் பராமரிக்க Kadupul முயற்சிக்கும். இதில் அனைத்து மைய, நிறுவல் தொடர்பற்ற இணையதளம் மற்றும் செருகுநிரல் கோப்புகள் அடங்கும். நீங்கள் வளத் தற்காலிக சேமிப்பு மறுஉருவாக்கத்தைக் கட்டாயப்படுத்தும்போது, Kadupul உள்ளூர் வளத் தற்காலிக சேமிப்பை அழித்து, அடுத்த திட்டமிடப்பட்ட poller தொடக்கத்தில் அதை மீண்டும் உருவாக்கும். இது அனைத்துத் தொலைநிலைத் தரவு சேகரிப்பாளர்களும் தங்கள் இணையதளம் மற்றும் செருகுநிரல் கோப்புகளின் நிலைத்தன்மையை மீண்டும் சரிபார்க்கத் தூண்டும்."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Kadupul-இலிருந்து தரவு மூலங்களை நீக்கும்போது, தொடர்புடைய RRDfiles தானாக அகற்றப்படாது. இந்தப் பழைய கோப்புகளை அகற்ற உதவ இந்தப் பயன்பாட்டைப் பயன்படுத்தவும்."
+
 #: cactid.php
 msgid "Kadupul System Notice"
 msgstr "Kadupul கணினி அறிவிக்கை"
@@ -886,12 +1043,12 @@ msgstr "அறிவிப்பு: Kadupul Daemon PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "எச்சரிக்கை: Kadupul Daemon PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "தரவு சேகரிப்பாளர் %d-க்கு அமைப்புகள் சேமிப்பு தோல்வியடைந்தது."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "இதயத்துடிப்பு காரணமாகத் தரவு சேகரிப்பாளர் %d-க்கு அமைப்புகள் சேமிப்பு தவிர்க்கப்பட்டது."
@@ -1171,13 +1328,11 @@ msgid "White List Verification Succeeded."
 msgstr "வெள்ளைப் பட்டியல் சரிபார்ப்பு வெற்றி பெற்றது."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d நிமிடங்கள்"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d விநாடிகள்"
@@ -1204,8 +1359,8 @@ msgid "Aggregates"
 msgstr "ஒருங்கிணைப்புகள்"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
-#: user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
+#: user_admin.php
 msgid "All"
 msgstr "அனைத்தும்"
 
@@ -1287,12 +1442,12 @@ msgstr "தரவு மூல உருப்படி %s"
 msgid "Data Source Item Fields"
 msgstr "தரவு மூல உருப்படிப் புலங்கள்"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "தரவு மூலப் பெயர்"
 
 #: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "தரவு மூலங்கள்"
 
@@ -1342,12 +1497,11 @@ msgstr[1] "இந்தத் தரவு மூலங்களைக் கு
 
 #: data_sources.php graph_view.php graphs.php include/global_arrays.php
 #: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
 msgid "Device"
 msgstr "சாதனம்"
 
-#: data_sources.php include/global_arrays.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disable"
 msgstr "முடக்கு"
 
@@ -1363,8 +1517,8 @@ msgstr "தரவு மூலத்தை முடக்கு."
 
 #: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Disabled"
 msgstr "முடக்கப்பட்டது"
 
@@ -1382,8 +1536,7 @@ msgid "Edit Graph: '%s'."
 msgstr "வரைபடத்தைத் திருத்து: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "இயக்கு"
 
@@ -1474,8 +1627,7 @@ msgid "Selected Data Template"
 msgstr "தேர்ந்தெடுக்கப்பட்ட தரவு வார்ப்புரு"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php pollers.php
-#: user_admin.php user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "நிலை"
 
@@ -1925,7 +2077,7 @@ msgstr "[ தனிப்பயன் வரைபடப் பட்டிய�
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ தனிப்பயன் வரைபடப் பட்டியல் பயன்படுத்தப்பட்டது - பட்டியலிலிருந்து வடிகட்டப்படுகிறது ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "தேதி"
 
@@ -2345,7 +2497,7 @@ msgid "New Graphs for [ All Devices ]"
 msgstr "[ அனைத்து சாதனங்களும் ] க்கான புதிய வரைபடங்கள்"
 
 #: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "வரிசைகள்"
 
@@ -2798,7 +2950,7 @@ msgstr "தானியங்கு"
 msgid "Base Graph Order"
 msgstr "அடிப்படை வரைபட வரிசை"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Boost நிலை"
 
@@ -2857,10 +3009,6 @@ msgstr "கிளாசிக்"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "பதிவை அழி"
-
-#: include/global_arrays.php
-msgid "Clear User Log"
-msgstr "பயனர் பதிவை அழி"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3003,7 +3151,7 @@ msgstr "ஒத்திசைக்க முயற்சிக்கும்�
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "ஆஃப்லைன் செயல்பாட்டிற்காக தரவு சேகரிப்பாளர்(கள்) ஒத்திசைக்கப்பட்டன"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "தரவு சேகரிப்பான்கள்"
 
@@ -3144,8 +3292,8 @@ msgstr "சாதன வார்ப்புரு புதுப்பிக�
 msgid "Device Templates"
 msgstr "சாதன வார்ப்புருக்கள்"
 
-#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
+#: user_group_admin.php
 msgid "Devices"
 msgstr "சாதனங்கள்"
 
@@ -3648,10 +3796,6 @@ msgstr "பயன்படுத்தப்படாத கோப்புக�
 msgid "Load Balancer"
 msgstr "சுமை சமநிலைப்படுத்தி"
 
-#: include/global_arrays.php utilities.php
-msgid "Log Administration"
-msgstr "பதிவு நிர்வாகம்"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "பதிவுப் பார்வை"
@@ -4035,7 +4179,7 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -4108,7 +4252,7 @@ msgstr "சேமிப்பு வெற்றிகரமாக முடி�
 msgid "Script Query"
 msgstr "ஸ்கிரிப்ட் வினவல்"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "ஸ்கிரிப்ட் சேவையகம்"
 
@@ -4249,10 +4393,6 @@ msgstr "TCP பிங் மூடப்பட்டது"
 #: include/global_arrays.php
 msgid "Take Ownership"
 msgstr "உரிமையைப் பெறு"
-
-#: include/global_arrays.php utilities.php
-msgid "Technical Support"
-msgstr "தொழில்நுட்ப ஆதரவு"
 
 #: include/global_arrays.php
 msgid "Telco Related"
@@ -4421,7 +4561,7 @@ msgstr "ஒதுக்கப்படாதது"
 msgid "Unexpected error occurred"
 msgstr "எதிர்பாராத பிழை ஏற்பட்டது"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "வரம்பற்றது"
 
@@ -4522,33 +4662,13 @@ msgstr "பதிப்பு %d"
 msgid "Vietnamese"
 msgstr "வியட்நாமியம்"
 
-#: include/global_arrays.php utilities.php
-msgid "View Data Query Cache"
-msgstr "தரவு வினவல் தற்காலிக சேமிப்பைப் பார்"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "பதிவைப் பார்"
 
-#: include/global_arrays.php utilities.php
-msgid "View Poller Cache"
-msgstr "Poller தற்காலிக சேமிப்பைப் பார்"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Cache"
-msgstr "SNMP முகவர் தற்காலிக சேமிப்பைப் பார்"
-
-#: include/global_arrays.php utilities.php
-msgid "View SNMP Agent Notification Log"
-msgstr "SNMP முகவர் அறிவிப்புப் பதிவைப் பார்"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "SNMP அறிவிப்புப் பெறுநர்களைப் பார்"
-
-#: include/global_arrays.php utilities.php
-msgid "View User Log"
-msgstr "பயனர் பதிவைப் பார்"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -4923,7 +5043,7 @@ msgstr "பயனரைத் தொடர்புகொள்ளக்கூ�
 msgid "Any named color should be read only."
 msgstr "பெயரிடப்பட்ட எந்த வண்ணமும் படிக்க மட்டும் ஆக இருக்க வேண்டும்."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "அங்கீகார ரெல்ம்"
 
@@ -5138,7 +5258,7 @@ msgid "Default Timespan"
 msgstr "இயல்புநிலை கால அளவு"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: managers.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "விளக்கம்"
 
@@ -5231,7 +5351,7 @@ msgstr "வெளிப்புற ID"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Kadupul தரவை வெளிப்புறக் கண்காணிப்பு அமைப்புகளுடன் இணைப்பதற்கான வெளிப்புற ஐடி."
 
-#: include/global_form.php lib/api_automation.php utilities.php
+#: include/global_form.php lib/api_automation.php
 msgid "Field Name"
 msgstr "புலப் பெயர்"
 
@@ -5324,7 +5444,7 @@ msgstr "கட்ட விருப்பங்கள்"
 msgid "Header Type"
 msgstr "தலைப்பு வகை"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "ஹார்ட்பீட்"
 
@@ -5336,8 +5456,8 @@ msgstr "உயரம் (--height)"
 msgid "Hex Value"
 msgstr "Hex மதிப்பு"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "புரவலன் பெயர்"
 
@@ -5514,8 +5634,8 @@ msgstr "பல நிகழ்வுகள்"
 msgid "Must Change Password at Next Login"
 msgstr "அடுத்த உள்நுழைவில் கடவுச்சொல்லை மாற்ற வேண்டும்"
 
-#: include/global_form.php lib/installer.php lib/vdef.php managers.php
-#: pollers.php user_admin.php user_domains.php utilities.php
+#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
+#: user_domains.php
 msgid "Name"
 msgstr "பெயர்"
 
@@ -5535,7 +5655,7 @@ msgstr "Gridfit இல்லை (--no-gridfit)"
 msgid "Not Selected"
 msgstr "தேர்ந்தெடுக்கப்படவில்லை"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "குறிப்புகள்"
 
@@ -6143,7 +6263,7 @@ msgstr "சாய்வுப் பயன்முறையைப் பயன�
 msgid "VDEF Function"
 msgstr "VDEF செயல்பாடு"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "மதிப்பு"
 
@@ -6251,7 +6371,7 @@ msgstr "%d நெடுவரிசைகள்"
 msgid "%d High/Low Samples"
 msgstr "%d உயர்/குறைந்த மாதிரிகள்"
 
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d நிமிடம்"
@@ -7044,7 +7164,7 @@ msgstr "தலைகீழ் தேடல்களுக்குப் பய�
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "தலைகீழ் தேடல்களுக்குப் பயன்படுத்த இரண்டாம் நிலை DNS IP முகவரியை உள்ளிடவும்."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "பிழைகள்"
 
@@ -7348,7 +7468,7 @@ msgstr "இந்த விருப்பத்தை நீங்கள் த
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "வாக்கெடுப்புச் செயல்முறையை முழுவதுமாக நிறுத்த விரும்பினால், இந்தப் பெட்டியைத் தேர்வுநீக்கம் செய்யவும்."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "படத் தேக்ககப்படுத்தல்"
 
@@ -7832,11 +7952,11 @@ msgstr "RRDtool பதிலாள் சேவையகம்"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "RRDtool பதிலாள் சேவையகம் - காப்புப் பிரதி"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "RRDtool பதிப்பு"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "RSA கைரேகை"
 
@@ -8208,7 +8328,7 @@ msgstr "சாதனக் கீழிறங்கு பட்டியல்�
 msgid "Structure RRDfile Paths"
 msgstr "RRDfile பாதைகளைக் கட்டமை"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "சுருக்கம்"
 
@@ -8917,7 +9037,7 @@ msgstr "மாறுபாடு சதவீதம்"
 msgid "Visual"
 msgstr "காட்சி"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "எச்சரிக்கைகள்"
 
@@ -9130,7 +9250,7 @@ msgstr "மர விதியை உருவாக்கு (சாதனம�
 msgid "Create Tree Rule (Graph)"
 msgstr "மர விதியை உருவாக்கு (வரைபடம்)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "சாதன விளக்கம்"
 
@@ -9146,7 +9266,7 @@ msgstr "சாதன நிலை"
 msgid "Device Template Name"
 msgstr "சாதன வார்ப்புருப் பெயர்"
 
-#: lib/api_automation.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Down"
 msgstr "செயலிழந்தது"
 
@@ -9240,7 +9360,7 @@ msgstr "முறைமை"
 msgid "Propagate Change"
 msgstr "மாற்றத்தைப் பரப்பு"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "மீட்டெடுக்கிறது"
 
@@ -9271,12 +9391,11 @@ msgid "There are no Objects that match this rule."
 msgstr "இந்த விதியுடன் பொருந்தும் பொருள்கள் எவையும் இல்லை."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "வகை"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "தெரியாதது"
 
@@ -9480,7 +9599,7 @@ msgstr "%s பைட்டுகள்"
 msgid "%s KBytes"
 msgstr "%s KBytes"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MBytes"
@@ -9497,7 +9616,7 @@ msgstr " - நிர்வாகி வடிகட்டப்படாதத�
 msgid " - Admin view"
 msgstr " - நிர்வாகி காட்சி"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI குறிப்பு: வலை மேலாண்மை இடைமுகத்திலிருந்து Kadupul பதிவு அழிக்கப்பட்டது."
@@ -9514,7 +9633,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "பதிவுக்கோப்பைத் துடைக்க 'Continue' என்பதைக் கிளிக் செய்யவும்.<br><br><br>குறிப்பு: பதிவு செய்தல் Kadupul மற்றும் Syslog இரண்டிற்கும் அமைக்கப்பட்டிருந்தால், பதிவுத் தகவல் Syslog இல் இருக்கும்."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "பிழைத்திருத்தம்"
 
@@ -9530,7 +9649,7 @@ msgstr "காட்சி"
 msgid "Does Not Match"
 msgstr "பொருந்தவில்லை"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "உள்ளீடுகள்"
 
@@ -9538,7 +9657,7 @@ msgstr "உள்ளீடுகள்"
 msgid "Errors++"
 msgstr "பிழைகள்++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "கோப்பு"
 
@@ -9546,7 +9665,7 @@ msgstr "கோப்பு"
 msgid "Head Lines"
 msgstr "தலைப்பு வரிகள்"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "பதிவு வடிகட்டிகள்"
 
@@ -9564,7 +9683,7 @@ msgstr "பதிவு [மொத்த வரிகள்: %d %s - வடி�
 msgid "Matches"
 msgstr "பொருந்துகிறது"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "புதியவை முதலில்"
 
@@ -9572,15 +9691,15 @@ msgstr "புதியவை முதலில்"
 msgid "Non Stats"
 msgstr "புள்ளிவிவரம் அல்லாதது"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "பழையது முதலில்"
 
-#: lib/clog_webapi.php managers.php
+#: lib/clog_webapi.php
 msgid "Purge"
 msgstr "முழுமையாக நீக்கு"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "பதிவை அழி"
 
@@ -9588,16 +9707,15 @@ msgstr "பதிவை அழி"
 msgid "Recaches"
 msgstr "மறு-தற்காலிக சேமிப்புகள்"
 
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
 msgid "Refresh"
 msgstr "புதுப்பி"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL அழைப்புகள்"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "புள்ளிவிவரம்"
 
@@ -9605,7 +9723,7 @@ msgstr "புள்ளிவிவரம்"
 msgid "System Device"
 msgstr "அமைப்புச் சாதனம்"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "இறுதி வரிகள்"
 
@@ -10197,7 +10315,7 @@ msgid "Method: SMTP"
 msgstr "முறை: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: pollers.php user_admin.php utilities.php
+#: user_admin.php
 msgid "N/A"
 msgstr "பொருந்தாது"
 
@@ -10434,11 +10552,11 @@ msgstr "மூடு"
 msgid "Compact Mode"
 msgstr "கச்சிதமான பயன்முறை"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "இணைப்பு தோல்வியடைந்தது"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "இணைப்பு வெற்றிகரமானது"
 
@@ -10507,7 +10625,7 @@ msgstr "ஒரு வழக்கமான கோவையை உள்ளிட
 msgid "Enter a search term"
 msgstr "ஒரு தேடல் சொல்லை உள்ளிடவும்"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "முக்கியச்சொல்லை உள்ளிடவும்"
 
@@ -10583,7 +10701,7 @@ msgstr "ஒரு RRA க்கான நீக்கங்கள்"
 msgid "Light Color Mode"
 msgstr "வெளிர் வண்ணப் பயன்முறை"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "பதிவுகள்"
 
@@ -10724,7 +10842,7 @@ msgstr "திட்ட விலக்கங்கள்"
 msgid "Standard Mode"
 msgstr "நிலையான பயன்முறை"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "தேர்ந்தெடுக்கப்பட்ட வார்ப்புருக்கள்"
 
@@ -10748,7 +10866,7 @@ msgstr "நேரமுத்திரைகள்"
 msgid "Use System Color"
 msgstr "அமைப்பு வண்ணத்தைப் பயன்படுத்து"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "பயனர்"
 
@@ -10918,7 +11036,7 @@ msgstr "வரைபட உருப்படிகள் [வார்ப்ப
 msgid "Graph [Template: %s]"
 msgstr "வரைபடம் [வார்ப்புரு: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "இடைவெளி"
 
@@ -11762,7 +11880,7 @@ msgstr "முதன்மைத் தளத்திற்கு இதைத�
 msgid "Cli"
 msgstr "Cli"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "வரிசையாக்கம் (Collation)"
 
@@ -11908,7 +12026,7 @@ msgstr "பிழை: v%s க்குத் தேவையான மேம்�
 msgid "EXAMPLE:"
 msgstr "உதாரணம்:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "இயந்திரம்"
 
@@ -12104,7 +12222,7 @@ msgstr "இந்த அம்சத்தை இயக்க <b>$input_whitelis
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "ஒரு ஸ்கிரிப்ட்டை அழைக்கும் Kadupul தரவு உள்ளீட்டு முறைகள், நிர்வாகி அல்லாத ஒருவர் poller கணக்கிற்குச் சொந்தமான கோப்புகளுக்குச் சேதம் விளைவிக்கும் வழிகளில் சுரண்டப்படலாம், மேலும் யாராவது Kadupul poller ஐ root ஆக இயக்கினால், அது இயக்க முறைமையைச் சமரசம் செய்து தாக்குபவர்கள் உங்கள் உள்கட்டமைப்பைச் சுரண்ட அனுமதிக்கக்கூடும்."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Kadupul பதிப்பு"
 
@@ -12405,7 +12523,7 @@ msgstr "வளம் எழுதக்கூடியதாக இல்லை"
 msgid "Restart Required"
 msgstr "மறுதொடக்கம் தேவை"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "வரிசை வடிவம்"
 
@@ -12485,7 +12603,7 @@ msgstr "அட்டவணைகள்"
 msgid "Template Setup"
 msgstr "வார்ப்புரு அமைப்பு"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "இணைப்பைச் சோதி"
 
@@ -12685,7 +12803,7 @@ msgstr "<strong>%s</strong>-இலிருந்து <strong>%s</strong>-க�
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "v%s (DB %s)-இலிருந்து v%s-க்கு மேம்படுத்தப்படுகிறது"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "எச்சரிக்கை:"
 
@@ -13296,6 +13414,27 @@ msgstr "கிடைக்கவில்லை"
 #: lib/schema_repair_integrity.php
 msgid "Forward schema repair could not be confirmed. Review the target schema and installer privileges before retrying."
 msgstr "முன்னோக்கு திட்டப்பணிப் (schema) பழுதுபார்ப்பை உறுதிப்படுத்த முடியவில்லை. மீண்டும் முயற்சிப்பதற்கு முன் இலக்குத் திட்டப்பணி மற்றும் நிறுவிச் சிறப்புரிமைகளை மதிப்பாய்வு செய்யவும்."
+
+#: lib/settings_worker.php
+#, php-format
+msgid "Kadupul Settings (%s)%s"
+msgstr "Kadupul அமைப்புகள் (%s)%s"
+
+#: lib/settings_worker.php
+msgid "NOTE: Path Settings on this Tab are only saved locally!"
+msgstr "குறிப்பு: இந்தத் தத்தலில் உள்ள பாதை அமைப்புகள் உள்ளூரில் மட்டுமே சேமிக்கப்படும்!"
+
+#: lib/settings_worker.php
+msgid "Poller Interval must be less than Cron Interval"
+msgstr "Poller இடைவெளி Cron இடைவெளியை விடக் குறைவாக இருக்க வேண்டும்"
+
+#: lib/settings_worker.php
+msgid "Send a Test Email"
+msgstr "சோதனை மின்னஞ்சல் அனுப்பு"
+
+#: lib/settings_worker.php
+msgid "Test Email Results"
+msgstr "சோதனை மின்னஞ்சல் முடிவுகள்"
 
 #: lib/snmp.php
 #, php-format
@@ -13957,7 +14096,7 @@ msgstr "Kadupul இலிருந்து வெளியேறு"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "தயவுசெய்து உங்கள் உலாவியை மூடவும் அல்லது %sமீண்டும் உள்நுழையவும்%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "பதிப்பு %s"
@@ -13973,130 +14112,6 @@ msgstr "அமர்வு காலாவதி காரணமாக நீங
 #: logout.php
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "கணக்கு இடைநிறுத்தம் காரணமாக நீங்கள் Kadupul-இலிருந்து வெளியேற்றப்பட்டுள்ளீர்கள்."
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s அறிவிப்பு பெறுநர்கள்"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "பின்வரும் அறிவிப்பு பெறுநரை நீக்க 'Continue' என்பதைக் கிளிக் செய்யவும்"
-msgstr[1] "பின்வரும் அறிவிப்பு பெறுநர்களை நீக்க 'Continue' என்பதைக் கிளிக் செய்யவும்"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "இந்த அறிவிப்பு பெறுநருக்குப் பின்வரும் அறிவிப்புப் பொருட்களை அனுப்புவதை முடக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "பின்வரும் அறிவிப்பு பெறுநரை முடக்க 'Continue' என்பதைக் கிளிக் செய்யவும்"
-msgstr[1] "பின்வரும் அறிவிப்பு பெறுநர்களை முடக்க 'Continue' என்பதைக் கிளிக் செய்யவும்"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "பின்வரும் அறிவிப்பு பெறுநரை இயக்க 'Continue' என்பதைக் கிளிக் செய்யவும்"
-msgstr[1] "பின்வரும் அறிவிப்பு பெறுநர்களை இயக்க 'Continue' என்பதைக் கிளிக் செய்யவும்"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "இந்த அறிவிப்பு பெறுநருக்குப் பின்வரும் அறிவிப்புப் பொருட்களை அனுப்ப 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "அறிவிப்புப் பொருட்களை முடக்கு"
-
-#: managers.php
-msgid "Id"
-msgstr "ஐடி"
-
-#: managers.php
-msgid "Kind"
-msgstr "வகை"
-
-#: managers.php utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: managers.php utilities.php
-msgid "Max-Access"
-msgstr "Max-Access"
-
-#: managers.php
-msgid "Monitored"
-msgstr "கண்காணிக்கப்பட்டது"
-
-#: managers.php utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "SNMP அறிவிப்புப் பதிவு உள்ளீடுகள் இல்லை"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "SNMP அறிவிப்புப் பெறுநர்கள் இல்லை"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "SNMP அறிவிப்புகள் இல்லை"
-
-#: managers.php utilities.php
-msgid "Notification"
-msgstr "அறிவிப்பு"
-
-#: managers.php
-msgid "Notifications"
-msgstr "அறிவிப்புகள்"
-
-#: managers.php utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: managers.php utilities.php
-msgid "Purge Notification Log"
-msgstr "அறிவிப்புப் பதிவை அழி"
-
-#: managers.php
-msgid "Receivers"
-msgstr "பெறுநர்கள்"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "SNMP அறிவிப்புப் பெறுநர் [திருத்து: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "SNMP அறிவிப்புப் பெறுநர் [புதியது]"
-
-#: managers.php utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "SNMP அறிவிப்புப் பெறுநர்கள்"
-
-#: managers.php utilities.php
-msgid "Severity"
-msgstr "தீவிரம்"
-
-#: managers.php
-msgid "Severity Level"
-msgstr "தீவிர நிலை"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "இந்த SNMP அறிவிப்புப் பெறுநர் படிவம் காலாவதியாகிவிட்டது. பெறுநரை மீண்டும் திறந்து அதன் தற்போதைய படிவத்தைப் பயன்படுத்தவும்."
-
-#: managers.php utilities.php
-msgid "Time"
-msgstr "நேரம்"
-
-#: managers.php utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "குறைந்தது ஒரு அறிவிப்புப் பொருளையாவது தேர்ந்தெடுக்க வேண்டும்."
 
 #: plugins.php
 #, php-format
@@ -14170,421 +14185,6 @@ msgstr "எச்சரிக்கை: முதன்மை Kadupul தரவ�
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "எச்சரிக்கை: Poller Boost மிகையோட்டம் கண்டறியப்பட்டது, Boost Poller செயலிழப்பு ஏற்பட்டிருக்கலாம்"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "சரா/அதிகபட்சம்"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "புள்ளிவிவரங்களை அழி"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "தரவு சேகரிப்பாளருக்கான புள்ளிவிவரங்களை அழி"
-msgstr[1] "தரவு சேகரிப்பாளர்களுக்கான புள்ளிவிவரங்களை அழி"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "தரவு சேகரிப்பாளருக்கான தரவு சேகரிப்பாளர் புள்ளிவிவரங்களை அழிக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-msgstr[1] "தரவு சேகரிப்பாளர்களுக்கான தரவு சேகரிப்பாளர் புள்ளிவிவரங்களை அழிக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "ஆஃப்லைன் செயல்பாட்டிற்காகத் தொலைநிலை தரவு சேகரிப்பாளரை ஒத்திசைக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-msgstr[1] "ஆஃப்லைன் செயல்பாட்டிற்காகத் தொலைநிலை தரவு சேகரிப்பாளர்களை ஒத்திசைக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "பின்வரும் தரவு சேகரிப்பாளரை நீக்க 'Continue' என்பதைக் கிளிக் செய்யவும். குறிப்பு: அனைத்து சாதனங்களும் இந்தத் தரவு சேகரிப்பாளரிலிருந்து பிரிக்கப்பட்டு முதன்மை Kadupul தரவு சேகரிப்பாளருடன் மீண்டும் இணைக்கப்படும்."
-msgstr[1] "பின்வரும் அனைத்து தரவு சேகரிப்பாளர்களையும் நீக்க 'Continue' என்பதைக் கிளிக் செய்யவும். குறிப்பு: அனைத்து சாதனங்களும் இந்தத் தரவு சேகரிப்பாளர்களிலிருந்து பிரிக்கப்பட்டு முதன்மை Kadupul தரவு சேகரிப்பாளருடன் மீண்டும் இணைக்கப்படும்."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "பின்வரும் தரவு சேகரிப்பாளரை முடக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-msgstr[1] "பின்வரும் தரவு சேகரிப்பாளர்களை முடக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "பின்வரும் தரவு சேகரிப்பாளரை இயக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-msgstr[1] "பின்வரும் தரவு சேகரிப்பாளர்களை இயக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "சேகரிப்பு அமைப்புகள்"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "சேகரிப்பாளர் பெயர்"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "சேகரிப்பாளர்கள்"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "தரவு சேகரிப்பாளர் புரவலன் பெயர்"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "தரவு சேகரிப்பாளர் தகவல்"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "தரவு சேகரிப்பாளர் புள்ளிவிவரங்கள் அழிக்கப்பட்டன."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "தரவு சேகரிப்பாளரை நீக்கு"
-msgstr[1] "தரவு சேகரிப்பாளர்களை நீக்கு"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "தரவு சேகரிப்பாளரை முடக்கு"
-msgstr[1] "தரவு சேகரிப்பாளர்களை முடக்கு"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "தரவு சேகரிப்பாளரை இயக்கு"
-msgstr[1] "தரவு சேகரிப்பாளர்களை இயக்கு"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "முழு ஒத்திசைவு"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "செயலற்றது"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "தொலைநிலை தரவுத்தளம் இணைக்க SSL ஐப் பயன்படுத்தினால், கீழே உள்ள தேர்வுப்பெட்டியைத் தேர்வுசெய்யவும்."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "கடைசியாக முடிந்தது"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "கடைசி ஒத்திசைவு"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "கடைசிப் புதுப்பிப்பு"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "புதிய தரவு சேகரிப்பாளர்"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "புதியது/செயலற்றது"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "தரவு சேகரிப்பாளர்கள் எதுவும் கிடைக்கவில்லை"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "இந்தத் தரவு சேகரிப்பாளர் தரவுத்தளத்திற்கான குறிப்புகள்."
-
-#: pollers.php
-msgid "Pollers"
-msgstr "Pollers"
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "போலிங் நேரம்"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "செயல்முறைகள்/இழைகள்"
-
-#: pollers.php
-msgid "Processes"
-msgstr "செயல்முறைகள்"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "தொலைநிலை தரவு சேகரிப்பாளர்கள் முதன்மைத் தரவு சேகரிப்பாளருடன் தொடர்பு கொள்ள முடிய வேண்டும், மேலும் முதன்மைத் தரவு சேகரிப்பாளரும் தொலைநிலை தரவு சேகரிப்பாளருடன் தொடர்பு கொள்ள முடிய வேண்டும். முதன்மைத் தரவு சேகரிப்பாளர் இந்தத் தொலைநிலை தரவு சேகரிப்பாளருடன் தொடர்பு கொள்ள முடியுமா என்பதைச் சரிபார்க்க இந்தப் பொத்தானைப் பயன்படுத்தவும்."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "தொலைநிலை தரவுத்தள இணைப்பு"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "தொலைநிலை தரவுத்தளப் பெயர்"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "தொலைநிலை தரவுத்தளக் கடவுச்சொல்"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "தொலைநிலை தரவுத்தளத் துறை"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "தொலைநிலை தரவுத்தள மறுமுயற்சிகள்"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "தொலைநிலை தரவுத்தள SSL"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "தொலைநிலை தரவுத்தள SSL ஆணையம்"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "தொலைநிலை தரவுத்தள SSL சான்றிதழ்"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "தொலைநிலை தரவுத்தள SSL திறவுகோல்"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "தொலைநிலை தரவுத்தளப் பயனர்"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "இயங்குகிறது"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP Gets"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "ஸ்கிரிப்ட்கள்"
-
-#: pollers.php
-msgid "Servers"
-msgstr "சேவையகங்கள்"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "தளம் [திருத்து: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "தளம் [புதியது]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "ஒத்திசைவு இடைவெளி"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "தரவுத்தள இணைப்பைச் சோதி"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "இந்தத் தரவு சேகரிப்பாளருக்கான சராசரி மற்றும் அதிகபட்சச் சேகரிப்பாளர் நேரங்கள்."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "தரவு சேகரிப்பாளர் இயங்கும் புரவலன் பெயர்."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "இந்தத் தரவு சேகரிப்பாளரின் பெயர்."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "இந்தத் தரவு சேகரிப்பாளருக்கான Poller செயல்முறைகள் மற்றும் இழைகளின் எண்ணிக்கை."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "இந்தத் தரவு சேகரிப்பாளரின் நிலை."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "தொலைநிலைத் தரவுத்தளத்துடன் இணைக்கப் பயன்படுத்த வேண்டிய TCP துறை."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "தரவு சேகரிப்பாளருக்கான நேர மண்டலம்."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "தொலைநிலைத் தரவுத்தளத்துடன் இணைக்கப் பயன்படுத்த வேண்டிய SSL சான்றிதழ் ஆணையத்தை வைத்திருக்கும் கோப்பு. இது --ssl-mode=VERIFY_CA விருப்பத்தைப் பயன்படுத்தி தரவுத்தள வழங்குநர் SSL-ஐத் தொடங்கியிருந்தால் அவர்களால் தேவைப்படக்கூடிய ஒரு விருப்பத்தேர்வு அளவுருவாகும்."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "தொலைநிலைத் தரவுத்தளத்துடன் இணைக்கப் பயன்படுத்த வேண்டிய SSL சான்றிதழை வைத்திருக்கும் கோப்பு."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "தொலைநிலைத் தரவுத்தளத்துடன் இணைக்கப் பயன்படுத்த வேண்டிய SSL திறவுகோலை வைத்திருக்கும் கோப்பு."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "தொலைநிலைத் தரவுத்தள சேவையகத்திற்கான புரவலன் பெயர்."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "தரவு சேகரிப்பாளருக்கான புரவலன் பெயர். மறு-அட்டவணையிடல், நிகழ்நேர வரைபடமாக்கல் போன்ற செயல்பாடுகளுக்குத் தொலைநிலை Pollers அதைத் தொடர்பு கொள்ள இது ஒரு Fully Qualified Domain பெயராக இருக்க வேண்டியிருக்கலாம்."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "இந்தத் தரவு சேகரிப்பாளருக்கான கடைசி தரவு சேகரிப்பு நேரம்."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "இந்தத் தரவு சேகரிப்பாளர் முதன்மை Kadupul தளத்துடன் கடைசியாகச் சரிபார்த்த நேரம்."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "இந்தத் தரவு சேகரிப்பாளர் கடைசியாக முடித்த நேரம்."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "இந்தத் தரவு சேகரிப்பாளர் முதன்மை Kadupul தளத்துடன் கடைசியாக முழுமையாக ஒத்திசைக்கப்பட்ட நேரம்."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "தொலைநிலைத் தரவுத்தளத்தின் பெயர்."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "உருவாக்கப் பயன்படுத்த வேண்டிய தரவு சேகரிப்பாளர் செயல்முறைகளின் எண்ணிக்கை."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "இந்தத் தரவு சேகரிப்பாளருடன் தொடர்புடைய சாதனங்களின் எண்ணிக்கை."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "இந்தச் சேகரிப்பாளருடன் தொடர்புடைய SNMP gets எண்ணிக்கை."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "ஒரு தரவு சேகரிப்பாளர் செயல்முறைக்குப் பயன்படுத்த வேண்டிய Spine இழைகளின் எண்ணிக்கை."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "இந்தத் தரவு சேகரிப்பாளருடன் தொடர்புடைய ஸ்கிரிப்ட் அழைப்புகளின் எண்ணிக்கை."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "இந்தத் தரவு சேகரிப்பாளருடன் தொடர்புடைய ஸ்கிரிப்ட் சேவையக அழைப்புகளின் எண்ணிக்கை."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "தொலைநிலைத் தரவுத்தளத்துடன் இணைக்க மீண்டும் முயற்சிக்க வேண்டிய முறைகளின் எண்ணிக்கை."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "பயன்பாட்டில் உள்ள வாக்கெடுப்பு ஒத்திசைவு இடைவெளி. இந்த poller எவ்வளவு அடிக்கடி சரிபார்க்கப்பட்டுப் புதுப்பிக்கப்படுகிறது என்பதை இந்த அமைப்பு பாதிக்கும்."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "இந்தத் தரவு சேகரிப்பாளருக்கான முதன்மைப் பெயர்."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "இந்தத் தரவு சேகரிப்பாளருடன் தொடர்புடைய தனிப்பட்ட id."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "தொலைநிலைத் தரவுத்தளத்துடன் இணைக்கப் பயன்படுத்த வேண்டிய பயனர் பெயர்."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "தொலைநிலைத் தரவுத்தளத்துடன் இணைக்கப் பயன்படுத்த வேண்டிய பயனர் கடவுச்சொல்."
-
-#: pollers.php
-msgid "Threads"
-msgstr "த்ரெட்கள்"
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "நேர மண்டலம்"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "எச்சரிக்கை: தரவு சேகரிப்பாளர் புரவலன் பெயர் '%s'-ஐப் பயன்படுத்துவது பாதுகாப்பற்றது! பிற களங்களிலிருந்து இணையான புரவலன்கள் இந்தச் சேவையை அணுகுவதைத் தவிர்க்க முழுத் தகுதியுள்ள களப் பெயர் அல்லது IP முகவரியைப் பயன்படுத்தவும்"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "நீங்கள் ஏற்கனவே இந்தத் தரவுத்தளப் புரவலன் பெயர் '%s'-ஐப் பயன்படுத்தியுள்ளீர்கள். நகல் இல்லாத தரவுத்தளப் புரவலன் பெயரை உள்ளிடவும்."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "நீங்கள் ஏற்கனவே இந்தப் புரவலன் பெயர் '%s'-ஐப் பயன்படுத்தியுள்ளீர்கள். நகல் இல்லாத புரவலன் பெயரை உள்ளிடவும்."
-
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "நீங்கள் வரைபட அனுமதி மாதிரியை மாற்றிய பிறகு, உங்கள் வரைபடங்களின் மீது இன்னும் போதுமான கட்டுப்பாடு உள்ளதா என்பதை உறுதிப்படுத்த உங்கள் பயனர்கள் மற்றும் பயனர் குழுக்களின் செயல்முறை வரைபட அனுமதியைத் தணிக்கை செய்ய வேண்டும். குறிப்பு: சாதனம் அல்லது வரைபட வார்ப்புரு வரைபட அனுமதி மாதிரியில் அனைத்து வரைபடங்களையும் கட்டுப்படுத்த விரும்பினால், இயல்புநிலை வரைபடக் கொள்கை 'Deny' என அமைக்கப்பட வேண்டும்."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "அனைத்து வார்ப்புருக்களும் தேர்ந்தெடுக்கப்பட்டன"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "அனுமதி மாதிரி மாற்ற எச்சரிக்கை"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "அனுமதி மாதிரியை மாற்றுவது பயனர்களின் செயல்முறை வரைபட அனுமதிகளை மாற்றும்."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "தேர்ந்தெடுக்கப்பட்ட கோப்புகள்"
-
-#: settings.php
-#, php-format
-msgid "Kadupul Settings (%s)%s"
-msgstr "Kadupul அமைப்புகள் (%s)%s"
-
-#: settings.php
-msgid "NOTE: Path Settings on this Tab are only saved locally!"
-msgstr "குறிப்பு: இந்தத் தத்தலில் உள்ள பாதை அமைப்புகள் உள்ளூரில் மட்டுமே சேமிக்கப்படும்!"
-
-#: settings.php
-msgid "Plugins Selected"
-msgstr "தேர்ந்தெடுக்கப்பட்ட செருகுநிரல்கள்"
-
-#: settings.php
-msgid "Poller Interval must be less than Cron Interval"
-msgstr "Poller இடைவெளி Cron இடைவெளியை விடக் குறைவாக இருக்க வேண்டும்"
-
-#: settings.php
-msgid "Select File(s)"
-msgstr "கோப்பு(களை)த் தேர்ந்தெடு"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "செருகுநிரல்(களை)த் தேர்ந்தெடு"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "வார்ப்புரு(களை)த் தேர்ந்தெடு"
-
-#: settings.php
-msgid "Send a Test Email"
-msgstr "சோதனை மின்னஞ்சல் அனுப்பு"
-
-#: settings.php
-msgid "Test Email Results"
-msgstr "சோதனை மின்னஞ்சல் முடிவுகள்"
 
 #: sites.php
 msgid "0 - 23"
@@ -15740,805 +15340,6 @@ msgstr "பயனர் குழு மேலாண்மை [புதிய�
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "இந்தப் பயனர் குழுவிலிருந்து ஒரு பயனர் உள்நுழையும்போது என்ன செய்ய வேண்டும்."
-
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "புதுப்பிப்பு அதிர்வெண்ணின் %0.2f சதவீதம்)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d பைட்டுகள்"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d நிமிடங்கள்"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d விநாடிகள்"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(பயனர் அகற்றப்பட்டார்)"
-
-#: utilities.php
-msgid "Action"
-msgstr "செயல்"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "செயல்[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "தேடல் சொல் குறியீட்டு நெடுவரிசையை உள்ளடக்க அனுமதி"
-
-#: utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "பயனர் பதிவை உலாவ நிர்வாகிகளை அனுமதிக்கிறது. நிர்வாகிகள் பதிவை வடிகட்டவும் ஏற்றுமதி செய்யவும் முடியும்."
-
-#: utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "SNMP அறிவிப்பு பெறுநர்களைப் பராமரிக்க நிர்வாகிகளை அனுமதிக்கிறது."
-
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "செயலாக்கத்தில் தோராயமாக:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "வலைப்பக்கப் பயனர்கள் மற்றும் பிற பல்வேறு இணைப்புகளுக்கு 100 உபரி இணைப்புகளைக் கருதுகிறது."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "முயற்சிகள்"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "சராசரி பைட்டுகள்/பதிவு:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "சராசரி வரிசை நீளம்"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Boost தேவைக்கேற்ற புதுப்பிப்பு:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Boost சேமிப்பகப் புள்ளிவிவரங்கள்"
-
-#: utilities.php
-msgid "Boost Utilities"
-msgstr "Boost பயன்பாட்டுக் கருவிகள்"
-
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "தேக்ககக் கோப்பகம்:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "தேக்ககப்படுத்தப்பட்ட கோப்புகளின் அளவு:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "தேக்ககப்படுத்தப்பட்ட கோப்புகள்:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "கணக்கீட்டுச் சூத்திரம்"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "கோப்பகத்தைத் திறக்க முடியவில்லை"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "மாற்றப் பதிவு"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "அழி"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Kadupul பதிவை அழி"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "நெடுவரிசைத் தரவு"
-
-#: utilities.php
-msgid "Comment"
-msgstr "கருத்து"
-
-#: utilities.php
-msgid "Community:"
-msgstr "சமூகம்:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "இணைச் செயல்முறைகள்"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "இணைச் செயல்முறைகள்:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "கட்டமைப்பு அமைப்புகள்"
-
-#: utilities.php
-msgid "Configured"
-msgstr "கட்டமைக்கப்பட்டது"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "தற்போதைய Boost நிலை"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "தற்போதைய Boost அட்டவணை(கள்) அளவு:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "தரவு நீளம்"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "தரவு வினவல் தேக்கக உருப்படிகள்"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "தரவு வினவல் பெயர்"
-
-#: utilities.php
-msgid "Data Source Statistics Purged."
-msgstr "தரவு மூலப் புள்ளிவிவரங்கள் துடைக்கப்பட்டன."
-
-#: utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "தரவு மூலப் புள்ளிவிவரப் பயன்பாட்டுக் கருவிகள்"
-
-#: utilities.php
-msgid "Database"
-msgstr "தரவுத்தளம்"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "தரவுத்தள இயந்திரம்:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "தரவுத்தள அமைப்புகள்"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "தரவுத்தள நிலை"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "நீக்கப்பட்டது/செல்லாதது"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "விரிவான இயக்கநேரப் புள்ளிவிவரங்கள்"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Kadupul மற்றும் Spine இன் வெவ்வேறு பதிப்பு!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "கோப்பகம் இல்லை!!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "காட்சி வரிசை"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "பிழை: நிறுவப்பட்ட RRDtool பதிப்பு கட்டமைக்கப்பட்ட பதிப்பை விட அதிகமாக இல்லை.<br>தயவுசெய்து %s ஐப் பார்வையிட்டு சரியான RRDtool பயன்பாட்டுப் பதிப்பைத் தேர்ந்தெடுக்கவும்."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "பிழை: RRDtool 1.2.x+ ஆனது GIF பட வடிவமைப்பை ஆதரிக்காது, ஆனால் %d\" வரைபட(ங்கள்) மற்றும்/அல்லது வார்ப்புருக்கள் பட வடிவமைப்பாக GIF ஐ அமைத்துள்ளன."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "ஒவ்வொரு உலாவித் தத்தலும் உலாவியைப் பொறுத்து 10 இணைப்புகள் வரை பயன்படுத்தலாம்."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "பிழை: பதிவை அழிக்க முடியவில்லை, கோப்பு இல்லை."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "பிழை: பதிவை அழிக்க முடியவில்லை, எழுதும் அனுமதிகள் இல்லை."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "மதிப்பிடப்பட்ட அதிகபட்சப் பதிவுகள்:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "தோல்வியடைந்தது"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "புல மதிப்பு"
-
-#: utilities.php
-msgid "Found"
-msgstr "கண்டறியப்பட்டது"
-
-#: utilities.php
-msgid "General Information"
-msgstr "பொதுத் தகவல்"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "செல்"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP முகவரி"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "படத் தேக்ககப்படுத்தல் நிலை:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "அட்டவணையைச் சேர்"
-
-#: utilities.php
-msgid "Index"
-msgstr "அட்டவணை"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "அட்டவணை நீளம்"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "நிறுவப்பட்டது. <span class=\"deviceDown\">குறிப்பு: நீங்கள் SNMPv3 ஐப் பயன்படுத்தத் திட்டமிட்டால், php-snmp ஐ அகற்றிவிட்டு Net-SNMP கருவித்தொகுப்பைப் பயன்படுத்த வேண்டும்.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "உங்கள் php.ini memory_limit ஐ %s அல்லது அதற்கு மேல் மாற்றுமாறு மிகவும் பரிந்துரைக்கப்படுகிறது."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Kadupul பதிவு அழிக்கப்பட்டது"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul OS"
-
-#: utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Kadupul கணினி பயன்பாட்டுக் கருவிகள்"
-
-#: utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Kadupul தொழில்நுட்ப ஆதரவுப் பக்கம். Kadupul இல் உள்ள சிக்கல்களுக்கு உதவ உருவாக்குநர்கள் மற்றும் தொழில்நுட்ப ஆதரவு நபர்களால் பயன்படுத்தப்படுகிறது. பொதுவான கட்டமைப்புச் சிக்கல்களுக்கான சோதனைகளை உள்ளடக்கியது."
-
-#: utilities.php
-msgid "Last End Time:"
-msgstr "கடைசி முடிவு நேரம்:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "கடைசி இயக்க கால அளவு:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "கடைசி இயக்கப் புள்ளிவிவரங்கள்"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "கடைசி தொடக்க நேரம்:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "உள்ளூர் சேவையகம்: தற்போதையது: %s, குறைந்தபட்சம் தேவைப்படுவது: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "பதிவு உள்ளீடுகள்"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "பதிவு [மொத்த வரிகள்: %d - அனைத்து உருப்படிகளும் காட்டப்படுகின்றன]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "பதிவு [மொத்த வரிகள்: %d - பொருந்தாத உருப்படிகள் மறைக்கப்பட்டுள்ளன]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBytes"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "முதன்மை சேவையகம்: தற்போதையது: %s, குறைந்தபட்சம் தேவைப்படுவது: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "அனுமதிக்கப்பட்ட அதிகபட்ச Boost அட்டவணை அளவு:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "சாத்தியமான அதிகபட்ச இணைப்பு நினைவகம்"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "சாத்தியமான அதிகபட்ச மைய நினைவகம்"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "அதிகபட்ச OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "அனுமதிக்கப்பட்ட அதிகபட்ச Poller நினைவகம்:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "அதிகபட்சப் பதிவு நீளம்:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "அதிகபட்ச இழைகள்"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "சாத்தியமான அதிகபட்ச மொத்த நினைவகம்"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "அனுமதிக்கப்பட்ட அதிகபட்ச இயக்க நேரம்:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "அதிகபட்சப் பதிவுகள்:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "குறைந்தபட்ச இணைப்புகள்:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "MySQL அட்டவணைத் தகவல் - KBytes இல் அளவுகள்"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "MySQL/MariaDB நினைவகப் புள்ளிவிவரங்கள் (மூலம்: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP நிறுவப்படவில்லை அல்லது அதன் பாதைகள் அமைக்கப்படவில்லை. SNMP இயக்கப்பட்ட சாதனங்களைக் கண்காணிக்க விரும்பினால் தயவுசெய்து நிறுவவும்."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "NET-SNMP பதிப்பு"
-
-#: utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "குறிப்பு: பெரிய கணினிகளில், இந்தக் கட்டளை முடிவதற்குப் பல நிமிடங்கள் முதல் மணிநேரங்கள் வரை ஆகலாம், எனவே Kadupul UI இலிருந்து இயக்கப்படக்கூடாது. மேலும் தகவலுக்கு கட்டளை வரியில் 'php -q cli/rebuild_poller_cache.php --help' என்பதை இயக்கலாம்."
-
-#: utilities.php
-msgid "Name: "
-msgstr "பெயர்: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "ஒருபோதும் இயக்கப்படவில்லை"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "அடுத்த தொடக்க நேரம்:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "வாக்கெடுக்க உருப்படிகள் இல்லை"
-
-#: utilities.php
-msgid "Not Installed"
-msgstr "நிறுவப்படவில்லை"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OIDs"
-
-#: utilities.php
-msgid "Other"
-msgstr "மற்றவை"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "மிகையோட்ட எச்சரிக்கை"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "PHP தகவல்"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "PHP தகவல்"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "PHP தொகுதித் தகவல்"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "PHP சேவையகங்கள்"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "PHP பதிப்பு"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "வலுவான கடவுச்சொல் ஹாஷிங் ஆதரவுக்காக PHP பதிப்பு 5.5.0+ பரிந்துரைக்கப்படுகிறது."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "உச்ச Poller நினைவகம்:"
-
-#: utilities.php
-msgid "Poller Cache Administration"
-msgstr "Poller தற்காலிக சேமிப்பு நிர்வாகம்"
-
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Poller தற்காலிக சேமிப்பு உருப்படிகள்"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Poller தகவல்"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "முந்தைய இயக்க நேரப் புள்ளிவிவரங்கள்"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "முந்தைய இயக்க நேரக் கடிகாரங்கள்:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "செயல்முறை: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "செயல்முறைகள்: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "முழுமையாக நீக்கு"
-
-#: utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "தரவு மூலப் புள்ளிவிவரங்களை அழி"
-
-#: utilities.php
-msgid "Purge User Log"
-msgstr "பயனர் பதிவை அழி"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "வினவல் பெயர்"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "வரிசையிலுள்ள Boost பதிவுகள்:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "RRD புதுப்பிப்புகள்:"
-
-#: utilities.php
-msgid "RRD Utilities"
-msgstr "RRD பயன்பாடுகள்"
-
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
-msgid "RRDfile Checker"
-msgstr "RRDfile சரிபார்ப்பான்"
-
-#: utilities.php
-msgid "RRDfile Cleaner"
-msgstr "RRDfile சுத்திகரிப்பான்"
-
-#: utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Poller தற்காலிக சேமிப்பை மீண்டும் உருவாக்கு"
-
-#: utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "வளத் தற்காலிக சேமிப்பை மீண்டும் உருவாக்கு"
-
-#: utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "SNMP முகவர் தற்காலிக சேமிப்பை மீண்டும் உருவாக்கு"
-
-#: utilities.php
-msgid "Receiver"
-msgstr "பெறுநர்"
-
-#: utilities.php
-msgid "Records"
-msgstr "பதிவுகள்"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "பதிவுகள்: %s (ds வரிசைகள்), நேரம்: %s (வினாடிகள்), GetRows: %s (வினாடிகள்), ResultsCycle: %s (வினாடிகள்), FileAndTemplate: %s (வினாடிகள்), LastUpdate: %s (வினாடிகள்), RRDUpdate: %s (வினாடிகள்), Delete: %s (வினாடிகள்)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "MySQL/MariaDB நினைவகத்தை அமைப்பு நினைவகத்தின் 80%-க்கும் குறைவாகக் குறைக்கவும். தரவுத்தளம் RRDfiles இருக்கும் அதே அமைப்பில் இருந்தால், RRDfiles-க்குக் கூடுதல் தற்காலிக சேமிப்பு நினைவகத்தைப் பாதுகாக்கவும். கணக்கீட்டு முறையின் விளக்கத்திற்குக் கீழேயுள்ள மையம் மற்றும் கிளையண்ட் மொத்தங்களைப் பார்க்கவும்."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "மொத்த கிளையண்ட் நினைவகத்தைக் குறை"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "மொத்த மைய நினைவகத்தைக் குறை"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "புதுப்பிப்பு இடைவெளி"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "மீதமுள்ள தரவு மூலங்கள்:"
-
-#: utilities.php
-msgid "Result"
-msgstr "முடிவு"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "இயக்க நேரக் கட்டமைப்பு"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "இயங்கும் செயல்முறைகள்:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "SNMP முகவர் தற்காலிக சேமிப்பு"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "SNMP முகவர் அறிவிப்புப் பதிவு"
-
-#: utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "SNMP முகவர் பயன்பாடுகள்"
-
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "SNMP பதிப்பு:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "அளவுரு"
-
-#: utilities.php
-msgid "Script"
-msgstr "ஸ்கிரிப்ட்"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "ஸ்கிரிப்ட் சேவையகம்:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "ஸ்கிரிப்ட் காலாவதி நேரம்"
-
-#: utilities.php
-msgid "Script:"
-msgstr "ஸ்கிரிப்ட்:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "தீவிர நிலை: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "நிலை: <span class=\"deviceRecovering\"><b>செயலற்றது</b></span>, முந்தைய இயக்க நேரம்: %s (வினாடிகள்), முன்பு செயலாக்கப்பட்டது: %10s (ds வரிசைகள்)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "நிலை: <span class=\"deviceUp\"><b>இயங்குகிறது</b></span>, மீதமுள்ளவை: %s (dses), தற்போதைய இயக்க நேரம்: %s (வினாடிகள்), முந்தைய இயக்க நேரம்: %s (வினாடிகள்), முன்பு செயலாக்கப்பட்டது: %10s (ds வரிசைகள்)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "வெற்றி - கடவுச்சொல்"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "வெற்றி - கடவுச்சொல் மாற்றம்"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "வெற்றி - டோக்கன்"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "அமைப்பு நினைவகம்"
-
-#: utilities.php
-msgid "TBD"
-msgstr "தீர்மானிக்கப்பட வேண்டியது"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "தொழில்நுட்ப ஆதரவு [%s]"
-
-#: utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "தரவு வினவல் உள்ளீட்டு வகைகளிலிருந்து சேகரிக்கப்பட்ட தகவலைத் தரவு வினவல் தற்காலிக சேமிப்பு சேமிக்கிறது. இந்தப் புலங்களிலிருந்து வரும் மதிப்புகளை விளக்கவுரைகள், செங்குத்து லேபிள்கள் மற்றும் GPRINTS ஆகியவற்றிற்கான வரைபடங்களின் உரைப் பகுதியிலும், CDEF-களிலும் பயன்படுத்தலாம்."
-
-#: utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "அமைப்பு அமைப்புகளைப் பொறுத்துப் புள்ளிவிவரம், பிழை மற்றும் பிற செய்திகளை Kadupul பதிவு சேமிக்கிறது. poller மற்றும் பயன்பாட்டில் உள்ள சிக்கல்களைக் கண்டறிய இந்தத் தகவல் பயன்படுத்தப்படலாம்."
-
-#: utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "இந்த விருப்பத்தைத் தேர்ந்தெடுத்தால் Poller தற்காலிக சேமிப்பு மீண்டும் உருவாக்கப்படும். தரவுத்தளச் செயலிழப்பு ஏற்பட்டு, ஏற்கனவே தரவுத்தளப் பழுதுபார்ப்புக் கருவிகளை இயக்கிய பிறகும் சிக்கல்களை எதிர்கொண்டால் மட்டுமே இந்த விருப்பத்தைப் பயன்படுத்தவும். மாற்றாக, குறிப்பிட்ட சாதனத்தில் சிக்கல்கள் இருந்தால், அதன் Poller தற்காலிக சேமிப்பை மீண்டும் உருவாக்க அந்தச் சாதனத்தை மீண்டும் சேமிக்கவும். பெரிய அமைப்புகளுக்குப் பரிந்துரைக்கப்படும் இந்தக் கட்டளைக்கு இணையான கட்டளை வரி இடைமுகமும் உள்ளது."
-
-#: utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "இந்த விருப்பத்தைத் தேர்ந்தெடுத்தால் SNMP தற்காலிக சேமிப்பு அழிக்கப்பட்டு மீண்டும் உருவாக்கப்படும். SNMP தற்காலிக சேமிப்பை முழுமையாக மீட்டெடுக்க மற்றொரு poller இயக்கம் தேவைப்படும் என்பதைக் கவனிக்கவும்."
-
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "கடுமையான பயனர் வரைபடப் பார்வைச் செயல்பாடு இருந்தால் தேவையான குறைந்தபட்ச அளவு பெரிதும் மாறுபடும்."
-
-#: utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "poller ஒவ்வொரு முறை இயங்கும்போதும் அதற்கு அனுப்பப்படும் தரவு இது. இந்தத் தரவு பின்னர் இயக்கப்பட்டு/விளக்கப்பட்டு முடிவுகள் வரைபடமாக்கலுக்காக RRDfiles-இலோ அல்லது காட்சிக்காகத் தரவுத்தளத்திலோ செலுத்தப்படுகின்றன."
-
-#: utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "பதிவுசெய்யப்பட்ட அறிவிப்புப் பெறுநர்கள் தொடர்பாக SNMP முகவர் கையாண்ட சமீபத்திய நிகழ்வுகளைப் பார்க்க இந்த மெனுத் தேர்வு உங்களை அனுமதிக்கிறது."
-
-#: utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "தற்போது இயங்கும் Boost கட்டமைப்புடன் தொடர்புடைய பல்வேறு boost அமைப்புகள் மற்றும் புள்ளிவிவரங்களைப் பார்க்க இந்த மெனுத் தேர்வு உங்களை அனுமதிக்கிறது."
-
-#: utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "தரவுத்தளத்திலிருந்து ஏற்கனவே உள்ள அனைத்துத் தரவு மூலப் புள்ளிவிவரங்களையும் இந்த மெனுத் தேர்வு அழிக்கும். தரவு மூலப் புள்ளிவிவரங்கள் இயக்கப்பட்டிருந்தால், அடுத்த தரவு சேகரிப்பாளர் சுழற்சியில் தரவு மூலப் புள்ளிவிவரங்கள் மீண்டும் சேகரிப்பைத் தொடங்கும்."
-
-#: utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "இது SNMP முகவரால் கையாளப்படும் அனைத்துப் பொருள்களையும் காட்டுகிறது."
-
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "இந்தப் பரிந்துரைக்கப்பட்ட நினைவக மதிப்பு தற்போதுள்ள தரவு மூலங்களின் எண்ணிக்கையின் அடிப்படையில் கணக்கிடப்படுகிறது மற்றும் ஒரு பரிந்துரையாகப் பயன்படுத்த மட்டுமே, தேவைகளின் அடிப்படையில் உண்மையான மதிப்புகள் அமைப்புக்கு அமைப்பு மாறுபடலாம்."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "இழைகள்: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "காலாவதியானது"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "மொத்த Boost பதிவுகள்:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "மொத்த தரவு மூலங்கள்:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "மொத்த Poller உருப்படிகள்:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "மொத்தம்: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "அட்டவணை நிலையை மீட்டெடுக்க முடியவில்லை"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "புதுப்பிப்பு அதிர்வெண்:"
-
-#: utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "காணாமல் போன rrd கோப்புகள் அல்லது rrdfiles-இல் உள்ள விடுபட்ட மதிப்புகளில் உள்ள சிக்கல்களைக் காட்ட இந்தப் பயன்பாட்டைப் பயன்படுத்தவும். Configuration->Settings->Data-இல் rrdcheck-ஐ இயக்க வேண்டும்"
-
-#: utilities.php
-msgid "User Login History"
-msgstr "பயனர் உள்நுழைவு வரலாறு"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "பயனர் உள்நுழைவுகள்"
-
-#: utilities.php
-msgid "User:"
-msgstr "பயனர்:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "மாறிப் பெயர்"
-
-#: utilities.php
-msgid "View Boost Status"
-msgstr "Boost நிலையைப் பார்"
-
-#: utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Kadupul-இல் பல தரவு சேகரிப்பாளர்களை இயக்கும்போது, அனைத்துத் தரவு சேகரிப்பாளர்களிலும் உள்ள முக்கியக் கோப்புகளுக்கான நிலையைப் பராமரிக்க Kadupul முயற்சிக்கும். இதில் அனைத்து மைய, நிறுவல் தொடர்பற்ற இணையதளம் மற்றும் செருகுநிரல் கோப்புகள் அடங்கும். நீங்கள் வளத் தற்காலிக சேமிப்பு மறுஉருவாக்கத்தைக் கட்டாயப்படுத்தும்போது, Kadupul உள்ளூர் வளத் தற்காலிக சேமிப்பை அழித்து, அடுத்த திட்டமிடப்பட்ட poller தொடக்கத்தில் அதை மீண்டும் உருவாக்கும். இது அனைத்துத் தொலைநிலைத் தரவு சேகரிப்பாளர்களும் தங்கள் இணையதளம் மற்றும் செருகுநிரல் கோப்புகளின் நிலைத்தன்மையை மீண்டும் சரிபார்க்கத் தூண்டும்."
-
-#: utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Kadupul-இலிருந்து தரவு மூலங்களை நீக்கும்போது, தொடர்புடைய RRDfiles தானாக அகற்றப்படாது. இந்தப் பழைய கோப்புகளை அகற்ற உதவ இந்தப் பயன்பாட்டைப் பயன்படுத்தவும்."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "நீங்கள் நினைவக வரம்பை 'unlimited' என அமைத்துள்ளீர்கள்."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

@@ -53,3 +53,14 @@ test('a receiver disabled between discovery and dispatch is not sent a trap', fu
     $result = run_receiver_delivery('disabled-after-discovery');
     expect($result['traps'])->toBe([])->and($result['logs'])->toBe([]);
 });
+
+test('SNMPv1 and SNMPv3 traps end option parsing before the receiver address', function () {
+    $result = run_receiver_delivery('versions');
+    $traps = $result['traps'];
+    expect($traps)->toHaveCount(2);
+    [$v1] = array_values(array_filter($traps, static fn(string $args): bool => str_contains($args, 'enabled.example')));
+    [$v3] = array_values(array_filter($traps, static fn(string $args): bool => str_contains($args, 'legacy-null.example')));
+
+    expect($v1)->toContain(' -v 1 -c ')->toContain(" -- 'enabled.example:162'")
+        ->and($v3)->toContain(' -v 3 -e ')->toContain(' -l authPriv -a ')->toContain(" -- 'legacy-null.example:162'");
+});

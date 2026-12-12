@@ -9,12 +9,11 @@ if ($ARGV[0] eq "") {
 	$log_path = $ARGV[0];
 }
 
-# the path is pasted into a shell command, so refuse shell metacharacters
-if ($log_path =~ /[`\$;&|<>\r\n]/) {
-	exit;
-}
+# a stored path may be quoted, as it had to be when a shell read it
+$log_path =~ s/\A(["'])(.*)\1\z/$2/s;
 
-open(PROCESS,"wc -l $log_path |");
+# pass the path to wc directly, never through a shell
+open(PROCESS, '-|', 'wc', '-l', '--', $log_path) or exit;
 $webhits = <PROCESS>;
 close(PROCESS);
 $webhits =~ s/[\s]*([0-9]+).*//;

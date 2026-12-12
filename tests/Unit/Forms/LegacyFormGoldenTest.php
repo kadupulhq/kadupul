@@ -12,7 +12,7 @@
 // style and whitespace between elements do not count; text, attribute
 // values, element order and nesting do. A renderer that differs on purpose
 // declares each difference in tests/Golden/forms/allowlist.json:
-//   {"pages/settings-general.html": [{"reason": "...", "golden": "...", "rendered": "..."}]}
+//   {"pages/graphs-graph_edit.html": [{"reason": "...", "golden": "...", "rendered": "..."}]}
 // where "golden" is text in the golden file and "rendered" replaces it.
 
 namespace Kadupul\Tests\Forms;
@@ -190,7 +190,7 @@ final class LegacyFormGoldenTest extends TestCase
                 self::assertStringContainsString($entry['golden'], $golden, $file . ': allowlist entry no longer matches the golden (' . $entry['reason'] . ')');
                 $golden = str_replace($entry['golden'], $entry['rendered'], $golden);
             }
-            if ($file === 'pages/settings-authentication.html' || $file === 'pages/user_domains-ldap-edit.html') {
+            if ($file === 'pages/user_domains-ldap-edit.html') {
                 // The legacy LDAP help omits the semicolon after &gt. libxml
                 // versions either preserve that entity as text or decode it.
                 // Canonicalize only this placeholder, leaving form values and

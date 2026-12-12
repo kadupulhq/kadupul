@@ -20,6 +20,7 @@ function binaryReadResults(array $scenario): array
         require $root . '/tests/Helpers/PhpSource.php';
         $source = file_get_contents($root . '/lib/functions.php');
         if (!is_string($source)) { throw new RuntimeException('Missing actual SNMP formatting dependencies'); }
+        require_once $root . '/src/Platform/Contract/NetworkAddress.php';
         foreach (array('cacti_format_ipv6_colon', 'cacti_escapeshellarg', 'cacti_sizeof', 'is_hex_string', 'is_ipaddress', 'is_mac_address') as $function) {
             eval(test_php_function_source($source, $function)); // nosemgrep: php.lang.security.eval-use.eval-use
         }
@@ -112,7 +113,7 @@ test('native binary SNMP readers preserve execution and caller-specific output c
             continue;
         }
         $options = ($index === 1 ? 'fntev' : 'fntevU') . ($case[1] === 3 ? 'x' : '');
-        $arguments = array('-O', $options, '-c', 'ordinary community', '-v', '2c', '-t', '2', '-r', '2', 'udp6:[2001:db8::1]:1161', '.1.3.6.1');
+        $arguments = array('-O', $options, '-c', 'ordinary community', '-v', '2c', '-t', '2', '-r', '2', '--', 'udp6:[2001:db8::1]:1161', '.1.3.6.1');
         expect($actual['commands'])->toBe(array($arguments))->and($actual['reads'])->toBe(array($index === 2 ? 'path_snmpgetnext' : 'path_snmpget'));
         if ($session) {
             $logged = implode(' ', array_map(static fn(string $argument): string => $argument === 'ordinary community' ? '********' : escapeshellarg($argument), array('<owned-binary>', ...$arguments)));

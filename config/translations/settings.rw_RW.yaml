@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Uburenganzira bwanzwe."
+"Clear the stored value": "Siba agaciro kabitswe"
+"Confirm %label%": "Emeza %label%"
+"Invalid settings request.": "Icyifuzo cy'igenamiterere kitemewe."
+"Leave blank to keep the stored value.": "Bireke ubusa kugira ngo ugumane agaciro kabitswe."
+"Save outcome is uncertain. Reload before retrying.": "Nta cyemeza ko kubika byakunze. Ongera utangize ipaji mbere yo kongera kugerageza."
+"Settings are unavailable until this Data Collector can reach the main database.": "Igenamiterere ntiriboneka kugeza iki Gikusanya Amakuru gishobora kugera ku bubiko bw'amakuru bukuru."
+"Settings tab not found.": "Agace k'igenamiterere ntikabonetse."
+"Test email outcome is uncertain. Check the log before retrying.": "Ibyavuye muri imeri y'igerageza ntibizwi neza. Reba igitabo cy'ibyabaye mbere yo kongera kugerageza."
+"The form has expired. Reload the page and try again.": "Ifishi yarangiye igihe. Ongera ufungure urupapuro hanyuma wongere ugerageze."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Igenamiterere ryabitswe, ariko intambwe ikurikira ntiyarangiye. Reba igitabo cy'ibyabaye."
+"Unable to load the settings. Reload before retrying.": "Ntibishobotse gufungura igenamiterere. Ongera ufungure mbere yo kongera kugerageza."
+"Use the Mail tab to send a test email.": "Koresha agace ka Imeri kugira ngo wohereze imeri y'igerageza."

@@ -3,8 +3,8 @@
     "name": "get_graph_parent",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 3963,
-        "end_line": 3999,
+        "start_line": 3964,
+        "end_line": 4000,
         "line_count": 37,
         "signature": {
             "parameters": [
@@ -31,7 +31,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 4, "core_outside_functions_php": 3, "tests": 2, "plugins": 0},
+        "fan_out": {"core": 5, "core_outside_functions_php": 4, "tests": 2, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

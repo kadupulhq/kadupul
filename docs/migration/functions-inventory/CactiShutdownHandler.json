@@ -3,8 +3,8 @@
     "name": "CactiShutdownHandler",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6782,
-        "end_line": 6825,
+        "start_line": 6783,
+        "end_line": 6826,
         "line_count": 44,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,
@@ -36,9 +36,9 @@
     "human": {
         "target_module": "Platform/Infrastructure/Legacy",
         "wave": 2,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/CactiShutdownHandler.json",
+        "behavior_record": null,
         "notes": "Legacy handlers stay for the legacy entry; the Symfony path uses a kernel exception listener."
     }
 }

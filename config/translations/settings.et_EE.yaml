@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Juurdepääs keelatud."
+"Clear the stored value": "Tühjenda salvestatud väärtus"
+"Confirm %label%": "Kinnita %label%"
+"Invalid settings request.": "Vigane seadete päring."
+"Leave blank to keep the stored value.": "Salvestatud väärtuse säilitamiseks jätke tühjaks."
+"Save outcome is uncertain. Reload before retrying.": "Salvestamise tulemus on ebakindel. Enne uuesti proovimist laadi uuesti."
+"Settings are unavailable until this Data Collector can reach the main database.": "Seaded pole saadaval, kuni see andmekoguja jõuab põhiandmebaasini."
+"Settings tab not found.": "Seadete vahekaarti ei leitud."
+"Test email outcome is uncertain. Check the log before retrying.": "Testkirja tulemus on ebakindel. Enne uuesti proovimist kontrollige logi."
+"The form has expired. Reload the page and try again.": "Vorm on aegunud. Laadige leht uuesti ja proovige uuesti."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Seaded salvestati, kuid järgnev samm ei lõppenud. Kontrollige logi."
+"Unable to load the settings. Reload before retrying.": "Seadeid ei saanud laadida. Laadige uuesti enne uuesti proovimist."
+"Use the Mail tab to send a test email.": "Testkirja saatmiseks kasutage vahekaarti E-post."

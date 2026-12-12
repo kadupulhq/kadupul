@@ -458,7 +458,7 @@ if ($config['is_web']) {
         $options['cookie_samesite'] = 'Strict';
     }
 
-    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') {
+    if (\Kadupul\IdentityAccess\Infrastructure\Legacy\SessionCookieSecurity::forServer($_SERVER)) {
         ini_set('session.cookie_secure', true);
         $options['cookie_secure'] = true;
     }

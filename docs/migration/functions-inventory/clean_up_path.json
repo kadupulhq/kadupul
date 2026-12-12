@@ -3,8 +3,8 @@
     "name": "clean_up_path",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 3275,
-        "end_line": 3286,
+        "start_line": 3276,
+        "end_line": 3287,
         "line_count": 12,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 6, "core_outside_functions_php": 5, "tests": 2, "plugins": 0},
+        "fan_out": {"core": 6, "core_outside_functions_php": 5, "tests": 3, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": [],

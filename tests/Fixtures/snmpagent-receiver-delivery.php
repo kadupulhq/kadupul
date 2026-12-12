@@ -162,6 +162,10 @@ try {
     } elseif ($scenario === 'disabled-after-discovery') {
         $GLOBALS['snmpagent_disabled_database']->exec("UPDATE snmpagent_managers SET disabled = 'on' WHERE id <> 1");
         $GLOBALS['snmpagent_disable_after_discovery'] = true;
+    } elseif ($scenario === 'versions') {
+        // The enabled receiver speaks SNMPv1 and the legacy one SNMPv3 with authentication and privacy.
+        $GLOBALS['snmpagent_disabled_database']->exec("UPDATE snmpagent_managers SET snmp_version = 1 WHERE id = 1");
+        $GLOBALS['snmpagent_disabled_database']->exec("UPDATE snmpagent_managers SET snmp_version = 3, snmp_username = 'trapuser', snmp_password = 'authsecret', snmp_priv_passphrase = 'privsecret', snmp_auth_protocol = 'SHA', snmp_priv_protocol = 'AES', snmp_engine_id = '0x8000' WHERE id = 3");
     } elseif ($scenario !== 'mixed') {
         throw new RuntimeException('Unknown receiver fixture scenario.');
     }

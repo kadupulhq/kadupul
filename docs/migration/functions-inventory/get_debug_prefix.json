@@ -3,8 +3,8 @@
     "name": "get_debug_prefix",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7852,
-        "end_line": 7858,
+        "start_line": 7844,
+        "end_line": 7850,
         "line_count": 7,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,
@@ -28,9 +28,9 @@
     "human": {
         "target_module": "Platform/Infrastructure/Legacy",
         "wave": 2,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/get_debug_prefix.json",
+        "behavior_record": null,
         "notes": ""
     }
 }

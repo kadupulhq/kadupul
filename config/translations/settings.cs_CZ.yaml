@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Přístup byl odepřen."
+"Clear the stored value": "Vymazat uloženou hodnotu"
+"Confirm %label%": "Potvrďte %label%"
+"Invalid settings request.": "Neplatný požadavek na nastavení."
+"Leave blank to keep the stored value.": "Ponechte prázdné, chcete-li zachovat uloženou hodnotu."
+"Save outcome is uncertain. Reload before retrying.": "Výsledek uložení je nejistý. Před dalším pokusem stránku znovu načtěte."
+"Settings are unavailable until this Data Collector can reach the main database.": "Nastavení nejsou dostupná, dokud tento kolektor dat nemůže kontaktovat hlavní databázi."
+"Settings tab not found.": "Karta nastavení nebyla nalezena."
+"Test email outcome is uncertain. Check the log before retrying.": "Výsledek testovacího e-mailu je nejistý. Před dalším pokusem zkontrolujte protokol."
+"The form has expired. Reload the page and try again.": "Platnost formuláře vypršela. Znovu načtěte stránku a zkuste to znovu."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Nastavení byla uložena, ale navazující krok nebyl dokončen. Zkontrolujte protokol."
+"Unable to load the settings. Reload before retrying.": "Nastavení nelze načíst. Před dalším pokusem stránku znovu načtěte."
+"Use the Mail tab to send a test email.": "Testovací e-mail odešlete na kartě Pošta."

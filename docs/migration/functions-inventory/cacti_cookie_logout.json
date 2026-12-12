@@ -3,12 +3,12 @@
     "name": "cacti_cookie_logout",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8453,
-        "end_line": 8487,
-        "line_count": 35,
+        "start_line": 8441,
+        "end_line": 8471,
+        "line_count": 31,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,
-        "fan_out": {"core": 5, "core_outside_functions_php": 4, "tests": 7, "plugins": 0},
+        "fan_out": {"core": 5, "core_outside_functions_php": 4, "tests": 10, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": [],

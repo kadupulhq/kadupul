@@ -3,12 +3,12 @@
     "name": "get_cacti_base_tables",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7944,
-        "end_line": 7966,
+        "start_line": 7936,
+        "end_line": 7958,
         "line_count": 23,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,
-        "fan_out": {"core": 5, "core_outside_functions_php": 4, "tests": 2, "plugins": 0},
+        "fan_out": {"core": 6, "core_outside_functions_php": 5, "tests": 6, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": [],

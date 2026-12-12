@@ -3,8 +3,8 @@
     "name": "is_hex_string",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 2244,
-        "end_line": 2286,
+        "start_line": 2245,
+        "end_line": 2287,
         "line_count": 43,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": false,
-        "fan_out": {"core": 2, "core_outside_functions_php": 2, "tests": 5, "plugins": 0},
+        "fan_out": {"core": 2, "core_outside_functions_php": 2, "tests": 8, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

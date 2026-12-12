@@ -1,0 +1,50 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% import '_list.html.twig' as lists %}
+{% trans_default_domain 'notification_receiver' %}
+{% block title %}{{ 'SNMP Notification Receiver [edit: %name%]'|trans({'%name%': receiver.description}) }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
+    <p><a href="{{ path('admin_notification_receivers') }}">{{ 'Back to SNMP Notification Receivers'|trans }}</a></p>
+    <h1>{{ 'SNMP Notification Receiver [edit: %name%]'|trans({'%name%': receiver.description}) }}</h1>
+    {% include 'platform/_notification_receiver_tabs.html.twig' with {receiver: receiver, current: 'logs'} only %}
+    <div class="cactiTable"><div class="cactiTableTitle">{{ 'Filters'|trans }}</div>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with the numeric receiver ID. #}
+    <form method="get" action="{{ path('notification_receiver_logs', {id: receiver.id}) }}" class="filterTable">
+        <label for="filter">{{ 'Search'|trans }}</label>
+        <input id="filter" name="filter" value="{{ filters.filter }}" maxlength="255">
+        <label for="severity">{{ 'Severity'|trans }}</label>
+        <select id="severity" name="severity">
+            <option value="-1"{% if filters.severity == '-1' %} selected{% endif %}>{{ 'Any'|trans }}</option>
+            {% for level, name in severities %}<option value="{{ level }}"{% if filters.severity == level ~ '' %} selected{% endif %}>{{ name }}</option>{% endfor %}
+        </select>
+        {{ lists.rows_per_page('rows', 'Rows', {'-1': 'Default', '10': '10', '25': '25', '50': '50', '100': '100', '250': '250', '500': '500', '1000': '1000', '5000': '5000'}, filters.rows, 'notification_receiver') }}
+        <button type="submit">{{ 'Go'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with the numeric receiver ID. #}
+        <a href="{{ path('notification_receiver_logs', {id: receiver.id}) }}">{{ 'Clear'|trans }}</a>
+    </form>
+    {{ form_start(purge, {attr: {id: 'notification-log-purge'}}) }}
+        <button type="submit" id="purge" title="{{ 'Purge Notification Log'|trans }}">{{ 'Purge'|trans }}</button>
+    {{ form_end(purge) }}
+    </div>
+    <table class="cactiTable" id="notification-receiver-logs">
+        <caption>{{ 'Logs'|trans }}</caption>
+        <thead><tr><th scope="col">{{ 'Severity'|trans }}</th><th scope="col">{{ 'Time'|trans }}</th><th scope="col">{{ 'Notification'|trans }}</th><th scope="col">{{ 'Varbinds'|trans }}</th></tr></thead>
+        <tbody>
+        {% for record in records %}
+            <tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
+                <td class="snmpagentSeverity{{ record.severity }}">{{ severities[record.severity] ?? record.severity }}</td>
+                <td class="nowrap">{{ record.time|date('Y/m/d H:i:s') }}</td>
+                <td>{% if record.description != '' %}<details><summary>{{ record.notification }}</summary><pre>{{ record.description }}</pre></details>{% else %}{{ record.notification }}{% endif %}</td>
+                <td>{{ record.varbinds }}</td>
+            </tr>
+        {% else %}<tr><td colspan="4"><em>{{ 'No SNMP Notification Log Entries'|trans }}</em></td></tr>{% endfor %}
+        </tbody>
+    </table>
+    {{ lists.pagination('notification_receiver_logs', filters|merge({id: receiver.id}), filters.page, filters.page > 1, hasNext, 'List pages', 'Page %page%', {'%page%': filters.page}, 'notification_receiver') }}
+</main>
+{% endblock %}

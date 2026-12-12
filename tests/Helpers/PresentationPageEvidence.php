@@ -48,6 +48,8 @@ final class PresentationPageEvidence
             'src/Platform/Application/Locale/LocaleResolution.php', 'src/Platform/Application/Locale/LocaleResolver.php',
             // lib/functions.php loads the data input substitution scanner directly.
             'src/DataInput/Domain/InputStringSubstitution.php',
+            // lib/functions.php and include/global.php decide the session cookie Secure flag here.
+            'src/IdentityAccess/Infrastructure/Legacy/SessionCookieSecurity.php',
 
             'include/global_session.php',
             'lib/api_aggregate.php',

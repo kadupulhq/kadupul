@@ -3,12 +3,12 @@
     "name": "get_running_user",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7764,
-        "end_line": 7850,
+        "start_line": 7756,
+        "end_line": 7842,
         "line_count": 87,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,
-        "fan_out": {"core": 4, "core_outside_functions_php": 4, "tests": 0, "plugins": 0},
+        "fan_out": {"core": 2, "core_outside_functions_php": 2, "tests": 0, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": ["tmp_user"],

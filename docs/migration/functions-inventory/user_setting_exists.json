@@ -3,8 +3,8 @@
     "name": "user_setting_exists",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 456,
-        "end_line": 479,
+        "start_line": 457,
+        "end_line": 480,
         "line_count": 24,
         "signature": {
             "parameters": [
@@ -31,7 +31,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 6, "core_outside_functions_php": 2, "tests": 11, "plugins": 0},
+        "fan_out": {"core": 6, "core_outside_functions_php": 2, "tests": 12, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": ["user_setting_values"],

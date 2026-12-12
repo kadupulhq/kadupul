@@ -3,8 +3,8 @@
     "name": "graph_font_size_filter",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 142,
-        "end_line": 147,
+        "start_line": 143,
+        "end_line": 148,
         "line_count": 6,
         "signature": {
             "parameters": [

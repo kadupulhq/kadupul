@@ -43,7 +43,7 @@ final readonly class NativeAuthenticationSession
                 'use_only_cookies' => true, 'use_trans_sid' => false,
                 'cookie_httponly' => true, 'cookie_samesite' => 'Strict',
                 'cookie_path' => $config['url_path'], 'cookie_domain' => $config['cookie_domain'],
-                'cookie_secure' => $request->isSecure()])) {
+                'cookie_secure' => SessionCookieSecurity::isSecure($request->isSecure())])) {
                 throw new \RuntimeException('Authentication session could not be opened.');
             }
             $previous = session_id();
@@ -85,7 +85,7 @@ final readonly class NativeAuthenticationSession
             throw new \RuntimeException('Authentication cookie cannot be published.');
         }
         $config = $this->configuration->values();
-        if (!setcookie($config['session_name'], $id, ['path' => $config['url_path'], 'domain' => $config['cookie_domain'], 'secure' => $request->isSecure(), 'httponly' => true, 'samesite' => 'Strict'])) {
+        if (!setcookie($config['session_name'], $id, ['path' => $config['url_path'], 'domain' => $config['cookie_domain'], 'secure' => SessionCookieSecurity::isSecure($request->isSecure()), 'httponly' => true, 'samesite' => 'Strict'])) {
             throw new \RuntimeException('Authentication cookie publication was not confirmed.');
         }
     }
@@ -112,7 +112,7 @@ final readonly class NativeAuthenticationSession
     private function expireCookie(Request $request): void
     {
         $config = $this->configuration->values();
-        if (!setcookie($config['session_name'], '', ['expires' => time() - 3600, 'path' => $config['url_path'], 'domain' => $config['cookie_domain'], 'secure' => $request->isSecure(), 'httponly' => true, 'samesite' => 'Strict'])) {
+        if (!setcookie($config['session_name'], '', ['expires' => time() - 3600, 'path' => $config['url_path'], 'domain' => $config['cookie_domain'], 'secure' => SessionCookieSecurity::isSecure($request->isSecure()), 'httponly' => true, 'samesite' => 'Strict'])) {
             throw new \RuntimeException('Failed authentication cookie cleanup.');
         }
     }

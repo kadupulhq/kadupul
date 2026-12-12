@@ -3,12 +3,12 @@
     "name": "top_graph_header",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 5502,
-        "end_line": 5508,
+        "start_line": 5503,
+        "end_line": 5509,
         "line_count": 7,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,
-        "fan_out": {"core": 8, "core_outside_functions_php": 7, "tests": 2, "plugins": 0},
+        "fan_out": {"core": 8, "core_outside_functions_php": 7, "tests": 3, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": [],

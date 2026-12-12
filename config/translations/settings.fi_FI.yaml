@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Pääsy estetty."
+"Clear the stored value": "Tyhjennä tallennettu arvo"
+"Confirm %label%": "Vahvista %label%"
+"Invalid settings request.": "Virheellinen asetuspyyntö."
+"Leave blank to keep the stored value.": "Jätä tyhjäksi, jos haluat säilyttää tallennetun arvon."
+"Save outcome is uncertain. Reload before retrying.": "Tallennuksen lopputulos on epävarma. Lataa sivu uudelleen ennen uutta yritystä."
+"Settings are unavailable until this Data Collector can reach the main database.": "Asetukset eivät ole käytettävissä, ennen kuin tämä tiedonkerääjä tavoittaa päätietokannan."
+"Settings tab not found.": "Asetusvälilehteä ei löytynyt."
+"Test email outcome is uncertain. Check the log before retrying.": "Testisähköpostin lopputulos on epävarma. Tarkista loki ennen uutta yritystä."
+"The form has expired. Reload the page and try again.": "Lomake on vanhentunut. Lataa sivu uudelleen ja yritä uudelleen."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Asetukset tallennettiin, mutta jatkovaihe ei valmistunut. Tarkista loki."
+"Unable to load the settings. Reload before retrying.": "Asetuksia ei voitu ladata. Lataa uudelleen ennen uutta yritystä."
+"Use the Mail tab to send a test email.": "Lähetä testisähköposti Sähköposti-välilehdeltä."

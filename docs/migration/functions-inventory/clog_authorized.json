@@ -3,12 +3,12 @@
     "name": "clog_authorized",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6425,
-        "end_line": 6450,
+        "start_line": 6426,
+        "end_line": 6451,
         "line_count": 26,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,
-        "fan_out": {"core": 2, "core_outside_functions_php": 1, "tests": 1, "plugins": 0},
+        "fan_out": {"core": 2, "core_outside_functions_php": 1, "tests": 2, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

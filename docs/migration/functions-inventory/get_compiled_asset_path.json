@@ -3,8 +3,8 @@
     "name": "get_compiled_asset_path",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7629,
-        "end_line": 7645,
+        "start_line": 7621,
+        "end_line": 7637,
         "line_count": 17,
         "signature": {
             "parameters": [

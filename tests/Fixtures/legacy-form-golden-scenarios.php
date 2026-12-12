@@ -359,18 +359,6 @@ $pages = array(
         array('sql' => 'SELECT COUNT(*) FROM graph_templates_graph AS gtg', 'rows' => array(array('COUNT(*)' => '1'))),
         array('sql' => 'SELECT id, host_id, graph_template_id FROM graph_local WHERE id = ?', 'params' => array(1), 'rows' => array(array('id' => '1', 'host_id' => '0', 'graph_template_id' => '0'))),
     )),
-    'reports_admin-edit' => $page('reports_admin.php', array('action' => 'edit')),
-    'reports_admin-item_edit' => $page('reports_admin.php', array('action' => 'item_edit', 'id' => '4'), array(
-        array('sql' => 'SELECT user_id FROM reports WHERE id = ?', 'params' => array(4), 'rows' => array(array('user_id' => '1'))),
-        array('sql' => 'SELECT id FROM reports WHERE id = ?', 'params' => array(4), 'rows' => array(array('id' => '4'))),
-        array('sql' => 'FROM reports WHERE id = ?', 'params' => array(4), 'rows' => array(array(
-            'id' => '4', 'user_id' => '1', 'name' => 'Daily <report>', 'cformat' => 'on', 'format_file' => 'default.format', 'font_size' => '16',
-            'alignment' => '0', 'graph_linked' => 'on', 'intrvl' => '2', 'count' => '1', 'offset' => '0', 'mailtime' => '1767225600',
-            'subject' => 'Report', 'from_name' => 'Kadupul', 'from_email' => 'reports@example.com', 'email' => 'ops@example.com', 'bcc' => '',
-            'attachment_type' => '1', 'graph_height' => '150', 'graph_width' => '500', 'graph_columns' => '1', 'thumbnails' => '',
-            'lastsent' => '0', 'enabled' => 'on',
-        ))),
-    )),
     'user_admin-user_edit' => $page('user_admin.php', array('action' => 'user_edit')),
     'user_admin-user_edit-existing' => $page('user_admin.php', array('action' => 'user_edit', 'id' => '1')),
     // The save failed: the fields it flagged come back highlighted, holding
@@ -407,22 +395,5 @@ $pages = array(
         ))),
     )),
 );
-
-// Two path defaults point at files a working copy may or may not have. The
-// stored passwords show what the tabs print for them today.
-$stored = array(
-    'settings' => array(
-        'path_stderrlog' => '<DIR>/cacti_stderr.log',
-        'rrd_archive' => '<DIR>/archive/',
-        'settings_smtp_password' => 'stored-smtp-secret',
-        'snmp_password' => 'stored-snmp-secret',
-        'snmp_priv_passphrase' => 'stored-snmp-passphrase',
-        'ldap_specific_password' => 'stored-ldap-secret',
-    ),
-    'files' => array('cacti_stderr.log'),
-);
-foreach (array('general', 'path', 'snmp', 'poller', 'data', 'visual', 'authentication', 'boost', 'spikes', 'mail') as $tab) {
-    $pages['settings-' . $tab] = $page('settings.php', array('tab' => $tab), array(), $stored);
-}
 
 return array('methods' => $methods, 'pages' => $pages);

@@ -506,7 +506,9 @@ function cacti_snmp_build_binary_command($binary, $output_options, array $auth_a
         $auth_arguments,
         array('-v', (string) $version, '-t', (string) $timeout, '-r', (string) $retries),
         $extra_arguments,
-        array($target, $oid)
+        // End option parsing: Net-SNMP on glibc also reads options after the
+        // target, so a stored hostname or OID must not be taken as one.
+        array('--', $target, $oid)
     );
 }
 

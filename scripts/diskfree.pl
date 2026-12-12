@@ -8,21 +8,22 @@ $ENV{PATH} = '/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/usr/local/sbin';
 #
 my $osname = "$^O";
 
-# the argument is pasted into a shell command, so refuse shell metacharacters
-if ($ARGV[0] =~ /[`\$;&|<>\r\n]/) {
-	exit;
-}
+my @df = ('df');
 
 if ($osname =~ 'freebsd') {
   # FreeBSD have other parameters
-  $dfcmd="df -k -P $ARGV[0] | grep -v Filesystem |";
+  push @df, '-k', '-P';
 } else {
-  $dfcmd="df --block-size=1024 -P $ARGV[0] | grep -v Filesystem |";
+  push @df, '--block-size=1024', '-P';
 }
 
-open(PROCESS, $dfcmd);
+# pass the argument to df directly, never through a shell
+push @df, '--', $ARGV[0] if defined $ARGV[0] && $ARGV[0] ne '';
+
+open(PROCESS, '-|', @df) or exit;
 foreach (<PROCESS>) {
-	if ($_ =~ /($ARGV[0])(.* )(.*[0-9])(.* )(.*[0-9])(.* )(.*[0-9])(.* )(.*[0-9])%(.* )/) {
+	next if $_ =~ /Filesystem/;
+	if ($_ =~ /(\Q$ARGV[0]\E)(.* )(.*[0-9])(.* )(.*[0-9])(.* )(.*[0-9])(.* )(.*[0-9])%(.* )/) {
 		print "megabytes:$7 percent:$9";
 	}
 }

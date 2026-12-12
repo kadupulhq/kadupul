@@ -133,7 +133,7 @@ final readonly class LegacyBrowserAuthentication
             BrowserAuthenticationSql::confirmConnection($database);
             $this->record($actor, $reason, AuditEvent::SUCCEEDED);
             $this->sessions->publish($session, $request);
-            if ($replacement !== null && !setcookie('cacti_remembers', $id . ',' . (int) $user['realm'] . ',' . $replacement, ['expires' => time() + 86400 * 30, 'path' => $config['url_path'], 'domain' => $config['cookie_domain'], 'secure' => $request->isSecure(), 'httponly' => true, 'samesite' => 'Strict'])) {
+            if ($replacement !== null && !setcookie('cacti_remembers', $id . ',' . (int) $user['realm'] . ',' . $replacement, ['expires' => time() + 86400 * 30, 'path' => $config['url_path'], 'domain' => $config['cookie_domain'], 'secure' => SessionCookieSecurity::isSecure($request->isSecure()), 'httponly' => true, 'samesite' => 'Strict'])) {
                 throw new \RuntimeException('Remembered authentication cookie could not be rotated.');
             }
             return $actor;
@@ -161,7 +161,7 @@ final readonly class LegacyBrowserAuthentication
                     $cleanup ??= $cleanupFailure;
                 }
                 try {
-                    if (!setcookie('cacti_remembers', '', ['expires' => time() - 3600, 'path' => $config['url_path'], 'domain' => $config['cookie_domain'], 'secure' => $request->isSecure(), 'httponly' => true, 'samesite' => 'Strict'])) {
+                    if (!setcookie('cacti_remembers', '', ['expires' => time() - 3600, 'path' => $config['url_path'], 'domain' => $config['cookie_domain'], 'secure' => SessionCookieSecurity::isSecure($request->isSecure()), 'httponly' => true, 'samesite' => 'Strict'])) {
                         throw new \RuntimeException('Failed authentication cookie cleanup.');
                     }
                 } catch (\Throwable $cleanupFailure) {

@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Truy cập bị từ chối."
+"Clear the stored value": "Xóa giá trị đã lưu"
+"Confirm %label%": "Xác nhận %label%"
+"Invalid settings request.": "Yêu cầu cài đặt không hợp lệ."
+"Leave blank to keep the stored value.": "Để trống để giữ giá trị đã lưu."
+"Save outcome is uncertain. Reload before retrying.": "Kết quả lưu không chắc chắn. Hãy tải lại trước khi thử lại."
+"Settings are unavailable until this Data Collector can reach the main database.": "Cài đặt không khả dụng cho đến khi Bộ thu thập dữ liệu này có thể kết nối với cơ sở dữ liệu chính."
+"Settings tab not found.": "Không tìm thấy thẻ cài đặt."
+"Test email outcome is uncertain. Check the log before retrying.": "Kết quả của email thử nghiệm không chắc chắn. Hãy kiểm tra nhật ký trước khi thử lại."
+"The form has expired. Reload the page and try again.": "Biểu mẫu đã hết hạn. Hãy tải lại trang và thử lại."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Đã lưu cài đặt, nhưng một bước tiếp theo chưa hoàn tất. Hãy kiểm tra nhật ký."
+"Unable to load the settings. Reload before retrying.": "Không thể tải cài đặt. Hãy tải lại trước khi thử lại."
+"Use the Mail tab to send a test email.": "Dùng thẻ Thư để gửi email thử nghiệm."

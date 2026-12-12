@@ -4024,6 +4024,30 @@ current-account, realm and device permissions. Maintenance actions, detailed
 legacy diagnostics and plugin entries keep their existing paths. The slice does
 not retire `utilities.php` or claim a reduction in its global statements.
 
+The [System Utilities page slice](migrations/system-utilities-page.md) retires
+the rest of `utilities.php`, which now forwards to `app.php/utilities/legacy`.
+The menu is a Symfony page at `/utilities`; old action links redirect to the
+Symfony views, `clog.php` or the menu. The six maintenance actions run only from
+a POST with a Symfony form token, through one legacy-context worker that keeps
+their bodies. The `utilities_action`, `utilities_array`, `utilities_list`,
+`utilities_tab` and `custom_version_info` hooks run in a read worker with their
+legacy order, arguments and return semantics, and their output is rendered as
+trusted plugin markup under the legacy policy. Realm 15 is checked before every
+read, worker start and write, and again in the workers.
+
+### Data Collector administration
+
+`pollers.php` is a `LegacyPageForwarder` shim. The collector editor, Test
+Connection, the time zone lookup and the bulk Delete, Disable, Enable, Full Sync
+and Clear Statistics actions are Symfony routes below `/data-collection/collectors`.
+They require console access and the Data Collector realm (3), checked before any
+read. Saves and bulk changes run through `AuditedPrimaryWrite` with a keyed
+revision per collector. On a remote collector, the pages read the online
+primary, and posts that would write answer 409 before the form is processed.
+Full Sync keeps `replicate_out()` behind `bin/legacy-collector-sync.php` and
+reports each collector's outcome separately. Routes, behavior differences and verification are in
+[Data Collectors and SNMP notification receivers](migrations/administration-collectors-receivers.md).
+
 ### RRD Cleaner and spike removal
 
 The [RRD Cleaner and spike removal slice](migrations/rrd-cleaner-spike-removal.md)
@@ -4064,10 +4088,11 @@ another administrator's change is refused with 409. The table is not replicated
 to remote collectors; `lib/snmpagent.php` reads it on the primary when it sends
 a notification.
 
-`managers.php` forwards General-tab edit links to the new routes and answers 409
-to a post of the old General form. The receiver list, its bulk actions and the
-Notifications and Logs tabs remain in `managers.php`; the Symfony page links to
-those tabs, and their General tab links back.
+`managers.php` is a `LegacyPageForwarder` shim. Its list bulk actions (Delete,
+Enable, Disable), the Notifications tab with its forward and stop actions, and
+the Logs tab with its purge are Symfony routes too; see
+[Data Collectors and SNMP notification receivers](migrations/administration-collectors-receivers.md).
+Posts of the old forms answer 409.
 
 Differences from legacy:
 
@@ -4088,6 +4113,15 @@ Differences from legacy:
   not match is refused.
 - The legacy script that hid fields for the selected SNMP version is not
   carried over; every field is shown.
+
+### Configuration > Settings
+
+`settings.php` forwards to `/legacy/settings`, which redirects to the Symfony
+pages at `/settings` and `/settings/{tab}`. A worker builds the effective
+settings after plugin hooks and applies the legacy save rules, with
+all-or-nothing saves, no secret echo and a POST test email. See
+[the settings record](migrations/settings-page.md) for routes, boundaries and
+differences.
 
 ## Graph, data-source, report and template relationship catalogs
 
@@ -4154,6 +4188,14 @@ The [permission filter row-context slice](migrations/permission-filter-row-conte
 passes the existing bootstrap catalog through retained legacy edit pages and
 filters. It removes the shared renderer's row-choice global without replacing
 the catalog, its input limit or tab-hook customization.
+
+## Report administration
+
+The [report administration slice](migrations/reports-administration.md) serves
+`reports_admin.php` and `reports_user.php` from Symfony behind `ReportGate`.
+Rendering, scheduling and mail stay in the legacy report library, which runs
+in isolated workers. Report item ids are now checked against the editor's
+permissions on save.
 
 ### Template export, template import and package import
 
