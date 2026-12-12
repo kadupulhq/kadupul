@@ -14,12 +14,10 @@ use Kadupul\Automation\Application\Port\GraphRuleStore;
 use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\GraphRule;
 use Kadupul\Automation\Domain\GraphRuleChange;
-use Kadupul\Automation\Domain\GraphRuleRejected;
 use Kadupul\Automation\Infrastructure\Symfony\Form\GraphRuleType;
+use Kadupul\Automation\Infrastructure\Symfony\AutomationEditSubmission;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
-use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -86,63 +84,29 @@ final class GraphRuleEditController
             'action' => $rule === null ? $urls->generate('automation_graph_rule_create') : $urls->generate('automation_graph_rule_edit', ['id' => $rule->id]),
             'csrf_token_id' => $rule === null ? 'automation_graph_rule_create' : 'automation_graph_rule_edit',
         ]);
-        $form->handleRequest($request);
-        $status = $request->isMethod('POST') ? 422 : 200;
-        if ($form->isSubmitted()) {
-            if ($form->getExtraData() !== []) {
-                $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], self::DOMAIN)));
-            }
-            if ($form->isValid()) {
-                $data = self::data($form);
-                try {
-                    $change = new GraphRuleChange(
-                        is_string($data['name'] ?? null) ? $data['name'] : '',
-                        is_int($data['snmp_query_id'] ?? null) ? $data['snmp_query_id'] : 0,
-                        is_int($data['graph_type_id'] ?? null) ? $data['graph_type_id'] : 0,
-                        ($data['enabled'] ?? false) === true,
-                    );
-                    $saved = $store->save($actorId, $rule?->id, $change, $rule === null ? null : (is_string($data['revision'] ?? null) ? $data['revision'] : ''));
-                    // Legacy returned to the rule after saving.
-                    return new RedirectResponse($urls->generate('automation_graph_rule_edit', ['id' => $saved, 'saved' => 1]), 303, self::HEADERS);
-                } catch (AutomationTemplateAccessDenied $error) {
-                    return new Response($translator->trans('Access denied.', [], self::DOMAIN), $error->unauthenticated ? 401 : 403, self::HEADERS);
-                } catch (GraphRuleRejected $error) {
-                    $target = $error->field !== null && $form->has($error->field) ? $form->get($error->field) : $form;
-                    $target->addError(new FormError($translator->trans($error->getMessage(), $error->parameters, self::DOMAIN)));
-                } catch (\InvalidArgumentException $error) {
-                    $form->addError(new FormError($translator->trans($error->getMessage(), [], self::DOMAIN)));
-                    $status = str_contains($error->getMessage(), 'changed since') ? 409 : (str_contains($error->getMessage(), 'not found') ? 404 : 422);
-                } catch (\Throwable) {
-                    $status = 502;
-                    $form->addError(new FormError($translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN)));
-                }
-            }
+        $outcome = AutomationEditSubmission::handle($request, $form, static fn(string $message, array $parameters): string => $translator->trans($message, $parameters, self::DOMAIN), [
+            'unexpected' => $translator->trans('Unexpected fields were submitted.', [], self::DOMAIN),
+            'denied' => $translator->trans('Access denied.', [], self::DOMAIN),
+            'uncertain' => $translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN),
+        ], function (array $data) use ($actorId, $rule, $store, $urls): Response {
+            $change = new GraphRuleChange(
+                is_string($data['name'] ?? null) ? $data['name'] : '',
+                is_int($data['snmp_query_id'] ?? null) ? $data['snmp_query_id'] : 0,
+                is_int($data['graph_type_id'] ?? null) ? $data['graph_type_id'] : 0,
+                ($data['enabled'] ?? false) === true,
+            );
+            $saved = $store->save($actorId, $rule?->id, $change, $rule === null ? null : (is_string($data['revision'] ?? null) ? $data['revision'] : ''));
+            // Legacy returned to the rule after saving.
+            return new RedirectResponse($urls->generate('automation_graph_rule_edit', ['id' => $saved, 'saved' => 1]), 303, self::HEADERS);
+        });
+        if ($outcome instanceof Response) {
+            return $outcome;
         }
         return new Response($request->isMethod('HEAD') ? '' : $twig->render('automation/graph_rule_edit.html.twig', [
             'rule' => $rule,
             'form' => $form->createView(),
             // Read without InputBag::get(), which throws on arrays.
             'saved' => ($request->query->all()['saved'] ?? null) === '1',
-        ]), $status, self::HEADERS);
-    }
-
-    /**
-     * @template T
-     * @param FormInterface<T> $form
-     * @return array<string, mixed>
-     */
-    public static function data(FormInterface $form): array
-    {
-        $data = $form->getData();
-        if (!is_array($data)) {
-            throw new \UnexpectedValueException('The submitted form has no data.');
-        }
-        $fields = [];
-        foreach ($data as $key => $value) {
-            if (is_string($key)) {
-                $fields[$key] = $value;
-            }
-        }
-        return $fields;
+        ]), $outcome, self::HEADERS);
     }
 }

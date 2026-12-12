@@ -10,11 +10,4 @@ declare(strict_types=1);
 namespace Kadupul\Automation\Domain;
 
 /** A discovery network edit the form must refuse, with the field it concerns when there is one. */
-final class DiscoveryNetworkRejected extends \InvalidArgumentException
-{
-    /** @param array<string, string> $parameters translation parameters for the message */
-    public function __construct(string $message, public readonly array $parameters = [], public readonly ?string $field = null)
-    {
-        parent::__construct($message);
-    }
-}
+final class DiscoveryNetworkRejected extends EditRejected {}

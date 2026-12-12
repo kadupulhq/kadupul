@@ -14,12 +14,10 @@ use Kadupul\Automation\Application\Port\DiscoveryNetworkStore;
 use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\DiscoveryNetwork;
 use Kadupul\Automation\Domain\DiscoveryNetworkChange;
-use Kadupul\Automation\Domain\DiscoveryNetworkRejected;
 use Kadupul\Automation\Infrastructure\Symfony\Form\DiscoveryNetworkType;
+use Kadupul\Automation\Infrastructure\Symfony\AutomationEditSubmission;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
-use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -85,58 +83,24 @@ final class DiscoveryNetworkEditController
             'action' => $network === null ? $urls->generate('automation_network_create') : $urls->generate('automation_network_edit', ['id' => $network->id]),
             'csrf_token_id' => $network === null ? 'automation_network_create' : 'automation_network_edit',
         ]);
-        $form->handleRequest($request);
-        $status = $request->isMethod('POST') ? 422 : 200;
-        if ($form->isSubmitted()) {
-            if ($form->getExtraData() !== []) {
-                $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], self::DOMAIN)));
-            }
-            if ($form->isValid()) {
-                $data = self::data($form);
-                try {
-                    $change = new DiscoveryNetworkChange(array_diff_key($data, ['revision' => true]));
-                    $saved = $store->save($actorId, $network?->id, $change, $network === null ? null : (is_string($data['revision'] ?? null) ? $data['revision'] : ''));
-                    // Legacy returned to the network after saving.
-                    return new RedirectResponse($urls->generate('automation_network_edit', ['id' => $saved, 'saved' => 1]), 303, self::HEADERS);
-                } catch (AutomationTemplateAccessDenied $error) {
-                    return new Response($translator->trans('Access denied.', [], self::DOMAIN), $error->unauthenticated ? 401 : 403, self::HEADERS);
-                } catch (DiscoveryNetworkRejected $error) {
-                    $target = $error->field !== null && $form->has($error->field) ? $form->get($error->field) : $form;
-                    $target->addError(new FormError($translator->trans($error->getMessage(), $error->parameters, self::DOMAIN)));
-                } catch (\InvalidArgumentException $error) {
-                    $form->addError(new FormError($translator->trans($error->getMessage(), [], self::DOMAIN)));
-                    $status = str_contains($error->getMessage(), 'changed since') ? 409 : (str_contains($error->getMessage(), 'not found') ? 404 : 422);
-                } catch (\Throwable) {
-                    $status = 502;
-                    $form->addError(new FormError($translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN)));
-                }
-            }
+        $outcome = AutomationEditSubmission::handle($request, $form, static fn(string $message, array $parameters): string => $translator->trans($message, $parameters, self::DOMAIN), [
+            'unexpected' => $translator->trans('Unexpected fields were submitted.', [], self::DOMAIN),
+            'denied' => $translator->trans('Access denied.', [], self::DOMAIN),
+            'uncertain' => $translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN),
+        ], function (array $data) use ($actorId, $network, $store, $urls): Response {
+            $change = new DiscoveryNetworkChange(array_diff_key($data, ['revision' => true]));
+            $saved = $store->save($actorId, $network?->id, $change, $network === null ? null : (is_string($data['revision'] ?? null) ? $data['revision'] : ''));
+            // Legacy returned to the network after saving.
+            return new RedirectResponse($urls->generate('automation_network_edit', ['id' => $saved, 'saved' => 1]), 303, self::HEADERS);
+        });
+        if ($outcome instanceof Response) {
+            return $outcome;
         }
         return new Response($request->isMethod('HEAD') ? '' : $twig->render('automation/discovery_network_edit.html.twig', [
             'network' => $network,
             'form' => $form->createView(),
             // Read without InputBag::get(), which throws on arrays.
             'saved' => ($request->query->all()['saved'] ?? null) === '1',
-        ]), $status, self::HEADERS);
-    }
-
-    /**
-     * @template T
-     * @param FormInterface<T> $form
-     * @return array<string, mixed>
-     */
-    private static function data(FormInterface $form): array
-    {
-        $data = $form->getData();
-        if (!is_array($data)) {
-            throw new \UnexpectedValueException('The submitted form has no data.');
-        }
-        $fields = [];
-        foreach ($data as $key => $value) {
-            if (is_string($key)) {
-                $fields[$key] = $value;
-            }
-        }
-        return $fields;
+        ]), $outcome, self::HEADERS);
     }
 }
