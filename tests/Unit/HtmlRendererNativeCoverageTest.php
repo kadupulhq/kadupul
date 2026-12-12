@@ -197,7 +197,19 @@ final class HtmlRendererNativeCoverageTest extends TestCase
         $xpath = $this->document('<html><head>' . $html . '</head></html>');
         self::assertSame('native-page-token&1', $xpath->query('//meta[@name="csrf-token"]')->item(0)?->getAttribute('content'));
         self::assertStringContainsString("content='native-page-token&amp;1'", $html);
-        $scripts = array_map(static fn($node) => (string) parse_url($node->getAttribute('src'), PHP_URL_PATH), iterator_to_array($xpath->query('//script[@src]')));
+        // With built assets the head links each script's compiled copy, which the
+        // build manifest names; compare by the source path either way.
+        $manifest = dirname(__DIR__, 2) . '/public/assets/manifest.json';
+        $compiled = is_file($manifest) ? json_decode((string) file_get_contents($manifest), true, 2, JSON_THROW_ON_ERROR) : array();
+        $sources = array();
+        foreach ($compiled as $source => $copy) {
+            $sources['/native/public' . $copy] = '/native/' . $source;
+        }
+        $scripts = array_map(static function ($node) use ($sources): string {
+            $path = (string) parse_url($node->getAttribute('src'), PHP_URL_PATH);
+
+            return $sources[$path] ?? $path;
+        }, iterator_to_array($xpath->query('//script[@src]')));
         $csrf = array_search('/native/include/csrf.js', $scripts, true);
         $jquery = array_search('/native/include/js/jquery.js', $scripts, true);
         self::assertIsInt($csrf, implode(', ', $scripts));
