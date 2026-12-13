@@ -1,0 +1,79 @@
+name: Release checklist
+description: For maintainers. Tracks one release from preparation to announcement.
+title: "Release v"
+labels: [maintenance]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Follow [.github/RELEASING.md](https://github.com/kadupulhq/kadupul/blob/main/.github/RELEASING.md). Do not describe an undisclosed vulnerability here; this issue is public.
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Without the leading v, as VERSIONING.md defines it.
+      placeholder: "0.1.0-alpha.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: branch
+    attributes:
+      label: Branch
+      options: [main, lts/1.2]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [Pre-release, Final release, Security release]
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: prepare
+    attributes:
+      label: Prepare
+      options:
+        - label: The version follows VERSIONING.md.
+        - label: The release pull request ran `python3 tools/changelog.py release <version>` and CHANGELOG.md has the section.
+        - label: UPGRADING.md lists every step an operator or plugin author must take, or there are none.
+        - label: docs/releases/<version>.md describes the release and its known limits.
+        - label: The release pull request merged through the merge queue.
+
+  - type: checkboxes
+    id: verify
+    attributes:
+      label: Verify the commit to tag
+      options:
+        - label: The commit is the merge commit of the release pull request.
+        - label: The checks on that commit passed, including the Sonar quality gate.
+        - label: The offline bundle build passed.
+        - label: Release artifact acceptance passed.
+        - label: The upgrade and rollback rehearsal passed.
+
+  - type: input
+    id: commit
+    attributes:
+      label: Commit to tag
+      description: Full SHA. Fill this in before tagging.
+
+  - type: checkboxes
+    id: publish
+    attributes:
+      label: Tag and publish
+      options:
+        - label: The signed tag is pushed.
+        - label: The Release workflow finished and published the release.
+        - label: The offline archive and the image verify with `gh attestation verify`.
+        - label: The security advisory is published, or this is not a security release.
+        - label: The release is announced in Discussions.
+
+  - type: textarea
+    id: record
+    attributes:
+      label: Record
+      description: Links to the release pull request, the workflow run and the release. Note any exception and who approved it.
