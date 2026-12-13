@@ -82,6 +82,7 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 `feat:` implies a minor, `fix:` a patch, and a `!` or a `BREAKING CHANGE:`
 footer implies a major (a minor while the major version is 0). The mapping is a guide for the maintainer cutting the
 release, not an automation that tags on its own. Releases are deliberate.
+[.github/RELEASING.md](.github/RELEASING.md) lists the steps.
 
 ## Release notes
 
