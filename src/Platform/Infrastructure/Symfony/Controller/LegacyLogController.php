@@ -13,10 +13,12 @@ use Kadupul\Platform\Infrastructure\Symfony\LegacyLogForward;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /** clog.php lands here; nothing here changes a file. */
 final readonly class LegacyLogController
 {
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/logs/legacy', name: 'platform_logs_legacy', methods: ['GET', 'HEAD', 'POST'])]
     public function __invoke(Request $request, LegacyLogForward $forward): Response
     {

@@ -17,6 +17,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -29,6 +30,7 @@ final readonly class LegacyHelpController
 {
     private const int PAGE_LIMIT = 16384;
 
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/help/legacy', name: 'platform_help_legacy', methods: ['GET', 'HEAD', 'POST'])]
     public function __invoke(Request $request, SecurityActor $security, LocateHelpPage $locate, ReportPageError $report, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {

@@ -13,10 +13,12 @@ use Kadupul\Platform\Infrastructure\Symfony\LogPage;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /** clog.php's log viewer: Log Administration (realm 18) only. */
 final readonly class LogController
 {
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/logs', name: 'platform_logs', methods: ['GET', 'HEAD'])]
     public function __invoke(Request $request, LogPage $page): Response
     {

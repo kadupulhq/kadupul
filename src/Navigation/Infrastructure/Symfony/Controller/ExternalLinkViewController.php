@@ -17,6 +17,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Kadupul\Platform\Contract\InstallationPaths;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
@@ -24,6 +25,7 @@ use Twig\Environment;
 /** One External Link page: its own realm (10000 plus its ID) admits the viewer, guest sessions included. */
 final readonly class ExternalLinkViewController
 {
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/links/{id}/view', name: 'navigation_link_view', requirements: ['id' => '[1-9][0-9]{0,7}'], methods: ['GET', 'HEAD'])]
     public function __invoke(int $id, SecurityActor $security, AuthorizationCheckerInterface $authorization, ViewExternalLink $view, Environment $twig, TranslatorInterface $translator, InstallationPaths $paths): Response
     {

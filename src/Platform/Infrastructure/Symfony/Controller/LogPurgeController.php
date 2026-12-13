@@ -17,6 +17,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Csrf\CsrfToken;
@@ -29,6 +30,7 @@ final readonly class LogPurgeController
 {
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];
 
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/logs/purge', name: 'platform_log_purge', methods: ['GET', 'HEAD', 'POST'])]
     public function __invoke(Request $request, SecurityActor $security, AuthorizationCheckerInterface $authorization, LogPage $page, PurgeLog $purge, CsrfTokenManagerInterface $csrf, UrlGeneratorInterface $urls, Environment $twig, TranslatorInterface $translator): Response
     {
