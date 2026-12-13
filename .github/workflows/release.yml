@@ -109,10 +109,20 @@ jobs:
             --bundle kadupul-offline.tar.gz.sigstore.json \
             --source-digest "$GITHUB_SHA" --signer-digest "$GITHUB_SHA" \
             --signer-workflow kadupulhq/kadupul/.github/workflows/release.yml
+          # The image is signed by the shared workflow at the commit the release
+          # job pins. Read that pin from this workflow at the tagged commit, so
+          # a dependency update of the pin cannot leave a stale digest here.
+          signer_digest="$(gh api "repos/${GH_REPO}/contents/.github/workflows/release.yml?ref=${GITHUB_SHA}" --jq .content \
+            | base64 --decode \
+            | sed -nE 's#^ *uses: kadupulhq/\.github/\.github/workflows/release\.yml@([0-9a-f]{40})( .*)?$#\1#p')"
+          if [[ ! "$signer_digest" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Expected exactly one pinned shared release workflow in .github/workflows/release.yml." >&2
+            exit 1
+          fi
           gh attestation verify "oci://ghcr.io/${GH_REPO,,}:${RELEASE_TAG#v}" \
             --repo "$GH_REPO" \
             --source-digest "$GITHUB_SHA" \
-            --signer-digest 701fd2e1af15ff1dafa1d2225a33ad01e299d1ee \
+            --signer-digest "$signer_digest" \
             --signer-workflow kadupulhq/.github/.github/workflows/release.yml
       - name: Publish the verified draft
         env:
