@@ -2,7 +2,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Ask anything about installing, upgrading or running Kadupul. Report a vulnerability privately instead, as [SECURITY.md](https://github.com/kadupulhq/kadupul/blob/main/SECURITY.md) describes. If you already know it is a bug, open a bug report.
+        Ask anything about installing, upgrading or running Kadupul. Report a vulnerability privately instead, as [SECURITY.md](https://github.com/kadupulhq/kadupul/blob/main/SECURITY.md) describes. If you already know it is a bug, open a [bug report](https://github.com/kadupulhq/kadupul/issues/new/choose).
 
   - type: textarea
     id: question
