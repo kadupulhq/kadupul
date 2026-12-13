@@ -34,14 +34,15 @@ graph_display_forward(\Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage::
  * interpreted as a formula by spreadsheet applications, so such values are
  * prefixed with a single quote; embedded double-quotes are doubled.
  */
-function graph_xport_csv_cell($value) {
-	$value = (string) $value;
+function graph_xport_csv_cell($value)
+{
+    $value = (string) $value;
 
-	if ($value !== '' && in_array($value[0], array('=', '+', '-', '@', "\t", "\r"), true)) {
-		$value = "'" . $value;
-	}
+    if ($value !== '' && in_array($value[0], array('=', '+', '-', '@', "\t", "\r"), true)) {
+        $value = "'" . $value;
+    }
 
-	return str_replace('"', '""', $value);
+    return str_replace('"', '""', $value);
 }
 
 
@@ -80,10 +81,12 @@ function graph_export_read(int $actorId): array
         $graph_data_array['print_source'] = get_request_var('show_source');
     }
 
-    $graph_info = db_fetch_row_prepared('SELECT *
+    $graph_info = db_fetch_row_prepared(
+        'SELECT *
         FROM graph_templates_graph
         WHERE local_graph_id = ?',
-        array(get_request_var('local_graph_id')));
+        array(get_request_var('local_graph_id'))
+    );
 
     /* for bandwidth, NThPercentile */
     $xport_meta = array();
@@ -116,24 +119,24 @@ function graph_export_render($xport_array, array $xport_meta, $graph_info, bool 
 {
     if (is_array($xport_array) && isset($xport_array['meta']['start'])) {
         if (!$html) {
-            $output  = '"' . __('Title') . '","'          . graph_xport_csv_cell($xport_array['meta']['title_cache'])    . '"' . "\n";
+            $output  = '"' . __('Title') . '","' . graph_xport_csv_cell($xport_array['meta']['title_cache']) . '"' . "\n";
             $output .= '"' . __('Vertical Label') . '","' . graph_xport_csv_cell($xport_array['meta']['vertical_label']) . '"' . "\n";
 
-            $output .= '"' . __('Start Date') . '","'     . date('Y-m-d H:i:s', $xport_array['meta']['start']) . '"' . "\n";
-            $output .= '"' . __('End Date') . '","'       . date('Y-m-d H:i:s', ($xport_array['meta']['end'] == $xport_array['meta']['start']) ? $xport_array['meta']['start'] + $xport_array['meta']['step']*($xport_array['meta']['rows']-1) : $xport_array['meta']['end']) . '"' . "\n";
-            $output .= '"' . __('Step') . '","'           . $xport_array['meta']['step']                       . '"' . "\n";
-            $output .= '"' . __('Total Rows') . '","'     . $xport_array['meta']['rows']                       . '"' . "\n";
-            $output .= '"' . __('Graph ID') . '","'       . $xport_array['meta']['local_graph_id']             . '"' . "\n";
-            $output .= '"' . __('Host ID') . '","'        . $xport_array['meta']['host_id']                    . '"' . "\n";
+            $output .= '"' . __('Start Date') . '","' . date('Y-m-d H:i:s', $xport_array['meta']['start']) . '"' . "\n";
+            $output .= '"' . __('End Date') . '","' . date('Y-m-d H:i:s', ($xport_array['meta']['end'] == $xport_array['meta']['start']) ? $xport_array['meta']['start'] + $xport_array['meta']['step'] * ($xport_array['meta']['rows'] - 1) : $xport_array['meta']['end']) . '"' . "\n";
+            $output .= '"' . __('Step') . '","' . $xport_array['meta']['step'] . '"' . "\n";
+            $output .= '"' . __('Total Rows') . '","' . $xport_array['meta']['rows'] . '"' . "\n";
+            $output .= '"' . __('Graph ID') . '","' . $xport_array['meta']['local_graph_id'] . '"' . "\n";
+            $output .= '"' . __('Host ID') . '","' . $xport_array['meta']['host_id'] . '"' . "\n";
 
             if (isset($xport_meta['NthPercentile'])) {
-                foreach($xport_meta['NthPercentile'] as $item) {
+                foreach ($xport_meta['NthPercentile'] as $item) {
                     $output .= '"' . __('Nth Percentile') . '","' . $item['value'] . '","' . $item['format'] . '"' . "\n";
                 }
             }
 
             if (isset($xport_meta['Summation'])) {
-                foreach($xport_meta['Summation'] as $item) {
+                foreach ($xport_meta['Summation'] as $item) {
                     $output .= '"' . __('Summation') . '","' . $item['value'] . '","' . $item['format'] . '"' . "\n";
                 }
             }
@@ -176,7 +179,7 @@ function graph_export_render($xport_array, array $xport_meta, $graph_info, bool 
 
             print "<tr class='odd'>
                 <td class='left'>" . __('End Date') . "</td>
-                <td class='right'>" . date('Y-m-d H:i:s', ($xport_array['meta']['end'] == $xport_array['meta']['start']) ? $xport_array['meta']['start'] + $xport_array['meta']['step']*($xport_array['meta']['rows']-1) : $xport_array['meta']['end']) . "</td>
+                <td class='right'>" . date('Y-m-d H:i:s', ($xport_array['meta']['end'] == $xport_array['meta']['start']) ? $xport_array['meta']['start'] + $xport_array['meta']['step'] * ($xport_array['meta']['rows'] - 1) : $xport_array['meta']['end']) . "</td>
             </tr>\n";
 
             print "<tr class='even'>
@@ -195,13 +198,13 @@ function graph_export_render($xport_array, array $xport_meta, $graph_info, bool 
             </tr>\n";
 
             print "<tr class='odd'>
-                <td class='left'>"  . __('Host ID') . "</td>
+                <td class='left'>" . __('Host ID') . "</td>
                 <td class='right'>" . $xport_array['meta']['host_id'] . "</td>
             </tr>\n";
 
             $class = 'even';
             if (isset($xport_meta['NthPercentile'])) {
-                foreach($xport_meta['NthPercentile'] as $item) {
+                foreach ($xport_meta['NthPercentile'] as $item) {
                     if ($class == 'even') {
                         $class = 'odd';
                     } else {
@@ -216,7 +219,7 @@ function graph_export_render($xport_array, array $xport_meta, $graph_info, bool 
             }
 
             if (isset($xport_meta['Summation'])) {
-                foreach($xport_meta['Summation'] as $item) {
+                foreach ($xport_meta['Summation'] as $item) {
                     if ($class == 'even') {
                         $class = 'odd';
                     } else {
@@ -250,8 +253,8 @@ function graph_export_render($xport_array, array $xport_meta, $graph_info, bool 
         if (!$html) {
             $j = 0;
 
-            foreach($xport_array['data'] as $row) {
-                $data = '"' . date('Y-m-d H:i:s', (isset($row['timestamp']) ? $row['timestamp'] : $xport_array['meta']['start'] + $j*$xport_array['meta']['step'])) . '"';
+            foreach ($xport_array['data'] as $row) {
+                $data = '"' . date('Y-m-d H:i:s', (isset($row['timestamp']) ? $row['timestamp'] : $xport_array['meta']['start'] + $j * $xport_array['meta']['step'])) . '"';
 
                 for ($i = 1; $i <= $xport_array['meta']['columns']; $i++) {
                     $data .= ',"' . $row['col' . $i] . '"';
@@ -267,18 +270,18 @@ function graph_export_render($xport_array, array $xport_meta, $graph_info, bool 
         } else {
             $j = 0;
 
-            foreach($xport_array['data'] as $row) {
-                print "<tr><td class='left'>" . date('Y-m-d H:i:s', (isset($row['timestamp']) ? $row['timestamp'] : $xport_array['meta']['start'] + $j*$xport_array['meta']['step'])) . "</td>";
+            foreach ($xport_array['data'] as $row) {
+                print "<tr><td class='left'>" . date('Y-m-d H:i:s', (isset($row['timestamp']) ? $row['timestamp'] : $xport_array['meta']['start'] + $j * $xport_array['meta']['step'])) . "</td>";
 
                 for ($i = 1; $i <= $xport_array['meta']['columns']; $i++) {
-                    $row_data = floatval($row['col'. $i]);
+                    $row_data = floatval($row['col' . $i]);
 
                     if ($row_data > 1) {
                         $row_data = trim(number_format_i18n(round($row_data, 3), 2, $graph_info['base_value']));
-                    } elseif($row_data == 0) {
+                    } elseif ($row_data == 0) {
                         $row_data = '-';
 
-                        if (!is_numeric($row['col'.$i])) {
+                        if (!is_numeric($row['col' . $i])) {
                             $row_data .= '(unexpected: ' . html_escape($row['col' . $i]) . ')';
                         }
                     } elseif (is_numeric($row_data)) {
