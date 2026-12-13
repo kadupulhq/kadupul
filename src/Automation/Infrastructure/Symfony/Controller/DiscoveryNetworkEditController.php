@@ -83,19 +83,17 @@ final class DiscoveryNetworkEditController
             'action' => $network === null ? $urls->generate('automation_network_create') : $urls->generate('automation_network_edit', ['id' => $network->id]),
             'csrf_token_id' => $network === null ? 'automation_network_create' : 'automation_network_edit',
         ]);
-        $outcome = AutomationEditSubmission::handle($request, $form, static fn(string $message, array $parameters): string => $translator->trans($message, $parameters, self::DOMAIN), [
+        return AutomationEditSubmission::respond($request, $twig, ['template' => 'automation/discovery_network_edit.html.twig', 'context' => ['network' => $network]], $form, static fn(string $message, array $parameters): string => $translator->trans($message, $parameters, self::DOMAIN), [
             'unexpected' => $translator->trans('Unexpected fields were submitted.', [], self::DOMAIN),
             'denied' => $translator->trans('Access denied.', [], self::DOMAIN),
             'uncertain' => $translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN),
         ], function (array $data) use ($actorId, $network, $store, $urls): Response {
             $change = new DiscoveryNetworkChange(array_diff_key($data, ['revision' => true]));
-            $saved = $store->save($actorId, $network?->id, $change, $network === null ? null : (is_string($data['revision'] ?? null) ? $data['revision'] : ''));
             // Legacy returned to the network after saving.
-            return new RedirectResponse($urls->generate('automation_network_edit', ['id' => $saved, 'saved' => 1]), 303, self::HEADERS);
+            return new RedirectResponse($urls->generate('automation_network_edit', [
+                'id' => $store->save($actorId, $network?->id, $change, AutomationEditSubmission::revision($data, $network !== null)),
+                'saved' => 1,
+            ]), 303, self::HEADERS);
         });
-        if ($outcome instanceof Response) {
-            return $outcome;
-        }
-        return AutomationEditSubmission::page($request, $twig, 'automation/discovery_network_edit.html.twig', ['network' => $network], $form, $outcome);
     }
 }

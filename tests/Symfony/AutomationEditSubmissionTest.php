@@ -84,6 +84,31 @@ final class AutomationEditSubmissionTest extends TestCase
         self::assertSame([422, ''], [$head->getStatusCode(), $head->getContent()]);
     }
 
+    public function testRespondingSendsTheSaveRedirectOrShowsThePageWithTheOutcomeStatus(): void
+    {
+        $twig = new Environment(new ArrayLoader(['edit.html.twig' => '{{ rule }}|{{ form.vars.valid ? "valid" : "invalid" }}']));
+        $page = ['template' => 'edit.html.twig', 'context' => ['rule' => 'Traffic']];
+        $form = fn(): FormInterface => $this->handle(Request::create('/edit'), static fn(array $data): Response => new Response())[1];
+        $translate = static fn(string $message, array $parameters): string => $message;
+
+        $saved = AutomationEditSubmission::respond($this->post(['name' => 'x']), $twig, $page, $form(), $translate, self::MESSAGES, static fn(array $data): Response => new RedirectResponse('/edit/7', 303));
+        self::assertSame([303, '/edit/7'], [$saved->getStatusCode(), $saved->headers->get('Location')]);
+
+        $shown = AutomationEditSubmission::respond(Request::create('/edit'), $twig, $page, $form(), $translate, self::MESSAGES, static fn(array $data): never => throw new \LogicException('Nothing was submitted.'));
+        self::assertSame([200, 'Traffic|valid'], [$shown->getStatusCode(), $shown->getContent()]);
+
+        $stale = AutomationEditSubmission::respond($this->post(['name' => 'x']), $twig, $page, $form(), $translate, self::MESSAGES, static fn(array $data): never => throw new \InvalidArgumentException('The rule changed since you opened this form.'));
+        self::assertSame([409, 'Traffic|invalid'], [$stale->getStatusCode(), $stale->getContent()]);
+    }
+
+    public function testARevisionIsAbsentForANewRecordAndNeverMatchesWhenTheFieldIsMissing(): void
+    {
+        self::assertNull(AutomationEditSubmission::revision(['revision' => 'abc'], false));
+        self::assertSame('abc', AutomationEditSubmission::revision(['revision' => 'abc'], true));
+        self::assertSame('', AutomationEditSubmission::revision([], true));
+        self::assertSame('', AutomationEditSubmission::revision(['revision' => ['abc']], true));
+    }
+
     public function testAFormWithoutArrayDataIsRefused(): void
     {
         $form = $this->createMock(FormInterface::class);

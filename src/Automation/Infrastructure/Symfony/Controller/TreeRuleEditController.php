@@ -86,7 +86,7 @@ final class TreeRuleEditController
             'action' => $rule === null ? $urls->generate('automation_tree_rule_create') : $urls->generate('automation_tree_rule_edit', ['id' => $rule->id]),
             'csrf_token_id' => $rule === null ? 'automation_tree_rule_create' : 'automation_tree_rule_edit',
         ]);
-        $outcome = AutomationEditSubmission::handle($request, $form, static fn(string $message, array $parameters): string => $translator->trans($message, $parameters, self::DOMAIN), [
+        return AutomationEditSubmission::respond($request, $twig, ['template' => 'automation/tree_rule_edit.html.twig', 'context' => ['rule' => $rule]], $form, static fn(string $message, array $parameters): string => $translator->trans($message, $parameters, self::DOMAIN), [
             'unexpected' => $translator->trans('Unexpected fields were submitted.', [], self::DOMAIN),
             'denied' => $translator->trans('Access denied.', [], self::DOMAIN),
             'uncertain' => $translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN),
@@ -100,14 +100,12 @@ final class TreeRuleEditController
                 ($data['enabled'] ?? false) === true,
                 ($data['remove_graph_criteria'] ?? false) === true,
             );
-            $saved = $store->save($actorId, $rule?->id, $change, $rule === null ? null : (is_string($data['revision'] ?? null) ? $data['revision'] : ''));
             // Legacy returned to the rule after saving.
-            return new RedirectResponse($urls->generate('automation_tree_rule_edit', ['id' => $saved, 'saved' => 1]), 303, self::HEADERS);
+            return new RedirectResponse($urls->generate('automation_tree_rule_edit', [
+                'id' => $store->save($actorId, $rule?->id, $change, AutomationEditSubmission::revision($data, $rule !== null)),
+                'saved' => 1,
+            ]), 303, self::HEADERS);
         });
-        if ($outcome instanceof Response) {
-            return $outcome;
-        }
-        return AutomationEditSubmission::page($request, $twig, 'automation/tree_rule_edit.html.twig', ['rule' => $rule], $form, $outcome);
     }
 
     /** @param array<string, mixed> $data */

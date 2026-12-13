@@ -81,6 +81,37 @@ final class AutomationEditSubmission
     }
 
     /**
+     * Handle the submission, then send the save's redirect or show the page again.
+     *
+     * @template T
+     * @param array{template: string, context: array<string, mixed>} $page
+     * @param FormInterface<T> $form
+     * @param \Closure(string, array<string, string>): string $translate
+     * @param array{unexpected: string, denied: string, uncertain: string} $messages
+     * @param callable(array<string, mixed>): Response $save
+     */
+    public static function respond(Request $request, Environment $twig, array $page, FormInterface $form, \Closure $translate, array $messages, callable $save): Response
+    {
+        $outcome = self::handle($request, $form, $translate, $messages, $save);
+
+        return $outcome instanceof Response ? $outcome : self::page($request, $twig, $page['template'], $page['context'], $form, $outcome);
+    }
+
+    /**
+     * The revision a save compares: none for a new record, and an empty one, which never matches, when the field is missing.
+     *
+     * @param array<string, mixed> $data
+     */
+    public static function revision(array $data, bool $existing): ?string
+    {
+        if (!$existing) {
+            return null;
+        }
+
+        return is_string($data['revision'] ?? null) ? $data['revision'] : '';
+    }
+
+    /**
      * @template T
      * @param FormInterface<T> $form
      * @return array<string, mixed>
