@@ -9,9 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Automation\Infrastructure\Persistence;
 
-use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\GraphRuleStore;
@@ -20,7 +18,6 @@ use Kadupul\Automation\Domain\GraphRuleChange;
 use Kadupul\Automation\Domain\GraphRuleRejected;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\LegacyConfiguration;
-use Kadupul\Platform\Infrastructure\Persistence\AuditedPrimaryWrite;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
@@ -35,21 +32,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 #[AsAlias(GraphRuleStore::class)]
 final readonly class DbalGraphRuleStore implements GraphRuleStore
 {
-    // Every table a write changes or locks, with the permission tables the actor recheck reads.
-    private const array WRITE_TABLES = ['automation_graph_rules', 'automation_graph_rule_items', 'automation_match_rule_items', 'snmp_query', 'snmp_query_graph',
-        'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_realm', 'user_auth_group_members', 'settings'];
-    private const string STALE = 'The graph rule changed since you opened this form. Reload before saving.';
-    private const string SELECTION_INVALID = 'Invalid Graph Rule selection.';
-    private const string SELECTION_MISSING = 'One or more selected Graph Rules no longer exist.';
-    /** automation_graph_rules.id is an unsigned mediumint column. */
-    private const int MAX_ID = 16777215;
-    /** AUTOMATION_RULE_TYPE_GRAPH_MATCH: a graph rule's Device Selection Criteria. */
-    private const int GRAPH_MATCH = 1;
-    // Every criteria column except the item's own ID and its rule.
-    private const array RULE_ITEM_COLUMNS = ['sequence', 'operation', 'field', 'operator', 'pattern'];
-    private const array MATCH_ITEM_COLUMNS = ['rule_type', 'sequence', 'operation', 'field', 'operator', 'pattern'];
-
-    private AuditedPrimaryWrite $writes;
+    private DbalAutomationRuleRows $rows;
 
     public function __construct(
         #[Autowire(service: 'doctrine.dbal.web_connection')]
@@ -58,18 +41,7 @@ final readonly class DbalGraphRuleStore implements GraphRuleStore
         AuditTrail $audit,
         LegacyConfiguration $configuration,
     ) {
-        // Graph Rules share the automation realm, so the Device Rules recheck applies unchanged.
-        $this->writes = new AuditedPrimaryWrite(
-            $database,
-            $audit,
-            $configuration,
-            $access->assertCurrent(...),
-            self::WRITE_TABLES,
-            'Graph Rule',
-            'Graph Rules',
-            'automation.graph_rule',
-            'automation_graph_rule'
-        );
+        $this->rows = DbalAutomationRuleRows::create(AutomationRuleKind::Graph, $database, $access, $audit, $configuration, ['snmp_query', 'snmp_query_graph']);
     }
 
     public function choices(): array
@@ -87,7 +59,7 @@ final readonly class DbalGraphRuleStore implements GraphRuleStore
 
     public function find(int $id): ?GraphRule
     {
-        $row = $this->database->fetchAssociative('SELECT ' . implode(', ', GraphRule::COLUMNS) . ' FROM automation_graph_rules WHERE id = ?', [$id]);
+        $row = $this->rows->find($id);
         if ($row === false) {
             return null;
         }
@@ -100,7 +72,7 @@ final readonly class DbalGraphRuleStore implements GraphRuleStore
             return [];
         }
         $rules = [];
-        foreach ($this->database->fetchAllAssociative('SELECT ' . implode(', ', GraphRule::COLUMNS) . ' FROM automation_graph_rules WHERE id IN (?) ORDER BY id', [$ids], [ArrayParameterType::INTEGER]) as $row) {
+        foreach ($this->rows->findAll($ids) as $row) {
             $rules[self::int($row['id'])] = self::rule($row);
         }
         return $rules;
@@ -108,24 +80,13 @@ final readonly class DbalGraphRuleStore implements GraphRuleStore
 
     public function save(int $actorId, ?int $id, GraphRuleChange $change, ?string $revision): int
     {
-        return $this->writes->run($actorId, $id === null ? 'create' : 'edit', 'automation_graph_rule', function () use ($id, $change, $revision): int {
+        return $this->rows->write($actorId, $id === null ? 'create' : 'edit', function () use ($id, $change, $revision): int {
             $this->assertGraphType($change);
             if ($id === null) {
                 $this->database->insert('automation_graph_rules', $change->columns());
-                $created = (int) $this->database->lastInsertId();
-                if ($created < 1) {
-                    throw new \RuntimeException('Graph rule creation was not confirmed.');
-                }
-                return $created;
+                return $this->rows->insertedId('Graph rule creation was not confirmed.');
             }
-            $lock = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' FOR UPDATE' : '';
-            $row = $this->database->fetchAssociative('SELECT ' . implode(', ', GraphRule::COLUMNS) . ' FROM automation_graph_rules WHERE id = ?' . $lock, [$id]);
-            if ($row === false) {
-                throw new \InvalidArgumentException('Graph rule not found.');
-            }
-            if ($revision === null || !hash_equals(GraphRule::revisionOf($row), $revision)) {
-                throw new \InvalidArgumentException(self::STALE);
-            }
+            $this->rows->lockForEdit($id, $revision);
             $this->database->update('automation_graph_rules', $change->columns(), ['id' => $id]);
             return $id;
         });
@@ -133,109 +94,28 @@ final readonly class DbalGraphRuleStore implements GraphRuleStore
 
     public function deleteRules(int $actorId, array $ids, array $revisions): void
     {
-        AuditedPrimaryWrite::assertSelection($ids, $revisions, self::MAX_SELECTION, self::MAX_ID, self::SELECTION_INVALID, self::STALE);
-        $this->writes->run($actorId, 'delete', 'automation_graph_rule', function () use ($ids, $revisions): void {
-            $this->lockRules($ids, $revisions);
-            // The legacy bulk delete removed every match item with these rule IDs, a tree
-            // rule's too; only this rule type's items belong to a graph rule.
-            $this->database->executeStatement(
-                'DELETE FROM automation_match_rule_items WHERE rule_id IN (?) AND rule_type = ?',
-                [$ids, self::GRAPH_MATCH],
-                [ArrayParameterType::INTEGER, ParameterType::INTEGER],
-            );
-            $this->database->executeStatement('DELETE FROM automation_graph_rule_items WHERE rule_id IN (?)', [$ids], [ArrayParameterType::INTEGER]);
-            if ($this->database->executeStatement('DELETE FROM automation_graph_rules WHERE id IN (?)', [$ids], [ArrayParameterType::INTEGER]) !== count($ids)) {
-                throw new \RuntimeException('Graph Rule deletion was not confirmed.');
-            }
-        });
+        $this->rows->deleteRules($actorId, $ids, $revisions);
     }
 
     public function duplicateRules(int $actorId, array $ids, array $revisions, string $nameFormat): void
     {
-        AuditedPrimaryWrite::assertSelection($ids, $revisions, self::MAX_SELECTION, self::MAX_ID, self::SELECTION_INVALID, self::STALE);
+        $this->rows->assertSelection($ids, $revisions);
         // Refuse a malformed format before the transaction; the names it produces are checked under the lock.
         GraphRule::copyName($nameFormat, 'x');
-        $this->writes->run($actorId, 'duplicate', 'automation_graph_rule', function () use ($ids, $revisions, $nameFormat): void {
-            $copies = [];
-            foreach ($this->lockRules($ids, $revisions) as $id => $row) {
-                $copies[$id] = [
-                    'name' => GraphRule::copyName($nameFormat, self::text($row['name'])),
-                    'snmp_query_id' => self::int($row['snmp_query_id']),
-                    'graph_type_id' => self::int($row['graph_type_id']),
-                    // As on the legacy page, no copy takes action before it is reviewed.
-                    'enabled' => '',
-                ];
-            }
-            $pairs = [];
-            foreach ($copies as $id => $columns) {
-                // One insert per copy: the new ID is only reliable for a single-row insert.
-                $this->database->insert('automation_graph_rules', $columns);
-                $copy = (int) $this->database->lastInsertId();
-                if ($copy < 1) {
-                    throw new \RuntimeException('Graph Rule duplication was not confirmed.');
-                }
-                array_push($pairs, $id, $copy);
-            }
-            // Each kind of criteria is copied for every selected rule by one statement.
-            $map = implode(' UNION ALL ', array_fill(0, count($copies), 'SELECT ? AS source, ? AS copy'));
-            $types = array_fill(0, count($pairs), ParameterType::INTEGER);
-            $this->database->executeStatement(
-                'INSERT INTO automation_match_rule_items (rule_id, ' . implode(', ', self::MATCH_ITEM_COLUMNS) . ')
-                SELECT copies.copy, items.' . implode(', items.', self::MATCH_ITEM_COLUMNS) . "
-                FROM automation_match_rule_items items INNER JOIN ($map) copies ON copies.source = items.rule_id
-                WHERE items.rule_type = ?
-                ORDER BY items.rule_id, items.sequence, items.id",
-                [...$pairs, self::GRAPH_MATCH],
-                [...$types, ParameterType::INTEGER],
-            );
-            $this->database->executeStatement(
-                'INSERT INTO automation_graph_rule_items (rule_id, ' . implode(', ', self::RULE_ITEM_COLUMNS) . ')
-                SELECT copies.copy, items.' . implode(', items.', self::RULE_ITEM_COLUMNS) . "
-                FROM automation_graph_rule_items items INNER JOIN ($map) copies ON copies.source = items.rule_id
-                ORDER BY items.rule_id, items.sequence, items.id",
-                $pairs,
-                $types,
-            );
+        $this->rows->duplicateRules($actorId, $ids, $revisions, function (array $row) use ($nameFormat): void {
+            $this->database->insert('automation_graph_rules', [
+                'name' => GraphRule::copyName($nameFormat, self::text($row['name'])),
+                'snmp_query_id' => self::int($row['snmp_query_id']),
+                'graph_type_id' => self::int($row['graph_type_id']),
+                // As on the legacy page, no copy takes action before it is reviewed.
+                'enabled' => '',
+            ]);
         });
     }
 
     public function setEnabled(int $actorId, array $ids, array $revisions, bool $enabled): void
     {
-        AuditedPrimaryWrite::assertSelection($ids, $revisions, self::MAX_SELECTION, self::MAX_ID, self::SELECTION_INVALID, self::STALE);
-        $this->writes->run($actorId, $enabled ? 'enable' : 'disable', 'automation_graph_rule', function () use ($ids, $revisions, $enabled): void {
-            $this->lockRules($ids, $revisions);
-            // The legacy values: 'on' and the empty string. Every row is locked and
-            // present, so a rule that already had the value is not an error.
-            $this->database->executeStatement(
-                'UPDATE automation_graph_rules SET enabled = ? WHERE id IN (?)',
-                [$enabled ? 'on' : '', $ids],
-                [ParameterType::STRING, ArrayParameterType::INTEGER],
-            );
-        });
-    }
-
-    /**
-     * Lock the selected rules in ID order and compare each with the revision the form showed.
-     *
-     * @param non-empty-list<int> $ids
-     * @param array<int, string> $revisions
-     * @return array<int, array<string, mixed>> ID => stored row
-     */
-    private function lockRules(array $ids, array $revisions): array
-    {
-        $lock = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' FOR UPDATE' : '';
-        $rows = [];
-        foreach ($this->database->fetchAllAssociative('SELECT ' . implode(', ', GraphRule::COLUMNS) . ' FROM automation_graph_rules WHERE id IN (?) ORDER BY id' . $lock, [$ids], [ArrayParameterType::INTEGER]) as $row) {
-            $id = self::int($row['id']);
-            if (!hash_equals(GraphRule::revisionOf($row), $revisions[$id] ?? '')) {
-                throw new \InvalidArgumentException(self::STALE);
-            }
-            $rows[$id] = $row;
-        }
-        if (count($rows) !== count($ids)) {
-            throw new \InvalidArgumentException(self::SELECTION_MISSING);
-        }
-        return $rows;
+        $this->rows->setEnabled($actorId, $ids, $revisions, $enabled);
     }
 
     /** @param array<string, mixed> $row */
