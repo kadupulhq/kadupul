@@ -14,12 +14,14 @@ use Kadupul\Graphing\Infrastructure\Legacy\NativeGraphPageResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Twig\Environment;
 
 final class GraphViewController
 {
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];
 
+    #[IsGranted('KADUPUL_NATIVE_GRAPH_PAGE', subject: 'request')]
     #[Route('/graphing/browser', name: 'graphing_browser', methods: ['GET', 'HEAD', 'POST'])]
     public function __invoke(Request $request, Environment $twig): Response
     {

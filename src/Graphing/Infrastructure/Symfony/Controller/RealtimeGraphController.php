@@ -15,12 +15,14 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Twig\Environment;
 
 final class RealtimeGraphController
 {
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];
 
+    #[IsGranted('KADUPUL_NATIVE_GRAPH_PAGE', subject: 'request')]
     #[Route('/graphing/viewer/realtime', name: 'graphing_viewer_realtime', methods: ['GET', 'HEAD', 'POST'])]
     public function __invoke(Request $request, Environment $twig): Response
     {
