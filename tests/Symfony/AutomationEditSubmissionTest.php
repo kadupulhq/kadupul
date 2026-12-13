@@ -9,12 +9,9 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
-use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\GraphRuleRejected;
 use Kadupul\Automation\Infrastructure\Symfony\AutomationEditSubmission;
-use Kadupul\IdentityAccess\Contract\Actor;
-use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -71,38 +68,6 @@ final class AutomationEditSubmissionTest extends TestCase
         // Any other failure leaves the outcome unknown: the page says so and never reports success.
         [$outcome, $form] = $this->handle($this->post(['name' => 'x']), static fn(array $data): Response => throw new \RuntimeException('connection lost'));
         self::assertSame([502, ['uncertain!']], [$outcome, self::errors($form)]);
-    }
-
-    public function testLoadingStopsAtTheFirstRefusalAndOtherwiseReturnsTheActorWithWhatWasLoaded(): void
-    {
-        $messages = ['denied' => 'denied!', 'unavailable' => 'unavailable!'];
-        $never = static fn(): never => throw new \LogicException('Nothing is loaded for a refused actor.');
-        $console = fn(?Actor $actor): ConsoleAccess => $this->createConfiguredStub(ConsoleAccess::class, ['consoleActor' => $actor]);
-        $access = $this->createStub(AutomationTemplateAccess::class);
-        $access->method('authorize')->willReturn(new Actor(42, 'operator'));
-
-        $signedOut = AutomationEditSubmission::load($console(null), $access, $messages, $never);
-        self::assertInstanceOf(Response::class, $signedOut);
-        self::assertSame([401, 'denied!'], [$signedOut->getStatusCode(), $signedOut->getContent()]);
-
-        foreach ([[false, 403], [true, 401]] as [$unauthenticated, $status]) {
-            $refusing = $this->createStub(AutomationTemplateAccess::class);
-            $refusing->method('authorize')->willThrowException(new AutomationTemplateAccessDenied($unauthenticated));
-            $refused = AutomationEditSubmission::load($console(new Actor(42, 'operator')), $refusing, $messages, $never);
-            self::assertInstanceOf(Response::class, $refused);
-            self::assertSame([$status, 'denied!'], [$refused->getStatusCode(), $refused->getContent()]);
-        }
-
-        // A store that rechecks the actor refuses the same way as the access check.
-        $revoked = AutomationEditSubmission::load($console(new Actor(42, 'operator')), $access, $messages, static fn(): never => throw new AutomationTemplateAccessDenied());
-        self::assertInstanceOf(Response::class, $revoked);
-        self::assertSame([403, 'denied!'], [$revoked->getStatusCode(), $revoked->getContent()]);
-
-        $failed = AutomationEditSubmission::load($console(new Actor(42, 'operator')), $access, $messages, static fn(): never => throw new \RuntimeException('connection lost'));
-        self::assertInstanceOf(Response::class, $failed);
-        self::assertSame([502, 'unavailable!', 'no-store, private'], [$failed->getStatusCode(), $failed->getContent(), $failed->headers->get('Cache-Control')]);
-
-        self::assertSame([42, ['rule' => 7]], AutomationEditSubmission::load($console(new Actor(42, 'operator')), $access, $messages, static fn(): array => ['rule' => 7]));
     }
 
     public function testThePageRendersItsFormAndSavedFlagAndHeadGetsNoBody(): void

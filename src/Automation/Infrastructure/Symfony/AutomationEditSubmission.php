@@ -9,10 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\Automation\Infrastructure\Symfony;
 
-use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\EditRejected;
-use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -23,30 +21,6 @@ use Twig\Environment;
 final class AutomationEditSubmission
 {
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];
-
-    /**
-     * Authorize the actor, then load what the page edits.
-     *
-     * @template T
-     * @param array{denied: string, unavailable: string} $messages the page's own translations
-     * @param callable(): T $load
-     * @return Response|array{int, T} the refusal to send, or the actor's ID and what was loaded
-     */
-    public static function load(ConsoleAccess $console, AutomationTemplateAccess $access, array $messages, callable $load): Response|array
-    {
-        if ($console->consoleActor() === null) {
-            return new Response($messages['denied'], 401, self::HEADERS);
-        }
-        try {
-            $actor = $access->authorize();
-
-            return [$actor->id, $load()];
-        } catch (AutomationTemplateAccessDenied $error) {
-            return new Response($messages['denied'], $error->unauthenticated ? 401 : 403, self::HEADERS);
-        } catch (\Throwable) {
-            return new Response($messages['unavailable'], 502, self::HEADERS);
-        }
-    }
 
     /**
      * The edit page with its form, or an empty body for HEAD.

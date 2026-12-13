@@ -11,6 +11,7 @@ namespace Kadupul\Automation\Infrastructure\Symfony\Controller;
 
 use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\TreeRuleStore;
+use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\TreeRule;
 use Kadupul\Automation\Domain\TreeRuleChange;
 use Kadupul\Automation\Infrastructure\Symfony\Form\TreeRuleType;
@@ -34,30 +35,41 @@ final class TreeRuleEditController
     #[Route('/automation/tree-rules/new', name: 'automation_tree_rule_create', methods: ['GET', 'HEAD', 'POST'])]
     public function create(Request $request, ConsoleAccess $console, AutomationTemplateAccess $access, TreeRuleStore $store, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
-        $loaded = AutomationEditSubmission::load($console, $access, self::messages($translator), $store->choices(...));
-        if ($loaded instanceof Response) {
-            return $loaded;
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], self::DOMAIN), 401, self::HEADERS);
         }
-        [$actorId, $choices] = $loaded;
-        return $this->edit($actorId, null, ['name' => '', 'tree_id' => array_key_first($choices['trees']), 'tree_item_id' => 0, 'leaf_type' => 2, 'host_grouping_type' => 1, 'enabled' => false], $choices, $request, $store, $forms, $twig, $urls, $translator);
+        try {
+            $actor = $access->authorize();
+            $choices = $store->choices();
+        } catch (AutomationTemplateAccessDenied $error) {
+            return new Response($translator->trans('Access denied.', [], self::DOMAIN), $error->unauthenticated ? 401 : 403, self::HEADERS);
+        } catch (\Throwable) {
+            return new Response($translator->trans('Unable to load the tree rule. Reload before retrying.', [], self::DOMAIN), 502, self::HEADERS);
+        }
+        return $this->edit($actor->id, null, ['name' => '', 'tree_id' => array_key_first($choices['trees']), 'tree_item_id' => 0, 'leaf_type' => 2, 'host_grouping_type' => 1, 'enabled' => false], $choices, $request, $store, $forms, $twig, $urls, $translator);
     }
 
     #[Route('/automation/tree-rules/{id}/edit', name: 'automation_tree_rule_edit', requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD', 'POST'])]
     public function update(int $id, Request $request, ConsoleAccess $console, AutomationTemplateAccess $access, TreeRuleStore $store, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
-        $loaded = AutomationEditSubmission::load($console, $access, self::messages($translator), static function () use ($store, $id): array {
-            $rule = $store->find($id);
-
-            return [$rule, $rule === null ? null : $store->choices()];
-        });
-        if ($loaded instanceof Response) {
-            return $loaded;
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], self::DOMAIN), 401, self::HEADERS);
         }
-        [$actorId, [$rule, $choices]] = $loaded;
+        try {
+            $actor = $access->authorize();
+            $rule = $store->find($id);
+            $choices = $rule === null ? null : $store->choices();
+        } catch (AutomationTemplateAccessDenied $error) {
+            return new Response($translator->trans('Access denied.', [], self::DOMAIN), $error->unauthenticated ? 401 : 403, self::HEADERS);
+        } catch (\Throwable) {
+            return new Response($translator->trans('Unable to load the tree rule. Reload before retrying.', [], self::DOMAIN), 502, self::HEADERS);
+        }
         if ($rule === null) {
             return new Response($translator->trans('Tree rule not found.', [], self::DOMAIN), 404, self::HEADERS);
         }
-        return $this->edit($actorId, $rule, ['name' => $rule->name, 'tree_id' => $rule->treeId, 'tree_item_id' => $rule->treeItemId, 'leaf_type' => $rule->leafType,
+        return $this->edit($actor->id, $rule, ['name' => $rule->name, 'tree_id' => $rule->treeId, 'tree_item_id' => $rule->treeItemId, 'leaf_type' => $rule->leafType,
             'host_grouping_type' => $rule->hostGroupingType, 'enabled' => $rule->enabled, 'remove_graph_criteria' => false], $choices, $request, $store, $forms, $twig, $urls, $translator);
     }
 
@@ -74,7 +86,11 @@ final class TreeRuleEditController
             'action' => $rule === null ? $urls->generate('automation_tree_rule_create') : $urls->generate('automation_tree_rule_edit', ['id' => $rule->id]),
             'csrf_token_id' => $rule === null ? 'automation_tree_rule_create' : 'automation_tree_rule_edit',
         ]);
-        $outcome = AutomationEditSubmission::handle($request, $form, static fn(string $message, array $parameters): string => $translator->trans($message, $parameters, self::DOMAIN), self::messages($translator), function (array $data) use ($actorId, $rule, $store, $urls): Response {
+        $outcome = AutomationEditSubmission::handle($request, $form, static fn(string $message, array $parameters): string => $translator->trans($message, $parameters, self::DOMAIN), [
+            'unexpected' => $translator->trans('Unexpected fields were submitted.', [], self::DOMAIN),
+            'denied' => $translator->trans('Access denied.', [], self::DOMAIN),
+            'uncertain' => $translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN),
+        ], function (array $data) use ($actorId, $rule, $store, $urls): Response {
             $change = new TreeRuleChange(
                 is_string($data['name'] ?? null) ? $data['name'] : '',
                 self::int($data, 'tree_id'),
@@ -99,16 +115,5 @@ final class TreeRuleEditController
     {
         // An unselected choice is null; the domain refuses it on its field.
         return is_int($data[$field] ?? null) ? $data[$field] : -1;
-    }
-
-    /** @return array{unexpected: string, denied: string, uncertain: string, unavailable: string} this page's fixed messages, in its own domain */
-    private static function messages(TranslatorInterface $translator): array
-    {
-        return [
-            'unexpected' => $translator->trans('Unexpected fields were submitted.', [], self::DOMAIN),
-            'denied' => $translator->trans('Access denied.', [], self::DOMAIN),
-            'uncertain' => $translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN),
-            'unavailable' => $translator->trans('Unable to load the tree rule. Reload before retrying.', [], self::DOMAIN),
-        ];
     }
 }

@@ -11,6 +11,7 @@ namespace Kadupul\Automation\Infrastructure\Symfony\Controller;
 
 use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\GraphRuleStore;
+use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\GraphRule;
 use Kadupul\Automation\Domain\GraphRuleChange;
 use Kadupul\Automation\Infrastructure\Symfony\Form\GraphRuleType;
@@ -34,30 +35,41 @@ final class GraphRuleEditController
     #[Route('/automation/graph-rules/new', name: 'automation_graph_rule_create', methods: ['GET', 'HEAD', 'POST'])]
     public function create(Request $request, ConsoleAccess $console, AutomationTemplateAccess $access, GraphRuleStore $store, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
-        $loaded = AutomationEditSubmission::load($console, $access, self::messages($translator), $store->choices(...));
-        if ($loaded instanceof Response) {
-            return $loaded;
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], self::DOMAIN), 401, self::HEADERS);
         }
-        [$actorId, $choices] = $loaded;
-        return $this->edit($actorId, null, ['name' => '', 'snmp_query_id' => array_key_first($choices['queries']), 'graph_type_id' => null, 'enabled' => false], $choices, $request, $store, $forms, $twig, $urls, $translator);
+        try {
+            $actor = $access->authorize();
+            $choices = $store->choices();
+        } catch (AutomationTemplateAccessDenied $error) {
+            return new Response($translator->trans('Access denied.', [], self::DOMAIN), $error->unauthenticated ? 401 : 403, self::HEADERS);
+        } catch (\Throwable) {
+            return new Response($translator->trans('Unable to load the graph rule. Reload before retrying.', [], self::DOMAIN), 502, self::HEADERS);
+        }
+        return $this->edit($actor->id, null, ['name' => '', 'snmp_query_id' => array_key_first($choices['queries']), 'graph_type_id' => null, 'enabled' => false], $choices, $request, $store, $forms, $twig, $urls, $translator);
     }
 
     #[Route('/automation/graph-rules/{id}/edit', name: 'automation_graph_rule_edit', requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD', 'POST'])]
     public function update(int $id, Request $request, ConsoleAccess $console, AutomationTemplateAccess $access, GraphRuleStore $store, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
-        $loaded = AutomationEditSubmission::load($console, $access, self::messages($translator), static function () use ($store, $id): array {
-            $rule = $store->find($id);
-
-            return [$rule, $rule === null ? null : $store->choices()];
-        });
-        if ($loaded instanceof Response) {
-            return $loaded;
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], self::DOMAIN), 401, self::HEADERS);
         }
-        [$actorId, [$rule, $choices]] = $loaded;
+        try {
+            $actor = $access->authorize();
+            $rule = $store->find($id);
+            $choices = $rule === null ? null : $store->choices();
+        } catch (AutomationTemplateAccessDenied $error) {
+            return new Response($translator->trans('Access denied.', [], self::DOMAIN), $error->unauthenticated ? 401 : 403, self::HEADERS);
+        } catch (\Throwable) {
+            return new Response($translator->trans('Unable to load the graph rule. Reload before retrying.', [], self::DOMAIN), 502, self::HEADERS);
+        }
         if ($rule === null) {
             return new Response($translator->trans('Graph rule not found.', [], self::DOMAIN), 404, self::HEADERS);
         }
-        return $this->edit($actorId, $rule, ['name' => $rule->name, 'snmp_query_id' => $rule->snmpQueryId, 'graph_type_id' => $rule->graphTypeId, 'enabled' => $rule->enabled], $choices, $request, $store, $forms, $twig, $urls, $translator);
+        return $this->edit($actor->id, $rule, ['name' => $rule->name, 'snmp_query_id' => $rule->snmpQueryId, 'graph_type_id' => $rule->graphTypeId, 'enabled' => $rule->enabled], $choices, $request, $store, $forms, $twig, $urls, $translator);
     }
 
     /**
@@ -72,7 +84,11 @@ final class GraphRuleEditController
             'action' => $rule === null ? $urls->generate('automation_graph_rule_create') : $urls->generate('automation_graph_rule_edit', ['id' => $rule->id]),
             'csrf_token_id' => $rule === null ? 'automation_graph_rule_create' : 'automation_graph_rule_edit',
         ]);
-        $outcome = AutomationEditSubmission::handle($request, $form, static fn(string $message, array $parameters): string => $translator->trans($message, $parameters, self::DOMAIN), self::messages($translator), function (array $data) use ($actorId, $rule, $store, $urls): Response {
+        $outcome = AutomationEditSubmission::handle($request, $form, static fn(string $message, array $parameters): string => $translator->trans($message, $parameters, self::DOMAIN), [
+            'unexpected' => $translator->trans('Unexpected fields were submitted.', [], self::DOMAIN),
+            'denied' => $translator->trans('Access denied.', [], self::DOMAIN),
+            'uncertain' => $translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN),
+        ], function (array $data) use ($actorId, $rule, $store, $urls): Response {
             $change = new GraphRuleChange(
                 is_string($data['name'] ?? null) ? $data['name'] : '',
                 is_int($data['snmp_query_id'] ?? null) ? $data['snmp_query_id'] : 0,
@@ -87,16 +103,5 @@ final class GraphRuleEditController
             return $outcome;
         }
         return AutomationEditSubmission::page($request, $twig, 'automation/graph_rule_edit.html.twig', ['rule' => $rule], $form, $outcome);
-    }
-
-    /** @return array{unexpected: string, denied: string, uncertain: string, unavailable: string} this page's fixed messages, in its own domain */
-    private static function messages(TranslatorInterface $translator): array
-    {
-        return [
-            'unexpected' => $translator->trans('Unexpected fields were submitted.', [], self::DOMAIN),
-            'denied' => $translator->trans('Access denied.', [], self::DOMAIN),
-            'uncertain' => $translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN),
-            'unavailable' => $translator->trans('Unable to load the graph rule. Reload before retrying.', [], self::DOMAIN),
-        ];
     }
 }
