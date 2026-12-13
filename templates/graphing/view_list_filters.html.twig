@@ -3,11 +3,11 @@ SPDX-FileCopyrightText: 2004-2026 The Cacti Group
 SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 SPDX-License-Identifier: GPL-2.0-or-later
 #}
-<tr class="even noprint"><td class="noprint">
+{% block search %}<tr class="even noprint"><td class="noprint">
     <table class="filterTable"><tr class="noprint">
         <td><label for="rfilter">{{ labels.search }}</label></td>
         <td><input type="text" class="ui-state-default ui-corner-all" id="rfilter" size="55" value="{{ filter }}"></td>
-        {{ widgets.host }}
+        {% endblock %}{% block actions %}
         <td><span>
             <input type="submit" class="ui-button ui-corner-all ui-widget" id="refresh" value="{{ labels.go }}" title="{{ labels.refresh }}">
             <input type="button" class="ui-button ui-corner-all ui-widget" id="clear" value="{{ labels.clear }}" title="{{ labels.clearFilters }}">
@@ -16,7 +16,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
         </span></td>
     </tr></table>
     <table class="filterTable"><tr>
-        {{ widgets.site }}{{ widgets.location }}
+        {% endblock %}{% block options %}
         <td><label for="graph_template_id">{{ labels.template }}</label></td>
         <td><select id="graph_template_id" multiple style="opacity:0.1;overflow:hidden;height:0px">
             <option value="-1"{% if selected == ['-1'] %} selected{% endif %}>{{ labels.all }}</option>
@@ -35,3 +35,5 @@ SPDX-License-Identifier: GPL-2.0-or-later
     <input type="hidden" id="graph_remove" value="">
     <input type="hidden" id="graph_list" value="{{ graphList }}">
 </td></tr>
+
+{% endblock %}

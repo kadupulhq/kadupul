@@ -1558,6 +1558,10 @@ msgid "This Graph has no stored data to zoom into."
 msgstr ""
 
 #: graph.php
+msgid "The Graph you requested does not exist."
+msgstr ""
+
+#: graph.php
 msgid "Graph Utility View"
 msgstr ""
 
@@ -14562,10 +14566,6 @@ msgstr ""
 
 #: user_group_admin.php
 msgid "Show Members"
-msgstr ""
-
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
-msgid "The Graph you requested does not exist."
 msgstr ""
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php

@@ -30,11 +30,11 @@ final class GraphDisplayRouteTest extends TestCase
         $twig = new Environment(new FilesystemLoader(dirname(__DIR__, 2) . '/templates'));
         $twig->addFunction(new TwigFunction('installation_path', $installation->path(...)));
 
-        $html = $twig->render('graphing/display/detail.html.twig', [
+        $html = $twig->load('graphing/display/detail.html.twig')->renderBlock('row_open', [
             'base' => $configuredPath,
             'graph' => ['graph_template_id' => 9],
             'graph_id' => 4,
-            'rows' => [['id' => 2, 'csv_query' => 'local_graph_id=4&rra_id=2']],
+            'row' => ['id' => 2, 'csv_query' => 'local_graph_id=4&rra_id=2'],
             'utilities' => true,
             'edit' => true,
             'realtime' => true,

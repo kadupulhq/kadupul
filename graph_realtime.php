@@ -406,7 +406,7 @@ function graph_realtime_page(string $basePath, string $urlPath, array $windows, 
     }
     $minimum = read_config_option('realtime_interval');
     return array(
-        'head' => new \Twig\Markup($head, 'UTF-8'), 'nonce' => CactiSecureHeaders::getNonce(), 'root' => $urlPath,
+        'head' => $head, 'nonce' => CactiSecureHeaders::getNonce(), 'root' => $urlPath,
         'graphId' => get_request_var('local_graph_id'), 'windows' => $windows,
         'intervals' => array_filter($refreshIntervals, static fn($interval) => $interval >= $minimum, ARRAY_FILTER_USE_KEY),
         'window' => abs(get_request_var('graph_start')), 'step' => get_request_var('ds_step'),

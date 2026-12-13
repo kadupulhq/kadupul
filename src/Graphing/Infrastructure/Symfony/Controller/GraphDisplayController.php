@@ -56,11 +56,11 @@ final class GraphDisplayController
             top_graph_header();
             $title = get_graph_title(get_request_var('local_graph_id'));
             if ($action === 'properties') {
-                print $twig->render('graphing/display/properties.html.twig', graph_detail_properties($actorId, $primaryCollector));
+                graph_detail_render_properties($twig, graph_detail_properties($actorId, $primaryCollector));
                 return;
             }
             if ($action === 'view' || $action === 'zoom') {
-                print $twig->render('graphing/display/detail.html.twig', graph_detail_model($graph, $archives, $archive, $title, $baseUrl));
+                graph_detail_render($twig, graph_detail_model($graph, $archives, $archive, $title, $baseUrl));
             } else {
                 print "<table width='100%' class='cactiTable'></table>";
             }

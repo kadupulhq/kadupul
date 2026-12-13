@@ -1888,6 +1888,11 @@ msgstr "Diagramm Werkzeuge"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool Graph Syntax"
 
+# should not be splitted into two string
+#: graph.php
+msgid "The Graph you requested does not exist."
+msgstr "Das angeforderte Diagramm existiert nicht."
+
 #: graph.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "Dieses Diagramm enthält keine gespeicherten Daten zum Hineinzoomen."
@@ -14410,11 +14415,6 @@ msgstr "Beispiel: -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "Beispiel: 38.889488"
-
-# should not be splitted into two string
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
-msgid "The Graph you requested does not exist."
-msgstr "Das angeforderte Diagramm existiert nicht."
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."

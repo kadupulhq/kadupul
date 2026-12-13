@@ -1897,6 +1897,10 @@ msgid "RRDtool Graph Syntax"
 msgstr "RRDtool Graph Syntax"
 
 #: graph.php
+msgid "The Graph you requested does not exist."
+msgstr "Żądany wykres nie istnieje."
+
+#: graph.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "Ten wykres nie zawiera zapisanych danych, które można by powiększyć."
 
@@ -14419,10 +14423,6 @@ msgstr "przykład -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "przykład 38.889488"
-
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
-msgid "The Graph you requested does not exist."
-msgstr "Żądany wykres nie istnieje."
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."

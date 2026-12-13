@@ -1,10 +1,12 @@
 {# SPDX-FileCopyrightText: 2004-2026 The Cacti Group
    SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
    SPDX-License-Identifier: GPL-2.0-or-later #}
-<table width="100%" class="cactiTable">
-    {{ page_buttons }}
+{% block open %}<table width="100%" class="cactiTable">
+{% endblock %}
+{% block heading %}
     <tr class="tableHeader"><td colspan="3" class="textHeaderDark"><strong>{{ labels.heading }}</strong> '{{ title }}'</td></tr>
-    {% for row in rows %}
+{% endblock %}
+{% block row_open %}
         <tr class="tableRowGraph"><td class="center">
             <table class="graphWrapperOuter" data-disabled="{{ graph.disabled == 'on' ? 'true' : 'false' }}">
                 <tr><td{% if zoom %} class="center"{% endif %}>
@@ -26,15 +28,18 @@
                         {% if realtime %}
                             <a class="iconLink graphRealtime" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_realtime.php')|trim('/', 'left') }}?top=0&amp;left=0&amp;local_graph_id={{ graph_id }}" target="popup_{{ graph_id }}"><img src="{{ base }}images/chart_curve_go.png" alt="" title="{{ labels.realtime }}"></a><br>
                         {% endif %}
-                        {{ row.aggregate_link }}{{ row.plugin_buttons }}
+{% endif %}
+{% endblock %}
+{% block row_close %}
+                {% if utilities %}
                     </td>
                 {% endif %}</tr>
                 {% if not zoom %}<tr><td class="no-print center"><span>{{ row.name }}</span></td></tr>{% endif %}
             </table>
             {% if not zoom %}<input type="hidden" id="thumbnails" value="{{ thumbnails }}">{% endif %}
         </td></tr>
-    {% endfor %}
-    {{ page_end }}
+{% endblock %}
+{% block close %}
     {% if zoom %}
         <tr><td style="display:none">
             <input type="hidden" id="date1" value=""><input type="hidden" id="date2" value="">
@@ -47,3 +52,5 @@
         {% include 'graphing/display/overview-script.html.twig' %}
     {% endif %}
 </table>
+
+{% endblock %}
