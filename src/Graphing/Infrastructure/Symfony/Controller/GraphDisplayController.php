@@ -13,12 +13,14 @@ use Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Twig\Environment;
 
 final class GraphDisplayController
 {
     private const array PRIVATE_HEADERS = ['Cache-Control' => 'private, no-store'];
 
+    #[IsGranted('KADUPUL_NATIVE_GRAPH_PAGE', subject: 'request')]
     #[Route('/graphing/display/detail', name: 'graphing_display_detail', methods: ['GET', 'HEAD', 'POST'])]
     public function detail(Request $request, Environment $twig): Response
     {
@@ -68,6 +70,7 @@ final class GraphDisplayController
         });
     }
 
+    #[IsGranted('KADUPUL_NATIVE_GRAPH_PAGE', subject: 'request')]
     #[Route('/graphing/display/export', name: 'graphing_display_export', methods: ['GET', 'HEAD', 'POST'])]
     public function export(Request $request): Response
     {
