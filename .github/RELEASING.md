@@ -14,6 +14,11 @@ the commit, the workflow run and any exception are recorded in one place.
 
 ## 1. Decide what is being released
 
+Before a final release whose pre-releases are still in `CHANGELOG.md`, check
+that the pinned shared workflow matches the changelog heading by exact version.
+An older pin also publishes the pre-release sections in the notes, as
+[VERSIONING.md](../VERSIONING.md#release-notes) explains.
+
 - Pick the version from [VERSIONING.md](../VERSIONING.md). A suffix such as
   `-alpha.1` makes it a pre-release.
 - Releases from `main` carry new work. `lts/1.2` takes fixes only, and a tag
@@ -67,7 +72,7 @@ git push origin v<version>
 
 ## 5. Watch the workflow
 
-The tag starts the `Release` workflow. In order, it:
+The tag starts the `Release` workflow. It:
 
 1. builds the offline bundle on a GitHub-hosted runner;
 2. checks that the tag is a semantic version and that `CHANGELOG.md` has a
@@ -76,9 +81,11 @@ The tag starts the `Release` workflow. In order, it:
 3. builds, attests and signs the container image at
    `ghcr.io/kadupulhq/kadupul`;
 4. attests the offline archive and attaches it with its checksum and
-   provenance files;
-5. downloads the attached files again, verifies the checksum and both
-   attestations against the tagged commit, and only then publishes the draft.
+   provenance files, while the image builds;
+5. downloads the attached files again and verifies the checksum, the archive's
+   attestation against the tagged commit, and the image's attestation against
+   the tagged commit and the pinned shared workflow. Only then does it publish
+   the draft.
    A version with a suffix is published as a pre-release and does not become
    the latest release.
 
@@ -92,6 +99,9 @@ Nobody publishes the draft by hand. If a job fails, the release stays a draft.
   the draft, fix the problem on the branch, and release the next version. The
   attestations name the tagged commit, so a tag that moved can no longer be
   verified.
+- The image is pushed before verification. After a failed final release,
+  `ghcr.io/kadupulhq/kadupul:latest` and the version tags may already point at
+  the unverified image; the next release replaces `latest`.
 - When the changelog section is missing, the workflow stops before it creates
   anything. Fix the changelog in a new pull request and release the next
   version.
