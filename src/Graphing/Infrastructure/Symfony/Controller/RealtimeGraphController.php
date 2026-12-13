@@ -30,7 +30,13 @@ final class RealtimeGraphController
         }
         $view = $context->action === 'view';
         if (!$view && !in_array($context->action, ['init', 'interval', 'timespan', 'countdown'], true)) {
-            return new Response($twig->render('graphing/realtime_graph.html.twig', ($context->popup)()), 200, self::HEADERS);
+            $model = ($context->popup)();
+            $template = $twig->load('graphing/realtime_graph.html.twig');
+            $header = $model['head'] ?? '';
+            unset($model['head']);
+            return new Response($template->renderBlock('open', $model)
+                . (is_string($header) && $header !== '' ? '<head>' . $header . '</head>' : '')
+                . $template->renderBlock('body', $model), 200, self::HEADERS);
         }
         $enabled = $context->enabled();
         if ($view && !$enabled) {

@@ -1879,6 +1879,10 @@ msgid "RRDtool Graph Syntax"
 msgstr "Imyandikire y'igishushanyo ya RRDtool"
 
 #: graph.php
+msgid "The Graph you requested does not exist."
+msgstr "Igishushanyo wasabye ntikibaho."
+
+#: graph.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "Iki gishushanyo nta makuru abitswe gifite yo kwagura ngo uyarebe."
 
@@ -14387,10 +14391,6 @@ msgstr "urugero -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "urugero 38.889488"
-
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
-msgid "The Graph you requested does not exist."
-msgstr "Igishushanyo wasabye ntikibaho."
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."

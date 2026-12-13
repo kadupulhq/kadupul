@@ -164,18 +164,6 @@ function graph_detail_zoom_window(array $rras, array $rra): array
     return [(int) $graph_start, (int) $graph_end];
 }
 
-/** Only markup emitted by the established graph plugin hooks bypasses Twig's HTML escaping. */
-function graph_detail_hook(callable $hook): \Twig\Markup
-{
-    ob_start();
-    try {
-        $hook();
-        return new \Twig\Markup((string) ob_get_contents(), 'UTF-8');
-    } finally {
-        ob_end_clean();
-    }
-}
-
 /** @return array<string, mixed> */
 function graph_detail_model(array $graph, array $archives, array $archive, string $title, string $baseUrl): array
 {
@@ -185,9 +173,6 @@ function graph_detail_model(array $graph, array $archives, array $archive, strin
     $viewType = get_request_var('view_type');
     $utilities = is_realm_allowed(27);
     $rows = [];
-    $pageButtons = $zoom ? '' : graph_detail_hook(static fn() => api_plugin_hook_function('page_buttons', [
-        'lgid' => get_request_var('local_graph_id'), 'leafid' => '', 'mode' => 'mrtg', 'rraid' => $requestedRra,
-    ]));
     $end = time() - 30;
     foreach ($zoom ? [$archive] : $archives as $rra) {
         if ($zoom) {
@@ -196,19 +181,12 @@ function graph_detail_model(array $graph, array $archives, array $archive, strin
             $start = $end - (($rra['timespan'] ?? 0) ?: $rra['step'] * $rra['rows'] * $rra['steps']);
         }
         $id = (int) $rra['id'];
-        $aggregate = $zoom ? '' : aggregate_build_children_url($graphId, $start, $end, $id);
         $rows[] = [
             'id' => $id, 'name' => $rra['name'], 'start' => (int) $start, 'end' => (int) $end,
             'csv_query' => http_build_query(['local_graph_id' => $graphId, 'rra_id' => $id,
                 'view_type' => $viewType, 'graph_start' => $start, 'graph_end' => $end]),
-            'aggregate_link' => new \Twig\Markup((string) $aggregate, 'UTF-8'),
-            'plugin_buttons' => $utilities ? graph_detail_hook(static fn() => api_plugin_hook('graph_buttons', [
-                'hook' => $zoom ? 'zoom' : 'view', 'local_graph_id' => get_request_var('local_graph_id'),
-                'rra' => $zoom ? $requestedRra : $rra['id'], 'view_type' => $viewType,
-            ])) : '',
         ];
     }
-    $pageEnd = !$zoom && $archives !== [] ? graph_detail_hook(static fn() => api_plugin_hook_function('tree_view_page_end')) : '';
     return [
         'zoom' => $zoom, 'graph' => $graph, 'graph_id' => $graphId, 'title' => $title, 'rows' => $rows,
         'base' => $baseUrl, 'utilities' => $utilities, 'edit' => $utilities && is_realm_allowed(10) && $graph['graph_template_id'] > 0,
@@ -217,7 +195,6 @@ function graph_detail_model(array $graph, array $archives, array $archive, strin
         'show_title' => $zoom && read_user_setting('show_graph_title') === 'on', 'thumbnails' => get_request_var('thumbnails'),
         'requested_rra' => $requestedRra, 'numeric_rra' => (int) $requestedRra, 'view_type' => $viewType,
         'refresh_ms' => (int) read_user_setting('page_refresh') * 1000, 'timezone_offset' => (int) date('Z'), 'nonce' => CactiSecureHeaders::getNonce(),
-        'page_buttons' => $pageButtons, 'page_end' => $pageEnd,
         'labels' => ['heading' => $zoom ? __('Graph Utility View') : __('Viewing Graph'), 'utility' => __('Utility View'),
             'utils' => __('Graph Details, Zooming and Debugging Utilities'), 'csv' => __('CSV Export'), 'edit' => __('Edit Graph Template'),
             'realtime' => __('Click to view just this Graph in Real-time'), 'properties' => __('Graph Source/Properties'), 'data' => __('Graph Data')],
@@ -245,5 +222,44 @@ function graph_detail_properties(int $actorId, bool $primaryCollector): array
     };
     // RRDtool's print_source mode emits its own escaped <pre> command. Stderr is plain text.
     return ['heading' => __('RRDtool Graph Syntax'), 'command_label' => __('RRDtool Command:'), 'result_label' => __('RRDtool Says:'),
-        'command' => new \Twig\Markup($run($options + ['print_source' => 1]), 'UTF-8'), 'result' => $primaryCollector ? $run($options) : __('Not Checked')];
+        'command' => $run($options + ['print_source' => 1]), 'result' => $primaryCollector ? $run($options) : __('Not Checked')];
+}
+
+/** Render native graph hooks in their existing PHP boundary; Twig receives only graph data.
+ * @param array<string, mixed> $model
+ */
+function graph_detail_render(\Twig\Environment $twig, array $model): void
+{
+    $template = $twig->load('graphing/display/detail.html.twig');
+    print $template->renderBlock('open', $model);
+    if (!$model['zoom']) {
+        api_plugin_hook_function('page_buttons', ['lgid' => get_request_var('local_graph_id'), 'leafid' => '', 'mode' => 'mrtg', 'rraid' => $model['requested_rra']]);
+    }
+    print $template->renderBlock('heading', $model);
+    foreach ($model['rows'] as $row) {
+        $context = $model + ['row' => $row];
+        print $template->renderBlock('row_open', $context);
+        if ($model['utilities']) {
+            if (!$model['zoom']) {
+                print aggregate_build_children_url($model['graph_id'], $row['start'], $row['end'], $row['id']);
+            }
+            api_plugin_hook('graph_buttons', ['hook' => $model['zoom'] ? 'zoom' : 'view', 'local_graph_id' => get_request_var('local_graph_id'),
+                'rra' => $model['zoom'] ? $model['requested_rra'] : $row['id'], 'view_type' => $model['view_type']]);
+        }
+        print $template->renderBlock('row_close', $context);
+    }
+    if (!$model['zoom'] && $model['rows'] !== []) {
+        api_plugin_hook_function('tree_view_page_end');
+    }
+    print $template->renderBlock('close', $model);
+}
+
+/** @param array<string, mixed> $model */
+function graph_detail_render_properties(\Twig\Environment $twig, array $model): void
+{
+    $template = $twig->load('graphing/display/properties.html.twig');
+    print $template->renderBlock('open', $model);
+    // print_source is RRDtool's native escaped command presentation, not template input.
+    print $model['command'];
+    print $template->renderBlock('close', $model);
 }

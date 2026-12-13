@@ -1863,6 +1863,10 @@ msgid "RRDtool Graph Syntax"
 msgstr "Cú pháp đồ thị RRDtool"
 
 #: graph.php
+msgid "The Graph you requested does not exist."
+msgstr "Đồ thị bạn yêu cầu không tồn tại."
+
+#: graph.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "Đồ thị này không có dữ liệu lưu trữ để thu phóng."
 
@@ -14367,10 +14371,6 @@ msgstr "ví dụ -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "ví dụ 38.889488"
-
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
-msgid "The Graph you requested does not exist."
-msgstr "Đồ thị bạn yêu cầu không tồn tại."
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."

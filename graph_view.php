@@ -631,21 +631,6 @@ function graph_view_list(\Twig\Environment $twig, array $itemRows): void
 
     $site = get_request_var('site_id');
     $locationWhere = $site >= 0 ? 'WHERE site_id = ' . db_qstr($site) : '';
-    $widgets = [];
-    foreach ([
-        'host' => static fn() => html_host_filter(get_request_var('host_id')),
-        'site' => static fn() => html_site_filter($site),
-        'location' => static fn() => html_location_filter(get_request_var('location'), '', $locationWhere),
-    ] as $name => $render) {
-        // The native selectors own their autocomplete and site-dependent options.
-        ob_start();
-        try {
-            $render();
-            $widgets[$name] = new \Twig\Markup((string) ob_get_contents(), 'UTF-8');
-        } finally {
-            ob_end_clean();
-        }
-    }
     $total_rows = -1;
     $templates = [];
     foreach (get_allowed_graph_templates('', 'name', '', $total_rows) ?: [] as $template) {
@@ -653,8 +638,7 @@ function graph_view_list(\Twig\Environment $twig, array $itemRows): void
             $templates[] = $template;
         }
     }
-    print $twig->render('graphing/view_list_filters.html.twig', [
-        'widgets' => $widgets, 'templates' => $templates, 'itemRows' => $itemRows,
+    $filterModel = [ 'templates' => $templates, 'itemRows' => $itemRows,
         'filter' => get_request_var('rfilter'), 'rows' => get_request_var('rows'),
         'selected' => explode(',', (string) get_request_var('graph_template_id')),
         'graphList' => $normalized_graph_list, 'hasReports' => (bool) $reports,
@@ -663,7 +647,14 @@ function graph_view_list(\Twig\Environment $twig, array $itemRows): void
             'viewGraphs' => __('View Graphs'), 'report' => __('Report'), 'addReport' => __('Add to a Report'),
             'template' => __('Template'), 'all' => __('All Graphs & Templates'), 'none' => __('Not Templated'),
             'graphs' => __('Graphs'), 'default' => __('Default')],
-    ]);
+    ];
+    $filterTemplate = $twig->load('graphing/view_list_filters.html.twig');
+    print $filterTemplate->renderBlock('search', $filterModel);
+    html_host_filter(get_request_var('host_id'));
+    print $filterTemplate->renderBlock('actions', $filterModel);
+    html_site_filter($site);
+    html_location_filter(get_request_var('location'), '', $locationWhere);
+    print $filterTemplate->renderBlock('options', $filterModel);
     html_end_box();
 
     /* create filter for sql */

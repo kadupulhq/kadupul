@@ -3,11 +3,11 @@ SPDX-FileCopyrightText: 2004-2026 The Cacti Group
 SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 SPDX-License-Identifier: GPL-2.0-or-later
 #}
-<html>
+{% block open %}<html>{% endblock %}
+{% block body %}
 {% if error is defined %}
     <body><p><strong>{{ error }}</strong></p></body>
 {% else %}
-    <head>{{ head }}</head>
     <body style="font-size:12px;">
         <form method="post" action="graph_realtime.php" id="gform">
             <div id="rtfilter" class="cactiTable center"><div class="filterTable even">
@@ -25,3 +25,5 @@ SPDX-License-Identifier: GPL-2.0-or-later
     </body>
 {% endif %}
 </html>
+
+{% endblock %}

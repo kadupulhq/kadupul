@@ -51,7 +51,8 @@ final class RealtimeGraphHttpTest extends TestCase
             self::assertStringContainsString('id="gform"', $popup);
             self::assertStringContainsString("var cactiVersion='realtime-fixture';", $popup);
             self::assertStringContainsString("var urlPath='/';", $popup);
-            self::assertMatchesRegularExpression("/var csrfMagicToken='sid:[^']+';/", $popup);
+            self::assertMatchesRegularExpression('/var csrfToken="[^"\\s]+";/', $popup);
+            self::assertStringContainsString('var csrfMagicToken=csrfToken;', $popup);
             self::assertStringContainsString('<option value="60" selected>1 minute</option>', $popup);
             [$json, $headers] = $get($url . '&action=init');
             self::assertContains('Content-Type: application/json', $headers);

@@ -703,12 +703,6 @@ parameters:
 			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
 
 		-
-			message: '#^Function get_request_var not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
-
-		-
 			message: '#^Function is_realm_allowed not found\.$#'
 			identifier: function.notFound
 			count: 1
@@ -716,12 +710,6 @@ parameters:
 
 		-
 			message: '#^Function raise_message not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
-
-		-
-			message: '#^Function read_config_option not found\.$#'
 			identifier: function.notFound
 			count: 1
 			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
@@ -10994,12 +10982,6 @@ parameters:
 
 		-
 			message: '#^Function db_fetch_row_prepared not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php
-
-		-
-			message: '#^Function read_config_option not found\.$#'
 			identifier: function.notFound
 			count: 1
 			path: src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php
