@@ -100,12 +100,12 @@ final class LogLinkWorkerAdaptersTest extends TestCase
         (new LegacyLogFiles($this->runner([]), $this->configuration()))->purge(new Actor(42, 'operator'), 'cacti.log');
     }
 
-    private function links(array $result, ?\PDO $pdo = null, ?OperatorLog $log = null): LegacyExternalLinkPages
+    private function links(?\PDO $pdo = null, ?OperatorLog $log = null): LegacyExternalLinkPages
     {
         $database = $this->createMock(DatabaseConnection::class);
         $database->method('get')->willReturn($pdo ?? new \PDO('sqlite::memory:'));
 
-        return new LegacyExternalLinkPages($database, $this->runner($result), $this->configuration(), $log ?? $this->createMock(OperatorLog::class));
+        return new LegacyExternalLinkPages($database, $log ?? $this->createMock(OperatorLog::class));
     }
 
     public function testLinkRowsAreReadAndCheckedBeforeUse(): void
@@ -113,22 +113,13 @@ final class LogLinkWorkerAdaptersTest extends TestCase
         $pdo = new \PDO('sqlite::memory:', null, null, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
         $pdo->exec('CREATE TABLE external_links(id INTEGER, sortorder INTEGER, title TEXT, contentfile TEXT, style TEXT, extendedstyle TEXT, enabled TEXT, refresh INTEGER)');
         $pdo->exec("INSERT INTO external_links VALUES(7, 1, 'Status', 'page.php', 'CONSOLE', '', 'on', 30), (8, 1, NULL, 'x.php', 'TAB', '', '', 0), (10, 2, 'Default', 'basic-example.html', 'CONSOLE', '', 'on', NULL)");
-        $links = $this->links([], $pdo);
+        $links = $this->links($pdo);
         self::assertEquals(new ExternalLink(7, 1, 'Status', 'page.php', 'CONSOLE', '', true, 30), $links->find(7));
         // The column's NULL default means no automatic refresh, not an unreadable row.
         self::assertEquals(new ExternalLink(10, 2, 'Default', 'basic-example.html', 'CONSOLE', '', true, 0), $links->find(10));
         self::assertNull($links->find(9));
         $this->expectExceptionMessage('The external link could not be read.');
         $links->find(8);
-    }
-
-    public function testContentCrossesOnlyAsConfirmedText(): void
-    {
-        self::assertSame('<p>ok</p>', $this->links(['found' => true, 'html' => '<p>ok</p>'])->content(new Actor(42, 'operator'), 7));
-        self::assertSame(['legacy-external-link.php', ['page_path' => '/kadupul/about.php', 'link_id' => 7], 42, BrowserWorkerMode::Read], $this->calls[0]);
-        self::assertNull($this->links(['found' => false, 'html' => ''])->content(new Actor(42, 'operator'), 7));
-        $this->expectExceptionMessage('The external link content could not be confirmed.');
-        $this->links(['found' => 'yes', 'html' => ''])->content(new Actor(42, 'operator'), 7);
     }
 
     /** @return iterable<string, array{array<string, mixed>, bool}> worker answer, confirmed */
@@ -166,6 +157,6 @@ final class LogLinkWorkerAdaptersTest extends TestCase
     {
         $log = $this->createMock(OperatorLog::class);
         $log->expects($this->once())->method('record')->with('SECURITY', "External Link ID '7' with Title 'Status' attempted to inject an invalid URL and was blocked!");
-        $this->links([], null, $log)->reportBlockedUrl(new ExternalLink(7, 1, 'Status', 'javascript:x', 'CONSOLE', '', true, 0));
+        $this->links(null, $log)->reportBlockedUrl(new ExternalLink(7, 1, 'Status', 'javascript:x', 'CONSOLE', '', true, 0));
     }
 }

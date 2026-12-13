@@ -13962,6 +13962,11 @@ msgstr "Благодаря современным SSD-накопителям, в
 msgid "A useful name for this VDEF."
 msgstr "Полезное название для этой VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Применить фильтр"

@@ -13,14 +13,13 @@ use Kadupul\Navigation\Domain\ExternalLink;
 
 /**
  * What a link page shows: a sandboxed frame for a valid URL, a refusal for a
- * URL that failed validation, a content file's output, or a missing file.
+ * URL that failed validation, or a content page served by the native renderer.
  */
 final readonly class ExternalLinkView
 {
     public const string FRAME = 'frame';
     public const string BLOCKED = 'blocked';
     public const string CONTENT = 'content';
-    public const string MISSING = 'missing';
 
-    public function __construct(public ExternalLink $link, public string $kind, public ?string $html = null) {}
+    public function __construct(public ExternalLink $link, public string $kind) {}
 }

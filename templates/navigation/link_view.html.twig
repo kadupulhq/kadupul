@@ -15,10 +15,6 @@
         <iframe id="content" src="{{ page.link.contentfile }}" title="{{ page.link.title }}" sandbox="allow-scripts allow-popups allow-forms"></iframe>
     {% elseif page.kind == 'blocked' %}
         <p role="alert">{{ "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!"|trans({'%id%': page.link.id, '%title%': page.link.title}) }}</p>
-    {% elseif page.kind == 'content' %}
-        <div id="content">{{ content }}</div>
-    {% else %}
-        <div id="content"><h2>{{ "The file '%file%' does not exist!!"|trans({'%file%': page.link.contentfile}) }}</h2></div>
     {% endif %}
 </main>
 {% endblock %}

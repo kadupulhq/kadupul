@@ -13919,6 +13919,11 @@ msgstr "با فضای ذخیره‌سازی مدرن نوع SSD، داشتن چ�
 msgid "A useful name for this VDEF."
 msgstr "یک نام مفید برای این VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "اعمال فیلتر"

@@ -10,6 +10,11 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 use Doctrine\DBAL\DriverManager;
+use Kadupul\IdentityAccess\Contract\AuditTrail;
+use Kadupul\IdentityAccess\Infrastructure\Persistence\InstallationRealmGrantManager;
+use Kadupul\Navigation\Application\Port\LinkAccess;
+use Kadupul\Navigation\Infrastructure\Legacy\LegacyLinkStore;
+use Kadupul\Platform\Contract\PlatformConfiguration;
 use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\ReadOnlyDatabaseSessionHandler;
 use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalRealmAccessChecker;
@@ -28,8 +33,8 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * link.php's session cases, carried to the Symfony link page: the real
  * firewall, viewer access, link voter, realm reads and link lookup run against
- * stored file and database sessions. Only the content worker is replaced; the
- * worker's own realm recheck is covered by ExternalLinkWorkerRealmTest.
+ * stored file and database sessions. Installed content uses the native viewer,
+ * whose session checks remain covered by LegacyLinkSessionTest.
  */
 final class ExternalLinkViewSessionTest extends TestCase
 {
@@ -146,6 +151,47 @@ final class ExternalLinkViewSessionTest extends TestCase
         self::assertSame(405, $this->get('/links/view/legacy?id=1', true, 'POST')->getStatusCode());
         // An anonymous visitor learns nothing about the link.
         self::assertSame(401, $this->get('/links/view/legacy?id=1', false)->getStatusCode());
+    }
+
+    /** Store deletion expires direct and group grants, including when an identifier is reused. */
+    #[DataProvider('storages')]
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testDeletedLinkExpiresEveryHolderCachedRealm(bool $databaseSessions): void
+    {
+        $this->open($databaseSessions, 'stored-hash');
+        self::assertSame(200, $this->get('/links/1/view')->getStatusCode());
+        $this->pdo->exec("INSERT INTO user_auth VALUES (11, 'member', 'on', '', 'member-hash', 0), (12, 'other', 'on', '', 'other-hash', 0)");
+        $this->pdo->exec("INSERT INTO user_auth_group VALUES (3, 'on')");
+        $this->pdo->exec('INSERT INTO user_auth_group_realm VALUES (3, 10001)');
+        $this->pdo->exec('INSERT INTO user_auth_group_members VALUES (3, 11)');
+        $this->pdo->exec('INSERT INTO user_auth_realm VALUES (12, 10002)');
+        $database = $this->createStub(DatabaseConnection::class);
+        $database->method('get')->willReturn($this->pdo);
+        $configuration = $this->createStub(LegacyConfiguration::class);
+        $configuration->method('values')->willReturn(['collector_id' => 1]);
+        $store = new LegacyLinkStore(
+            $database,
+            $this->createStub(LinkAccess::class),
+            $this->createStub(AuditTrail::class),
+            $configuration,
+            PlatformConfiguration::fromBootstrap(dirname(__DIR__, 2) . '/include', 1, '/', PHP_OS),
+            new InstallationRealmGrantManager($database)
+        );
+        $store->mutate(1, [1], 'delete', $store->snapshot()['revision']);
+        self::assertFalse($this->pdo->inTransaction());
+        self::assertSame(0, (int) $this->pdo->query('SELECT COUNT(*) FROM user_auth_realm WHERE realm_id = 10001')->fetchColumn());
+        self::assertSame(0, (int) $this->pdo->query('SELECT COUNT(*) FROM user_auth_group_realm')->fetchColumn());
+        self::assertSame(1, (int) $this->pdo->query('SELECT COUNT(*) FROM user_auth_group_members')->fetchColumn());
+        self::assertSame([9 => 1, 11 => 1, 12 => 0], array_map('intval', $this->pdo->query('SELECT id, reset_perms FROM user_auth ORDER BY id')->fetchAll(\PDO::FETCH_KEY_PAIR)));
+        $this->pdo->exec("INSERT INTO external_links VALUES (1, 1, 'Later link', 'https://example.com/later', 'TAB', '', 'on', 0)");
+        foreach ([1, 2] as $attempt) {
+            $response = $this->get('/links/1/view');
+            self::assertSame(403, $response->getStatusCode());
+            self::assertStringNotContainsString('<iframe', (string) $response->getContent());
+        }
+        self::assertSame(1, $this->lookups, 'A reused identifier must not be read with a revoked grant.');
+        self::assertTrue($this->stored(), 'Realm revocation does not revoke the authenticated session.');
     }
 
     private function open(bool $databaseSessions, ?string $boundPassword): void

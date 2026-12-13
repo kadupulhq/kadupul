@@ -13919,6 +13919,11 @@ msgstr "თანამედროვე SSD ტიპის საცავი
 msgid "A useful name for this VDEF."
 msgstr "სასარგებლო სახელი ამ VDEF-ისთვის."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "ფილტრის გამოყენება"

@@ -13919,6 +13919,11 @@ msgstr "Sa mga modernong SSD type na storage, kapaki-pakinabang ang pagkakaroon 
 msgid "A useful name for this VDEF."
 msgstr "Isang kapaki-pakinabang na pangalan para sa VDEF na ito."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Ilapat ang Filter"

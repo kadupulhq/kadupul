@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
-use Kadupul\Navigation\Infrastructure\Legacy\ExternalLinkContentRuntime;
 use Kadupul\Platform\Infrastructure\Legacy\HelpErrorRuntime;
 use Kadupul\Platform\Infrastructure\Legacy\LogPurgeRuntime;
 use Kadupul\Platform\Infrastructure\Legacy\LogViewRuntime;
@@ -180,96 +179,6 @@ final class LogLinkHelpRuntimeTest extends TestCase
             }
         }
         require_once $this->root . '/lib/html_utility.php';
-    }
-
-    /** @return iterable<string, array{string, bool}> */
-    public static function contentFiles(): iterable
-    {
-        yield 'file in the directory' => ['page.php', true];
-        yield 'nested file' => ['nested/page.php', true];
-        yield 'sibling directory' => ['../content2/page.php', false];
-        yield 'traversal' => ['../../secret.php', false];
-        yield 'absolute path' => ['/etc/hosts', false];
-        yield 'symlink outside' => ['outside.php', false];
-        yield 'missing' => ['absent.php', false];
-    }
-
-    #[DataProvider('contentFiles')]
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testExternalLinkContentStaysBelowTheContentDirectory(string $file, bool $found): void
-    {
-        foreach (['include/content/nested', 'include/content2'] as $path) {
-            mkdir($this->directory . '/' . $path, 0700, true);
-        }
-        $page = '<?php print "in:" . $config["url_path"];';
-        file_put_contents($this->directory . '/include/content/page.php', $page);
-        file_put_contents($this->directory . '/include/content/nested/page.php', $page);
-        file_put_contents($this->directory . '/include/content2/page.php', '<?php print "sibling";');
-        file_put_contents($this->directory . '/secret.php', '<?php print "secret";');
-        symlink($this->directory . '/secret.php', $this->directory . '/include/content/outside.php');
-        $this->boot([10007], [], ['contentfile' => $file]);
-
-        $result = (new ExternalLinkContentRuntime())->render(7, $this->directory, $GLOBALS['config']);
-        self::assertSame($found ? ['found' => true, 'html' => 'in:/kadupul/'] : ['found' => false, 'html' => ''], $result);
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testExternalLinkContentRechecksTheLinkRealm(): void
-    {
-        mkdir($this->directory . '/include/content', 0700, true);
-        file_put_contents($this->directory . '/include/content/page.php', '<?php print "content";');
-        $this->boot([10008], [], ['contentfile' => 'page.php']);
-        $this->expectExceptionMessage('External link access was revoked.');
-        (new ExternalLinkContentRuntime())->render(7, $this->directory);
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testARemovedExternalLinkIsReportedNotRendered(): void
-    {
-        mkdir($this->directory . '/include/content', 0700, true);
-        file_put_contents($this->directory . '/include/content/page.php', '<?php print "content";');
-        // The realm is still granted, but the link row is gone.
-        $this->boot([10007]);
-        $level = ob_get_level();
-        $this->expectExceptionMessage('External link was removed.');
-        try {
-            (new ExternalLinkContentRuntime())->render(7, $this->directory);
-        } finally {
-            self::assertSame($level, ob_get_level());
-        }
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testBuffersTheContentLeftOpenAreFoldedIntoItsHtml(): void
-    {
-        mkdir($this->directory . '/include/content', 0700, true);
-        file_put_contents($this->directory . '/include/content/page.php', '<?php print "outer "; ob_start(); print "inner "; ob_start(); print "innermost";');
-        $this->boot([10007], [], ['contentfile' => 'page.php']);
-        $level = ob_get_level();
-        self::assertSame(['found' => true, 'html' => 'outer inner innermost'], (new ExternalLinkContentRuntime())->render(7, $this->directory));
-        self::assertSame($level, ob_get_level());
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testExternalLinkContentCannotEscapeItsOutputBoundary(): void
-    {
-        mkdir($this->directory . '/include/content', 0700, true);
-        file_put_contents($this->directory . '/include/content/page.php', '<?php ob_end_clean();');
-        $this->boot([10007], [], ['contentfile' => 'page.php']);
-        $level = ob_get_level();
-        try {
-            (new ExternalLinkContentRuntime())->render(7, $this->directory);
-            self::fail('A content file that closes the boundary must not be returned.');
-        } catch (\RuntimeException $error) {
-            self::assertSame('External link content closed its output boundary.', $error->getMessage());
-        }
-        // The content closed the runtime's own buffer; nothing below it was touched.
-        self::assertSame($level, ob_get_level());
     }
 
     #[RunInSeparateProcess]

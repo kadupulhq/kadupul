@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Kadupul\Navigation\Application\Query;
 
-use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\Navigation\Application\Port\ExternalLinkPages;
 use Kadupul\Navigation\Application\ReadModel\ExternalLinkView;
 
@@ -23,7 +22,7 @@ final readonly class ViewExternalLink
     public function __construct(private ExternalLinkPages $pages) {}
 
     /** @return ExternalLinkView|null null when no link has this ID */
-    public function __invoke(Actor $viewer, int $id): ?ExternalLinkView
+    public function __invoke(int $id): ?ExternalLinkView
     {
         $link = $this->pages->find($id);
         if ($link === null) {
@@ -37,8 +36,7 @@ final readonly class ViewExternalLink
 
             return new ExternalLinkView($link, ExternalLinkView::BLOCKED);
         }
-        $html = $this->pages->content($viewer, $id);
-
-        return $html === null ? new ExternalLinkView($link, ExternalLinkView::MISSING) : new ExternalLinkView($link, ExternalLinkView::CONTENT, $html);
+        // Installed PHP keeps its native renderer and global execution scope.
+        return new ExternalLinkView($link, ExternalLinkView::CONTENT);
     }
 }

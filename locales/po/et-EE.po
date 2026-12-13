@@ -13919,6 +13919,11 @@ msgstr "Tänapäevase SSD-tüüpi salvestuse korral on mitme kirjutamis-io lõim
 msgid "A useful name for this VDEF."
 msgstr "Selle VDEF-i kasulik nimi."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Rakenda filter"

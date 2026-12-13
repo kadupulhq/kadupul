@@ -13590,6 +13590,11 @@ msgstr ""
 msgid "A useful name for this VDEF."
 msgstr ""
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: logout.php
 msgid "You have been logged out of Kadupul due to a session timeout."
 msgstr ""

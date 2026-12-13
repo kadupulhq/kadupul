@@ -13,6 +13,8 @@ use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ViewerAccess;
 use Kadupul\Kernel;
+use Kadupul\Platform\Contract\LegacyConfiguration;
+use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Navigation\Application\Port\ExternalLinkPages;
 use Kadupul\Navigation\Domain\ExternalLink;
 use PHPUnit\Framework\TestCase;
@@ -32,14 +34,18 @@ final class ExternalLinkViewRoutesTest extends TestCase
     private array $found = [];
     /** @var list<int> */
     private array $blocked = [];
-    private ?string $content = '<h1>Installed</h1>';
-    private bool $contentFails = false;
 
     protected function setUp(): void
     {
         $this->kernel = new Kernel('test', true);
         $this->kernel->boot();
         $container = $this->kernel->getContainer()->get('test.service_container');
+        $preferences = new \PDO('sqlite::memory:');
+        $preferences->exec('CREATE TABLE settings (name TEXT, value TEXT)');
+        $preferences->exec('CREATE TABLE settings_user (user_id INTEGER, name TEXT, value TEXT)');
+        $database = $this->createStub(DatabaseConnection::class);
+        $database->method('get')->willReturn($preferences);
+        $container->set(DatabaseConnection::class, $database);
         $this->viewer = new Actor(3, 'guest');
         $this->links = [
             7 => new ExternalLink(7, 1, 'Status <b>', 'status.php', 'TAB', '', true, 30),
@@ -57,13 +63,13 @@ final class ExternalLinkViewRoutesTest extends TestCase
             $this->found[] = $id;
             return $this->links[$id] ?? null;
         });
-        $pages->method('content')->willReturnCallback(fn(Actor $actor, int $id): ?string => $this->contentFails
-            ? throw new \RuntimeException('worker said /var/www/include/content/status.php')
-            : ($actor->id === 3 ? $this->content : null));
         $pages->method('reportBlockedUrl')->willReturnCallback(function (ExternalLink $link): void {
             $this->blocked[] = $link->id;
         });
         $container->set(ExternalLinkPages::class, $pages);
+        $configuration = $this->createMock(LegacyConfiguration::class);
+        $configuration->method('values')->willReturn(['url_path' => '/kadupul/']);
+        $container->set(LegacyConfiguration::class, $configuration);
     }
 
     protected function tearDown(): void
@@ -80,25 +86,16 @@ final class ExternalLinkViewRoutesTest extends TestCase
         self::assertSame(403, $this->get('/links/8/view')->getStatusCode());
         self::assertSame(403, $this->get('/links/404/view')->getStatusCode());
         self::assertSame([], $this->found);
-        self::assertSame(200, $this->get('/links/7/view')->getStatusCode());
+        self::assertSame(302, $this->get('/links/7/view')->getStatusCode());
         self::assertSame([7], $this->found);
     }
 
-    public function testContentFilesRenderAsInstalledAndTitlesAreEscaped(): void
+    public function testContentFilesStayOnTheNativeRenderer(): void
     {
-        $html = (string) $this->get('/links/7/view')->getContent();
-        self::assertStringContainsString('<div id="content"><h1>Installed</h1></div>', $html);
-        self::assertStringContainsString('<h1>Status &lt;b&gt;</h1>', $html);
-        self::assertStringContainsString('<meta http-equiv="refresh" content="30">', $html);
-        $this->content = null;
-        self::assertStringContainsString('The file &#039;status.php&#039; does not exist!!', (string) $this->get('/links/7/view')->getContent());
-
-        // A worker failure is a retryable error that names no path.
-        $this->contentFails = true;
-        $failed = $this->get('/links/7/view');
-        self::assertSame(502, $failed->getStatusCode());
-        self::assertSame('The page could not be loaded. Reload before retrying.', $failed->getContent());
-        self::assertSame('no-store, private', $failed->headers->get('Cache-Control'));
+        $response = $this->get('/links/7/view');
+        self::assertSame(302, $response->getStatusCode());
+        self::assertSame('/kadupul/link.php?id=7', $response->headers->get('Location'));
+        self::assertSame('no-store, private', $response->headers->get('Cache-Control'));
     }
 
     public function testUrlsOpenInASandboxedFrameOrAreBlocked(): void

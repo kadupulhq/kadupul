@@ -9,12 +9,9 @@ declare(strict_types=1);
 
 namespace Kadupul\Navigation\Infrastructure\Legacy;
 
-use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\Navigation\Application\Port\ExternalLinkPages;
 use Kadupul\Navigation\Domain\ExternalLink;
-use Kadupul\Platform\Contract\BrowserWorkerRunner;
 use Kadupul\Platform\Contract\DatabaseConnection;
-use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Contract\OperatorLog;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 
@@ -23,8 +20,6 @@ final readonly class LegacyExternalLinkPages implements ExternalLinkPages
 {
     public function __construct(
         private DatabaseConnection $database,
-        private BrowserWorkerRunner $runner,
-        private LegacyConfiguration $configuration,
         private OperatorLog $log,
     ) {}
 
@@ -48,22 +43,6 @@ final readonly class LegacyExternalLinkPages implements ExternalLinkPages
         }
 
         return new ExternalLink((int) $linkId, (int) $order, $title, $file, $style, $section, ($row['enabled'] ?? null) === 'on', (int) $refresh);
-    }
-
-    #[\Override]
-    public function content(Actor $viewer, int $id): ?string
-    {
-        $path = $this->configuration->values()['url_path'] ?? '/';
-        $urlPath = rtrim(is_string($path) ? $path : '/', '/');
-        // The worker reads the link's file name itself; only its ID crosses.
-        $result = $this->runner->run('legacy-external-link.php', ['page_path' => $urlPath . '/about.php', 'link_id' => $id], $viewer->id, 60, false);
-        $found = $result['found'] ?? null;
-        $html = $result['html'] ?? null;
-        if (!is_bool($found) || !is_string($html)) {
-            throw new \RuntimeException('The external link content could not be confirmed.');
-        }
-
-        return $found ? $html : null;
     }
 
     #[\Override]

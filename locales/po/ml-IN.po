@@ -13919,6 +13919,11 @@ msgstr "ആധുനിക SSD തരം സ്റ്റോറേജിൽ, ഉ�
 msgid "A useful name for this VDEF."
 msgstr "ഈ VDEF-ന് ഉപയോഗപ്രദമായ ഒരു പേര്."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "ഫിൽട്ടർ പ്രയോഗിക്കുക"

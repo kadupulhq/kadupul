@@ -13917,6 +13917,11 @@ msgstr "Med modern lagring av SSD-typ är det fördelaktigt att ha flera skriv-I
 msgid "A useful name for this VDEF."
 msgstr "Ett användbart namn för denna VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Tillämpa filter"

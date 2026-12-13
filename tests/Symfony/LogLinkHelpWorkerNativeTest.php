@@ -14,7 +14,7 @@ use PHPUnit\Runner\CodeCoverage;
 use Symfony\Component\Process\Process;
 
 /**
- * Runs the unchanged bin/legacy-{log-view,log-purge,help-error,external-link}.php
+ * Runs the unchanged bin/legacy-{log-view,log-purge,help-error}.php
  * workers through the real legacy-console-handoff.php, include/auth.php,
  * lib/clog_webapi.php and their runtimes, against cacti.sql in MySQL or
  * MariaDB and a real native session. Log files and content files live in a
@@ -55,7 +55,7 @@ final class LogLinkHelpWorkerNativeTest extends TestCase
         foreach (['', '/bin', '/include', '/include/content', '/sessions', '/log'] as $folder) {
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
-        foreach (['legacy-log-view.php', 'legacy-log-purge.php', 'legacy-help-error.php', 'legacy-external-link.php', 'legacy-console-handoff.php'] as $worker) {
+        foreach (['legacy-log-view.php', 'legacy-log-purge.php', 'legacy-help-error.php', 'legacy-console-handoff.php'] as $worker) {
             self::assertTrue(copy($root . '/bin/' . $worker, $this->directory . '/bin/' . $worker));
         }
         // The real include/ tree; include/config.php is the fixture and
@@ -164,25 +164,6 @@ final class LogLinkHelpWorkerNativeTest extends TestCase
         $log = (string) file_get_contents($this->directory . '/log/cacti.log');
         self::assertStringNotContainsString('secret-host', $log);
         self::assertStringContainsString('Log Cleared from Web Management Interface', $log);
-    }
-
-    public function testExternalLinkContentRunsOnlyForItsRealmAndBelowIncludeContent(): void
-    {
-        self::assertNotFalse(file_put_contents($this->directory . '/include/content/page.php', '<?php print "in:" . $config["url_path"]; ob_start(); print " nested";'));
-        $this->database->exec("INSERT INTO external_links (id, sortorder, title, contentfile, style, extendedstyle, enabled, refresh) VALUES (7, 1, 'Status', 'page.php', 'CONSOLE', '', 'on', 0), (8, 2, 'Gone', 'absent.php', 'CONSOLE', '', 'on', 0)");
-        $link = fn(int $id): array => $this->run_('external-link', ['page_path' => '/fixture/about.php', 'link_id' => $id]);
-
-        self::assertSame([1, '{"status":"failed"}'], array_slice($link(7), 0, 2));
-        $this->grant(10007, 10008, 10009);
-        // The content file reads the worker's $config, and a buffer it left open is kept.
-        self::assertSame(['found' => true, 'html' => 'in:/fixture/ nested'], array_intersect_key($this->worker('external-link', ['page_path' => '/fixture/about.php', 'link_id' => 7]), ['found' => 1, 'html' => 1]));
-        self::assertSame(['found' => false, 'html' => ''], array_intersect_key($this->worker('external-link', ['page_path' => '/fixture/about.php', 'link_id' => 8]), ['found' => 1, 'html' => 1]));
-        // A link removed after its realm was granted fails in the runtime.
-        self::assertSame([1, '{"status":"failed"}'], array_slice($link(9), 0, 2));
-        // ID 0 fails the handoff's command check even with realm 10000 granted.
-        $this->grant(10000, 10007);
-        self::assertSame([1, '{"status":"failed"}'], array_slice($link(0), 0, 2));
-        self::assertTrue($this->worker('external-link', ['page_path' => '/fixture/about.php', 'link_id' => 7])['found']);
     }
 
     public function testAHelpErrorIsLoggedOnceInTheSessionsWindow(): void

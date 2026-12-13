@@ -18,9 +18,9 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * link.php?id=N lands here and goes to the link's page, where its realm is
- * checked. header=false is dropped: Symfony reads realms on every request,
- * so the stale-permission retry link.php answered no longer applies.
+ * Compatibility URL for the Symfony viewer. The native link.php entry point
+ * remains available for installed content. This redirect drops header=false:
+ * Symfony reads realms on every request.
  */
 final readonly class LegacyExternalLinkViewController
 {

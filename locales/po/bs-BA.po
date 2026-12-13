@@ -13936,6 +13936,11 @@ msgstr "Uz modernu SSD pohranu, više io niti za pisanje predstavlja prednost za
 msgid "A useful name for this VDEF."
 msgstr "Koristan naziv za ovaj VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Primijeni filter"

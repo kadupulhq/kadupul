@@ -13903,6 +13903,11 @@ msgstr "최신 SSD 유형의 저장 장치를 사용하면 쓰기 스레드가 �
 msgid "A useful name for this VDEF."
 msgstr "이 VDEF의 유용한 이름입니다."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "필터 적용"

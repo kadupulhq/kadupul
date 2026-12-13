@@ -13937,6 +13937,11 @@ msgstr "Dzięki nowoczesnej pamięci masowej typu SSD, posiadanie wielu wątków
 msgid "A useful name for this VDEF."
 msgstr "Przydatna nazwa dla tego VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Zastosuj filtr"

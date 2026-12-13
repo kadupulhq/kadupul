@@ -13988,6 +13988,11 @@ msgstr "مع تخزين نوع SSD الحديث ، وجود عدة سلاسل io
 msgid "A useful name for this VDEF."
 msgstr "اسم مفيد لهذا VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "إبدأ الفرز"

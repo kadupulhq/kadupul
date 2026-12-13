@@ -13919,6 +13919,11 @@ msgstr "Amb l'emmagatzematge modern de tipus SSD, tenir diversos fils d'E/S d'es
 msgid "A useful name for this VDEF."
 msgstr "Un nom útil per a aquest VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Aplica el filtre"

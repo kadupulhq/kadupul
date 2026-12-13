@@ -13919,6 +13919,11 @@ msgstr "Ngesitoreji sesimanje sohlobo lwe-SSD, ukuba nemicu eminingi ye-io yokub
 msgid "A useful name for this VDEF."
 msgstr "Igama eliwusizo lale VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Sebenzisa Isihlungi"

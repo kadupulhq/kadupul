@@ -13903,6 +13903,11 @@ msgstr "Với lưu trữ loại SSD hiện đại, việc có nhiều luồng io
 msgid "A useful name for this VDEF."
 msgstr "Một tên hữu ích cho VDEF này."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Áp dụng bộ lọc"

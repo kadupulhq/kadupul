@@ -63,6 +63,7 @@ final class NativeSessionRoutes implements RequestMatcherInterface
         return in_array($request->attributes->get('_route'), [...self::CONSOLE_ROUTES, ...self::TEMPLATE_ROUTES], true)
             || $request->attributes->get('_native_session') === self::CONSOLE;
     }
+
     public function admitsGuest(Request $request): bool
     {
         return in_array($request->attributes->get('_route'), self::VIEWER_ROUTES, true);

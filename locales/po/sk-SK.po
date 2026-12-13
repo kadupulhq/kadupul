@@ -13936,6 +13936,11 @@ msgstr "S modernými úložiskami typu SSD je viac vlákien na zápis io výhodn
 msgid "A useful name for this VDEF."
 msgstr "Užitočný názov pre tento VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Použiť filter"

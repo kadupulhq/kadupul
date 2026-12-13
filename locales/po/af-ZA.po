@@ -13919,6 +13919,11 @@ msgstr "Met moderne SSD-tipe berging is dit voordelig om veelvuldige skryf-io-dr
 msgid "A useful name for this VDEF."
 msgstr "'n Nuttige naam vir hierdie VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Pas filter toe"

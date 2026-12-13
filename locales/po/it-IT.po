@@ -13920,6 +13920,11 @@ msgstr "Con la moderna memorizzazione di tipo SSD, avere più fili io a scrittur
 msgid "A useful name for this VDEF."
 msgstr "Un nome utile per questo VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Applicare il Filtro"

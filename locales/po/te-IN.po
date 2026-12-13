@@ -13919,6 +13919,11 @@ msgstr "ఆధునిక SSD రకం నిల్వతో, అధిక io 
 msgid "A useful name for this VDEF."
 msgstr "ఈ VDEF కోసం ఉపయోగకరమైన పేరు."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "ఫిల్టర్ వర్తింపజేయి"

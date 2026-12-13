@@ -19,9 +19,8 @@ final class LogLinkHelpWorkerCoverageRegistration
         'src/Platform/Infrastructure/Legacy/LogPatternBudget.php',
         'src/Platform/Infrastructure/Legacy/LogPurgeRuntime.php',
         'src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php',
-        'src/Navigation/Infrastructure/Legacy/ExternalLinkContentRuntime.php',
     ];
-    public const array WORKERS = ['bin/legacy-log-view.php', 'bin/legacy-log-purge.php', 'bin/legacy-help-error.php', 'bin/legacy-external-link.php'];
+    public const array WORKERS = ['bin/legacy-log-view.php', 'bin/legacy-log-purge.php', 'bin/legacy-help-error.php'];
     public const array SOURCES = [
         'composer.lock', 'tests/composer.lock', 'cacti.sql', self::PRODUCER,
         'tests/Symfony/LogLinkHelpWorkerCoverageRegistration.php', 'tests/Symfony/LogLinkHelpWorkerNativeTest.php',

@@ -13917,6 +13917,11 @@ msgstr "Със съвременното съхранение на SSD тип, п
 msgid "A useful name for this VDEF."
 msgstr "Полезно име за този VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Прилагане на филтър"

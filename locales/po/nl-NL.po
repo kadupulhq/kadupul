@@ -13920,6 +13920,11 @@ msgstr "Met moderne SSD opslag is het hebben van meerdere schrijf IO threads voo
 msgid "A useful name for this VDEF."
 msgstr "Een naam voor deze VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Filter toepassen"

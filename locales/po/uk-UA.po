@@ -13937,6 +13937,11 @@ msgstr "Із сучасними накопичувачами типу SSD ная
 msgid "A useful name for this VDEF."
 msgstr "Зрозуміла назва для цього VDEF."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Застосувати фільтр"

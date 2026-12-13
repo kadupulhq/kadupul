@@ -19,6 +19,7 @@ use Kadupul\Platform\Application\Port\RrdCleanerPreferences;
 use Kadupul\Platform\Application\Port\RrdCleanerStore;
 use Kadupul\Platform\Application\Port\RrdFileInventory;
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Domain\RrdCleaner\RrdCleanerFile;
 use Kadupul\Platform\Domain\RrdCleaner\RrdCleanerFilters;
 use Kadupul\Platform\Domain\RrdCleaner\RrdCleanerPage;
@@ -59,6 +60,12 @@ final class RrdCleanerRoutesTest extends TestCase
         $this->kernel = new Kernel('test', true);
         $this->kernel->boot();
         $container = $this->kernel->getContainer()->get('test.service_container');
+        $preferences = new \PDO('sqlite::memory:');
+        $preferences->exec('CREATE TABLE settings (name TEXT, value TEXT)');
+        $preferences->exec('CREATE TABLE settings_user (user_id INTEGER, name TEXT, value TEXT)');
+        $database = $this->createStub(DatabaseConnection::class);
+        $database->method('get')->willReturn($preferences);
+        $container->set(DatabaseConnection::class, $database);
         $this->actor = new Actor(42, 'operator');
         // The native session adapter serves the firewall, the console menu and the session-only path.
         $session = new class (fn(): ?Actor => $this->actor) implements AuthenticatedSession, ConsoleAccess {

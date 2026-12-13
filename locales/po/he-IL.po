@@ -13954,6 +13954,11 @@ msgstr "עם אחסון מסוג SSD מודרני, בעל מספר רב של ח�
 msgid "A useful name for this VDEF."
 msgstr "שם שימושי עבור VDEF זה."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "הצג תוצאות"

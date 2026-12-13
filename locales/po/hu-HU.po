@@ -13919,6 +13919,11 @@ msgstr "Modern SSD típusú tárolóval a több író io szál előnyös a magas
 msgid "A useful name for this VDEF."
 msgstr "Hasznos név ehhez a VDEF-hez."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Szűrő alkalmazása"

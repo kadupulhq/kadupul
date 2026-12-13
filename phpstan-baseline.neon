@@ -8431,30 +8431,6 @@ parameters:
 			path: src/Navigation/Domain/ExternalLink.php
 
 		-
-			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Navigation/Infrastructure/Legacy/ExternalLinkContentRuntime.php
-
-		-
-			message: '#^Function cacti_path_is_within not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Navigation/Infrastructure/Legacy/ExternalLinkContentRuntime.php
-
-		-
-			message: '#^Function db_fetch_row_prepared not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Navigation/Infrastructure/Legacy/ExternalLinkContentRuntime.php
-
-		-
-			message: '#^Function is_realm_allowed not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Navigation/Infrastructure/Legacy/ExternalLinkContentRuntime.php
-
-		-
 			message: '#^Cannot access offset ''extendedstyle'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -10339,12 +10315,6 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/LogPurgeRuntime.php
 
 		-
-			message: '#^Function set_request_var not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/LogPurgeRuntime.php
-
-		-
 			message: '#^Parameter \#1 \$array of function array_intersect_key expects array, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -10466,12 +10436,6 @@ parameters:
 
 		-
 			message: '#^Function set_config_option not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
-
-		-
-			message: '#^Function set_request_var not found\.$#'
 			identifier: function.notFound
 			count: 1
 			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php

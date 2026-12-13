@@ -13902,6 +13902,11 @@ msgstr "Pẹ̀lú ìpamọ́ irú SSD òde òní, níní ọ̀pọ̀lọpọ̀ o
 msgid "A useful name for this VDEF."
 msgstr "Orúkọ tó wúlò fún VDEF yìí."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Lo Àlẹ̀mọ́"

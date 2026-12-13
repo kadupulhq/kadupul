@@ -13903,6 +13903,11 @@ msgstr "在現代 SSD 類型的儲存裝置上，擁有多個寫入 I/O 執行�
 msgid "A useful name for this VDEF."
 msgstr "此 VDEF 的實用名稱。"
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "套用篩選"

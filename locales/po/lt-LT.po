@@ -13936,6 +13936,11 @@ msgstr "Su šiuolaikine SSD tipo saugykla kelių rašymo įvesties/išvesties gi
 msgid "A useful name for this VDEF."
 msgstr "Naudingas šio VDEF pavadinimas."
 
+#: link.php
+#, php-format
+msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
+msgstr ""
+
 #: links.php
 msgid "Apply Filter"
 msgstr "Taikyti filtrą"

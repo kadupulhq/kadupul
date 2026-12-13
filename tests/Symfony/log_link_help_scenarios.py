@@ -76,14 +76,14 @@ def verify_log_link_help(harness, session, user_id, check):
         harness.sql("INSERT INTO external_links (sortorder, title, contentfile, style, extendedstyle, enabled, refresh) "
                     "VALUES (99, 'Scenario <i>link</i>', 'https://example.org/?a=1&b=2', 'TAB', '', 'on', 0)")
         link_id = int(harness.sql("SELECT MAX(id) FROM external_links WHERE title='Scenario <i>link</i>'").strip())
-        check(fetch(f'/link.php?id={link_id}', client=anonymous)[0] == 401, 'link.php refuses an anonymous visitor')
-        check(fetch(f'/link.php?id={link_id}')[0] == 403, 'a link opens only with its own realm')
+        check(fetch(f'/app.php/links/{link_id}/view', client=anonymous)[0] == 401, 'the Symfony link route refuses an anonymous visitor')
+        check(fetch(f'/app.php/links/{link_id}/view')[0] == 403, 'a link opens only with its own realm')
         harness.sql(f'INSERT INTO user_auth_realm (user_id, realm_id) VALUES ({user_id}, {link_id + 10000})')
-        status, body, url = fetch(f'/link.php?id={link_id}')
-        check(status == 200 and urlsplit(url).path.endswith(f'/app.php/links/{link_id}/view'), 'link.php forwards to the Symfony link page')
+        status, body, url = fetch(f'/app.php/links/{link_id}/view')
+        check(status == 200 and urlsplit(url).path.endswith(f'/app.php/links/{link_id}/view'), 'the Symfony route serves URL links')
         check('src="https://example.org/?a=1&amp;b=2"' in body and 'Scenario &lt;i&gt;link&lt;/i&gt;' in body and 'sandbox=' in body,
               'the link page frames the URL and escapes its title')
-        check(fetch(f'/link.php?id[]={link_id}')[0] == 404 and fetch('/app.php/links/99999999/view')[0] == 403,
+        check(fetch(f'/app.php/links/view/legacy?id[]={link_id}')[0] == 404 and fetch('/app.php/links/99999999/view')[0] == 403,
               'malformed and unknown link IDs reveal nothing')
         harness.sql(f'DELETE FROM user_auth_realm WHERE user_id={user_id} AND realm_id={link_id + 10000}')
         check(fetch(f'/app.php/links/{link_id}/view')[0] == 403, 'a revoked link realm applies to the next request')
