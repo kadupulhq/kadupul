@@ -139,7 +139,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php' => '0d7782b359b446f8c03ec2b7c02d07d482c3fdccf49428c10b460380815bb60d',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php' => '682f08fe072fb22a422919a8805f54618574506d7e18e3dff396b44562e2e91f',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenManagerConfiguration.php' => '494cc5926eff7d2a0ce2da8af7e1f3082be1f58bfe1e4e65108e9ce8490f4cac',
-    'config/services.yaml' => '9c8ec14022885a99c9b0c03a89095450205cacc5163e265dd555402e4825c285',
+    'config/services.yaml' => 'c5c378dc0e75c7b690c2a06200a0a965e2ec0d329be1d2d5717955d615df595c',
     'bin/legacy-installer.php' => '2dd7e716d0034718c1cc8bb351605125e2820101279929ed8bdfb4764d411a19',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => 'ab3dfe5d24d3299fa812959cedbae0371f7fa5091ad45dd607f23b27bd378f78',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
@@ -173,7 +173,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106',
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => '9c8ec14022885a99c9b0c03a89095450205cacc5163e265dd555402e4825c285',
+    'config/services.yaml' => 'c5c378dc0e75c7b690c2a06200a0a965e2ec0d329be1d2d5717955d615df595c',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -322,7 +322,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '8614e8519ad950f55cf467a4f8d48a25df2b2d0a0c9a72e48289e67be4c2c076',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
-    'config/services.yaml' => '9c8ec14022885a99c9b0c03a89095450205cacc5163e265dd555402e4825c285',
+    'config/services.yaml' => 'c5c378dc0e75c7b690c2a06200a0a965e2ec0d329be1d2d5717955d615df595c',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -2362,7 +2362,7 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => '3847eed918e8b3d5253d86a7f83548f9a91b61b412230627e617ca0d2089181e',
+    'config/packages/framework.yaml' => '9d4505b0b4a38a65db363b4523a4013080b033ed1296eace7a257dc204890a93',
     'config/packages/security.yaml' => 'de92d826d9c515742de74a90b58975dacfba2e05e310709f2517470671c4057a',
     'config/routes.yaml' => '769caeaa867b184cb918e4a20bf4563b42f0c3115d7bdf4293f48ce27c662eb6',
     'src/Kernel.php' => '06d4d69cc5d4ed412a706bf7987eb8b6ce2d75853a1d9fc306fe6498cab0f477',
@@ -2547,7 +2547,7 @@ const NATIVE_SESSION_FIREWALL_GRANTS = [
 // stage e); the pins cover the authenticator, its gate and the controllers.
 const SIGN_IN_FIREWALL_SOURCES = [
     'config/routes/identity_access_security.yaml' => '682fb2f6780c6a41c4aaa3eb9f5a20548f52ce67a1e95f939ed020b5294de3a7',
-    'config/services.yaml' => '9c8ec14022885a99c9b0c03a89095450205cacc5163e265dd555402e4825c285',
+    'config/services.yaml' => 'c5c378dc0e75c7b690c2a06200a0a965e2ec0d329be1d2d5717955d615df595c',
     'config/packages/security.yaml' => 'de92d826d9c515742de74a90b58975dacfba2e05e310709f2517470671c4057a',
     'src/IdentityAccess/Infrastructure/Symfony/Security/AuthenticationGate.php' => '06b8e13b3d0ed844f179d05e2e221b34dac169ecbbed55ccf9ed0de5d74f0674',
     'src/IdentityAccess/Infrastructure/Symfony/Security/ClientAddress.php' => '7b8f6268253544dfeb1b6dbec0524d8b5fa958ce61345fa623af3e07d1f86921',

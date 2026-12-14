@@ -138,8 +138,7 @@ class PairsTest(unittest.TestCase):
         # measure the same empty 405.
         # spikekill.php acts on one graph's data sources and needs a graph for the
         # same reason.
-        # link.php needs an external link the fixture does not seed.
-        unprofiled = {"graph_templates_inputs.php", "csp_report.php", "spikekill.php", "link.php"}
+        unprofiled = {"graph_templates_inputs.php", "csp_report.php", "spikekill.php"}
         self.assertEqual(set(shims) - unprofiled, {pair["legacy"].split("?")[0] for pair in pairs})
         self.assertTrue(unprofiled <= set(shims), "an unprofiled shim that no longer exists")
 

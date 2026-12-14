@@ -6,6 +6,14 @@ framework:
         utf8: true
     php_errors:
         log: true
+    # Client errors are logged as notices, written to cacti.log from the Medium
+    # log level, so requests for missing or forbidden pages cannot flood it with
+    # ERROR lines. Server errors stay critical.
+    exceptions:
+        Symfony\Component\HttpKernel\Exception\BadRequestHttpException: { log_level: notice }
+        Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException: { log_level: notice }
+        Symfony\Component\HttpKernel\Exception\NotFoundHttpException: { log_level: notice }
+        Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException: { log_level: notice }
     # The read-only compatibility adapter opens the existing native session.
     # Do not start a second Symfony session with a different cookie or payload.
     session: false

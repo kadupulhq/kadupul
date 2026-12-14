@@ -81,21 +81,7 @@ final readonly class LegacyAggregateTemplateEditorGateway implements AggregateTe
     #[\Override]
     public function select(int $actorId, array $ids): array
     {
-        $result = $this->run($actorId, 'select', 0, ['ids' => $ids], bin2hex(random_bytes(16)));
-        $rows = $result['templates'] ?? null;
-        if (!is_array($rows) || !array_is_list($rows) || count($rows) !== count($ids)) {
-            throw new \RuntimeException('Aggregate templates could not be verified.');
-        }
-        $templates = [];
-        foreach ($rows as $index => $row) {
-            if (!is_array($row) || ($row['id'] ?? null) !== $ids[$index] || !is_string($row['name'] ?? null)
-                || !is_int($row['graphs'] ?? null) || $row['graphs'] < 0 || !is_string($row['revision'] ?? null) || preg_match('/\A[a-f0-9]{64}\z/D', $row['revision']) !== 1) {
-                throw new \RuntimeException('Aggregate templates could not be verified.');
-            }
-            $templates[] = ['id' => $row['id'], 'name' => $row['name'], 'graphs' => $row['graphs'], 'revision' => $row['revision']];
-        }
-
-        return $templates;
+        return LegacyTemplateWorker::selected($this->run($actorId, 'select', 0, ['ids' => $ids], bin2hex(random_bytes(16))), $ids, 'Aggregate templates could not be verified.');
     }
 
     #[\Override]
@@ -142,11 +128,7 @@ final readonly class LegacyAggregateTemplateEditorGateway implements AggregateTe
 
     private function record(string $nonce, int $actorId, string $action, string $target, string $decision, string $outcome): void
     {
-        try {
-            $this->audit->record(new AuditEvent($nonce, $actorId, $action, 'aggregate-template', $target, $decision, $outcome));
-        } catch (\Throwable) {
-            // Audit failure does not change the confirmed persistence outcome.
-        }
+        LegacyTemplateWorker::audit($this->audit, $nonce, $actorId, $action, 'aggregate-template', $target, $decision, $outcome);
     }
 
     /**

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Infrastructure\Legacy;
 
+use Kadupul\IdentityAccess\Contract\AuditEvent;
+use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Symfony\Component\Process\Process;
 
@@ -91,5 +93,44 @@ final readonly class LegacyTemplateWorker
     public static function field(array $result): ?string
     {
         return is_string($result['field'] ?? null) ? $result['field'] : null;
+    }
+
+    /**
+     * The templates a "select" answered: one per id asked for, in the same order.
+     *
+     * @param array<mixed> $result
+     * @param list<int> $ids
+     * @return list<array{id: int, name: string, graphs: int, revision: string}>
+     * @throws \RuntimeException with $error when the answer does not match the ids
+     */
+    public static function selected(array $result, array $ids, string $error): array
+    {
+        $rows = $result['templates'] ?? null;
+        if (!is_array($rows) || !array_is_list($rows) || count($rows) !== count($ids)) {
+            throw new \RuntimeException($error);
+        }
+        $templates = [];
+        foreach ($rows as $index => $row) {
+            if (!is_array($row) || ($row['id'] ?? null) !== $ids[$index] || !is_string($row['name'] ?? null)
+                || !is_int($row['graphs'] ?? null) || $row['graphs'] < 0 || !is_string($row['revision'] ?? null) || preg_match('/\A[a-f0-9]{64}\z/D', $row['revision']) !== 1) {
+                throw new \RuntimeException($error);
+            }
+            $templates[] = ['id' => $row['id'], 'name' => $row['name'], 'graphs' => $row['graphs'], 'revision' => $row['revision']];
+        }
+
+        return $templates;
+    }
+
+    /**
+     * Records one change attempt. Neither an event that can not be built nor a
+     * failing trail changes the confirmed persistence outcome.
+     */
+    public static function audit(AuditTrail $audit, string $nonce, int $actorId, string $action, string $targetType, string $target, string $decision, string $outcome): void
+    {
+        try {
+            $audit->record(new AuditEvent($nonce, $actorId, $action, $targetType, $target, $decision, $outcome));
+        } catch (\Throwable) {
+            // The worker's outcome stands.
+        }
     }
 }
