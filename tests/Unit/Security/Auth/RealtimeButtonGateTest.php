@@ -47,7 +47,10 @@ final class RealtimeButtonGateTest extends TestCase
                     $buttons = $xpath->query('//a[img[@title="Click to view just this Graph in Real-time"]]');
                     self::assertCount($enabled === 'on' && $realtimeRealm && $utilityRealm ? 2 : 0, $buttons);
                     foreach ($buttons as $button) {
-                        self::assertSame('/cacti/graph_realtime.php?top=0&left=0&local_graph_id=4', $button->getAttribute('href'));
+                        // The prefix is the installation's configured url_path, which this harness does
+                        // not set; tests/Symfony/GraphDisplayRouteTest.php covers it. Here the link must
+                        // be a path on this host to the realtime page of this graph.
+                        self::assertMatchesRegularExpression('~\A/(?:[^/?#\\\\]+/)*graph_realtime\.php\?top=0&left=0&local_graph_id=4\z~D', $button->getAttribute('href'));
                         self::assertSame('popup_4', $button->getAttribute('target'));
                         self::assertStringContainsString('window.open(this.href, this.target,', $result['html']);
                     }
