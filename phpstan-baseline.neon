@@ -1885,12 +1885,6 @@ parameters:
 			path: src/Graphing/Infrastructure/Legacy/LegacyDeviceTreePlacement.php
 
 		-
-			message: '#^Only booleans are allowed in a negated boolean, array\<string, mixed\>\|false given\.$#'
-			identifier: booleanNot.exprNotBoolean
-			count: 2
-			path: src/Graphing/Infrastructure/Legacy/LegacyDeviceTreePlacement.php
-
-		-
 			message: '#^Parameter \#3 \$deviceId of method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyDeviceTreePlacement\:\:saveTreeItem\(\) expects int, mixed given\.$#'
 			identifier: argument.type
 			count: 1

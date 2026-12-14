@@ -132,6 +132,48 @@ final class DevicePlacementCatalogTest extends TestCase
         self::assertSame(0, (int) $sqlite->query('SELECT COUNT(*) FROM reports_items WHERE report_id <> 1 OR host_id = 9')->fetchColumn());
     }
 
+    public function testAMissingForeignOrLockedTreeAndAnotherTreesBranchAreRefusedWhenPlacingAndWhenVerifying(): void
+    {
+        $sqlite = new \PDO('sqlite::memory:');
+        $sqlite->exec("CREATE TABLE graph_tree (id INTEGER, name TEXT, user_id INTEGER, locked INTEGER, modified_by INTEGER);
+            INSERT INTO graph_tree VALUES (1,'Owned',42,0,0),(2,'Foreign',43,0,0),(3,'Locked',42,1,43),(4,'My lock',42,1,42);
+            CREATE TABLE graph_tree_items (id INTEGER, graph_tree_id INTEGER, parent INTEGER, host_id INTEGER, local_graph_id INTEGER, site_id INTEGER, title TEXT, host_grouping_type INTEGER, sort_children_type INTEGER);
+            INSERT INTO graph_tree_items VALUES (10,1,0,0,0,0,'Branch',1,1),(13,1,0,7,0,0,'',1,1),(14,1,0,0,8,0,'',1,1),(20,2,0,0,0,0,'Other',1,1),(40,4,0,0,0,0,'Mine',1,1),(41,4,40,7,0,0,'',1,1)");
+        // Row locks are covered by the MariaDB placement probe; SQLite checks the SQL.
+        $pdo = $this->createMock(\PDO::class);
+        $pdo->method('inTransaction')->willReturn(true);
+        $pdo->method('prepare')->willReturnCallback(static fn(string $sql): \PDOStatement => $sqlite->prepare((string) preg_replace('/ FOR UPDATE$/', '', $sql)));
+        $db = $this->createMock(DatabaseConnection::class);
+        $db->method('get')->willReturn($pdo);
+        $access = $this->createMock(ResourceAccess::class);
+        $access->method('canManageTree')->willReturnCallback(static fn(int $actor, int $owner): bool => $actor === $owner);
+        $placement = new LegacyDeviceTreePlacement($db, $access, static fn(): bool => self::fail('A refused destination must not be written.'));
+        $message = static function (\Closure $call): string {
+            try {
+                $call();
+            } catch (\RuntimeException $error) {
+                return $error->getMessage();
+            }
+
+            return 'admitted';
+        };
+
+        // A tree the actor locked stays open to them, and a device already there is not written again.
+        $receipt = $placement->place(42, [7], 4, 40);
+        self::assertSame([41], array_map(static fn(array $row): int => (int) $row['id'], $receipt));
+        $placement->verify(42, [7], 4, 40, $receipt);
+
+        foreach ([[9, 0], [2, 0], [3, 0]] as [$tree, $parent]) {
+            self::assertSame('Tree destination unavailable', $message(static fn() => $placement->place(42, [7], $tree, $parent)), 'tree ' . $tree);
+            self::assertSame('Tree destination changed', $message(static fn() => $placement->verify(42, [7], $tree, $parent, [])), 'tree ' . $tree);
+        }
+        // Another tree's branch, a device row, a graph row and a missing row are not headers of tree 1.
+        foreach ([20, 13, 14, 99] as $parent) {
+            self::assertSame('Tree branch unavailable', $message(static fn() => $placement->place(42, [7], 1, $parent)), 'parent ' . $parent);
+            self::assertSame('Tree branch changed', $message(static fn() => $placement->verify(42, [7], 1, $parent, [])), 'parent ' . $parent);
+        }
+    }
+
     public static function legacyBranches(): iterable
     {
         yield 'site branch' => [9, 'Site'];
