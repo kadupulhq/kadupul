@@ -172,6 +172,8 @@ final class DevicePlacementCatalogTest extends TestCase
             self::assertSame('Tree branch unavailable', $message(static fn() => $placement->place(42, [7], 1, $parent)), 'parent ' . $parent);
             self::assertSame('Tree branch changed', $message(static fn() => $placement->verify(42, [7], 1, $parent, [])), 'parent ' . $parent);
         }
+        // An open destination still needs every device placed under it.
+        self::assertSame('Tree placement could not be confirmed', $message(static fn() => $placement->verify(42, [8], 1, 0, [])));
     }
 
     public static function legacyBranches(): iterable
