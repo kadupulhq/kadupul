@@ -1,0 +1,40 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask anything about installing, upgrading or running Kadupul. Report a vulnerability privately instead, as [SECURITY.md](https://github.com/kadupulhq/kadupul/blob/main/SECURITY.md) describes. If you already know it is a bug, open a [bug report](https://github.com/kadupulhq/kadupul/issues/new/choose).
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What you are trying to do, and where it stops working.
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried
+      description: Commands, settings or documentation pages, and what happened.
+
+  - type: input
+    id: version
+    attributes:
+      label: Kadupul version
+      description: Release tag, or the commit you built from.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, PHP and database versions, poller (cmd.php or spine), and whether you run the container image.
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: Redact hostnames, addresses, community strings and credentials.
+      render: text
