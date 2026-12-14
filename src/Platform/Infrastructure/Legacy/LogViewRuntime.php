@@ -31,9 +31,8 @@ final class LogViewRuntime
 
         $regexError = null;
         if (($request['rfilter'] ?? '') !== '') {
-            $valid = \validate_is_regex($request['rfilter']);
-            if ($valid !== true) {
-                $regexError = (string) $valid;
+            $regexError = \regex_usable_error($request['rfilter']);
+            if ($regexError !== null) {
                 $request['rfilter'] = '';
             } else {
                 // validate_store_request_vars() decodes base64, as layout.js sent it.

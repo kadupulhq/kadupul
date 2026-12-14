@@ -55,7 +55,7 @@ final class LogLinkHelpWorkerNativeTest extends TestCase
         foreach (['', '/bin', '/include', '/include/content', '/sessions', '/log'] as $folder) {
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
-        foreach (['legacy-log-view.php', 'legacy-log-purge.php', 'legacy-help-error.php', 'legacy-console-handoff.php'] as $worker) {
+        foreach (['legacy-log-view.php', 'legacy-log-purge.php', 'legacy-help-error.php', 'legacy-console-handoff.php', 'worker-io.php'] as $worker) {
             self::assertTrue(copy($root . '/bin/' . $worker, $this->directory . '/bin/' . $worker));
         }
         // The real include/ tree; include/config.php is the fixture and

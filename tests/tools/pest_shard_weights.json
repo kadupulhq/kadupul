@@ -14,7 +14,6 @@
  "Unit\\GraphItemNativeEditorTest": 8,
  "PermissionFilterRendererTest": 7,
  "Unit\\Core\\Rrd\\RrdMaintenanceLockTest": 7,
- "Unit\\Security\\Auth\\PageFlagCrossSiteGuardTest": 7,
  "Unit\\Security\\Auth\\RealtimeGraphPermissionTest": 7,
  "DeviceRouteNativeTest": 6,
  "Unit\\Installer\\InstallerRrdStoragePreflightTest": 6

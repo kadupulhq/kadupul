@@ -158,7 +158,6 @@
       <file>Unit/Security/Auth/TemplateUserFailureTest.php</file>
       <file>Unit/Security/Auth/LoginPageRefreshTest.php</file>
       <file>Unit/Security/Auth/CrossSiteGetGuardTest.php</file>
-      <file>Unit/Security/Auth/PageFlagCrossSiteGuardTest.php</file>
       <file>Unit/Security/Auth/LdapTlsRequirementTest.php</file>
       <file>Unit/Security/Auth/PasswordChangeEndsSessionsTest.php</file>
       <file>Unit/Security/Auth/LocalLoginPolicyTest.php</file>

@@ -4,7 +4,7 @@
 """Concrete route samples must preserve parent-child bindings and fail closed."""
 import unittest
 from unittest.mock import patch
-from entry_point_authorization import authentication_only, BASELINE, Client, entries, forward_target, sample, route_fixtures, has_feature_realm, probe_guarded_fragment
+from entry_point_authorization import admitted, authentication_only, BASELINE, Client, entries, forward_target, sample, route_fixtures, has_feature_realm, probe_guarded_fragment
 
 
 class RouteSamples(unittest.TestCase):
@@ -648,6 +648,44 @@ class GuardedFragments(unittest.TestCase):
                 failures = []
                 probe_guarded_fragment('install/installer-bootstrap.php', [('anonymous', client)], failures, {})
                 self.assertEqual(2, len(failures))
+
+
+class AdminControls(unittest.TestCase):
+    class Native:
+        base = 'http://127.0.0.1:8080/kadupul'
+
+        def __init__(self, response):
+            self.response, self.requested = response, []
+
+        def request(self, path, fields=None):
+            self.requested.append(path)
+            return self.response
+
+    @staticmethod
+    def response(status, location='', body=''):
+        return {'status': status, 'location': location, 'body': body, 'symfony': False, 'admin_layout': False}
+
+    def test_an_id_route_is_admitted_by_http_200_alone(self):
+        client = self.Native(self.response(200))
+        self.assertTrue(admitted(client, 'app.php/links/1/edit', self.response(200)))
+        self.assertFalse(admitted(client, 'app.php/links/1/edit', self.response(302, '/link.php?id=1')))
+        self.assertFalse(admitted(client, 'app.php/links/1/view', self.response(403)))
+        self.assertEqual([], client.requested)
+
+    def test_an_installed_content_link_is_admitted_through_its_native_page(self):
+        client = self.Native(self.response(200, body='content'))
+        self.assertTrue(admitted(client, 'app.php/links/1/view', self.response(302, '/kadupul/link.php?id=1')))
+        self.assertTrue(admitted(client, 'app.php/links/1/view', self.response(302, 'http://127.0.0.1:8080/kadupul/link.php?id=1')))
+        self.assertEqual(['link.php?id=1', 'link.php?id=1'], client.requested)
+
+    def test_any_other_redirect_or_a_refusing_native_page_is_not_admission(self):
+        for location in ('/index.php', '/link.php?id=2', '/link.php', '/link.php?id=1&next=1', 'https://kadupul.example/link.php?id=1', '//kadupul.example/link.php?id=1'):
+            client = self.Native(self.response(200))
+            self.assertFalse(admitted(client, 'app.php/links/1/view', self.response(302, location)), location)
+            self.assertEqual([], client.requested)
+        for native in (self.response(302, '/index.php'), self.response(403),
+                       self.response(200, body='You are not permitted to access this section')):
+            self.assertFalse(admitted(self.Native(native), 'app.php/links/1/view', self.response(302, '/link.php?id=1')))
 
 
 class LiveLoginSetup(unittest.TestCase):
