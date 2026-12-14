@@ -36,15 +36,30 @@ final class GraphMediaHttpTest extends TestCase
         self::assertIsResource($socket);
         $address = stream_socket_get_name($socket, false);
         fclose($socket);
-        $server = new Process([PHP_BINARY, '-S', $address, '-t', $dir], $dir, [
+        $environment = [
             'APP_ENV' => getenv('APP_ENV') ?: 'test', 'APP_DEBUG' => '0', 'GRAPH_MEDIA_ROOT' => $root,
             'GRAPH_MEDIA_POLLER' => (string) $poller, 'GRAPH_MEDIA_TRACE' => $dir . '/remote-calls',
-        ]);
+        ];
+        $measure = [];
+        $coverage = GraphViewerCoverageRegistration::active();
+        $scenario = 'graph media served by collector ' . $poller;
+        if ($coverage !== null) {
+            $fs->mkdir($dir . '/coverage');
+            $copies = [];
+            foreach (['graph_image.php', 'graph_json.php', 'lib/graph_media.php'] as $file) {
+                $copies[$dir . '/cacti/' . $file] = $file;
+            }
+            [$measure, $variables] = GraphViewerCoverageRegistration::child($dir . '/coverage', $scenario, $copies, true);
+            $environment += $variables;
+        }
+        $server = new Process([PHP_BINARY, ...$measure, '-S', $address, '-t', $dir], $dir, $environment);
+        $requests = 0;
 
         try {
             $server->start();
             $server->waitUntil(static fn(string $type, string $output): bool => str_contains($output, 'started'));
-            $get = static function (string $page, string $query, string $method = 'GET', string $headers = '') use ($address): array {
+            $get = static function (string $page, string $query, string $method = 'GET', string $headers = '') use ($address, &$requests): array {
+                $requests++;
                 $context = stream_context_create(['http' => ['method' => $method, 'header' => $headers, 'ignore_errors' => true]]);
                 $body = file_get_contents('http://' . $address . '/cacti/' . $page . '?' . $query, false, $context);
                 $headers = http_get_last_response_headers();
@@ -100,6 +115,22 @@ final class GraphMediaHttpTest extends TestCase
             self::assertStringStartsWith('FATAL:', $loggedOut);
             [$loggedOut] = $get('graph_json.php', 'local_graph_id=7', 'GET', 'Cookie: graph_fixture_login=signed-out');
             self::assertSame('Not Logged In', json_decode($loggedOut, true, 512, JSON_THROW_ON_ERROR)['statusText']);
+            $options = 'show_source=1&disable_cache=1&graph_theme=dark';
+            [$json] = $get('graph_json.php', 'local_graph_id=7&' . $options);
+            self::assertSame('svg+xml', json_decode($json, true, 512, JSON_THROW_ON_ERROR)['type']);
+            $calls = file_get_contents($dir . '/remote-calls' . ($poller === 2 ? '' : '-local'));
+            self::assertStringContainsString($poller === 2 ? '&print_source=1&disable_cache=1&graph_theme=dark' : '"print_source":"1","disable_cache":true,"graph_theme":"dark"', $calls);
+            [$json] = $get('graph_json.php', 'local_graph_id=8', 'GET', 'Cookie: graph_fixture_poller=never');
+            self::assertSame('PNG error', base64_decode(json_decode($json, true, 512, JSON_THROW_ON_ERROR)['image'], true));
+            self::assertStringEndsWith("The Kadupul Poller has not run yet.\n", file_get_contents($dir . '/remote-calls-errors'));
+            if ($coverage !== null) {
+                // A response can reach the client before the server writes its report.
+                for ($attempt = 0; $attempt < 1000 && count(glob($dir . '/coverage/*.coverage.json')) < $requests; $attempt++) {
+                    usleep(10000);
+                }
+                GraphViewerCoverageRegistration::admit($coverage, $dir . '/coverage', $scenario, ['graph_image.php', 'graph_json.php', 'lib/graph_media.php',
+                    'src/Graphing/Infrastructure/Legacy/GraphMediaRequest.php', 'src/Graphing/Infrastructure/Symfony/Controller/GraphMediaController.php'], $requests);
+            }
         } finally {
             $server->stop();
             $fs->remove($dir);

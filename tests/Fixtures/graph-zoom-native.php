@@ -6,13 +6,6 @@
 $root = getenv('GRAPH_ZOOM_NATIVE_ROOT');
 $directory = getenv('GRAPH_ZOOM_NATIVE_DIRECTORY');
 $scenario = json_decode(getenv('GRAPH_ZOOM_NATIVE_SCENARIO'), true, 512, JSON_THROW_ON_ERROR);
-if (getenv('GRAPH_ZOOM_NATIVE_COVERAGE') === '1') {
-    define('GRAPH_ZOOM_TEST_COVERAGE', true);
-    define('RRD_TEST_COVERAGE_DIRECTORY', $directory);
-    define('RRD_TEST_CLI_COVERAGE_COPY', $directory . '/graph.php');
-    define('RRD_TEST_CLI_COVERAGE_SOURCE', $root . '/graph.php');
-    require $root . '/tests/Fixtures/rrd-process-coverage.php';
-}
 require_once $root . '/include/vendor/autoload.php';
 require $root . '/include/global_constants.php';
 require $root . '/lib/functions.php';

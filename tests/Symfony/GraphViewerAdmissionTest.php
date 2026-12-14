@@ -11,7 +11,12 @@ use Kadupul\Kernel;
 use Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage;
 use Kadupul\Graphing\Infrastructure\Legacy\GraphViewRequest;
 use Kadupul\Graphing\Infrastructure\Legacy\RealtimeGraphRequest;
+use Kadupul\Graphing\Infrastructure\Symfony\Controller\GraphDisplayController;
+use Kadupul\Graphing\Infrastructure\Symfony\Controller\GraphViewController;
+use Kadupul\Graphing\Infrastructure\Symfony\Controller\RealtimeGraphController;
 use Kadupul\Graphing\Infrastructure\Symfony\Security\NativeGraphAdmissionVoter;
+use Twig\Environment;
+use Twig\Loader\ArrayLoader;
 use Symfony\Component\Security\Core\Authentication\Token\NullToken;
 use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -69,11 +74,34 @@ final class GraphViewerAdmissionTest extends TestCase
             $request = new Request(attributes: ['_route' => 'graphing_display_detail', GraphDisplayPage::class => GraphDisplayPage::Detail, 'graph_display_actor' => $actor]);
             self::assertSame(VoterInterface::ACCESS_DENIED, $voter->vote(new NullToken(), $request, [NativeGraphAdmissionVoter::ATTRIBUTE]));
         }
+        $unrouted = new Request(attributes: ['_route' => 'graphing_other', GraphDisplayPage::class => GraphDisplayPage::Detail, 'graph_display_actor' => 3]);
+        self::assertSame(VoterInterface::ACCESS_DENIED, $voter->vote(new NullToken(), $unrouted, [NativeGraphAdmissionVoter::ATTRIBUTE]));
         foreach ([0, -1] as $actor) {
             $request = new Request(attributes: ['_route' => 'graphing_browser', GraphViewRequest::class => new GraphViewRequest('list', $actor, [])]);
             self::assertSame(VoterInterface::ACCESS_DENIED, $voter->vote(new NullToken(), $request, [NativeGraphAdmissionVoter::ATTRIBUTE]));
             $request = new Request(attributes: ['_route' => 'graphing_viewer_realtime', RealtimeGraphRequest::class => new RealtimeGraphRequest($actor, 'fixture', 'view', 7, '', static fn(): array => [])]);
             self::assertSame(VoterInterface::ACCESS_DENIED, $voter->vote(new NullToken(), $request, [NativeGraphAdmissionVoter::ATTRIBUTE]));
+        }
+    }
+
+    /** The controllers repeat the admission check, so a request without the physical page's context reads nothing. */
+    public function testControllersRefuseARequestWithoutThePhysicalPageContext(): void
+    {
+        $twig = new Environment(new ArrayLoader());
+        $display = new GraphDisplayController();
+        $mismatched = new Request(attributes: [GraphDisplayPage::class => GraphDisplayPage::Export, 'graph_display_actor' => 3]);
+        $responses = [
+            $display->detail(new Request(), $twig),
+            $display->detail($mismatched, $twig),
+            $display->export(new Request()),
+            $display->export(new Request(attributes: [GraphDisplayPage::class => GraphDisplayPage::Export, 'graph_display_actor' => '3'])),
+            (new GraphViewController())(new Request(attributes: [GraphViewRequest::class => new GraphViewRequest('list', 0, [])]), $twig),
+            (new RealtimeGraphController())(new Request(attributes: [RealtimeGraphRequest::class => new \stdClass()]), $twig),
+        ];
+        foreach ($responses as $response) {
+            self::assertSame(403, $response->getStatusCode());
+            self::assertSame('', $response->getContent());
+            self::assertSame('no-store, private', $response->headers->get('Cache-Control'));
         }
     }
 }

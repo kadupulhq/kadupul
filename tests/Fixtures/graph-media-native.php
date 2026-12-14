@@ -22,10 +22,11 @@ function api_plugin_hook_function($hook) {
     if (isset($GLOBALS['auth_json'])) { header('Content-Length: 10'); }
     echo 'native diagnostics';
 }
-function read_config_option($name) { return $name === 'stats_poller' ? 'done' : ''; }
+function read_config_option($name) { return $name === 'stats_poller' && ($_COOKIE['graph_fixture_poller'] ?? '') !== 'never' ? 'done' : ''; }
 function cacti_sizeof($value) { return is_countable($value) ? count($value) : 0; }
 function cacti_session_close() {}
 function cacti_validate_theme($theme) { return $theme; }
+function sanitize_search_string($value) { return preg_replace('/[^A-Za-z0-9_-]/', '', (string) $value); }
 function get_selected_theme() { return 'classic'; }
 function __($text) { return $text; }
 function db_fetch_cell_prepared($sql, $parameters) { return str_contains($sql, 'width') ? '400' : (str_contains($sql, 'height') ? '120' : '3'); }
@@ -38,6 +39,7 @@ function fixture_graph_media_frame($format): string {
     return 'graph_left = 52' . "\n" . 'graph_width = 100' . "\n" . 'image = ' . strlen($bytes) . "\n" . $bytes;
 }
 function rrdtool_function_graph($id, $archive, $options, $unused, &$metadata, $actor) {
+    file_put_contents(getenv('GRAPH_MEDIA_TRACE') . '-local', json_encode($options) . "\n", FILE_APPEND);
     if ($options['get_error'] ?? false) { echo (int) $id === 10 ? 'no image library' : 'unavailable'; return false; }
     if ($actor !== 42 || (int) $id === 9) return 'GRAPH ACCESS DENIED';
     if (in_array((int) $id, [8, 10], true)) return false;
@@ -49,4 +51,7 @@ function call_remote_data_collector($poller, $url) {
     if (($query['effective_user'] ?? '') !== '42' || $poller !== 1) throw new LogicException('Missing collector identity.');
     return in_array($query['local_graph_id'], ['8', '10'], true) ? false : ['image' => fixture_graph_media_frame($query['image_format'])];
 }
-function rrdtool_create_error_image($text, ...$dimensions) { return $text === 'no image library' ? false : 'PNG error'; }
+function rrdtool_create_error_image($text, ...$dimensions) {
+    file_put_contents(getenv('GRAPH_MEDIA_TRACE') . '-errors', $text . "\n", FILE_APPEND);
+    return $text === 'no image library' ? false : 'PNG error';
+}
