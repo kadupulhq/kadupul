@@ -54,19 +54,7 @@ final readonly class LegacyDeviceTreePlacement implements DeviceTreePlacement
         if (!$db->inTransaction()) {
             throw new \RuntimeException('Tree placement requires a transaction');
         }
-        $query = $db->prepare('SELECT id, user_id, locked, modified_by FROM graph_tree WHERE id = ? FOR UPDATE');
-        $query->execute([$treeId]);
-        $tree = $query->fetch(PDO::FETCH_ASSOC);
-        if (!$tree || !$this->available($actorId, $tree)) {
-            throw new \RuntimeException('Tree destination unavailable');
-        }
-        if ($parentId > 0) {
-            $query = $db->prepare("SELECT id FROM graph_tree_items WHERE id = ? AND graph_tree_id = ? AND host_id = 0 AND local_graph_id = 0 FOR UPDATE");
-            $query->execute([$parentId, $treeId]);
-            if ($query->fetchColumn() === false) {
-                throw new \RuntimeException('Tree branch unavailable');
-            }
-        }
+        $this->assertDestination($db, $actorId, $treeId, $parentId, true);
         $query = $db->prepare('SELECT id FROM graph_tree_items WHERE graph_tree_id = ? AND parent = ? AND host_id = ? FOR UPDATE');
         foreach ($deviceIds as $deviceId) {
             $query->execute([$treeId, $parentId, $deviceId]);
@@ -93,24 +81,38 @@ final readonly class LegacyDeviceTreePlacement implements DeviceTreePlacement
             throw new \RuntimeException('Placement changed during callbacks');
         }
         $db = $this->database->get();
-        $query = $db->prepare('SELECT id, user_id, locked, modified_by FROM graph_tree WHERE id = ?');
-        $query->execute([$treeId]);
-        $tree = $query->fetch(PDO::FETCH_ASSOC);
-        if (!$tree || !$this->available($actorId, $tree)) {
-            throw new \RuntimeException('Tree destination changed');
-        }
-        if ($parentId > 0) {
-            $query = $db->prepare("SELECT id FROM graph_tree_items WHERE id = ? AND graph_tree_id = ? AND host_id = 0 AND local_graph_id = 0");
-            $query->execute([$parentId, $treeId]);
-            if ($query->fetchColumn() === false) {
-                throw new \RuntimeException('Tree branch changed');
-            }
-        }
+        $this->assertDestination($db, $actorId, $treeId, $parentId, false);
         $query = $db->prepare('SELECT COUNT(*) FROM graph_tree_items WHERE graph_tree_id = ? AND parent = ? AND host_id = ?');
         foreach ($deviceIds as $deviceId) {
             $query->execute([$treeId, $parentId, $deviceId]);
             if ((int) $query->fetchColumn() < 1) {
                 throw new \RuntimeException('Tree placement could not be confirmed');
+            }
+        }
+    }
+    /**
+     * The tree must exist and be open to the actor, and a branch must be a
+     * header of that tree. A write locks both rows; the check after the
+     * callbacks reads them again without a lock.
+     */
+    private function assertDestination(PDO $db, int $actorId, int $treeId, int $parentId, bool $forWrite): void
+    {
+        $state = $forWrite ? 'unavailable' : 'changed';
+        $query = $db->prepare($forWrite
+            ? 'SELECT id, user_id, locked, modified_by FROM graph_tree WHERE id = ? FOR UPDATE'
+            : 'SELECT id, user_id, locked, modified_by FROM graph_tree WHERE id = ?');
+        $query->execute([$treeId]);
+        $tree = $query->fetch(PDO::FETCH_ASSOC);
+        if ($tree === false || !$this->available($actorId, $tree)) {
+            throw new \RuntimeException('Tree destination ' . $state);
+        }
+        if ($parentId > 0) {
+            $query = $db->prepare($forWrite
+                ? 'SELECT id FROM graph_tree_items WHERE id = ? AND graph_tree_id = ? AND host_id = 0 AND local_graph_id = 0 FOR UPDATE'
+                : 'SELECT id FROM graph_tree_items WHERE id = ? AND graph_tree_id = ? AND host_id = 0 AND local_graph_id = 0');
+            $query->execute([$parentId, $treeId]);
+            if ($query->fetchColumn() === false) {
+                throw new \RuntimeException('Tree branch ' . $state);
             }
         }
     }
