@@ -339,7 +339,10 @@ if (defined('DOMAINS_LOGIN_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/auth_login.php');
 }
 if (defined('REALTIME_AUTH_TEST_COVERAGE')) {
-    foreach (array('graph_realtime.php', 'src/Graphing/Infrastructure/Legacy/RealtimeGraphRequest.php', 'src/Graphing/Infrastructure/Legacy/RealtimeGraphImage.php',
+    $coverageFilter->includeFile($coverageRoot . '/graph_realtime.php');
+}
+if (defined('REALTIME_CONTROLLER_TEST_COVERAGE')) {
+    foreach (array('src/Graphing/Infrastructure/Legacy/RealtimeGraphRequest.php', 'src/Graphing/Infrastructure/Legacy/RealtimeGraphImage.php',
         'src/Graphing/Infrastructure/Symfony/Controller/RealtimeGraphController.php', 'src/Graphing/Infrastructure/Symfony/Security/NativeGraphAdmissionVoter.php') as $coverageFile) {
         $coverageFilter->includeFile($coverageRoot . '/' . $coverageFile);
     }

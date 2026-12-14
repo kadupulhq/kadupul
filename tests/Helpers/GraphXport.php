@@ -71,7 +71,8 @@ function runExportResponse(mixed $result, array $query = [], string $method = 'P
     $environment = ['APP_ENV' => 'test', 'APP_DEBUG' => '1', 'GRAPH_EXPORT_TEST_ACTOR' => (string) $actor];
     $measure = [];
     $coverage = \Kadupul\Tests\GraphViewerCoverageRegistration::active();
-    $scenario = json_encode([$result, $query, $method, $actor, $server], JSON_THROW_ON_ERROR);
+    // A digest keeps large RRDtool results out of the server's environment.
+    $scenario = hash('sha256', json_encode([$result, $query, $method, $actor, $server], JSON_THROW_ON_ERROR));
     if ($coverage !== null) {
         mkdir($work . '/coverage', 0700);
         [$measure, $variables] = \Kadupul\Tests\GraphViewerCoverageRegistration::child($work . '/coverage', $scenario);

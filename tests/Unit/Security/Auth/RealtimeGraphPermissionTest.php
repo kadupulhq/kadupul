@@ -146,7 +146,7 @@ PHP;
     $registration = child_coverage_registration(__FILE__, 'realtime-controller', $options, array('realtime-state-readback'), $hits, array('include/global_constants.php', 'graph_realtime.php', 'lib/headers_secure.php',
         'src/Graphing/Infrastructure/Legacy/RealtimeGraphRequest.php', 'src/Graphing/Infrastructure/Legacy/RealtimeGraphImage.php',
         'src/Graphing/Infrastructure/Symfony/Controller/RealtimeGraphController.php', 'src/Graphing/Infrastructure/Symfony/Security/NativeGraphAdmissionVoter.php'));
-    $registration['collectorPrelude'] = 'define("REALTIME_AUTH_TEST_COVERAGE", true);';
+    $registration['collectorPrelude'] = 'define("REALTIME_AUTH_TEST_COVERAGE", true);define("REALTIME_CONTROLLER_TEST_COVERAGE", true);';
     try {
         $process = proc_open(
             child_coverage_command(array(PHP_BINARY, '-r', $program, $root, json_encode($options)), $coverage_dir, $registration),
