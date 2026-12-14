@@ -14,12 +14,10 @@ use Kadupul\Automation\Application\Port\TreeRuleStore;
 use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\TreeRule;
 use Kadupul\Automation\Domain\TreeRuleChange;
-use Kadupul\Automation\Domain\TreeRuleRejected;
 use Kadupul\Automation\Infrastructure\Symfony\Form\TreeRuleType;
+use Kadupul\Automation\Infrastructure\Symfony\AutomationEditSubmission;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
-use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -88,47 +86,26 @@ final class TreeRuleEditController
             'action' => $rule === null ? $urls->generate('automation_tree_rule_create') : $urls->generate('automation_tree_rule_edit', ['id' => $rule->id]),
             'csrf_token_id' => $rule === null ? 'automation_tree_rule_create' : 'automation_tree_rule_edit',
         ]);
-        $form->handleRequest($request);
-        $status = $request->isMethod('POST') ? 422 : 200;
-        if ($form->isSubmitted()) {
-            if ($form->getExtraData() !== []) {
-                $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], self::DOMAIN)));
-            }
-            if ($form->isValid()) {
-                $data = self::data($form);
-                try {
-                    $change = new TreeRuleChange(
-                        is_string($data['name'] ?? null) ? $data['name'] : '',
-                        self::int($data, 'tree_id'),
-                        self::int($data, 'tree_item_id'),
-                        self::int($data, 'leaf_type'),
-                        self::int($data, 'host_grouping_type'),
-                        ($data['enabled'] ?? false) === true,
-                        ($data['remove_graph_criteria'] ?? false) === true,
-                    );
-                    $saved = $store->save($actorId, $rule?->id, $change, $rule === null ? null : (is_string($data['revision'] ?? null) ? $data['revision'] : ''));
-                    // Legacy returned to the rule after saving.
-                    return new RedirectResponse($urls->generate('automation_tree_rule_edit', ['id' => $saved, 'saved' => 1]), 303, self::HEADERS);
-                } catch (AutomationTemplateAccessDenied $error) {
-                    return new Response($translator->trans('Access denied.', [], self::DOMAIN), $error->unauthenticated ? 401 : 403, self::HEADERS);
-                } catch (TreeRuleRejected $error) {
-                    $target = $error->field !== null && $form->has($error->field) ? $form->get($error->field) : $form;
-                    $target->addError(new FormError($translator->trans($error->getMessage(), $error->parameters, self::DOMAIN)));
-                } catch (\InvalidArgumentException $error) {
-                    $form->addError(new FormError($translator->trans($error->getMessage(), [], self::DOMAIN)));
-                    $status = str_contains($error->getMessage(), 'changed since') ? 409 : (str_contains($error->getMessage(), 'not found') ? 404 : 422);
-                } catch (\Throwable) {
-                    $status = 502;
-                    $form->addError(new FormError($translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN)));
-                }
-            }
-        }
-        return new Response($request->isMethod('HEAD') ? '' : $twig->render('automation/tree_rule_edit.html.twig', [
-            'rule' => $rule,
-            'form' => $form->createView(),
-            // Read without InputBag::get(), which throws on arrays.
-            'saved' => ($request->query->all()['saved'] ?? null) === '1',
-        ]), $status, self::HEADERS);
+        return AutomationEditSubmission::respond($request, $twig, ['template' => 'automation/tree_rule_edit.html.twig', 'context' => ['rule' => $rule]], $form, static fn(string $message, array $parameters): string => $translator->trans($message, $parameters, self::DOMAIN), [
+            'unexpected' => $translator->trans('Unexpected fields were submitted.', [], self::DOMAIN),
+            'denied' => $translator->trans('Access denied.', [], self::DOMAIN),
+            'uncertain' => $translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN),
+        ], function (array $data) use ($actorId, $rule, $store, $urls): Response {
+            $change = new TreeRuleChange(
+                is_string($data['name'] ?? null) ? $data['name'] : '',
+                self::int($data, 'tree_id'),
+                self::int($data, 'tree_item_id'),
+                self::int($data, 'leaf_type'),
+                self::int($data, 'host_grouping_type'),
+                ($data['enabled'] ?? false) === true,
+                ($data['remove_graph_criteria'] ?? false) === true,
+            );
+            // Legacy returned to the rule after saving.
+            return new RedirectResponse($urls->generate('automation_tree_rule_edit', [
+                'id' => $store->save($actorId, $rule?->id, $change, AutomationEditSubmission::revision($data, $rule !== null)),
+                'saved' => 1,
+            ]), 303, self::HEADERS);
+        });
     }
 
     /** @param array<string, mixed> $data */
@@ -136,25 +113,5 @@ final class TreeRuleEditController
     {
         // An unselected choice is null; the domain refuses it on its field.
         return is_int($data[$field] ?? null) ? $data[$field] : -1;
-    }
-
-    /**
-     * @template T
-     * @param FormInterface<T> $form
-     * @return array<string, mixed>
-     */
-    public static function data(FormInterface $form): array
-    {
-        $data = $form->getData();
-        if (!is_array($data)) {
-            throw new \UnexpectedValueException('The submitted form has no data.');
-        }
-        $fields = [];
-        foreach ($data as $key => $value) {
-            if (is_string($key)) {
-                $fields[$key] = $value;
-            }
-        }
-        return $fields;
     }
 }
