@@ -161,7 +161,14 @@ PHP;
     public function testVerbosityNoneWritesNothing(): void
     {
         $this->set('log_verbosity', '1');
-        $this->log()->record($this->db, 'SYSTEM', 'x');
+        self::assertTrue($this->log()->record($this->db, 'SYSTEM', 'x'), 'a line the settings suppress is handled');
+        self::assertFileDoesNotExist($this->root . '/log/cacti.log');
+    }
+
+    public function testBlankAndQuieterLinesAreHandledWithoutWriting(): void
+    {
+        self::assertTrue($this->log()->record($this->db, 'SYSTEM', " \n "));
+        self::assertTrue($this->log()->record($this->db, 'SYSTEM', 'DEBUG: x', 5), 'Low verbosity skips a debug line');
         self::assertFileDoesNotExist($this->root . '/log/cacti.log');
     }
 
@@ -170,14 +177,14 @@ PHP;
         // read_config_option() returns the declared defaults when the database is
         // down, so cacti_log() still writes; a failed connection must not lose the line.
         $down = DriverManager::getConnection(['driver' => 'pdo_mysql', 'host' => '127.0.0.1', 'port' => 1, 'user' => 'nobody', 'password' => 'not-a-real-secret', 'dbname' => 'cacti']);
-        $this->log()->record($down, 'ALERTING', 'ERROR: Alert evaluation failed: ConnectionException');
+        self::assertTrue($this->log()->record($down, 'ALERTING', 'ERROR: Alert evaluation failed: ConnectionException'));
         self::assertSame("03/04/2026 05:06:07 - ALERTING ERROR: Alert evaluation failed: ConnectionException\n", file_get_contents($this->root . '/log/cacti.log'));
     }
 
     public function testUnwritableLogFileIsIgnored(): void
     {
         $this->set('path_cactilog', $this->root . '/missing/dir/cacti.log');
-        $this->log()->record($this->db, 'SYSTEM', 'x');
+        self::assertFalse($this->log()->record($this->db, 'SYSTEM', 'x'), 'the caller is told the line was not kept');
         self::assertFileDoesNotExist($this->root . '/missing/dir/cacti.log');
     }
 
@@ -186,7 +193,7 @@ PHP;
         // A directory in place of the file makes the append itself fail, which
         // the missing-directory case above never reaches.
         $this->set('path_cactilog', $this->root . '/log');
-        $this->log()->record($this->db, 'SYSTEM', 'x');
+        self::assertFalse($this->log()->record($this->db, 'SYSTEM', 'x'), 'the caller is told the line was not kept');
         self::assertDirectoryExists($this->root . '/log');
     }
 

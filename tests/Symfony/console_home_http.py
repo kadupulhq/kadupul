@@ -39,6 +39,30 @@ class Forms(HTMLParser):
             self.current = None
 
 
+def operator_log(harness, after=None, lines=200):
+    """The log the Symfony logger writes: cacti.log at path_cactilog, or the
+    default under the application root, as cacti_log() resolves it. With
+    `after`, only the lines appended since operator_log_length() returned it;
+    otherwise the last `lines` lines."""
+    window = ['-n', '+' + str(after + 1)] if after is not None else ['-n', str(lines)]
+    result = harness.command('tail', *window, operator_log_path(harness))
+    if result['exit']:
+        raise AssertionError('Reading the operator log failed: ' + result['stderr'])
+    return result['stdout']
+
+
+def operator_log_length(harness):
+    result = harness.command('wc', '-l', operator_log_path(harness))
+    if result['exit']:
+        raise AssertionError('Measuring the operator log failed: ' + result['stderr'])
+    return int(result['stdout'].split()[0])
+
+
+def operator_log_path(harness):
+    configured = harness.sql("SELECT value FROM settings WHERE name='path_cactilog'").strip()
+    return configured or '/var/www/html/log/cacti.log'
+
+
 def verify_console_home(harness, check):
     def page(client, path='/index.php', method='GET'):
         try:
@@ -54,7 +78,7 @@ def verify_console_home(harness, check):
     session = Session(harness.base)
     response = session.login('behavior-admin')
     if response['status'] != 200 or response['login_form']:
-        logs = harness.compose('logs', '--no-color', '--tail', '200', 'web')['stdout']
+        logs = operator_log(harness)
         diagnostics = re.findall(r'Console (?:compatibility worker failed\. phase=[a-z]+|request failed\.) class=[A-Za-z0-9_\\]+ source=[A-Za-z0-9_.-]+:[0-9]+', logs)
         raise AssertionError('Native console login failed: status=' + str(response['status']) + ' diagnostics=' + repr(diagnostics))
     check(response['status'] == 200 and not response['login_form'], 'native login returns to the Symfony console')
@@ -125,10 +149,12 @@ def verify_console_home(harness, check):
             check(all(proof.get(key) is True for key in ('console_script_executed', 'iframe_resize_executed', 'plugin_forms_protected', 'help_navigation')),
                   'console browser executes native forms, iframe resize and help navigation under ' + mode + ' CSP')
         harness.sql("REPLACE INTO settings(name,value) VALUES ('content_security_policy_script','')")
+        logged = operator_log_length(harness)
         harness.command('php', '-r', 'file_put_contents($argv[1], $argv[2]);', 'include/content/console-fixture.php', '<?php throw new RuntimeException("private-console-diagnostic");', check=True)
         status, failed, _ = page(session)
         check(status == 503 and 'private-console-diagnostic' not in failed, 'PHP extension failure returns no private diagnostic')
-        logs = harness.compose('logs', '--no-color', '--tail', '300', 'web')['stdout']
+        # Only what this failure appended, so an earlier record cannot satisfy the check.
+        logs = operator_log(harness, after=logged)
         check('Console compatibility worker failed.' in logs and 'private-console-diagnostic' not in logs, 'worker failure records only bounded diagnostic fields')
         harness.command('php', '-r', 'file_put_contents($argv[1], $argv[2]);', 'include/content/console-fixture.php', content, check=True)
         harness.sql("REPLACE INTO settings(name,value) VALUES ('hide_console','on')")
