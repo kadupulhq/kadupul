@@ -281,18 +281,35 @@ PHP;
             . '"nested":{"detail":{"text":"[exception message withheld]"}},"label":"wrapped: [exception message withheld]","pid":' . getmypid() . '}', $line);
     }
 
-    public function testAnonymousClassNamesInAMessageCannotDefeatWithholding(): void
+    /** Symfony's own FlattenException spelling is the oracle, so a change in either is caught. */
+    #[DataProvider('anonymousNames')]
+    public function testAnonymousClassNamesInAMessageCannotDefeatWithholding(string $name, string $shortened): void
     {
-        $service = new class {};
-        $error = new class ('Cannot autowire ' . $service::class . ' with password=p-anonymous') extends \RuntimeException {};
+        $error = new class ('Cannot autowire ' . $name . ' with password=p-anonymous') extends \RuntimeException {};
         $flattened = \Symfony\Component\ErrorHandler\Exception\FlattenException::createFromThrowable($error)->getMessage();
-        self::assertNotSame($error->getMessage(), $flattened, 'Symfony shortens the anonymous class name');
+        self::assertSame('Cannot autowire ' . $shortened . ' with password=p-anonymous', $flattened);
         $this->logger()->critical('Uncaught PHP Exception: "' . $flattened . '"', ['exception' => $error]);
 
         $line = $this->lines()[0];
         self::assertStringNotContainsString('p-anonymous', $line);
         self::assertSame(self::DATE . ' - SYMFONY ERROR: Uncaught PHP Exception: "[exception message withheld]" '
             . '{"exception":"RuntimeException@anonymous at OperatorLoggerTest.php:' . $error->getLine() . '","pid":' . getmypid() . '}', $line);
+    }
+
+    /** @return iterable<string, array{string, string}> */
+    public static function anonymousNames(): iterable
+    {
+        yield 'plain class' => [(new class {})::class, 'class@anonymous'];
+        yield 'subclass' => [(new class extends \ArrayObject {})::class, 'ArrayObject@anonymous'];
+        yield 'interface' => [(new class implements \Countable {
+            public function count(): int
+            {
+                return 0;
+            }
+        })::class, 'Countable@anonymous'];
+        // Text shaped like an anonymous class that is not loaded is left as written.
+        $unloaded = "Missing@anonymous\0/tmp/missing.php:1\$0";
+        yield 'not a loaded class' => [$unloaded, $unloaded];
     }
 
     public function testAFailedRequestLogsTheExceptionLocationButNotItsMessage(): void

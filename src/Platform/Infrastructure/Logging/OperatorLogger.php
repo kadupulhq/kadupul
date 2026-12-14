@@ -13,11 +13,9 @@ use Doctrine\DBAL\Connection;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyLogText;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyOperatorLog;
 use Psr\Log\AbstractLogger;
-use Symfony\Component\ErrorHandler\Exception\FlattenException;
 use Psr\Log\InvalidArgumentException;
 use Psr\Log\LogLevel;
 use Symfony\Component\DependencyInjection\Attribute\AutowireServiceClosure;
-use Symfony\Contracts\Service\ResetInterface;
 
 /**
  * The PSR-3 logger behind the `logger` service, so Symfony services and
@@ -36,7 +34,7 @@ use Symfony\Contracts\Service\ResetInterface;
  * destination goes to PHP's error_log instead, where Symfony's default logger
  * sent it before.
  */
-final class OperatorLogger extends AbstractLogger implements ResetInterface
+final class OperatorLogger extends AbstractLogger
 {
     public const string CATEGORY = 'SYMFONY';
 
@@ -127,8 +125,10 @@ final class OperatorLogger extends AbstractLogger implements ResetInterface
         $this->fallback($gate, $line);
     }
 
-    /** Re-reads log_verbosity for the next request or message a long-running worker handles. */
-    #[\Override]
+    /**
+     * Re-reads log_verbosity for the next request or message a long-running
+     * worker handles; config/services.yaml tags it kernel.reset.
+     */
     public function reset(): void
     {
         $this->verbosity = null;
@@ -177,9 +177,7 @@ final class OperatorLogger extends AbstractLogger implements ResetInterface
             for ($error = $value instanceof \Throwable ? $value : null; $error !== null; $error = $error->getPrevious()) {
                 // Shorter messages cannot hold a usable credential, and replacing
                 // them would mangle every word that contains them.
-                // HttpKernel writes FlattenException's copy, which shortens
-                // anonymous class names, so that spelling is withheld too.
-                foreach ([$error->getMessage(), FlattenException::createFromThrowable($error)->getMessage()] as $text) {
+                foreach ([$error->getMessage(), self::flattened($error->getMessage())] as $text) {
                     if (\strlen($text) >= self::SHORTEST_WITHHELD) {
                         $withheld[$text] = self::WITHHELD;
                     }
@@ -201,6 +199,37 @@ final class OperatorLogger extends AbstractLogger implements ResetInterface
         $rest['pid'] ??= getmypid();
 
         return strtr($message, $replacements) . ' ' . json_encode($rest, self::JSON);
+    }
+
+    /**
+     * The message as Symfony's FlattenException, which HttpKernel logs, spells
+     * it: an anonymous class name loses its NUL byte and file path and becomes
+     * "Parent@anonymous", "Interface@anonymous" or "class@anonymous". The pattern
+     * and naming follow FlattenException::setMessage(); a test compares the two.
+     */
+    private static function flattened(string $message): string
+    {
+        if (!str_contains($message, "@anonymous\0")) {
+            return $message;
+        }
+
+        return preg_replace_callback(
+            '/[a-zA-Z_\x7f-\xff][\\\\a-zA-Z0-9_\x7f-\xff]*+@anonymous\x00.*?\.php(?:0x?|:[0-9]++\$)?[0-9a-fA-F]++/',
+            static fn(array $match): string => class_exists($match[0], false) ? self::anonymousName($match[0]) : $match[0],
+            $message,
+        ) ?? $message;
+    }
+
+    /** @param class-string $class */
+    private static function anonymousName(string $class): string
+    {
+        $parent = get_parent_class($class);
+        if ($parent !== false) {
+            return $parent . '@anonymous';
+        }
+        $interfaces = class_implements($class);
+
+        return ($interfaces === [] || $interfaces === false ? 'class' : array_key_first($interfaces)) . '@anonymous';
     }
 
     private static function secret(string $key): bool
