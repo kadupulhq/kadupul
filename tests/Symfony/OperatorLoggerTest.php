@@ -14,6 +14,7 @@ use Doctrine\DBAL\DriverManager;
 use Kadupul\Kernel;
 use Kadupul\Platform\Domain\Utilities\UtilityOperation;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyOperatorLog;
+use Kadupul\Platform\Infrastructure\Logging\ConsoleErrorLog;
 use Kadupul\Platform\Infrastructure\Logging\OperatorLogger;
 use Kadupul\Reporting\Infrastructure\Symfony\ReportUnavailable;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -23,7 +24,17 @@ use Psr\Log\LoggerInterface;
 use Psr\Log\LogLevel;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Bundle\FrameworkBundle\Console\Application;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\ConsoleEvents;
+use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
+use Symfony\Component\Console\Output\BufferedOutput;
+use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Event\RequestEvent;
+use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Process\Process;
 
 final class OperatorLoggerTest extends TestCase
@@ -242,6 +253,147 @@ PHP;
         self::assertSame([self::DATE . ' - SYMFONY ERROR: [unprintable Stringable@anonymous] {"value":"[unprintable Stringable@anonymous]","pid":' . getmypid() . '}'], $this->lines());
     }
 
+    public function testExceptionMessagesAreWithheldFromTheMessageAndEveryStringValue(): void
+    {
+        $inner = new \RuntimeException('SQLSTATE: Access denied for user k@db using password p-inner');
+        $error = new \LogicException('connect mysql://u:p-outer@db failed', 0, $inner);
+        $short = new \RuntimeException('x');
+        $label = new class implements \Stringable {
+            public function __toString(): string
+            {
+                return 'wrapped: connect mysql://u:p-outer@db failed';
+            }
+        };
+        $this->logger()->error('Uncaught PHP Exception LogicException: x "connect mysql://u:p-outer@db failed" ({reason})', [
+            'exception' => $error,
+            'short' => $short,
+            'reason' => 'SQLSTATE: Access denied for user k@db using password p-inner',
+            'nested' => ['detail' => ['text' => 'connect mysql://u:p-outer@db failed']],
+            'label' => $label,
+        ]);
+
+        $line = $this->lines()[0];
+        self::assertStringNotContainsString('p-outer', $line);
+        self::assertStringNotContainsString('p-inner', $line);
+        self::assertSame(self::DATE . ' - SYMFONY ERROR: Uncaught PHP Exception LogicException: x "[exception message withheld]" ([exception message withheld]) '
+            . '{"exception":"LogicException at OperatorLoggerTest.php:' . $error->getLine() . '",'
+            . '"short":"RuntimeException at OperatorLoggerTest.php:' . $short->getLine() . '",'
+            . '"nested":{"detail":{"text":"[exception message withheld]"}},"label":"wrapped: [exception message withheld]","pid":' . getmypid() . '}', $line);
+    }
+
+    public function testAnonymousClassNamesInAMessageCannotDefeatWithholding(): void
+    {
+        $service = new class {};
+        $error = new class ('Cannot autowire ' . $service::class . ' with password=p-anonymous') extends \RuntimeException {};
+        $flattened = \Symfony\Component\ErrorHandler\Exception\FlattenException::createFromThrowable($error)->getMessage();
+        self::assertNotSame($error->getMessage(), $flattened, 'Symfony shortens the anonymous class name');
+        $this->logger()->critical('Uncaught PHP Exception: "' . $flattened . '"', ['exception' => $error]);
+
+        $line = $this->lines()[0];
+        self::assertStringNotContainsString('p-anonymous', $line);
+        self::assertSame(self::DATE . ' - SYMFONY ERROR: Uncaught PHP Exception: "[exception message withheld]" '
+            . '{"exception":"RuntimeException@anonymous at OperatorLoggerTest.php:' . $error->getLine() . '","pid":' . getmypid() . '}', $line);
+    }
+
+    public function testAFailedRequestLogsTheExceptionLocationButNotItsMessage(): void
+    {
+        $this->set('path_cactilog', $this->root . '/log/kernel.log');
+        $kernel = new Kernel('test', true);
+        $kernel->boot();
+        try {
+            $container = $kernel->getContainer()->get('test.service_container');
+            $container->set('doctrine.dbal.local_connection', $this->db);
+            $line = __LINE__ + 2;
+            $container->get('event_dispatcher')->addListener(KernelEvents::REQUEST, static function (RequestEvent $event): never {
+                throw new \RuntimeException('Cannot reach https://collector.example/api?token=t-request-secret', 0, new \RuntimeException('password p-request-secret rejected'));
+            }, 4096);
+            try {
+                $kernel->handle(Request::create('/about'));
+            } catch (\RuntimeException) {
+                // The test environment's error controller rethrows; the record is written first.
+            }
+
+            $written = (string) file_get_contents($this->root . '/log/kernel.log');
+            self::assertStringNotContainsString('request-secret', $written);
+            self::assertStringContainsString(' - SYMFONY ERROR: Uncaught PHP Exception RuntimeException: "[exception message withheld]" at OperatorLoggerTest.php line ' . $line, $written);
+            self::assertStringContainsString('"exception":"RuntimeException at OperatorLoggerTest.php:' . $line . '"', $written);
+        } finally {
+            $kernel->shutdown();
+        }
+    }
+
+    public function testAFailedCommandLogsItsNameButNotItsArgumentsOrMessage(): void
+    {
+        $this->set('path_cactilog', $this->root . '/log/kernel.log');
+        $this->set('log_verbosity', '5');
+        $kernel = new Kernel('test', true);
+        $kernel->boot();
+        try {
+            $kernel->getContainer()->get('test.service_container')->set('doctrine.dbal.local_connection', $this->db);
+            $application = new Application($kernel);
+            $application->setAutoExit(false);
+            $command = new class ('kadupul:test-failing-login') extends Command {
+                public int $line = 0;
+
+                protected function configure(): void
+                {
+                    $this->addOption('password', null, InputOption::VALUE_REQUIRED);
+                }
+
+                protected function execute(InputInterface $input, OutputInterface $output): int
+                {
+                    $this->line = __LINE__ + 1;
+                    throw new \RuntimeException('Login refused for password ' . (string) $input->getOption('password'));
+                }
+            };
+            $application->addCommand($command);
+            $exit = $application->run(new ArrayInput(['command' => 'kadupul:test-failing-login', '--password' => 'p-console-secret']), new BufferedOutput());
+
+            self::assertSame(1, $exit);
+            $written = (string) file_get_contents($this->root . '/log/kernel.log');
+            self::assertStringNotContainsString('p-console-secret', $written);
+            self::assertStringContainsString(' - SYMFONY ERROR: Error thrown while running command "kadupul:test-failing-login". {"exception":"RuntimeException at OperatorLoggerTest.php:' . $command->line . '"', $written);
+            self::assertStringContainsString(' - SYMFONY DEBUG: Command "kadupul:test-failing-login" exited with code 1.', $written);
+            // It replaces Symfony's listener, at the same late priority.
+            self::assertSame([ConsoleEvents::ERROR => ['onConsoleError', -128], ConsoleEvents::TERMINATE => ['onConsoleTerminate', -128]], ConsoleErrorLog::getSubscribedEvents());
+            $dispatcher = $kernel->getContainer()->get('event_dispatcher');
+            foreach ([ConsoleEvents::ERROR, ConsoleEvents::TERMINATE] as $event) {
+                $classes = array_map(
+                    static fn(mixed $listener): string => \is_array($listener) && \is_object($listener[0]) ? $listener[0]::class : get_debug_type($listener),
+                    $dispatcher->getListeners($event),
+                );
+                self::assertNotContains(\Symfony\Component\Console\EventListener\ErrorListener::class, $classes, $event);
+                self::assertSame([ConsoleErrorLog::class], array_values(array_filter($classes, static fn(string $class): bool => $class === ConsoleErrorLog::class)), $event);
+            }
+        } finally {
+            $kernel->shutdown();
+        }
+    }
+
+    public function testASuccessfulCommandLogsNoExitLine(): void
+    {
+        $this->set('path_cactilog', $this->root . '/log/kernel.log');
+        $this->set('log_verbosity', '5');
+        $kernel = new Kernel('test', true);
+        $kernel->boot();
+        try {
+            $kernel->getContainer()->get('test.service_container')->set('doctrine.dbal.local_connection', $this->db);
+            $application = new Application($kernel);
+            $application->setAutoExit(false);
+            $application->addCommand(new class ('kadupul:test-succeeding') extends Command {
+                protected function execute(InputInterface $input, OutputInterface $output): int
+                {
+                    return Command::SUCCESS;
+                }
+            });
+            self::assertSame(0, $application->run(new ArrayInput(['command' => 'kadupul:test-succeeding']), new BufferedOutput()));
+            $file = $this->root . '/log/kernel.log';
+            self::assertStringNotContainsString('kadupul:test-succeeding', is_file($file) ? (string) file_get_contents($file) : '');
+        } finally {
+            $kernel->shutdown();
+        }
+    }
+
     public function testControlCharactersInContextCannotForgeALine(): void
     {
         $this->logger()->error('{value}', ['value' => "x\n03/04/2026 05:06:07 - SYSTEM forged"]);
@@ -361,7 +513,8 @@ PHP;
             $kernel->getContainer()->get('test.service_container')->get('logger')->reset();
             $kernel->handle(Request::create('/kadupul-no-such-route'));
             $written = (string) file_get_contents($this->root . '/log/kernel.log');
-            self::assertStringContainsString(' - SYMFONY NOTICE: Uncaught PHP Exception Symfony\Component\HttpKernel\Exception\NotFoundHttpException: "No route found for "GET http://localhost/kadupul-no-such-route""', $written);
+            self::assertStringContainsString(' - SYMFONY NOTICE: Uncaught PHP Exception Symfony\Component\HttpKernel\Exception\NotFoundHttpException: "[exception message withheld]" at RouterListener.php line ', $written);
+            self::assertStringNotContainsString('kadupul-no-such-route', $written);
             self::assertStringNotContainsString('ERROR', $written);
         } finally {
             $kernel->shutdown();

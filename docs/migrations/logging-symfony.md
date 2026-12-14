@@ -69,18 +69,40 @@ stay at critical.
 
 ## Secrets
 
-Context values are redacted as `[redacted]` when their key names a secret,
-including nested keys: keys containing password, passphrase, secret, token,
-credential, authorization, cookie, session, sessid, api key, private key, csrf
-or dsn, and the exact keys `pass`, `pw`, `pwd`, `sid`, `otp` and `params` (where
-Doctrine's debug logging puts bound query values). Matching ignores case and punctuation,
-so `X-Auth-Token` and `PHPSESSID` are covered. `SensitiveParameterValue` objects
-are always redacted. Exceptions are logged by class, file name and line, never
-by message, because a message can quote input or credentials.
+What the logger guarantees:
 
-Redaction is by key only. Do not put secrets in the message itself or under a
-neutral key. Symfony's own uncaught-exception record includes the exception
-message, as it did before.
+- **Secret-named keys, at any depth.** A context value is written as
+  `[redacted]` when its key names a secret: keys containing password,
+  passphrase, secret, token, credential, authorization, cookie, session, sessid,
+  api key, private key, csrf or dsn, and the exact keys `pass`, `pw`, `pwd`,
+  `sid`, `otp` and `params` (where Doctrine's debug logging puts bound query
+  values). Matching ignores case and punctuation, so `X-Auth-Token` and
+  `PHPSESSID` are covered. `SensitiveParameterValue` objects are always
+  redacted.
+- **Exception messages are omitted.** A Throwable among the context's
+  top-level values is written as class, file name and line. Its message, and
+  the message of every previous exception, including the shortened form that
+  Symfony's error handling writes for anonymous class names, is replaced with `[exception message withheld]` wherever it
+  appears: in the record's message text and in every string value, Stringable
+  value and nested array value. This covers Symfony's "Uncaught PHP Exception"
+  record, which puts the message in its text. Messages shorter than four bytes
+  are left alone, because replacing them would mangle the surrounding words.
+- **Console arguments are omitted.** `ConsoleErrorLog` replaces Symfony's
+  `console.error_listener`. A failed command is logged by command name and
+  exception location only, never with its options, arguments or exception
+  message, and a non-zero exit code at debug level by command name and code.
+
+What it does not guarantee:
+
+- A secret that a caller writes into its own message text, or puts under a
+  neutral key such as `url` or `value`, is written. Callers must keep secrets
+  out of both.
+- An exception message is recognized only when the exception is a top-level
+  value of the same record's context; one nested inside a context array is
+  rendered by class and location but its message is not searched for. Text copied from an exception into a record that does not
+  carry the exception is written as given.
+- A value converted to a string by the caller before logging, for example a
+  serialized object, is not inspected.
 
 ## When the log cannot be written
 
@@ -103,12 +125,13 @@ prevents recursion. If it is a warning or error, it goes to `error_log`.
 - Use a constant message with `{placeholders}` and put values in the context.
   Keep ids, counts, classes and fixed reasons in the context, not request bodies.
 - `OperatorLoggerTest` covers level mapping, verbosity, the log viewer's own
-  filter (`determine_display_log_entry()`), redaction, failure fallback,
+  filter (`determine_display_log_entry()`), redaction, withheld exception
+  messages in a real failing request and console command, failure fallback,
   recursion and the container wiring.
 
 ## Rollback
 
-Remove the `logger` and `Psr\Log\LoggerInterface` aliases from
+Remove the `logger`, `Psr\Log\LoggerInterface` and `console.error_listener` aliases from
 `config/services.yaml` and the `framework.exceptions` block from
 `config/packages/framework.yaml`, then clear the cache. FrameworkBundle then
 registers its standard-error logger again. No schema, setting or stored data

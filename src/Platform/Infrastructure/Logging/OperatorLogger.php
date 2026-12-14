@@ -13,6 +13,7 @@ use Doctrine\DBAL\Connection;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyLogText;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyOperatorLog;
 use Psr\Log\AbstractLogger;
+use Symfony\Component\ErrorHandler\Exception\FlattenException;
 use Psr\Log\InvalidArgumentException;
 use Psr\Log\LogLevel;
 use Symfony\Component\DependencyInjection\Attribute\AutowireServiceClosure;
@@ -26,7 +27,8 @@ use Symfony\Contracts\Service\ResetInterface;
  *
  * Errors and warnings are always written, as cacti_log() writes unlevelled
  * lines; notice, info and debug records wait for the Medium, High and Debug
- * log_verbosity levels. Context values whose key names a secret are redacted;
+ * log_verbosity levels. Context values whose key names a secret are redacted,
+ * and the messages of exceptions in the context are withheld;
  * the rest fill {placeholders} or follow the message as JSON, with the process
  * id so lines from one request or command can be told apart.
  *
@@ -62,6 +64,10 @@ final class OperatorLogger extends AbstractLogger implements ResetInterface
     private const string SECRET_KEY = '/password|passwd|passphrase|^pass$|^pwd?$|secret|token|credential|authori[sz]ation|cookie|session|sessid|^sid$|apikey|privatekey|csrf|dsn|^otp$|^params$/';
 
     private const string REDACTED = '[redacted]';
+
+    private const string WITHHELD = '[exception message withheld]';
+
+    private const int SHORTEST_WITHHELD = 4;
 
     private const int JSON = \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE | \JSON_INVALID_UTF8_SUBSTITUTE | \JSON_PARTIAL_OUTPUT_ON_ERROR;
 
@@ -156,14 +162,36 @@ final class OperatorLogger extends AbstractLogger implements ResetInterface
         }
     }
 
-    /** @param array<mixed> $context */
+    /**
+     * Exception messages can quote DSNs, SQL values or URLs with tokens, so the
+     * message of every top-level Throwable in the context, and of its previous
+     * exceptions, of four bytes or more, is replaced wherever it appears: in the message itself, such
+     * as HttpKernel's "Uncaught PHP Exception" text, and in string values.
+     *
+     * @param array<mixed> $context
+     */
     private static function format(string $message, array $context): string
     {
+        $withheld = [];
+        foreach ($context as $value) {
+            for ($error = $value instanceof \Throwable ? $value : null; $error !== null; $error = $error->getPrevious()) {
+                // Shorter messages cannot hold a usable credential, and replacing
+                // them would mangle every word that contains them.
+                // HttpKernel writes FlattenException's copy, which shortens
+                // anonymous class names, so that spelling is withheld too.
+                foreach ([$error->getMessage(), FlattenException::createFromThrowable($error)->getMessage()] as $text) {
+                    if (\strlen($text) >= self::SHORTEST_WITHHELD) {
+                        $withheld[$text] = self::WITHHELD;
+                    }
+                }
+            }
+        }
+        $message = strtr($message, $withheld);
         $replacements = [];
         $rest = [];
         foreach ($context as $key => $value) {
             $key = (string) $key;
-            $value = self::secret($key) ? self::REDACTED : self::normalize($value, 0);
+            $value = self::secret($key) ? self::REDACTED : self::normalize($value, 0, $withheld);
             if (str_contains($message, '{' . $key . '}')) {
                 $replacements['{' . $key . '}'] = \is_array($value) ? (string) json_encode($value, self::JSON) : self::scalar($value);
             } else {
@@ -180,19 +208,25 @@ final class OperatorLogger extends AbstractLogger implements ResetInterface
         return preg_match(self::SECRET_KEY, (string) preg_replace('/[^a-z0-9]/', '', strtolower($key))) === 1;
     }
 
-    /** @return scalar|array<mixed>|null */
-    private static function normalize(mixed $value, int $depth): mixed
+    /**
+     * @param array<string, string> $withheld exception messages => marker
+     *
+     * @return scalar|array<mixed>|null
+     */
+    private static function normalize(mixed $value, int $depth, array $withheld): mixed
     {
         return match (true) {
             \is_float($value) && !is_finite($value) => (string) $value,
+            \is_string($value) => strtr($value, $withheld),
             $value === null, \is_scalar($value) => $value,
-            \is_array($value) => $depth >= self::DEPTH ? '[array(' . \count($value) . ')]' : self::normalizeArray($value, $depth + 1),
+            \is_array($value) => $depth >= self::DEPTH ? '[array(' . \count($value) . ')]' : self::normalizeArray($value, $depth + 1, $withheld),
             // The message is left out: it may quote input or credentials.
-            $value instanceof \Throwable => $value::class . ' at ' . basename($value->getFile()) . ':' . $value->getLine(),
+            // get_debug_type() names an anonymous class without its file path.
+            $value instanceof \Throwable => get_debug_type($value) . ' at ' . basename($value->getFile()) . ':' . $value->getLine(),
             $value instanceof \SensitiveParameterValue => self::REDACTED,
             $value instanceof \DateTimeInterface => $value->format(\DATE_ATOM),
             $value instanceof \UnitEnum => $value::class . '::' . $value->name,
-            $value instanceof \Stringable => self::text($value),
+            $value instanceof \Stringable => strtr(self::text($value), $withheld),
             \is_object($value) => '[object ' . $value::class . ']',
             default => '[' . get_debug_type($value) . ']',
         };
@@ -200,14 +234,15 @@ final class OperatorLogger extends AbstractLogger implements ResetInterface
 
     /**
      * @param array<mixed> $value
+     * @param array<string, string> $withheld
      *
      * @return array<mixed>
      */
-    private static function normalizeArray(array $value, int $depth): array
+    private static function normalizeArray(array $value, int $depth, array $withheld): array
     {
         $normalized = [];
         foreach ($value as $key => $item) {
-            $normalized[$key] = self::secret((string) $key) ? self::REDACTED : self::normalize($item, $depth);
+            $normalized[$key] = self::secret((string) $key) ? self::REDACTED : self::normalize($item, $depth, $withheld);
         }
 
         return $normalized;

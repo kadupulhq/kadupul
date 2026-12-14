@@ -118,6 +118,10 @@ services:
         alias: Kadupul\Platform\Infrastructure\Logging\OperatorLogger
     Psr\Log\LoggerInterface:
         alias: logger
+    # Symfony's listener logs the whole command line, whose option values can be
+    # credentials; ConsoleErrorLog logs the command name and exception location.
+    console.error_listener:
+        alias: Kadupul\Platform\Infrastructure\Logging\ConsoleErrorLog
 
     Kadupul\Platform\Application\Port\DatabaseMaintenance:
         alias: Kadupul\Platform\Infrastructure\Persistence\DbalDatabaseMaintenance
