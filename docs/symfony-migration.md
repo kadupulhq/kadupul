@@ -685,6 +685,7 @@ moved: the statements of the settings functions run through Platform ports and D
 | Existing dependency | Destination | Migration condition |
 | --- | --- | --- |
 | CSRF Magic | Symfony Security CSRF and Forms | Done on `main`; see [CSRF with Symfony](migrations/csrf-symfony.md) |
+| `cacti_log()` for Symfony code | PSR-3 `logger` service writing cacti.log and syslog | Symfony services log through `LoggerInterface`; legacy callers keep `cacti_log()`. See [Logging from Symfony services](migrations/logging-symfony.md) |
 | PHPMailer | Symfony Mailer and Mime | SMTP, sendmail, attachments and failure behavior reproduced |
 | gettext helpers | Symfony Translation | Existing catalogs, plural forms and locale fallback verified (module domains use YAML files; legacy helpers remain) |
 | HTML Purifier | Evaluate Symfony HTML Sanitizer | Existing accepted markup and security fixtures reproduced |

@@ -111,6 +111,14 @@ services:
     Kadupul\Platform\Contract\OperatorLog:
         alias: Kadupul\Platform\Infrastructure\Legacy\MainDatabaseOperatorLog
 
+    # The PSR-3 logger of every service and framework component: cacti.log and
+    # syslog as the log settings select. Defining `logger` stops FrameworkBundle
+    # registering its stderr logger. See docs/migrations/logging-symfony.md.
+    logger:
+        alias: Kadupul\Platform\Infrastructure\Logging\OperatorLogger
+    Psr\Log\LoggerInterface:
+        alias: logger
+
     Kadupul\Platform\Application\Port\DatabaseMaintenance:
         alias: Kadupul\Platform\Infrastructure\Persistence\DbalDatabaseMaintenance
     Kadupul\Platform\Application\Port\TableConversion:

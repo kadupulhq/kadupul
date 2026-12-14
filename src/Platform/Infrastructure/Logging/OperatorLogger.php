@@ -1,0 +1,234 @@
+<?php
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+declare(strict_types=1);
+
+namespace Kadupul\Platform\Infrastructure\Logging;
+
+use Doctrine\DBAL\Connection;
+use Kadupul\Platform\Infrastructure\Legacy\LegacyLogText;
+use Kadupul\Platform\Infrastructure\Legacy\LegacyOperatorLog;
+use Psr\Log\AbstractLogger;
+use Psr\Log\InvalidArgumentException;
+use Psr\Log\LogLevel;
+use Symfony\Component\DependencyInjection\Attribute\AutowireServiceClosure;
+use Symfony\Contracts\Service\ResetInterface;
+
+/**
+ * The PSR-3 logger behind the `logger` service, so Symfony services and
+ * framework components write to the destinations cacti_log() uses: cacti.log,
+ * syslog or both, as the local database's log settings select, in the line
+ * format the log viewer reads. Records take the SYMFONY category.
+ *
+ * Errors and warnings are always written, as cacti_log() writes unlevelled
+ * lines; notice, info and debug records wait for the Medium, High and Debug
+ * log_verbosity levels. Context values whose key names a secret are redacted;
+ * the rest fill {placeholders} or follow the message as JSON, with the process
+ * id so lines from one request or command can be told apart.
+ *
+ * Logging never fails the caller. A warning or error that cannot reach its
+ * destination goes to PHP's error_log instead, where Symfony's default logger
+ * sent it before.
+ */
+final class OperatorLogger extends AbstractLogger implements ResetInterface
+{
+    public const string CATEGORY = 'SYMFONY';
+
+    /**
+     * PSR-3 level => cacti.log marker and the POLLER_VERBOSITY_* level that
+     * enables it, or null for always. The markers are the ones the log viewer
+     * filters on and cacti_log() maps to syslog priorities.
+     */
+    private const array LEVELS = [
+        LogLevel::EMERGENCY => ['ERROR', null],
+        LogLevel::ALERT => ['ERROR', null],
+        LogLevel::CRITICAL => ['ERROR', null],
+        LogLevel::ERROR => ['ERROR', null],
+        LogLevel::WARNING => ['WARNING', null],
+        LogLevel::NOTICE => ['NOTICE', 3],
+        LogLevel::INFO => ['INFO', 4],
+        LogLevel::DEBUG => ['DEBUG', 5],
+    ];
+
+    /**
+     * Matched against a context key lower-cased with everything but letters and
+     * digits removed. `params` is where Doctrine's logging middleware puts bound
+     * query values, which can include credentials.
+     */
+    private const string SECRET_KEY = '/password|passwd|passphrase|^pass$|^pwd?$|secret|token|credential|authori[sz]ation|cookie|session|sessid|^sid$|apikey|privatekey|csrf|dsn|^otp$|^params$/';
+
+    private const string REDACTED = '[redacted]';
+
+    private const int JSON = \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE | \JSON_INVALID_UTF8_SUBSTITUTE | \JSON_PARTIAL_OUTPUT_ON_ERROR;
+
+    /** Nested context arrays deeper than this are summarized, so one record stays bounded. */
+    private const int DEPTH = 3;
+
+    private ?string $verbosity = null;
+
+    private bool $writing = false;
+
+    /**
+     * @param \Closure(): Connection $settings the connection whose settings table
+     *     cacti_log() reads; resolved on first use, because the connection's own
+     *     logging middleware depends on this logger
+     * @param \Closure(): LegacyOperatorLog $log resolved on first write, so building
+     *     the logger, which most services and listeners receive, creates nothing else
+     */
+    public function __construct(
+        #[AutowireServiceClosure('doctrine.dbal.local_connection')]
+        private readonly \Closure $settings,
+        #[AutowireServiceClosure(LegacyOperatorLog::class)]
+        private readonly \Closure $log,
+    ) {}
+
+    /**
+     * @param mixed $level
+     * @param array<mixed> $context
+     */
+    #[\Override]
+    public function log($level, string|\Stringable $message, array $context = []): void
+    {
+        if (!\is_string($level) || !isset(self::LEVELS[$level])) {
+            throw new InvalidArgumentException('Unknown log level: ' . get_debug_type($level));
+        }
+        [$marker, $gate] = self::LEVELS[$level];
+        $line = $marker . ': ' . self::format(self::text($message), $context);
+        // A record raised while one is written, such as a query the settings
+        // connection logs, must not query the database again.
+        if ($this->writing) {
+            $this->fallback($gate, $line);
+
+            return;
+        }
+        $this->writing = true;
+        try {
+            if ($gate !== null && !LegacyOperatorLog::loudEnough($gate, $this->verbosity())) {
+                return;
+            }
+            if (($this->log)()->record(($this->settings)(), self::CATEGORY, $line, $gate)) {
+                return;
+            }
+        } catch (\Throwable) {
+            // The destination could not be read or written; fall back below.
+        } finally {
+            $this->writing = false;
+        }
+        $this->fallback($gate, $line);
+    }
+
+    /** Re-reads log_verbosity for the next request or message a long-running worker handles. */
+    #[\Override]
+    public function reset(): void
+    {
+        $this->verbosity = null;
+    }
+
+    /**
+     * log_verbosity, read once rather than for every record a request skips.
+     * An unreadable value is the declared default, Low, which read_config_option()
+     * also returns while the database is down.
+     */
+    private function verbosity(): string
+    {
+        if ($this->verbosity === null) {
+            try {
+                $found = ($this->settings)()->fetchOne('SELECT value FROM settings WHERE name = ?', ['log_verbosity']);
+            } catch (\Throwable) {
+                $found = false;
+            }
+            // A missing row reads as false; values are stored as strings.
+            $this->verbosity = \is_string($found) || \is_int($found) ? (string) $found : '2';
+        }
+
+        return $this->verbosity;
+    }
+
+    /** Warnings and errors are kept in PHP's error_log; quieter records are dropped. */
+    private function fallback(?int $gate, string $line): void
+    {
+        if ($gate === null) {
+            error_log(self::CATEGORY . ' ' . LegacyLogText::neutralize($line));
+        }
+    }
+
+    /** @param array<mixed> $context */
+    private static function format(string $message, array $context): string
+    {
+        $replacements = [];
+        $rest = [];
+        foreach ($context as $key => $value) {
+            $key = (string) $key;
+            $value = self::secret($key) ? self::REDACTED : self::normalize($value, 0);
+            if (str_contains($message, '{' . $key . '}')) {
+                $replacements['{' . $key . '}'] = \is_array($value) ? (string) json_encode($value, self::JSON) : self::scalar($value);
+            } else {
+                $rest[$key] = $value;
+            }
+        }
+        $rest['pid'] ??= getmypid();
+
+        return strtr($message, $replacements) . ' ' . json_encode($rest, self::JSON);
+    }
+
+    private static function secret(string $key): bool
+    {
+        return preg_match(self::SECRET_KEY, (string) preg_replace('/[^a-z0-9]/', '', strtolower($key))) === 1;
+    }
+
+    /** @return scalar|array<mixed>|null */
+    private static function normalize(mixed $value, int $depth): mixed
+    {
+        return match (true) {
+            \is_float($value) && !is_finite($value) => (string) $value,
+            $value === null, \is_scalar($value) => $value,
+            \is_array($value) => $depth >= self::DEPTH ? '[array(' . \count($value) . ')]' : self::normalizeArray($value, $depth + 1),
+            // The message is left out: it may quote input or credentials.
+            $value instanceof \Throwable => $value::class . ' at ' . basename($value->getFile()) . ':' . $value->getLine(),
+            $value instanceof \SensitiveParameterValue => self::REDACTED,
+            $value instanceof \DateTimeInterface => $value->format(\DATE_ATOM),
+            $value instanceof \UnitEnum => $value::class . '::' . $value->name,
+            $value instanceof \Stringable => self::text($value),
+            \is_object($value) => '[object ' . $value::class . ']',
+            default => '[' . get_debug_type($value) . ']',
+        };
+    }
+
+    /**
+     * @param array<mixed> $value
+     *
+     * @return array<mixed>
+     */
+    private static function normalizeArray(array $value, int $depth): array
+    {
+        $normalized = [];
+        foreach ($value as $key => $item) {
+            $normalized[$key] = self::secret((string) $key) ? self::REDACTED : self::normalize($item, $depth);
+        }
+
+        return $normalized;
+    }
+
+    /** A __toString() that throws must not fail the caller either. */
+    private static function text(string|\Stringable $value): string
+    {
+        try {
+            return (string) $value;
+        } catch (\Throwable) {
+            return '[unprintable ' . get_debug_type($value) . ']';
+        }
+    }
+
+    private static function scalar(string|int|float|bool|null $value): string
+    {
+        return match (true) {
+            $value === null => 'null',
+            \is_bool($value) => $value ? 'true' : 'false',
+            default => (string) $value,
+        };
+    }
+}

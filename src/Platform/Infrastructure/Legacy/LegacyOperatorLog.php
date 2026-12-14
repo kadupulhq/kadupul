@@ -41,11 +41,15 @@ final readonly class LegacyOperatorLog
      * cacti_log()'s "Poller[id] PID[pid]" prefix for that environ cannot be reproduced.
      *
      * @param ?int $level cacti_log()'s fourth argument, a POLLER_VERBOSITY_* value, or null for none
+     *
+     * @return bool false only when the settings select the log file and the
+     *     line could not be appended to it; a line the settings suppress counts
+     *     as handled, as it does in cacti_log()
      */
-    public function record(Connection $settings, string $environ, string $message, ?int $level = null): void
+    public function record(Connection $settings, string $environ, string $message, ?int $level = null): bool
     {
         if (trim($message) === '') {
-            return;
+            return true;
         }
         // While the database is down, read_config_option() reads every row
         // as missing, so cacti_log() still writes with the declared defaults;
@@ -70,8 +74,9 @@ final readonly class LegacyOperatorLog
         };
         $value = static fn(string $name, string $default): string => $row($name) ?? $default;
         if ($level !== null && !self::loudEnough($level, $value('log_verbosity', '2'))) {
-            return;
+            return true;
         }
+        $written = true;
         $environ = LegacyLogText::neutralize($environ);
         $text = LegacyLogText::neutralize((string) preg_replace('/\s*[\r\n]+\s*/', ' ', $message));
         $destination = (int) $value('log_destination', '1');
@@ -82,9 +87,11 @@ final readonly class LegacyOperatorLog
             // cacti_log() never creates the log directory, and appendToFile()
             // would; path_cactilog comes from the database, so it must not be
             // able to create one anywhere the process can write.
+            $written = false;
             if (is_dir(dirname($file))) {
                 try {
                     $this->filesystem->appendToFile($file, $this->clock->now()->format($format) . ' - ' . $environ . ' ' . $text . PHP_EOL, true);
+                    $written = true;
                 } catch (IOException) {
                     // Best effort, as in cacti_log(): a log failure must not fail the command.
                 }
@@ -106,6 +113,8 @@ final readonly class LegacyOperatorLog
                 $this->send($priority, $environ . ': ' . LegacyLogText::neutralize($message));
             }
         }
+
+        return $written;
     }
 
     /**
@@ -131,8 +140,11 @@ final readonly class LegacyOperatorLog
      * cacti_log()'s level gate (lib/functions.php:1343-1359), compared as
      * loosely as there. Selective debug is not honoured: it keys on the running
      * script's file name, which a command does not have.
+     *
+     * @param int $level a POLLER_VERBOSITY_* value
+     * @param string $verbosity the log_verbosity setting as stored
      */
-    private static function loudEnough(int $level, string $verbosity): bool
+    public static function loudEnough(int $level, string $verbosity): bool
     {
         // POLLER_VERBOSITY_DEVDBG (6) passes its own level and LOW (2) and below.
         if ($verbosity == 6) {
