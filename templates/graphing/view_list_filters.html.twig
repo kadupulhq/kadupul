@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 SPDX-License-Identifier: GPL-2.0-or-later
 #}
 {% block search %}<tr class="even noprint"><td class="noprint">
-    <table class="filterTable"><tr class="noprint">
+    <table class="filterTable" role="presentation"><tr class="noprint">
         <td><label for="rfilter">{{ labels.search }}</label></td>
         <td><input type="text" class="ui-state-default ui-corner-all" id="rfilter" size="55" value="{{ filter }}"></td>
         {% endblock %}{% block actions %}
@@ -15,7 +15,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
             {% if hasReports %}<input type="button" class="ui-button ui-corner-all ui-widget" id="addreport" value="{{ labels.report }}" title="{{ labels.addReport }}">{% endif %}
         </span></td>
     </tr></table>
-    <table class="filterTable"><tr>
+    <table class="filterTable" role="presentation"><tr>
         {% endblock %}{% block options %}
         <td><label for="graph_template_id">{{ labels.template }}</label></td>
         <td><select id="graph_template_id" multiple style="opacity:0.1;overflow:hidden;height:0px">

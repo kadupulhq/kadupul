@@ -395,7 +395,8 @@ msgstr "Kuva"
 msgid "Show Item Details"
 msgstr "Kuva kirje üksikasjad"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Suurus"
 
@@ -430,7 +431,8 @@ msgstr "Koondgraafikute pealkiri"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Valitud vanadele koondgraafikutele pole praegu ühtegi koondmalli määratud."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Ajavahemik"
 
@@ -11026,7 +11028,7 @@ msgstr "Graafiku kirjed [mall: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Graafik [mall: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Intervall"
 

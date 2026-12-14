@@ -395,7 +395,8 @@ msgstr "Muuji"
 msgid "Show Item Details"
 msgstr "Muuji Faahfaahinta Shayga"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Cabbirka"
 
@@ -430,7 +431,8 @@ msgstr "Cinwaanka Jaantusyada Isku-darka"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Hadda ma jiraan wax Qaabab Isugeyn ah oo loo qeexay Isugeynnada Hore ee la doortay."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Muddada Waqtiga"
 
@@ -11026,7 +11028,7 @@ msgstr "Walxaha Jaantuska [Qaab-dhismeed: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Jaantus [Qaab-dhismeed: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Muddada"
 

@@ -395,7 +395,8 @@ msgstr "ჩვენება"
 msgid "Show Item Details"
 msgstr "ელემენტის დეტალების ჩვენება"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "ზომა"
 
@@ -430,7 +431,8 @@ msgstr "აგრეგატული გრაფიკების სათ�
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "არჩეული მოძველებული აგრეგატებისთვის ამჟამად აგრეგატის შაბლონები განსაზღვრული არ არის."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "დროის შუალედი"
 
@@ -11026,7 +11028,7 @@ msgstr "გრაფიკის ელემენტები [შაბლო
 msgid "Graph [Template: %s]"
 msgstr "გრაფიკი [შაბლონი: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "ინტერვალი"
 

@@ -1,14 +1,14 @@
 {# SPDX-FileCopyrightText: 2004-2026 The Cacti Group
    SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
    SPDX-License-Identifier: GPL-2.0-or-later #}
-{% block open %}<table width="100%" class="cactiTable">
+{% block open %}<table class="cactiTable" role="presentation">
 {% endblock %}
 {% block heading %}
     <tr class="tableHeader"><td colspan="3" class="textHeaderDark"><strong>{{ labels.heading }}</strong> '{{ title }}'</td></tr>
 {% endblock %}
 {% block row_open %}
         <tr class="tableRowGraph"><td class="center">
-            <table class="graphWrapperOuter" data-disabled="{{ graph.disabled == 'on' ? 'true' : 'false' }}">
+            <table class="graphWrapperOuter" role="presentation" data-disabled="{{ graph.disabled == 'on' ? 'true' : 'false' }}">
                 <tr><td{% if zoom %} class="center"{% endif %}>
                     <div class="graphWrapper" id="wrapper_{{ graph_id }}" graph_id="{{ graph_id }}" rra_id='{{ row.id }}' graph_width="{{ graph.width }}" graph_height="{{ graph.height }}" {% if not zoom %}graph_start="{{ row.start }}" graph_end="{{ row.end }}" {% endif %}title_font_size="{{ font_size }}"></div>
                     {% if show_title %}<span class="center">{{ graph.title_cache }}</span>{% endif %}
@@ -23,7 +23,7 @@
                             <a id="graph_{{ row.id }}_csv" class="iconLink csv" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_xport.php')|trim('/', 'left') }}?{{ row.csv_query }}"><img src="{{ base }}images/table_go.png" alt="" title="{{ labels.csv }}"></a><br>
                         {% endif %}
                         {% if edit %}
-                            <a class="iconLink" role="link" title="{{ labels.edit }}" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_templates.php')|trim('/', 'left') }}?action=template_edit&amp;id={{ graph.graph_template_id }}"><img src="{{ base }}images/template_edit.png" alt=""></a><br>
+                            <a class="iconLink" title="{{ labels.edit }}" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_templates.php')|trim('/', 'left') }}?action=template_edit&amp;id={{ graph.graph_template_id }}"><img src="{{ base }}images/template_edit.png" alt=""></a><br>
                         {% endif %}
                         {% if realtime %}
                             <a class="iconLink graphRealtime" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_realtime.php')|trim('/', 'left') }}?top=0&amp;left=0&amp;local_graph_id={{ graph_id }}" target="popup_{{ graph_id }}"><img src="{{ base }}images/chart_curve_go.png" alt="" title="{{ labels.realtime }}"></a><br>

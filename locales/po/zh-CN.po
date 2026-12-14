@@ -396,7 +396,8 @@ msgstr "显示"
 msgid "Show Item Details"
 msgstr "显示项目详情"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "大小"
 
@@ -431,7 +432,8 @@ msgstr "聚合图形的标题"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "当前没有为选定的旧式聚合定义聚合模板."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "时间跨度"
 
@@ -11010,7 +11012,7 @@ msgstr "图形项目 [模板: %s]"
 msgid "Graph [Template: %s]"
 msgstr "图形 [模板: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "间隔"
 

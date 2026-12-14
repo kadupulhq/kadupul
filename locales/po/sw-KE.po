@@ -395,7 +395,8 @@ msgstr "Onyesha"
 msgid "Show Item Details"
 msgstr "Onyesha Maelezo ya Kipengee"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Ukubwa"
 
@@ -430,7 +431,8 @@ msgstr "Kichwa cha Grafu za Jumlisho"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Kwa sasa hakuna Violezo vya Jumlisho vilivyobainishwa kwa Majumlisho ya Zamani yaliyochaguliwa."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Kipindi cha muda"
 
@@ -11026,7 +11028,7 @@ msgstr "Vipengee vya Grafu [Kiolezo: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Grafu [Kiolezo: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Muda"
 

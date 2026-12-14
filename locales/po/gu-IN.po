@@ -395,7 +395,8 @@ msgstr "બતાવો"
 msgid "Show Item Details"
 msgstr "આઇટમની વિગતો બતાવો"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "કદ"
 
@@ -430,7 +431,8 @@ msgstr "એગ્રીગેટ ગ્રાફનું શીર્ષક"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "પસંદ કરેલા લેગસી એગ્રીગેટ માટે હાલમાં કોઈ એગ્રીગેટ ટેમ્પ્લેટ નિર્ધારિત નથી."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "સમયગાળો"
 
@@ -11026,7 +11028,7 @@ msgstr "ગ્રાફ આઇટમ્સ [ટેમ્પ્લેટ: %s]"
 msgid "Graph [Template: %s]"
 msgstr "ગ્રાફ [ટેમ્પ્લેટ: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "અંતરાલ"
 

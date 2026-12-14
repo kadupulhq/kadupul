@@ -396,7 +396,8 @@ msgstr "Pokaż"
 msgid "Show Item Details"
 msgstr "Pokaż szczegóły pozycji"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Rozmiar"
 
@@ -431,7 +432,8 @@ msgstr "Tytuł wykresów zagregowanych"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Obecnie nie ma zdefiniowanych szablonów agregacji dla wybranych Legacy Aggregates."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Czas"
 
@@ -11044,7 +11046,7 @@ msgstr "Elementy wykresu [Szablon: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Wykres [Szablon: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Okres"
 

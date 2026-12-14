@@ -395,7 +395,8 @@ msgstr "காட்டு"
 msgid "Show Item Details"
 msgstr "உருப்படி விவரங்களைக் காட்டு"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "அளவு"
 
@@ -430,7 +431,8 @@ msgstr "திரட்டு வரைபடங்களுக்கான த�
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "தேர்ந்தெடுக்கப்பட்ட மரபு திரட்டல்களுக்குத் தற்போது எந்தத் திரட்டு வார்ப்புருக்களும் வரையறுக்கப்படவில்லை."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "கால அளவு"
 
@@ -11026,7 +11028,7 @@ msgstr "வரைபட உருப்படிகள் [வார்ப்ப
 msgid "Graph [Template: %s]"
 msgstr "வரைபடம் [வார்ப்புரு: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "இடைவெளி"
 

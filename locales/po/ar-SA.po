@@ -396,7 +396,8 @@ msgstr "عرض"
 msgid "Show Item Details"
 msgstr "اظهار تفاصيل البند"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "الحجم"
 
@@ -431,7 +432,8 @@ msgstr "عنوان الرسوم البيانية الإجمالية"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "لا توجد حاليًا أي قوالب مجمعة محددة للركام القديم المحدد."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "زمن"
 
@@ -11095,7 +11097,7 @@ msgstr "عناصر الرسم البياني [قالب: %s]"
 msgid "Graph [Template: %s]"
 msgstr "الرسم البياني [القالب: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "الفترة"
 

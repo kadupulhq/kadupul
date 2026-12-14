@@ -395,7 +395,8 @@ msgstr "دکھائیں"
 msgid "Show Item Details"
 msgstr "آئٹم کی تفصیلات دکھائیں"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "سائز"
 
@@ -430,7 +431,8 @@ msgstr "Aggregate Graphs کے لیے عنوان"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "منتخب Legacy Aggregates کے لیے فی الحال کوئی Aggregate Templates متعین نہیں ہیں۔"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "دورانیہ"
 
@@ -11026,7 +11028,7 @@ msgstr "گراف آئٹمز [ٹیمپلیٹ: %s]"
 msgid "Graph [Template: %s]"
 msgstr "گراف [ٹیمپلیٹ: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "وقفہ"
 

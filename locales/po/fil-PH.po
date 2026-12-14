@@ -395,7 +395,8 @@ msgstr "Ipakita"
 msgid "Show Item Details"
 msgstr "Ipakita ang Mga Detalye ng Item"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Laki"
 
@@ -430,7 +431,8 @@ msgstr "Ang pamagat para sa mga Aggregate Graph"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Kasalukuyang walang nakatakdang Aggregate Template para sa mga napiling Legacy Aggregate."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Saklaw ng Oras"
 
@@ -11026,7 +11028,7 @@ msgstr "Mga Graph Item [Template: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Graph [Template: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Agwat"
 

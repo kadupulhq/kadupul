@@ -396,7 +396,8 @@ msgstr "Rādīt"
 msgid "Show Item Details"
 msgstr "Rādīt elementa informāciju"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Izmērs"
 
@@ -431,7 +432,8 @@ msgstr "Apkopoto diagrammu nosaukums"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Pašlaik atlasītajiem mantotajiem apkopojumiem nav definēta neviena apkopojuma veidne."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Laika sprīdis"
 
@@ -11044,7 +11046,7 @@ msgstr "Diagrammas vienumi [Veidne: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Grafiks [Veidne: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Intervāls"
 

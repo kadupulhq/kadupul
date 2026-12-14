@@ -78,6 +78,8 @@ $request = \Kadupul\Platform\Infrastructure\Symfony\LegacyPageForwarder::request
     __DIR__,
     '/graphing/viewer/realtime'
 );
+// The popup's document language follows the native session locale, as the graph browser does.
+$request->attributes->set('_locale', defined('CACTI_LOCALE') ? (\Kadupul\Platform\Infrastructure\Symfony\ConsoleTranslations::normalize(CACTI_LOCALE, __DIR__) ?? 'en') : 'en');
 $local_graph_id = get_filter_request_var('local_graph_id');
 if (!is_int($local_graph_id) || $local_graph_id < 1) {
     $local_graph_id = null;
@@ -270,7 +272,11 @@ function graph_realtime_poll(string $action, string $hash, int $local_graph_id, 
     if ($interval === false) {
         throw new \Symfony\Component\HttpKernel\Exception\BadRequestHttpException();
     }
-    $graph_rrd      = read_config_option('realtime_cache_path') . '/user_' . $hash . '_lgi_' . $local_graph_id . '.png';
+    $graph_rrd = \Kadupul\Graphing\Infrastructure\Legacy\RealtimeGraphImage::path((string) read_config_option('realtime_cache_path'), $hash, $local_graph_id);
+    if (is_link($graph_rrd)) {
+        // RRDtool would write the image through a link already placed there, to whatever file it names.
+        throw new \Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException();
+    }
     $poller_output = array();
     $status = cacti_exec(read_config_option('path_php_binary'), array(
         '-q', $pollerScript, '--graph=' . $local_graph_id,
@@ -291,12 +297,10 @@ function graph_realtime_poll(string $action, string $hash, int $local_graph_id, 
         $output = rrdtool_function_graph($local_graph_id, '', $graph_data_array, '', $null_param, $_SESSION['sess_user_id']);
 
         $error = '';
-        if (file_exists($graph_rrd)) {
-            $graph_contents = file_get_contents($graph_rrd);
-            if (preg_match('/^ERROR/', $graph_contents)) {
-                $error = $graph_contents;
-                $output = '';
-            }
+        $graph_contents = \Kadupul\Graphing\Infrastructure\Legacy\RealtimeGraphImage::read($graph_rrd);
+        if ($graph_contents !== null && preg_match('/^ERROR/', $graph_contents)) {
+            $error = $graph_contents;
+            $output = '';
         }
 
         if (empty($output) && empty($error)) {
@@ -360,8 +364,10 @@ function graph_realtime_poll(string $action, string $hash, int $local_graph_id, 
 
 function graph_realtime_cached(string $hash, int $local_graph_id): string
 {
-    $graph_rrd = read_config_option('realtime_cache_path') . '/user_' . $hash . '_lgi_' . $local_graph_id . '.png';
-    return is_file($graph_rrd) ? base64_encode(file_get_contents($graph_rrd)) : '';
+    $image = \Kadupul\Graphing\Infrastructure\Legacy\RealtimeGraphImage::read(
+        \Kadupul\Graphing\Infrastructure\Legacy\RealtimeGraphImage::path((string) read_config_option('realtime_cache_path'), $hash, $local_graph_id)
+    );
+    return $image === null ? '' : base64_encode($image);
 }
 
 function graph_realtime_page(string $basePath, string $urlPath, array $windows, array $refreshIntervals): array
@@ -385,6 +391,7 @@ function graph_realtime_page(string $basePath, string $urlPath, array $windows, 
     }
     graph_realtime_save_options();
 
+    $title = __('Kadupul Real-time Graphing');
     $error = '';
     if (read_config_option('realtime_enabled') == '') {
         $error = __('Real-time has been disabled by your administrator.');
@@ -394,11 +401,12 @@ function graph_realtime_page(string $basePath, string $urlPath, array $windows, 
         $error = __('The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph.');
     }
     if ($error !== '') {
-        return array('error' => $error);
+        return array('error' => $error, 'title' => $title);
     }
     ob_start();
     try {
-        html_common_header(__('Kadupul Real-time Graphing'));
+        // The template prints the document title; the native header adds the rest of <head>.
+        html_common_header($title, '', false);
         include $basePath . '/include/global_session.php';
         $head = ob_get_contents();
     } finally {
@@ -406,11 +414,12 @@ function graph_realtime_page(string $basePath, string $urlPath, array $windows, 
     }
     $minimum = read_config_option('realtime_interval');
     return array(
-        'head' => $head, 'nonce' => CactiSecureHeaders::getNonce(), 'root' => $urlPath,
+        'title' => $title, 'head' => $head, 'nonce' => CactiSecureHeaders::getNonce(), 'root' => $urlPath,
         'graphId' => get_request_var('local_graph_id'), 'windows' => $windows,
         'intervals' => array_filter($refreshIntervals, static fn($interval) => $interval >= $minimum, ARRAY_FILTER_USE_KEY),
         'window' => abs(get_request_var('graph_start')), 'step' => get_request_var('ds_step'),
         'size' => get_request_var('size'), 'thumbnails' => get_request_var('graph_nolegend') == 'true',
-        'label' => __('Thumbnails'), 'countdown' => __('%d seconds left.', get_request_var('ds_step')), 'secondsLeft' => __(' seconds left.'),
+        'label' => __('Thumbnails'), 'labels' => array('window' => __('Timespan'), 'interval' => __('Interval'), 'size' => __('Size')),
+        'countdown' => __('%d seconds left.', get_request_var('ds_step')), 'secondsLeft' => __(' seconds left.'),
     );
 }

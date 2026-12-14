@@ -393,7 +393,8 @@ msgstr "表示"
 msgid "Show Item Details"
 msgstr "アイテム詳細を表示"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "サイズ"
 
@@ -428,7 +429,8 @@ msgstr "集計グラフのタイトル"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "現在、選択されたレガシー集約に対して定義された集約テンプレートはありません。"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "スパン"
 
@@ -11007,7 +11009,7 @@ msgstr "グラフアイテム[テンプレート：%s]"
 msgid "Graph [Template: %s]"
 msgstr "グラフ[テンプレート：%s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "間隔"
 

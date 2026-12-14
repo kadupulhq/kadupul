@@ -395,7 +395,8 @@ msgstr "Fi Hàn"
 msgid "Show Item Details"
 msgstr "Fi Ẹ̀kúnrẹ́rẹ́ Ohun Hàn"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Ìwọ̀n"
 
@@ -430,7 +431,8 @@ msgstr "Àkọlé fún Àwọn Gíráfù Àpapọ̀"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Lọ́wọ́lọ́wọ́ kò sí Àwọn Àdàkọ Àpapọ̀ tí a túmọ̀ fún Àwọn Àpapọ̀ Àtijọ́ tí a yàn."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Àkókò Ìgbà"
 
@@ -11009,7 +11011,7 @@ msgstr "Àwọn Ohun Èlò Àtẹ àwòrán [Àdàkọ: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Àtẹ àwòrán [Àdàkọ: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Àkókò Àárín"
 

@@ -396,7 +396,8 @@ msgstr "दिखाना"
 msgid "Show Item Details"
 msgstr "आइटम विवरण दिखाएं"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "आकार"
 
@@ -431,7 +432,8 @@ msgstr "सकल रेखांकन के लिए शीर्षक"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "वर्तमान में चयनित लिगेसी समुच्चय के लिए कोई एग्रीगेट टेंप्लेट निर्धारित नहीं हैं।"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "काल"
 
@@ -11027,7 +11029,7 @@ msgstr "ग्राफ़ आइटम [साँचा: %s]"
 msgid "Graph [Template: %s]"
 msgstr "ग्राफ [साँचा: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "अंतराल"
 

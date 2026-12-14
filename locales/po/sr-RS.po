@@ -395,7 +395,8 @@ msgstr "Прикажи"
 msgid "Show Item Details"
 msgstr "Прикажи детаље ставки"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Величина"
 
@@ -430,7 +431,8 @@ msgstr "Наслов агрегатних графикона"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Тренутно нису дефинисани агрегатни шаблони за изабране застареле агрегате."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Временски распон"
 
@@ -11043,7 +11045,7 @@ msgstr "Ставке графикона [Шаблон: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Графикон [Шаблон: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Интервал"
 

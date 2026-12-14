@@ -395,7 +395,8 @@ msgstr "చూపు"
 msgid "Show Item Details"
 msgstr "అంశం వివరాలను చూపు"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "పరిమాణం"
 
@@ -430,7 +431,8 @@ msgstr "అగ్రిగేట్ గ్రాఫ్‌ల కోసం శీ
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "ఎంచుకున్న లెగసీ అగ్రిగేట్‌ల కోసం ప్రస్తుతం ఎటువంటి అగ్రిగేట్ టెంప్లేట్‌లు నిర్వచించబడలేదు."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "సమయ వ్యవధి"
 
@@ -11026,7 +11028,7 @@ msgstr "గ్రాఫ్ అంశాలు [టెంప్లేట్: %s]"
 msgid "Graph [Template: %s]"
 msgstr "గ్రాఫ్ [టెంప్లేట్: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "విరామం"
 

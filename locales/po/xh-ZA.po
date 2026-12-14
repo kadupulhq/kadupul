@@ -395,7 +395,8 @@ msgstr "Bonisa"
 msgid "Show Item Details"
 msgstr "Bonisa iinkcukacha zento"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Ubungakanani"
 
@@ -430,7 +431,8 @@ msgstr "Isihloko seeGrafu ze-Aggregate"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Okwangoku akukho ziiTempleyithi ze-Aggregate ezichazelwe ii-Legacy Aggregates ezikhethiweyo."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Ixesha elithathiweyo"
 
@@ -11026,7 +11028,7 @@ msgstr "Izinto zeGrafu [Ithempleyithi: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Igrafu [Ithempleyithi: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Ixesha eliphakathi"
 

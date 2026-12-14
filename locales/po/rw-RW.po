@@ -395,7 +395,8 @@ msgstr "Erekana"
 msgid "Show Item Details"
 msgstr "Erekana Ibisobanuro by'Ibigize"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Ingano"
 
@@ -430,7 +431,8 @@ msgstr "Umutwe w'ibishushanyo biteranyije"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Ubu nta Nyandikorugero z'icyegeranyo zisobanuwe ku Byegeranyo bya kera byatoranyijwe."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Intera y'igihe"
 
@@ -11026,7 +11028,7 @@ msgstr "Ibintu by'igishushanyo [Inyandikorugero: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Igishushanyo [Inyandikorugero: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Intera y'igihe"
 

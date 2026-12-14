@@ -395,7 +395,8 @@ msgstr "കാണിക്കുക"
 msgid "Show Item Details"
 msgstr "ഇന വിശദാംശങ്ങൾ കാണിക്കുക"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "വലുപ്പം"
 
@@ -430,7 +431,8 @@ msgstr "അഗ്രഗേറ്റ് ഗ്രാഫുകളുടെ ശീ�
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "തിരഞ്ഞെടുത്ത ലെഗസി അഗ്രഗേറ്റുകൾക്കായി നിലവിൽ അഗ്രഗേറ്റ് ടെംപ്ലേറ്റുകളൊന്നും നിർവചിച്ചിട്ടില്ല."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "സമയപരിധി"
 
@@ -11026,7 +11028,7 @@ msgstr "ഗ്രാഫ് ഇനങ്ങൾ [ടെംപ്ലേറ്റ്
 msgid "Graph [Template: %s]"
 msgstr "ഗ്രാഫ് [ടെംപ്ലേറ്റ്: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "ഇടവേള"
 

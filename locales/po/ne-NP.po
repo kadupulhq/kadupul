@@ -395,7 +395,8 @@ msgstr "देखाउनुहोस्"
 msgid "Show Item Details"
 msgstr "वस्तुका विवरणहरू देखाउनुहोस्"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "आकार"
 
@@ -430,7 +431,8 @@ msgstr "एकत्रित ग्राफहरूको शीर्षक"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "चयन गरिएका पुराना एकत्रित ग्राफहरूका लागि हाल कुनै एकत्रित टेम्प्लेट परिभाषित गरिएको छैन।"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "समयावधि"
 
@@ -11026,7 +11028,7 @@ msgstr "ग्राफ वस्तुहरू [टेम्प्लेट: %
 msgid "Graph [Template: %s]"
 msgstr "ग्राफ [टेम्प्लेट: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "अन्तराल"
 

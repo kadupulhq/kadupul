@@ -284,10 +284,9 @@ function graph_export_render($xport_array, array $xport_meta, $graph_info, bool 
                         if (!is_numeric($row['col' . $i])) {
                             $row_data .= '(unexpected: ' . html_escape($row['col' . $i]) . ')';
                         }
-                    } elseif (is_numeric($row_data)) {
-                        $row_data = trim(number_format_i18n(round($row_data, 5), 4));
                     } else {
-                        $row_data = 'U';
+                        // floatval() always yields a number, so every remaining value is formatted.
+                        $row_data = trim(number_format_i18n(round($row_data, 5), 4));
                     }
 
                     print "<td class='right'>$row_data</td>";

@@ -36,8 +36,8 @@ final class RealtimeGraphController
             $template = $twig->load('graphing/realtime_graph.html.twig');
             $header = $model['head'] ?? '';
             unset($model['head']);
-            return new Response($template->renderBlock('open', $model)
-                . (is_string($header) && $header !== '' ? '<head>' . $header . '</head>' : '')
+            // The native header is markup printed by its own helpers, so it stays outside Twig's escaping.
+            return new Response($template->renderBlock('open', $model) . (is_string($header) ? $header : '')
                 . $template->renderBlock('body', $model), 200, self::HEADERS);
         }
         $enabled = $context->enabled();

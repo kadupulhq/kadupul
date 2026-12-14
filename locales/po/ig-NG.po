@@ -395,7 +395,8 @@ msgstr "Gosi"
 msgid "Show Item Details"
 msgstr "Gosi Nkọwa Ihe"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Nha"
 
@@ -430,7 +431,8 @@ msgstr "Aha maka Eserese Nchịkọta"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Enweghị Atụmatụ Nchịkọta akọwapụtara ugbu a maka Legacy Aggregates ahọpụtara."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Ogologo Oge"
 
@@ -11009,7 +11011,7 @@ msgstr "Ihe Eserese [Ndebiri: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Eserese [Ndebiri: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Oge"
 
