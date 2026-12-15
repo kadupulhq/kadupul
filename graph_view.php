@@ -23,7 +23,10 @@ $action = get_nfilter_request_var('action');
 graph_display_forward(new \Kadupul\Graphing\Infrastructure\Legacy\GraphViewRequest(
     is_string($action) ? $action : '',
     (int) ($_SESSION['sess_user_id'] ?? 0),
-    $item_rows ?? []
+    $item_rows ?? [],
+    $graph_timespans ?? [],
+    $alignment ?? [],
+    $graph_sources ?? []
 ));
 
 function get_matching_nodes()
@@ -478,10 +481,8 @@ function graph_view_preview(): void
     }
 }
 
-function graph_view_list(\Twig\Environment $twig, array $itemRows): void
+function graph_view_list(\Twig\Environment $twig, \Kadupul\Graphing\Infrastructure\Legacy\GraphViewRequest $context): void
 {
-    global $graph_timespans, $alignment, $graph_sources;
-
     if (!is_view_allowed('show_list')) {
         print "<font class='txtErrorTextBox'>" . __('YOU DO NOT HAVE RIGHTS FOR LIST VIEW') . '</font>';
         bottom_footer();
@@ -638,7 +639,7 @@ function graph_view_list(\Twig\Environment $twig, array $itemRows): void
             $templates[] = $template;
         }
     }
-    $filterModel = [ 'templates' => $templates, 'itemRows' => $itemRows,
+    $filterModel = [ 'templates' => $templates, 'itemRows' => $context->itemRows,
         'filter' => get_request_var('rfilter'), 'rows' => get_request_var('rows'),
         'selected' => explode(',', (string) get_request_var('graph_template_id')),
         'graphList' => $normalized_graph_list, 'hasReports' => (bool) $reports,
@@ -766,7 +767,7 @@ function graph_view_list(\Twig\Environment $twig, array $itemRows): void
             form_selectable_cell(filter_value($graph['title_cache'], get_request_var('rfilter'), 'graph.php?local_graph_id=' . $graph['local_graph_id'] . '&rra_id=0'), $graph['local_graph_id']);
             if (is_realm_allowed(10)) {
                 form_selectable_ecell($graph['description'], $graph['local_graph_id']);
-                form_selectable_cell(filter_value($graph_sources[$template_details['source']], get_request_var('rfilter')), $graph['local_graph_id'], '', 'right');
+                form_selectable_cell(filter_value($context->sources[$template_details['source']], get_request_var('rfilter')), $graph['local_graph_id'], '', 'right');
                 form_selectable_cell(filter_value($template_details['name'], get_request_var('rfilter'), $template_details['url']), $graph['local_graph_id'], '', 'left');
             }
             form_selectable_ecell($graph['height'] . 'x' . $graph['width'], $graph['local_graph_id']);
@@ -784,7 +785,7 @@ function graph_view_list(\Twig\Environment $twig, array $itemRows): void
     form_end();
 
     print $twig->render('graphing/view_report_selection.html.twig', [
-        'reports' => $reports, 'timespans' => $graph_timespans, 'alignments' => $alignment,
+        'reports' => $reports, 'timespans' => $context->timespans, 'alignments' => $context->alignments,
         'timespan' => $reports ? read_user_setting('default_timespan') : null,
         'alignment' => $reports ? REPORTS_ALIGN_CENTER : null,
         'labels' => ['view' => __('View'), 'viewGraphs' => __('View Graphs'),

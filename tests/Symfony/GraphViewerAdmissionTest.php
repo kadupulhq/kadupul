@@ -55,7 +55,7 @@ final class GraphViewerAdmissionTest extends TestCase
     {
         $voter = new NativeGraphAdmissionVoter();
         $contexts = [
-            'graphing_browser' => [GraphViewRequest::class => new GraphViewRequest('list', 3, [])],
+            'graphing_browser' => [GraphViewRequest::class => new GraphViewRequest('list', 3, [], [], [], [])],
             'graphing_viewer_realtime' => [RealtimeGraphRequest::class => new RealtimeGraphRequest(3, 'fixture', 'view', 7, '', static fn(): array => [])],
             'graphing_display_detail' => [GraphDisplayPage::class => GraphDisplayPage::Detail, 'graph_display_actor' => 3],
             'graphing_display_export' => [GraphDisplayPage::class => GraphDisplayPage::Export, 'graph_display_actor' => 3],
@@ -77,7 +77,7 @@ final class GraphViewerAdmissionTest extends TestCase
         $unrouted = new Request(attributes: ['_route' => 'graphing_other', GraphDisplayPage::class => GraphDisplayPage::Detail, 'graph_display_actor' => 3]);
         self::assertSame(VoterInterface::ACCESS_DENIED, $voter->vote(new NullToken(), $unrouted, [NativeGraphAdmissionVoter::ATTRIBUTE]));
         foreach ([0, -1] as $actor) {
-            $request = new Request(attributes: ['_route' => 'graphing_browser', GraphViewRequest::class => new GraphViewRequest('list', $actor, [])]);
+            $request = new Request(attributes: ['_route' => 'graphing_browser', GraphViewRequest::class => new GraphViewRequest('list', $actor, [], [], [], [])]);
             self::assertSame(VoterInterface::ACCESS_DENIED, $voter->vote(new NullToken(), $request, [NativeGraphAdmissionVoter::ATTRIBUTE]));
             $request = new Request(attributes: ['_route' => 'graphing_viewer_realtime', RealtimeGraphRequest::class => new RealtimeGraphRequest($actor, 'fixture', 'view', 7, '', static fn(): array => [])]);
             self::assertSame(VoterInterface::ACCESS_DENIED, $voter->vote(new NullToken(), $request, [NativeGraphAdmissionVoter::ATTRIBUTE]));
@@ -95,7 +95,7 @@ final class GraphViewerAdmissionTest extends TestCase
             $display->detail($mismatched, $twig),
             $display->export(new Request()),
             $display->export(new Request(attributes: [GraphDisplayPage::class => GraphDisplayPage::Export, 'graph_display_actor' => '3'])),
-            (new GraphViewController())(new Request(attributes: [GraphViewRequest::class => new GraphViewRequest('list', 0, [])]), $twig),
+            (new GraphViewController())(new Request(attributes: [GraphViewRequest::class => new GraphViewRequest('list', 0, [], [], [], [])]), $twig),
             (new RealtimeGraphController())(new Request(attributes: [RealtimeGraphRequest::class => new \stdClass()]), $twig),
         ];
         foreach ($responses as $response) {

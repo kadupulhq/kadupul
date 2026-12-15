@@ -47,7 +47,8 @@ $no_session_write = array('graph_view.php');
 // $_SESSION stands in for the session include/auth.php has already started, so messages need no new one.
 $no_http_headers = true;
 $item_rows = array(10 => '10', 20 => '20');
-$graph_timespans = $alignment = array();
+$graph_timespans = array(7 => 'Last <week>');
+$alignment = array(REPORTS_ALIGN_CENTER => 'Middle & centered');
 $graph_sources = array(1 => 'Graph Template', 2 => 'Data Query');
 $db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
 $db->exec("CREATE TABLE reports(id INTEGER,user_id INTEGER,name TEXT);
@@ -60,6 +61,9 @@ $db->exec("CREATE TABLE reports(id INTEGER,user_id INTEGER,name TEXT);
     INSERT INTO host VALUES(1,2,'Lab','Device','example.test','asset-1');
     INSERT INTO graph_local VALUES(7,3);
     INSERT INTO graph_tree_items VALUES(1,0,4,0,0,0,'Root'),(2,1,4,1,2,7,'Child');");
+if (!empty($scenario['with_reports'])) {
+    $db->exec("INSERT INTO reports VALUES(1,1,'My report'),(2,2,'Other user')");
+}
 foreach ($scenario['settings'] ?? [] as $key => $value) {
     $db->prepare('INSERT INTO settings_user(user_id,name,value) VALUES(1,?,?)')->execute([$key, $value]);
 }

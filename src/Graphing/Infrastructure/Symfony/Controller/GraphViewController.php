@@ -43,7 +43,7 @@ final class GraphViewController
                 'get_node' => graph_view_get_node(),
                 'tree_content' => graph_view_tree_content($twig),
                 'preview' => graph_view_preview(),
-                'list' => graph_view_list($twig, $context->itemRows),
+                'list' => graph_view_list($twig, $context),
                 default => null,
             };
         });

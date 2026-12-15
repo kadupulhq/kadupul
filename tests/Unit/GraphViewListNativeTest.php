@@ -58,6 +58,18 @@ final class GraphViewListNativeTest extends TestCase
         );
     }
 
+    public function testListRendersTheUsersReportWithTheInstalledTimespanAndAlignmentChoices(): void
+    {
+        $result = $this->runController(array('request' => array('page' => 1), 'settings' => array('default_timespan' => '7'), 'with_reports' => true));
+        $document = new DOMDocument();
+        self::assertTrue($document->loadHTML($result['html'], LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING));
+        $xpath = new DOMXPath($document);
+        self::assertCount(1, $xpath->query('//select[@id="report_id"]/option'));
+        self::assertSame('My report', $xpath->evaluate('string(//select[@id="report_id"]/option)'));
+        self::assertSame('Last <week>', $xpath->evaluate('string(//select[@id="timespan"]/option[@value="7" and @selected])'));
+        self::assertSame('Middle & centered', $xpath->evaluate('string(//select[@id="align"]/option[@value="2" and @selected])'));
+    }
+
     public function testNativeAjaxSearchReturnsTheParentTreePath(): void
     {
         $result = $this->runController(array('request' => array('action' => 'ajax_search', 'str' => 'Child')));

@@ -15,6 +15,18 @@ use Symfony\Component\DependencyInjection\Attribute\Exclude;
 #[Exclude]
 final readonly class GraphViewRequest
 {
-    /** @param array<int, int|string> $itemRows Available page sizes from the active installation. */
-    public function __construct(public string $action, public int $actorId, public array $itemRows) {}
+    /**
+     * @param array<int, int|string> $itemRows Available page sizes from the active installation.
+     * @param array<int, string> $timespans
+     * @param array<int, string> $alignments
+     * @param array<int, string> $sources
+     */
+    public function __construct(
+        public string $action,
+        public int $actorId,
+        public array $itemRows,
+        public array $timespans,
+        public array $alignments,
+        public array $sources,
+    ) {}
 }
