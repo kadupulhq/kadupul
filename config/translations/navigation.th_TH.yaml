@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "แบบฟอร์มแบบเดิมนี้หมดอายุแล้ว เปิดหน้าลิงก์ภายนอก และส่งแบบฟอร์มใหม่"
 "Open External Links and use its current forms.": "เปิดหน้าลิงก์ภายนอก และใช้แบบฟอร์มปัจจุบันของหน้านั้น"
 "Unexpected fields were submitted.": "มีการส่งฟิลด์ที่ไม่คาดคิดเข้ามา"
+"Open the link again to view its page.": "เปิดลิงก์อีกครั้งเพื่อดูหน้าของลิงก์"
+"The page could not be loaded. Reload before retrying.": "ไม่สามารถโหลดหน้าได้ โปรดโหลดใหม่ก่อนลองอีกครั้ง"
+"Page is not defined.  Therefore, it cannot be displayed.": "ไม่ได้กำหนดหน้าไว้ จึงไม่สามารถแสดงผลได้"
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "ลิงก์ภายนอก ID '%id%' ชื่อเรื่อง '%title%' พยายามแทรก URL ที่ไม่ถูกต้องและถูกบล็อกแล้ว!"
+"The file '%file%' does not exist!!": "ไม่มีไฟล์ '%file%'!!"

@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "이 레거시 양식이 만료되었습니다. 외부 링크를 열어 새 양식을 제출하세요."
 "Open External Links and use its current forms.": "외부 링크를 열어 현재 양식을 사용하세요."
 "Unexpected fields were submitted.": "예기치 않은 필드가 제출되었습니다."
+"Open the link again to view its page.": "페이지를 보려면 링크를 다시 여십시오."
+"The page could not be loaded. Reload before retrying.": "페이지를 불러올 수 없습니다. 다시 시도하기 전에 새로 고치십시오."
+"Page is not defined.  Therefore, it cannot be displayed.": "페이지가 정의되지 않았습니다. 따라서 표시 할 수 없습니다."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "외부 링크 ID '%id%'(제목: '%title%')이(가) 잘못된 URL 주입을 시도하여 차단되었습니다!"
+"The file '%file%' does not exist!!": "'%file%' 파일이 존재하지 않습니다!!"

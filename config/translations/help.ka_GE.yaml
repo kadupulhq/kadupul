@@ -14,3 +14,6 @@
 "Troubleshoot missing data": "გამოტოვებული მონაცემების პრობლემების მოგვარება"
 "Not available locally.": "ლოკალურად მიუწვდომელია."
 "Back to console": "უკან კონსოლზე"
+"Open Help to view the documentation.": "დოკუმენტაციის სანახავად გახსენით დახმარება."
+"Invalid help request.": "დახმარების არასწორი მოთხოვნა."
+"The document page '%page%' could not be reached locally.": "დოკუმენტის გვერდი „%page%“ ლოკალურად მიუწვდომელია."

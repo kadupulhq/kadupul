@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Formulir lama ini telah kedaluwarsa. Buka Tautan Eksternal dan kirim formulir baru."
 "Open External Links and use its current forms.": "Buka Tautan Eksternal dan gunakan formulirnya saat ini."
 "Unexpected fields were submitted.": "Kolom yang tidak terduga dikirimkan."
+"Open the link again to view its page.": "Buka tautan lagi untuk melihat halamannya."
+"The page could not be loaded. Reload before retrying.": "Halaman tidak dapat dimuat. Muat ulang sebelum mencoba lagi."
+"Page is not defined.  Therefore, it cannot be displayed.": "Halaman tidak didefinisikan.  Oleh karena itu, tidak dapat ditampilkan."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "ID Tautan Eksternal '%id%' dengan Judul '%title%' mencoba menyuntikkan URL yang tidak valid dan diblokir!"
+"The file '%file%' does not exist!!": "Berkas '%file%' tidak ada!!"

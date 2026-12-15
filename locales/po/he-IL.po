@@ -1031,8 +1031,8 @@ msgstr "בעת מחיקת מקורות נתונים מ- Kadupul, ה- RRDfiles ה
 msgid "Kadupul System Notice"
 msgstr "הודעת מערכת של Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "אזהרת מערכת Kadupul"
 
@@ -2565,16 +2565,6 @@ msgstr "שאילתת נתונים זו החזירה 0 שורות, אולי הי�
 #: graphs_new.php
 msgid "You can run this Data Query in debug mode"
 msgstr "ניתן להפעיל את שאילתת הנתונים במצב איתור הבאגים"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "לא ניתן היה להגיע מקומית לדף התיעוד '%s'."
-
-#: help.php
-#, php-format
-msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr "אזהרה: דף Kadupul:%s עבור משתמש:%s יצר שגיאה קריטית %d!"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -13967,7 +13957,7 @@ msgstr "שם שימושי עבור VDEF זה."
 #: link.php
 #, php-format
 msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "מזהה קישור חיצוני '%s' עם הכותרת '%s' ניסה להזריק URL לא חוקי ונחסם!"
+msgstr ""
 
 #: links.php
 msgid "Apply Filter"
@@ -14465,6 +14455,11 @@ msgstr "על הסיסמה שלך להכיל לפחות תו מספרי אחד!"
 #: src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php
 msgid "Your password must contain at least 1 special character!"
 msgstr "על הסיסמה שלך להכיל לפחות תו אחד מיוחד!"
+
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+#, php-format
+msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
+msgstr "אזהרה: דף Kadupul:%s עבור משתמש:%s יצר שגיאה קריטית %d!"
 
 #: src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php
 msgid "New Poller"

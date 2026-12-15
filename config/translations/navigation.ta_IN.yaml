@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "இந்த மரபுப் படிவம் காலாவதியாகிவிட்டது. வெளிப்புற இணைப்புகளைத் திறந்து புதிய படிவத்தைச் சமர்ப்பிக்கவும்."
 "Open External Links and use its current forms.": "வெளிப்புற இணைப்புகளைத் திறந்து அதன் தற்போதைய படிவங்களைப் பயன்படுத்தவும்."
 "Unexpected fields were submitted.": "எதிர்பாராத புலங்கள் சமர்ப்பிக்கப்பட்டன."
+"Open the link again to view its page.": "அதன் பக்கத்தைக் காண இணைப்பை மீண்டும் திறக்கவும்."
+"The page could not be loaded. Reload before retrying.": "பக்கத்தை ஏற்ற முடியவில்லை. மீண்டும் முயலும் முன் மீளேற்றவும்."
+"Page is not defined.  Therefore, it cannot be displayed.": "பக்கம் வரையறுக்கப்படவில்லை. எனவே, அதைக் காட்ட முடியாது."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "வெளிப்புற இணைப்பு ஐடி '%id%' (தலைப்பு '%title%') தவறான URL ஐப் புகுத்த முயற்சித்தது மற்றும் தடுக்கப்பட்டது!"
+"The file '%file%' does not exist!!": "'%file%' கோப்பு இல்லை!!"

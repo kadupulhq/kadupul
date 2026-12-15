@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Ši senoji forma nebegalioja. Atidarykite „Išorinės nuorodos“ ir pateikite naują formą."
 "Open External Links and use its current forms.": "Atidarykite „Išorinės nuorodos“ ir naudokite jos dabartines formas."
 "Unexpected fields were submitted.": "Pateikti netikėti laukai."
+"Open the link again to view its page.": "Dar kartą atidarykite nuorodą, kad peržiūrėtumėte jos puslapį."
+"The page could not be loaded. Reload before retrying.": "Nepavyko įkelti puslapio. Prieš bandydami dar kartą įkelkite iš naujo."
+"Page is not defined.  Therefore, it cannot be displayed.": "Puslapis neapibrėžtas.  Todėl jo parodyti negalima."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Išorinė nuoroda, ID „%id%“, pavadinimu „%title%“, bandė įterpti neteisingą URL ir buvo užblokuota!"
+"The file '%file%' does not exist!!": "Failas '%file%' neegzistuoja!!"

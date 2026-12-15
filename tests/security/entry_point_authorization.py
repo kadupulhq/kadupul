@@ -186,6 +186,28 @@ def refusal(response):
     return next((name for name, test in REFUSALS if test(response)), None)
 
 
+def admitted(client, url, response):
+    """An ID route admits its row with HTTP 200.
+
+    One route hands off instead: an External Link whose content is an installed
+    file redirects to its native link.php page. That counts only when the
+    redirect names that page for the same ID and the page itself admits the
+    same session, so a redirect to the login entry or anywhere else still fails.
+    """
+    if response['status'] == 200:
+        return True
+    link = re.fullmatch(r'app\.php/links/([1-9][0-9]*)/view', url)
+    if link is None or response['status'] != 302:
+        return False
+    target = urllib.parse.urlsplit(response['location'])
+    if target.netloc not in ('', urllib.parse.urlsplit(client.base).netloc):
+        return False
+    if target.path.rsplit('/', 1)[-1] != 'link.php' or target.query != 'id=' + link[1]:
+        return False
+    native = client.request('link.php?id=' + link[1])
+    return native['status'] == 200 and refusal(native) is None
+
+
 def has_feature_realm(entry):
     """These migrated pages require a feature grant in addition to Console."""
     legacy = {'gprint_presets.php', 'vdef.php', 'cdef.php', 'automation_templates.php', 'automation_snmp.php', 'automation_networks.php', 'automation_devices.php', 'color_templates.php',
@@ -718,6 +740,9 @@ def main():
         # One external link so link.php reaches its own realm check instead of
         # the missing-page redirect.
         rig.sql("INSERT INTO external_links (id, sortorder, enabled, contentfile, title, style) VALUES (1, 1, 'on', 'basic-example.html', 'Sweep', 'CONSOLE');")
+        # The admin control must reach the link page, which checks the link's own
+        # realm (10000 + id) as link.php did; the other sweep users never hold it.
+        rig.sql("INSERT IGNORE INTO user_auth_realm (realm_id, user_id) SELECT 10001, id FROM user_auth WHERE username = 'admin';")
         guest = rig.sql("SELECT value FROM settings WHERE name = 'guest_user'").strip()
         # Real rows for the {id} routes, so a refusal cannot be a missing row.
         ids = {
@@ -763,7 +788,7 @@ def main():
         for entry, gate, detail in rows:
             if entry.startswith('app.php/') and re.search(r'\{(?:id|\w+Id|field)(?:<[^>]+>)?\}', entry) and 'GET' in detail.split(';')[0]:
                 url = sample(entry, detail, ids)
-                controls.append(('admin ' + url, admin.request(url), lambda r: r['status'] == 200))
+                controls.append(('admin ' + url, admin.request(url), lambda r, url=url: admitted(admin, url, r)))
         for label, response, test in controls:
             if not test(response):
                 failures.append('control %s: expected admission, got HTTP %d' % (label, response['status']))

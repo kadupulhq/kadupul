@@ -14,3 +14,6 @@
 "Troubleshoot missing data": "Rozwiąż problem brakujących danych"
 "Not available locally.": "Niedostępne lokalnie."
 "Back to console": "Powrót do konsoli"
+"Open Help to view the documentation.": "Otwórz Pomoc, aby wyświetlić dokumentację."
+"Invalid help request.": "Nieprawidłowe żądanie pomocy."
+"The document page '%page%' could not be reached locally.": "Nie można uzyskać lokalnego dostępu do strony dokumentacji '%page%'."

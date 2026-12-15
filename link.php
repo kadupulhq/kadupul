@@ -71,7 +71,7 @@ if (!cacti_sizeof($page)) {
             $basepath = $config['base_path'] . '/include/content';
             $file     = realpath($basepath . '/' . $page['contentfile']);
 
-            if ($file !== false && substr($file, 0, strlen($basepath)) == $basepath) {
+            if ($file !== false && cacti_path_is_within($file, $basepath) && is_file($file)) {
                 include_once($file);
             } else {
                 print '<h1>The file \'' . html_escape($page['contentfile']) . '\' does not exist!!</h1>';

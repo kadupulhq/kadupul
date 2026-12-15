@@ -42,7 +42,7 @@ if ($functions === false) {
     throw new RuntimeException('Missing native session source.');
 }
 eval(test_php_function_source((string) file_get_contents($root . '/lib/html.php'), 'html_page_chrome_requested'));
-foreach (['cacti_session_start', 'cacti_session_regenerate', 'cacti_session_destroy', 'cacti_cookie_logout', 'cacti_cookie_session_logout', 'general_header', 'top_header', 'kill_session_var'] as $name) {
+foreach (['cacti_session_start', 'cacti_session_regenerate', 'cacti_session_destroy', 'cacti_cookie_logout', 'cacti_cookie_session_logout', 'general_header', 'top_header', 'kill_session_var', 'cacti_path_is_within', 'cacti_normalize_windows_path'] as $name) {
     eval(test_php_function_source($functions, $name));
 }
 $db = PDO::connect(getenv('KADUPUL_LINK_TEST_DSN') ?: 'sqlite:' . $directory . '/state.sqlite', getenv('KADUPUL_LINK_TEST_USER') ?: null, getenv('KADUPUL_LINK_TEST_PASSWORD') ?: null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
@@ -303,6 +303,14 @@ file_put_contents($directory . '/include/global.php', '<?php // Native bootstrap
 // Keep header transport isolated while executing the real header selection functions.
 file_put_contents($directory . '/include/top_general_header.php', '<?php print "<header>Native transport</header>";');
 file_put_contents($directory . '/include/top_header.php', '<?php print "<header>Native transport</header>";');
+if ($stage === 'content-present' || $stage === 'content-missing') {
+    mkdir($directory . '/include/content', 0700);
+    if ($stage === 'content-present') {
+        file_put_contents($directory . '/include/content/page.php', '<?php print "<strong>" . $nativeContentValue . ":" . $config["url_path"] . "</strong>";');
+    }
+    $nativeContentValue = 'Native scope';
+    $db->exec("UPDATE external_links SET contentfile='page.php' WHERE id=1");
+}
 $config['base_path'] = $directory;
 chdir($directory);
 ob_start();

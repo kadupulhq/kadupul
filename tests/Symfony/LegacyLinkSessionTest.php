@@ -30,6 +30,12 @@ final class LegacyLinkSessionTest extends TestCase
         if ($this->database !== null && $this->schema !== null) {
             $this->database->exec('DROP DATABASE `' . $this->schema . '`');
         }
+        foreach (glob($this->directory . '/include/content/*') ?: [] as $file) {
+            unlink($file);
+        }
+        if (is_dir($this->directory . '/include/content')) {
+            rmdir($this->directory . '/include/content');
+        }
         foreach (glob($this->directory . '/include/*') ?: [] as $file) {
             unlink($file);
         }
@@ -88,6 +94,20 @@ final class LegacyLinkSessionTest extends TestCase
     private static function sources(): array
     {
         return ['composer.lock', 'tests/Helpers/PhpSource.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'include/session.php', 'cacti.sql', 'lib/session_data.php', 'lib/session_metadata.php', 'lib/session_store.php', 'src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php', 'lib/functions.php', 'lib/auth.php', 'link.php', 'src/Navigation/Domain/ExternalLink.php', 'src/Navigation/Infrastructure/Legacy/LegacyLinkStore.php', 'src/Navigation/Infrastructure/Legacy/LegacyLinkAccess.php', 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php', 'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php', 'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php'];
+    }
+    public function testInstalledContentRetainsHtmlAndGlobalExecutionScope(): void
+    {
+        $this->request('current', 'file', 'init');
+        $state = $this->request('current', 'file', 'content-present');
+        self::assertSame(200, $state['status']);
+        self::assertStringContainsString('<div id="content"><strong>Native scope:/</strong></div>', $state['output']);
+    }
+    public function testMissingContentKeepsTheNativeNotice(): void
+    {
+        $this->request('current', 'file', 'init');
+        $state = $this->request('current', 'file', 'content-missing');
+        self::assertSame(200, $state['status']);
+        self::assertStringContainsString("The file 'page.php' does not exist!!", $state['output']);
     }
     #[DataProvider('viewerCases')]
     public function testHeaderSuppressedViewerRechecksCredentialsBeforeLookup(string $scenario, string $storage): void

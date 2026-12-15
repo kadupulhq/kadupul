@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "এই লিগ্যাসি ফর্মটির মেয়াদ শেষ হয়ে গেছে। বাহ্যিক লিঙ্কসমূহ খুলুন এবং একটি নতুন ফর্ম জমা দিন।"
 "Open External Links and use its current forms.": "বাহ্যিক লিঙ্কসমূহ খুলুন এবং এর বর্তমান ফর্মগুলো ব্যবহার করুন।"
 "Unexpected fields were submitted.": "অপ্রত্যাশিত ফিল্ড জমা দেওয়া হয়েছে।"
+"Open the link again to view its page.": "পৃষ্ঠাটি দেখতে লিঙ্কটি আবার খুলুন।"
+"The page could not be loaded. Reload before retrying.": "পৃষ্ঠাটি লোড করা যায়নি। আবার চেষ্টা করার আগে রিলোড করুন।"
+"Page is not defined.  Therefore, it cannot be displayed.": "পৃষ্ঠাটি নির্ধারিত নয়। তাই এটি প্রদর্শন করা যাবে না।"
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "বাহ্যিক লিংক আইডি '%id%' ('%title%' শিরোনামসহ) একটি অবৈধ URL ইনজেক্ট করার চেষ্টা করেছিল এবং ব্লক করা হয়েছে!"
+"The file '%file%' does not exist!!": "'%file%' ফাইলটি বিদ্যমান নেই!!"

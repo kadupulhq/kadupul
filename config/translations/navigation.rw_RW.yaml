@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Iyi fomu ya kera yararangiye. Fungura Amahuza yo hanze wohereze fomu nshya."
 "Open External Links and use its current forms.": "Fungura Amahuza yo hanze ukoreshe amafomu yayo agezweho."
 "Unexpected fields were submitted.": "Imyanya itari yitezwe yoherejwe."
+"Open the link again to view its page.": "Ongera ufungure ihuza kugira ngo urebe paji yaryo."
+"The page could not be loaded. Reload before retrying.": "Paji ntiyashoboye gufunguka. Ongera uyifungure mbere yo kongera kugerageza."
+"Page is not defined.  Therefore, it cannot be displayed.": "Ipaji ntiyagenwe. Kubw'ibyo, ntishobora kugaragazwa."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "ID y'Ihuza ryo hanze '%id%' ifite umutwe '%title%' yagerageje kwinjiza URL itemewe kandi yahagaritswe!"
+"The file '%file%' does not exist!!": "Dosiye '%file%' ntibaho!!"

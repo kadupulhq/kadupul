@@ -14,3 +14,6 @@
 "Troubleshoot missing data": "Puuttuvan datan vianmääritys"
 "Not available locally.": "Ei saatavilla paikallisesti."
 "Back to console": "Takaisin konsoliin"
+"Open Help to view the documentation.": "Avaa Ohje nähdäksesi dokumentaation."
+"Invalid help request.": "Virheellinen ohjepyyntö."
+"The document page '%page%' could not be reached locally.": "Dokumentaatiosivua '%page%' ei voitu tavoittaa paikallisesti."

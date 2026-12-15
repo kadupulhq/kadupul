@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "此舊版表單已過期。請開啟外部連結並提交新表單。"
 "Open External Links and use its current forms.": "開啟外部連結並使用其目前的表單。"
 "Unexpected fields were submitted.": "送出了非預期的欄位。"
+"Open the link again to view its page.": "請再次開啟連結以檢視其頁面。"
+"The page could not be loaded. Reload before retrying.": "無法載入頁面。請重新載入後再試。"
+"Page is not defined.  Therefore, it cannot be displayed.": "頁面未定義。因此無法顯示。"
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "外部連結 ID '%id%'（標題 '%title%'）嘗試注入無效的 URL，已被封鎖！"
+"The file '%file%' does not exist!!": "檔案 '%file%' 不存在!!"

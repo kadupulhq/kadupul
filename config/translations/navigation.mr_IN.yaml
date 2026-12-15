@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "हा जुना फॉर्म कालबाह्य झाला आहे. बाह्य लिंक्स उघडा आणि नवीन फॉर्म सबमिट करा."
 "Open External Links and use its current forms.": "बाह्य लिंक्स उघडा आणि त्याचे सध्याचे फॉर्म वापरा."
 "Unexpected fields were submitted.": "अनपेक्षित फील्ड्स सबमिट केली गेली."
+"Open the link again to view its page.": "त्याचे पृष्ठ पाहण्यासाठी दुवा पुन्हा उघडा."
+"The page could not be loaded. Reload before retrying.": "पृष्ठ लोड करता आले नाही. पुन्हा प्रयत्न करण्यापूर्वी रीलोड करा."
+"Page is not defined.  Therefore, it cannot be displayed.": "पृष्ठ परिभाषित केलेले नाही. त्यामुळे ते प्रदर्शित केले जाऊ शकत नाही."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "बाह्य लिंक ID '%id%' (शीर्षक '%title%') ने अवैध URL इंजेक्ट करण्याचा प्रयत्न केला आणि ती अवरोधित केली गेली!"
+"The file '%file%' does not exist!!": "'%file%' फाइल अस्तित्वात नाही!!"

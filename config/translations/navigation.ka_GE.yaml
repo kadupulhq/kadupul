@@ -78,3 +78,8 @@
 "This legacy form has expired. Open External Links and submit a new form.": "ამ მოძველებულ ფორმას ვადა გაუვიდა. გახსენით გარე ბმულები და გააგზავნეთ ახალი ფორმა."
 "Open External Links and use its current forms.": "გახსენით გარე ბმულები და გამოიყენეთ მათი მიმდინარე ფორმები."
 "Unexpected fields were submitted.": "გაიგზავნა მოულოდნელი ველები."
+"Open the link again to view its page.": "გვერდის სანახავად ბმული ხელახლა გახსენით."
+"The page could not be loaded. Reload before retrying.": "გვერდის ჩატვირთვა ვერ მოხერხდა. ხელახლა ცდამდე გადატვირთეთ."
+"Page is not defined.  Therefore, it cannot be displayed.": "გვერდი განსაზღვრული არ არის.  ამიტომ მისი ჩვენება შეუძლებელია."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "გარე ბმულმა ID '%id%' სათაურით '%title%' სცადა არასწორი URL-ის ინექცია და დაიბლოკა!"
+"The file '%file%' does not exist!!": "ფაილი '%file%' არ არსებობს!!"
