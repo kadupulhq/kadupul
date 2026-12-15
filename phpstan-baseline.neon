@@ -10297,18 +10297,6 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
 
 		-
-			message: '#^Function get_nfilter_request_var not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
-
-		-
-			message: '#^Function get_request_var not found\.$#'
-			identifier: function.notFound
-			count: 11
-			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
-
-		-
 			message: '#^Function html_escape not found\.$#'
 			identifier: function.notFound
 			count: 1
@@ -10324,12 +10312,6 @@ parameters:
 			message: '#^Function load_current_session_value not found\.$#'
 			identifier: function.notFound
 			count: 1
-			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
-
-		-
-			message: '#^Function read_config_option not found\.$#'
-			identifier: function.notFound
-			count: 7
 			path: src/Platform/Infrastructure/Legacy/LogViewRuntime.php
 
 		-
