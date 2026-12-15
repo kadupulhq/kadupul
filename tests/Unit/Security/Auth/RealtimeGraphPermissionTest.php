@@ -61,7 +61,7 @@ function realtime_gate_run(array $options): array
         mkdir($dir . '/cache', 0700);
         if ($options['cache_link']) {
             symlink($dir . '/outside.png', $dir . '/cache/user_abc123_lgi_7.png');
-        } else {
+        } elseif ($options['cache'] !== null) {
             file_put_contents($dir . '/cache/user_abc123_lgi_7.png', $options['cache']);
         }
         if ($options['cache_dir'] === 'read-only') {
@@ -397,6 +397,14 @@ test('polling refuses an unusable interval and a failed collector', function (ar
     'interval that is not a number' => array(array('interval_setting' => 'often'), 400),
     'collector failure' => array(array('poll_status' => 2), 503),
 ));
+
+test('a completed poll without a cached image returns empty image data', function () {
+    $run = realtime_gate_run(array('cache' => null));
+    expect($run['status'])->toBe(200)
+        ->and($run['polled'])->toBeTrue()
+        ->and($run['rendered'])->toBeTrue()
+        ->and(json_decode($run['output'], true, 512, JSON_THROW_ON_ERROR)['data'])->toBe('');
+});
 
 test('polling turns an RRDtool error into an error image of the graph size', function (array $options, string $image) {
     $run = realtime_gate_run($options);

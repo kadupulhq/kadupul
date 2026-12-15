@@ -79,7 +79,12 @@ final class GraphViewerCoverageRegistration
 
         // Page copies live outside the checkout, so PCOV instruments the whole tree except dependencies and tests.
         return [
-            ['-d', 'auto_prepend_file=' . $root . '/' . self::PRODUCER, '-d', 'pcov.directory=/', '-d', 'pcov.exclude=~/(include/vendor|tests)/~'],
+            // Preserve separate source locations for adjacent output statements in measured requests.
+            [
+                '-d', 'opcache.enable_cli=1', '-d', 'opcache.optimization_level=0',
+                '-d', 'auto_prepend_file=' . $root . '/' . self::PRODUCER,
+                '-d', 'pcov.directory=/', '-d', 'pcov.exclude=~/(include/vendor|tests)/~',
+            ],
             [
                 'GRAPH_VIEWER_COVERAGE_DIRECTORY' => $directory,
                 'GRAPH_VIEWER_COVERAGE_SCENARIO' => $scenario,
