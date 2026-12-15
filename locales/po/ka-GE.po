@@ -395,7 +395,8 @@ msgstr "ჩვენება"
 msgid "Show Item Details"
 msgstr "ელემენტის დეტალების ჩვენება"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "ზომა"
 
@@ -430,7 +431,8 @@ msgstr "აგრეგატული გრაფიკების სათ�
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "არჩეული მოძველებული აგრეგატებისთვის ამჟამად აგრეგატის შაბლონები განსაზღვრული არ არის."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "დროის შუალედი"
 
@@ -1894,10 +1896,6 @@ msgstr "ხელსაწყოების ხედი"
 msgid "Viewing Graph"
 msgstr "გრაფიკის ნახვა"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul-ის პოლერი ჯერ არ გაშვებულა."
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " წამი დარჩა."
@@ -1927,6 +1925,10 @@ msgstr "გამოსახულებების ქეშის საქ�
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "გამოსახულებების ქეშის საქაღალდე არ არის ჩაწერადი.  გთხოვთ, დააყენეთ უფლებები და შემდეგ სცადეთ სხვა რეალური დროის გრაფიკის გახსნა."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul-ის პოლერი ჯერ არ გაშვებულა."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -11026,7 +11028,7 @@ msgstr "გრაფიკის ელემენტები [შაბლო
 msgid "Graph [Template: %s]"
 msgstr "გრაფიკი [შაბლონი: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "ინტერვალი"
 

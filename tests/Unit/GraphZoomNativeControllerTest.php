@@ -3,20 +3,16 @@
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-require_once dirname(__DIR__, 1) . '/Helpers/PestCodeCoverageCompatibility.php';
-
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../Helpers/GraphZoomNativeHarness.php';
 
 final class GraphZoomNativeControllerTest extends TestCase
 {
-    use \PestCodeCoverageCompatibility;
-
     #[\PHPUnit\Framework\Attributes\DataProvider('missingData')]
     public function testMissingStoredDataRedirectsBeforeAnyOutput(array $scenario): void
     {
-        $result = GraphZoomNativeHarness::run($scenario, $this->getTestResultObject()->getCodeCoverage());
+        $result = GraphZoomNativeHarness::run($scenario);
         self::assertStringContainsString(' 302 ', $result['headers'][0]);
         self::assertContains('Location: graph_view.php', $result['headers']);
         self::assertSame('', $result['html']);
@@ -32,7 +28,7 @@ final class GraphZoomNativeControllerTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('selections')]
     public function testNativeZoomUsesTheOrderedStoredRraAndItsCausalTimeWindow(string $requested, int $expected, int $timespan): void
     {
-        $result = GraphZoomNativeHarness::run(array('request' => array('rra_id' => $requested)), $this->getTestResultObject()->getCodeCoverage());
+        $result = GraphZoomNativeHarness::run(array('request' => array('rra_id' => $requested)));
         self::assertStringContainsString(' 200 ', $result['headers'][0]);
         self::assertStringContainsString('NATIVE_PAGE_HEADER', $result['html']);
         self::assertStringContainsString('NATIVE_PAGE_FOOTER', $result['html']);

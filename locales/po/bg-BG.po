@@ -393,7 +393,8 @@ msgstr "Покажи"
 msgid "Show Item Details"
 msgstr "Показване на детайлите на елемента"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Размер"
 
@@ -428,7 +429,8 @@ msgstr "Заглавието на обобщените графики"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Понастоящем няма дефинирани агрегирани шаблони за избраните агрегати за наследство."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Време"
 
@@ -1892,10 +1894,6 @@ msgstr "Помощна програма"
 msgid "Viewing Graph"
 msgstr "Преглед на графиката"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul Poller все още не работи."
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " секунди."
@@ -1925,6 +1923,10 @@ msgstr "Директорията на кеша на изображения не 
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Директорията на кеша на изображението не може да се записва. Моля, задайте разрешения и след това опитайте да отворите друг график в реално време."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul Poller все още не работи."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -11024,7 +11026,7 @@ msgstr "Елементи на графиката [Шаблон: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Графика [Шаблон: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Интервал"
 

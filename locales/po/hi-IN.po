@@ -396,7 +396,8 @@ msgstr "दिखाना"
 msgid "Show Item Details"
 msgstr "आइटम विवरण दिखाएं"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "आकार"
 
@@ -431,7 +432,8 @@ msgstr "सकल रेखांकन के लिए शीर्षक"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "वर्तमान में चयनित लिगेसी समुच्चय के लिए कोई एग्रीगेट टेंप्लेट निर्धारित नहीं हैं।"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "काल"
 
@@ -1895,10 +1897,6 @@ msgstr "उपयोगिता देखें"
 msgid "Viewing Graph"
 msgstr "ग्राफ देखना"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul पोलर अभी तक नहीं चला है।"
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " सेकंड बचे हैं।"
@@ -1928,6 +1926,10 @@ msgstr "छवि कैश निर्देशिका मौजूद न�
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "छवि कैश निर्देशिका लेखन योग्य नहीं है। कृपया अनुमतियां सेट करें और फिर अन्य रीयल-टाइम ग्राफ़ खोलने का प्रयास करें।"
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul पोलर अभी तक नहीं चला है।"
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -11027,7 +11029,7 @@ msgstr "ग्राफ़ आइटम [साँचा: %s]"
 msgid "Graph [Template: %s]"
 msgstr "ग्राफ [साँचा: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "अंतराल"
 

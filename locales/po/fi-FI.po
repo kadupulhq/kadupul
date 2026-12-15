@@ -395,7 +395,8 @@ msgstr "Näytä"
 msgid "Show Item Details"
 msgstr "Näytä kohteen tiedot"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Koko"
 
@@ -430,7 +431,8 @@ msgstr "Koontikaavioiden otsikko"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Valituille vanhoille koonneille ei ole tällä hetkellä määritetty koontimalleja."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Aikaväli"
 
@@ -1894,10 +1896,6 @@ msgstr "Työkalunäkymä"
 msgid "Viewing Graph"
 msgstr "Kaavion katselu"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupulin pollaaja ei ole vielä ajettu."
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " sekuntia jäljellä."
@@ -1927,6 +1925,10 @@ msgstr "Kuvien välimuistohakemistoa ei ole olemassa.  Luo se ensin, aseta käyt
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Kuvien välimuistohakemistoon ei voi kirjoittaa.  Aseta käyttöoikeudet ja yritä sitten avata uusi reaaliaikainen kaavio."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupulin pollaaja ei ole vielä ajettu."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -11026,7 +11028,7 @@ msgstr "Kaaviokohteet [Malli: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Kaavio [Malli: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Väli"
 

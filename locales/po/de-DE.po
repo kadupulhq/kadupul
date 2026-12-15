@@ -405,7 +405,8 @@ msgstr "Anzeigen"
 msgid "Show Item Details"
 msgstr "Artikeldetails anzeigen"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Größe"
 
@@ -440,7 +441,8 @@ msgstr "Der Titel für die Aggregatdiagramme"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Derzeit sind für die ausgewählten Legacy-Aggregate keine Aggregatvorlagen definiert."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Zeitspanne"
 
@@ -1905,10 +1907,6 @@ msgstr "Werkzeuge"
 msgid "Viewing Graph"
 msgstr "Diagramm anzeigen"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Der Kadupul-Poller wurde noch nicht ausgeführt."
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " Sekunden verbleibend."
@@ -1938,6 +1936,10 @@ msgstr "Das Image-Cache-Verzeichnis existiert nicht.  Bitte erstellen Sie es zue
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Das Image Cache Directory ist nicht beschreibbar.  Bitte setzen Sie Berechtigungen und versuchen Sie dann, ein anderes Echtzeit-Diagramm zu öffnen."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Der Kadupul-Poller wurde noch nicht ausgeführt."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -11039,7 +11041,7 @@ msgstr "Grafik-Elemente[Vorlage: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Diagramm [Vorlage: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Intervall"
 

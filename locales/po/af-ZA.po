@@ -395,7 +395,8 @@ msgstr "Wys"
 msgid "Show Item Details"
 msgstr "Wys itembesonderhede"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Grootte"
 
@@ -430,7 +431,8 @@ msgstr "Die titel vir die Aggregaatgrafieke"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Daar is tans geen Aggregaatsjablone vir die gekose Verouderde Aggregate gedefinieer nie."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Tydspan"
 
@@ -1894,10 +1896,6 @@ msgstr "Hulpprogram-aansig"
 msgid "Viewing Graph"
 msgstr "Bekyk grafiek"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Die Kadupul-poller het nog nie geloop nie."
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " sekondes oor."
@@ -1927,6 +1925,10 @@ msgstr "Die Beeldkas-gids bestaan nie.  Skep dit asseblief eers en stel toestemm
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Die Beeldkas-gids is nie skryfbaar nie.  Stel asseblief toestemmings en probeer dan om nog 'n Intydse grafiek oop te maak."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Die Kadupul-poller het nog nie geloop nie."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -11026,7 +11028,7 @@ msgstr "Grafiekitems [Sjabloon: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Grafiek [Sjabloon: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Interval"
 

@@ -1,0 +1,1 @@
+- The graph browser and realtime popup now dispatch through Symfony. Twig renders the tree settings, list filters, report selector and realtime controls while retaining the existing graph links and guest access.

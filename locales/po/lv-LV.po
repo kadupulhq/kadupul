@@ -396,7 +396,8 @@ msgstr "Rādīt"
 msgid "Show Item Details"
 msgstr "Rādīt elementa informāciju"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Izmērs"
 
@@ -431,7 +432,8 @@ msgstr "Apkopoto diagrammu nosaukums"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Pašlaik atlasītajiem mantotajiem apkopojumiem nav definēta neviena apkopojuma veidne."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Laika sprīdis"
 
@@ -1912,10 +1914,6 @@ msgstr "Lietderības skats"
 msgid "Viewing Graph"
 msgstr "Grafika apskate"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul aptaujātajs vēl nav bijis palaists."
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " atlikušas sekundes."
@@ -1945,6 +1943,10 @@ msgstr "Attēlu kešatmiņas direktorijs nepastāv. Lūdzu, vispirms izveidojiet
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Attēlu kešatmiņas direktorijs nav ierakstāms. Lūdzu, iestatiet atļaujas un pēc tam mēģiniet atvērt citu reāllaika grafiku."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul aptaujātajs vēl nav bijis palaists."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -11044,7 +11046,7 @@ msgstr "Diagrammas vienumi [Veidne: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Grafiks [Veidne: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Intervāls"
 

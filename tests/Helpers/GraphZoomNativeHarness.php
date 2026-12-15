@@ -3,9 +3,13 @@
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+require_once dirname(__DIR__) . '/Symfony/GraphViewerCoverageRegistration.php';
+
+use Kadupul\Tests\GraphViewerCoverageRegistration;
+
 final class GraphZoomNativeHarness
 {
-    public static function run(array $scenario, $coverage = null): array
+    public static function run(array $scenario): array
     {
         $root = dirname(__DIR__, 2);
         $directory = sys_get_temp_dir() . '/graph-zoom-native-' . bin2hex(random_bytes(8));
@@ -14,6 +18,7 @@ final class GraphZoomNativeHarness
         $process = null;
         try {
             copy($root . '/graph.php', $directory . '/graph.php');
+            copy($root . '/lib/graph_display.php', $directory . '/lib/graph_display.php');
             file_put_contents($directory . '/include/auth.php', '<?php require ' . var_export($root . '/tests/Fixtures/graph-zoom-native.php', true) . ';');
             foreach (array('rrd', 'graph_zoom', 'html_tree') as $name) {
                 file_put_contents($directory . '/lib/' . $name . '.php', '<?php');
@@ -27,8 +32,16 @@ final class GraphZoomNativeHarness
             }
             $address = stream_socket_get_name($socket, false);
             fclose($socket);
-            $environment = array_merge(getenv(), array('GRAPH_ZOOM_NATIVE_ROOT' => $root, 'GRAPH_ZOOM_NATIVE_DIRECTORY' => $directory, 'GRAPH_ZOOM_NATIVE_SCENARIO' => json_encode($scenario, JSON_THROW_ON_ERROR), 'GRAPH_ZOOM_NATIVE_COVERAGE' => $coverage === null ? '0' : '1'));
-            $command = array(PHP_BINARY, '-d', 'opcache.jit=0', '-d', 'opcache.jit_buffer_size=0', '-d', 'error_reporting=24575', '-d', 'auto_prepend_file=', '-d', 'output_buffering=0', '-d', 'pcov.directory=/', '-d', 'pcov.exclude=~/(include/vendor|tests)/~', '-d', 'session.save_path=' . $directory, '-S', $address, '-t', $directory);
+            $encoded = json_encode($scenario, JSON_THROW_ON_ERROR);
+            $environment = array_merge(getenv(), array('APP_ENV' => 'test', 'APP_DEBUG' => '1', 'GRAPH_ZOOM_NATIVE_ROOT' => $root, 'GRAPH_ZOOM_NATIVE_DIRECTORY' => $directory, 'GRAPH_ZOOM_NATIVE_SCENARIO' => $encoded));
+            $measure = array('-d', 'auto_prepend_file=');
+            $coverage = GraphViewerCoverageRegistration::active();
+            if ($coverage !== null) {
+                mkdir($directory . '/coverage', 0700);
+                [$measure, $variables] = GraphViewerCoverageRegistration::child($directory . '/coverage', $encoded, array($directory . '/graph.php' => 'graph.php', $directory . '/lib/graph_display.php' => 'lib/graph_display.php'));
+                $environment = array_merge($environment, $variables);
+            }
+            $command = array_merge(array(PHP_BINARY, '-d', 'opcache.jit=0', '-d', 'opcache.jit_buffer_size=0', '-d', 'error_reporting=24575', '-d', 'output_buffering=0', '-d', 'session.save_path=' . $directory), $measure, array('-S', $address, '-t', $directory));
             $process = proc_open($command, array(0 => array('pipe', 'r'), 1 => array('file', $directory . '/stdout.log', 'w'), 2 => array('file', $directory . '/stderr.log', 'w')), $pipes, $directory, $environment);
             if (!is_resource($process)) {
                 throw new RuntimeException('Could not start the native PHP HTTP server');
@@ -58,18 +71,27 @@ final class GraphZoomNativeHarness
             if (!$ready) {
                 throw new RuntimeException(file_get_contents($directory . '/stderr.log'));
             }
-            $context = stream_context_create(array('http' => array('follow_location' => 0, 'ignore_errors' => true, 'timeout' => 5)));
+            // The first request may compile the Symfony container while coverage is collected.
+            $context = stream_context_create(array('http' => array('follow_location' => 0, 'ignore_errors' => true, 'timeout' => 30)));
             $before = time();
             $html = file_get_contents('http://' . $address . '/graph.php', false, $context);
             $responseHeaders = http_get_last_response_headers();
             $after = time();
-            $state = json_decode(file_get_contents($directory . '/state.json'), true, 512, JSON_THROW_ON_ERROR);
+            // The HTTP body can reach the client before the server finishes its shutdown callback.
+            $stateFile = $directory . '/state.json';
+            for ($attempt = 0; $attempt < 100 && !is_file($stateFile); $attempt++) {
+                usleep(10000);
+            }
+            if (!is_file($stateFile)) {
+                throw new RuntimeException('Native graph request did not finish: ' . file_get_contents($directory . '/stderr.log'));
+            }
+            $state = json_decode(file_get_contents($stateFile), true, 512, JSON_THROW_ON_ERROR);
             if ($coverage !== null) {
-                $reports = glob($directory . '/*.coverage');
-                if (count($reports) !== 1) {
-                    throw new RuntimeException('Native HTTP coverage report missing');
+                // The response can reach the client before the server writes its report.
+                for ($attempt = 0; $attempt < 1000 && glob($directory . '/coverage/*.coverage.json') === array(); $attempt++) {
+                    usleep(10000);
                 }
-                $coverage->merge(unserialize(file_get_contents($reports[0])));
+                GraphViewerCoverageRegistration::admit($coverage, $directory . '/coverage', $encoded, array('graph.php', 'lib/graph_display.php'), 1);
             }
             return array_merge($state, array('html' => $html, 'headers' => $responseHeaders, 'before' => $before, 'after' => $after, 'stderr' => file_get_contents($directory . '/stderr.log')));
         } finally {

@@ -1,0 +1,1 @@
+- Graph detail, zoom, RRDtool properties and CSV or table exports now run through Symfony. Existing graph links retain guest and signed-in access checks, plugin buttons and archive time windows.

@@ -395,7 +395,8 @@ msgstr "দেখান"
 msgid "Show Item Details"
 msgstr "আইটেমের বিস্তারিত দেখান"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "আকার"
 
@@ -430,7 +431,8 @@ msgstr "অ্যাগ্রিগেট গ্রাফসমূহের শ�
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "নির্বাচিত লিগ্যাসি অ্যাগ্রিগেটগুলোর জন্য বর্তমানে কোনো অ্যাগ্রিগেট টেমপ্লেট নির্ধারিত নেই।"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "টাইমস্প্যান"
 
@@ -1894,10 +1896,6 @@ msgstr "ইউটিলিটি ভিউ"
 msgid "Viewing Graph"
 msgstr "গ্রাফ দেখা হচ্ছে"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul পোলার এখনো চলেনি।"
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " সেকেন্ড বাকি।"
@@ -1927,6 +1925,10 @@ msgstr "ইমেজ ক্যাশ ডিরেক্টরিটি বিদ
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "ইমেজ ক্যাশ ডিরেক্টরিটি লিখনযোগ্য নয়। অনুগ্রহ করে অনুমতি সেট করুন এবং তারপর আরেকটি রিয়েল-টাইম গ্রাফ খোলার চেষ্টা করুন।"
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul পোলার এখনো চলেনি।"
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -11026,7 +11028,7 @@ msgstr "গ্রাফ আইটেমসমূহ [টেমপ্লেট: %
 msgid "Graph [Template: %s]"
 msgstr "গ্রাফ [টেমপ্লেট: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "ব্যবধান"
 

@@ -395,7 +395,8 @@ msgstr "Kuva"
 msgid "Show Item Details"
 msgstr "Kuva kirje üksikasjad"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Suurus"
 
@@ -430,7 +431,8 @@ msgstr "Koondgraafikute pealkiri"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Valitud vanadele koondgraafikutele pole praegu ühtegi koondmalli määratud."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Ajavahemik"
 
@@ -1894,10 +1896,6 @@ msgstr "Utiliidi vaade"
 msgid "Viewing Graph"
 msgstr "Graafiku vaatamine"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul'i pollija pole veel käivitunud."
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " sekundit jäänud."
@@ -1927,6 +1925,10 @@ msgstr "Pildi vahemälu kataloogi ei eksisteeri.  Palun loo see esmalt ja määr
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Pildi vahemälu kataloogi ei saa kirjutada.  Palun määra õigused ja proovi seejärel avada uus reaalaja graafik."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul'i pollija pole veel käivitunud."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -11026,7 +11028,7 @@ msgstr "Graafiku kirjed [mall: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Graafik [mall: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Intervall"
 

@@ -396,7 +396,8 @@ msgstr "Εμφάνιση"
 msgid "Show Item Details"
 msgstr "Εμφάνιση στοιχείων στοιχείου"
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/spikekill.php
 msgid "Size"
 msgstr "Μέγεθος"
 
@@ -431,7 +432,8 @@ msgstr "Ο τίτλος για τα συνολικά γραφήματα"
 msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
 msgstr "Προς το παρόν δεν έχουν καθοριστεί Συγκεντρωτικά πρότυπα για τα επιλεγμένα πακέτα παλαιού τύπου."
 
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
+#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
+#: lib/html_reports.php
 msgid "Timespan"
 msgstr "Χρόνος"
 
@@ -1895,10 +1897,6 @@ msgstr "Προβολή βοηθητικού προγράμματος"
 msgid "Viewing Graph"
 msgstr "Προβολή γραφήματος"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Ο Kadupul Poller δεν έχει τρέξει ακόμα."
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " δευτερόλεπτα."
@@ -1928,6 +1926,10 @@ msgstr "Ο κατάλογος της προσωρινής μνήμης εικό�
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Ο κατάλογος της προσωρινής μνήμης εικόνας δεν είναι εγγράψιμος. Ρυθμίστε τα δικαιώματα και, στη συνέχεια, επιχειρήστε να ανοίξετε ένα άλλο γράφημα πραγματικού χρόνου."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Ο Kadupul Poller δεν έχει τρέξει ακόμα."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -11027,7 +11029,7 @@ msgstr "Στοιχεία γραφήματος [Πρότυπο: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Γράφημα [Πρότυπο: %s]"
 
-#: lib/html_graph.php
+#: graph_realtime.php lib/html_graph.php
 msgid "Interval"
 msgstr "Διάστημα"
 
