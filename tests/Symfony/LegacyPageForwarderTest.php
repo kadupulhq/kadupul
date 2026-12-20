@@ -46,10 +46,12 @@ final class LegacyPageForwarderTest extends TestCase
     {
         return [
             ['about.php', '/about/legacy'],
+            ['automation_graph_rules.php', '/automation/graph-rules/legacy'],
             ['automation_networks.php', '/automation/networks/legacy'],
             ['automation_devices.php', '/automation/discovered-devices/legacy'],
             ['automation_snmp.php', '/automation/snmp-options/legacy'],
             ['automation_templates.php', '/automation/templates/legacy'],
+            ['automation_tree_rules.php', '/automation/tree-rules/legacy'],
             ['cdef.php', '/graph-definitions/cdefs/legacy'],
             ['clog.php', '/logs/legacy'],
             ['clog_user.php', '/logs/user/legacy'],

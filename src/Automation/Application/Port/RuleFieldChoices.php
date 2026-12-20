@@ -16,8 +16,7 @@ use Kadupul\Automation\Domain\RuleSummary;
 interface RuleFieldChoices
 {
     /**
-     * @return array<string, string> the stored field value (for example "h.hostname") => the label shown with its column type
-     * @throws \LogicException for a kind whose fields do not come from table columns
+     * @return array<0|string, string> zero for a fixed tree header, otherwise the stored field value (for example "h.hostname") => the label shown with its column type
      */
     public function choices(RuleCriteriaKind $kind, RuleSummary $rule): array;
 }

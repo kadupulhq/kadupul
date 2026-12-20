@@ -169,12 +169,6 @@ PHP;
 function itemActionCases()
 {
     return array(
-        array('automation_graph_rules.php', 'item_moveup', array('rule_type' => '2')),
-        array('automation_graph_rules.php', 'item_movedown', array('rule_type' => '2')),
-        array('automation_graph_rules.php', 'item_remove', array('rule_type' => '2')),
-        array('automation_tree_rules.php', 'item_moveup', array()),
-        array('automation_tree_rules.php', 'item_movedown', array()),
-        array('automation_tree_rules.php', 'item_remove', array()),
         array('data_sources.php', 'rrd_add', array()),
         array('data_sources.php', 'rrd_remove', array()),
         array('data_templates.php', 'rrd_add', array()),
@@ -194,8 +188,6 @@ function itemActionCases()
         array('tree.php', 'set_host_sort', array('nodeid' => 'tbranch:1', 'type' => 'hsgt')),
         array('tree.php', 'set_branch_sort', array('nodeid' => 'tbranch:1', 'type' => '1')),
         array('graphs_new.php', 'query_reload', array('host_id' => '1')),
-        array('automation_graph_rules.php', 'remove', array()),
-        array('automation_tree_rules.php', 'remove', array()),
         array('data_sources.php', 'ds_enable', array()),
         array('data_sources.php', 'ds_disable', array()),
     );
@@ -225,7 +217,6 @@ test('item actions run from a POST that carries a valid token', function ($contr
 test('item editors and lists still open by GET', function ($controller, $action) {
     expect(runItemActionRequest($this, $controller, 'GET', 'missing', $action))->toBe('READSTATUS:200');
 })->with(array(
-    array('automation_graph_rules.php', 'item_edit'), array('automation_tree_rules.php', 'item_edit'),
     array('data_sources.php', 'data_edit'), array('data_templates.php', 'template_edit'),
     array('graphs_items.php', 'item_edit'), array('graph_templates_items.php', 'item_edit'),
     array('tree.php', 'edit'),

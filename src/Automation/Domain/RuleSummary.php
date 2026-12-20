@@ -13,5 +13,5 @@ namespace Kadupul\Automation\Domain;
 final readonly class RuleSummary
 {
     /** @param ?int $leafType a tree rule's leaf type (TREE_ITEM_TYPE_GRAPH or TREE_ITEM_TYPE_HOST), null for a graph rule */
-    public function __construct(public int $id, public string $name, public ?int $leafType = null) {}
+    public function __construct(public int $id, public string $name, public ?int $leafType = null, public int $queryId = 0) {}
 }

@@ -1,6 +1,5 @@
 auth_changepassword.php
 auth_profile.php
-automation_tree_rules.php
 cli/plugin_manage.php
 cli/poller_replicate.php
 graph.php

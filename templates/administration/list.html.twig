@@ -11,12 +11,11 @@ SPDX-License-Identifier: GPL-2.0-or-later
 {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony generates the fixed management_snmp_mibs route without supplied URL or parameters. #}
 {% if screen.value in ['snmp-objects', 'snmp-notifications'] %}<p><a href="{{ path('management_snmp_mibs') }}">{{ 'Registered SNMP MIBs'|trans({}, 'management') }}</a></p>{% endif %}
 {# Screens whose bulk actions, and editor when it names one, are Symfony routes. The others still open their PHP forms.
-   A graph or tree rule's name still opens its criteria on the PHP page. Each screen's texts are in its own domain,
-   named literally below so the translation checks can follow them. #}
+   Each screen's texts are in its own domain, named literally below so the translation checks can follow them. #}
 {% set native = {
     'snmp-options': {create: 'automation_snmp_option_create', edit: 'automation_snmp_option_edit', action: 'automation_snmp_option_action', limit: constant('Kadupul\\Automation\\Application\\Port\\SnmpOptionStore::MAX_SELECTION')},
-    'graph-rules': {create: 'automation_graph_rule_create', action: 'automation_graph_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\GraphRuleStore::MAX_SELECTION')},
-    'tree-rules': {create: 'automation_tree_rule_create', action: 'automation_tree_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\TreeRuleStore::MAX_SELECTION')},
+    'graph-rules': {create: 'automation_graph_rule_create', edit: 'automation_graph_rule_edit', action: 'automation_graph_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\GraphRuleStore::MAX_SELECTION')},
+    'tree-rules': {create: 'automation_tree_rule_create', edit: 'automation_tree_rule_edit', action: 'automation_tree_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\TreeRuleStore::MAX_SELECTION')},
     'collectors': {edit: 'collection_collector_edit', action: 'collection_collector_action', limit: constant('Kadupul\\Collection\\Application\\Port\\CollectorEditor::MAX_SELECTION')},
     'notification-receivers': {create: 'notification_receiver_create', edit: 'notification_receiver_edit', action: 'notification_receiver_action', limit: constant('Kadupul\\Platform\\Application\\Port\\NotificationReceiverStore::MAX_SELECTION')},
     'graph-templates': {create: 'graph_template_create', edit: 'graph_template_edit', action: 'graph_template_action', limit: constant('Kadupul\\Graphing\\Domain\\GraphTemplateSelection::MAX')},

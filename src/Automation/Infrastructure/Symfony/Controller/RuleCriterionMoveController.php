@@ -20,13 +20,16 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /** Moves one criterion up or down its list. */
 final class RuleCriterionMoveController
 {
-    #[Route('/automation/graph-rules/{id}/criteria/{kind}/{item}/move/{direction}', name: 'automation_graph_rule_criterion_move', requirements: ['id' => '[1-9][0-9]{0,9}', 'kind' => 'device', 'item' => '[1-9][0-9]{0,9}', 'direction' => 'up|down'], methods: ['POST'])]
+    #[Route('/automation/graph-rules/{id}/criteria/{kind}/{item}/move/{direction}', name: 'automation_graph_rule_criterion_move', requirements: ['id' => '[1-9][0-9]{0,9}', 'kind' => 'device|graph', 'item' => '[1-9][0-9]{0,9}', 'direction' => 'up|down'], defaults: ['_native_session' => 'console'], methods: ['POST'])]
+    #[Route('/automation/tree-rules/{id}/criteria/{kind}/{item}/move/{direction}', name: 'automation_tree_rule_criterion_move', requirements: ['id' => '[1-9][0-9]{0,9}', 'kind' => 'object|tree', 'item' => '[1-9][0-9]{0,9}', 'direction' => 'up|down'], defaults: ['_native_session' => 'console'], methods: ['POST'])]
+    #[IsGranted('KADUPUL_REALM_23')]
     public function __invoke(int $id, string $kind, int $item, string $direction, Request $request, ConsoleAccess $console, AutomationTemplateAccess $access, RuleCriteriaGate $gate, RuleCriteriaStore $store, FormFactoryInterface $forms, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
         $actor = $console->consoleActor();

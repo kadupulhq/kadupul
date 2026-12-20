@@ -38,7 +38,7 @@ interface RuleCriteriaStore
      *
      * @throws \InvalidArgumentException when the rule or criterion is missing, the criterion changed since $revision, or the list is full
      */
-    public function save(int $actorId, RuleCriteriaKind $kind, int $ruleId, ?int $itemId, RuleCriterionChange $change, ?string $revision): int;
+    public function save(int $actorId, RuleCriteriaKind $kind, RuleSummary $rule, ?int $itemId, RuleCriterionChange $change, ?string $revision): int;
 
     /**
      * Swaps the criterion with its neighbour ($offset -1 is up, 1 is down) when the list

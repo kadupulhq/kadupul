@@ -21,6 +21,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
@@ -28,7 +29,9 @@ use Twig\Environment;
 /** Confirms, then deletes, one criterion. */
 final class RuleCriterionDeleteController
 {
-    #[Route('/automation/graph-rules/{id}/criteria/{kind}/{item}/delete', name: 'automation_graph_rule_criterion_delete', requirements: ['id' => '[1-9][0-9]{0,9}', 'kind' => 'device', 'item' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD', 'POST'])]
+    #[Route('/automation/graph-rules/{id}/criteria/{kind}/{item}/delete', name: 'automation_graph_rule_criterion_delete', requirements: ['id' => '[1-9][0-9]{0,9}', 'kind' => 'device|graph', 'item' => '[1-9][0-9]{0,9}'], defaults: ['_native_session' => 'console'], methods: ['GET', 'HEAD', 'POST'])]
+    #[Route('/automation/tree-rules/{id}/criteria/{kind}/{item}/delete', name: 'automation_tree_rule_criterion_delete', requirements: ['id' => '[1-9][0-9]{0,9}', 'kind' => 'object|tree', 'item' => '[1-9][0-9]{0,9}'], defaults: ['_native_session' => 'console'], methods: ['GET', 'HEAD', 'POST'])]
+    #[IsGranted('KADUPUL_REALM_23')]
     public function __invoke(int $id, string $kind, int $item, Request $request, ConsoleAccess $console, AutomationTemplateAccess $access, RuleCriteriaGate $gate, RuleCriteriaStore $store, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
         $actor = $console->consoleActor();

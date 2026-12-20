@@ -23,22 +23,17 @@ use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
-/**
- * The Device Selection and Graph Creation criteria of one graph rule, in the
- * order lib/api_automation.php evaluates them. Device Selection criteria are
- * edited here; Graph Creation criteria keep their legacy screens until their
- * field choices (the Data Query's XML) have a native source.
- */
+/** The two ordered criterion lists of an automation graph or tree rule. */
 final class RuleCriteriaController
 {
-    /** The kinds this screen edits natively; the rest link to the legacy page. */
-    private const array NATIVE = [RuleCriteriaKind::DeviceMatch];
-
-    #[Route('/automation/graph-rules/{id}/criteria', name: 'automation_graph_rule_criteria', requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD'])]
-    public function graph(int $id, Request $request, ConsoleAccess $console, AutomationTemplateAccess $access, RuleCriteriaGate $gate, RuleCriteriaStore $store, FormFactoryInterface $forms, Environment $twig, TranslatorInterface $translator): Response
+    #[Route('/automation/graph-rules/{id}/criteria', name: 'automation_graph_rule_criteria', requirements: ['id' => '[1-9][0-9]{0,9}'], defaults: ['_native_session' => 'console'], methods: ['GET', 'HEAD'])]
+    #[Route('/automation/tree-rules/{id}/criteria', name: 'automation_tree_rule_criteria', requirements: ['id' => '[1-9][0-9]{0,9}'], defaults: ['_native_session' => 'console', 'family' => 'tree'], methods: ['GET', 'HEAD'])]
+    #[IsGranted('KADUPUL_REALM_23')]
+    public function __invoke(int $id, Request $request, ConsoleAccess $console, AutomationTemplateAccess $access, RuleCriteriaGate $gate, RuleCriteriaStore $store, FormFactoryInterface $forms, Environment $twig, TranslatorInterface $translator, string $family = 'graph'): Response
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
@@ -51,11 +46,12 @@ final class RuleCriteriaController
         } catch (\Throwable) {
             return new Response($translator->trans('Unable to load the rule. Reload before retrying.', [], RuleCriteriaGate::DOMAIN), 502, RuleCriteriaGate::HEADERS);
         }
-        $context = $gate->open($actor, RuleCriteriaKind::DeviceMatch->value, $id);
+        $kinds = $family === 'tree' ? [RuleCriteriaKind::ObjectMatch, RuleCriteriaKind::TreeCreation] : [RuleCriteriaKind::DeviceMatch, RuleCriteriaKind::GraphCreation];
+        $context = $gate->open($actor, $kinds[0]->value, $id);
         if ($context instanceof Response) {
             return $context;
         }
-        return $this->page($context, [RuleCriteriaKind::DeviceMatch, RuleCriteriaKind::GraphCreation], $request, $gate, $store, $forms, $twig);
+        return $this->page($context, $kinds, $request, $gate, $store, $forms, $twig);
     }
 
     /** @param list<RuleCriteriaKind> $kinds */
@@ -66,12 +62,10 @@ final class RuleCriteriaController
             foreach ($kinds as $kind) {
                 $criteria = $store->criteria($kind, $context->rule->id);
                 $moves = [];
-                if (in_array($kind, self::NATIVE, true)) {
-                    foreach ($criteria->items as $item) {
-                        $moves[$item->id] = $forms->createNamed('automation_rule_criterion_order_' . $kind->value . '_' . $item->id, RuleCriterionConfirmType::class, ['revision' => $criteria->order])->createView();
-                    }
+                foreach ($criteria->items as $item) {
+                    $moves[$item->id] = $forms->createNamed('automation_rule_criterion_order_' . $kind->value . '_' . $item->id, RuleCriterionConfirmType::class, ['revision' => $criteria->order])->createView();
                 }
-                $tables[] = ['kind' => $kind, 'criteria' => $criteria, 'native' => in_array($kind, self::NATIVE, true), 'moves' => $moves];
+                $tables[] = ['kind' => $kind, 'criteria' => $criteria, 'moves' => $moves];
             }
         } catch (\Throwable) {
             return $gate->message('Unable to load the rule. Reload before retrying.', 502);

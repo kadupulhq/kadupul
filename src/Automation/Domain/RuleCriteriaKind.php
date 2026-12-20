@@ -28,6 +28,14 @@ enum RuleCriteriaKind: string
     private const int GRAPH_MATCH = 1;
     private const int TREE_MATCH = 3;
 
+    /** Host credentials must never become rule data or projected tree headings. */
+    public function permitsField(string $field): bool
+    {
+        return $this === self::GraphCreation || !in_array(strtolower($field), [
+            'h.snmp_community', 'h.snmp_username', 'h.snmp_password', 'h.snmp_priv_passphrase',
+        ], true);
+    }
+
     public function ruleTable(): string
     {
         return $this->isGraphRule() ? 'automation_graph_rules' : 'automation_tree_rules';

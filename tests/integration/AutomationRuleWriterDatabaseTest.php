@@ -13,7 +13,7 @@ $applicationLoader->register(false);
 use PHPUnit\Framework\TestCase;
 
 /**
- * What automation_graph_rules.php and automation_tree_rules.php write for a
+ * Historical database oracle for what the retired PHP pages wrote for a
  * rule's criteria: the page's own functions, run against tables made from
  * cacti.sql. The rule settings forms and bulk actions already moved to Symfony;
  * these are the item saves, moves, removals and the single-rule removal that
@@ -26,7 +26,7 @@ final class AutomationRuleWriterDatabaseTest extends TestCase
 {
     private const GRAPH_ACTION = 2;
     private const TREE_ACTION = 4;
-    private const TABLES = ['automation_graph_rules', 'automation_graph_rule_items', 'automation_match_rule_items', 'automation_tree_rules', 'automation_tree_rule_items', 'host', 'host_template', 'host_snmp_cache', 'graph_local', 'graph_templates', 'graph_templates_graph', 'settings'];
+    private const TABLES = ['automation_graph_rules', 'automation_graph_rule_items', 'automation_match_rule_items', 'automation_tree_rules', 'automation_tree_rule_items', 'host', 'host_template', 'host_snmp_cache', 'graph_local', 'graph_templates', 'graph_templates_graph', 'data_local', 'settings'];
     private const DUMP = [
         'automation_graph_rules' => 'id',
         'automation_graph_rule_items' => 'id',
@@ -116,7 +116,7 @@ final class AutomationRuleWriterDatabaseTest extends TestCase
     {
         // The switch is top-level code of the page, which the fixture cannot run (it includes auth.php),
         // so this reads its source: each Device Selection-capable action calls the guard first.
-        $source = (string) file_get_contents(dirname(__DIR__, 2) . '/automation_graph_rules.php');
+        $source = (string) file_get_contents(dirname(__DIR__, 2) . '/tests/Fixtures/automation-rule-writers/graph.php.txt');
         foreach (['item_movedown' => 'automation_graph_rules_item_movedown', 'item_moveup' => 'automation_graph_rules_item_moveup', 'item_remove' => 'automation_graph_rules_item_remove'] as $action => $writer) {
             self::assertSame(1, preg_match("/case '" . $action . "':\\s+graph_rule_device_criteria_moved\\(\\);\\s+" . $writer . '\\(\\);/', $source), $action);
         }
@@ -457,6 +457,82 @@ final class AutomationRuleWriterDatabaseTest extends TestCase
         // A rule without criteria matches nothing rather than every device.
         self::assertSame([], $none['result']);
         self::assertSame($before, $rule2['tables']);
+    }
+
+    public function testNativePreviewSharesPollerMatchesAndAppliesOnlyItsOwnTreeHeader(): void
+    {
+        $this->admin->exec("INSERT INTO host_template (id, hash, name) VALUES (1, 'a', 'Linux'), (2, 'b', 'Switch')");
+        $this->admin->exec("INSERT INTO host (id, description, hostname, host_template_id, deleted) VALUES (10, 'core <one>', 'core1', 1, ''), (11, 'edge', 'edge1', 2, '')");
+        $before = $this->snapshot();
+        $preview = fn(string $family, int $id, string $panel, array $options) => $this->page('automation_graph_rules.php', [], '', [], [], ['preview' => [$family, $id, $panel, $options + ['rows' => 10]]])['result'];
+        $page = $preview('graph', 2, 'devices', []);
+        self::assertSame(1, $page['total']);
+        self::assertSame(['core <one>', 'core1', 'Linux', 'Unknown', '10', '0', '0'], $page['rows'][0]);
+        self::assertSame(0, $preview('graph', 2, 'devices', ['filter' => 'edge'])['total']);
+        self::assertSame(['device' => 10, 'graph' => 0], $page['links'][0]);
+        self::assertSame('Linux', $preview('tree', 1, 'trees', ['item' => 1])['rows'][0][5]);
+        self::assertNull($preview('tree', 1, 'trees', ['item' => 4]));
+        self::assertNull($preview('tree', 1, 'trees', ['item' => 3]));
+        self::assertSame($before, $this->snapshot());
+    }
+
+    public function testQueryPreviewUsesOnlyTheMatchingCachedObjectsAndReportsExistence(): void
+    {
+        $this->createPreviewTables(['snmp_query', 'snmp_query_graph', 'graph_templates_item', 'data_template_rrd', 'data_template_data', 'data_input_data', 'data_input_fields']);
+        $this->admin->exec("INSERT INTO host_template (id, name) VALUES (1, 'Linux')");
+        $this->admin->exec("INSERT INTO host (id, hostname, host_template_id) VALUES (10, 'core1', 1)");
+        $this->admin->exec("INSERT INTO snmp_query (id, xml_path) VALUES (3, '<path_cacti>/resource/snmp_queries/interface.xml')");
+        $this->admin->exec("INSERT INTO snmp_query_graph (id, snmp_query_id) VALUES (17, 3)");
+        $this->admin->exec("INSERT INTO host_snmp_cache (host_id, snmp_query_id, field_name, field_value, snmp_index, oid)
+            VALUES (10,3,'ifOperStatus','Up','1',''), (10,3,'ifDescr','eth1','1',''), (10,3,'ifOperStatus','Down','2','')");
+        $page = $this->page('automation_graph_rules.php', [], '', [], [], ['preview' => ['graph', 2, 'graphs', ['rows' => 10]]])['result'];
+        self::assertSame(1, $page['total']);
+        self::assertSame(['core1', 'Unknown', 'No'], array_slice($page['rows'][0], 0, 3));
+        self::assertContains('eth1', $page['rows'][0]);
+    }
+
+    public function testGraphLeafObjectPreviewLinksTheMatchingDeviceAndGraph(): void
+    {
+        $this->createPreviewTables(['user_auth', 'user_auth_perms', 'user_auth_group', 'user_auth_group_perms', 'user_auth_group_members', 'settings_user']);
+        $this->admin->exec("INSERT INTO user_auth (id, username) VALUES (1, 'test')");
+        $this->admin->exec("INSERT INTO host (id, description, hostname) VALUES (10, 'core', 'core1')");
+        $this->admin->exec("INSERT INTO graph_local (id, host_id) VALUES (11, 10)");
+        $this->admin->exec("INSERT INTO graph_templates_graph (id, local_graph_id, title_cache) VALUES (12, 11, 'Traffic')");
+        $this->admin->exec("INSERT INTO automation_match_rule_items (rule_id, rule_type, sequence, operation, field, operator, pattern) VALUES (2, 3, 1, 0, 'gtg.title_cache', 1, 'Traffic')");
+        $page = $this->page('automation_tree_rules.php', [], '', [], [], ['preview' => ['tree', 2, 'objects', ['rows' => 10]]])['result'];
+        self::assertSame(1, $page['total']);
+        self::assertSame(['device' => 10, 'graph' => 11], $page['links'][0]);
+        self::assertContains('Traffic', $page['rows'][0]);
+    }
+
+    public function testAStoredCredentialFieldCannotBecomeATreeHeading(): void
+    {
+        $this->admin->exec("UPDATE automation_tree_rule_items SET field='h.snmp_community' WHERE id=1");
+        $page = $this->page('automation_tree_rules.php', [], '', [], [], ['preview' => ['tree', 1, 'trees', ['item' => 1, 'rows' => 10]]])['result'];
+        self::assertNull($page);
+    }
+
+    /** @param list<string> $tables */
+    private function createPreviewTables(array $tables): void
+    {
+        $install = (string) file_get_contents(dirname(__DIR__, 2) . '/cacti.sql');
+        foreach ($tables as $table) {
+            self::assertSame(1, preg_match('/CREATE TABLE `?' . $table . '`? \(.*?;\n/s', $install, $match), $table);
+            $this->admin->exec($match[0]);
+        }
+    }
+
+    public function testGraphLeafHeaderCanPreviewAStoredGraphLocalColumn(): void
+    {
+        $this->admin->exec("INSERT INTO host (id, description, hostname, deleted) VALUES (10, 'core', 'core1', '')");
+        $this->admin->exec("INSERT INTO graph_local (id, host_id, snmp_index) VALUES (11, 10, 'et42')");
+        $this->admin->exec("INSERT INTO graph_templates_graph (id, local_graph_id, title_cache) VALUES (12, 11, 'Traffic')");
+        $this->admin->exec("INSERT INTO automation_match_rule_items (rule_id, rule_type, sequence, operation, field, operator, pattern) VALUES (2, 3, 1, 0, 'gtg.title_cache', 1, 'Traffic')");
+        $this->admin->exec("UPDATE automation_tree_rule_items SET field='gl.snmp_index', search_pattern='^et(.*)$', replace_pattern='\${1}' WHERE id=4");
+        $page = $this->page('automation_tree_rules.php', [], '', [], [], ['preview' => ['tree', 2, 'trees', ['item' => 4, 'rows' => 10]]])['result'];
+        self::assertSame(1, $page['total']);
+        self::assertSame(['et42', '42'], array_slice($page['rows'][0], -2));
+        self::assertSame(['device' => 10, 'graph' => 0], $page['links'][0]);
     }
 
     /** @return array<string, int> script => realm */

@@ -8,7 +8,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 <main>
     <h1>{{ 'Delete criterion'|trans({}, 'automation_rule') }}</h1>
     <p>{{ 'Click Continue to delete the following criterion of the rule.'|trans({}, 'automation_rule') }}</p>
-    <ul><li>{{ 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'|trans({'%name%': rule.name, '%sequence%': criterion.sequence, '%field%': criterion.value('field'), '%pattern%': criterion.value('pattern')}, 'automation_rule') }}</li></ul>
+    <ul><li>{{ 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'|trans({'%name%': rule.name, '%sequence%': criterion.sequence, '%field%': criterion.value('field'), '%pattern%': criterion.value(kind.value == 'tree' ? 'search_pattern' : 'pattern')}, 'automation_rule') }}</li></ul>
     {{ form_start(form) }}
         {{ form_errors(form) }}
         {{ form_widget(form.revision) }}

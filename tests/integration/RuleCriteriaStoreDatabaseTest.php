@@ -15,6 +15,7 @@ use Doctrine\DBAL\DriverManager;
 use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Domain\RuleCriteriaKind;
 use Kadupul\Automation\Domain\RuleCriterionChange;
+use Kadupul\Automation\Domain\RuleSummary;
 use Kadupul\Automation\Domain\RuleOperation;
 use Kadupul\Automation\Domain\RuleOperator;
 use Kadupul\Automation\Infrastructure\Persistence\DbalRuleCriteriaStore;
@@ -96,9 +97,30 @@ final class RuleCriteriaStoreDatabaseTest extends TestCase
         }
     }
 
+    private function parentRule(RuleCriteriaKind $kind, int $id): RuleSummary
+    {
+        return $this->store->rule($kind, $id) ?? new RuleSummary($id, 'Missing');
+    }
+
+    public function testTheRuleCannotChangeItsFieldSourceDuringAnEdit(): void
+    {
+        $kind = RuleCriteriaKind::ObjectMatch;
+        $rule = $this->parentRule($kind, 2);
+        $before = $this->store->criteria($kind, 2);
+        $change = RuleCriterionChange::selection($kind, RuleOperation::None, 'gt.name', RuleOperator::Matches, 'Traffic');
+        $this->database->update('automation_tree_rules', ['leaf_type' => 3], ['id' => 2]);
+        try {
+            $this->store->save(7, $kind, $rule, null, $change, null);
+            self::fail('A field from the old leaf type was accepted.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertStringContainsString('changed since', $error->getMessage());
+        }
+        self::assertEquals($before, $this->store->criteria($kind, 2));
+    }
+
     public function testASavedGraphCreationItemIsAppendedLikeTheLegacySave(): void
     {
-        $id = $this->store->save(7, RuleCriteriaKind::GraphCreation, 1, null, RuleCriterionChange::selection(RuleCriteriaKind::GraphCreation, RuleOperation::And, 'ifName', RuleOperator::Matches, 'eth'), null);
+        $id = $this->store->save(7, RuleCriteriaKind::GraphCreation, $this->parentRule(RuleCriteriaKind::GraphCreation, 1), null, RuleCriterionChange::selection(RuleCriteriaKind::GraphCreation, RuleOperation::And, 'ifName', RuleOperator::Matches, 'eth'), null);
 
         // The legacy test pins the same row: id 5, rule 1, sequence 4, operation 1, field, operator, pattern.
         self::assertSame(['5', '1', '4', '1', 'ifName', '7', 'eth'], array_map('strval', array_values((array) $this->database->fetchAssociative('SELECT * FROM automation_graph_rule_items WHERE id = ?', [$id]))));
@@ -107,8 +129,8 @@ final class RuleCriteriaStoreDatabaseTest extends TestCase
 
     public function testASavedMatchItemIsStoredWithTheRuleTypeOfItsKind(): void
     {
-        $device = $this->store->save(7, RuleCriteriaKind::DeviceMatch, 1, null, RuleCriterionChange::selection(RuleCriteriaKind::DeviceMatch, RuleOperation::And, 'h.hostname', RuleOperator::Contains, 'edge'), null);
-        $object = $this->store->save(7, RuleCriteriaKind::ObjectMatch, 1, null, RuleCriterionChange::selection(RuleCriteriaKind::ObjectMatch, RuleOperation::Or, 'ht.name', RuleOperator::Contains, 'Switch'), null);
+        $device = $this->store->save(7, RuleCriteriaKind::DeviceMatch, $this->parentRule(RuleCriteriaKind::DeviceMatch, 1), null, RuleCriterionChange::selection(RuleCriteriaKind::DeviceMatch, RuleOperation::And, 'h.hostname', RuleOperator::Contains, 'edge'), null);
+        $object = $this->store->save(7, RuleCriteriaKind::ObjectMatch, $this->parentRule(RuleCriteriaKind::ObjectMatch, 1), null, RuleCriterionChange::selection(RuleCriteriaKind::ObjectMatch, RuleOperation::Or, 'ht.name', RuleOperator::Contains, 'Switch'), null);
 
         self::assertSame(['6', '1', '1', '3', '1', 'h.hostname', '1', 'edge'], array_map('strval', array_values((array) $this->database->fetchAssociative('SELECT * FROM automation_match_rule_items WHERE id = ?', [$device]))));
         // Tree rule 1 already has two type 3 items, so the new one is the third.
@@ -117,8 +139,8 @@ final class RuleCriteriaStoreDatabaseTest extends TestCase
 
     public function testATreeCreationItemKeepsItsPropagateFlagAndAFixedStringHasNoReplacement(): void
     {
-        $id = $this->store->save(7, RuleCriteriaKind::TreeCreation, 1, null, RuleCriterionChange::treeCreation('h.hostname', 2, true, '^(.*)$', '${1}'), null);
-        $fixed = $this->store->save(7, RuleCriteriaKind::TreeCreation, 1, null, RuleCriterionChange::treeCreation('0', 1, false, 'Header', 'ignored'), null);
+        $id = $this->store->save(7, RuleCriteriaKind::TreeCreation, $this->parentRule(RuleCriteriaKind::TreeCreation, 1), null, RuleCriterionChange::treeCreation('h.hostname', 2, true, '^(.*)$', '${1}'), null);
+        $fixed = $this->store->save(7, RuleCriteriaKind::TreeCreation, $this->parentRule(RuleCriteriaKind::TreeCreation, 1), null, RuleCriterionChange::treeCreation('0', 1, false, 'Header', 'ignored'), null);
 
         self::assertSame(['5', '1', '4', 'h.hostname', '2', 'on', '^(.*)$', '${1}'], array_map('strval', array_values((array) $this->database->fetchAssociative('SELECT * FROM automation_tree_rule_items WHERE id = ?', [$id]))));
         self::assertSame(['0', ''], array_map('strval', [$this->database->fetchOne('SELECT field FROM automation_tree_rule_items WHERE id = ?', [$fixed]), $this->database->fetchOne('SELECT replace_pattern FROM automation_tree_rule_items WHERE id = ?', [$fixed])]));
@@ -160,7 +182,7 @@ final class RuleCriteriaStoreDatabaseTest extends TestCase
     {
         $this->revoked = true;
         try {
-            $this->store->save(7, RuleCriteriaKind::GraphCreation, 1, null, RuleCriterionChange::selection(RuleCriteriaKind::GraphCreation, RuleOperation::None, 'ifName', RuleOperator::Contains, 'x'), null);
+            $this->store->save(7, RuleCriteriaKind::GraphCreation, $this->parentRule(RuleCriteriaKind::GraphCreation, 1), null, RuleCriterionChange::selection(RuleCriteriaKind::GraphCreation, RuleOperation::None, 'ifName', RuleOperator::Contains, 'x'), null);
             self::fail('A revoked administrator wrote.');
         } catch (\RuntimeException) {
         }
@@ -173,9 +195,9 @@ final class RuleCriteriaStoreDatabaseTest extends TestCase
     {
         $shown = $this->store->find(RuleCriteriaKind::GraphCreation, 1, 1);
         $change = RuleCriterionChange::selection(RuleCriteriaKind::GraphCreation, RuleOperation::None, 'ifAlias', RuleOperator::Contains, 'a');
-        $this->store->save(7, RuleCriteriaKind::GraphCreation, 1, 1, $change, $shown?->revision);
+        $this->store->save(7, RuleCriteriaKind::GraphCreation, $this->parentRule(RuleCriteriaKind::GraphCreation, 1), 1, $change, $shown?->revision);
         try {
-            $this->store->save(8, RuleCriteriaKind::GraphCreation, 1, 1, RuleCriterionChange::selection(RuleCriteriaKind::GraphCreation, RuleOperation::None, 'ifName', RuleOperator::Contains, 'b'), $shown?->revision);
+            $this->store->save(8, RuleCriteriaKind::GraphCreation, $this->parentRule(RuleCriteriaKind::GraphCreation, 1), 1, RuleCriterionChange::selection(RuleCriteriaKind::GraphCreation, RuleOperation::None, 'ifName', RuleOperator::Contains, 'b'), $shown?->revision);
             self::fail('A second editor overwrote the first.');
         } catch (\InvalidArgumentException $error) {
             self::assertStringContainsString('changed since', $error->getMessage());

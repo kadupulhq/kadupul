@@ -143,10 +143,9 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertSame($screen === ListScreen::Trees ? 2 : 0, $xpath->query('//form[translate(@method,"POST","post")="post"]')->length);
             $links = array_map(static fn(\DOMElement $link): string => $link->getAttribute('href'), iterator_to_array($xpath->query('//a')));
             if (in_array($screen, [ListScreen::GraphRules, ListScreen::TreeRules], true)) {
-                // A graph or tree rule opens its criteria on the PHP page; creation and the bulk actions are Symfony routes.
                 self::assertContains('/automation/' . $screen->value . '/new', $links);
-                self::assertContains('/monitor/' . $screen->legacyScript() . '?action=edit&id=7', $links);
-                self::assertSame(['/monitor/' . $screen->legacyScript() . '?action=edit&id=7'], array_values(array_unique(array_filter($links, static fn(string $link): bool => str_contains($link, $screen->legacyScript())))));
+                self::assertContains('/automation/' . $screen->value . '/7/edit', $links);
+                self::assertStringNotContainsString($screen->legacyScript(), $html);
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
                 continue;
             }
@@ -291,7 +290,7 @@ final class AdministrationListRoutesTest extends TestCase
         // Sorting and paging keep working from inside the selection form.
         self::assertStringStartsWith('/monitor/app.php/automation/snmp-options?', (string) $xpath->query('.//th/a', $form)->item(0)?->attributes?->getNamedItem('href')?->nodeValue);
 
-        foreach (['graph-rules' => 'automation_graph_rules.php', 'tree-rules' => 'automation_tree_rules.php'] as $screen => $script) {
+        foreach (['graph-rules', 'tree-rules'] as $screen) {
             $rules = new \DOMDocument();
             self::assertTrue(@$rules->loadHTML((string) $this->kernel->handle(Request::create('/monitor/app.php/automation/' . $screen . '?rows=5000', server: $server))->getContent()));
             $rulesPath = new \DOMXPath($rules);
@@ -308,8 +307,7 @@ final class AdministrationListRoutesTest extends TestCase
             );
             self::assertSame(5000, $rulesPath->query('.//tbody//input[@type="checkbox"][@name="ids[]"][@value="7"][not(@disabled)]', $form)->length);
             self::assertSame('Select up to 100 rows at a time.', trim((string) $rulesPath->query('//p[@id="administration-list-selection"]')->item(0)?->textContent));
-            // The name still opens the criteria editor on the PHP page, below the installation path.
-            self::assertSame(5000, $rulesPath->query('//a[@class="linkEditMain"][@href="/monitor/' . $script . '?action=edit&id=7"]')->length);
+            self::assertSame(5000, $rulesPath->query('//a[@class="linkEditMain"][@href="/monitor/app.php/automation/' . $screen . '/7/edit"]')->length);
             self::assertSame(1, $rulesPath->query('//a[@href="/monitor/app.php/automation/' . $screen . '/new"]')->length);
         }
 

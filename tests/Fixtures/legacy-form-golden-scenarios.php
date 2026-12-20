@@ -38,18 +38,6 @@ $user_rows = array(
     array('sql' => 'FROM user_auth WHERE id = ?', 'params' => array(1), 'rows' => array($administrator)),
 );
 
-// global_item_edit() lists these columns as rule fields.
-$columns = array(
-    array('sql' => 'SHOW COLUMNS FROM host_template', 'rows' => array(
-        array('Field' => 'id', 'Type' => 'mediumint(8) unsigned'), array('Field' => 'hash', 'Type' => 'varchar(32)'),
-        array('Field' => 'name', 'Type' => 'varchar(100)'), array('Field' => 'class', 'Type' => 'varchar(40)'),
-    )),
-    array('sql' => 'SHOW COLUMNS FROM host', 'rows' => array(
-        array('Field' => 'id', 'Type' => 'mediumint(8) unsigned'), array('Field' => 'host_template_id', 'Type' => 'mediumint(8) unsigned'),
-        array('Field' => 'description', 'Type' => 'varchar(150)'), array('Field' => 'hostname', 'Type' => 'varchar(100)'),
-    )),
-);
-
 $page = static function (string $page, array $request, array $db = array(), array $extra = array()) use ($user_rows): array {
     return $extra + array('page' => $page, 'request' => $request + array('header' => 'false'), 'db' => array_merge($db, $user_rows));
 };
@@ -332,19 +320,6 @@ $pages = array(
     'auth_profile-stale-change-handlers' => $page('auth_profile.php', array(), array(), array('session' => array('form_change_actions' => array(
         'snmp_version' => 'setSNMP()', 'snmp_security_level' => 'setSNMP()', 'snmp_auth_protocol' => 'setSNMP()', 'snmp_priv_protocol' => 'setSNMP()',
     )))),
-    // Device Selection items (rule_type 1) are edited in Symfony; the legacy page keeps the Graph Creation items.
-    'automation_graph_rules-item_edit' => $page('automation_graph_rules.php', array('action' => 'item_edit', 'id' => '1', 'rule_type' => '2'), array_merge($columns, array(
-        array('sql' => 'FROM automation_graph_rules WHERE id = ?', 'params' => array(1), 'rows' => array(array(
-            'id' => '1', 'name' => 'Traffic <rule>', 'snmp_query_id' => '1', 'graph_type_id' => '2', 'enabled' => 'on',
-        ))),
-        // The Graph Creation fields come from the rule's data query.
-        array('sql' => 'SELECT xml_path FROM snmp_query WHERE id = ?', 'params' => array(1), 'rows' => array(array('xml_path' => '<path_cacti>/resource/snmp_queries/interface.xml'))),
-    ))),
-    'automation_tree_rules-item_edit' => $page('automation_tree_rules.php', array('action' => 'item_edit', 'id' => '1', 'rule_type' => '3'), array_merge($columns, array(
-        array('sql' => 'FROM automation_tree_rules WHERE id = ?', 'params' => array(1), 'rows' => array(array(
-            'id' => '1', 'name' => 'Devices <rule>', 'tree_id' => '1', 'tree_item_id' => '0', 'leaf_type' => '3', 'host_grouping_type' => '1', 'enabled' => 'on',
-        ))),
-    ))),
     // Match the rendered Add link: Any listing scope opens a new None/device-less source.
     'data_sources-ds_edit' => $page('data_sources.php', array('action' => 'ds_edit', 'host_id' => '0'), array(
         array('sql' => 'SELECT id, name FROM data_template ORDER BY name', 'rows' => array(array('id' => '4', 'name' => 'Interface - Traffic <in/out>'), array('id' => '9', 'name' => 'Unix - Load Average'))),

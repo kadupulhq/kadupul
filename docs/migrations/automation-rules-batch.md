@@ -3,20 +3,15 @@ SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
 
-# Automation rules batch plan
+# Automation rules
 
-Phase 1, batch "Automation" of `twig-completion-plan.md`, main only; it follows
-`automation-pages-batch.md`, which moved the networks, SNMP option sets and
-discovered devices. LTS is unchanged. This batch moves what `automation_graph_rules.php`
-(533 lines) and `automation_tree_rules.php` (522 lines) still serve: the rule
-criteria editors and the rule detail page with its previews. Both pages are guarded by
-realm 23 (`include/global_arrays.php`), the realm `AutomationTemplateAccess` already
-checks for the native rule screens.
+The main branch migration covers both rule families under realm 23. The
+[local implementation](#local-implementation) records the current worktree.
+The tables and sequence below describe the original migration plan. Release
+acceptance, installed browser tests and collector checks remain pending.
+LTS is unchanged.
 
-This is a plan, not a record of shipped behavior. Each section becomes the record of
-its slice when the slice merges.
-
-## What is native and what remains
+## Starting point before the migration
 
 | Concern | Graph rules | Tree rules |
 | --- | --- | --- |
@@ -203,20 +198,27 @@ page on the e2e fixture in A.4 (R8).
 
 ## Rollout and rollback
 
-No schema, dependency or runtime change. Deploy PHP, routes, wiring, templates and
-catalogs together. Until A.5 the legacy pages stay and both paths write the same rows;
-a legacy write takes no lock, so a legacy and a Symfony write to one rule at the same
-moment can interleave, as two legacy users always could. The Symfony paths compare the
-revision or order digest under lock and answer 409 instead of applying a stale change.
-From A.5 only the Symfony routes
-write, and a form posted to an old URL gets 409. Reverting restores the legacy pages;
-rows saved by either path stay valid. Application rollback does not undo a save, move
-or removal already made.
+Drain requests and finish active rule operations before switching the web
+entry points, workers, Twig templates and catalogs together. Rebuild the
+Symfony cache. The old page URLs forward read requests. Legacy form
+submissions return 409 and must be reopened. The DBAL criteria store is the
+only active criteria writer for these pages. It checks the displayed revision
+and the parent rule under lock. No schema migration is needed.
 
-## Decisions needed
+To roll back, drain in-flight requests and restore the previous application
+and worker release together. Rebuild caches and reload open forms. Successful
+saves, moves and deletions remain in the database.
 
-- Whether DBAL stores are acceptable for the criteria writes (this plan) or whether
-  they must go through a legacy worker like the template editors, even though no
-  push-out, hook or shared validation function is involved.
-- Whether refusing unoffered fields is acceptable for existing installations that
-  stored free-form Graph Creation fields.
+## Local implementation
+
+Both rule families have native criterion forms, matching previews, and legacy
+bookmark forwarding. The preview worker uses the logged-in browser session,
+rechecks realm 23, and returns typed rows. The preview adapter verifies the actor,
+rule, panel and per-request nonce before rendering them. Graph previews expose
+the selected query's input and bidirectional XML fields and distinguish existing
+graphs. Tree header previews show the result of the poller's replacement helper
+for a criterion belonging to the selected rule. Filtering and paging use GET
+parameters, so each preview URL can be bookmarked independently.
+
+The historical writer matrix reads its pre-migration functions from test
+fixtures. The MariaDB store and kernel route suites exercise the active code.

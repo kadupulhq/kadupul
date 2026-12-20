@@ -13,6 +13,7 @@ use Kadupul\Automation\Domain\RuleCriterionChange;
 use Kadupul\Automation\Domain\RuleOperation;
 use Kadupul\Automation\Domain\RuleOperator;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -37,20 +38,32 @@ final class RuleCriterionType extends AbstractType
                 $fields[(string) $value] = $label;
             }
         }
-        $builder
-            ->add('operation', ChoiceType::class, ['label' => 'Operation', 'help' => 'Logical operation to combine rules.',
-                'choices' => RuleOperation::cases(), 'choice_value' => static fn(?RuleOperation $case): string => $case === null ? '' : (string) $case->value,
-                'choice_label' => static fn(RuleOperation $case): string => $case->label(), 'choice_translation_domain' => false])
-            ->add('field', ChoiceType::class, ['label' => 'Field Name', 'help' => 'The Field Name that shall be used for this Rule Item.',
-                'choices' => array_map('strval', array_keys($fields)), 'choice_value' => static fn(?string $value): string => $value ?? '',
-                'choice_label' => static fn(string $value): string => $fields[$value], 'choice_translation_domain' => false,
-                'placeholder' => 'None', 'required' => false])
-            ->add('operator', ChoiceType::class, ['label' => 'Operator', 'help' => 'Operator.',
-                'choices' => RuleOperator::cases(), 'choice_value' => static fn(?RuleOperator $case): string => $case === null ? '' : (string) $case->value,
-                'choice_label' => static fn(RuleOperator $case): string => $case->label()])
-            ->add('pattern', TextType::class, ['label' => 'Matching Pattern', 'help' => 'The Pattern to be matched against.', 'required' => false, 'trim' => false, 'empty_data' => '',
-                'attr' => ['maxlength' => RuleCriterionChange::TEXT_LENGTH, 'size' => 50]])
-            ->add('revision', HiddenType::class, ['required' => false]);
+        $tree = $options['tree_creation'] === true;
+        $builder->add('field', ChoiceType::class, ['label' => $tree ? 'Header Type' : 'Field Name',
+            'choices' => array_map('strval', array_keys($fields)), 'choice_value' => static fn(?string $value): string => $value ?? '',
+            'choice_label' => static fn(string $value): string => $fields[$value], 'choice_translation_domain' => false,
+            'placeholder' => $tree ? false : 'None', 'required' => $tree]);
+        if ($tree) {
+            $builder
+                ->add('sort_type', ChoiceType::class, ['label' => 'Sorting Type', 'choices' => [
+                    'Inherit Parent Sorting' => 0, 'Manual Ordering (No Sorting)' => 1, 'Alphabetic Ordering' => 2, 'Natural Ordering' => 4, 'Numeric Ordering' => 3,
+                ]])
+                ->add('propagate_changes', CheckboxType::class, ['label' => 'Propagate Changes', 'required' => false]);
+            foreach (['search_pattern' => 'Matching Pattern', 'replace_pattern' => 'Replacement Pattern'] as $name => $label) {
+                $builder->add($name, TextType::class, ['label' => $label, 'required' => $name === 'search_pattern', 'trim' => false, 'empty_data' => '', 'attr' => ['maxlength' => RuleCriterionChange::TEXT_LENGTH]]);
+            }
+        } else {
+            $builder
+                ->add('operation', ChoiceType::class, ['label' => 'Operation', 'help' => 'Logical operation to combine rules.',
+                    'choices' => RuleOperation::cases(), 'choice_value' => static fn(?RuleOperation $case): string => $case === null ? '' : (string) $case->value,
+                    'choice_label' => static fn(RuleOperation $case): string => $case->label(), 'choice_translation_domain' => false])
+                ->add('operator', ChoiceType::class, ['label' => 'Operator', 'help' => 'Operator.',
+                    'choices' => RuleOperator::cases(), 'choice_value' => static fn(?RuleOperator $case): string => $case === null ? '' : (string) $case->value,
+                    'choice_label' => static fn(RuleOperator $case): string => $case->label()])
+                ->add('pattern', TextType::class, ['label' => 'Matching Pattern', 'help' => 'The Pattern to be matched against.', 'required' => false, 'trim' => false, 'empty_data' => '',
+                    'attr' => ['maxlength' => RuleCriterionChange::TEXT_LENGTH, 'size' => 50]]);
+        }
+        $builder->add('revision', HiddenType::class, ['required' => false]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
@@ -62,6 +75,7 @@ final class RuleCriterionType extends AbstractType
             'method' => 'POST',
             'allow_extra_fields' => false,
             'fields' => [],
+            'tree_creation' => false,
         ]);
         $resolver->setAllowedTypes('fields', 'array');
     }

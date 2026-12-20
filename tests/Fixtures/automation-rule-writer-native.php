@@ -132,9 +132,13 @@ namespace {
         return htmlspecialchars(__($text, ...$arguments));
     }
     // The realm list only feeds the user administration arrays loaded below.
-    function get_auth_realms(): array
-    {
-        return [];
+    if (isset($scenario['preview'])) {
+        require_once $root . '/lib/auth.php';
+    } else {
+        function get_auth_realms(): array
+        {
+            return [];
+        }
     }
     function api_plugin_hook($name, $parameter = '')
     {
@@ -182,7 +186,7 @@ namespace {
         require_once $root . '/include/global_form.php';
     }
 
-    $source = (string) file_get_contents($root . '/' . $page);
+    $source = (string) file_get_contents($root . '/tests/Fixtures/automation-rule-writers/' . ($page === 'automation_graph_rules.php' ? 'graph' : 'tree') . '.php.txt');
     $code = '';
     foreach ($scenario['functions'] as $function) {
         $code .= test_php_function_source($source, $function) . "\n";
@@ -233,7 +237,15 @@ namespace {
     \AutomationRuleFixture\Trace::$hooks = [];
     register_shutdown_function($finish);
     ob_start();
-    if (isset($scenario['call'])) {
+    if (isset($scenario['preview'])) {
+        require_once $root . '/lib/api_automation.php';
+        $settings_user = [];
+        $config['library_path'] = $root . '/lib';
+        require_once $root . '/lib/data_query.php';
+        require_once $root . '/lib/automation_rule_preview.php';
+        [$family, $id, $panel, $options] = $scenario['preview'];
+        $result = automation_rule_preview($family, $id, $panel, \Kadupul\Automation\Domain\RulePreviewFilters::from($options));
+    } elseif (isset($scenario['call'])) {
         // A repository function extracted above, called as it is; its return value is reported.
         $result = ($scenario['call'])(...($scenario['arguments'] ?? []));
     } else {

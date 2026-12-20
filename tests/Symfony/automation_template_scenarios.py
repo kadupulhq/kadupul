@@ -83,16 +83,10 @@ def verify_automation_templates(harness, session, user_id, check):
         status, _, url = fetch('/automation_snmp.php?header=false')
         check(status == 200 and urlsplit(url).path == '/app.php/automation/snmp-options',
               'legacy automation_snmp.php GET forwards to the Symfony SNMP Option Set list')
-        # automation_graph_rules.php forwards its list and refuses its old bulk form; the run executes both.
-        # The rule editor is still legacy, so include/auth.php answers anonymous requests with its login page.
-        status, body, url = fetch('/automation_graph_rules.php', client=anonymous)
-        check(status in (200, 401) and 'login_password' in body and 'administration-list' not in body
-              and urlsplit(url).path == '/automation_graph_rules.php', 'Graph Rule anonymous legacy refusal shows the login page')
+        # automation_graph_rules.php is a forwarding shim; it redirects legacy GET links and refuses old POSTs with 409.
+        check(fetch('/automation_graph_rules.php', client=anonymous)[0] == 401, 'Graph Rule anonymous legacy refusal')
+        check(fetch('/automation_graph_rules.php', {'action': 'actions'}, client=anonymous)[0] == 401, 'Graph Rule anonymous legacy post refusal')
         status, body, url = fetch('/automation_graph_rules.php?header=false')
-        if 'cactiRedirect' in body:
-            # lib/auth.php answers the first legacy request after a permission change this way and
-            # the browser reloads; shared-session runs change this user's permissions earlier.
-            status, body, url = fetch('/automation_graph_rules.php?header=false')
         page = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', body)).strip()[:300]
         # Only the path: in a shared session the list restores filters an earlier scenario left behind.
         check(status == 200 and urlsplit(url).path == '/app.php/automation/graph-rules',
@@ -103,59 +97,30 @@ def verify_automation_templates(harness, session, user_id, check):
               'legacy Graph Rule bookmark keeps its list filters and drops the legacy-only ones: status=%d url=%s' % (status, url))
         rules = scalar("SELECT COALESCE(GROUP_CONCAT(CONCAT_WS(':', id, name, enabled) ORDER BY id), '') FROM automation_graph_rules")
         rule = scalar('SELECT COALESCE(MIN(id), 1) FROM automation_graph_rules')
-        # Take the token from the still-legacy rule editor, as a stale form would carry (the page token since
-        # Symfony CSRF; a csrf-magic field on historical runtimes).
-        _, editor, _ = fetch('/automation_graph_rules.php?action=edit&id=' + rule)
-        parser = Inputs()
-        parser.feed(editor)
-        token = parser.fields.get('__csrf_magic') or next(iter(re.findall(r"<meta name='csrf-token' content='([^']+)'", editor)), session.token)
+        _, _, edit_url = fetch('/automation_graph_rules.php?action=edit&id=' + rule)
+        check(urlsplit(edit_url).path == '/app.php/automation/graph-rules/%s/criteria' % rule,
+              'legacy Graph Rule edit link opens the Symfony criteria editor: ' + edit_url)
         status, _, _ = fetch('/automation_graph_rules.php', {'action': 'actions', 'drp_action': '3', 'chk_' + rule: 'on',
-                                                             'selected_items': 'a:1:{i:0;s:%d:"%s";}' % (len(rule), rule), '__csrf_magic': token})
+                                                             'selected_items': 'a:1:{i:0;s:%d:"%s";}' % (len(rule), rule)})
         check(status == 409 and scalar("SELECT COALESCE(GROUP_CONCAT(CONCAT_WS(':', id, name, enabled) ORDER BY id), '') FROM automation_graph_rules") == rules,
               'legacy Graph Rule bulk post answers 409 and writes nothing: status=%d' % status)
-        # Device Selection criteria (rule type 1) moved to Symfony: an old move, removal or item save
-        # answers 409 and writes nothing, and an old item link lands on the Symfony criteria editor.
-        selection = "SELECT COALESCE(GROUP_CONCAT(CONCAT_WS(':', id, sequence) ORDER BY id), '') FROM automation_match_rule_items WHERE rule_id=%s AND rule_type=1" % rule
-        selected = scalar(selection)
-        for action in ('item_movedown', 'item_moveup', 'item_remove'):
-            status, _, _ = fetch('/automation_graph_rules.php', {'action': action, 'id': rule, 'item_id': '1', 'rule_type': '1', '__csrf_magic': token})
-            check(status == 409 and scalar(selection) == selected,
-                  'legacy Graph Rule Device Selection %s answers 409 and writes nothing: status=%d' % (action, status))
+        for rule_type in ('1', '2'):
+            for action in ('item_movedown', 'item_moveup', 'item_remove'):
+                status, _, _ = fetch('/automation_graph_rules.php', {'action': action, 'id': rule, 'item_id': '1', 'rule_type': rule_type})
+                check(status == 409, 'legacy Graph Rule criterion %s (type %s) answers 409: status=%d' % (action, rule_type, status))
         status, _, _ = fetch('/automation_graph_rules.php', {'action': 'save', 'save_component_automation_match_item': '1', 'id': rule,
-                                                             'item_id': '0', 'rule_type': '1', '__csrf_magic': token})
-        check(status == 409 and scalar(selection) == selected,
-              'legacy Graph Rule Device Selection item save answers 409 and writes nothing: status=%d' % status)
-        _, _, url = fetch('/automation_graph_rules.php?action=item_edit&rule_type=1')
-        check(urlsplit(url).path == '/app.php/automation/graph-rules', 'legacy Device Selection item link without a rule opens the Graph Rule list: ' + url)
+                                                             'item_id': '0', 'rule_type': '1'})
+        check(status == 409, 'legacy Graph Rule item save answers 409: status=%d' % status)
         _, _, url = fetch('/automation_graph_rules.php?action=item_edit&rule_type=1&id=' + rule)
         check(urlsplit(url).path == '/app.php/automation/graph-rules/%s/criteria/device/new' % rule,
               'legacy new Device Selection item link opens the Symfony criteria editor: ' + url)
-        # Graph Creation criteria (rule type 2) are still moved and removed by the legacy page.
-        pattern = marker + '-graph-criteria'
-        creation = "SELECT COALESCE(GROUP_CONCAT(id ORDER BY sequence, id), '') FROM automation_graph_rule_items WHERE rule_id=%s AND pattern='%s'" % (rule, pattern)
-        try:
-            top = int(scalar('SELECT COALESCE(MAX(sequence),0) FROM automation_graph_rule_items WHERE rule_id=' + rule))
-            for offset in (1, 2):
-                harness.sql("INSERT INTO automation_graph_rule_items (rule_id, sequence, operation, field, operator, pattern) VALUES (%s, %d, 1, 'ifDescr', 1, '%s')"
-                            % (rule, top + offset, pattern))
-            first, second = scalar(creation).split(',')
-            status, _, _ = fetch('/automation_graph_rules.php', {'action': 'item_movedown', 'id': rule, 'item_id': first, 'rule_type': '2', '__csrf_magic': token})
-            check(status == 200 and scalar(creation) == second + ',' + first, 'legacy Graph Creation criterion moves down: status=%d' % status)
-            status, _, _ = fetch('/automation_graph_rules.php', {'action': 'item_moveup', 'id': rule, 'item_id': first, 'rule_type': '2', '__csrf_magic': token})
-            check(status == 200 and scalar(creation) == first + ',' + second, 'legacy Graph Creation criterion moves up: status=%d' % status)
-            status, _, _ = fetch('/automation_graph_rules.php', {'action': 'item_remove', 'id': rule, 'item_id': first, 'rule_type': '2', '__csrf_magic': token})
-            check(status == 200 and scalar(creation) == second, 'legacy Graph Creation criterion is removed alone: status=%d' % status)
-        finally:
-            harness.sql("DELETE FROM automation_graph_rule_items WHERE pattern='%s'" % pattern)
-        # automation_tree_rules.php does the same for the Tree Rule list and its old bulk form.
-        status, body, url = fetch('/automation_tree_rules.php', client=anonymous)
-        check(status in (200, 401) and 'login_password' in body and 'administration-list' not in body
-              and urlsplit(url).path == '/automation_tree_rules.php',
-              'Tree Rule anonymous legacy refusal shows the login page: status=%d url=%s' % (status, url))
+        _, _, url = fetch('/automation_graph_rules.php?action=item_edit&rule_type=2&id=' + rule)
+        check(urlsplit(url).path == '/app.php/automation/graph-rules/%s/criteria/graph/new' % rule,
+              'legacy new Graph Creation item link opens the Symfony criteria editor: ' + url)
+        # automation_tree_rules.php is also a forwarding shim.
+        check(fetch('/automation_tree_rules.php', client=anonymous)[0] == 401, 'Tree Rule anonymous legacy refusal')
+        check(fetch('/automation_tree_rules.php', {'action': 'actions'}, client=anonymous)[0] == 401, 'Tree Rule anonymous legacy post refusal')
         status, body, url = fetch('/automation_tree_rules.php?header=false')
-        if 'cactiRedirect' in body:
-            # As above: the first legacy request after a permission change asks the browser to reload.
-            status, body, url = fetch('/automation_tree_rules.php?header=false')
         page = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', body)).strip()[:300]
         check(status == 200 and urlsplit(url).path == '/app.php/automation/tree-rules',
               'legacy automation_tree_rules.php GET forwards to the Symfony Tree Rule list: status=%d url=%s page=%s' % (status, url, page))
@@ -167,13 +132,11 @@ def verify_automation_templates(harness, session, user_id, check):
                       "(SELECT COUNT(*) FROM automation_tree_rule_items), '|', (SELECT COUNT(*) FROM automation_match_rule_items))")
         trees = scalar(tree_state)
         tree_rule = scalar('SELECT COALESCE(MIN(id), 1) FROM automation_tree_rules')
-        # A token from the still-legacy rule editor, as a stale form would carry.
-        _, editor, _ = fetch('/automation_tree_rules.php?action=edit&id=' + tree_rule)
-        parser = Inputs()
-        parser.feed(editor)
-        token = parser.fields.get('__csrf_magic') or next(iter(re.findall(r"<meta name='csrf-token' content='([^']+)'", editor)), session.token)
+        _, _, tree_edit_url = fetch('/automation_tree_rules.php?action=edit&id=' + tree_rule)
+        check(urlsplit(tree_edit_url).path == '/app.php/automation/tree-rules/%s/criteria' % tree_rule,
+              'legacy Tree Rule edit link opens the Symfony criteria editor: ' + tree_edit_url)
         status, _, _ = fetch('/automation_tree_rules.php', {'action': 'actions', 'drp_action': '99', 'chk_' + tree_rule: 'on',
-                                                            'selected_items': 'a:1:{i:0;s:%d:"%s";}' % (len(tree_rule), tree_rule), '__csrf_magic': token})
+                                                            'selected_items': 'a:1:{i:0;s:%d:"%s";}' % (len(tree_rule), tree_rule)})
         check(status == 409 and scalar(tree_state) == trees,
               'legacy Tree Rule bulk delete post answers 409 and writes nothing: status=%d' % status)
 

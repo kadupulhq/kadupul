@@ -56,11 +56,11 @@ final readonly class DbalRuleCriteriaStore implements RuleCriteriaStore
 
     public function rule(RuleCriteriaKind $kind, int $ruleId): ?RuleSummary
     {
-        $row = $this->database->fetchAssociative('SELECT id, name' . ($kind->isGraphRule() ? '' : ', leaf_type') . ' FROM ' . $kind->ruleTable() . ' WHERE id = ?', [$ruleId]);
+        $row = $this->database->fetchAssociative('SELECT id, name' . ($kind->isGraphRule() ? ', snmp_query_id' : ', leaf_type') . ' FROM ' . $kind->ruleTable() . ' WHERE id = ?', [$ruleId]);
         if ($row === false) {
             return null;
         }
-        return new RuleSummary(self::int($row['id']), self::text($row['name']), $kind->isGraphRule() ? null : self::int($row['leaf_type']));
+        return new RuleSummary(self::int($row['id']), self::text($row['name']), $kind->isGraphRule() ? null : self::int($row['leaf_type']), $kind->isGraphRule() ? self::int($row['snmp_query_id']) : 0);
     }
 
     public function criteria(RuleCriteriaKind $kind, int $ruleId): RuleCriteria
@@ -75,13 +75,15 @@ final readonly class DbalRuleCriteriaStore implements RuleCriteriaStore
         return $row === false ? null : $this->criterion($kind, $row);
     }
 
-    public function save(int $actorId, RuleCriteriaKind $kind, int $ruleId, ?int $itemId, RuleCriterionChange $change, ?string $revision): int
+    public function save(int $actorId, RuleCriteriaKind $kind, RuleSummary $rule, ?int $itemId, RuleCriterionChange $change, ?string $revision): int
     {
+        $ruleId = $rule->id;
         if ($change->kind !== $kind) {
             throw new \LogicException('The criterion was validated for another kind of criteria.');
         }
-        return $this->writes->run($actorId, $itemId === null ? 'create' : 'edit', $this->target($kind, $ruleId, $itemId), function () use ($kind, $ruleId, $itemId, $change, $revision): int {
-            $this->lockRule($kind, $ruleId);
+        return $this->writes->run($actorId, $itemId === null ? 'create' : 'edit', $this->target($kind, $ruleId, $itemId), function () use ($kind, $ruleId, $rule, $itemId, $change, $revision): int {
+            $change->requireField();
+            $this->lockRule($kind, $ruleId, $rule);
             if ($itemId === null) {
                 $sequence = self::int($this->database->fetchOne('SELECT COALESCE(MAX(sequence), 0) FROM ' . $kind->itemTable() . ' WHERE rule_id = ?' . $this->scope($kind), [$ruleId])) + 1;
                 if ($sequence > RuleCriterionChange::SEQUENCE_MAX) {
@@ -142,10 +144,17 @@ final readonly class DbalRuleCriteriaStore implements RuleCriteriaStore
         });
     }
 
-    private function lockRule(RuleCriteriaKind $kind, int $ruleId): void
+    private function lockRule(RuleCriteriaKind $kind, int $ruleId, ?RuleSummary $rule = null): void
     {
-        if ($this->database->fetchOne('SELECT id FROM ' . $kind->ruleTable() . ' WHERE id = ?' . $this->forUpdate(), [$ruleId]) === false) {
+        // The available fields depend on the query or the tree's leaf type.
+        // Recheck the value that produced the form under the parent lock.
+        $column = $kind->isGraphRule() ? 'snmp_query_id' : 'leaf_type';
+        $value = $this->database->fetchOne('SELECT ' . $column . ' FROM ' . $kind->ruleTable() . ' WHERE id = ?' . $this->forUpdate(), [$ruleId]);
+        if ($value === false) {
             throw new \InvalidArgumentException('Rule not found.');
+        }
+        if ($rule !== null && self::int($value) !== ($kind->isGraphRule() ? $rule->queryId : $rule->leafType)) {
+            throw new \InvalidArgumentException(self::STALE);
         }
     }
 
