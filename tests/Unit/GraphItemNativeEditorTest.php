@@ -81,12 +81,11 @@ test('production graph item editors preserve fixed widths and source association
         }
     }
 })->with(array(
-    array('graphs_items.php', 'invalid-line_width'), array('graph_templates_items.php', 'invalid-line_width'),
+    array('graphs_items.php', 'invalid-line_width'),
     array('graphs_items.php', 'invalid-alpha'), array('graphs_items.php', 'invalid-dashes'), array('graphs_items.php', 'invalid-dash_offset'),
-    array('graph_templates_items.php', 'invalid-alpha'), array('graph_templates_items.php', 'invalid-dashes'), array('graph_templates_items.php', 'invalid-dash_offset'),
-    array('graph_templates_items.php', 'item_moveup-single'), array('graph_templates_items.php', 'item_movedown-single'),
     array('graphs_items.php', 'save-5'), array('graphs_items.php', 'save-6'), array('graphs_items.php', 'save-20'), array('graphs_items.php', 'save-10'), array('graphs_items.php', 'save-15'),
-    array('graph_templates_items.php', 'save-5'), array('graph_templates_items.php', 'save-6'), array('graph_templates_items.php', 'save-20'), array('graph_templates_items.php', 'save-10'), array('graph_templates_items.php', 'save-15'),array('graphs_items.php','save'),array('graphs_items.php','item_edit'),array('graph_templates_items.php','save'),array('graph_templates_items.php','item_edit'),array('graph_templates_items.php','ajax_data_sources'),array('graph_templates_items.php','item_moveup'),array('graph_templates_items.php','item_movedown')));
+    array('graphs_items.php', 'save'), array('graphs_items.php', 'item_edit'),
+));
 
 
 test('graph item numeric form validation follows the fields used by rendering', function ($script, $value, $shift, $type, $invalid, $style = array(), $errorField = 'value') {
@@ -150,7 +149,7 @@ test('graph item numeric form validation follows the fields used by rendering', 
         }
     }
 })->with(function () {
-    foreach (array('graphs_items.php', 'graph_templates_items.php') as $script) {
+    foreach (array('graphs_items.php') as $script) {
         foreach (array(
             array('alpha' => 'CC', 'dashes' => '5,3', 'dash_offset' => '2'),
             array('alpha' => '80', 'dashes' => '2.5,1.5', 'dash_offset' => '1.5'),

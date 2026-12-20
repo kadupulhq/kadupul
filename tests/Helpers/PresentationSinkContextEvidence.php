@@ -55,7 +55,6 @@ final class PresentationSinkContextEvidence
             'composer.lock',
             'config/icons.json',
             'data_sources.php',
-            'data_templates.php',
             'include/csrf.php',
             'include/global_arrays.php',
             'include/global_constants.php',

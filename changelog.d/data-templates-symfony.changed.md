@@ -1,0 +1,1 @@
+- Migrate the Data Templates editor, Data Source Item tabs, bulk confirmation actions, and `data_templates.php` compatibility forwarder to Symfony controllers and Twig templates.

@@ -14,6 +14,13 @@ use Kadupul\Graphing\Domain\GraphTemplateInputItem;
 
 interface GraphTemplateInputCatalog
 {
+    /**
+     * Template-level data sources filtered by data template ID or including the currently selected task item ID.
+     *
+     * @return list<array{id: int, template: string, source: string}>
+     */
+    public function dataSources(int $templateId, int $taskItemId): array;
+
     /** The graph template's name, or null when it does not exist. */
     public function templateName(int $templateId): ?string;
 

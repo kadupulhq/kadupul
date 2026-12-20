@@ -131,8 +131,6 @@ test('a data source page stores a valid minimum and maximum', function ($page, $
 })->with(array(
     array('data_sources.php', array('rrd_minimum' => '-2.5', 'rrd_maximum' => '|query_ifHighSpeed|')),
     array('data_sources.php', array('rrd_minimum' => 'U', 'rrd_maximum' => '1e9')),
-    array('data_templates.php', array('rrd_minimum' => '-2.5', 'rrd_maximum' => '|query_ifSpeed|')),
-    array('data_templates.php', array('rrd_minimum' => 'U', 'rrd_maximum' => '1e9')),
 ));
 
 test('one data source item that fails validation does not stop the others from saving', function () {
@@ -157,9 +155,6 @@ test('a data source page stores nothing for a limit that fails validation', func
     array('data_sources.php', 'rrd_minimum', '0;x'),
     array('data_sources.php', 'rrd_minimum', '|query_ifSpeed|'),
     array('data_sources.php', 'rrd_maximum', '100 x'),
-    array('data_templates.php', 'rrd_minimum', '5 x'),
-    array('data_templates.php', 'rrd_minimum', '0;x'),
-    array('data_templates.php', 'rrd_maximum', '|query_ifHighSpeed|'),
 ));
 
 test('a data source save for a device outside the user\'s scope stores nothing', function () {

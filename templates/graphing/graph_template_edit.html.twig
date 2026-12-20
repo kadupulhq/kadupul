@@ -12,7 +12,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <p><a href="{{ path('admin_graph_templates') }}">{{ 'Back to Graph Templates'|trans }}</a></p>
     <h1>{% if template %}{{ 'Graph Template [edit: %name%]'|trans({'%name%': template.name}) }}{% else %}{{ 'Graph Template [new]'|trans }}{% endif %}</h1>
     {% if saved %}<output>{{ 'Graph Template saved.'|trans }}</output>{% endif %}
-    {% if item_notice == 'moved' %}<output>{{ 'Graph Template item moved.'|trans }}</output>{% elseif item_notice == 'removed' %}<output>{{ 'Graph Template item removed.'|trans }}</output>{% endif %}
+    {% if item_notice == 'saved' %}<output>{{ 'Graph Template item saved.'|trans }}</output>{% elseif item_notice == 'moved' %}<output>{{ 'Graph Template item moved.'|trans }}</output>{% elseif item_notice == 'removed' %}<output>{{ 'Graph Template item removed.'|trans }}</output>{% endif %}
     {% if template %}<p>{{ 'Graphs using it: %count%'|trans({'%count%': state.graphs}) }}</p>{% endif %}
     {{ form_start(form) }}
         {{ form_errors(form) }}
@@ -25,8 +25,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
         {% if template %}
             <section aria-labelledby="graph-template-items">
                 <h2 id="graph-template-items">{{ 'Graph Template Items'|trans }}</h2>
-                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- installation_path() of a fixed legacy page; the query is url-encoded. #}
-                <p><a href="{{ installation_path('graph_templates_items.php?' ~ {action: 'item_edit', graph_template_id: template.id}|url_encode) }}">{{ 'Add a graph item'|trans }}</a></p>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+                <p><a href="{{ path('graph_template_item_create', {id: template.id}) }}">{{ 'Add a graph item'|trans }}</a></p>
                 {% if state.items is empty %}
                     <p><em>{{ 'No Items'|trans }}</em></p>
                 {% else %}
@@ -38,8 +38,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
                         <tbody>
                         {% for item in state.items %}
                             <tr>
-                                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- installation_path() of a fixed legacy page; the query is url-encoded. #}
-                                <td><a href="{{ installation_path('graph_templates_items.php?' ~ {action: 'item_edit', id: item.id, graph_template_id: template.id}|url_encode) }}">{{ 'Item # %number%'|trans({'%number%': loop.index}) }}</a></td>
+                                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
+                                <td><a href="{{ path('graph_template_item_edit', {id: template.id, item: item.id}) }}">{{ 'Item # %number%'|trans({'%number%': loop.index}) }}</a></td>
                                 <td>{{ item.data_source }}{% if item.hard_return %} <strong>{{ '<HR>'|trans }}</strong>{% endif %}</td>
                                 <td>{{ item.type }}</td>
                                 <td>{{ item.consolidation }}</td>

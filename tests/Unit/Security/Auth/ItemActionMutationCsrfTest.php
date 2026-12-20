@@ -171,15 +171,9 @@ function itemActionCases()
     return array(
         array('data_sources.php', 'rrd_add', array()),
         array('data_sources.php', 'rrd_remove', array()),
-        array('data_templates.php', 'rrd_add', array()),
-        array('data_templates.php', 'rrd_remove', array()),
         array('graphs_items.php', 'item_moveup', array()),
         array('graphs_items.php', 'item_movedown', array()),
         array('graphs_items.php', 'item_remove', array()),
-        // The Symfony editor moves and removes graph template items; the old page refuses a tokened POST without running a handler.
-        array('graph_templates_items.php', 'item_moveup', array(), 'This Graph Template form has expired. Open Graph Templates again and use the editor.', 409),
-        array('graph_templates_items.php', 'item_movedown', array(), 'This Graph Template form has expired. Open Graph Templates again and use the editor.', 409),
-        array('graph_templates_items.php', 'item_remove', array(), 'This Graph Template form has expired. Open Graph Templates again and use the editor.', 409),
         array('tree.php', 'copy_node', array('tree_id' => '1', 'id' => 'tbranch:2', 'parent' => 'tbranch:1', 'position' => '0')),
         array('tree.php', 'create_node', array('tree_id' => '1', 'id' => 'tbranch:1', 'position' => '0', 'text' => 'New Node')),
         array('tree.php', 'delete_node', array('tree_id' => '1', 'id' => 'tbranch:2')),
@@ -217,8 +211,8 @@ test('item actions run from a POST that carries a valid token', function ($contr
 test('item editors and lists still open by GET', function ($controller, $action) {
     expect(runItemActionRequest($this, $controller, 'GET', 'missing', $action))->toBe('READSTATUS:200');
 })->with(array(
-    array('data_sources.php', 'data_edit'), array('data_templates.php', 'template_edit'),
-    array('graphs_items.php', 'item_edit'), array('graph_templates_items.php', 'item_edit'),
+    array('data_sources.php', 'data_edit'),
+    array('graphs_items.php', 'item_edit'),
     array('tree.php', 'edit'),
 ));
 

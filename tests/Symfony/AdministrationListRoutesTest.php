@@ -133,7 +133,7 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertTrue(@$dom->loadHTML($html));
             $xpath = new \DOMXPath($dom);
             self::assertSame(10, $xpath->query('//table[@id="administration-list"]/tbody/tr')->length);
-            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::NotificationReceivers, ListScreen::Collectors, ListScreen::DataQueries, ListScreen::Trees, ListScreen::Networks, ListScreen::DeviceTemplates, ListScreen::AggregateTemplates, ListScreen::GraphTemplates, ListScreen::DiscoveredDevices], true);
+            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::NotificationReceivers, ListScreen::Collectors, ListScreen::DataQueries, ListScreen::Trees, ListScreen::Networks, ListScreen::DeviceTemplates, ListScreen::DataTemplates, ListScreen::AggregateTemplates, ListScreen::GraphTemplates, ListScreen::DiscoveredDevices], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
             // The usage switch is a checkbox of the filter form on the three template lists that have one.
             self::assertSame(($native ? 10 : 0) + (in_array($screen, [ListScreen::DeviceTemplates, ListScreen::AggregateTemplates, ListScreen::GraphTemplates], true) ? 1 : 0), $xpath->query('//input[@type="checkbox"]')->length);
@@ -183,6 +183,18 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
                 foreach (['delete', 'duplicate', 'resize', 'sync', 'quick-sync'] as $operation) {
                     self::assertStringContainsString('/templates/graphs/actions/' . $operation, $html, $operation);
+                }
+                self::assertStringContainsString('Select up to 100 rows at a time.', $html);
+                self::assertStringNotContainsString('Changes use the existing administration forms.', $html);
+                continue;
+            }
+            if ($screen === ListScreen::DataTemplates) {
+                self::assertContains('/templates/data-sources/new', $links);
+                self::assertContains('/templates/data-sources/7/edit', $links);
+                self::assertStringNotContainsString('data_templates.php', $html);
+                self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
+                foreach (['delete', 'duplicate', 'change-profile'] as $operation) {
+                    self::assertStringContainsString('/templates/data-sources/actions/' . $operation, $html, $operation);
                 }
                 self::assertStringContainsString('Select up to 100 rows at a time.', $html);
                 self::assertStringNotContainsString('Changes use the existing administration forms.', $html);
@@ -341,8 +353,8 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertSame(5000, $devicesPath->query('.//tbody//input[@type="checkbox"][@name="ids[]"][not(@disabled)]', $form)->length);
         self::assertSame(1, $devicesPath->query('//a[@href="/monitor/app.php/automation/discovered-devices/purge"]')->length);
 
-        // A list whose changes are still the PHP forms; device templates are selected for their Symfony actions.
-        $other = (string) $this->get(ListScreen::DataTemplates)->getContent();
+        // A list whose changes are still the PHP forms.
+        $other = (string) $this->get(ListScreen::Users)->getContent();
         self::assertStringNotContainsString('type="checkbox"', $other);
         self::assertStringNotContainsString('Delete selected', $other);
         self::assertStringContainsString('Changes and advanced filters use the existing administration forms.', $other);
@@ -711,7 +723,7 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringContainsString('Supprimer la sélection', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
                 self::assertStringContainsString('aria-label="Sélectionner Router &lt;img', (string) $response->getContent());
-            } elseif (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DeviceTemplates, ListScreen::DataQueries], true)) {
+            } elseif (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DeviceTemplates, ListScreen::DataTemplates, ListScreen::DataQueries], true)) {
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Dupliquer la sélection', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());

@@ -108,7 +108,7 @@ final readonly class GraphTemplateEditController
             'state' => $state,
             'form' => $form->createView(),
             'saved' => $saved === '1',
-            'item_notice' => in_array($notice, ['moved', 'removed'], true) ? $notice : null,
+            'item_notice' => in_array($notice, ['saved', 'moved', 'removed'], true) ? $notice : null,
         ]), $status, self::HEADERS);
     }
 

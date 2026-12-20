@@ -1,0 +1,12 @@
+{#
+SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-2.0-or-later
+#}
+{% trans_default_domain 'graph_template' %}
+{% if include_none %}<option value="0"{% if 0 in selected %} selected{% endif %}>{{ 'None'|trans }}</option>{% endif %}
+{% for row in sources -%}
+    <option value="{{ row.id }}"{% if row.id in selected %} selected{% endif %}>{{ row.template }} -  ({{ row.source }})</option>
+{%- else -%}
+    {% if not include_none %}<option value="0">{{ 'None'|trans }}</option>{% endif %}
+{%- endfor %}
