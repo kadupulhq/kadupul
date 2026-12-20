@@ -18,7 +18,7 @@ require_once dirname(__DIR__, 3) . '/Helpers/AdminActionProbe.php';
  */
 function user_list_stubs(): string
 {
-    $source = test_php_function_source(file_get_contents(dirname(__DIR__, 4) . '/user_admin.php'), 'user');
+    $source = test_php_function_source(file_get_contents(dirname(__DIR__, 4) . '/lib/user_admin.php'), 'user');
     $names = array();
 
     foreach (token_get_all('<?php ' . $source) as $token) {
@@ -55,7 +55,7 @@ PHP;
 function user_list_run(array $request): array
 {
     return admin_action_probe_run(array(
-        'page' => 'user_admin.php',
+        'page' => 'lib/user_admin.php',
         'functions' => array('user'),
         'request' => $request,
         'session' => array('sess_user_id' => 1),

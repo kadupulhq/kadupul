@@ -580,7 +580,7 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
 
     private static function coverageSources(): array
     {
-        return array('src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'tests/Unit/Security/Auth/AdminPermissionPersistenceNativeCoverageTest.php', 'tests/Unit/Security/Auth/AdminPolicyAndMembershipNativeCoverageTest.php', 'user_admin.php', 'user_group_admin.php', 'lib/auth.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
+        return array('src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'tests/Unit/Security/Auth/AdminPermissionPersistenceNativeCoverageTest.php', 'tests/Unit/Security/Auth/AdminPolicyAndMembershipNativeCoverageTest.php', 'lib/user_admin.php', 'lib/user_group_admin.php', 'lib/auth.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
     }
 
     private function runController(array $scenario): array
@@ -620,7 +620,7 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
                 if ($nextRequest) {
                     $markers[] = 'next-request-epoch-checked';
                 }
-                $hits = array($scenario['group'] ? 'user_group_admin.php' : 'user_admin.php', 'lib/auth.php');
+                $hits = array($scenario['group'] ? 'lib/user_group_admin.php' : 'lib/user_admin.php', 'lib/auth.php');
                 if ($association || ($scenario['operation'] === 'add' && !($scenario['error'] ?? false)) || $scenario['operation'] === 'remove') {
                     $hits[] = 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
                 }

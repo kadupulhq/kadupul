@@ -10,7 +10,7 @@ $root = dirname(__DIR__, 2);
 $group = $argv[1] === 'group';
 if (isset($argv[3])) {
     require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
-    $nativeChildCoverageSnapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/permission-realms-native.php', $argv[1], array('user_admin.php', 'user_group_admin.php', 'lib/html.php', 'lib/html_form.php', 'lib/auth.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php'));
+    $nativeChildCoverageSnapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/permission-realms-native.php', $argv[1], array('lib/user_admin.php', 'lib/user_group_admin.php', 'lib/html.php', 'lib/html_form.php', 'lib/auth.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php'));
 }
 $directory = $argv[2];
 mkdir($directory . '/include', 0700, true);
@@ -178,7 +178,7 @@ if (isset($argv[3])) {
 require $root . '/lib/html.php';
 require $root . '/lib/html_form.php';
 require $root . '/lib/auth.php';
-require (getenv('PERMISSION_REALMS_CONTROLLER_ROOT') ?: $root) . '/' . get_current_page();
+require (getenv('PERMISSION_REALMS_CONTROLLER_ROOT') ?: ($root . '/lib')) . '/' . get_current_page();
 $function = $group ? 'user_group_realms_edit' : 'user_realms_edit';
 function render_realm_snapshot($principal)
 {

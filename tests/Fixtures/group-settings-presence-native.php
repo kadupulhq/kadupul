@@ -57,7 +57,7 @@ $settings_user = ['general' => [
 ]];
 $tabs_graphs = ['general' => 'General'];
 $GLOBALS['observed_fields'] = [];
-$source = file_get_contents($root . '/user_group_admin.php');
+$source = file_get_contents($root . '/lib/user_group_admin.php');
 if (!is_string($source)) throw new RuntimeException('Missing group editor source.');
 eval(test_php_function_source($source, 'user_group_settings_edit'));
 ob_start();

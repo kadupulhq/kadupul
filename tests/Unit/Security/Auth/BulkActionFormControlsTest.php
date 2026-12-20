@@ -27,7 +27,7 @@ final class BulkActionFormControlsTest extends TestCase
     {
         $root = dirname(__DIR__, 4);
         $dir = realpath(sys_get_temp_dir()) . '/bulk-action-' . bin2hex(random_bytes(8));
-        foreach (['', '/include', '/src', '/src/IdentityAccess', '/src/IdentityAccess/Infrastructure', '/src/IdentityAccess/Infrastructure/Legacy'] as $suffix) {
+        foreach (['', '/include', '/lib', '/src', '/src/IdentityAccess', '/src/IdentityAccess/Infrastructure', '/src/IdentityAccess/Infrastructure/Legacy'] as $suffix) {
             self::assertTrue(mkdir($dir . $suffix, 0700));
         }
         copy($root . '/' . $page, $dir . '/' . $page);
@@ -106,9 +106,9 @@ final class BulkActionFormControlsTest extends TestCase
     public static function pages(): array
     {
         return [
-            'user copy' => ['user_admin.php', ['action' => 'actions', 'drp_action' => '2', 'chk_7' => 'on'], ['new_username', 'new_fullname', 'new_realm']],
-            'user batch copy' => ['user_admin.php', ['action' => 'actions', 'drp_action' => '5', 'chk_7' => 'on'], ['template_user']],
-            'group copy' => ['user_group_admin.php', ['action' => 'actions', 'drp_action' => '2', 'chk_3' => 'on'], ['group_prefix']],
+            'user copy' => ['lib/user_admin.php', ['action' => 'actions', 'drp_action' => '2', 'chk_7' => 'on'], ['new_username', 'new_fullname', 'new_realm']],
+            'user batch copy' => ['lib/user_admin.php', ['action' => 'actions', 'drp_action' => '5', 'chk_7' => 'on'], ['template_user']],
+            'group copy' => ['lib/user_group_admin.php', ['action' => 'actions', 'drp_action' => '2', 'chk_3' => 'on'], ['group_prefix']],
         ];
     }
 }

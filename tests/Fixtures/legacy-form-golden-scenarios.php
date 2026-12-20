@@ -290,27 +290,6 @@ $methods = array(
     ),
 );
 
-$pages = array(
-    'user_admin-user_edit' => $page('user_admin.php', array('action' => 'user_edit')),
-    'user_admin-user_edit-existing' => $page('user_admin.php', array('action' => 'user_edit', 'id' => '1')),
-    // The save failed: the fields it flagged come back highlighted, holding
-    // what was typed.
-    'user_admin-user_edit-failed-submit' => $page('user_admin.php', array('action' => 'user_edit', 'id' => '1'), array(), array('session' => array(
-        'sess_error_fields' => array('username' => 'username', 'email_address' => 'email_address'),
-        'sess_field_values' => array('username' => "taken'<name>", 'full_name' => 'Typed name', 'email_address' => 'not-an-address'),
-    ))),
-    'user_admin-settings' => $page('user_admin.php', array('action' => 'user_edit', 'tab' => 'settings', 'id' => '1'), array(
-        array('sql' => 'FROM data_source_profiles_rra ORDER BY steps', 'rows' => array(array('id' => '1', 'name' => 'Daily (5 Minute Average)'), array('id' => '2', 'name' => 'Weekly (30 Minute Average)'))),
-        array('sql' => 'FROM graph_tree ORDER BY name', 'rows' => array(array('id' => '1', 'name' => 'Default <tree>'), array('id' => '2', 'name' => 'Servers'))),
-    )),
-    'user_group_admin-edit' => $page('user_group_admin.php', array('action' => 'edit')),
-    'user_group_admin-settings' => $page('user_group_admin.php', array('action' => 'edit', 'tab' => 'settings', 'id' => '1'), array(
-        array('sql' => 'FROM user_auth_group WHERE id = ?', 'params' => array(1), 'rows' => array(array(
-            'id' => '1', 'name' => 'Operators <ops>', 'description' => 'On call', 'graph_settings' => 'on', 'login_opts' => '1', 'show_tree' => 'on',
-            'show_list' => 'on', 'show_preview' => 'on', 'policy_graphs' => '1', 'policy_trees' => '1', 'policy_hosts' => '1',
-            'policy_graph_templates' => '1', 'enabled' => 'on',
-        ))),
-    )),
-);
+$pages = array();
 
 return array('methods' => $methods, 'pages' => $pages);

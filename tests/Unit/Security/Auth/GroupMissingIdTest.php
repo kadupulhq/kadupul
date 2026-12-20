@@ -21,7 +21,7 @@ function group_guard_run(string $function, array $request, array $existing = arr
     }
 
     return admin_action_probe_run(array(
-        'page' => 'user_group_admin.php',
+        'page' => 'lib/user_group_admin.php',
         'permission_sql' => true,
         'permission_groups' => $existing,
         'functions' => array($function, 'user_group_exists', 'user_group_refuse', 'user_group_remove', 'user_group_enable', 'user_group_disable', 'user_group_copy'),

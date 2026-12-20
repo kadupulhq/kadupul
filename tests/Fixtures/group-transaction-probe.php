@@ -108,7 +108,7 @@ $directory = sys_get_temp_dir() . '/group-native-' . bin2hex(random_bytes(8));
 mkdir($directory . '/include', 0700, true);
 file_put_contents($directory . '/include/auth.php', '<?php');
 chdir($directory);
-require $root . '/user_group_admin.php';
+require $root . '/lib/user_group_admin.php';
 register_shutdown_function(function () use ($directory) {
     unlink($directory . '/include/auth.php');
     rmdir($directory . '/include');

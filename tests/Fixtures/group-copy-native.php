@@ -56,7 +56,7 @@ register_shutdown_function(static function () use (&$db, &$messages, &$message_t
     }
 });
 if (($argv[3] ?? '') === 'coverage') {
-    $sources = array('composer.lock', 'tests/composer.lock', 'tests/Symfony/GroupCopyTransactionTest.php', 'cacti.sql', 'lib/auth.php', 'lib/functions.php', 'tests/Helpers/PhpSource.php', 'lib/database.php', 'user_group_admin.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
+    $sources = array('composer.lock', 'tests/composer.lock', 'tests/Symfony/GroupCopyTransactionTest.php', 'cacti.sql', 'lib/auth.php', 'lib/functions.php', 'tests/Helpers/PhpSource.php', 'lib/database.php', 'lib/user_group_admin.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
     if (str_starts_with($scenario, 'wiring-')) {
         $sources[] = 'tests/Unit/Security/Auth/GroupCopyTest.php';
     }
@@ -236,7 +236,7 @@ if (str_contains($scenario, 'caller')) {
 mkdir($directory . '/include', 0700);
 file_put_contents($directory . '/include/auth.php', '<?php');
 chdir($directory);
-require $root . '/user_group_admin.php';
+require $root . '/lib/user_group_admin.php';
 if (str_contains($scenario, 'bulk') || $scenario === 'wiring-length-action') {
     $_POST = array('selected_items' => serialize(str_contains($scenario, 'success-first') ? array(7,5) : array(5,7)), 'drp_action' => '2', 'group_prefix' => $scenario === 'wiring-length-action' ? str_repeat('A', 19) : 'Copied');
     $dispatch = true;

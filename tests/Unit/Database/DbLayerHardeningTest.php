@@ -192,7 +192,7 @@ function header($line): void
 }
 
 // form_save() of user_admin.php, renamed so it cannot collide with another page's form_save().
-eval('namespace Kadupul\\Tests\\ProductionFunctions; ' . preg_replace('/^function form_save\(/', 'function user_admin_form_save(', test_php_function_source(file_get_contents(dirname(__DIR__, 3) . '/user_admin.php'), 'form_save'), 1, $renamed));
+eval('namespace Kadupul\\Tests\\ProductionFunctions; ' . preg_replace('/^function form_save\(/', 'function user_admin_form_save(', test_php_function_source(file_get_contents(dirname(__DIR__, 3) . '/lib/user_admin.php'), 'form_save'), 1, $renamed));
 if ($renamed !== 1) {
     throw new \RuntimeException('user_admin.php form_save() was not found');
 }

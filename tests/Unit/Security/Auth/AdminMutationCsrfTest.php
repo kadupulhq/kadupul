@@ -8,7 +8,7 @@ require_once dirname(__DIR__, 3) . '/Helpers/NativeChildCoverageEvidence.php';
 /** @return list<string> */
 function admin_mutation_coverage_sources(): array
 {
-    return array('composer.lock', 'tests/composer.lock', 'tests/Helpers/PhpSource.php', 'lib/functions.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Unit/Security/Auth/AdminMutationCsrfTest.php', 'include/global_constants.php', 'include/csrf.php', 'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php', 'src/Platform/Application/Port/RequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'user_admin.php', 'user_group_admin.php', 'lib/html_utility.php', 'lib/auth.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
+    return array('composer.lock', 'tests/composer.lock', 'tests/Helpers/PhpSource.php', 'lib/functions.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Unit/Security/Auth/AdminMutationCsrfTest.php', 'include/global_constants.php', 'include/csrf.php', 'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php', 'src/Platform/Application/Port/RequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'lib/user_admin.php', 'lib/user_group_admin.php', 'lib/html_utility.php', 'lib/auth.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
 }
 
 function admin_mutation_coverage_program(): string
@@ -20,7 +20,7 @@ $GLOBALS['nativeChildCoverageSnapshot'] = NativeChildCoverageEvidence::snapshot(
     $root,
     'tests/Unit/Security/Auth/AdminMutationCsrfTest.php',
     json_encode(array($adminCsrfScenario, hash_file('sha256', __FILE__)), JSON_THROW_ON_ERROR),
-    array('composer.lock', 'tests/composer.lock', 'tests/Helpers/PhpSource.php', 'lib/functions.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Unit/Security/Auth/AdminMutationCsrfTest.php', 'include/global_constants.php', 'include/csrf.php', 'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php', 'src/Platform/Application/Port/RequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'user_admin.php', 'user_group_admin.php', 'lib/html_utility.php', 'lib/auth.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php')
+    array('composer.lock', 'tests/composer.lock', 'tests/Helpers/PhpSource.php', 'lib/functions.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Unit/Security/Auth/AdminMutationCsrfTest.php', 'include/global_constants.php', 'include/csrf.php', 'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php', 'src/Platform/Application/Port/RequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'lib/user_admin.php', 'lib/user_group_admin.php', 'lib/html_utility.php', 'lib/auth.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php')
 );
 $GLOBALS['nativeChildCoverageMarkers'] = array();
 define('ADMIN_MUTATION_TEST_COVERAGE', true);
@@ -189,7 +189,7 @@ PHP;
             if ($epochRoute) {
                 $markers[] = 'scoped-epochs-observed';
             }
-            admin_mutation_import_coverage($this, $coverage, $dir, $scenario, $markers, $controller, $controller === 'user_admin.php' && $route === 'update_policy' && (($method === 'GET' && $token === 'missing') || ($method === 'POST' && $token === 'valid')));
+            admin_mutation_import_coverage($this, $coverage, $dir, $scenario, $markers, $controller, $controller === 'lib/user_admin.php' && $route === 'update_policy' && (($method === 'GET' && $token === 'missing') || ($method === 'POST' && $token === 'valid')));
         }
     } finally {
         unlink($dir . '/include/auth.php');
@@ -201,12 +201,12 @@ PHP;
         rmdir($dir);
     }
 })->with(array(
-    array('user_admin.php', 'update_policy'),
-    array('user_admin.php', 'perm_remove'),
-    array('user_admin.php', 'actions'),
-    array('user_group_admin.php', 'update_policy'),
-    array('user_group_admin.php', 'perm_remove'),
-    array('user_group_admin.php', 'actions'),
+    array('lib/user_admin.php', 'update_policy'),
+    array('lib/user_admin.php', 'perm_remove'),
+    array('lib/user_admin.php', 'actions'),
+    array('lib/user_group_admin.php', 'update_policy'),
+    array('lib/user_group_admin.php', 'perm_remove'),
+    array('lib/user_group_admin.php', 'actions'),
 ))
     ->with(array(
         array('GET', 'missing', 405),

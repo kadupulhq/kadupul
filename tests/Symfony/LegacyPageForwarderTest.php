@@ -87,7 +87,9 @@ final class LegacyPageForwarderTest extends TestCase
             ['templates_export.php', '/templates/export/legacy'],
             ['templates_import.php', '/templates/import/legacy'],
             ['tree.php', '/graphing/trees/legacy'],
+            ['user_admin.php', '/administration/users/legacy'],
             ['user_domains.php', '/administration/domains/legacy'],
+            ['user_group_admin.php', '/administration/user-groups/legacy'],
             ['vdef.php', '/graph-definitions/vdefs/legacy'],
         ];
     }

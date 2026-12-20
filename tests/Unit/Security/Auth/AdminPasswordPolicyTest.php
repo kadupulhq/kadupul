@@ -29,7 +29,7 @@ function admin_password_save(array $request, array $config = array(), string $hi
 
 function admin_password_checkpass(string $password): string
 {
-    $source = file_get_contents(dirname(__DIR__, 4) . '/user_admin.php');
+    $source = file_get_contents(dirname(__DIR__, 4) . '/lib/user_admin.php');
     $start = strpos($source, "case 'checkpass':");
     $body = substr($source, $start + strlen("case 'checkpass':"), strpos($source, 'break;', $start) - $start - strlen("case 'checkpass':"));
 

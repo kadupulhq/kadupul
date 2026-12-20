@@ -15,7 +15,7 @@ require_once dirname(__DIR__, 3) . '/Helpers/AdminActionProbe.php';
 function bulk_user_run(string $action, array $selected, array $request = array()): array
 {
     return admin_action_probe_run(array(
-        'page' => 'user_admin.php',
+        'page' => 'lib/user_admin.php',
         'functions' => array('form_actions'),
         'auth_functions' => array('user_remove', 'user_disable'),
         'request' => $request + array('selected_items' => serialize($selected), 'drp_action' => $action),

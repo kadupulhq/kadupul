@@ -8,7 +8,7 @@ namespace UserGroupCopyPrefixTest;
 // The copy action names new groups from a request value without going through
 // form_save(), so user_group_copy() has to apply the same name rule itself.
 
-$source = file_get_contents(dirname(__DIR__, 3) . '/user_group_admin.php');
+$source = file_get_contents(dirname(__DIR__, 3) . '/lib/user_group_admin.php');
 
 function prefix_copy_run(array $prefixes, string $scenario = 'wiring-prefixes'): array
 {

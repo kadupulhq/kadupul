@@ -11,12 +11,12 @@ function permission_tooltip_callbacks(string $file): array
 {
     $source = file_get_contents(dirname(__DIR__, 3) . '/' . $file);
 
-    preg_match_all("/items: '\\[data-tooltip\\]',\\s*content: function\\(\\) \\{(.*?)\\n\\t+\\}/s", $source, $matches);
+    preg_match_all("/items: '\\[data-tooltip\\]',\\s*content: function\\(\\) \\{(.*?)\\n\\s+\\}/s", $source, $matches);
 
     return $matches[1];
 }
 
-dataset('permission pages', array('user_admin.php', 'user_group_admin.php'));
+dataset('permission pages', array('lib/user_admin.php', 'lib/user_group_admin.php'));
 
 test('permission reason tooltips return the decoded reason as escaped text', function ($file) {
     $callbacks = permission_tooltip_callbacks($file);

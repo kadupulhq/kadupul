@@ -86,8 +86,6 @@ const hardCoded = new Map([
   ['lib/html_utility.php', notMigrated],
   ['lib/installer.php', notMigrated],
   ['tools/dependencies/fontawesome.mjs', 'writes the fa-circle-thin alias into the built stylesheet'],
-  ['user_admin.php', notMigrated],
-  ['user_group_admin.php', notMigrated],
 ]);
 
 // html_start_box() documents the plugin 'class' format with a placeholder.

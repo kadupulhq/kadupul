@@ -25,7 +25,7 @@ function user_group_membership_run(array $request, array $existing = array(5)): 
         'permission_users' => array(7),
         'permission_groups' => $existing,
         'membership_rows' => ($request['drp_action'] ?? '') === '2' ? array(array(999,7)) : array(),
-        'page' => 'user_admin.php',
+        'page' => 'lib/user_admin.php',
         'functions' => array('form_actions'),
         'request' => $request + array('associate_groups' => 1, 'id' => 7),
         'session' => array('sess_user_id' => 1),

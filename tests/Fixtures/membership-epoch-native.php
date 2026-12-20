@@ -15,7 +15,7 @@ $directory = $argv[2];
 require $root . '/include/vendor/autoload.php';
 require $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
 if (($argv[3] ?? '') === 'coverage') {
-    $sources = array('composer.lock', 'tests/composer.lock', 'tests/Symfony/MembershipEpochTransactionTest.php', 'cacti.sql', 'lib/auth.php', 'lib/functions.php', 'tests/Helpers/PhpSource.php', 'lib/database.php', 'user_group_admin.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
+    $sources = array('composer.lock', 'tests/composer.lock', 'tests/Symfony/MembershipEpochTransactionTest.php', 'cacti.sql', 'lib/auth.php', 'lib/functions.php', 'tests/Helpers/PhpSource.php', 'lib/database.php', 'lib/user_group_admin.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
     $GLOBALS['nativeChildCoverageSnapshot'] = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/membership-epoch-native.php', $scenario, $sources);
     define('MEMBERSHIP_EPOCH_TEST_COVERAGE', true);
     define('RRD_TEST_COVERAGE_DIRECTORY', $directory);
@@ -208,7 +208,7 @@ try {
     mkdir($directory . '/include', 0700);
     file_put_contents($directory . '/include/auth.php', '<?php');
     chdir($directory);
-    require $root . '/user_group_admin.php';
+    require $root . '/lib/user_group_admin.php';
     $fault = str_contains($scenario, 'denied') || str_contains($scenario, 'retry') ? 'denied' : (str_contains($scenario, 'mismatch') ? 'mismatch' : '');
     if ($fault !== '') {
         if ($mysql) {

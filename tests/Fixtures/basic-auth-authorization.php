@@ -350,7 +350,7 @@ if (str_starts_with($mode, 'realtime')) {
             $_REQUEST['password_change'] = 'on';
             $_REQUEST['must_change_password'] = $scenario === 'plugin_reset' ? '' : 'on';
         }
-        require $root . '/user_admin.php';
+        require $root . '/lib/user_admin.php';
     }
     foreach (array(42, 43) as $id) {
         $counts = array();

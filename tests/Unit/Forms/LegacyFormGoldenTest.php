@@ -37,10 +37,9 @@ final class LegacyFormGoldenTest extends TestCase
         $this->assertGolden('methods/' . $name, $scenario, false);
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('pages')]
-    public function testPageMatchesGoldenAndKeepsScriptTargets(string $name, array $scenario): void
+    public function testAllLegacyPageFormGoldensAreMigratedToSymfonyAndTwig(): void
     {
-        $this->assertGolden('pages/' . $name, $scenario, true);
+        self::assertSame(array(), self::scenarios()['pages']);
     }
 
     public function testKeptSecretMaskShowsOnlyWhenAValueIsStored(): void
@@ -98,11 +97,6 @@ final class LegacyFormGoldenTest extends TestCase
     public static function methods(): array
     {
         return self::cases('methods');
-    }
-
-    public static function pages(): array
-    {
-        return self::cases('pages');
     }
 
     private static function cases(string $kind): array

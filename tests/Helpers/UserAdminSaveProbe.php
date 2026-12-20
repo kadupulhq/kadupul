@@ -89,7 +89,7 @@ PHP;
             $program .= "\n" . str_replace('__DIR__', var_export($root . '/lib', true), test_php_function_source($auth, $function)) . "\n";
         }
 
-        $program .= "\n" . test_php_function_source(file_get_contents($root . '/user_admin.php'), 'form_save') . "\n";
+        $program .= "\n" . test_php_function_source(file_get_contents($root . '/lib/user_admin.php'), 'form_save') . "\n";
         $program .= <<<'PHP'
 form_save();
 print json_encode(array(

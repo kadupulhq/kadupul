@@ -182,7 +182,7 @@ test('group graph settings store the default for a font size they refuse', funct
     $root = dirname(__DIR__, 4);
     $script = 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/lib/functions.php'), 'settings_value_passes_filter'), true) . ');'
         . rrd_font_settings_filters($root)
-        . 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/user_group_admin.php'), 'form_save'), true) . ');'
+        . 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/lib/user_group_admin.php'), 'form_save'), true) . ');'
         . <<<'PHP'
         $writes = array();
         function isset_request_var($name) { return isset($_REQUEST[$name]); }
@@ -494,7 +494,7 @@ test('user and group graph settings keep a font that is not installed unsaved', 
     $functions = file_get_contents($root . '/lib/functions.php');
     $group = rrd_font_settings_name_filter($root)
         . 'eval(' . var_export(test_php_function_source($functions, 'settings_value_passes_filter'), true) . ');'
-        . 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/user_group_admin.php'), 'form_save'), true) . ');'
+        . 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/lib/user_group_admin.php'), 'form_save'), true) . ');'
         . $settings_user . $request . '
         $writes = array();
         $messages = array();

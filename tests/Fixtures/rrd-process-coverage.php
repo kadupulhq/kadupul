@@ -82,12 +82,12 @@ if (defined('USER_COPY_TEST_COVERAGE')) {
     }
 }
 if (defined('GROUP_COPY_TEST_COVERAGE')) {
-    foreach (array('lib/auth.php', 'lib/database.php', 'user_group_admin.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php') as $coverageFile) {
+    foreach (array('lib/auth.php', 'lib/database.php', 'lib/user_group_admin.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php') as $coverageFile) {
         $coverageFilter->includeFile($coverageRoot . '/' . $coverageFile);
     }
 }
 if (defined('MEMBERSHIP_EPOCH_TEST_COVERAGE')) {
-    foreach (array('lib/auth.php', 'lib/database.php', 'user_group_admin.php') as $coverageFile) {
+    foreach (array('lib/auth.php', 'lib/database.php', 'lib/user_group_admin.php') as $coverageFile) {
         $coverageFilter->includeFile($coverageRoot . '/' . $coverageFile);
     }
 }
@@ -177,8 +177,8 @@ if (defined('STRING_PREDICATE_TEST_COVERAGE')) {
 if (defined('ADMIN_PERMISSION_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php');
     $coverageFilter->includeFile($coverageRoot . '/src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php');
-    $coverageFilter->includeFile($coverageRoot . '/user_admin.php');
-    $coverageFilter->includeFile($coverageRoot . '/user_group_admin.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_admin.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_group_admin.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/auth.php');
 }
 if (defined('PERMISSION_MUTATION_TEST_COVERAGE')) {
@@ -303,8 +303,8 @@ if (defined('BULK_CSRF_CONTROLLER')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');
 }
 if (defined('ADMIN_MUTATION_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/user_admin.php');
-    $coverageFilter->includeFile($coverageRoot . '/user_group_admin.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_admin.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_group_admin.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');
 }
 if (defined('GRAPH_INPUT_TEST_COVERAGE')) {
@@ -341,7 +341,7 @@ if (defined('REALTIME_CONTROLLER_TEST_COVERAGE')) {
 if (defined('BASIC_AUTH_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/include/auth.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/auth.php');
-    $coverageFilter->includeFile($coverageRoot . '/user_admin.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_admin.php');
 }
 if (defined('CLIENT_ADDR_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/functions.php');
@@ -435,23 +435,23 @@ if (defined('SYMFONY_SESSION_TEST_COVERAGE')) {
 }
 if (defined('PERMISSION_FILTER_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php');
-    $coverageFilter->includeFile($coverageRoot . '/user_admin.php');
-    $coverageFilter->includeFile($coverageRoot . '/user_group_admin.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_admin.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_group_admin.php');
     $coverageFilter->includeFile($coverageRoot . '/src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php');
     $coverageFilter->includeFile($coverageRoot . '/src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html.php');
 }
 if (defined('PERMISSION_REQUEST_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/user_admin.php');
-    $coverageFilter->includeFile($coverageRoot . '/user_group_admin.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_admin.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_group_admin.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/functions.php');
     $coverageFilter->includeFile($coverageRoot . '/src/IdentityAccess/Infrastructure/Legacy/PermissionRequests.php');
 }
 if (defined('ADMIN_LIST_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/src/Platform/Contract/IconRegistry.php');
-    $coverageFilter->includeFile($coverageRoot . '/user_admin.php');
-    $coverageFilter->includeFile($coverageRoot . '/user_group_admin.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_admin.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_group_admin.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html_form.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');
@@ -459,8 +459,8 @@ if (defined('ADMIN_LIST_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php');
 }
 if (defined('REALM_RENDER_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/user_admin.php');
-    $coverageFilter->includeFile($coverageRoot . '/user_group_admin.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_admin.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_group_admin.php');
     $coverageFilter->includeFile($coverageRoot . '/src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html_form.php');
