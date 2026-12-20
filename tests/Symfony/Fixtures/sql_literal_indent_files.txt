@@ -1,5 +1,4 @@
 auth_changepassword.php
-auth_profile.php
 cli/plugin_manage.php
 cli/poller_replicate.php
 graph.php

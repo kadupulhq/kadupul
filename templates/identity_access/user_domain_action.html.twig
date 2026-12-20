@@ -1,0 +1,46 @@
+{#
+SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-2.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'user_domain' %}
+{% set headings = {
+    'delete': 'Delete User Domains'|trans,
+    'disable': 'Disable User Domains'|trans,
+    'enable': 'Enable User Domains'|trans,
+    'make-default': 'Make Default User Domain'|trans,
+    'duplicate': 'Duplicate User Domains'|trans
+} %}
+{% set intros = {
+    'delete': 'Confirm deletion of the selected User Domains.'|trans,
+    'disable': 'Confirm disabling the selected User Domains.'|trans,
+    'enable': 'Confirm enabling the selected User Domains.'|trans,
+    'make-default': 'Confirm setting the selected User Domain as the default login domain.'|trans,
+    'duplicate': 'Confirm duplicating the selected User Domains.'|trans
+} %}
+{% block title %}{{ headings[operation] ?? 'User Domain Action'|trans }}{% endblock %}
+{% block body %}
+<h1>{{ headings[operation] ?? 'User Domain Action'|trans }}</h1>
+<p>{{ intros[operation] ?? '' }}</p>
+
+<ul>
+{% for item in items %}
+    <li>{{ item.name is same as('') ? ('#' ~ item.id) : item.name }}</li>
+{% endfor %}
+</ul>
+
+{{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+{{ form_errors(form) }}
+{{ form_widget(form.selection) }}
+{{ form_widget(form.revisions) }}
+{% if form.title_format is defined %}
+    {{ form_row(form.title_format) }}
+{% endif %}
+<div class="saveRow">
+    <button type="submit">{{ 'Continue'|trans }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <a href="{{ path('admin_user_domains') }}">{{ 'Cancel'|trans }}</a>
+</div>
+{{ form_end(form) }}
+{% endblock %}

@@ -11,7 +11,7 @@ function credential_preference_probe(string $action): array
     $program = '';
     foreach (array(
         'lib/auth.php' => array('auth_session_credential_key', 'auth_session_credential_generation', 'auth_rehash_password_preserving_sessions', 'auth_session_bind_credentials', 'auth_session_credentials_valid', 'user_copy', 'auth_user_copy_save', 'auth_membership_begin', 'auth_membership_finish', 'auth_membership_lock_users', 'auth_membership_lock_groups', 'auth_membership_rows', 'auth_membership_execute', 'auth_membership_reset_users', 'user_group_change_memberships', 'user_group_replace_memberships', 'user_group_update_membership'),
-        'auth_profile.php' => array('api_auth_clear_user_settings', 'api_auth_clear_user_setting', 'api_auth_update_user_setting'),
+        'lib/auth_profile.php' => array('api_auth_clear_user_settings', 'api_auth_clear_user_setting', 'api_auth_update_user_setting'),
         'lib/functions.php' => array('set_user_setting', 'clear_user_setting'),
     ) as $file => $functions) {
         $source = file_get_contents($root . '/' . $file);

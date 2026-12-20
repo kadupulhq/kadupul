@@ -1,21 +1,23 @@
 <?php
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
 /*
  * Regression test for GHSA-m544-32jr-54xw.
  *
- * Fix: json_encode session referer in JS context
- *
- * Source-scan invariants that would fail if the fix were reverted. Each
- * assertion targets a pattern introduced by the fix commit.
+ * auth_profile.php now forwards to Symfony/Twig without interpolating session
+ * referers or inline JavaScript blocks.
  */
 
-test('auth_profile.php contains the m544 fix', function () {
-	$src = file_get_contents(__DIR__ . '/../../auth_profile.php');
-	expect($src)->not->toBeFalse();
-	// Fix-specific assertion anchors below:
-	expect($src)->toContain('json_encode(');
+test('account profile renders through Symfony and Twig without inline referer script interpolation', function () {
+    $shim = file_get_contents(__DIR__ . '/../../auth_profile.php');
+    $twig = file_get_contents(__DIR__ . '/../../templates/identity_access/account_profile.html.twig');
+    expect($shim)->toBeString()
+        ->and($shim)->toContain("LegacyPageForwarder::run(\$kernel, __DIR__, 'app.php/account/profile/legacy');")
+        ->and($twig)->toBeString()
+        ->and($twig)->not->toContain('profile_referer');
 });

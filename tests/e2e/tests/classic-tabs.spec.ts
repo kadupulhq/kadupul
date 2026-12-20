@@ -22,16 +22,9 @@ async function loginAsAdmin(page: Page): Promise<void> {
 
 async function setTheme(page: Page, theme: string): Promise<void> {
     await page.goto('/auth_profile.php?action=edit');
-    await page.evaluate(async (value) => {
-        const w = window as unknown as {
-            jQuery: { post: (url: string, data: object) => Promise<unknown> };
-        };
-        // include/csrf.js adds the X-CSRF-Token header to this same-origin POST.
-        await w.jQuery.post('auth_profile.php?tab=general&action=update_data', {
-            name: 'selected_theme',
-            value,
-        });
-    }, theme);
+    await page.locator('#setting-selected_theme').selectOption(theme);
+    await page.locator('#account-profile-save').click();
+    await expect(page.locator('[role="status"]')).toBeVisible();
 }
 
 async function focusFirstTab(page: Page): Promise<string | null> {

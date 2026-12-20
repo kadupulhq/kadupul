@@ -291,12 +291,6 @@ $methods = array(
 );
 
 $pages = array(
-    'auth_profile' => $page('auth_profile.php', array()),
-    // The former managers.php editor queued these and nothing printed them; the
-    // next form the user opened inherited them. Stale sessions can still carry them.
-    'auth_profile-stale-change-handlers' => $page('auth_profile.php', array(), array(), array('session' => array('form_change_actions' => array(
-        'snmp_version' => 'setSNMP()', 'snmp_security_level' => 'setSNMP()', 'snmp_auth_protocol' => 'setSNMP()', 'snmp_priv_protocol' => 'setSNMP()',
-    )))),
     'user_admin-user_edit' => $page('user_admin.php', array('action' => 'user_edit')),
     'user_admin-user_edit-existing' => $page('user_admin.php', array('action' => 'user_edit', 'id' => '1')),
     // The save failed: the fields it flagged come back highlighted, holding
@@ -308,21 +302,6 @@ $pages = array(
     'user_admin-settings' => $page('user_admin.php', array('action' => 'user_edit', 'tab' => 'settings', 'id' => '1'), array(
         array('sql' => 'FROM data_source_profiles_rra ORDER BY steps', 'rows' => array(array('id' => '1', 'name' => 'Daily (5 Minute Average)'), array('id' => '2', 'name' => 'Weekly (30 Minute Average)'))),
         array('sql' => 'FROM graph_tree ORDER BY name', 'rows' => array(array('id' => '1', 'name' => 'Default <tree>'), array('id' => '2', 'name' => 'Servers'))),
-    )),
-    'user_domains-edit' => $page('user_domains.php', array('action' => 'edit')),
-    // An LDAP domain saved without a search password: the kept-secret field
-    // prints no mask, because no value is kept.
-    'user_domains-ldap-edit' => $page('user_domains.php', array('action' => 'edit', 'domain_id' => '3'), array(
-        array('sql' => 'FROM user_domains WHERE domain_id = ?', 'params' => array(3), 'rows' => array(array(
-            'domain_id' => '3', 'domain_name' => 'Corp <ldap>', 'type' => '1', 'enabled' => 'on', 'defdomain' => '0', 'user_id' => '0',
-        ))),
-        array('sql' => 'FROM user_domains_ldap WHERE domain_id = ?', 'params' => array(3), 'rows' => array(array(
-            'domain_id' => '3', 'server' => 'ldap.example.test', 'port' => '389', 'port_ssl' => '636', 'proto_version' => '3',
-            'encryption' => '0', 'referrals' => '0', 'mode' => '2', 'dn' => '<username>@example.test', 'group_require' => '',
-            'group_dn' => '', 'group_attrib' => '', 'group_member_type' => '1', 'search_base' => 'dc=example,dc=test',
-            'search_filter' => '(uid=<username>)', 'specific_dn' => 'cn=search,dc=example,dc=test', 'specific_password' => '',
-            'cn_full_name' => '', 'cn_email' => '',
-        ))),
     )),
     'user_group_admin-edit' => $page('user_group_admin.php', array('action' => 'edit')),
     'user_group_admin-settings' => $page('user_group_admin.php', array('action' => 'edit', 'tab' => 'settings', 'id' => '1'), array(

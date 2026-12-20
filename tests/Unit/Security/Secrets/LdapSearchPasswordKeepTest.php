@@ -56,10 +56,12 @@ function ldap_search_password_save(bool $existing, string $submitted, bool $clea
             }
             print json_encode($GLOBALS['saves']['user_domains_ldap'] ?? null, JSON_THROW_ON_ERROR);
         });
-        require $root . '/user_domains.php';
+        $GLOBALS['scenario'] = $scenario;
+        require $root . '/lib/user_domains.php';
+        api_user_domain_form_save();
         CHILD;
     $scenario = array('existing' => $existing, 'submitted' => $submitted, 'clear' => $clear);
-    $registration = child_coverage_registration(__FILE__, 'ldap-search-password', $scenario, array('ldap-search-password-save'), array('user_domains.php'), array('user_domains.php'));
+    $registration = child_coverage_registration(__FILE__, 'ldap-search-password', $scenario, array('ldap-search-password-save'), array('lib/user_domains.php'), array('lib/user_domains.php'));
     $registration['collectorPrelude'] = 'define("LDAP_SEARCH_PASSWORD_NATIVE_TEST_COVERAGE", true);';
 
     try {

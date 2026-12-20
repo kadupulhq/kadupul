@@ -28,7 +28,16 @@ final class NativeSessionRoutes implements RequestMatcherInterface
         'extensions_plugins', 'extensions_plugins_legacy', 'extensions_plugin_action', 'extensions_plugin_uninstall',
     ];
     /** Routes for any signed-in account; like include/auth.php they may restore a Basic or remembered login. */
-    private const array ACCOUNT_ROUTES = ['platform_about', 'platform_about_legacy', 'graphing_spike_removal', 'graphing_spike_removal_legacy'];
+    private const array ACCOUNT_ROUTES = [
+        'platform_about',
+        'platform_about_legacy',
+        'graphing_spike_removal',
+        'graphing_spike_removal_legacy',
+        'account_profile',
+        'account_profile_reset',
+        'account_profile_logout_everywhere',
+        'account_profile_legacy',
+    ];
 
     /** Report pages authorize their realm and each report through the voters. */
     private const array REPORT_ROUTES = [

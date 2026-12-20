@@ -59,7 +59,7 @@ test('the profile page leaves a font size it refuses unsaved', function () {
     $root = dirname(__DIR__, 4);
     $script = 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/lib/functions.php'), 'settings_value_passes_filter'), true) . ');'
         . rrd_font_settings_filters($root)
-        . 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/auth_profile.php'), 'api_auth_update_user_setting'), true) . ');'
+        . 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/lib/auth_profile.php'), 'api_auth_update_user_setting'), true) . ');'
         . <<<'PHP'
         $writes = array();
         function db_execute_prepared($sql, $params) { $GLOBALS['writes'][] = $params; }

@@ -177,12 +177,12 @@ returned to core); "action" is `api_plugin_hook` (no return value used).
 | `custom_logout_message` | fn | `logout.php:38` | `OPER_MODE_NATIVE`; `OPER_MODE_RESKIN` means the plugin rendered the page |
 | `custom_password` | fn | `auth_changepassword.php:279` | `OPER_MODE_NATIVE`; `OPER_MODE_RESKIN` as above |
 | `change_password_title` | fn | `auth_changepassword.php:371` | the default title string |
-| `auth_profile_update_data` | fn | `auth_profile.php:43` | the current tab |
-| `auth_profile_tabs` | fn | `auth_profile.php:66` | the tab array |
-| `auth_profile_run_action` | fn | `auth_profile.php:93` | the requested tab |
-| `auth_profile_reset` | action | `auth_profile.php:131` | none |
-| `auth_profile_reset_value` | fn | `auth_profile.php:180` | the setting name |
-| `auth_profile_save` | action | `auth_profile.php:255` | none |
+| `auth_profile_update_data` | fn | `lib/auth_profile.php:154` | the current tab |
+| `auth_profile_tabs` | fn | `bin/legacy-account-profile.php:123` | the tab array |
+| `auth_profile_run_action` | fn | `bin/legacy-account-profile.php:277` | the requested tab |
+| `auth_profile_reset` | action | `lib/auth_profile.php:40` | none |
+| `auth_profile_reset_value` | fn | `lib/auth_profile.php:89` | the setting name |
+| `auth_profile_save` | action | `lib/auth_profile.php:176` | none |
 | `copy_user` | fn | `lib/auth.php:604` | the copy hook data, after a successful copy |
 | `get_template_account` | fn | `lib/functions.php:3447` | the username being created from a template; returning a different value replaces the template account |
 | `nav_login_before` | action | `lib/functions.php:4265` | none; runs before the guest user menu is printed |

@@ -287,7 +287,7 @@ if (defined('DEBUG_FILE_NATIVE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/utility.php');
 }
 if (defined('LDAP_SEARCH_PASSWORD_NATIVE_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/user_domains.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/user_domains.php');
 }
 if (defined('IMPORT_PREVIEW_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/import.php');
@@ -398,7 +398,6 @@ if (defined('SHARED_HELPER_BINDING_TEST_COVERAGE')) {
     }
 }
 if (defined('PROFILE_SECURITY_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/auth_profile.php');
     $coverageFilter->includeFile($coverageRoot . '/auth_changepassword.php');
     $coverageFilter->includeFile($coverageRoot . '/auth_login.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');

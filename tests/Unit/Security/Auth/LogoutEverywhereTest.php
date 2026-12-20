@@ -11,7 +11,7 @@ function logout_everywhere_probe(string $scenario): array
 {
     $root = dirname(__DIR__, 4);
     $program = 'require ' . var_export($root . '/lib/auth.php', true) . ';'
-        . test_php_function_source(file_get_contents($root . '/auth_profile.php'), 'api_auth_logout_everywhere')
+        . test_php_function_source(file_get_contents($root . '/lib/auth_profile.php'), 'api_auth_logout_everywhere')
         . <<<'PHP'
 class RevocationPdo extends PDO {
     public bool $refuseCommit = false;

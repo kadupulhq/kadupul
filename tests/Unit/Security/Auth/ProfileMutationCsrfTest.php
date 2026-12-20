@@ -59,7 +59,7 @@ if ($argv[5] === 'valid') {
     $_POST['_csrf_token'] = array('invalid');
 }
 register_shutdown_function(function () { echo 'STATUS:' . (http_response_code() ?: 200); });
-require $root . ($argv[2] === 'changepassword' ? '/auth_changepassword.php' : '/auth_profile.php');
+require $root . '/auth_changepassword.php';
 PHP;
     try {
         $process = proc_open(
@@ -90,7 +90,7 @@ PHP;
         }
         rmdir($dir);
     }
-})->with(array('save', 'update_data', 'clear_user_settings', 'reset_default', 'logout_everywhere', 'changepassword'))
+})->with(array('changepassword'))
     ->with(array(
         'GET' => array('GET', 'scalar', 'missing', 405),
         'GET with body token' => array('GET', 'scalar', 'valid', 405),
@@ -109,10 +109,12 @@ PHP;
     ));
 
 test('profile browser mutations send explicit POST tokens', function () {
-    $source = file_get_contents(dirname(__DIR__, 4) . '/auth_profile.php');
-    foreach (array('clear_user_settings', 'reset_default', 'logout_everywhere') as $action) {
-        expect($source)->toMatch('/\$\.post\(\x27auth_profile.php\x27, \{action: \x27' . $action . '\x27,[^}]*__csrf_magic: csrfMagicToken/');
-    }
+    $shim = file_get_contents(dirname(__DIR__, 4) . '/auth_profile.php');
+    $template = file_get_contents(dirname(__DIR__, 4) . '/templates/identity_access/account_profile.html.twig');
+    expect($shim)->toContain("LegacyPageForwarder::run(\$kernel, __DIR__, 'app.php/account/profile/legacy');")
+        ->and($template)->toContain("csrf_token('account_profile_edit')")
+        ->and($template)->toContain("csrf_token('account_profile_reset')")
+        ->and($template)->toContain("csrf_token('account_profile_logout_everywhere')");
 });
 
 test('default action never coerces arrays into executable actions', function ($query, $expected) {
