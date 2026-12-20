@@ -13,18 +13,28 @@ use Kadupul\IdentityAccess\Application\Port\AccountProfileGateway;
 use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
 use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Contract\AuthenticatedAccess;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Contract\LocalePreference;
 use Kadupul\IdentityAccess\Domain\AccountProfileRejected;
 use Kadupul\IdentityAccess\Domain\AccountProfileState;
+use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyAccountProfileGateway;
+use Kadupul\IdentityAccess\Infrastructure\Legacy\ReadOnlyDatabaseSessionHandler;
+use Kadupul\IdentityAccess\Infrastructure\Legacy\SharedSession;
 use Kadupul\Kernel;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use Kadupul\Platform\Contract\LegacyWorkerRunner;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+use Symfony\Component\Security\Csrf\CsrfTokenManager;
+use Symfony\Component\Security\Csrf\TokenGenerator\UriSafeTokenGenerator;
+use Symfony\Component\Security\Csrf\TokenStorage\NativeSessionTokenStorage;
 
 final class AccountProfileRoutesTest extends TestCase
 {
@@ -116,8 +126,10 @@ final class AccountProfileRoutesTest extends TestCase
                     ],
                 ],
                 'plugin_html' => $tab === 'notify' ? '<div class="plugin-tab">Plugin Settings</div>' : null,
+                'plugin_csrf_token' => $tab === 'notify' ? 'worker-minted-page-csrf-token' : null,
             ]);
         });
+        $gateway->method('verifyPageToken')->willReturnCallback(static fn(string $token, bool $https): bool => $https && hash_equals('worker-minted-page-csrf-token', $token));
         $gateway->method('save')->willReturnCallback(function (int $actorId, string $tab, string $fullName, string $email, array $settings): void {
             if ($email === 'bad-email') {
                 throw new AccountProfileRejected('Enter a valid Email Address.', 'email_address');
@@ -253,48 +265,98 @@ final class AccountProfileRoutesTest extends TestCase
         self::assertSame(302, $redirect->getStatusCode());
         self::assertSame('/account/profile?tab=notify', $redirect->headers->get('Location'));
 
-        // Legacy layout.js AJAX update_data requires valid session-bound page CSRF token.
-        if (session_status() === PHP_SESSION_NONE) {
-            ini_set('session.use_cookies', '0');
-            ini_set('session.cache_limiter', '');
-            ini_set('session.save_path', sys_get_temp_dir());
-            session_id('acctprofcsrf' . bin2hex(random_bytes(10)));
-            session_start();
-        }
-        $_SESSION = [];
-        try {
-            $pluginTab = $this->request('GET', '/account/profile?tab=notify');
-            self::assertSame(200, $pluginTab->getStatusCode());
-            $pluginHtml = (string) $pluginTab->getContent();
-            self::assertStringContainsString('Plugin Settings', $pluginHtml);
-            self::assertSame(1, preg_match('/<meta name="csrf-token" content="([^"]+)"/', $pluginHtml, $metaMatch));
-            $pageToken = $metaMatch[1];
+        // Legacy layout.js AJAX update_data validates the session-bound page CSRF token without starting a native PHP session in the kernel.
+        self::assertSame(PHP_SESSION_NONE, session_status());
+        $pluginTab = $this->request('GET', '/account/profile?tab=notify');
+        self::assertSame(200, $pluginTab->getStatusCode());
+        self::assertSame(PHP_SESSION_NONE, session_status());
+        self::assertSame([], $pluginTab->headers->getCookies());
+        $pluginHtml = (string) $pluginTab->getContent();
+        self::assertStringContainsString('Plugin Settings', $pluginHtml);
+        self::assertSame(1, preg_match('/<meta name="csrf-token" content="([^"]+)"/', $pluginHtml, $metaMatch));
+        $pageToken = $metaMatch[1];
+        self::assertSame('worker-minted-page-csrf-token', $pageToken);
 
-            self::assertSame(403, $this->request('POST', '/account/profile/legacy?tab=general&action=update_data', [
-                'name' => 'enable_hscroll',
-                'value' => 'on',
-            ])->getStatusCode());
+        self::assertSame(403, $this->request('POST', '/account/profile/legacy?tab=general&action=update_data', [
+            'name' => 'enable_hscroll',
+            'value' => 'on',
+        ])->getStatusCode());
+        self::assertSame(PHP_SESSION_NONE, session_status());
 
-            $ajaxOk = $this->request(
-                'POST',
-                '/account/profile/legacy?tab=general&action=update_data',
-                ['name' => 'enable_hscroll', 'value' => 'on'],
-                [],
-                ['HTTP_X_CSRF_TOKEN' => $pageToken],
-            );
-            self::assertSame(204, $ajaxOk->getStatusCode());
-            self::assertSame([[19, 'general', 'enable_hscroll', 'on']], $this->updates);
-        } finally {
-            $_SESSION = [];
-            if (session_status() === PHP_SESSION_ACTIVE) {
-                session_destroy();
-            }
-        }
+        $ajaxOk = $this->request(
+            'POST',
+            '/account/profile/legacy?tab=general&action=update_data',
+            ['name' => 'enable_hscroll', 'value' => 'on'],
+            [],
+            ['HTTP_X_CSRF_TOKEN' => $pageToken],
+        );
+        self::assertSame(204, $ajaxOk->getStatusCode());
+        self::assertSame(PHP_SESSION_NONE, session_status());
+        self::assertSame([], $ajaxOk->headers->getCookies());
+        self::assertSame([[19, 'general', 'enable_hscroll', 'on']], $this->updates);
 
         $this->preferredLocale = 'fr-FR';
         $fr = $this->request('GET', '/account/profile', [], ['Cacti' => 'test-session-cookie-value-123456']);
         self::assertSame(200, $fr->getStatusCode());
         self::assertStringContainsString('Modifier le profil', (string) $fr->getContent());
+    }
+
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testGatewayVerifiesRandomizedPageTokensFromSharedSessionWithoutLeavingSessionActive(): void
+    {
+        $saveDir = (string) realpath(sys_get_temp_dir()) . '/acct-prof-sess-' . bin2hex(random_bytes(8));
+        self::assertTrue(mkdir($saveDir, 0700));
+        try {
+            session_save_path($saveDir);
+            session_name('Cacti');
+            session_start(['use_cookies' => false]);
+            $sid = session_id();
+            $_SESSION = ['cacti_cwd' => '/srv/kadupul', 'sess_user_id' => 19];
+            $mintManager = new CsrfTokenManager(new UriSafeTokenGenerator(), new NativeSessionTokenStorage(), 'https-');
+            $randomizedHttpsToken = $mintManager->getToken('kadupul_page')->getValue();
+            session_write_close();
+
+            self::assertSame(PHP_SESSION_NONE, session_status());
+
+            $_COOKIE = ['Cacti' => $sid];
+            $requests = new RequestStack();
+            $requests->push(Request::create('https://example.test/account/profile/legacy', 'POST', [], $_COOKIE, [], ['HTTPS' => 'on']));
+
+            $pdo = new \PDO('sqlite::memory:');
+            $pdo->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
+            $pdo->exec("INSERT INTO settings VALUES ('force_https', 'on')");
+            $db = $this->createStub(DatabaseConnection::class);
+            $db->method('get')->willReturn($pdo);
+
+            $cfg = $this->createStub(LegacyConfiguration::class);
+            $cfg->method('values')->willReturn([
+                'session_name' => 'Cacti',
+                'database_sessions' => false,
+                'url_path' => '/',
+                'cookie_domain' => '',
+                'root' => '/srv/kadupul',
+            ]);
+
+            $shared = new SharedSession($requests, $cfg, new ReadOnlyDatabaseSessionHandler($db), $db);
+            $realGateway = new LegacyAccountProfileGateway(
+                $this->createStub(LegacyWorkerRunner::class),
+                $this->createStub(AuditTrail::class),
+                $shared,
+            );
+
+            self::assertTrue($realGateway->verifyPageToken($randomizedHttpsToken, true));
+            self::assertSame(PHP_SESSION_NONE, session_status());
+            self::assertFalse($realGateway->verifyPageToken($randomizedHttpsToken, false));
+            self::assertFalse($realGateway->verifyPageToken('wrong-token', true));
+            self::assertSame(PHP_SESSION_NONE, session_status());
+        } finally {
+            $_COOKIE = [];
+            foreach (glob($saveDir . '/*') ?: [] as $file) {
+                unlink($file);
+            }
+            rmdir($saveDir);
+        }
     }
 
     /**

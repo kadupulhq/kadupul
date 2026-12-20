@@ -282,7 +282,13 @@ try {
         }
 
         $pluginHtml = null;
+        $pluginCsrfToken = null;
         if ($currentTab !== 'general') {
+            if ($workerSessionOpen) {
+                require_once __DIR__ . '/../include/csrf.php';
+                $_SERVER['HTTPS'] = !empty($payload['https']) ? 'on' : 'off';
+                $pluginCsrfToken = kadupul_csrf_token();
+            }
             ob_start();
             api_plugin_hook_function('auth_profile_run_action', $currentTab);
             $pluginHtml = (string) ob_get_clean();
@@ -301,6 +307,7 @@ try {
             'is_local_account' => (int) ($userRow['realm'] ?? 0) === 0,
             'sections' => $sections,
             'plugin_html' => $pluginHtml,
+            'plugin_csrf_token' => $pluginCsrfToken,
         ];
     } elseif ($command['action'] === 'save') {
         $settings_user = is_array($settings_user ?? null) ? $settings_user : [];
@@ -427,7 +434,9 @@ try {
 }
 
 if ($workerSessionOpen && session_status() === PHP_SESSION_ACTIVE) {
-    unset($_SESSION['sess_user_language'], $_SESSION['sess_user_config_array'], $_SESSION['selected_theme']);
+    if ($command['action'] !== 'find') {
+        unset($_SESSION['sess_user_language'], $_SESSION['sess_user_config_array'], $_SESSION['selected_theme']);
+    }
     session_write_close();
 }
 

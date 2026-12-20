@@ -10,7 +10,9 @@ SPDX-License-Identifier: GPL-2.0-or-later
     {% if state.pluginHtml is not null and state.pluginHtml != '' %}
         {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Validated installation root for plugin-rendered links and forms. #}
         <base href="{{ installation_path('') }}">
-        <meta name="csrf-token" content="{{ csrf_token('kadupul_page') }}">
+        {% if state.pluginCsrfToken is not null and state.pluginCsrfToken != '' %}
+            <meta name="csrf-token" content="{{ state.pluginCsrfToken }}">
+        {% endif %}
         <script src="{{ asset('include/csrf.js', 'legacy') }}"></script>
     {% endif %}
 {% endblock %}

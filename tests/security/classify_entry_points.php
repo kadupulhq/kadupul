@@ -2657,8 +2657,8 @@ const VOTER_ROUTE_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Controller/TemplateExportController.php' => '51a06000fbfd7677e50e9cefff0e9ea5fc34f6bb5c930cd04f76f71c4e71837f',
     'src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php' => '2ac1e93ccdd3f738718bf4342985ce720060c24bb23282838a1958f49b4d3275',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyTemplateExchangeController.php' => '664cdfd91e50ae6cbdbd700bb910a51fc5c0dc8396cd64ecd7ad0568db3bcc86',
-    'src/IdentityAccess/Infrastructure/Symfony/Controller/AccountProfileController.php' => '50c17cdd63376077cdb086c8a63623283abd9520e3ac3f6cc652202ad6ad1bb4',
-    'src/IdentityAccess/Infrastructure/Symfony/Controller/LegacyAccountProfileController.php' => '6d06f195b35dade871900547d5034955878beca76715cb13eb0459aacf793f13',
+    'src/IdentityAccess/Infrastructure/Symfony/Controller/AccountProfileController.php' => 'da01f51c851e26056feadd3dcb96bbccbbe4e7fd8aff44d1da392e44a44e7849',
+    'src/IdentityAccess/Infrastructure/Symfony/Controller/LegacyAccountProfileController.php' => '0675397d413a6e2ce1b5e4446ceb74581e931e5364c4501530168f521125a3b5',
 ];
 
 function voter_routes_reviewed(string $root): bool

@@ -17,8 +17,6 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Symfony\Component\Security\Csrf\CsrfToken;
-use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -27,7 +25,6 @@ final readonly class LegacyAccountProfileController
 {
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     private const string DOMAIN = 'account_profile';
-    private const string PAGE_CSRF_ID = 'kadupul_page';
 
     #[Route('/account/profile/legacy', name: 'account_profile_legacy', methods: ['GET', 'HEAD', 'POST'])]
     #[IsGranted('KADUPUL_REALM_20')]
@@ -36,7 +33,6 @@ final readonly class LegacyAccountProfileController
         #[CurrentUser]
         ?SessionIdentity $user,
         AccountProfileGateway $gateway,
-        CsrfTokenManagerInterface $csrf,
         UrlGeneratorInterface $urls,
         TranslatorInterface $translator,
     ): Response {
@@ -62,7 +58,7 @@ final readonly class LegacyAccountProfileController
             }
 
             $token = self::submittedPageToken($request, $post);
-            if ($token === null || !$csrf->isTokenValid(new CsrfToken(self::PAGE_CSRF_ID, $token))) {
+            if ($token === null || !$gateway->verifyPageToken($token, $request->isSecure())) {
                 return new Response($translator->trans('The form token is invalid. Reload the page and try again.', [], self::DOMAIN), 403, self::HEADERS);
             }
 

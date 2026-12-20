@@ -58,7 +58,7 @@ final readonly class AccountProfileController
         $tab = $rawTab !== '' ? $rawTab : 'general';
 
         try {
-            $state = $gateway->find($user->actor->id, $tab);
+            $state = $gateway->find($user->actor->id, $tab, $request->isSecure());
         } catch (\Throwable) {
             return new Response($translator->trans(self::UNAVAILABLE, [], self::DOMAIN), 503, self::HEADERS + ['Retry-After' => '30']);
         }

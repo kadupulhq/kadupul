@@ -13,7 +13,9 @@ use Kadupul\IdentityAccess\Domain\AccountProfileState;
 
 interface AccountProfileGateway
 {
-    public function find(int $actorId, string $tab = 'general'): AccountProfileState;
+    public function find(int $actorId, string $tab = 'general', bool $https = false): AccountProfileState;
+
+    public function verifyPageToken(string $token, bool $https = false): bool;
 
     /**
      * @param array<string, string> $settings

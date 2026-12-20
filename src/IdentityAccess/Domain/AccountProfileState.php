@@ -45,6 +45,7 @@ final readonly class AccountProfileState
         public bool $isLocalAccount,
         public array $sections,
         public ?string $pluginHtml,
+        public ?string $pluginCsrfToken = null,
     ) {}
 
     /** @param array<string, mixed> $payload */
@@ -136,6 +137,7 @@ final readonly class AccountProfileState
             isLocalAccount: (bool) ($payload['is_local_account'] ?? false),
             sections: $sections,
             pluginHtml: is_string($payload['plugin_html'] ?? null) ? $payload['plugin_html'] : null,
+            pluginCsrfToken: is_string($payload['plugin_csrf_token'] ?? null) && $payload['plugin_csrf_token'] !== '' ? $payload['plugin_csrf_token'] : null,
         );
     }
 }
