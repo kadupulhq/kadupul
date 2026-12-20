@@ -4,8 +4,20 @@
     "symfony": "app.php/about/legacy"
   },
   {
+    "legacy": "aggregate_graphs.php",
+    "symfony": "app.php/management/aggregate-graphs/legacy"
+  },
+  {
     "legacy": "aggregate_templates.php",
     "symfony": "app.php/templates/aggregates/legacy"
+  },
+  {
+    "legacy": "auth_profile.php",
+    "symfony": "app.php/account/profile/legacy"
+  },
+  {
+    "legacy": "automation_graph_rules.php",
+    "symfony": "app.php/automation/graph-rules/legacy"
   },
   {
     "legacy": "automation_networks.php",
@@ -22,6 +34,10 @@
   {
     "legacy": "automation_templates.php",
     "symfony": "app.php/automation/templates/legacy"
+  },
+  {
+    "legacy": "automation_tree_rules.php",
+    "symfony": "app.php/automation/tree-rules/legacy"
   },
   {
     "legacy": "cdef.php",
@@ -64,12 +80,28 @@
     "symfony": "app.php/graphing/data-source-profiles/legacy"
   },
   {
+    "legacy": "data_sources.php",
+    "symfony": "app.php/management/data-sources/legacy"
+  },
+  {
+    "legacy": "data_templates.php",
+    "symfony": "app.php/templates/data-sources/legacy"
+  },
+  {
     "legacy": "gprint_presets.php",
     "symfony": "app.php/graphing/gprint-presets/legacy"
   },
   {
     "legacy": "graph_templates.php",
     "symfony": "app.php/templates/graphs/legacy"
+  },
+  {
+    "legacy": "graphs.php",
+    "symfony": "app.php/management/graphs/legacy"
+  },
+  {
+    "legacy": "graphs_new.php",
+    "symfony": "app.php/graphing/create/legacy"
   },
   {
     "legacy": "help.php",
@@ -142,6 +174,22 @@
   {
     "legacy": "templates_import.php",
     "symfony": "app.php/templates/import/legacy"
+  },
+  {
+    "legacy": "tree.php",
+    "symfony": "app.php/graphing/trees/legacy"
+  },
+  {
+    "legacy": "user_admin.php",
+    "symfony": "app.php/administration/users/legacy"
+  },
+  {
+    "legacy": "user_domains.php",
+    "symfony": "app.php/administration/domains/legacy"
+  },
+  {
+    "legacy": "user_group_admin.php",
+    "symfony": "app.php/administration/user-groups/legacy"
   },
   {
     "legacy": "utilities.php",

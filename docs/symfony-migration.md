@@ -4214,3 +4214,45 @@ rate limiter under `var/`. It reads no session, setting or database row. See
 [the graph viewing batch record](migrations/graph-viewing-batch.md) for the
 behaviour table, the measured kernel cost and why the graph pages of the same
 batch wait for the Symfony guest authenticator.
+
+## Automation, template, graph, tree and identity console workflows
+
+All remaining console management, template, tree and identity administration
+pages now execute through Symfony controllers and Twig templates, reducing
+non-shim root web pages in the entry-point inventory from 27 to 13:
+
+- **Automation rules**: `automation_graph_rules.php` and
+  `automation_tree_rules.php` forward to `/automation/graph-rules/legacy` and
+  `/automation/tree-rules/legacy`, with Symfony criterion editors, live rule
+  previews and bulk confirmations gated by realm 23.
+- **Templates and trees**: `data_templates.php`,
+  `graph_templates_items.php` and `tree.php` forward to
+  `/templates/data-sources/legacy`, `/templates/graphs/items/legacy` and
+  `/graphing/trees/legacy`, serving data source template items, graph template
+  items, tree branch editors and branch ordering under realms 11, 10 and 4.
+- **Graphs, data sources and aggregates**: `aggregate_graphs.php`,
+  `data_sources.php`, `graphs.php`, `graphs_items.php` and `graphs_new.php`
+  forward to `/management/aggregate-graphs/legacy`,
+  `/management/data-sources/legacy`, `/management/graphs/legacy`,
+  `/management/graphs/items/legacy` and `/graphing/create/legacy`, serving
+  lists, editors, item editors, device graph creation and revision-checked bulk
+  actions under realms 5 and 3.
+- **Identity administration and account profile**: `user_domains.php`,
+  `user_admin.php` and `user_group_admin.php` forward to
+  `/administration/domains/legacy`, `/administration/users/legacy` and
+  `/administration/user-groups/legacy` behind the native session firewall with
+  direct-only `RealmVoter` realm 1 enforcement, masked LDAP bind secrets and
+  isolated worker persistence via `lib/user_admin.php` and
+  `lib/user_group_admin.php`. `auth_profile.php` forwards to
+  `/account/profile/legacy` behind non-guest `RealmVoter` realm 20 checks,
+  serving profile tabs, per-setting resets and Logout Everywhere while
+  preserving `kadupul_page` CSRF-validated `action=update_data` client setting
+  writes.
+
+The 13 remaining non-shim root PHP entry points are the ADR 0015 sign-in
+bootstrap scripts (`login.php`, `auth_login.php`, `logout.php`,
+`auth_changepassword.php`), the guest-capable graph viewing and media entry
+points (`graph_view.php`, `graph.php`, `graph_realtime.php`, `graph_image.php`,
+`graph_json.php`, `graph_xport.php`), external link content rendering
+(`link.php`), collector RPC (`remote_agent.php`) and the schema probe
+(`service_check.php`).

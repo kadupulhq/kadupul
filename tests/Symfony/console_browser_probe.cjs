@@ -25,7 +25,7 @@ async function main(input) {
         // Enter through home after the fixture invalidates the native policy
         // cache, just as an admitted viewer does before opening another page.
         assert.equal((await page.goto(`${input.base}/index.php`)).status(), 200);
-        const legacyResponse = await page.goto(`${input.base}/graphs.php`);
+        const legacyResponse = await page.goto(`${input.base}/graph_view.php?action=tree`);
         assert.equal(legacyResponse.status(), 200);
         const legacy = await page.evaluate(() => ({
             path: window.location.pathname,

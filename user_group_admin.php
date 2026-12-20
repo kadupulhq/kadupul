@@ -6,6 +6,6 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-$kernel = require __DIR__ . '/include/bootstrap_symfony.php';
-
+// Compatibility entry point only. Symfony owns authorization and every workflow.
+$kernel = require __DIR__ . '/config/bootstrap.php';
 \Kadupul\Platform\Infrastructure\Symfony\LegacyPageForwarder::run($kernel, __DIR__, 'app.php/administration/user-groups/legacy');

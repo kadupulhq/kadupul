@@ -28,6 +28,8 @@ def verify_plugin_menu(harness, check):
     status, body, _ = page(session, PAGE)
     check(status == 200 and not any('menu_parity' in href for href, _ in menu_items(body)),
           'Twig menu has no plugin entries before the plugin is enabled')
+    link_id = 15000991
+    link_realm = 10000 + link_id
     try:
         for operation in ('--install', '--enable'):
             result = harness.php('cli/plugin_manage.php', '--plugin=menu_parity', operation)
@@ -35,7 +37,11 @@ def verify_plugin_menu(harness, check):
         realm = int(harness.sql("SELECT id + 100 FROM plugin_realms WHERE plugin='menu_parity'").strip())
         check(harness.sql("SELECT COUNT(*) FROM plugin_hooks WHERE name='menu_parity' AND hook='config_arrays' AND status=1").strip() == '1',
               'config_arrays registered through the native plugin API')
-        harness.sql(f'REPLACE INTO user_auth_realm (user_id, realm_id) VALUES ({user}, {realm})')
+        harness.sql(
+            f"REPLACE INTO external_links (id, sortorder, enabled, contentfile, title, style, extendedstyle) "
+            f"VALUES ({link_id}, 1, 'on', 'index.html', 'Owned HTTP Tab', 'TAB', '');"
+            f'REPLACE INTO user_auth_realm (user_id, realm_id) VALUES ({user}, {realm}), ({user}, {link_realm});'
+        )
 
         status, body, _ = page(session, PAGE)
         items = menu_items(body)
@@ -44,9 +50,9 @@ def verify_plugin_menu(harness, check):
         check(('/plugins/menu_parity/parity_tools.php?action=list', 'Parity Tools') in items,
               'plugin section and query path render in the Twig menu')
         check('Parity &lt;Checks&gt;' in body and 'Parity <Checks>' not in body, 'plugin menu label is escaped as text')
-        status, body, _ = page(session, '/auth_profile.php')
+        status, body, _ = page(session, f'/link.php?id={link_id}')
         check(status == 200 and verify_page_head(body, True) and 'parity_tools.php?action=list' in body,
-              'installed general page head with a plugin user menu names its logo and presents its menu table: /auth_profile.php')
+              'installed general page head with a plugin user menu names its logo and presents its menu table: /link.php')
         check(not any('parity.example.invalid' in href or 'unregistered' in href or 'EXTERNAL' in href for href, _ in items),
               'absolute, external and realm-less plugin menu entries are dropped')
 
@@ -55,5 +61,9 @@ def verify_plugin_menu(harness, check):
         check(status == 200 and not any('menu_parity' in href for href, _ in menu_items(body)),
               'revoking plugin realm id + 100 hides its menu entries')
     finally:
-        harness.sql("DELETE FROM user_auth_realm WHERE realm_id IN (SELECT id + 100 FROM plugin_realms WHERE plugin='menu_parity')")
+        harness.sql(
+            f'DELETE FROM user_auth_realm WHERE realm_id={link_realm} '
+            "OR realm_id IN (SELECT id + 100 FROM plugin_realms WHERE plugin='menu_parity');"
+            f'DELETE FROM external_links WHERE id={link_id};'
+        )
         harness.php('cli/plugin_manage.php', '--plugin=menu_parity', '--uninstall')

@@ -6,7 +6,6 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-require_once __DIR__ . '/include/vendor/autoload.php';
-
-$kernel = $kernel ?? null;
+// Compatibility entry point only. Symfony owns authorization and every workflow.
+$kernel = require __DIR__ . '/config/bootstrap.php';
 \Kadupul\Platform\Infrastructure\Symfony\LegacyPageForwarder::run($kernel, __DIR__, 'app.php/graphing/create/legacy');

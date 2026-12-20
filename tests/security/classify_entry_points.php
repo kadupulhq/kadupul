@@ -2362,7 +2362,7 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => '9d4505b0b4a38a65db363b4523a4013080b033ed1296eace7a257dc204890a93',
+    'config/packages/framework.yaml' => '04afa489a07351c9f6082ee49f671430cf2fcbfe7163763ffa22b1bb9430abb0',
     'config/packages/security.yaml' => 'de92d826d9c515742de74a90b58975dacfba2e05e310709f2517470671c4057a',
     'config/routes.yaml' => '769caeaa867b184cb918e4a20bf4563b42f0c3115d7bdf4293f48ce27c662eb6',
     'src/Kernel.php' => '06d4d69cc5d4ed412a706bf7987eb8b6ce2d75853a1d9fc306fe6498cab0f477',
@@ -2372,7 +2372,7 @@ const NATIVE_SESSION_FIREWALL_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Controller/AboutController.php' => '1d37faf43b29a69b37b2059ff0e593f10784f1b85308a238293ecfe2cddbaac6',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php' => '7085680d76b359c646c97123aa78258117cb28347a7198faba1f86d8d1e93821',
     'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionAuthenticator.php' => 'd65b96677759fb1a70f40e03b858a34396140b7344e554ef841cf7baf1020cc3',
-    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '907612ea31ccaaea2963645c48fe2182305dad11e3da093db3e45ac3894b5b6d',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => 'bd25d31b15e1c5a273f393a24abf2d0bf64b2685c7b07b52474d2eefdb974d36',
     'src/IdentityAccess/Infrastructure/Symfony/Security/RequestAuthenticationReset.php' => 'eb8b57257e4f913f9e7da76f9503d293c1776ff5f13d98841eeed525ad386f67',
     'src/IdentityAccess/Infrastructure/Symfony/Security/SessionIdentity.php' => '637fdf94d39497981f51144dd71ea4638830e036afd4723fd482e175070cf331',
     'src/IdentityAccess/Contract/AccessAttribute.php' => '2f1f311eb007c611f0e9a7bcafec7056ee2d35d0fc9dcbf1ee9138ca5c053e0d',
@@ -2637,6 +2637,10 @@ const VOTER_ROUTES = [
     'platform_package_import_confirm' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php', '/templates/packages/confirm', 'ConsoleAccess realm 8 + realm 17 (voter); CSRF before mutation', 'confirm'],
     'platform_package_import_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyTemplateExchangeController.php', '/templates/packages/legacy', 'ConsoleAccess realm 8 + realm 17 (voter); never mutates', '__invoke'],
     'platform_package_diff' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php', '/templates/packages/diff', 'ConsoleAccess realm 8 + realm 17 (voter); read-only, own staged upload', 'diff'],
+    'account_profile' => ['src/IdentityAccess/Infrastructure/Symfony/Controller/AccountProfileController.php', '/account/profile', 'AuthenticatedAccess non-guest + realm 20 (voter); CSRF before mutation', 'edit'],
+    'account_profile_reset' => ['src/IdentityAccess/Infrastructure/Symfony/Controller/AccountProfileController.php', '/account/profile/reset', 'AuthenticatedAccess non-guest + realm 20 (voter); CSRF before mutation', 'reset'],
+    'account_profile_logout_everywhere' => ['src/IdentityAccess/Infrastructure/Symfony/Controller/AccountProfileController.php', '/account/profile/logout-everywhere', 'AuthenticatedAccess non-guest + realm 20 (voter); CSRF before session revocation', 'logoutEverywhere'],
+    'account_profile_legacy' => ['src/IdentityAccess/Infrastructure/Symfony/Controller/LegacyAccountProfileController.php', '/account/profile/legacy', 'AuthenticatedAccess non-guest + realm 20 (voter); CSRF before update_data mutation', '__invoke'],
 ];
 
 const VOTER_ROUTE_SOURCES = [
@@ -2653,6 +2657,8 @@ const VOTER_ROUTE_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Controller/TemplateExportController.php' => '51a06000fbfd7677e50e9cefff0e9ea5fc34f6bb5c930cd04f76f71c4e71837f',
     'src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php' => '2ac1e93ccdd3f738718bf4342985ce720060c24bb23282838a1958f49b4d3275',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyTemplateExchangeController.php' => '664cdfd91e50ae6cbdbd700bb910a51fc5c0dc8396cd64ecd7ad0568db3bcc86',
+    'src/IdentityAccess/Infrastructure/Symfony/Controller/AccountProfileController.php' => '8833912386160e0230315543e1e07e69d07e21252deaa8cda0c57689093787f7',
+    'src/IdentityAccess/Infrastructure/Symfony/Controller/LegacyAccountProfileController.php' => '6d06f195b35dade871900547d5034955878beca76715cb13eb0459aacf793f13',
 ];
 
 function voter_routes_reviewed(string $root): bool
@@ -4798,7 +4804,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'sources' => [
             'src/Extensions/Infrastructure/Symfony/SecurityPluginManagementAccess.php' => 'f5655ee0704fe7785d8175d31518db6643423a277ffa58c337b3cad273f3008c',
             'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
-            'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '907612ea31ccaaea2963645c48fe2182305dad11e3da093db3e45ac3894b5b6d',
+            'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => 'bd25d31b15e1c5a273f393a24abf2d0bf64b2685c7b07b52474d2eefdb974d36',
         ],
     ],
     '/utilities/rrd-check' => [

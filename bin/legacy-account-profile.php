@@ -17,8 +17,7 @@ if (PHP_SAPI !== 'cli') {
 
 const ACCOUNT_PROFILE_MARKER = 'KADUPUL_ACCOUNT_PROFILE_RESULT';
 
-$root = dirname(__DIR__);
-require_once $root . '/bin/worker-io.php';
+require_once __DIR__ . '/../bin/worker-io.php';
 
 try {
     $rawInput = kadupul_worker_read_stdin(131_072);
@@ -45,9 +44,9 @@ if ($useMain) {
 
 $no_http_headers = true;
 ob_start();
-require $root . '/include/global.php';
-require_once $root . '/lib/auth.php';
-require_once $root . '/lib/auth_profile.php';
+require __DIR__ . '/../include/global.php';
+require_once __DIR__ . '/../lib/auth.php';
+require_once __DIR__ . '/../lib/auth_profile.php';
 
 if ($useMain && isset($rdatabase_hostname) && $rdatabase_hostname !== '' && ($config['poller_id'] ?? 1) > 1) {
     $remote = db_connect_real(
