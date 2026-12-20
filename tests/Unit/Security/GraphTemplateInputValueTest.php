@@ -145,7 +145,7 @@ function save_graph_inputs(array $request, ?array $inputs = null): array
     Fixture::$rows = array(array('id' => 101), array('id' => 102));
     $input_template_id = 2;
     $input_list = $inputs ?? array(array('id' => 7, 'column_name' => 'alpha'), array('id' => 8, 'column_name' => 'line_width'));
-    $source = file_get_contents(dirname(__DIR__, 3) . '/graphs.php');
+    $source = file_get_contents(dirname(__DIR__, 3) . '/lib/graphs.php');
     eval('namespace ' . __NAMESPACE__ . '; if (' . test_php_block_source($source, "isset_request_var('save_component_input'))", '$input_template_id = 0;') . ';'); // nosemgrep: php.lang.security.eval-use.eval-use
 
     return Fixture::$writes;

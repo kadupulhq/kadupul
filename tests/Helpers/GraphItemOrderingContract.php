@@ -15,8 +15,8 @@ abstract class GraphItemOrderingContract extends TestCase
     public function testOrderingUsesRealSqlAndKeepsOtherScopesUnchanged(string $scenario): void
     {
         $state = $this->runNative($scenario);
-        if (str_starts_with($scenario, 'templates-') && !str_contains($scenario, 'save')) {
-            // The Symfony editor moves graph template items through its worker; the old page refuses the move and reads or writes nothing.
+        if (str_starts_with($scenario, 'templates-')) {
+            // The Symfony editor moves and saves graph template items through its worker; the old page refuses POSTs and reads or writes nothing.
             self::assertSame(409, $state['status']);
             self::assertSame('This Graph Template form has expired. Open Graph Templates again and use the editor.', $state['output']);
             self::assertSame(array(), $state['queries']);
@@ -108,7 +108,7 @@ abstract class GraphItemOrderingContract extends TestCase
         foreach (array('include/auth.php', 'lib/api_data_source.php', 'lib/template.php', 'lib/utility.php', 'lib/poller.php') as $stub) {
             file_put_contents($directory . '/' . $stub, '<?php');
         }
-        foreach (array('graph_templates_items.php', 'graphs_items.php', 'lib/graph_item_editor.php') as $source) {
+        foreach (array('lib/graph_item_editor.php') as $source) {
             copy($root . '/' . $source, $directory . '/' . $source);
         }
         $coverage = $this->getTestResultObject()->getCodeCoverage();

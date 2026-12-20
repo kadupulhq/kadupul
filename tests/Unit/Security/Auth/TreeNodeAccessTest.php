@@ -34,7 +34,7 @@ $functions = array(
         'set_host_sort_type',
         'set_branch_sort_type',
     ),
-    'graphs.php' => array('add_tree_names_to_actions_array'),
+    'lib/graphs.php' => array('add_tree_names_to_actions_array', 'api_graph_place_on_tree'),
 );
 foreach ($functions as $file => $names) {
     $source = file_get_contents($root . '/' . $file);
@@ -190,9 +190,7 @@ function place_graphs(int $tree_id, int $branch): array
 {
     $GLOBALS['tree_node_access_placed'] = array();
     $GLOBALS['tree_node_access_request'] = array('drp_action' => 'tr_' . $tree_id, 'tree_id' => $tree_id, 'tree_item_id' => $branch);
-    $selected_items = array(100, 101);
-    $source = file_get_contents(dirname(__DIR__, 4) . '/graphs.php');
-    eval('namespace ' . __NAMESPACE__ . '; if (' . test_php_block_source($source, "preg_match('/^tr_([0-9]+)$/', get_request_var('drp_action'), \$matches))") . ';');
+    api_graph_place_on_tree(array(100, 101));
 
     return $GLOBALS['tree_node_access_placed'];
 }

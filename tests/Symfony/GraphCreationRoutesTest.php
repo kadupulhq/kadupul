@@ -1,0 +1,213 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+namespace Kadupul\Tests;
+
+use Kadupul\Graphing\Application\Port\AggregateTemplateEditorAccess;
+use Kadupul\Graphing\Application\Port\GraphCreationGateway;
+use Kadupul\Graphing\Application\Query\AggregateTemplateAccessDenied;
+use Kadupul\Graphing\Domain\GraphCreationPreference;
+use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
+use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
+use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\ConsoleAccess;
+use Kadupul\Kernel;
+use Kadupul\Platform\Contract\DatabaseConnection;
+use Kadupul\Platform\Contract\LegacyConfiguration;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+final class GraphCreationRoutesTest extends TestCase
+{
+    private Kernel $kernel;
+    private ?Actor $actor;
+    private bool $denied = false;
+    private bool $requirePrompt = false;
+    /** @var list<array{int, list<int>, array<int, array{graph_type_id: int, indexes: list<string>}>, array<string, string>, bool}> */
+    private array $creations = [];
+    /** @var list<array{int, int}> */
+    private array $reloads = [];
+    /** @var list<GraphCreationPreference> */
+    private array $preferences = [];
+
+    protected function setUp(): void
+    {
+        $this->kernel = new Kernel('test', true);
+        $this->kernel->boot();
+        $container = $this->kernel->getContainer()->get('test.service_container');
+        $this->actor = new Actor(42, 'operator');
+
+        $console = new class (fn(): ?Actor => $this->actor) implements AuthenticatedSession, ConsoleAccess {
+            /** @param \Closure(): ?Actor $actor */
+            public function __construct(private readonly \Closure $actor) {}
+
+            public function consoleActor(): ?Actor
+            {
+                return ($this->actor)();
+            }
+
+            public function canManageDevices(Actor $actor): bool
+            {
+                return true;
+            }
+        };
+        $container->set(ConsoleAccess::class, $console);
+
+        $realms = $this->createMock(RealmAccessChecker::class);
+        $realms->method('hasRealm')->willReturnCallback(fn(int $actor, int $realm): bool => !$this->denied && $actor === 42 && in_array($realm, [5, 8], true));
+        $container->set(RealmAccessChecker::class, $realms);
+
+        $access = $this->createMock(AggregateTemplateEditorAccess::class);
+        $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
+            $this->actor === null => throw new AggregateTemplateAccessDenied(true),
+            $this->denied => throw new AggregateTemplateAccessDenied(false),
+            default => $this->actor,
+        });
+        $container->set(AggregateTemplateEditorAccess::class, $access);
+
+        $gateway = $this->createMock(GraphCreationGateway::class);
+        $gateway->method('catalog')->willReturn([
+            'header' => 'New Graphs for [ Core <script> ] (10.0.0.1)',
+            'host_id' => 12,
+            'graph_type' => -2,
+            'filter' => '',
+            'rows' => -1,
+            'effective_rows' => 25,
+            'devices' => [['id' => 0, 'name' => 'None'], ['id' => 12, 'name' => 'Core (10.0.0.1)']],
+            'graph_types' => [['id' => -2, 'name' => 'All'], ['id' => -1, 'name' => 'Graph Template Based'], ['id' => 1, 'name' => 'SNMP - Interface Statistics']],
+            'available_templates' => [['id' => 5, 'name' => 'Unix - Ping Latency']],
+            'host_templates' => [['id' => 4, 'name' => 'CPU Usage <img src=x>', 'created' => false]],
+            'data_queries' => [
+                [
+                    'id' => 1,
+                    'name' => 'SNMP - Interface Statistics',
+                    'xml_error' => false,
+                    'columns' => [['key' => 'ifDescr', 'label' => 'Description']],
+                    'rows' => [['encoded_index' => '0123456789abcdef0123456789abcdef', 'cells' => ['eth0 <b>'], 'created' => false]],
+                    'page' => 1,
+                    'has_next' => false,
+                    'graph_types' => [['id' => 13, 'name' => 'In/Out Bits'], ['id' => 14, 'name' => 'In/Out Bytes']],
+                    'selected_graph_type' => 13,
+                ],
+            ],
+        ]);
+        $gateway->method('create')->willReturnCallback(function (int $actorId, int $hostId, array $templateIds, array $queries, array $overrides, bool $overridesSubmitted): array {
+            $this->creations[] = [$hostId, $templateIds, $queries, $overrides, $overridesSubmitted];
+            if ($this->requirePrompt && !$overridesSubmitted) {
+                return [
+                    'created' => 0,
+                    'prompts' => [['key' => 'g_0_5_title', 'label' => 'Graph Title', 'value' => 'Custom Ping']],
+                ];
+            }
+
+            return ['created' => 2, 'prompts' => []];
+        });
+        $gateway->method('reloadQuery')->willReturnCallback(function (int $actorId, int $hostId, int $queryId): void {
+            $this->reloads[] = [$hostId, $queryId];
+        });
+        $gateway->method('savePreference')->willReturnCallback(function (int $actorId, GraphCreationPreference $pref): void {
+            $this->preferences[] = $pref;
+        });
+        $container->set(GraphCreationGateway::class, $gateway);
+
+        $configuration = $this->createMock(LegacyConfiguration::class);
+        $configuration->method('values')->willReturn(['collector_id' => 1, 'url_path' => '/']);
+        $container->set(LegacyConfiguration::class, $configuration);
+
+        $pdo = new \PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT)');
+        $pdo->exec('CREATE TABLE settings_user (user_id INTEGER, name TEXT, value TEXT)');
+        $database = $this->createStub(DatabaseConnection::class);
+        $database->method('get')->willReturn($pdo);
+        $container->set(DatabaseConnection::class, $database);
+    }
+
+    protected function tearDown(): void
+    {
+        $this->kernel->shutdown();
+    }
+
+    public function testCatalogEscapesContentAndSupportsTwoStepCreationReloadAndPreferences(): void
+    {
+        $get = $this->request('GET', '/graphing/create?host_id=12');
+        self::assertSame(200, $get->getStatusCode());
+        $html = (string) $get->getContent();
+        self::assertStringContainsString('Core &lt;script&gt;', $html);
+        self::assertStringContainsString('eth0 &lt;b&gt;', $html);
+
+        preg_match('/action="\/graphing\/create\?host_id=12">\s*<input type="hidden" name="_token" value="([^"]+)"/', $html, $createToken);
+        self::assertNotEmpty($createToken[1] ?? '');
+
+        $this->requirePrompt = true;
+        $step1 = $this->request('POST', '/graphing/create?host_id=12', [
+            '_token' => $createToken[1],
+            'host_id' => '12',
+            'cg_g' => '5',
+            'queries' => ['1' => ['0123456789abcdef0123456789abcdef']],
+            'sgg' => ['1' => '13'],
+        ]);
+        self::assertSame(200, $step1->getStatusCode());
+        self::assertStringContainsString('override_g_0_5_title', (string) $step1->getContent());
+
+        $step2 = $this->request('POST', '/graphing/create', [
+            '_token' => $createToken[1],
+            'host_id' => '12',
+            'overrides_submitted' => '1',
+            'templates' => ['5'],
+            'overrides' => ['g_0_5_title' => 'Ping Router'],
+        ]);
+        self::assertSame(303, $step2->getStatusCode());
+        self::assertSame('/graphing/create?host_id=12&created=2', $step2->headers->get('Location'));
+
+        preg_match('/action="\/graphing\/create\/reload"[^>]*>\s*<input type="hidden" name="_token" value="([^"]+)"/', $html, $reloadToken);
+        $reload = $this->request('POST', '/graphing/create/reload', [
+            '_token' => $reloadToken[1],
+            'host_id' => '12',
+            'query_id' => '1',
+        ]);
+        self::assertSame(303, $reload->getStatusCode());
+        self::assertSame([[12, 1]], $this->reloads);
+
+        preg_match('/action="\/graphing\/create\/preferences"[^>]*>\s*<input type="hidden" name="_token" value="([^"]+)"/', $html, $prefToken);
+        $pref = $this->request('POST', '/graphing/create/preferences', [
+            '_token' => $prefToken[1],
+            'kind' => 'filters',
+            'host_id' => '12',
+            'rows' => '25',
+            'graph_type' => '-1',
+        ]);
+        self::assertSame(303, $pref->getStatusCode());
+        self::assertCount(1, $this->preferences);
+    }
+
+    public function testLegacyGraphsNewRedirectsGetAndRefusesPostWith409(): void
+    {
+        $redir = $this->request('GET', '/graphing/create/legacy?host_id=12&graph_type=-1');
+        self::assertSame(302, $redir->getStatusCode());
+        self::assertSame('/graphing/create?host_id=12&graph_type=-1', $redir->headers->get('Location'));
+
+        $clear = $this->request('GET', '/graphing/create/legacy?clear=true&filter=eth');
+        self::assertSame(302, $clear->getStatusCode());
+        self::assertSame('/graphing/create', $clear->headers->get('Location'));
+
+        self::assertSame(409, $this->request('POST', '/graphing/create/legacy')->getStatusCode());
+    }
+
+    /** @param array<string, mixed> $post */
+    private function request(string $method, string $uri, array $post = []): Response
+    {
+        $server = ['HTTP_HOST' => 'localhost'];
+        if ($method === 'POST') {
+            $server['HTTP_ORIGIN'] = 'http://localhost';
+        }
+
+        return $this->kernel->handle(Request::create($uri, $method, $post, [], [], $server));
+    }
+}

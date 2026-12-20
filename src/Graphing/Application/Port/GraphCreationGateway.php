@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+namespace Kadupul\Graphing\Application\Port;
+
+use Kadupul\Graphing\Domain\GraphCreationPreference;
+
+interface GraphCreationGateway
+{
+    /**
+     * @param array<int, int> $queryPages
+     * @return array<string, mixed>
+     */
+    public function catalog(int $actorId, ?int $hostId, ?int $graphType, string $filter, int $rows, array $queryPages = []): array;
+
+    /**
+     * @param list<int> $templateIds
+     * @param array<int, array{graph_type_id: int, indexes: list<string>}> $queries
+     * @param array<string, string> $overrides
+     * @return array{created: int, prompts: list<array{key: string, label: string, value: string}>}
+     */
+    public function create(int $actorId, int $hostId, array $templateIds, array $queries, array $overrides = [], bool $overridesSubmitted = false): array;
+
+    public function reloadQuery(int $actorId, int $hostId, int $queryId): void;
+
+    public function savePreference(int $actorId, GraphCreationPreference $preference): void;
+}

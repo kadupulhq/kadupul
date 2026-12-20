@@ -1,0 +1,47 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'graph' %}
+{% block title %}{{ 'Confirm Graph Action'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+    <p><a href="{{ path('graph_list') }}">{{ 'Back to Graphs'|trans }}</a></p>
+    <h1>{{ 'Confirm Graph Action'|trans }}</h1>
+
+    <ul>
+        {% for item in items %}
+            <li>{{ item.title }} (#{{ item.id }})</li>
+        {% endfor %}
+    </ul>
+
+    {% if operation == 'delete' and referencedDataSources is not empty %}
+        <section>
+            <h2>{{ 'Referenced Data Sources'|trans }}</h2>
+            <ul>
+                {% for dsName in referencedDataSources %}
+                    <li>{{ dsName }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {% for child in form %}
+            {% if child.vars.name not in ['_token', 'selection', 'revisions'] %}
+                {{ form_row(child) }}
+            {% endif %}
+        {% endfor %}
+        {{ form_widget(form.selection) }}
+        {{ form_widget(form.revisions) }}
+        <p>
+            <button type="submit">{{ 'Continue'|trans }}</button>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+            <a href="{{ path('graph_list') }}">{{ 'Cancel'|trans }}</a>
+        </p>
+    {{ form_end(form) }}
+</main>
+{% endblock %}

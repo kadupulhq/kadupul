@@ -37,7 +37,7 @@ test('the production new graph save carries a non-device template to the creatio
     $root = dirname(__DIR__, 3);
     $program = 'require ' . var_export($root . '/tests/Helpers/PhpSource.php', true) . ';$root=' . var_export($root, true) . ';';
     $program .= <<<'PROBE'
-foreach (array('lib/auth.php' => array('auth_resource_id'), 'graphs_new.php' => array('graphs_new_host_is_allowed', 'host_new_graphs_save'), 'lib/template.php' => array('create_save_graph', 'create_save_graph_form_values'), 'lib/graph_template_input.php' => array('graph_template_input_column')) as $file => $functions) {
+foreach (array('lib/auth.php' => array('auth_resource_id'), 'lib/html_graph.php' => array('graphs_new_host_is_allowed', 'host_new_graphs_save'), 'lib/template.php' => array('create_save_graph', 'create_save_graph_form_values'), 'lib/graph_template_input.php' => array('graph_template_input_column')) as $file => $functions) {
     foreach ($functions as $function) { eval(test_php_function_source(file_get_contents($root . '/' . $file), $function)); }
 }
 function db_fetch_row_prepared($sql, $params) { return array('t_title' => 'on'); }
@@ -75,7 +75,7 @@ test('the production query reload still requires an authorized real device', fun
     $root = dirname(__DIR__, 3);
     $program = 'require ' . var_export($root . '/tests/Helpers/PhpSource.php', true) . ';$root=' . var_export($root, true) . ';$host=' . var_export($host, true) . ';';
     $program .= <<<'PROBE'
-foreach (array('lib/auth.php' => array('auth_resource_id'), 'graphs_new.php' => array('graphs_new_host_is_allowed', 'host_reload_query')) as $file => $functions) {
+foreach (array('lib/auth.php' => array('auth_resource_id'), 'lib/html_graph.php' => array('graphs_new_host_is_allowed', 'host_reload_query')) as $file => $functions) {
     foreach ($functions as $function) { eval(test_php_function_source(file_get_contents($root . '/' . $file), $function)); }
 }
 function is_device_allowed($id) { return $id === 12; }
@@ -103,7 +103,7 @@ test('the production new graph save passes on only the fields its form offers', 
     $root = dirname(__DIR__, 3);
     $program = 'require ' . var_export($root . '/tests/Helpers/PhpSource.php', true) . ';$root=' . var_export($root, true) . ';';
     $program .= <<<'PROBE'
-foreach (array('lib/auth.php' => array('auth_resource_id'), 'graphs_new.php' => array('graphs_new_host_is_allowed', 'host_new_graphs_save'), 'lib/template.php' => array('create_save_graph', 'create_save_graph_form_values'), 'lib/graph_template_input.php' => array('graph_template_input_column')) as $file => $functions) {
+foreach (array('lib/auth.php' => array('auth_resource_id'), 'lib/html_graph.php' => array('graphs_new_host_is_allowed', 'host_new_graphs_save'), 'lib/template.php' => array('create_save_graph', 'create_save_graph_form_values'), 'lib/graph_template_input.php' => array('graph_template_input_column')) as $file => $functions) {
     foreach ($functions as $function) { eval(test_php_function_source(file_get_contents($root . '/' . $file), $function)); }
 }
 function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }

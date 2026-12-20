@@ -54,10 +54,6 @@ if (defined('UPGRADE_BOUNDARY_TEST_COVERAGE') || defined('INSTALLER_VERSION_TEST
     $coverageFilter->includeFile($coverageRoot . '/lib/installer.php');
     $coverageFilter->includeFile($coverageRoot . '/src/Platform/Infrastructure/Persistence/InstallerVersionWriter.php');
 }
-if (defined('DATA_SOURCE_CONTROLLER_TEST_COVERAGE')) {
-    foreach (array('lib/auth.php', 'lib/html_utility.php', 'data_sources.php', 'graphs.php') as $file) $coverageFilter->includeFile($coverageRoot . '/' . $file);
-}
-
 if (defined('DEVICE_ROUTE_TEST_COVERAGE')) {
     require_once $coverageRoot . '/tests/Helpers/DeviceRouteCoverageRegistration.php';
     foreach (DeviceRouteCoverageRegistration::MEASURED as $file) $coverageFilter->includeFile($coverageRoot . '/' . $file);
@@ -66,7 +62,7 @@ if (defined('DEVICE_ROUTE_TEST_COVERAGE')) {
 }
 
 if (defined('DEVICE_GRAPH_CALLER_TEST_COVERAGE')) {
-    foreach (array('lib/auth.php', 'lib/html_utility.php', 'graphs_new.php', 'host.php', 'graphs.php', 'lib/api_graph.php', 'lib/api_device.php', 'src/Inventory/Infrastructure/Legacy/LegacyDeviceSiteWriter.php') as $file) $coverageFilter->includeFile($coverageRoot . '/' . $file);
+    foreach (array('lib/auth.php', 'lib/html_utility.php', 'host.php', 'lib/api_graph.php', 'lib/api_device.php', 'src/Inventory/Infrastructure/Legacy/LegacyDeviceSiteWriter.php') as $file) $coverageFilter->includeFile($coverageRoot . '/' . $file);
 }
 
 if (defined('POLLER_RESULT_HELPERS_TEST_COVERAGE')) {
@@ -149,10 +145,6 @@ if (defined('AUTH_POLICY_TEST_COVERAGE')) {
 if (defined('GRAPH_DEVICE_CHANGE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/api_graph.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/auth.php');
-}
-if (defined('MANAGEMENT_LIST_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/graphs.php');
-    $coverageFilter->includeFile($coverageRoot . '/data_sources.php');
 }
 if (defined('GRAPH_CACHE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/graph_image.php');
@@ -321,7 +313,7 @@ if (defined('GRAPH_INPUT_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/import.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/api_graph.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html_form_template.php');
-    $coverageFilter->includeFile($coverageRoot . '/graphs.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/graphs.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/template.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');
 }
@@ -329,8 +321,7 @@ if (defined('INSTALLER_CSRF_BOOTSTRAP_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/include/csrf.php');
 }
 if (defined('DATA_SOURCE_LIMIT_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/data_sources.php');
-    $coverageFilter->includeFile($coverageRoot . '/data_templates.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/api_data_source.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/functions.php');
 }
 if (defined('DOMAINS_LOGIN_TEST_COVERAGE')) {

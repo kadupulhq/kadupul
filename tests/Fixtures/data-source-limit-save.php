@@ -160,5 +160,11 @@ register_shutdown_function(function () {
     }
     echo json_encode(array('component_writes' => $GLOBALS['component_writes'], 'component_lookups' => $GLOBALS['component_lookups'], 'saved' => $GLOBALS['saved'], 'hooks' => $GLOBALS['edit_hooks'], 'saved_all' => $GLOBALS['saved_all'] ?? array(), 'errors' => array_keys($_SESSION['sess_error_fields'] ?? array())));
 });
+require $root . '/lib/api_data_source.php';
+require $root . '/lib/data_query.php';
+require $root . '/lib/poller.php';
+require $root . '/lib/rrd.php';
+require $root . '/lib/template.php';
+require $root . '/lib/utility.php';
 ob_start();
-require $root . '/' . $page;
+api_data_source_form_save();

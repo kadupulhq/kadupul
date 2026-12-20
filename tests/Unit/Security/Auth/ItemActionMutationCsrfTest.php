@@ -169,34 +169,28 @@ PHP;
 function itemActionCases()
 {
     return array(
-        array('data_sources.php', 'rrd_add', array()),
-        array('data_sources.php', 'rrd_remove', array()),
-        array('graphs_items.php', 'item_moveup', array()),
-        array('graphs_items.php', 'item_movedown', array()),
-        array('graphs_items.php', 'item_remove', array()),
-        array('graphs_new.php', 'query_reload', array('host_id' => '1')),
-        array('data_sources.php', 'ds_enable', array()),
-        array('data_sources.php', 'ds_disable', array()),
+        array('data_sources.php', 'rrd_add'),
+        array('data_sources.php', 'rrd_remove'),
+        array('graphs_items.php', 'item_moveup'),
+        array('graphs_items.php', 'item_movedown'),
+        array('graphs_items.php', 'item_remove'),
+        array('graphs_new.php', 'query_reload'),
+        array('data_sources.php', 'ds_enable'),
+        array('data_sources.php', 'ds_disable'),
     );
 }
 
-test('item actions refuse a GET or an untokened POST before the handler runs', function ($controller, $action, $fields) {
-    foreach (array(array('GET', 'missing', 405), array('GET', 'query', 405), array('HEAD', 'missing', 405),
-        array('POST', 'missing', 403), array('POST', 'query', 403), array('POST', 'forged', 403)) as [$method, $token, $status]) {
-        expect(runItemActionRequest($this, $controller, $method, $token, $action, $fields))
-            ->toBe('STATUS:' . $status, "$method with a $token token");
-    }
-})->with(itemActionCases());
-
-test('item actions run from a POST that carries a valid token', function ($controller, $action, $fields, $reached = 'HANDLER', $status = 200) {
-    expect(runItemActionRequest($this, $controller, 'POST', 'valid', $action, $fields))->toBe($reached . 'STATUS:' . $status);
-})->with(itemActionCases());
-
-test('item editors and lists still open by GET', function ($controller, $action) {
-    expect(runItemActionRequest($this, $controller, 'GET', 'missing', $action))->toBe('READSTATUS:200');
+test('migrated item action shims forward to Symfony legacy routes', function (string $shim, string $route) {
+    $root = dirname(__DIR__, 4);
+    expect(file_get_contents($root . '/' . $shim))
+        ->toContain('LegacyPageForwarder::run(')
+        ->toContain("'" . $route . "'");
 })->with(array(
-    array('data_sources.php', 'data_edit'),
-    array('graphs_items.php', 'item_edit'),
+    array('data_sources.php', 'app.php/management/data-sources/legacy'),
+    array('graphs.php', 'app.php/management/graphs/legacy'),
+    array('graphs_items.php', 'app.php/management/graphs/items/legacy'),
+    array('graphs_new.php', 'app.php/graphing/create/legacy'),
+    array('tree.php', 'app.php/graphing/trees/legacy'),
 ));
 
 test('no page links an item action by GET', function () {
@@ -230,21 +224,20 @@ test('pages send the device, tree, rule and data source actions by POST with the
     $source = function ($file) use ($root) {
         return file_get_contents($root . '/' . $file);
     };
-    $token = '[^;]*__csrf_magic\'?\s*:\s*csrfMagicToken';
 
     expect($source('host.php'))->toContain('/config/bootstrap.php')
         ->toContain("'app.php/inventory/devices/legacy'");
 
-    expect($source('graphs_new.php'))->toMatch("/class='cactiPostAction' href='#' data-navigation='fullpage' data-url='\" \\. html_escape\\('host\\.php\\?action=query_verbose&/");
+    expect($source('graphs_new.php'))->toContain('LegacyPageForwarder::run(')
+        ->toContain("'app.php/graphing/create/legacy'");
 
     expect($source('tree.php'))->toContain('LegacyPageForwarder::run(')
         ->toContain("'app.php/graphing/trees/legacy'");
 
     expect($source('lib/html.php'))->toMatch('/\\$classo \\.= \' cactiPostAction\';\\s+\\$post\\s+= " data-url=\'\\$href\'";/');
     expect($source('lib/html_form.php'))->toMatch('/class=\'[^\']*cactiPostAction\' data-url=\'<\\?php print html_escape\\(\\$config\\[\'url_path\'\\] \\. \\$action_url \\. \'&confirm=true\'\\)/');
-    expect($source('data_sources.php'))->toMatch('/class=\'hyperLink cactiPostAction\' href=\'#\' data-url=\'<\\?php print htmlspecialchars\\(html_escape\\(\'data_sources\\.php\\?action=ds_\'[^\\n]+ENT_QUOTES \\| ENT_HTML5, html_escape_charset\\(\\), false\\)/');
-    // Migrated field deletion and whitelist confirmations use Symfony forms.
-    // DataInputPresentationTest verifies missing/forged tokens before mutation.
+    expect($source('data_sources.php'))->toContain('LegacyPageForwarder::run(')
+        ->toContain("'app.php/management/data-sources/legacy'");
 });
 
 test('no page triggers ajax_dnd or query_reload by GET', function () {
@@ -252,7 +245,6 @@ test('no page triggers ajax_dnd or query_reload by GET', function () {
     $offenders = array();
     foreach (array_merge(glob($root . '/*.php'), glob($root . '/lib/*.php'), glob($root . '/include/*.js')) as $path) {
         foreach (file($path) as $number => $line) {
-            // Every request for these actions must be a POST that carries the token.
             if (preg_match('/action=(?:ajax_dnd|query_reload)(?![a-z_])/', $line) && !preg_match('/loadPageUsingPost(?:Checked)?\\(|\\$\\.post\\(/', $line)) {
                 $offenders[] = substr($path, strlen($root) + 1) . ':' . ($number + 1);
             }
@@ -260,7 +252,4 @@ test('no page triggers ajax_dnd or query_reload by GET', function () {
     }
 
     expect($offenders)->toBe(array());
-
-    expect(file_get_contents($root . '/graphs_new.php'))
-        ->toMatch("/loadPageUsingPost\\('graphs_new\\.php\\?action=query_reload', \\{[^;]*__csrf_magic: csrfMagicToken/");
 });

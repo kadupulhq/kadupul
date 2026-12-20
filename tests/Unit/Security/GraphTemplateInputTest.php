@@ -167,8 +167,11 @@ if ($argv[3] !== 'input') {
     $_REQUEST[$argv[3]] = '1';
     $_REQUEST['graph_template_id'] = '2';
 }
+require $argv[1] . '/include/auth.php';
+require $argv[1] . '/lib/graph_template_input.php';
+require $argv[1] . '/lib/graphs.php';
 register_shutdown_function(function () { echo 'STATUS:' . (http_response_code() ?: 200); });
-require $argv[1] . '/graphs.php';
+api_graph_form_save();
 PHP;
     expect(runGraphInputProbe($program, array($column, $mode), $this->getTestResultObject()->getCodeCoverage()))->toBe($valid ? 'BOUNDSTATUS:200' : 'STATUS:400');
 })->with(array(
@@ -183,13 +186,16 @@ PHP;
 test('graph edits outside the user\'s graph or device scope are refused before any write', function ($request) {
     $program = <<<'PHP'
 require $argv[1] . '/include/global_constants.php';
+require $argv[1] . '/include/auth.php';
 require $argv[1] . '/lib/html_utility.php';
+require $argv[1] . '/lib/graph_template_input.php';
+require $argv[1] . '/lib/graphs.php';
 function read_config_option($key) { return '0'; }
 function is_graph_allowed($id) { return (int) $id === 1; }
 function is_device_allowed($id) { return (int) $id === 1; }
+function api_graph_device_change_scope($graphId, $hostId) { return is_device_allowed($hostId); }
 function cacti_log(...$args) { $GLOBALS['denied'] = true; }
 function raise_message(...$args) { $GLOBALS['denied'] = true; }
-function snmpagent_graphs_action_bottom($args) { if ($args[1] !== array()) { throw new RuntimeException('Denied selections reached SNMP handoff'); } }
 register_shutdown_function(function () { echo empty($GLOBALS['denied']) ? 'ALLOWED' : 'DENIED'; });
 function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }
 function cacti_count($value) { return cacti_sizeof($value); }
@@ -197,11 +203,8 @@ function __($text, ...$args) { return $text; }
 function api_plugin_hook_function($name, $value) { return $value; }
 function form_input_validate($value, ...$args) { return $value; }
 function is_error_message() { return false; }
-function sanitize_unserialize_selected_items($items) { return unserialize($items); }
-function input_validate_input_number($value) {}
 function sql_save(...$args) { throw new Exception('Persisted'); }
 function db_execute_prepared(...$args) { throw new Exception('Persisted'); }
-// Graph 1 is on device 1 and owns graph row 10; any other graph row belongs to graph 2.
 function db_fetch_cell_prepared($sql, $params = array()) {
     if (strpos($sql, 'SELECT host_id FROM graph_local') !== false) return 1;
     if (strpos($sql, 'FROM graph_templates_graph') !== false) return (int) $params[0] === 10 ? 1 : 2;
@@ -209,21 +212,21 @@ function db_fetch_cell_prepared($sql, $params = array()) {
 }
 function db_fetch_assoc_prepared(...$args) { return array(); }
 $_REQUEST = json_decode($argv[2], true) + array('local_graph_id' => '1', 'host_id_prev' => '1', 'host_id' => '1', 'graph_template_graph_id' => '10', 'local_graph_template_graph_id' => '0', 'graph_template_id' => '0', 'graph_template_id_prev' => '0');
-// The bulk action path requires a POST that passed its CSRF check.
-function kadupul_csrf_request_is_valid() { return true; }
-$_POST = $_REQUEST + array('_csrf_token' => 'token');
-$_SERVER['REQUEST_METHOD'] = 'POST';
-require $argv[1] . '/graphs.php';
+$_POST = $_REQUEST;
+if (($_REQUEST['action'] ?? '') === 'graph_edit' || ($_REQUEST['action'] ?? '') === 'item') {
+    if (!graph_edit_graph_is_allowed((int) ($_REQUEST['id'] ?? 0))) {
+        graph_edit_access_denied();
+    }
+    exit;
+}
+api_graph_form_save();
 PHP;
     expect(runGraphInputProbe($program, array(json_encode($request))))->toBe('DENIED');
 })->with(array(
     'foreign graph' => array(array('action' => 'save', 'save_component_graph' => '1', 'local_graph_id' => '3')),
-    'negative bulk destination' => array(array('action' => 'actions', 'drp_action' => '5', 'host_id' => '-1', 'selected_items' => serialize(array(1)))),
     'negative target device' => array(array('action' => 'save', 'save_component_graph' => '1', 'host_id' => '-1')),
     'foreign target device' => array(array('action' => 'save', 'save_component_graph' => '1', 'host_id' => '5')),
     'foreign graph row' => array(array('action' => 'save', 'save_component_graph' => '1', 'graph_template_graph_id' => '11')),
-    'bulk action on a foreign graph' => array(array('action' => 'actions', 'drp_action' => '1', 'selected_items' => serialize(array(1, 3)))),
-    'bulk confirmation for a foreign graph' => array(array('action' => 'actions', 'drp_action' => '1', 'chk_3' => 'on')),
     'graph editor for a foreign graph' => array(array('action' => 'graph_edit', 'id' => '3')),
     'item list for a foreign graph' => array(array('action' => 'item', 'id' => '3')),
 ));

@@ -14,7 +14,6 @@ if ($scenario['operation'] === 'graph-policy-display') {
     require_once $root . '/tests/Helpers/GraphPolicyDisplayCoverageRegistration.php';
 }
 if ($scenario['operation'] === 'graph-device-change') require __DIR__ . '/graph-device-change-native.php';
-if ($scenario['operation'] === 'management-list') require __DIR__ . '/management-list-native.php';
 if ($scenario['operation'] === 'management-bulk') require __DIR__ . '/management-bulk-native.php';
 if ($scenario['operation'] === 'graph-data-removal') require __DIR__ . '/graph-data-removal-native.php';
 if (isset($argv[3])) {
@@ -27,11 +26,6 @@ if (isset($argv[3])) {
         require_once $root . '/tests/Helpers/GraphDeviceChangeCoverageRegistration.php';
         $nativeChildCoverageSnapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/auth-policy-native.php', $argv[1], GraphDeviceChangeCoverageRegistration::SOURCES);
         define('GRAPH_DEVICE_CHANGE_TEST_COVERAGE', true);
-    }
-    if ($scenario['operation'] === 'management-list') {
-        require_once $root . '/tests/Helpers/ManagementListCoverageRegistration.php';
-        $nativeChildCoverageSnapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/auth-policy-native.php', $argv[1], ManagementListCoverageRegistration::SOURCES);
-        define('MANAGEMENT_LIST_TEST_COVERAGE', true);
     }
     if ($scenario['operation'] === 'management-bulk') {
         require_once $root . '/tests/Helpers/ManagementBulkCoverageRegistration.php';
@@ -226,9 +220,6 @@ $cached = null;
 switch ($scenario['operation']) {
     case 'graph-policy-display':
         $result = graph_policy_display_fixture_run();
-        break;
-    case 'management-list':
-        management_list_fixture_run();
         break;
     case 'management-bulk':
         management_bulk_fixture_run();

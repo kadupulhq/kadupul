@@ -9,8 +9,8 @@ $root = dirname(__DIR__, 2);
 require $root . '/tests/Helpers/PhpSource.php';
 require $root . '/include/global_constants.php';
 $page = $argv[1];
-$source = $argv[2] ?? $root . '/' . $page;
-$function = $page === 'graphs.php' ? 'form_actions' : 'form_save';
+$source = $argv[2] ?? ($page === 'graphs.php' ? $root . '/lib/graphs.php' : $root . '/' . $page);
+$function = $page === 'graphs.php' ? 'api_graph_create_aggregate_action' : 'form_save';
 // This fixture checks response/delegation handoff. The native outer probe
 // separately verifies real SQL atomicity and rollback on both engines.
 $trace = ['messages' => [], 'items' => [], 'propagation' => 0, 'generation' => 0,
@@ -188,4 +188,8 @@ if ($page === 'graphs.php') {
     eval(test_php_function_source(file_get_contents($source), 'graph_edit_access_denied'));
 }
 eval(test_php_function_source(file_get_contents($source), $function));
-$function();
+if ($page === 'graphs.php') {
+    $function([11]);
+} else {
+    $function();
+}

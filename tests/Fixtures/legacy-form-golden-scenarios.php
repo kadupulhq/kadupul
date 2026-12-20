@@ -297,18 +297,6 @@ $pages = array(
     'auth_profile-stale-change-handlers' => $page('auth_profile.php', array(), array(), array('session' => array('form_change_actions' => array(
         'snmp_version' => 'setSNMP()', 'snmp_security_level' => 'setSNMP()', 'snmp_auth_protocol' => 'setSNMP()', 'snmp_priv_protocol' => 'setSNMP()',
     )))),
-    // Match the rendered Add link: Any listing scope opens a new None/device-less source.
-    'data_sources-ds_edit' => $page('data_sources.php', array('action' => 'ds_edit', 'host_id' => '0'), array(
-        array('sql' => 'SELECT id, name FROM data_template ORDER BY name', 'rows' => array(array('id' => '4', 'name' => 'Interface - Traffic <in/out>'), array('id' => '9', 'name' => 'Unix - Load Average'))),
-    )),
-    'graphs-graph_edit' => $page('graphs.php', array('action' => 'graph_edit'), array(
-        array('sql' => 'FROM graph_templates AS gt WHERE id NOT IN', 'rows' => array(array('id' => '3', 'name' => 'Interface - Traffic <bits>'), array('id' => '8', 'name' => 'Unix - Load Average'))),
-    )),
-    'graphs_items-item_edit' => $page('graphs_items.php', array('action' => 'item_edit', 'local_graph_id' => '1'), array(
-        // The actual authorization and ownership lookups precede this new-item renderer.
-        array('sql' => 'SELECT COUNT(*) FROM graph_templates_graph AS gtg', 'rows' => array(array('COUNT(*)' => '1'))),
-        array('sql' => 'SELECT id, host_id, graph_template_id FROM graph_local WHERE id = ?', 'params' => array(1), 'rows' => array(array('id' => '1', 'host_id' => '0', 'graph_template_id' => '0'))),
-    )),
     'user_admin-user_edit' => $page('user_admin.php', array('action' => 'user_edit')),
     'user_admin-user_edit-existing' => $page('user_admin.php', array('action' => 'user_edit', 'id' => '1')),
     // The save failed: the fields it flagged come back highlighted, holding

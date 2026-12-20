@@ -1,0 +1,321 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+namespace Kadupul\Tests;
+
+use Kadupul\Graphing\Application\Port\AggregateTemplateEditorAccess;
+use Kadupul\Graphing\Application\Port\GraphEditorGateway;
+use Kadupul\Graphing\Application\Query\AggregateTemplateAccessDenied;
+use Kadupul\Graphing\Domain\GraphConflict;
+use Kadupul\Graphing\Domain\GraphEdit;
+use Kadupul\Graphing\Domain\GraphNotFound;
+use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
+use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
+use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\ConsoleAccess;
+use Kadupul\Kernel;
+use Kadupul\Platform\Contract\DatabaseConnection;
+use Kadupul\Platform\Contract\LegacyConfiguration;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+final class GraphRoutesTest extends TestCase
+{
+    private const string REVISION = 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee';
+
+    private Kernel $kernel;
+    private ?Actor $actor;
+    private bool $denied = false;
+    private bool $conflict = false;
+    /** @var list<array{int, GraphEdit, string}> */
+    private array $saves = [];
+    /** @var list<array{int, int, array<string, mixed>, string}> */
+    private array $itemSaves = [];
+    /** @var list<array{string, array<int, string>, array<string, mixed>}> */
+    private array $applied = [];
+
+    protected function setUp(): void
+    {
+        $this->kernel = new Kernel('test', true);
+        $this->kernel->boot();
+        $container = $this->kernel->getContainer()->get('test.service_container');
+        $this->actor = new Actor(42, 'operator');
+
+        $console = new class (fn(): ?Actor => $this->actor) implements AuthenticatedSession, ConsoleAccess {
+            /** @param \Closure(): ?Actor $actor */
+            public function __construct(private readonly \Closure $actor) {}
+
+            public function consoleActor(): ?Actor
+            {
+                return ($this->actor)();
+            }
+
+            public function canManageDevices(Actor $actor): bool
+            {
+                return true;
+            }
+        };
+        $container->set(ConsoleAccess::class, $console);
+
+        $realms = $this->createMock(RealmAccessChecker::class);
+        $realms->method('hasRealm')->willReturnCallback(fn(int $actor, int $realm): bool => !$this->denied && $actor === 42 && in_array($realm, [5, 8], true));
+        $container->set(RealmAccessChecker::class, $realms);
+
+        $access = $this->createMock(AggregateTemplateEditorAccess::class);
+        $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
+            $this->actor === null => throw new AggregateTemplateAccessDenied(true),
+            $this->denied => throw new AggregateTemplateAccessDenied(false),
+            default => $this->actor,
+        });
+        $container->set(AggregateTemplateEditorAccess::class, $access);
+
+        $gateway = $this->createMock(GraphEditorGateway::class);
+        $gateway->method('list')->willReturn([
+            'header' => 'Graph Management [ All Devices ]',
+            'can_create' => true,
+            'records' => [
+                ['id' => 101, 'title' => 'Traffic <script>', 'source_type' => 'Graph Template', 'source_name' => 'Interface - Traffic', 'size' => '120x500'],
+            ],
+            'has_next' => false,
+            'sites' => [['id' => 1, 'name' => 'HQ']],
+            'devices' => [['id' => 12, 'name' => 'Core (10.0.0.1)']],
+            'templates' => [['id' => 'cg_4', 'name' => 'Interface - Traffic']],
+            'trees' => [['id' => 2, 'name' => 'Main Tree']],
+        ]);
+        $gateway->method('find')->willReturnCallback(function (int $actorId, int $id, int $hostId, bool $untemplated, bool $locked, bool $debug): array {
+            if ($id === 999) {
+                throw new GraphNotFound('Graph not found.');
+            }
+
+            return [
+                'id' => $id,
+                'title' => 'Traffic <script>',
+                'graph_template_id' => 0,
+                'template_spec' => '0',
+                'graph_template_name' => '',
+                'host_id' => 12,
+                'host_label' => 'Core (10.0.0.1)',
+                'multi_device' => false,
+                'locked' => $locked,
+                'untemplated' => true,
+                'can_change_template' => true,
+                'can_change_device' => true,
+                'templates' => ['0' => 'None', '4' => 'Interface - Traffic'],
+                'devices' => [0 => 'None', 12 => 'Core (10.0.0.1)'],
+                'image_formats' => [1 => 'PNG', 3 => 'SVG'],
+                'editable_graph_fields' => ['title' => true, 'height' => true, 'width' => true, 'base_value' => true, 'image_format_id' => true],
+                'graph_values' => ['title' => 'Traffic Graph', 'height' => '120', 'width' => '500', 'base_value' => '1000', 'image_format_id' => '1'],
+                'input_fields' => [],
+                'items' => [
+                    ['id' => 77, 'sequence' => 1, 'type' => 'LINE1', 'data_source' => 'Core (traffic_in)', 'cf' => 'AVERAGE', 'text_format' => 'Inbound', 'value' => '', 'color_hex' => '00FF00', 'hard_return' => false],
+                ],
+                'related_data_sources' => [['id' => 21, 'name' => 'Core Traffic']],
+                'debug_command' => $debug ? 'rrdtool graph -' : null,
+                'debug_output' => $debug ? 'OK' : null,
+                'revision' => self::REVISION,
+            ];
+        });
+        $gateway->method('save')->willReturnCallback(function (int $actorId, int $id, GraphEdit $edit, string $revision): array {
+            if ($this->conflict) {
+                throw new GraphConflict('Stale.');
+            }
+            $this->saves[] = [$id, $edit, $revision];
+
+            return ['id' => $id === 0 ? 102 : $id, 'changed' => true, 'untemplated_step' => false, 'host_id' => $edit->hostId];
+        });
+        $gateway->method('findItem')->willReturn([
+            'graph_id' => 101,
+            'graph_title' => 'Traffic <script>',
+            'item_id' => 77,
+            'host_filter' => 12,
+            'data_template_filter' => -1,
+            'devices' => [-1 => 'Any', 0 => 'None', 12 => 'Core (10.0.0.1)'],
+            'data_templates' => [-1 => 'Any', 0 => 'None', 4 => 'Interface - Traffic'],
+            'task_items' => [0 => 'None', 31 => 'Core (traffic_in)'],
+            'graph_types' => [4 => 'LINE1', 20 => 'LINE:STACK'],
+            'colors' => [0 => 'None', 5 => 'Green (#00FF00)'],
+            'consolidation_functions' => [1 => 'AVERAGE', 4 => 'LAST'],
+            'cdefs' => [0 => 'None'],
+            'vdefs' => [0 => 'None'],
+            'gprints' => [2 => 'Normal'],
+            'values' => ['task_item_id' => '31', 'graph_type_id' => '20', 'color_id' => '5', 'alpha' => 'FF', 'consolidation_function_id' => '1', 'gprint_id' => '2', 'line_width' => '2.50', 'text_format' => 'Inbound'],
+            'revision' => self::REVISION,
+        ]);
+        $gateway->method('saveItem')->willReturnCallback(function (int $actorId, int $graphId, int $itemId, array $itemPayload, string $revision): int {
+            $this->itemSaves[] = [$graphId, $itemId, $itemPayload, $revision];
+
+            return $itemId === 0 ? 78 : $itemId;
+        });
+        $gateway->method('itemDataSources')->willReturn([
+            ['id' => 0, 'label' => 'None'],
+            ['id' => 31, 'label' => 'Core <x> (traffic_in)'],
+        ]);
+        $gateway->method('select')->willReturn([
+            'items' => [['id' => 101, 'title' => 'Traffic <script>', 'revision' => self::REVISION]],
+            'delete_modes' => [1 => 'Leave referenced Data Sources untouched.', 2 => 'Delete Data Sources.'],
+            'default_delete_mode' => 1,
+            'referenced_data_sources' => ['Core DS'],
+            'templates' => ['4' => 'Interface - Traffic'],
+            'devices' => [0 => 'None', 12 => 'Core (10.0.0.1)'],
+            'aggregate_templates' => [3 => 'Total Traffic'],
+            'default_title_format' => 'Aggregate Traffic',
+            'reports' => [1 => 'Weekly Report'],
+            'timespans' => [7 => 'Last Day'],
+            'alignments' => [2 => 'Center'],
+            'trees' => [2 => 'Main Tree'],
+            'branches' => [0 => '[Root]', 21 => 'Core Routers'],
+        ]);
+        $gateway->method('apply')->willReturnCallback(function (int $actorId, string $operation, array $revisions, array $options): array {
+            $this->applied[] = [$operation, $revisions, $options];
+
+            return $operation === 'create-aggregate' ? ['aggregate_graph_id' => 300] : [];
+        });
+        $container->set(GraphEditorGateway::class, $gateway);
+
+        $configuration = $this->createMock(LegacyConfiguration::class);
+        $configuration->method('values')->willReturn(['collector_id' => 1, 'url_path' => '/']);
+        $container->set(LegacyConfiguration::class, $configuration);
+
+        $pdo = new \PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT)');
+        $pdo->exec('CREATE TABLE settings_user (user_id INTEGER, name TEXT, value TEXT)');
+        $database = $this->createStub(DatabaseConnection::class);
+        $database->method('get')->willReturn($pdo);
+        $container->set(DatabaseConnection::class, $database);
+    }
+
+    protected function tearDown(): void
+    {
+        $this->kernel->shutdown();
+    }
+
+    public function testGraphListEditorAndItemEditorRenderAndSave(): void
+    {
+        $list = $this->request('GET', '/graphing/graphs?template_id=cg_4');
+        self::assertSame(200, $list->getStatusCode());
+        self::assertStringContainsString('Traffic &lt;script&gt;', (string) $list->getContent());
+
+        $edit = $this->request('GET', '/graphing/graphs/101/edit?debug=1');
+        self::assertSame(200, $edit->getStatusCode());
+        $editHtml = (string) $edit->getContent();
+        self::assertStringContainsString('rrdtool graph -', $editHtml);
+        $token = $this->extractToken($editHtml, 'graph_edit[_token]');
+
+        $save = $this->request('POST', '/graphing/graphs/101/edit', [
+            'graph_edit' => [
+                '_token' => $token,
+                'template_spec' => '0',
+                'host_id' => '12',
+                'g_title' => 'Updated Graph',
+                'g_height' => '150',
+                'g_width' => '600',
+                'g_base_value' => '1000',
+                'g_image_format_id' => '1',
+                'revision' => self::REVISION,
+            ],
+        ]);
+        self::assertSame(303, $save->getStatusCode());
+        self::assertCount(1, $this->saves);
+
+        $itemGet = $this->request('GET', '/graphing/graphs/101/items/77/edit');
+        self::assertSame(200, $itemGet->getStatusCode());
+        $itemToken = $this->extractToken((string) $itemGet->getContent(), 'graph_item_edit[_token]');
+        $itemSave = $this->request('POST', '/graphing/graphs/101/items/77/edit', [
+            'graph_item_edit' => [
+                '_token' => $itemToken,
+                'host_id' => '12',
+                'data_template_id' => '-1',
+                'graph_type_id' => '20',
+                'task_item_id' => '31',
+                'color_id' => '5',
+                'alpha' => 'FF',
+                'consolidation_function_id' => '1',
+                'cdef_id' => '0',
+                'vdef_id' => '0',
+                'value' => '',
+                'gprint_id' => '2',
+                'textalign' => '',
+                'text_format' => 'Inbound',
+                'line_width' => '2.50',
+                'dashes' => '',
+                'dash_offset' => '',
+                'revision' => self::REVISION,
+            ],
+        ]);
+        self::assertSame(303, $itemSave->getStatusCode());
+        self::assertCount(1, $this->itemSaves);
+
+        $ajax = $this->request('GET', '/graphing/graphs/items/data-sources?host_id=12&data_template_id=-1&task_item_id=31');
+        self::assertSame(200, $ajax->getStatusCode());
+        self::assertStringContainsString('Core &lt;x&gt; (traffic_in)', (string) $ajax->getContent());
+    }
+
+    public function testBulkAggregateCreationRedirectsToAggregateGraphEditor(): void
+    {
+        $get = $this->request('GET', '/graphing/graphs/actions/create-aggregate?id[]=101');
+        self::assertSame(200, $get->getStatusCode());
+        $token = $this->extractToken((string) $get->getContent(), 'graph_action[_token]');
+
+        $post = $this->request('POST', '/graphing/graphs/actions/create-aggregate', [
+            'graph_action' => [
+                '_token' => $token,
+                'selection' => '101',
+                'revisions' => json_encode([101 => self::REVISION], JSON_THROW_ON_ERROR),
+                'title_format' => 'Combined Traffic',
+                'gprint_prefix' => '|host_description|',
+                'aggregate_graph_type' => '0',
+                'aggregate_total' => '2',
+                'aggregate_total_type' => '1',
+                'aggregate_total_prefix' => 'Total',
+                'aggregate_order_type' => '1',
+            ],
+        ]);
+        self::assertSame(303, $post->getStatusCode());
+        self::assertSame('/graphing/aggregates/300/edit', $post->headers->get('Location'));
+    }
+
+    public function testLegacyGraphAndGraphItemsEndpointsRedirectAndRefusePost(): void
+    {
+        $list = $this->request('GET', '/management/graphs/legacy?local_graph_ids=11,12');
+        self::assertSame(302, $list->getStatusCode());
+        self::assertSame('/graphing/graphs?local_graph_ids=11,12', $list->headers->get('Location'));
+
+        $edit = $this->request('GET', '/management/graphs/legacy?action=graph_edit&id=101');
+        self::assertSame(302, $edit->getStatusCode());
+        self::assertSame('/graphing/graphs/101/edit', $edit->headers->get('Location'));
+
+        $itemEdit = $this->request('GET', '/management/graphs/items/legacy?action=item_edit&local_graph_id=101&id=77');
+        self::assertSame(302, $itemEdit->getStatusCode());
+        self::assertSame('/graphing/graphs/101/items/77/edit', $itemEdit->headers->get('Location'));
+
+        self::assertSame(409, $this->request('POST', '/management/graphs/legacy')->getStatusCode());
+        self::assertSame(409, $this->request('POST', '/management/graphs/items/legacy')->getStatusCode());
+    }
+
+    /** @param array<string, mixed> $post */
+    private function request(string $method, string $uri, array $post = []): Response
+    {
+        $server = ['HTTP_HOST' => 'localhost'];
+        if ($method === 'POST') {
+            $server['HTTP_ORIGIN'] = 'http://localhost';
+        }
+
+        return $this->kernel->handle(Request::create($uri, $method, $post, [], [], $server));
+    }
+
+    private function extractToken(string $html, string $fieldName): string
+    {
+        $quoted = preg_quote($fieldName, '/');
+        self::assertMatchesRegularExpression('/name="' . $quoted . '"[^>]*\svalue="([^"]+)"/', $html);
+        preg_match('/name="' . $quoted . '"[^>]*\svalue="([^"]+)"/', $html, $m);
+
+        return $m[1];
+    }
+}

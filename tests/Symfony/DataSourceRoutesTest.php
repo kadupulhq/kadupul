@@ -1,0 +1,324 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+namespace Kadupul\Tests;
+
+use Kadupul\Graphing\Application\Port\DataSourceEditorAccess;
+use Kadupul\Graphing\Application\Port\DataSourceEditorGateway;
+use Kadupul\Graphing\Application\Query\DataSourceAccessDenied;
+use Kadupul\Graphing\Domain\DataSourceConflict;
+use Kadupul\Graphing\Domain\DataSourceEdit;
+use Kadupul\Graphing\Domain\DataSourceNotFound;
+use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
+use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
+use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\ConsoleAccess;
+use Kadupul\Kernel;
+use Kadupul\Platform\Contract\DatabaseConnection;
+use Kadupul\Platform\Contract\LegacyConfiguration;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+final class DataSourceRoutesTest extends TestCase
+{
+    private const string REVISION = 'dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd';
+
+    private Kernel $kernel;
+    private ?Actor $actor;
+    private bool $denied = false;
+    private bool $conflict = false;
+    /** @var list<array{int, DataSourceEdit, string}> */
+    private array $saves = [];
+    /** @var list<array{string, array<int, string>, array<string, mixed>}> */
+    private array $applied = [];
+
+    protected function setUp(): void
+    {
+        $this->kernel = new Kernel('test', true);
+        $this->kernel->boot();
+        $container = $this->kernel->getContainer()->get('test.service_container');
+        $this->actor = new Actor(42, 'operator');
+
+        $console = new class (fn(): ?Actor => $this->actor) implements AuthenticatedSession, ConsoleAccess {
+            /** @param \Closure(): ?Actor $actor */
+            public function __construct(private readonly \Closure $actor) {}
+
+            public function consoleActor(): ?Actor
+            {
+                return ($this->actor)();
+            }
+
+            public function canManageDevices(Actor $actor): bool
+            {
+                return true;
+            }
+        };
+        $container->set(ConsoleAccess::class, $console);
+
+        $realms = $this->createMock(RealmAccessChecker::class);
+        $realms->method('hasRealm')->willReturnCallback(fn(int $actor, int $realm): bool => !$this->denied && $actor === 42 && in_array($realm, [3, 8], true));
+        $container->set(RealmAccessChecker::class, $realms);
+
+        $access = $this->createMock(DataSourceEditorAccess::class);
+        $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
+            $this->actor === null => throw new DataSourceAccessDenied(true),
+            $this->denied => throw new DataSourceAccessDenied(false),
+            default => $this->actor,
+        });
+        $container->set(DataSourceEditorAccess::class, $access);
+
+        $gateway = $this->createMock(DataSourceEditorGateway::class);
+        $gateway->method('list')->willReturn([
+            'header' => 'Data Sources [ All Devices ]',
+            'can_create' => true,
+            'records' => [
+                [
+                    'id' => 21,
+                    'name' => 'Core Traffic <script>',
+                    'graphs' => 2,
+                    'aggregates' => 1,
+                    'graph_ids' => '11,12',
+                    'aggregate_ids' => '30',
+                    'poller_interval' => '5 Minutes',
+                    'deletable' => true,
+                    'active' => true,
+                    'template_name' => 'Interface - Traffic',
+                ],
+            ],
+            'has_next' => false,
+            'sites' => [['id' => 1, 'name' => 'HQ']],
+            'devices' => [['id' => 12, 'name' => 'Core (10.0.0.1)']],
+            'templates' => [['id' => 4, 'name' => 'Interface - Traffic']],
+            'profiles' => [['id' => 1, 'name' => '5 Minute Collection']],
+        ]);
+        $gateway->method('find')->willReturnCallback(function (int $actorId, int $id, int $hostId, int $viewRrd, bool $untemplated, bool $debug, bool $info): array {
+            if ($id === 999) {
+                throw new DataSourceNotFound('Data Source not found.');
+            }
+            if ($id === 0) {
+                return [
+                    'id' => 0,
+                    'title' => '',
+                    'data_template_id' => 0,
+                    'data_template_name' => '',
+                    'host_id' => $hostId,
+                    'host_label' => 'None',
+                    'active' => true,
+                    'untemplated' => $untemplated,
+                    'view_rrd' => 0,
+                    'templates' => [0 => 'None', 4 => 'Interface - Traffic'],
+                    'devices' => [0 => 'None', 12 => 'Core (10.0.0.1)'],
+                    'data_inputs' => [0 => 'None', 1 => 'Get SNMP Data'],
+                    'profiles' => [1 => '5 Minute Collection'],
+                    'data_source_types' => [1 => 'GAUGE', 2 => 'COUNTER'],
+                    'output_fields' => [0 => 'Not Selected'],
+                    'editable_source_fields' => $untemplated ? ['name' => true, 'data_source_path' => true, 'data_input_id' => true, 'data_source_profile_id' => true, 'rrd_step' => true, 'active' => true] : [],
+                    'source_values' => $untemplated ? ['name' => '', 'data_source_path' => '', 'data_input_id' => '0', 'data_source_profile_id' => '1', 'rrd_step' => '300', 'active' => 'on'] : [],
+                    'rrd_items' => $untemplated ? [[
+                        'id' => 0,
+                        'name' => 'ds',
+                        'editable' => ['data_source_name' => true, 'rrd_minimum' => true, 'rrd_maximum' => true, 'data_source_type_id' => true, 'rrd_heartbeat' => true],
+                        'values' => ['data_source_name' => 'ds', 'rrd_minimum' => '0', 'rrd_maximum' => '100', 'data_source_type_id' => '1', 'rrd_heartbeat' => '600'],
+                    ]] : [],
+                    'custom_fields' => [],
+                    'related_graphs' => [],
+                    'debug_output' => null,
+                    'info_output' => null,
+                    'revision' => '',
+                ];
+            }
+
+            return [
+                'id' => $id,
+                'title' => 'Core Traffic <script>',
+                'data_template_id' => 0,
+                'data_template_name' => '',
+                'host_id' => 12,
+                'host_label' => 'Core (10.0.0.1)',
+                'active' => true,
+                'untemplated' => true,
+                'view_rrd' => 31,
+                'templates' => [0 => 'None', 4 => 'Interface - Traffic'],
+                'devices' => [0 => 'None', 12 => 'Core (10.0.0.1)'],
+                'data_inputs' => [0 => 'None', 1 => 'Get SNMP Data'],
+                'profiles' => [1 => '5 Minute Collection'],
+                'data_source_types' => [1 => 'GAUGE', 2 => 'COUNTER'],
+                'output_fields' => [0 => 'Not Selected'],
+                'editable_source_fields' => ['name' => true, 'data_source_path' => true, 'data_input_id' => true, 'data_source_profile_id' => true, 'rrd_step' => true, 'active' => true],
+                'source_values' => ['name' => 'Core Traffic', 'data_source_path' => '<path_rra>/core_21.rrd', 'data_input_id' => '1', 'data_source_profile_id' => '1', 'rrd_step' => '300', 'active' => 'on'],
+                'rrd_items' => [
+                    [
+                        'id' => 31,
+                        'name' => 'traffic_in',
+                        'editable' => ['data_source_name' => true, 'rrd_minimum' => true, 'rrd_maximum' => true, 'data_source_type_id' => true, 'rrd_heartbeat' => true],
+                        'values' => ['data_source_name' => 'traffic_in', 'rrd_minimum' => '0', 'rrd_maximum' => '1000', 'data_source_type_id' => '2', 'rrd_heartbeat' => '600'],
+                    ],
+                    [
+                        'id' => 32,
+                        'name' => 'traffic_out',
+                        'editable' => ['data_source_name' => true, 'rrd_minimum' => true, 'rrd_maximum' => true, 'data_source_type_id' => true, 'rrd_heartbeat' => true],
+                        'values' => ['data_source_name' => 'traffic_out', 'rrd_minimum' => '0', 'rrd_maximum' => '1000', 'data_source_type_id' => '2', 'rrd_heartbeat' => '600'],
+                    ],
+                ],
+                'custom_fields' => [
+                    ['id' => 9, 'name' => 'SNMP Password', 'editable' => true, 'host_derived' => false, 'host_label' => '', 'secret' => true, 'has_stored_value' => true, 'allow_nulls' => false, 'value' => 'TOPSECRET'],
+                ],
+                'related_graphs' => [['id' => 11, 'title' => 'Core Graph']],
+                'debug_output' => $debug ? 'rrdtool create /rra/core_21.rrd' : null,
+                'info_output' => $info ? 'filename = core_21.rrd' : null,
+                'revision' => self::REVISION,
+            ];
+        });
+        $gateway->method('save')->willReturnCallback(function (int $actorId, int $id, DataSourceEdit $edit, string $revision): array {
+            if ($this->conflict) {
+                throw new DataSourceConflict('Stale.');
+            }
+            $this->saves[] = [$id, $edit, $revision];
+
+            return ['id' => $id === 0 ? 55 : $id, 'changed' => true, 'untemplated_step' => false, 'host_id' => $edit->hostId];
+        });
+        $gateway->method('addRrdItem')->willReturn(33);
+        $gateway->method('select')->willReturn([
+            'items' => [['id' => 21, 'name' => 'Core Traffic <script>', 'revision' => self::REVISION]],
+            'devices' => [0 => 'None', 12 => 'Core (10.0.0.1)'],
+            'dependent_graphs' => ['Core Graph <img src=x>'],
+            'delete_modes' => [1 => 'Leave dependent Graphs untouched.', 2 => 'Delete Graph Items.'],
+            'default_delete_mode' => 1,
+        ]);
+        $gateway->method('apply')->willReturnCallback(function (int $actorId, string $operation, array $revisions, array $options): void {
+            if ($this->conflict) {
+                throw new DataSourceConflict('Stale.');
+            }
+            $this->applied[] = [$operation, $revisions, $options];
+        });
+        $container->set(DataSourceEditorGateway::class, $gateway);
+
+        $configuration = $this->createMock(LegacyConfiguration::class);
+        $configuration->method('values')->willReturn(['collector_id' => 1, 'url_path' => '/']);
+        $container->set(LegacyConfiguration::class, $configuration);
+
+        $pdo = new \PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT)');
+        $pdo->exec('CREATE TABLE settings_user (user_id INTEGER, name TEXT, value TEXT)');
+        $database = $this->createStub(DatabaseConnection::class);
+        $database->method('get')->willReturn($pdo);
+        $container->set(DatabaseConnection::class, $database);
+    }
+
+    protected function tearDown(): void
+    {
+        $this->kernel->shutdown();
+    }
+
+    public function testListEscapesNamesAndRejectsInvalidRegexFilter(): void
+    {
+        $response = $this->request('GET', '/graphing/data-sources');
+        self::assertSame(200, $response->getStatusCode());
+        self::assertStringContainsString('Core Traffic &lt;script&gt;', (string) $response->getContent());
+
+        self::assertSame(400, $this->request('GET', '/graphing/data-sources?rfilter=[' . rawurlencode('unterminated'))->getStatusCode());
+    }
+
+    public function testEditMasksStoredSecretsAndPreservesThemWhenBlank(): void
+    {
+        $get = $this->request('GET', '/graphing/data-sources/21/edit?debug=1');
+        self::assertSame(200, $get->getStatusCode());
+        $html = (string) $get->getContent();
+        self::assertStringNotContainsString('TOPSECRET', $html);
+        self::assertStringContainsString('rrdtool create /rra/core_21.rrd', $html);
+        $token = $this->extractToken($html, 'data_source_edit[_token]');
+
+        $post = $this->request('POST', '/graphing/data-sources/21/edit?view_rrd=31', [
+            'data_source_edit' => [
+                '_token' => $token,
+                'data_template_id' => '0',
+                'host_id' => '12',
+                'ds_name' => 'Updated Traffic',
+                'ds_data_source_path' => '<path_rra>/core_21.rrd',
+                'ds_data_input_id' => '1',
+                'ds_data_source_profile_id' => '1',
+                'ds_rrd_step' => '300',
+                'ds_active' => '1',
+                'rrd_31_data_source_name' => 'traffic_in',
+                'rrd_31_rrd_minimum' => '0',
+                'rrd_31_rrd_maximum' => '2000',
+                'rrd_31_data_source_type_id' => '2',
+                'rrd_31_rrd_heartbeat' => '600',
+                'custom_9' => '',
+                'revision' => self::REVISION,
+            ],
+        ]);
+        self::assertSame(303, $post->getStatusCode());
+        self::assertCount(1, $this->saves);
+        self::assertSame(['submitted' => false, 'value' => ''], $this->saves[0][1]->customValues[9]);
+    }
+
+    public function testBulkDeleteRendersDependentGraphsAndAppliesCsrfProtectedSubmission(): void
+    {
+        $get = $this->request('GET', '/graphing/data-sources/actions/delete?id[]=21');
+        self::assertSame(200, $get->getStatusCode());
+        $html = (string) $get->getContent();
+        self::assertStringContainsString('Core Graph &lt;img src=x&gt;', $html);
+        $token = $this->extractToken($html, 'data_source_action[_token]');
+
+        $post = $this->request('POST', '/graphing/data-sources/actions/delete', [
+            'data_source_action' => [
+                '_token' => $token,
+                'selection' => '21',
+                'revisions' => json_encode([21 => self::REVISION], JSON_THROW_ON_ERROR),
+                'delete_type' => '2',
+            ],
+        ]);
+        self::assertSame(303, $post->getStatusCode());
+        self::assertCount(1, $this->applied);
+        self::assertSame('delete', $this->applied[0][0]);
+        self::assertSame(2, $this->applied[0][2]['delete_type']);
+    }
+
+    public function testLegacyEndpointRedirectsGetAndRefusesPostWith409(): void
+    {
+        $list = $this->request('GET', '/management/data-sources/legacy?host_id=12');
+        self::assertSame(302, $list->getStatusCode());
+        self::assertSame('/graphing/data-sources?host_id=12', $list->headers->get('Location'));
+
+        $edit = $this->request('GET', '/management/data-sources/legacy?action=ds_edit&id=21&debug=1');
+        self::assertSame(302, $edit->getStatusCode());
+        self::assertSame('/graphing/data-sources/21/edit?debug=1', $edit->headers->get('Location'));
+
+        $create = $this->request('GET', '/management/data-sources/legacy?action=ds_edit&host_id=12&new=1');
+        self::assertSame(302, $create->getStatusCode());
+        self::assertSame('/graphing/data-sources/new?host_id=12&untemplated=1', $create->headers->get('Location'));
+
+        self::assertSame(409, $this->request('POST', '/management/data-sources/legacy')->getStatusCode());
+
+        $this->denied = true;
+        self::assertSame(403, $this->request('GET', '/graphing/data-sources')->getStatusCode());
+    }
+
+    /** @param array<string, mixed> $post */
+    private function request(string $method, string $uri, array $post = []): Response
+    {
+        $server = ['HTTP_HOST' => 'localhost'];
+        if ($method === 'POST') {
+            $server['HTTP_ORIGIN'] = 'http://localhost';
+        }
+
+        return $this->kernel->handle(Request::create($uri, $method, $post, [], [], $server));
+    }
+
+    private function extractToken(string $html, string $fieldName): string
+    {
+        $quoted = preg_quote($fieldName, '/');
+        self::assertMatchesRegularExpression('/name="' . $quoted . '"[^>]*\svalue="([^"]+)"/', $html);
+        preg_match('/name="' . $quoted . '"[^>]*\svalue="([^"]+)"/', $html, $m);
+
+        return $m[1];
+    }
+}
