@@ -174,13 +174,6 @@ function itemActionCases()
         array('graphs_items.php', 'item_moveup', array()),
         array('graphs_items.php', 'item_movedown', array()),
         array('graphs_items.php', 'item_remove', array()),
-        array('tree.php', 'copy_node', array('tree_id' => '1', 'id' => 'tbranch:2', 'parent' => 'tbranch:1', 'position' => '0')),
-        array('tree.php', 'create_node', array('tree_id' => '1', 'id' => 'tbranch:1', 'position' => '0', 'text' => 'New Node')),
-        array('tree.php', 'delete_node', array('tree_id' => '1', 'id' => 'tbranch:2')),
-        array('tree.php', 'move_node', array('tree_id' => '1', 'id' => 'tbranch:2', 'parent' => 'tbranch:1', 'position' => '0')),
-        array('tree.php', 'rename_node', array('tree_id' => '1', 'id' => 'tbranch:2', 'text' => 'Renamed')),
-        array('tree.php', 'set_host_sort', array('nodeid' => 'tbranch:1', 'type' => 'hsgt')),
-        array('tree.php', 'set_branch_sort', array('nodeid' => 'tbranch:1', 'type' => '1')),
         array('graphs_new.php', 'query_reload', array('host_id' => '1')),
         array('data_sources.php', 'ds_enable', array()),
         array('data_sources.php', 'ds_disable', array()),
@@ -195,15 +188,6 @@ test('item actions refuse a GET or an untokened POST before the handler runs', f
     }
 })->with(itemActionCases());
 
-// The tree list order, sorting and editing lock moved to Symfony; a valid legacy post is refused without writing.
-test('moved tree actions answer 409 from a tokened POST without running a handler', function ($action) {
-    expect(runItemActionRequest($this, 'tree.php', 'POST', 'valid', $action, array()))
-        ->toBe('This Tree form has expired. Open the tree again and use its current form.STATUS:409');
-    if ($action !== 'save') {
-        expect(runItemActionRequest($this, 'tree.php', 'POST', 'forged', $action, array()))->toBe('STATUS:403');
-    }
-})->with(array('tree_up', 'tree_down', 'sortasc', 'sortdesc', 'lock', 'unlock', 'ajax_dnd', 'save', 'actions'));
-
 test('item actions run from a POST that carries a valid token', function ($controller, $action, $fields, $reached = 'HANDLER', $status = 200) {
     expect(runItemActionRequest($this, $controller, 'POST', 'valid', $action, $fields))->toBe($reached . 'STATUS:' . $status);
 })->with(itemActionCases());
@@ -213,7 +197,6 @@ test('item editors and lists still open by GET', function ($controller, $action)
 })->with(array(
     array('data_sources.php', 'data_edit'),
     array('graphs_items.php', 'item_edit'),
-    array('tree.php', 'edit'),
 ));
 
 test('no page links an item action by GET', function () {
@@ -254,17 +237,8 @@ test('pages send the device, tree, rule and data source actions by POST with the
 
     expect($source('graphs_new.php'))->toMatch("/class='cactiPostAction' href='#' data-navigation='fullpage' data-url='\" \\. html_escape\\('host\\.php\\?action=query_verbose&/");
 
-    foreach (array('copy_node', 'create_node', 'delete_node', 'move_node', 'rename_node') as $action) {
-        expect($source('tree.php'))->toMatch("/\\$\\.post\\('\\?action=$action', \\{" . $token . '/');
-    }
-    foreach (array('set_host_sort', 'set_branch_sort') as $action) {
-        expect($source('tree.php'))->toMatch("/\\$\\.post\\('tree\\.php', \\{ 'action' : '$action'" . $token . '/');
-    }
-    expect($source('tree.php'))->toMatch("/strURL = 'tree\\.php\\?action=lock&[^\\n]*\\n\\s+loadTreeEdit\\(strURL\\);/")
-        ->toMatch("/strURL = 'tree\\.php\\?action=unlock&[^\\n]*\\n\\s+loadTreeEdit\\(strURL\\);/")
-        ->toMatch("/function loadTreeEdit\\(url\\) \\{[^}]*\\$\\.post\\(url, \\{ __csrf_magic: csrfMagicToken \\}\\)/");
-    expect($source('tree.php'))->not->toMatch('/\\$\\.get\\([^)]*action=(?:\\w+_node|set_\\w+_sort|sort(?:asc|desc)|lock|unlock|ajax_dnd)/')
-        ->not->toMatch('/loadPageNoHeader\\([^)]*action=(?:sort|ajax_dnd)/');
+    expect($source('tree.php'))->toContain('LegacyPageForwarder::run(')
+        ->toContain("'app.php/graphing/trees/legacy'");
 
     expect($source('lib/html.php'))->toMatch('/\\$classo \\.= \' cactiPostAction\';\\s+\\$post\\s+= " data-url=\'\\$href\'";/');
     expect($source('lib/html_form.php'))->toMatch('/class=\'[^\']*cactiPostAction\' data-url=\'<\\?php print html_escape\\(\\$config\\[\'url_path\'\\] \\. \\$action_url \\. \'&confirm=true\'\\)/');

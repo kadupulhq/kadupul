@@ -13,8 +13,7 @@ final class NativeTreePresentation
     public static function sources(): array
     {
         return array_values(array_unique(array_merge(NativeDevicePresentation::sources(), [
-            'tree.php', 'tests/Helpers/NativeTreePresentation.php', 'tests/Fixtures/tree-presentation-native.php',
-            'tests/Unit/TreePresentationNativeTest.php',
+            'tests/Helpers/NativeTreePresentation.php',
         ])));
     }
     public static function markers(): array

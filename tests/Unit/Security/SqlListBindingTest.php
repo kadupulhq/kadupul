@@ -32,7 +32,7 @@ function loadProduction(string $root, string $file, array $functions): void
 
 loadProduction($root, 'lib/database.php', array('array_to_sql_or', 'db_like_escape'));
 loadProduction($root, 'lib/functions.php', array('array_rekey'));
-loadProduction($root, 'aggregate_graphs.php', array('form_actions', 'aggregate_make_sql_where'));
+loadProduction($root, 'lib/aggregate.php', array('aggregate_migration_graph_templates', 'aggregate_make_sql_where'));
 loadProduction($root, 'lib/api_data_source.php', array('api_data_source_remove_multi'));
 loadProduction($root, 'lib/api_graph.php', array('api_delete_graphs', 'api_graph_remove_multi', 'api_graph_remove_bad_graphs'));
 loadProduction($root, 'lib/reports.php', array('reports_tree_has_graphs'));
@@ -199,18 +199,12 @@ beforeEach(function () {
 });
 
 test('the aggregate migration lists graphs and task items through bound placeholders', function () {
-    $_POST = array('chk_4711' => 'on', 'chk_4712' => 'on');
-    $_REQUEST = array('drp_action' => '2');
-    $GLOBALS['graph_actions'] = $GLOBALS['agg_item_actions'] = array();
     $GLOBALS['sqlRows'] = array(
         '/SELECT DISTINCT task_item_id/' => array(array('task_item_id' => 8123), array('task_item_id' => 8124)),
         '/SELECT DISTINCT graph_template_id/' => array(array('graph_template_id' => 5)),
-        '/FROM aggregate_graph_templates/' => array(),
     );
 
-    ob_start();
-    form_actions();
-    ob_end_clean();
+    aggregate_migration_graph_templates(array('4711', '4712'));
 
     $items = statements('/SELECT DISTINCT task_item_id/');
     $templates = statements('/SELECT DISTINCT graph_template_id/');

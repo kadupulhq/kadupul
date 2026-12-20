@@ -30,8 +30,10 @@ $functions = array(
         'api_tree_move_node',
         'api_tree_parse_node_data',
         'api_tree_rename_node',
+        'tree_branch_editable',
+        'set_host_sort_type',
+        'set_branch_sort_type',
     ),
-    'tree.php' => array('tree_branch_editable', 'set_host_sort_type', 'set_branch_sort_type'),
     'graphs.php' => array('add_tree_names_to_actions_array'),
 );
 foreach ($functions as $file => $names) {

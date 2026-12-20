@@ -78,10 +78,9 @@ PHP;
 test('bulk controllers reject unprotected confirmation requests before dispatch', function ($controller, $method, $token, $action, $status) {
     expect(runBulkMutationRequest($this, $controller, $method, $token, $action))->toBe('STATUS:' . $status);
 })->with(array(
-    'aggregate_graphs.php',
     'data_sources.php',
     'graphs.php',
-    'tree.php', 'user_domains.php',
+    'user_domains.php',
 ))->with(array(
     array('GET', 'missing', 'actions', 405),
     array('GET', 'valid', 'actions', 405),

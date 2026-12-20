@@ -36,8 +36,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
         {% if editable %}<button type="submit">{% if tree %}{{ 'Save'|trans }}{% else %}{{ 'Create'|trans }}{% endif %}</button>{% endif %}
     {{ form_end(form) }}
     {% if tree %}
-        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- A literal page with the integer tree ID from the route. #}
-        <p><a href="{{ installation_path('tree.php?action=edit&id=' ~ tree.id) }}">{{ 'Tree Items'|trans }}</a></p>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with the numeric tree ID. #}
+        <p><a href="{{ path('graph_tree_items', {id: tree.id}) }}">{{ 'Tree Items'|trans }}</a></p>
     {% endif %}
 </main>
 {% endblock %}

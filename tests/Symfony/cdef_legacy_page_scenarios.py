@@ -477,61 +477,60 @@ def verify_graph_creation(harness, session, aggregate, color, check):
 
 def verify_aggregate_graph_save(harness, session, graph, color, check):
     identifier, local = graph
+    route = f'/app.php/graphing/aggregates/{local}/edit'
 
     def edit():
         status, _, form = request(session, f'/aggregate_graphs.php?action=edit&tab=details&id={local}')
-        check(status == 200 and form.get('save_component_graph') == '1'
-              and form.get('local_graph_id') == str(local) and '_csrf_token' in form,
+        fields = {k: v for k, v in form.items() if k.startswith('aggregate_graph_edit[')}
+        check(status == 200 and 'aggregate_graph_edit[_token]' in fields
+              and 'aggregate_graph_edit[title_format]' in fields,
               'installed aggregate graph edit uses actual persisted graph controls')
-        form['action'] = 'save'
-        return form
+        return fields
 
     form = edit()
-    form['gprint_prefix'] = 'Owned HTTP saved'
-    status, body, _ = request(session, '/aggregate_graphs.php', form)
-    check(status == 200 and 'regeneration failed' not in body
+    form['aggregate_graph_edit[gprint_prefix]'] = 'Owned HTTP saved'
+    status, body, _ = request(session, route, form)
+    check(status == 200 and 'could not be regenerated' not in body
           and harness.sql(f'SELECT gprint_prefix FROM aggregate_graphs WHERE id={identifier}').strip()
           == 'Owned HTTP saved'
           and harness.sql(f'SELECT COUNT(*) FROM aggregate_graphs_items WHERE aggregate_graph_id={identifier}').strip() == '1',
           'installed aggregate graph editor saves actual rendered settings and member identity')
     form = edit()
-    field = next(name for name in form if name.startswith('agg_color_'))
+    field = next(name for name in form if '[color_template]' in name)
     malformed = dict(form)
     del malformed[field]
     malformed[field + '[nested]'] = '2'
     before = graph_snapshot(harness)
-    status, body, _ = request(session, '/aggregate_graphs.php', malformed)
-    check(status == 200 and 'settings could not be confirmed' in body and graph_snapshot(harness) == before,
+    status, body, _ = request(session, route, malformed)
+    check(status == 422 and graph_snapshot(harness) == before,
           'installed aggregate graph malformed request refuses before all nine participant writes')
     form = edit()
-    form['title_format'] = 'Owned HTTP saved before cache refusal'
+    form['aggregate_graph_edit[title_format]'] = 'Owned HTTP saved before cache refusal'
     form[field] = str(color)
     cache_before = harness.sql(f'SELECT * FROM aggregate_graphs_graph_item WHERE '
                                f'aggregate_graph_id={identifier} ORDER BY graph_templates_item_id')
+    title_before = harness.sql(f'SELECT title_format FROM aggregate_graphs WHERE id={identifier}').strip()
     harness.sql("CREATE TRIGGER owned_http_graph_cache_refusal BEFORE INSERT ON aggregate_graphs_graph_item "
                 "FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Owned HTTP graph cache refusal'")
     try:
-        status, body, _ = request(session, '/aggregate_graphs.php', form)
-        check(status == 200 and 'Aggregate items could not be saved. Other graph settings may already have been saved' in body
-              and harness.sql(f'SELECT * FROM aggregate_graphs_graph_item WHERE aggregate_graph_id={identifier} '
-                              'ORDER BY graph_templates_item_id') == cache_before
-              and harness.sql(f'SELECT title_format FROM aggregate_graphs WHERE id={identifier}').strip()
-              == 'Owned HTTP saved before cache refusal',
+        status, body, _ = request(session, route, form)
+        check(status == 502 and harness.sql(f'SELECT * FROM aggregate_graphs_graph_item WHERE aggregate_graph_id={identifier} '
+                                            'ORDER BY graph_templates_item_id') == cache_before
+              and harness.sql(f'SELECT title_format FROM aggregate_graphs WHERE id={identifier}').strip() == title_before,
               'installed aggregate graph cache refusal preserves cache and reports saved title')
     finally:
         harness.sql('DROP TRIGGER owned_http_graph_cache_refusal')
     form = edit()
-    form['gprint_prefix'] = 'Owned HTTP saved before regeneration refusal'
+    form['aggregate_graph_edit[gprint_prefix]'] = 'Owned HTTP saved before regeneration refusal'
     items_before = harness.sql(f'SELECT * FROM graph_templates_item WHERE local_graph_id={local} ORDER BY id')
+    prefix_before = harness.sql(f'SELECT gprint_prefix FROM aggregate_graphs WHERE id={identifier}').strip()
     harness.sql(f"DELIMITER $$\nCREATE TRIGGER owned_http_graph_save_refusal BEFORE INSERT ON graph_templates_item "
                 f"FOR EACH ROW BEGIN IF NEW.local_graph_id={local} THEN SIGNAL SQLSTATE '45000' "
                 "SET MESSAGE_TEXT='Owned HTTP graph save refusal'; END IF; END$$\nDELIMITER ;")
     try:
-        status, body, _ = request(session, '/aggregate_graphs.php', form)
-        check(status == 200 and 'regeneration failed. Other graph settings may already have been saved' in body
-              and harness.sql(f'SELECT * FROM graph_templates_item WHERE local_graph_id={local} ORDER BY id') == items_before
-              and harness.sql(f'SELECT gprint_prefix FROM aggregate_graphs WHERE id={identifier}').strip()
-              == 'Owned HTTP saved before regeneration refusal',
+        status, body, _ = request(session, route, form)
+        check(status == 502 and harness.sql(f'SELECT * FROM graph_templates_item WHERE local_graph_id={local} ORDER BY id') == items_before
+              and harness.sql(f'SELECT gprint_prefix FROM aggregate_graphs WHERE id={identifier}').strip() == prefix_before,
               'installed aggregate graph regeneration refusal preserves generated items and reports saved settings')
     finally:
         harness.sql('DROP TRIGGER owned_http_graph_save_refusal')

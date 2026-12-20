@@ -46,6 +46,7 @@ final class LegacyPageForwarderTest extends TestCase
     {
         return [
             ['about.php', '/about/legacy'],
+            ['aggregate_graphs.php', '/management/aggregate-graphs/legacy'],
             ['automation_graph_rules.php', '/automation/graph-rules/legacy'],
             ['automation_networks.php', '/automation/networks/legacy'],
             ['automation_devices.php', '/automation/discovered-devices/legacy'],
@@ -80,6 +81,7 @@ final class LegacyPageForwarderTest extends TestCase
             ['sites.php', '/inventory/sites/legacy'],
             ['templates_export.php', '/templates/export/legacy'],
             ['templates_import.php', '/templates/import/legacy'],
+            ['tree.php', '/graphing/trees/legacy'],
             ['vdef.php', '/graph-definitions/vdefs/legacy'],
         ];
     }

@@ -7,7 +7,7 @@
 $databaseSource        = file_get_contents(__DIR__ . '/../../lib/database.php');
 $graphViewSource       = file_get_contents(__DIR__ . '/../../graph_view.php');
 $reportsSource         = file_get_contents(__DIR__ . '/../../lib/reports.php');
-$aggregateGraphsSource = file_get_contents(__DIR__ . '/../../aggregate_graphs.php');
+$aggregateGraphsSource = file_get_contents(__DIR__ . '/../../lib/aggregate.php');
 
 test('GHSA-69gg/xrh3/gp82/pf37: db_qstr_rlike caps operand length at 255 bytes', function () use ($databaseSource) {
 	$start = strpos($databaseSource, 'function db_qstr_rlike(');
@@ -50,6 +50,6 @@ test('GHSA-xrh3 / GHSA-pf37: lib/reports.php wraps graph_name_regexp in db_qstr_
 	expect($reportsSource)->toContain("db_qstr_rlike(\$item['graph_name_regexp'])");
 });
 
-test('GHSA-69gg/xrh3/gp82/pf37: aggregate_graphs.php routes rfilter through db_qstr_rlike', function () use ($aggregateGraphsSource) {
-	expect($aggregateGraphsSource)->toContain("db_qstr_rlike(get_request_var('rfilter'))");
+test('GHSA-69gg/xrh3/gp82/pf37: aggregate items filter routes rfilter through db_qstr_rlike', function () use ($aggregateGraphsSource) {
+	expect($aggregateGraphsSource)->toContain('db_qstr_rlike($rfilter)');
 });

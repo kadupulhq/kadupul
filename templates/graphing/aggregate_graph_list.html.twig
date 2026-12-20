@@ -1,0 +1,92 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% import '_list.html.twig' as lists %}
+{% trans_default_domain 'aggregate_graph' %}
+{% block title %}{{ 'Aggregate Graphs'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main id="aggregate-graph-list">
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
+    <p><a href="{{ path('management_aggregate_graphs') }}">{{ 'Back to Aggregate Graphs Catalog'|trans }}</a></p>
+    <h1>{{ 'Aggregate Graphs'|trans }}</h1>
+
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
+    <form method="get" action="{{ path('aggregate_graph_list') }}" class="filterTable" aria-label="{{ 'Aggregate graph filters'|trans }}">
+        <label for="aggregate-filter">{{ 'Search'|trans }}</label>
+        <input id="aggregate-filter" name="filter" value="{{ filters.filter }}" maxlength="255">
+
+        <label for="aggregate-template-id">{{ 'Template'|trans }}</label>
+        <select id="aggregate-template-id" name="template_id">
+            <option value="-1"{% if filters.template_id == -1 %} selected{% endif %}>{{ 'Any'|trans }}</option>
+            <option value="0"{% if filters.template_id == 0 %} selected{% endif %}>{{ 'None'|trans }}</option>
+            {% for tpl in templates %}
+                <option value="{{ tpl.id }}"{% if filters.template_id == tpl.id %} selected{% endif %}>{{ tpl.name }}</option>
+            {% endfor %}
+        </select>
+
+        {{ lists.rows_per_page('aggregate-rows', 'Rows', {10: '10', 25: '25', 50: '50', 100: '100'}, filters.rows, 'aggregate_graph') }}
+        <input type="hidden" name="sort_column" value="{{ filters.sort_column }}">
+        <input type="hidden" name="sort_direction" value="{{ filters.sort_direction }}">
+        <button type="submit">{{ 'Go'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
+        <a href="{{ path('aggregate_graph_list') }}">{{ 'Clear'|trans }}</a>
+    </form>
+
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony action route. #}
+    <form method="get" action="{{ path('aggregate_graph_action', {operation: 'delete'}) }}">
+        <table class="cactiTable">
+            <caption>{{ 'Aggregate Graphs'|trans }}</caption>
+            <thead>
+            <tr>
+                {{ lists.sort_header('aggregate_graph_list', filters|merge({page: 1}), 'title_cache', 'Graph Title', 'aggregate_graph') }}
+                {{ lists.sort_header('aggregate_graph_list', filters|merge({page: 1}), 'local_graph_id', 'ID', 'aggregate_graph') }}
+                {{ lists.sort_header('aggregate_graph_list', filters|merge({page: 1}), 'name', 'Aggregate Template', 'aggregate_graph') }}
+                {{ lists.sort_header('aggregate_graph_list', filters|merge({page: 1}), 'height', 'Size', 'aggregate_graph') }}
+                <th scope="col">{{ 'Member Graphs'|trans }}</th>
+                <th scope="col">{{ 'Select'|trans }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for record in records %}
+                <tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
+                    <td>
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric graph ID. #}
+                        <a href="{{ path('aggregate_graph_edit', {id: record.id}) }}">{{ record.title is same as('') ? 'Unnamed'|trans : record.title }}</a>
+                    </td>
+                    <td>{{ record.id }}</td>
+                    <td>{{ record.template is same as('') ? 'None'|trans : record.template }}</td>
+                    <td>{{ record.size }}</td>
+                    <td>{{ record.members }}</td>
+                    <td>
+                        <input type="checkbox" name="ids[]" value="{{ record.id }}" aria-label="{{ 'Select %name%'|trans({'%name%': record.title}) }}">
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6">{{ 'No Aggregate Graphs Found'|trans }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        {% if records is not empty %}
+            <div class="bulkActions">
+                <p>{{ 'Select up to %count% rows at a time.'|trans({'%count%': 100}) }}</p>
+                {% for op, label in {
+                    'delete': 'Delete',
+                    'convert-to-normal': 'Convert to Normal Graph',
+                    'migrate-template': 'Migrate Aggregate to use a Template',
+                    'combine': 'Create New Aggregate from Aggregates',
+                    'add-to-report': 'Place Graphs on Report',
+                    'place-on-tree': 'Place on a Tree'
+                } %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony action route. #}
+                    <button type="submit" formaction="{{ path('aggregate_graph_action', {operation: op}) }}">{{ label|trans }}</button>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </form>
+
+    {{ lists.pagination('aggregate_graph_list', filters, filters.page, filters.page > 1, hasNext, 'List pages', 'Page %page%', {'%page%': filters.page}, 'aggregate_graph') }}
+</main>
+{% endblock %}

@@ -291,29 +291,6 @@ $methods = array(
 );
 
 $pages = array(
-    'aggregate_graphs-edit' => $page('aggregate_graphs.php', array('action' => 'edit', 'id' => '42'), array(
-        array('sql' => 'FROM graph_templates_graph WHERE local_graph_id = ?', 'params' => array(42), 'rows' => array(array(
-            'id' => '5', 'local_graph_template_graph_id' => '0', 'local_graph_id' => '42', 'graph_template_id' => '0',
-            't_image_format_id' => '', 'image_format_id' => '1', 't_title' => '', 'title' => 'Aggregate <one>', 'title_cache' => 'Aggregate <one>',
-            't_height' => '', 'height' => '200', 't_width' => '', 'width' => '700', 't_upper_limit' => '', 'upper_limit' => '100',
-            't_lower_limit' => '', 'lower_limit' => '0', 't_vertical_label' => '', 'vertical_label' => 'bits', 't_slope_mode' => '',
-            'slope_mode' => 'on', 't_auto_scale' => '', 'auto_scale' => 'on', 't_auto_scale_opts' => '', 'auto_scale_opts' => '2',
-            't_auto_scale_log' => '', 'auto_scale_log' => '', 't_scale_log_units' => '', 'scale_log_units' => '', 't_auto_scale_rigid' => '',
-            'auto_scale_rigid' => '', 't_auto_padding' => '', 'auto_padding' => 'on', 't_base_value' => '', 'base_value' => '1000',
-            't_grouping' => '', 'grouping' => '', 't_unit_value' => '', 'unit_value' => '', 't_unit_exponent_value' => '',
-            'unit_exponent_value' => '', 't_alt_y_grid' => '', 'alt_y_grid' => '', 't_right_axis' => '', 'right_axis' => '',
-            't_right_axis_label' => '', 'right_axis_label' => '', 't_right_axis_format' => '', 'right_axis_format' => '0',
-            't_right_axis_formatter' => '', 'right_axis_formatter' => '0', 't_left_axis_formatter' => '', 'left_axis_formatter' => '0',
-            't_no_gridfit' => '', 'no_gridfit' => '', 't_unit_length' => '', 'unit_length' => '', 't_tab_width' => '', 'tab_width' => '30',
-            't_dynamic_labels' => '', 'dynamic_labels' => '', 't_force_rules_legend' => '', 'force_rules_legend' => '',
-            't_legend_position' => '', 'legend_position' => '', 't_legend_direction' => '', 'legend_direction' => '',
-        ))),
-        array('sql' => 'FROM aggregate_graphs WHERE local_graph_id = ?', 'params' => array(42), 'rows' => array(array(
-            'id' => '9', 'aggregate_template_id' => '0', 'template_propogation' => '', 'local_graph_id' => '42', 'title_format' => 'Aggregate <one>',
-            'graph_template_id' => '3', 'gprint_prefix' => '', 'gprint_format' => '', 'graph_type' => '0', 'total' => '0', 'total_type' => '1',
-            'total_prefix' => '', 'order_type' => '1', 'created' => '2026-01-01 00:00:00', 'user_id' => '1',
-        ))),
-    )),
     'auth_profile' => $page('auth_profile.php', array()),
     // The former managers.php editor queued these and nothing printed them; the
     // next form the user opened inherited them. Stale sessions can still carry them.

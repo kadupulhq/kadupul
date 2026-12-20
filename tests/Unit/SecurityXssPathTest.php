@@ -16,7 +16,7 @@
  */
 
 $reportsPath         = __DIR__ . '/../../lib/reports.php';
-$aggregateGraphsPath = __DIR__ . '/../../aggregate_graphs.php';
+$aggregateGraphsPath = __DIR__ . '/../../templates/graphing/aggregate_graph_edit.html.twig';
 $importPath          = __DIR__ . '/../../lib/import.php';
 $htmlReportsPath     = __DIR__ . '/../../lib/html_reports.php';
 
@@ -46,25 +46,21 @@ test('GHSA-6233: reports.php line 943 uses htmle() for report name (safe pattern
 // GHSA-fwh3: Reflected XSS via rfilter in aggregate_graphs.php
 // ---------------------------------------------------------------------------
 
-test('GHSA-fwh3: aggregate_graphs.php escapes rfilter with htmlerv in value attribute', function () use ($aggregateGraphsPath) {
+test('GHSA-fwh3: aggregate_graph_edit.html.twig escapes rfilter in value attribute', function () use ($aggregateGraphsPath) {
 	$contents = file_get_contents($aggregateGraphsPath);
 
-	// htmlerv() must be used instead of raw grv() in the value attribute.
-	expect($contents)->toContain("htmlerv('rfilter')");
-	expect($contents)->not->toContain("value='<?php print grv('rfilter'); ?>'");
+	expect($contents)->toContain('value="{{ itemsFilters.rfilter }}"');
+	expect($contents)->not->toContain('itemsFilters.rfilter|raw');
 });
 
-test('GHSA-fwh3: contract — rfilter output in HTML attributes must use htmlerv()', function () use ($aggregateGraphsPath) {
+test('GHSA-fwh3: contract - rfilter output in HTML attributes is Twig auto-escaped', function () use ($aggregateGraphsPath) {
 	$contents = file_get_contents($aggregateGraphsPath);
 
-	// htmlerv() is the Kadupul convention for encoding HTML attribute values
-	// retrieved from request variables. The raw grv() call must be replaced.
-	$hasRaw    = str_contains($contents, "value='<?php print grv('rfilter'); ?>'");
-	$hasSafe   = str_contains($contents, "value='<?php print htmlerv('rfilter'); ?>'");
+	$hasRaw  = str_contains($contents, 'itemsFilters.rfilter|raw');
+	$hasSafe = str_contains($contents, 'value="{{ itemsFilters.rfilter }}"');
 
-	// Fails until the advisory is remediated.
-	expect($hasRaw)->toBeFalse('raw grv() must be replaced with htmlerv()');
-	expect($hasSafe)->toBeTrue('htmlerv() must be used for the rfilter value attribute');
+	expect($hasRaw)->toBeFalse('raw output filter must not be used for rfilter');
+	expect($hasSafe)->toBeTrue('Twig auto-escaping must be used for the rfilter value attribute');
 });
 
 // ---------------------------------------------------------------------------
