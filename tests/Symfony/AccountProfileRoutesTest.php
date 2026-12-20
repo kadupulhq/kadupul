@@ -343,6 +343,7 @@ final class AccountProfileRoutesTest extends TestCase
                 $this->createStub(LegacyWorkerRunner::class),
                 $this->createStub(AuditTrail::class),
                 $shared,
+                $requests,
             );
 
             self::assertTrue($realGateway->verifyPageToken($randomizedHttpsToken, true));

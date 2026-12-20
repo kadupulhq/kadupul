@@ -41,6 +41,16 @@ if ($useMain) {
     define('KADUPUL_WORKER_USE_REMOTE_MAIN_DB', true);
 }
 
+$forwardedServer = is_array($command['server'] ?? null) ? $command['server'] : [];
+foreach (['HTTPS', 'REMOTE_ADDR', 'HTTP_USER_AGENT'] as $serverKey) {
+    if (is_string($forwardedServer[$serverKey] ?? null) && !str_contains($forwardedServer[$serverKey], "\0")) {
+        $_SERVER[$serverKey] = $forwardedServer[$serverKey];
+    }
+}
+if (array_key_exists('https', $command['payload'])) {
+    $_SERVER['HTTPS'] = !empty($command['payload']['https']) ? 'on' : 'off';
+}
+
 $no_http_headers = true;
 ob_start();
 require __DIR__ . '/../include/global.php';
@@ -48,45 +58,83 @@ require_once __DIR__ . '/../lib/auth.php';
 require_once __DIR__ . '/../lib/auth_profile.php';
 
 if ($useMain && isset($rdatabase_hostname) && $rdatabase_hostname !== '' && ($config['poller_id'] ?? 1) > 1) {
-    $remote = db_connect_real(
-        $rdatabase_hostname,
-        $rdatabase_username,
-        $rdatabase_password,
-        $rdatabase_default,
-        $rdatabase_type,
-        $rdatabase_port,
-        $rdatabase_retries ?? 2,
-        $rdatabase_ssl,
-        $rdatabase_ssl_key,
-        $rdatabase_ssl_cert,
-        $rdatabase_ssl_ca,
-    );
+    if (($config['connection'] ?? 'online') !== 'online') {
+        \Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...));
+        echo ACCOUNT_PROFILE_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
+        exit(1);
+    }
+    $remote = is_object($remote_db_cnn_id ?? null)
+        ? $remote_db_cnn_id
+        : db_connect_real(
+            $rdatabase_hostname,
+            $rdatabase_username,
+            $rdatabase_password,
+            $rdatabase_default,
+            $rdatabase_type,
+            $rdatabase_port,
+            $rdatabase_retries ?? 2,
+            $rdatabase_ssl,
+            $rdatabase_ssl_key,
+            $rdatabase_ssl_cert,
+            $rdatabase_ssl_ca,
+        );
     if (!is_object($remote)) {
         \Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...));
         echo ACCOUNT_PROFILE_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
         exit(1);
     }
+    $database_default = $rdatabase_default;
+    $database_hostname = $rdatabase_hostname;
+    $database_username = $rdatabase_username;
+    $database_password = $rdatabase_password;
+    $database_port = $rdatabase_port;
+    $database_ssl = $rdatabase_ssl;
+    $database_ssl_key = $rdatabase_ssl_key;
+    $database_ssl_cert = $rdatabase_ssl_cert;
+    $database_ssl_ca = $rdatabase_ssl_ca;
     $database_sessions["$database_hostname:$database_port:$database_default"] = $remote;
 }
 
 $actorId = $command['actor'];
 $payload = $command['payload'];
 $workerSessionOpen = false;
+$workerDbSession = false;
+$workerSessionId = is_string($command['session_id'] ?? null) ? $command['session_id'] : '';
 if ($useMain
     && $command['action'] !== 'logout_everywhere'
-    && is_string($command['session_id'] ?? null)
-    && preg_match('/\A[a-zA-Z0-9,-]{22,256}\z/D', $command['session_id']) === 1
+    && $workerSessionId !== ''
+    && preg_match('/\A[a-zA-Z0-9,-]{22,256}\z/D', $workerSessionId) === 1
     && session_status() === PHP_SESSION_NONE) {
-    if (empty($cacti_db_session) && is_string($command['session_path'] ?? null) && $command['session_path'] !== '') {
+    $sessionBackendReady = true;
+    if (!empty($cacti_db_session)) {
+        if (db_table_exists('sessions') && ($config['connection'] ?? 'online') === 'online') {
+            defined('KADUPUL_BROWSER_COMPATIBILITY') || define('KADUPUL_BROWSER_COMPATIBILITY', true);
+            require_once __DIR__ . '/../include/session.php';
+            $workerDbSession = true;
+            if (!isset($_SERVER['HTTP_USER_AGENT']) || !isset($_SERVER['REMOTE_ADDR'])) {
+                $existingSessionMeta = db_fetch_row_prepared('SELECT user_agent, remote_addr FROM sessions WHERE id = ?', [$workerSessionId]);
+                if (!isset($_SERVER['HTTP_USER_AGENT']) && is_string($existingSessionMeta['user_agent'] ?? null) && $existingSessionMeta['user_agent'] !== '') {
+                    $_SERVER['HTTP_USER_AGENT'] = $existingSessionMeta['user_agent'];
+                }
+                if (!isset($_SERVER['REMOTE_ADDR']) && is_string($existingSessionMeta['remote_addr'] ?? null) && $existingSessionMeta['remote_addr'] !== '') {
+                    $_SERVER['REMOTE_ADDR'] = $existingSessionMeta['remote_addr'];
+                }
+            }
+        } else {
+            $sessionBackendReady = false;
+        }
+    } elseif (is_string($command['session_path'] ?? null) && $command['session_path'] !== '') {
         session_save_path($command['session_path']);
     }
-    session_name($cacti_session_name ?? 'Cacti');
-    session_id($command['session_id']);
-    if (@session_start(['use_strict_mode' => false, 'use_cookies' => false])) {
-        if ((int) ($_SESSION['sess_user_id'] ?? 0) === $actorId) {
-            $workerSessionOpen = true;
-        } else {
-            session_abort();
+    if ($sessionBackendReady) {
+        session_name($cacti_session_name ?? 'Cacti');
+        session_id($workerSessionId);
+        if (@session_start(['use_strict_mode' => false, 'use_cookies' => false])) {
+            if ((int) ($_SESSION['sess_user_id'] ?? 0) === $actorId) {
+                $workerSessionOpen = true;
+            } else {
+                session_abort();
+            }
         }
     }
 }
@@ -96,6 +144,9 @@ $status = 'failed';
 $result = [];
 
 try {
+    if ($workerSessionId !== '' && !$workerSessionOpen) {
+        throw new RuntimeException('Account session could not be resumed.');
+    }
     $guestId = (int) get_guest_account();
     $userRow = db_fetch_row_prepared(
         'SELECT id, username, full_name, email_address, realm, enabled, locked FROM user_auth WHERE id = ?',
@@ -284,11 +335,11 @@ try {
         $pluginHtml = null;
         $pluginCsrfToken = null;
         if ($currentTab !== 'general') {
-            if ($workerSessionOpen) {
-                require_once __DIR__ . '/../include/csrf.php';
-                $_SERVER['HTTPS'] = !empty($payload['https']) ? 'on' : 'off';
-                $pluginCsrfToken = kadupul_csrf_token();
+            if (!$workerSessionOpen) {
+                throw new RuntimeException('Plugin profile tab requires an active user session.');
             }
+            require_once __DIR__ . '/../include/csrf.php';
+            $pluginCsrfToken = kadupul_csrf_token();
             ob_start();
             api_plugin_hook_function('auth_profile_run_action', $currentTab);
             $pluginHtml = (string) ob_get_clean();
@@ -434,10 +485,25 @@ try {
 }
 
 if ($workerSessionOpen && session_status() === PHP_SESSION_ACTIVE) {
-    if ($command['action'] !== 'find') {
-        unset($_SESSION['sess_user_language'], $_SESSION['sess_user_config_array'], $_SESSION['selected_theme']);
+    if ($status === 'ok') {
+        try {
+            if ($command['action'] !== 'find') {
+                unset($_SESSION['sess_user_language'], $_SESSION['sess_user_config_array'], $_SESSION['selected_theme']);
+            }
+            if (!class_exists(\Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerSession::class)) {
+                require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php';
+            }
+            \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerSession::close();
+            if ($workerDbSession && !cacti_db_session_write_confirmed($workerSessionId)) {
+                throw new RuntimeException('Database session write was not confirmed.');
+            }
+        } catch (Throwable) {
+            $status = 'failed';
+            $result = [];
+        }
+    } else {
+        @session_abort();
     }
-    session_write_close();
 }
 
 if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {

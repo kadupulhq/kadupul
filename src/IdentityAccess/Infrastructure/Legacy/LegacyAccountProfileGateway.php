@@ -17,6 +17,7 @@ use Kadupul\IdentityAccess\Domain\AccountProfileState;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManager;
 use Symfony\Component\Security\Csrf\Exception\TokenNotFoundException;
@@ -36,6 +37,7 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
         private LegacyWorkerRunner $worker,
         private AuditTrail $audit,
         private SharedSession $session,
+        private RequestStack $requests,
     ) {}
 
     #[\Override]
@@ -229,14 +231,32 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
      */
     private function runWorker(int $actorId, string $action, array $payload, bool $write): array
     {
+        $request = $this->requests->getCurrentRequest();
+        $server = [];
+        if ($request !== null) {
+            foreach (['REMOTE_ADDR', 'HTTP_USER_AGENT'] as $key) {
+                $value = $request->server->get($key);
+                if (is_string($value) && !str_contains($value, "\0")) {
+                    $server[$key] = $value;
+                }
+            }
+            $server['HTTPS'] = $request->isSecure() ? 'on' : 'off';
+        }
+        if (array_key_exists('https', $payload)) {
+            $server['HTTPS'] = ($payload['https'] ?? false) === true ? 'on' : 'off';
+        }
+
         $sessionId = '';
         $sessionPath = '';
         if ($write && $action !== 'logout_everywhere') {
-            try {
-                $this->session->read();
-                $sessionId = session_id();
+            $snapshot = $this->session->read();
+            $sessionActor = $snapshot['sess_user_id'] ?? null;
+            $currentSessionId = session_id();
+            if (($sessionActor === $actorId || $sessionActor === (string) $actorId) && $currentSessionId !== '') {
+                $sessionId = $currentSessionId;
                 $sessionPath = session_save_path();
-            } catch (\Throwable) {
+            } elseif ($request !== null) {
+                throw new \RuntimeException('Account session is unavailable.');
             }
         }
 
@@ -246,6 +266,7 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
             'database' => $write ? 'main' : 'web',
             'session_id' => $sessionId,
             'session_path' => $sessionPath,
+            'server' => $server,
             'payload' => $payload,
         ], 30.0);
 

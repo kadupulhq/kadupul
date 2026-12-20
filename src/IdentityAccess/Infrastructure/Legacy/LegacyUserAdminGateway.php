@@ -19,6 +19,7 @@ use Kadupul\IdentityAccess\Domain\UserAdminRejected;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 #[AsAlias(UserAdminGateway::class)]
 final readonly class LegacyUserAdminGateway implements UserAdminGateway
@@ -32,6 +33,7 @@ final readonly class LegacyUserAdminGateway implements UserAdminGateway
         private LegacyWorkerRunner $worker,
         private AuditTrail $audit,
         private SharedSession $session,
+        private RequestStack $requests,
     ) {}
 
     #[\Override]
@@ -247,14 +249,29 @@ final readonly class LegacyUserAdminGateway implements UserAdminGateway
      */
     private function runWorker(int $actorId, string $action, array $payload, bool $write): array
     {
+        $request = $this->requests->getCurrentRequest();
+        $server = [];
+        if ($request !== null) {
+            foreach (['REMOTE_ADDR', 'HTTP_USER_AGENT'] as $key) {
+                $value = $request->server->get($key);
+                if (is_string($value) && !str_contains($value, "\0")) {
+                    $server[$key] = $value;
+                }
+            }
+            $server['HTTPS'] = $request->isSecure() ? 'on' : 'off';
+        }
+
         $sessionId = '';
         $sessionPath = '';
-        if ($write && $action === 'save_general') {
-            try {
-                $this->session->read();
-                $sessionId = session_id();
+        if ($write && in_array($action, ['save_general', 'save_settings'], true)) {
+            $snapshot = $this->session->read();
+            $sessionActor = $snapshot['sess_user_id'] ?? null;
+            $currentSessionId = session_id();
+            if (($sessionActor === $actorId || $sessionActor === (string) $actorId) && $currentSessionId !== '') {
+                $sessionId = $currentSessionId;
                 $sessionPath = session_save_path();
-            } catch (\Throwable) {
+            } elseif ($request !== null) {
+                throw new \RuntimeException('Administrator session is unavailable.');
             }
         }
 
@@ -264,6 +281,7 @@ final readonly class LegacyUserAdminGateway implements UserAdminGateway
             'database' => $write ? 'main' : 'web',
             'session_id' => $sessionId,
             'session_path' => $sessionPath,
+            'server' => $server,
             'payload' => $payload,
         ], 30.0);
 

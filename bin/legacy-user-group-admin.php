@@ -59,24 +59,40 @@ require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionA
 require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php';
 
 if ($useMain && isset($rdatabase_hostname) && $rdatabase_hostname !== '' && ($config['poller_id'] ?? 1) > 1) {
-    $remote = db_connect_real(
-        $rdatabase_hostname,
-        $rdatabase_username,
-        $rdatabase_password,
-        $rdatabase_default,
-        $rdatabase_type,
-        $rdatabase_port,
-        $rdatabase_retries ?? 2,
-        $rdatabase_ssl,
-        $rdatabase_ssl_key,
-        $rdatabase_ssl_cert,
-        $rdatabase_ssl_ca,
-    );
+    if (($config['connection'] ?? 'online') !== 'online') {
+        \Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...));
+        echo USER_GROUP_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
+        exit(1);
+    }
+    $remote = is_object($remote_db_cnn_id ?? null)
+        ? $remote_db_cnn_id
+        : db_connect_real(
+            $rdatabase_hostname,
+            $rdatabase_username,
+            $rdatabase_password,
+            $rdatabase_default,
+            $rdatabase_type,
+            $rdatabase_port,
+            $rdatabase_retries ?? 2,
+            $rdatabase_ssl,
+            $rdatabase_ssl_key,
+            $rdatabase_ssl_cert,
+            $rdatabase_ssl_ca,
+        );
     if (!is_object($remote)) {
         \Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...));
         echo USER_GROUP_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
         exit(1);
     }
+    $database_default = $rdatabase_default;
+    $database_hostname = $rdatabase_hostname;
+    $database_username = $rdatabase_username;
+    $database_password = $rdatabase_password;
+    $database_port = $rdatabase_port;
+    $database_ssl = $rdatabase_ssl;
+    $database_ssl_key = $rdatabase_ssl_key;
+    $database_ssl_cert = $rdatabase_ssl_cert;
+    $database_ssl_ca = $rdatabase_ssl_ca;
     $database_sessions["$database_hostname:$database_port:$database_default"] = $remote;
 }
 
