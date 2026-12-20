@@ -11,7 +11,7 @@ namespace Kadupul\Graphing\Domain;
 
 final readonly class AggregateGraphEdit
 {
-    public const int TITLE_LENGTH = 255;
+    public const int TITLE_LENGTH = 128;
     public const int PREFIX_LENGTH = 64;
     public const int VALUE_LENGTH = 255;
     public const int ID_MAX = 4294967295;

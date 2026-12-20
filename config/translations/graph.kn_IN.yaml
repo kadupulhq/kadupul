@@ -190,3 +190,105 @@ Next: ಮುಂದಿನ
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'ಡೇಟಾ ಟೆಂಪ್ಲೇಟ್'
+Color: ಬಣ್ಣ
+'Opacity/Alpha Channel': 'ಅಪಾರದರ್ಶಕತೆ/ಆಲ್ಫಾ ಚಾನೆಲ್'
+'Consolidation Function': 'ಕನ್ಸಾಲಿಡೇಶನ್ ಫಂಕ್ಷನ್'
+'CDEF Function': 'CDEF ಫಂಕ್ಷನ್'
+'VDEF Function': 'VDEF ಫಂಕ್ಷನ್'
+'Shift Data': 'ಡೇಟಾ ಶಿಫ್ಟ್'
+Value: ಮೌಲ್ಯ
+'GPRINT Type': 'GPRINT ಪ್ರಕಾರ'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'ಪಠ್ಯ ಸ್ವರೂಪ'
+'Insert Hard Return': 'ಹಾರ್ಡ್ ರಿಟರ್ನ್ ಸೇರಿಸಿ'
+'Line Width': 'ರೇಖೆಯ ಅಗಲ'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'ಈ ಡೇಟಾ ಕ್ವೆರಿ ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಐಟಂಗೆ ಬಳಸಬೇಕಾದ ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ.'
+'Choose a Graph Template': 'ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಆಯ್ಕೆಮಾಡಿ'
+Name: ಹೆಸರು
+'A name for this associated graph.': 'ಈ ಸಂಯೋಜಿತ ಗ್ರಾಫ್‌ಗೆ ಒಂದು ಹೆಸರು.'
+'XML output column': 'XML ಔಟ್‌ಪುಟ್ ಕಾಲಮ್'
+'Map this data source': 'ಈ ಡೇಟಾ ಮೂಲವನ್ನು ಮ್ಯಾಪ್ ಮಾಡಿ'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'ಈ ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್‌ಗೆ ಎಡಭಾಗದಲ್ಲಿರುವ ಡೇಟಾ ಟೆಂಪ್ಲೇಟ್ ಡೇಟಾ ಮೂಲ ಅಗತ್ಯವಿದ್ದರೆ, ಸರಿಯಾದ XML ಔಟ್‌ಪುಟ್ ಕಾಲಮ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ನಂತರ ಮ್ಯಾಪಿಂಗ್ ಸಕ್ರಿಯಗೊಳಿಸಲು ಇಲ್ಲಿ ಟಿಕ್ ಮಾಡಿ ಅಥವಾ ಟಾಗಲ್ ಮಾಡಿ.'
+Title: ಶೀರ್ಷಿಕೆ
+vertical_label: vertical_label
+'Vertical Label': 'ಲಂಬ ಲೇಬಲ್'
+image_format_id: image_format_id
+'Image Format': 'ಚಿತ್ರ ಸ್ವರೂಪ'
+height: height
+Height: ಎತ್ತರ
+width: width
+Width: ಅಗಲ
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'ಸ್ವಯಂ ಮಾಪನ'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'ಸ್ವಯಂ ಮಾಪನ ಆಯ್ಕೆಗಳು'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'ಲಾಗರಿಥಮಿಕ್ ಸ್ಕೇಲಿಂಗ್'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'ಸ್ವಯಂ ಪ್ಯಾಡಿಂಗ್'
+base_value: base_value
+'Base Value': 'ಮೂಲ ಮೌಲ್ಯ'
+unit_value: unit_value
+'Unit Grid Value': 'ಘಟಕ ಗ್ರಿಡ್ ಮೌಲ್ಯ'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'ಮೇಲಿನ ಮಿತಿ'
+lower_limit: lower_limit
+'Lower Limit': 'ಕೆಳ ಮಿತಿ'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'ಪರ್ಯಾಯ Y ಗ್ರಿಡ್'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'ಬಲ ಅಕ್ಷದ ಲೇಬಲ್'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'ಬಲ ಅಕ್ಷದ ಫಾರ್ಮ್ಯಾಟರ್'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'ಎಡ ಅಕ್ಷದ ಫಾರ್ಮ್ಯಾಟರ್'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'ಘಟಕ ಉದ್ದ'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'ಡೈನಾಮಿಕ್ ಲೇಬಲ್ಗಳು'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'ನಿಯಮ ಲೆಜೆಂಡ್ ಬಲವಂತವಾಗಿ ತೋರಿಸಿ'
+legend_position: legend_position
+'Legend Position': 'ಲೆಜೆಂಡ್ ಸ್ಥಾನ'
+legend_direction: legend_direction
+'Legend Direction': 'ಲೆಜೆಂಡ್ ದಿಕ್ಕು'
+'New Device': 'ಹೊಸ ಸಾಧನ'
+'Title Format': 'ಶೀರ್ಷಿಕೆ ಸ್ವರೂಪ'
+'Graph Title': 'ಗ್ರಾಫ್ ಶೀರ್ಷಿಕೆ'
+Prefix: ಪೂರ್ವಪ್ರತ್ಯಯ
+'Include Prefix Text': 'ಪೂರ್ವಪ್ರತ್ಯಯ ಪಠ್ಯವನ್ನು ಸೇರಿಸಿ'
+'Graph Type': 'ಗ್ರಾಫ್ ಪ್ರಕಾರ'
+Totaling: 'ಒಟ್ಟು ಮಾಡುವಿಕೆ'
+'Total Type': 'ಒಟ್ಟು ಪ್ರಕಾರ'
+'Prefix for GPRINT Totals': 'GPRINT ಒಟ್ಟುಗಳಿಗೆ ಪೂರ್ವಪ್ರತ್ಯಯ'
+'Reorder Type': 'ಮರುಕ್ರಮ ಪ್ರಕಾರ'
+'Aggregate Template': 'ಸಮುಚ್ಚಯ ಟೆಂಪ್ಲೇಟ್'
+'Report Name': 'ವರದಿಯ ಹೆಸರು'
+Timespan: ಕಾಲಾವಧಿ
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

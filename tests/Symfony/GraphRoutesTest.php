@@ -252,6 +252,32 @@ final class GraphRoutesTest extends TestCase
         self::assertSame(303, $itemSave->getStatusCode());
         self::assertCount(1, $this->itemSaves);
 
+        // Oversized dashes (> 20 chars) returns 422 before reaching the worker.
+        $badDashes = $this->request('POST', '/graphing/graphs/101/items/77/edit', [
+            'graph_item_edit' => [
+                '_token' => $this->extractToken((string) $this->request('GET', '/graphing/graphs/101/items/77/edit')->getContent(), 'graph_item_edit[_token]'),
+                'host_id' => '12',
+                'data_template_id' => '-1',
+                'task_item_id' => '31',
+                'graph_type_id' => '4',
+                'color_id' => '5',
+                'alpha' => 'FF',
+                'consolidation_function_id' => '1',
+                'cdef_id' => '0',
+                'vdef_id' => '0',
+                'value' => '',
+                'gprint_id' => '2',
+                'textalign' => '',
+                'text_format' => 'Inbound',
+                'line_width' => '1.00',
+                'dashes' => '1,2,3,4,5,6,7,8,9,10,11',
+                'dash_offset' => '0',
+                'revision' => self::REVISION,
+            ],
+        ]);
+        self::assertSame(422, $badDashes->getStatusCode());
+        self::assertCount(1, $this->itemSaves);
+
         $ajax = $this->request('GET', '/graphing/graphs/items/data-sources?host_id=12&data_template_id=-1&task_item_id=31');
         self::assertSame(200, $ajax->getStatusCode());
         self::assertStringContainsString('Core &lt;x&gt; (traffic_in)', (string) $ajax->getContent());

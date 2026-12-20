@@ -96,3 +96,33 @@ Cancel: Zrušit
 'Enter at most %count% characters.': 'Enter at most %count% characters.'
 Previous: Předchozí
 Next: Další
+'Aggregate Name': 'Aggregate Name'
+'Report Name': 'Název reportu'
+Timespan: 'Časový úsek'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': 'Název grafu'
+'Template Propagation': 'Propagace šablony'
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: Předpona
+'Include Prefix Text': 'Zahrnout text předpony'
+'Prefix for GPRINT Totals': 'Předpona pro součty GPRINT'
+'Graph Type': 'Typ grafu'
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: Součty
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': 'Typ součtu'
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': 'Typ přeřazení'
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'Neplatný výběr.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

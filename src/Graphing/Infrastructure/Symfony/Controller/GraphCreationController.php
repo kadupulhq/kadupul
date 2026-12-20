@@ -243,7 +243,7 @@ final readonly class GraphCreationController
         } catch (GraphNotFound $error) {
             return $this->text($error->getMessage(), 404, $translator);
         } catch (\Throwable) {
-            return $this->unavailable($translator);
+            return $this->text('Action outcome is uncertain. Reload before retrying.', 502, $translator);
         }
     }
 
@@ -294,7 +294,7 @@ final readonly class GraphCreationController
         } catch (GraphRejected $error) {
             return $this->text($error->getMessage(), 422, $translator);
         } catch (\Throwable) {
-            return $this->unavailable($translator);
+            return $this->text('Save outcome is uncertain. Reload before retrying.', 502, $translator);
         }
     }
 

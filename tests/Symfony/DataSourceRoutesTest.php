@@ -258,6 +258,30 @@ final class DataSourceRoutesTest extends TestCase
         self::assertSame(303, $post->getStatusCode());
         self::assertCount(1, $this->saves);
         self::assertSame(['submitted' => false, 'value' => ''], $this->saves[0][1]->customValues[9]);
+
+        // Schema width and range enforcement returns 422 before hitting the worker.
+        $oversized = $this->request('POST', '/graphing/data-sources/21/edit?view_rrd=31', [
+            'data_source_edit' => [
+                '_token' => $token,
+                'data_template_id' => '0',
+                'host_id' => '12',
+                'ds_name' => str_repeat('x', 251),
+                'ds_data_source_path' => '<path_rra>/core_21.rrd',
+                'ds_data_input_id' => '1',
+                'ds_data_source_profile_id' => '1',
+                'ds_rrd_step' => '300',
+                'ds_active' => '1',
+                'rrd_31_data_source_name' => 'traffic_in',
+                'rrd_31_rrd_minimum' => '0',
+                'rrd_31_rrd_maximum' => '2000',
+                'rrd_31_data_source_type_id' => '2',
+                'rrd_31_rrd_heartbeat' => '600',
+                'custom_9' => '',
+                'revision' => self::REVISION,
+            ],
+        ]);
+        self::assertSame(422, $oversized->getStatusCode());
+        self::assertCount(1, $this->saves);
     }
 
     public function testBulkDeleteRendersDependentGraphsAndAppliesCsrfProtectedSubmission(): void

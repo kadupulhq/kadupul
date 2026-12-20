@@ -47,7 +47,11 @@ final readonly class AccountProfileController
             return $this->text('Access denied.', 401, $translator);
         }
 
-        $rawTab = $request->query->all()['tab'] ?? 'general';
+        $query = $request->query->all();
+        if ((isset($query['saved']) && !is_string($query['saved'])) || (isset($query['reset']) && !is_string($query['reset']))) {
+            return $this->text('Invalid profile query.', 400, $translator);
+        }
+        $rawTab = $query['tab'] ?? 'general';
         if (!is_string($rawTab) || ($rawTab !== '' && preg_match('/\A[a-zA-Z_]{1,40}\z/D', $rawTab) !== 1)) {
             return $this->text('Invalid profile tab.', 400, $translator);
         }
@@ -113,8 +117,8 @@ final readonly class AccountProfileController
             }
         }
 
-        $saved = $request->isMethod('GET') && $request->query->get('saved') === '1';
-        $reset = $request->isMethod('GET') && $request->query->get('reset') === '1';
+        $saved = $request->isMethod('GET') && ($query['saved'] ?? null) === '1';
+        $reset = $request->isMethod('GET') && ($query['reset'] ?? null) === '1';
 
         return new Response($request->isMethod('HEAD') ? '' : $twig->render('identity_access/account_profile.html.twig', [
             'state' => $state,

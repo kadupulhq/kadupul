@@ -190,3 +190,105 @@ Next: Tókàn
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'Àdàkọ Dátà'
+Color: Àwọ̀
+'Opacity/Alpha Channel': 'Opacity/Alpha Channel'
+'Consolidation Function': 'Consolidation Function'
+'CDEF Function': 'CDEF Function'
+'VDEF Function': 'VDEF Function'
+'Shift Data': 'Shift Data'
+Value: Iye
+'GPRINT Type': 'GPRINT Type'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Ìtòlẹ́sẹẹsẹ Ọ̀rọ̀'
+'Insert Hard Return': 'Insert Hard Return'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Yan Àdàkọ Àwòrán ìtọ́ka láti lò fún ohun Àdàkọ Àwòrán ìtọ́ka Ìbéèrè Dátà yìí.'
+'Choose a Graph Template': 'Yan Àdàkọ Àtẹ àwòrán kan'
+Name: Orúkọ
+'A name for this associated graph.': 'Orúkọ kan fún àwòrán ìtọ́ka tí ó somọ́ yìí.'
+'XML output column': 'Ọ̀wọ́n àbájáde XML'
+'Map this data source': 'Ṣe àmúsọ̀tẹ́lẹ̀ orísun dátà yìí'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Tí Àdàkọ Àtẹ àwòrán yìí bá nílò Orísun Dátà Àdàkọ Dátà ní apá òsì, yan òpó àbájáde XML tí ó tọ́ lẹ́yìn náà láti mú ìsopọ̀ ṣiṣẹ́ yálà ṣàmì sí i tàbí yí i padà níbí.'
+Title: Àkọlé
+vertical_label: vertical_label
+'Vertical Label': 'Àmì Inaro'
+image_format_id: image_format_id
+'Image Format': 'Ọ̀nà Ìṣètò Àwòrán'
+height: height
+Height: Gíga
+width: width
+Width: Ìbú
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Ìwọ̀n Aládàáṣe'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Àwọn Àṣàyàn Ìwọ̀n Aládàáṣe'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Ìṣàtúnṣe ìwọ̀n lọ́gárítìmù'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Ìfàgùn Aládàáṣe'
+base_value: base_value
+'Base Value': 'Iye ìpìlẹ̀'
+unit_value: unit_value
+'Unit Grid Value': 'Iye àwọn ìlà ẹyọ'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Ààlà òkè'
+lower_limit: lower_limit
+'Lower Limit': 'Ààlà ìsàlẹ̀'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Àwọn ìlà Y yíyàn'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Àmì ìdánimọ̀ ìlà àárín ọ̀tún'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Olùgbékalẹ̀ ìlà àárín ọ̀tún'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Olùgbékalẹ̀ ìlà àárín òsì'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'Gígùn ẹyọ'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Àwọn àmì ìdánimọ̀ alágbára'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Fi agbára mú àlàyé àwọn òfin hàn'
+legend_position: legend_position
+'Legend Position': 'Ipò àlàyé àmì'
+legend_direction: legend_direction
+'Legend Direction': 'Ìtọ́sọ́nà àlàyé àmì'
+'New Device': 'Ẹ̀rọ Tuntun'
+'Title Format': 'Ìtòlẹ́sẹẹsẹ Àkọlé'
+'Graph Title': 'Àkọlé Àtẹ àwòrán'
+Prefix: Àtẹ́lẹ̀
+'Include Prefix Text': 'Fi Ọ̀rọ̀ Àtẹ́lẹ̀ Kún Un'
+'Graph Type': 'Irú Àtẹ àwòrán'
+Totaling: 'Ṣíṣírò Àpapọ̀'
+'Total Type': 'Irú Àpapọ̀'
+'Prefix for GPRINT Totals': 'Àtẹ́lẹ̀ fún Àpapọ̀ GPRINT'
+'Reorder Type': 'Irú Àtúntò'
+'Aggregate Template': 'Àdàkọ Àkójọpọ̀'
+'Report Name': 'Orúkọ Ìjábọ̀'
+Timespan: 'Àkókò Ìgbà'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

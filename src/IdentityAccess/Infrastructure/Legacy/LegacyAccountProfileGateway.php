@@ -16,6 +16,7 @@ use Kadupul\IdentityAccess\Domain\AccountProfileRejected;
 use Kadupul\IdentityAccess\Domain\AccountProfileState;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 #[AsAlias(AccountProfileGateway::class)]
 final readonly class LegacyAccountProfileGateway implements AccountProfileGateway
@@ -25,6 +26,7 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
     private const string TARGET_TYPE = 'identity_access.account_profile';
 
     public function __construct(
+        #[Autowire(service: 'kadupul.web_legacy_worker')]
         private LegacyWorkerRunner $worker,
         private AuditTrail $audit,
         private SharedSession $session,
@@ -190,7 +192,15 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
                 ? $result['message']
                 : 'Invalid profile settings.';
             $field = is_string($result['field'] ?? null) && $result['field'] !== '' ? $result['field'] : null;
-            throw new AccountProfileRejected($message, $field);
+            $parameters = [];
+            if (is_array($result['parameters'] ?? null)) {
+                foreach ($result['parameters'] as $k => $v) {
+                    if (is_string($k) && (is_string($v) || is_int($v))) {
+                        $parameters[$k] = $v;
+                    }
+                }
+            }
+            throw new AccountProfileRejected($message, $field, $parameters);
         }
         if (!$run['ok'] || $status !== 'ok') {
             throw new \RuntimeException('Account profile worker failed.');

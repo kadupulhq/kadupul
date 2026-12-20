@@ -175,6 +175,15 @@ SPDX-License-Identifier: GPL-2.0-or-later
                 {% if field.kind == 'checkbox' %}
                     <input type="checkbox" id="{{ fid }}" name="settings[{{ field.name }}]" value="on"{% if field.value == 'on' %} checked{% endif %}>
                     <label for="{{ fid }}">{{ field.label }}</label>
+                {% elseif field.kind == 'checkbox_group' %}
+                    <fieldset>
+                        <legend>{{ field.label }}</legend>
+                        {% for item in field.items %}
+                            {% set itemId = 'user-setting-' ~ item.name %}
+                            <input type="checkbox" id="{{ itemId }}" name="settings[{{ item.name }}]" value="on"{% if item.checked %} checked{% endif %}>
+                            <label for="{{ itemId }}">{{ item.label }}</label>
+                        {% endfor %}
+                    </fieldset>
                 {% elseif field.kind == 'select' %}
                     <label for="{{ fid }}">{{ field.label }}</label>
                     <select id="{{ fid }}" name="settings[{{ field.name }}]">
@@ -261,6 +270,20 @@ SPDX-License-Identifier: GPL-2.0-or-later
                 {% endfor %}
             </tbody>
         </table>
+
+        {% if filters.page > 1 or state.has_next_items %}
+        <nav aria-label="{{ 'Pagination'|trans }}">
+            {% if filters.page > 1 %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+                <a href="{{ path('user_admin_edit', {id: state.id, tab: state.current_tab, filter: filters.filter, associated: filters.associated, page: filters.page - 1}) }}">{{ 'Previous'|trans }}</a>
+            {% endif %}
+            <span>{{ 'Page %page%'|trans({'%page%': filters.page}) }}</span>
+            {% if state.has_next_items %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+                <a href="{{ path('user_admin_edit', {id: state.id, tab: state.current_tab, filter: filters.filter, associated: filters.associated, page: filters.page + 1}) }}">{{ 'Next'|trans }}</a>
+            {% endif %}
+        </nav>
+        {% endif %}
 
         <div class="saveRow">
             <label for="perm-operation">{{ 'Action'|trans }}</label>

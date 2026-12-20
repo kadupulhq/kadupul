@@ -70,3 +70,27 @@ Next: Okulandelayo
 'Invalid User Domain request.': 'Invalid User Domain request.'
 'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
 'Unable to load the User Domain. Reload before retrying.': 'Unable to load the User Domain. Reload before retrying.'
+Name: Igama
+'Domain Type': 'Uhlobo Lwesizinda'
+'User Template': 'User Template'
+Enabled: 'Kunikwe amandla'
+Server(s): Server(s)
+'Port Standard': 'Port Standard'
+'Port SSL': 'Port SSL'
+'Protocol Version': 'Protocol Version'
+Encryption: Encryption
+Referrals: Referrals
+Mode: Mode
+'Distinguished Name (DN)': 'Distinguished Name (DN)'
+'Require Group Membership': 'Require Group Membership'
+'Group Distinguished Name (DN)': 'Group Distinguished Name (DN)'
+'Group Member Attribute': 'Group Member Attribute'
+'Group Member Type': 'Group Member Type'
+'Search Base': 'Search Base'
+'Search Filter': 'Search Filter'
+'Search Distinguished Name (DN)': 'Search Distinguished Name (DN)'
+'Search Password': 'Search Password'
+'Clear Stored Search Password': 'Clear Stored Search Password'
+'Full Name Attribute': 'Isibaluli igama ephelele'
+'Email Attribute': 'Isibaluli i-imeyili'
+'Title Format': 'Ifomethi Yesihloko'

@@ -96,3 +96,33 @@ Cancel: 取消
 'Enter at most %count% characters.': 'Enter at most %count% characters.'
 Previous: 上一页
 Next: 下一页
+'Aggregate Name': 'Aggregate Name'
+'Report Name': 报告名称
+Timespan: 时间跨度
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': 图形标题
+'Template Propagation': 模板传播
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: 前缀
+'Include Prefix Text': 包含前缀文本
+'Prefix for GPRINT Totals': GPRINT汇总的前缀
+'Graph Type': 图形类型
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: 总计
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': 总类型
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': 重新排序类型
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 无效的选择。
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

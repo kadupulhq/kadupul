@@ -339,6 +339,23 @@ final class AggregateGraphRoutesTest extends TestCase
         self::assertSame(400, $this->get('/management/aggregate-graphs/legacy?action=edit')->getStatusCode());
         self::assertSame(405, $this->get('/management/aggregate-graphs/legacy?action=actions')->getStatusCode());
         self::assertSame(409, $this->post('/management/aggregate-graphs/legacy', ['action' => 'save'])->getStatusCode());
+
+        $this->expectException(\Kadupul\Graphing\Domain\AggregateTemplateRejected::class);
+        \Kadupul\Graphing\Domain\AggregateGraphEdit::fromArray([
+            'title_format' => str_repeat('a', 129),
+            'template_propagation' => false,
+            'graph_template_id' => 1,
+            'aggregate_template_id' => 0,
+            'gprint_prefix' => '|host_description|',
+            'gprint_format' => false,
+            'graph_type' => 1,
+            'total' => 1,
+            'total_type' => 1,
+            'total_prefix' => 'Total',
+            'order_type' => 1,
+            'parameters' => [],
+            'items' => [],
+        ]);
     }
 
     private function get(string $uri): Response

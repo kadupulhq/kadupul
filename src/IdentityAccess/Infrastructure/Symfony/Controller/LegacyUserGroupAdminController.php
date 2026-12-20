@@ -11,6 +11,8 @@ namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Controller;
 
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Domain\UserGroupEdit;
+use Kadupul\Navigation\Contract\Administration\LegacyListLinks;
+use Kadupul\Navigation\Contract\Administration\ListScreen;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,6 +25,12 @@ final readonly class LegacyUserGroupAdminController
 {
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     private const string DOMAIN = 'user_group';
+    private const array LIST_KEYS = ['filter', 'rows', 'page', 'sort_column', 'sort_direction'];
+    private const array SORT_ALIASES = [
+        'policy_graphs' => 'graph_policy',
+        'policy_hosts' => 'device_policy',
+        'policy_graph_templates' => 'template_policy',
+    ];
 
     #[Route('/administration/user-groups/legacy', name: 'user_group_legacy', defaults: ['_native_session' => 'console'], methods: ['GET', 'HEAD', 'POST'])]
     #[IsGranted('KADUPUL_REALM_1')]
@@ -58,10 +66,11 @@ final readonly class LegacyUserGroupAdminController
             return new Response($translator->trans('Invalid User Group link.', [], self::DOMAIN), 400, self::HEADERS);
         }
 
-        if ($action === '') {
-            $listParams = [];
-            if (is_string($query['filter'] ?? null) && $query['filter'] !== '' && mb_strlen($query['filter'], 'UTF-8') <= 255) {
-                $listParams['filter'] = $query['filter'];
+        if ($action === '' || $action === 'list') {
+            try {
+                $listParams = LegacyListLinks::listQuery(ListScreen::UserGroups, $query, self::LIST_KEYS, self::SORT_ALIASES);
+            } catch (\InvalidArgumentException) {
+                return new Response($translator->trans('Invalid User Group link.', [], self::DOMAIN), 400, self::HEADERS);
             }
 
             return new RedirectResponse($urls->generate('admin_user_groups', $listParams), 302, self::HEADERS);

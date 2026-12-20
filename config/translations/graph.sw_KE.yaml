@@ -190,3 +190,105 @@ Next: Inayofuata
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'Kiolezo cha Data'
+Color: Rangi
+'Opacity/Alpha Channel': 'Opacity/Alpha Channel'
+'Consolidation Function': 'Consolidation Function'
+'CDEF Function': 'CDEF Function'
+'VDEF Function': 'VDEF Function'
+'Shift Data': 'Shift Data'
+Value: Thamani
+'GPRINT Type': 'GPRINT Type'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Umbizo la Maandishi'
+'Insert Hard Return': 'Insert Hard Return'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Chagua Kiolezo cha Grafu cha kutumia kwa kipengee hiki cha Kiolezo cha Grafu cha Hoja ya Data.'
+'Choose a Graph Template': 'Chagua Kiolezo cha Grafu'
+Name: Jina
+'A name for this associated graph.': 'Jina la grafu hii iliyohusishwa.'
+'XML output column': 'Safu wima ya towe ya XML'
+'Map this data source': 'Ramani chanzo hiki cha data'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Ikiwa Kiolezo hiki cha Grafu kinahitaji Chanzo cha Data cha Kiolezo cha Data upande wa kushoto, chagua safu wima sahihi ya towe la XML kisha ili kuwezesha uambatanishaji weka tiki au geuza hapa.'
+Title: Kichwa
+vertical_label: vertical_label
+'Vertical Label': 'Lebo Wima'
+image_format_id: image_format_id
+'Image Format': 'Umbizo la Picha'
+height: height
+Height: Urefu
+width: width
+Width: Upana
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Kipimo Otomatiki'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Chaguo za Kipimo Otomatiki'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Kipimo cha Logarithmic'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Uwekaji Nafasi Otomatiki'
+base_value: base_value
+'Base Value': 'Thamani ya Msingi'
+unit_value: unit_value
+'Unit Grid Value': 'Thamani ya Kipimo cha Gridi'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Kikomo cha Juu'
+lower_limit: lower_limit
+'Lower Limit': 'Kikomo cha Chini'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Gridi Mbadala ya Y'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Lebo ya Mhimili wa Kulia'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Kiumbizaji cha Mhimili wa Kulia'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Kiumbizaji cha Mhimili wa Kushoto'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'Urefu wa Kipimo'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Lebo Zinazobadilika'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Lazimisha Hadithi ya Kanuni'
+legend_position: legend_position
+'Legend Position': 'Nafasi ya Hadithi'
+legend_direction: legend_direction
+'Legend Direction': 'Mwelekeo wa Hadithi'
+'New Device': 'Kifaa Kipya'
+'Title Format': 'Umbizo la Kichwa'
+'Graph Title': 'Kichwa cha Grafu'
+Prefix: 'Kiambishi awali'
+'Include Prefix Text': 'Jumuisha Maandishi ya Kiambishi Awali'
+'Graph Type': 'Aina ya Grafu'
+Totaling: Kujumlisha
+'Total Type': 'Aina ya Jumla'
+'Prefix for GPRINT Totals': 'Kiambishi awali kwa Jumla za GPRINT'
+'Reorder Type': 'Aina ya Kupanga Upya'
+'Aggregate Template': 'Kiolezo Jumlishi'
+'Report Name': 'Jina la Ripoti'
+Timespan: 'Kipindi cha muda'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

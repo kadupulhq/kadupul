@@ -86,7 +86,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                                     <a href="{{ path('graph_item_edit', {id: state.id, item: item.id}) }}">{{ 'Item # %seq%'|trans({'%seq%': item.sequence}) }}</a>
                                 </td>
                                 <td>{{ item.data_source }}</td>
-                                <td>{{ item.type }}{% if item.text_format %} ({{ item.text_format }}){% endif %}{% if item.hard_return %} &lt;HR&gt;{% endif %}</td>
+                                <td>{{ item.type }}{% if item.text_format %} ({{ item.text_format }}){% endif %}{% if item.hard_return %} <strong>{{ '<HR>'|trans }}</strong>{% endif %}</td>
                                 <td>{{ item.cf }}</td>
                                 <td>{{ item.color_hex ? '#' ~ item.color_hex : '' }}</td>
                                 <td>

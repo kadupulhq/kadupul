@@ -96,3 +96,33 @@ Cancel: 취소
 'Enter at most %count% characters.': 'Enter at most %count% characters.'
 Previous: 이전
 Next: 다음
+'Aggregate Name': 'Aggregate Name'
+'Report Name': '이름 보고'
+Timespan: '시간 간격'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': '그래프 제목'
+'Template Propagation': '템플릿 전파'
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: 접두사
+'Include Prefix Text': '인덱스 포함'
+'Prefix for GPRINT Totals': 'GPRINT 합계에 대한 접두사'
+'Graph Type': '그래프 유형'
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: 총계
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': '총 유형'
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': '순서 변경 유형'
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': '잘못된 선택입니다.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

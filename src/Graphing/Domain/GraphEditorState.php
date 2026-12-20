@@ -196,7 +196,40 @@ final readonly class GraphEditorState
         return $data;
     }
 
-    /** @param array<string, mixed> $data */
+    private const int MEDIUMINT_SIGNED_MAX = 8_388_607;
+
+    private const array COLUMN_MAX_LENGTHS = [
+        'title' => 255,
+        'vertical_label' => 200,
+        'right_axis_label' => 200,
+        'upper_limit' => 20,
+        'lower_limit' => 20,
+        'unit_value' => 20,
+        'right_axis' => 20,
+        'tab_width' => 20,
+        'unit_length' => 10,
+        'right_axis_formatter' => 10,
+        'left_axis_formatter' => 10,
+        'unit_exponent_value' => 5,
+        'height' => 7,
+        'width' => 7,
+        'base_value' => 7,
+        'right_axis_format' => 7,
+        'textalign' => 10,
+        'dashes' => 20,
+        'dash_offset' => 4,
+        'line_width' => 5,
+    ];
+
+    public static function maxLengthForColumn(string $column): int
+    {
+        return self::COLUMN_MAX_LENGTHS[$column] ?? 255;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     * @throws GraphRejected
+     */
     public function edit(array $data): GraphEdit
     {
         $graphFields = [];
@@ -204,19 +237,37 @@ final readonly class GraphEditorState
             if (!$editable) {
                 continue;
             }
-            $raw = $data['g_' . $field] ?? null;
+            $formKey = 'g_' . $field;
+            $raw = $data[$formKey] ?? null;
             if (in_array($field, ['slope_mode', 'auto_scale', 'auto_scale_log', 'scale_log_units', 'auto_scale_rigid', 'auto_padding', 'alt_y_grid', 'no_gridfit', 'dynamic_labels', 'force_rules_legend'], true)) {
                 $graphFields[$field] = (bool) $raw ? 'on' : '';
+            } elseif ($field === 'image_format_id') {
+                $graphFields[$field] = is_int($raw) || (is_string($raw) && ctype_digit($raw)) ? (string) $raw : '1';
             } else {
-                $graphFields[$field] = is_scalar($raw) ? (string) $raw : '';
+                $val = self::singleLine($raw, $formKey, self::maxLengthForColumn($field));
+                if ($field === 'title' && trim($val) === '') {
+                    throw new GraphRejected('Enter a Graph Title.', $formKey);
+                }
+                if (in_array($field, ['height', 'width', 'base_value'], true)
+                    && (preg_match('/\A[1-9][0-9]{0,6}\z/D', $val) !== 1 || (int) $val > self::MEDIUMINT_SIGNED_MAX)) {
+                    throw new GraphRejected('Enter a valid positive integer.', $formKey);
+                }
+                if ($field === 'right_axis_format' && $val !== ''
+                    && (preg_match('/\A(?:0|[1-9][0-9]{0,6})\z/D', $val) !== 1 || (int) $val > self::MEDIUMINT_SIGNED_MAX)) {
+                    throw new GraphRejected('Enter a valid integer.', $formKey);
+                }
+                $graphFields[$field] = $val;
             }
         }
         $inputValues = [];
         foreach ($this->inputFields as $inf) {
-            $raw = $data['inp_' . $inf['id']] ?? null;
-            $inputValues[$inf['id']] = $inf['kind'] === 'checkbox'
-                ? ((bool) $raw ? 'on' : '')
-                : (is_scalar($raw) ? (string) $raw : '');
+            $formKey = 'inp_' . $inf['id'];
+            $raw = $data[$formKey] ?? null;
+            if ($inf['kind'] === 'checkbox') {
+                $inputValues[$inf['id']] = (bool) $raw ? 'on' : '';
+            } else {
+                $inputValues[$inf['id']] = self::singleLine($raw, $formKey, self::maxLengthForColumn($inf['column_name']));
+            }
         }
 
         return new GraphEdit(
@@ -226,5 +277,21 @@ final readonly class GraphEditorState
             graphFields: $graphFields,
             inputValues: $inputValues,
         );
+    }
+
+    private static function singleLine(mixed $raw, string $field, int $maxLength): string
+    {
+        if (!is_scalar($raw) && $raw !== null) {
+            throw new GraphRejected('Enter single-line text.', $field);
+        }
+        $value = $raw === null ? '' : (string) $raw;
+        if (preg_match('/[\r\n\0]/', $value) === 1 || !mb_check_encoding($value, 'UTF-8')) {
+            throw new GraphRejected('Enter single-line text.', $field);
+        }
+        if (mb_strlen($value, 'UTF-8') > $maxLength) {
+            throw new GraphRejected('Enter at most %count% characters.', $field, ['%count%' => $maxLength]);
+        }
+
+        return $value;
     }
 }

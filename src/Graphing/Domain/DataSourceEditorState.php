@@ -227,7 +227,12 @@ final readonly class DataSourceEditorState
         return $this->rrdItems === [] ? [] : [$this->rrdItems[0]];
     }
 
-    /** @param array<string, mixed> $data */
+    private const int MEDIUMINT_SIGNED_MAX = 8_388_607;
+
+    /**
+     * @param array<string, mixed> $data
+     * @throws DataSourceRejected
+     */
     public function edit(array $data): DataSourceEdit
     {
         $sourceFields = [];
@@ -235,20 +240,47 @@ final readonly class DataSourceEditorState
             if (!$editable) {
                 continue;
             }
-            $raw = $data['ds_' . $field] ?? null;
-            $sourceFields[$field] = $field === 'active'
-                ? ((bool) $raw ? 'on' : '')
-                : (is_scalar($raw) ? (string) $raw : '');
+            $formKey = 'ds_' . $field;
+            $raw = $data[$formKey] ?? null;
+            if ($field === 'active') {
+                $sourceFields[$field] = (bool) $raw ? 'on' : '';
+                continue;
+            }
+            $val = self::singleLine($raw, $formKey, $field === 'name' ? 250 : 255);
+            if ($field === 'name' && trim($val) === '') {
+                throw new DataSourceRejected('Enter a Data Source Name.', $formKey);
+            }
+            if ($field === 'rrd_step' && (preg_match('/\A[1-9][0-9]{0,6}\z/D', $val) !== 1 || (int) $val > self::MEDIUMINT_SIGNED_MAX)) {
+                throw new DataSourceRejected('Enter a valid positive integer.', $formKey);
+            }
+            $sourceFields[$field] = $val;
         }
         $rrdFields = [];
         foreach ($this->visibleRrdItems() as $item) {
             $prefix = 'rrd_' . $item['id'] . '_';
             $itemMap = [];
             foreach ($item['editable'] as $field => $editable) {
-                if ($editable) {
-                    $raw = $data[$prefix . $field] ?? null;
-                    $itemMap[$field] = is_scalar($raw) ? (string) $raw : '';
+                if (!$editable) {
+                    continue;
                 }
+                $formKey = $prefix . $field;
+                $raw = $data[$formKey] ?? null;
+                $maxLen = match ($field) {
+                    'data_source_name' => 19,
+                    'rrd_minimum', 'rrd_maximum' => 20,
+                    default => 10,
+                };
+                $val = self::singleLine($raw, $formKey, $maxLen);
+                if ($field === 'data_source_name' && preg_match('/\A[a-zA-Z0-9_]{1,19}\z/D', $val) !== 1) {
+                    throw new DataSourceRejected('Enter a valid Internal Data Source Name (1-19 alphanumeric or underscore characters).', $formKey);
+                }
+                if (($field === 'rrd_minimum' || $field === 'rrd_maximum') && trim($val) === '') {
+                    throw new DataSourceRejected('Enter a valid RRD limit or U.', $formKey);
+                }
+                if ($field === 'rrd_heartbeat' && (preg_match('/\A[1-9][0-9]{0,6}\z/D', $val) !== 1 || (int) $val > self::MEDIUMINT_SIGNED_MAX)) {
+                    throw new DataSourceRejected('Enter a valid positive integer.', $formKey);
+                }
+                $itemMap[$field] = $val;
             }
             if ($itemMap !== []) {
                 $rrdFields[$item['id']] = $itemMap;
@@ -259,8 +291,9 @@ final readonly class DataSourceEditorState
             if (!$cf['editable']) {
                 continue;
             }
-            $raw = $data['custom_' . $cf['id']] ?? null;
-            $str = is_scalar($raw) ? (string) $raw : '';
+            $formKey = 'custom_' . $cf['id'];
+            $raw = $data[$formKey] ?? null;
+            $str = self::singleLine($raw, $formKey, 65535);
             if ($cf['secret'] && $str === '' && $cf['has_stored_value']) {
                 $customValues[$cf['id']] = ['submitted' => false, 'value' => ''];
             } else {
@@ -277,5 +310,21 @@ final readonly class DataSourceEditorState
             rrdFields: $rrdFields,
             customValues: $customValues,
         );
+    }
+
+    private static function singleLine(mixed $raw, string $field, int $maxLength): string
+    {
+        if (!is_scalar($raw) && $raw !== null) {
+            throw new DataSourceRejected('Enter single-line text.', $field);
+        }
+        $value = $raw === null ? '' : (string) $raw;
+        if (preg_match('/[\r\n\0]/', $value) === 1 || !mb_check_encoding($value, 'UTF-8')) {
+            throw new DataSourceRejected('Enter single-line text.', $field);
+        }
+        if (mb_strlen($value, 'UTF-8') > $maxLength) {
+            throw new DataSourceRejected('Enter at most %count% characters.', $field, ['%count%' => $maxLength]);
+        }
+
+        return $value;
     }
 }

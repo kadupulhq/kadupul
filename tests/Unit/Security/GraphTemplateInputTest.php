@@ -167,7 +167,7 @@ if ($argv[3] !== 'input') {
     $_REQUEST[$argv[3]] = '1';
     $_REQUEST['graph_template_id'] = '2';
 }
-require $argv[1] . '/include/auth.php';
+require './include/auth.php';
 require $argv[1] . '/lib/graph_template_input.php';
 require $argv[1] . '/lib/graphs.php';
 register_shutdown_function(function () { echo 'STATUS:' . (http_response_code() ?: 200); });
@@ -186,7 +186,7 @@ PHP;
 test('graph edits outside the user\'s graph or device scope are refused before any write', function ($request) {
     $program = <<<'PHP'
 require $argv[1] . '/include/global_constants.php';
-require $argv[1] . '/include/auth.php';
+require './include/auth.php';
 require $argv[1] . '/lib/html_utility.php';
 require $argv[1] . '/lib/graph_template_input.php';
 require $argv[1] . '/lib/graphs.php';

@@ -115,26 +115,71 @@ final readonly class GraphItemEditorState
     /**
      * @param array<string, mixed> $data
      * @return array<string, mixed>
+     * @throws GraphRejected
      */
     public function payload(array $data): array
     {
+        $graphTypeId = is_int($data['graph_type_id'] ?? null) ? $data['graph_type_id'] : 4;
+        $alpha = self::text($data['alpha'] ?? 'FF', 'alpha', 2);
+        if ($alpha !== '' && preg_match('/\A[a-fA-F0-9]{2}\z/D', $alpha) !== 1) {
+            throw new GraphRejected('Enter a valid value.', 'alpha');
+        }
+        $value = self::text($data['value'] ?? '', 'value', 255);
+        $textAlign = self::text($data['textalign'] ?? '', 'textalign', 10);
+        if ($textAlign !== '' && !in_array($textAlign, ['left', 'right', 'justified', 'center'], true)) {
+            throw new GraphRejected('Choose one of the offered values.', 'textalign');
+        }
+        $textFormat = self::text($data['text_format'] ?? '', 'text_format', 255);
+        $rawWidth = self::text($data['line_width'] ?? '1.00', 'line_width', 5);
+        if ($rawWidth !== '' && preg_match('/\A(?:[0-9]+[\.,0-9]+|[0-9]+)\z/D', $rawWidth) !== 1) {
+            throw new GraphRejected('Enter a valid value.', 'line_width');
+        }
+        $lineWidth = $rawWidth !== '' ? str_replace(',', '.', $rawWidth) : '1.00';
+        if ($graphTypeId === 20 && (!is_numeric($lineWidth) || (float) $lineWidth <= 0.0 || (float) $lineWidth > 99.99)) {
+            throw new GraphRejected('Enter a valid value.', 'line_width');
+        }
+        $dashes = self::text($data['dashes'] ?? '', 'dashes', 20);
+        if ($dashes !== '' && preg_match('/\A[0-9]+(?:\.[0-9]+)?(?:,[0-9]+(?:\.[0-9]+)?)*\z/D', $dashes) !== 1) {
+            throw new GraphRejected('Enter a valid value.', 'dashes');
+        }
+        $dashOffset = self::text($data['dash_offset'] ?? '', 'dash_offset', 4);
+        if ($dashOffset !== '' && preg_match('/\A[0-9]+\z/D', $dashOffset) !== 1) {
+            throw new GraphRejected('Enter a valid value.', 'dash_offset');
+        }
+
         return [
             'task_item_id' => is_int($data['task_item_id'] ?? null) ? $data['task_item_id'] : 0,
-            'graph_type_id' => is_int($data['graph_type_id'] ?? null) ? $data['graph_type_id'] : 4,
+            'graph_type_id' => $graphTypeId,
             'color_id' => is_int($data['color_id'] ?? null) ? $data['color_id'] : 0,
-            'alpha' => is_scalar($data['alpha'] ?? null) ? strtoupper((string) $data['alpha']) : 'FF',
+            'alpha' => strtoupper($alpha),
             'consolidation_function_id' => is_int($data['consolidation_function_id'] ?? null) ? $data['consolidation_function_id'] : 1,
             'cdef_id' => is_int($data['cdef_id'] ?? null) ? $data['cdef_id'] : 0,
             'vdef_id' => is_int($data['vdef_id'] ?? null) ? $data['vdef_id'] : 0,
             'shift' => (bool) ($data['shift'] ?? false) ? 'on' : '',
-            'value' => is_scalar($data['value'] ?? null) ? (string) $data['value'] : '',
+            'value' => $value,
             'gprint_id' => is_int($data['gprint_id'] ?? null) ? $data['gprint_id'] : 0,
-            'textalign' => is_scalar($data['textalign'] ?? null) ? (string) $data['textalign'] : '',
-            'text_format' => is_scalar($data['text_format'] ?? null) ? (string) $data['text_format'] : '',
+            'textalign' => $textAlign,
+            'text_format' => $textFormat,
             'hard_return' => (bool) ($data['hard_return'] ?? false) ? 'on' : '',
-            'line_width' => is_scalar($data['line_width'] ?? null) ? (string) $data['line_width'] : '1.00',
-            'dashes' => is_scalar($data['dashes'] ?? null) ? (string) $data['dashes'] : '',
-            'dash_offset' => is_scalar($data['dash_offset'] ?? null) ? (string) $data['dash_offset'] : '',
+            'line_width' => $lineWidth,
+            'dashes' => $dashes,
+            'dash_offset' => $dashOffset,
         ];
+    }
+
+    private static function text(mixed $raw, string $field, int $maxLength): string
+    {
+        if (!is_scalar($raw) && $raw !== null) {
+            throw new GraphRejected('Enter single-line text.', $field);
+        }
+        $value = $raw === null ? '' : (string) $raw;
+        if (preg_match('/[\r\n\0]/', $value) === 1 || !mb_check_encoding($value, 'UTF-8')) {
+            throw new GraphRejected('Enter single-line text.', $field);
+        }
+        if (mb_strlen($value, 'UTF-8') > $maxLength) {
+            throw new GraphRejected('Enter at most %count% characters.', $field, ['%count%' => $maxLength]);
+        }
+
+        return $value;
     }
 }

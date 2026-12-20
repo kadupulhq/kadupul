@@ -46,6 +46,7 @@ final class RuleCriteriaRoutesTest extends TestCase
     private bool $listFails = false;
     private bool $choicesFail = false;
     private string $urlPath = '/';
+    private ?string $preferredLocale = null;
     private int $itemCount = 2;
     /** @var list<string> */
     private array $reads = [];
@@ -143,6 +144,16 @@ final class RuleCriteriaRoutesTest extends TestCase
         $configuration = $this->createMock(LegacyConfiguration::class);
         $configuration->method('values')->willReturnCallback(fn(): array => ['collector_id' => 1, 'url_path' => $this->urlPath]);
         $container->set(LegacyConfiguration::class, $configuration);
+
+        $pdo = new \PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
+        $pdo->exec('CREATE TABLE plugin_config(id INTEGER PRIMARY KEY, directory TEXT)');
+        $database = $this->createMock(DatabaseConnection::class);
+        $database->method('get')->willReturn($pdo);
+        $container->set(DatabaseConnection::class, $database);
+        $preference = $this->createMock(LocalePreference::class);
+        $preference->method('preferredLocale')->willReturnCallback(fn(): ?string => $this->preferredLocale);
+        $container->set(LocalePreference::class, $preference);
     }
 
     protected function tearDown(): void
@@ -516,15 +527,7 @@ final class RuleCriteriaRoutesTest extends TestCase
 
     public function testPagesFollowTheUsersFrenchPreferenceButNotStoredText(): void
     {
-        $container = $this->kernel->getContainer()->get('test.service_container');
-        $pdo = new \PDO('sqlite::memory:');
-        $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
-        $database = $this->createMock(DatabaseConnection::class);
-        $database->method('get')->willReturn($pdo);
-        $container->set(DatabaseConnection::class, $database);
-        $preference = $this->createMock(LocalePreference::class);
-        $preference->method('preferredLocale')->willReturn('fr-FR');
-        $container->set(LocalePreference::class, $preference);
+        $this->preferredLocale = 'fr-FR';
         $request = Request::create(self::BASE, cookies: ['Cacti' => 'fixture']);
         $html = (string) $this->kernel->handle($request)->getContent();
         self::assertSame('fr', $request->getLocale());

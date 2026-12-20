@@ -151,7 +151,7 @@ final class GraphTemplateItemEditType extends AbstractType
                 'required' => false,
                 'trim' => false,
                 'empty_data' => '',
-                'attr' => ['maxlength' => 40, 'size' => 30],
+                'attr' => ['maxlength' => 20, 'size' => 20],
             ])
             ->add('dash_offset', TextType::class, [
                 'label' => 'Dash Offset (dash-offset=offset)',

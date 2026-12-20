@@ -96,3 +96,33 @@ Cancel: 'Aoka ihany'
 'Enter at most %count% characters.': 'Enter at most %count% characters.'
 Previous: 'Teo aloha'
 Next: Manaraka
+'Aggregate Name': 'Aggregate Name'
+'Report Name': "Anaran'ny tatitra"
+Timespan: Fari-potoana
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': "Lohatenin'ny Kisary"
+'Template Propagation': 'Fampielezana ny modely'
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: Tovona
+'Include Prefix Text': 'Ampidiro ny lahatsoratry ny tovona'
+'Prefix for GPRINT Totals': "Tovona ho an'ny fitambarany GPRINT"
+'Graph Type': 'Karazana Kisary'
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: 'Fanaovana fitambarany'
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': 'Karazana fitambarany'
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': 'Karazana fanamboarana filaharana'
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'Tsy manan-kery ny safidy.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

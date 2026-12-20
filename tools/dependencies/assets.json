@@ -419,5 +419,25 @@
     "file": "console-home.js",
     "owned": true,
     "note": "Written for this project and maintained here; no upstream."
+  },
+  {
+    "file": "account-profile.js",
+    "owned": true,
+    "note": "Written for this project and maintained here; no upstream."
+  },
+  {
+    "file": "data-template-editor.js",
+    "owned": true,
+    "note": "Written for this project and maintained here; no upstream."
+  },
+  {
+    "file": "graph-item-editor.js",
+    "owned": true,
+    "note": "Written for this project and maintained here; no upstream."
+  },
+  {
+    "file": "tree-items.js",
+    "owned": true,
+    "note": "Written for this project and maintained here; no upstream."
   }
 ]

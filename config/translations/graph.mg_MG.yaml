@@ -190,3 +190,105 @@ Next: Manaraka
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': Môdelin-drakitra
+Color: Loko
+'Opacity/Alpha Channel': 'Fangaraharana/Fantsona Alpha'
+'Consolidation Function': "Fiasan'ny fanakambanana"
+'CDEF Function': "Fiasan'ny CDEF"
+'VDEF Function': "Fiasan'ny VDEF"
+'Shift Data': 'Akisaka ny angon-drakitra'
+Value: Sandany
+'GPRINT Type': 'Karazana GPRINT'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Endriky ny lahatsoratra'
+'Insert Hard Return': 'Ampidiro fiverenana an-dalana'
+'Line Width': "Sakan'ny tsipika"
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': "Safidio ny Modelin-kisary hampiasaina ho an'ity singan'ny Modelin-kisarin'ny Fangatahana angon-drakitra ity."
+'Choose a Graph Template': 'Misafidiha Lasitra Kisary'
+Name: Anarana
+'A name for this associated graph.': "Anarana ho an'ity kisary mifandray ity."
+'XML output column': 'Tsanganana famoahana XML'
+'Map this data source': 'Alaharo ity loharanon-drakitra ity'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Raha mila ny Loharanon-drakitry ny Lasitra angon-drakitra eo ankavia ity Lasitra Kisary ity, dia fidio ny tsanganana vokatra XML marina ary mariho na avadiho eto avy eo mba hampandehanana ny fampifandraisana.'
+Title: Lohateny
+vertical_label: vertical_label
+'Vertical Label': 'Marika mitsangana'
+image_format_id: image_format_id
+'Image Format': 'Endriky ny sary'
+height: height
+Height: Haavo
+width: width
+Width: Sakany
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Mari-drefy mandeha ho azy'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': "Safidin'ny mari-drefy mandeha ho azy"
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Refy logaritmika'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Famenoana elanelana mandeha ho azy'
+base_value: base_value
+'Base Value': 'Sanda fototra'
+unit_value: unit_value
+'Unit Grid Value': "Sandan'ny tora-pasika singa"
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Fetra ambony'
+lower_limit: lower_limit
+'Lower Limit': 'Fetra ambany'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Tora-pasika Y hafa'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Sarom-bilia ny aksa havanana'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Mpanamboatra ny aksa havanana'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Mpanamboatra ny aksa havia'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': "Halavan'ny singa"
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Sarom-bilia mihetsika'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Terena ny fanazavana fitsipika'
+legend_position: legend_position
+'Legend Position': "Toeran'ny fanazavana"
+legend_direction: legend_direction
+'Legend Direction': "Lalan'ny fanazavana"
+'New Device': 'Fitaovana vaovao'
+'Title Format': 'Endriky ny lohateny'
+'Graph Title': "Lohatenin'ny Kisary"
+Prefix: Tovona
+'Include Prefix Text': 'Ampidiro ny lahatsoratry ny tovona'
+'Graph Type': 'Karazana Kisary'
+Totaling: 'Fanaovana fitambarany'
+'Total Type': 'Karazana fitambarany'
+'Prefix for GPRINT Totals': "Tovona ho an'ny fitambarany GPRINT"
+'Reorder Type': 'Karazana fanamboarana filaharana'
+'Aggregate Template': 'Lasitra Fitambarana'
+'Report Name': "Anaran'ny tatitra"
+Timespan: Fari-potoana
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

@@ -101,3 +101,33 @@ Next: 下一步
 'One or more selected Data Sources changed.': 'One or more selected Data Sources changed.'
 'Invalid deletion mode.': 'Invalid deletion mode.'
 'Unsupported Data Source action.': 'Unsupported Data Source action.'
+'Selected Data Template': 'Selected Data Template'
+Name: 名稱
+data_source_path: data_source_path
+'Data Source Path': 'Data Source Path'
+data_input_id: data_input_id
+'Data Input Method': 資料輸入方法
+data_source_profile_id: data_source_profile_id
+'Data Source Profile': 資料來源設定檔
+rrd_step: rrd_step
+Step: Step
+active: 啟用中
+'Data Source Active': 'Data Source Active'
+'Internal Data Source Name': 'Internal Data Source Name'
+rrd_minimum: rrd_minimum
+'Minimum Value ("U" for No Minimum)': 'Minimum Value ("U" for No Minimum)'
+rrd_maximum: rrd_maximum
+'Maximum Value ("U" for No Maximum)': 'Maximum Value ("U" for No Maximum)'
+data_source_type_id: data_source_type_id
+'Data Source Type': 資料來源類型
+rrd_heartbeat: rrd_heartbeat
+Heartbeat: 心跳間隔
+data_input_field_id: data_input_field_id
+'Output Field': 'Output Field'
+'New Device': 新裝置
+'Enter a Data Source Name.': 'Enter a Data Source Name.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid Internal Data Source Name (1-19 alphanumeric or underscore characters).': 'Enter a valid Internal Data Source Name (1-19 alphanumeric or underscore characters).'
+'Enter a valid RRD limit or U.': 'Enter a valid RRD limit or U.'
+'Enter single-line text.': 'Enter single-line text.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'

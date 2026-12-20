@@ -951,9 +951,11 @@ try {
         $db->rollBack();
     }
 }
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $status = 'failed';
+    $result = [];
 }
-echo GRAPH_TEMPLATE_MARKER . '=' . json_encode(['actor' => $command['actor'] ?? 0, 'action' => $command['action'] ?? '', 'request_id' => $command['id'] ?? 0,
-    'nonce' => $command['nonce'] ?? '', 'status' => $status, 'result' => $result], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+$envelope = is_array($command) ? $command : [];
+echo GRAPH_TEMPLATE_MARKER . '=' . json_encode(['actor' => $envelope['actor'] ?? 0, 'action' => $envelope['action'] ?? '', 'request_id' => $envelope['id'] ?? 0,
+    'nonce' => $envelope['nonce'] ?? '', 'status' => $status, 'result' => $result], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
 exit($status === 'ok' ? 0 : 1);

@@ -190,3 +190,105 @@ Next: Neste
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': Datamal
+Color: Farge
+'Opacity/Alpha Channel': Opasitet/alfakanal
+'Consolidation Function': Konsolideringsfunksjon
+'CDEF Function': CDEF-funksjon
+'VDEF Function': VDEF-funksjon
+'Shift Data': 'Forskyv data'
+Value: Verdi
+'GPRINT Type': GPRINT-type
+'Text Alignment': 'Text Alignment'
+'Text Format': Tekstformat
+'Insert Hard Return': 'Sett inn linjeskift'
+'Line Width': Linjebredde
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Velg grafmalen som skal brukes for dette grafmalelementet i dataspørringen.'
+'Choose a Graph Template': 'Velg en grafmal'
+Name: Navn
+'A name for this associated graph.': 'Et navn på denne tilknyttede grafen.'
+'XML output column': XML-utdatakolonne
+'Map this data source': 'Tilordne denne datakilden'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Hvis denne grafmalen krever datakilden fra datamalen til venstre, velger du riktig XML-utdatakolonne og aktiverer deretter tilordningen ved å krysse av eller veksle her.'
+Title: Tittel
+vertical_label: vertical_label
+'Vertical Label': 'Vertikal etikett'
+image_format_id: image_format_id
+'Image Format': Bildeformat
+height: height
+Height: Høyde
+width: width
+Width: Bredde
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': Autoskalering
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': Autoskaleringsalternativer
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Logaritmisk skalering'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Automatisk utfylling'
+base_value: base_value
+'Base Value': Grunnverdi
+unit_value: unit_value
+'Unit Grid Value': Enhetsrutenettverdi
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Øvre grense'
+lower_limit: lower_limit
+'Lower Limit': 'Nedre grense'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Alternativt Y-rutenett'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Etikett for høyre akse'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Formatterer for høyre akse'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Formatterer for venstre akse'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': Enhetslengde
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Dynamiske etiketter'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Tving regelforklaring'
+legend_position: legend_position
+'Legend Position': Forklaringsposisjon
+legend_direction: legend_direction
+'Legend Direction': Forklaringsretning
+'New Device': 'Ny enhet'
+'Title Format': Tittelformat
+'Graph Title': Graftittel
+Prefix: Prefiks
+'Include Prefix Text': 'Ta med prefikstekst'
+'Graph Type': Graftype
+Totaling: Summering
+'Total Type': Summeringstype
+'Prefix for GPRINT Totals': 'Prefiks for GPRINT-summer'
+'Reorder Type': Omordningstype
+'Aggregate Template': Aggregatmal
+'Report Name': Rapportnavn
+Timespan: Tidsrom
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

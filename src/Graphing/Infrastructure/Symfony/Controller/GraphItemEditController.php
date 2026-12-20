@@ -174,7 +174,7 @@ final readonly class GraphItemEditController
         } catch (GraphConflict) {
             return $this->text(self::STALE, 409, $translator);
         } catch (\Throwable) {
-            return $this->unavailable($translator);
+            return $this->text('Action outcome is uncertain. Reload before retrying.', 502, $translator);
         }
     }
 
@@ -216,7 +216,7 @@ final readonly class GraphItemEditController
         } catch (GraphConflict) {
             return $this->text(self::STALE, 409, $translator);
         } catch (\Throwable) {
-            return $this->unavailable($translator);
+            return $this->text('Action outcome is uncertain. Reload before retrying.', 502, $translator);
         }
     }
 

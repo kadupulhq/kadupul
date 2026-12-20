@@ -15,6 +15,7 @@ use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Kadupul\IdentityAccess\Application\Port\UserDomainStore;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
+use Kadupul\IdentityAccess\Domain\UserDomainAccessDenied;
 use Kadupul\IdentityAccess\Domain\UserDomainConflict;
 use Kadupul\IdentityAccess\Domain\UserDomainEdit;
 use Kadupul\IdentityAccess\Domain\UserDomainEditorState;
@@ -88,18 +89,20 @@ final readonly class DbalUserDomainStore implements UserDomainStore
     public function save(int $actorId, int $id, UserDomainEdit $edit, ?string $expectedRevision): int
     {
         $this->validateEdit($edit);
-        if ($edit->userId > 0) {
-            $userExists = $this->database->fetchOne('SELECT 1 FROM user_auth WHERE id = ? AND realm = 0', [$edit->userId]);
-            if ($userExists === false) {
-                throw new UserDomainRejected('Select a valid local User Template.', 'user_id');
-            }
-        }
 
         $correlationId = bin2hex(random_bytes(16));
         $action = $id === 0 ? 'user_domain.create' : 'user_domain.save';
 
         try {
-            $savedId = $this->database->transactional(function () use ($id, $edit, $expectedRevision): int {
+            $savedId = $this->database->transactional(function () use ($actorId, $id, $edit, $expectedRevision): int {
+                $this->assertActorAuthorized($actorId);
+                if ($edit->userId > 0) {
+                    $shareLock = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' LOCK IN SHARE MODE' : '';
+                    $userExists = $this->database->fetchOne('SELECT 1 FROM user_auth WHERE id = ? AND realm = 0' . $shareLock, [$edit->userId]);
+                    if ($userExists === false) {
+                        throw new UserDomainRejected('Select a valid local User Template.', 'user_id');
+                    }
+                }
                 $existingPassword = '';
                 $hasLdapRow = false;
 
@@ -176,7 +179,7 @@ final readonly class DbalUserDomainStore implements UserDomainStore
             $this->recordAudit($correlationId, $actorId, $action, (string) $savedId, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED);
 
             return $savedId;
-        } catch (UserDomainNotFound|UserDomainConflict|UserDomainRejected $error) {
+        } catch (UserDomainAccessDenied|UserDomainNotFound|UserDomainConflict|UserDomainRejected $error) {
             $this->recordAudit($correlationId, $actorId, $action, (string) $id, AuditEvent::DENIED, AuditEvent::DENIED);
             throw $error;
         } catch (\Throwable $error) {
@@ -233,7 +236,8 @@ final readonly class DbalUserDomainStore implements UserDomainStore
         $targetId = implode(',', array_map('strval', $ids));
 
         try {
-            $this->database->transactional(function () use ($operation, $ids, $revisions, $trimmedFormat): void {
+            $this->database->transactional(function () use ($actorId, $operation, $ids, $revisions, $trimmedFormat): void {
+                $this->assertActorAuthorized($actorId);
                 $rows = $this->fetchDomainRows($ids, true);
                 if (count($rows) !== count($ids)) {
                     throw new UserDomainNotFound('One or more selected User Domains no longer exist.');
@@ -323,7 +327,7 @@ final readonly class DbalUserDomainStore implements UserDomainStore
             });
 
             $this->recordAudit($correlationId, $actorId, $auditAction, $targetId, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED);
-        } catch (UserDomainNotFound|UserDomainConflict|UserDomainRejected $error) {
+        } catch (UserDomainAccessDenied|UserDomainNotFound|UserDomainConflict|UserDomainRejected $error) {
             $this->recordAudit($correlationId, $actorId, $auditAction, $targetId, AuditEvent::DENIED, AuditEvent::DENIED);
             throw $error;
         } catch (\Throwable $error) {
@@ -537,6 +541,56 @@ final readonly class DbalUserDomainStore implements UserDomainStore
         ];
 
         return hash('sha256', json_encode($snapshot, JSON_THROW_ON_ERROR));
+    }
+
+    private function assertActorAuthorized(int $actorId): void
+    {
+        if ($actorId < 1) {
+            throw new UserDomainAccessDenied('Access denied.');
+        }
+
+        $lock = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' LOCK IN SHARE MODE' : '';
+        $actorRow = $this->database->fetchAssociative(
+            'SELECT username, enabled, locked FROM user_auth WHERE id = ?' . $lock,
+            [$actorId],
+        );
+        if (!is_array($actorRow) || ($actorRow['enabled'] ?? '') !== 'on' || ($actorRow['locked'] ?? '') === 'on') {
+            throw new UserDomainAccessDenied('Access denied.');
+        }
+
+        $guestSetting = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'guest_user'" . $lock);
+        if (is_string($guestSetting) && $guestSetting !== '' && $guestSetting !== '0') {
+            if ((ctype_digit($guestSetting) && (int) $guestSetting === $actorId) || $guestSetting === ($actorRow['username'] ?? '')) {
+                throw new UserDomainAccessDenied('Access denied.');
+            }
+        }
+
+        $directRealm1 = $this->database->fetchOne(
+            'SELECT realm_id FROM user_auth_realm WHERE user_id = ? AND realm_id = 1' . $lock,
+            [$actorId],
+        );
+        if ($directRealm1 === false) {
+            throw new UserDomainAccessDenied('Access denied.');
+        }
+
+        $directConsole = $this->database->fetchOne(
+            'SELECT realm_id FROM user_auth_realm WHERE user_id = ? AND realm_id = 8' . $lock,
+            [$actorId],
+        );
+        if ($directConsole === false) {
+            $groupConsole = $this->database->fetchOne(
+                "SELECT r.realm_id
+                 FROM user_auth_group_realm AS r
+                 INNER JOIN user_auth_group_members AS m ON m.group_id = r.group_id
+                 INNER JOIN user_auth_group AS g ON g.id = r.group_id
+                 WHERE g.enabled = 'on' AND m.user_id = ? AND r.realm_id = 8
+                 LIMIT 1" . $lock,
+                [$actorId],
+            );
+            if ($groupConsole === false) {
+                throw new UserDomainAccessDenied('Access denied.');
+            }
+        }
     }
 
     private function recordAudit(string $correlationId, int $actorId, string $action, string $targetId, string $decision, string $outcome): void

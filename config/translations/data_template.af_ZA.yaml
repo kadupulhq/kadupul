@@ -77,3 +77,37 @@ Continue: 'Gaan voort'
 'Remove outcome is uncertain. Reload before retrying.': 'Remove outcome is uncertain. Reload before retrying.'
 'The selected Data Templates changed since you opened this page. Reload before retrying.': 'The selected Data Templates changed since you opened this page. Reload before retrying.'
 'Unable to load the selected Data Templates. Reload before retrying.': 'Unable to load the selected Data Templates. Reload before retrying.'
+Previous: Vorige
+Next: Volgende
+'Title Format': Titelformaat
+'New Data Source Profile': 'New Data Source Profile'
+Name: Naam
+'The name given to this data template.': 'The name given to this data template.'
+'Use Per-Data Source Value (Ignore this Value)': 'Use Per-Data Source Value (Ignore this Value)'
+'Choose a title for this data source. It is suggested that you place |host_description| in this field.': 'Choose a title for this data source. It is suggested that you place |host_description| in this field.'
+'Data Input Method': Data-invoermetode
+'The script or source used to gather data for this data source.': 'The script or source used to gather data for this data source.'
+'Data Source Profile': Databronprofiel
+'Select the Data Source Profile. The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources.': 'Select the Data Source Profile. The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources.'
+'Data Source Active': 'Data Source Active'
+'Whether Kadupul should gather data for this data source.': 'Whether Kadupul should gather data for this data source.'
+'Internal Data Source Name': 'Internal Data Source Name'
+'Choose unique name to represent this piece of data inside of the RRD file.': 'Choose unique name to represent this piece of data inside of the RRD file.'
+'Minimum Value ("U" for No Minimum)': 'Minimum Value ("U" for No Minimum)'
+'The minimum value of data that is allowed to be collected.': 'The minimum value of data that is allowed to be collected.'
+'Maximum Value ("U" for No Maximum)': 'Maximum Value ("U" for No Maximum)'
+'The maximum value of data that is allowed to be collected.': 'The maximum value of data that is allowed to be collected.'
+'Data Source Type': Databrontipe
+'How data is represented in the RRA.': 'How data is represented in the RRA.'
+'Output Field': 'Output Field'
+'When data is gathered from the Data Input Method, which of the fields will populate this RRD?': 'When data is gathered from the Data Input Method, which of the fields will populate this RRD?'
+'Clear stored value': 'Clear stored value'
+'Invalid command.': 'Invalid command.'
+'Data Templates in use cannot change their Data Input Method.': 'Data Templates in use cannot change their Data Input Method.'
+'Data Templates in use cannot change their internal Data Source Name.': 'Data Templates in use cannot change their internal Data Source Name.'
+'Data Templates in use cannot change their Data Source Type.': 'Data Templates in use cannot change their Data Source Type.'
+'Another Data Source Item in this template already uses that name.': 'Another Data Source Item in this template already uses that name.'
+'Enter a valid value.': 'Enter a valid value.'
+'Data Templates in use cannot add Data Source Items.': 'Data Templates in use cannot add Data Source Items.'
+'SNMP Get Data Templates support only one Data Source Item.': 'SNMP Get Data Templates support only one Data Source Item.'
+'Unable to allocate a new Data Source Item name.': 'Unable to allocate a new Data Source Item name.'

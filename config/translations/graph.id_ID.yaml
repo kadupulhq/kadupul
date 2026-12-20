@@ -190,3 +190,105 @@ Next: Berikutnya
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'Templat Data'
+Color: Warna
+'Opacity/Alpha Channel': 'Opacity/Alpha Channel'
+'Consolidation Function': 'Consolidation Function'
+'CDEF Function': 'CDEF Function'
+'VDEF Function': 'VDEF Function'
+'Shift Data': 'Shift Data'
+Value: Nilai
+'GPRINT Type': 'GPRINT Type'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Format Teks'
+'Insert Hard Return': 'Insert Hard Return'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Pilih Templat Grafik yang akan digunakan untuk item Templat Grafik Kueri Data ini.'
+'Choose a Graph Template': 'Pilih Templat Grafik'
+Name: Nama
+'A name for this associated graph.': 'Nama untuk grafik terkait ini.'
+'XML output column': 'Kolom keluaran XML'
+'Map this data source': 'Petakan sumber data ini'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Jika Templat Grafik ini memerlukan Sumber Data Templat Data di sebelah kiri, pilih kolom output XML yang benar lalu untuk mengaktifkan pemetaan centang atau alihkan di sini.'
+Title: Judul
+vertical_label: vertical_label
+'Vertical Label': 'Label Vertikal'
+image_format_id: image_format_id
+'Image Format': 'Format Gambar'
+height: height
+Height: Tinggi
+width: width
+Width: Lebar
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Auto Scale'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Auto Scale Options'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Penskalaan Logaritmik'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Auto Padding'
+base_value: base_value
+'Base Value': 'Nilai Dasar'
+unit_value: unit_value
+'Unit Grid Value': 'Nilai Kisi Satuan'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Batas Atas'
+lower_limit: lower_limit
+'Lower Limit': 'Batas Bawah'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Kisi Y Alternatif'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Label Sumbu Kanan'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Pemformat Sumbu Kanan'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Pemformat Sumbu Kiri'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'Panjang Satuan'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Label Dinamis'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Paksa Legenda Aturan'
+legend_position: legend_position
+'Legend Position': 'Posisi Legenda'
+legend_direction: legend_direction
+'Legend Direction': 'Arah Legenda'
+'New Device': 'Perangkat Baru'
+'Title Format': 'Format Judul'
+'Graph Title': 'Judul Grafik'
+Prefix: Awalan
+'Include Prefix Text': 'Sertakan Teks Awalan'
+'Graph Type': 'Tipe Grafik'
+Totaling: Penjumlahan
+'Total Type': 'Jenis Total'
+'Prefix for GPRINT Totals': 'Awalan untuk Total GPRINT'
+'Reorder Type': 'Jenis Pengurutan Ulang'
+'Aggregate Template': 'Templat Agregat'
+'Report Name': 'Nama Laporan'
+Timespan: 'Rentang Waktu'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

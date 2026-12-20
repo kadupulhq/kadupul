@@ -190,3 +190,105 @@ Next: بعدی
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'الگوی داده'
+Color: رنگ
+'Opacity/Alpha Channel': 'Opacity/Alpha Channel'
+'Consolidation Function': 'Consolidation Function'
+'CDEF Function': 'CDEF Function'
+'VDEF Function': 'VDEF Function'
+'Shift Data': 'Shift Data'
+Value: مقدار
+'GPRINT Type': 'GPRINT Type'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'قالب متن'
+'Insert Hard Return': 'Insert Hard Return'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'الگوی نمودار مورد استفاده برای این آیتم الگوی نمودار پرس‌وجوی داده را انتخاب کنید.'
+'Choose a Graph Template': 'یک الگوی نمودار انتخاب کنید'
+Name: نام
+'A name for this associated graph.': 'یک نام برای این نمودار مرتبط.'
+'XML output column': 'ستون خروجی XML'
+'Map this data source': 'نگاشت این منبع داده'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'اگر این الگوی نمودار نیازمند منبع داده الگوی داده در سمت چپ است، ستون خروجی XML صحیح را انتخاب کرده و سپس برای فعال کردن نگاشت، اینجا را تیک بزنید یا تغییر وضعیت دهید.'
+Title: عنوان
+vertical_label: vertical_label
+'Vertical Label': 'برچسب عمودی'
+image_format_id: image_format_id
+'Image Format': 'قالب تصویر'
+height: height
+Height: ارتفاع
+width: width
+Width: عرض
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'مقیاس خودکار'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'گزینه‌های مقیاس خودکار'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'مقیاس‌بندی لگاریتمی'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'فاصله‌گذاری خودکار'
+base_value: base_value
+'Base Value': 'مقدار پایه'
+unit_value: unit_value
+'Unit Grid Value': 'مقدار شبکه یکا'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'حد بالا'
+lower_limit: lower_limit
+'Lower Limit': 'حد پایین'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'شبکه Y جایگزین'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'برچسب محور راست'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'قالب‌بند محور راست'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'قالب‌بند محور چپ'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'طول یکا'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'برچسب‌های پویا'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'اجبار راهنمای قوانین'
+legend_position: legend_position
+'Legend Position': 'موقعیت راهنما'
+legend_direction: legend_direction
+'Legend Direction': 'جهت راهنما'
+'New Device': 'دستگاه جدید'
+'Title Format': 'قالب عنوان'
+'Graph Title': 'عنوان نمودار'
+Prefix: پیشوند
+'Include Prefix Text': 'شامل کردن متن پیشوند'
+'Graph Type': 'نوع نمودار'
+Totaling: جمع‌بندی
+'Total Type': 'نوع مجموع'
+'Prefix for GPRINT Totals': 'پیشوند برای مجموع‌های GPRINT'
+'Reorder Type': 'نوع مرتب‌سازی مجدد'
+'Aggregate Template': 'الگوی تجمیعی'
+'Report Name': 'نام گزارش'
+Timespan: 'بازه زمانی'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

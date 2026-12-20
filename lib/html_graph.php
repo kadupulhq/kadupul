@@ -705,9 +705,9 @@ function host_new_graphs_save($host_id)
 
             $item_list = db_fetch_assoc_prepared(
                 'SELECT
-				graph_template_item_id
-				FROM graph_template_input_defs
-				WHERE graph_template_input_id = ?',
+                graph_template_item_id
+                FROM graph_template_input_defs
+                WHERE graph_template_input_id = ?',
                 array($matches[3])
             );
 
@@ -730,8 +730,8 @@ function host_new_graphs_save($host_id)
             $input_field_id = $matches[4];
             $idata = db_fetch_row_prepared(
                 'SELECT *
-				FROM data_input_fields
-				WHERE id = ?',
+                FROM data_input_fields
+                WHERE id = ?',
                 array($input_field_id)
             );
 
@@ -777,10 +777,10 @@ function graphs_new_snmp_index_filter_where($host_id, $snmp_query_id, string $fi
 
     $indexes = db_fetch_assoc_prepared(
         'SELECT DISTINCT snmp_index
-		FROM host_snmp_cache
-		WHERE field_value LIKE ?
-		AND snmp_query_id = ?
-		AND host_id = ?',
+        FROM host_snmp_cache
+        WHERE field_value LIKE ?
+        AND snmp_query_id = ?
+        AND host_id = ?',
         array('%' . $filter . '%', $snmp_query_id, $host_id)
     );
 

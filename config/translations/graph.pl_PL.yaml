@@ -190,3 +190,105 @@ Next: Następny
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'Szablon danych'
+Color: Kolor
+'Opacity/Alpha Channel': 'Kanał nieprzezroczystości/Alfa'
+'Consolidation Function': 'Funkcja konsolidacji'
+'CDEF Function': 'Funkcja CDEF'
+'VDEF Function': 'Funkcja VDEF'
+'Shift Data': 'Dane dotyczące przesunięcia'
+Value: Wartość
+'GPRINT Type': 'Typ GPRINT'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Format tekstu'
+'Insert Hard Return': 'Wstaw twardy powrót'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Wybierz szablon wykresu do użycia dla tego elementu wykresu zapytania o dane.'
+'Choose a Graph Template': 'Wybierz szablon wykresu'
+Name: Nazwa
+'A name for this associated graph.': 'Nazwa dla tego powiązanego wykresu.'
+'XML output column': 'Kolumna wyjściowa XML'
+'Map this data source': 'Mapuj to źródło danych'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Jeśli ten szablon wykresu wymaga źródła danych z szablonu danych po lewej stronie, wybierz właściwą kolumnę wyjściową XML, a następnie, aby umożliwić mapowanie, sprawdź lub przełącz tutaj.'
+Title: Tytuł
+vertical_label: vertical_label
+'Vertical Label': 'Etykieta pionowa'
+image_format_id: image_format_id
+'Image Format': 'Format obrazu'
+height: height
+Height: Wysokość
+width: width
+Width: Szerokość
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Skala auto'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Opcje automatycznej skali'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Skalowanie logarytmiczne'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Automatyczne wyściełanie'
+base_value: base_value
+'Base Value': 'Wartość bazowa'
+unit_value: unit_value
+'Unit Grid Value': 'Wartość siatki jednostek'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Górny limit'
+lower_limit: lower_limit
+'Lower Limit': 'Dolny limit'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Alternatywna siatka Y'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Etykieta prawej osi'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Formater prawej osi'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Formater lewej osi'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'Długość jednostki'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Etykiety dynamiczne'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Wymuś legendę reguł'
+legend_position: legend_position
+'Legend Position': 'Położenie legendy'
+legend_direction: legend_direction
+'Legend Direction': 'Kierunek legendy'
+'New Device': 'New Device'
+'Title Format': 'Format tytułu'
+'Graph Title': 'Tytuł wykresu'
+Prefix: Prefiks
+'Include Prefix Text': 'Uwzględnij tekst prefiksu'
+'Graph Type': 'Rodzaj wykresu'
+Totaling: 'Łączenie końcowe'
+'Total Type': 'Typ ogółem'
+'Prefix for GPRINT Totals': 'Prefiks dla wszystkich danych GPRINT'
+'Reorder Type': 'Typ zmiany kolejności'
+'Aggregate Template': 'Szablon zagregowany'
+'Report Name': 'Nazwa raportu'
+Timespan: Czas
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

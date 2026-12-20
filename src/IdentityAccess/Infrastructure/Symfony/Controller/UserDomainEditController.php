@@ -11,6 +11,7 @@ namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Controller;
 
 use Kadupul\IdentityAccess\Application\Port\UserDomainStore;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
+use Kadupul\IdentityAccess\Domain\UserDomainAccessDenied;
 use Kadupul\IdentityAccess\Domain\UserDomainConflict;
 use Kadupul\IdentityAccess\Domain\UserDomainEdit;
 use Kadupul\IdentityAccess\Domain\UserDomainNotFound;
@@ -57,6 +58,11 @@ final readonly class UserDomainEditController
             return $this->text(self::NOT_FOUND, 404, $translator);
         }
 
+        $query = $request->query->all();
+        if (isset($query['saved']) && !is_string($query['saved'])) {
+            return $this->text('Invalid User Domain request.', 400, $translator);
+        }
+
         try {
             $state = $store->find($id);
         } catch (UserDomainNotFound) {
@@ -97,6 +103,8 @@ final readonly class UserDomainEditController
                 } catch (UserDomainConflict) {
                     $status = 409;
                     $form->addError(new FormError($translator->trans(self::STALE, [], self::DOMAIN)));
+                } catch (UserDomainAccessDenied) {
+                    return $this->text('Access denied.', 403, $translator);
                 } catch (UserDomainNotFound) {
                     return $this->text(self::NOT_FOUND, 404, $translator);
                 } catch (\Throwable) {
@@ -106,7 +114,7 @@ final readonly class UserDomainEditController
             }
         }
 
-        $saved = $request->isMethod('GET') && $request->query->get('saved') === '1';
+        $saved = $request->isMethod('GET') && ($query['saved'] ?? null) === '1';
 
         return new Response($request->isMethod('HEAD') ? '' : $twig->render('identity_access/user_domain_edit.html.twig', [
             'state' => $state,

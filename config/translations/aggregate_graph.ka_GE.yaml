@@ -96,3 +96,33 @@ Cancel: გაუქმება
 'Enter at most %count% characters.': 'Enter at most %count% characters.'
 Previous: წინა
 Next: შემდეგი
+'Aggregate Name': 'Aggregate Name'
+'Report Name': 'ანგარიშის სახელი'
+Timespan: 'დროის შუალედი'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': 'გრაფიკის სათაური'
+'Template Propagation': 'შაბლონის გავრცელება'
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: პრეფიქსი
+'Include Prefix Text': 'პრეფიქსის ტექსტის ჩართვა'
+'Prefix for GPRINT Totals': 'პრეფიქსი GPRINT ჯამებისთვის'
+'Graph Type': 'გრაფიკის ტიპი'
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: ჯამურობა
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': 'ჯამის ტიპი'
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': 'გადალაგების ტიპი'
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'არჩევანი არასწორია.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

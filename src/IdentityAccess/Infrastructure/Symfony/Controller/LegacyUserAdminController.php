@@ -11,6 +11,8 @@ namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Controller;
 
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Domain\UserAdminEdit;
+use Kadupul\Navigation\Contract\Administration\LegacyListLinks;
+use Kadupul\Navigation\Contract\Administration\ListScreen;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,6 +25,15 @@ final readonly class LegacyUserAdminController
 {
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     private const string DOMAIN = 'user_admin';
+    private const array LIST_KEYS = ['filter', 'rows', 'page', 'sort_column', 'sort_direction'];
+    private const array SORT_ALIASES = [
+        'username' => 'name',
+        'realm' => 'auth_realm',
+        'policy_graphs' => 'graph_policy',
+        'policy_hosts' => 'device_policy',
+        'policy_graph_templates' => 'template_policy',
+        'dtime' => 'last_attempt',
+    ];
 
     #[Route('/administration/users/legacy', name: 'user_admin_legacy', defaults: ['_native_session' => 'console'], methods: ['GET', 'HEAD', 'POST'])]
     #[IsGranted('KADUPUL_REALM_1')]
@@ -58,10 +69,11 @@ final readonly class LegacyUserAdminController
             return new Response($translator->trans('Invalid User link.', [], self::DOMAIN), 400, self::HEADERS);
         }
 
-        if ($action === '') {
-            $listParams = [];
-            if (is_string($query['filter'] ?? null) && $query['filter'] !== '' && mb_strlen($query['filter'], 'UTF-8') <= 255) {
-                $listParams['filter'] = $query['filter'];
+        if ($action === '' || $action === 'list') {
+            try {
+                $listParams = LegacyListLinks::listQuery(ListScreen::Users, $query, self::LIST_KEYS, self::SORT_ALIASES);
+            } catch (\InvalidArgumentException) {
+                return new Response($translator->trans('Invalid User link.', [], self::DOMAIN), 400, self::HEADERS);
             }
 
             return new RedirectResponse($urls->generate('admin_users', $listParams), 302, self::HEADERS);

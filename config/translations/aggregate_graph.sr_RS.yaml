@@ -96,3 +96,33 @@ Cancel: Откажи
 'Enter at most %count% characters.': 'Enter at most %count% characters.'
 Previous: Претходно
 Next: Следеће
+'Aggregate Name': 'Aggregate Name'
+'Report Name': 'Назив извештаја'
+Timespan: 'Временски распон'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': 'Наслов графикона'
+'Template Propagation': 'Пропагација шаблона'
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: Префикс
+'Include Prefix Text': 'Укључи текст префикса'
+'Prefix for GPRINT Totals': 'Префикс за GPRINT збирове'
+'Graph Type': 'Тип графикона'
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: Збирање
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': 'Тип збира'
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': 'Тип преуређивања'
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'Неисправан избор.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

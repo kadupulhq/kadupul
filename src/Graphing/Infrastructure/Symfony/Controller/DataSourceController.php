@@ -237,7 +237,7 @@ final readonly class DataSourceController
         } catch (DataSourceRejected $error) {
             return $this->text($error->getMessage(), 422, $translator);
         } catch (\Throwable) {
-            return $this->unavailable($translator);
+            return $this->text('Action outcome is uncertain. Reload before retrying.', 502, $translator);
         }
     }
 
@@ -281,7 +281,7 @@ final readonly class DataSourceController
         } catch (DataSourceRejected $error) {
             return $this->text($error->getMessage(), 422, $translator);
         } catch (\Throwable) {
-            return $this->unavailable($translator);
+            return $this->text('Action outcome is uncertain. Reload before retrying.', 502, $translator);
         }
     }
 
@@ -324,7 +324,7 @@ final readonly class DataSourceController
         } catch (DataSourceConflict) {
             return $this->text(self::STALE, 409, $translator);
         } catch (\Throwable) {
-            return $this->unavailable($translator);
+            return $this->text('Action outcome is uncertain. Reload before retrying.', 502, $translator);
         }
     }
 

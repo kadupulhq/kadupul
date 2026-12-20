@@ -190,3 +190,105 @@ Next: അടുത്തത്
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'ഡാറ്റ ടെംപ്ലേറ്റ്'
+Color: നിറം
+'Opacity/Alpha Channel': 'ഒപാസിറ്റി/ആൽഫ ചാനൽ'
+'Consolidation Function': 'കൺസോളിഡേഷൻ ഫംഗ്ഷൻ'
+'CDEF Function': 'CDEF ഫംഗ്ഷൻ'
+'VDEF Function': 'VDEF ഫംഗ്ഷൻ'
+'Shift Data': 'ഡാറ്റ ഷിഫ്റ്റ് ചെയ്യുക'
+Value: മൂല്യം
+'GPRINT Type': 'GPRINT തരം'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'ടെക്സ്റ്റ് ഫോർമാറ്റ്'
+'Insert Hard Return': 'ഹാർഡ് റിട്ടേൺ ചേർക്കുക'
+'Line Width': 'ലൈൻ വീതി'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'ഈ ഡാറ്റ ക്വറി ഗ്രാഫ് ടെംപ്ലേറ്റ് ഇനത്തിന് ഉപയോഗിക്കേണ്ട ഗ്രാഫ് ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക.'
+'Choose a Graph Template': 'ഒരു ഗ്രാഫ് ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക'
+Name: പേര്
+'A name for this associated graph.': 'ബന്ധപ്പെട്ട ഈ ഗ്രാഫിന്റെ പേര്.'
+'XML output column': 'XML ഔട്ട്പുട്ട് കോളം'
+'Map this data source': 'ഈ ഡാറ്റ സോഴ്സ് മാപ്പ് ചെയ്യുക'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'ഈ ഗ്രാഫ് ടെംപ്ലേറ്റിന് ഇടതുവശത്തെ ഡാറ്റ ടെംപ്ലേറ്റ് ഡാറ്റ സോഴ്സ് ആവശ്യമാണെങ്കിൽ, ശരിയായ XML ഔട്ട്പുട്ട് കോളം തിരഞ്ഞെടുത്ത് മാപ്പിംഗ് പ്രവർത്തനക്ഷമമാക്കാൻ ഇവിടെ ചെക്ക് ചെയ്യുകയോ ടോഗിൾ ചെയ്യുകയോ ചെയ്യുക.'
+Title: ശീർഷകം
+vertical_label: vertical_label
+'Vertical Label': 'ലംബ ലേബൽ'
+image_format_id: image_format_id
+'Image Format': 'ചിത്ര ഫോർമാറ്റ്'
+height: height
+Height: ഉയരം
+width: width
+Width: വീതി
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'ഓട്ടോ സ്കെയിൽ'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'ഓട്ടോ സ്കെയിൽ ഓപ്ഷനുകൾ'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'ലോഗരിതമിക് സ്കെയിലിംഗ്'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'ഓട്ടോ പാഡിങ്'
+base_value: base_value
+'Base Value': 'അടിസ്ഥാന മൂല്യം'
+unit_value: unit_value
+'Unit Grid Value': 'യൂണിറ്റ് ഗ്രിഡ് മൂല്യം'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'ഉയർന്ന പരിധി'
+lower_limit: lower_limit
+'Lower Limit': 'താഴ്ന്ന പരിധി'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'ബദൽ Y ഗ്രിഡ്'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'വലത് അക്ഷ ലേബൽ'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'വലത് അക്ഷ ഫോർമാറ്റർ'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'ഇടത് അക്ഷ ഫോർമാറ്റർ'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'യൂണിറ്റ് ദൈർഘ്യം'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'ഡൈനാമിക് ലേബലുകൾ'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'റൂൾസ് ലെജൻഡ് നിർബന്ധമാക്കുക'
+legend_position: legend_position
+'Legend Position': 'ലെജൻഡ് സ്ഥാനം'
+legend_direction: legend_direction
+'Legend Direction': 'ലെജൻഡ് ദിശ'
+'New Device': 'പുതിയ ഉപകരണം'
+'Title Format': 'ശീർഷക ഫോർമാറ്റ്'
+'Graph Title': 'ഗ്രാഫ് ശീർഷകം'
+Prefix: പ്രിഫിക്സ്
+'Include Prefix Text': 'പ്രിഫിക്സ് ടെക്സ്റ്റ് ഉൾപ്പെടുത്തുക'
+'Graph Type': 'ഗ്രാഫ് തരം'
+Totaling: ആകെത്തുക
+'Total Type': 'ആകെത്തുക തരം'
+'Prefix for GPRINT Totals': 'GPRINT ആകെത്തുകകൾക്കുള്ള പ്രിഫിക്സ്'
+'Reorder Type': 'പുനഃക്രമീകരണ തരം'
+'Aggregate Template': 'അഗ്രിഗേറ്റ് ടെംപ്ലേറ്റ്'
+'Report Name': 'റിപ്പോർട്ട് പേര്'
+Timespan: ടൈംസ്പാൻ
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

@@ -188,7 +188,7 @@ final class GraphTemplateItemEditorRoutesTest extends TestCase
         self::assertStringContainsString('Traffic &lt;b&gt;', $html);
         self::assertStringContainsString('Inbound &lt;i&gt;', $html);
         self::assertStringNotContainsString('Traffic <b>', $html);
-        self::assertStringContainsString('include/js/graph_item_editor.js', $html);
+        self::assertStringContainsString('include/js/graph-item-editor.js', $html);
 
         $dom = new \DOMDocument();
         self::assertTrue(@$dom->loadHTML($html));

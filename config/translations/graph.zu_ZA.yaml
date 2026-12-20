@@ -190,3 +190,105 @@ Next: Okulandelayo
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'Isifanekiso Sedatha'
+Color: Umbala
+'Opacity/Alpha Channel': 'Opacity/Alpha Channel'
+'Consolidation Function': 'Consolidation Function'
+'CDEF Function': 'CDEF Function'
+'VDEF Function': 'VDEF Function'
+'Shift Data': 'Shift Data'
+Value: Inani
+'GPRINT Type': 'GPRINT Type'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Ifomethi Yombhalo'
+'Insert Hard Return': 'Insert Hard Return'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Khetha Isifanekiso Segrafu ozosisebenzisela le nto yeSifanekiso Segrafu yoMbuzo Wedatha.'
+'Choose a Graph Template': 'Khetha Isifanekiso Segrafu'
+Name: Igama
+'A name for this associated graph.': 'Igama lale grafu ehlobene.'
+'XML output column': 'Ikholomu yokuphumayo ye-XML'
+'Map this data source': 'Mepha lo mthombo wedatha'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Uma lesi Sifanekiso Segrafu sidinga Umthombo Wedatha Wesifanekiso Sedatha ngakwesokunxele, khetha ikholomu efanele yokukhipha ye-XML bese kuthi ukuze unike amandla ukumepha uhlole noma uguqule lapha.'
+Title: Isihloko
+vertical_label: vertical_label
+'Vertical Label': 'Ilebula Eliqondile'
+image_format_id: image_format_id
+'Image Format': 'Ifomethi Yesithombe'
+height: height
+Height: Ukuphakama
+width: width
+Width: Ububanzi
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Isikali Ngokuzenzakalelayo'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Izinketho Zesikali Ngokuzenzakalelayo'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Ukuhlela isikali i-logarithmic'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Ukufaka Isikhala Ngokuzenzakalelayo'
+base_value: base_value
+'Base Value': 'Inani isisekelo'
+unit_value: unit_value
+'Unit Grid Value': 'Inani igridi iyunithi'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Umkhawulo ephezulu'
+lower_limit: lower_limit
+'Lower Limit': 'Umkhawulo ephansi'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Igridi Y okunye'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Ilebula izembe kwesokudla'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Umfomethi izembe kwesokudla'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Umfomethi izembe kwesobunxele'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'Ubude iyunithi'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Amalebula okuguquguqukayo'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Phoqelela inkomba yemithetho'
+legend_position: legend_position
+'Legend Position': 'Indawo inkomba'
+legend_direction: legend_direction
+'Legend Direction': 'Isiqondiso inkomba'
+'New Device': 'Idivayisi Entsha'
+'Title Format': 'Ifomethi Yesihloko'
+'Graph Title': 'Isihloko Segrafu'
+Prefix: Isiqalo
+'Include Prefix Text': 'Faka Umbhalo Wesiqalo'
+'Graph Type': 'Uhlobo Lwegrafu'
+Totaling: Kuhlanganiswa
+'Total Type': 'Uhlobo Lwesamba'
+'Prefix for GPRINT Totals': 'Isiqalo Sezamba Ze-GPRINT'
+'Reorder Type': 'Hlela Kabusha Uhlobo'
+'Aggregate Template': 'Isifanekiso Esihlanganisiwe'
+'Report Name': 'Igama Lombiko'
+Timespan: 'Ubude Besikhathi'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

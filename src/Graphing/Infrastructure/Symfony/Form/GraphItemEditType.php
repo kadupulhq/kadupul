@@ -110,6 +110,7 @@ final class GraphItemEditType extends AbstractType
                 'required' => false,
                 'trim' => false,
                 'empty_data' => '',
+                'attr' => ['maxlength' => 255],
             ])
             ->add('gprint_id', ChoiceType::class, [
                 'label' => 'GPRINT Type',
@@ -137,6 +138,7 @@ final class GraphItemEditType extends AbstractType
                 'required' => false,
                 'trim' => false,
                 'empty_data' => '',
+                'attr' => ['maxlength' => 255],
             ])
             ->add('hard_return', CheckboxType::class, [
                 'label' => 'Insert Hard Return',
@@ -154,12 +156,14 @@ final class GraphItemEditType extends AbstractType
                 'required' => false,
                 'trim' => false,
                 'empty_data' => '',
+                'attr' => ['maxlength' => 20],
             ])
             ->add('dash_offset', TextType::class, [
                 'label' => 'Dash Offset',
                 'required' => false,
                 'trim' => false,
                 'empty_data' => '',
+                'attr' => ['maxlength' => 4],
             ])
             ->add('revision', HiddenType::class, ['required' => false]);
     }

@@ -190,3 +190,105 @@ Next: Ďalej
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'Šablóna dát'
+Color: Farba
+'Opacity/Alpha Channel': 'Priehľadnosť/alfa kanál'
+'Consolidation Function': 'Konsolidačná funkcia'
+'CDEF Function': 'Funkcia CDEF'
+'VDEF Function': 'Funkcia VDEF'
+'Shift Data': 'Posun údajov'
+Value: Hodnota
+'GPRINT Type': 'Typ GPRINT'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Formát textu'
+'Insert Hard Return': 'Vložiť pevný koniec riadka'
+'Line Width': 'Hrúbka čiary'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Vyberte šablónu grafu, ktorá sa použije pre túto položku šablóny grafu dotazu na dáta.'
+'Choose a Graph Template': 'Vyberte šablónu grafu'
+Name: Názov
+'A name for this associated graph.': 'Názov tohto priradeného grafu.'
+'XML output column': 'Výstupný stĺpec XML'
+'Map this data source': 'Mapovať tento zdroj dát'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Ak táto šablóna grafu vyžaduje zdroj dát šablóny dát vľavo, vyberte správny výstupný stĺpec XML a potom povoľte mapovanie zaškrtnutím alebo prepnutím tu.'
+Title: Titulok
+vertical_label: vertical_label
+'Vertical Label': 'Zvislý popis'
+image_format_id: image_format_id
+'Image Format': 'Formát obrázka'
+height: height
+Height: Výška
+width: width
+Width: Šírka
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Automatická škála'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Možnosti automatickej škály'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Logaritmické škálovanie'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Automatické odsadenie'
+base_value: base_value
+'Base Value': 'Základná hodnota'
+unit_value: unit_value
+'Unit Grid Value': 'Hodnota mriežky jednotiek'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Horný limit'
+lower_limit: lower_limit
+'Lower Limit': 'Dolný limit'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Alternatívna mriežka Y'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Popis pravej osi'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Formátovač pravej osi'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Formátovač ľavej osi'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'Dĺžka jednotky'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Dynamické popisy'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Vynútiť legendu pravidiel'
+legend_position: legend_position
+'Legend Position': 'Poloha legendy'
+legend_direction: legend_direction
+'Legend Direction': 'Smer legendy'
+'New Device': 'Nové zariadenie'
+'Title Format': 'Formát názvu'
+'Graph Title': 'Názov grafu'
+Prefix: Predpona
+'Include Prefix Text': 'Zahrnúť text predpony'
+'Graph Type': 'Typ grafu'
+Totaling: Sčítanie
+'Total Type': 'Typ súčtu'
+'Prefix for GPRINT Totals': 'Predpona pre súčty GPRINT'
+'Reorder Type': 'Typ zmeny poradia'
+'Aggregate Template': 'Šablóna agregácie'
+'Report Name': 'Názov reportu'
+Timespan: 'Časový rozsah'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

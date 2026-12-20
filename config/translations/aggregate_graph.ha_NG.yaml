@@ -96,3 +96,33 @@ Cancel: Soke
 'Enter at most %count% characters.': 'Enter at most %count% characters.'
 Previous: 'Na Baya'
 Next: 'Na Gaba'
+'Aggregate Name': 'Aggregate Name'
+'Report Name': 'Sunan Rahoto'
+Timespan: 'Tsawon Lokaci'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': 'Taken Jadawali'
+'Template Propagation': 'Yaɗa Samfuri'
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: Prefix
+'Include Prefix Text': 'Haɗa da Rubutun Prefix'
+'Prefix for GPRINT Totals': 'Prefix na Jimlolin GPRINT'
+'Graph Type': "Nau'in Jadawali"
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: 'Yin Jimilla'
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': "Nau'in Jimilla"
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': "Nau'in Sake Jeri"
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'Zaɓi mara inganci.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

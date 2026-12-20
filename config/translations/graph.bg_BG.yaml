@@ -190,3 +190,105 @@ Next: Следващ
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'Шаблон за данни'
+Color: Цвят
+'Opacity/Alpha Channel': 'Непрозрачност / Алфа канал'
+'Consolidation Function': 'Консолидационна функция'
+'CDEF Function': 'Функция CDEF'
+'VDEF Function': 'Функция VDEF'
+'Shift Data': 'Данни за преместване'
+Value: Стойност
+'GPRINT Type': 'Тип GPRINT'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Текстов формат'
+'Insert Hard Return': 'Вмъкване на трудно връщане'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Изберете шаблона на графиката, който да използвате за този елемент от графиката на графиката на заявките за данни.'
+'Choose a Graph Template': 'Изберете шаблон за графика'
+Name: Име
+'A name for this associated graph.': 'Име за този свързан график.'
+'XML output column': 'XML изходна колона'
+'Map this data source': 'Свързване на този източник на данни'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Ако този графичен шаблон изисква източник на данни от шаблона за данни вляво, изберете правилната изходна колона на XML и след това, за да активирате картографирането, проверете или превключете тук.'
+Title: Заглавие
+vertical_label: vertical_label
+'Vertical Label': 'Вертикален етикет'
+image_format_id: image_format_id
+'Image Format': 'Формат на снимката'
+height: height
+Height: Височина
+width: width
+Width: Ширина
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': Автомащаб
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Опции за автоматично мащабиране'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Логаритмично мащабиране'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Автоматично попълване'
+base_value: base_value
+'Base Value': 'Базова стойност'
+unit_value: unit_value
+'Unit Grid Value': 'Стойност на мрежата на единиците'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Горна граница'
+lower_limit: lower_limit
+'Lower Limit': 'Долна граница'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Алтернативна Y мрежа'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Етикет на дясната ос'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Форматиращ модул на дясната ос'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Форматиращ модул на лявата ос'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'Дължина на единицата'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Динамични етикети'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Принудително показване на легенда с правила'
+legend_position: legend_position
+'Legend Position': 'Позиция на легендата'
+legend_direction: legend_direction
+'Legend Direction': 'Посока на легендата'
+'New Device': 'Ново устройство'
+'Title Format': 'Формат на заглавието'
+'Graph Title': 'Заглавие на графиката'
+Prefix: Префикс
+'Include Prefix Text': 'Включване на префиксен текст'
+'Graph Type': 'Тип на графиката'
+Totaling: 'От общо'
+'Total Type': 'Общ тип'
+'Prefix for GPRINT Totals': 'Префикс за общите GPRINT'
+'Reorder Type': 'Тип на пренареждане'
+'Aggregate Template': 'Обобщен шаблон'
+'Report Name': 'Име на отчета'
+Timespan: Време
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

@@ -190,3 +190,105 @@ Next: पुढील
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'डेटा टेम्पलेट'
+Color: रंग
+'Opacity/Alpha Channel': 'Opacity/Alpha Channel'
+'Consolidation Function': 'Consolidation Function'
+'CDEF Function': 'CDEF Function'
+'VDEF Function': 'VDEF Function'
+'Shift Data': 'Shift Data'
+Value: मूल्य
+'GPRINT Type': 'GPRINT Type'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'मजकूर फॉरमॅट'
+'Insert Hard Return': 'Insert Hard Return'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'या डेटा क्वेरी आलेख टेम्पलेट घटकासाठी वापरण्यासाठी आलेख टेम्पलेट निवडा.'
+'Choose a Graph Template': 'ग्राफ टेम्पलेट निवडा'
+Name: नाव
+'A name for this associated graph.': 'या संबंधित आलेखासाठी नाव.'
+'XML output column': 'XML आउटपुट स्तंभ'
+'Map this data source': 'हा डेटा स्रोत मॅप करा'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'जर या आलेख टेम्पलेटला डावीकडील डेटा टेम्पलेट डेटा स्रोत आवश्यक असेल, तर योग्य XML आउटपुट स्तंभ निवडा आणि नंतर मॅपिंग सक्षम करण्यासाठी येथे चेक किंवा टॉगल करा.'
+Title: शीर्षक
+vertical_label: vertical_label
+'Vertical Label': 'उभे लेबल'
+image_format_id: image_format_id
+'Image Format': 'प्रतिमा स्वरूप'
+height: height
+Height: उंची
+width: width
+Width: रुंदी
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'स्वयंचलित स्केल'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'स्वयंचलित स्केल पर्याय'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'लॉगरिदमिक स्केलिंग'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'स्वयंचलित पॅडिंग'
+base_value: base_value
+'Base Value': 'आधार मूल्य'
+unit_value: unit_value
+'Unit Grid Value': 'एकक ग्रिड मूल्य'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'कमाल मर्यादा'
+lower_limit: lower_limit
+'Lower Limit': 'किमान मर्यादा'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'पर्यायी Y ग्रिड'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'उजव्या अक्षाचे लेबल'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'उजव्या अक्षाचे फॉरमॅटर'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'डाव्या अक्षाचे फॉरमॅटर'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'एकक लांबी'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'डायनॅमिक लेबल्स'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'नियम लेजेंड सक्तीने दाखवा'
+legend_position: legend_position
+'Legend Position': 'लेजेंड स्थान'
+legend_direction: legend_direction
+'Legend Direction': 'लेजेंड दिशा'
+'New Device': 'नवीन डिव्हाइस'
+'Title Format': 'शीर्षक स्वरूप'
+'Graph Title': 'आलेख शीर्षक'
+Prefix: 'उपसर्ग (Prefix)'
+'Include Prefix Text': 'उपसर्ग मजकूर समाविष्ट करा'
+'Graph Type': 'ग्राफ प्रकार'
+Totaling: 'बेरीज करणे'
+'Total Type': 'एकूण प्रकार'
+'Prefix for GPRINT Totals': 'GPRINT एकूण बेरजेसाठी उपसर्ग'
+'Reorder Type': 'पुनर्क्रमवारी प्रकार'
+'Aggregate Template': 'एकत्रित टेम्पलेट'
+'Report Name': 'अहवाल नाव'
+Timespan: टाइमस्पॅन
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

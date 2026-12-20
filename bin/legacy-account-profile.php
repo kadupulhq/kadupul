@@ -17,13 +17,12 @@ if (PHP_SAPI !== 'cli') {
 
 const ACCOUNT_PROFILE_MARKER = 'KADUPUL_ACCOUNT_PROFILE_RESULT';
 
-require_once __DIR__ . '/../bin/worker-io.php';
+require_once __DIR__ . '/worker-io.php';
 
 try {
-    $rawInput = kadupul_worker_read_stdin(131_072);
-    $command = json_decode($rawInput, true, 16, JSON_THROW_ON_ERROR);
+    $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 131_072, 16);
 } catch (Throwable) {
-    fwrite(STDOUT, ACCOUNT_PROFILE_MARKER . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n");
+    echo ACCOUNT_PROFILE_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
     exit(1);
 }
 
@@ -33,7 +32,7 @@ if (!is_array($command)
     || !is_string($command['action'] ?? null)
     || !in_array($command['action'], ['find', 'save', 'reset_all', 'reset_setting', 'update_setting', 'logout_everywhere'], true)
     || !is_array($command['payload'] ?? null)) {
-    fwrite(STDOUT, ACCOUNT_PROFILE_MARKER . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n");
+    echo ACCOUNT_PROFILE_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
     exit(1);
 }
 
@@ -63,10 +62,8 @@ if ($useMain && isset($rdatabase_hostname) && $rdatabase_hostname !== '' && ($co
         $rdatabase_ssl_ca,
     );
     if (!is_object($remote)) {
-        while (ob_get_level() > 0) {
-            ob_end_clean();
-        }
-        fwrite(STDOUT, ACCOUNT_PROFILE_MARKER . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n");
+        \Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...));
+        echo ACCOUNT_PROFILE_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
         exit(1);
     }
     $database_sessions["$database_hostname:$database_port:$database_default"] = $remote;
@@ -140,6 +137,7 @@ try {
     $currentTab = isset($tabs[$requestedTab]) ? $requestedTab : 'general';
 
     if ($command['action'] === 'find') {
+        $settings_user = is_array($settings_user ?? null) ? $settings_user : [];
         $canEditGraphSettings = (bool) is_view_allowed('graph_settings');
         $authMethod = (int) read_config_option('auth_method');
         $canLogoutEverywhere = read_config_option('auth_cache_enabled') === 'on' && $authMethod !== 2;
@@ -305,6 +303,7 @@ try {
             'plugin_html' => $pluginHtml,
         ];
     } elseif ($command['action'] === 'save') {
+        $settings_user = is_array($settings_user ?? null) ? $settings_user : [];
         $fullName = is_string($payload['full_name'] ?? null) ? $payload['full_name'] : '';
         $emailAddress = is_string($payload['email_address'] ?? null) ? $payload['email_address'] : '';
         $submittedSettings = is_array($payload['settings'] ?? null) ? $payload['settings'] : [];
@@ -422,7 +421,7 @@ try {
     }
 } catch (AccountProfileRejected $error) {
     $status = 'rejected';
-    $result = ['message' => $error->getMessage(), 'field' => $error->field];
+    $result = ['message' => $error->getMessage(), 'field' => $error->field, 'parameters' => $error->parameters];
 } catch (Throwable) {
     $status = 'failed';
 }
@@ -432,8 +431,9 @@ if ($workerSessionOpen && session_status() === PHP_SESSION_ACTIVE) {
     session_write_close();
 }
 
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $status = 'failed';
+    $result = [];
 }
-fwrite(STDOUT, ACCOUNT_PROFILE_MARKER . json_encode(['status' => $status] + $result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) . "\n");
-exit($status === 'failed' ? 1 : 0);
+echo ACCOUNT_PROFILE_MARKER . '=' . json_encode(['status' => $status] + $result, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+exit($status === 'ok' ? 0 : 1);

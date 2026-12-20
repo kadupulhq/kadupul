@@ -96,3 +96,33 @@ Cancel: 取り消し
 'Enter at most %count% characters.': 'Enter at most %count% characters.'
 Previous: 前に
 Next: 次に
+'Aggregate Name': 'Aggregate Name'
+'Report Name': レポート名
+Timespan: タイムスパン
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': グラフの題名
+'Template Propagation': テンプレートの伝播
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: 接頭語
+'Include Prefix Text': プレフィックステキストを含める
+'Prefix for GPRINT Totals': GPRINT合計のプレフィックス
+'Graph Type': グラフタイプ
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: 集計
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': 合計タイプ
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': 再注文タイプ
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 選択が無効です。
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

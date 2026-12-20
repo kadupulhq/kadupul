@@ -59,7 +59,7 @@ final readonly class GraphTemplateItemEdit
             throw new GraphTemplateRejected('Enter a valid value.', [], 'value');
         }
         $gprintId = self::int($data['gprint_id'] ?? 0, 0, self::OPTION_ID_MAX, 'gprint_id');
-        $textAlign = self::text($data['textalign'] ?? '', 'textalign', 20);
+        $textAlign = self::text($data['textalign'] ?? '', 'textalign', 10);
         if ($textAlign !== '' && preg_match('/\A[a-z]+\z/D', $textAlign) !== 1) {
             throw new GraphTemplateRejected('Choose one of the offered values.', [], 'textalign');
         }
@@ -76,15 +76,15 @@ final readonly class GraphTemplateItemEdit
             20 => $rawWidth !== '' ? str_replace(',', '.', $rawWidth) : '1.00',
             default => '0.00',
         };
-        if ($graphTypeId === 20 && (!is_numeric($lineWidth) || (float) $lineWidth <= 0.0)) {
+        if ($graphTypeId === 20 && (!is_numeric($lineWidth) || (float) $lineWidth <= 0.0 || (float) $lineWidth > 99.99)) {
             throw new GraphTemplateRejected('Enter a valid value.', [], 'line_width');
         }
-        $dashes = self::text($data['dashes'] ?? '', 'dashes', 40);
+        $dashes = self::text($data['dashes'] ?? '', 'dashes', 20);
         if ($dashes !== '' && preg_match('/\A[0-9]+(?:\.[0-9]+)?(?:,[0-9]+(?:\.[0-9]+)?)*\z/D', $dashes) !== 1) {
             throw new GraphTemplateRejected('Enter a valid value.', [], 'dashes');
         }
         $dashOffset = self::text($data['dash_offset'] ?? '', 'dash_offset', 4);
-        if ($dashOffset !== '' && preg_match('/\A[0-9]+(?:\.[0-9]+)?\z/D', $dashOffset) !== 1) {
+        if ($dashOffset !== '' && preg_match('/\A[0-9]+\z/D', $dashOffset) !== 1) {
             throw new GraphTemplateRejected('Enter a valid value.', [], 'dash_offset');
         }
 

@@ -169,6 +169,8 @@ final class AccountProfileRoutesTest extends TestCase
         self::assertSame(403, $this->request('GET', '/account/profile')->getStatusCode());
 
         $this->hasRealm20 = true;
+        self::assertSame(400, $this->request('GET', '/account/profile?saved[]=1')->getStatusCode());
+        self::assertSame(400, $this->request('GET', '/account/profile?reset[]=1')->getStatusCode());
         $ok = $this->request('GET', '/account/profile');
         self::assertSame(200, $ok->getStatusCode());
         self::assertStringContainsString('Alice &lt;Operator&gt;', (string) $ok->getContent());

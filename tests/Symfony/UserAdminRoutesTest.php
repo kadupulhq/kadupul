@@ -118,11 +118,18 @@ final class UserAdminRoutesTest extends TestCase
                 'permission_items' => [
                     ['id' => 12, 'name' => 'Core <Router>', 'detail' => '10.0.0.1', 'associated' => false, 'effective' => 'Granted'],
                 ],
-                'has_next_items' => false,
+                'has_next_items' => ($filters['page'] ?? 1) === 1,
                 'policy_column' => $tab === 'permsg' ? 'policy_graphs' : '',
                 'policy_value' => 1,
                 'setting_sections' => [
-                    ['key' => 'general', 'title' => 'General', 'fields' => [['name' => 'selected_theme', 'label' => 'Theme', 'kind' => 'select', 'value' => 'modern', 'max_length' => 32, 'choices' => ['modern' => 'Modern']]]],
+                    ['key' => 'general', 'title' => 'General', 'fields' => [
+                        ['name' => 'selected_theme', 'label' => 'Theme', 'kind' => 'select', 'value' => 'modern', 'max_length' => 32, 'choices' => ['modern' => 'Modern'], 'items' => []],
+                        ['name' => 'thumbnail_sections', 'label' => 'Thumbnail Sections', 'kind' => 'checkbox_group', 'value' => '', 'max_length' => 255, 'choices' => [], 'items' => [
+                            ['name' => 'thumbnail_section_preview', 'label' => 'Preview Mode', 'checked' => true],
+                            ['name' => 'thumbnail_section_tree_2', 'label' => 'Tree View', 'checked' => false],
+                        ]],
+                        ['name' => 'day_shift_start', 'label' => 'Start of Daily Shift', 'kind' => 'text', 'value' => '07:00', 'max_length' => 5, 'choices' => [], 'items' => []],
+                    ]],
                 ],
             ];
         });
@@ -198,6 +205,8 @@ final class UserAdminRoutesTest extends TestCase
     public function testCreateEditSecretMaskingPermissionsAndConflictHandling(): void
     {
         self::assertSame(404, $this->request('GET', '/administration/users/999/edit')->getStatusCode());
+        self::assertSame(400, $this->request('GET', '/administration/users/7/edit?saved[]=1')->getStatusCode());
+        self::assertSame(400, $this->request('GET', '/administration/users/7/edit?tab=permsg&filter=bad%00byte')->getStatusCode());
 
         $edit = $this->request('GET', '/administration/users/7/edit');
         self::assertSame(200, $edit->getStatusCode());
@@ -270,6 +279,16 @@ final class UserAdminRoutesTest extends TestCase
         $graphPerms = $this->request('GET', '/administration/users/7/edit?tab=permsg');
         self::assertSame(200, $graphPerms->getStatusCode());
         self::assertStringContainsString('Core &lt;Router&gt;', (string) $graphPerms->getContent());
+        self::assertStringContainsString('page=2', (string) $graphPerms->getContent());
+
+        $graphPermsPage2 = $this->request('GET', '/administration/users/7/edit?tab=permsg&page=2');
+        self::assertSame(200, $graphPermsPage2->getStatusCode());
+        self::assertStringContainsString('page=1', (string) $graphPermsPage2->getContent());
+
+        $settingsPage = $this->request('GET', '/administration/users/7/edit?tab=settings');
+        self::assertSame(200, $settingsPage->getStatusCode());
+        self::assertStringContainsString('name="settings[thumbnail_section_preview]"', (string) $settingsPage->getContent());
+        self::assertStringContainsString('name="settings[day_shift_start]"', (string) $settingsPage->getContent());
 
         $policyRes = $this->request('POST', '/administration/users/7/permissions', [
             '_token' => $permsToken,
@@ -316,6 +335,7 @@ final class UserAdminRoutesTest extends TestCase
 
         // Legacy URL forwarding & refusals.
         self::assertSame('/administration/users', $this->request('GET', '/administration/users/legacy')->headers->get('Location'));
+        self::assertSame('/administration/users?rows=50&page=2&sort_column=name&sort_direction=DESC', $this->request('GET', '/administration/users/legacy?page=2&rows=50&sort_column=username&sort_direction=DESC')->headers->get('Location'));
         self::assertSame('/administration/users/new', $this->request('GET', '/administration/users/legacy?action=user_edit')->headers->get('Location'));
         self::assertSame('/administration/users/7/edit?tab=realms', $this->request('GET', '/administration/users/legacy?action=user_edit&id=7&tab=realms')->headers->get('Location'));
         self::assertSame(405, $this->request('GET', '/administration/users/legacy?update_policy=1&id=7')->getStatusCode());

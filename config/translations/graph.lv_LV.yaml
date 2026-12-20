@@ -190,3 +190,105 @@ Next: Nākamie
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'Datu veidne'
+Color: Krāsa
+'Opacity/Alpha Channel': 'Necaurredzamība/Alfa kanāls'
+'Consolidation Function': 'Konsolidācijas funkcija'
+'CDEF Function': 'CDEF funkcija'
+'VDEF Function': 'VDEF funkcija'
+'Shift Data': 'Shift Data'
+Value: Vērtība
+'GPRINT Type': 'GPRINT tips'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Teksta formāts'
+'Insert Hard Return': 'Ievietojiet cieto atgriešanos'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Izvēlieties grafikas veidni, ko izmantot šim datu vaicājuma grafikas veidnes elementam.'
+'Choose a Graph Template': 'Izvēlieties grafika veidni'
+Name: Nosaukums
+'A name for this associated graph.': 'Šīs saistītās diagrammas nosaukums.'
+'XML output column': 'XML izvades kolonna'
+'Map this data source': 'Kartēt šo datu avotu'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Ja šai diagrammas veidnei ir nepieciešams datu veidnes datu avots pa kreisi, atlasiet pareizo XML izvades kolonnu un pēc tam, lai iespējotu kartēšanu, atzīmējiet vai pārslēdziet šeit.'
+Title: Virsraksts
+vertical_label: vertical_label
+'Vertical Label': 'Vertikālā etiķete'
+image_format_id: image_format_id
+'Image Format': 'Attēla formāts'
+height: height
+Height: Augstums
+width: width
+Width: Platums
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Auto Mērogs'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Automātiskās mērogošanas opcijas'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Logaritmiskā mērogošana'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Automātiskais polsterējums'
+base_value: base_value
+'Base Value': 'Bāzes vērtība'
+unit_value: unit_value
+'Unit Grid Value': 'Vienību režģa vērtība'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Augšējā robeža'
+lower_limit: lower_limit
+'Lower Limit': 'Apakšējā robeža'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Alternatīvais Y režģis'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Labās ass birka'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Labās ass formatētājs'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Kreisās ass formatētājs'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'Vienības garums'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Dinamiskās birkas'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Piespiedu kārtulu leģenda'
+legend_position: legend_position
+'Legend Position': 'Leģendas pozīcija'
+legend_direction: legend_direction
+'Legend Direction': 'Leģendas virziens'
+'New Device': 'Jauna ierīce'
+'Title Format': 'Virsraksta formāts'
+'Graph Title': 'Grafika nosaukums'
+Prefix: Prefikss
+'Include Prefix Text': 'Iekļaut prefiksa tekstu'
+'Graph Type': 'Grafika veids'
+Totaling: Summēšana
+'Total Type': 'Kopējais veids'
+'Prefix for GPRINT Totals': 'Prefikss GPRINT kopsummai'
+'Reorder Type': 'Pārkārtošanas veids'
+'Aggregate Template': 'Apkopotā veidne'
+'Report Name': 'Pārskata nosaukums'
+Timespan: 'Laika sprīdis'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

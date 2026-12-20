@@ -251,7 +251,16 @@ final class UserDomainRoutesTest extends TestCase
         self::assertSame('/administration/domains/3/edit', $editRedirect->headers->get('Location'));
 
         self::assertSame(400, $this->request('GET', '/administration/domains/legacy?action=edit&domain_id=abc')->getStatusCode());
+        self::assertSame(400, $this->request('GET', '/administration/domains/3/edit?saved[]=1')->getStatusCode());
         self::assertSame(409, $this->request('POST', '/administration/domains/legacy', ['action' => 'save'])->getStatusCode());
+
+        // Revoking direct Realm 1 on main_connection mid-flight must be caught inside DbalUserDomainStore's transaction.
+        $editPage = $this->request('GET', '/administration/domains/3/edit');
+        self::assertSame(200, $editPage->getStatusCode());
+        $payload = $this->extractFormFields((string) $editPage->getContent());
+        $this->db->executeStatement('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 1');
+        self::assertSame(403, $this->request('POST', '/administration/domains/3/edit', $payload)->getStatusCode());
+        $this->db->insert('user_auth_realm', ['user_id' => 42, 'realm_id' => 1]);
 
         $this->preferredLocale = 'fr-FR';
         $frResponse = $this->request('GET', '/administration/domains/new', [], ['Cacti' => 'test-session-cookie-value-123456']);
@@ -262,7 +271,11 @@ final class UserDomainRoutesTest extends TestCase
     private function createSchema(): void
     {
         $this->db->executeStatement('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
-        $this->db->executeStatement('CREATE TABLE user_auth (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, realm INTEGER NOT NULL DEFAULT 0, enabled TEXT NOT NULL DEFAULT \'on\')');
+        $this->db->executeStatement('CREATE TABLE user_auth (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, realm INTEGER NOT NULL DEFAULT 0, enabled TEXT NOT NULL DEFAULT \'on\', locked TEXT NOT NULL DEFAULT \'\')');
+        $this->db->executeStatement('CREATE TABLE user_auth_realm (user_id INTEGER NOT NULL, realm_id INTEGER NOT NULL, PRIMARY KEY (user_id, realm_id))');
+        $this->db->executeStatement('CREATE TABLE user_auth_group (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, enabled TEXT NOT NULL DEFAULT \'on\')');
+        $this->db->executeStatement('CREATE TABLE user_auth_group_members (group_id INTEGER NOT NULL, user_id INTEGER NOT NULL, PRIMARY KEY (group_id, user_id))');
+        $this->db->executeStatement('CREATE TABLE user_auth_group_realm (group_id INTEGER NOT NULL, realm_id INTEGER NOT NULL, PRIMARY KEY (group_id, realm_id))');
         $this->db->executeStatement('CREATE TABLE user_domains (domain_id INTEGER PRIMARY KEY AUTOINCREMENT, domain_name TEXT NOT NULL, type INTEGER NOT NULL DEFAULT 0, enabled TEXT NOT NULL DEFAULT \'on\', defdomain INTEGER NOT NULL DEFAULT 0, user_id INTEGER NOT NULL DEFAULT 0)');
         $this->db->executeStatement('CREATE TABLE user_domains_ldap (domain_id INTEGER PRIMARY KEY, server TEXT NOT NULL, port INTEGER NOT NULL DEFAULT 389, port_ssl INTEGER NOT NULL DEFAULT 636, proto_version INTEGER NOT NULL DEFAULT 3, encryption INTEGER NOT NULL DEFAULT 0, referrals INTEGER NOT NULL DEFAULT 0, mode INTEGER NOT NULL DEFAULT 0, dn TEXT NOT NULL DEFAULT \'\', group_require TEXT NOT NULL DEFAULT \'\', group_dn TEXT NOT NULL DEFAULT \'\', group_attrib TEXT NOT NULL DEFAULT \'\', group_member_type INTEGER NOT NULL DEFAULT 1, search_base TEXT NOT NULL DEFAULT \'\', search_filter TEXT NOT NULL DEFAULT \'\', specific_dn TEXT NOT NULL DEFAULT \'\', specific_password TEXT NOT NULL DEFAULT \'\', cn_full_name TEXT NOT NULL DEFAULT \'\', cn_email TEXT NOT NULL DEFAULT \'\')');
     }
@@ -272,7 +285,10 @@ final class UserDomainRoutesTest extends TestCase
         $this->db->insert('settings', ['name' => 'ldap_server', 'value' => 'ldap.default.test']);
         $this->db->insert('settings', ['name' => 'ldap_port', 'value' => '389']);
         $this->db->insert('settings', ['name' => 'ldap_port_ssl', 'value' => '636']);
-        $this->db->insert('user_auth', ['id' => 7, 'username' => 'ldap_template', 'realm' => 0, 'enabled' => 'on']);
+        $this->db->insert('user_auth', ['id' => 42, 'username' => 'admin', 'realm' => 0, 'enabled' => 'on', 'locked' => '']);
+        $this->db->insert('user_auth_realm', ['user_id' => 42, 'realm_id' => 1]);
+        $this->db->insert('user_auth_realm', ['user_id' => 42, 'realm_id' => 8]);
+        $this->db->insert('user_auth', ['id' => 7, 'username' => 'ldap_template', 'realm' => 0, 'enabled' => 'on', 'locked' => '']);
         $this->db->insert('user_domains', [
             'domain_id' => 3,
             'domain_name' => 'Corp <LDAP>',

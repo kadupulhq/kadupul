@@ -190,3 +190,105 @@ Next: 下一步
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 資料範本
+Color: 色彩
+'Opacity/Alpha Channel': '不透明度/ Alpha通道'
+'Consolidation Function': 'Consolidation Function'
+'CDEF Function': 'CDEF Function'
+'VDEF Function': 'VDEF Function'
+'Shift Data': 'Shift Data'
+Value: 值
+'GPRINT Type': 'GPRINT Type'
+'Text Alignment': 'Text Alignment'
+'Text Format': 文字格式
+'Insert Hard Return': 'Insert Hard Return'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 選擇要用於此資料查詢圖表範本項目的圖表範本。
+'Choose a Graph Template': 選擇圖表範本
+Name: 名稱
+'A name for this associated graph.': 此關聯圖表的名稱。
+'XML output column': 'XML 輸出欄'
+'Map this data source': 對應此資料來源
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': '若此圖表範本需要左側的資料範本資料來源，請選取正確的 XML 輸出欄，然後在此勾選或切換以啟用對應。'
+Title: 標題
+vertical_label: vertical_label
+'Vertical Label': 垂直標籤
+image_format_id: image_format_id
+'Image Format': 影像格式
+height: height
+Height: 高度
+width: width
+Width: 寬度
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 自動縮放
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 自動縮放選項
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 對數縮放
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 自動對齊填充
+base_value: base_value
+'Base Value': 基礎值
+unit_value: unit_value
+'Unit Grid Value': 單位格線值
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 上限制
+lower_limit: lower_limit
+'Lower Limit': 下限制
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': '替代 Y 格線'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 右軸標籤
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 右軸格式器
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 左軸格式器
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 單位長度
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 動態標籤
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 強制顯示規則圖例
+legend_position: legend_position
+'Legend Position': 圖例位置
+legend_direction: legend_direction
+'Legend Direction': 圖例方向
+'New Device': 新裝置
+'Title Format': 標題格式
+'Graph Title': 圖表標題
+Prefix: 前綴
+'Include Prefix Text': 包含前綴文字
+'Graph Type': 圖表類型
+Totaling: 總計
+'Total Type': 總計類型
+'Prefix for GPRINT Totals': 'GPRINT 總計前綴'
+'Reorder Type': 重新排序類型
+'Aggregate Template': 彙總範本
+'Report Name': 報表名稱
+Timespan: 時間跨度
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

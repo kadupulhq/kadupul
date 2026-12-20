@@ -96,3 +96,33 @@ Cancel: ರದ್ದುಮಾಡಿ
 'Enter at most %count% characters.': 'Enter at most %count% characters.'
 Previous: ಹಿಂದಿನ
 Next: ಮುಂದಿನ
+'Aggregate Name': 'Aggregate Name'
+'Report Name': 'ವರದಿಯ ಹೆಸರು'
+Timespan: ಕಾಲಾವಧಿ
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': 'ಗ್ರಾಫ್ ಶೀರ್ಷಿಕೆ'
+'Template Propagation': 'ಟೆಂಪ್ಲೇಟ್ ಪ್ರಸರಣ'
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: ಪೂರ್ವಪ್ರತ್ಯಯ
+'Include Prefix Text': 'ಪೂರ್ವಪ್ರತ್ಯಯ ಪಠ್ಯವನ್ನು ಸೇರಿಸಿ'
+'Prefix for GPRINT Totals': 'GPRINT ಒಟ್ಟುಗಳಿಗೆ ಪೂರ್ವಪ್ರತ್ಯಯ'
+'Graph Type': 'ಗ್ರಾಫ್ ಪ್ರಕಾರ'
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: 'ಒಟ್ಟು ಮಾಡುವಿಕೆ'
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': 'ಒಟ್ಟು ಪ್ರಕಾರ'
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': 'ಮರುಕ್ರಮ ಪ್ರಕಾರ'
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'ಅಮಾನ್ಯ ಆಯ್ಕೆ.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

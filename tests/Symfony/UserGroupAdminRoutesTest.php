@@ -104,10 +104,16 @@ final class UserGroupAdminRoutesTest extends TestCase
                 'permission_items' => [
                     ['id' => 19, 'name' => 'alice', 'detail' => 'Alice <Ops>', 'associated' => true, 'effective' => 'Member'],
                 ],
-                'has_next_items' => false,
+                'has_next_items' => ($filters['page'] ?? 1) === 1,
                 'policy_column' => $tab === 'permsd' ? 'policy_hosts' : '',
                 'policy_value' => 1,
-                'setting_sections' => [],
+                'setting_sections' => [
+                    ['key' => 'thumbnail', 'title' => 'Thumbnails', 'fields' => [
+                        ['name' => 'thumbnail_sections', 'label' => 'Thumbnail Sections', 'kind' => 'checkbox_group', 'value' => '', 'max_length' => 255, 'choices' => [], 'items' => [
+                            ['name' => 'thumbnail_section_preview', 'label' => 'Preview Mode', 'checked' => true],
+                        ]],
+                    ]],
+                ],
             ];
         });
         $gateway->method('saveGeneral')->willReturnCallback(function (int $actorId, int $id, array $data, ?string $rev): int {
@@ -204,9 +210,16 @@ final class UserGroupAdminRoutesTest extends TestCase
         $this->conflict = false;
 
         // Members tab.
+        self::assertSame(400, $this->request('GET', '/administration/user-groups/5/edit?saved[]=1')->getStatusCode());
+        self::assertSame(400, $this->request('GET', '/administration/user-groups/5/edit?tab=members&filter=bad%00byte')->getStatusCode());
         $members = $this->request('GET', '/administration/user-groups/5/edit?tab=members');
         self::assertSame(200, $members->getStatusCode());
         self::assertStringContainsString('Alice &lt;Ops&gt;', (string) $members->getContent());
+        self::assertStringContainsString('page=2', (string) $members->getContent());
+
+        $groupSettings = $this->request('GET', '/administration/user-groups/5/edit?tab=settings');
+        self::assertSame(200, $groupSettings->getStatusCode());
+        self::assertStringContainsString('name="settings[thumbnail_section_preview]"', (string) $groupSettings->getContent());
         $permsToken = $this->extractToken((string) $members->getContent(), '/administration/user-groups/5/permissions');
 
         $memberAdd = $this->request('POST', '/administration/user-groups/5/permissions', [
@@ -237,6 +250,7 @@ final class UserGroupAdminRoutesTest extends TestCase
 
         // Legacy URL forwarding & refusals.
         self::assertSame('/administration/user-groups', $this->request('GET', '/administration/user-groups/legacy')->headers->get('Location'));
+        self::assertSame('/administration/user-groups?rows=50&page=2&sort_column=graph_policy&sort_direction=DESC', $this->request('GET', '/administration/user-groups/legacy?page=2&rows=50&sort_column=policy_graphs&sort_direction=DESC')->headers->get('Location'));
         self::assertSame('/administration/user-groups/new', $this->request('GET', '/administration/user-groups/legacy?action=edit')->headers->get('Location'));
         self::assertSame('/administration/user-groups/5/edit?tab=members', $this->request('GET', '/administration/user-groups/legacy?action=edit&id=5&tab=members')->headers->get('Location'));
         self::assertSame(405, $this->request('GET', '/administration/user-groups/legacy?update_policy=1&id=5')->getStatusCode());

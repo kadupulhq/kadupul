@@ -26,10 +26,9 @@ const USER_GROUP_MARKER = 'KADUPUL_USER_GROUP_RESULT';
 require_once __DIR__ . '/worker-io.php';
 
 try {
-    $rawInput = kadupul_worker_read_stdin(131_072);
-    $command = json_decode($rawInput, true, 16, JSON_THROW_ON_ERROR);
+    $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 131_072, 16);
 } catch (Throwable) {
-    fwrite(STDOUT, USER_GROUP_MARKER . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n");
+    echo USER_GROUP_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
     exit(1);
 }
 
@@ -40,7 +39,7 @@ if (!is_array($command)
     || !is_string($command['action'] ?? null)
     || !in_array($command['action'], $allowedActions, true)
     || !is_array($command['payload'] ?? null)) {
-    fwrite(STDOUT, USER_GROUP_MARKER . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n");
+    echo USER_GROUP_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
     exit(1);
 }
 
@@ -74,10 +73,8 @@ if ($useMain && isset($rdatabase_hostname) && $rdatabase_hostname !== '' && ($co
         $rdatabase_ssl_ca,
     );
     if (!is_object($remote)) {
-        while (ob_get_level() > 0) {
-            ob_end_clean();
-        }
-        fwrite(STDOUT, USER_GROUP_MARKER . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n");
+        \Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...));
+        echo USER_GROUP_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
         exit(1);
     }
     $database_sessions["$database_hostname:$database_port:$database_default"] = $remote;
@@ -355,6 +352,7 @@ try {
             if ($requestedTab === 'settings') {
                 $settings_user = $GLOBALS['settings_user'] ?? null;
                 $tabs_graphs = $GLOBALS['tabs_graphs'] ?? null;
+                $fontMethod = (int) read_config_option('font_method');
                 $stored = [];
                 foreach (db_fetch_assoc_prepared('SELECT name, value FROM settings_user_group WHERE group_id = ?', [$id]) as $sr) {
                     if (is_string($sr['name'] ?? null)) {
@@ -364,6 +362,9 @@ try {
                 if (is_array($settings_user ?? null)) {
                     foreach ($settings_user as $secKey => $secFields) {
                         if (!is_string($secKey) || !is_array($secFields)) {
+                            continue;
+                        }
+                        if ($secKey === 'fonts' && $fontMethod === 1) {
                             continue;
                         }
                         $fieldsOut = [];
@@ -379,10 +380,28 @@ try {
                             $curVal = $stored[$fName] ?? $defaultVal;
                             $kind = 'text';
                             $choices = [];
+                            $items = [];
                             if ($method === 'checkbox') {
                                 $kind = 'checkbox';
+                            } elseif ($method === 'checkbox_group' && is_array($fDef['items'] ?? null)) {
+                                $kind = 'checkbox_group';
+                                foreach ($fDef['items'] as $subName => $subDef) {
+                                    if (!is_string($subName) || !is_array($subDef)) {
+                                        continue;
+                                    }
+                                    $subDefault = is_scalar($subDef['default'] ?? null) ? (string) $subDef['default'] : '';
+                                    $subVal = $stored[$subName] ?? $subDefault;
+                                    $items[] = [
+                                        'name' => $subName,
+                                        'label' => is_scalar($subDef['friendly_name'] ?? null) ? (string) $subDef['friendly_name'] : $subName,
+                                        'checked' => $subVal === 'on',
+                                    ];
+                                }
                             } elseif ($method === 'drop_array' && is_array($fDef['array'] ?? null)) {
                                 $kind = 'select';
+                                if (isset($fDef['none_value']) && is_scalar($fDef['none_value'])) {
+                                    $choices['0'] = (string) $fDef['none_value'];
+                                }
                                 foreach ($fDef['array'] as $ck => $cv) {
                                     if (is_scalar($cv)) {
                                         $choices[(string) $ck] = (string) $cv;
@@ -405,7 +424,16 @@ try {
                                         $choices[(string) $optRow['id']] = (string) $optRow['name'];
                                     }
                                 }
-                            } else {
+                            } elseif ($method === 'drop_color') {
+                                $kind = 'select';
+                                $choices['0'] = __('None');
+                                foreach (db_fetch_assoc('SELECT id, name, hex FROM colors ORDER BY hex') as $cRow) {
+                                    $cLabel = trim((string) ($cRow['name'] ?? '')) !== ''
+                                        ? (string) $cRow['name'] . ' (#' . (string) $cRow['hex'] . ')'
+                                        : '#' . (string) ($cRow['hex'] ?? '');
+                                    $choices[(string) $cRow['id']] = $cLabel;
+                                }
+                            } elseif ($method !== 'textbox') {
                                 continue;
                             }
                             $fieldsOut[] = [
@@ -415,6 +443,7 @@ try {
                                 'value' => $curVal,
                                 'max_length' => is_numeric($fDef['max_length'] ?? null) && (int) $fDef['max_length'] > 0 ? (int) $fDef['max_length'] : 255,
                                 'choices' => $choices,
+                                'items' => $items,
                             ];
                         }
                         if ($fieldsOut !== []) {
@@ -555,8 +584,22 @@ try {
                     if (!is_string($fName) || $fName === 'auth_credential_generation' || !is_array($fDef)) {
                         continue;
                     }
-                    $method = $fDef['method'] ?? 'textbox';
+                    $method = is_string($fDef['method'] ?? null) ? $fDef['method'] : 'textbox';
                     if (in_array($method, ['spacer', 'hidden', 'textbox_password'], true)) {
+                        continue;
+                    }
+                    if ($method === 'checkbox_group' && is_array($fDef['items'] ?? null)) {
+                        foreach ($fDef['items'] as $subName => $subDef) {
+                            if (!is_string($subName) || $subName === 'auth_credential_generation' || !is_array($subDef)) {
+                                continue;
+                            }
+                            $subVal = ($submitted[$subName] ?? '') === 'on' ? 'on' : '';
+                            user_group_execute_child(
+                                $id,
+                                'REPLACE INTO settings_user_group (group_id, name, value) VALUES (?, ?, ?)',
+                                [$id, $subName, $subVal],
+                            );
+                        }
                         continue;
                     }
                     if ($method === 'checkbox') {
@@ -569,7 +612,8 @@ try {
                     } else {
                         continue;
                     }
-                    db_execute_prepared(
+                    user_group_execute_child(
+                        $id,
                         'REPLACE INTO settings_user_group (group_id, name, value) VALUES (?, ?, ?)',
                         [$id, $fName, $val],
                     );
@@ -709,13 +753,14 @@ try {
     $result = ['message' => $error->getMessage()];
 } catch (UserGroupRejected $error) {
     $status = 'rejected';
-    $result = ['message' => $error->getMessage(), 'field' => $error->field];
+    $result = ['message' => $error->getMessage(), 'field' => $error->field, 'parameters' => $error->parameters];
 } catch (Throwable) {
     $status = 'failed';
 }
 
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $status = 'failed';
+    $result = [];
 }
-fwrite(STDOUT, USER_GROUP_MARKER . json_encode(['status' => $status] + $result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) . "\n");
-exit($status === 'failed' ? 1 : 0);
+echo USER_GROUP_MARKER . '=' . json_encode(['status' => $status] + $result, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+exit($status === 'ok' ? 0 : 1);

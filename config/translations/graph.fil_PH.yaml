@@ -190,3 +190,105 @@ Next: Susunod
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'Data Template'
+Color: Kulay
+'Opacity/Alpha Channel': 'Opasidad/Alpha Channel'
+'Consolidation Function': 'Punsyon ng Consolidation'
+'CDEF Function': 'Punsyon ng CDEF'
+'VDEF Function': 'Punsyon ng VDEF'
+'Shift Data': 'Ilipat ang Data'
+Value: Halaga
+'GPRINT Type': 'Uri ng GPRINT'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Format ng Teksto'
+'Insert Hard Return': 'Maglagay ng Hard Return'
+'Line Width': 'Lapad ng Linya'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Piliin ang Graph Template na gagamitin para sa item na Data Query Graph Template na ito.'
+'Choose a Graph Template': 'Pumili ng Graph Template'
+Name: Pangalan
+'A name for this associated graph.': 'Isang pangalan para sa nauugnay na graph na ito.'
+'XML output column': 'XML output column'
+'Map this data source': 'I-map ang data source na ito'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Kung kailangan ng Graph Template na ito ang Data Template Data Source sa kaliwa, piliin ang tamang XML output column at pagkatapos ay i-check o i-toggle dito para ma-enable ang mapping.'
+Title: Pamagat
+vertical_label: vertical_label
+'Vertical Label': 'Patayong Label'
+image_format_id: image_format_id
+'Image Format': 'Format ng Imahe'
+height: height
+Height: Taas
+width: width
+Width: Lapad
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Awtomatikong Scale'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Mga Auto Scale Option'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Logarithmic Scaling'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Awtomatikong Padding'
+base_value: base_value
+'Base Value': 'Base Value'
+unit_value: unit_value
+'Unit Grid Value': 'Halaga ng Unit Grid'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Mataas na Limitasyon'
+lower_limit: lower_limit
+'Lower Limit': 'Mababang Limitasyon'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Alternatibong Y Grid'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Label ng Kanang Axis'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Formatter ng Kanang Axis'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Formatter ng Kaliwang Axis'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'Haba ng Unit'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Mga Dynamic na Label'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Pilitin ang Legend ng Mga Rule'
+legend_position: legend_position
+'Legend Position': 'Posisyon ng Legend'
+legend_direction: legend_direction
+'Legend Direction': 'Direksyon ng Legend'
+'New Device': 'Bagong Device'
+'Title Format': 'Format ng Pamagat'
+'Graph Title': 'Pamagat ng Graph'
+Prefix: Unlapi
+'Include Prefix Text': 'Isama ang Prefix Text'
+'Graph Type': 'Uri ng Graph'
+Totaling: 'Pagsasama-sama ng Kabuuan'
+'Total Type': 'Uri ng Total'
+'Prefix for GPRINT Totals': 'Prefix para sa mga GPRINT Total'
+'Reorder Type': 'Uri ng Reorder'
+'Aggregate Template': 'Template ng Aggregate'
+'Report Name': 'Pangalan ng Report'
+Timespan: 'Saklaw ng Oras'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

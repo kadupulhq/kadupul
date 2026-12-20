@@ -96,3 +96,33 @@ Cancel: إلغاء
 'Enter at most %count% characters.': 'Enter at most %count% characters.'
 Previous: السابق
 Next: التالي
+'Aggregate Name': 'Aggregate Name'
+'Report Name': 'اسم التقرير'
+Timespan: زمن
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': 'عنوان الرسم البياني'
+'Template Propagation': 'نشر القالب'
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: اللقب
+'Include Prefix Text': 'تضمين الفهرس'
+'Prefix for GPRINT Totals': 'Prefix for GPRINT Totals'
+'Graph Type': 'نوع الجراف'
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: 'بلغ مجموعها'
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': 'النوع الكلي'
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': 'نوع إعادة الطلب'
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'تحديد غير صالح.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

@@ -142,6 +142,7 @@ function dataSourceWorkerAllowedDevices(PDO $db): array
 
 $status = 'failed';
 $result = [];
+$command = [];
 $db = null;
 
 try {
@@ -1148,6 +1149,12 @@ try {
     }
     $status = 'rejected';
     $result = ['message' => $error->getMessage(), 'field' => $error->field, 'parameters' => $error->parameters];
+} catch (InvalidArgumentException|JsonException) {
+    if ($db instanceof PDO && $db->inTransaction()) {
+        $db->rollBack();
+    }
+    $status = 'rejected';
+    $result = ['message' => 'Invalid command.', 'field' => null, 'parameters' => []];
 } catch (Throwable $error) {
     if ($db instanceof PDO && $db->inTransaction()) {
         $db->rollBack();
@@ -1156,8 +1163,17 @@ try {
     $result = ['error' => $error::class];
 }
 
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $status = 'failed';
+    $result = [];
 }
-fwrite(STDOUT, DATA_SOURCE_MARKER . json_encode(['status' => $status] + $result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) . "\n");
-exit($status === 'failed' ? 1 : 0);
+$envelope = is_array($command) ? $command : [];
+echo DATA_SOURCE_MARKER . '=' . json_encode([
+    'actor' => $envelope['actor'] ?? 0,
+    'action' => $envelope['action'] ?? '',
+    'request_id' => $envelope['id'] ?? 0,
+    'nonce' => $envelope['nonce'] ?? '',
+    'status' => $status,
+    'result' => $result,
+], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+exit($status === 'ok' ? 0 : 1);

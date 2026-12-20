@@ -18,6 +18,7 @@ use Kadupul\IdentityAccess\Domain\UserGroupNotFound;
 use Kadupul\IdentityAccess\Domain\UserGroupRejected;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 #[AsAlias(UserGroupGateway::class)]
 final readonly class LegacyUserGroupGateway implements UserGroupGateway
@@ -27,6 +28,7 @@ final readonly class LegacyUserGroupGateway implements UserGroupGateway
     private const string TARGET_TYPE = 'identity_access.user_group';
 
     public function __construct(
+        #[Autowire(service: 'kadupul.web_legacy_worker')]
         private LegacyWorkerRunner $worker,
         private AuditTrail $audit,
     ) {}
@@ -233,7 +235,15 @@ final readonly class LegacyUserGroupGateway implements UserGroupGateway
         if ($status === 'rejected') {
             $message = is_string($result['message'] ?? null) && $result['message'] !== '' ? $result['message'] : 'Invalid User Group request.';
             $field = is_string($result['field'] ?? null) && $result['field'] !== '' ? $result['field'] : null;
-            throw new UserGroupRejected($message, $field);
+            $parameters = [];
+            if (is_array($result['parameters'] ?? null)) {
+                foreach ($result['parameters'] as $k => $v) {
+                    if (is_string($k) && (is_string($v) || is_int($v))) {
+                        $parameters[$k] = $v;
+                    }
+                }
+            }
+            throw new UserGroupRejected($message, $field, $parameters);
         }
         if (!$run['ok'] || $status !== 'ok') {
             throw new \RuntimeException('User Group administration worker failed.');

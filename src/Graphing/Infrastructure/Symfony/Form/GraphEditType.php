@@ -157,6 +157,7 @@ final class GraphEditType extends AbstractType
                     'trim' => false,
                     'empty_data' => '',
                     'disabled' => $state->locked,
+                    'attr' => ['maxlength' => GraphEditorState::maxLengthForColumn($field)],
                 ]);
             }
         }
@@ -187,6 +188,7 @@ final class GraphEditType extends AbstractType
                     'trim' => false,
                     'empty_data' => '',
                     'disabled' => $state->locked,
+                    'attr' => ['maxlength' => GraphEditorState::maxLengthForColumn($inf['column_name'])],
                 ]);
             }
         }

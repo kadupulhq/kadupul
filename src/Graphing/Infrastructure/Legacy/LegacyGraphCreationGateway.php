@@ -180,7 +180,22 @@ final readonly class LegacyGraphCreationGateway implements GraphCreationGateway
         return [
             'denied' => static fn(): AggregateTemplateAccessDenied => new AggregateTemplateAccessDenied(false),
             'not_found' => static fn(array $r): GraphNotFound => new GraphNotFound(is_string($r['message'] ?? null) ? $r['message'] : 'Device or Data Query not found.'),
-            'rejected' => static fn(array $r): GraphRejected => new GraphRejected(is_string($r['message'] ?? null) ? $r['message'] : 'Invalid New Graphs request.'),
+            'rejected' => static function (array $r): GraphRejected {
+                $params = [];
+                if (is_array($r['parameters'] ?? null)) {
+                    foreach ($r['parameters'] as $k => $v) {
+                        if (is_string($k) && (is_string($v) || is_int($v))) {
+                            $params[$k] = $v;
+                        }
+                    }
+                }
+
+                return new GraphRejected(
+                    is_string($r['message'] ?? null) ? $r['message'] : 'Invalid New Graphs request.',
+                    is_string($r['field'] ?? null) ? $r['field'] : null,
+                    $params,
+                );
+            },
         ];
     }
 }

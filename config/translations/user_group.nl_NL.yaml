@@ -112,3 +112,5 @@ Next: Volgende
 'Invalid permission type.': 'Invalid permission type.'
 'One or more selected User Groups changed since you opened this page.': 'One or more selected User Groups changed since you opened this page.'
 'Unsupported User Group operation.': 'Unsupported User Group operation.'
+Pagination: Pagination
+'Page %page%': 'Pagina %page%'

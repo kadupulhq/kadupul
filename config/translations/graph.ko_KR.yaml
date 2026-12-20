@@ -190,3 +190,105 @@ Next: 다음
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': '데이터 템플릿'
+Color: 색상
+'Opacity/Alpha Channel': '불투명 / 알파 채널'
+'Consolidation Function': '통합 기능'
+'CDEF Function': 'CDEF 기능'
+'VDEF Function': 'VDEF 기능'
+'Shift Data': '시프트 데이터'
+Value: 값
+'GPRINT Type': 'GPRINT 유형'
+'Text Alignment': 'Text Alignment'
+'Text Format': '텍스트 형식'
+'Insert Hard Return': '하드 리턴 삽입'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': '이 데이터 쿼리 그래프 템플릿 항목에 사용할 그래프 템플릿을 선택하십시오.'
+'Choose a Graph Template': '그래프 템플릿 선택'
+Name: 이름
+'A name for this associated graph.': '관련 그래프의 이름입니다.'
+'XML output column': 'XML 출력 열'
+'Map this data source': '이 데이터 원본 매핑'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': '이 그래프 템플릿에 데이터 템플릿 데이터 소스가 왼쪽에 있어야하는 경우 올바른 XML 출력 열을 선택한 다음 매핑을 사용하려면 여기에서 확인하거나 전환하십시오.'
+Title: 제목
+vertical_label: vertical_label
+'Vertical Label': '세로 레이블'
+image_format_id: image_format_id
+'Image Format': '이미지 형식'
+height: height
+Height: 높이
+width: width
+Width: 너비
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': '자동 크기'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': '자동 스케일 옵션'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': '로그 스케일링'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': '자동 충전'
+base_value: base_value
+'Base Value': '기준 값'
+unit_value: unit_value
+'Unit Grid Value': '단위 격자 값'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 상한
+lower_limit: lower_limit
+'Lower Limit': 하한
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': '대체 Y 격자'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': '오른쪽 축 레이블'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': '오른쪽 축 포맷터'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': '왼쪽 축 포맷터'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': '단위 길이'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': '동적 레이블'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': '규칙 범례 강제 표시'
+legend_position: legend_position
+'Legend Position': '범례 위치'
+legend_direction: legend_direction
+'Legend Direction': '범례 방향'
+'New Device': '새 장치'
+'Title Format': '제목 형식'
+'Graph Title': '그래프 제목'
+Prefix: 접두사
+'Include Prefix Text': '인덱스 포함'
+'Graph Type': '그래프 유형'
+Totaling: 총계
+'Total Type': '총 유형'
+'Prefix for GPRINT Totals': 'GPRINT 합계에 대한 접두사'
+'Reorder Type': '순서 변경 유형'
+'Aggregate Template': '집계 템플릿'
+'Report Name': '이름 보고'
+Timespan: '시간 간격'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

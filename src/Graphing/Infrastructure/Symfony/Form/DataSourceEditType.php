@@ -87,12 +87,17 @@ final class DataSourceEditType extends AbstractType
                     'placeholder' => false,
                 ]);
             } else {
+                $maxLength = match ($field) {
+                    'name' => 250,
+                    'rrd_step' => 7,
+                    default => 255,
+                };
                 $builder->add('ds_' . $field, TextType::class, [
                     'label' => $label,
                     'required' => $field === 'name' || $field === 'rrd_step',
                     'trim' => false,
                     'empty_data' => '',
-                    'attr' => ['maxlength' => 255],
+                    'attr' => ['maxlength' => $maxLength],
                 ]);
             }
         }
@@ -120,12 +125,17 @@ final class DataSourceEditType extends AbstractType
                         'required' => false,
                     ]);
                 } else {
+                    $rrdMaxLength = match ($field) {
+                        'data_source_name' => 19,
+                        'rrd_heartbeat' => 7,
+                        default => 20,
+                    };
                     $builder->add($prefix . $field, TextType::class, [
                         'label' => $label,
                         'required' => true,
                         'trim' => false,
                         'empty_data' => '',
-                        'attr' => ['maxlength' => $field === 'data_source_name' ? 19 : 100],
+                        'attr' => ['maxlength' => $rrdMaxLength],
                     ]);
                 }
             }

@@ -190,3 +190,105 @@ Next: Weiter
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': Datenvorlage
+Color: Farbe
+'Opacity/Alpha Channel': Deckkraft/Alpha-Kanal
+'Consolidation Function': Konsolidierungsfunktion
+'CDEF Function': 'CDEF Funktion'
+'VDEF Function': 'VDEF Funktion'
+'Shift Data': 'Daten verschieben'
+Value: Wert
+'GPRINT Type': 'GPRINT Typ'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Text Format'
+'Insert Hard Return': 'Zeilenumbruch einfügen'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Wählen Sie die Grafikvorlage, die für dieses Element der Datenabfrage-Grafikvorlage verwendet werden soll.'
+'Choose a Graph Template': 'Graph-Vorlage auswählen'
+Name: Name
+'A name for this associated graph.': 'Der Name für dieses zugeordnete Diagramm.'
+'XML output column': XML-Ausgabespalte
+'Map this data source': 'Diese Datenquelle zuordnen'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Wenn diese Grafikvorlage die Datenquelle der Datenvorlage auf der linken Seite benötigt, wählen Sie die richtige XML-Ausgabespalte aus und aktivieren Sie dann das Mapping entweder überprüfen oder umschalten.'
+Title: Titel
+vertical_label: vertical_label
+'Vertical Label': 'Vertikale Beschriftung'
+image_format_id: image_format_id
+'Image Format': 'Bild Format'
+height: height
+Height: Höhe
+width: width
+Width: Breite
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Automatische Skalierung'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Optionen für automatische Skalierung'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Logarithmische Skalierung'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'automatische Justage'
+base_value: base_value
+'Base Value': Basiswert
+unit_value: unit_value
+'Unit Grid Value': Einheitenrasterwert
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Obere Grenze'
+lower_limit: lower_limit
+'Lower Limit': 'Untere Grenze'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Alternatives Y-Raster'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Beschriftung der rechten Achse'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Formatierer der rechten Achse'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Formatierer der linken Achse'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': Einheitenlänge
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Dynamische Beschriftungen'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Regelnlegende erzwingen'
+legend_position: legend_position
+'Legend Position': Legendenposition
+legend_direction: legend_direction
+'Legend Direction': Legendenrichtung
+'New Device': 'Neues Gerät'
+'Title Format': Titelformat
+'Graph Title': 'Graph Titel'
+Prefix: Präfix
+'Include Prefix Text': Include-Index
+'Graph Type': Graph-Typ
+Totaling: Insgesamt
+'Total Type': Gesamttyp
+'Prefix for GPRINT Totals': 'Präfix für GPRINT-Summen'
+'Reorder Type': Reorder-Typ
+'Aggregate Template': Aggregatvorlage
+'Report Name': 'Name des Berichts'
+Timespan: Zeitspanne
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

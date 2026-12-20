@@ -136,3 +136,5 @@ Next: შემდეგი
 'You are not allowed to overwrite the current login account.': 'You are not allowed to overwrite the current login account.'
 'You are not allowed to overwrite the primary administrator account.': 'You are not allowed to overwrite the primary administrator account.'
 'Unsupported User operation.': 'Unsupported User operation.'
+Pagination: Pagination
+'Page %page%': 'გვერდი %page%'

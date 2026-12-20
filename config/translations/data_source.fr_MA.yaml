@@ -101,3 +101,33 @@ Next: Suivant
 'One or more selected Data Sources changed.': 'One or more selected Data Sources changed.'
 'Invalid deletion mode.': 'Invalid deletion mode.'
 'Unsupported Data Source action.': 'Unsupported Data Source action.'
+'Selected Data Template': 'Selected Data Template'
+Name: Nom
+data_source_path: data_source_path
+'Data Source Path': 'Data Source Path'
+data_input_id: data_input_id
+'Data Input Method': "Méthode d'acquisition des données"
+data_source_profile_id: data_source_profile_id
+'Data Source Profile': 'Profil de source de données'
+rrd_step: rrd_step
+Step: Step
+active: 'En service'
+'Data Source Active': 'Data Source Active'
+'Internal Data Source Name': 'Internal Data Source Name'
+rrd_minimum: rrd_minimum
+'Minimum Value ("U" for No Minimum)': 'Minimum Value ("U" for No Minimum)'
+rrd_maximum: rrd_maximum
+'Maximum Value ("U" for No Maximum)': 'Maximum Value ("U" for No Maximum)'
+data_source_type_id: data_source_type_id
+'Data Source Type': 'Type de source de données'
+rrd_heartbeat: rrd_heartbeat
+Heartbeat: 'Battement de cœur'
+data_input_field_id: data_input_field_id
+'Output Field': 'Output Field'
+'New Device': 'Nouvel équipement'
+'Enter a Data Source Name.': 'Enter a Data Source Name.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid Internal Data Source Name (1-19 alphanumeric or underscore characters).': 'Enter a valid Internal Data Source Name (1-19 alphanumeric or underscore characters).'
+'Enter a valid RRD limit or U.': 'Enter a valid RRD limit or U.'
+'Enter single-line text.': 'Saisissez un texte sur une seule ligne.'
+'Enter at most %count% characters.': 'Saisissez au plus %count% caractères.'

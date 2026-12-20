@@ -18,6 +18,7 @@ use Kadupul\IdentityAccess\Domain\UserAdminNotFound;
 use Kadupul\IdentityAccess\Domain\UserAdminRejected;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 #[AsAlias(UserAdminGateway::class)]
 final readonly class LegacyUserAdminGateway implements UserAdminGateway
@@ -27,8 +28,10 @@ final readonly class LegacyUserAdminGateway implements UserAdminGateway
     private const string TARGET_TYPE = 'identity_access.user_admin';
 
     public function __construct(
+        #[Autowire(service: 'kadupul.web_legacy_worker')]
         private LegacyWorkerRunner $worker,
         private AuditTrail $audit,
+        private SharedSession $session,
     ) {}
 
     #[\Override]
@@ -244,10 +247,23 @@ final readonly class LegacyUserAdminGateway implements UserAdminGateway
      */
     private function runWorker(int $actorId, string $action, array $payload, bool $write): array
     {
+        $sessionId = '';
+        $sessionPath = '';
+        if ($write && $action === 'save_general') {
+            try {
+                $this->session->read();
+                $sessionId = session_id();
+                $sessionPath = session_save_path();
+            } catch (\Throwable) {
+            }
+        }
+
         $run = $this->worker->run(self::SCRIPT, self::MARKER, [
             'actor' => $actorId,
             'action' => $action,
             'database' => $write ? 'main' : 'web',
+            'session_id' => $sessionId,
+            'session_path' => $sessionPath,
             'payload' => $payload,
         ], 30.0);
 
@@ -263,7 +279,15 @@ final readonly class LegacyUserAdminGateway implements UserAdminGateway
         if ($status === 'rejected') {
             $message = is_string($result['message'] ?? null) && $result['message'] !== '' ? $result['message'] : 'Invalid User request.';
             $field = is_string($result['field'] ?? null) && $result['field'] !== '' ? $result['field'] : null;
-            throw new UserAdminRejected($message, $field);
+            $parameters = [];
+            if (is_array($result['parameters'] ?? null)) {
+                foreach ($result['parameters'] as $k => $v) {
+                    if (is_string($k) && (is_string($v) || is_int($v))) {
+                        $parameters[$k] = $v;
+                    }
+                }
+            }
+            throw new UserAdminRejected($message, $field, $parameters);
         }
         if (!$run['ok'] || $status !== 'ok') {
             throw new \RuntimeException('User administration worker failed.');

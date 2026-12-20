@@ -96,3 +96,33 @@ Cancel: Відміна
 'Enter at most %count% characters.': 'Enter at most %count% characters.'
 Previous: Назад
 Next: Далі
+'Aggregate Name': 'Aggregate Name'
+'Report Name': "Ім'я Звіту"
+Timespan: 'Проміжок часу'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': 'Заголовок Графіку'
+'Template Propagation': 'Поширення шаблону'
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: Префікс
+'Include Prefix Text': 'Включати текст префікса'
+'Prefix for GPRINT Totals': 'Префікс для підсумків GPRINT'
+'Graph Type': 'Тип Графіку'
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: Підсумовування
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': 'Тип підсумку'
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': 'Тип перевпорядкування'
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'Неприпустимий вибір.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

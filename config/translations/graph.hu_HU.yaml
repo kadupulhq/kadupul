@@ -190,3 +190,105 @@ Next: Következő
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': Adatsablon
+Color: Szín
+'Opacity/Alpha Channel': Átlátszatlanság/alfa-csatorna
+'Consolidation Function': 'Konszolidációs függvény'
+'CDEF Function': CDEF-függvény
+'VDEF Function': VDEF-függvény
+'Shift Data': 'Adatok eltolása'
+Value: Érték
+'GPRINT Type': GPRINT-típus
+'Text Alignment': 'Text Alignment'
+'Text Format': Szövegformátum
+'Insert Hard Return': 'Kemény sortörés beszúrása'
+'Line Width': Vonalvastagság
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Válassza ki az adatlekérdezés grafikonsablon-elemhez használandó grafikonsablont.'
+'Choose a Graph Template': 'Válasszon grafikonsablont'
+Name: Név
+'A name for this associated graph.': 'A társított grafikon neve.'
+'XML output column': 'XML kimeneti oszlop'
+'Map this data source': 'Az adatforrás hozzárendelése'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Ha ehhez a grafikonsablonhoz a bal oldali adatsablon-adatforrásra van szükség, válassza ki a megfelelő XML-kimeneti oszlopot, majd a leképezés engedélyezéséhez jelölje be vagy kapcsolja be itt.'
+Title: Cím
+vertical_label: vertical_label
+'Vertical Label': 'Függőleges címke'
+image_format_id: image_format_id
+'Image Format': Képformátum
+height: height
+Height: Magasság
+width: width
+Width: Szélesség
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Automatikus méretezés'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Automatikus méretezési beállítások'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Logaritmikus skálázás'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Automatikus kitöltés'
+base_value: base_value
+'Base Value': Alapérték
+unit_value: unit_value
+'Unit Grid Value': 'Egységrács értéke'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Felső határ'
+lower_limit: lower_limit
+'Lower Limit': 'Alsó határ'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Alternatív Y rács'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Jobb tengely címkéje'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Jobb tengely formázója'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Bal tengely formázója'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': Egységhossz
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Dinamikus címkék'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Szabályjelmagyarázat kényszerítése'
+legend_position: legend_position
+'Legend Position': 'Jelmagyarázat helye'
+legend_direction: legend_direction
+'Legend Direction': 'Jelmagyarázat iránya'
+'New Device': 'Új eszköz'
+'Title Format': Címformátum
+'Graph Title': 'Grafikon címe'
+Prefix: Előtag
+'Include Prefix Text': 'Előtagszöveg belefoglalása'
+'Graph Type': Grafikontípus
+Totaling: Összegzés
+'Total Type': 'Összegzés típusa'
+'Prefix for GPRINT Totals': 'Előtag a GPRINT összegekhez'
+'Reorder Type': 'Átrendezés típusa'
+'Aggregate Template': Összesítősablon
+'Report Name': 'Jelentés neve'
+Timespan: Időtartam
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

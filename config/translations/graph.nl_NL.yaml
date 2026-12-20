@@ -190,3 +190,105 @@ Next: Volgende
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': Gegevenssjabloon
+Color: Kleur
+'Opacity/Alpha Channel': Opaciteit/Alpha-kanaal
+'Consolidation Function': 'Kies een of meerdere consolidatie functie(s)'
+'CDEF Function': 'CDEF functie'
+'VDEF Function': 'VDEF functie'
+'Shift Data': 'Verschuif data'
+Value: Waarde
+'GPRINT Type': 'GPRINT type'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Tekst opmaak'
+'Insert Hard Return': 'Voer harde enter in'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Kies het Grafieksjabloon om te gebruiken voor dit gegevenssjabloonitem.'
+'Choose a Graph Template': 'Kies een grafieksjabloon'
+Name: Naam
+'A name for this associated graph.': 'Een naam voor deze gekoppelde grafiek.'
+'XML output column': XML-uitvoerkolom
+'Map this data source': 'Deze gegevensbron toewijzen'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Als deze Grafieksjabloon de Data Template Data Source aan de linkerkant vereist, selecteer dan de juiste XML-uitvoerkolom en schakel hier de mapping aan of uit.'
+Title: Titel
+vertical_label: vertical_label
+'Vertical Label': 'Verticaal label'
+image_format_id: image_format_id
+'Image Format': 'Formaat van de afbeelding'
+height: height
+Height: Hoogte
+width: width
+Width: Breedte
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Automatisch schalen'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Opties voor automatisch schalen'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Logaritmisch schalen'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Automatisch uitvullen'
+base_value: base_value
+'Base Value': Basiswaarde
+unit_value: unit_value
+'Unit Grid Value': Eenheidsrasterwaarde
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': Bovengrens
+lower_limit: lower_limit
+'Lower Limit': Ondergrens
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Alternatief Y-raster'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Label rechteras'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Formatter rechteras'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Formatter linkeras'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': Eenheidslengte
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Dynamische labels'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Regelslegenda afdwingen'
+legend_position: legend_position
+'Legend Position': Legendapositie
+legend_direction: legend_direction
+'Legend Direction': Legenderichting
+'New Device': 'Nieuw apparaat'
+'Title Format': 'Indeling titel'
+'Graph Title': Grafiektitel
+Prefix: Voorvoegsel
+'Include Prefix Text': 'Voorvoegseltekst opnemen'
+'Graph Type': Grafiektype
+Totaling: 'In totaal'
+'Total Type': 'Totaal Type'
+'Prefix for GPRINT Totals': 'Voorvoegsel voor GPRINT totalen'
+'Reorder Type': 'Type nabestelling'
+'Aggregate Template': 'Geaggregeerd sjabloon'
+'Report Name': Rapportagenaam
+Timespan: Tijdspanne
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

@@ -96,3 +96,33 @@ Cancel: انصراف
 'Enter at most %count% characters.': 'Enter at most %count% characters.'
 Previous: قبلی
 Next: بعدی
+'Aggregate Name': 'Aggregate Name'
+'Report Name': 'نام گزارش'
+Timespan: 'بازه زمانی'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': 'عنوان نمودار'
+'Template Propagation': 'انتشار الگو'
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: پیشوند
+'Include Prefix Text': 'شامل کردن متن پیشوند'
+'Prefix for GPRINT Totals': 'پیشوند برای مجموع‌های GPRINT'
+'Graph Type': 'نوع نمودار'
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: جمع‌بندی
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': 'نوع مجموع'
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': 'نوع مرتب‌سازی مجدد'
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'انتخاب نامعتبر است.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

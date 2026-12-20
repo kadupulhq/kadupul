@@ -96,3 +96,33 @@ Cancel: റദ്ദാക്കുക
 'Enter at most %count% characters.': 'Enter at most %count% characters.'
 Previous: മുമ്പത്തെ
 Next: അടുത്തത്
+'Aggregate Name': 'Aggregate Name'
+'Report Name': 'റിപ്പോർട്ട് പേര്'
+Timespan: ടൈംസ്പാൻ
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': 'ഗ്രാഫ് ശീർഷകം'
+'Template Propagation': 'ടെംപ്ലേറ്റ് പ്രചാരണം'
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: പ്രിഫിക്സ്
+'Include Prefix Text': 'പ്രിഫിക്സ് ടെക്സ്റ്റ് ഉൾപ്പെടുത്തുക'
+'Prefix for GPRINT Totals': 'GPRINT ആകെത്തുകകൾക്കുള്ള പ്രിഫിക്സ്'
+'Graph Type': 'ഗ്രാഫ് തരം'
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: ആകെത്തുക
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': 'ആകെത്തുക തരം'
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': 'പുനഃക്രമീകരണ തരം'
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'അസാധുവായ തിരഞ്ഞെടുപ്പ്.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

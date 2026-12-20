@@ -16,7 +16,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 {% endblock %}
 {% block javascripts %}
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed installation script path. #}
-    <script src="{{ installation_path('include/js/account_profile.js') }}" defer></script>
+    <script src="{{ installation_path('include/js/account-profile.js') }}" defer></script>
 {% endblock %}
 {% block title %}{{ 'Edit Profile'|trans }}{% endblock %}
 {% block body %}

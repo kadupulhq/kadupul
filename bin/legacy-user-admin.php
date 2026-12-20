@@ -26,10 +26,9 @@ const USER_ADMIN_MARKER = 'KADUPUL_USER_ADMIN_RESULT';
 require_once __DIR__ . '/worker-io.php';
 
 try {
-    $rawInput = kadupul_worker_read_stdin(131_072);
-    $command = json_decode($rawInput, true, 16, JSON_THROW_ON_ERROR);
+    $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 131_072, 16);
 } catch (Throwable) {
-    fwrite(STDOUT, USER_ADMIN_MARKER . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n");
+    echo USER_ADMIN_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
     exit(1);
 }
 
@@ -40,7 +39,7 @@ if (!is_array($command)
     || !is_string($command['action'] ?? null)
     || !in_array($command['action'], $allowedActions, true)
     || !is_array($command['payload'] ?? null)) {
-    fwrite(STDOUT, USER_ADMIN_MARKER . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n");
+    echo USER_ADMIN_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
     exit(1);
 }
 
@@ -74,10 +73,8 @@ if ($useMain && isset($rdatabase_hostname) && $rdatabase_hostname !== '' && ($co
         $rdatabase_ssl_ca,
     );
     if (!is_object($remote)) {
-        while (ob_get_level() > 0) {
-            ob_end_clean();
-        }
-        fwrite(STDOUT, USER_ADMIN_MARKER . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n");
+        \Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...));
+        echo USER_ADMIN_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
         exit(1);
     }
     $database_sessions["$database_hostname:$database_port:$database_default"] = $remote;
@@ -142,6 +139,25 @@ function kadupul_user_admin_auth_realms(): array
 
 $actorId = $command['actor'];
 $payload = $command['payload'];
+$workerSessionOpen = false;
+if ($useMain
+    && $command['action'] === 'save_general'
+    && is_string($command['session_id'] ?? null)
+    && preg_match('/\A[a-zA-Z0-9,-]{22,256}\z/D', $command['session_id']) === 1
+    && session_status() === PHP_SESSION_NONE) {
+    if (empty($cacti_db_session) && is_string($command['session_path'] ?? null) && $command['session_path'] !== '') {
+        session_save_path($command['session_path']);
+    }
+    session_name($cacti_session_name ?? 'Cacti');
+    session_id($command['session_id']);
+    if (@session_start(['use_strict_mode' => false, 'use_cookies' => false])) {
+        if ((int) ($_SESSION['sess_user_id'] ?? 0) === $actorId) {
+            $workerSessionOpen = true;
+        } else {
+            session_abort();
+        }
+    }
+}
 $_SESSION['sess_user_id'] = $actorId;
 
 $status = 'failed';
@@ -392,6 +408,7 @@ try {
             if ($requestedTab === 'settings') {
                 $settings_user = $GLOBALS['settings_user'] ?? null;
                 $tabs_graphs = $GLOBALS['tabs_graphs'] ?? null;
+                $fontMethod = (int) read_config_option('font_method');
                 $stored = [];
                 foreach (db_fetch_assoc_prepared('SELECT name, value FROM settings_user WHERE user_id = ?', [$id]) as $sr) {
                     if (is_string($sr['name'] ?? null) && $sr['name'] !== 'auth_credential_generation') {
@@ -401,6 +418,9 @@ try {
                 if (is_array($settings_user ?? null)) {
                     foreach ($settings_user as $secKey => $secFields) {
                         if (!is_string($secKey) || !is_array($secFields)) {
+                            continue;
+                        }
+                        if ($secKey === 'fonts' && $fontMethod === 1) {
                             continue;
                         }
                         $fieldsOut = [];
@@ -416,10 +436,28 @@ try {
                             $curVal = $stored[$fName] ?? $defaultVal;
                             $kind = 'text';
                             $choices = [];
+                            $items = [];
                             if ($method === 'checkbox') {
                                 $kind = 'checkbox';
+                            } elseif ($method === 'checkbox_group' && is_array($fDef['items'] ?? null)) {
+                                $kind = 'checkbox_group';
+                                foreach ($fDef['items'] as $subName => $subDef) {
+                                    if (!is_string($subName) || !is_array($subDef)) {
+                                        continue;
+                                    }
+                                    $subDefault = is_scalar($subDef['default'] ?? null) ? (string) $subDef['default'] : '';
+                                    $subVal = $stored[$subName] ?? $subDefault;
+                                    $items[] = [
+                                        'name' => $subName,
+                                        'label' => is_scalar($subDef['friendly_name'] ?? null) ? (string) $subDef['friendly_name'] : $subName,
+                                        'checked' => $subVal === 'on',
+                                    ];
+                                }
                             } elseif ($method === 'drop_array' && is_array($fDef['array'] ?? null)) {
                                 $kind = 'select';
+                                if (isset($fDef['none_value']) && is_scalar($fDef['none_value'])) {
+                                    $choices['0'] = (string) $fDef['none_value'];
+                                }
                                 foreach ($fDef['array'] as $ck => $cv) {
                                     if (is_scalar($cv)) {
                                         $choices[(string) $ck] = (string) $cv;
@@ -442,7 +480,16 @@ try {
                                         $choices[(string) $optRow['id']] = (string) $optRow['name'];
                                     }
                                 }
-                            } else {
+                            } elseif ($method === 'drop_color') {
+                                $kind = 'select';
+                                $choices['0'] = __('None');
+                                foreach (db_fetch_assoc('SELECT id, name, hex FROM colors ORDER BY hex') as $cRow) {
+                                    $cLabel = trim((string) ($cRow['name'] ?? '')) !== ''
+                                        ? (string) $cRow['name'] . ' (#' . (string) $cRow['hex'] . ')'
+                                        : '#' . (string) ($cRow['hex'] ?? '');
+                                    $choices[(string) $cRow['id']] = $cLabel;
+                                }
+                            } elseif ($method !== 'textbox') {
                                 continue;
                             }
                             $fieldsOut[] = [
@@ -452,6 +499,7 @@ try {
                                 'value' => $curVal,
                                 'max_length' => is_numeric($fDef['max_length'] ?? null) && (int) $fDef['max_length'] > 0 ? (int) $fDef['max_length'] : 255,
                                 'choices' => $choices,
+                                'items' => $items,
                             ];
                         }
                         if ($fieldsOut !== []) {
@@ -622,6 +670,9 @@ try {
         if (($save['enabled'] ?? '') !== 'on' || ($save['must_change_password'] ?? '') === 'on' || ($save['locked'] ?? '') === 'on') {
             cacti_auth_revoke_user_credentials($savedId);
         } elseif ($save['password'] !== $oldPassword) {
+            if ($workerSessionOpen && $savedId === $actorId) {
+                auth_session_bind_credentials($savedId);
+            }
             db_execute_prepared('DELETE FROM user_auth_cache WHERE user_id = ?', [$savedId]);
         }
 
@@ -675,8 +726,18 @@ try {
                     continue;
                 }
                 foreach ($tabFields as $fName => $fDef) {
-                    if (is_string($fName) && is_array($fDef) && ($fDef['method'] ?? '') === 'checkbox') {
+                    if (!is_string($fName) || !is_array($fDef)) {
+                        continue;
+                    }
+                    $fMethod = $fDef['method'] ?? '';
+                    if ($fMethod === 'checkbox') {
                         $checkboxNames[$fName] = true;
+                    } elseif ($fMethod === 'checkbox_group' && is_array($fDef['items'] ?? null)) {
+                        foreach (array_keys($fDef['items']) as $subKey) {
+                            if (is_string($subKey)) {
+                                $checkboxNames[$subKey] = true;
+                            }
+                        }
                     }
                 }
             }
@@ -893,13 +954,18 @@ try {
     $result = ['message' => $error->getMessage()];
 } catch (UserAdminRejected $error) {
     $status = 'rejected';
-    $result = ['message' => $error->getMessage(), 'field' => $error->field];
+    $result = ['message' => $error->getMessage(), 'field' => $error->field, 'parameters' => $error->parameters];
 } catch (Throwable) {
     $status = 'failed';
 }
 
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if ($workerSessionOpen && session_status() === PHP_SESSION_ACTIVE) {
+    session_write_close();
 }
-fwrite(STDOUT, USER_ADMIN_MARKER . json_encode(['status' => $status] + $result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) . "\n");
-exit($status === 'failed' ? 1 : 0);
+
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $status = 'failed';
+    $result = [];
+}
+echo USER_ADMIN_MARKER . '=' . json_encode(['status' => $status] + $result, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+exit($status === 'ok' ? 0 : 1);

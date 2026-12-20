@@ -47,3 +47,4 @@ Select: Select
 'This legacy form has expired. Reload the page and submit the updated form.': 'This legacy form has expired. Reload the page and submit the updated form.'
 'State-changing actions require POST.': 'State-changing actions require POST.'
 'One or more User Settings contain invalid values.': 'One or more User Settings contain invalid values.'
+'Invalid profile query.': 'Invalid profile query.'

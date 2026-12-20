@@ -70,3 +70,27 @@ Next: 다음
 'Invalid User Domain request.': 'Invalid User Domain request.'
 'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
 'Unable to load the User Domain. Reload before retrying.': 'Unable to load the User Domain. Reload before retrying.'
+Name: 이름
+'Domain Type': '도메인 유형'
+'User Template': 'User Template'
+Enabled: 활성화
+Server(s): Server(s)
+'Port Standard': 'Port Standard'
+'Port SSL': 'Port SSL'
+'Protocol Version': 'Protocol Version'
+Encryption: Encryption
+Referrals: Referrals
+Mode: Mode
+'Distinguished Name (DN)': 'Distinguished Name (DN)'
+'Require Group Membership': 'Require Group Membership'
+'Group Distinguished Name (DN)': 'Group Distinguished Name (DN)'
+'Group Member Attribute': 'Group Member Attribute'
+'Group Member Type': 'Group Member Type'
+'Search Base': 'Search Base'
+'Search Filter': 'Search Filter'
+'Search Distinguished Name (DN)': 'Search Distinguished Name (DN)'
+'Search Password': 'Search Password'
+'Clear Stored Search Password': 'Clear Stored Search Password'
+'Full Name Attribute': '전체 이름 특성'
+'Email Attribute': '이메일 특성'
+'Title Format': '제목 형식'

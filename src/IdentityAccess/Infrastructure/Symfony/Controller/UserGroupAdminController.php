@@ -56,6 +56,9 @@ final readonly class UserGroupAdminController
         }
 
         $query = $request->query->all();
+        if (isset($query['saved']) && !is_string($query['saved'])) {
+            return $this->text('Invalid User Group filter.', 400, $translator);
+        }
         $rawTab = $query['tab'] ?? 'general';
         if (!is_string($rawTab) || ($rawTab !== '' && !in_array($rawTab, UserGroupEdit::TABS, true))) {
             return $this->text('Invalid User Group editor tab.', 400, $translator);
@@ -66,6 +69,8 @@ final readonly class UserGroupAdminController
         $rawAssociated = $query['associated'] ?? '';
         $rawPage = $query['page'] ?? '1';
         if (!is_string($rawFilter)
+            || str_contains($rawFilter, "\0")
+            || !mb_check_encoding($rawFilter, 'UTF-8')
             || mb_strlen($rawFilter, 'UTF-8') > 255
             || !is_string($rawAssociated)
             || ($rawAssociated !== '' && !in_array($rawAssociated, ['true', 'false'], true))
@@ -155,7 +160,7 @@ final readonly class UserGroupAdminController
             }
         }
 
-        $saved = $request->isMethod('GET') && $request->query->get('saved') === '1';
+        $saved = $request->isMethod('GET') && ($query['saved'] ?? null) === '1';
 
         return new Response($request->isMethod('HEAD') ? '' : $twig->render('identity_access/user_group_edit.html.twig', [
             'state' => $state,

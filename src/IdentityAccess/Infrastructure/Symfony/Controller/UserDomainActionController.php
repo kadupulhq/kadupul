@@ -11,6 +11,7 @@ namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Controller;
 
 use Kadupul\IdentityAccess\Application\Port\UserDomainStore;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
+use Kadupul\IdentityAccess\Domain\UserDomainAccessDenied;
 use Kadupul\IdentityAccess\Domain\UserDomainConflict;
 use Kadupul\IdentityAccess\Domain\UserDomainEdit;
 use Kadupul\IdentityAccess\Domain\UserDomainNotFound;
@@ -127,6 +128,8 @@ final readonly class UserDomainActionController
                 } catch (UserDomainConflict) {
                     $status = 409;
                     $form->addError(new FormError($translator->trans(self::STALE, [], self::DOMAIN)));
+                } catch (UserDomainAccessDenied) {
+                    return $this->text('Access denied.', 403, $translator);
                 } catch (UserDomainNotFound) {
                     return $this->text(self::NOT_FOUND, 404, $translator);
                 } catch (\Throwable) {

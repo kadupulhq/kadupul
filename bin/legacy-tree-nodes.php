@@ -357,13 +357,17 @@ try {
     }
     cacti_log('ERROR: Tree node worker failed: ' . $error::class, false, 'WEBLOG');
 }
-ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $status = 'failed';
+    $result = [];
+}
+$envelope = is_array($command) ? $command : [];
 echo TREE_NODE_MARKER . '=' . json_encode([
     'status' => $status,
-    'actor' => $command['actor'] ?? null,
-    'action' => $command['action'] ?? null,
-    'request_id' => $command['id'] ?? null,
-    'nonce' => $command['nonce'] ?? null,
+    'actor' => $envelope['actor'] ?? null,
+    'action' => $envelope['action'] ?? null,
+    'request_id' => $envelope['id'] ?? null,
+    'nonce' => $envelope['nonce'] ?? null,
     'result' => $result,
-], JSON_THROW_ON_ERROR) . PHP_EOL;
+], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . PHP_EOL;
 exit($status === 'ok' ? 0 : 1);

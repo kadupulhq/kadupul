@@ -190,3 +190,105 @@ Next: Tiếp
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'Mẫu dữ liệu'
+Color: Màu
+'Opacity/Alpha Channel': 'Opacity / Kênh Alpha'
+'Consolidation Function': 'Chức năng hợp nhất'
+'CDEF Function': 'Chức năng CDEF'
+'VDEF Function': 'Hàm VDEF'
+'Shift Data': 'Dữ liệu thay đổi'
+Value: 'Giá trị'
+'GPRINT Type': 'Loại GPRINT'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Định dạng Văn bản'
+'Insert Hard Return': 'Chèn trả lại cứng'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Chọn Mẫu biểu đồ để sử dụng cho mục Mẫu biểu đồ truy vấn dữ liệu này.'
+'Choose a Graph Template': 'Chọn một Mẫu biểu đồ'
+Name: Tên
+'A name for this associated graph.': 'Một tên cho biểu đồ liên quan này.'
+'XML output column': 'Cột đầu ra XML'
+'Map this data source': 'Ánh xạ nguồn dữ liệu này'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Nếu Mẫu biểu đồ này yêu cầu Nguồn dữ liệu mẫu dữ liệu ở bên trái, hãy chọn cột đầu ra XML chính xác và sau đó để bật ánh xạ hoặc kiểm tra hoặc chuyển đổi ở đây.'
+Title: 'Tiêu đề'
+vertical_label: vertical_label
+'Vertical Label': 'Nhãn dọc'
+image_format_id: image_format_id
+'Image Format': 'Định dạng hình ảnh'
+height: height
+Height: 'Chiều cao'
+width: width
+Width: 'Chiều rộng'
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Quy mô tự động'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Tùy chọn quy mô tự động'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Chia tỷ lệ theo logarit'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Tự động đệm'
+base_value: base_value
+'Base Value': 'Giá trị cơ sở'
+unit_value: unit_value
+'Unit Grid Value': 'Giá trị lưới đơn vị'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Giới hạn trên'
+lower_limit: lower_limit
+'Lower Limit': 'Giới hạn dưới'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Lưới Y thay thế'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Nhãn trục phải'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Bộ định dạng trục phải'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Bộ định dạng trục trái'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'Độ dài đơn vị'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Nhãn động'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Buộc hiển thị chú giải quy tắc'
+legend_position: legend_position
+'Legend Position': 'Vị trí chú giải'
+legend_direction: legend_direction
+'Legend Direction': 'Hướng chú giải'
+'New Device': 'Thiết bị mới'
+'Title Format': 'Định dạng tiêu đề'
+'Graph Title': 'Tiêu đề đồ thị'
+Prefix: 'Tiền tố'
+'Include Prefix Text': 'Bao gồm văn bản tiền tố'
+'Graph Type': 'Loại đồ thị'
+Totaling: 'Tổng cộng'
+'Total Type': 'Tổng số loại'
+'Prefix for GPRINT Totals': 'Tiền tố cho Tổng số GPRINT'
+'Reorder Type': 'Sắp xếp lại loại'
+'Aggregate Template': 'Mẫu tổng hợp'
+'Report Name': 'Tên báo cáo'
+Timespan: 'Thời gian'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'

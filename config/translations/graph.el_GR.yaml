@@ -190,3 +190,105 @@ Next: Επόμενο
 'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
 'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
 'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'Πρότυπο δεδομένων'
+Color: Χρώμα
+'Opacity/Alpha Channel': 'Κανάλι αδιαφάνειας / άλφα'
+'Consolidation Function': 'Λειτουργία ενοποίησης'
+'CDEF Function': 'Λειτουργία CDEF'
+'VDEF Function': 'Λειτουργία VDEF'
+'Shift Data': 'Μετατόπιση δεδομένων'
+Value: Αξία
+'GPRINT Type': 'Τύπος GPRINT'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Μορφή κειμένου'
+'Insert Hard Return': 'Εισαγωγή σκληρού επιστροφής'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Επιλέξτε το πρότυπο γραφήματος που θα χρησιμοποιηθεί για αυτό το στοιχείο πρότυπο γραφήματος ερωτήματος δεδομένων.'
+'Choose a Graph Template': 'Επιλέξτε ένα πρότυπο γραφήματος'
+Name: Όνομα
+'A name for this associated graph.': 'Ένα όνομα για αυτό το σχετικό γράφημα.'
+'XML output column': 'Στήλη εξόδου XML'
+'Map this data source': 'Αντιστοίχιση αυτής της πηγής δεδομένων'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Εάν αυτό το πρότυπο γραφήματος απαιτεί την προέλευση δεδομένων προτύπου δεδομένων στα αριστερά, επιλέξτε τη σωστή στήλη εξόδου XML και, στη συνέχεια, για να ενεργοποιήσετε τη χαρτογράφηση, ελέγξτε ή εναλλαγή εδώ.'
+Title: Τίτλος
+vertical_label: vertical_label
+'Vertical Label': 'Κάθετη ετικέτα'
+image_format_id: image_format_id
+'Image Format': 'Μορφότυπος εικόνας (Image format)'
+height: height
+Height: Ύψος
+width: width
+Width: Πλάτος
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Αυτόματη κλίμακα'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Επιλογές αυτόματης κλίμακας'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Λογαριθμική κλιμάκωση'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Auto Padding'
+base_value: base_value
+'Base Value': 'Βασική τιμή'
+unit_value: unit_value
+'Unit Grid Value': 'Τιμή πλέγματος μονάδας'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Ανώτερο όριο'
+lower_limit: lower_limit
+'Lower Limit': 'Κατώτερο όριο'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Εναλλακτικό πλέγμα Y'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Ετικέτα δεξιού άξονα'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Μορφοποιητής δεξιού άξονα'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Μορφοποιητής αριστερού άξονα'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'Μήκος μονάδας'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Δυναμικές ετικέτες'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Εξαναγκασμός υπομνήματος κανόνων'
+legend_position: legend_position
+'Legend Position': 'Θέση υπομνήματος'
+legend_direction: legend_direction
+'Legend Direction': 'Κατεύθυνση υπομνήματος'
+'New Device': 'Νέα συσκευή'
+'Title Format': 'Μορφή τίτλου'
+'Graph Title': 'Τίτλος γραφήματος'
+Prefix: Πρόθεμα
+'Include Prefix Text': 'Συμπερίληψη κειμένου προθέματος'
+'Graph Type': 'Τύπος γραφήματος'
+Totaling: Σύνολο
+'Total Type': 'Συνολικός τύπος'
+'Prefix for GPRINT Totals': 'Πρόθεμα για σύνολα GPRINT'
+'Reorder Type': 'Τύπος αναδιοργάνωσης'
+'Aggregate Template': 'Συγκεντρωτικό πρότυπο'
+'Report Name': 'Όνομα αναφοράς'
+Timespan: Χρόνος
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'
