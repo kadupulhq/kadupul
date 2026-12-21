@@ -1475,6 +1475,17 @@ try {
         } else {
             throw new GraphRejected('Unsupported Graph action.');
         }
+        // The old bulk action told the SNMP agent and plugins what it had done,
+        // under its action codes. Aggregate creation left before doing so.
+        $actionCode = [
+            'delete' => '1', 'change-template' => '2', 'duplicate' => '3', 'convert-to-template' => '4',
+            'change-device' => '5', 'reapply-names' => '6', 'apply-automation' => '8', 'place-on-report' => '11',
+            'place-on-tree' => 'tr_' . (int) ($options['tree_id'] ?? 0),
+        ][$operation] ?? null;
+        if ($actionCode !== null) {
+            snmpagent_graphs_action_bottom([$actionCode, $ids]);
+            api_plugin_hook_function('graphs_action_bottom', [$actionCode, $ids]);
+        }
     }
 } catch (DataInputWorkerDenied) {
     if ($db instanceof PDO && $db->inTransaction()) {
