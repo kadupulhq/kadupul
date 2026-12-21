@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Concrete route samples must preserve parent-child bindings and fail closed."""
+import re
 import unittest
 from unittest.mock import patch
 from entry_point_authorization import admitted, authentication_only, BASELINE, Client, entries, forward_target, sample, route_fixtures, has_feature_realm, probe_guarded_fragment
@@ -73,6 +74,29 @@ class RouteSamples(unittest.TestCase):
         self.assertTrue(authentication_only('app.php/about', 'symfony:platform_about',
                                             'AuthenticatedAccess signed-in account; no realm required'))
         self.assertTrue(authentication_only('auth_profile.php', 'authenticated', 'own session'))
+
+    def test_every_inventoried_route_has_a_concrete_fixture(self):
+        class Rig:
+            def sql(self, statement):
+                if 'data_source_name FROM data_template_rrd' in statement:
+                    return '41\tentry_sweep'
+                if 'snmpagent_cache' in statement:
+                    return '.1.3.6.1'
+                return '37\t41' if re.match(r'SELECT \w+,\w+ FROM', statement) else '37'
+        rows, ids = entries(), {'devices': 7, 'sites': 9}
+        route_fixtures(Rig(), rows, ids)
+        for entry, _, detail in rows:
+            if entry.startswith('app.php/'):
+                with self.subTest(entry=entry):
+                    self.assertNotIn('{', sample(entry, detail, ids))
+
+    def test_account_profile_is_probed_without_its_realm(self):
+        rows = [row for row in entries() if row[0].startswith('app.php/account/profile')]
+        self.assertEqual(4, len(rows))
+        for entry, gate, detail in rows:
+            with self.subTest(entry=entry):
+                self.assertFalse(authentication_only(entry, gate, detail))
+                self.assertFalse(authentication_only('auth_profile.php', gate, detail))
 
     def test_management_parent_routes_use_actual_installed_parent_ids(self):
         class Rig:
