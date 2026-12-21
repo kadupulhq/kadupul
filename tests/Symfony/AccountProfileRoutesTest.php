@@ -286,8 +286,9 @@ final class AccountProfileRoutesTest extends TestCase
         $inTab = new \DOMXPath($tab);
         self::assertSame('/', $inTab->evaluate('string(//head/base/@href)'));
         self::assertSame('_top', $inTab->evaluate('string(//head/base/@target)'));
-        self::assertStringContainsString('include/csrf.js', $inTab->evaluate('string(//head/script/@src)'));
-        self::assertStringContainsString('/main.css', $inTab->evaluate('string(//head/link[@rel="stylesheet"]/@href)'));
+        // Compiled assets carry a digest in the file name.
+        self::assertMatchesRegularExpression('~/include/csrf(?:-[\w-]+)?\.js(?:\?|\z)~', $inTab->evaluate('string(//head/script/@src)'));
+        self::assertMatchesRegularExpression('~/include/themes/[a-z-]+/main(?:-[\w-]+)?\.css(?:\?|\z)~', $inTab->evaluate('string(//head/link[@rel="stylesheet"]/@href)'));
         $pageToken = $inTab->evaluate('string(//head/meta[@name="csrf-token"]/@content)');
         self::assertSame('worker-minted-page-csrf-token', $pageToken);
 
