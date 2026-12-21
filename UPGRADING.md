@@ -31,11 +31,13 @@ The installer needs the same `APP_SECRET` for web and CLI
   `REDIRECT_REMOTE_USER`. A web server that passes only `PHP_AUTH_USER` must
   pass `REMOTE_USER`.
 - **Guest account:** page realms now apply to it. Grant it the realms of the
-  pages it should see.
+  pages it should see. Plugin authors: a plugin page that allows guest access
+  must register its file in a plugin realm. A page with no realm entry is
+  refused for everyone.
 - **Command-line scripts:** scripts that now run through Symfony Console act as
   an operator account, given by `--as=<username>` or the `admin_user` setting.
-  It must be enabled, unlocked and hold Console Access plus the realm of the
-  matching web page. Check scheduled jobs before upgrading
+  It must be enabled, unlocked, have no password change pending, and hold
+  Console Access plus the realm of the matching web page. Check scheduled jobs before upgrading
   ([details](docs/migrations/cli-symfony-console.md)).
 - **Two-factor sign-in is not active yet.** Sign-in still uses the password
   only. The `kadupul:user:two-factor-policy` command stores a policy and reports

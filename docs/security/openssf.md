@@ -7,8 +7,9 @@ security certification or proof that the application has no vulnerabilities.
 ## Enforced repository controls
 
 On 2026-10-08, GitHub's native API confirmed these settings. They have changed
-since: the main ruleset requires no approving review and uses a merge queue, and
-ruleset `22963667` covers only `lts/*`. See
+since: neither the main nor the `lts/*` ruleset requires an approving review,
+main uses a merge queue and no longer requires an up-to-date branch, and ruleset
+`22963667` covers only `lts/*`. See
 [Branch rulesets](../ci.md#branch-rulesets) for the current rules.
 
 | Control | Enforcement | Verification |
