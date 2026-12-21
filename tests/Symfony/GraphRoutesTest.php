@@ -307,6 +307,23 @@ final class GraphRoutesTest extends TestCase
         self::assertSame('/graphing/aggregates/300/edit', $post->headers->get('Location'));
     }
 
+    public function testABulkDeviceChangeNeverReadsAMissingDeviceAsNone(): void
+    {
+        $get = $this->request('GET', '/graphing/graphs/actions/change-device?id[]=101');
+        self::assertSame(200, $get->getStatusCode());
+        $form = [
+            '_token' => $this->extractToken((string) $get->getContent(), 'graph_action[_token]'),
+            'selection' => '101',
+            'revisions' => json_encode([101 => self::REVISION], JSON_THROW_ON_ERROR),
+        ];
+
+        $this->request('POST', '/graphing/graphs/actions/change-device', ['graph_action' => $form]);
+        $this->request('POST', '/graphing/graphs/actions/change-device', ['graph_action' => $form + ['host_id' => '12']]);
+
+        // -1 is no device, which the worker refuses; 0 would be the None device.
+        self::assertSame([-1, 12], array_map(static fn(array $call): mixed => $call[2]['host_id'], $this->applied));
+    }
+
     public function testLegacyGraphAndGraphItemsEndpointsRedirectAndRefusePost(): void
     {
         $list = $this->request('GET', '/management/graphs/legacy?local_graph_ids=11,12');

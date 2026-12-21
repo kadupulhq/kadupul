@@ -346,6 +346,18 @@ jobs:
         KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
           KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
           php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/graph-template-worker-phpunit.cache" Symfony/GraphTemplateEditorWorkerNativeTest.php
+        # The graph editor's device-move cases run its worker the same way.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/graph-editor-worker-phpunit.cache" Symfony/GraphEditorDeviceWorkerNativeTest.php
+        # So do the aggregate graph editor's refused writes.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/aggregate-graph-worker-phpunit.cache" Symfony/AggregateGraphEditorWorkerNativeTest.php
+        # And New Graphs' device checks, with the graph editor's direct creation.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/graph-creation-worker-phpunit.cache" Symfony/GraphCreationWorkerNativeTest.php
         # The Boost application test also loads cacti.sql into its own random
         # schema, then runs poller_boost.php, bin/console kadupul:boost:run, a
         # Messenger consumer and cli/upgrade_database.php against it.

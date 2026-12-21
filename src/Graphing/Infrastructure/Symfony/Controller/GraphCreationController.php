@@ -104,7 +104,8 @@ final readonly class GraphCreationController
             if (!is_string($token) || !$csrf->isTokenValid(new CsrfToken('graph_creation_create', $token))) {
                 return $this->text('Invalid New Graphs request.', 422, $translator);
             }
-            $postHost = self::parseOptionalId($post['host_id'] ?? '0', GraphEdit::ID_MAX);
+            // Every form sends the device; a missing one is not the None device.
+            $postHost = self::parseOptionalId($post['host_id'] ?? null, GraphEdit::ID_MAX);
             if ($postHost === null) {
                 return $this->text('Invalid New Graphs request.', 422, $translator);
             }
@@ -186,7 +187,17 @@ final readonly class GraphCreationController
         }
 
         try {
-            $catalog = $gateway->catalog($actor->id, $hostId, $graphType, $filter, $rows, $queryPages);
+            try {
+                $catalog = $gateway->catalog($actor->id, $hostId, $graphType, $filter, $rows, $queryPages);
+            } catch (AggregateTemplateAccessDenied $error) {
+                if ($error->unauthenticated || $request->isMethod('POST') || $hostId === null || $hostId === 0) {
+                    throw $error;
+                }
+                // As the old page did for a device the user may not use: say so and
+                // show the first permitted one.
+                $errorMessage = $translator->trans('Access denied.', [], self::DOMAIN);
+                $catalog = $gateway->catalog($actor->id, null, $graphType, $filter, $rows, $queryPages);
+            }
         } catch (AggregateTemplateAccessDenied $error) {
             return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
         } catch (\Throwable) {

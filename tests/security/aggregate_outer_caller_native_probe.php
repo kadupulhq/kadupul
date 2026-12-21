@@ -99,7 +99,11 @@ function aggregateGraphPayload(PDO $database, int $localGraphId, array $settings
     ]];
 }
 
-/** Returns the refusal, or null after a committed save. A caller's transaction is left open. */
+/**
+ * Returns the refusal, or null after a committed save. A caller's transaction is left open.
+ * The save runs inside LegacyDatabaseFailureScope, so a failed statement throws as it
+ * does in the worker, which defines KADUPUL_THROW_DATABASE_ERRORS for the same effect.
+ */
 function saveAggregateGraph(PDO $database, int $localGraphId, array $payload): ?Throwable
 {
     $owned = !$database->inTransaction();
@@ -107,12 +111,12 @@ function saveAggregateGraph(PDO $database, int $localGraphId, array $payload): ?
         if ($owned) {
             $database->beginTransaction();
         }
-        aggregateGraphWorkerSave($database, $localGraphId, $payload, $GLOBALS['struct_graph'], [
+        \Kadupul\Platform\Infrastructure\Legacy\LegacyDatabaseFailureScope::run(static fn(): array => aggregateGraphWorkerSave($database, $localGraphId, $payload, $GLOBALS['struct_graph'], [
             'graph_type' => $GLOBALS['agg_graph_types'],
             'total' => $GLOBALS['agg_totals'],
             'total_type' => $GLOBALS['agg_totals_type'],
             'order_type' => $GLOBALS['agg_order_types'],
-        ]);
+        ]));
         if ($owned) {
             $database->commit();
         }
@@ -267,7 +271,9 @@ foreach ($operations as $name => $operation) {
                 $formBefore = outerSnapshot($database);
                 try {
                     $refusal = saveAggregateGraph($database, 15000001, $payload);
-                    callerAssert($refusal instanceof \Kadupul\Graphing\Domain\AggregateTemplateRegenerationFailed || $refusal instanceof RuntimeException, 'actual direct graph-header refusal returns controlled form error without success');
+                    // Not one of the domain refusals, so the worker answers 'failed';
+                    // AggregateGraphEditorWorkerNativeTest asserts that answer.
+                    callerAssert($refusal !== null && $refusal::class === Error::class && $refusal->getMessage() === 'Database operation failed.', 'actual direct graph-header refusal throws the database failure without success');
                     callerAssert((int) $database->query('SELECT @outer_header_attempts')->fetchColumn() === 1, 'actual propagated graph form ignores non-editable item payload before direct header attempt');
                     callerAssert(outerSnapshot($database) === $formBefore && !$database->inTransaction(), 'actual direct graph-header refusal preserves existing graph rows');
                 } finally {
