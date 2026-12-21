@@ -19,7 +19,7 @@ if (!in_array($case, $cases, true) || !is_dir($directory)) {
 // runs the settings worker body against an owned database.
 $scenarios = require $root . '/tests/Fixtures/legacy-form-golden-scenarios.php';
 $scenario = array('form' => array('config' => array(), 'fields' => array()), 'request' => array('header' => 'false'),
-    'db' => $scenarios['pages']['user_group_admin-edit']['db']);
+    'db' => $scenarios['signed_in']);
 $bytes = json_encode($scenario, JSON_THROW_ON_ERROR);
 if (file_put_contents($directory . '/scenario.json', $bytes) !== strlen($bytes)) {
     throw new RuntimeException('Cannot retain settings bootstrap');
