@@ -62,9 +62,9 @@ fixed in its own change so the extraction stays a pure move.
 
 | Question | Decision | Reason |
 | --- | --- | --- |
-| Doctrine DBAL or ORM for the 54 functions that query the database | DBAL. 51 of the 54 functions still call `db_*` directly. | `doctrine/dbal` is installed and 36 files under `src/` use it. The legacy schema is not shaped for entity mapping. `doctrine/orm` is not installed and is not worth adding for this work. An ORM can be reconsidered later for aggregates such as devices or templates. |
+| Doctrine DBAL or ORM for the 54 functions that query the database | DBAL. 51 of the 54 functions still call `db_*` directly. | `doctrine/dbal` is installed and was used by 36 files under `src/` when this was decided. The legacy schema is not shaped for entity mapping. `doctrine/orm` is not installed and is not worth adding for this work. An ORM can be reconsidered later for aggregates such as devices or templates. |
 | Rewrite the `db_*` helpers in `lib/database.php` | Not now. | About 5,600 call sites in 260 files depend on their retry, reconnect and silent-error behavior. Moving the 54 functions does not require touching them. To be decided on data after the function moves. |
-| Logging | A PSR-3 `LoggerInterface` that keeps the exact `cacti.log` line format, with `cacti_log()` as a thin wrapper. | `psr/log` is already installed transitively. Monolog is not added. Audit events, `debug_log_*` and `dsv_log` stay separate from operator logging. |
+| Logging | A PSR-3 `LoggerInterface` that keeps the exact `cacti.log` line format, with `cacti_log()` as a thin wrapper. | `psr/log` is a direct requirement in `composer.json`. Monolog is not added. Audit events, `debug_log_*` and `dsv_log` stay separate from operator logging. |
 | Where Symfony components fit | Clock: `symfony/clock`. Mail: `symfony/mailer`. Processes: `symfony/process`. Files: `symfony/filesystem`. Request and response: `symfony/http-foundation`. Outbound HTTP: `symfony/http-client`. Debounce: `symfony/lock`. CSRF: `symfony/security-csrf`. | Use the component where the function does what it does. Domain classes, flash messages, settings reads and DBAL itself are not Symfony components. |
 | PHP idioms in new `src/` code | `declare(strict_types=1)`, `final readonly`, `#[\Override]`, `#[\SensitiveParameter]`, enums, `array_any()` and `array_find()`. No property hooks. | Delegates keep the original untyped signatures, because adding types would change coercion for existing callers. |
 
@@ -74,7 +74,7 @@ Wave 0 is complete. Wave 2 has started with settings storage.
 
 | Wave | Scope | State |
 | --- | --- | --- |
-| 0 | Inventory, freeze guard, behavior capture harness, goldens | Done. 229 records. 78 functions and 1,344 cases are held by goldens and verified in CI. |
+| 0 | Inventory, freeze guard, behavior capture harness, goldens | Done. 229 records. 78 functions and 1,460 cases are held by goldens and verified in CI. |
 | 1 | Pure leaves into `Platform/Domain`: strings, arrays, network values, version and hash helpers | Partly recorded, not yet moved. Two defects found while recording were fixed in place (`padleft`, `build_where_from_array`). |
 | 2 | Settings and logging | Settings: the statements of the eight settings functions run through ports and DBAL adapters. Logging: recorded, not yet moved. |
 | 3 | Boundary services: mail, process execution, paths, request and response | Not started. |

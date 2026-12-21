@@ -76,7 +76,8 @@ by that bootstrap.
 | `graph_xport.php` | The export controller selects the table or CSV representation and sets the response headers. The native RRDtool reader handles the graph data. |
 
 The [Symfony authentication bridge](symfony-security-authentication.md) currently
-restores remembered and Basic logins on the About routes. The graph URLs continue
+restores remembered and Basic logins on the About and spike removal routes
+(`NativeSessionRoutes::ACCOUNT_ROUTES`). The graph URLs continue
 to use the native guest bootstrap for embedded images and bookmarked graphs.
 
 ### Media latency

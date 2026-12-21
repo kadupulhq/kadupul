@@ -54,7 +54,7 @@ Run from `tests/` with the branch's locked test dependencies and a disposable
 `cacti_boost_contract` database. Supply its loopback port through `BOOST_DB_PORT`:
 
 ```sh
-BOOST_DB_PORT=<port> mise exec php@8.4.25 -- php vendor/bin/pest --configuration=phpunit-database.xml integration/ReindexRecoveryDatabaseTest.php --colors=never
+BOOST_DB_PORT=<port> mise exec php@8.4.25 -- php vendor/bin/pest --configuration=phpunit-database.xml --test-directory=. integration/ReindexRecoveryDatabaseTest.php --colors=never
 ```
 
 Supplemental Xdebug measurements use PHP 8.4.25 and 50 native scenarios. Only

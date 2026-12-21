@@ -1,4 +1,4 @@
-### This Folder includes useful scripts contributed by the community 
+### This folder is for useful scripts contributed by the community; none are included at present
 ### These scripts are not supported by the Kadupul maintainers
 
 

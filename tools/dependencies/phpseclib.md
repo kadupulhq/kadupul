@@ -1,11 +1,13 @@
 # phpseclib branch policy
 
-- Main: Composer-managed phpseclib `^4.0` (currently 4.0.2), PHP >=8.4.
-- `lts/1.2`: Composer-managed phpseclib `^3.0`, existing PHP >=8.1 support.
+- Main: Composer-managed phpseclib `^4.0`, PHP >=8.4.
+- `lts/1.2`: Composer-managed phpseclib `^4.0`, existing PHP >=8.1 support.
+
+`composer.lock` on each branch records the installed version.
 
 The installer floor and Composer platform resolution on main are both 8.4.0.
-Main now requires PHP 8.4; CI validates that floor. Do not backport this major upgrade
-or its PHP floor to LTS.
+Main now requires PHP 8.4; CI validates that floor. Do not backport that PHP floor
+to LTS.
 
 The application RSA key-generation helper uses the `phpseclib4` namespace.
 Regression tests execute that real helper in isolation, verify generation,

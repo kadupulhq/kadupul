@@ -137,5 +137,6 @@ line 29 fatal-errors. The canonical entry for the auth flow is
    == denied` heuristic with a positive assertion against
    `permission_denied.php` markup or a 30x+`Location:` header pointing at
    `auth_login.php`.
-4. **CI integration.** This README documents how to run locally; wiring into
-   `.github/workflows/` is a follow-up.
+4. **CI integration.** `.github/workflows/cli-docker-integration.yml` runs
+   `run.sh` with `CACTI_E2E_TEST_GLOB=tests/09-cli-maintenance-integration.sh`.
+   Tests 01 to 04 do not run in CI; wiring them in is a follow-up.

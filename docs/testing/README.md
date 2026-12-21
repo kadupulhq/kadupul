@@ -176,8 +176,8 @@ suite meaningful.
    response and the resulting database state. Add its exact name to
    `EXPECTED_SCENARIOS` in `harness.py` as part of the same change.
 2. To add scenarios to an existing inventory, run
-   `make test-bootstrap-golden TARGET=cacti PHP_VERSION=8.2`
-   and read the new files. Use your intended target label in place of `cacti`.
+   `make test-bootstrap-golden TARGET=kadupul PHP_VERSION=8.4`
+   and read the new files. Use your intended target label in place of `kadupul`.
    Repeat capture for every existing PHP runtime using its corresponding
    container configuration. Bootstrap permits missing entries during capture
    and writes only the current runtime; it still rejects orphaned scenarios.
@@ -207,12 +207,15 @@ reproduce exactly.
 emits a deprecation on PHP 8.1 and later, inside that function in `lib/functions.php`. The
 harness records the deprecation rather than suppressing it.
 
-Main has renamed Cacti to Kadupul in visible output, so six scenarios no longer
-match these 1.2.31 goldens: `upgrade/install`, `cli/device-help`,
-`auth/login-invalid`, `auth/missing-csrf`, `faults/database-unreachable` and
-`graphs/definition`, whose default watermark still reads Cacti. PHP diagnostic source-line moves are normalized and no longer count as
-a separate behavioral difference. The goldens stay the 1.2.31 contract, so a run
-against main reports these six until they are approved as intended changes.
+Main's committed PHP 8.4 goldens (`tests/Golden/kadupul/`) differ from the
+1.2.31 PHP 8.2 goldens (`tests/Golden/cacti-1.2.31/`) in twelve scenarios:
+`auth/login-invalid`, `auth/missing-csrf`, `cli/device-help`,
+`database/fresh-schema`, `diagnostics/application-log`,
+`faults/database-unreachable`, `faults/missing-rrd-file`, `graphs/definition`,
+`poller/device-unreachable`, `poller/rrd-failure`, `poller/run-reachable` and
+`upgrade/install`. The 1.2.31 goldens stay the historical contract, so
+`make compare` against them reports these differences until they are approved as
+intended changes.
 
 `get_request_var()` memoizes each name into the `$_CACTI_REQUEST` global. Once
 a name is read, later changes to `$_REQUEST` are ignored for the rest of the

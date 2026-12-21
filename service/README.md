@@ -19,9 +19,10 @@ There are only a few steps.  For this service here they are.
    in the application directory by default
 3. Modify the file to use the user and group that your Kadupul installation is installed
    with, on RedHat variants, it usually: apache:apache, for Debian variants,
-   its generally www-run:www
-4. Create the file /etc/sysconfig/cactid, even though it's not used today,
-   we'll keep it there for as a future path to over write certain settings
+   its generally www-data:www-data
+4. Create the file /etc/sysconfig/cactid. The unit reads it through
+   `EnvironmentFile=`, so it can hold environment settings (see
+   `KADUPUL_BOOST_SCHEDULER` below); it can otherwise be empty
 5. Install the service using 'systemctl enable cactid'
 6. Reload systemd using 'systemctl daemon-reload'
 7. Comment out the cacti crontab file or simply remove the /etc/cron.d/cacti

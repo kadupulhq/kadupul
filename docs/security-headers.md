@@ -1,8 +1,28 @@
 # Web security headers
 
-Kadupul sets its full HTTP security-header set in one place: `lib/headers_secure.php`.
+Legacy PHP pages get their HTTP security headers from `lib/headers_secure.php`.
 `include/global.php` calls `CactiSecureHeaders::emitHeaders()` once per request,
-early in the pipeline, so every authenticated page gets the same policy.
+early in the pipeline, so every authenticated legacy page gets the same policy.
+Pages served by Symfony routes get a different set, described in
+[Symfony routes](#symfony-routes). Most of this page covers the legacy set.
+
+## Symfony routes
+
+`Kadupul\Platform\Infrastructure\Symfony\SecurityHeaders` sets these headers on
+every Symfony response:
+
+| Header | Value |
+|---|---|
+| `Content-Security-Policy` | `default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'` |
+| `X-Frame-Options` | `DENY` |
+| `X-Content-Type-Options` | `nosniff` |
+| `Referrer-Policy` | `same-origin` |
+| `Strict-Transport-Security` | `max-age=31536000` (HTTPS only) |
+
+There are three exceptions: the installer keeps its own policy when it sets
+one, the report preview frame keeps its sandboxed policy and may be framed by
+the same origin, and the console home uses the legacy operator-selected policy
+when plugin compatibility content requires it.
 
 ## Session cookie in the container image
 
@@ -52,9 +72,11 @@ Host header never supplies this fallback.
 
 ## Header set
 
+Legacy pages:
+
 | Header | Value |
 |---|---|
-| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'unsafe-inline' <alternates>; style-src 'self' 'unsafe-inline' <alternates>; img-src 'self' <alternates> data: blob:; font-src 'self' <alternates>; connect-src 'self' <alternates>; frame-src 'self'; frame-ancestors 'self'; worker-src 'self' <alternates>; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self';` |
+| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'unsafe-inline' <alternates>; style-src 'self' 'unsafe-inline' <alternates>; img-src 'self' data: blob: <alternates>; font-src 'self' <alternates>; connect-src 'self' <alternates>; frame-src 'self' <alternates>; frame-ancestors 'self'; worker-src 'self' <alternates>; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self';` |
 | `X-Frame-Options` | `SAMEORIGIN` |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |

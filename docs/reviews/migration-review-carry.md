@@ -5,6 +5,20 @@
 
 Snapshot: 2026-10-02. Native GitHub review history remains authoritative. This ledger carries feedback during PR restructuring; it neither resolves original feedback nor approves merging.
 
+Note added at `44e2f7071d`: the CDEF, GPRINT, color template, aggregate template
+and device template migrations are now on main, so "pending" and "deferred" below
+describe the snapshot. File paths in the threads are from the original PR
+branches. Several landed elsewhere:
+
+| Path in this ledger | On main |
+| --- | --- |
+| `src/GraphDefinition/.../LegacyCdefEditor.php`, `Port/CdefEditor.php` | Not present; see `Application/Port/CdefStore.php` and `Infrastructure/Persistence/DbalCdefStore.php` in `src/GraphDefinition` |
+| `src/ColorTemplates/...` | `src/Graphing/` (same class names for the filters and action controller) |
+| `templates/color_templates/action.html.twig` | `templates/graphing/color_template_action.html.twig` |
+| `src/AggregateTemplate/...` | `src/Graphing/`; the criteria, item policy and Doctrine catalog classes are not present |
+| `DeviceTemplateDefinition.php`, `DeviceTemplateDefinitionController.php`, `DeviceTemplateDefinitionType.php` | `DeviceTemplateSettings.php`, `DeviceTemplateEditController.php`, `DeviceTemplateType.php` in `src/Inventory` |
+| `templates/inventory/device_templates.html.twig` | Not present; the list is `templates/administration/list.html.twig` |
+
 The intended queue is one common infrastructure PR, one batch of three to five straightforward pages, and a separate complex database concurrency PR, with at most two to three active drafts. The first page batch is About, Palette and VDEF. Color templates remain deferred to a later complex batch. Shared infrastructure: [#766](https://github.com/kadupulhq/kadupul/pull/766). Complex database integrity: [#736](https://github.com/kadupulhq/kadupul/pull/736). The three-page batch link will be recorded when published.
 
 ## Published heads and pending local checkpoints
@@ -126,6 +140,10 @@ Unthreaded review bodies and conversation findings are retained in full in the a
 ## Legacy list reachability found during #736 coverage review
 
 Status: **planned**, retained with the deferred CDEF #658 and Color template #659 migrations.
+
+At `44e2f7071d`, both pages are served by Symfony and their list templates no
+longer disable selection for in-use records. The installed acceptance evidence
+described below was not checked for this note.
 
 The current legacy lists disable their shared selection checkbox for in-use records: `cdef.php` for graph/template use and `color_templates.php` for aggregate-template use. This also blocks selection for duplication and color synchronization. Their server handlers and rendered confirmations can be exercised directly over authenticated HTTP, but those tests do not establish that the initial list action is reachable.
 
