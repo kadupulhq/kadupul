@@ -1483,8 +1483,18 @@ try {
             'place-on-tree' => 'tr_' . (int) ($options['tree_id'] ?? 0),
         ][$operation] ?? null;
         if ($actionCode !== null) {
-            snmpagent_graphs_action_bottom([$actionCode, $ids]);
-            api_plugin_hook_function('graphs_action_bottom', [$actionCode, $ids]);
+            // The change is committed: a listener that fails must not report it as failed,
+            // because a retry would apply it twice.
+            foreach ([
+                'SNMP agent' => static fn() => snmpagent_graphs_action_bottom([$actionCode, $ids]),
+                'plugin' => static fn() => api_plugin_hook_function('graphs_action_bottom', [$actionCode, $ids]),
+            ] as $listener => $notify) {
+                try {
+                    $notify();
+                } catch (Throwable $error) {
+                    cacti_log('WARNING: The ' . $listener . ' listener failed after a Graph action was saved (' . $error::class . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'GRAPH');
+                }
+            }
         }
     }
 } catch (DataInputWorkerDenied) {
