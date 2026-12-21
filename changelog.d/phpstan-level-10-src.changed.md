@@ -1,0 +1,1 @@
+- Resolve every PHPStan level 10 finding recorded in the baseline for `src/`, adding explicit types and validation at database, request and worker boundaries.
