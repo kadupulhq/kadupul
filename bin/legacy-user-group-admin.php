@@ -351,15 +351,24 @@ try {
                     $hasNextItems = true;
                     $rows = array_slice($rows, 0, $limit);
                 }
+                $graphAccess = [];
+                if ($requestedTab === 'permsg') {
+                    require_once __DIR__ . '/worker-graph-access.php';
+                    $graphAccess = \Kadupul\LegacyWorker\group_graph_access($id, array_map(static fn(array $pr): int => (int) $pr['id'], $rows));
+                }
                 foreach ($rows as $pr) {
                     $hasException = $pr['exception_id'] !== null;
                     $granted = $policyValue === 1 ? !$hasException : $hasException;
+                    $access = $requestedTab === 'permsg'
+                        ? $graphAccess[(int) $pr['id']] ?? ['effective' => __('Unknown'), 'reason' => '']
+                        : ['effective' => $granted ? __('Granted') : __('Restricted'), 'reason' => ''];
                     $permissionItems[] = [
                         'id' => (int) $pr['id'],
                         'name' => (string) ($pr['name'] ?? ''),
                         'detail' => (string) ($pr['detail'] ?? ''),
                         'associated' => $hasException,
-                        'effective' => $granted ? __('Granted') : __('Restricted'),
+                        'effective' => $access['effective'],
+                        'reason' => $access['reason'],
                     ];
                 }
             }
