@@ -303,7 +303,10 @@ if ($scenario === 'report-branches') {
 }
 
 if ($scenario === 'new-graphs-return') {
-    require $root . '/lib/html_graph.php';
+    // Only the form helpers: the library's own save is replaced by the stub below.
+    foreach (array('html_graph_new_graphs', 'html_graph_custom_data') as $name) {
+        eval(test_php_function_source(file_get_contents($root . '/lib/html_graph.php'), $name));
+    }
     function top_header() {}
     function bottom_footer() {}
     function form_hidden_box(...$args) {}
