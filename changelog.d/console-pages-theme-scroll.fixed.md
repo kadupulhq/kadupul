@@ -1,2 +1,2 @@
-- Console pages served by Symfony are visible in the Midwinter theme, and long
-  pages scroll in the Modern, Dark and Sunrise themes.
+- Console pages served by Symfony are visible in the Midwinter theme. In every
+  theme, long pages and wide tables scroll, and long pages print in full.

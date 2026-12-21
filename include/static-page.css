@@ -15,4 +15,24 @@ body {
 
 .cactiConsoleContentArea {
     height: auto;
+    overflow-x: auto !important;
+}
+
+/* Midwinter lays its menu over the page here, and only its script can close it. */
+@media (max-width: 600px) {
+    .cactiConsoleNavigationArea {
+        position: static;
+        height: auto;
+    }
+}
+
+/* A scrolling pane prints as one page. */
+@media print {
+    html,
+    body,
+    .cactiContent,
+    .cactiConsoleContentArea {
+        height: auto !important;
+        overflow: visible !important;
+    }
 }
