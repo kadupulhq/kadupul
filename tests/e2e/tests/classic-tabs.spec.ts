@@ -8,7 +8,7 @@ import { test, expect, type Page } from '@playwright/test';
 /*
  * The classic theme's top tabs used to be GIF and GD-drawn images of their
  * labels. They are now text links styled by include/themes/classic/main.css.
- * The admin's theme is switched through the profile page's own AJAX call and
+ * The admin's theme is switched through the profile page's own form and
  * put back afterwards so the other specs keep their theme.
  */
 
@@ -24,7 +24,7 @@ async function setTheme(page: Page, theme: string): Promise<void> {
     await page.goto('/auth_profile.php?action=edit');
     await page.locator('#setting-selected_theme').selectOption(theme);
     await page.locator('#account-profile-save').click();
-    await expect(page.locator('[role="status"]')).toBeVisible();
+    await expect(page.getByText('Profile settings saved.', { exact: true })).toBeVisible();
 }
 
 async function focusFirstTab(page: Page): Promise<string | null> {
@@ -83,4 +83,18 @@ test.describe('classic theme top tabs', () => {
             expect(outline).toBe('solid 2px');
         }
     });
+});
+
+test('logout everywhere ends the session on a login page', async ({ page }) => {
+    await loginAsAdmin(page);
+    await page.goto('/auth_profile.php?action=edit');
+    const [response] = await Promise.all([
+        page.waitForResponse((r) => r.url().endsWith('/account/profile/logout-everywhere')),
+        page.locator('#logout-everywhere').click(),
+    ]);
+    expect(response.status()).toBe(303);
+    await expect(page.locator('input[name="login_username"]')).toBeVisible();
+
+    await page.goto('/index.php');
+    await expect(page.locator('input[name="login_username"]')).toBeVisible();
 });

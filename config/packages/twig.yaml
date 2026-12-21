@@ -3,5 +3,3 @@ twig:
     strict_variables: '%kernel.debug%'
     globals:
         assets_enabled: '%kadupul.assets.enabled%'
-        # The two-factor page has a route only where the session firewall is on.
-        session_firewall: '%kadupul.security.session_firewall%'

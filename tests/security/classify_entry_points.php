@@ -2657,7 +2657,7 @@ const VOTER_ROUTE_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Controller/TemplateExportController.php' => '51a06000fbfd7677e50e9cefff0e9ea5fc34f6bb5c930cd04f76f71c4e71837f',
     'src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php' => '2ac1e93ccdd3f738718bf4342985ce720060c24bb23282838a1958f49b4d3275',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyTemplateExchangeController.php' => '664cdfd91e50ae6cbdbd700bb910a51fc5c0dc8396cd64ecd7ad0568db3bcc86',
-    'src/IdentityAccess/Infrastructure/Symfony/Controller/AccountProfileController.php' => 'bdc8f0b7eb241ff947bfc2f1617b4aac2eaba3b7449a3966f9790be7e21de9ca',
+    'src/IdentityAccess/Infrastructure/Symfony/Controller/AccountProfileController.php' => '2fec5981b48c5db6dafd462083bf7e4e29b32b987959e7e32e79c0e20ac1c2ea',
     'src/IdentityAccess/Infrastructure/Symfony/Controller/LegacyAccountProfileController.php' => '0675397d413a6e2ce1b5e4446ceb74581e931e5364c4501530168f521125a3b5',
 ];
 

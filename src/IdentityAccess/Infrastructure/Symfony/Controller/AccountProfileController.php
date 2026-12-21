@@ -33,6 +33,15 @@ final readonly class AccountProfileController
     private const string DOMAIN = 'account_profile';
     private const string UNAVAILABLE = 'Account profile is temporarily unavailable. Reload before retrying.';
 
+    /**
+     * The login and second factor routes exist only while the session firewall is on
+     * (config/routes/identity_access_security.yaml).
+     */
+    public function __construct(
+        #[Autowire(param: 'kadupul.security.session_firewall')]
+        private bool $sessionFirewall,
+    ) {}
+
     #[Route('/account/profile', name: 'account_profile', methods: ['GET', 'HEAD', 'POST'])]
     #[IsGranted('KADUPUL_REALM_20')]
     public function edit(
@@ -124,6 +133,7 @@ final readonly class AccountProfileController
 
         return new Response($request->isMethod('HEAD') ? '' : $twig->render('identity_access/account_profile.html.twig', [
             'state' => $state,
+            'two_factor_available' => $this->sessionFirewall,
             'full_name' => $submittedFullName,
             'email_address' => $submittedEmail,
             'submitted_settings' => $submittedSettings,
@@ -188,10 +198,8 @@ final readonly class AccountProfileController
         AccountProfileGateway $gateway,
         CsrfTokenManagerInterface $csrf,
         UrlGeneratorInterface $urls,
-        TranslatorInterface $translator,
         InstallationPaths $paths,
-        #[Autowire(param: 'kadupul.security.session_firewall')]
-        bool $sessionFirewall,
+        TranslatorInterface $translator,
     ): Response {
         if ($user === null) {
             return $this->text('Access denied.', 401, $translator);
@@ -206,8 +214,11 @@ final readonly class AccountProfileController
             return new Response($translator->trans('Logout Everywhere could not be completed. Try again.', [], self::DOMAIN), 503, self::HEADERS + ['Retry-After' => '30']);
         }
 
-        // The Symfony sign-in page has a route only where the session firewall is on.
-        return new RedirectResponse($sessionFirewall ? $urls->generate(LocalLoginAuthenticator::ROUTE) : $paths->path('login.php'), 303, self::HEADERS);
+        return new RedirectResponse(
+            $this->sessionFirewall ? $urls->generate(LocalLoginAuthenticator::ROUTE) : $paths->path('login.php'),
+            303,
+            self::HEADERS,
+        );
     }
 
     private function text(string $message, int $status, TranslatorInterface $translator): Response
