@@ -442,8 +442,15 @@ RESTORE = [
     f'DROP TABLE IF EXISTS {IDS}',
     'DROP TABLE IF EXISTS `' + HOSTILE.replace('`', '``') + '`',
 ]
+# cacti.sql ships this column bigint, to match graph_tree_items.id. The frozen
+# original rewrites every known column that is not int unsigned, so it would
+# narrow this one and count a table the shim leaves alone. Parity therefore
+# starts from the int shape the original was written for; the shipped shape is
+# checked against the shim alone.
+SHIPPED = "ALTER TABLE settings_tree MODIFY graph_tree_item_id bigint(20) unsigned NOT NULL DEFAULT '0'"
+RESTORE.append("ALTER TABLE settings_tree MODIFY graph_tree_item_id int(10) unsigned NOT NULL DEFAULT '0'")
 # Tables the cases change, whose SHOW CREATE TABLE joins the snapshot.
-CHANGED = ['graph_tree_items', IDS, 'poller_output', 'rrdcheck']
+CHANGED = ['graph_tree_items', IDS, 'poller_output', 'rrdcheck', 'settings_tree']
 # The original appended these columns to the last named table's statement,
 # which failed; the shim gives each table its own statement, as
 # install/upgrades/1_2_17.php does. Stdout is the same; only these differ.
@@ -526,6 +533,7 @@ def verify_widen(harness, check, admin):
         verify_widen_shim_only(harness, check, admin)
     finally:
         restore(harness)
+        harness.sql(SHIPPED + ';')
     check(widen_schema(harness) == fresh, 'widen scenarios leave the schema as they found it')
 
 
@@ -534,6 +542,12 @@ def column(harness, table, name):
 
 
 def verify_widen_shim_only(harness, check, admin):
+    restore(harness)
+    harness.sql(SHIPPED + ';')
+    shipped = widen_schema(harness)
+    result = run(harness, WIDEN_SHIM, [])
+    check(result['exit'] == 0 and result['stdout'].endswith('NOTE: Column widths adjusted on 0 Tables!\n')
+          and widen_schema(harness) == shipped, 'widen leaves the shipped schema unchanged')
     restore(harness)
     harness.sql("ALTER TABLE graph_tree_items MODIFY local_graph_id bigint(20) unsigned NOT NULL DEFAULT '0';")
     run(harness, WIDEN_SHIM, [])
