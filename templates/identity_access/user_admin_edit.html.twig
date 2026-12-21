@@ -263,7 +263,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <td>{{ item.name }}</td>
                     <td>{{ item.id }}</td>
                     <td>{{ item.detail }}</td>
-                    <td>{{ item.effective }}</td>
+                    <td>{% if item.reason|default('') != '' %}<details><summary>{{ item.effective }}</summary>{{ item.reason }}</details>{% else %}{{ item.effective }}{% endif %}</td>
                 </tr>
                 {% else %}
                 <tr><td colspan="5">{{ 'No matching records found.'|trans }}</td></tr>

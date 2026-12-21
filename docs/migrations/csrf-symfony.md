@@ -51,6 +51,9 @@ Rules:
   session is open, and the token storage would start one with PHP's defaults
   rather than the legacy cookie settings, so kernel pages use Symfony Forms or
   a stateless token ID instead.
+- A plugin's own profile tab is a `srcdoc` frame that carries the page token in
+  its own `<meta name="csrf-token">`. Such a frame has no origin in its
+  location, so `include/csrf.js` compares targets with `window.origin`.
 - The token changes whenever a sign-in changes the session ID, through either
   `cacti_session_regenerate()` or the authentication transition session used
   by remember-me, Basic and guest sign-ins.

@@ -8216,6 +8216,7 @@ msgstr "Kò sí Àwọn Ohun tí ó bá òfin yìí mu."
 msgid "Type"
 msgstr "Irú"
 
+#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
 #: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
 #: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
 #: lib/rrd.php lib/spikekill.php

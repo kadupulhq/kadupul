@@ -22,6 +22,7 @@ use Kadupul\IdentityAccess\Domain\AccountProfileState;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyAccountProfileGateway;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\ReadOnlyDatabaseSessionHandler;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\SharedSession;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Controller\AccountProfileController;
 use Kadupul\Kernel;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
@@ -43,6 +44,7 @@ final class AccountProfileRoutesTest extends TestCase
     private bool $hasRealm20 = true;
     private bool $logoutResult = true;
     private ?string $preferredLocale = null;
+    private string $urlPath = '/';
     /** @var list<array{int, string, string, string, array<string, string>}> */
     private array $saves = [];
     /** @var list<array{int, string, string}> */
@@ -162,7 +164,7 @@ final class AccountProfileRoutesTest extends TestCase
         $container->set(LocalePreference::class, $localePref);
 
         $configuration = $this->createStub(LegacyConfiguration::class);
-        $configuration->method('values')->willReturn(['collector_id' => 1, 'url_path' => '/']);
+        $configuration->method('values')->willReturnCallback(fn(): array => ['collector_id' => 1, 'url_path' => $this->urlPath]);
         $container->set(LegacyConfiguration::class, $configuration);
     }
 
@@ -272,9 +274,22 @@ final class AccountProfileRoutesTest extends TestCase
         self::assertSame(PHP_SESSION_NONE, session_status());
         self::assertSame([], $pluginTab->headers->getCookies());
         $pluginHtml = (string) $pluginTab->getContent();
-        self::assertStringContainsString('Plugin Settings', $pluginHtml);
-        self::assertSame(1, preg_match('/<meta name="csrf-token" content="([^"]+)"/', $pluginHtml, $metaMatch));
-        $pageToken = $metaMatch[1];
+        $page = new \DOMDocument();
+        @$page->loadHTML($pluginHtml);
+        $frame = $page->getElementById('profile-plugin-tab');
+        self::assertInstanceOf(\DOMElement::class, $frame);
+        self::assertSame('Notifications', $frame->getAttribute('title'));
+        self::assertSame(0, (new \DOMXPath($page))->query('//div[@class="plugin-tab"]')->length, 'The markup belongs to the frame only.');
+        self::assertStringContainsString('<body><div class="plugin-tab">Plugin Settings</div></body>', $frame->getAttribute('srcdoc'));
+        $tab = new \DOMDocument();
+        @$tab->loadHTML($frame->getAttribute('srcdoc'));
+        $inTab = new \DOMXPath($tab);
+        self::assertSame('/', $inTab->evaluate('string(//head/base/@href)'));
+        self::assertSame('_top', $inTab->evaluate('string(//head/base/@target)'));
+        // Compiled assets carry a digest in the file name.
+        self::assertMatchesRegularExpression('~/include/csrf(?:-[\w-]+)?\.js(?:\?|\z)~', $inTab->evaluate('string(//head/script/@src)'));
+        self::assertMatchesRegularExpression('~/include/themes/[a-z-]+/main(?:-[\w-]+)?\.css(?:\?|\z)~', $inTab->evaluate('string(//head/link[@rel="stylesheet"]/@href)'));
+        $pageToken = $inTab->evaluate('string(//head/meta[@name="csrf-token"]/@content)');
         self::assertSame('worker-minted-page-csrf-token', $pageToken);
 
         self::assertSame(403, $this->request('POST', '/account/profile/legacy?tab=general&action=update_data', [
@@ -299,6 +314,20 @@ final class AccountProfileRoutesTest extends TestCase
         $fr = $this->request('GET', '/account/profile', [], ['Cacti' => 'test-session-cookie-value-123456']);
         self::assertSame(200, $fr->getStatusCode());
         self::assertStringContainsString('Modifier le profil', (string) $fr->getContent());
+    }
+
+    public function testWithoutTheSessionFirewallOnlyRegisteredPagesAreLinked(): void
+    {
+        $this->urlPath = '/monitoring/';
+        $this->kernel->getContainer()->get('test.service_container')->set(AccountProfileController::class, new AccountProfileController(false));
+
+        $html = (string) $this->request('GET', '/account/profile')->getContent();
+        self::assertStringNotContainsString('two-factor', $html);
+        $loggedOut = $this->request('POST', '/account/profile/logout-everywhere', [
+            '_token' => $this->extractHiddenToken($html, '/account/profile/logout-everywhere'),
+        ]);
+        self::assertSame(303, $loggedOut->getStatusCode());
+        self::assertSame('/monitoring/login.php', $loggedOut->headers->get('Location'));
     }
 
     #[RunInSeparateProcess]

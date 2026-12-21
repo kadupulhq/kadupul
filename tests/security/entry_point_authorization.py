@@ -77,6 +77,13 @@ OPT_IN_SERVED = '.well-known/kadupul-entry-canary.txt'
 DENIED_EXTRA = ('docs/kadupul-entry-canary.html', 'include/Config.php', 'include/.config.php.swp',
                 'include/vendor/entry-canary/kadupul-entry-canary.txt', 'include/vendor/entry-canary/kadupul-entry-canary.php.css')
 
+# Lists and create forms the administrator must reach.
+ADMITTED_PAGES = ('app.php/account/profile',
+                  'app.php/administration/users/new', 'app.php/administration/user-groups/new', 'app.php/administration/domains/new',
+                  'app.php/graphing/aggregates', 'app.php/graphing/create', 'app.php/graphing/data-sources', 'app.php/graphing/data-sources/new',
+                  'app.php/graphing/graphs', 'app.php/graphing/graphs/new', 'app.php/graphing/graphs/items/data-sources',
+                  'app.php/graphing/trees/available/{kind}', 'app.php/templates/data-sources/new', 'app.php/templates/graphs/items/data-sources')
+
 # CLI tools with no bootstrap of their own, so a request reaches their guard.
 CLI_TOOLS = ('script_server.php',)
 
@@ -214,8 +221,8 @@ def has_feature_realm(entry):
               'color_templates_items.php', 'aggregate_templates.php', 'host_templates.php',
               'color.php', 'links.php', 'data_input.php', 'rrdcheck.php', 'data_source_profiles.php', 'graph_templates_inputs.php',
               'templates_export.php', 'templates_import.php', 'package_import.php',
-              'data_queries.php', 'data_debug.php', 'rrdcleaner.php', 'spikekill.php'}
-    prefixes = ('queue-inspection', 'graph-presentation', 'collection-references', 'function-references',
+              'data_queries.php', 'data_debug.php', 'rrdcleaner.php', 'spikekill.php', 'auth_profile.php'}
+    prefixes = ('account/profile', 'queue-inspection', 'graph-presentation', 'collection-references', 'function-references',
                 'template-dependencies', 'references', 'operations', 'report-plugin', 'usage',
                 'configuration', 'template-details', 'relationships', 'graphing/gprint-presets',
                 'graph-definitions/vdefs',
@@ -330,6 +337,10 @@ def route_fixtures(rig, rows, ids):
         # Disabled, so the sweep never adds items to a tree from it.
         rule = int(rig.sql("INSERT INTO automation_tree_rules (name,tree_id,tree_item_id,leaf_type,host_grouping_type,enabled) SELECT 'entry-sweep',MIN(id),0,2,1,'' FROM graph_tree; SELECT LAST_INSERT_ID()").strip())
         ids['automation/tree-rules'] = {'id': rule}
+        if present('automation/tree-rules/{id}/criteria/'):
+            # The sampler probes the first kind, object, whose criteria are rule_type 3.
+            item = int(rig.sql(f"INSERT INTO automation_match_rule_items (rule_id,rule_type,sequence,operation,field,operator,pattern) VALUES ({rule},3,1,0,'ht.name',1,'entry-sweep'); SELECT LAST_INSERT_ID()").strip())
+            ids['automation/tree-rules']['item'] = item
     if present('automation/snmp-options/'):
         snmp = int(rig.sql("INSERT INTO automation_snmp (name) VALUES ('entry-sweep'); SELECT LAST_INSERT_ID()").strip())
         entry = int(rig.sql("INSERT INTO automation_snmp_items (snmp_id,sequence,snmp_version,snmp_community) VALUES (%d,1,2,'entry-sweep'); SELECT LAST_INSERT_ID()" % snmp).strip())
@@ -393,6 +404,36 @@ def route_fixtures(rig, rows, ids):
         ids['data-collection/collectors'] = {'id': int(collector)}
     if present('graphing/trees/'):
         ids['graphing/trees'] = {'id': int(rig.sql('SELECT MIN(id) FROM graph_tree').strip())}
+    if present('graphing/graphs/{id}'):
+        # An untemplated graph with one item, so the item routes name a real child.
+        graph = int(rig.sql("INSERT INTO graph_local (host_id) VALUES (%d); SET @entry_graph = LAST_INSERT_ID(); INSERT INTO graph_templates_graph (local_graph_id,title,title_cache) VALUES (@entry_graph,'entry-sweep','entry-sweep'); SELECT @entry_graph" % ids['devices']).strip())
+        item = int(rig.sql(f"INSERT INTO graph_templates_item (local_graph_id,graph_type_id,text_format,sequence) VALUES ({graph},1,'entry-sweep',1); SELECT LAST_INSERT_ID()").strip())
+        ids['graphing/graphs'] = {'id': graph, 'item': item}
+    if present('graphing/data-sources/{id}'):
+        # An inactive data source with one item: nothing polls it.
+        source = int(rig.sql("INSERT INTO data_local (host_id) VALUES (%d); SET @entry_source = LAST_INSERT_ID(); INSERT INTO data_template_data (local_data_id,name,name_cache,active) VALUES (@entry_source,'entry-sweep','entry-sweep',''); SELECT @entry_source" % ids['devices']).strip())
+        item = int(rig.sql(f"INSERT INTO data_template_rrd (local_data_id,data_source_name,data_source_type_id) VALUES ({source},'entry_sweep',1); SELECT LAST_INSERT_ID()").strip())
+        ids['graphing/data-sources'] = {'id': source, 'rrdId': item}
+    if present('graphing/aggregates/{id}'):
+        # The route names the aggregate by its local graph, not by its aggregate_graphs row.
+        graph = int(rig.sql("INSERT INTO graph_local (host_id) VALUES (0); SET @entry_graph = LAST_INSERT_ID(); INSERT INTO graph_templates_graph (local_graph_id,title,title_cache) VALUES (@entry_graph,'entry-sweep-aggregate','entry-sweep-aggregate'); INSERT INTO aggregate_graphs (aggregate_template_id,local_graph_id,title_format,graph_template_id,gprint_prefix,graph_type,total,total_type,total_prefix,order_type,user_id) SELECT 0,@entry_graph,'entry-sweep-aggregate',MIN(id),'',1,0,1,'',0,1 FROM graph_templates; SELECT @entry_graph").strip())
+        ids['graphing/aggregates'] = {'id': graph}
+    if present('templates/data-sources/{id}'):
+        # A seeded data template and one of its items.
+        parent, child = map(int, rig.sql('SELECT data_template_id,id FROM data_template_rrd WHERE local_data_id=0 AND data_template_id>0 ORDER BY id LIMIT 1').split())
+        ids['templates/data-sources'] = {'id': parent, 'item': child}
+    if present('administration/domains/{id}'):
+        # Disabled, so the login form never offers it.
+        domain = int(rig.sql("INSERT INTO user_domains (domain_name,type,enabled) VALUES ('entry-sweep',1,''); SELECT LAST_INSERT_ID()").strip())
+        rig.sql("INSERT INTO user_domains_ldap (domain_id,server,port,port_ssl,proto_version,encryption,referrals,mode,dn,group_require,group_dn,group_attrib,group_member_type,search_base,search_filter,specific_dn,specific_password) VALUES (%d,'sweep.invalid',389,636,3,0,0,0,'','','','',1,'','','','')" % domain)
+        ids['administration/domains'] = {'id': domain}
+    if present('administration/user-groups/{id}'):
+        # A disabled group without members or grants.
+        group = int(rig.sql("INSERT INTO user_auth_group (name,description,enabled) VALUES ('entry-sweep-admin','',''); SELECT LAST_INSERT_ID()").strip())
+        ids['administration/user-groups'] = {'id': group}
+    if present('administration/users/{id}'):
+        # The built-in guest account: neither the signed-in administrator nor a sweep caller.
+        ids['administration/users'] = {'id': int(rig.sql("SELECT id FROM user_auth WHERE username = 'guest'").strip())}
     if present('graphing/colors'):
         ids['graphing/colors'] = {'id': int(rig.sql('SELECT MIN(id) FROM colors').strip())}
     if present('links'):
@@ -770,13 +811,13 @@ def main():
         if rig.sql("SELECT COUNT(*) FROM user_auth_realm r JOIN user_auth u ON u.id = r.user_id WHERE u.username = 'entry-norealm'").strip() != '0':
             raise RuntimeError('entry-norealm still holds a realm')
         # Legacy revocation first clears cached permissions with a bounded
-        # reload marker. Prime that cache and require the actual denied page;
-        # migrated About no longer performs this legacy transition for us.
-        refreshed = norealm.request('auth_profile.php')
+        # reload marker. Prime that cache and require the actual denied page.
+        # Only a page still served natively performs this transition.
+        refreshed = norealm.request('graph_view.php')
         if re.fullmatch(r'\s*<span style="display:none;">cactiRedirect</span>\s*', refreshed['body']):
-            refreshed = norealm.request('auth_profile.php')
-        if refusal(refreshed) is None:
-            raise RuntimeError('Revoked account profile was not refused after cache refresh')
+            refreshed = norealm.request('graph_view.php')
+        if refusal(refreshed) != 'permission-denied':
+            raise RuntimeError('Revoked graph view was not refused after cache refresh')
         console.login('entry-console', PASSWORD)
         admin = Client(base)
         admin.login('admin', 'behavior-admin')
@@ -796,6 +837,11 @@ def main():
             if entry.startswith('app.php/') and re.search(r'\{(?:id|\w+Id|field)(?:<[^>]+>)?\}', entry) and 'GET' in detail.split(';')[0]:
                 url = sample(entry, detail, ids)
                 controls.append(('admin ' + url, admin.request(url), lambda r, url=url: admitted(admin, url, r)))
+        # Pages without a row to name; the realm is the only thing that decides them.
+        for entry, _, detail in rows:
+            if entry in ADMITTED_PAGES:
+                url = sample(entry, detail, ids)
+                controls.append(('admin ' + url, admin.request(url), lambda r: r['status'] == 200 and refusal(r) is None))
         for label, response, test in controls:
             if not test(response):
                 failures.append('control %s: expected admission, got HTTP %d' % (label, response['status']))

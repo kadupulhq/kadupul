@@ -8224,6 +8224,7 @@ msgstr "Neexistují žádné objekty, které by tomuto pravidlu odpovídaly."
 msgid "Type"
 msgstr "Typ"
 
+#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
 #: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
 #: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
 #: lib/rrd.php lib/spikekill.php

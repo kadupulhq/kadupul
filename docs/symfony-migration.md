@@ -380,8 +380,9 @@ mise exec -- php -S 127.0.0.1:8080 -t public public/index.php
 The bootstrap defaults to `APP_ENV=prod` and `APP_DEBUG=0`. Supply configuration
 through the process environment; it does not read `.env` files. Configure a
 deployment-specific `APP_SECRET` before enabling features that use it. There is
-no committed application secret. Only `public/` may be exposed by a Symfony
-web-server configuration; the existing legacy deployment is not reconfigured.
+no committed application secret. The repository root is still the web root, so
+apply the deny rules described above; a web server that serves only Symfony
+routes should expose only `public/`.
 
 ## Compiled browser assets
 
@@ -3204,7 +3205,8 @@ console access and the Graph Templates realm (10) before any template is read.
 A save locks the template and input, checks the form revision, confirms that
 every item is a template item of the same template, pushes values out to
 existing graphs, and rewrites the item set in one audited transaction on the
-primary collector. Graph template and graph item editing stay in PHP. Scope,
+primary collector. Graph template and graph item editing moved separately and
+have their own sections. Scope,
 outcome codes, behaviour differences and rollback are in
 [graph item inputs](migrations/graph-template-inputs.md).
 
@@ -3672,7 +3674,7 @@ only for `ok`; a secondary collector refuses it.
   `graph_template_validate_graph_params()` in `lib/template.php`, which the old
   page and the worker both call, so the rules of the 30 fields have one
   implementation and the characterization suite
-  (`GraphTemplateWriterDatabaseTest`) still passes unchanged. The push-out is the
+  (`GraphTemplateWriterDatabaseTest`, since removed with the page) passed unchanged. The push-out is the
   library function, run in the same transaction: a failure rolls the save back. An
   unchanged title is pushed out without rebuilding the title caches, and a save
   that changes nothing still pushes the template out, as the page did.
@@ -3801,16 +3803,10 @@ Intentional differences from the old page, each pinned by a test:
 - A form opened before another save changed the template or its graph row is a
   409 (the revision covers both); the old page saved over it.
 
-Items are added and edited on the PHP item editor, which this page links to; moving
-and removing an item are POST actions of `graph_templates_items.php` that the old
-editor drew on its item list and that this page does not draw; they stay unreachable
-from the interface once the shim forwards the old editor, until a slice moves them.
-
-The old `graph_templates.php?action=template_edit` page still draws its editor and
-is still the target of redirects in the item editor, the graph item input pages and
-other legacy code; its save is refused (409). The shim slice that follows forwards
-that action to the new editor, so this change and the shim should merge together,
-back to back, as the aggregate template editor and its shim do.
+Items are added, edited, moved and removed on Symfony routes under
+`/templates/graphs/{id}/items`. `graph_templates.php` and
+`graph_templates_items.php` only forward: old editor links open the new pages, and
+an old item move, removal or template save answers 409 and writes nothing.
 
 Rollback: revert restores the PHP editor; rows written by either path stay valid.
 

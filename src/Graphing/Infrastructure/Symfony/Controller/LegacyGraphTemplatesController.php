@@ -26,7 +26,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * Compatibility endpoint behind the graph_templates.php shim. It maps the old list, editor
  * and graph item input links to the current routes and never replays a mutation: a posted
  * form gets 409 and a changing action given in the URL 405. The graph item editor
- * (graph_templates_items.php) is not forwarded; it is its own page.
+ * (graph_templates_items.php) has its own compatibility endpoint.
  */
 final readonly class LegacyGraphTemplatesController
 {
