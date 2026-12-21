@@ -8,7 +8,7 @@ This is the `lts/1.2` branch, which tracks the 1.2 series and keeps its
 formatting, database schema and plugin API. `main` carries the Symfony
 migration and requires a newer PHP.
 
-[Documentation](https://kadupulhq.github.io/website/) · [Issue tracker](https://github.com/kadupulhq/kadupul/issues) · [Discussions](https://github.com/kadupulhq/kadupul/discussions)
+[Documentation](docs/README.md) · [Issue tracker](https://github.com/kadupulhq/kadupul/issues) · [Discussions](https://github.com/kadupulhq/kadupul/discussions)
 
 ## Requirements
 
@@ -70,22 +70,68 @@ these dependencies into its archive.
 Schema changes are committed to `cacti.sql`, used for new installations, and to
 the installer upgrade path, used for existing ones. A source checkout does not
 change its version number between releases, so the upgrade may not run on its
-own. If you see errors about missing tables or columns, force the upgrade:
+own. If you see errors about missing tables or columns, back up the database and
+force the upgrade from the version you are upgrading *from*:
 
 ```sh
-sudo -u cacti php -q cli/upgrade_database.php --forcever=`cat include/cacti_version`
+sudo -u cacti php -q cli/upgrade_database.php --forcever='<version you are upgrading from>'
 ```
 
-Or set the version in the database directly, to the version you are upgrading
-*from*. Replace the placeholder with that version: naming a different one makes
-the installer replay migrations from the wrong point, which on an existing
-database can fail part way or change data it should not touch.
+On a remote collector, add `--local`. Without it the script acts on the main
+database. If it then reports that the poller queue must use InnoDB, run
+`--migrate-poller-queue --local` first.
+
+Do not pass the version in `include/cacti_version`. That is the version you are
+upgrading to, and the script then reports that the database is up to date and
+changes nothing. If the database already reports that version, pass the previous
+release instead: `1.2.32` when `include/cacti_version` is `1.2.33`. Naming a different version makes the script replay migrations
+from the wrong point, which on an existing database can fail part way or change
+data it should not touch.
+
+Or set the same version in the database directly and run the installer:
 
 ```sql
 update version set cacti = '<version you are upgrading from>';
 ```
 
 Upgrading from a pre-1.x release requires the upgrade script above.
+
+### Upgrading from 1.2.31 or earlier
+
+Both the web installer and `cli/upgrade_database.php` refuse to start until the
+RRD storage and poller queue checks pass. In this order:
+
+1. Stop polling and discovery on every collector, then back up the main
+   database, each remote collector's own database, the RRD files and
+   `include/config.php`.
+2. Deploy the new code and run the `composer install` command above.
+3. Enable PHP's POSIX extension for both CLI and web PHP. If the web server and
+   the poller use different accounts, or the RRD directory is group-writable,
+   configure the trusted accounts first
+   ([details](docs/testing/spikekill-safety.md)).
+4. Convert the poller queue to InnoDB. This keeps queued samples:
+
+   ```sh
+   sudo -u cacti php -q cli/upgrade_database.php --migrate-poller-queue
+   ```
+
+5. Run the upgrade on the primary, in the web installer or with:
+
+   ```sh
+   sudo -u cacti php -q cli/upgrade_database.php
+   ```
+
+6. Then, on every remote collector, repeat steps 2 and 3 and run both commands
+   with `--local`. Without it they act on the main database and leave the
+   collector's own database unchanged:
+
+   ```sh
+   sudo -u cacti php -q cli/upgrade_database.php --migrate-poller-queue --local
+   sudo -u cacti php -q cli/upgrade_database.php --local
+   ```
+
+7. Restart polling and discovery only when every collector is upgraded
+   ([details](docs/testing/automation-discovery-recovery.md)).
 
 Recommended MySQL and MariaDB settings are printed at upgrade time; apply the
 ones the installer reports for your instance rather than copying a fixed list.
@@ -196,10 +242,8 @@ Most RRDtool graphing abilities are supported.
 
 ## Documentation
 
-- [Getting started](https://kadupulhq.github.io/website/start/what-kadupul-is/)
-- [Installation](https://kadupulhq.github.io/website/start/install/)
-- [Documentation map](https://kadupulhq.github.io/website/map/)
-- [Compatibility](https://kadupulhq.github.io/website/project/compatibility-with-cacti/)
+See the [documentation index](docs/README.md). There is no published
+documentation site yet.
 
 ## Contributing
 
@@ -212,7 +256,6 @@ before opening a pull request, and report vulnerabilities through
 
 [GPL-2.0-or-later](LICENSE) for code inherited from Cacti; files added by this
 project are GPL-3.0-or-later. Dependencies retain their own license terms.
-See the [licensing documentation](https://kadupulhq.github.io/website/project/license/).
 
 -----------------------------------------------------------------------------
 Copyright (c) 2004-2026 - The Cacti Group, Inc.
