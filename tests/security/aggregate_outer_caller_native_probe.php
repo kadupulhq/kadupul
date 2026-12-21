@@ -107,7 +107,12 @@ function saveAggregateGraph(PDO $database, int $localGraphId, array $payload): ?
         if ($owned) {
             $database->beginTransaction();
         }
-        aggregateGraphWorkerSave($database, $localGraphId, $payload);
+        aggregateGraphWorkerSave($database, $localGraphId, $payload, $GLOBALS['struct_graph'], [
+            'graph_type' => $GLOBALS['agg_graph_types'],
+            'total' => $GLOBALS['agg_totals'],
+            'total_type' => $GLOBALS['agg_totals_type'],
+            'order_type' => $GLOBALS['agg_order_types'],
+        ]);
         if ($owned) {
             $database->commit();
         }

@@ -272,12 +272,12 @@ function aggregateGraphWorkerTreeBranches(PDO $db, int $treeId): array
  * The editor's save, inside the transaction the caller began and commits.
  *
  * @param array<mixed> $payload
+ * @param array<string, array<mixed>> $structGraph the legacy graph configuration definitions
+ * @param array<string, array<int, string>> $offered values the editor offers for graph_type, total, total_type and order_type
  * @return array{id: int, changed: bool}
  */
-function aggregateGraphWorkerSave(PDO $db, int $id, array $payload): array
+function aggregateGraphWorkerSave(PDO $db, int $id, array $payload, array $structGraph, array $offered): array
 {
-    global $agg_graph_types, $agg_totals, $agg_totals_type, $agg_order_types, $struct_graph;
-
     if ($id < 1) {
         throw new AggregateTemplateNotFound('Aggregate Graph not found.');
     }
@@ -303,12 +303,12 @@ function aggregateGraphWorkerSave(PDO $db, int $id, array $payload): array
     $newData = [];
     $parametersSubmitted = false;
     if (!$propagate) {
-        foreach (['graph_type' => [$edit->graphType, $agg_graph_types], 'total' => [$edit->total, $agg_totals], 'total_type' => [$edit->totalType, $agg_totals_type], 'order_type' => [$edit->orderType, $agg_order_types]] as $field => [$value, $offered]) {
-            if (!array_key_exists($value, $offered) && (int) ($aginfo[$field] ?? -1) !== $value) {
+        foreach (['graph_type' => $edit->graphType, 'total' => $edit->total, 'total_type' => $edit->totalType, 'order_type' => $edit->orderType] as $field => $value) {
+            if (!array_key_exists($value, $offered[$field]) && (int) ($aginfo[$field] ?? -1) !== $value) {
                 throw new AggregateTemplateRejected('Choose one of the offered values.', [], $field);
             }
         }
-        $fields = graph_parameter_fields($db, $struct_graph, 'graph_templates_graph', ['title']);
+        $fields = graph_parameter_fields($db, $structGraph, 'graph_templates_graph', ['title']);
         $lengths = $db->query("SELECT COLUMN_NAME, CHARACTER_MAXIMUM_LENGTH FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'graph_templates_graph' AND CHARACTER_MAXIMUM_LENGTH IS NOT NULL")->fetchAll(PDO::FETCH_KEY_PAIR);
         $_POST = [];
         foreach ($edit->parameters as $name => $parameter) {
@@ -735,7 +735,12 @@ try {
         ];
         $status = 'ok';
     } elseif ($command['action'] === 'save') {
-        $result = aggregateGraphWorkerSave($db, $id, $payload);
+        $result = aggregateGraphWorkerSave($db, $id, $payload, $struct_graph, [
+            'graph_type' => $agg_graph_types,
+            'total' => $agg_totals,
+            'total_type' => $agg_totals_type,
+            'order_type' => $agg_order_types,
+        ]);
         if (!$db->commit()) {
             throw new RuntimeException('Commit was not confirmed.');
         }
