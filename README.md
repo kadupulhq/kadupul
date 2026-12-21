@@ -77,6 +77,10 @@ force the upgrade from the version you are upgrading *from*:
 sudo -u cacti php -q cli/upgrade_database.php --forcever='<version you are upgrading from>'
 ```
 
+On a remote collector, add `--local`. Without it the script acts on the main
+database. If it then reports that the poller queue must use InnoDB, run
+`--migrate-poller-queue --local` first.
+
 Do not pass the version in `include/cacti_version`. That is the version you are
 upgrading to, and the script then reports that the database is up to date and
 changes nothing. If the database already reports that version, pass the previous
@@ -97,8 +101,9 @@ Upgrading from a pre-1.x release requires the upgrade script above.
 Both the web installer and `cli/upgrade_database.php` refuse to start until the
 RRD storage and poller queue checks pass. In this order:
 
-1. Stop polling and discovery on every collector, then back up the database, the
-   RRD files and `include/config.php`.
+1. Stop polling and discovery on every collector, then back up the main
+   database, each remote collector's own database, the RRD files and
+   `include/config.php`.
 2. Deploy the new code and run the `composer install` command above.
 3. Enable PHP's POSIX extension for both CLI and web PHP. If the web server and
    the poller use different accounts, or the RRD directory is group-writable,
