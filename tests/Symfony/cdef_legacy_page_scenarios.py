@@ -3,6 +3,7 @@
 """Exercise the installed legacy callers through their actual authenticated forms."""
 from html.parser import HTMLParser
 import json
+import re
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request
@@ -175,8 +176,8 @@ def verify_page_heads(harness, session, check):
     tab_realm = 10000 + tab_link
     harness.sql(
         f"REPLACE INTO external_links (id, sortorder, enabled, contentfile, title, style, extendedstyle) VALUES "
-        f"({console_link}, 1, 'on', 'index.html', 'Owned HTTP Console Link', 'CONSOLE', ''), "
-        f"({tab_link}, 2, 'on', 'index.html', 'Owned HTTP Tab Link', 'TAB', '');"
+        f"({console_link}, 1, 'on', 'index.html', 'Owned Console Link', 'CONSOLE', ''), "
+        f"({tab_link}, 2, 'on', 'index.html', 'Owned Tab Link', 'TAB', '');"
         f'REPLACE INTO user_auth_realm (user_id, realm_id) VALUES (1, {console_realm}), (1, {tab_realm});'
     )
     try:
@@ -499,10 +500,15 @@ def verify_aggregate_graph_save(harness, session, graph, color, check):
 
     form = edit()
     form['aggregate_graph_edit[gprint_prefix]'] = 'Owned HTTP saved'
+    # Save requires a totaled item: the old page kept its button disabled until one was ticked.
+    item = int(re.search(r'\[items\]\[(\d+)\]\[color_template\]', ' '.join(form))[1])
+    form[f'aggregate_graph_edit[items][{item}][total]'] = '1'
     status, body, _ = request(session, route, form)
     check(status == 200 and 'could not be regenerated' not in body
           and harness.sql(f'SELECT gprint_prefix FROM aggregate_graphs WHERE id={identifier}').strip()
           == 'Owned HTTP saved'
+          and harness.sql(f'SELECT item_total FROM aggregate_graphs_graph_item WHERE aggregate_graph_id={identifier} '
+                          f'AND graph_templates_item_id={item}').strip() == 'on'
           and harness.sql(f'SELECT COUNT(*) FROM aggregate_graphs_items WHERE aggregate_graph_id={identifier}').strip() == '1',
           'installed aggregate graph editor saves actual rendered settings and member identity')
     form = edit()
