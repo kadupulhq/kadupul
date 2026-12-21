@@ -726,7 +726,8 @@ try {
         }
 
         $templateSpec = is_string($settings['template_spec'] ?? null) ? $settings['template_spec'] : '0';
-        $targetHostId = (int) ($settings['host_id'] ?? 0);
+        // A request without a destination is refused, not read as the None device.
+        $targetHostId = is_int($settings['host_id'] ?? null) ? $settings['host_id'] : -1;
         $untemplated = (bool) ($settings['untemplated'] ?? false);
         $graphFields = is_array($settings['graph_fields'] ?? null) ? $settings['graph_fields'] : [];
         $inputValues = is_array($settings['input_values'] ?? null) ? $settings['input_values'] : [];
@@ -915,8 +916,10 @@ try {
             set_config_option('time_last_change_graph', (string) time());
             update_graph_title_cache($id);
 
-            if ($deviceChanged) {
-                api_graph_change_device($id, $targetHostId);
+            // The review is repeated against the saved graph; a refusal here
+            // must not leave the graph moved without its data sources.
+            if ($deviceChanged && api_graph_change_device($id, $targetHostId) === false) {
+                throw new DataInputWorkerDenied('Access denied.');
             }
             if ($targetTemplateId > 0 && $targetTemplateId !== $prevTemplateId) {
                 change_graph_template($id, $templateSpec, true);
@@ -1343,7 +1346,7 @@ try {
             $status = 'ok';
             $result = ['applied' => count($ids)];
         } elseif ($operation === 'change-device') {
-            $targetHost = (int) ($options['host_id'] ?? 0);
+            $targetHost = is_int($options['host_id'] ?? null) ? $options['host_id'] : -1;
             if (!graphWorkerDeviceIdAllowed($targetHost)) {
                 throw new DataInputWorkerDenied('Access denied.');
             }
@@ -1353,7 +1356,9 @@ try {
                 }
             }
             foreach ($ids as $gid) {
-                api_graph_change_device($gid, $targetHost);
+                if (api_graph_change_device($gid, $targetHost) === false) {
+                    throw new DataInputWorkerDenied('Access denied.');
+                }
             }
             $db->commit();
             $status = 'ok';

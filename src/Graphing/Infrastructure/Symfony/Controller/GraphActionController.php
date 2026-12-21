@@ -193,7 +193,7 @@ final readonly class GraphActionController
                 $options = [
                     'delete_type' => is_int($data['delete_type'] ?? null) ? $data['delete_type'] : 1,
                     'template_spec' => is_string($data['template_spec'] ?? null) ? $data['template_spec'] : '',
-                    'host_id' => is_int($data['host_id'] ?? null) ? $data['host_id'] : 0,
+                    'host_id' => is_int($data['host_id'] ?? null) ? $data['host_id'] : -1,
                     'title_format' => is_string($data['title_format'] ?? null) ? $data['title_format'] : '',
                     'gprint_prefix' => is_string($data['gprint_prefix'] ?? null) ? $data['gprint_prefix'] : '',
                     'gprint_format' => (bool) ($data['gprint_format'] ?? false),
