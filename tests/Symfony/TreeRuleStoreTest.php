@@ -63,12 +63,13 @@ final class TreeRuleStoreTest extends TestCase
             "CREATE TABLE automation_match_rule_items (id INTEGER PRIMARY KEY AUTOINCREMENT, rule_id INT NOT NULL DEFAULT 0, rule_type INT NOT NULL DEFAULT 0,
                 sequence INT NOT NULL DEFAULT 0, operation INT NOT NULL DEFAULT 0, field TEXT NOT NULL DEFAULT '', operator INT NOT NULL DEFAULT 0, pattern TEXT NOT NULL DEFAULT '')",
             'CREATE TABLE graph_tree (id INTEGER PRIMARY KEY, name TEXT)',
-            'CREATE TABLE graph_tree_items (id INTEGER PRIMARY KEY, graph_tree_id INT, parent INT, position INT, title TEXT, local_graph_id INT DEFAULT 0, host_id INT DEFAULT 0)',
+            'CREATE TABLE graph_tree_items (id INTEGER PRIMARY KEY, graph_tree_id INT, parent INT, position INT, title TEXT, local_graph_id INT DEFAULT 0, host_id INT DEFAULT 0, site_id INT DEFAULT 0)',
             "INSERT INTO graph_tree VALUES (1, 'Default Tree'), (2, 'Network <b>')",
-            // Tree 2: Core > Routers, Edge; a device and a graph item are not headers.
-            "INSERT INTO graph_tree_items (id, graph_tree_id, parent, position, title, local_graph_id, host_id) VALUES
-                (10, 2, 0, 2, 'Edge', 0, 0), (11, 2, 0, 1, 'Core', 0, 0), (12, 2, 11, 1, 'Routers', 0, 0), (13, 2, 11, 2, '', 0, 5), (14, 2, 12, 1, '', 9, 0),
-                (20, 1, 0, 1, 'Servers', 0, 0)",
+            // Tree 2: Core > Routers, Edge; a device, a graph, a site and an empty-title row are not headers.
+            "INSERT INTO graph_tree_items (id, graph_tree_id, parent, position, title, local_graph_id, host_id, site_id) VALUES
+                (10, 2, 0, 2, 'Edge', 0, 0, 0), (11, 2, 0, 1, 'Core', 0, 0, 0), (12, 2, 11, 1, 'Routers', 0, 0, 0), (13, 2, 11, 2, '', 0, 5, 0), (14, 2, 12, 1, '', 9, 0, 0),
+                (16, 2, 11, 3, 'Site Row', 0, 0, 4), (17, 2, 11, 4, '', 0, 0, 0),
+                (20, 1, 0, 1, 'Servers', 0, 0, 0)",
         ] as $statement) {
             $this->database->executeStatement($statement);
         }
@@ -130,8 +131,8 @@ final class TreeRuleStoreTest extends TestCase
         self::assertSame('automation.tree_rule.create', $this->audit[0]->action);
         $before = $this->database->fetchAllAssociative('SELECT * FROM automation_tree_rules');
         $rule = $this->store->find(1);
-        // Another tree's header, a device item, a graph item, a missing item and a missing tree are refused.
-        foreach ([[1, 12, 'tree_item_id'], [2, 13, 'tree_item_id'], [2, 14, 'tree_item_id'], [2, 99, 'tree_item_id'], [3, 0, 'tree_id']] as [$tree, $item, $field]) {
+        // Another tree's header, a device item, a graph item, a site item, an empty-title row, a missing item and a missing tree are refused.
+        foreach ([[1, 12, 'tree_item_id'], [2, 13, 'tree_item_id'], [2, 14, 'tree_item_id'], [2, 16, 'tree_item_id'], [2, 17, 'tree_item_id'], [2, 99, 'tree_item_id'], [3, 0, 'tree_id']] as [$tree, $item, $field]) {
             foreach ([[1, $rule?->revision], [null, null]] as [$target, $revision]) {
                 try {
                     $this->store->save(7, $target, new TreeRuleChange('Rule', $tree, $item, 3, 1, true), $revision);
@@ -207,7 +208,7 @@ final class TreeRuleStoreTest extends TestCase
     {
         foreach ([
             ['', 1, 0, 3, 1, 'name'], ["Two\nlines", 1, 0, 3, 1, 'name'], ["Bad\xff", 1, 0, 3, 1, 'name'], [str_repeat('é', 256), 1, 0, 3, 1, 'name'],
-            ['Rule', 0, 0, 3, 1, 'tree_id'], ['Rule', 65536, 0, 3, 1, 'tree_id'], ['Rule', 1, -1, 3, 1, 'tree_item_id'], ['Rule', 1, 16777216, 3, 1, 'tree_item_id'],
+            ['Rule', 0, 0, 3, 1, 'tree_id'], ['Rule', 65536, 0, 3, 1, 'tree_id'], ['Rule', 1, -1, 3, 1, 'tree_item_id'],
             ['Rule', 1, 0, 1, 1, 'leaf_type'], ['Rule', 1, 0, 0, 1, 'leaf_type'], ['Rule', 1, 0, 3, 0, 'host_grouping_type'], ['Rule', 1, 0, 3, 3, 'host_grouping_type'],
         ] as [$name, $tree, $item, $leaf, $grouping, $field]) {
             try {
@@ -217,6 +218,7 @@ final class TreeRuleStoreTest extends TestCase
                 self::assertSame($field, $error->field);
             }
         }
+        self::assertSame(5000000000, (new TreeRuleChange('Bigint Branch', 1, 5000000000, 3, 1, true))->treeItemId);
         self::assertSame(255, mb_strlen((new TreeRuleChange(str_repeat('é', 255), 1, 0, 2, 2, false))->name));
     }
 

@@ -34,7 +34,7 @@ final readonly class LegacyDeviceTreePlacement implements DeviceTreePlacement
             return [];
         }
         $branches = [];
-        $query = $db->query("SELECT id, title, graph_tree_id FROM graph_tree_items WHERE host_id = 0 AND local_graph_id = 0 ORDER BY graph_tree_id, title, id");
+        $query = $db->query("SELECT id, title, graph_tree_id FROM graph_tree_items WHERE host_id = 0 AND local_graph_id = 0 AND site_id = 0 AND COALESCE(title, '') != '' ORDER BY graph_tree_id, title, id");
         foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $branch) {
             if (isset($trees[(int) $branch['graph_tree_id']])) {
                 $branches[(int) $branch['graph_tree_id']][] = $branch;
@@ -108,8 +108,8 @@ final readonly class LegacyDeviceTreePlacement implements DeviceTreePlacement
         }
         if ($parentId > 0) {
             $query = $db->prepare($forWrite
-                ? 'SELECT id FROM graph_tree_items WHERE id = ? AND graph_tree_id = ? AND host_id = 0 AND local_graph_id = 0 FOR UPDATE'
-                : 'SELECT id FROM graph_tree_items WHERE id = ? AND graph_tree_id = ? AND host_id = 0 AND local_graph_id = 0');
+                ? "SELECT id FROM graph_tree_items WHERE id = ? AND graph_tree_id = ? AND host_id = 0 AND local_graph_id = 0 AND site_id = 0 AND COALESCE(title, '') != '' FOR UPDATE"
+                : "SELECT id FROM graph_tree_items WHERE id = ? AND graph_tree_id = ? AND host_id = 0 AND local_graph_id = 0 AND site_id = 0 AND COALESCE(title, '') != ''");
             $query->execute([$parentId, $treeId]);
             if ($query->fetchColumn() === false) {
                 throw new \RuntimeException('Tree branch ' . $state);

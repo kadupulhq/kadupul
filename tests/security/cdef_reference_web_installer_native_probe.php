@@ -235,7 +235,7 @@ $currentVersion = trim($currentVersionSource);
 if (strlen($currentVersion) > 32 || preg_match('/\A[0-9]+(?:\.[0-9]+){2}(?:[-a-zA-Z0-9]+)?\z/', $currentVersion) !== 1) {
     throw new RuntimeException('The current installer version has an unsupported format.');
 }
-$lastConfirmedVersion = '1.2.42';
+$lastConfirmedVersion = '1.2.43';
 if ($failureUpgrade) {
     installerAssert(version_compare($currentVersion, $lastConfirmedVersion, '>'), 'the final web version follows the admitted intermediate migration');
 }

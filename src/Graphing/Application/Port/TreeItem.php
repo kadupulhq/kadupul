@@ -17,6 +17,6 @@ final readonly class TreeItem
     /** Only a node with a title and nothing attached can hold children. */
     public function isHeader(): bool
     {
-        return $this->title !== '' && !$this->hasGraph && !$this->hasDevice && !$this->hasSite;
+        return trim($this->title) !== '' && !$this->hasGraph && !$this->hasDevice && !$this->hasSite;
     }
 }

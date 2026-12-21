@@ -996,8 +996,14 @@ function reports_generate_html($reports_id, $output = REPORTS_OUTPUT_STDOUT, &$t
     }
 }
 
-function expand_branch(&$report, &$item, $branch_id, $output, $format_ok, $theme = 'classic')
+function expand_branch(&$report, &$item, $branch_id, $output, $format_ok, $theme = 'classic', &$visited = array())
 {
+    $branch_key = (int) $branch_id;
+    if (isset($visited[$branch_key])) {
+        return '';
+    }
+    $visited[$branch_key] = true;
+
     $outstr = '';
 
     if (reports_tree_has_graphs($item['tree_id'], $branch_id, $report['user_id'], $item['graph_name_regexp'])) {
@@ -1014,7 +1020,7 @@ function expand_branch(&$report, &$item, $branch_id, $output, $format_ok, $theme
 
     if (cacti_sizeof($tree_branches)) {
         foreach ($tree_branches as $branch) {
-            $outstr .= expand_branch($report, $item, $branch['id'], $output, $format_ok, $theme);
+            $outstr .= expand_branch($report, $item, $branch['id'], $output, $format_ok, $theme, $visited);
         }
     }
 

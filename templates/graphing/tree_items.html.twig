@@ -42,7 +42,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
         <form method="post" action="{{ path('graph_tree_items', {id: tree.id}) }}">
             <input type="hidden" name="_token" value="{{ token }}">
             <input type="hidden" name="operation" value="create_node">
-            <input type="hidden" name="position" value="0">
+            <input type="hidden" name="position" value="{{ items|length + 1 }}">
             <label for="new-branch-parent">{{ 'Parent Branch'|trans }}</label>
             <select id="new-branch-parent" name="id">
                 <option value="#">{{ 'Root'|trans }}</option>
@@ -141,7 +141,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                                 <select id="move-parent-{{ item.id }}" name="parent">
                                     <option value="#" {% if item.parent == '#' %}selected{% endif %}>{{ 'Root'|trans }}</option>
                                     {% for branch in branches %}
-                                        {% if branch.node_id != item.node_id %}
+                                        {% if branch.node_id != item.node_id and item.node_id not in branch.ancestors %}
                                             <option value="{{ branch.node_id }}"{% if item.parent == branch.node_id %} selected{% endif %}>{{ branch.label }}</option>
                                         {% endif %}
                                     {% endfor %}
@@ -201,7 +201,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                                 <input type="hidden" name="_token" value="{{ token }}">
                                 <input type="hidden" name="operation" value="copy_node">
                                 <input type="hidden" name="id" value="{{ resource.node_id }}">
-                                <input type="hidden" name="position" value="0">
+                                <input type="hidden" name="position" value="{{ items|length + 1 }}">
                                 <label for="add-{{ panel.key }}-{{ resource.id }}" class="visually-hidden">{{ 'Destination Branch'|trans }}</label>
                                 <select id="add-{{ panel.key }}-{{ resource.id }}" name="parent">
                                     <option value="#">{{ 'Root'|trans }}</option>

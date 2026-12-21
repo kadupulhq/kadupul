@@ -46,9 +46,12 @@ final readonly class TreeNodeOperation
         $parent = '#';
         $position = 0;
         if ($action === Action::Move || $action === Action::Copy) {
+            if ($action === Action::Copy && !str_contains($id, 'thost:') && !str_contains($id, 'tgraph:') && !str_contains($id, 'tsite:')) {
+                throw new \InvalidArgumentException('Invalid tree node identifier.');
+            }
             $parent = $fields['parent'] ?? null;
             $destination = self::branch($parent, true);
-            if ($destination === null || str_contains($parent, '_') || ($action === Action::Move && $destination === $branch)) {
+            if ($destination === null || str_contains($parent, '_') || ($action === Action::Move && ($destination === $branch || ($destination !== '0' && $editor->isDescendantInTree($actorId, $tree, $branch, $destination))))) {
                 throw new \InvalidArgumentException('Invalid destination branch.');
             }
             if ($destination !== '0' && $editor->nodeIdInTree($actorId, $tree, $destination) !== $parent) {
@@ -56,8 +59,17 @@ final readonly class TreeNodeOperation
             }
         }
         // A forged leaf suffix must not turn a recursive branch deletion into a leaf deletion.
-        if ((!$sort || str_contains($id, '_')) && $branch !== null && $branch !== '0' && $editor->nodeIdInTree($actorId, $tree, $branch) !== $id) {
-            throw new TreeAccessDenied();
+        if ($branch !== null && $branch !== '0') {
+            $actualNodeId = $editor->nodeIdInTree($actorId, $tree, $branch);
+            if ($actualNodeId === null || ($id !== $actualNodeId && !($sort && $id === 'tbranch:' . $branch))) {
+                throw new TreeAccessDenied();
+            }
+            if (($action === Action::HostGrouping || $action === Action::SetHostGrouping) && !str_contains($actualNodeId, '_thost:')) {
+                throw new \InvalidArgumentException('Invalid tree node identifier.');
+            }
+            if (($action === Action::BranchOrder || $action === Action::SetBranchOrder) && str_contains($actualNodeId, '_')) {
+                throw new \InvalidArgumentException('Invalid tree branch.');
+            }
         }
         if (in_array($action, [Action::Move, Action::Copy, Action::Create], true)) {
             $position = self::number($fields['position'] ?? null, $action === Action::Move ? 4294967294 : 4294967295);
@@ -65,7 +77,7 @@ final readonly class TreeNodeOperation
         $text = '';
         if ($action === Action::Create || $action === Action::Rename) {
             $text = $fields['text'] ?? null;
-            if (!is_string($text) || str_contains($text, "\0") || !mb_check_encoding($text, 'UTF-8') || mb_strlen($text, 'UTF-8') > 255) {
+            if (!is_string($text) || str_contains($text, "\0") || !mb_check_encoding($text, 'UTF-8') || mb_strlen($text, 'UTF-8') > 255 || ($action === Action::Rename && trim($text) === '')) {
                 throw new \InvalidArgumentException('Enter a valid branch title.');
             }
         }

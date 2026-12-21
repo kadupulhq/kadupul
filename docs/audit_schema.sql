@@ -351,7 +351,7 @@ INSERT INTO `table_columns` VALUES ('automation_tree_rule_items',8,'replace_patt
 INSERT INTO `table_columns` VALUES ('automation_tree_rules',1,'id','mediumint(8) unsigned','NO','PRI',NULL,'auto_increment',NULL);
 INSERT INTO `table_columns` VALUES ('automation_tree_rules',2,'name','varchar(255)','NO','MUL','','','utf8mb4_unicode_ci');
 INSERT INTO `table_columns` VALUES ('automation_tree_rules',3,'tree_id','smallint(3) unsigned','NO','','0','',NULL);
-INSERT INTO `table_columns` VALUES ('automation_tree_rules',4,'tree_item_id','mediumint(8) unsigned','NO','','0','',NULL);
+INSERT INTO `table_columns` VALUES ('automation_tree_rules',4,'tree_item_id','bigint(20) unsigned','NO','','0','',NULL);
 INSERT INTO `table_columns` VALUES ('automation_tree_rules',5,'leaf_type','smallint(3) unsigned','NO','','0','',NULL);
 INSERT INTO `table_columns` VALUES ('automation_tree_rules',6,'host_grouping_type','smallint(3) unsigned','NO','','0','',NULL);
 INSERT INTO `table_columns` VALUES ('automation_tree_rules',7,'enabled','char(2)','YES','','','','utf8mb4_unicode_ci');
@@ -910,7 +910,7 @@ INSERT INTO `table_columns` VALUES ('reports_items',1,'id','int(10) unsigned','N
 INSERT INTO `table_columns` VALUES ('reports_items',2,'report_id','int(10) unsigned','NO','MUL','0','',NULL);
 INSERT INTO `table_columns` VALUES ('reports_items',3,'item_type','tinyint(3) unsigned','NO','','1','',NULL);
 INSERT INTO `table_columns` VALUES ('reports_items',4,'tree_id','int(10) unsigned','NO','','0','',NULL);
-INSERT INTO `table_columns` VALUES ('reports_items',5,'branch_id','int(10) unsigned','NO','','0','',NULL);
+INSERT INTO `table_columns` VALUES ('reports_items',5,'branch_id','bigint(20) unsigned','NO','','0','',NULL);
 INSERT INTO `table_columns` VALUES ('reports_items',6,'tree_cascade','char(2)','NO','','','','utf8mb4_unicode_ci');
 INSERT INTO `table_columns` VALUES ('reports_items',7,'graph_name_regexp','varchar(128)','NO','','','','utf8mb4_unicode_ci');
 INSERT INTO `table_columns` VALUES ('reports_items',8,'site_id','int(11)','NO','','-1','',NULL);
@@ -937,7 +937,7 @@ INSERT INTO `table_columns` VALUES ('sessions',8,'transactions','int(10) unsigne
 INSERT INTO `table_columns` VALUES ('settings',1,'name','varchar(255)','NO','PRI','','','utf8mb4_unicode_ci');
 INSERT INTO `table_columns` VALUES ('settings',2,'value','varchar(4096)','NO','','','','utf8mb4_unicode_ci');
 INSERT INTO `table_columns` VALUES ('settings_tree',1,'user_id','mediumint(8) unsigned','NO','PRI','0','',NULL);
-INSERT INTO `table_columns` VALUES ('settings_tree',2,'graph_tree_item_id','int(10) unsigned','NO','PRI','0','',NULL);
+INSERT INTO `table_columns` VALUES ('settings_tree',2,'graph_tree_item_id','bigint(20) unsigned','NO','PRI','0','',NULL);
 INSERT INTO `table_columns` VALUES ('settings_tree',3,'status','tinyint(4)','NO','','0','',NULL);
 INSERT INTO `table_columns` VALUES ('settings_user',1,'user_id','mediumint(8) unsigned','NO','PRI','0','',NULL);
 INSERT INTO `table_columns` VALUES ('settings_user',2,'name','varchar(255)','NO','PRI','','','utf8mb4_unicode_ci');

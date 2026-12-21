@@ -34,7 +34,23 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 final readonly class DbalTreeStore implements TreeStore
 {
     // Every table a write changes or locks, with the permission tables the actor recheck reads.
-    private const array WRITE_TABLES = ['graph_tree', 'graph_tree_items', 'settings', 'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_realm', 'user_auth_group_members'];
+    private const array WRITE_TABLES = [
+        'graph_tree',
+        'graph_tree_items',
+        'settings',
+        'settings_tree',
+        'settings_user',
+        'settings_user_group',
+        'automation_tree_rules',
+        'reports_items',
+        'user_auth',
+        'user_auth_perms',
+        'user_auth_realm',
+        'user_auth_group',
+        'user_auth_group_perms',
+        'user_auth_group_realm',
+        'user_auth_group_members',
+    ];
     private const string SELECT = 'SELECT t.id, t.name, t.enabled, t.locked, t.locked_date, t.sort_type, t.sequence, t.user_id, t.modified_by, u.username
         FROM graph_tree t LEFT JOIN user_auth u ON u.id = t.modified_by';
     private const string STALE = 'The tree changed since you opened this form. Reload before saving.';
@@ -236,7 +252,19 @@ final readonly class DbalTreeStore implements TreeStore
     /** @param non-empty-list<int> $ids */
     private function delete(array $ids): int
     {
+        $this->database->executeStatement(
+            'DELETE FROM settings_tree WHERE graph_tree_item_id IN (SELECT id FROM graph_tree_items WHERE graph_tree_id IN (?))',
+            [$ids],
+            [ArrayParameterType::INTEGER],
+        );
         $this->database->executeStatement('DELETE FROM graph_tree_items WHERE graph_tree_id IN (?)', [$ids], [ArrayParameterType::INTEGER]);
+        $this->database->executeStatement('DELETE FROM user_auth_perms WHERE type = 2 AND item_id IN (?)', [$ids], [ArrayParameterType::INTEGER]);
+        $this->database->executeStatement('DELETE FROM user_auth_group_perms WHERE type = 2 AND item_id IN (?)', [$ids], [ArrayParameterType::INTEGER]);
+        $stringIds = array_map('strval', $ids);
+        $this->database->executeStatement("DELETE FROM settings_user WHERE name = 'default_tree_id' AND value IN (?)", [$stringIds], [ArrayParameterType::STRING]);
+        $this->database->executeStatement("DELETE FROM settings_user_group WHERE name = 'default_tree_id' AND value IN (?)", [$stringIds], [ArrayParameterType::STRING]);
+        $this->database->executeStatement("UPDATE automation_tree_rules SET tree_id = 0, tree_item_id = 0, enabled = '' WHERE tree_id IN (?)", [$ids], [ArrayParameterType::INTEGER]);
+        $this->database->executeStatement('UPDATE reports_items SET tree_id = 0, branch_id = 0 WHERE tree_id IN (?)', [$ids], [ArrayParameterType::INTEGER]);
         return (int) $this->database->executeStatement('DELETE FROM graph_tree WHERE id IN (?)', [$ids], [ArrayParameterType::INTEGER]);
     }
 

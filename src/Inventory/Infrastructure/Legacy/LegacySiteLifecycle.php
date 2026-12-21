@@ -113,6 +113,7 @@ final readonly class LegacySiteLifecycle implements SiteLifecycle
                 }
             }
             $created = [];
+            $markers = ['time_last_change_site', 'time_last_change_site_device'];
             if ($pattern !== null) {
                 // Validate every copy before inserting any of them.
                 $copies = array_map(static fn(Site $site): NewSite => $site->duplicate($pattern), $sites);
@@ -126,14 +127,23 @@ final readonly class LegacySiteLifecycle implements SiteLifecycle
                     $created[] = $id;
                 }
             } else {
+                $deleteTreeSettings = $db->prepare('DELETE FROM settings_tree WHERE graph_tree_item_id IN (SELECT id FROM graph_tree_items WHERE site_id = ?)');
+                $deleteTreeItems = $db->prepare('DELETE FROM graph_tree_items WHERE site_id = ?');
+                $clearReportSites = $db->prepare('UPDATE reports_items SET site_id = 0 WHERE site_id = ?');
+                foreach ($ids as $siteId) {
+                    $deleteTreeSettings->execute([$siteId]);
+                    $deleteTreeItems->execute([$siteId]);
+                    $clearReportSites->execute([$siteId]);
+                }
                 $placeholders = implode(',', array_fill(0, count($ids), '?'));
                 // Preserve legacy semantics: only active devices are unassigned.
                 $db->prepare("UPDATE host SET site_id = 0 WHERE deleted = '' AND site_id IN ($placeholders)")->execute($ids);
                 $db->prepare("DELETE FROM sites WHERE id IN ($placeholders)")->execute($ids);
+                $markers = ['time_last_change_site', 'time_last_change_branch', 'time_last_change_site_device'];
             }
             $mark = $db->prepare('INSERT INTO settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = ?');
             $now = (string) time();
-            foreach (['time_last_change_site', 'time_last_change_site_device'] as $name) {
+            foreach ($markers as $name) {
                 $mark->execute([$name, $now, $now]);
             }
             if (!$db->commit()) {

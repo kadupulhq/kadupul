@@ -309,6 +309,71 @@ try {
                 || ((int) $lockedRow['user_id'] !== $actor && !$isAdmin)) {
                 throw new DataInputWorkerDenied();
             }
+
+            $parsedNode = $nodeId === '#' ? ['leaf_id' => 0, 'host' => 0, 'graph' => 0, 'site' => 0] : api_tree_parse_node_data($nodeId);
+            $parsedParent = $parent === '#' ? ['leaf_id' => 0] : api_tree_parse_node_data($parent);
+
+            if ($nodeAction === TreeNodeAction::Copy) {
+                if (!api_tree_branch_in_tree($treeId, $parsedParent['leaf_id']) || !api_tree_branch_in_tree($treeId, $parsedNode['leaf_id'])) {
+                    throw new DataInputWorkerDenied();
+                }
+                if (!api_tree_is_header_branch($treeId, $parsedParent['leaf_id'])) {
+                    throw new InvalidArgumentException('Invalid destination branch.');
+                }
+                if ((int) $parsedNode['host'] > 0) {
+                    if (!is_device_allowed((int) $parsedNode['host'])) {
+                        throw new DataInputWorkerDenied();
+                    }
+                    $hostStmt = $db->prepare("SELECT id FROM host WHERE id = ? AND COALESCE(deleted, '') = ''");
+                    $hostStmt->execute([(int) $parsedNode['host']]);
+                    if ($hostStmt->fetchColumn() === false) {
+                        throw new InvalidArgumentException('Selected device does not exist.');
+                    }
+                } elseif ((int) $parsedNode['graph'] > 0) {
+                    if (!is_graph_allowed((int) $parsedNode['graph'])) {
+                        throw new DataInputWorkerDenied();
+                    }
+                    $graphStmt = $db->prepare('SELECT id FROM graph_local WHERE id = ?');
+                    $graphStmt->execute([(int) $parsedNode['graph']]);
+                    if ($graphStmt->fetchColumn() === false) {
+                        throw new InvalidArgumentException('Selected graph does not exist.');
+                    }
+                } elseif ((int) $parsedNode['site'] > 0) {
+                    $siteStmt = $db->prepare('SELECT id FROM sites WHERE id = ?');
+                    $siteStmt->execute([(int) $parsedNode['site']]);
+                    if ($siteStmt->fetchColumn() === false) {
+                        throw new InvalidArgumentException('Selected site does not exist.');
+                    }
+                } else {
+                    throw new InvalidArgumentException('Invalid tree node identifier.');
+                }
+            } elseif ($nodeAction === TreeNodeAction::Create) {
+                if (!api_tree_branch_in_tree($treeId, $parsedNode['leaf_id'])) {
+                    throw new DataInputWorkerDenied();
+                }
+                if (!api_tree_is_header_branch($treeId, $parsedNode['leaf_id'])) {
+                    throw new InvalidArgumentException('Invalid destination branch.');
+                }
+            } elseif ($nodeAction === TreeNodeAction::Move) {
+                if ((int) $parsedNode['leaf_id'] < 1 || !api_tree_branch_in_tree($treeId, $parsedNode['leaf_id'])
+                    || !api_tree_branch_in_tree($treeId, $parsedParent['leaf_id'])) {
+                    throw new DataInputWorkerDenied();
+                }
+                if (!api_tree_is_header_branch($treeId, $parsedParent['leaf_id'])
+                    || api_tree_creates_cycle($treeId, (int) $parsedNode['leaf_id'], (int) $parsedParent['leaf_id'])) {
+                    throw new InvalidArgumentException('Invalid destination branch.');
+                }
+            } elseif ($nodeAction === TreeNodeAction::Rename) {
+                if (trim($text) === '') {
+                    throw new InvalidArgumentException('Enter a valid branch title.');
+                }
+                if ((int) $parsedNode['leaf_id'] < 1 || !api_tree_branch_in_tree($treeId, $parsedNode['leaf_id'])) {
+                    throw new DataInputWorkerDenied();
+                }
+                if ((int) $parsedNode['host'] > 0 || (int) $parsedNode['graph'] > 0 || (int) $parsedNode['site'] > 0) {
+                    throw new InvalidArgumentException('Invalid tree branch.');
+                }
+            }
         }
 
         if ($nodeAction->namesBranchOnly()) {
@@ -334,6 +399,36 @@ try {
             $body = (string) ob_get_contents();
         } finally {
             ob_end_clean();
+        }
+
+        if ($writes) {
+            if ($nodeAction === TreeNodeAction::Copy) {
+                $copiedOk = str_starts_with($body, 'tbranch:');
+                if (!$copiedOk && $body !== '') {
+                    $decoded = json_decode($body, true);
+                    $copiedOk = is_array($decoded) && is_string($decoded['id'] ?? null) && str_starts_with($decoded['id'], 'tbranch:');
+                }
+                if (!$copiedOk) {
+                    throw new RuntimeException('Tree node copy was not confirmed.');
+                }
+            } elseif ($nodeAction === TreeNodeAction::Create) {
+                $decoded = $body !== '' ? json_decode($body, true) : null;
+                if (!is_array($decoded) || !is_string($decoded['id'] ?? null) || !str_starts_with($decoded['id'], 'tbranch:')) {
+                    throw new RuntimeException('Tree branch creation was not confirmed.');
+                }
+            } elseif ($nodeAction === TreeNodeAction::Rename) {
+                $decoded = $body !== '' ? json_decode($body, true) : null;
+                if (!is_array($decoded) || ($decoded['result'] ?? null) !== 'true') {
+                    throw new RuntimeException('Tree branch rename was not confirmed.');
+                }
+            } elseif ($nodeAction === TreeNodeAction::Move) {
+                $movedParent = $db->prepare('SELECT parent FROM graph_tree_items WHERE id = ? AND graph_tree_id = ?');
+                $movedParent->execute([(int) $parsedNode['leaf_id'], $treeId]);
+                $actualParent = $movedParent->fetchColumn();
+                if ($actualParent === false || (int) $actualParent !== (int) $parsedParent['leaf_id']) {
+                    throw new RuntimeException('Tree node move was not confirmed.');
+                }
+            }
         }
         $db->commit();
         $result = ['body' => $body];

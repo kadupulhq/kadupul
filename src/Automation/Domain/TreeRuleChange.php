@@ -19,9 +19,9 @@ final readonly class TreeRuleChange
     public const int LEAF_DEVICE = 3;
     /** HOST_GROUPING_GRAPH_TEMPLATE and HOST_GROUPING_DATA_QUERY_INDEX. */
     public const array GROUPING_TYPES = [1, 2];
-    /** tree_id is an unsigned smallint, tree_item_id an unsigned mediumint. */
+    /** tree_id is an unsigned smallint; tree_item_id is an unsigned bigint bounded by PHP_INT_MAX. */
     private const int TREE_MAX = 65535;
-    private const int ITEM_MAX = 16777215;
+    private const int ITEM_MAX = PHP_INT_MAX;
 
     public string $name;
 

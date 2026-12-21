@@ -63,6 +63,18 @@ function db_fetch_cell(string $sql): mixed
     return db_fetch_cell_prepared($sql);
 }
 
+function db_fetch_row_prepared(string $sql, array $parameters = []): array
+{
+    $statement = $GLOBALS['database']->prepare(placement_sql($sql));
+    $statement->execute($parameters);
+    return $statement->fetch(PDO::FETCH_ASSOC) ?: [];
+}
+
+function cacti_sizeof(mixed $value): int
+{
+    return is_array($value) ? count($value) : 0;
+}
+
 function db_execute_prepared(string $sql, array $parameters = []): bool
 {
     $statement = $GLOBALS['database']->prepare(placement_sql($sql));
@@ -116,7 +128,7 @@ require_once $root . '/src/Platform/Infrastructure/Legacy/LegacyConnectionRegist
 foreach (['db_begin_transaction', 'db_commit_transaction', 'db_rollback_transaction'] as $function) {
     eval(test_php_function_source($databaseSource, $function)); // nosemgrep: php.lang.security.eval-use.eval-use
 }
-foreach (['lib/api_tree.php' => ['api_tree_item_save', 'api_tree_item_save_locked'], 'lib/reports.php' => ['reports_add_devices', 'reports_add_devices_locked']] as $file => $functions) {
+foreach (['lib/api_tree.php' => ['api_tree_creates_cycle', 'api_tree_item_save', 'api_tree_item_save_locked'], 'lib/reports.php' => ['reports_add_devices', 'reports_add_devices_locked']] as $file => $functions) {
     $source = file_get_contents($root . '/' . $file);
     foreach ($functions as $function) {
         eval(test_php_function_source($source, $function)); // nosemgrep: php.lang.security.eval-use.eval-use

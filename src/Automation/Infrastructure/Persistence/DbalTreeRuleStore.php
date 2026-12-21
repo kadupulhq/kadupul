@@ -55,10 +55,10 @@ final readonly class DbalTreeRuleStore implements TreeRuleStore
         foreach ($this->database->fetchAllAssociative('SELECT id, name FROM graph_tree ORDER BY name, id') as $row) {
             $trees[self::int($row['id'])] = self::text($row['name']);
         }
-        // The headers grow_dropdown_tree() offered: items without a device or graph, in tree order.
+        // The headers grow_dropdown_tree() offered: items without a device, graph or site, in tree order.
         $children = [];
         foreach ($this->database->fetchAllAssociative(
-            'SELECT id, graph_tree_id, parent, title FROM graph_tree_items WHERE host_id = 0 AND local_graph_id = 0 ORDER BY graph_tree_id, parent, position, id'
+            "SELECT id, graph_tree_id, parent, title FROM graph_tree_items WHERE host_id = 0 AND local_graph_id = 0 AND site_id = 0 AND COALESCE(title, '') != '' ORDER BY graph_tree_id, parent, position, id"
         ) as $row) {
             $children[self::int($row['graph_tree_id'])][self::int($row['parent'])][] = ['id' => self::int($row['id']), 'title' => self::text($row['title'])];
         }
@@ -196,7 +196,7 @@ final readonly class DbalTreeRuleStore implements TreeRuleStore
             throw new TreeRuleRejected('Choose an existing Tree.', [], 'tree_id');
         }
         if ($change->treeItemId !== 0 && $this->database->fetchOne(
-            'SELECT id FROM graph_tree_items WHERE id = ? AND graph_tree_id = ? AND host_id = 0 AND local_graph_id = 0' . $lock,
+            "SELECT id FROM graph_tree_items WHERE id = ? AND graph_tree_id = ? AND host_id = 0 AND local_graph_id = 0 AND site_id = 0 AND COALESCE(title, '') != ''" . $lock,
             [$change->treeItemId, $change->treeId]
         ) === false) {
             throw new TreeRuleRejected('Choose a header of the selected Tree.', [], 'tree_item_id');

@@ -56,7 +56,8 @@ try {
         }
     } elseif ($command['kind'] === 'tree') {
         // Zero means create a new tree rather than save over an existing one.
-        $saved = sql_save(['id' => 0, 'name' => $command['name'], 'sort_type' => $command['sort_type']], 'graph_tree');
+        $nextSequence = (int) db_fetch_cell('SELECT COALESCE(MAX(sequence), 0) + 1 FROM graph_tree');
+        $saved = sql_save(['id' => 0, 'name' => $command['name'], 'sort_type' => $command['sort_type'], 'sequence' => $nextSequence], 'graph_tree');
         if ($saved) {
             api_tree_sort_branch(0, $saved);
         }

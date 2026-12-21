@@ -550,7 +550,7 @@ CREATE TABLE `automation_tree_rules` (
   `id` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL DEFAULT '',
   `tree_id` smallint(3) unsigned NOT NULL DEFAULT '0',
-  `tree_item_id` mediumint(8) unsigned NOT NULL DEFAULT '0',
+  `tree_item_id` bigint(20) unsigned NOT NULL DEFAULT '0',
   `leaf_type` smallint(3) unsigned NOT NULL DEFAULT '0',
   `host_grouping_type` smallint(3) unsigned NOT NULL DEFAULT '0',
   `enabled` char(2) DEFAULT '',
@@ -2537,7 +2537,7 @@ CREATE TABLE `reports_items` (
   `report_id` int(10) unsigned NOT NULL DEFAULT '0',
   `item_type` tinyint(3) unsigned NOT NULL DEFAULT '1',
   `tree_id` int(10) unsigned NOT NULL DEFAULT '0',
-  `branch_id` int(10) unsigned NOT NULL DEFAULT '0',
+  `branch_id` bigint(20) unsigned NOT NULL DEFAULT '0',
   `tree_cascade` char(2) NOT NULL DEFAULT '',
   `graph_name_regexp` varchar(128) NOT NULL DEFAULT '',
   `site_id` int(11) NOT NULL DEFAULT '-1',
@@ -2605,7 +2605,7 @@ CREATE TABLE settings_user_group (
 
 CREATE TABLE settings_tree (
   user_id mediumint(8) unsigned NOT NULL default '0',
-  graph_tree_item_id int(10) unsigned NOT NULL default '0',
+  graph_tree_item_id bigint(20) unsigned NOT NULL default '0',
   status tinyint(4) NOT NULL default '0',
   PRIMARY KEY (user_id, graph_tree_item_id)
 ) ENGINE=InnoDB ROW_FORMAT=Dynamic;

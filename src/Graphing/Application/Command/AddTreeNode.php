@@ -42,7 +42,11 @@ final readonly class AddTreeNode
         if (!ctype_digit($parentNode)) {
             return $refuse(TreeNodeCreation::BAD_PARENT, $tree);
         }
-        $parent = (int) $parentNode;
+        $parsedParent = filter_var($parentNode, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
+        if ($parsedParent === false) {
+            return $refuse(TreeNodeCreation::BAD_PARENT, $tree);
+        }
+        $parent = $parsedParent;
         if ($parent > 0) {
             $item = $this->catalog->findItem($database, $tree, $parent);
             if ($item === null) {

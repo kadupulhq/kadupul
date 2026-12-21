@@ -131,12 +131,25 @@ final readonly class TreeItemsController
             return $responses->text('Unable to load the tree. Reload before retrying.', 502);
         }
 
-        $branches = [];
+        $parentByNodeId = [];
         foreach ($items as $item) {
             if ($item['kind'] === 'branch') {
+                $parentByNodeId[$item['node_id']] = $item['parent'];
+            }
+        }
+        $branches = [];
+        foreach ($items as $item) {
+            if ($item['kind'] === 'branch' && trim($item['label']) !== '') {
+                $ancestors = [];
+                $cursor = $item['parent'];
+                while ($cursor !== '#' && isset($parentByNodeId[$cursor]) && !in_array($cursor, $ancestors, true)) {
+                    $ancestors[] = $cursor;
+                    $cursor = $parentByNodeId[$cursor];
+                }
                 $branches[] = [
                     'node_id' => $item['node_id'],
                     'label' => str_repeat('- ', $item['depth']) . $item['label'],
+                    'ancestors' => $ancestors,
                 ];
             }
         }

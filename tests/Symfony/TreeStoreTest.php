@@ -51,7 +51,14 @@ final class TreeStoreTest extends TestCase
                 last_modified TEXT NOT NULL DEFAULT '0000-00-00 00:00:00', modified_by INT DEFAULT 1)",
             'CREATE TABLE graph_tree_items (id INTEGER PRIMARY KEY AUTOINCREMENT, parent INT DEFAULT NULL, position INT DEFAULT NULL, graph_tree_id INT NOT NULL DEFAULT 0, title TEXT DEFAULT NULL)',
             "CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT NOT NULL DEFAULT '')",
+            'CREATE TABLE settings_tree (user_id INT NOT NULL, graph_tree_item_id INT NOT NULL, status INT NOT NULL DEFAULT 0, PRIMARY KEY (user_id, graph_tree_item_id))',
+            "CREATE TABLE settings_user (user_id INT NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL DEFAULT '', PRIMARY KEY (user_id, name))",
+            "CREATE TABLE settings_user_group (group_id INT NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL DEFAULT '', PRIMARY KEY (group_id, name))",
+            "CREATE TABLE automation_tree_rules (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL DEFAULT '', tree_id INT NOT NULL DEFAULT 0, tree_item_id INT NOT NULL DEFAULT 0, enabled TEXT DEFAULT '')",
+            'CREATE TABLE reports_items (id INTEGER PRIMARY KEY AUTOINCREMENT, report_id INT NOT NULL DEFAULT 0, tree_id INT NOT NULL DEFAULT 0, branch_id INT NOT NULL DEFAULT 0)',
             "CREATE TABLE user_auth (id INTEGER PRIMARY KEY, username TEXT NOT NULL DEFAULT '')",
+            'CREATE TABLE user_auth_perms (user_id INT NOT NULL, item_id INT NOT NULL, type INT NOT NULL, PRIMARY KEY (user_id, item_id, type))',
+            'CREATE TABLE user_auth_group_perms (group_id INT NOT NULL, item_id INT NOT NULL, type INT NOT NULL, PRIMARY KEY (group_id, item_id, type))',
             'CREATE TABLE user_auth_realm (realm_id INT NOT NULL, user_id INT NOT NULL, PRIMARY KEY (realm_id, user_id))',
             "INSERT INTO user_auth VALUES (1, 'admin'), (7, 'owner'), (9, 'other')",
             'INSERT INTO user_auth_realm VALUES (1, 1), (4, 7), (4, 9)',
@@ -379,10 +386,10 @@ final class TreeStoreTest extends TestCase
     {
         foreach ([
             "CREATE TABLE user_auth_x (id INTEGER PRIMARY KEY, policy_trees INT NOT NULL DEFAULT 1)",
-            'CREATE TABLE user_auth_perms (user_id INT, item_id INT, type INT)',
+            'CREATE TABLE IF NOT EXISTS user_auth_perms (user_id INT, item_id INT, type INT)',
             "CREATE TABLE user_auth_group (id INTEGER PRIMARY KEY, enabled TEXT DEFAULT 'on', policy_trees INT NOT NULL DEFAULT 1)",
             'CREATE TABLE user_auth_group_members (group_id INT, user_id INT)',
-            'CREATE TABLE user_auth_group_perms (group_id INT, item_id INT, type INT)',
+            'CREATE TABLE IF NOT EXISTS user_auth_group_perms (group_id INT, item_id INT, type INT)',
         ] as $statement) {
             $this->database->executeStatement($statement);
         }
@@ -406,6 +413,46 @@ final class TreeStoreTest extends TestCase
         // User 9's own exception for tree 1 is a type-2 tree row, so its deny policy allows tree 1 too.
         self::assertSame([1 => [1, 3], 7 => [3], 9 => [1, 2, 3]], $allowed);
         self::assertFalse($access->allowsTree(1, 0));
+    }
+
+    public function testDeletingATreeCleansExternalReferencesAndPreservesOtherTrees(): void
+    {
+        $this->database->executeStatement('INSERT INTO settings_tree VALUES (7, 1, 1), (7, 2, 0), (9, 3, 1)');
+        $this->database->executeStatement('INSERT INTO user_auth_perms VALUES (7, 2, 2), (7, 2, 1), (7, 1, 2)');
+        $this->database->executeStatement('INSERT INTO user_auth_group_perms VALUES (4, 2, 2), (4, 2, 3), (4, 1, 2)');
+        $this->database->executeStatement("INSERT INTO settings_user VALUES (7, 'default_tree_id', '2'), (8, 'default_tree_id', '1'), (7, 'selected_theme', '2')");
+        $this->database->executeStatement("INSERT INTO settings_user_group VALUES (4, 'default_tree_id', '2'), (5, 'default_tree_id', '1')");
+        $this->database->executeStatement("INSERT INTO automation_tree_rules (id, name, tree_id, tree_item_id, enabled) VALUES (1, 'Deleted Tree Rule', 2, 3, 'on'), (2, 'Kept Tree Rule', 1, 1, 'on')");
+        $this->database->executeStatement('INSERT INTO reports_items (id, report_id, tree_id, branch_id) VALUES (1, 10, 2, 3), (2, 10, 1, 1)');
+
+        $revision = (string) $this->store->find(2)?->revision;
+        $this->store->apply(self::OWNER, TreeBulkOperation::Delete, [2], [2 => $revision]);
+
+        self::assertSame(['1'], array_map('strval', $this->database->fetchFirstColumn('SELECT graph_tree_item_id FROM settings_tree ORDER BY graph_tree_item_id')));
+        self::assertSame([['7', '1', '2'], ['7', '2', '1']], array_map(
+            static fn(array $r): array => array_map('strval', array_values($r)),
+            $this->database->fetchAllAssociative('SELECT user_id, item_id, type FROM user_auth_perms ORDER BY item_id, type'),
+        ));
+        self::assertSame([['4', '1', '2'], ['4', '2', '3']], array_map(
+            static fn(array $r): array => array_map('strval', array_values($r)),
+            $this->database->fetchAllAssociative('SELECT group_id, item_id, type FROM user_auth_group_perms ORDER BY item_id, type'),
+        ));
+        self::assertSame([['7', 'selected_theme', '2'], ['8', 'default_tree_id', '1']], array_map(
+            static fn(array $r): array => array_map('strval', array_values($r)),
+            $this->database->fetchAllAssociative('SELECT user_id, name, value FROM settings_user ORDER BY user_id, name'),
+        ));
+        self::assertSame([['5', 'default_tree_id', '1']], array_map(
+            static fn(array $r): array => array_map('strval', array_values($r)),
+            $this->database->fetchAllAssociative('SELECT group_id, name, value FROM settings_user_group ORDER BY group_id'),
+        ));
+        self::assertSame([['1', '0', '0', ''], ['2', '1', '1', 'on']], array_map(
+            static fn(array $r): array => array_map('strval', array_values($r)),
+            $this->database->fetchAllAssociative('SELECT id, tree_id, tree_item_id, enabled FROM automation_tree_rules ORDER BY id'),
+        ));
+        self::assertSame([['1', '0', '0'], ['2', '1', '1']], array_map(
+            static fn(array $r): array => array_map('strval', array_values($r)),
+            $this->database->fetchAllAssociative('SELECT id, tree_id, branch_id FROM reports_items ORDER BY id'),
+        ));
     }
 
     /** @return list<int> tree IDs in display order */

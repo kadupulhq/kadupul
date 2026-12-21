@@ -100,13 +100,15 @@ function add_tree_names_to_actions_array()
 {
     global $graph_actions;
 
-    $trees = db_fetch_assoc('SELECT id, name
+    $trees = db_fetch_assoc('SELECT id, name, locked, modified_by
 		FROM graph_tree
 		ORDER BY name');
 
+    $actor_id = (int) ($_SESSION['sess_user_id'] ?? 0);
+
     if (cacti_sizeof($trees)) {
         foreach ($trees as $tree) {
-            if (is_tree_allowed($tree['id'])) {
+            if (is_tree_allowed($tree['id']) && (empty($tree['locked']) || (int) ($tree['modified_by'] ?? 0) === $actor_id)) {
                 $graph_actions['tr_' . $tree['id']] = __esc('Place on a Tree (%s)', $tree['name']);
             }
         }
@@ -397,12 +399,24 @@ function api_graph_place_on_tree(array $selected_items): void
 {
     get_filter_request_var('tree_id');
     get_filter_request_var('tree_item_id');
-    if (!api_tree_node_access(get_request_var('tree_id'), 'place_graph')) {
+    $tree_id = (int) get_nfilter_request_var('tree_id');
+    $branch_id = (int) get_nfilter_request_var('tree_item_id');
+    if (!api_tree_node_access($tree_id, 'place_graph')) {
         $selected_items = array();
         raise_message('tree_access_denied', __('The selected Tree is not available.'), MESSAGE_LEVEL_ERROR);
+        return;
+    }
+    $tree_row = db_fetch_row_prepared('SELECT id, locked, modified_by FROM graph_tree WHERE id = ?', array($tree_id));
+    if (!cacti_sizeof($tree_row) || (!empty($tree_row['locked']) && (int) ($tree_row['modified_by'] ?? 0) !== (int) ($_SESSION['sess_user_id'] ?? 0))) {
+        raise_message('tree_access_denied', __('The selected Tree is not available.'), MESSAGE_LEVEL_ERROR);
+        return;
+    }
+    if ($branch_id < 0 || ($branch_id > 0 && !api_tree_is_header_branch($tree_id, $branch_id))) {
+        raise_message('tree_branch_invalid', __('The selected Tree is not available.'), MESSAGE_LEVEL_ERROR);
+        return;
     }
     for ($i = 0; ($i < cacti_count($selected_items)); $i++) {
-        api_tree_item_save(0, get_nfilter_request_var('tree_id'), TREE_ITEM_TYPE_GRAPH, get_nfilter_request_var('tree_item_id'), '', $selected_items[$i], 0, 0, 0, 0, false);
+        api_tree_item_save(0, $tree_id, TREE_ITEM_TYPE_GRAPH, $branch_id, '', $selected_items[$i], 0, 0, 0, 0, false);
     }
 }
 
