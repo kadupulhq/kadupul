@@ -10,12 +10,19 @@ $applicationLoader = require dirname(__DIR__, 2) . '/include/vendor/autoload.php
 $applicationLoader->unregister();
 $applicationLoader->register(false);
 
+use Kadupul\Graphing\Application\Port\GraphTemplateAccess;
+use Kadupul\Graphing\Infrastructure\Symfony\Controller\LegacyGraphTemplateItemsController;
+use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * The old graph item move and remove actions of graph_templates_items.php, run as the page's own function with the
- * real lib sources on a disposable schema made from cacti.sql, refuse every request and write nothing: the graph
- * template worker is the only writer (see GraphTemplateEditorWorkerNativeTest, which characterizes what the old
+ * The old graph item move and remove actions of graph_templates_items.php, which now forwards to
+ * LegacyGraphTemplateItemsController, are refused and write nothing to a disposable schema made from cacti.sql: the
+ * graph template worker is the only writer (see GraphTemplateEditorWorkerNativeTest, which characterizes what the old
  * page wrote). graph_templates.php itself is a forwarder (GraphTemplateLegacyRoutesTest).
  */
 final class GraphTemplateWriterDatabaseTest extends TestCase
@@ -41,26 +48,8 @@ final class GraphTemplateWriterDatabaseTest extends TestCase
     ];
     private string $schema;
     private PDO $admin;
-    private string $directory;
     /** @var array<string, list<array<string, string>>> */
     private array $seeded = [];
-
-    /**
-     * The worker connects to the task-owned schema, which only the disposable
-     * server's administrator identity can reach when the job's ordinary
-     * application account has no grant on a randomly named database.
-     *
-     * @return array<string, string>
-     */
-    private function workerIdentity(): array
-    {
-        $prefix = getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ? 'KADUPUL_TEST_MYSQL_ADMIN_' : 'KADUPUL_TEST_MYSQL_';
-
-        return [
-            'KADUPUL_TEST_MYSQL_USER' => (string) (getenv($prefix . 'USER') ?: 'root'),
-            'KADUPUL_TEST_MYSQL_PASSWORD' => (string) (getenv($prefix . 'PASSWORD') ?: ''),
-        ];
-    }
 
     protected function setUp(): void
     {
@@ -80,18 +69,12 @@ final class GraphTemplateWriterDatabaseTest extends TestCase
         }
         $this->seed();
         $this->seeded = $this->snapshot();
-        $this->directory = sys_get_temp_dir() . '/tplwriter-' . bin2hex(random_bytes(6));
-        mkdir($this->directory, 0700);
     }
 
     protected function tearDown(): void
     {
         if (isset($this->schema)) {
             $this->admin->exec('DROP DATABASE IF EXISTS `' . $this->schema . '`');
-        }
-        if (isset($this->directory) && is_dir($this->directory)) {
-            array_map('unlink', glob($this->directory . '/*') ?: []);
-            rmdir($this->directory);
         }
     }
 
@@ -161,14 +144,31 @@ final class GraphTemplateWriterDatabaseTest extends TestCase
     public function testTheOldItemActionsAreRefusedBeforeAnyWrite(): void
     {
         $this->seedItems();
-        $run = $this->page('item_refused', ['id' => '40', 'graph_template_id' => '4'], 'graph_templates_items.php', ['item_refused']);
+        $actor = new Actor(1, 'admin');
+        $console = $this->createStub(ConsoleAccess::class);
+        $console->method('consoleActor')->willReturn($actor);
+        $access = $this->createStub(GraphTemplateAccess::class);
+        $access->method('authorize')->willReturn($actor);
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('trans')->willReturnArgument(0);
+        $urls = $this->createMock(UrlGeneratorInterface::class);
+        $urls->expects(self::never())->method('generate');
+        $controller = new LegacyGraphTemplateItemsController();
+        $call = static fn(Request $request) => $controller($request, $console, $access, $urls, $translator);
 
-        self::assertSame($this->seeded, $run['tables']);
-        self::assertSame(409, $run['status']);
-        self::assertSame('This Graph Template form has expired. Open Graph Templates again and use the editor.', $run['output']);
-        self::assertSame(['Cache-Control: private, no-store'], $run['redirects']);
-        self::assertSame([], $run['messages']);
-        self::assertSame([], $run['hooks']);
+        foreach (['item_remove', 'item_movedown', 'item_moveup'] as $action) {
+            $parameters = ['action' => $action, 'id' => '40', 'graph_template_id' => '4'];
+            $post = $call(Request::create('/templates/graphs/items/legacy', 'POST', $parameters));
+            self::assertSame(409, $post->getStatusCode(), $action);
+            self::assertSame('This Graph Template form has expired. Open Graph Templates again and use the editor.', $post->getContent(), $action);
+            self::assertTrue($post->headers->hasCacheControlDirective('private'), $action);
+            self::assertTrue($post->headers->hasCacheControlDirective('no-store'), $action);
+
+            $get = $call(Request::create('/templates/graphs/items/legacy', 'GET', $parameters));
+            self::assertSame([405, 'GET, HEAD'], [$get->getStatusCode(), $get->headers->get('Allow')], $action);
+        }
+
+        self::assertSame($this->seeded, $this->snapshot());
     }
 
     /** @return array<string, list<array<string, string>>> */
@@ -183,42 +183,5 @@ final class GraphTemplateWriterDatabaseTest extends TestCase
         }
 
         return $tables;
-    }
-
-    /**
-     * @param array<string, string> $post
-     * @param list<string> $functions the functions of $script to cut out
-     * @return array{output: string, status: int, redirects: list<string>, hooks: list<array<int, mixed>>, calls: list<array<int, mixed>>, messages: array<int|string, mixed>, errors: array<string, string>, tables: array<string, list<array<string, string>>>}
-     */
-    private function page(string $entry, array $post, string $script, array $functions): array
-    {
-        $scenario = [
-            'entry' => $entry,
-            'functions' => $functions,
-            'post' => $post,
-            'get' => [],
-            'dump' => self::DUMP,
-            'forms' => true,
-            'require' => ['lib/template.php', 'lib/api_graph.php', 'lib/variables.php'],
-            'stub' => [],
-        ];
-        $file = $this->directory . '/scenario.json';
-        file_put_contents($file, json_encode($scenario, JSON_THROW_ON_ERROR));
-        $process = proc_open(
-            [PHP_BINARY, '-d', 'display_errors=stderr', '-d', 'log_errors=0', '-d', 'zend.exception_ignore_args=1', dirname(__DIR__) . '/Fixtures/template-writer-native.php', $script, $file],
-            [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
-            $pipes,
-            null,
-            array_merge(getenv(), $this->workerIdentity(), ['KADUPUL_TEST_SCHEMA' => $this->schema]),
-        );
-        self::assertIsResource($process);
-        $output = stream_get_contents($pipes[1]);
-        $error = stream_get_contents($pipes[2]);
-        fclose($pipes[1]);
-        fclose($pipes[2]);
-        proc_close($process);
-        self::assertSame('', $error);
-
-        return json_decode($output, true, 512, JSON_THROW_ON_ERROR);
     }
 }
