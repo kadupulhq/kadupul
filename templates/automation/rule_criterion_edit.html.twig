@@ -10,6 +10,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and a validated numeric ID. #}
     <p><a href="{{ path(prefix ~ '_criteria', {id: rule.id}) }}">{{ 'Back to the rule criteria'|trans({}, 'automation_rule') }}</a></p>
     <h1>{% if criterion %}{{ 'Rule Item [edit rule item for %title%: %name%]'|trans({'%title%': titles[kind.value]|trans({}, 'automation_rule'), '%name%': rule.name}, 'automation_rule') }}{% else %}{{ 'Rule Item [new rule item for %title%: %name%]'|trans({'%title%': titles[kind.value]|trans({}, 'automation_rule'), '%name%': rule.name}, 'automation_rule') }}{% endif %}</h1>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route and numeric IDs; the panel is a literal. #}
     {% if kind.value == 'tree' and criterion and criterion.value('field') not in ['', '0'] %}<p><a href="{{ path(prefix ~ '_preview', {id: rule.id, panel: 'trees', item: criterion.id}) }}">{{ 'Created Trees'|trans({}, 'automation_rule') }}</a></p>{% endif %}
     {{ form_start(form) }}
         {{ form_errors(form) }}

@@ -578,6 +578,7 @@ try {
         $effectiveAggTemplateId = $propagate ? $storedAggTemplateId : 0;
 
         $newData = [];
+        $parametersSubmitted = false;
         if (!$propagate) {
             foreach (['graph_type' => [$edit->graphType, $agg_graph_types], 'total' => [$edit->total, $agg_totals], 'total_type' => [$edit->totalType, $agg_totals_type], 'order_type' => [$edit->orderType, $agg_order_types]] as $field => [$value, $offered]) {
                 if (!array_key_exists($value, $offered) && (int) ($aginfo[$field] ?? -1) !== $value) {
@@ -613,10 +614,12 @@ try {
                     }
                 }
                 if ($value !== false) {
+                    $parametersSubmitted = true;
                     $_POST[$name] = $value === true ? 'on' : $value;
                 }
             }
             foreach ($edit->items as $itemId => $item) {
+                $parametersSubmitted = true;
                 $_POST['agg_color_' . $itemId] = (string) $item['color_template'];
                 if ($item['skip']) {
                     $_POST['agg_skip_' . $itemId] = 'on';
@@ -723,7 +726,7 @@ try {
         if (!$db->commit()) {
             throw new RuntimeException('Commit was not confirmed.');
         }
-        $result = ['id' => $id, 'changed' => $titleChanged || $settingsChanged || $itemsChanged || $_POST !== []];
+        $result = ['id' => $id, 'changed' => $titleChanged || $settingsChanged || $itemsChanged || $parametersSubmitted];
         $status = 'ok';
     } elseif ($command['action'] === 'select') {
         $operation = is_string($payload['operation'] ?? null) ? $payload['operation'] : '';

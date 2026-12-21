@@ -9,6 +9,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 {% block title %}{{ title|trans({}, 'automation_rule') }} · Kadupul{% endblock %}
 {% block body %}
 <main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route and a validated numeric ID. #}
     <p><a href="{{ path(prefix ~ '_criteria', {id: id}) }}">{{ 'Back to the rule criteria'|trans({}, 'automation_rule') }}</a></p>
     <h1>{{ title|trans({}, 'automation_rule') }}</h1>
     <form method="get" action="{{ path(route, context) }}">
@@ -33,6 +34,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <table class="cactiTable"><thead><tr>
         {% for label in result.columns %}
             {% set column = sorting[label]|default('') %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route; the merged keys come from RulePreviewFilters and are encoded. #}
             <th scope="col">{% if column and panel != 'graphs' %}<a href="{{ path(route, context|merge(filters)|merge({page: 1, sort_column: column, sort_direction: filters.sort_column == column and filters.sort_direction == 'ASC' ? 'DESC' : 'ASC'})) }}">{{ label|trans({}, 'automation_rule') }}</a>{% else %}{{ label|trans({}, 'automation_rule') }}{% endif %}</th>
         {% endfor %}
     </tr></thead><tbody>
@@ -41,15 +43,19 @@ SPDX-License-Identifier: GPL-3.0-or-later
             <tr>{% for cell in row %}
                 {% set heading = result.columns[loop.index0] %}
                 <td>{% if panel != 'graphs' and ids.device > 0 and loop.first %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed script below the validated installation path with an encoded integer ID. #}
                     <a href="{{ installation_path('host.php') }}?{{ {action: 'edit', id: ids.device}|url_encode }}">{{ cell }}</a>
                 {% elseif panel == 'objects' and ids.graph > 0 and heading == 'Graph Title' %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed script below the validated installation path with an encoded integer ID. #}
                     <a href="{{ installation_path('graphs.php') }}?{{ {action: 'graph_edit', id: ids.graph}|url_encode }}">{{ cell }}</a>
                 {% else %}{{ cell }}{% endif %}</td>
             {% endfor %}</tr>
         {% else %}<tr><td colspan="{{ max(1, result.columns|length) }}">{{ 'No Items Found'|trans({}, 'automation_rule') }}</td></tr>{% endfor %}
     </tbody></table>
     <nav>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route; the merged keys come from RulePreviewFilters and are encoded. #}
         {% if filters.page > 1 %}<a href="{{ path(route, context|merge(filters)|merge({page: filters.page - 1})) }}">{{ 'Previous'|trans({}, 'automation_rule') }}</a>{% endif %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route; the merged keys come from RulePreviewFilters and are encoded. #}
         {% if filters.page * result.per_page < result.total %}<a href="{{ path(route, context|merge(filters)|merge({page: filters.page + 1})) }}">{{ 'Next'|trans({}, 'automation_rule') }}</a>{% endif %}
     </nav>
 </main>

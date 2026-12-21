@@ -14,7 +14,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <h1>{{ 'Rule criteria [edit: %name%]'|trans({'%name%': rule.name}, 'automation_rule') }}</h1>
     {% if notice %}<output>{{ notices[notice]|trans({}, 'automation_rule') }}</output>{% endif %}
     {% set previews = prefix == 'automation_tree_rule' ? {objects: 'Eligible Objects'} : {devices: 'Matching Devices', graphs: 'Matching Objects'} %}
-    <nav>{% for panel, label in previews %}<a href="{{ path(prefix ~ '_preview', {id: rule.id, panel: panel}) }}">{{ label|trans({}, 'automation_rule') }}</a> {% endfor %}</nav>
+    <nav>{% for panel, label in previews %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route, a validated numeric ID and a panel named in this template. #}
+        <a href="{{ path(prefix ~ '_preview', {id: rule.id, panel: panel}) }}">{{ label|trans({}, 'automation_rule') }}</a>
+    {% endfor %}</nav>
     {% for table in tables %}
         {% set kind = table.kind.value %}
         {% for move in table.moves %}
@@ -54,6 +57,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                         </td>
                         {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and encodes numeric parameters. #}
                         <td><a href="{{ path(prefix ~ '_criterion_delete', {id: rule.id, kind: kind, item: item.id}) }}">{{ 'Delete'|trans({}, 'automation_rule') }}</a>
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route and numeric IDs; the panel is a literal. #}
                         {% if kind == 'tree' and item.value('field') not in ['', '0'] %}<a href="{{ path(prefix ~ '_preview', {id: rule.id, panel: 'trees', item: item.id}) }}">{{ 'Created Trees'|trans({}, 'automation_rule') }}</a>{% endif %}</td>
                 </tr>
             {% else %}
