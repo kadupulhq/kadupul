@@ -3,6 +3,7 @@
 """Exercise the installed legacy callers through their actual authenticated forms."""
 from html.parser import HTMLParser
 import json
+import re
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request
@@ -175,8 +176,8 @@ def verify_page_heads(harness, session, check):
     tab_realm = 10000 + tab_link
     harness.sql(
         f"REPLACE INTO external_links (id, sortorder, enabled, contentfile, title, style, extendedstyle) VALUES "
-        f"({console_link}, 1, 'on', 'index.html', 'Owned HTTP Console Link', 'CONSOLE', ''), "
-        f"({tab_link}, 2, 'on', 'index.html', 'Owned HTTP Tab Link', 'TAB', '');"
+        f"({console_link}, 1, 'on', 'index.html', 'Owned Console Link', 'CONSOLE', ''), "
+        f"({tab_link}, 2, 'on', 'index.html', 'Owned Tab Link', 'TAB', '');"
         f'REPLACE INTO user_auth_realm (user_id, realm_id) VALUES (1, {console_realm}), (1, {tab_realm});'
     )
     try:
@@ -382,6 +383,40 @@ def verify_graph_editor(harness, session, graph, host, check):
           'installed graph autocomplete returns exact persisted owned data source identity without mutation')
 
 
+def verify_graph_access(harness, session, graph, host, check):
+    """The Graph Perms tabs must agree with authorization when only a group's device exception grants access."""
+    user = group = 15000994
+    name = 'Owned <b>Team</b>'
+    harness.sql(f"INSERT INTO user_auth (id,username,policy_graphs,policy_hosts,policy_graph_templates) VALUES ({user},'owned-http-viewer',2,2,2);"
+                f"INSERT INTO user_auth_group (id,name,enabled,policy_graphs,policy_hosts,policy_graph_templates) VALUES ({group},'{name}','on',2,2,2);"
+                f'INSERT INTO user_auth_group_members (group_id,user_id) VALUES ({group},{user});')
+    title = harness.sql(f'SELECT title_cache FROM graph_templates_graph WHERE local_graph_id={graph}').strip()
+    pages = {
+        'user': f'/app.php/administration/users/{user}/edit?' + urlencode({'tab': 'permsg', 'filter': title}),
+        'group': f'/app.php/administration/user-groups/{group}/edit?' + urlencode({'tab': 'permsg', 'filter': title}),
+    }
+    try:
+        for expected in ('Restricted', 'Granted'):
+            if expected == 'Granted':
+                harness.sql(f'INSERT INTO user_auth_group_perms (group_id,item_id,type) VALUES ({group},{host},3)')
+            allowed = harness.php('-r', '$no_http_headers=true;require "include/global.php";'
+                                  f'echo is_graph_allowed({graph},{user}) ? "Granted" : "Restricted";')
+            check(allowed['exit'] == 0 and allowed['stdout'].strip().endswith(expected),
+                  'installed graph authorization follows the group device exception: ' + expected)
+            for kind, path in pages.items():
+                status, body, _ = request(session, path)
+                row = re.search(rf'<td>{graph}</td>.*?</tr>', body, re.DOTALL)
+                check(status == 200 and row is not None and f'<summary>{expected}</summary>' in row[0]
+                      and ('Granted By: Device:(Group/Owned &lt;b&gt;Team&lt;/b&gt;)' in row[0]) == (expected == 'Granted')
+                      and '<b>' not in row[0],
+                      f'installed {kind} graph permissions show the authorized access and its escaped reason: {expected}')
+    finally:
+        harness.sql(f'DELETE FROM user_auth_group_perms WHERE group_id={group};'
+                    f'DELETE FROM user_auth_group_members WHERE group_id={group};'
+                    f'DELETE FROM user_auth_group WHERE id={group};'
+                    f'DELETE FROM user_auth WHERE id={user};')
+
+
 def verify_graph_creation(harness, session, aggregate, color, check):
     """Submit the genuine standalone and template aggregation confirmations."""
     host = None
@@ -404,6 +439,7 @@ def verify_graph_creation(harness, session, aggregate, color, check):
                               f'local_graph_id={graph} AND task_item_id>0').strip()) > 0,
               'installed graph member has persisted data source items')
         verify_graph_editor(harness, session, graph, host, check)
+        verify_graph_access(harness, session, graph, host, check)
         for action in (9, 10):
             form = graph_confirmation(harness, session, graph, action, check)
             form['graph_action[title_format]'] = 'Owned HTTP aggregate ' + str(action)
@@ -499,10 +535,15 @@ def verify_aggregate_graph_save(harness, session, graph, color, check):
 
     form = edit()
     form['aggregate_graph_edit[gprint_prefix]'] = 'Owned HTTP saved'
+    # Save requires a totaled item: the old page kept its button disabled until one was ticked.
+    item = int(re.search(r'\[items\]\[(\d+)\]\[color_template\]', ' '.join(form))[1])
+    form[f'aggregate_graph_edit[items][{item}][total]'] = '1'
     status, body, _ = request(session, route, form)
     check(status == 200 and 'could not be regenerated' not in body
           and harness.sql(f'SELECT gprint_prefix FROM aggregate_graphs WHERE id={identifier}').strip()
           == 'Owned HTTP saved'
+          and harness.sql(f'SELECT item_total FROM aggregate_graphs_graph_item WHERE aggregate_graph_id={identifier} '
+                          f'AND graph_templates_item_id={item}').strip() == 'on'
           and harness.sql(f'SELECT COUNT(*) FROM aggregate_graphs_items WHERE aggregate_graph_id={identifier}').strip() == '1',
           'installed aggregate graph editor saves actual rendered settings and member identity')
     form = edit()

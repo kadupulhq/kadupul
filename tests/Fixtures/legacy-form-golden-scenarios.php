@@ -292,4 +292,6 @@ $methods = array(
 
 $pages = array();
 
-return array('methods' => $methods, 'pages' => $pages);
+// 'signed_in' is the bare signed-in administrator, for native producers that
+// only need the legacy runtime bootstrapped.
+return array('methods' => $methods, 'pages' => $pages, 'signed_in' => $user_rows);

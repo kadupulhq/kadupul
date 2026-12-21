@@ -139,6 +139,7 @@ if ($useMain
     }
 }
 $_SESSION['sess_user_id'] = $actorId;
+$pendingMessages = is_array($_SESSION['sess_messages'] ?? null) ? $_SESSION['sess_messages'] : [];
 
 $status = 'failed';
 $result = [];
@@ -489,6 +490,16 @@ if ($workerSessionOpen && session_status() === PHP_SESSION_ACTIVE) {
         try {
             if ($command['action'] !== 'find') {
                 unset($_SESSION['sess_user_language'], $_SESSION['sess_user_config_array'], $_SESSION['selected_theme']);
+                // The Symfony page reports a save (1) or reset (37) itself. Left in the session, the same
+                // message would open a dialog on the next legacy page.
+                foreach ([1, 37] as $reported) {
+                    if (!isset($pendingMessages[$reported])) {
+                        unset($_SESSION['sess_messages'][$reported]);
+                    }
+                }
+                if (($_SESSION['sess_messages'] ?? null) === []) {
+                    unset($_SESSION['sess_messages']);
+                }
             }
             if (!class_exists(\Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerSession::class)) {
                 require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php';

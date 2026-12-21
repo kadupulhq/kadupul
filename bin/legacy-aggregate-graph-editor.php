@@ -268,6 +268,187 @@ function aggregateGraphWorkerTreeBranches(PDO $db, int $treeId): array
     return $branches;
 }
 
+/**
+ * The editor's save, inside the transaction the caller began and commits.
+ *
+ * @param array<mixed> $payload
+ * @param array<string, array<mixed>> $structGraph the legacy graph configuration definitions
+ * @param array<string, array<int, string>> $offered values the editor offers for graph_type, total, total_type and order_type
+ * @return array{id: int, changed: bool}
+ */
+function aggregateGraphWorkerSave(PDO $db, int $id, array $payload, array $structGraph, array $offered): array
+{
+    if ($id < 1) {
+        throw new AggregateTemplateNotFound('Aggregate Graph not found.');
+    }
+    $edit = AggregateGraphEdit::fromArray(is_array($payload['settings'] ?? null) ? $payload['settings'] : []);
+    $snapshot = aggregateGraphWorkerSnapshot($db, $id, true);
+    if (!is_string($payload['revision'] ?? null) || !hash_equals($snapshot['revision'], $payload['revision'])) {
+        throw new AggregateTemplateConflict();
+    }
+    $aginfo = $snapshot['aggregate'];
+    $stored = $snapshot['items'];
+    $aggregateGraphId = (int) $aginfo['id'];
+    $storedAggTemplateId = (int) $aginfo['aggregate_template_id'];
+    $sourceGraphTemplateId = (int) $aginfo['graph_template_id'];
+    if ($sourceGraphTemplateId === 0 && $storedAggTemplateId > 0) {
+        $gtLookup = $db->prepare('SELECT graph_template_id FROM aggregate_graph_templates WHERE id = ? LOCK IN SHARE MODE');
+        $gtLookup->execute([$storedAggTemplateId]);
+        $sourceGraphTemplateId = (int) $gtLookup->fetchColumn();
+    }
+
+    $propagate = $edit->templatePropagation && $storedAggTemplateId > 0;
+    $effectiveAggTemplateId = $propagate ? $storedAggTemplateId : 0;
+
+    $newData = [];
+    $parametersSubmitted = false;
+    if (!$propagate) {
+        foreach (['graph_type' => $edit->graphType, 'total' => $edit->total, 'total_type' => $edit->totalType, 'order_type' => $edit->orderType] as $field => $value) {
+            if (!array_key_exists($value, $offered[$field]) && (int) ($aginfo[$field] ?? -1) !== $value) {
+                throw new AggregateTemplateRejected('Choose one of the offered values.', [], $field);
+            }
+        }
+        $fields = graph_parameter_fields($db, $structGraph, 'graph_templates_graph', ['title']);
+        $lengths = $db->query("SELECT COLUMN_NAME, CHARACTER_MAXIMUM_LENGTH FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'graph_templates_graph' AND CHARACTER_MAXIMUM_LENGTH IS NOT NULL")->fetchAll(PDO::FETCH_KEY_PAIR);
+        $_POST = [];
+        foreach ($edit->parameters as $name => $parameter) {
+            $field = $fields[$name] ?? null;
+            if ($field === null) {
+                throw new AggregateTemplateRejected('Invalid command.', [], $name);
+            }
+            if (!$parameter['override']) {
+                continue;
+            }
+            $value = $parameter['value'] ?? '';
+            if (($field['method'] === 'checkbox') !== is_bool($value)) {
+                throw new AggregateTemplateRejected('Invalid command.', [], $name);
+            }
+            if (is_string($value)) {
+                if (mb_strlen(html_escape($value)) > (int) ($lengths[$name] ?? PHP_INT_MAX)) {
+                    throw new AggregateTemplateRejected('Enter at most %count% characters.', ['%count%' => (string) $lengths[$name]], $name);
+                }
+                if ($field['range'] !== null && GraphParameterField::outOfRange($value, $field['range'])) {
+                    [$msg, $msgParams] = GraphParameterField::rangeMessage($field['range']);
+                    throw new AggregateTemplateRejected($msg, $msgParams, $name);
+                }
+                $offered = $field['options'] === null ? null : array_column($field['options'], 'value');
+                if ($offered !== null && $value !== '' && $value !== '0' && !in_array($value, $offered, true)) {
+                    throw new AggregateTemplateRejected('Choose one of the offered values.', [], $name);
+                }
+            }
+            if ($value !== false) {
+                $parametersSubmitted = true;
+                $_POST[$name] = $value === true ? 'on' : $value;
+            }
+        }
+        foreach ($edit->items as $itemId => $item) {
+            $parametersSubmitted = true;
+            $_POST['agg_color_' . $itemId] = (string) $item['color_template'];
+            if ($item['skip']) {
+                $_POST['agg_skip_' . $itemId] = 'on';
+            }
+            if ($item['total']) {
+                $_POST['agg_total_' . $itemId] = 'on';
+            }
+        }
+        $_REQUEST = $_POST;
+        $newData = $_POST === [] ? [] : aggregate_validate_graph_params($_POST, false);
+        if (is_error_message()) {
+            throw new AggregateTemplateRejected('Enter a valid value.', [], (string) array_key_first($_SESSION['sess_error_fields']));
+        }
+    }
+
+    $validatedTitle = form_input_validate($edit->titleFormat, 'title_format', '', false, 3);
+    if (is_error_message()) {
+        throw new AggregateTemplateRejected('Enter a valid value.', [], 'title_format');
+    }
+
+    $templateItems = [];
+    if (!$propagate && $sourceGraphTemplateId > 0) {
+        $templateItems = aggregate_graph_validate_request_items($sourceGraphTemplateId);
+        if (array_diff_key($edit->items, $templateItems) !== []) {
+            throw new AggregateTemplateRejected('Invalid command.', [], 'items');
+        }
+    }
+
+    $savedGraphRow = aggregate_graph_templates_graph_save(
+        $id,
+        $sourceGraphTemplateId,
+        $validatedTitle,
+        $effectiveAggTemplateId,
+        $newData,
+    );
+    if (empty($savedGraphRow)) {
+        throw new AggregateTemplateRegenerationFailed();
+    }
+
+    $titleChanged = (string) $aginfo['title_format'] !== $validatedTitle;
+    $updateTitle = $db->prepare('UPDATE aggregate_graphs SET title_format = ? WHERE id = ?');
+    $updateTitle->execute([$validatedTitle, $aggregateGraphId]);
+    update_graph_title_cache($id);
+
+    $settingsChanged = false;
+    $itemsChanged = false;
+    if (!$propagate) {
+        $save = [
+            'id' => $aggregateGraphId,
+            'aggregate_template_id' => 0,
+            'template_propogation' => '',
+            'gprint_prefix' => $edit->gprintPrefix,
+            'gprint_format' => $edit->gprintFormat ? 'on' : '',
+            'total_prefix' => $edit->totalPrefix,
+            'total' => $edit->total,
+            'graph_type' => $edit->graphType,
+            'total_type' => $edit->totalType,
+            'order_type' => $edit->orderType,
+        ];
+        foreach (['aggregate_template_id', 'template_propogation', 'gprint_prefix', 'gprint_format', 'graph_type', 'total', 'total_type', 'total_prefix', 'order_type'] as $col) {
+            if ((string) ($aginfo[$col] ?? '') !== (string) $save[$col]) {
+                $settingsChanged = true;
+            }
+        }
+        if ($settingsChanged) {
+            $savedAgg = (int) sql_save($save, 'aggregate_graphs');
+            if ($savedAgg !== $aggregateGraphId) {
+                throw new AggregateTemplateRegenerationFailed();
+            }
+        }
+
+        if ($templateItems !== []) {
+            $toSave = [];
+            $sequence = 1;
+            foreach ($templateItems as $itemId => $data) {
+                $item = $edit->items[$itemId] ?? ['color_template' => 0, 'skip' => false, 'total' => false];
+                $new = [
+                    'aggregate_graph_id' => $aggregateGraphId,
+                    'graph_templates_item_id' => $itemId,
+                    'sequence' => $sequence,
+                    'color_template' => $item['color_template'],
+                    'item_skip' => $item['skip'] ? 'on' : '',
+                    'item_total' => $item['total'] ? 'on' : '',
+                ];
+                $old = $stored[$itemId] ?? null;
+                foreach (['sequence', 'color_template', 'item_skip', 'item_total'] as $col) {
+                    if ($old === null || (string) ($old[$col] ?? '') !== (string) $new[$col]) {
+                        $itemsChanged = true;
+                    }
+                }
+                $toSave[] = $old === null ? $new : array_merge($old, $new);
+                $sequence++;
+            }
+            if ($itemsChanged && !aggregate_graph_items_save($toSave, 'aggregate_graphs_graph_item')) {
+                throw new AggregateTemplateRegenerationFailed();
+            }
+        }
+
+        if (($settingsChanged || $itemsChanged) && push_out_aggregates(0, $id) === false) {
+            throw new AggregateTemplateRegenerationFailed();
+        }
+    }
+
+    return ['id' => $id, 'changed' => $titleChanged || $settingsChanged || $itemsChanged || $parametersSubmitted];
+}
+
 $status = 'failed';
 $result = [];
 $command = [];
@@ -554,176 +735,15 @@ try {
         ];
         $status = 'ok';
     } elseif ($command['action'] === 'save') {
-        if ($id < 1) {
-            throw new AggregateTemplateNotFound('Aggregate Graph not found.');
-        }
-        $edit = AggregateGraphEdit::fromArray(is_array($payload['settings'] ?? null) ? $payload['settings'] : []);
-        $snapshot = aggregateGraphWorkerSnapshot($db, $id, true);
-        if (!is_string($payload['revision'] ?? null) || !hash_equals($snapshot['revision'], $payload['revision'])) {
-            throw new AggregateTemplateConflict();
-        }
-        $aginfo = $snapshot['aggregate'];
-        $graphs = $snapshot['graph'];
-        $stored = $snapshot['items'];
-        $aggregateGraphId = (int) $aginfo['id'];
-        $storedAggTemplateId = (int) $aginfo['aggregate_template_id'];
-        $sourceGraphTemplateId = (int) $aginfo['graph_template_id'];
-        if ($sourceGraphTemplateId === 0 && $storedAggTemplateId > 0) {
-            $gtLookup = $db->prepare('SELECT graph_template_id FROM aggregate_graph_templates WHERE id = ? LOCK IN SHARE MODE');
-            $gtLookup->execute([$storedAggTemplateId]);
-            $sourceGraphTemplateId = (int) $gtLookup->fetchColumn();
-        }
-
-        $propagate = $edit->templatePropagation && $storedAggTemplateId > 0;
-        $effectiveAggTemplateId = $propagate ? $storedAggTemplateId : 0;
-
-        $newData = [];
-        if (!$propagate) {
-            foreach (['graph_type' => [$edit->graphType, $agg_graph_types], 'total' => [$edit->total, $agg_totals], 'total_type' => [$edit->totalType, $agg_totals_type], 'order_type' => [$edit->orderType, $agg_order_types]] as $field => [$value, $offered]) {
-                if (!array_key_exists($value, $offered) && (int) ($aginfo[$field] ?? -1) !== $value) {
-                    throw new AggregateTemplateRejected('Choose one of the offered values.', [], $field);
-                }
-            }
-            $fields = graph_parameter_fields($db, $struct_graph, 'graph_templates_graph', ['title']);
-            $lengths = $db->query("SELECT COLUMN_NAME, CHARACTER_MAXIMUM_LENGTH FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'graph_templates_graph' AND CHARACTER_MAXIMUM_LENGTH IS NOT NULL")->fetchAll(PDO::FETCH_KEY_PAIR);
-            $_POST = [];
-            foreach ($edit->parameters as $name => $parameter) {
-                $field = $fields[$name] ?? null;
-                if ($field === null) {
-                    throw new AggregateTemplateRejected('Invalid command.', [], $name);
-                }
-                if (!$parameter['override']) {
-                    continue;
-                }
-                $value = $parameter['value'] ?? '';
-                if (($field['method'] === 'checkbox') !== is_bool($value)) {
-                    throw new AggregateTemplateRejected('Invalid command.', [], $name);
-                }
-                if (is_string($value)) {
-                    if (mb_strlen(html_escape($value)) > (int) ($lengths[$name] ?? PHP_INT_MAX)) {
-                        throw new AggregateTemplateRejected('Enter at most %count% characters.', ['%count%' => (string) $lengths[$name]], $name);
-                    }
-                    if ($field['range'] !== null && GraphParameterField::outOfRange($value, $field['range'])) {
-                        [$msg, $msgParams] = GraphParameterField::rangeMessage($field['range']);
-                        throw new AggregateTemplateRejected($msg, $msgParams, $name);
-                    }
-                    $offered = $field['options'] === null ? null : array_column($field['options'], 'value');
-                    if ($offered !== null && $value !== '' && $value !== '0' && !in_array($value, $offered, true)) {
-                        throw new AggregateTemplateRejected('Choose one of the offered values.', [], $name);
-                    }
-                }
-                if ($value !== false) {
-                    $_POST[$name] = $value === true ? 'on' : $value;
-                }
-            }
-            foreach ($edit->items as $itemId => $item) {
-                $_POST['agg_color_' . $itemId] = (string) $item['color_template'];
-                if ($item['skip']) {
-                    $_POST['agg_skip_' . $itemId] = 'on';
-                }
-                if ($item['total']) {
-                    $_POST['agg_total_' . $itemId] = 'on';
-                }
-            }
-            $_REQUEST = $_POST;
-            $newData = $_POST === [] ? [] : aggregate_validate_graph_params($_POST, false);
-            if (is_error_message()) {
-                throw new AggregateTemplateRejected('Enter a valid value.', [], (string) array_key_first($_SESSION['sess_error_fields']));
-            }
-        }
-
-        $validatedTitle = form_input_validate($edit->titleFormat, 'title_format', '', false, 3);
-        if (is_error_message()) {
-            throw new AggregateTemplateRejected('Enter a valid value.', [], 'title_format');
-        }
-
-        $templateItems = [];
-        if (!$propagate && $sourceGraphTemplateId > 0) {
-            $templateItems = aggregate_graph_validate_request_items($sourceGraphTemplateId);
-            if (array_diff_key($edit->items, $templateItems) !== []) {
-                throw new AggregateTemplateRejected('Invalid command.', [], 'items');
-            }
-        }
-
-        $savedGraphRow = aggregate_graph_templates_graph_save(
-            $id,
-            (int) ($graphs['graph_template_id'] ?? 0),
-            $validatedTitle,
-            $effectiveAggTemplateId,
-            $newData,
-        );
-        if (empty($savedGraphRow)) {
-            throw new AggregateTemplateRegenerationFailed();
-        }
-
-        $titleChanged = (string) $aginfo['title_format'] !== $validatedTitle;
-        $updateTitle = $db->prepare('UPDATE aggregate_graphs SET title_format = ? WHERE id = ?');
-        $updateTitle->execute([$validatedTitle, $aggregateGraphId]);
-        update_graph_title_cache($id);
-
-        $settingsChanged = false;
-        $itemsChanged = false;
-        if (!$propagate) {
-            $save = [
-                'id' => $aggregateGraphId,
-                'aggregate_template_id' => 0,
-                'template_propogation' => '',
-                'gprint_prefix' => $edit->gprintPrefix,
-                'gprint_format' => $edit->gprintFormat ? 'on' : '',
-                'total_prefix' => $edit->totalPrefix,
-                'total' => $edit->total,
-                'graph_type' => $edit->graphType,
-                'total_type' => $edit->totalType,
-                'order_type' => $edit->orderType,
-            ];
-            foreach (['aggregate_template_id', 'template_propogation', 'gprint_prefix', 'gprint_format', 'graph_type', 'total', 'total_type', 'total_prefix', 'order_type'] as $col) {
-                if ((string) ($aginfo[$col] ?? '') !== (string) $save[$col]) {
-                    $settingsChanged = true;
-                }
-            }
-            if ($settingsChanged) {
-                $savedAgg = (int) sql_save($save, 'aggregate_graphs');
-                if ($savedAgg !== $aggregateGraphId) {
-                    throw new AggregateTemplateRegenerationFailed();
-                }
-            }
-
-            if ($templateItems !== []) {
-                $toSave = [];
-                $sequence = 1;
-                foreach ($templateItems as $itemId => $data) {
-                    $item = $edit->items[$itemId] ?? ['color_template' => 0, 'skip' => false, 'total' => false];
-                    $new = [
-                        'aggregate_graph_id' => $aggregateGraphId,
-                        'graph_templates_item_id' => $itemId,
-                        'sequence' => $sequence,
-                        'color_template' => $item['color_template'],
-                        'item_skip' => $item['skip'] ? 'on' : '',
-                        'item_total' => $item['total'] ? 'on' : '',
-                    ];
-                    $old = $stored[$itemId] ?? null;
-                    foreach (['sequence', 'color_template', 'item_skip', 'item_total'] as $col) {
-                        if ($old === null || (string) ($old[$col] ?? '') !== (string) $new[$col]) {
-                            $itemsChanged = true;
-                        }
-                    }
-                    $toSave[] = $old === null ? $new : array_merge($old, $new);
-                    $sequence++;
-                }
-                if ($itemsChanged && !aggregate_graph_items_save($toSave, 'aggregate_graphs_graph_item')) {
-                    throw new AggregateTemplateRegenerationFailed();
-                }
-            }
-
-            if (($settingsChanged || $itemsChanged) && push_out_aggregates(0, $id) === false) {
-                throw new AggregateTemplateRegenerationFailed();
-            }
-        }
-
+        $result = aggregateGraphWorkerSave($db, $id, $payload, $struct_graph, [
+            'graph_type' => $agg_graph_types,
+            'total' => $agg_totals,
+            'total_type' => $agg_totals_type,
+            'order_type' => $agg_order_types,
+        ]);
         if (!$db->commit()) {
             throw new RuntimeException('Commit was not confirmed.');
         }
-        $result = ['id' => $id, 'changed' => $titleChanged || $settingsChanged || $itemsChanged || $_POST !== []];
         $status = 'ok';
     } elseif ($command['action'] === 'select') {
         $operation = is_string($payload['operation'] ?? null) ? $payload['operation'] : '';

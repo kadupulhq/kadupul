@@ -73,7 +73,7 @@ final class GraphCreationRoutesTest extends TestCase
         $container->set(AggregateTemplateEditorAccess::class, $access);
 
         $gateway = $this->createMock(GraphCreationGateway::class);
-        $gateway->method('catalog')->willReturn([
+        $catalog = [
             'header' => 'New Graphs for [ Core <script> ] (10.0.0.1)',
             'host_id' => 12,
             'graph_type' => -2,
@@ -97,7 +97,14 @@ final class GraphCreationRoutesTest extends TestCase
                     'selected_graph_type' => 13,
                 ],
             ],
-        ]);
+        ];
+        $gateway->method('catalog')->willReturnCallback(static function (int $actorId, ?int $hostId) use ($catalog): array {
+            if ($hostId === 13) {
+                throw new AggregateTemplateAccessDenied(false);
+            }
+
+            return $catalog;
+        });
         $gateway->method('create')->willReturnCallback(function (int $actorId, int $hostId, array $templateIds, array $queries, array $overrides, bool $overridesSubmitted): array {
             $this->creations[] = [$hostId, $templateIds, $queries, $overrides, $overridesSubmitted];
             if ($this->requirePrompt && !$overridesSubmitted) {
@@ -185,6 +192,19 @@ final class GraphCreationRoutesTest extends TestCase
         ]);
         self::assertSame(303, $pref->getStatusCode());
         self::assertCount(1, $this->preferences);
+    }
+
+    public function testARefusedDeviceFallsBackToTheDefaultAndAMissingOneCreatesNothing(): void
+    {
+        $refused = $this->request('GET', '/graphing/create?host_id=13');
+        self::assertSame(200, $refused->getStatusCode());
+        self::assertStringContainsString('Access denied.', (string) $refused->getContent());
+        self::assertStringContainsString('Core &lt;script&gt;', (string) $refused->getContent());
+
+        preg_match('/action="\/graphing\/create(?:\?host_id=12)?">\s*<input type="hidden" name="_token" value="([^"]+)"/', (string) $refused->getContent(), $token);
+        $omitted = $this->request('POST', '/graphing/create', ['_token' => $token[1], 'templates' => ['5']]);
+        self::assertSame(422, $omitted->getStatusCode());
+        self::assertSame([], $this->creations);
     }
 
     public function testLegacyGraphsNewRedirectsGetAndRefusesPostWith409(): void
