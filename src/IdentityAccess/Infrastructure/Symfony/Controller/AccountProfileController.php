@@ -13,6 +13,8 @@ use Kadupul\IdentityAccess\Application\Port\AccountProfileGateway;
 use Kadupul\IdentityAccess\Domain\AccountProfileRejected;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LocalLoginAuthenticator;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\SessionIdentity;
+use Kadupul\Platform\Contract\InstallationPaths;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -187,6 +189,9 @@ final readonly class AccountProfileController
         CsrfTokenManagerInterface $csrf,
         UrlGeneratorInterface $urls,
         TranslatorInterface $translator,
+        InstallationPaths $paths,
+        #[Autowire(param: 'kadupul.security.session_firewall')]
+        bool $sessionFirewall,
     ): Response {
         if ($user === null) {
             return $this->text('Access denied.', 401, $translator);
@@ -201,7 +206,8 @@ final readonly class AccountProfileController
             return new Response($translator->trans('Logout Everywhere could not be completed. Try again.', [], self::DOMAIN), 503, self::HEADERS + ['Retry-After' => '30']);
         }
 
-        return new RedirectResponse($urls->generate(LocalLoginAuthenticator::ROUTE), 303, self::HEADERS);
+        // The Symfony sign-in page has a route only where the session firewall is on.
+        return new RedirectResponse($sessionFirewall ? $urls->generate(LocalLoginAuthenticator::ROUTE) : $paths->path('login.php'), 303, self::HEADERS);
     }
 
     private function text(string $message, int $status, TranslatorInterface $translator): Response
