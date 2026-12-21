@@ -237,7 +237,15 @@ final class GraphTemplateItemEditorRoutesTest extends TestCase
 
         // Legacy forwarding endpoint checks.
         self::assertSame(409, $this->post('/templates/graphs/items/legacy', ['action' => 'save'])->getStatusCode());
-        self::assertSame(405, $this->get('/templates/graphs/items/legacy?action=item_remove&id=11&graph_template_id=3')->getStatusCode());
+        foreach (['item_remove', 'item_movedown', 'item_moveup'] as $action) {
+            $refused = $this->post('/templates/graphs/items/legacy', ['action' => $action, 'id' => '11', 'graph_template_id' => '3']);
+            self::assertSame(409, $refused->getStatusCode(), $action);
+            self::assertStringContainsString('This Graph Template form has expired.', (string) $refused->getContent(), $action);
+            self::assertTrue($refused->headers->hasCacheControlDirective('no-store'), $action);
+            $get = $this->get('/templates/graphs/items/legacy?action=' . $action . '&id=11&graph_template_id=3');
+            self::assertSame([405, 'GET, HEAD'], [$get->getStatusCode(), $get->headers->get('Allow')], $action);
+        }
+        self::assertCount(1, $this->saves);
         self::assertSame(400, $this->get('/templates/graphs/items/legacy?action=item_edit')->getStatusCode());
         $redirectNew = $this->get('/templates/graphs/items/legacy?action=item_edit&graph_template_id=3');
         self::assertSame(302, $redirectNew->getStatusCode());

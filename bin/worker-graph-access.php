@@ -7,9 +7,10 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Graph access as authorization decides it, for the user and user group
-// workers: every policy, the graph, device and template exceptions, and the
-// system graph policy. The name is not legacy-*.php, so the worker runner
+// Graph access as get_permission_string() words it, for the user and user
+// group workers: every policy, the graph, device and template exceptions, the
+// system graph policy and, for a user, that account's Hide Disabled setting.
+// The name is not legacy-*.php, so the worker runner
 // refuses to start it as a worker.
 
 namespace Kadupul\LegacyWorker;
@@ -28,11 +29,12 @@ function user_graph_access(int $userId, array $graphIds): array
     // get_permission_string() reads this account's "hide disabled" setting.
     set_request_var('user_id', $userId);
 
-    return graph_access(array_reverse(get_policies($userId)), $graphIds);
+    return graph_access(array_reverse(get_policies($userId)), $graphIds, 'h.disabled');
 }
 
 /**
  * A disabled group grants nothing yet; its rows show what enabling it would grant.
+ * Hide Disabled belongs to an account, so a disabled device does not restrict a group.
  *
  * @param list<int> $graphIds
  * @return array<int, array{effective: string, reason: string}>
@@ -44,22 +46,23 @@ function group_graph_access(int $groupId, array $graphIds): array
          FROM user_auth_group
          WHERE id = ?",
         [$groupId],
-    ), $graphIds);
+    ), $graphIds, "''");
 }
 
 /**
  * @param list<array<string, mixed>> $policies
  * @param list<int> $graphIds
+ * @param 'h.disabled'|"''" $disabled
  * @return array<int, array{effective: string, reason: string}>
  */
-function graph_access(array $policies, array $graphIds): array
+function graph_access(array $policies, array $graphIds, string $disabled): array
 {
     if ($policies === [] || $graphIds === []) {
         return [];
     }
     $details = get_policy_join_select($policies);
     $rows = db_fetch_assoc_prepared(
-        "SELECT gl.id, h.disabled, {$details['sql_select']}
+        "SELECT gl.id, {$disabled} AS disabled, {$details['sql_select']}
          FROM graph_local AS gl
          LEFT JOIN host AS h ON h.id = gl.host_id
          {$details['sql_join']}

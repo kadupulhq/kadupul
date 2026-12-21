@@ -441,7 +441,7 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
     /**
      * Graph template 4 ("Items") holds an area with its legend line (40, 41), a line with its legend line (42, 43) and a
      * comment (44), in that order; graph 20 uses it with a copy of each item. Input 3 names item 40 alone, and input 4
-     * names items 40 and 42. The same seed as the old page's characterization in GraphTemplateWriterDatabaseTest.
+     * names items 40 and 42. The same seed as the old page's characterization in the removed GraphTemplateWriterDatabaseTest.
      */
     private function seedItems(): void
     {
@@ -480,7 +480,7 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         return array_column($this->db->query('SELECT id, sequence FROM graph_templates_item WHERE graph_template_id = 4 ORDER BY id')->fetchAll(\PDO::FETCH_ASSOC), 'sequence', 'id');
     }
 
-    /** @return iterable<string, array{string, string, array<int, string>}> the cases GraphTemplateWriterDatabaseTest::itemMoves() characterizes in the old page */
+    /** @return iterable<string, array{string, string, array<int, string>}> the cases the removed GraphTemplateWriterDatabaseTest characterized in the old page */
     public static function itemMoves(): iterable
     {
         $swapped = ['40' => '3', '41' => '4', '42' => '1', '43' => '2', '44' => '5', '140' => '3', '141' => '4', '142' => '1', '143' => '2', '144' => '5'];

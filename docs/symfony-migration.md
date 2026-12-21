@@ -3672,7 +3672,7 @@ only for `ok`; a secondary collector refuses it.
   `graph_template_validate_graph_params()` in `lib/template.php`, which the old
   page and the worker both call, so the rules of the 30 fields have one
   implementation and the characterization suite
-  (`GraphTemplateWriterDatabaseTest`) still passes unchanged. The push-out is the
+  (`GraphTemplateWriterDatabaseTest`, since removed with the page) passed unchanged. The push-out is the
   library function, run in the same transaction: a failure rolls the save back. An
   unchanged title is pushed out without rebuilding the title caches, and a save
   that changes nothing still pushes the template out, as the page did.

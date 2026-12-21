@@ -6,15 +6,34 @@
 document.addEventListener('DOMContentLoaded', () => {
     const frame = document.getElementById('profile-plugin-tab');
     if (frame) {
-        const fit = () => {
-            const content = frame.contentDocument?.body;
-            if (content) {
-                frame.style.height = `${content.scrollHeight}px`;
-            }
-        };
         const watch = () => {
+            const tab = frame.contentDocument;
+            const root = tab.documentElement;
+            // Themes give the page a fixed size and no overflow, and Midwinter hides it until its own script
+            // runs, which this frame does not load. The tab's height has to follow its content.
+            root.style.overflow = 'auto';
+            tab.body.style.overflow = 'visible';
+            tab.body.style.opacity = '1';
+            for (const element of [root, tab.body]) {
+                element.style.minHeight = '0';
+                element.style.setProperty('height', 'auto', 'important');
+                element.style.setProperty('width', 'auto', 'important');
+            }
+            const fit = () => {
+                frame.style.height = `${Math.ceil(root.getBoundingClientRect().height)}px`;
+            };
+            // A form without an action submits to its document, which in this frame has no address of its own.
+            const address = () => {
+                for (const form of tab.getElementsByTagName('form')) {
+                    if (!Element.prototype.getAttribute.call(form, 'action')) {
+                        Element.prototype.setAttribute.call(form, 'action', window.location.href);
+                    }
+                }
+            };
             fit();
-            new ResizeObserver(fit).observe(frame.contentDocument.body);
+            address();
+            new ResizeObserver(fit).observe(root);
+            new MutationObserver(address).observe(root, { childList: true, subtree: true });
         };
         frame.style.border = '0';
         frame.addEventListener('load', watch);

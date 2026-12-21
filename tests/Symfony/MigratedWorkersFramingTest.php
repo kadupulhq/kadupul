@@ -378,6 +378,7 @@ final class MigratedWorkersFramingTest extends TestCase
             'sess_user_language' => 'fr-FR',
             'sess_user_config_array' => ['x' => '1'],
             'selected_theme' => 'modern',
+            'sess_messages' => [1 => ['message' => 'Saved earlier', 'level' => 1]],
         ]);
         $pdo->prepare('INSERT INTO sessions (id, remote_addr, access, data, user_id, user_agent) VALUES (?, ?, ?, ?, ?, ?)')
             ->execute([$sid, '198.51.100.42', time(), $initialData, 1, 'KadupulBrowser/2.0']);
@@ -538,7 +539,7 @@ function db_fetch_assoc_prepared(string $sql, array $params = []): array { retur
 function is_realm_allowed(int $realm, int $userId = 0): bool { return true; }
 function read_config_option(string $name): string { return '0'; }
 function is_view_allowed(string $view): bool { return false; }
-function api_auth_clear_user_settings(): void {}
+function api_auth_clear_user_settings(): void { $_SESSION['sess_messages'][37] = ['message' => 'Settings reset', 'level' => 1]; }
 function save_user_settings(int $id): void {}
 function reset_user_perms(int $id): void {}
 function api_plugin_hook_function(string $hook, mixed $parm): mixed {
@@ -630,6 +631,7 @@ PHP,
             self::assertArrayNotHasKey('sess_user_language', $decodedAfterReset);
             self::assertArrayNotHasKey('sess_user_config_array', $decodedAfterReset);
             self::assertArrayNotHasKey('selected_theme', $decodedAfterReset);
+            self::assertSame([1 => ['message' => 'Saved earlier', 'level' => 1]], $decodedAfterReset['sess_messages'] ?? null, 'Only the message this reset raised is removed.');
 
             $reseeded = $encodeSession($decodedAfterReset + [
                 'sess_user_language' => 'fr-FR',
