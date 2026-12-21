@@ -79,7 +79,8 @@ sudo -u cacti php -q cli/upgrade_database.php --forcever='<version you are upgra
 
 Do not pass the version in `include/cacti_version`. That is the version you are
 upgrading to, and the script then reports that the database is up to date and
-changes nothing. Naming a different version makes the script replay migrations
+changes nothing. If the database already reports that version, pass the previous
+release instead: `1.2.32` when `include/cacti_version` is `1.2.33`. Naming a different version makes the script replay migrations
 from the wrong point, which on an existing database can fail part way or change
 data it should not touch.
 
@@ -109,8 +110,23 @@ RRD storage and poller queue checks pass. In this order:
    sudo -u cacti php -q cli/upgrade_database.php --migrate-poller-queue
    ```
 
-5. Run the upgrade, and upgrade every collector before restarting polling and
-   discovery ([details](docs/testing/automation-discovery-recovery.md)).
+5. Run the upgrade on the primary, in the web installer or with:
+
+   ```sh
+   sudo -u cacti php -q cli/upgrade_database.php
+   ```
+
+6. Then, on every remote collector, repeat steps 2 and 3 and run both commands
+   with `--local`. Without it they act on the main database and leave the
+   collector's own database unchanged:
+
+   ```sh
+   sudo -u cacti php -q cli/upgrade_database.php --migrate-poller-queue --local
+   sudo -u cacti php -q cli/upgrade_database.php --local
+   ```
+
+7. Restart polling and discovery only when every collector is upgraded
+   ([details](docs/testing/automation-discovery-recovery.md)).
 
 Recommended MySQL and MariaDB settings are printed at upgrade time; apply the
 ones the installer reports for your instance rather than copying a fixed list.
