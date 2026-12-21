@@ -1,10 +1,14 @@
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
+const path = require('node:path');
 
 // The frame templates/identity_access/account_profile.html.twig renders around
 // a plugin's own tab (AccountProfileRoutesTest pins its parts), with the
-// shipped scripts and theme style sheets.
+// shipped scripts and theme style sheets, under the policy Symfony pages send.
+const headers = fs.readFileSync(path.resolve(__dirname, '../../src/Platform/Infrastructure/Symfony/SecurityHeaders.php'), 'utf8');
+const policy = /"(default-src 'self'; object-src[^"]+)"/.exec(headers)[1];
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 const profile = (theme, markup) => {
   const tab = `<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="UTF-8"><base href="/" target="_top">
@@ -15,9 +19,9 @@ const profile = (theme, markup) => {
 <body><iframe id="profile-plugin-tab" title="Plugin" width="100%" height="600" srcdoc="${escape(tab)}"></iframe></body></html>`;
 };
 
-async function open(page, theme, markup) {
+async function open(page, theme, markup, csp = policy) {
   await page.route('**/account/profile?tab=plugin', route => route.request().method() === 'GET'
-    ? route.fulfill({ contentType: 'text/html', body: profile(theme, markup) })
+    ? route.fulfill({ contentType: 'text/html', headers: { 'Content-Security-Policy': csp }, body: profile(theme, markup) })
     : route.fulfill({ contentType: 'text/html', body: '<title>Received</title>' }));
   await page.goto('/account/profile?tab=plugin');
   return page.frameLocator('#profile-plugin-tab');
@@ -25,7 +29,7 @@ async function open(page, theme, markup) {
 
 for (const theme of ['classic', 'dark', 'midwinter', 'modern', 'paper-plane', 'paw', 'sunrise']) {
   test(`${theme}: the frame shows plugin content and follows it as it grows and shrinks`, async ({ page }) => {
-    const tab = await open(page, theme, '<details><summary>More</summary><div style="height: 1500px">Long</div></details><p>End</p>');
+    const tab = await open(page, theme, '<details><summary>More</summary>' + '<p>Line</p>'.repeat(150) + '</details><p>End</p>');
     const height = () => page.locator('#profile-plugin-tab').evaluate(frame => frame.offsetHeight);
     await expect.poll(height).toBeLessThan(400);
     await expect(tab.locator('body')).toHaveCSS('opacity', '1');
@@ -37,6 +41,16 @@ for (const theme of ['classic', 'dark', 'midwinter', 'modern', 'paper-plane', 'p
     await expect.poll(height).toBeLessThan(400);
   });
 }
+
+test('content sized to the window does not make the frame grow without end', async ({ page }) => {
+  await page.route('**/plugin.css', route => route.fulfill({ contentType: 'text/css', body: '.fill { height: 100vh; }' }));
+  const tab = await open(page, 'modern', '<link rel="stylesheet" href="/plugin.css"><div class="fill">Fill</div><p>End</p>');
+  const height = () => page.locator('#profile-plugin-tab').evaluate(frame => frame.offsetHeight);
+  await expect.poll(height, { timeout: 20_000 }).toBe(5000);
+  await tab.getByText('End').scrollIntoViewIfNeeded();
+  await expect(tab.getByText('End')).toBeInViewport();
+  expect(await height()).toBe(5000);
+});
 
 for (const [name, added] of [['Save', false], ['Added later', true]]) {
   test(`a plugin form without an action submits to the profile tab with the page token: ${name}`, async ({ page }) => {
@@ -57,7 +71,8 @@ for (const [name, added] of [['Save', false], ['Added later', true]]) {
 }
 
 test('a plugin form for another site keeps its address and gets no token', async ({ page }) => {
-  const tab = await open(page, 'modern', '<form method="post" action="https://example.test/save"><input name="a" value="1"><button>Send</button></form>');
+  const tab = await open(page, 'modern', '<form method="post" action="https://example.test/save"><input name="a" value="1"><button>Send</button></form>',
+    "default-src 'self'"); // The page policy would stop this form before its fields could be seen.
   await page.route('https://example.test/**', route => route.fulfill({ contentType: 'text/html', body: '<title>Elsewhere</title>' }));
   const posted = page.waitForRequest(request => request.method() === 'POST');
   await tab.getByRole('button', { name: 'Send' }).click();

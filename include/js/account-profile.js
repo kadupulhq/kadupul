@@ -19,8 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 element.style.setProperty('height', 'auto', 'important');
                 element.style.setProperty('width', 'auto', 'important');
             }
+            // Content sized in vh grows with the frame, so the frame stops at a limit and scrolls beyond it.
             const fit = () => {
-                frame.style.height = `${Math.ceil(root.getBoundingClientRect().height)}px`;
+                const scrollbar = tab.defaultView.innerHeight - root.clientHeight;
+                frame.style.height = `${Math.min(Math.ceil(root.getBoundingClientRect().height) + scrollbar, 5000)}px`;
             };
             // A form without an action submits to its document, which in this frame has no address of its own.
             const address = () => {
