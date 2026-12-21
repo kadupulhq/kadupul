@@ -143,9 +143,11 @@ session and rechecks the account: `SharedSession`, `NativeAuthenticationSession`
 restore for the About route), `ReadOnlyDatabaseSessionHandler`, the
 `AuthenticationFileSessionHandler` and `AuthenticationDatabaseSessionHandler`.
 Symfony's own session bag is disabled. SecurityBundle, Security HTTP/Core, CSRF
-and PasswordHasher are installed. `config/packages/security.yaml` configures the
-three-route native session firewall and the `legacy_native` password hasher.
-Symfony LDAP and RateLimiter remain uninstalled pending their consumers.
+PasswordHasher, LDAP and RateLimiter are installed. `config/packages/security.yaml`
+configures three firewalls: `api` for `/v1`, `native_session` for the routes that
+accept the PHP session, and `main` for the Symfony login, two-factor and logout
+routes. `main` and its routes are inactive unless
+`kadupul.security.session_firewall` is true, which only the test environment sets.
 
 ## CSRF
 

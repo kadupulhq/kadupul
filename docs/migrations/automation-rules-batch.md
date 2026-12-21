@@ -13,6 +13,10 @@ LTS is unchanged.
 
 ## Starting point before the migration
 
+This section records the state the batch started from. Slices A.1 to A.5 have since
+moved every row marked **legacy**: `automation_graph_rules.php` and
+`automation_tree_rules.php` only forward to the Symfony routes.
+
 | Concern | Graph rules | Tree rules |
 | --- | --- | --- |
 | List, bulk delete, duplicate, enable, disable | native (#1534) | native (#1535) |
@@ -24,8 +28,8 @@ LTS is unchanged.
 | Previews: matching devices, matching graphs, graphs to create, eligible objects, created trees | **legacy** | **legacy** |
 | Single rule removal (`action=remove`) | **legacy** (list bulk delete is native) | **legacy** |
 
-Rule settings screens already link to the legacy detail page ("Device Selection and
-Graph Creation Criteria"). That link is the join this batch replaces. The read-only
+Rule settings screens linked to the legacy detail page ("Device Selection and
+Graph Creation Criteria"). That link is the join this batch replaced. The read-only
 relationship lists of the criteria (`RelationshipScreen::GraphDeviceCriteria` and its
 siblings, served by `DbalAutomationRelationships`) already exist; they are sortable
 listings without edit, move or removal and are left as they are. The new criteria page
