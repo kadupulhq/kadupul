@@ -1,0 +1,18 @@
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Pages rendered from templates/base.html.twig load a theme's main.css but not
+ * its main.js. Themes hide the page (Midwinter) or stop it scrolling until
+ * that script has sized their panes, so here the page itself scrolls.
+ */
+body {
+    opacity: 1;
+    overflow: auto;
+    height: 100% !important;
+    width: auto !important;
+}
+
+.cactiConsoleContentArea {
+    height: auto;
+}

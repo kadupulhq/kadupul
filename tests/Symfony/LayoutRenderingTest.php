@@ -71,7 +71,11 @@ final class LayoutRenderingTest extends TestCase
     {
         $xpath = self::render(null, [3], 'modern', self::request('/about'));
 
-        self::assertSame(1, $xpath->query('//head/link[@rel="stylesheet"]')->length);
+        $sheets = array_map(
+            static fn(\DOMElement $link): string => (string) preg_replace('~^/kadupul/(?:public/assets/)?|\?.*$|-[A-Za-z0-9_-]{7}(?=\.css$)~', '', $link->getAttribute('href')),
+            iterator_to_array($xpath->query('//head/link[@rel="stylesheet"]')),
+        );
+        self::assertSame(['include/themes/modern/main.css', 'include/static-page.css'], $sheets, 'The shared sheet overrides the theme, so it comes last.');
         self::assertSame(0, $xpath->query('//*[@id="navigation"]')->length);
         self::assertSame(0, $xpath->query('//*[@role="status"]')->length);
         self::assertSame(1, $xpath->query('//*[@id="navigation_right"]/main')->length);

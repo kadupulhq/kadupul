@@ -9,6 +9,8 @@
         {% block stylesheets %}
             {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- asset() resolves a fixed path below an installed theme directory. #}
             <link href="{{ asset(theme_stylesheet(), 'legacy') }}" type="text/css" rel="stylesheet">
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- asset() resolves this fixed path. #}
+            <link href="{{ asset('include/static-page.css', 'legacy') }}" type="text/css" rel="stylesheet">
         {% endblock %}
         {% block javascripts %}{% endblock %}
         {% endblock %}

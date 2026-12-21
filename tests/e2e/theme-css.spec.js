@@ -234,3 +234,33 @@ test.describe('theme about link logo', () => {
     });
   }
 });
+
+// Pages of templates/base.html.twig load a theme's style sheet but not its
+// script, so no theme may wait for its script before it shows them.
+test.describe('pages served without the theme script', () => {
+  const template = fs.readFileSync(path.resolve(__dirname, '../../templates/base.html.twig'), 'utf8');
+  const shared = /asset\('(include\/[^']+\.css)', 'legacy'\)/.exec(template)[1];
+  for (const theme of allThemes) {
+    test(`${theme} shows a page served without the theme script and lets it scroll`, async ({ page }) => {
+      await page.route('**/static-page', route => route.fulfill({ contentType: 'text/html', body: `<!DOCTYPE html>
+  <html lang="en"><head><meta charset="UTF-8"><title>Sites</title><link href="/include/themes/${theme}/main.css" type="text/css" rel="stylesheet"><link href="/${shared}" type="text/css" rel="stylesheet"></head>
+  <body><header id="cactiPageHead" class="cactiPageHead"><div id="tabs"></div></header>
+  <div id="cactiContent" class="cactiContent"><nav id="navigation" class="cactiConsoleNavigationArea"><ul class="menu"><li class="menuitem"><span class="menu_parent">Create</span><ul>${'<li><a class="pic" href="#">Devices</a></li>'.repeat(20)}</ul></li></ul></nav>
+  <div id="navigation_right" class="cactiConsoleContentArea">
+  <h1>Sites</h1><table class="cactiTable"><tbody>${'<tr><td>Row</td></tr>'.repeat(200)}</tbody></table><p id="last">Last row</p></div></div></body></html>` }));
+      const sheet = page.waitForResponse(response => response.url().endsWith(`/${theme}/main.css`));
+      await page.goto('/static-page');
+      expect((await sheet).status()).toBe(200);
+      await expect(page.locator('body')).toHaveCSS('opacity', '1');
+      await expect(page.getByRole('heading', { name: 'Sites' })).toBeInViewport();
+      const menu = await page.locator('#navigation').boundingBox();
+      const table = await page.locator('table').boundingBox();
+      expect(table.x, 'the table sits beside the menu').toBeGreaterThanOrEqual(menu.x + menu.width);
+      expect(table.y, 'the table starts below the heading, not below the menu').toBeLessThan(menu.y + 200);
+      expect(table.x + table.width).toBeLessThanOrEqual(page.viewportSize().width);
+      await page.mouse.move(700, 500);
+      await page.mouse.wheel(0, 10000);
+      await expect(page.locator('#last')).toBeInViewport();
+    });
+  }
+});
