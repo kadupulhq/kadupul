@@ -218,8 +218,9 @@ after recovery. Proxy batches reuse one connection until cycle completion or err
 ### Durable retry queue and service-account probe
 
 The normal `poller_output` queue now requires InnoDB, matching the existing Boost
-queue. The 1.2.32 upgrade converts it without deleting retained rows. Before a
-code-only deployment, stop collectors, back up the database, and run the upgrade
+queue. The upgrade refuses to start while the queue uses another engine, so
+convert it first: stop collectors, back up the database, and run
+`php cli/upgrade_database.php --migrate-poller-queue`, which keeps retained rows
 (or `ALTER TABLE poller_output ENGINE=InnoDB ROW_FORMAT=Dynamic`). Do not restart
 collection until the queue is InnoDB; the startup preflight rejects MEMORY or an
 unreadable engine. InnoDB retains samples across restarts under the configured database durability settings. Disk capacity must

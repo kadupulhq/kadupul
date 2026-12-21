@@ -25,7 +25,7 @@ Use these notes to navigate and contribute productively to this PHP codebase.
 - i18n: wrap UI strings with `__('...')`.
 
 ## CLI and daemon workflows
-- Install/upgrade: `php -q cli/install_cacti.php --accept-eula --install --force`; DB upgrade when needed: `php -q cli/upgrade_database.php --forcever=$(cat include/cacti_version)` (see README).
+- Install/upgrade: `php -q cli/install_cacti.php --accept-eula --install --force`; DB upgrade when needed: `php -q cli/upgrade_database.php --forcever=<version upgrading from>` (see README).
 - Polling:
   - One-shot: `php poller.php --poller=1 --force --debug`.
   - Daemon loop: `./cactid.php --foreground --debug` or systemd via `tests/tools/cactid.service` and `service/README.md`.
