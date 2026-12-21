@@ -67,10 +67,12 @@ SPDX-License-Identifier: GPL-2.0-or-later
             <input type="email" id="profile-email-address" name="email_address" value="{{ email_address }}" maxlength="128"{% if invalid_field == 'email_address' %} aria-invalid="true"{% endif %}>
             <p class="formFieldDescription">{{ 'An Email Address where notifications can reach you.'|trans }}</p>
         </div>
+        {% if two_factor_available %}
         <div class="formRow">
             {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
             <a href="{{ path('identity_account_two_factor') }}">{{ 'Two-Factor Authentication'|trans }}</a>
         </div>
+        {% endif %}
         <div class="formRow">
             <button type="button" id="clear-private-data">{{ 'Clear Private Data'|trans }}</button>
             <span class="formFieldDescription">{{ 'Clear browser local and session storage including column sizing.'|trans }}</span>

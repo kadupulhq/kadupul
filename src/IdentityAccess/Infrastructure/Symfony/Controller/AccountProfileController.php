@@ -13,6 +13,8 @@ use Kadupul\IdentityAccess\Application\Port\AccountProfileGateway;
 use Kadupul\IdentityAccess\Domain\AccountProfileRejected;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LocalLoginAuthenticator;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\SessionIdentity;
+use Kadupul\Platform\Contract\InstallationPaths;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -30,6 +32,15 @@ final readonly class AccountProfileController
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     private const string DOMAIN = 'account_profile';
     private const string UNAVAILABLE = 'Account profile is temporarily unavailable. Reload before retrying.';
+
+    /**
+     * The login and second factor routes exist only while the session firewall is on
+     * (config/routes/identity_access_security.yaml).
+     */
+    public function __construct(
+        #[Autowire(param: 'kadupul.security.session_firewall')]
+        private bool $sessionFirewall,
+    ) {}
 
     #[Route('/account/profile', name: 'account_profile', methods: ['GET', 'HEAD', 'POST'])]
     #[IsGranted('KADUPUL_REALM_20')]
@@ -122,6 +133,7 @@ final readonly class AccountProfileController
 
         return new Response($request->isMethod('HEAD') ? '' : $twig->render('identity_access/account_profile.html.twig', [
             'state' => $state,
+            'two_factor_available' => $this->sessionFirewall,
             'full_name' => $submittedFullName,
             'email_address' => $submittedEmail,
             'submitted_settings' => $submittedSettings,
@@ -186,6 +198,7 @@ final readonly class AccountProfileController
         AccountProfileGateway $gateway,
         CsrfTokenManagerInterface $csrf,
         UrlGeneratorInterface $urls,
+        InstallationPaths $paths,
         TranslatorInterface $translator,
     ): Response {
         if ($user === null) {
@@ -201,7 +214,11 @@ final readonly class AccountProfileController
             return new Response($translator->trans('Logout Everywhere could not be completed. Try again.', [], self::DOMAIN), 503, self::HEADERS + ['Retry-After' => '30']);
         }
 
-        return new RedirectResponse($urls->generate(LocalLoginAuthenticator::ROUTE), 303, self::HEADERS);
+        return new RedirectResponse(
+            $this->sessionFirewall ? $urls->generate(LocalLoginAuthenticator::ROUTE) : $paths->path('login.php'),
+            303,
+            self::HEADERS,
+        );
     }
 
     private function text(string $message, int $status, TranslatorInterface $translator): Response
