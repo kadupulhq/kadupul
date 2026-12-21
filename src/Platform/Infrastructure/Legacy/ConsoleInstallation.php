@@ -54,7 +54,7 @@ final class ConsoleInstallation
         return array_replace($values, [
             'connection_status' => $state,
             'console_schema_version' => $version,
-            'database_sessions' => $values['database_sessions'] && $state === 'online',
+            'database_sessions' => !\in_array($values['database_sessions'] ?? false, [false, 0, 0.0, '', '0', null, []], true) && $state === 'online',
         ]);
     }
 
@@ -74,14 +74,19 @@ final class ConsoleInstallation
     /** @param array<string, mixed> $values */
     private static function connect(#[\SensitiveParameter] array $values): \PDO
     {
-        foreach (['host', 'database'] as $key) {
-            if (str_contains((string) $values[$key], ';') || str_contains((string) $values[$key], "\0")) {
+        $host = is_scalar($values['host'] ?? null) ? (string) $values['host'] : '';
+        $database = is_scalar($values['database'] ?? null) ? (string) $values['database'] : '';
+        foreach ([$host, $database] as $part) {
+            if (str_contains($part, ';') || str_contains($part, "\0")) {
                 throw new \RuntimeException('Invalid collector database configuration.');
             }
         }
+        $port = is_numeric($values['port'] ?? null) ? (int) $values['port'] : 3306;
+        $username = $values['username'] ?? null;
+        $password = $values['password'] ?? null;
 
-        return new \PDO('mysql:host=' . $values['host'] . ';port=' . (int) $values['port']
-            . ';dbname=' . $values['database'] . ';charset=utf8mb4', $values['username'], $values['password'], [
+        return new \PDO('mysql:host=' . $host . ';port=' . $port
+            . ';dbname=' . $database . ';charset=utf8mb4', is_scalar($username) ? (string) $username : null, is_scalar($password) ? (string) $password : null, [
                 \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
                 \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC,
                 \PDO::ATTR_EMULATE_PREPARES => false,

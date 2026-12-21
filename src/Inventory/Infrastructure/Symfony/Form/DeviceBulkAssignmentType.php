@@ -16,6 +16,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Form for choosing the site, template or collector to assign to the selected devices.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class DeviceBulkAssignmentType extends AbstractType
 {
@@ -29,14 +31,19 @@ final class DeviceBulkAssignmentType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $targets = $options['targets'];
+        $targets = [];
         if ($options['kind'] !== 'collector') {
-            $targets = [0 => $this->translator->trans('None', [], 'inventory')] + $targets;
+            $targets[0] = $this->translator->trans('None', [], 'inventory');
+        }
+        foreach (is_array($options['targets']) ? $options['targets'] : [] as $id => $label) {
+            if ((int) $id !== 0 && is_scalar($label)) {
+                $targets[(int) $id] = (string) $label;
+            }
         }
         $builder->add('selection', HiddenType::class)->add('target', ChoiceType::class, [
             'label' => 'Assignment target',
-            'choices' => array_map('intval', array_keys($targets)),
-            'choice_label' => static fn(int $id): string => $targets[$id],
+            'choices' => array_keys($targets),
+            'choice_label' => static fn(int $id): string => $targets[$id] ?? '',
             'choice_value' => static fn(?int $id): string => $id === null ? '' : (string) $id,
             'choice_translation_domain' => false,
             'placeholder' => 'Select an assignment target',

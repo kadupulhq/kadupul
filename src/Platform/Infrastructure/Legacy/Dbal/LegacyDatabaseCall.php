@@ -57,12 +57,15 @@ final readonly class LegacyDatabaseCall
     }
 
     /**
-     * @param \Closure(Connection): (array<string, mixed>|false) $operation
+     * @template TRow of array<string, mixed>
      *
-     * @return array<string, mixed>|false
+     * @param \Closure(Connection): (TRow|false) $operation
+     *
+     * @return TRow|array{}|false
      */
     public function row(\Closure $operation, bool $log = true, \PDO|false|null $db_conn = false): array|false
     {
+        $failed = false;
         $row = $this->run('Row', $operation, $log, $db_conn, $failed);
 
         return $failed ? false : ($row === false ? [] : $row);
@@ -87,12 +90,16 @@ final readonly class LegacyDatabaseCall
     public function execute(\Closure $operation, bool $log = true, \PDO|false|null $db_conn = false): bool
     {
         global $affected_rows;
+        if (!is_array($affected_rows)) {
+            $affected_rows = [];
+        }
         $pdo = LegacyDatabaseConnection::select($db_conn);
         if ($pdo !== null) {
             $affected_rows[spl_object_id($pdo)] = 0;
         }
+        $failed = false;
         $count = $this->run('Exec', $operation, $log, $pdo ?? $db_conn, $failed);
-        if ($failed) {
+        if ($failed || $pdo === null) {
             return false;
         }
         $affected_rows[spl_object_id($pdo)] = (int) $count;
@@ -100,7 +107,15 @@ final readonly class LegacyDatabaseCall
         return true;
     }
 
-    private function run(string $name, \Closure $operation, bool $log, \PDO|false|null $db_conn, ?bool &$failed = null): mixed
+    /**
+     * @template T
+     *
+     * @param \Closure(Connection): T $operation
+     * @param-out bool $failed
+     *
+     * @return T|false
+     */
+    private function run(string $name, \Closure $operation, bool $log, \PDO|false|null $db_conn, bool &$failed = false): mixed
     {
         global $database_last_error;
         $failed = true;
@@ -150,8 +165,10 @@ final readonly class LegacyDatabaseCall
     private static function describe(DbalException $exception): array
     {
         for ($cause = $exception; $cause !== null; $cause = $cause->getPrevious()) {
-            if ($cause instanceof \PDOException && is_array($cause->errorInfo) && isset($cause->errorInfo[1])) {
-                return [$cause->errorInfo[1], (string) ($cause->errorInfo[2] ?? '<no error>')];
+            if ($cause instanceof \PDOException && is_array($cause->errorInfo) && (is_int($cause->errorInfo[1] ?? null) || is_string($cause->errorInfo[1] ?? null))) {
+                $detail = $cause->errorInfo[2] ?? null;
+
+                return [$cause->errorInfo[1], is_scalar($detail) ? (string) $detail : '<no error>'];
             }
         }
 

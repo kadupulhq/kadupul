@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -33,7 +35,8 @@ final readonly class LegacyDeviceVisibility
             throw new \LogicException('Visibility locks require a transaction.');
         }
         $suffix = $lock ? ' LOCK IN SHARE MODE' : '';
-        $mode = DeviceVisibilityRules::mode($db->query(DeviceVisibilityRules::MODE . $suffix)->fetchColumn());
+        $modeQuery = $db->query(DeviceVisibilityRules::MODE . $suffix);
+        $mode = DeviceVisibilityRules::mode($modeQuery === false ? false : $modeQuery->fetchColumn());
         if (!$lock) {
             $query = $db->prepare(DeviceVisibilityRules::POLICIES);
             $query->execute([$userId, $userId]);
@@ -50,6 +53,16 @@ final readonly class LegacyDeviceVisibility
 
         // Materialize current locked exceptions instead of evaluating a
         // non-locking subquery against an earlier MVCC snapshot.
-        return DeviceVisibilityRules::predicate($mode, $policies, static fn(string $exceptions): string => implode(',', array_map(intval(...), $db->query($exceptions . $suffix)->fetchAll(\PDO::FETCH_COLUMN))));
+        return DeviceVisibilityRules::predicate($mode, $policies, static function (string $exceptions) use ($db, $suffix): string {
+            $exceptionQuery = $db->query($exceptions . $suffix);
+            if ($exceptionQuery === false) {
+                throw new \RuntimeException('Visibility exceptions unavailable.');
+            }
+            $ids = [];
+            foreach ($exceptionQuery->fetchAll(\PDO::FETCH_COLUMN) as $value) {
+                $ids[] = is_scalar($value) ? (int) $value : 0;
+            }
+            return implode(',', $ids);
+        });
     }
 }

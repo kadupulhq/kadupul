@@ -33,6 +33,13 @@ final readonly class DoctrineDeviceDetailsReader implements DeviceDetailsReader
             LEFT JOIN graph_local gl ON gl.host_id = h.id
             WHERE h.id = ? AND h.id > 0 AND h.deleted = '' AND (" . $this->visibility->predicate($userId) . ')', [$id]);
 
-        return $row ? new DeviceDetails(LegacyDeviceProjection::summary($row), (string) $row['notes'], (int) $row['site_id'], $row['site_name']) : null;
+        return $row !== false
+            ? new DeviceDetails(
+                LegacyDeviceProjection::summary($row),
+                is_scalar($row['notes'] ?? null) ? (string) $row['notes'] : '',
+                is_scalar($row['site_id'] ?? null) ? (int) $row['site_id'] : 0,
+                is_string($row['site_name'] ?? null) ? $row['site_name'] : null,
+            )
+            : null;
     }
 }

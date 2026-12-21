@@ -52,7 +52,7 @@ final readonly class ListFilters
         $page = $query['page'] ?? '1';
         $column = $query['sort_column'] ?? $defaultColumn;
         $direction = $query['sort_direction'] ?? $defaultDirection;
-        if (!mb_check_encoding($filter, 'UTF-8') || mb_strlen($filter) > 255 || preg_match('/[\x00-\x1f\x7f]/', $filter)
+        if (!mb_check_encoding($filter, 'UTF-8') || mb_strlen($filter) > 255 || preg_match('/[\x00-\x1f\x7f]/', $filter) === 1
             || ($rowsParam !== '-1' && (preg_match('/\A[1-9][0-9]{0,3}\z/D', $rowsParam) !== 1 || (int) $rowsParam > 5000))
             || preg_match('/\A[1-9][0-9]{0,4}\z/D', $page) !== 1
             || !array_key_exists($column, $columns) || !in_array($direction, ['ASC', 'DESC'], true)) {

@@ -43,7 +43,7 @@ final class LegacyPaletteColorsController
             }
             if ($action === 'edit') {
                 $rawId = $query['id'] ?? '0';
-                if (!is_string($rawId) || !preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D', $rawId)) {
+                if (!is_string($rawId) || preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D', $rawId) !== 1) {
                     throw new \InvalidArgumentException('Invalid color filters.');
                 }
                 $id = (int) $rawId;

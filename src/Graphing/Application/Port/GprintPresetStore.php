@@ -25,7 +25,7 @@ interface GprintPresetStore
 
     /**
      * @param list<int> $ids
-     * @return array<GprintPreset>
+     * @return list<GprintPreset>
      */
     public function findMany(array $ids): array;
 
@@ -33,6 +33,9 @@ interface GprintPresetStore
 
     public function save(int $actorId, ?int $id, string $name, string $gprintText, ?string $revision): int;
 
-    /** @param list<int> $ids @param array<int|string, mixed> $revisions */
+    /**
+     * @param array<array-key, mixed> $ids
+     * @param array<int|string, mixed> $revisions
+     */
     public function delete(int $actorId, array $ids, array $revisions): void;
 }

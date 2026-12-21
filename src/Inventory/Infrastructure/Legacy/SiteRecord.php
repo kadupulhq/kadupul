@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -20,14 +22,15 @@ final class SiteRecord
     /**
      * Builds a site from a database row, filling in defaults for missing columns.
      *
-     * @param array $row Map from string to mixed.
+     * @param array<int|string, mixed> $row Map from string to mixed.
      */
     public static function hydrate(array $row): Site
     {
         $fields = [];
         foreach (NewSite::DEFAULTS as $key => $default) {
-            $fields[$key] = (string) ($row[$key] ?? $default);
+            $value = $row[$key] ?? $default;
+            $fields[$key] = is_scalar($value) ? (string) $value : $default;
         }
-        return new Site((int) $row['id'], $fields['name'], $fields['notes'], $fields);
+        return new Site(is_scalar($row['id'] ?? null) ? (int) $row['id'] : 0, $fields['name'], $fields['notes'], $fields);
     }
 }

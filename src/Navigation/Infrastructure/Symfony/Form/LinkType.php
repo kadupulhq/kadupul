@@ -17,7 +17,11 @@ use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/** The form for creating or editing a link. */
+/**
+ * The form for creating or editing a link.
+ *
+ * @extends AbstractType<array<string, mixed>>
+ */
 final class LinkType extends AbstractType
 {
     /** Wires the translator used for the choice labels. */
@@ -26,12 +30,20 @@ final class LinkType extends AbstractType
     /** Adds the link fields; the "files" and "sections" options supply the content file and console section choices. */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $files = array_unique(['0', ...$options['files']]);
+        $fileChoices = ['0'];
+        foreach (is_array($options['files'] ?? null) ? $options['files'] : [] as $file) {
+            if (is_string($file)) {
+                $fileChoices[] = $file;
+            }
+        }
+        $files = array_unique($fileChoices);
         $webUrlLabel = $this->translator->trans('Web URL Below', [], 'navigation');
         $newSectionLabel = $this->translator->trans('New Name Below', [], 'navigation');
         $sections = ['External Links'];
-        foreach ($options['sections'] as $section) {
-            $sections[] = $section;
+        foreach (is_array($options['sections'] ?? null) ? $options['sections'] : [] as $section) {
+            if (is_string($section)) {
+                $sections[] = $section;
+            }
         }
         $sections[] = ExternalLink::NEW_SECTION_SELECTION;
         $builder->add('title', TextType::class, ['label' => 'Tab/Menu Name', 'trim' => false, 'attr' => ['maxlength' => 20]])

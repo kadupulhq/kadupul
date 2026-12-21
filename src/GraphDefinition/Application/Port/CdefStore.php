@@ -40,10 +40,10 @@ interface CdefStore
      */
     public function findMany(array $ids): array;
 
-    /** @return array<string, string> function value => name for the configured RRDtool */
+    /** @return array<int|string, string> function value => name for the configured RRDtool */
     public function functions(): array;
 
-    /** @return array<string, string> CDEF ID => name, other user CDEFs that can be referenced */
+    /** @return array<int|string, string> CDEF ID => name, other user CDEFs that can be referenced */
     public function references(int $excludeId): array;
 
     /**
@@ -52,6 +52,7 @@ interface CdefStore
      * @param int|null $id null to create
      * @param string|null $revision the revision the form was opened with; required when updating
      * @throws \InvalidArgumentException when the name is invalid or the CDEF changed since $revision
+     * @throws \Kadupul\GraphDefinition\Application\Query\CdefAccessDenied when the actor may not change CDEFs
      */
     public function save(int $actorId, ?int $id, string $name, ?string $revision): int;
 
@@ -61,6 +62,7 @@ interface CdefStore
      * @param int|null $itemId null to append a new item
      * @param int $type one of the CdefFunctions types
      * @throws \InvalidArgumentException when the item is invalid, would make the CDEF include itself, or the CDEF changed since $revision
+     * @throws \Kadupul\GraphDefinition\Application\Query\CdefAccessDenied when the actor may not change CDEFs
      */
     public function saveItem(int $actorId, int $cdefId, ?int $itemId, int $type, string $value, string $revision): void;
 
@@ -68,6 +70,7 @@ interface CdefStore
      * Removes one item from a CDEF.
      *
      * @throws \InvalidArgumentException when the item does not exist or the CDEF changed since $revision
+     * @throws \Kadupul\GraphDefinition\Application\Query\CdefAccessDenied when the actor may not change CDEFs
      */
     public function deleteItem(int $actorId, int $cdefId, int $itemId, string $revision): void;
 

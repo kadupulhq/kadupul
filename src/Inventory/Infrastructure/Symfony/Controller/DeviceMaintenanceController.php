@@ -62,7 +62,17 @@ final class DeviceMaintenanceController
             if ($form->isValid()) {
                 $data = $form->getData();
                 try {
-                    $result = $assign($id, new \Kadupul\Inventory\Domain\DeviceMaintenanceRequest((string) $data['operation'], $data['query']), (string) $data['revision']);
+                    if (!is_int($data['query'] ?? null)) {
+                        throw new \InvalidArgumentException('Select an associated data query.');
+                    }
+                    $result = $assign(
+                        $id,
+                        new \Kadupul\Inventory\Domain\DeviceMaintenanceRequest(
+                            is_scalar($data['operation'] ?? null) ? (string) $data['operation'] : '',
+                            $data['query'],
+                        ),
+                        is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '',
+                    );
                     $status = 200;
                     // Keep diagnostics visible and refresh the confirmation after state changes.
                     $device = $prepare($id) ?? $device;

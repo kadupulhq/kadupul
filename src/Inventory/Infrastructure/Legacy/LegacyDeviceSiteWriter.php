@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -14,7 +16,7 @@ final class LegacyDeviceSiteWriter
      * Saves a device row after locking its site, so a concurrent site deletion cannot leave the device pointing at a missing site.
      * Runs in its own transaction unless the connection already has one. When the row is saved as disabled, the device is also disabled through the legacy API first.
      *
-     * @param array $fields The device columns to save.
+     * @param array<string, mixed> $fields The device columns to save.
      * @return int|false The device id, or false when the save failed and was rolled back.
      */
     public static function save(\PDO $db, array $fields): int|false
@@ -27,8 +29,9 @@ final class LegacyDeviceSiteWriter
             self::lockSite($db, $fields['site_id'] ?? 0);
             // The site's existence must be established before status/cache or
             // remote disable effects. Primary writes share this transaction.
-            if (($fields['disabled'] ?? '') === 'on' && (int) ($fields['id'] ?? 0) > 0) {
-                if (!\api_device_disable_devices([(int) $fields['id']])) {
+            $existingId = is_scalar($fields['id'] ?? null) ? (int) $fields['id'] : 0;
+            if (($fields['disabled'] ?? '') === 'on' && $existingId > 0) {
+                if (!\api_device_disable_devices([$existingId])) {
                     throw new \RuntimeException('Device disable failed.');
                 }
             }
@@ -36,13 +39,14 @@ final class LegacyDeviceSiteWriter
                 throw new \RuntimeException('Device transaction was lost.');
             }
             $id = \sql_save($fields, 'host', 'id', true, $db);
-            if (!$id || \is_error_message()) {
+            $savedId = is_scalar($id) && $id !== false ? (int) $id : 0;
+            if ($savedId < 1 || \is_error_message()) {
                 throw new \RuntimeException('Device save failed.');
             }
             if ($ownsTransaction && !$db->commit()) {
                 throw new \RuntimeException('Device commit could not be confirmed.');
             }
-            return (int) $id;
+            return $savedId;
         } catch (\Throwable) {
             if ($ownsTransaction && $db->inTransaction()) {
                 $db->rollBack();

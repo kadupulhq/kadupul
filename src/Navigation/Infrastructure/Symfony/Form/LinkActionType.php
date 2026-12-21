@@ -12,7 +12,11 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/** The confirmation form for a bulk link operation; it carries only the list revision and a CSRF token. */
+/**
+ * The confirmation form for a bulk link operation; it carries only the list revision and a CSRF token.
+ *
+ * @extends AbstractType<array<string, mixed>>
+ */
 final class LinkActionType extends AbstractType
 {
     /** Adds the hidden revision field. */

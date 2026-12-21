@@ -24,7 +24,7 @@ final class LegacyCdefDeletion
      * The optional admission check runs first inside the owned transaction, so
      * a caller can recheck its own authorization under the same locks.
      *
-     * @param list<int|string> $selection
+     * @param array<array-key, mixed> $selection
      * @param (\Closure(list<int>): void)|null $admit
      */
     public function delete(array $selection, ?\Closure $admit = null): void
@@ -72,15 +72,16 @@ final class LegacyCdefDeletion
                 $admit($ids);
             }
             $statement = $this->query("SELECT id, `system` FROM cdef WHERE id IN ($placeholders) ORDER BY id$lock", $ids);
+            /** @var list<array<string, mixed>> $parents */
             $parents = $statement->fetchAll(\PDO::FETCH_ASSOC);
             if ($statement->errorCode() !== '00000') {
                 throw new \RuntimeException('The CDEF deletion eligibility read could not be confirmed.');
             }
-            if (array_map('intval', array_column($parents, 'id')) !== $ids) {
+            if (array_map(static fn(mixed $value): int => is_scalar($value) ? (int) $value : 0, array_column($parents, 'id')) !== $ids) {
                 throw new \RuntimeException('The selected CDEF definitions changed. Reload the selection.');
             }
             foreach ($parents as $parent) {
-                if (!in_array($parent['system'], [0, '0'], true)) {
+                if (!in_array($parent['system'] ?? null, [0, '0'], true)) {
                     throw new \RuntimeException('A selected CDEF is not eligible for deletion.');
                 }
             }
@@ -126,6 +127,7 @@ final class LegacyCdefDeletion
     private function readColumn(string $sql, array $parameters): array
     {
         $statement = $this->query($sql, $parameters);
+        /** @var list<mixed> $rows */
         $rows = $statement->fetchAll(\PDO::FETCH_COLUMN);
         if ($statement->errorCode() !== '00000') {
             throw new \RuntimeException('The CDEF deletion dependency read could not be confirmed.');

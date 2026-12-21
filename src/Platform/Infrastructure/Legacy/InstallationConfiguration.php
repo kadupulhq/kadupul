@@ -13,11 +13,15 @@ use Symfony\Component\HttpFoundation\RequestStack;
 
 final class InstallationConfiguration implements LegacyConfiguration
 {
+    /** @var array<string, mixed>|null */
     private ?array $configuration = null;
+
+    /** @var array<string, mixed>|null */
     private ?array $settings = null;
 
     public function __construct(private readonly string $projectDir, private readonly ?RequestStack $requests = null) {}
 
+    /** @return array<string, mixed> */
     #[\Override]
     public function values(): array
     {
@@ -35,8 +39,9 @@ final class InstallationConfiguration implements LegacyConfiguration
             return $this->configuration;
         }
         $settings = $this->load();
+        $pollerId = $settings['poller_id'] ?? 1;
         $values = [
-            'collector_id' => (int) ($settings['poller_id'] ?? 1),
+            'collector_id' => is_scalar($pollerId) ? (int) $pollerId : 0,
             'root' => $this->projectDir,
             'forced_locale' => $settings['i18n_force_language'] ?? null,
             'host' => $settings['database_hostname'] ?? 'localhost', 'port' => $settings['database_port'] ?? 3306,
@@ -59,7 +64,7 @@ final class InstallationConfiguration implements LegacyConfiguration
         }
         if ($values['collector_id'] !== 1) {
             $this->requireOnlinePrimaryRoute();
-            if (($settings['rdatabase_type'] ?? 'mysql') !== 'mysql' || empty($settings['rdatabase_hostname']) || empty($settings['rdatabase_default']) || !isset($settings['rdatabase_username'], $settings['rdatabase_password']) || ($settings['conn_mode'] ?? '') === 'offline') {
+            if (($settings['rdatabase_type'] ?? 'mysql') !== 'mysql' || self::isBlank($settings['rdatabase_hostname'] ?? null) || self::isBlank($settings['rdatabase_default'] ?? null) || !isset($settings['rdatabase_username'], $settings['rdatabase_password']) || ($settings['conn_mode'] ?? '') === 'offline') {
                 throw new \RuntimeException('Online primary configuration is required for collector administration.');
             }
             $primary = array_replace($values, [
@@ -89,7 +94,8 @@ final class InstallationConfiguration implements LegacyConfiguration
             'database' => $settings['database_default'] ?? '', 'username' => $settings['database_username'] ?? '', 'password' => $settings['database_password'] ?? '',
             'ssl' => $settings['database_ssl'] ?? false, 'ssl_key' => $settings['database_ssl_key'] ?? '', 'ssl_cert' => $settings['database_ssl_cert'] ?? '', 'ssl_ca' => $settings['database_ssl_ca'] ?? '',
         ];
-        $collector = (int) ($settings['poller_id'] ?? 1);
+        $rawCollector = $settings['poller_id'] ?? 1;
+        $collector = is_scalar($rawCollector) ? (int) $rawCollector : 0;
         if ($collector < 1) {
             throw new \RuntimeException('Invalid collector identity.');
         }
@@ -99,7 +105,7 @@ final class InstallationConfiguration implements LegacyConfiguration
         $main = null;
         // An offline collector must not reach the main database, even when
         // its remote credentials are still present in config.php.
-        if (($settings['conn_mode'] ?? '') !== 'offline' && ($settings['rdatabase_type'] ?? 'mysql') === 'mysql' && !empty($settings['rdatabase_hostname']) && !empty($settings['rdatabase_default']) && isset($settings['rdatabase_username'], $settings['rdatabase_password'])) {
+        if (($settings['conn_mode'] ?? '') !== 'offline' && ($settings['rdatabase_type'] ?? 'mysql') === 'mysql' && !self::isBlank($settings['rdatabase_hostname'] ?? null) && !self::isBlank($settings['rdatabase_default'] ?? null) && isset($settings['rdatabase_username'], $settings['rdatabase_password'])) {
             $main = [
                 'host' => $settings['rdatabase_hostname'], 'port' => $settings['rdatabase_port'] ?? 3306, 'database' => $settings['rdatabase_default'],
                 'username' => $settings['rdatabase_username'], 'password' => $settings['rdatabase_password'],
@@ -115,11 +121,16 @@ final class InstallationConfiguration implements LegacyConfiguration
     {
         $path = $this->load()['url_path'] ?? '/';
         if (!is_string($path) || !str_starts_with($path, '/') || str_starts_with($path, '//')
-            || str_contains($path, '\\') || preg_match('/[\x00-\x20?#]/', $path)) {
+            || str_contains($path, '\\') || preg_match('/[\x00-\x20?#]/', $path) !== 0) {
             throw new \RuntimeException('Invalid installation URL path.');
         }
 
         return rtrim($path, '/');
+    }
+
+    private static function isBlank(mixed $value): bool
+    {
+        return \in_array($value, [null, false, 0, 0.0, '', '0', []], true);
     }
 
     /**

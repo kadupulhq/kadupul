@@ -16,13 +16,14 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/** @extends AbstractType<array<string, mixed>> */
 final class ColorTemplateActionType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('selection', HiddenType::class)
             ->add('revisions', HiddenType::class);
-        if ($options['title_format']) {
+        if ($options['title_format'] === true) {
             $builder->add('title_format', TextType::class, ['label' => 'Title Format', 'required' => false, 'trim' => false, 'empty_data' => '', 'attr' => ['maxlength' => ColorTemplate::MAX_LENGTH]]);
         }
     }

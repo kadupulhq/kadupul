@@ -40,11 +40,13 @@ final class PermissionDeniedRuntime
         $replacement = $reskin ? $printed : null;
         $referer = $_SERVER['HTTP_REFERER'] ?? null;
 
+        $cactiVersion = get_cacti_version();
+
         return [
             'replacement' => $replacement,
             'ajax' => is_page_ajax(),
             'return_to' => is_string($referer) ? validate_redirect_url($referer, 'index.php') : null,
-            'version' => (string) get_cacti_version(),
+            'version' => is_scalar($cactiVersion) ? (string) $cactiVersion : '',
             'copyright' => COPYRIGHT_YEARS_SHORT,
             'policies' => \CactiSecureHeaders::contentSecurityPolicies(),
         ];

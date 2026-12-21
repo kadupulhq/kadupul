@@ -33,7 +33,8 @@ final readonly class LegacyPasswordHasher implements PasswordHasherInterface
         if (password_get_info($hashedPassword)['algo'] === null) {
             // Keep legacy/invalid records aligned with unknown-account work.
             // Client input may contain NUL, so padding always uses safe bytes.
-            password_hash('kadupul-login-timing-padding', PASSWORD_DEFAULT);
+            $padding = password_hash('kadupul-login-timing-padding', PASSWORD_DEFAULT);
+            unset($padding);
         }
 
         return password_verify($plainPassword, $hashedPassword)

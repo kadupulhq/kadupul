@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -23,27 +25,36 @@ final readonly class LegacyDeviceTreePlacement implements DeviceTreePlacement
         $trees = [];
         $own = $this->access->canManageTree($actorId, $actorId);
         $others = $this->access->canManageTree($actorId, 0);
-        foreach ($db->query('SELECT id, name, user_id, locked, modified_by FROM graph_tree ORDER BY name, id')->fetchAll(PDO::FETCH_ASSOC) as $tree) {
-            if (!((int) $tree['user_id'] === $actorId ? $own : $others)
-                || ((bool) $tree['locked'] && (int) $tree['modified_by'] !== $actorId)) {
+        $treesQuery = $db->query('SELECT id, name, user_id, locked, modified_by FROM graph_tree ORDER BY name, id');
+        if ($treesQuery === false) {
+            throw new \RuntimeException('Tree destinations unavailable');
+        }
+        foreach (self::rows($treesQuery) as $tree) {
+            if (!((int) self::scalar($tree['user_id'] ?? null) === $actorId ? $own : $others)
+                || ((bool) ($tree['locked'] ?? false) && (int) self::scalar($tree['modified_by'] ?? null) !== $actorId)) {
                 continue;
             }
-            $trees[(int) $tree['id']] = $tree['name'];
+            $trees[(int) self::scalar($tree['id'] ?? null)] = self::scalar($tree['name'] ?? null);
         }
         if ($trees === []) {
             return [];
         }
         $branches = [];
         $query = $db->query("SELECT id, title, graph_tree_id FROM graph_tree_items WHERE host_id = 0 AND local_graph_id = 0 AND site_id = 0 AND COALESCE(title, '') != '' ORDER BY graph_tree_id, title, id");
-        foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $branch) {
-            if (isset($trees[(int) $branch['graph_tree_id']])) {
-                $branches[(int) $branch['graph_tree_id']][] = $branch;
+        if ($query === false) {
+            throw new \RuntimeException('Tree destinations unavailable');
+        }
+        foreach (self::rows($query) as $branch) {
+            $treeId = (int) self::scalar($branch['graph_tree_id'] ?? null);
+            if (isset($trees[$treeId])) {
+                $branches[$treeId][] = $branch;
             }
         }
         foreach ($trees as $id => $name) {
             $result[$id . ':0'] = $name . ' (#' . $id . ')';
             foreach ($branches[$id] ?? [] as $branch) {
-                $result[$id . ':' . $branch['id']] = $name . ' / ' . $branch['title'] . ' (#' . $branch['id'] . ')';
+                $branchId = self::scalar($branch['id'] ?? null);
+                $result[$id . ':' . $branchId] = $name . ' / ' . self::scalar($branch['title'] ?? null) . ' (#' . $branchId . ')';
             }
         }
         return $result;
@@ -71,9 +82,10 @@ final readonly class LegacyDeviceTreePlacement implements DeviceTreePlacement
     private function saveTreeItem(int $treeId, int $parentId, int $deviceId): bool
     {
         if ($this->treeItemWriter !== null) {
-            return ($this->treeItemWriter)($treeId, $parentId, $deviceId);
+            return (bool) ($this->treeItemWriter)($treeId, $parentId, $deviceId);
         }
-        return api_tree_item_save(0, $treeId, TREE_ITEM_TYPE_HOST, $parentId, '', 0, $deviceId, 0, 1, 1, false);
+        $saved = api_tree_item_save(0, $treeId, TREE_ITEM_TYPE_HOST, $parentId, '', 0, $deviceId, 0, 1, 1, false);
+        return is_numeric($saved) && (int) $saved > 0;
     }
     public function verify(int $actorId, array $deviceIds, int $treeId, int $parentId, array $expected): void
     {
@@ -85,7 +97,7 @@ final readonly class LegacyDeviceTreePlacement implements DeviceTreePlacement
         $query = $db->prepare('SELECT COUNT(*) FROM graph_tree_items WHERE graph_tree_id = ? AND parent = ? AND host_id = ?');
         foreach ($deviceIds as $deviceId) {
             $query->execute([$treeId, $parentId, $deviceId]);
-            if ((int) $query->fetchColumn() < 1) {
+            if ((int) self::scalar($query->fetchColumn()) < 1) {
                 throw new \RuntimeException('Tree placement could not be confirmed');
             }
         }
@@ -103,7 +115,7 @@ final readonly class LegacyDeviceTreePlacement implements DeviceTreePlacement
             : 'SELECT id, user_id, locked, modified_by FROM graph_tree WHERE id = ?');
         $query->execute([$treeId]);
         $tree = $query->fetch(PDO::FETCH_ASSOC);
-        if ($tree === false || !$this->available($actorId, $tree)) {
+        if (!is_array($tree) || !$this->available($actorId, $tree)) {
             throw new \RuntimeException('Tree destination ' . $state);
         }
         if ($parentId > 0) {
@@ -116,15 +128,34 @@ final readonly class LegacyDeviceTreePlacement implements DeviceTreePlacement
             }
         }
     }
+    /** @param array<int|string, mixed> $tree */
     private function available(int $actorId, array $tree): bool
     {
-        return $this->access->canManageTree($actorId, (int) $tree['user_id']) && (!(bool) $tree['locked'] || (int) $tree['modified_by'] === $actorId);
+        return $this->access->canManageTree($actorId, (int) self::scalar($tree['user_id'] ?? null))
+            && (!(bool) ($tree['locked'] ?? false) || (int) self::scalar($tree['modified_by'] ?? null) === $actorId);
     }
+    /**
+     * @param non-empty-list<int> $deviceIds
+     * @return list<array<string, mixed>>
+     */
     private function records(array $deviceIds, int $treeId, int $parentId): array
     {
         $placeholders = implode(',', array_fill(0, count($deviceIds), '?'));
         $query = $this->database->get()->prepare("SELECT id, graph_tree_id, parent, host_id, local_graph_id, site_id, title, host_grouping_type, sort_children_type FROM graph_tree_items WHERE graph_tree_id = ? AND parent = ? AND host_id IN ($placeholders) ORDER BY id");
         $query->execute([$treeId, $parentId, ...$deviceIds]);
-        return $query->fetchAll(PDO::FETCH_ASSOC);
+        return self::rows($query);
+    }
+
+    /** @return list<array<string, mixed>> */
+    private static function rows(\PDOStatement $statement): array
+    {
+        /** @var list<array<string, mixed>> $rows */
+        $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
+        return $rows;
+    }
+
+    private static function scalar(mixed $value): string
+    {
+        return is_string($value) || is_int($value) || is_float($value) || is_bool($value) ? (string) $value : '';
     }
 }

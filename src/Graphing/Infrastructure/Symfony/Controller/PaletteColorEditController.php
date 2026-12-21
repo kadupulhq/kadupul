@@ -79,12 +79,12 @@ final class PaletteColorEditController
         }
         $route = $id === null ? 'palette_color_create' : 'palette_color_edit';
         $form = $forms->create(PaletteColorType::class, [
-            'name' => $preset?->name ?? '',
-            'hex' => $preset?->hex ?? '',
-            'revision' => $preset?->revision ?? '',
+            'name' => $preset === null ? '' : $preset->name,
+            'hex' => $preset === null ? '' : $preset->hex,
+            'revision' => $preset === null ? '' : $preset->revision,
         ], [
             'action' => $urls->generate($route, ($id === null ? [] : ['id' => $id]) + $filters),
-            'read_only' => $preset?->readOnly ?? false,
+            'read_only' => $preset !== null && $preset->readOnly,
             'csrf_token_id' => $id === null ? 'palette_color_create' : 'palette_color_edit',
         ]);
         $form->handleRequest($request);
@@ -98,7 +98,12 @@ final class PaletteColorEditController
                 $this->validate($form, $data, $translator);
                 if ($form->isValid()) {
                     try {
-                        $saved = $save($id, (string) $data['name'], (string) $data['hex'], is_string($data['revision']) ? $data['revision'] : null);
+                        $saved = $save(
+                            $id,
+                            is_string($data['name'] ?? null) ? $data['name'] : '',
+                            is_string($data['hex'] ?? null) ? $data['hex'] : '',
+                            is_string($data['revision'] ?? null) ? $data['revision'] : null,
+                        );
                         return new RedirectResponse($urls->generate('palette_color_edit', ['id' => $saved] + $filters + ['saved' => 1]), 303, $headers);
                     } catch (PaletteColorAccessDenied $error) {
                         return $this->denied($error, $translator);
@@ -122,6 +127,7 @@ final class PaletteColorEditController
         ]), $status, $headers);
     }
 
+    /** @return array<string, int|string> */
     private function filterContext(Request $request, PaletteColorStore $store): array
     {
         $query = $request->query->all();
@@ -132,10 +138,17 @@ final class PaletteColorEditController
         return PaletteColorFilters::fromQuery($query, $store->defaultRows(), $store->defaultHasGraphs())->query();
     }
 
+    /**
+     * @param \Symfony\Component\Form\FormInterface<array<string, mixed>> $form
+     * @param array<string, mixed> $data
+     */
     private function validate(\Symfony\Component\Form\FormInterface $form, array $data, TranslatorInterface $translator): void
     {
         try {
-            PaletteColor::validate((string) ($data['name'] ?? ''), (string) ($data['hex'] ?? ''));
+            PaletteColor::validate(
+                is_string($data['name'] ?? null) ? $data['name'] : '',
+                is_string($data['hex'] ?? null) ? $data['hex'] : '',
+            );
         } catch (\InvalidArgumentException $error) {
             $form->addError(new FormError($translator->trans($error->getMessage(), [], 'palette')));
         }

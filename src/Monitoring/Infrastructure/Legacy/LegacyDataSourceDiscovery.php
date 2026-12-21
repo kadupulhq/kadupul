@@ -60,7 +60,7 @@ final class LegacyDataSourceDiscovery implements WriterOwnershipProbe
             ORDER BY dtr.local_data_id, dtr.data_source_name',
             [$deviceId],
         ) as $field) {
-            $fields[(int) $field['local_data_id']][] = $field;
+            $fields[self::int($field['local_data_id'])][] = $field;
         }
         $writers = [];
         foreach ($this->database->fetchAllAssociative(
@@ -70,7 +70,7 @@ final class LegacyDataSourceDiscovery implements WriterOwnershipProbe
             WHERE dl.host_id = ?',
             [$deviceId],
         ) as $item) {
-            $writers[(int) $item['local_data_id']][(string) $item['rrd_name']] = true;
+            $writers[self::int($item['local_data_id'])][self::str($item['rrd_name'])] = true;
         }
         $hints = [];
         foreach ($this->cache($deviceId) as $entry) {
@@ -88,31 +88,37 @@ final class LegacyDataSourceDiscovery implements WriterOwnershipProbe
             ORDER BY dtr.local_data_id, gti.local_graph_id',
             [$deviceId],
         ) as $graph) {
-            $graphs[(int) $graph['local_data_id']][] = (int) $graph['local_graph_id'];
+            $graphs[self::int($graph['local_data_id'])][] = self::int($graph['local_graph_id']);
         }
 
         $sources = [];
         foreach ($rows as $row) {
-            $id = (int) $row['id'];
-            $query = (int) $row['snmp_query_id'];
+            $id = self::int($row['id']);
+            $query = self::int($row['snmp_query_id']);
+            $index = self::str($row['snmp_index']);
             $polled = $writers[$id] ?? [];
-            $resourceHints = $query > 0 ? ($hints[$query . '|' . $row['snmp_index']] ?? []) : [];
+            $resourceHints = $query > 0 ? ($hints[$query . '|' . $index] ?? []) : [];
             ksort($resourceHints);
             $sources[] = new LegacyDataSource(
                 $deviceId,
                 $id,
                 $query,
-                (string) $row['snmp_index'],
+                $index,
                 $row['input_hash'] === self::SNMP_INDEXED_INPUT ? 'snmp' : 'legacy',
                 $resourceHints,
-                array_map(static fn(array $f): LegacyDataSourceField => new LegacyDataSourceField(
-                    (string) $f['data_source_name'],
-                    (int) $f['data_source_type_id'],
-                    self::TYPES[(int) $f['data_source_type_id']] ?? null,
-                    // A multi-output script writes every field of its file through one row with an empty rrd_name.
-                    isset($polled[(string) $f['data_source_name']]) || isset($polled['']),
-                ), $fields[$id] ?? []),
-                (string) $row['data_source_path'],
+                array_map(static function (array $f) use ($polled): LegacyDataSourceField {
+                    $name = self::str($f['data_source_name']);
+                    $typeId = self::int($f['data_source_type_id']);
+
+                    return new LegacyDataSourceField(
+                        $name,
+                        $typeId,
+                        self::TYPES[$typeId] ?? null,
+                        // A multi-output script writes every field of its file through one row with an empty rrd_name.
+                        isset($polled[$name]) || isset($polled['']),
+                    );
+                }, $fields[$id] ?? []),
+                self::str($row['data_source_path']),
                 $graphs[$id] ?? [],
             );
         }
@@ -144,7 +150,7 @@ final class LegacyDataSourceDiscovery implements WriterOwnershipProbe
                     }
                 }
             }
-            if ($source->fields !== [] && !array_filter($source->fields, static fn(LegacyDataSourceField $f): bool => $f->legacyWriter)) {
+            if ($source->fields !== [] && array_filter($source->fields, static fn(LegacyDataSourceField $f): bool => $f->legacyWriter) === []) {
                 $concerns[] = new IdentityConcern($id, IdentityConcern::NO_POLLER_ITEM, 'No poller_item row writes this data source; the poller cache may need rebuilding.');
             }
             if (count($source->fields) > 1) {
@@ -163,7 +169,7 @@ final class LegacyDataSourceDiscovery implements WriterOwnershipProbe
             [$field->localDataId, $field->name->value],
         );
 
-        return (int) $defined > 0 ? WriterOwnership::LegacyPoller : WriterOwnership::Unassigned;
+        return self::int($defined) > 0 ? WriterOwnership::LegacyPoller : WriterOwnership::Unassigned;
     }
 
     /**
@@ -175,11 +181,11 @@ final class LegacyDataSourceDiscovery implements WriterOwnershipProbe
     public function cache(int $deviceId): array
     {
         return array_map(static fn(array $row): array => [
-            'query' => (int) $row['snmp_query_id'],
-            'index' => (string) $row['snmp_index'],
-            'field' => (string) $row['field_name'],
-            'value' => (string) $row['field_value'],
-            'present' => (int) $row['present'] > 0,
+            'query' => self::int($row['snmp_query_id']),
+            'index' => self::str($row['snmp_index']),
+            'field' => self::str($row['field_name']),
+            'value' => self::str($row['field_value']),
+            'present' => self::int($row['present']) > 0,
         ], $this->database->fetchAllAssociative(
             'SELECT snmp_query_id, snmp_index, field_name, field_value, present
             FROM host_snmp_cache
@@ -187,5 +193,15 @@ final class LegacyDataSourceDiscovery implements WriterOwnershipProbe
             ORDER BY snmp_query_id, snmp_index, field_name',
             [$deviceId],
         ));
+    }
+
+    private static function int(mixed $value): int
+    {
+        return is_scalar($value) ? (int) $value : 0;
+    }
+
+    private static function str(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 }

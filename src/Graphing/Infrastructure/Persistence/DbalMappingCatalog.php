@@ -63,18 +63,36 @@ final readonly class DbalMappingCatalog implements ManagementCatalog
                 LEFT JOIN host_template template ON template.id = link.host_template_id WHERE link.snmp_query_id = ?',
             CatalogScreen::GraphDeviceTemplates => 'SELECT link.host_template_id AS id, template.name FROM host_template_graph link
                 LEFT JOIN host_template template ON template.id = link.host_template_id WHERE link.graph_template_id = ?',
-            default => throw new \LogicException('Missing mapping query.'),
         };
         $tie = $screen === CatalogScreen::QuerySources ? ', listing.data_template_id ASC, listing.id ASC' : ', listing.id ASC';
         $records = $this->database->fetchAllAssociative('SELECT listing.* FROM (' . $source . ') listing WHERE COALESCE(listing.name, \'\') LIKE ? ORDER BY listing.`'
             . $filters->sortColumn . '` ' . $filters->sortDirection . $tie . ' LIMIT ' . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), [$parentId, '%' . $filters->filter . '%']);
         $operation = $screen->legacyQuery($parentId);
+        $ownerId = is_int($parent['owner_id'] ?? null) || is_string($parent['owner_id'] ?? null) ? (int) $parent['owner_id'] : 0;
         if ($screen === CatalogScreen::InputItems) {
-            $operation['graph_template_id'] = (int) $parent['owner_id'];
+            $operation['graph_template_id'] = $ownerId;
         }
         if (in_array($screen, [CatalogScreen::QuerySources, CatalogScreen::QueryGraphSuggestions, CatalogScreen::QueryDataSuggestions], true)) {
-            $operation['snmp_query_id'] = (int) $parent['owner_id'];
+            $operation['snmp_query_id'] = $ownerId;
         }
-        return new CatalogPage($records, $parent['name'], $operation);
+        $parentName = is_string($parent['name'] ?? null) || is_int($parent['name'] ?? null) || is_float($parent['name'] ?? null)
+            ? (string) $parent['name']
+            : null;
+        return new CatalogPage(array_map(self::scalars(...), $records), $parentName, $operation);
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return array<string, float|int|string|null>
+     */
+    private static function scalars(array $row): array
+    {
+        $out = [];
+        foreach ($row as $key => $value) {
+            $out[$key] = is_int($value) || is_float($value) || is_string($value) || $value === null
+                ? $value
+                : (is_bool($value) ? (int) $value : '');
+        }
+        return $out;
     }
 }

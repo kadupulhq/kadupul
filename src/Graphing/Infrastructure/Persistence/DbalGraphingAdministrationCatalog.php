@@ -123,12 +123,14 @@ SQL,
             $params[] = '%' . $filters->filter . '%';
             $types[] = ParameterType::STRING;
         }
-        return $this->database->fetchAllAssociative(
+        $rows = $this->database->fetchAllAssociative(
             'SELECT listing.* FROM (' . $source . ') listing WHERE (' . $where . ') ORDER BY listing.'
                 . $filters->sortColumn . ' ' . $filters->sortDirection . ', listing.id ASC LIMIT ? OFFSET ?',
             [...$params, $filters->rows + 1, ($filters->page - 1) * $filters->rows],
             [...$types, ParameterType::INTEGER, ParameterType::INTEGER],
         );
+
+        return array_map(self::scalars(...), $rows);
     }
 
     /**
@@ -156,5 +158,21 @@ SQL,
         }
 
         return ['graph_template' => $choices];
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return array<string, float|int|string|null>
+     */
+    private static function scalars(array $row): array
+    {
+        $out = [];
+        foreach ($row as $key => $value) {
+            $out[$key] = is_int($value) || is_float($value) || is_string($value) || $value === null
+                ? $value
+                : (is_bool($value) ? (int) $value : '');
+        }
+
+        return $out;
     }
 }

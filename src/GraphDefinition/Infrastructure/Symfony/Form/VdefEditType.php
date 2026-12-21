@@ -15,7 +15,11 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/** The form for creating a VDEF or renaming one. */
+/**
+ * The form for creating a VDEF or renaming one.
+ *
+ * @extends AbstractType<array<string, mixed>>
+ */
 final class VdefEditType extends AbstractType
 {
     /** Adds the hidden id and revision and the name. */

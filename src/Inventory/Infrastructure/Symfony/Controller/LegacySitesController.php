@@ -64,7 +64,8 @@ final class LegacySitesController
             if ($action !== '') {
                 return new Response($translator->trans('Open Sites and use its current forms.', [], 'inventory'), 405, $headers + ['Allow' => 'GET, HEAD']);
             }
-            $criteria = SiteListParameters::parse(['q' => $query['filter'] ?? '', 'page' => $query['page'] ?? '1', 'size' => ($query['rows'] ?? '-1') === '-1' ? '25' : $query['rows'], 'sort' => ($query['sort_column'] ?? '') === 'hosts' ? 'devices' : ($query['sort_column'] ?? 'name'), 'direction' => strtolower(is_string($query['sort_direction'] ?? '') ? ($query['sort_direction'] ?? 'asc') : '')]);
+            $sortDirection = $query['sort_direction'] ?? 'asc';
+            $criteria = SiteListParameters::parse(['q' => $query['filter'] ?? '', 'page' => $query['page'] ?? '1', 'size' => ($query['rows'] ?? '-1') === '-1' ? '25' : $query['rows'], 'sort' => ($query['sort_column'] ?? '') === 'hosts' ? 'devices' : ($query['sort_column'] ?? 'name'), 'direction' => is_string($sortDirection) ? strtolower($sortDirection) : '']);
             return new RedirectResponse($urls->generate('inventory_sites', SiteListParameters::encode($criteria)), 302, $headers);
         } catch (\InvalidArgumentException) {
             return new Response($translator->trans('Invalid site list filters.', [], 'inventory'), 400, $headers);

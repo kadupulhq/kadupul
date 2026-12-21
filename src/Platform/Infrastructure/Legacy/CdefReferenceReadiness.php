@@ -35,16 +35,21 @@ final class CdefReferenceReadiness implements \Kadupul\Platform\Contract\CdefRef
             $storage = $this->read("SHOW TABLE STATUS WHERE Name=" . $this->database->quote($table));
             if (!is_string($create) || preg_match('/\ACREATE TABLE\s/i', $create) !== 1
                 || count($storage) !== 1 || ($storage[0]['Name'] ?? null) !== $table
-                || strcasecmp($storage[0]['Engine'] ?? '', 'InnoDB') !== 0) {
+                || !is_string($storage[0]['Engine'] ?? null)
+                || strcasecmp($storage[0]['Engine'], 'InnoDB') !== 0) {
                 return false;
             }
             $columns = [];
             foreach ($this->read("SHOW COLUMNS FROM `$table`") as $column) {
-                $columns[$column['Field']] = $column;
+                if (is_string($column['Field'] ?? null)) {
+                    $columns[$column['Field']] = $column;
+                }
             }
             $identity = $columns[$table === 'cdef' ? 'id' : 'cdef_id'] ?? [];
-            if (preg_match('/^mediumint(?:\([0-9]+\))? unsigned$/D', $identity['Type'] ?? '') !== 1
-                || str_contains(strtoupper($identity['Extra'] ?? ''), 'GENERATED')) {
+            $identityType = is_string($identity['Type'] ?? null) ? $identity['Type'] : '';
+            $identityExtra = is_string($identity['Extra'] ?? null) ? $identity['Extra'] : '';
+            if (preg_match('/^mediumint(?:\([0-9]+\))? unsigned$/D', $identityType) !== 1
+                || str_contains(strtoupper($identityExtra), 'GENERATED')) {
                 return false;
             }
         }
@@ -56,8 +61,9 @@ final class CdefReferenceReadiness implements \Kadupul\Platform\Contract\CdefRef
             || $routines[0]['DEFINER'] === '') {
             return false;
         }
-        if ((int) ($this->read("SELECT COUNT(*) AS count FROM information_schema.PARAMETERS WHERE SPECIFIC_SCHEMA=DATABASE()"
-            . " AND SPECIFIC_NAME='$name'")[0]['count'] ?? -1) !== 0) {
+        $parameterCount = $this->read("SELECT COUNT(*) AS count FROM information_schema.PARAMETERS WHERE SPECIFIC_SCHEMA=DATABASE()"
+            . " AND SPECIFIC_NAME='$name'")[0]['count'] ?? -1;
+        if (!is_numeric($parameterCount) || (int) $parameterCount !== 0) {
             return false;
         }
         $statement = $this->database->query("CALL $name()");
@@ -113,7 +119,17 @@ final class CdefReferenceReadiness implements \Kadupul\Platform\Contract\CdefRef
         if ($statement->errorCode() !== '00000') {
             throw new \RuntimeException('The native CDEF readiness metadata fetch could not be confirmed.');
         }
+        $result = [];
+        foreach ($rows as $row) {
+            if (is_array($row)) {
+                $assoc = [];
+                foreach ($row as $key => $value) {
+                    $assoc[(string) $key] = $value;
+                }
+                $result[] = $assoc;
+            }
+        }
 
-        return $rows;
+        return $result;
     }
 }

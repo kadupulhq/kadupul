@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -52,18 +54,21 @@ final readonly class LegacyDataInputAccess implements DataInputAccess
         $query = $db->prepare('SELECT id, username, enabled, locked, must_change_password, password_change FROM user_auth WHERE id = ?' . $suffix);
         $query->execute([$actorId]);
         $user = $query->fetch(\PDO::FETCH_ASSOC);
-        if (!$user || $user['enabled'] !== 'on' || $user['locked'] === 'on') {
+        if (!is_array($user) || ($user['enabled'] ?? null) !== 'on' || ($user['locked'] ?? null) === 'on') {
             return false;
         }
-        $auth = $db->query("SELECT value FROM settings WHERE name = 'auth_method'" . $suffix)->fetchColumn();
-        if ($auth !== false && !in_array((int) $auth, [1, 2, 3, 4], true)) {
+        $authStmt = $db->query("SELECT value FROM settings WHERE name = 'auth_method'" . $suffix);
+        $auth = $authStmt === false ? false : $authStmt->fetchColumn();
+        $authCode = self::int($auth);
+        if ($auth !== false && !in_array($authCode, [1, 2, 3, 4], true)) {
             return false;
         }
-        if (($user['must_change_password'] ?? '') === 'on' && ($auth === false || (int) $auth === 1) && $user['password_change'] === 'on') {
+        if (($user['must_change_password'] ?? '') === 'on' && ($auth === false || $authCode === 1) && ($user['password_change'] ?? '') === 'on') {
             return false;
         }
-        $guest = $db->query("SELECT value FROM settings WHERE name = 'guest_user'" . $suffix)->fetchColumn();
-        return $actorId !== (int) $guest && $user['username'] !== $guest;
+        $guestStmt = $db->query("SELECT value FROM settings WHERE name = 'guest_user'" . $suffix);
+        $guest = $guestStmt === false ? false : $guestStmt->fetchColumn();
+        return $actorId !== self::int($guest) && ($user['username'] ?? null) !== $guest;
     }
 
     private function hasRealm(int $actorId, int $realmId, bool $lock): bool
@@ -104,7 +109,7 @@ final readonly class LegacyDataInputAccess implements DataInputAccess
         try {
             foreach (['user_auth_group_realm', 'user_auth_group_members', 'user_auth_group'] as $table) {
                 $query = $db->query('SHOW TABLES LIKE ' . $db->quote($table));
-                if ($query->fetchColumn() === false) {
+                if ($query === false || $query->fetchColumn() === false) {
                     return false;
                 }
             }
@@ -112,5 +117,10 @@ final readonly class LegacyDataInputAccess implements DataInputAccess
         } catch (\Throwable) {
             return false;
         }
+    }
+
+    private static function int(mixed $value): int
+    {
+        return is_int($value) ? $value : (is_numeric($value) ? (int) $value : 0);
     }
 }

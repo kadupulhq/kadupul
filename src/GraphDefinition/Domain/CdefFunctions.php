@@ -27,7 +27,7 @@ final class CdefFunctions
         self::CUSTOM_STRING => 'Custom String',
     ];
 
-    /** @var array<string, string> */
+    /** @var array<int|string, string> */
     private const array FUNCTIONS = [
         '1' => 'SIN', '2' => 'COS', '3' => 'LOG', '4' => 'EXP', '5' => 'FLOOR', '6' => 'CEIL',
         '7' => 'LT', '8' => 'LE', '9' => 'GT', '10' => 'GE', '11' => 'EQ', '12' => 'IF',
@@ -42,7 +42,7 @@ final class CdefFunctions
         '55' => 'DEPTH', '56' => 'COPY', '57' => 'INDEX', '58' => 'ROLL',
     ];
 
-    /** @var array<string, string> */
+    /** @var array<int|string, string> */
     public const array OPERATORS = ['1' => '+', '2' => '-', '3' => '*', '4' => '/', '5' => '%'];
 
     /** @var array<string, string> */
@@ -64,7 +64,11 @@ final class CdefFunctions
         'COUNT_SIMILAR_DS_DUPS' => 'Count of All Similar Data Sources (Include Duplicates)',
     ];
 
-    /** The legacy page offers ROUND only when the configured RRDtool is 1.8 or newer. */
+    /**
+     * The legacy page offers ROUND only when the configured RRDtool is 1.8 or newer.
+     *
+     * @return array<int|string, string>
+     */
     public static function functions(string $rrdtoolVersion): array
     {
         $version = str_replace(['rrd-', '.x'], ['', '.0'], $rrdtoolVersion === '' ? '1.4.0' : $rrdtoolVersion);

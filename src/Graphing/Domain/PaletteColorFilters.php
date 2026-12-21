@@ -24,12 +24,14 @@ final readonly class PaletteColorFilters
         public bool $named,
     ) {}
 
+    /** @param array<string, mixed> $query */
     public static function fromQuery(array $query, int $defaultRows, bool $defaultHasGraphs = false): self
     {
         $list = ListFilterQuery::parse($query, ['filter', 'rows', 'page', 'sort_column', 'sort_direction', 'has_graphs', 'named'], self::SORTS, 'name', ['has_graphs' => $defaultHasGraphs, 'named' => true], $defaultRows, false, 'Invalid color filters.');
         return new self($list->filter, $list->page, $list->rows, $list->rowsParam, $list->sortColumn, $list->sortDirection, $list->flags['has_graphs'], $list->flags['named']);
     }
 
+    /** @return array<string, int|string> */
     public function query(): array
     {
         return [

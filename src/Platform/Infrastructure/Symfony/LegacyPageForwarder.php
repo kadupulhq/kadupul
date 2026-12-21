@@ -11,6 +11,7 @@ namespace Kadupul\Platform\Infrastructure\Symfony;
 
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\KernelInterface;
+use Symfony\Component\HttpKernel\TerminableInterface;
 
 /** Route fixed legacy entry points through Symfony without replaying their old handlers. */
 final class LegacyPageForwarder
@@ -23,12 +24,14 @@ final class LegacyPageForwarder
         $request = self::request(Request::createFromGlobals(), $projectDir, substr($fixedUri, 7));
         $response = $kernel->handle($request);
         $response->send();
-        $kernel->terminate($request, $response);
+        if ($kernel instanceof TerminableInterface) {
+            $kernel->terminate($request, $response);
+        }
     }
 
     public static function request(Request $original, string $projectDir, string $routePath): Request
     {
-        if (!preg_match('~\A/[a-z0-9/-]+\z~D', $routePath)) {
+        if (preg_match('~\A/[a-z0-9/-]+\z~D', $routePath) !== 1) {
             throw new \InvalidArgumentException('Invalid fixed legacy route.');
         }
         $base = rtrim(str_replace('\\', '/', dirname($original->getBaseUrl())), '/.');

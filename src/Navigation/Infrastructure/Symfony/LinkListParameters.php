@@ -17,7 +17,9 @@ final class LinkListParameters
      * Validates the filter, rows, page and sort parameters and fills in defaults.
      * The result adds a limit, the number of rows to fetch; $defaultRows applies when rows is -1.
      *
+     * @param array<mixed> $query
      * @param int $defaultRows page size used when rows is -1
+     * @return array{filter: string, rows: string, page: string, sort_column: string, sort_direction: string, limit: int}
      * @throws \InvalidArgumentException when any parameter is malformed or not allowed
      */
     public static function parse(array $query, int $defaultRows = 25): array
@@ -28,10 +30,9 @@ final class LinkListParameters
         }
         $rows = $query['rows'] ?? '-1';
         $page = $query['page'] ?? '1';
-        foreach ([$rows, $page] as $number) {
-            if (!is_string($number) || preg_match('/^(?:-1|[1-9][0-9]{0,6})$/D', $number) !== 1) {
-                throw new \InvalidArgumentException('Invalid link list filters.');
-            }
+        if (!is_string($rows) || preg_match('/^(?:-1|[1-9][0-9]{0,6})$/D', $rows) !== 1
+            || !is_string($page) || preg_match('/^(?:-1|[1-9][0-9]{0,6})$/D', $page) !== 1) {
+            throw new \InvalidArgumentException('Invalid link list filters.');
         }
         if (!in_array((int) $rows, self::ROW_CHOICES, true) || (int) $page < 1) {
             throw new \InvalidArgumentException('Invalid link list filters.');
@@ -46,6 +47,7 @@ final class LinkListParameters
     /**
      * Validates a list of selected link ids.
      *
+     * @return list<int>
      * @throws \InvalidArgumentException when empty, more than 100, malformed, above 16767215 or repeated
      */
     public static function ids(mixed $values): array

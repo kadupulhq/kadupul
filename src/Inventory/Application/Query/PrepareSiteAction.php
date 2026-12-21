@@ -24,8 +24,8 @@ final readonly class PrepareSiteAction
     /**
      * Returns the selected sites for the confirmation step.
      *
-     * @param array $ids Sites selected for the action.
-     * @return array List of Site.
+     * @param array<int|string, mixed> $ids Sites selected for the action.
+     * @return list<\Kadupul\Inventory\Domain\Site>
      * @throws \InvalidArgumentException When the ids are not 1 to 100 valid, unique ids.
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices.
      */

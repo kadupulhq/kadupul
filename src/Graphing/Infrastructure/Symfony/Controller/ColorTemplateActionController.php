@@ -83,7 +83,7 @@ final class ColorTemplateActionController
             if ($form->getExtraData() !== []) {
                 $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], 'color_template')));
             }
-            $selected = json_decode((string) $form->get('selection')->getData(), false, 4);
+            $selected = json_decode(self::stringData($form->get('selection')->getData()), false, 4);
             if (!is_array($selected) || $selected !== $ids) {
                 $form->addError(new FormError($translator->trans('The selected Color Templates changed. Reload before continuing.', [], 'color_template')));
             }
@@ -92,7 +92,7 @@ final class ColorTemplateActionController
             }
             if ($form->isValid()) {
                 try {
-                    $submitted = json_decode((string) $form->get('revisions')->getData(), true, 4, JSON_THROW_ON_ERROR);
+                    $submitted = json_decode(self::stringData($form->get('revisions')->getData()), true, 4, JSON_THROW_ON_ERROR);
                     if (!is_array($submitted) || count($submitted) !== count($ids)) {
                         throw new \InvalidArgumentException('Invalid color template selection.');
                     }
@@ -101,7 +101,7 @@ final class ColorTemplateActionController
                         return new RedirectResponse($urls->generate('color_template_list', ['deleted' => 1] + $filters), 303, $headers);
                     }
                     if ($action === 'duplicate') {
-                        $store->duplicate($actor->id, $ids, (string) $form->get('title_format')->getData(), $submitted);
+                        $store->duplicate($actor->id, $ids, self::stringData($form->get('title_format')->getData()), $submitted);
                         return new RedirectResponse($urls->generate('color_template_list', ['duplicated' => 1] + $filters), 303, $headers);
                     }
                     // Each template commits on its own and the run stops at the
@@ -155,7 +155,7 @@ final class ColorTemplateActionController
         }
         $ids = [];
         foreach ($raw as $id) {
-            if (!is_string($id) || !preg_match('/\A[1-9][0-9]{0,7}\z/D', $id)) {
+            if (!is_string($id) || preg_match('/\A[1-9][0-9]{0,7}\z/D', $id) !== 1) {
                 throw new \InvalidArgumentException('Invalid color template selection.');
             }
             $ids[] = (int) $id;
@@ -163,6 +163,11 @@ final class ColorTemplateActionController
         $ids = array_values(array_unique($ids));
         sort($ids, SORT_NUMERIC);
         return $ids;
+    }
+
+    private static function stringData(mixed $value): string
+    {
+        return is_string($value) ? $value : '';
     }
 
     private function denied(ColorTemplateAccessDenied $error, TranslatorInterface $translator): Response

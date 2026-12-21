@@ -86,7 +86,7 @@ final readonly class DbalCdefStore implements CdefStore
             $where .= ' AND EXISTS (SELECT 1 FROM graph_templates_item gi WHERE gi.cdef_id = c.id AND gi.local_graph_id > 0)';
         }
         $sort = ['name' => 'c.name', 'graphs' => 'graphs', 'templates' => 'templates'][$filters->sortColumn];
-        $total = (int) $this->database->fetchOne('SELECT COUNT(*) FROM cdef c' . $where, $params);
+        $total = self::intValue($this->database->fetchOne('SELECT COUNT(*) FROM cdef c' . $where, $params));
         $rows = $this->database->fetchAllAssociative(
             self::USAGE . $where . ' ORDER BY ' . $sort . ' ' . $filters->sortDirection . ', c.id ASC LIMIT ? OFFSET ?',
             [...$params, $filters->rows, ($filters->page - 1) * $filters->rows],
@@ -107,16 +107,16 @@ final readonly class DbalCdefStore implements CdefStore
         $expanded = [];
         $items = [];
         foreach ($rows as $row) {
-            $type = (int) $row['type'];
-            $value = (string) $row['value'];
+            $type = self::intValue($row['type'] ?? null);
+            $value = self::stringValue($row['value'] ?? null);
             $label = match ($type) {
                 CdefFunctions::SPECIAL_DATA_SOURCE => CdefFunctions::DATA_SOURCES[$value] ?? $value,
-                CdefFunctions::CDEF => (string) ($this->database->fetchOne('SELECT name FROM cdef WHERE id = ?', [(int) $value]) ?: $value),
+                CdefFunctions::CDEF => $this->referencedCdefLabel($value),
                 default => CdefFunctions::rpn($type, $value, $version),
             };
-            $items[] = new CdefItem((int) $row['id'], (int) $row['sequence'], $type, $value, $label);
+            $items[] = new CdefItem(self::intValue($row['id'] ?? null), self::intValue($row['sequence'] ?? null), $type, $value, $label);
         }
-        return new Cdef($id, (string) $parent['name'], CdefRevision::of($parent, $rows), $items, $this->preview($id, $expanded, [], $version));
+        return new Cdef($id, self::stringValue($parent['name'] ?? null), CdefRevision::of($parent, $rows), $items, $this->preview($id, $expanded, [], $version));
     }
 
     /** Summaries and revisions for the user CDEFs among $ids, keyed by id; ids that do not exist are left out. */
@@ -130,24 +130,32 @@ final readonly class DbalCdefStore implements CdefStore
         $summaries = $this->summaries($this->database->fetchAllAssociative(self::USAGE . " WHERE c.`system` = 0 AND c.id IN ($marks) ORDER BY c.id", $ids), '', $ids);
         $result = [];
         foreach ($parents as $index => $parent) {
-            $id = (int) $parent['id'];
+            $id = self::intValue($parent['id'] ?? null);
             $result[$id] = ['summary' => $summaries[$index], 'revision' => CdefRevision::of($parent, $this->items($id, ''))];
         }
         return $result;
     }
 
-    /** Function names RRDtool supports at the configured version, keyed by stored value. */
+    /**
+     * Function names RRDtool supports at the configured version, keyed by stored value.
+     *
+     * @return array<int|string, string>
+     */
     public function functions(): array
     {
         return CdefFunctions::functions($this->rrdtoolVersion());
     }
 
-    /** Other user CDEFs that an item may reference, keyed by id and sorted by name. */
+    /**
+     * Other user CDEFs that an item may reference, keyed by id and sorted by name.
+     *
+     * @return array<int|string, string>
+     */
     public function references(int $excludeId): array
     {
         $choices = [];
         foreach ($this->database->fetchAllAssociative('SELECT id, name FROM cdef WHERE `system` = 0 AND id <> ? ORDER BY name, id', [$excludeId]) as $row) {
-            $choices[(string) $row['id']] = (string) $row['name'];
+            $choices[self::stringValue($row['id'] ?? null)] = self::stringValue($row['name'] ?? null);
         }
         return $choices;
     }
@@ -196,11 +204,11 @@ final readonly class DbalCdefStore implements CdefStore
             $items = $this->lockRevision($cdefId, $revision);
             $this->validateItem($cdefId, $type, $value);
             if ($itemId === null) {
-                $sequence = 1 + max([0, ...array_map(static fn(array $item): int => (int) $item['sequence'], $items)]);
+                $sequence = 1 + max([0, ...array_map(static fn(array $item): int => self::intValue($item['sequence'] ?? null), $items)]);
                 $this->database->insert('cdef_items', ['hash' => bin2hex(random_bytes(16)), 'cdef_id' => $cdefId, 'sequence' => $sequence, 'type' => $type, 'value' => $value]);
                 return;
             }
-            if (!in_array($itemId, array_map(static fn(array $item): int => (int) $item['id'], $items), true)) {
+            if (!in_array($itemId, array_map(static fn(array $item): int => self::intValue($item['id'] ?? null), $items), true)) {
                 throw new \InvalidArgumentException('CDEF item not found.');
             }
             $this->database->update('cdef_items', ['type' => $type, 'value' => $value], ['id' => $itemId, 'cdef_id' => $cdefId]);
@@ -234,7 +242,7 @@ final readonly class DbalCdefStore implements CdefStore
             throw new \InvalidArgumentException('Invalid CDEF item order.');
         }
         $this->writes->run($actorId, 'item', 'cdef', function () use ($cdefId, $itemId, $offset, $revision): void {
-            $order = array_map(static fn(array $item): int => (int) $item['id'], $this->lockRevision($cdefId, $revision));
+            $order = array_map(static fn(array $item): int => self::intValue($item['id'] ?? null), $this->lockRevision($cdefId, $revision));
             $position = array_search($itemId, $order, true);
             if (!is_int($position) || !isset($order[$position + $offset])) {
                 throw new \InvalidArgumentException('Invalid CDEF item order.');
@@ -260,12 +268,12 @@ final readonly class DbalCdefStore implements CdefStore
         $this->writes->run($actorId, 'duplicate', 'cdef', function () use ($ids, $revisions, $titleFormat): void {
             foreach ($ids as $id) {
                 $items = $this->lockRevision($id, $revisions[$id]);
-                $name = str_replace('<cdef_title>', (string) $this->database->fetchOne('SELECT name FROM cdef WHERE id = ?', [$id]), $titleFormat);
+                $name = str_replace('<cdef_title>', self::stringValue($this->database->fetchOne('SELECT name FROM cdef WHERE id = ?', [$id])), $titleFormat);
                 self::validateName($name);
                 $this->database->insert('cdef', ['hash' => bin2hex(random_bytes(16)), '`system`' => 0, 'name' => $name]);
                 $copy = (int) $this->database->lastInsertId();
                 foreach ($items as $item) {
-                    $this->database->insert('cdef_items', ['hash' => bin2hex(random_bytes(16)), 'cdef_id' => $copy, 'sequence' => (int) $item['sequence'], 'type' => (int) $item['type'], 'value' => (string) $item['value']]);
+                    $this->database->insert('cdef_items', ['hash' => bin2hex(random_bytes(16)), 'cdef_id' => $copy, 'sequence' => self::intValue($item['sequence'] ?? null), 'type' => self::intValue($item['type'] ?? null), 'value' => self::stringValue($item['value'] ?? null)]);
                 }
             }
         });
@@ -332,7 +340,7 @@ final readonly class DbalCdefStore implements CdefStore
      */
     private function summaries(array $rows, string $lock, array $selected = []): array
     {
-        $ids = array_map(static fn(array $row): int => (int) $row['id'], $rows);
+        $ids = array_map(static fn(array $row): int => self::intValue($row['id'] ?? null), $rows);
         if ($ids === []) {
             return [];
         }
@@ -340,28 +348,33 @@ final readonly class DbalCdefStore implements CdefStore
         $referencing = [];
         // Values are canonical decimal IDs under the reference contract; compare as text.
         foreach ($this->database->fetchAllAssociative("SELECT cdef_id, value FROM cdef_items WHERE type = 5 AND value IN ($marks)" . $lock, array_map('strval', $ids)) as $row) {
-            if (!in_array((int) $row['cdef_id'], $selected, true)) {
-                $referencing[(int) $row['value']][(int) $row['cdef_id']] = true;
+            $ownerId = self::intValue($row['cdef_id'] ?? null);
+            if (!in_array($ownerId, $selected, true)) {
+                $referencing[self::intValue($row['value'] ?? null)][$ownerId] = true;
             }
         }
         $aggregates = [];
         foreach (['aggregate_graph_templates_item', 'aggregate_graphs_graph_item'] as $table) {
             foreach ($this->database->fetchFirstColumn("SELECT cdef_id FROM $table WHERE cdef_id IN ($marks)" . $lock, $ids) as $id) {
-                $aggregates[(int) $id] = ($aggregates[(int) $id] ?? 0) + 1;
+                $aggregateId = self::intValue($id);
+                $aggregates[$aggregateId] = ($aggregates[$aggregateId] ?? 0) + 1;
             }
         }
         if ($lock !== '') {
             // Lock the graph item range too, so a writer cannot attach a graph after this check.
             $this->database->fetchFirstColumn("SELECT cdef_id FROM graph_templates_item WHERE cdef_id IN ($marks)" . $lock, $ids);
         }
-        return array_map(static fn(array $row): CdefSummary => new CdefSummary(
-            (int) $row['id'],
-            (string) $row['name'],
-            (int) $row['graphs'],
-            (int) $row['templates'],
-            count($referencing[(int) $row['id']] ?? []),
-            $aggregates[(int) $row['id']] ?? 0,
-        ), $rows);
+        return array_map(static function (array $row) use ($referencing, $aggregates): CdefSummary {
+            $rowId = self::intValue($row['id'] ?? null);
+            return new CdefSummary(
+                $rowId,
+                self::stringValue($row['name'] ?? null),
+                self::intValue($row['graphs'] ?? null),
+                self::intValue($row['templates'] ?? null),
+                count($referencing[$rowId] ?? []),
+                $aggregates[$rowId] ?? 0,
+            );
+        }, $rows);
     }
 
     /**
@@ -382,10 +395,11 @@ final readonly class DbalCdefStore implements CdefStore
         $active[$id] = true;
         $text = '';
         foreach ($this->database->fetchAllAssociative('SELECT type, value FROM cdef_items WHERE cdef_id = ? ORDER BY sequence, id', [$id]) as $index => $item) {
-            $type = (int) $item['type'];
+            $type = self::intValue($item['type'] ?? null);
+            $value = self::stringValue($item['value'] ?? null);
             $text .= ($index === 0 ? '' : ',') . ($type === CdefFunctions::CDEF
-                ? $this->preview((int) $item['value'], $expanded, $active, $version)
-                : CdefFunctions::rpn($type, (string) $item['value'], $version));
+                ? $this->preview((int) $value, $expanded, $active, $version)
+                : CdefFunctions::rpn($type, $value, $version));
             if (strlen($text) > self::PREVIEW_LIMIT) {
                 $text = substr($text, 0, self::PREVIEW_LIMIT) . self::PREVIEW_TRUNCATED;
                 break;
@@ -402,7 +416,7 @@ final readonly class DbalCdefStore implements CdefStore
     private function lockRevision(int $id, ?string $revision): array
     {
         $parent = $this->database->fetchAssociative('SELECT id, hash, `system`, name FROM cdef WHERE id = ?' . $this->forUpdate(), [$id]);
-        if ($parent === false || (int) $parent['system'] !== 0) {
+        if ($parent === false || self::intValue($parent['system'] ?? null) !== 0) {
             throw new \InvalidArgumentException('CDEF not found.');
         }
         $items = $this->items($id, $this->forUpdate());
@@ -440,7 +454,7 @@ final readonly class DbalCdefStore implements CdefStore
         // A locking read sees committed edges, not the transaction's snapshot.
         $lock = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' LOCK IN SHARE MODE' : '';
         foreach ($this->database->fetchAllAssociative('SELECT cdef_id, value FROM cdef_items WHERE type = 5' . $lock) as $row) {
-            $edges[(int) $row['cdef_id']][] = (int) $row['value'];
+            $edges[self::intValue($row['cdef_id'] ?? null)][] = self::intValue($row['value'] ?? null);
         }
         $pending = [$from];
         $seen = [];
@@ -478,5 +492,22 @@ final readonly class DbalCdefStore implements CdefStore
     {
         $version = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'rrdtool_version'");
         return is_string($version) ? $version : '';
+    }
+
+    private function referencedCdefLabel(string $value): string
+    {
+        $name = $this->database->fetchOne('SELECT name FROM cdef WHERE id = ?', [(int) $value]);
+        $label = self::stringValue($name);
+        return $name !== false && $label !== '' && $label !== '0' ? $label : $value;
+    }
+
+    private static function intValue(mixed $value): int
+    {
+        return is_scalar($value) ? (int) $value : 0;
+    }
+
+    private static function stringValue(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 }

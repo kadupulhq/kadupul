@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -10,6 +12,7 @@ namespace Kadupul\Inventory\Infrastructure\Legacy;
 /** Ephemeral collector-boundary redaction; records the credentials actually used. */
 final class DeviceDiagnosticScope
 {
+    /** @var ?array<string, array<string, mixed>> */
     private static ?array $hosts = null;
 
     /**
@@ -24,7 +27,7 @@ final class DeviceDiagnosticScope
      * Adds a device's SNMP credentials to the set to redact.
      * Ignored when no scope has been started.
      *
-     * @param array $host A device row; only its credential fields are kept.
+     * @param array<string, mixed> $host A device row; only its credential fields are kept.
      * @throws \RuntimeException When more than 512 distinct credential sets are collected.
      */
     public static function remember(#[\SensitiveParameter] array $host): void
@@ -43,8 +46,8 @@ final class DeviceDiagnosticScope
     /**
      * Redacts the collected credentials from every string in the payload and ends the scope.
      *
-     * @param array $payload Diagnostic output, possibly nested.
-     * @return array The payload with strings cleaned.
+     * @param array<int|string, mixed> $payload Diagnostic output, possibly nested.
+     * @return array<int|string, mixed> The payload with strings cleaned.
      * @throws \LogicException When no scope was started.
      */
     public static function finish(array $payload): array
@@ -53,16 +56,30 @@ final class DeviceDiagnosticScope
             if (self::$hosts === null) {
                 throw new \LogicException('Diagnostic scope unavailable');
             }
-            $clean = static function ($value) use (&$clean) {
-                if (is_array($value)) {
-                    return array_map($clean, $value);
-                }
-                return is_string($value) ? DeviceDiagnosticText::clean($value, ...array_values(self::$hosts)) : $value;
-            };
-            return $clean($payload);
+            return self::cleanArray($payload, array_values(self::$hosts));
         } finally {
             self::discard();
         }
+    }
+
+    /**
+     * @param array<int|string, mixed> $values
+     * @param list<array<string, mixed>> $hosts
+     * @return array<int|string, mixed>
+     */
+    private static function cleanArray(array $values, #[\SensitiveParameter] array $hosts): array
+    {
+        $cleaned = [];
+        foreach ($values as $key => $value) {
+            if (is_array($value)) {
+                $cleaned[$key] = self::cleanArray($value, $hosts);
+            } elseif (is_string($value)) {
+                $cleaned[$key] = DeviceDiagnosticText::clean($value, ...$hosts);
+            } else {
+                $cleaned[$key] = $value;
+            }
+        }
+        return $cleaned;
     }
 
     /**

@@ -35,8 +35,15 @@ final readonly class DbalPluginManagementCatalog implements ManagementCatalog
         }
         // Read recorded metadata only. Discovery includes executable plugin PHP
         // on the legacy page and can update this table; this GET does neither.
-        return new CatalogPage($this->database->fetchAllAssociative('SELECT id, name, directory, version, status, author
-            FROM plugin_config WHERE name LIKE ? ORDER BY `' . $filters->sortColumn . '` ' . $filters->sortDirection
-            . ', id ASC LIMIT ' . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), ['%' . $filters->filter . '%']));
+        $records = array_map(
+            static fn(array $row): array => array_map(
+                static fn(mixed $value): float|int|string|null => is_int($value) || is_float($value) || is_string($value) || $value === null ? $value : (is_bool($value) ? (int) $value : null),
+                $row,
+            ),
+            $this->database->fetchAllAssociative('SELECT id, name, directory, version, status, author
+                FROM plugin_config WHERE name LIKE ? ORDER BY `' . $filters->sortColumn . '` ' . $filters->sortDirection
+                . ', id ASC LIMIT ' . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), ['%' . $filters->filter . '%']),
+        );
+        return new CatalogPage($records);
     }
 }

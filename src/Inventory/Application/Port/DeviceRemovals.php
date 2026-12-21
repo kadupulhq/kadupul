@@ -16,7 +16,10 @@ use Kadupul\Inventory\Domain\DeviceRemovalPolicy;
  */
 interface DeviceRemovals
 {
-    /** @return list<DeviceRemoval> All selected visible devices, or DevicesNotFound. */
+    /**
+     * @param list<int> $ids
+     * @return list<DeviceRemoval> All selected visible devices, or DevicesNotFound.
+     */
     public function findVisible(int $actorId, array $ids): array;
     /**
      * Removes every device in the selection, handling their graphs and data sources as the policy says.

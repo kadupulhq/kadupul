@@ -33,11 +33,24 @@ final class DeviceVisibilityRules
      * Builds the SQL condition that limits devices to those the policies allow.
      * The condition refers to the host table as "h" and the local graph table as "gl", so the query embedding it must join both under those aliases.
      *
-     * @param array $policies Rows selected by POLICIES.
+     * @param array<int|string, mixed> $policies Rows selected by POLICIES.
      * @param ?\Closure(string): string $exceptions Turns an exception subquery into the SQL list placed inside IN (...); an empty string means the policy has no exceptions of that type.
      */
     public static function predicate(int $mode, array $policies, ?\Closure $exceptions = null): string
     {
-        return VisibilitySql::predicate($mode, $policies, $exceptions);
+        $rows = [];
+        foreach ($policies as $policy) {
+            if (!is_array($policy)) {
+                throw new \RuntimeException('Unsupported visibility policy.');
+            }
+            $row = [];
+            foreach ($policy as $key => $value) {
+                if (is_string($key)) {
+                    $row[$key] = $value;
+                }
+            }
+            $rows[] = $row;
+        }
+        return VisibilitySql::predicate($mode, $rows, $exceptions);
     }
 }

@@ -52,7 +52,7 @@ final class PermissionMutation
             $lock = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
             foreach (array_unique($groups) as $group) {
                 $parents = self::rows($db, 'SELECT id FROM user_auth_group WHERE id = ?' . $lock, array($group));
-                $present = count($parents) === 1 && (int) $parents[0]['id'] === $group;
+                $present = count($parents) === 1 && self::intValue($parents[0]['id'] ?? null) === $group;
                 if ($requireGroups && !$present) {
                     throw new MissingPermissionGroup($group);
                 }
@@ -103,7 +103,7 @@ final class PermissionMutation
 
         try {
             $table = self::mutationTable($sql);
-            $tables = array_unique(array('user_auth', $table, ...($group || $table === 'user_auth_group_members' ? array('user_auth_group', 'user_auth_group_members') : array())));
+            $tables = array_values(array_unique(array('user_auth', $table, ...($group || $table === 'user_auth_group_members' ? array('user_auth_group', 'user_auth_group_members') : array()))));
             if (self::$batchConnection !== null) {
                 if (self::$batchConnection !== $db || array_diff($tables, self::$batchTables) !== array()) {
                     throw new RuntimeException('Permission batch connection or tables changed.');
@@ -114,10 +114,10 @@ final class PermissionMutation
             $lock = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
             $users = array($principal);
             // Both membership orientations serialize with group-policy changes.
-            $membershipGroup = !$group && $table === 'user_auth_group_members' ? (int) $parameters[1] : null;
+            $membershipGroup = !$group && $table === 'user_auth_group_members' ? self::intValue($parameters[1] ?? null) : null;
             if ($membershipGroup !== null && !isset(self::$batchGroups[$membershipGroup])) {
                 $parents = self::rows($db, 'SELECT id FROM user_auth_group WHERE id = ?' . $lock, array($membershipGroup));
-                if (str_starts_with($sql, 'REPLACE INTO') && (count($parents) !== 1 || (int) $parents[0]['id'] !== $membershipGroup)) {
+                if (str_starts_with($sql, 'REPLACE INTO') && (count($parents) !== 1 || self::intValue($parents[0]['id'] ?? null) !== $membershipGroup)) {
                     throw new MissingPermissionGroup($membershipGroup);
                 }
             } elseif ($membershipGroup !== null && str_starts_with($sql, 'REPLACE INTO') && !self::$batchGroups[$membershipGroup]) {
@@ -126,28 +126,28 @@ final class PermissionMutation
             if ($group) {
                 if (!(self::$batchGroups[$principal] ?? false)) {
                     $parents = self::rows($db, 'SELECT id FROM user_auth_group WHERE id = ?' . $lock, array($principal));
-                    if (count($parents) !== 1 || (int) $parents[0]['id'] !== $principal) {
+                    if (count($parents) !== 1 || self::intValue($parents[0]['id'] ?? null) !== $principal) {
                         throw new MissingPermissionGroup($principal);
                     }
                 }
                 if ($member !== null) {
                     $users = array($member);
                 } else {
-                    $users = self::$batchMembers[$principal] ?? array_map('intval', array_column(self::rows($db, 'SELECT user_id FROM user_auth_group_members WHERE group_id = ? ORDER BY user_id' . $lock, array($principal)), 'user_id'));
+                    $users = self::$batchMembers[$principal] ?? array_map(self::intValue(...), array_column(self::rows($db, 'SELECT user_id FROM user_auth_group_members WHERE group_id = ? ORDER BY user_id' . $lock, array($principal)), 'user_id'));
                     if (self::$batchConnection === $db) {
                         self::$batchMembers[$principal] = $users;
                     }
                 }
             }
-            $users = array_values(array_unique(array_map('intval', $users)));
+            $users = array_values(array_unique($users));
             sort($users, SORT_NUMERIC);
             $epochs = array();
             $users = array_values(array_filter($users, static fn(int $user): bool => !isset(self::$batchInvalidated[$user])));
             foreach (array_chunk($users, 1000) as $chunk) {
                 $placeholders = implode(',', array_fill(0, count($chunk), '?'));
                 foreach (self::rows($db, 'SELECT id, reset_perms FROM user_auth WHERE id IN (' . $placeholders . ') ORDER BY id' . $lock, $chunk) as $row) {
-                    $epoch = self::epoch($row['reset_perms']);
-                    $epochs[(int) $row['id']] = $epoch === 4294967295 ? 1 : $epoch + 1;
+                    $epoch = self::epoch($row['reset_perms'] ?? null);
+                    $epochs[self::intValue($row['id'] ?? null)] = $epoch === 4294967295 ? 1 : $epoch + 1;
                 }
             }
 
@@ -159,7 +159,7 @@ final class PermissionMutation
             }
 
             // Pass the very same PDO to the legacy driver, including its false-on-error contract.
-            if (!\db_execute_prepared($sql, $parameters, true, $db)) {
+            if (\db_execute_prepared($sql, $parameters, true, $db) === false) {
                 self::rollback($db, $owned, $savepoint);
                 return false;
             }
@@ -192,7 +192,8 @@ final class PermissionMutation
                     throw new PermissionEpochFailure('Permission epoch update was not confirmed.');
                 }
                 foreach ($stored as $row) {
-                    if (!isset($chunk[(int) $row['id']]) || self::epoch($row['reset_perms']) !== $chunk[(int) $row['id']]) {
+                    $rowId = self::intValue($row['id'] ?? null);
+                    if (!isset($chunk[$rowId]) || self::epoch($row['reset_perms'] ?? null) !== $chunk[$rowId]) {
                         throw new PermissionEpochFailure('Permission epoch update was not confirmed.');
                     }
                 }
@@ -237,7 +238,7 @@ final class PermissionMutation
         // Match the existing direct-user reset's local cache behavior; group resets
         // are detected by the persisted epoch on the next authorization check.
         $direct = $group ? $member : $principal;
-        if ($direct !== null && $direct === (int) ($_SESSION['sess_user_id'] ?? 0)) {
+        if ($direct !== null && $direct === self::intValue($_SESSION['sess_user_id'] ?? 0)) {
             foreach (array('sess_user_realms', 'sess_user_config_array', 'sess_config_array', 'sess_auth_names') as $name) {
                 \kill_session_var($name);
             }
@@ -248,7 +249,8 @@ final class PermissionMutation
     private static function connection(): PDO
     {
         global $database_sessions, $database_hostname, $database_port, $database_default;
-        $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
+        $key = self::stringValue($database_hostname) . ':' . self::stringValue($database_port) . ':' . self::stringValue($database_default);
+        $db = is_array($database_sessions) ? ($database_sessions[$key] ?? null) : null;
         if (!$db instanceof PDO) {
             throw new RuntimeException('Permission mutation requires the active legacy PDO.');
         }
@@ -257,7 +259,7 @@ final class PermissionMutation
 
     private static function mutationTable(string $sql): string
     {
-        if (!preg_match('/^(?:REPLACE INTO|DELETE FROM|UPDATE)\s+`?(user_auth_group_members|user_auth_group_perms|user_auth_perms|user_auth_group|user_auth)`?\b/i', $sql, $match)) {
+        if (preg_match('/^(?:REPLACE INTO|DELETE FROM|UPDATE)\s+`?(user_auth_group_members|user_auth_group_perms|user_auth_perms|user_auth_group|user_auth)`?\b/i', $sql, $match) !== 1) {
             throw new RuntimeException('Unsupported permission mutation statement.');
         }
         return $match[1];
@@ -282,7 +284,7 @@ final class PermissionMutation
             self::rows($db, 'SELECT * FROM `' . $table . '` LIMIT 0', array());
             $query = $db->query('SHOW CREATE TABLE `' . $table . '`');
             $row = $query === false ? false : $query->fetch(PDO::FETCH_NUM);
-            if (!is_array($row) || !isset($row[1]) || stripos($row[1], 'CREATE TEMPORARY TABLE') !== false || !preg_match('/\bENGINE=InnoDB\b/i', $row[1])) {
+            if (!is_array($row) || !isset($row[1]) || !is_string($row[1]) || stripos($row[1], 'CREATE TEMPORARY TABLE') !== false || preg_match('/\bENGINE=InnoDB\b/i', $row[1]) !== 1) {
                 throw new RuntimeException('Permission mutation requires persistent InnoDB tables.');
             }
         }
@@ -297,8 +299,11 @@ final class PermissionMutation
         if ($query === false || !$query->execute($parameters) || $query->errorCode() !== '00000') {
             throw new PermissionEpochFailure('Permission mutation read failed.');
         }
+        /** @var list<array<string, mixed>> $rows */
         $rows = $query->fetchAll(PDO::FETCH_ASSOC);
-        if ($query->errorCode() !== '00000') {
+        /** @var string|null $readErrorCode */
+        $readErrorCode = $query->errorCode();
+        if ($readErrorCode !== '00000') {
             throw new PermissionEpochFailure('Permission mutation read failed.');
         }
         return $rows;
@@ -328,13 +333,26 @@ final class PermissionMutation
             throw new RuntimeException('Permission transaction was lost.');
         }
         if ($owned) {
-            if (!$db->rollBack() || $db->inTransaction()) {
+            $rolledBack = $db->rollBack();
+            /** @var bool $stillInTransaction */
+            $stillInTransaction = $db->inTransaction();
+            if (!$rolledBack || $stillInTransaction) {
                 throw new RuntimeException('Permission mutation rollback failed.');
             }
         } else {
             self::control($db, 'ROLLBACK TO SAVEPOINT ' . $savepoint);
             self::control($db, 'RELEASE SAVEPOINT ' . $savepoint);
         }
+    }
+
+    private static function intValue(mixed $value): int
+    {
+        return is_scalar($value) ? (int) $value : 0;
+    }
+
+    private static function stringValue(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 }
 

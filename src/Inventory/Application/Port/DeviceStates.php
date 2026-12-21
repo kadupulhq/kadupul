@@ -15,7 +15,10 @@ use Kadupul\Inventory\Domain\DeviceState;
  */
 interface DeviceStates
 {
-    /** @return list<DeviceState> All selected visible devices, or DevicesNotFound. */
+    /**
+     * @param list<int> $ids
+     * @return list<DeviceState> All selected visible devices, or DevicesNotFound.
+     */
     public function findVisible(int $actorId, array $ids): array;
     /**
      * Enables or disables every device in the selection.

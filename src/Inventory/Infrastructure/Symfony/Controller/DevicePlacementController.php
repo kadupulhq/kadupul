@@ -74,7 +74,8 @@ final class DevicePlacementController
             if ($form->isValid()) {
                 try {
                     $data = $form->getData();
-                    $raw = json_decode((string) $data['selection'], true, 8, JSON_THROW_ON_ERROR);
+                    $encoded = is_scalar($data['selection'] ?? null) ? (string) $data['selection'] : '';
+                    $raw = json_decode($encoded, true, 8, JSON_THROW_ON_ERROR);
                     if (!is_array($raw)) {
                         throw new \InvalidArgumentException('Invalid device selection.');
                     }
@@ -82,7 +83,15 @@ final class DevicePlacementController
                     if (array_keys($selection->revisions) !== $ids) {
                         throw new \InvalidArgumentException('Invalid device selection.');
                     }
-                    $assign($selection, new \Kadupul\Inventory\Domain\DevicePlacement($kind, $data['target'], $data['timespan'] ?? 0, $data['alignment'] ?? 0));
+                    if (!is_string($data['target'] ?? null)) {
+                        throw new \InvalidArgumentException('Select a valid placement destination.');
+                    }
+                    $timespan = $data['timespan'] ?? 0;
+                    $alignment = $data['alignment'] ?? 0;
+                    if (!is_int($timespan) || !is_int($alignment)) {
+                        throw new \InvalidArgumentException('Select valid report display settings.');
+                    }
+                    $assign($selection, new \Kadupul\Inventory\Domain\DevicePlacement($kind, $data['target'], $timespan, $alignment));
                     return new RedirectResponse($urls->generate('inventory_devices', $filters + ['completed' => 'place-' . $kind]), 303, $headers);
                 } catch (InventoryAccessDenied $error) {
                     return new Response($translator->trans('Access denied.', [], 'inventory'), $error->unauthenticated ? 401 : 403, $headers);

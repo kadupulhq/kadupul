@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -37,11 +39,16 @@ final class DeviceOptionsWriter
     {
         $columns = implode(', ', array_keys($change->fields));
         $query = $connection->prepare("SELECT $columns FROM host WHERE id = ? AND poller_id = ? AND deleted = ''");
-        if (!$query->execute([$device->id, $device->pollerId]) || !($row = $query->fetch(\PDO::FETCH_ASSOC))) {
+        if (!$query->execute([$device->id, $device->pollerId])) {
+            throw new \RuntimeException('Device options could not be confirmed.');
+        }
+        $row = $query->fetch(\PDO::FETCH_ASSOC);
+        if (!is_array($row) || $row === []) {
             throw new \RuntimeException('Device options could not be confirmed.');
         }
         foreach ($change->fields as $field => $value) {
-            if ((string) $row[$field] !== $value) {
+            $cell = $row[$field] ?? null;
+            if ((!is_scalar($cell) && $cell !== null) || ($cell === null ? '' : (string) $cell) !== $value) {
                 throw new \RuntimeException('Device options could not be confirmed.');
             }
         }

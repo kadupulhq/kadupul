@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -33,20 +35,22 @@ final readonly class LegacyDevicePlacements implements DevicePlacements
      */
     public function place(int $actorId, DeviceSelection $selection, DevicePlacement $placement): void
     {
-        $configured = $this->database->get()->query("SELECT value FROM settings WHERE name = 'path_php_binary'")->fetchColumn();
+        $setting = $this->database->get()->query("SELECT value FROM settings WHERE name = 'path_php_binary'");
+        $configured = $setting === false ? false : $setting->fetchColumn();
         $binary = is_string($configured) && trim($configured) !== '' ? trim($configured) : PHP_BINDIR . (PHP_OS_FAMILY === 'Windows' ? '/php.exe' : '/php');
         $process = new Process([$binary, $this->projectDir . '/bin/legacy-device-placement.php'], $this->projectDir);
         $process->setTimeout(120);
         $process->setInput(json_encode(['actor' => $actorId, 'selection' => $selection->revisions, 'kind' => $placement->kind, 'destination' => $placement->destination, 'timespan' => $placement->timespan, 'alignment' => $placement->alignment], JSON_THROW_ON_ERROR));
         $process->run();
-        if (!preg_match('/KADUPUL_PLACEMENT_RESULT=(\{[^\r\n]+\})/', $process->getOutput(), $match)) {
+        if (preg_match('/KADUPUL_PLACEMENT_RESULT=(\{[^\r\n]+\})/', $process->getOutput(), $match) !== 1) {
             throw new \RuntimeException('Placement outcome is unknown');
         }
         try {
-            $status = json_decode($match[1], true, 8, JSON_THROW_ON_ERROR)['status'] ?? '';
+            $decoded = json_decode($match[1], true, 8, JSON_THROW_ON_ERROR);
         } catch (\JsonException $error) {
             throw new \RuntimeException('Placement outcome is unknown', 0, $error);
         }
+        $status = is_array($decoded) && is_string($decoded['status'] ?? null) ? $decoded['status'] : '';
         if ($status === 'conflict') {
             throw new DeviceEditConflict('Selected devices changed. Reload the confirmation before saving.');
         }

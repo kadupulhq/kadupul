@@ -41,12 +41,12 @@ final readonly class DbalRrdCheckPreferences implements RrdCheckPreferences
         } catch (\JsonException) {
             return null;
         }
-        return is_array($filters) && self::valid($filters) ? $filters : null;
+        return is_array($filters) ? self::validated($filters) : null;
     }
 
     public function save(array $filters): void
     {
-        if (!self::valid($filters)) {
+        if (self::validated($filters) === null) {
             throw new \InvalidArgumentException('Invalid RRD check filters.');
         }
         if (($this->configuration->values()['collector_id'] ?? null) !== 1) {
@@ -69,9 +69,23 @@ final readonly class DbalRrdCheckPreferences implements RrdCheckPreferences
         }
     }
 
-    private static function valid(array $filters): bool
+    /**
+     * @param array<array-key, mixed> $filters
+     * @return ?array<string, string>
+     */
+    private static function validated(array $filters): ?array
     {
-        return array_diff(array_keys($filters), RrdCheckFilters::KEYS) === []
-            && array_filter($filters, static fn(mixed $value): bool => !is_string($value)) === [];
+        if (array_diff(array_keys($filters), RrdCheckFilters::KEYS) !== []) {
+            return null;
+        }
+        $clean = [];
+        foreach ($filters as $key => $value) {
+            if (!is_string($key) || !is_string($value)) {
+                return null;
+            }
+            $clean[$key] = $value;
+        }
+
+        return $clean;
     }
 }

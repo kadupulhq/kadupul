@@ -35,8 +35,11 @@ final class LegacyConnectionRegistry
     public static function defaultKey(): string
     {
         [$hostname, $port, $database] = self::defaultTarget();
+        $host = \is_scalar($hostname) ? (string) $hostname : '';
+        $portPart = \is_scalar($port) ? (string) $port : '';
+        $name = \is_scalar($database) ? (string) $database : '';
 
-        return "$hostname:$port:$database";
+        return "$host:$portPart:$name";
     }
 
     /**
@@ -71,11 +74,12 @@ final class LegacyConnectionRegistry
     {
         $sessions = &self::sessions();
 
-        return isset($sessions[$key]);
+        return \is_array($sessions) && isset($sessions[$key]);
     }
 
     public static function session(string $key): mixed
     {
+        /** @var array<string, mixed> $sessions uninitialized null must trigger PHP's native offset warning per select()'s contract */
         $sessions = &self::sessions();
 
         return $sessions[$key];
@@ -85,6 +89,9 @@ final class LegacyConnectionRegistry
     public static function setSession(string $key, mixed $connection): void
     {
         $sessions = &self::sessions();
+        if (!\is_array($sessions)) {
+            $sessions = [];
+        }
         $sessions[$key] = $connection;
     }
 
@@ -104,6 +111,9 @@ final class LegacyConnectionRegistry
     {
         self::setSession($key, $connection);
         $registered = &self::details();
+        if (!\is_array($registered)) {
+            $registered = [];
+        }
         $registered[spl_object_id($connection)] = $details;
     }
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -28,14 +30,32 @@ final readonly class LegacyDeviceCollectorAssignments implements DeviceCollector
         $query = $this->database->get()->prepare("SELECT DISTINCT h.id, h.description, h.poller_id, h.host_template_id FROM host h LEFT JOIN graph_local gl ON gl.host_id = h.id WHERE h.id = ? AND h.deleted = '' AND (" . $this->visibility->predicate($actorId) . ')');
         $query->execute([$deviceId]);
         $row = $query->fetch(\PDO::FETCH_ASSOC);
-        return $row ? new DeviceCollectorAssignment((int) $row['id'], $row['description'], (int) $row['poller_id'], (int) $row['host_template_id']) : null;
+        if (!is_array($row)) {
+            return null;
+        }
+        return new DeviceCollectorAssignment(
+            is_scalar($row['id'] ?? null) ? (int) $row['id'] : 0,
+            is_scalar($row['description'] ?? null) ? (string) $row['description'] : '',
+            is_scalar($row['poller_id'] ?? null) ? (int) $row['poller_id'] : 0,
+            is_scalar($row['host_template_id'] ?? null) ? (int) $row['host_template_id'] : 0,
+        );
     }
     /**
      * Lists the enabled collectors, with names keyed by id and ordered by name.
+     *
+     * @return array<int, string>
      */
     public function collectors(): array
     {
-        return $this->database->get()->query("SELECT id, COALESCE(name, '') AS name FROM poller WHERE id > 0 AND disabled = '' ORDER BY name, id")->fetchAll(\PDO::FETCH_KEY_PAIR);
+        $query = $this->database->get()->query("SELECT id, COALESCE(name, '') AS name FROM poller WHERE id > 0 AND disabled = '' ORDER BY name, id");
+        if ($query === false) {
+            return [];
+        }
+        $collectors = [];
+        foreach ($query->fetchAll(\PDO::FETCH_KEY_PAIR) as $id => $name) {
+            $collectors[(int) $id] = is_scalar($name) ? (string) $name : '';
+        }
+        return $collectors;
     }
     /**
      * Saves the assignment in the assignment worker.

@@ -38,6 +38,7 @@ final readonly class DbalReceiverRelationships implements RelationshipCatalog
         if ($parent === false) {
             throw new RelationshipParentNotFound();
         }
+        $parentName = is_scalar($parent) ? (string) $parent : '';
         // A subscription is identified by receiver + MIB + notification. Do not
         // join cached descriptions by name and multiply unrelated MIB records.
         $source = $screen === RelationshipScreen::ReceiverSubscriptions
@@ -46,8 +47,14 @@ final readonly class DbalReceiverRelationships implements RelationshipCatalog
         $search = $screen === RelationshipScreen::ReceiverHistory ? ['name', 'mib', 'varbinds'] : ['name', 'mib'];
         $where = implode(' OR ', array_map(static fn(string $column): string => 'listing.' . $column . ' LIKE ?', $search));
         $order = $screen === RelationshipScreen::ReceiverSubscriptions ? ', listing.name ASC, listing.mib ASC' : ', listing.id DESC';
-        $records = $this->database->fetchAllAssociative('SELECT listing.* FROM (' . $source . ') listing WHERE (' . $where . ') ORDER BY listing.`'
-            . $filters->sortColumn . '` ' . $filters->sortDirection . $order . ' LIMIT ' . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), [$parentId, ...array_fill(0, count($search), '%' . $filters->filter . '%')]);
-        return new RelationshipPage($parent, $records);
+        $records = array_map(
+            static fn(array $row): array => array_map(
+                static fn(mixed $value): float|int|string|null => is_int($value) || is_float($value) || is_string($value) || $value === null ? $value : (is_bool($value) ? (int) $value : null),
+                $row,
+            ),
+            $this->database->fetchAllAssociative('SELECT listing.* FROM (' . $source . ') listing WHERE (' . $where . ') ORDER BY listing.`'
+                . $filters->sortColumn . '` ' . $filters->sortDirection . $order . ' LIMIT ' . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), [$parentId, ...array_fill(0, count($search), '%' . $filters->filter . '%')]),
+        );
+        return new RelationshipPage($parentName, $records);
     }
 }

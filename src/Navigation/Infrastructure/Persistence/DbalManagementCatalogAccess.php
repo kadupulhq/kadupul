@@ -63,11 +63,11 @@ final readonly class DbalManagementCatalogAccess implements ManagementCatalogAcc
             return false;
         }
         $method = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'auth_method'");
-        if ($method !== false && !in_array((int) $method, [1, 2, 3, 4], true)) {
+        if ($method !== false && !in_array(is_scalar($method) ? (int) $method : 0, [1, 2, 3, 4], true)) {
             return false;
         }
         $guest = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'guest_user'");
-        return $actorId !== (int) $guest && $user['username'] !== $guest;
+        return $actorId !== (is_scalar($guest) ? (int) $guest : 0) && $user['username'] !== $guest;
     }
 
     /** True when the user holds the realm directly or through an enabled group. */

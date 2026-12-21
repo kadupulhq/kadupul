@@ -21,6 +21,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Sub-form for a device's SNMP settings.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class DeviceSnmpType extends AbstractType
 {
@@ -36,7 +38,7 @@ final class DeviceSnmpType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $invalid = $this->translator->trans('Select a valid device option.', [], 'inventory');
-        if ($options['bulk']) {
+        if ($options['bulk'] === true) {
             $labels = ['snmp_version' => 'SNMP version', 'snmp_auth_protocol' => 'Authentication protocol', 'snmp_priv_protocol' => 'Privacy protocol', 'snmp_context' => 'SNMP context', 'snmp_engine_id' => 'SNMP engine ID', 'snmp_community' => 'SNMP community', 'snmp_username' => 'SNMP username', 'snmp_password' => 'Authentication password', 'snmp_priv_passphrase' => 'Privacy passphrase'];
             foreach ($labels as $field => $label) {
                 $builder->add('apply_' . $field, CheckboxType::class, ['label' => 'Update %option%', 'label_translation_parameters' => ['%option%' => $this->translator->trans($label, [], 'inventory')], 'required' => false]);
@@ -49,7 +51,7 @@ final class DeviceSnmpType extends AbstractType
         foreach (['snmp_context' => 'SNMP context', 'snmp_engine_id' => 'SNMP engine ID'] as $field => $label) {
             $builder->add($field, TextType::class, ['label' => $label, 'required' => false, 'trim' => false, 'empty_data' => '', 'attr' => ['maxlength' => 64]]);
         }
-        $builder->add('keep_credentials', ChoiceType::class, ['label' => 'Credentials', 'choices' => ['Use stored credentials' => true, 'Replace credentials' => false], 'choice_value' => static fn(?bool $keep): string => $keep === null ? '' : ($keep ? 'keep' : 'replace'), 'placeholder' => false, 'invalid_message' => $invalid, 'help' => $options['bulk'] ? 'Only checked SNMP settings are changed. Unchecked settings and credentials retain their current values.' : 'Stored credentials are never displayed. Leaving SNMP version 3 clears its credentials and protocol settings.']);
+        $builder->add('keep_credentials', ChoiceType::class, ['label' => 'Credentials', 'choices' => ['Use stored credentials' => true, 'Replace credentials' => false], 'choice_value' => static fn(?bool $keep): string => $keep === null ? '' : ($keep ? 'keep' : 'replace'), 'placeholder' => false, 'invalid_message' => $invalid, 'help' => $options['bulk'] === true ? 'Only checked SNMP settings are changed. Unchecked settings and credentials retain their current values.' : 'Stored credentials are never displayed. Leaving SNMP version 3 clears its credentials and protocol settings.']);
         foreach (['snmp_community' => ['SNMP community', 100], 'snmp_username' => ['SNMP username', 50], 'snmp_password' => ['Authentication password', 50], 'snmp_priv_passphrase' => ['Privacy passphrase', 200]] as $field => [$label, $length]) {
             $builder->add($field, PasswordType::class, ['label' => $label, 'required' => false, 'trim' => false, 'empty_data' => '', 'always_empty' => true, 'attr' => ['maxlength' => $length, 'autocomplete' => 'new-password']]);
         }

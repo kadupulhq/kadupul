@@ -52,7 +52,7 @@ final readonly class LegacyPaletteColorAccess implements PaletteColorAccess
         $suffix = $db->inTransaction() && $db->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' LOCK IN SHARE MODE' : '';
         $query = PaletteSql::execute($db, 'SELECT id, username, enabled, locked, must_change_password FROM user_auth WHERE id = ?' . $suffix, [$actorId]);
         $user = PaletteSql::one($query);
-        if (!$user || $user['enabled'] !== 'on' || $user['locked'] === 'on' || ($user['must_change_password'] ?? '') === 'on') {
+        if ($user === false || $user['enabled'] !== 'on' || $user['locked'] === 'on' || ($user['must_change_password'] ?? '') === 'on') {
             return false;
         }
         $auth = PaletteSql::column(PaletteSql::execute($db, "SELECT value FROM settings WHERE name = 'auth_method'" . $suffix));

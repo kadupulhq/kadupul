@@ -16,6 +16,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Form for adding, removing or changing one graph or data query association on a device.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class DeviceAssociationType extends AbstractType
 {
@@ -29,20 +31,25 @@ final class DeviceAssociationType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $targets = $options['targets'];
+        $targets = [];
+        foreach (is_array($options['targets']) ? $options['targets'] : [] as $id => $label) {
+            if (is_scalar($label)) {
+                $targets[(int) $id] = (string) $label;
+            }
+        }
         $operations = ['Add association' => 'add', 'Remove association' => 'remove'];
         if ($options['kind'] === 'query') {
             $operations['Change reindex method'] = 'change';
             $methods = ['None' => 0, 'Index count' => 2, 'Verify all' => 3];
-            if ($options['snmp_enabled']) {
+            if ($options['snmp_enabled'] === true) {
                 $methods['Uptime'] = 1;
             }
             $builder->add('reindex', ChoiceType::class, ['label' => 'Reindex method', 'choices' => $methods, 'invalid_message' => $this->translator->trans('Select a valid association change.', [], 'inventory')]);
         }
         $builder->add('revision', HiddenType::class)->add('operation', ChoiceType::class, ['label' => 'Association change', 'choices' => $operations, 'placeholder' => 'Select a change'])->add('target', ChoiceType::class, [
             'label' => 'Assignment target',
-            'choices' => array_map('intval', array_keys($targets)),
-            'choice_label' => static fn(int $id): string => $targets[$id],
+            'choices' => array_keys($targets),
+            'choice_label' => static fn(int $id): string => $targets[$id] ?? '',
             'choice_value' => static fn(?int $id): string => $id === null ? '' : (string) $id,
             'choice_translation_domain' => false,
             'placeholder' => 'Select an assignment target',

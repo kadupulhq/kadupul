@@ -22,16 +22,23 @@ final readonly class IconRegistry
     // Class tokens only, so a value never needs escaping to sit in an attribute.
     private const CLASSES = '/^[a-z0-9]+(?:-[a-z0-9]+)*(?: [a-z0-9]+(?:-[a-z0-9]+)*)*$/';
 
+    /** @var array<string, string> */
+    private array $icons;
+
+    /** @var array<string, array<string, string>> */
+    private array $themes;
+
     /**
-     * @param array<string, string> $icons name => classes
-     * @param array<string, array<string, string>> $themes theme => (name => classes)
+     * @param array<mixed> $icons name => classes
+     * @param array<mixed> $themes theme => (name => classes)
      */
-    public function __construct(private array $icons, private array $themes = [])
+    public function __construct(array $icons, array $themes = [])
     {
         if ($icons === []) {
             throw new \InvalidArgumentException('The icon registry is empty');
         }
-        self::checkEntries($icons, 'icons');
+        $validIcons = self::checkEntries($icons, 'icons');
+        $validThemes = [];
         foreach ($themes as $theme => $overrides) {
             if (!is_string($theme) || preg_match(self::THEME, $theme) !== 1) {
                 throw new \InvalidArgumentException('Invalid theme name in the icon registry: ' . $theme);
@@ -39,12 +46,15 @@ final readonly class IconRegistry
             if (!is_array($overrides)) {
                 throw new \InvalidArgumentException("Theme $theme must map icon names to classes");
             }
-            self::checkEntries($overrides, "theme $theme");
-            $unknown = array_diff_key($overrides, $icons);
+            $validOverrides = self::checkEntries($overrides, "theme $theme");
+            $unknown = array_diff_key($validOverrides, $validIcons);
             if ($unknown !== []) {
                 throw new \InvalidArgumentException("Theme $theme overrides unknown icons: " . implode(', ', array_keys($unknown)));
             }
+            $validThemes[$theme] = $validOverrides;
         }
+        $this->icons = $validIcons;
+        $this->themes = $validThemes;
     }
 
     /** Reads the {"icons": {...}, "themes": {...}} document config/icons.json holds. */
@@ -83,9 +93,13 @@ final readonly class IconRegistry
         return array_replace($this->icons, $this->themes[$theme] ?? []);
     }
 
-    /** @param array<mixed> $entries */
-    private static function checkEntries(array $entries, string $where): void
+    /**
+     * @param array<mixed> $entries
+     * @return array<string, string>
+     */
+    private static function checkEntries(array $entries, string $where): array
     {
+        $valid = [];
         foreach ($entries as $name => $classes) {
             if (!is_string($name) || preg_match(self::NAME, $name) !== 1) {
                 throw new \InvalidArgumentException("Invalid icon name in $where: $name");
@@ -93,6 +107,9 @@ final readonly class IconRegistry
             if (!is_string($classes) || preg_match(self::CLASSES, $classes) !== 1) {
                 throw new \InvalidArgumentException("Icon $name in $where needs a space-separated class list");
             }
+            $valid[$name] = $classes;
         }
+
+        return $valid;
     }
 }

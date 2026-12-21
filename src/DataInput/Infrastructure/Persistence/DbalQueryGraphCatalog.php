@@ -43,6 +43,22 @@ final readonly class DbalQueryGraphCatalog implements ManagementCatalog
             LEFT JOIN (SELECT snmp_query_graph_id, COUNT(*) AS data_sources FROM snmp_query_graph_rrd GROUP BY snmp_query_graph_id) d ON d.snmp_query_graph_id = qg.id
             WHERE qg.snmp_query_id = ? AND qg.name LIKE ? ORDER BY `' . $filters->sortColumn . '` ' . $filters->sortDirection . ', qg.id ASC LIMIT '
             . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), [$parentId, '%' . $filters->filter . '%']);
-        return new CatalogPage($records, $parent);
+        $parentName = $parent === null ? null : (is_string($parent) ? $parent : (is_scalar($parent) ? (string) $parent : ''));
+        return new CatalogPage(array_map(self::scalars(...), $records), $parentName);
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return array<string, float|int|string|null>
+     */
+    private static function scalars(array $row): array
+    {
+        $out = [];
+        foreach ($row as $key => $value) {
+            $out[$key] = is_int($value) || is_float($value) || is_string($value) || $value === null
+                ? $value
+                : (is_bool($value) ? (int) $value : '');
+        }
+        return $out;
     }
 }

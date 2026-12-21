@@ -83,7 +83,7 @@ final class InstallerWorkflow
         // Finishing a partial installation must retain its original plan and
         // cleanup receipt instead of configuring or rerunning migrations.
         if ($plan === null || ($options !== null && ($plan['mode'] ?? null) !== 'finish')) {
-            $plan = $this->backend->configure($options ?? InstallerOptions::fromArray($input));
+            $plan = $this->backend->configure($options);
         }
         if (!is_string($plan['revision'] ?? null)) {
             throw new \RuntimeException('The installer did not return a reviewed plan.');

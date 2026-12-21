@@ -15,8 +15,8 @@ final readonly class DeviceRemoval
     /**
      * Captures the device and its dependent graph and data source ids.
      *
-     * @param array $graphIds List of int.
-     * @param array $dataSourceIds List of int.
+     * @param list<int> $graphIds
+     * @param list<int> $dataSourceIds
      */
     public function __construct(public DeviceState $device, public array $graphIds, public array $dataSourceIds) {}
     /**

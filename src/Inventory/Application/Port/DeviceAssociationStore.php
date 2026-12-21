@@ -31,7 +31,7 @@ interface DeviceAssociationStore
      *
      * @param string $kind Either "graph" or "query".
      * @param int $snmpVersion The device's SNMP version; 0 excludes data queries that need SNMP.
-     * @return array Names keyed by id.
+     * @return array<int, string> Names keyed by id.
      */
     public function available(string $kind, int $snmpVersion): array;
     /**

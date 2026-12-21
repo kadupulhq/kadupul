@@ -43,7 +43,7 @@ final class LinkListController
             $remembered = isset($query['clear']) ? [] : ($preferences->load() ?? []);
             $filters = LinkListParameters::parse(array_replace($remembered, $query), $store->defaultRows());
             foreach (['filter', 'rows'] as $key) {
-                if (array_key_exists($key, $query) && (string) $filters[$key] !== (string) ($remembered[$key] ?? $filters[$key])) {
+                if (array_key_exists($key, $query) && $filters[$key] !== ($remembered[$key] ?? $filters[$key])) {
                     $filters['page'] = '1';
                 }
             }
@@ -58,6 +58,7 @@ final class LinkListController
         } catch (\InvalidArgumentException $error) {
             return new Response($translator->trans($error->getMessage(), [], 'navigation'), 400, $headers);
         }
-        return new Response($twig->render('navigation/links.html.twig', ['links' => $page['links'], 'filters' => $filters, 'total' => $page['total'], 'viewPath' => rtrim($configuration->values()['url_path'] ?? '/', '/') . '/link.php']), 200, $headers);
+        $urlPath = $configuration->values()['url_path'] ?? '/';
+        return new Response($twig->render('navigation/links.html.twig', ['links' => $page['links'], 'filters' => $filters, 'total' => $page['total'], 'viewPath' => rtrim(is_string($urlPath) ? $urlPath : '/', '/') . '/link.php']), 200, $headers);
     }
 }

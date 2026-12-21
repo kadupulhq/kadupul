@@ -22,7 +22,7 @@ final readonly class Capability
 
     /**
      * @param string $source the protocol that reported the model
-     * @param list<string> $provides capability names the registry assigns to the model; empty until assessed
+     * @param array<mixed> $provides capability names the registry assigns to the model; empty until assessed
      */
     public function __construct(
         public ModelReference $model,
@@ -34,12 +34,14 @@ final readonly class Capability
         if (!in_array($source, self::PROTOCOLS, true)) {
             throw new InvalidCapability(sprintf('Unknown capability protocol "%s"; expected one of %s.', $source, implode(', ', self::PROTOCOLS)));
         }
+        $validated = [];
         foreach ($provides as $name) {
             if (!is_string($name) || preg_match('/\A[A-Za-z0-9][A-Za-z0-9._:\/-]*\z/', $name) !== 1) {
                 throw new InvalidCapability('Capability names must be tokens such as openconfig-interfaces or snmp:if-mib.');
             }
+            $validated[] = $name;
         }
-        $this->provides = array_values(array_unique($provides));
+        $this->provides = array_values(array_unique($validated));
     }
 
     /** A key unique per model and reporting protocol. */

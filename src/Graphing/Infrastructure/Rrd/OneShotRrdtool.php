@@ -27,16 +27,13 @@ final class OneShotRrdtool
             $ready = stream_set_blocking($pipes[0], false) && stream_set_blocking($pipes[1], false);
             while ($ready) {
                 $now = hrtime(true);
-                if ($now === false || $now >= $deadline) {
+                if ($now >= $deadline) {
                     break;
                 }
                 $read = isset($pipes[1]) ? [$pipes[1]] : [];
                 $write = isset($pipes[0]) ? [$pipes[0]] : [];
-                if (!$read && !$write) {
+                if ($read === [] && $write === []) {
                     $state = proc_get_status($process);
-                    if ($state === false) {
-                        break;
-                    }
                     if (!$state['running']) {
                         $finished = true;
                         break;
@@ -49,7 +46,7 @@ final class OneShotRrdtool
                 if (@stream_select($read, $write, $except, 0, (int) ($remaining / 1000)) === false) {
                     break;
                 }
-                if ($read) {
+                if ($read !== []) {
                     $chunk = fread($pipes[1], 8192);
                     if ($chunk === false) {
                         break;
@@ -62,7 +59,7 @@ final class OneShotRrdtool
                         unset($pipes[1]);
                     }
                 }
-                if ($write) {
+                if ($write !== []) {
                     $written = @fwrite($pipes[0], substr($input, $offset, 8192));
                     if ($written === false) {
                         break;
@@ -76,7 +73,7 @@ final class OneShotRrdtool
             }
         } finally {
             $state = proc_get_status($process);
-            if ($state === false || $state['running']) {
+            if ($state['running']) {
                 // SIGKILL cannot be ignored; proc_close must not wait for a
                 // stalled child that ignores SIGTERM after the deadline.
                 // Kill before closing stdin: EOF may execute an unfinished command.

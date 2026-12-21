@@ -22,7 +22,19 @@ final readonly class BaselineColumn
         public ?string $collation = null,
     ) {}
 
-    /** @return array<string, int|string|null> keyed as table_columns names its columns, which ColumnDrift rewrites in place */
+    /**
+     * @return array{
+     *     table_name: string,
+     *     table_sequence: int,
+     *     table_field: string,
+     *     table_type: ?string,
+     *     table_null: ?string,
+     *     table_key: ?string,
+     *     table_default: ?string,
+     *     table_extra: ?string,
+     *     table_collation: ?string,
+     * } keyed as table_columns names its columns, which ColumnDrift rewrites in place
+     */
     public function row(): array
     {
         return ['table_name' => $this->table, 'table_sequence' => $this->sequence, 'table_field' => $this->field, 'table_type' => $this->type,

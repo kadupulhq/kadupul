@@ -75,8 +75,8 @@ final class DataSourceProfileActionController
             if ($form->isValid()) {
                 try {
                     $data = $form->getData();
-                    $submitted = json_decode((string) $data['selection'], false, 8, JSON_THROW_ON_ERROR);
-                    $submittedRevisions = json_decode((string) $data['revisions'], true, 8, JSON_THROW_ON_ERROR);
+                    $submitted = json_decode(is_string($data['selection'] ?? null) ? $data['selection'] : '', false, 8, JSON_THROW_ON_ERROR);
+                    $submittedRevisions = json_decode(is_string($data['revisions'] ?? null) ? $data['revisions'] : '', true, 8, JSON_THROW_ON_ERROR);
                     if ($submitted !== $ids || !is_array($submittedRevisions)) {
                         throw new \InvalidArgumentException('Invalid profile selection.');
                     }
@@ -85,7 +85,7 @@ final class DataSourceProfileActionController
                         $expected[(int) $id] = $revision;
                     }
                     if ($duplicate) {
-                        $store->duplicate($actor->id, $ids, $expected, (string) $data['title_format']);
+                        $store->duplicate($actor->id, $ids, $expected, is_string($data['title_format'] ?? null) ? $data['title_format'] : '');
                     } else {
                         $store->delete($actor->id, $ids, $expected);
                     }

@@ -79,8 +79,8 @@ final class ColorTemplateEditController
             return new Response($translator->trans('Unable to load Color Template. Reload before retrying.', [], 'color_template'), 502, $headers);
         }
         $form = $forms->create(ColorTemplateType::class, [
-            'name' => $template?->name ?? '',
-            'revision' => $template?->revision ?? '',
+            'name' => $template === null ? '' : $template->name,
+            'revision' => $template === null ? '' : $template->revision,
         ], [
             'action' => $urls->generate($id === null ? 'color_template_create' : 'color_template_edit', ($id === null ? [] : ['id' => $id]) + $filters),
             'csrf_token_id' => $id === null ? 'color_template_create' : 'color_template_edit',
@@ -93,9 +93,10 @@ final class ColorTemplateEditController
             }
             if ($form->isValid()) {
                 $data = $form->getData();
+                $name = is_string($data['name'] ?? null) ? $data['name'] : '';
                 try {
-                    ColorTemplate::validateName((string) $data['name']);
-                    $saved = $store->save($actorId, $id, (string) $data['name'], is_string($data['revision']) ? $data['revision'] : null);
+                    ColorTemplate::validateName($name);
+                    $saved = $store->save($actorId, $id, $name, is_string($data['revision'] ?? null) ? $data['revision'] : null);
                     return new RedirectResponse($urls->generate('color_template_edit', ['id' => $saved] + $filters + ['saved' => 1]), 303, $headers);
                 } catch (ColorTemplateAccessDenied $error) {
                     return $this->denied($error, $translator);
@@ -120,6 +121,7 @@ final class ColorTemplateEditController
         ]), $status, $headers);
     }
 
+    /** @return array<string, int|string> */
     private function filterContext(Request $request, ColorTemplateStore $store): array
     {
         $query = $request->query->all();

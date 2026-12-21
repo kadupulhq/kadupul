@@ -49,7 +49,14 @@ final readonly class DoctrineSiteCatalog implements SiteCatalog
             WHERE $where ORDER BY $order $direction, s.id $direction LIMIT " . $criteria->offset() . ',' . ($criteria->pageSize + 1), $parameters);
         $sites = [];
         foreach (array_slice($rows, 0, $criteria->pageSize) as $row) {
-            $sites[] = new SiteSummary((int) $row['id'], $row['name'], $row['city'] ?? '', $row['state'] ?? '', $row['country'] ?? '', (int) $row['devices']);
+            $sites[] = new SiteSummary(
+                is_scalar($row['id'] ?? null) ? (int) $row['id'] : 0,
+                is_scalar($row['name'] ?? null) ? (string) $row['name'] : '',
+                is_scalar($row['city'] ?? null) ? (string) $row['city'] : '',
+                is_scalar($row['state'] ?? null) ? (string) $row['state'] : '',
+                is_scalar($row['country'] ?? null) ? (string) $row['country'] : '',
+                is_scalar($row['devices'] ?? null) ? (int) $row['devices'] : 0,
+            );
         }
 
         return new SitePage($sites, count($rows) > $criteria->pageSize);

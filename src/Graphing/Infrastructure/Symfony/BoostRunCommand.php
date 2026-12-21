@@ -40,7 +40,7 @@ final class BoostRunCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $json = $input->getOption('json');
+        $json = $input->getOption('json') === true;
         $lock = $this->state->lock();
         if (!$lock->acquire()) {
             $this->report($output, $json, ['status' => 'busy', 'error' => 'A Boost cycle is already owned by the scheduler worker or another run. Stop it before running manually.']);
@@ -53,7 +53,7 @@ final class BoostRunCommand extends Command
                 // The master prints plain log lines; keep their brackets from being read as markup.
                 ($type === 'err' ? $errors : $output)->write(OutputFormatter::escape($chunk), false, OutputInterface::OUTPUT_RAW);
             };
-            $run = $this->handler->run($input->getOption('force'), $input->getOption('debug'), $progress);
+            $run = $this->handler->run($input->getOption('force') === true, $input->getOption('debug') === true, $progress);
             if ($run['ok']) {
                 $this->report($output, $json, ['status' => 'ok'], 'Boost cycle finished.');
 

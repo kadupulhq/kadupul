@@ -57,13 +57,28 @@ final readonly class DbalTemplateRelationships implements RelationshipCatalog
                 LEFT JOIN cdef c ON c.id = CASE WHEN a.t_cdef_id = 'on' THEN a.cdef_id ELSE item.cdef_id END
                 LEFT JOIN color_templates ct ON ct.color_template_id = a.color_template
                 WHERE a.aggregate_template_id = ?",
-            default => throw new \LogicException('Missing template relationship query.'),
         };
         if (!array_key_exists($filters->sortColumn, $screen->columns())) {
             throw new \InvalidArgumentException('Invalid relationship sort.');
         }
         $records = $this->database->fetchAllAssociative('SELECT listing.* FROM (' . $source . ') listing WHERE COALESCE(listing.name, \'\') LIKE ? ORDER BY listing.`'
             . $filters->sortColumn . '` ' . $filters->sortDirection . ', listing.id ASC LIMIT ' . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), [$parentId, '%' . $filters->filter . '%']);
-        return new RelationshipPage($parent, $records);
+        $parentName = is_string($parent) || is_int($parent) || is_float($parent) ? (string) $parent : '';
+        return new RelationshipPage($parentName, array_map(self::scalars(...), $records));
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return array<string, float|int|string|null>
+     */
+    private static function scalars(array $row): array
+    {
+        $out = [];
+        foreach ($row as $key => $value) {
+            $out[$key] = is_int($value) || is_float($value) || is_string($value) || $value === null
+                ? $value
+                : (is_bool($value) ? (int) $value : '');
+        }
+        return $out;
     }
 }

@@ -25,7 +25,7 @@ final readonly class ListDeviceAssignmentTargets
      * Returns the targets of one kind.
      *
      * @param string $kind One of "collector", "template" or "site".
-     * @return array Names keyed by id.
+     * @return array<int, string> Names keyed by id.
      * @throws \InvalidArgumentException When the kind is not supported.
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices.
      */

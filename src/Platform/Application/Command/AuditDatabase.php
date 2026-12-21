@@ -64,7 +64,7 @@ final readonly class AuditDatabase
         $scope = $this->audit->select($this->target, self::ACTION, true, $operator, $apply);
         $correlation = $this->audit->correlation();
         // Loose on purpose, as audit_database.php:88 compared them.
-        $behind = $this->schema->databaseVersion($scope->target) != $this->schema->codeVersion();
+        $behind = ($this->schema->databaseVersion($scope->target) <=> $this->schema->codeVersion()) !== 0;
         if ($behind && !$upgrade) {
             return new AuditReport(AuditOutcome::UpgradeRequired, $mode, !$apply);
         }
@@ -151,27 +151,25 @@ final readonly class AuditDatabase
             $baseline = false;
             $line = $invalid->lineNumber;
         }
-        $outcome = match (true) {
-            $baseline === null => BaselineOutcome::FileMissing,
-            $baseline === false => BaselineOutcome::Unparsable,
-            !$run->apply => BaselineOutcome::Planned,
-            default => null,
-        };
-        if ($run->apply && $outcome === null) {
-            $uncreated = $this->reset($run);
-            if ($uncreated !== null) {
-                $outcome = BaselineOutcome::CreateFailed;
-            } elseif ($outcome === null) {
-                // Only a valid complete file may replace the existing baseline.
-                $loaded = $this->baseline->replace($run->scope->target, $baseline);
-                $this->auditBaseline($run, $loaded);
-                $outcome = $loaded ? BaselineOutcome::Loaded : BaselineOutcome::LoadFailed;
-            }
+        if ($baseline === null) {
+            return [BaselineOutcome::FileMissing, AuditBaseline::empty(), $line, null];
         }
-        $usable = in_array($outcome, [BaselineOutcome::Loaded, BaselineOutcome::Planned], true);
+        if ($baseline === false) {
+            return [BaselineOutcome::Unparsable, AuditBaseline::empty(), $line, null];
+        }
+        if (!$run->apply) {
+            return [BaselineOutcome::Planned, $baseline, $line, null];
+        }
+        $uncreated = $this->reset($run);
+        if ($uncreated !== null) {
+            return [BaselineOutcome::CreateFailed, AuditBaseline::empty(), $line, $uncreated];
+        }
+        // Only a valid complete file may replace the existing baseline.
+        $loaded = $this->baseline->replace($run->scope->target, $baseline);
+        $this->auditBaseline($run, $loaded);
 
         // Failed reads and imports cannot authorize comparison or repair.
-        return [$outcome, $usable ? $baseline : AuditBaseline::empty(), $line, $uncreated];
+        return [$loaded ? BaselineOutcome::Loaded : BaselineOutcome::LoadFailed, $loaded ? $baseline : AuditBaseline::empty(), $line, null];
     }
 
     private function load(AuditRun $run): AuditReport

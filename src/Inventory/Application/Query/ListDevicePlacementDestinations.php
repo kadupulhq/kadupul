@@ -23,6 +23,7 @@ final readonly class ListDevicePlacementDestinations
     /**
      * Returns the default report display settings offered when placing devices in a report.
      *
+     * @return array{timespan: int, alignment: int}
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices.
      */
     public function reportDefaults(): array
@@ -37,7 +38,7 @@ final readonly class ListDevicePlacementDestinations
      * Returns the destinations of one kind.
      *
      * @param string $kind Either "tree" or "report".
-     * @return array The destinations offered by the matching catalog.
+     * @return array<string, string> The destinations offered by the matching catalog.
      * @throws \InvalidArgumentException When the kind is not supported.
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices.
      */

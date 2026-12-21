@@ -67,13 +67,17 @@ final class DeviceBulkAssignmentController
             if ($form->isValid()) {
                 try {
                     $data = $form->getData();
-                    $raw = json_decode((string) $data['selection'], true, 8, JSON_THROW_ON_ERROR);
+                    $encoded = is_scalar($data['selection'] ?? null) ? (string) $data['selection'] : '';
+                    $raw = json_decode($encoded, true, 8, JSON_THROW_ON_ERROR);
                     if (!is_array($raw)) {
                         throw new \InvalidArgumentException('Invalid device selection.');
                     }
                     $selection = new DeviceSelection($raw);
                     if (array_keys($selection->revisions) !== $ids) {
                         throw new \InvalidArgumentException('Invalid device selection.');
+                    }
+                    if (!is_int($data['target'] ?? null)) {
+                        throw new \InvalidArgumentException('Select a valid assignment target.');
                     }
                     $assign($selection, new \Kadupul\Inventory\Domain\DeviceBulkAssignment($kind, $data['target']));
                     return new RedirectResponse($urls->generate('inventory_devices', $filters + ['completed' => 'assign-' . $kind]), 303, $headers);

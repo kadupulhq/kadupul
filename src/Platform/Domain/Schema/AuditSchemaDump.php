@@ -61,8 +61,8 @@ final class AuditSchemaDump
                 throw new InvalidAuditSchema($line);
             }
             $values[] = match (true) {
-                ($match[3] ?? '') !== '' => (int) $match[3],
-                ($match[2] ?? '') === 'NULL' => null,
+                $match[3] !== '' => (int) $match[3],
+                $match[2] === 'NULL' => null,
                 default => preg_replace_callback('/\\\\(.)/s', static fn(array $escape): string => self::ESCAPES[$escape[1]] ?? $escape[1], $match[1]),
             };
             $offset += strlen($match[0]);
@@ -74,20 +74,31 @@ final class AuditSchemaDump
     /** @param list<int|string|null> $values */
     private static function column(array $values, int $line): BaselineColumn
     {
-        if (!in_array(count($values), [8, 9], true) || !is_string($values[0]) || !is_int($values[1]) || !is_string($values[2])
-            || array_any(array_slice($values, 3), static fn(mixed $value): bool => is_int($value))) {
+        if (!in_array(count($values), [8, 9], true) || !is_string($values[0]) || !is_int($values[1]) || !is_string($values[2])) {
             throw new InvalidAuditSchema($line);
         }
+        $attributes = [];
+        foreach ([3, 4, 5, 6, 7, 8] as $index) {
+            $value = $values[$index] ?? null;
+            if (is_int($value)) {
+                throw new InvalidAuditSchema($line);
+            }
+            $attributes[$index] = $value;
+        }
 
-        return new BaselineColumn($values[0], $values[1], $values[2], $values[3], $values[4], $values[5], $values[6], $values[7], $values[8] ?? null);
+        return new BaselineColumn($values[0], $values[1], $values[2], $attributes[3], $attributes[4], $attributes[5], $attributes[6], $attributes[7], $attributes[8]);
     }
 
     /** @param list<int|string|null> $values */
     private static function index(array $values, int $line): BaselineIndex
     {
-        [$table, $nonUnique, $key, $sequence, $column, $collation, $cardinality, $subPart, $packed, $null, $type, $comment] = count($values) === 12 ? $values : array_fill(0, 12, false);
-        if (!is_string($table) || !(is_int($nonUnique) || $nonUnique === null) || !is_string($key) || !is_int($sequence) || !is_string($column)
-            || !(is_int($cardinality) || $cardinality === null) || array_any([$collation, $subPart, $packed, $null, $type, $comment], static fn(mixed $value): bool => !is_string($value) && $value !== null)) {
+        if (count($values) !== 12) {
+            throw new InvalidAuditSchema($line);
+        }
+        [$table, $nonUnique, $key, $sequence, $column, $collation, $cardinality, $subPart, $packed, $null, $type, $comment] = $values;
+        if (!is_string($table) || (!is_int($nonUnique) && $nonUnique !== null) || !is_string($key) || !is_int($sequence) || !is_string($column)
+            || (!is_int($cardinality) && $cardinality !== null)
+            || is_int($collation) || is_int($subPart) || is_int($packed) || is_int($null) || is_int($type) || is_int($comment)) {
             throw new InvalidAuditSchema($line);
         }
 

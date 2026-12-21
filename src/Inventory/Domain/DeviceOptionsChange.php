@@ -14,12 +14,14 @@ namespace Kadupul\Inventory\Domain;
 final readonly class DeviceOptionsChange
 {
     public const DEFAULTS = ['location' => ''] + DevicePolling::DEFAULTS;
+
+    /** @var array<string, string> */
     public array $fields;
 
     /**
      * Validates the selected fields.
      *
-     * @param array $fields Any subset of the keys in DEFAULTS.
+     * @param array<string, mixed> $fields Any subset of the keys in DEFAULTS.
      * @throws \InvalidArgumentException When no supported field is given or a value is invalid.
      */
     public function __construct(array $fields)
@@ -27,14 +29,16 @@ final readonly class DeviceOptionsChange
         if ($fields === [] || array_diff_key($fields, self::DEFAULTS) !== []) {
             throw new \InvalidArgumentException('Select at least one supported device option.');
         }
+        $locationField = [];
         if (array_key_exists('location', $fields)) {
             $location = $fields['location'];
             if (!is_string($location) || !mb_check_encoding($location, 'UTF-8') || mb_strlen($location, 'UTF-8') > 40 || str_contains($location, "\0")) {
                 throw new \InvalidArgumentException('Location must be valid text of at most 40 characters.');
             }
+            $locationField = ['location' => $location];
         }
         $polling = array_intersect_key($fields, DevicePolling::DEFAULTS);
         $validated = (new DevicePolling(array_replace(DevicePolling::DEFAULTS, $polling)))->fields;
-        $this->fields = array_intersect_key($validated, $polling) + array_intersect_key($fields, ['location' => '']);
+        $this->fields = array_intersect_key($validated, $polling) + $locationField;
     }
 }

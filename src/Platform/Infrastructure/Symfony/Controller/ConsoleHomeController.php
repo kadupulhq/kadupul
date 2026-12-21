@@ -26,26 +26,28 @@ final readonly class ConsoleHomeController
     {
         $home = $view();
         $compatibility = $home->content->compatibility;
-        $fragments = [];
-        foreach (['head', 'before', 'after', 'bottom'] as $part) {
-            // Installed PHP extensions execute with the installation's privileges.
-            // This narrow boundary preserves their HTML; it is not a sanitizer
-            // and never accepts template source or HTML from the client.
-            $fragments[$part] = new Markup($compatibility?->$part ?? '', 'UTF-8');
-        }
+        // Installed PHP extensions execute with the installation's privileges.
+        // This narrow boundary preserves their HTML; it is not a sanitizer
+        // and never accepts template source or HTML from the client.
+        $fragments = [
+            'head' => new Markup($compatibility !== null ? $compatibility->head : '', 'UTF-8'),
+            'before' => new Markup($compatibility !== null ? $compatibility->before : '', 'UTF-8'),
+            'after' => new Markup($compatibility !== null ? $compatibility->after : '', 'UTF-8'),
+            'bottom' => new Markup($compatibility !== null ? $compatibility->bottom : '', 'UTF-8'),
+        ];
 
         $chrome = [];
-        foreach ($compatibility?->chrome ?? [] as $part => $html) {
+        foreach ($compatibility !== null ? $compatibility->chrome : [] as $part => $html) {
             $chrome[$part] = new Markup($html, 'UTF-8');
         }
 
         $template = $compatibility !== null && !$compatibility->fullPage
             ? 'platform/console_home_fragment.html.twig'
-            : ($compatibility?->headerContent ? 'platform/console_home_shell.html.twig' : 'platform/console_home.html.twig');
+            : ($compatibility !== null && $compatibility->headerContent ? 'platform/console_home_shell.html.twig' : 'platform/console_home.html.twig');
 
         return new ConsoleHomeResponse($twig->render($template, [
             'home' => $home, 'compatibility' => $fragments, 'chrome' => $chrome,
-        ]), $compatibility?->policies ?? []);
+        ]), $compatibility !== null ? $compatibility->policies : []);
     }
 
     /** Old login forms posted to index.php; retain their body at the login boundary. */

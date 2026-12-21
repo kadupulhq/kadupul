@@ -30,6 +30,9 @@ final readonly class InstallerTableConversion
         try {
             // src/Platform/Infrastructure/Legacy -> repository root is 4 levels up.
             $kernel = require dirname(__DIR__, 4) . '/config/bootstrap.php';
+            if (!$kernel instanceof \Symfony\Component\HttpKernel\KernelInterface) {
+                throw new \RuntimeException('Invalid application kernel.');
+            }
             try {
                 $kernel->boot();
 

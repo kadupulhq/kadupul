@@ -10,8 +10,11 @@ namespace Kadupul\Graphing\Domain;
 /** One RRDtool invocation kept as separate arguments; each transport quotes them its own way. */
 final readonly class RrdCommand
 {
-    /** @param list<string> $arguments */
-    public function __construct(public string $verb, public array $arguments)
+    /** @var list<string> */
+    public array $arguments;
+
+    /** @param array<array-key, mixed> $arguments */
+    public function __construct(public string $verb, array $arguments)
     {
         // Transports send the verb unquoted, so it has to be a bare word.
         if (preg_match('/^[a-z]+$/D', $verb) !== 1) {
@@ -25,5 +28,6 @@ final readonly class RrdCommand
                 throw new \InvalidArgumentException('RRDtool arguments are strings.');
             }
         }
+        $this->arguments = $arguments;
     }
 }

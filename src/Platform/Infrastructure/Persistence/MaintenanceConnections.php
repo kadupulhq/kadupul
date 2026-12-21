@@ -47,11 +47,12 @@ final readonly class MaintenanceConnections
     {
         $statuses = [];
         foreach ($this->for($target)->fetchAllAssociative(self::TABLES) as $row) {
-            $statuses[(string) $row['TABLE_NAME']] = new TableStatus(
-                $row['ENGINE'] === null ? null : (string) $row['ENGINE'],
-                $row['TABLE_COLLATION'] === null ? null : (string) $row['TABLE_COLLATION'],
-                $row['ROW_FORMAT'] === null ? null : (string) $row['ROW_FORMAT'],
-                $row['TABLE_ROWS'] === null ? null : (int) $row['TABLE_ROWS'],
+            $tableName = is_scalar($row['TABLE_NAME'] ?? null) ? (string) $row['TABLE_NAME'] : '';
+            $statuses[$tableName] = new TableStatus(
+                !is_scalar($row['ENGINE'] ?? null) ? null : (string) $row['ENGINE'],
+                !is_scalar($row['TABLE_COLLATION'] ?? null) ? null : (string) $row['TABLE_COLLATION'],
+                !is_scalar($row['ROW_FORMAT'] ?? null) ? null : (string) $row['ROW_FORMAT'],
+                !is_numeric($row['TABLE_ROWS'] ?? null) ? null : (int) $row['TABLE_ROWS'],
             );
         }
 

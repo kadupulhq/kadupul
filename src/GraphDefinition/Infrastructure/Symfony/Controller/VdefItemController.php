@@ -100,11 +100,16 @@ final class VdefItemController
                 }
                 if ($form->isValid()) {
                     $data = $form->getData();
-                    if ((int) $data['id'] !== $itemId || (int) $data['vdef_id'] !== $vdefId) {
+                    $submittedId = is_scalar($data['id'] ?? null) ? (int) $data['id'] : -1;
+                    $submittedVdefId = is_scalar($data['vdef_id'] ?? null) ? (int) $data['vdef_id'] : -1;
+                    $submittedItemType = is_scalar($data['type'] ?? null) ? (int) $data['type'] : 0;
+                    $submittedValue = is_scalar($data['value'] ?? null) ? (string) $data['value'] : '';
+                    $submittedRevision = is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '';
+                    if ($submittedId !== $itemId || $submittedVdefId !== $vdefId) {
                         $form->addError(new FormError($translator->trans('The VDEF item selection changed. Reload the form.', [], 'graph_definition')));
                     } else {
                         try {
-                            $editor->saveItem($actor, $vdefId, $itemId, (int) $data['type'], (string) $data['value'], (string) $data['revision']);
+                            $editor->saveItem($actor, $vdefId, $itemId, $submittedItemType, $submittedValue, $submittedRevision);
                             return new RedirectResponse($urls->generate('graph_vdef_edit', ['id' => $vdefId]), 303, $headers);
                         } catch (\InvalidArgumentException $error) {
                             $form->addError(new FormError($translator->trans($error->getMessage(), [], 'graph_definition')));
@@ -137,7 +142,7 @@ final class VdefItemController
     {
         $path = $configuration->values()['url_path'] ?? '/';
         if (!is_string($path) || !str_starts_with($path, '/') || str_starts_with($path, '//')
-            || str_contains($path, '\\') || preg_match('/[\x00-\x20?#]/', $path)) {
+            || str_contains($path, '\\') || preg_match('/[\x00-\x20?#]/', $path) === 1) {
             throw new \RuntimeException('Invalid installation asset path.');
         }
         return rtrim($path, '/') . '/public/js/vdef-item.js';
@@ -167,7 +172,9 @@ final class VdefItemController
             $form = $formBuilder->getForm();
             $form->handleRequest($request);
             if ($form->isSubmitted() && $form->isValid()) {
-                $editor->deleteItem($actor, $vdefId, $itemId, (string) $form->getData()['revision']);
+                $data = $form->getData();
+                $submittedRevision = is_array($data) && is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '';
+                $editor->deleteItem($actor, $vdefId, $itemId, $submittedRevision);
                 return new RedirectResponse($urls->generate('graph_vdef_edit', ['id' => $vdefId]), 303, $headers);
             }
             return new Response($twig->render('graph_definition/vdef_item_delete.html.twig', [
@@ -209,13 +216,20 @@ final class VdefItemController
             if (!$form->isSubmitted() || !$form->isValid()) {
                 return new Response($translator->trans('Invalid VDEF item order.', [], 'graph_definition'), 422, $headers);
             }
-            $raw = $order['items'] ?? null;
             // Decode without associative conversion so a JSON object with numeric
             // keys cannot masquerade as the list emitted by the actual form.
-            $ids = json_decode($raw, false, 8);
-            if (!is_array($ids) || !array_is_list($ids) || count($ids) > 500
-                || array_any($ids, static fn(mixed $id): bool => !is_int($id) || $id < 1 || $id > 2147483647)
-                || count(array_unique($ids, SORT_REGULAR)) !== count($ids)) {
+            $decoded = json_decode($order['items'], false, 8);
+            if (!is_array($decoded) || !array_is_list($decoded) || count($decoded) > 500) {
+                return new Response($translator->trans('Invalid VDEF item order.', [], 'graph_definition'), 400, $headers);
+            }
+            $ids = [];
+            foreach ($decoded as $id) {
+                if (!is_int($id) || $id < 1 || $id > 2147483647) {
+                    return new Response($translator->trans('Invalid VDEF item order.', [], 'graph_definition'), 400, $headers);
+                }
+                $ids[] = $id;
+            }
+            if (count(array_unique($ids)) !== count($ids)) {
                 return new Response($translator->trans('Invalid VDEF item order.', [], 'graph_definition'), 400, $headers);
             }
             foreach (['moveUp' => -1, 'moveDown' => 1] as $field => $offset) {
@@ -232,7 +246,9 @@ final class VdefItemController
                     [$ids[$position], $ids[$destination]] = [$ids[$destination], $ids[$position]];
                 }
             }
-            $editor->reorder($actor, $vdefId, $ids, (string) $form->getData()['revision']);
+            $data = $form->getData();
+            $submittedRevision = is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '';
+            $editor->reorder($actor, $vdefId, array_values($ids), $submittedRevision);
             return new RedirectResponse($urls->generate('graph_vdef_edit', ['id' => $vdefId]), 303, $headers);
         } catch (VdefAccessDenied $error) {
             return new Response($translator->trans('Access denied.', [], 'graph_definition'), $error->unauthenticated ? 401 : 403, $headers);

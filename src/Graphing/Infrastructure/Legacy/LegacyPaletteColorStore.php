@@ -39,7 +39,7 @@ final readonly class LegacyPaletteColorStore implements PaletteColorStore
     {
         $query = PaletteSql::execute($this->database->get(), $this->query() . ' WHERE c.id = ?', [$id]);
         $row = PaletteSql::one($query);
-        return $row ? $this->hydrate($row) : null;
+        return $row !== false ? $this->hydrate($row) : null;
     }
     public function findMany(array $ids): array
     {
@@ -78,7 +78,7 @@ final readonly class LegacyPaletteColorStore implements PaletteColorStore
                 if ($id !== null) {
                     $query = PaletteSql::execute($db, 'SELECT * FROM colors WHERE id = ?' . $this->lock(), [$id]);
                     $row = PaletteSql::one($query);
-                    if (!$row) {
+                    if ($row === false) {
                         throw new \InvalidArgumentException('Color not found.');
                     }
                     $color = $this->hydrate($row);
@@ -117,16 +117,23 @@ final readonly class LegacyPaletteColorStore implements PaletteColorStore
     }
     public function delete(int $actorId, array $ids, array $revisions = []): void
     {
-        if ($ids === [] || count($ids) > PaletteColorStore::MAX_DELETE_SELECTION || array_any($ids, static fn(mixed $id): bool => !is_int($id) || $id < 1)) {
+        if ($ids === [] || count($ids) > PaletteColorStore::MAX_DELETE_SELECTION) {
             throw new \InvalidArgumentException('Invalid color selection.');
         }
-        $ids = array_values(array_unique($ids));
-        sort($ids, SORT_NUMERIC);
-        $this->write($actorId, 'delete', function (\PDO $db) use ($ids, $revisions): void {
-            $placeholders = implode(',', array_fill(0, count($ids), '?'));
-            $query = PaletteSql::execute($db, 'SELECT * FROM colors WHERE id IN (' . $placeholders . ') ORDER BY id' . $this->lock(), $ids);
+        $selectedIds = [];
+        foreach ($ids as $id) {
+            if (!is_int($id) || $id < 1) {
+                throw new \InvalidArgumentException('Invalid color selection.');
+            }
+            $selectedIds[] = $id;
+        }
+        $selectedIds = array_values(array_unique($selectedIds));
+        sort($selectedIds, SORT_NUMERIC);
+        $this->write($actorId, 'delete', function (\PDO $db) use ($selectedIds, $revisions): void {
+            $placeholders = implode(',', array_fill(0, count($selectedIds), '?'));
+            $query = PaletteSql::execute($db, 'SELECT * FROM colors WHERE id IN (' . $placeholders . ') ORDER BY id' . $this->lock(), $selectedIds);
             $rows = PaletteSql::all($query);
-            if (count($rows) !== count($ids)) {
+            if (count($rows) !== count($selectedIds)) {
                 throw new \InvalidArgumentException('One or more selected Colors no longer exist.');
             }
             foreach ($rows as $row) {
@@ -139,13 +146,13 @@ final readonly class LegacyPaletteColorStore implements PaletteColorStore
                 }
             }
             foreach (['graph_templates_item', 'color_template_items'] as $table) {
-                $query = PaletteSql::execute($db, 'SELECT color_id FROM ' . $table . ' WHERE color_id IN (' . $placeholders . ')' . $this->lock(), $ids);
+                $query = PaletteSql::execute($db, 'SELECT color_id FROM ' . $table . ' WHERE color_id IN (' . $placeholders . ')' . $this->lock(), $selectedIds);
                 if (PaletteSql::column($query) !== false) {
                     throw new \InvalidArgumentException('Colors in use cannot be deleted.');
                 }
             }
-            $query = PaletteSql::execute($db, 'DELETE FROM colors WHERE id IN (' . $placeholders . ')', $ids);
-            if ($query->rowCount() !== count($ids)) {
+            $query = PaletteSql::execute($db, 'DELETE FROM colors WHERE id IN (' . $placeholders . ')', $selectedIds);
+            if ($query->rowCount() !== count($selectedIds)) {
                 throw new \RuntimeException('Color deletion was not confirmed.');
             }
         });
@@ -156,6 +163,7 @@ final readonly class LegacyPaletteColorStore implements PaletteColorStore
             throw new \InvalidArgumentException('Invalid CSV color selection.');
         }
         $seen = [];
+        $validatedRows = [];
         foreach ($rows as $row) {
             if (!is_array($row) || array_diff(array_keys($row), ['name', 'hex']) !== [] || !is_string($row['name'] ?? null) || !is_string($row['hex'] ?? null)) {
                 throw new \InvalidArgumentException('Invalid CSV color selection.');
@@ -166,18 +174,19 @@ final readonly class LegacyPaletteColorStore implements PaletteColorStore
                 throw new \InvalidArgumentException('CSV contains a duplicate hex value.');
             }
             $seen[$key] = true;
+            $validatedRows[] = ['name' => $row['name'], 'hex' => $row['hex']];
         }
-        return $this->write($actorId, 'import', function (\PDO $db) use ($rows, $allowUpdate, $revision): array {
+        return $this->write($actorId, 'import', function (\PDO $db) use ($validatedRows, $allowUpdate, $revision): array {
             $existing = $this->lockedRows(true);
             if (!hash_equals($this->snapshotRows($existing), $revision)) {
                 throw new \InvalidArgumentException('Color changed since you opened this form. Reload before saving.');
             }
             $byHex = [];
             foreach ($existing as $row) {
-                $byHex[strtolower($row['hex'])] = $row;
+                $byHex[strtolower((string) $row['hex'])] = $row;
             }
             $counts = ['inserted' => 0, 'updated' => 0, 'skipped' => 0];
-            foreach ($rows as $row) {
+            foreach ($validatedRows as $row) {
                 PaletteColor::validate($row['name'], $row['hex']);
                 $current = $byHex[strtolower($row['hex'])] ?? null;
                 if ($current !== null) {
@@ -195,6 +204,11 @@ final readonly class LegacyPaletteColorStore implements PaletteColorStore
             return $counts;
         });
     }
+    /**
+     * @template T
+     * @param callable(\PDO): T $operation
+     * @return T
+     */
     private function write(int $actorId, string $action, callable $operation): mixed
     {
         return $this->transaction->run($actorId, $action, 'palette', $operation);
@@ -203,14 +217,17 @@ final readonly class LegacyPaletteColorStore implements PaletteColorStore
     {
         return $this->database->get()->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
     }
+    /** @return list<array<string, bool|float|int|string|null>> */
     private function lockedRows(bool $lock): array
     {
         return PaletteSql::all(PaletteSql::execute($this->database->get(), 'SELECT id, name, hex, read_only FROM colors ORDER BY id' . ($lock ? $this->lock() : '')));
     }
+    /** @param list<array<string, bool|float|int|string|null>> $rows */
     private function snapshotRows(array $rows): string
     {
         return hash('sha256', json_encode(array_map(static fn(array $row): array => [(int) $row['id'], (string) $row['name'], (string) $row['hex'], (string) $row['read_only']], $rows), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
+    /** @return array{string, list<string>} */
     private function where(PaletteColorFilters $filters): array
     {
         $parts = [];
@@ -233,6 +250,7 @@ final readonly class LegacyPaletteColorStore implements PaletteColorStore
             (SELECT COUNT(*) FROM (SELECT DISTINCT color_id, graph_template_id, local_graph_id FROM graph_templates_item WHERE local_graph_id = 0) t WHERE t.color_id = c.id) templates,
             (SELECT COUNT(*) FROM color_template_items ci WHERE ci.color_id = c.id) other_refs FROM colors c';
     }
+    /** @param array<int|string, bool|float|int|string|null> $row */
     private function hydrate(array $row): PaletteColor
     {
         return new PaletteColor((int) $row['id'], (string) $row['name'], (string) $row['hex'], $row['read_only'] === 'on', (int) ($row['graphs'] ?? 0), (int) ($row['templates'] ?? 0), (int) ($row['other_refs'] ?? 0));

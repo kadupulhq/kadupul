@@ -15,8 +15,8 @@ final readonly class DeviceState
     /**
      * Captures the device state.
      *
-     * @param array $options Map from string to mixed.
-     * @param array $snmp Map from string to mixed.
+     * @param array<string, mixed> $options
+     * @param array<string, mixed> $snmp
      */
     public function __construct(public int $id, public string $description, public string $hostname, public bool $enabled, public int $siteId, public int $pollerId, public int $templateId, public array $options = [], public array $snmp = []) {}
     /**

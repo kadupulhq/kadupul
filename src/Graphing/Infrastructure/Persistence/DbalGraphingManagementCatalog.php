@@ -42,10 +42,11 @@ final readonly class DbalGraphingManagementCatalog implements ManagementCatalog
             ? $this->visibility->forActor($actorId) : [];
         if ($screen->scoped()) {
             $table = $screen === CatalogScreen::DeviceGraphs ? 'host_template' : 'graph_templates';
-            $parentName = $this->database->fetchOne("SELECT name FROM $table WHERE id = ?", [$parentId]);
-            if ($parentName === false) {
+            $fetchedParent = $this->database->fetchOne("SELECT name FROM $table WHERE id = ?", [$parentId]);
+            if ($fetchedParent === false) {
                 throw new CatalogParentNotFound();
             }
+            $parentName = is_string($fetchedParent) || is_int($fetchedParent) || is_float($fetchedParent) ? (string) $fetchedParent : '';
             $parameters[] = $parentId;
         }
         $source = match ($screen) {
@@ -93,6 +94,21 @@ final readonly class DbalGraphingManagementCatalog implements ManagementCatalog
         $parameters[] = '%' . $filters->filter . '%';
         $records = $this->database->fetchAllAssociative('SELECT listing.* FROM (' . $source . ') listing WHERE listing.name LIKE ? ORDER BY listing.`'
             . $filters->sortColumn . '` ' . $filters->sortDirection . ', listing.id ASC LIMIT ' . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), $parameters);
-        return new CatalogPage($records, $parentName);
+        return new CatalogPage(array_map(self::scalars(...), $records), $parentName);
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return array<string, float|int|string|null>
+     */
+    private static function scalars(array $row): array
+    {
+        $out = [];
+        foreach ($row as $key => $value) {
+            $out[$key] = is_int($value) || is_float($value) || is_string($value) || $value === null
+                ? $value
+                : (is_bool($value) ? (int) $value : '');
+        }
+        return $out;
     }
 }

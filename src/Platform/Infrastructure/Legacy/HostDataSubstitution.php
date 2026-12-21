@@ -62,8 +62,10 @@ final class HostDataSubstitution
     {
         $search = [];
         $replace = [];
+        $left = is_scalar($l_escape_string) ? (string) $l_escape_string : '';
+        $right = is_scalar($r_escape_string) ? (string) $r_escape_string : '';
         foreach (self::FIELDS as $field) {
-            $search[] = $l_escape_string . 'host_' . $field . $r_escape_string;
+            $search[] = $left . 'host_' . $field . $right;
             $replace[] = $field === 'uptime'
                 ? \get_uptime($host)
                 : $host[self::COLUMN_ALIASES[$field] ?? $field];

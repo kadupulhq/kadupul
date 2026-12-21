@@ -15,7 +15,7 @@ final readonly class PackMapping
     /**
      * @param string $path SNMP OID, gNMI path, Redfish resource path, NETCONF XPath or RESTCONF resource path
      * @param string|null $property Redfish property within the resource; null for every other protocol
-     * @param array<string, int>|null $valueMap
+     * @param array<int|string, int>|null $valueMap
      */
     public function __construct(
         public string $protocol,

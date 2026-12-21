@@ -22,7 +22,7 @@ final readonly class ListAssignableSites
     /**
      * Returns the sites.
      *
-     * @return array Site names keyed by id.
+     * @return array<int, string> Site names keyed by id.
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices.
      */
     public function __invoke(): array

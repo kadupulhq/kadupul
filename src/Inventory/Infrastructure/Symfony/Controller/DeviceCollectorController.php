@@ -62,7 +62,10 @@ final class DeviceCollectorController
             if ($form->isValid()) {
                 $data = $form->getData();
                 try {
-                    $assign($id, $data['collector_id'], (string) $data['revision']);
+                    if (!is_int($data['collector_id'] ?? null)) {
+                        throw new \InvalidArgumentException('Select a valid device collector.');
+                    }
+                    $assign($id, $data['collector_id'], is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '');
                     return new RedirectResponse($urls->generate('inventory_device_collector', $editParameters + ['saved' => 1]), 303, $headers);
                 } catch (\RuntimeException|\InvalidArgumentException $error) {
                     $status = $failures->apply($form, $error, $status);

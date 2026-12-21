@@ -82,7 +82,8 @@ final class LinkEditController
         $status = $request->isMethod('POST') ? 422 : 200;
         if ($form->isSubmitted() && $form->isValid()) {
             $fields = $form->getData();
-            $revision = (string) $fields['revision'];
+            $rawRevision = $fields['revision'] ?? '';
+            $revision = is_scalar($rawRevision) ? (string) $rawRevision : '';
             unset($fields['revision']);
             try {
                 $save($id, $fields, $revision);

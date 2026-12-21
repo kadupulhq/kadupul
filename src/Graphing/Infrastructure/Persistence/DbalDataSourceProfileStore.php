@@ -68,7 +68,7 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
     {
         $interval = filter_var($this->database->fetchOne("SELECT value FROM settings WHERE name = 'poller_interval'"), FILTER_VALIDATE_INT);
         $step = in_array($interval, DataSourceProfile::SAMPLING_INTERVALS, true) ? $interval : 300;
-        $heartbeat = in_array($step * 2, DataSourceProfile::HEARTBEATS, true) ? $step * 2 : 600;
+        $heartbeat = $step * 2;
         return ['step' => $step, 'heartbeat' => $heartbeat];
     }
 
@@ -86,14 +86,14 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
         }
         $from .= $where === [] ? '' : ' WHERE ' . implode(' AND ', $where);
         $sort = ['name' => 'p.name', 'step' => 'p.step', 'heartbeat' => 'p.heartbeat', 'data_sources' => 'data_sources', 'templates' => 'templates'][$filters->sortColumn];
-        $total = (int) $this->database->fetchOne('SELECT COUNT(*)' . $from, $params);
+        $total = self::int($this->database->fetchOne('SELECT COUNT(*)' . $from, $params));
         $rows = $this->database->fetchAllAssociative(
             'SELECT ' . self::COLUMNS . ', COALESCE(u.data_sources, 0) AS data_sources, COALESCE(u.templates, 0) AS templates'
                 . $from . ' ORDER BY ' . $sort . ' ' . $filters->sortDirection . ', p.id ASC LIMIT ? OFFSET ?',
             [...$params, $filters->rows, ($filters->page - 1) * $filters->rows],
             [...array_fill(0, count($params), ParameterType::STRING), ParameterType::INTEGER, ParameterType::INTEGER],
         );
-        return new DataSourceProfilePage(array_map(fn(array $row): DataSourceProfile => $this->hydrate($row, (int) $row['data_sources'], (int) $row['templates']), $rows), $total, $filters);
+        return new DataSourceProfilePage(array_map(fn(array $row): DataSourceProfile => $this->hydrate($row, self::int($row['data_sources'] ?? 0), self::int($row['templates'] ?? 0)), $rows), $total, $filters);
     }
 
     public function find(int $id): ?DataSourceProfile
@@ -109,11 +109,11 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
         $marks = implode(',', array_fill(0, count($ids), '?'));
         $usage = [];
         foreach ($this->database->fetchAllAssociative(sprintf(self::USAGE, " WHERE data_source_profile_id IN ($marks)"), $ids) as $row) {
-            $usage[(int) $row['data_source_profile_id']] = [(int) $row['data_sources'], (int) $row['templates']];
+            $usage[self::int($row['data_source_profile_id'] ?? 0)] = [self::int($row['data_sources'] ?? 0), self::int($row['templates'] ?? 0)];
         }
         $profiles = [];
         foreach ($this->database->fetchAllAssociative('SELECT ' . self::COLUMNS . " FROM data_source_profiles p WHERE p.id IN ($marks) ORDER BY p.id", $ids) as $parent) {
-            $id = (int) $parent['id'];
+            $id = self::int($parent['id'] ?? 0);
             $profiles[$id] = $this->hydrate($parent, $usage[$id][0] ?? 0, $usage[$id][1] ?? 0, $this->functions($id, ''), $this->archives($id, ''));
         }
         return $profiles;
@@ -147,16 +147,19 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
                 return ['id' => $created, 'retune' => false];
             }
             [$parent, $stored] = $this->lockProfile($id, $revision);
+            $parentStep = self::int($parent['step'] ?? 0);
+            $parentHeartbeat = self::int($parent['heartbeat'] ?? 0);
+            $parentFactor = self::float($parent['x_files_factor'] ?? 0.0);
             // Stored values that are not on the legacy lists stay valid; only new choices are limited to them.
-            if ($step !== null && $step !== (int) $parent['step'] && !in_array($step, DataSourceProfile::SAMPLING_INTERVALS, true)) {
+            if ($step !== null && $step !== $parentStep && !in_array($step, DataSourceProfile::SAMPLING_INTERVALS, true)) {
                 throw new \InvalidArgumentException('Choose a listed polling interval and heartbeat.');
             }
-            if ($heartbeat !== null && $heartbeat !== (int) $parent['heartbeat'] && !in_array($heartbeat, DataSourceProfile::HEARTBEATS, true)) {
+            if ($heartbeat !== null && $heartbeat !== $parentHeartbeat && !in_array($heartbeat, DataSourceProfile::HEARTBEATS, true)) {
                 throw new \InvalidArgumentException('Choose a listed polling interval and heartbeat.');
             }
             $localSources = $this->localSources($id);
-            $structural = ($step !== null && $step !== (int) $parent['step'])
-                || ($factor !== null && $factor !== (float) $parent['x_files_factor'])
+            $structural = ($step !== null && $step !== $parentStep)
+                || ($factor !== null && $factor !== $parentFactor)
                 || ($functions !== [] && $functions !== $stored);
             if ($localSources > 0 && $structural) {
                 throw new \InvalidArgumentException(DataSourceProfileStore::READ_ONLY);
@@ -164,14 +167,14 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
             if ($makeDefault) {
                 $this->database->executeStatement("UPDATE data_source_profiles SET `default` = '' WHERE id <> ?", [$id]);
             }
-            $hash = (string) $parent['hash'];
+            $hash = self::string($parent['hash'] ?? '');
             $changes = [
                 // Keep a valid hash so templates and exports still match; replace a damaged one, as get_hash_data_source_profile() does.
                 'hash' => strlen($hash) === 32 && ctype_xdigit($hash) ? $hash : bin2hex(random_bytes(16)),
                 'name' => $name,
-                'step' => $step ?? (int) $parent['step'],
-                'heartbeat' => $heartbeat ?? (int) $parent['heartbeat'],
-                'x_files_factor' => $factor ?? (float) $parent['x_files_factor'],
+                'step' => $step ?? $parentStep,
+                'heartbeat' => $heartbeat ?? $parentHeartbeat,
+                'x_files_factor' => $factor ?? $parentFactor,
             ];
             if ($makeDefault) {
                 $changes['`default`'] = 'on';
@@ -184,7 +187,7 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
                 }
             }
             $retune = false;
-            if ($heartbeat !== null && $heartbeat !== (int) $parent['heartbeat']) {
+            if ($heartbeat !== null && $heartbeat !== $parentHeartbeat) {
                 // Templates and data sources take the profile heartbeat. A local
                 // row matches its own data source; a template row only its own
                 // template, so another template's sources are not touched.
@@ -214,7 +217,7 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
         return $this->writes->run($actorId, $archiveId === null ? 'rra.create' : 'rra.edit', (string) $profileId, function () use ($profileId, $archiveId, $name, $levelSeconds, $rows, $timespan, $revision): int {
             $parent = $this->lockParent($profileId);
             $readOnly = $this->localSources($profileId) > 0;
-            $steps = $levelSeconds === null ? null : DataSourceProfileRra::stepsFor($levelSeconds, (int) $parent['step']);
+            $steps = $levelSeconds === null ? null : DataSourceProfileRra::stepsFor($levelSeconds, self::int($parent['step'] ?? 0));
             if ($archiveId === null) {
                 if ($readOnly) {
                     throw new \InvalidArgumentException(DataSourceProfileStore::READ_ONLY);
@@ -262,10 +265,10 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
                 // The copy is never the default; its hash is new, as get_hash_data_source_profile(0) made it.
                 $this->database->insert('data_source_profiles', [
                     'hash' => bin2hex(random_bytes(16)),
-                    'name' => DataSourceProfile::duplicateName($titleFormat, (string) $parent['name']),
-                    'step' => (int) $parent['step'],
-                    'heartbeat' => (int) $parent['heartbeat'],
-                    'x_files_factor' => (float) $parent['x_files_factor'],
+                    'name' => DataSourceProfile::duplicateName($titleFormat, self::string($parent['name'] ?? '')),
+                    'step' => self::int($parent['step'] ?? 0),
+                    'heartbeat' => self::int($parent['heartbeat'] ?? 0),
+                    'x_files_factor' => self::float($parent['x_files_factor'] ?? 0.0),
                     '`default`' => '',
                 ]);
                 $copy = (int) $this->database->lastInsertId();
@@ -352,13 +355,13 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
      */
     private function localSources(int $id): int
     {
-        return (int) $this->database->fetchOne('SELECT COUNT(*) FROM data_template_data WHERE data_source_profile_id = ? AND local_data_id > 0', [$id]);
+        return self::int($this->database->fetchOne('SELECT COUNT(*) FROM data_template_data WHERE data_source_profile_id = ? AND local_data_id > 0', [$id]));
     }
 
     /** @return list<int> */
     private function functions(int $id, string $lock): array
     {
-        return array_map('intval', $this->database->fetchFirstColumn('SELECT consolidation_function_id FROM data_source_profiles_cf WHERE data_source_profile_id = ? ORDER BY consolidation_function_id' . $lock, [$id]));
+        return array_map(self::int(...), $this->database->fetchFirstColumn('SELECT consolidation_function_id FROM data_source_profiles_cf WHERE data_source_profile_id = ? ORDER BY consolidation_function_id' . $lock, [$id]));
     }
 
     /** @return list<DataSourceProfileRra> in the legacy steps order */
@@ -370,7 +373,7 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
     /** @param array<string, mixed> $row */
     private static function archive(array $row): DataSourceProfileRra
     {
-        return new DataSourceProfileRra((int) $row['id'], (int) $row['data_source_profile_id'], (string) $row['name'], (int) $row['steps'], (int) $row['rows'], (int) $row['timespan']);
+        return new DataSourceProfileRra(self::int($row['id'] ?? 0), self::int($row['data_source_profile_id'] ?? 0), self::string($row['name'] ?? ''), self::int($row['steps'] ?? 0), self::int($row['rows'] ?? 0), self::int($row['timespan'] ?? 0));
     }
 
     /**
@@ -381,12 +384,12 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
     private function hydrate(array $row, int $dataSources, int $templates, array $functions = [], ?array $archives = null): DataSourceProfile
     {
         return new DataSourceProfile(
-            (int) $row['id'],
-            (string) $row['name'],
-            (int) $row['step'],
-            (int) $row['heartbeat'],
-            (float) $row['x_files_factor'],
-            $row['default'] === 'on',
+            self::int($row['id'] ?? 0),
+            self::string($row['name'] ?? ''),
+            self::int($row['step'] ?? 0),
+            self::int($row['heartbeat'] ?? 0),
+            self::float($row['x_files_factor'] ?? 0.0),
+            ($row['default'] ?? '') === 'on',
             $dataSources,
             $templates,
             $archives === null ? '' : DataSourceProfileRevision::of($row, $functions, $archives),
@@ -396,18 +399,24 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
     }
 
     /**
-     * @param list<int> $functions
+     * @param array<array-key, mixed> $functions
      * @return list<int>
      */
     private static function functionSelection(array $functions): array
     {
-        if (count($functions) > count(DataSourceProfile::CONSOLIDATION_FUNCTIONS)
-            || array_any($functions, static fn(mixed $function): bool => !is_int($function) || !isset(DataSourceProfile::CONSOLIDATION_FUNCTIONS[$function]))) {
+        if (count($functions) > count(DataSourceProfile::CONSOLIDATION_FUNCTIONS)) {
             throw new \InvalidArgumentException('Choose valid consolidation functions.');
         }
-        $functions = array_values(array_unique($functions));
-        sort($functions, SORT_NUMERIC);
-        return $functions;
+        $selected = [];
+        foreach ($functions as $function) {
+            if (!is_int($function) || !isset(DataSourceProfile::CONSOLIDATION_FUNCTIONS[$function])) {
+                throw new \InvalidArgumentException('Choose valid consolidation functions.');
+            }
+            $selected[] = $function;
+        }
+        $selected = array_values(array_unique($selected));
+        sort($selected, SORT_NUMERIC);
+        return $selected;
     }
 
     /** @param list<int> $ids */
@@ -436,7 +445,7 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
             $triggerName = is_string($row['TRIGGER_NAME'] ?? null) ? $row['TRIGGER_NAME'] : '';
             $definition = $definitions[$triggerName] ?? null;
             if ($definition === null || ($row['EVENT_OBJECT_TABLE'] ?? '') !== $definition['table'] || ($row['ACTION_TIMING'] ?? '') !== $definition['timing']
-                || ($row['EVENT_MANIPULATION'] ?? '') !== $definition['event'] || $normalize((string) ($row['ACTION_STATEMENT'] ?? '')) !== $normalize($definition['body'])) {
+                || ($row['EVENT_MANIPULATION'] ?? '') !== $definition['event'] || $normalize(self::string($row['ACTION_STATEMENT'] ?? '')) !== $normalize($definition['body'])) {
                 throw new \RuntimeException('Data Source Profile reference guards are modified. Run the database upgrade before changing profiles.');
             }
             $found[$triggerName] = true;
@@ -449,5 +458,20 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
     private function forUpdate(): string
     {
         return $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' FOR UPDATE' : '';
+    }
+
+    private static function int(mixed $value): int
+    {
+        return is_int($value) || is_float($value) || is_string($value) || is_bool($value) ? (int) $value : 0;
+    }
+
+    private static function float(mixed $value): float
+    {
+        return is_float($value) || is_int($value) || is_string($value) || is_bool($value) ? (float) $value : 0.0;
+    }
+
+    private static function string(mixed $value): string
+    {
+        return is_string($value) || is_int($value) || is_float($value) || is_bool($value) ? (string) $value : '';
     }
 }

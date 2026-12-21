@@ -58,18 +58,23 @@ final readonly class PlatformConfiguration
             $libraryPath = (string) preg_replace('/(.*[\/])include/', '\1lib', $includeDirectory);
         }
 
-        if (empty($urlPath)) {
+        if (\in_array($urlPath, [null, false, 0, 0.0, '', '0', []], true)) {
             $urlPath = '/';
         }
         if (!\is_string($urlPath)) {
             throw new \InvalidArgumentException('config.php sets $url_path to a ' . get_debug_type($urlPath) . ', not a string.');
         }
 
-        $pollerId = (int) ($pollerId ?? 1);
-        if ($pollerId < 1) {
+        $resolvedPollerId = match (true) {
+            $pollerId === null => 1,
+            \is_int($pollerId) => $pollerId,
+            \is_string($pollerId), \is_float($pollerId), \is_bool($pollerId) => (int) $pollerId,
+            default => 0,
+        };
+        if ($resolvedPollerId < 1) {
             throw new \InvalidArgumentException('Invalid collector identity.');
         }
 
-        return new self($basePath, $urlPath, $libraryPath, $includeDirectory, $pollerId, $serverOs);
+        return new self($basePath, $urlPath, $libraryPath, $includeDirectory, $resolvedPollerId, $serverOs);
     }
 }

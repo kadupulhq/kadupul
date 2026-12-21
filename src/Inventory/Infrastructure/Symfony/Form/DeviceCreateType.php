@@ -20,6 +20,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Form for creating a device.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class DeviceCreateType extends AbstractType
 {
@@ -39,8 +41,13 @@ final class DeviceCreateType extends AbstractType
         }
         $builder->add('notes', TextareaType::class, ['label' => 'Notes', 'required' => false, 'trim' => false, 'empty_data' => '']);
         foreach (['host_template_id' => 'Device template', 'site_id' => 'Site', 'poller_id' => 'Poller'] as $field => $label) {
-            $choices = $options[$field];
-            $builder->add($field, ChoiceType::class, ['label' => $label, 'invalid_message' => $this->translator->trans('Select a valid device option.', [], 'inventory'), 'choices' => array_keys($choices), 'choice_label' => static fn($id): string => (string) ($choices[$id] ?? ''), 'choice_translation_domain' => false]);
+            $choices = [];
+            foreach (is_array($options[$field]) ? $options[$field] : [] as $id => $name) {
+                if (is_scalar($name)) {
+                    $choices[$id] = (string) $name;
+                }
+            }
+            $builder->add($field, ChoiceType::class, ['label' => $label, 'invalid_message' => $this->translator->trans('Select a valid device option.', [], 'inventory'), 'choices' => array_keys($choices), 'choice_label' => static fn(int|string $id): string => $choices[$id] ?? '', 'choice_translation_domain' => false]);
         }
         foreach ([
             'snmp_version' => ['SNMP version', ['Disabled' => '0', 'Version 1' => '1', 'Version 2' => '2', 'Version 3' => '3']],

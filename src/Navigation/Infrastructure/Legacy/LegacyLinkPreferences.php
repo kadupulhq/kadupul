@@ -21,6 +21,7 @@ final readonly class LegacyLinkPreferences implements LinkPreferences
     /**
      * Returns the stored filters as strings, or null when none are stored or the stored value is not valid.
      *
+     * @return array<string, string>|null
      * @throws \Kadupul\Navigation\Application\Query\LinkAccessDenied when the user may not manage links
      */
     public function load(): ?array
@@ -38,16 +39,23 @@ final readonly class LegacyLinkPreferences implements LinkPreferences
             return null;
         }
         $allowed = ['rows', 'page', 'filter', 'sort_column', 'sort_direction'];
-        if (!is_array($filters) || array_diff(array_keys($filters), $allowed) !== []
-            || array_any($filters, static fn(mixed $value): bool => !is_int($value) && !is_string($value))) {
+        if (!is_array($filters) || array_diff(array_keys($filters), $allowed) !== []) {
             return null;
         }
-        return array_map(static fn(int|string $value): string => (string) $value, $filters);
+        $loaded = [];
+        foreach ($filters as $key => $value) {
+            if (!is_string($key) || (!is_int($value) && !is_string($value))) {
+                return null;
+            }
+            $loaded[$key] = (string) $value;
+        }
+        return $loaded;
     }
 
     /**
      * Stores the filters in one transaction after rechecking access.
      *
+     * @param array<string, mixed> $filters
      * @throws \InvalidArgumentException when a key or value is not allowed
      * @throws \RuntimeException when this is not the primary collector, the tables are not transactional, or the commit is not confirmed
      */
@@ -82,10 +90,15 @@ final readonly class LegacyLinkPreferences implements LinkPreferences
                 throw new \RuntimeException('Filter preference commit was not confirmed.');
             }
         } catch (\Throwable $error) {
-            if ($db->inTransaction()) {
-                $db->rollBack();
-            }
+            self::rollbackIfActive($db);
             throw $error;
+        }
+    }
+
+    private static function rollbackIfActive(\PDO $db): void
+    {
+        if ($db->inTransaction()) {
+            $db->rollBack();
         }
     }
 }

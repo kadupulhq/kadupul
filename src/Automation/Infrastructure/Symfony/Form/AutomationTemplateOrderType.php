@@ -14,7 +14,11 @@ use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/** Confirms a move against the match order the list displayed. */
+/**
+ * Confirms a move against the match order the list displayed.
+ *
+ * @extends AbstractType<array<string, mixed>>
+ */
 final class AutomationTemplateOrderType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void

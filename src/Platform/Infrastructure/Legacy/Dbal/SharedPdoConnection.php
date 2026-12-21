@@ -52,7 +52,14 @@ final readonly class SharedPdoConnection implements DriverConnection
     #[\Override]
     public function query(string $sql): SharedPdoResult
     {
-        return new SharedPdoResult($this->pdo, self::raising($this->pdo, fn(): \PDOStatement => $this->pdo->query($sql)));
+        return new SharedPdoResult($this->pdo, self::raising($this->pdo, function () use ($sql): \PDOStatement {
+            $statement = $this->pdo->query($sql);
+            if ($statement === false) {
+                throw new SharedPdoFailure('Database query failed.');
+            }
+
+            return $statement;
+        }));
     }
 
     #[\Override]
@@ -62,13 +69,20 @@ final readonly class SharedPdoConnection implements DriverConnection
     }
 
     #[\Override]
-    public function exec(string $sql): int|string
+    public function exec(string $sql): int
     {
-        return self::raising($this->pdo, fn(): int => $this->pdo->exec($sql));
+        return self::raising($this->pdo, function () use ($sql): int {
+            $affected = $this->pdo->exec($sql);
+            if ($affected === false) {
+                throw new SharedPdoFailure('Database statement execution failed.');
+            }
+
+            return $affected;
+        });
     }
 
     #[\Override]
-    public function lastInsertId(): int|string
+    public function lastInsertId(): string
     {
         $value = self::raising($this->pdo, fn(): string|false => $this->pdo->lastInsertId());
         // pdo_mysql answers '0' when the last statement generated no identity;
@@ -101,7 +115,9 @@ final readonly class SharedPdoConnection implements DriverConnection
     #[\Override]
     public function getServerVersion(): string
     {
-        return (string) $this->pdo->getAttribute(\PDO::ATTR_SERVER_VERSION);
+        $version = $this->pdo->getAttribute(\PDO::ATTR_SERVER_VERSION);
+
+        return is_scalar($version) ? (string) $version : '';
     }
 
     #[\Override]

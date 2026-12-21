@@ -96,7 +96,9 @@ abstract class LegacyArguments
         $flags = $this->flags();
         $input = [];
         foreach ($argv as $argument) {
-            [$flag, $value] = str_contains($argument, '=') ? explode('=', $argument, 2) : [$argument, null];
+            $equals = strpos($argument, '=');
+            $flag = $equals !== false ? substr($argument, 0, $equals) : $argument;
+            $value = $equals !== false ? substr($argument, $equals + 1) : null;
             if (!array_key_exists($flag, $flags)) {
                 throw new InvalidLegacyArgument($argument);
             }
@@ -109,7 +111,7 @@ abstract class LegacyArguments
             }
             // A value the command would reject anyway is refused here, before the
             // kernel boots, so the error names the flag as the operator typed it.
-            if ($takesValue && isset($flags[$flag][2]) && preg_match($flags[$flag][2], (string) $value) !== 1) {
+            if ($takesValue && isset($flags[$flag][2]) && preg_match($flags[$flag][2], $value) !== 1) {
                 throw new InvalidLegacyArgument($argument);
             }
             $input['--' . $option] = $takesValue ? $value : true;

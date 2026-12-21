@@ -15,6 +15,8 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
  * Form for choosing a maintenance action and, for query actions, a data query.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class DeviceMaintenanceType extends AbstractType
 {
@@ -23,10 +25,15 @@ final class DeviceMaintenanceType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $queries = [0 => ''] + $options['queries'];
+        $queries = [0 => ''];
+        foreach (is_array($options['queries']) ? $options['queries'] : [] as $id => $label) {
+            if ((int) $id !== 0 && is_scalar($label)) {
+                $queries[(int) $id] = (string) $label;
+            }
+        }
         $builder->add('revision', HiddenType::class)->add('operation', ChoiceType::class, ['label' => 'Maintenance action', 'placeholder' => 'Select a change', 'choices' => [
             'Reindex all queries' => 'reindex', 'Reload data query' => 'reload-query', 'Diagnose data query' => 'query-diagnostics', 'Refresh poller cache' => 'refresh-cache', 'Enable device debug' => 'enable-debug', 'Disable device debug' => 'disable-debug', 'Check connectivity' => 'connectivity',
-        ]])->add('query', ChoiceType::class, ['label' => 'Data query', 'choices' => array_map('intval', array_keys($queries)), 'choice_label' => static fn(int $id): string => $queries[$id], 'choice_translation_domain' => false, 'choice_value' => static fn(?int $id): string => $id === null ? '' : (string) $id, 'help' => 'Choose a query only when reloading or diagnosing one query.']);
+        ]])->add('query', ChoiceType::class, ['label' => 'Data query', 'choices' => array_keys($queries), 'choice_label' => static fn(int $id): string => $queries[$id] ?? '', 'choice_translation_domain' => false, 'choice_value' => static fn(?int $id): string => $id === null ? '' : (string) $id, 'help' => 'Choose a query only when reloading or diagnosing one query.']);
     }
     /**
      * Requires the "queries" option (names keyed by id), and enables CSRF protection and POST.

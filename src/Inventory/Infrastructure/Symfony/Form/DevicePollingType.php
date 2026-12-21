@@ -16,6 +16,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Sub-form for a device's polling settings.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class DevicePollingType extends AbstractType
 {

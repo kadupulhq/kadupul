@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /* SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later */
 
@@ -13,13 +15,20 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/** @extends AbstractType<array<string, mixed>> */
 final class DataInputFieldType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('name', TextType::class, ['label' => 'Friendly name', 'trim' => false, 'attr' => ['maxlength' => 200]]);
-        if ($options['placeholders'] !== null) {
-            $builder->add('data_name', ChoiceType::class, ['label' => 'Field name', 'choices' => array_combine($options['placeholders'], $options['placeholders'])]);
+        if (is_array($options['placeholders'] ?? null)) {
+            $choices = [];
+            foreach ($options['placeholders'] as $placeholder) {
+                if (is_string($placeholder)) {
+                    $choices[$placeholder] = $placeholder;
+                }
+            }
+            $builder->add('data_name', ChoiceType::class, ['label' => 'Field name', 'choices' => $choices]);
         } else {
             $builder->add('data_name', TextType::class, ['label' => 'Field name', 'trim' => false, 'attr' => ['maxlength' => 50]]);
         }

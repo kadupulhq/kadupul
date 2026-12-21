@@ -84,7 +84,7 @@ final class ColorTemplateItemController
             $label = $color['name'] === '' ? $translator->trans('Color (%hex%)', ['%hex%' => $color['hex']], 'color_template') : $color['name'] . ' (' . $color['hex'] . ')';
             $choices[$label . ' #' . $color['id']] = $color['id'];
         }
-        $form = $forms->create(ColorTemplateItemType::class, ['color_id' => $item?->colorId, 'revision' => $item?->revision ?? ''], [
+        $form = $forms->create(ColorTemplateItemType::class, ['color_id' => $item?->colorId, 'revision' => $item === null ? '' : $item->revision], [
             'action' => $urls->generate($itemId === null ? 'color_template_item_create' : 'color_template_item_edit', ['id' => $id] + ($itemId === null ? [] : ['itemId' => $itemId])),
             'colors' => $choices,
         ]);
@@ -96,8 +96,9 @@ final class ColorTemplateItemController
             }
             if ($form->isValid()) {
                 $data = $form->getData();
+                $colorId = is_int($data['color_id'] ?? null) || is_string($data['color_id'] ?? null) ? (int) $data['color_id'] : 0;
                 try {
-                    $store->saveItem($actorId, $id, $itemId, (int) $data['color_id'], is_string($data['revision']) ? $data['revision'] : null);
+                    $store->saveItem($actorId, $id, $itemId, $colorId, is_string($data['revision'] ?? null) ? $data['revision'] : null);
                     return new RedirectResponse($urls->generate('color_template_edit', ['id' => $id, 'saved' => 1]), 303, $headers);
                 } catch (ColorTemplateAccessDenied $error) {
                     return $this->denied($error, $translator);
@@ -144,7 +145,8 @@ final class ColorTemplateItemController
         $status = $request->isMethod('POST') ? 422 : 200;
         if ($form->isSubmitted() && $form->isValid()) {
             try {
-                $store->removeItem($actor->id, $id, $itemId, (string) $form->get('revision')->getData());
+                $revisionData = $form->get('revision')->getData();
+                $store->removeItem($actor->id, $id, $itemId, is_string($revisionData) ? $revisionData : '');
                 return new RedirectResponse($urls->generate('color_template_edit', ['id' => $id, 'saved' => 1]), 303, $headers);
             } catch (ColorTemplateAccessDenied $error) {
                 return $this->denied($error, $translator);
@@ -180,26 +182,35 @@ final class ColorTemplateItemController
             if (!$form->isSubmitted() || !$form->isValid() || $form->getExtraData() !== []) {
                 return new Response($translator->trans('Invalid color item order.', [], 'color_template'), 422, $headers);
             }
-            $data = $form->getData();
+            $rawData = $form->getData();
+            $data = is_array($rawData) ? $rawData : [];
             // Decode without associative conversion so a JSON object with numeric
             // keys cannot pass as the list the form emits.
-            $ids = json_decode((string) $data['items'], false, 4);
-            if (!is_array($ids) || !array_is_list($ids) || array_filter($ids, static fn(mixed $value): bool => !is_int($value) || $value < 1) !== []
+            $decoded = json_decode(is_string($data['items'] ?? null) ? $data['items'] : '', false, 4);
+            if (!is_array($decoded) || !array_is_list($decoded)
                 || (($data['moveUp'] ?? null) !== null && ($data['moveDown'] ?? null) !== null)) {
                 return new Response($translator->trans('Invalid color item order.', [], 'color_template'), 400, $headers);
+            }
+            $ids = [];
+            foreach ($decoded as $value) {
+                if (!is_int($value) || $value < 1) {
+                    return new Response($translator->trans('Invalid color item order.', [], 'color_template'), 400, $headers);
+                }
+                $ids[] = $value;
             }
             foreach (['moveUp' => -1, 'moveDown' => 1] as $field => $offset) {
                 $moved = $data[$field] ?? null;
                 if ($moved === null) {
                     continue;
                 }
-                $position = preg_match('/\A[1-9][0-9]{0,9}\z/D', (string) $moved) === 1 ? array_search((int) $moved, $ids, true) : false;
+                $movedText = is_string($moved) || is_int($moved) ? (string) $moved : '';
+                $position = preg_match('/\A[1-9][0-9]{0,9}\z/D', $movedText) === 1 ? array_search((int) $movedText, $ids, true) : false;
                 if (!is_int($position) || !isset($ids[$position + $offset])) {
                     return new Response($translator->trans('Invalid color item order.', [], 'color_template'), 400, $headers);
                 }
                 [$ids[$position], $ids[$position + $offset]] = [$ids[$position + $offset], $ids[$position]];
             }
-            $store->reorder($actor->id, $id, $ids, (string) $data['revision']);
+            $store->reorder($actor->id, $id, $ids, is_string($data['revision'] ?? null) ? $data['revision'] : '');
             return new RedirectResponse($urls->generate('color_template_edit', ['id' => $id]), 303, $headers);
         } catch (ColorTemplateAccessDenied $error) {
             return $this->denied($error, $translator);

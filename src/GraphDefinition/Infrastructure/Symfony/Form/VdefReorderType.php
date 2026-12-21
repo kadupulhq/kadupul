@@ -14,7 +14,11 @@ use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/** The form that posts a new VDEF item order, or a single move up or down. */
+/**
+ * The form that posts a new VDEF item order, or a single move up or down.
+ *
+ * @extends AbstractType<array<string, mixed>>
+ */
 final class VdefReorderType extends AbstractType
 {
     /** Adds the hidden item list, revision and optional move fields. */

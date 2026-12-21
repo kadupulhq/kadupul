@@ -65,7 +65,9 @@ final class RepositoryModelCatalog implements ModelCatalog
      */
     public function capabilities(string $family, string $namespace, string $name, string $revision): array
     {
-        return $this->find($family, $namespace, $name, $revision)?->capabilities ?? [];
+        $summary = $this->find($family, $namespace, $name, $revision);
+
+        return $summary === null ? [] : $summary->capabilities;
     }
 
     /**

@@ -64,13 +64,19 @@ final class AutomationTemplateDeleteController
             if ($form->isValid()) {
                 try {
                     $data = $form->getData();
-                    $submitted = json_decode((string) $data['selection'], false, 8, JSON_THROW_ON_ERROR);
-                    $submittedRevisions = json_decode((string) $data['revisions'], true, 8, JSON_THROW_ON_ERROR);
+                    if (!is_string($data['selection'] ?? null) || !is_string($data['revisions'] ?? null)) {
+                        throw new \InvalidArgumentException('Invalid automation template selection.');
+                    }
+                    $submitted = json_decode($data['selection'], false, 8, JSON_THROW_ON_ERROR);
+                    $submittedRevisions = json_decode($data['revisions'], true, 8, JSON_THROW_ON_ERROR);
                     if ($submitted !== $ids || !is_array($submittedRevisions)) {
                         throw new \InvalidArgumentException('Invalid automation template selection.');
                     }
                     $expected = [];
                     foreach ($submittedRevisions as $id => $revision) {
+                        if (!is_string($revision)) {
+                            throw new \InvalidArgumentException('Invalid automation template selection.');
+                        }
                         $expected[(int) $id] = $revision;
                     }
                     $store->delete($actor->id, $ids, $expected);

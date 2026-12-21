@@ -15,19 +15,21 @@ final readonly class SinkReport implements \Countable
     /** @param list<SampleOutcome> $outcomes */
     private function __construct(private array $outcomes) {}
 
-    /** @param list<SampleOutcome> $outcomes */
+    /** @param array<array-key, mixed> $outcomes */
     public static function forOutcomes(array $outcomes): self
     {
         if (!array_is_list($outcomes)) {
             throw new InvalidTelemetryValue('Outcomes must be a list in input order.');
         }
+        $validated = [];
         foreach ($outcomes as $outcome) {
             if (!$outcome instanceof SampleOutcome) {
                 throw new InvalidTelemetryValue('A sink report holds only sample outcomes.');
             }
+            $validated[] = $outcome;
         }
 
-        return new self($outcomes);
+        return new self($validated);
     }
 
     /** @return list<SampleOutcome> */

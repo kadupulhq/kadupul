@@ -44,8 +44,21 @@ final class DataSourceProfileSizing
     /** Seconds covered by an archive, or null when the product does not fit an integer. */
     public static function retention(int $step, int $steps, int $rows): ?int
     {
-        $seconds = $step * $steps * $rows;
-        return is_int($seconds) && $seconds >= 0 ? $seconds : null;
+        if ($step === 0 || $steps === 0 || $rows === 0) {
+            return 0;
+        }
+        if ((($step < 0) xor ($steps < 0) xor ($rows < 0))
+            || $step === PHP_INT_MIN || $steps === PHP_INT_MIN || $rows === PHP_INT_MIN) {
+            return null;
+        }
+        $first = abs($step);
+        $second = abs($steps);
+        $third = abs($rows);
+        if ($first > intdiv(PHP_INT_MAX, $second)) {
+            return null;
+        }
+        $product = $first * $second;
+        return $product <= intdiv(PHP_INT_MAX, $third) ? $product * $third : null;
     }
 
     /** Kilobytes per data source for every archive of a profile. */

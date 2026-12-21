@@ -19,6 +19,8 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
  * Form for confirming device removal and choosing what happens to the devices' graphs and data sources.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class DeviceRemovalType extends AbstractType
 {

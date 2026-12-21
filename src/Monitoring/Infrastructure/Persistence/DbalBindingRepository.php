@@ -152,17 +152,17 @@ final readonly class DbalBindingRepository implements BindingRepository
     {
         try {
             return new MetricBinding(
-                new BindingKey((int) $row['device_id'], new MetricId((string) $row['metric']), new ResourceId((string) $row['resource_kind'], (string) $row['resource_identity']), (string) $row['protocol']),
-                (string) $row['pack_name'],
-                (string) $row['pack_version'],
-                new StorageField((int) $row['local_data_id'], new RrdDataSourceName((string) $row['data_source_name'])),
-                RrdDataSourceType::from((string) $row['expected_type']),
-                BindingStatus::from((string) $row['status']),
-                new BindingProvenance(BindingOrigin::from((string) $row['origin']), (string) $row['source_detail'], self::stored((string) $row['recorded_at'])),
-                $row['last_verified_at'] === null ? null : self::stored((string) $row['last_verified_at']),
+                new BindingKey(self::int($row['device_id']), new MetricId(self::str($row['metric'])), new ResourceId(self::str($row['resource_kind']), self::str($row['resource_identity'])), self::str($row['protocol'])),
+                self::str($row['pack_name']),
+                self::str($row['pack_version']),
+                new StorageField(self::int($row['local_data_id']), new RrdDataSourceName(self::str($row['data_source_name']))),
+                RrdDataSourceType::from(self::str($row['expected_type'])),
+                BindingStatus::from(self::str($row['status'])),
+                new BindingProvenance(BindingOrigin::from(self::str($row['origin'])), self::str($row['source_detail']), self::stored(self::str($row['recorded_at']))),
+                $row['last_verified_at'] === null ? null : self::stored(self::str($row['last_verified_at'])),
             );
         } catch (\InvalidArgumentException|\ValueError $e) {
-            throw new StoredBindingUnreadable(sprintf('A kadupul_metric_binding row for device %s cannot be read: %s', (string) $row['device_id'], $e->getMessage()), 0, $e);
+            throw new StoredBindingUnreadable(sprintf('A kadupul_metric_binding row for device %s cannot be read: %s', self::str($row['device_id']), $e->getMessage()), 0, $e);
         }
     }
 
@@ -173,7 +173,21 @@ final readonly class DbalBindingRepository implements BindingRepository
      */
     private static function stored(string $value): \DateTimeImmutable
     {
-        return \DateTimeImmutable::createFromFormat('!' . self::TIME, $value, new \DateTimeZone('UTC'))
-            ?: throw new \InvalidArgumentException(sprintf('"%s" is not a stored time.', $value));
+        $parsed = \DateTimeImmutable::createFromFormat('!' . self::TIME, $value, new \DateTimeZone('UTC'));
+        if ($parsed === false) {
+            throw new \InvalidArgumentException(sprintf('"%s" is not a stored time.', $value));
+        }
+
+        return $parsed;
+    }
+
+    private static function int(mixed $value): int
+    {
+        return is_scalar($value) ? (int) $value : 0;
+    }
+
+    private static function str(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 }

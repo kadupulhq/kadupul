@@ -29,7 +29,7 @@ final readonly class VdefListCriteria
         if ($page < 1 || $page > 1000000 || $pageSize < 1 || $pageSize > 500
             || !in_array($sort, ['name', 'graphs', 'templates'], true)
             || !in_array($direction, ['asc', 'desc'], true)
-            || mb_strlen($search) > 255 || preg_match('/[\x00]/', $search)) {
+            || mb_strlen($search) > 255 || preg_match('/[\x00]/', $search) === 1) {
             throw new \InvalidArgumentException('Invalid VDEF list options.');
         }
     }

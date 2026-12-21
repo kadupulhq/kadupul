@@ -14,7 +14,11 @@ use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/** Confirms an item removal or move against the displayed definition. */
+/**
+ * Confirms an item removal or move against the displayed definition.
+ *
+ * @extends AbstractType<array<string, mixed>>
+ */
 final class CdefRevisionType extends AbstractType
 {
     /** Adds the hidden revision. */

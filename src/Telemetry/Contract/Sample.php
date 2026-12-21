@@ -23,7 +23,7 @@ final readonly class Sample
     /**
      * @param int $deviceId the device the reading was collected from
      * @param CollectionProtocol $protocol the protocol it was collected over; storage bindings are selected by it
-     * @param array<string, string> $labels
+     * @param array<array-key, mixed> $labels
      * @param string $source free provenance text, such as the collector that produced the reading; nothing interprets it
      * @param bool $deviceRestarted the source reported an uptime decrease or restart since the previous reading
      */
@@ -59,13 +59,16 @@ final readonly class Sample
                 throw new InvalidTelemetryValue('The value ' . $value->toString() . ' does not fit a ' . $counterWidth->value . '-bit counter.');
             }
         }
+        $validatedLabels = [];
         foreach ($labels as $key => $label) {
-            if ((string) $key === '' || !is_string($label)) {
+            $name = (string) $key;
+            if ($name === '' || !is_string($label)) {
                 throw new InvalidTelemetryValue('Labels must map non-empty names to string values.');
             }
+            $validatedLabels[$name] = $label;
         }
-        ksort($labels, SORT_STRING);
-        $this->labels = $labels;
+        ksort($validatedLabels, SORT_STRING);
+        $this->labels = $validatedLabels;
         // Same instant, UTC, microseconds untouched: setTimezone never rounds.
         $this->timestamp = $timestamp->setTimezone(new \DateTimeZone('UTC'));
     }

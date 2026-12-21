@@ -64,7 +64,43 @@ final class DeviceEditController
             if ($form->isValid()) {
                 $data = $form->getData();
                 try {
-                    $edit($id, (string) $data['description'], (string) $data['hostname'], (string) $data['notes'], $data['enabled'], (string) $data['location'], (string) $data['external_id'], (string) $data['revision'], $data['site_id'], $data['polling'], $data['snmp']);
+                    if (!is_bool($data['enabled'] ?? null)) {
+                        throw new \InvalidArgumentException('Choose whether polling is enabled or disabled.');
+                    }
+                    if (!is_int($data['site_id'] ?? null)) {
+                        throw new \InvalidArgumentException('Select a valid site.');
+                    }
+                    $polling = null;
+                    if (is_array($data['polling'] ?? null)) {
+                        $polling = [];
+                        foreach ($data['polling'] as $key => $value) {
+                            if (is_string($key)) {
+                                $polling[$key] = $value;
+                            }
+                        }
+                    }
+                    $snmp = null;
+                    if (is_array($data['snmp'] ?? null)) {
+                        $snmp = [];
+                        foreach ($data['snmp'] as $key => $value) {
+                            if (is_string($key)) {
+                                $snmp[$key] = $value;
+                            }
+                        }
+                    }
+                    $edit(
+                        $id,
+                        is_scalar($data['description'] ?? null) ? (string) $data['description'] : '',
+                        is_scalar($data['hostname'] ?? null) ? (string) $data['hostname'] : '',
+                        is_scalar($data['notes'] ?? null) ? (string) $data['notes'] : '',
+                        $data['enabled'],
+                        is_scalar($data['location'] ?? null) ? (string) $data['location'] : '',
+                        is_scalar($data['external_id'] ?? null) ? (string) $data['external_id'] : '',
+                        is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '',
+                        $data['site_id'],
+                        $polling,
+                        $snmp,
+                    );
                     return new RedirectResponse($urls->generate('inventory_device_edit', $editParameters + ['saved' => 1]), 303, $headers);
                 } catch (\RuntimeException|\InvalidArgumentException $error) {
                     $status = $failures->apply($form, $error);

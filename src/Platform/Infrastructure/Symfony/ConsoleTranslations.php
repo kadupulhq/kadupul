@@ -25,16 +25,17 @@ final class ConsoleTranslations
         // Added resources must not reuse a catalogue cached before this domain
         // existed, or while module YAML domains still took missing keys from the
         // .po catalogs (module_fallback 1); changing this value retires those.
-        $options = $translator->getArgument(4);
-        $options['cache_vary']['console_gettext'] = ['locales' => $locales, 'module_catalogues' => 'yaml'];
-        if (is_array($options)) {
-            $resourceFiles = is_array($options['resource_files'] ?? null) ? $options['resource_files'] : [];
-            foreach ($locales as $locale) {
-                $symfonyLocale = $locale === 'fr-FR' ? 'fr' : str_replace('-', '_', $locale);
-                $resourceFiles[$symfonyLocale] ??= [];
-            }
-            $options['resource_files'] = $resourceFiles;
+        $rawOptions = $translator->getArgument(4);
+        $options = is_array($rawOptions) ? $rawOptions : [];
+        $cacheVary = is_array($options['cache_vary'] ?? null) ? $options['cache_vary'] : [];
+        $cacheVary['console_gettext'] = ['locales' => $locales, 'module_catalogues' => 'yaml'];
+        $options['cache_vary'] = $cacheVary;
+        $resourceFiles = is_array($options['resource_files'] ?? null) ? $options['resource_files'] : [];
+        foreach ($locales as $locale) {
+            $symfonyLocale = $locale === 'fr-FR' ? 'fr' : str_replace('-', '_', $locale);
+            $resourceFiles[$symfonyLocale] ??= [];
         }
+        $options['resource_files'] = $resourceFiles;
         $translator->replaceArgument(4, $options);
         foreach ($locales as $locale) {
             $file = $projectDir . '/locales/LC_MESSAGES/' . $locale . '.mo';

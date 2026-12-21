@@ -57,7 +57,11 @@ final readonly class ColumnType
         };
     }
 
-    /** Signed and unsigned variants of the same integer width have different value ranges. */
+    /**
+     * Signed and unsigned variants of the same integer width have different value ranges.
+     *
+     * @param list<ColumnBase> $integers
+     */
     private function narrowsInteger(self $live, array $integers): bool
     {
         $targetRank = array_search($this->base, $integers, true);

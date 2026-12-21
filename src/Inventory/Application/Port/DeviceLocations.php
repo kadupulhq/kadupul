@@ -15,7 +15,7 @@ interface DeviceLocations
     /**
      * Returns the distinct, non-empty locations of the devices visible to the actor that contain the term.
      *
-     * @return array List of string.
+     * @return list<string>
      */
     public function matching(int $actorId, string $term): array;
 }

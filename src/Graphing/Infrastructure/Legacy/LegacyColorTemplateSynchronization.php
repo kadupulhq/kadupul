@@ -55,7 +55,7 @@ final readonly class LegacyColorTemplateSynchronization implements ColorTemplate
                 $decision = $outcome = AuditEvent::DENIED;
                 throw new \InvalidArgumentException(LegacyColorTemplateStore::CHANGED);
             }
-            $summary = $result['summary'] ?? null;
+            $summary = is_array($result) ? ($result['summary'] ?? null) : null;
             if (!$process->isSuccessful() || $status !== 'ok' || !is_array($summary) || count($summary) !== 3
                 || !is_string($summary['template'] ?? null)
                 || !is_int($summary['aggregate_templates'] ?? null) || $summary['aggregate_templates'] < 0

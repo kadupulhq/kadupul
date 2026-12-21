@@ -19,10 +19,27 @@ final class CdefRevision
     public static function of(array $parent, array $items): string
     {
         return hash('sha256', json_encode([
-            (int) $parent['id'], (string) $parent['hash'], (int) $parent['system'], (string) $parent['name'],
+            self::intValue($parent['id'] ?? null),
+            self::stringValue($parent['hash'] ?? null),
+            self::intValue($parent['system'] ?? null),
+            self::stringValue($parent['name'] ?? null),
             array_map(static fn(array $item): array => [
-                (int) $item['id'], (string) $item['hash'], (int) $item['sequence'], (int) $item['type'], (string) $item['value'],
+                self::intValue($item['id'] ?? null),
+                self::stringValue($item['hash'] ?? null),
+                self::intValue($item['sequence'] ?? null),
+                self::intValue($item['type'] ?? null),
+                self::stringValue($item['value'] ?? null),
             ], $items),
         ], JSON_THROW_ON_ERROR));
+    }
+
+    private static function intValue(mixed $value): int
+    {
+        return is_scalar($value) ? (int) $value : 0;
+    }
+
+    private static function stringValue(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 }

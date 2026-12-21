@@ -19,7 +19,7 @@ final readonly class DeviceBulkSnmpChange
      * Validates a partial SNMP change to apply to many devices.
      * Credential fields must be empty unless $fields['keep_credentials'] is false.
      *
-     * @param array $fields Selected SNMP settings plus a boolean "keep_credentials".
+     * @param array<string, mixed> $fields Selected SNMP settings plus a boolean "keep_credentials".
      * @throws \InvalidArgumentException When no supported setting is selected or a value is invalid.
      */
     public function __construct(#[\SensitiveParameter] array $fields)
@@ -46,10 +46,19 @@ final readonly class DeviceBulkSnmpChange
                 }
             }
         }
-        $this->fields = ['keep_credentials' => $keep] + $fields;
+        $selected = ['keep_credentials' => $keep];
+        foreach ($fields as $key => $value) {
+            if (is_string($value)) {
+                $selected[$key] = $value;
+            }
+        }
+        $this->fields = $selected;
     }
 
-    /** @return array<string, string> */
+    /**
+     * @param array<string, mixed> $stored
+     * @return array<string, string>
+     */
     public function resolve(#[\SensitiveParameter] array $stored): array
     {
         $defaults = DeviceSnmpConfiguration::PUBLIC_DEFAULTS + DeviceSnmpConfiguration::CREDENTIAL_DEFAULTS;
@@ -58,7 +67,7 @@ final readonly class DeviceBulkSnmpChange
         }
         $selected = $this->fields;
         unset($selected['keep_credentials']);
-        if ($this->fields['keep_credentials']) {
+        if ($this->fields['keep_credentials'] === true) {
             $selected = array_diff_key($selected, DeviceSnmpConfiguration::CREDENTIAL_DEFAULTS);
         }
         return (new DeviceSnmpConfiguration(array_replace($stored, $selected)))->fields;

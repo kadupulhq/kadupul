@@ -56,8 +56,12 @@ final readonly class DoctrineDeviceCreationCatalog implements DeviceCreationCata
             [ArrayParameterType::STRING],
         );
         foreach ($settings as $name => $value) {
-            if ($value !== '' || in_array($name, ['default_template', 'default_site', 'default_poller'], true)) {
-                $defaults[$mapping[$name]] = (string) $value;
+            if (!is_string($name) || !isset($mapping[$name])) {
+                continue;
+            }
+            $text = is_scalar($value) ? (string) $value : '';
+            if ($text !== '' || in_array($name, ['default_template', 'default_site', 'default_poller'], true)) {
+                $defaults[$mapping[$name]] = $text;
             }
         }
 
@@ -69,7 +73,7 @@ final readonly class DoctrineDeviceCreationCatalog implements DeviceCreationCata
         $pollers = $this->database->fetchAllKeyValue("SELECT id, name FROM poller WHERE id > 0 AND disabled = '' ORDER BY name, id");
         foreach (['host_template_id' => $templates, 'site_id' => $sites, 'poller_id' => $pollers] as $field => $choices) {
             $id = (int) $defaults[$field];
-            $defaults[$field] = isset($choices[$id]) ? $id : ($field === 'poller_id' ? (int) (array_key_first($pollers) ?? 1) : 0);
+            $defaults[$field] = isset($choices[$id]) ? $id : ($field === 'poller_id' ? (array_key_first($pollers) ?? 1) : 0);
         }
 
         return new DeviceCreationChoices($defaults, $templates, $sites, $pollers);

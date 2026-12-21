@@ -23,37 +23,48 @@ final class PaletteCsv
         }
         self::assertSyntax($csv);
         $stream = fopen('php://temp', 'w+');
+        if ($stream === false) {
+            throw new \RuntimeException('Unable to open temporary CSV stream.');
+        }
         try {
             fwrite($stream, $csv);
             rewind($stream);
-            $headers = fgetcsv($stream, null, ',', '"', '');
-            $literal = is_array($headers) && count($headers) === 3 && in_array(self::LITERAL_MARKER, $headers, true);
+            $rawHeaders = fgetcsv($stream, null, ',', '"', '');
+            $headers = is_array($rawHeaders) ? self::strings($rawHeaders) : null;
+            $literal = $headers !== null && count($headers) === 3 && in_array(self::LITERAL_MARKER, $headers, true);
             $expected = $literal ? ['name', 'hex', self::LITERAL_MARKER] : ['name', 'hex'];
-            if (!is_array($headers) || count($headers) !== count($expected) || count(array_unique($headers)) !== count($expected) || array_diff($headers, $expected) !== []) {
+            if ($headers === null || count($headers) !== count($expected) || count(array_unique($headers)) !== count($expected) || array_diff($headers, $expected) !== []) {
                 throw new \InvalidArgumentException('CSV requires name and hex columns, with only the supported literal-text marker.');
             }
             $rows = [];
             $hexes = [];
-            while (($values = fgetcsv($stream, null, ',', '"', '')) !== false) {
-                if (count($values) !== count($expected) || !array_all($values, static fn(mixed $value): bool => is_string($value))) {
+            while (($rawValues = fgetcsv($stream, null, ',', '"', '')) !== false) {
+                $values = self::strings($rawValues);
+                if ($values === null || count($values) !== count($expected)) {
                     throw new \InvalidArgumentException('CSV contains an invalid row.');
                 }
                 $row = array_combine($headers, $values);
+                $name = $row['name'] ?? '';
+                $hex = $row['hex'] ?? '';
                 if ($literal) {
-                    if ($row[self::LITERAL_MARKER] !== '1' || !str_starts_with($row['name'], "'") || !str_starts_with($row['hex'], "'")) {
+                    if (($row[self::LITERAL_MARKER] ?? '') !== '1' || !str_starts_with($name, "'") || !str_starts_with($hex, "'")) {
                         throw new \InvalidArgumentException('CSV contains an invalid literal-text marker.');
                     }
-                    $row['name'] = substr($row['name'], 1);
-                    $row['hex'] = substr($row['hex'], 1);
+                    $name = substr($name, 1);
+                    $hex = substr($hex, 1);
                     unset($row[self::LITERAL_MARKER]);
                 }
-                PaletteColor::validate($row['name'], $row['hex']);
-                $key = strtolower($row['hex']);
+                $row['name'] = $name;
+                $row['hex'] = $hex;
+                PaletteColor::validate($name, $hex);
+                $key = strtolower($hex);
                 if (isset($hexes[$key])) {
                     throw new \InvalidArgumentException('CSV contains a duplicate hex value.');
                 }
                 $hexes[$key] = true;
-                $rows[] = $row;
+                /** @var array{name: string, hex: string} $entry */
+                $entry = $row;
+                $rows[] = $entry;
                 if (count($rows) > self::MAX_ROWS) {
                     throw new \InvalidArgumentException('CSV may contain at most 5000 colors.');
                 }
@@ -65,6 +76,21 @@ final class PaletteCsv
         } finally {
             fclose($stream);
         }
+    }
+    /**
+     * @param list<string|null> $values
+     * @return list<string>|null
+     */
+    private static function strings(array $values): ?array
+    {
+        $strings = [];
+        foreach ($values as $value) {
+            if (!is_string($value)) {
+                return null;
+            }
+            $strings[] = $value;
+        }
+        return $strings;
     }
     private static function assertSyntax(string $csv): void
     {
@@ -99,6 +125,9 @@ final class PaletteCsv
     public static function export(array $colors): string
     {
         $stream = fopen('php://temp', 'w+');
+        if ($stream === false) {
+            throw new \RuntimeException('Unable to open temporary CSV stream.');
+        }
         try {
             fputcsv($stream, ['name', 'hex', self::LITERAL_MARKER], ',', '"', '', "\r\n");
             foreach ($colors as $color) {
@@ -108,7 +137,11 @@ final class PaletteCsv
                 fputcsv($stream, ["'" . $color->name, "'" . $color->hex, '1'], ',', '"', '', "\r\n");
             }
             rewind($stream);
-            return stream_get_contents($stream);
+            $contents = stream_get_contents($stream);
+            if ($contents === false) {
+                throw new \RuntimeException('Unable to read temporary CSV stream.');
+            }
+            return $contents;
         } finally {
             fclose($stream);
         }

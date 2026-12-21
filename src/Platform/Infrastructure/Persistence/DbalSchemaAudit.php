@@ -31,9 +31,6 @@ final readonly class DbalSchemaAudit implements SchemaAudit
     private const string VERSION = 'SELECT cacti FROM version';
     private const string PLUGIN_TABLE = 'plugin_db_changes';
     private const string PLUGIN_CHANGES = 'SELECT `table`, `column`, method FROM plugin_db_changes WHERE method IN (?, ?)';
-    /** The SHOW COLUMNS and SHOW INDEXES fields the audit compares, prints or imports. */
-    private const array COLUMN_FIELDS = ['Field', 'Type', 'Collation', 'Null', 'Key', 'Default', 'Extra'];
-    private const array INDEX_FIELDS = ['Table', 'Non_unique', 'Key_name', 'Seq_in_index', 'Column_name', 'Collation', 'Cardinality', 'Sub_part', 'Packed', 'Null', 'Index_type', 'Comment'];
 
     public function __construct(private MaintenanceConnections $connections, private InstallationVersion $version) {}
 
@@ -48,7 +45,7 @@ final readonly class DbalSchemaAudit implements SchemaAudit
     {
         $version = $this->connections->for($target)->fetchOne(self::VERSION);
 
-        return $version === false || $version === null ? '' : (string) $version;
+        return is_scalar($version) && $version !== false ? (string) $version : '';
     }
 
     #[\Override]
@@ -139,7 +136,7 @@ final readonly class DbalSchemaAudit implements SchemaAudit
                 $part = array_find($parts, static fn(array $part): bool => (int) $part['Seq_in_index'] === $position + 1);
                 if ($part === null || $part['Column_name'] !== $column
                     || (int) $part['Non_unique'] !== ($clause->unique || $clause->primary ? 0 : 1)
-                    || strtoupper((string) $part['Index_type']) !== $clause->using->value
+                    || strtoupper($part['Index_type']) !== $clause->using->value
                     || $part['Sub_part'] !== null || !in_array($part['Collation'], [null, 'A'], true)) {
                     return false;
                 }
@@ -155,28 +152,64 @@ final readonly class DbalSchemaAudit implements SchemaAudit
         return new LiveTable(
             $name,
             $status,
-            array_map(static fn(array $row): array => self::fields($row, self::COLUMN_FIELDS), $db->fetchAllAssociative('SHOW FULL COLUMNS FROM ' . $quoted)),
-            array_map(static fn(array $row): array => self::fields($row, self::INDEX_FIELDS), $db->fetchAllAssociative('SHOW INDEXES FROM ' . $quoted)),
+            array_map(self::columnRow(...), $db->fetchAllAssociative('SHOW FULL COLUMNS FROM ' . $quoted)),
+            array_map(self::indexRow(...), $db->fetchAllAssociative('SHOW INDEXES FROM ' . $quoted)),
         );
     }
 
     /**
-     * The fields as strings, NULL kept. PDO returns some as integers; the
-     * script compared them loosely and printed them, where both read alike.
-     *
      * @param array<string, mixed> $row
-     * @param list<string> $fields
-     * @return array<string, ?string>
+     * @return array{Field: string, Type: string, Collation: ?string, Null: string, Key: string, Default: ?string, Extra: string}
      */
-    private static function fields(array $row, array $fields): array
+    private static function columnRow(array $row): array
     {
-        $kept = [];
-        foreach ($fields as $field) {
-            $value = $row[$field] ?? null;
-            $kept[$field] = $value === null ? null : (string) $value;
-        }
+        return [
+            'Field' => self::str($row, 'Field'),
+            'Type' => self::str($row, 'Type'),
+            'Collation' => self::nullableStr($row, 'Collation'),
+            'Null' => self::str($row, 'Null'),
+            'Key' => self::str($row, 'Key'),
+            'Default' => self::nullableStr($row, 'Default'),
+            'Extra' => self::str($row, 'Extra'),
+        ];
+    }
 
-        return $kept;
+    /**
+     * @param array<string, mixed> $row
+     * @return array{Table: string, Non_unique: string, Key_name: string, Seq_in_index: string, Column_name: string, Collation: ?string, Cardinality: ?string, Sub_part: ?string, Packed: ?string, Null: string, Index_type: string, Comment: string}
+     */
+    private static function indexRow(array $row): array
+    {
+        return [
+            'Table' => self::str($row, 'Table'),
+            'Non_unique' => self::str($row, 'Non_unique'),
+            'Key_name' => self::str($row, 'Key_name'),
+            'Seq_in_index' => self::str($row, 'Seq_in_index'),
+            'Column_name' => self::str($row, 'Column_name'),
+            'Collation' => self::nullableStr($row, 'Collation'),
+            'Cardinality' => self::nullableStr($row, 'Cardinality'),
+            'Sub_part' => self::nullableStr($row, 'Sub_part'),
+            'Packed' => self::nullableStr($row, 'Packed'),
+            'Null' => self::str($row, 'Null'),
+            'Index_type' => self::str($row, 'Index_type'),
+            'Comment' => self::str($row, 'Comment'),
+        ];
+    }
+
+    /** @param array<string, mixed> $row */
+    private static function str(array $row, string $field): string
+    {
+        $value = $row[$field] ?? null;
+
+        return is_scalar($value) ? (string) $value : '';
+    }
+
+    /** @param array<string, mixed> $row */
+    private static function nullableStr(array $row, string $field): ?string
+    {
+        $value = $row[$field] ?? null;
+
+        return $value === null || !is_scalar($value) ? null : (string) $value;
     }
 
     private static function plugins(Connection $db, TableCatalog $catalog): PluginSchemaChanges
@@ -190,9 +223,9 @@ final readonly class DbalSchemaAudit implements SchemaAudit
         $columns = [];
         foreach ($db->fetchAllAssociative(self::PLUGIN_CHANGES, ['create', 'addcolumn']) as $row) {
             if ($row['method'] === 'create') {
-                $tables[] = (string) $row['table'];
+                $tables[] = self::str($row, 'table');
             } else {
-                $columns[] = [(string) $row['table'], (string) $row['column']];
+                $columns[] = [self::str($row, 'table'), self::str($row, 'column')];
             }
         }
 

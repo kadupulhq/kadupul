@@ -34,7 +34,10 @@ final readonly class DoctrineDeviceSites implements DeviceSites
             ORDER BY s.name ASC, s.id ASC");
         $sites = [];
         foreach ($rows as $row) {
-            $sites[] = new DeviceSite((int) $row['id'], $row['name']);
+            $sites[] = new DeviceSite(
+                is_scalar($row['id'] ?? null) ? (int) $row['id'] : 0,
+                is_scalar($row['name'] ?? null) ? (string) $row['name'] : '',
+            );
         }
 
         return $sites;

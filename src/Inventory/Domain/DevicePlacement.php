@@ -25,7 +25,7 @@ final readonly class DevicePlacement
      */
     public function __construct(public string $kind, public string $destination, public int $timespan = 0, public int $alignment = 0)
     {
-        if (!in_array($kind, ['tree', 'report'], true) || !preg_match($kind === 'tree' ? '/^[1-9][0-9]{0,9}:(0|[1-9][0-9]{0,9})$/' : '/^[1-9][0-9]{0,9}$/', $destination)) {
+        if (!in_array($kind, ['tree', 'report'], true) || preg_match($kind === 'tree' ? '/^[1-9][0-9]{0,9}:(0|[1-9][0-9]{0,9})$/' : '/^[1-9][0-9]{0,9}$/', $destination) !== 1) {
             throw new \InvalidArgumentException('Select a valid placement destination.');
         }
         $parts = explode(':', $destination);

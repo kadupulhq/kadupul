@@ -46,7 +46,7 @@ interface DataSourceProfileStore
      * stored value, as an omitted legacy field did. A profile used by data
      * sources refuses a changed step, factor or function list.
      *
-     * @param list<int> $functions
+     * @param array<array-key, mixed> $functions
      * @return array{id: int, retune: bool} retune is true when existing RRDfiles keep their old heartbeat
      */
     public function save(int $actorId, ?int $id, string $name, ?int $step, ?int $heartbeat, ?string $xFilesFactor, array $functions, bool $makeDefault, ?string $revision): array;
@@ -57,14 +57,14 @@ interface DataSourceProfileStore
     public function deleteArchive(int $actorId, int $profileId, int $archiveId, string $revision): void;
 
     /**
-     * @param list<int> $ids
-     * @param array<int, string> $revisions
+     * @param array<array-key, mixed> $ids
+     * @param array<int|string, mixed> $revisions
      */
     public function duplicate(int $actorId, array $ids, array $revisions, string $titleFormat): void;
 
     /**
-     * @param list<int> $ids
-     * @param array<int, string> $revisions
+     * @param array<array-key, mixed> $ids
+     * @param array<int|string, mixed> $revisions
      */
     public function delete(int $actorId, array $ids, array $revisions): void;
 }

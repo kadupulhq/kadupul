@@ -22,7 +22,7 @@ final readonly class PrepareDeviceCollectorAssignment
     /**
      * Returns the assignment and the collectors.
      *
-     * @return array The assignment (null when the device does not exist or is not visible) and the collectors keyed by id (empty when the device is null).
+     * @return array{device: ?\Kadupul\Inventory\Domain\DeviceCollectorAssignment, collectors: array<int, string>} The assignment (null when the device does not exist or is not visible) and the collectors keyed by id (empty when the device is null).
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices.
      */
     public function __invoke(int $id): array

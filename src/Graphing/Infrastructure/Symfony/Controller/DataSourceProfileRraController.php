@@ -80,11 +80,11 @@ final class DataSourceProfileRraController
         $level = $archive === null ? null : ($archive->steps === 1 ? 1 : $archive->steps * $profile->step);
         $levels = self::levels($profile, $archive);
         $form = $forms->create(DataSourceProfileRraType::class, [
-            'name' => $archive?->name ?? $translator->trans('New Profile RRA', [], 'data_source_profile'),
+            'name' => $archive === null ? $translator->trans('New Profile RRA', [], 'data_source_profile') : $archive->name,
             'steps' => $level ?? $levels[0] ?? null,
-            'rows' => (string) ($archive?->rows ?? 600),
-            'timespan' => $archive?->timespan ?? DataSourceProfileRra::TIMESPANS[0],
-            'revision' => $archive?->revision ?? '',
+            'rows' => (string) ($archive === null ? 600 : $archive->rows),
+            'timespan' => $archive === null ? DataSourceProfileRra::TIMESPANS[0] : $archive->timespan,
+            'revision' => $archive === null ? '' : $archive->revision,
         ], [
             'action' => $archive === null
                 ? $urls->generate('data_source_profile_rra_create', ['id' => $profile->id])
@@ -111,11 +111,11 @@ final class DataSourceProfileRraController
                         $actorId,
                         $profile->id,
                         $archive?->id,
-                        (string) $data['name'],
-                        is_int($data['steps']) ? $data['steps'] : null,
-                        $rows === null ? null : (int) $rows,
-                        is_int($data['timespan']) ? $data['timespan'] : ($archive?->timespan ?? DataSourceProfileRra::TIMESPANS[0]),
-                        $archive?->revision === null ? null : (string) $data['revision'],
+                        is_string($data['name'] ?? null) ? $data['name'] : '',
+                        is_int($data['steps'] ?? null) ? $data['steps'] : null,
+                        is_string($rows) ? (int) $rows : null,
+                        is_int($data['timespan'] ?? null) ? $data['timespan'] : ($archive === null ? DataSourceProfileRra::TIMESPANS[0] : $archive->timespan),
+                        $archive === null ? null : (is_string($data['revision'] ?? null) ? $data['revision'] : ''),
                     );
                     return new RedirectResponse($urls->generate('data_source_profile_edit', ['id' => $profile->id, 'saved' => 1]), 303, self::HEADERS);
                 } catch (DataSourceProfileAccessDenied $error) {
@@ -162,7 +162,8 @@ final class DataSourceProfileRraController
         $status = $request->isMethod('POST') ? 422 : 200;
         if ($form->isSubmitted() && $form->isValid()) {
             try {
-                $store->deleteArchive($actor->id, $id, $rraId, (string) $form->get('revision')->getData());
+                $revisionData = $form->get('revision')->getData();
+                $store->deleteArchive($actor->id, $id, $rraId, is_string($revisionData) ? $revisionData : '');
                 return new RedirectResponse($urls->generate('data_source_profile_edit', ['id' => $id, 'saved' => 1]), 303, self::HEADERS);
             } catch (DataSourceProfileAccessDenied $error) {
                 return $this->denied($error, $translator);
@@ -183,7 +184,7 @@ final class DataSourceProfileRraController
 
     private static function archive(?DataSourceProfile $profile, int $rraId): ?DataSourceProfileRra
     {
-        return array_find($profile?->archives ?? [], static fn(DataSourceProfileRra $archive): bool => $archive->id === $rraId);
+        return array_find($profile === null ? [] : $profile->archives, static fn(DataSourceProfileRra $archive): bool => $archive->id === $rraId);
     }
 
     /**
@@ -199,7 +200,9 @@ final class DataSourceProfileRraController
         if ($archive?->steps === 1 || ($archive === null && $first === null)) {
             return [1];
         }
-        $floor = $archive === null ? max(array_map(static fn(DataSourceProfileRra $candidate): int => $candidate->steps, $profile->archives)) * $profile->step : $profile->step;
+        $floor = $archive === null && $profile->archives !== []
+            ? max(array_map(static fn(DataSourceProfileRra $candidate): int => $candidate->steps, $profile->archives)) * $profile->step
+            : $profile->step;
         return array_values(array_filter(DataSourceProfileRra::AGGREGATION_LEVELS, static fn(int $level): bool => $level > $floor));
     }
 

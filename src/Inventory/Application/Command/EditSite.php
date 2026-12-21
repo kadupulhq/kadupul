@@ -26,7 +26,7 @@ final readonly class EditSite
      *
      * @param int $id Site id.
      * @param string $revision Token from the site when the form was loaded.
-     * @param array|null $fields Address and map fields to replace; null keeps the current ones.
+     * @param array<string, mixed>|null $fields Address and map fields to replace; null keeps the current ones.
      * @throws SiteNotFound When the site does not exist.
      * @throws \Kadupul\Inventory\Domain\SiteEditConflict When the site changed since $revision was issued.
      * @throws \InvalidArgumentException When a value is invalid.

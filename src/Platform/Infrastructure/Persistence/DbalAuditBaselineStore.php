@@ -215,11 +215,11 @@ final readonly class DbalAuditBaselineStore implements AuditBaselineStore
         $columns = [];
         $indexes = [];
         foreach ($catalog->tables() as $table) {
-            foreach (array_values($table->columns) as $sequence => $column) {
+            foreach ($table->columns as $sequence => $column) {
                 $columns[] = new BaselineColumn($table->name, $sequence + 1, $column['Field'], $column['Type'], $column['Null'], $column['Key'], $column['Default'], $column['Extra'], $column['Collation'] ?? null);
             }
             foreach ($table->indexes as $index) {
-                $indexes[] = new BaselineIndex($table->name, $index['Non_unique'] === null ? null : (int) $index['Non_unique'], $index['Key_name'], (int) $index['Seq_in_index'], $index['Column_name'], $index['Collation'], $index['Cardinality'] === null ? null : (int) $index['Cardinality'], $index['Sub_part'] === null ? null : (string) $index['Sub_part'], $index['Packed'], $index['Null'], $index['Index_type'], $index['Comment']);
+                $indexes[] = new BaselineIndex($table->name, (int) $index['Non_unique'], $index['Key_name'], (int) $index['Seq_in_index'], $index['Column_name'], $index['Collation'], $index['Cardinality'] === null ? null : (int) $index['Cardinality'], $index['Sub_part'], $index['Packed'], $index['Null'], $index['Index_type'], $index['Comment']);
             }
         }
 
@@ -240,7 +240,7 @@ final readonly class DbalAuditBaselineStore implements AuditBaselineStore
         if ($path === null || $credentials === null) {
             return false;
         }
-        $database = (string) $credentials['database'];
+        $database = self::stringCredential($credentials['database'] ?? null);
         $binary = $this->dumpBinary();
         // db_dump_data()'s options, aimed at the configured server rather than
         // the client's default. The password travels in MYSQL_PWD, as
@@ -249,9 +249,9 @@ final readonly class DbalAuditBaselineStore implements AuditBaselineStore
         // arguments are not. --user= and "--" keep a name that starts with
         // "-" from being read as another option.
         $process = new Process(
-            [$binary, '--extended-insert=FALSE', ...self::connectionOptions($credentials), '--user=' . (string) $credentials['username'], '--', $database, ...self::TABLES],
+            [$binary, '--extended-insert=FALSE', ...self::connectionOptions($credentials), '--user=' . self::stringCredential($credentials['username'] ?? null), '--', $database, ...self::TABLES],
             $this->projectDir,
-            self::dumpEnvironment((string) $credentials['password']),
+            self::dumpEnvironment(self::stringCredential($credentials['password'] ?? null)),
             null,
             $this->dumpTimeout,
         );
@@ -315,11 +315,11 @@ final readonly class DbalAuditBaselineStore implements AuditBaselineStore
      */
     private static function connectionOptions(#[\SensitiveParameter] array $credentials): array
     {
-        $options = ['--host=' . (string) $credentials['host'], '--port=' . (string) $credentials['port']];
+        $options = ['--host=' . self::stringCredential($credentials['host'] ?? null), '--port=' . self::stringCredential($credentials['port'] ?? null)];
         // The same test DatabaseTls::options() applies to the connection.
-        if ($credentials['ssl']) {
+        if (!\in_array($credentials['ssl'] ?? false, [false, 0, 0.0, '', '0', null, []], true)) {
             foreach (['ssl_ca' => '--ssl-ca=', 'ssl_cert' => '--ssl-cert=', 'ssl_key' => '--ssl-key='] as $key => $option) {
-                $file = (string) ($credentials[$key] ?? '');
+                $file = self::stringCredential($credentials[$key] ?? '');
                 if ($file !== '') {
                     $options[] = $option . $file;
                 }
@@ -327,6 +327,11 @@ final readonly class DbalAuditBaselineStore implements AuditBaselineStore
         }
 
         return $options;
+    }
+
+    private static function stringCredential(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 
     /**

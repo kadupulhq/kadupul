@@ -20,7 +20,14 @@ final class PermissionFilter
      */
     public static function render(array $rowChoices, string $page, string $action, string $tab, string $title, string $row_label, string $associated_label, string $template_field, string $go_label, string $clear_label, bool $apply_form_argument = false, bool $clear_form_argument = false): void
     {
-        $id = (int) get_request_var('id');
+        $rawId = get_request_var('id');
+        $id = is_scalar($rawId) ? (int) $rawId : 0;
+        $charset = ini_get('default_charset');
+        $encoding = $charset !== false && $charset !== '' ? $charset : 'UTF-8';
+        $selectedTemplate = $template_field === '' ? '' : self::scalarString(get_request_var($template_field));
+        $selectedRows = self::scalarString(get_request_var('rows'));
+        $associated = get_request_var('associated');
+        $isAssociated = $associated === true || $associated === 'true' || $associated === 'on';
         $url = $page . '?action=' . $action . '&tab=' . $tab . '&id=' . $id;
         $json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
         $change_selector = '#rows' . ($template_field === '' ? '' : ', #' . $template_field);
@@ -58,12 +65,12 @@ final class PermissionFilter
     <form id='forms' action='<?php print html_escape($page); ?>'>
     <table class='filterTable' role='presentation'><tr>
         <td><label for='filter'><?php print __('Search'); ?></label></td>
-        <td><input type='text' class='ui-state-default ui-corner-all' id='filter' size='25' value='<?php print htmlspecialchars((string) html_escape_request_var('filter'), ENT_QUOTES | ENT_HTML5, ini_get('default_charset') ?: 'UTF-8', false); ?>'></td>
+        <td><input type='text' class='ui-state-default ui-corner-all' id='filter' size='25' value='<?php print htmlspecialchars(html_escape_request_var('filter'), ENT_QUOTES | ENT_HTML5, $encoding, false); ?>'></td>
         <?php if ($template_field !== '') { ?>
         <td><label for='<?php print html_escape($template_field); ?>'><?php print __('Template'); ?></label></td>
         <td><select id='<?php print html_escape($template_field); ?>'>
-            <option value='-1'<?php print get_request_var($template_field) == '-1' ? ' selected' : ''; ?>><?php print __('Any'); ?></option>
-            <option value='0'<?php print get_request_var($template_field) == '0' ? ' selected' : ''; ?>><?php print __('None'); ?></option>
+            <option value='-1'<?php print $selectedTemplate === '-1' ? ' selected' : ''; ?>><?php print __('Any'); ?></option>
+            <option value='0'<?php print $selectedTemplate === '0' ? ' selected' : ''; ?>><?php print __('None'); ?></option>
             <?php
                 $templates = $template_field === 'graph_template_id'
                     ? db_fetch_assoc('SELECT DISTINCT gt.id, gt.name
@@ -72,27 +79,33 @@ final class PermissionFilter
                     ON gl.graph_template_id = gt.id
                     ORDER BY name')
                     : db_fetch_assoc('SELECT id, name FROM host_template ORDER BY name');
-            foreach ($templates ?: array() as $template) {
-                print "<option value='" . html_escape($template['id']) . "'";
-                print get_request_var($template_field) == $template['id'] ? ' selected' : '';
-                print '>' . html_escape($template['name']) . '</option>';
+            if (is_array($templates)) {
+                foreach ($templates as $template) {
+                    if (!is_array($template)) {
+                        continue;
+                    }
+                    $templateId = self::scalarString($template['id'] ?? null);
+                    print "<option value='" . html_escape($template['id'] ?? '') . "'";
+                    print $selectedTemplate !== '' && $selectedTemplate === $templateId ? ' selected' : '';
+                    print '>' . html_escape($template['name'] ?? '') . '</option>';
+                }
             }
             ?>
         </select></td>
         <?php } ?>
         <td><label for='rows'><?php print $row_label; ?></label></td>
         <td><select id='rows'>
-            <option value='-1'<?php print get_request_var('rows') == '-1' ? ' selected' : ''; ?>><?php print __('Default'); ?></option>
+            <option value='-1'<?php print $selectedRows === '-1' ? ' selected' : ''; ?>><?php print __('Default'); ?></option>
             <?php
             foreach ($rowChoices as $key => $value) {
                 print "<option value='" . html_escape($key) . "'";
-                print get_request_var('rows') == $key ? ' selected' : '';
+                print $selectedRows !== '' && $selectedRows === (string) $key ? ' selected' : '';
                 print '>' . html_escape($value) . '</option>';
             }
         ?>
         </select></td>
         <td><span>
-            <input type='checkbox' id='associated' <?php print get_request_var('associated') == 'true' || get_request_var('associated') == 'on' ? 'checked' : ''; ?>>
+            <input type='checkbox' id='associated' <?php print $isAssociated ? 'checked' : ''; ?>>
             <label for='associated'><?php print $associated_label; ?></label>
         </span></td>
         <td><span>
@@ -106,5 +119,10 @@ final class PermissionFilter
     </form></td></tr>
     <?php
         html_end_box();
+    }
+
+    private static function scalarString(mixed $value): string
+    {
+        return is_int($value) || is_string($value) ? (string) $value : '';
     }
 }

@@ -52,11 +52,11 @@ final class InstalledFontFamilies
         // that disambiguates a family whose last word is a style name.
         $familyList = trim($description);
         $familyList = preg_replace('/\\s+@\\S+$/', '', $familyList) ?? $familyList;
-        if (preg_match('/(?:^|\\s)([+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)(px)?$/', $familyList, $size)
+        if (preg_match('/(?:^|\\s)([+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)(px)?$/', $familyList, $size) === 1
             && (float) $size[1] >= 0 && (float) $size[1] <= 1000000) {
             $familyList = substr($familyList, 0, -strlen($size[0]));
         }
-        while (preg_match('/(?:^|\\s)([^\\s,]+)$/', rtrim($familyList), $word) && self::isStyle($word[1])) {
+        while (preg_match('/(?:^|\\s)([^\\s,]+)$/', rtrim($familyList), $word) === 1 && self::isStyle($word[1])) {
             $familyList = substr(rtrim($familyList), 0, -strlen($word[0]));
         }
         foreach (explode(',', rtrim($familyList, " ,")) as $family) {
@@ -92,7 +92,8 @@ final class InstalledFontFamilies
         }
 
         $families = array();
-        foreach (preg_split('/\R/', $process->getOutput(), -1, PREG_SPLIT_NO_EMPTY) ?: array() as $line) {
+        $lines = preg_split('/\R/', $process->getOutput(), -1, PREG_SPLIT_NO_EMPTY);
+        foreach ($lines === false ? array() : $lines as $line) {
             // A family with more than one name lists them all, separated by commas.
             // fontconfig puts a backslash before special characters inside a name,
             // so only an unescaped comma separates two names.
@@ -121,7 +122,7 @@ final class InstalledFontFamilies
         if ($word === 'Normal' || strcasecmp($word, 'normal') === 0) {
             return true;
         }
-        if (preg_match('/^(weight|style|stretch|variant|gravity)=(.+)$/', $word, $field)) {
+        if (preg_match('/^(weight|style|stretch|variant|gravity)=(.+)$/', $word, $field) === 1) {
             // Named numeric fields are nonnegative signed 32-bit integers in Pango.
             if (preg_match('/^[+-]?[0-9]+$/', $field[2]) === 1 && (float) $field[2] >= 0 && (float) $field[2] <= 2147483647) {
                 return true;

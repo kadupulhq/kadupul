@@ -30,7 +30,7 @@ final class LegacyCli
         $output ??= new ConsoleOutput(OutputInterface::VERBOSITY_NORMAL, false);
         $deprecation = !$injected && $output instanceof ConsoleOutputInterface ? $output->getErrorOutput() : $output;
         if (getenv('KADUPUL_CLI_QUIET_DEPRECATION') !== '1') {
-            $deprecation->writeln('NOTE: ' . basename((string) ($argv[0] ?? 'script')) . ' is deprecated; use bin/console ' . $command . '.', OutputInterface::OUTPUT_RAW);
+            $deprecation->writeln('NOTE: ' . basename($argv[0] ?? 'script') . ' is deprecated; use bin/console ' . $command . '.', OutputInterface::OUTPUT_RAW);
         }
         $arguments = new $map();
         try {
@@ -66,7 +66,7 @@ final class LegacyCli
         $defaultTime = -1;
         $memoryLimit = ini_get('memory_limit');
         $executionTime = ini_get('max_execution_time');
-        if ($memoryLimit != $defaultLimit) {
+        if (($memoryLimit <=> $defaultLimit) !== 0) {
             ini_set('memory_limit', $defaultLimit);
         }
         if ($executionTime < $defaultTime && $executionTime >= 0) {

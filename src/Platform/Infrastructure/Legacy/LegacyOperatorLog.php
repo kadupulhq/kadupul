@@ -70,7 +70,7 @@ final readonly class LegacyOperatorLog
                 return null;
             }
 
-            return $found === false ? null : (string) $found;
+            return $found === false || !is_scalar($found) ? null : (string) $found;
         };
         $value = static fn(string $name, string $default): string => $row($name) ?? $default;
         if ($level !== null && !self::loudEnough($level, $value('log_verbosity', '2'))) {
@@ -128,7 +128,7 @@ final readonly class LegacyOperatorLog
     {
         $character = isset(self::SEPARATOR[$separator]) ? self::SEPARATOR[$separator] : self::SEPARATOR[1];
         foreach (self::DATE as $code => $layout) {
-            if ($format == $code) {
+            if (($format <=> $code) === 0) {
                 return sprintf($layout, $character) . ' H:i:s';
             }
         }
@@ -147,8 +147,8 @@ final readonly class LegacyOperatorLog
     public static function loudEnough(int $level, string $verbosity): bool
     {
         // POLLER_VERBOSITY_DEVDBG (6) passes its own level and LOW (2) and below.
-        if ($verbosity == 6) {
-            return $level == 6 || $level <= 2;
+        if (($verbosity <=> 6) === 0) {
+            return $level === 6 || $level <= 2;
         }
 
         return !($level > $verbosity);

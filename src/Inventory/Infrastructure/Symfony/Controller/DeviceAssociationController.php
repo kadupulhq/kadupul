@@ -62,10 +62,26 @@ final class DeviceAssociationController
             if ($form->isValid()) {
                 $data = $form->getData();
                 try {
-                    if ($kind === 'query' && !is_int($data['reindex'])) {
+                    $reindex = 0;
+                    if ($kind === 'query') {
+                        if (!is_int($data['reindex'] ?? null)) {
+                            throw new \InvalidArgumentException('Select a valid association change.');
+                        }
+                        $reindex = $data['reindex'];
+                    }
+                    if (!is_int($data['target'] ?? null)) {
                         throw new \InvalidArgumentException('Select a valid association change.');
                     }
-                    $assign($id, new \Kadupul\Inventory\Domain\DeviceAssociationChange($kind, (string) $data['operation'], $data['target'], $data['reindex'] ?? 0), (string) $data['revision']);
+                    $assign(
+                        $id,
+                        new \Kadupul\Inventory\Domain\DeviceAssociationChange(
+                            $kind,
+                            is_scalar($data['operation'] ?? null) ? (string) $data['operation'] : '',
+                            $data['target'],
+                            $reindex,
+                        ),
+                        is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '',
+                    );
                     return new RedirectResponse($urls->generate('inventory_device_associations', $editParameters + ['saved' => 1]), 303, $headers);
                 } catch (\RuntimeException|\InvalidArgumentException $error) {
                     $status = $failures->apply($form, $error, $status);

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -18,7 +20,11 @@ final class DeviceWriteAuthorization
      */
     public function allows(PDO $connection, int $actorId): bool
     {
-        $policy = $connection->query("SELECT name, value FROM settings WHERE name IN ('auth_method', 'guest_user') LOCK IN SHARE MODE")->fetchAll(PDO::FETCH_KEY_PAIR);
+        $settingsQuery = $connection->query("SELECT name, value FROM settings WHERE name IN ('auth_method', 'guest_user') LOCK IN SHARE MODE");
+        if ($settingsQuery === false) {
+            return false;
+        }
+        $policy = $settingsQuery->fetchAll(PDO::FETCH_KEY_PAIR);
         $query = $connection->prepare('SELECT id, username, enabled, locked FROM user_auth WHERE id = ? FOR UPDATE');
         $query->execute([$actorId]);
         $actor = $query->fetch(PDO::FETCH_ASSOC);
@@ -35,10 +41,13 @@ final class DeviceWriteAuthorization
             $query->execute([$actorId, $realm]);
             return $query->fetchColumn() !== false;
         };
-        $guest = $policy['guest_user'] ?? '0';
-        return !(!$actor || $actor['enabled'] !== 'on' || $actor['locked'] === 'on'
-        || !in_array((int) ($policy['auth_method'] ?? 1), [1, 2, 3, 4], true)
-        || (int) $guest === $actorId || $guest === $actor['username']
-        || !$hasRealm(8) || !$hasRealm(3));
+        $guestRaw = $policy['guest_user'] ?? '0';
+        $guest = is_scalar($guestRaw) ? (string) $guestRaw : '0';
+        $authMethodRaw = $policy['auth_method'] ?? 1;
+        $authMethod = is_scalar($authMethodRaw) ? (int) $authMethodRaw : 0;
+        return is_array($actor) && $actor !== [] && ($actor['enabled'] ?? null) === 'on' && ($actor['locked'] ?? null) !== 'on'
+            && in_array($authMethod, [1, 2, 3, 4], true)
+            && (int) $guest !== $actorId && $guest !== ($actor['username'] ?? null)
+            && $hasRealm(8) && $hasRealm(3);
     }
 }

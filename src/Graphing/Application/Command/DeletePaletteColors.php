@@ -16,7 +16,10 @@ final readonly class DeletePaletteColors
 {
     public function __construct(private PaletteColorAccess $access, private PaletteColorStore $presets) {}
 
-    /** @param list<int> $ids */
+    /**
+     * @param list<int> $ids
+     * @param array<int|string, mixed> $revisions
+     */
     public function __invoke(array $ids, array $revisions): void
     {
         $actor = $this->access->authorize();

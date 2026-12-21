@@ -51,6 +51,7 @@ final class RecordSamples implements SampleSink
         private readonly RrdUpdater $updater,
     ) {}
 
+    /** @param array<int, Sample> $samples */
     public function accept(array $samples): SinkReport
     {
         $samples = array_values($samples);
@@ -106,7 +107,7 @@ final class RecordSamples implements SampleSink
         return match ($resolution->ownership) {
             WriterOwnership::ModelDriven => null,
             WriterOwnership::Conflict => $this->rejected(RejectionReason::OwnershipConflict, sprintf('Both the legacy poller and model-driven collection claim the field for metric %s; nothing is written until an operator resolves it.', $metric)),
-            default => $this->rejected(RejectionReason::NotOwnedByModelDriven, sprintf('The field for metric %s is owned by %s, not by model-driven collection.', $metric, $resolution->ownership?->value ?? 'nobody')),
+            default => $this->rejected(RejectionReason::NotOwnedByModelDriven, sprintf('The field for metric %s is owned by %s, not by model-driven collection.', $metric, $resolution->ownership === null ? 'nobody' : $resolution->ownership->value)),
         };
     }
 
@@ -131,7 +132,7 @@ final class RecordSamples implements SampleSink
             if ($actual === null) {
                 $outcomes[$position] = $this->rejected(RejectionReason::TargetMissing, sprintf('The file for %s has no data source named %s.', $reference->toString(), $name));
             } elseif ($expected === null || $actual !== $expected->value) {
-                $outcomes[$position] = $this->rejected(RejectionReason::TypeMismatch, sprintf('Data source %s is %s in the file, but the binding expects %s.', $name, $actual, $expected?->value ?? 'nothing'));
+                $outcomes[$position] = $this->rejected(RejectionReason::TypeMismatch, sprintf('Data source %s is %s in the file, but the binding expects %s.', $name, $actual, $expected === null ? 'nothing' : $expected->value));
             } else {
                 $entries[] = new UpdateEntry($position, $sample, $name, $expected);
             }
@@ -142,7 +143,7 @@ final class RecordSamples implements SampleSink
             try {
                 $this->updater->update($target, $update->command);
             } catch (StorageRejected $e) {
-                return $this->afterFailedCall($target, $e, array_slice($plan->updates, $index)) + $outcomes;
+                return $this->afterFailedCall($target, $e, [$update, ...array_slice($plan->updates, $index + 1)]) + $outcomes;
             }
             foreach ($this->positions($update) as $position) {
                 $outcomes[$position] = SampleOutcome::accepted();
