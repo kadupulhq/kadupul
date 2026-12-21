@@ -240,13 +240,13 @@ test.describe('theme about link logo', () => {
 test.describe('pages served without the theme script', () => {
   const template = fs.readFileSync(path.resolve(__dirname, '../../templates/base.html.twig'), 'utf8');
   const shared = /asset\('(include\/[^']+\.css)', 'legacy'\)/.exec(template)[1];
-  const open = async (page, theme, columns) => {
+  const open = async (page, theme, columns, rows = 200) => {
     await page.route('**/static-page', route => route.fulfill({ contentType: 'text/html', body: `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><title>Sites</title><link href="/include/themes/${theme}/main.css" type="text/css" rel="stylesheet"><link href="/${shared}" type="text/css" rel="stylesheet"></head>
 <body><header id="cactiPageHead" class="cactiPageHead"><div id="tabs"></div></header>
 <div id="cactiContent" class="cactiContent"><nav id="navigation" class="cactiConsoleNavigationArea"><ul class="menu"><li class="menuitem"><span class="menu_parent">Create</span><ul>${'<li><a class="pic" href="#">Devices</a></li>'.repeat(20)}</ul></li></ul></nav>
 <div id="navigation_right" class="cactiConsoleContentArea">
-<h1>Sites</h1><table class="cactiTable"><tbody>${`<tr>${'<td>Unbreakable_column_text</td>'.repeat(columns)}<td class="end">End</td></tr>`.repeat(200)}</tbody></table><p id="last">Last row</p></div></div></body></html>` }));
+<h1>Sites</h1><table class="cactiTable"><tbody>${`<tr>${'<td>Unbreakable_column_text</td>'.repeat(columns)}<td class="end">End</td></tr>`.repeat(rows)}</tbody></table><p id="last">Last row</p></div></div></body></html>` }));
     const sheet = page.waitForResponse(response => response.url().endsWith(`/${theme}/main.css`));
     await page.goto('/static-page');
     expect((await sheet).status()).toBe(200);
@@ -285,10 +285,21 @@ test.describe('pages served without the theme script', () => {
       }), 'nothing covers the heading').toBe(true);
     });
 
-    test(`${theme} prints every page`, async ({ page }) => {
-      await open(page, theme, 1);
-      const pages = (await page.pdf()).toString('latin1').match(/\/Type\s*\/Page\b/g).length;
-      expect(pages).toBeGreaterThan(2);
+    test(`${theme} prints all rows, without the menu`, async ({ page }) => {
+      const pages = async rows => {
+        await page.unrouteAll();
+        await open(page, theme, 1, rows);
+        return (await page.pdf()).toString('latin1').match(/\/Type\s*\/Page\b/g).length;
+      };
+      // Four times the rows need about four times the pages; a clipped pane prints the same number.
+      const short = await pages(200);
+      const long = await pages(800);
+      expect(short).toBeGreaterThan(2);
+      expect(long).toBeGreaterThanOrEqual(4 * (short - 1));
+      await page.emulateMedia({ media: 'print' });
+      await expect(page.locator('#navigation')).toBeHidden();
+      await expect(page.locator('#cactiPageHead')).toBeHidden();
+      await expect(page.locator('#last')).toBeVisible();
     });
   }
 });

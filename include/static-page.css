@@ -23,11 +23,17 @@ body {
     .cactiConsoleNavigationArea {
         position: static;
         height: auto;
+        min-height: 100%;
     }
 }
 
-/* A scrolling pane prints as one page. */
+/* A scrolling pane prints as one page, and the menu would push the content down. */
 @media print {
+    .cactiPageHead,
+    .cactiConsoleNavigationArea {
+        display: none !important;
+    }
+
     html,
     body,
     .cactiContent,
