@@ -9,13 +9,14 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+require_once __DIR__ . '/NativeWorkerCandidate.php';
+
 use Kadupul\Graphing\Domain\GraphParameterField;
 use Kadupul\Graphing\Domain\GraphTemplateEdit;
 use Kadupul\Graphing\Domain\GraphTemplateEditorState;
 use Kadupul\Graphing\Domain\GraphTemplateSelection;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Process;
 use Symfony\Component\Yaml\Yaml;
 
@@ -27,74 +28,24 @@ use Symfony\Component\Yaml\Yaml;
  */
 final class GraphTemplateEditorWorkerNativeTest extends TestCase
 {
+    use NativeWorkerCandidate;
     private const array TABLES = [
         'graph_templates' => 'id', 'graph_templates_graph' => 'id', 'graph_templates_item' => 'id', 'graph_local' => 'id', 'graph_template_input' => 'id',
         'graph_template_input_defs' => 'graph_template_input_id, graph_template_item_id', 'snmp_query_graph' => 'id',
         'snmp_query_graph_rrd' => 'snmp_query_graph_id, data_template_id, data_template_rrd_id', 'snmp_query_graph_rrd_sv' => 'id', 'snmp_query_graph_sv' => 'id',
         'host_template_graph' => 'host_template_id, graph_template_id',
     ];
-    private static ?\PDO $administrator = null;
-    private static string $candidate = '';
-    private static string $directory = '';
-    private static string $dsn = '';
-    private ?\PDO $db = null;
-    private string $schema = '';
     /** @var array<string, list<array<string, string>>> */
     private array $seeded = [];
 
     public static function setUpBeforeClass(): void
     {
-        $dsn = getenv('KADUPUL_TEST_MYSQL_DSN');
-        if (!is_string($dsn) || !str_starts_with($dsn, 'mysql:')) {
-            return;
-        }
-        self::$dsn = $dsn;
-        self::$administrator = new \PDO($dsn, getenv('KADUPUL_TEST_MYSQL_USER') ?: 'root', getenv('KADUPUL_TEST_MYSQL_PASSWORD') ?: '', [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
-        $root = dirname(__DIR__, 2);
-        self::$directory = sys_get_temp_dir() . '/graph-template-native-' . bin2hex(random_bytes(8));
-        self::$candidate = self::$directory . '/source';
-        $filesystem = new Filesystem();
-        $tracked = new Process(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], $root);
-        self::assertSame(0, $tracked->run(), $tracked->getErrorOutput());
-        foreach (explode("\0", trim($tracked->getOutput(), "\0")) as $path) {
-            if (is_file($root . '/' . $path) && !is_link($root . '/' . $path)) {
-                $filesystem->copy($root . '/' . $path, self::$candidate . '/' . $path, true);
-            }
-        }
-        // The worker resolves include/ and lib/ through __DIR__, so they are
-        // copies; the vendored classes are the same source either way.
-        $filesystem->symlink($root . '/include/vendor', self::$candidate . '/include/vendor');
-        $filesystem->mkdir([self::$candidate . '/log', self::$candidate . '/cache', self::$candidate . '/rra'], 0700);
-        $filesystem->copy(self::$candidate . '/tests/Fixtures/graph-template-runtime-config.php', self::$candidate . '/include/config.php', true);
-        self::assertSame(hash_file('sha256', $root . '/bin/legacy-graph-template-editor.php'), hash_file('sha256', self::$candidate . '/bin/legacy-graph-template-editor.php'));
-    }
-
-    public static function tearDownAfterClass(): void
-    {
-        if (self::$directory !== '') {
-            (new Filesystem())->remove(self::$directory);
-        }
-        self::$administrator = null;
+        self::prepareCandidate('graph-template', 'bin/legacy-graph-template-editor.php');
     }
 
     protected function setUp(): void
     {
-        if (self::$administrator === null) {
-            self::markTestSkipped('Native MySQL/MariaDB DSN is required.');
-        }
-        $this->schema = 'kadupul_graph_template_' . bin2hex(random_bytes(8));
-        self::$administrator->exec('CREATE DATABASE `' . $this->schema . '`');
-        $this->db = new \PDO(
-            rtrim((string) preg_replace('/dbname=[^;]*/', '', self::$dsn), ';') . ';dbname=' . $this->schema,
-            getenv('KADUPUL_TEST_MYSQL_USER') ?: 'root',
-            getenv('KADUPUL_TEST_MYSQL_PASSWORD') ?: '',
-            [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION, \PDO::MYSQL_ATTR_MULTI_STATEMENTS => true, \PDO::ATTR_STRINGIFY_FETCHES => true]
-        );
-        // Legacy install DDL contains historical zero timestamp defaults.
-        $this->db->exec("SET SESSION sql_mode = ''");
-        foreach (self::statements((string) file_get_contents(dirname(__DIR__, 2) . '/cacti.sql')) as $statement) {
-            $this->db->exec($statement);
-        }
+        $this->createSchema('kadupul_graph_template_');
         // User 9 holds the console and Graph Templates realms; 10 the console and another page's realm; 11 the Graph Templates realm alone.
         // Graph template 1 ("Traffic", two items, a graph item input, a data query graph and a device template link) is used by graphs 10 and 11,
         // graph template 2 ("Errors") by graph 12, and graph template 3 by none. Each graph starts with values of its own for the fields a template can push out.
@@ -128,14 +79,6 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
             INSERT INTO snmp_query_graph_sv (id, hash, snmp_query_graph_id, sequence, field_name, text) VALUES (1, '', 1, 1, 'title', 'a'), (2, '', 2, 1, 'title', 'b');
             INSERT INTO host_template_graph (host_template_id, graph_template_id) VALUES (1, 1), (1, 2);");
         $this->seeded = $this->state();
-    }
-
-    protected function tearDown(): void
-    {
-        if ($this->schema !== '') {
-            self::$administrator?->exec('DROP DATABASE IF EXISTS `' . $this->schema . '`');
-        }
-        $this->db = null;
     }
 
     public function testFindReportsAnExistingTemplateWithItsFieldsItemsAndInputs(): void
@@ -921,44 +864,12 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         $nonce = str_repeat('a', 32);
         foreach (['not json', '[]', '{"actor":1,"action":"select","id":0,"nonce":"x","payload":[]}', '{"actor":1,"action":"frobnicate","id":0,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"find","id":16777216,"nonce":"' . $nonce . '","payload":[]}',
             '{"actor":1,"action":"select","id":5,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"delete","id":1,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"select","id":0,"nonce":"' . $nonce . '","payload":[],"extra":1}', str_repeat('x', 70000)] as $input) {
-            $process = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/bin/legacy-graph-template-editor.php'], self::$candidate, ['KADUPUL_GRAPH_TEMPLATE_TEST_SCHEMA' => $this->schema], $input, 120);
+            $process = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/bin/legacy-graph-template-editor.php'], self::$candidate, ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema], $input, 120);
             $process->run();
             self::assertSame(1, $process->getExitCode(), $input);
             self::assertSame(1, preg_match('/^KADUPUL_GRAPH_TEMPLATE_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
             self::assertSame('invalid', json_decode($match[1], true)['status'], $input);
         }
-    }
-
-    /**
-     * Splits an install script the way the mysql client does, honouring its
-     * DELIMITER lines, which the server itself does not understand.
-     *
-     * @return list<string>
-     */
-    private static function statements(string $script): array
-    {
-        $statements = [];
-        $delimiter = ';';
-        $buffer = '';
-        foreach (preg_split('/\R/', $script) ?: [] as $line) {
-            if (preg_match('/^\s*DELIMITER\s+(\S+)\s*$/i', $line, $match) === 1) {
-                $delimiter = $match[1];
-                continue;
-            }
-            $buffer .= $line . "\n";
-            if (str_ends_with(rtrim($line), $delimiter)) {
-                $statement = trim(substr(rtrim($buffer), 0, -strlen($delimiter)));
-                if ($statement !== '') {
-                    $statements[] = $statement;
-                }
-                $buffer = '';
-            }
-        }
-        if (trim($buffer) !== '') {
-            $statements[] = trim($buffer);
-        }
-
-        return $statements;
     }
 
     /** @return string the revision an editor opened now would carry */
@@ -1066,20 +977,6 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
      */
     private function worker(int $actor, string $action, array $payload, string $poller = '1', int $id = 0): array
     {
-        $nonce = bin2hex(random_bytes(16));
-        $process = new Process(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/bin/legacy-graph-template-editor.php'],
-            self::$candidate,
-            ['KADUPUL_GRAPH_TEMPLATE_TEST_SCHEMA' => $this->schema, 'KADUPUL_GRAPH_TEMPLATE_TEST_POLLER' => $poller],
-            json_encode(['actor' => $actor, 'action' => $action, 'id' => $id, 'nonce' => $nonce, 'payload' => $payload], JSON_THROW_ON_ERROR),
-            300
-        );
-        $process->run();
-        self::assertSame('', $process->getErrorOutput());
-        self::assertSame(1, preg_match('/^KADUPUL_GRAPH_TEMPLATE_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
-        $answer = json_decode($match[1], true, 32, JSON_THROW_ON_ERROR);
-        self::assertSame([$actor, $action, $id, $nonce], [$answer['actor'], $answer['action'], $answer['request_id'], $answer['nonce']]);
-
-        return [(int) $process->getExitCode(), $answer];
+        return $this->runWorker('bin/legacy-graph-template-editor.php', 'KADUPUL_GRAPH_TEMPLATE_RESULT', $actor, $action, $payload, $id, $poller);
     }
 }
