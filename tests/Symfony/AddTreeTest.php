@@ -130,6 +130,16 @@ final class AddTreeTest extends TestCase
         self::assertSame([TreeNodeCreation::UNKNOWN_TREE, 12], [$result->status, $result->treeId]);
     }
 
+    public function testAZeroPaddedParentIsTheNodeTheScriptCastItTo(): void
+    {
+        foreach (['0010', '000'] as $parent) {
+            $trees = new InMemoryTrees();
+
+            self::assertTrue($this->node($trees, 'header', parent: $parent, name: 'a')->succeeded(), $parent);
+            self::assertSame((int) $parent, $trees->nodes[0]->parentId, $parent);
+        }
+    }
+
     public function testAGroupingWrittenAsAFloatIsAcceptedForADevice(): void
     {
         $trees = new InMemoryTrees();
