@@ -72,8 +72,6 @@ CONFIG_PATTERNS = {
 # its baseline entry may be added, up to the count here, after adoption. Each
 # entry names the template and the hooks it prints; nothing else may rise.
 PLUGIN_HOOK_OUTPUT = {
-    # auth_profile_run_action on a plugin's own profile tab.
-    ("templates/identity_access/account_profile.html.twig", "raw-filter"): 1,
     # utilities_action and utilities_array before the menu, utilities_list inside it.
     ("templates/platform/utilities.html.twig", "raw-filter"): 2,
     # utilities_tab in the Technical Support tab list, custom_version_info ahead of the version row.

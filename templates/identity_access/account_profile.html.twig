@@ -7,13 +7,8 @@ SPDX-License-Identifier: GPL-2.0-or-later
 {% trans_default_domain 'account_profile' %}
 {% block head %}
     {{ parent() }}
-    {% if state.pluginHtml is not null and state.pluginHtml != '' %}
-        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Validated installation root for plugin-rendered links and forms. #}
-        <base href="{{ installation_path('') }}">
-        {% if state.pluginCsrfToken is not null and state.pluginCsrfToken != '' %}
-            <meta name="csrf-token" content="{{ state.pluginCsrfToken }}">
-        {% endif %}
-        <script src="{{ asset('include/csrf.js', 'legacy') }}"></script>
+    {% if state.pluginCsrfToken is not null %}
+        <meta name="csrf-token" content="{{ state.pluginCsrfToken }}">
     {% endif %}
 {% endblock %}
 {% block javascripts %}
@@ -165,7 +160,18 @@ SPDX-License-Identifier: GPL-2.0-or-later
     {% endif %}
 </section>
 {% else %}
-    {# Trusted plugin output from auth_profile_run_action on a plugin's own profile tab. #}
-    {{ state.pluginHtml|raw }}
+    {#
+        A plugin's own tab, printed by auth_profile_run_action. The markup is shown as a document of its own, so
+        Twig escapes it into the attribute like any other value. Relative links resolve against the installation root
+        and open in the whole window, and include/csrf.js adds the page token to the plugin's same-origin POST forms.
+    #}
+    {% set locale = app.request.locale|replace({'_': '-'}) %}
+    {% set document = '<!DOCTYPE html><html lang="' ~ locale|e ~ '" dir="' ~ locale_direction(locale)|e ~ '"><head><meta charset="UTF-8">'
+        ~ '<base href="' ~ installation_path('')|e ~ '" target="_top">'
+        ~ '<meta name="csrf-token" content="' ~ state.pluginCsrfToken|e ~ '">'
+        ~ '<link rel="stylesheet" href="' ~ asset(theme_stylesheet(), 'legacy')|e ~ '">'
+        ~ '<script src="' ~ asset('include/csrf.js', 'legacy')|e ~ '"></script>'
+        ~ '</head><body>' ~ state.pluginHtml ~ '</body></html>' %}
+    <iframe id="profile-plugin-tab" title="{{ state.tabs[state.currentTab]|default(state.currentTab) }}" width="100%" height="600" srcdoc="{{ document }}"></iframe>
 {% endif %}
 {% endblock %}

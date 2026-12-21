@@ -21,6 +21,8 @@
 	var FIELD = '_csrf_token';
 	var HEADER = 'X-CSRF-Token';
 	var SAFE = ['GET', 'HEAD', 'OPTIONS', 'TRACE'];
+	// A srcdoc frame's own location has no origin; window.origin is the one it inherits.
+	var ORIGIN = window.origin || window.location.origin;
 
 	if (window.kadupulCsrf) {
 		window.kadupulCsrf.update(window.csrfToken);
@@ -50,7 +52,7 @@
 	function isLocalUrl(url) {
 		try {
 			var target = new URL(String(url), baseUrl());
-			return target.origin === window.location.origin && (target.protocol === 'http:' || target.protocol === 'https:');
+			return target.origin === ORIGIN && (target.protocol === 'http:' || target.protocol === 'https:');
 		} catch (error) {
 			return false;
 		}
