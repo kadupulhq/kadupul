@@ -439,7 +439,8 @@ try {
     } elseif ($command['action'] === 'find') {
         $requestedHostId = (int) ($payload['host_id'] ?? 0);
         $untemplated = (bool) ($payload['untemplated'] ?? false);
-        $locked = (bool) ($payload['locked'] ?? false);
+        // Without a choice of the user, a graph with a template opens locked unless the installation unlocks graphs.
+        $locked = is_bool($payload['locked'] ?? null) ? $payload['locked'] : read_config_option('graphs_auto_unlock') !== 'on';
         $debug = (bool) ($payload['debug'] ?? false);
 
         $devices = graphWorkerAllowedDevices($db, false);

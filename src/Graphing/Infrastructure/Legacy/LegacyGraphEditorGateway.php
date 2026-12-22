@@ -43,7 +43,7 @@ final readonly class LegacyGraphEditorGateway implements GraphEditorGateway
     }
 
     #[\Override]
-    public function find(int $actorId, int $id, int $hostId = 0, bool $untemplated = false, bool $locked = false, bool $debug = false): array
+    public function find(int $actorId, int $id, int $hostId = 0, bool $untemplated = false, ?bool $locked = null, bool $debug = false): array
     {
         /** @var array<string, mixed> $result */
         $result = $this->worker->read($actorId, 'find', $id, ['host_id' => $hostId, 'untemplated' => $untemplated, 'locked' => $locked, 'debug' => $debug], 30.0);

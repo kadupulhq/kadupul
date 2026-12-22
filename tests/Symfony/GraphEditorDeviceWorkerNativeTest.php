@@ -378,6 +378,16 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertSame(['ok', ['id' => 102, 'changed' => false, 'untemplated_step' => false, 'host_id' => 12]], $this->save(102, $settings));
     }
 
+    public function testAGraphWithATemplateOpensLockedUnlessTheUserOrTheInstallationUnlocksIt(): void
+    {
+        $this->templated();
+        self::assertSame([true, false, true], [$this->editor(102)['locked'], $this->editor(102, ['locked' => false])['locked'], $this->editor(102, ['locked' => null])['locked']]);
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('graphs_auto_unlock', 'on')");
+        self::assertSame([false, true], [$this->editor(102)['locked'], $this->editor(102, ['locked' => true])['locked']]);
+        // A graph without a template has nothing to lock.
+        self::assertFalse($this->editor(101, ['locked' => true])['locked']);
+    }
+
     public function testARefusedSaveStoresNothing(): void
     {
         $this->templated();

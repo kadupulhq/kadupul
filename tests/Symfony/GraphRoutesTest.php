@@ -37,6 +37,9 @@ final class GraphRoutesTest extends TestCase
     private bool $untemplatedStep = false;
     private int $stepHost = 0;
     private bool $conflict = false;
+    private int $templateId = 0;
+    /** What the worker answers for a graph nobody locked or unlocked. */
+    private bool $opensLocked = false;
     /** @var list<string> */
     private array $rowChanges = [];
     /** @var list<array{int, GraphEdit, string}> */
@@ -94,7 +97,7 @@ final class GraphRoutesTest extends TestCase
             'templates' => [['id' => 'cg_4', 'name' => 'Interface - Traffic']],
             'trees' => [['id' => 2, 'name' => 'Main Tree']],
         ]);
-        $gateway->method('find')->willReturnCallback(function (int $actorId, int $id, int $hostId, bool $untemplated, bool $locked, bool $debug): array {
+        $gateway->method('find')->willReturnCallback(function (int $actorId, int $id, int $hostId, bool $untemplated, ?bool $locked, bool $debug): array {
             if ($id === 999) {
                 throw new GraphNotFound('Graph not found.');
             }
@@ -102,13 +105,13 @@ final class GraphRoutesTest extends TestCase
             return [
                 'id' => $id,
                 'title' => 'Traffic <script>',
-                'graph_template_id' => 0,
+                'graph_template_id' => $this->templateId,
                 'template_spec' => '0',
                 'graph_template_name' => '',
                 'host_id' => 12,
                 'host_label' => 'Core (10.0.0.1)',
                 'multi_device' => false,
-                'locked' => $locked,
+                'locked' => $locked ?? $this->opensLocked,
                 'untemplated' => true,
                 'can_change_template' => true,
                 'can_change_device' => true,
@@ -321,6 +324,51 @@ final class GraphRoutesTest extends TestCase
         self::assertSame(422, $unrevised->getStatusCode());
         self::assertStringContainsString('Invalid Graph request.', (string) $unrevised->getContent());
         self::assertCount(2, $this->saves);
+    }
+
+    public function testAGraphOpensAsTheInstallationSaysAndStaysAsTheUserLeftIt(): void
+    {
+        $this->templateId = 4;
+        $this->opensLocked = true;
+        $submitted = [
+            'host_id' => '12',
+            'template_spec' => '0',
+            'g_title' => 'Updated Graph',
+            'g_height' => '150',
+            'g_width' => '600',
+            'g_base_value' => '1000',
+            'g_image_format_id' => '1',
+            'revision' => self::REVISION,
+        ];
+        $locked = (string) $this->request('GET', '/graphing/graphs/101/edit')->getContent();
+        self::assertStringContainsString('Unlock Graph', $locked);
+        $submitted['_token'] = $this->extractToken($locked, 'graph_edit[_token]');
+        self::assertSame(409, $this->request('POST', '/graphing/graphs/101/edit', ['graph_edit' => $submitted])->getStatusCode());
+        self::assertSame([], $this->saves);
+
+        $unlock = $this->request('POST', '/graphing/graphs/101/lock', ['_token' => $this->extractToken($locked, '_token'), 'locked' => '0']);
+        self::assertSame('/graphing/graphs/101/edit?locked=0', $unlock->headers->get('Location'));
+        $unlocked = (string) $this->request('GET', '/graphing/graphs/101/edit?locked=0')->getContent();
+        self::assertStringContainsString('Lock Graph', $unlocked);
+        // The form and the debug link keep the graph unlocked, and so does the page that a save goes to.
+        self::assertStringContainsString('action="/graphing/graphs/101/edit?locked=0"', $unlocked);
+        self::assertStringContainsString('href="/graphing/graphs/101/edit?debug=1&amp;locked=0"', $unlocked);
+        $save = $this->request('POST', '/graphing/graphs/101/edit?locked=0', ['graph_edit' => $submitted]);
+        self::assertSame([303, '/graphing/graphs/101/edit?saved=1&locked=0'], [$save->getStatusCode(), $save->headers->get('Location')]);
+        self::assertCount(1, $this->saves);
+
+        // Where graphs open unlocked, a user can still lock one.
+        $this->opensLocked = false;
+        self::assertSame(303, $this->request('POST', '/graphing/graphs/101/edit', ['graph_edit' => $submitted])->getStatusCode());
+        $lock = $this->request('POST', '/graphing/graphs/101/lock', ['_token' => $this->extractToken($locked, '_token'), 'locked' => '1']);
+        self::assertSame('/graphing/graphs/101/edit?locked=1', $lock->headers->get('Location'));
+        self::assertSame(409, $this->request('POST', '/graphing/graphs/101/edit?locked=1', ['graph_edit' => $submitted])->getStatusCode());
+        self::assertSame(400, $this->request('GET', '/graphing/graphs/101/edit?locked=2')->getStatusCode());
+
+        // Old addresses keep their meaning.
+        foreach (['lock' => '?locked=1', 'unlock' => '?locked=0', 'graph_edit' => ''] as $action => $query) {
+            self::assertSame('/graphing/graphs/101/edit' . $query, $this->request('GET', "/management/graphs/legacy?action=$action&id=101")->headers->get('Location'));
+        }
     }
 
     public function testBulkAggregateCreationRedirectsToAggregateGraphEditor(): void

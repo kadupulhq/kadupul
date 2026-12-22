@@ -58,7 +58,7 @@ final readonly class LegacyGraphsController
 
                         return $page->redirect($urls->generate('graph_create', $params), 302);
                     }
-                    $params = ['id' => $id] + ($action === 'lock' ? ['locked' => '1'] : []) + LegacyListParams::oneOf($query, 'debug', ['0', '1']);
+                    $params = ['id' => $id] + (['lock' => ['locked' => '1'], 'unlock' => ['locked' => '0']][$action] ?? []) + LegacyListParams::oneOf($query, 'debug', ['0', '1']);
 
                     return $page->redirect($urls->generate('graph_edit', $params), 302);
                 }
