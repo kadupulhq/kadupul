@@ -256,42 +256,31 @@ final class LegacyWorkerIoTest extends TestCase
 
     public function testTheDatabaseIsTheConfiguredConnectionAndACollectorReadsOnly(): void
     {
-        $names = ['config', 'database_sessions', 'database_hostname', 'database_port', 'database_default'];
-        $saved = array_intersect_key($GLOBALS, array_flip($names));
-        try {
-            $db = new \PDO('sqlite::memory:');
-            $GLOBALS['config'] = ['poller_id' => 2];
-            $GLOBALS['database_hostname'] = 'h';
-            $GLOBALS['database_port'] = '1';
-            $GLOBALS['database_default'] = 'd';
-            $GLOBALS['database_sessions'] = ['h:1:d' => $db];
+        $db = new \PDO('sqlite::memory:', null, null, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_SILENT]);
 
-            self::assertSame($db, database_connection(false));
-            self::assertSame(\PDO::ERRMODE_EXCEPTION, $db->getAttribute(\PDO::ATTR_ERRMODE));
-            foreach ([[2, $db, 'Primary database required.'], [1, null, 'Database unavailable.']] as [$poller, $connection, $message]) {
-                $GLOBALS['config'] = ['poller_id' => $poller];
-                $GLOBALS['database_sessions'] = ['h:1:d' => $connection];
-                try {
-                    database_connection(true, $message);
-                    self::fail('A connection was given out');
-                } catch (\RuntimeException $refused) {
-                    self::assertSame($message, $refused->getMessage());
-                }
-            }
-
-            roll_back(null);
-            $db->beginTransaction();
-            roll_back($db);
-            roll_back($db);
-            self::assertFalse($db->inTransaction());
-        } finally {
-            foreach ($names as $name) {
-                unset($GLOBALS[$name]);
-            }
-            foreach ($saved as $name => $value) {
-                $GLOBALS[$name] = $value;
+        self::assertSame($db, database_connection(['h:1:d' => $db], 'h:1:d', 2, false));
+        self::assertSame(\PDO::ERRMODE_EXCEPTION, $db->getAttribute(\PDO::ATTR_ERRMODE));
+        self::assertSame($db, database_connection(['h:1:d' => $db], 'h:1:d', '1'));
+        $refusals = [
+            [['h:1:d' => $db], 2, 'Primary database required.'],
+            [['h:1:d' => $db], 0, 'Primary database required.'],
+            [['h:1:d' => null], 1, 'Database unavailable.'],
+            [['h:1:other' => $db], 1, 'Database unavailable.'],
+        ];
+        foreach ($refusals as [$sessions, $poller, $message]) {
+            try {
+                database_connection($sessions, 'h:1:d', $poller, true, $message);
+                self::fail('A connection was given out');
+            } catch (\RuntimeException $refused) {
+                self::assertSame($message, $refused->getMessage());
             }
         }
+
+        roll_back(null);
+        $db->beginTransaction();
+        roll_back($db);
+        roll_back($db);
+        self::assertFalse($db->inTransaction());
     }
 
     public function testOnlyColumnsOfTheChosenDirectionsAreListed(): void

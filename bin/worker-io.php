@@ -111,14 +111,14 @@ function is_command_envelope(mixed $command, array $actions, int $maxId): bool
  * The connection the bootstrap opened for the configured database, set to throw.
  * A command that $needsPrimary is refused on a collector.
  *
+ * @param array<string, mixed> $sessions the bootstrap's $database_sessions
+ * @param string $key the configured "host:port:database"
  * @throws \RuntimeException with $refusal when there is no such connection
  */
-function database_connection(bool $needsPrimary = true, string $refusal = 'Primary database required.'): \PDO
+function database_connection(array $sessions, string $key, mixed $pollerId, bool $needsPrimary = true, string $refusal = 'Primary database required.'): \PDO
 {
-    global $config, $database_sessions, $database_hostname, $database_port, $database_default;
-
-    $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
-    if (!$db instanceof \PDO || ($needsPrimary && (int) ($config['poller_id'] ?? 0) !== 1)) {
+    $db = $sessions[$key] ?? null;
+    if (!$db instanceof \PDO || ($needsPrimary && (int) $pollerId !== 1)) {
         throw new \RuntimeException($refusal);
     }
     $db->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
