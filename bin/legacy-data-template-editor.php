@@ -609,8 +609,9 @@ try {
 
             push_out_data_source_custom_data($savedTemplateId);
 
-            $hostStmt = $db->prepare('SELECT DISTINCT host_id FROM data_local WHERE data_template_id = ? AND host_id > 0');
+            $hostStmt = $db->prepare('SELECT DISTINCT host_id FROM data_local WHERE data_template_id = ?');
             $hostStmt->execute([$savedTemplateId]);
+            // Host 0 stands for the data sources without a device; the poller runs their scripts, too.
             foreach ($hostStmt->fetchAll(PDO::FETCH_COLUMN) as $hostId) {
                 push_out_host((int) $hostId, 0, $savedTemplateId);
             }

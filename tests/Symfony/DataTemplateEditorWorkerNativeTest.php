@@ -151,7 +151,10 @@ final class DataTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame(['Space', 'Space'], $this->column('SELECT name_cache FROM data_template_data WHERE local_data_id > 0'));
         // The step belongs to the profile of the template; the RRDfiles of its data sources keep theirs.
         self::assertSame('60', $this->row('SELECT rrd_step FROM data_template_data WHERE id = 3')['rrd_step']);
-        self::assertStringEndsWith("diskfree.sh '/srv'", (string) $this->row('SELECT arg1 FROM poller_item WHERE local_data_id = 41')['arg1']);
+        // The poller runs the script for both, with a device or without one.
+        foreach ([41, 44] as $source) {
+            self::assertStringEndsWith("diskfree.sh '/srv'", (string) $this->row("SELECT MAX(arg1) AS arg1 FROM poller_item WHERE local_data_id = $source")['arg1'], 'data source ' . $source);
+        }
         self::assertSame([['3', 'kilobytes', 'kilobytes']], array_map(array_values(...), $this->db->query('SELECT data_template_id, data_name, data_source_names FROM poller_data_template_field_mappings')->fetchAll(\PDO::FETCH_ASSOC)));
     }
 
