@@ -180,6 +180,19 @@ final class AdministrationCatalogNativeTest extends TestCase
         self::assertSame(3, (int) $this->database->fetchOne('SELECT COUNT(*) FROM user_log'));
     }
 
+    public function testTheDataInputCatalogRefusesAScreenItDoesNotOwnBeforeAnyQuery(): void
+    {
+        $catalog = new DbalDataInputAdministrationCatalog($this->database);
+        $this->statements = [];
+        try {
+            $catalog->read(ListScreen::Users, ListFilters::fromQuery(ListScreen::Users, []));
+            self::fail('A screen of another module was read.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertSame('Unsupported administration list.', $error->getMessage());
+        }
+        self::assertSame([], $this->statements);
+    }
+
     public function testPaginationIsBoundedAndStableAcrossDuplicateNames(): void
     {
         for ($id = 1; $id <= 25; ++$id) {

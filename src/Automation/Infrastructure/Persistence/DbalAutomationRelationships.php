@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Automation\Infrastructure\Persistence;
 
+use Kadupul\Navigation\Contract\Administration\ListRow;
 use Doctrine\DBAL\Connection;
 use Kadupul\Navigation\Contract\RelationshipCatalog;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
@@ -63,21 +64,6 @@ final readonly class DbalAutomationRelationships implements RelationshipCatalog
         $records = $this->database->fetchAllAssociative('SELECT listing.* FROM (' . $source . ') listing WHERE (' . $where . ') ORDER BY listing.`'
             . $filters->sortColumn . '` ' . $filters->sortDirection . ', listing.id ASC LIMIT ' . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), $parameters);
         $parentName = is_string($parent) ? $parent : (is_scalar($parent) ? (string) $parent : '');
-        return new RelationshipPage($parentName, array_map(self::scalars(...), $records));
-    }
-
-    /**
-     * @param array<string, mixed> $row
-     * @return array<string, float|int|string|null>
-     */
-    private static function scalars(array $row): array
-    {
-        $out = [];
-        foreach ($row as $key => $value) {
-            $out[$key] = is_int($value) || is_float($value) || is_string($value) || $value === null
-                ? $value
-                : (is_bool($value) ? (int) $value : '');
-        }
-        return $out;
+        return new RelationshipPage($parentName, array_map(ListRow::scalars(...), $records));
     }
 }

@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Infrastructure\Persistence;
 
+use Kadupul\Navigation\Contract\Administration\ListRow;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Kadupul\Navigation\Contract\AdministrationCatalog;
@@ -130,7 +131,7 @@ SQL,
             [...$types, ParameterType::INTEGER, ParameterType::INTEGER],
         );
 
-        return array_map(self::scalars(...), $rows);
+        return array_map(ListRow::scalars(...), $rows);
     }
 
     /**
@@ -158,21 +159,5 @@ SQL,
         }
 
         return ['graph_template' => $choices];
-    }
-
-    /**
-     * @param array<string, mixed> $row
-     * @return array<string, float|int|string|null>
-     */
-    private static function scalars(array $row): array
-    {
-        $out = [];
-        foreach ($row as $key => $value) {
-            $out[$key] = is_int($value) || is_float($value) || is_string($value) || $value === null
-                ? $value
-                : (is_bool($value) ? (int) $value : '');
-        }
-
-        return $out;
     }
 }
