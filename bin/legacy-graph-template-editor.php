@@ -506,12 +506,8 @@ function graphTemplateWorkerSaveItem(PDO $db, int $templateId, int $itemId, Grap
     if ($itemId > 0) {
         $prevStmt = $db->prepare('SELECT sequence, task_item_id FROM graph_templates_item WHERE id = ? AND graph_template_id = ? AND local_graph_id = 0 FOR UPDATE');
         $prevStmt->execute([$itemId, $templateId]);
-        $prev = $prevStmt->fetch(PDO::FETCH_ASSOC);
-        if (!is_array($prev)) {
-            throw new GraphTemplateNotFound('Graph Template item not found.');
-        }
-        $sequence = (int) $prev['sequence'];
-        $origTaskItemId = (int) $prev['task_item_id'];
+        // The caller found the item among those it locked.
+        [$sequence, $origTaskItemId] = array_map('intval', $prevStmt->fetch(PDO::FETCH_NUM));
     }
 
     $legendItems = graph_item_editor_legend_items((string) $types[$edit->graphTypeId], true);
@@ -525,7 +521,7 @@ function graphTemplateWorkerSaveItem(PDO $db, int $templateId, int $itemId, Grap
         $taskItemChanged = $currentRowId === 0 || $origTaskItemId !== $edit->taskItemId;
         $resolvedType = isset($legendOverride['graph_type_id']) ? (int) $legendOverride['graph_type_id'] : $edit->graphTypeId;
         $resolvedColor = isset($legendOverride['color_id']) ? (int) $legendOverride['color_id'] : $edit->colorId;
-        $resolvedAlpha = isset($legendOverride['alpha']) ? (string) $legendOverride['alpha'] : ($edit->alpha !== '' ? $edit->alpha : 'FF');
+        $resolvedAlpha = $edit->alpha !== '' ? $edit->alpha : 'FF';
         $resolvedCf = isset($legendOverride['consolidation_function_id']) ? (int) $legendOverride['consolidation_function_id'] : $edit->consolidationFunctionId;
         $resolvedTextFormat = isset($legendOverride['text_format']) ? (string) $legendOverride['text_format'] : $edit->textFormat;
         $resolvedHardReturn = isset($legendOverride['hard_return']) ? $legendOverride['hard_return'] === 'on' : $edit->hardReturn;
@@ -574,9 +570,6 @@ function graphTemplateWorkerSaveItem(PDO $db, int $templateId, int $itemId, Grap
         ];
 
         $savedId = (int) sql_save($save, 'graph_templates_item');
-        if ($savedId < 1 || ($currentRowId > 0 && $savedId !== $currentRowId)) {
-            throw new RuntimeException('Item save was not confirmed.');
-        }
         if ($firstSavedId === 0) {
             $firstSavedId = $savedId;
         }
@@ -598,10 +591,6 @@ function graphTemplateWorkerSaveItem(PDO $db, int $templateId, int $itemId, Grap
                 $insInput = $db->prepare("REPLACE INTO graph_template_input (hash, graph_template_id, name, column_name) VALUES (?, ?, ?, 'task_item_id')");
                 $insInput->execute([get_hash_graph_template(0, 'graph_template_input'), $templateId, "Data Source [$dsName]"]);
                 $newInputId = (int) $db->lastInsertId();
-                if ($newInputId < 1) {
-                    throw new RuntimeException('Graph template input save was not confirmed.');
-                }
-
                 $itemsStmt = $db->prepare('SELECT id FROM graph_templates_item WHERE graph_template_id = ? AND local_graph_id = 0 AND task_item_id = ?');
                 $itemsStmt->execute([$templateId, $edit->taskItemId]);
                 $repDefs = $db->prepare('REPLACE INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES (?, ?)');
@@ -623,7 +612,7 @@ function graphTemplateWorkerSaveItem(PDO $db, int $templateId, int $itemId, Grap
         $currentRowId = 0;
     }
 
-    if ($firstSavedId < 1 || graphTemplateWorkerCount($db, 'graph_templates_item', 'id = ? AND graph_template_id = ? AND local_graph_id = 0', [$firstSavedId, $templateId]) !== 1) {
+    if (($itemId > 0 && $firstSavedId !== $itemId) || graphTemplateWorkerCount($db, 'graph_templates_item', 'id = ? AND graph_template_id = ? AND local_graph_id = 0', [$firstSavedId, $templateId]) !== 1) {
         throw new RuntimeException('Item save was not confirmed.');
     }
 
