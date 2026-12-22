@@ -190,6 +190,27 @@ final class DataInputAccessTest extends TestCase
         }
     }
 
+    public function testStoredSettingsAreReadWithTheIntegerCastOfTheOriginalCheck(): void
+    {
+        $db = $this->database();
+        $db->exec('INSERT INTO user_auth_realm VALUES (9,8),(9,2)');
+        $console = $this->createMock(ConsoleAccess::class);
+        $console->method('consoleActor')->willReturn(new Actor(9, 'input-operator'));
+        $connection = new readonly class ($db) implements DatabaseConnection {
+            public function __construct(private \PDO $db) {}
+            public function get(): \PDO
+            {
+                return $this->db;
+            }
+        };
+        $access = new LegacyDataInputAccess($console, $connection);
+        $db->exec("UPDATE settings SET value='2abc' WHERE name='auth_method'");
+        self::assertSame(9, $access->authorize()->id);
+        $db->exec("UPDATE settings SET value='9abc' WHERE name='guest_user'");
+        $this->expectException(DataInputDenied::class);
+        $access->authorize();
+    }
+
     private function database(): \PDO
     {
         $db = new \PDO('sqlite::memory:');

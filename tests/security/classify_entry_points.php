@@ -4168,7 +4168,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/discovered-devices/export' => [
@@ -4177,7 +4177,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/discovered-devices/purge' => [
@@ -4186,7 +4186,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/discovered-devices/legacy' => [
@@ -4195,7 +4195,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/discovered-devices' => [
@@ -4506,7 +4506,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'adapter' => 'Kadupul\\DataInput\\Infrastructure\\Legacy\\LegacyDataQueryAccess',
         'sources' => [
             'src/DataInput/Infrastructure/Legacy/LegacyDataQueryAccess.php' => '84e4617a6b4cd77bd4c74afb0886ef9f383c0d35fd93d3cf945b6f2c80f75ade',
-            'src/DataInput/Infrastructure/Legacy/LegacyDataInputAccess.php' => 'd0a4bc947f0c5c219d6d01b59b454aa28eabc8a98c8b2d35b53d45c2d2bd9aae',
+            'src/DataInput/Infrastructure/Legacy/LegacyDataInputAccess.php' => 'c92158f22a0d70b290f4cc7427bbd63f3bc404d0c014230ded1cd4740d544899',
         ],
     ],
     '/data-collection/queries/{id}' => [
@@ -4516,7 +4516,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'adapter' => 'Kadupul\\DataInput\\Infrastructure\\Legacy\\LegacyDataQueryAccess',
         'sources' => [
             'src/DataInput/Infrastructure/Legacy/LegacyDataQueryAccess.php' => '84e4617a6b4cd77bd4c74afb0886ef9f383c0d35fd93d3cf945b6f2c80f75ade',
-            'src/DataInput/Infrastructure/Legacy/LegacyDataInputAccess.php' => 'd0a4bc947f0c5c219d6d01b59b454aa28eabc8a98c8b2d35b53d45c2d2bd9aae',
+            'src/DataInput/Infrastructure/Legacy/LegacyDataInputAccess.php' => 'c92158f22a0d70b290f4cc7427bbd63f3bc404d0c014230ded1cd4740d544899',
         ],
     ],
     '/data-collection/queries' => [
@@ -4535,7 +4535,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/snmp-options/{id}' => [
@@ -4544,7 +4544,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/snmp-options/actions' => [
@@ -4553,7 +4553,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/snmp-options/legacy' => [
@@ -4562,7 +4562,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/snmp-options' => [
@@ -4580,7 +4580,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/graph-rules/{id}' => [
@@ -4589,7 +4589,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/graph-rules/actions' => [
@@ -4598,7 +4598,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/graph-rules' => [
@@ -4616,7 +4616,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/tree-rules/{id}' => [
@@ -4625,7 +4625,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/tree-rules/actions' => [
@@ -4634,7 +4634,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/tree-rules' => [
@@ -4652,7 +4652,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/networks/{id}' => [
@@ -4661,7 +4661,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/networks/actions' => [
@@ -4670,7 +4670,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/networks/legacy' => [
@@ -4679,7 +4679,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/automation/networks' => [
@@ -4886,7 +4886,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
         'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
         'sources' => [
-            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'eb9dc819675ac10cab7450ef647ad7f78675a3ccccebc87b853f8c69dfca1073',
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => '3ced0c765ea05aab676e22795eaaf849937ce39736f8371ede4f2ad6c9352f8e',
         ],
     ],
     '/alerting/rules' => [

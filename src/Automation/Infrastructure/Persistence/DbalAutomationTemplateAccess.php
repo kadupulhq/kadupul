@@ -73,7 +73,7 @@ final readonly class DbalAutomationTemplateAccess implements AutomationTemplateA
 
     private static function int(mixed $value): int
     {
-        return is_int($value) ? $value : (is_numeric($value) ? (int) $value : 0);
+        return is_scalar($value) ? (int) $value : 0;
     }
 
     private function hasRealm(int $actorId, int $realmId, string $lock): bool

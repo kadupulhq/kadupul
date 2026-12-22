@@ -121,6 +121,6 @@ final readonly class LegacyDataInputAccess implements DataInputAccess
 
     private static function int(mixed $value): int
     {
-        return is_int($value) ? $value : (is_numeric($value) ? (int) $value : 0);
+        return is_scalar($value) ? (int) $value : 0;
     }
 }
