@@ -645,6 +645,14 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
             self::assertSame($before, $this->state(), $table);
         }
 
+        // A data template is copied by the library, which does not say that a table took nothing.
+        foreach (['data_template_data' => 'data_source_path', 'data_template_rrd' => 'local_data_template_rrd_id'] as $table => $column) {
+            $this->db->exec("ALTER TABLE $table RENAME COLUMN $column TO other");
+            $this->refused('failed', 'save', $this->settings(3, 0), 0, 'from a template, ' . $table);
+            $this->db->exec("ALTER TABLE $table RENAME COLUMN other TO $column");
+            self::assertSame($before, $this->state(), $table);
+        }
+
         // A trigger of the installation removes a data source once it has its new title; the save has nothing to confirm then.
         $this->db->exec("CREATE TRIGGER own_cleaning AFTER UPDATE ON data_template_data FOR EACH ROW
             IF NEW.name_cache <> OLD.name_cache THEN DELETE FROM data_local WHERE id = OLD.local_data_id; END IF");

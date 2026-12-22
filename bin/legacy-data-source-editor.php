@@ -669,6 +669,15 @@ try {
                     'data_template_id' => $targetTemplateId,
                 ], 'data_local');
                 change_data_template($newId, $targetTemplateId);
+                // The library does not say when a table took none of the copied rows.
+                $copied = db_fetch_row_prepared(
+                    'SELECT (SELECT COUNT(*) FROM data_template_data WHERE local_data_id = ?) AS settings, (SELECT COUNT(*) FROM data_template_rrd WHERE local_data_id = ?) AS items,
+                        (SELECT COUNT(*) FROM data_template_rrd WHERE local_data_id = 0 AND data_template_id = ?) AS expected',
+                    [$newId, $newId, $targetTemplateId],
+                );
+                if ((int) $copied['settings'] !== 1 || (int) $copied['items'] !== (int) $copied['expected']) {
+                    throw new RuntimeException('Data Source save was not confirmed.');
+                }
                 update_data_source_title_cache($newId);
                 if ($targetHostId > 0) {
                     push_out_host($targetHostId, $newId);
