@@ -316,7 +316,7 @@ final class IdentityWorkersNativeTest extends TestCase
     public function testASharedFileIsNotServedToTheWeb(string $file): void
     {
         self::assertNotFalse(file_put_contents($this->directory . '/bin/worker-io.php', '<?php exit("loaded");'));
-        [$head, $body] = explode("\r\n\r\n", $this->requestWorkerOverHttp($file, false), 2);
+        [$head, $body] = explode("\r\n\r\n", $this->requestWorkerOverHttp($file), 2);
         self::assertStringStartsWith('HTTP/1.0 404 Not Found', $head);
         self::assertSame('', $body);
     }
@@ -418,7 +418,7 @@ final class IdentityWorkersNativeTest extends TestCase
             ob_end_clean();
             echo 'PROBE=' . json_encode(\$value, JSON_THROW_ON_ERROR) . "\n";
             PHP));
-        $process = $this->runLegacyScript('probe.php', '');
+        $process = $this->runProbe('probe.php');
         self::assertSame(1, preg_match('/^PROBE=(.*)$/m', $process->getOutput(), $match), $process->getOutput() . $process->getErrorOutput());
 
         return json_decode($match[1], true, 32, JSON_THROW_ON_ERROR);

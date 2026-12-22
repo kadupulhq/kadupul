@@ -13,7 +13,6 @@ require_once __DIR__ . '/IdentityWorkerCandidate.php';
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Process\Process;
 
 /** The rules of User Management, asserted on the worker that applies them. */
 final class UserAdminWorkerNativeTest extends TestCase
@@ -542,12 +541,10 @@ final class UserAdminWorkerNativeTest extends TestCase
             CREATE TRIGGER refuse_copy BEFORE INSERT ON user_auth_realm FOR EACH ROW
             IF NEW.user_id = 43 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
         $payload = ['operation' => 'batch-copy', 'revisions' => [43 => $this->revision(43)], 'options' => ['template_user' => 50]];
-        $process = new Process(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/' . self::WORKER],
-            self::$candidate,
-            ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema],
+        $worker = new ApplicationWorker(self::$candidate, self::WORKER);
+        $process = $worker->process(
             json_encode(['actor' => 7, 'action' => 'apply', 'database' => 'main', 'payload' => $payload], JSON_THROW_ON_ERROR),
-            60
+            ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema]
         );
         $waiting = self::$administrator?->prepare("SELECT COUNT(*) FROM information_schema.processlist WHERE db = ? AND command <> 'Sleep' AND info LIKE '%FOR UPDATE%'");
         self::assertInstanceOf(\PDOStatement::class, $waiting);
@@ -563,6 +560,7 @@ final class UserAdminWorkerNativeTest extends TestCase
         }
         $this->db->commit();
         $process->wait();
+        $worker->admit($process->getErrorOutput());
 
         self::assertSame(1, $seen, 'The copy never waited for the account: ' . $process->getOutput());
         self::assertStringContainsString('"status":"failed"', $process->getOutput());

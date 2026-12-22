@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+require_once __DIR__ . '/ApplicationWorker.php';
+
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Process;
@@ -129,14 +131,10 @@ final class DataQueryFieldsWorkerNativeTest extends TestCase
     /** @return array{int, array<string, mixed>} */
     private function worker(string $command): array
     {
-        $process = new Process(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/bin/legacy-data-query-fields.php'],
-            self::$candidate,
-            ['KADUPUL_DATA_QUERY_TEST_SCHEMA' => $this->schema],
+        $process = (new ApplicationWorker(self::$candidate, 'bin/legacy-data-query-fields.php'))->run(
             $command,
-            120
+            ['KADUPUL_DATA_QUERY_TEST_SCHEMA' => $this->schema]
         );
-        $process->run();
         self::assertSame('', $process->getErrorOutput());
         self::assertSame(1, preg_match('/^KADUPUL_DATA_QUERY_FIELDS_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
 

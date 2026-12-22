@@ -12,7 +12,6 @@ namespace Kadupul\Tests;
 require_once __DIR__ . '/NativeWorkerCandidate.php';
 
 use PHPUnit\Framework\Attributes\DataProvider;
-use Symfony\Component\Process\Process;
 
 /**
  * Runs the unchanged User Management or User Group worker of a copied checkout
@@ -114,14 +113,10 @@ trait IdentityWorkerCandidate
      */
     private function ask(string $action, array $payload, int $actor = 7, array $envelope = []): array
     {
-        $process = new Process(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/' . self::WORKER],
-            self::$candidate,
-            ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema],
+        $process = (new ApplicationWorker(self::$candidate, self::WORKER))->run(
             json_encode(['actor' => $actor, 'action' => $action, 'database' => 'main', 'payload' => $payload] + $envelope, JSON_THROW_ON_ERROR),
-            120
+            ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema]
         );
-        $process->run();
         self::assertSame('', $process->getErrorOutput());
         self::assertSame(1, preg_match('/^' . self::MARKER . '=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
         $answer = json_decode($match[1], true, 32, JSON_THROW_ON_ERROR);
