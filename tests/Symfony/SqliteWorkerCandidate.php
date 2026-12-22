@@ -37,7 +37,8 @@ trait SqliteWorkerCandidate
         self::$candidate = self::$directory;
         $filesystem = new Filesystem();
         $filesystem->mkdir([self::$candidate . '/include', self::$candidate . '/lib', self::$candidate . '/rra'], 0700);
-        foreach (['bin/' . $worker, 'bin/worker-io.php', 'lib/data_input_worker.php'] as $file) {
+        $shared = array_map(static fn(string $file): string => 'bin/' . basename($file), glob($root . '/bin/worker-*.php') ?: []);
+        foreach (['bin/' . $worker, 'lib/data_input_worker.php', ...$shared] as $file) {
             $filesystem->copy($root . '/' . $file, self::$candidate . '/' . $file);
         }
         self::$reducedLibraries = array_map(static fn(string $library): string => "lib/$library.php", array_keys($libraries));

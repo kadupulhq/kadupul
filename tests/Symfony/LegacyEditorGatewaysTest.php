@@ -247,6 +247,21 @@ final class LegacyEditorGatewaysTest extends TestCase
         self::assertSame([], $this->audited);
     }
 
+    public function testTheValuesNewGraphsAsksForKeepTheirKindAndChoices(): void
+    {
+        $this->answer('ok', ['created' => 0, 'prompts' => [
+            ['key' => 'gi_0_4_8_color_id', 'label' => 'Color', 'kind' => 'choice', 'value' => 9, 'choices' => ['0' => 'None', '9' => 'Red', '10' => ['no label']], 'max_length' => null],
+            ['key' => 'g_0_4_title', 'label' => 'Title', 'kind' => 'unknown', 'value' => 'Memory', 'choices' => 'none', 'max_length' => 255],
+            ['key' => 'g_0_4_auto_scale', 'label' => 'Auto Scale', 'kind' => 'checkbox', 'value' => ['on']],
+            ['label' => 'Without a key'],
+        ]]);
+        self::assertSame(['created' => 0, 'prompts' => [
+            ['key' => 'gi_0_4_8_color_id', 'label' => 'Color', 'kind' => 'choice', 'value' => '9', 'choices' => [0 => 'None', 9 => 'Red'], 'max_length' => null],
+            ['key' => 'g_0_4_title', 'label' => 'Title', 'kind' => 'text', 'value' => 'Memory', 'choices' => [], 'max_length' => 255],
+            ['key' => 'g_0_4_auto_scale', 'label' => 'Auto Scale', 'kind' => 'checkbox', 'value' => '', 'choices' => [], 'max_length' => null],
+        ]], $this->gateway(LegacyGraphCreationGateway::class)->create(1, 7, [4], []));
+    }
+
     /** @return iterable<string, array{class-string, string}> */
     public static function bulkActions(): iterable
     {

@@ -110,6 +110,15 @@ final readonly class GraphCreationController
                 return $this->text('Invalid New Graphs request.', 422, $translator);
             }
             $hostId = $postHost;
+            $graphTypes = is_array($post['sgg'] ?? null) ? $post['sgg'] : [];
+
+            if (array_key_exists('default_query', $post)) {
+                // The button of a Data Query stores the graph type that is selected next to it.
+                $queryId = self::parseOptionalId($post['default_query'], GraphEdit::ID_MAX) ?? 0;
+                $choice = GraphCreationPreference::query($queryId, self::parseOptionalId($graphTypes[$queryId] ?? null, GraphEdit::ID_MAX) ?? 0);
+
+                return $this->savePreference($choice, $hostId, $actor, $gateway, $urls, $translator);
+            }
 
             $templateIds = [];
             if (isset($post['cg_g']) && is_scalar($post['cg_g'])) {
@@ -135,8 +144,7 @@ final readonly class GraphCreationController
                     if ($qid === null || $qid < 1 || !is_array($indexesRaw)) {
                         continue;
                     }
-                    $sqgRaw = $post['sgg'][$qid] ?? $post['sgg'][(string) $qid] ?? '0';
-                    $sqgId = self::parseOptionalId($sqgRaw, GraphEdit::ID_MAX);
+                    $sqgId = self::parseOptionalId($graphTypes[$qid] ?? '0', GraphEdit::ID_MAX);
                     if ($sqgId === null || $sqgId < 1) {
                         continue;
                     }
@@ -278,20 +286,19 @@ final readonly class GraphCreationController
         if (!is_string($token) || !$csrf->isTokenValid(new CsrfToken('graph_creation_preference', $token))) {
             return $this->text('Invalid New Graphs request.', 422, $translator);
         }
-        $kind = $post['kind'] ?? '';
         $hostId = self::parseOptionalId($post['host_id'] ?? '0', GraphEdit::ID_MAX) ?? 0;
         $choice = null;
-        if ($kind === 'filters') {
-            $rowsRaw = is_scalar($post['rows'] ?? null) ? (string) $post['rows'] : '0';
-            $typeRaw = is_scalar($post['graph_type'] ?? null) ? (string) $post['graph_type'] : '0';
-            if (preg_match('/\A(?:-1|[1-9][0-9]{0,2})\z/', $rowsRaw) === 1 && preg_match('/\A(?:-2|-1|[1-9][0-9]{0,9})\z/', $typeRaw) === 1) {
-                $choice = GraphCreationPreference::filters((int) $rowsRaw, (int) $typeRaw, self::ROW_CHOICES, 25);
-            }
-        } elseif ($kind === 'query') {
-            $qId = self::parseOptionalId($post['query_id'] ?? '', GraphEdit::ID_MAX) ?? 0;
-            $itemId = self::parseOptionalId($post['item_id'] ?? '', GraphEdit::ID_MAX) ?? 0;
-            $choice = GraphCreationPreference::query($qId, $itemId);
+        $rowsRaw = is_scalar($post['rows'] ?? null) ? (string) $post['rows'] : '0';
+        $typeRaw = is_scalar($post['graph_type'] ?? null) ? (string) $post['graph_type'] : '0';
+        if (preg_match('/\A(?:-1|[1-9][0-9]{0,2})\z/', $rowsRaw) === 1 && preg_match('/\A(?:-2|-1|[1-9][0-9]{0,9})\z/', $typeRaw) === 1) {
+            $choice = GraphCreationPreference::filters((int) $rowsRaw, (int) $typeRaw, self::ROW_CHOICES);
         }
+
+        return $this->savePreference($choice, $hostId, $actor, $gateway, $urls, $translator);
+    }
+
+    private function savePreference(?GraphCreationPreference $choice, int $hostId, Actor $actor, GraphCreationGateway $gateway, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
+    {
         if ($choice === null) {
             return $this->text('Invalid New Graphs request.', 422, $translator);
         }

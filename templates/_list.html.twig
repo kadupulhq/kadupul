@@ -26,9 +26,10 @@ message key translated in the caller's domain.
 <td class="checkbox">{% if id %}<label for="{{ id }}">{{ 'Select'|trans({}, domain) }}</label> {% endif %}<input{% if id %} id="{{ id }}"{% endif %} type="checkbox" name="ids[]" value="{{ value }}"{% if disabled %} disabled{% endif %} aria-label="{{ 'Select %name%'|trans({'%name%': name}, domain) }}"></td>
 {% endmacro %}
 
-{% macro pagination(route, parameters, page, has_previous, has_next, label, status, status_parameters, domain) %}
+{# A page with several lists gives each one a page parameter of its own. #}
+{% macro pagination(route, parameters, page, has_previous, has_next, label, status, status_parameters, domain, page_parameter = 'page') %}
 <nav aria-label="{{ label|trans({}, domain) }}" class="navBarNavigation">
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and encodes parameters; no supplied URI. #}
-    {% if has_previous %}<a rel="prev" class="navBarNavigationPrevious" href="{{ path(route, parameters|merge({page: page - 1})) }}">{{ 'Previous'|trans({}, domain) }}</a>{% endif %}<span class="navBarNavigationCenter">{{ status|trans(status_parameters, domain) }}</span>{% if has_next %}<a rel="next" class="navBarNavigationNext" href="{{ path(route, parameters|merge({page: page + 1})) }}">{{ 'Next'|trans({}, domain) }}</a>{% endif %}
+    {% if has_previous %}<a rel="prev" class="navBarNavigationPrevious" href="{{ path(route, parameters|merge({(page_parameter): page - 1})) }}">{{ 'Previous'|trans({}, domain) }}</a>{% endif %}<span class="navBarNavigationCenter">{{ status|trans(status_parameters, domain) }}</span>{% if has_next %}<a rel="next" class="navBarNavigationNext" href="{{ path(route, parameters|merge({(page_parameter): page + 1})) }}">{{ 'Next'|trans({}, domain) }}</a>{% endif %}
 </nav>
 {% endmacro %}

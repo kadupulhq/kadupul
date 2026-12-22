@@ -137,8 +137,10 @@ final class GraphTreePlacementWorkerNativeTest extends TestCase
                     SELECT id, 3, 1, 0, 'h.description', 1, 'Core' FROM automation_tree_rules WHERE leaf_type = $type");
         }
 
-        self::assertSame([0, 'ok'], array_slice($this->apply('graph', 'apply-automation', $this->offered('graph', [101])[2], []), 0, 2));
-        // The graph is in its place now, so only the failed rules can make this false.
+        $before = $this->items();
+        self::assertSame([1, 'failed'], array_slice($this->apply('graph', 'apply-automation', $this->offered('graph', [101])[2], []), 0, 2));
+        self::assertSame($before, $this->items(), 'the page places all graphs or none');
+        // The poller goes on with the next rule.
         self::assertSame([['', 'false'], ['', 'false']], $this->called([['automation_execute_graph_create_tree', 101], ['automation_execute_device_create_tree', 12]]), 'a failed rule is reported');
 
         $added = array_values(array_filter($this->items(), static fn(array $item): bool => (int) $item['id'] > 50));
