@@ -619,18 +619,18 @@ try {
             ];
         }
     } elseif ($command['action'] === 'save') {
-        $settings = is_array($payload['settings'] ?? null) ? $payload['settings'] : null;
+        $submittedSettings = is_array($payload['settings'] ?? null) ? $payload['settings'] : null;
         $expectedRevision = is_string($payload['revision'] ?? null) ? $payload['revision'] : '';
-        if ($settings === null) {
+        if ($submittedSettings === null) {
             throw new DataSourceRejected('Invalid Data Source request.');
         }
 
-        $targetTemplateId = (int) ($settings['data_template_id'] ?? 0);
-        $targetHostId = (int) ($settings['host_id'] ?? 0);
-        $untemplated = (bool) ($settings['untemplated'] ?? false);
-        $sourceFields = is_array($settings['source_fields'] ?? null) ? $settings['source_fields'] : [];
-        $rrdFields = is_array($settings['rrd_fields'] ?? null) ? $settings['rrd_fields'] : [];
-        $customValues = is_array($settings['custom_values'] ?? null) ? $settings['custom_values'] : [];
+        $targetTemplateId = (int) ($submittedSettings['data_template_id'] ?? 0);
+        $targetHostId = (int) ($submittedSettings['host_id'] ?? 0);
+        $untemplated = (bool) ($submittedSettings['untemplated'] ?? false);
+        $sourceFields = is_array($submittedSettings['source_fields'] ?? null) ? $submittedSettings['source_fields'] : [];
+        $rrdFields = is_array($submittedSettings['rrd_fields'] ?? null) ? $submittedSettings['rrd_fields'] : [];
+        $customValues = is_array($submittedSettings['custom_values'] ?? null) ? $submittedSettings['custom_values'] : [];
 
         if (!data_source_device_id_is_allowed($targetHostId)) {
             throw new DataInputWorkerDenied('Access denied.');

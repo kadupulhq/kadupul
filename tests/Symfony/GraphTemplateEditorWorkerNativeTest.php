@@ -864,7 +864,7 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         $nonce = str_repeat('a', 32);
         foreach (['not json', '[]', '{"actor":1,"action":"select","id":0,"nonce":"x","payload":[]}', '{"actor":1,"action":"frobnicate","id":0,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"find","id":16777216,"nonce":"' . $nonce . '","payload":[]}',
             '{"actor":1,"action":"select","id":5,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"delete","id":1,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"select","id":0,"nonce":"' . $nonce . '","payload":[],"extra":1}', str_repeat('x', 70000)] as $input) {
-            $process = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/bin/legacy-graph-template-editor.php'], self::$candidate, ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema], $input, 120);
+            $process = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'log_errors=1', self::$candidate . '/bin/legacy-graph-template-editor.php'], self::$candidate, ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema], $input, 120);
             $process->run();
             self::assertSame(1, $process->getExitCode(), $input);
             self::assertSame(1, preg_match('/^KADUPUL_GRAPH_TEMPLATE_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());

@@ -677,18 +677,18 @@ try {
             ];
         }
     } elseif ($command['action'] === 'save') {
-        $settings = is_array($payload['settings'] ?? null) ? $payload['settings'] : null;
+        $submittedSettings = is_array($payload['settings'] ?? null) ? $payload['settings'] : null;
         $expectedRevision = is_string($payload['revision'] ?? null) ? $payload['revision'] : '';
-        if ($settings === null) {
+        if ($submittedSettings === null) {
             throw new GraphRejected('Invalid Graph request.');
         }
 
-        $templateSpec = is_string($settings['template_spec'] ?? null) ? $settings['template_spec'] : '0';
+        $templateSpec = is_string($submittedSettings['template_spec'] ?? null) ? $submittedSettings['template_spec'] : '0';
         // A request without a destination is refused, not read as the None device.
-        $targetHostId = is_int($settings['host_id'] ?? null) ? $settings['host_id'] : -1;
-        $untemplated = (bool) ($settings['untemplated'] ?? false);
-        $graphFields = is_array($settings['graph_fields'] ?? null) ? $settings['graph_fields'] : [];
-        $inputValues = is_array($settings['input_values'] ?? null) ? $settings['input_values'] : [];
+        $targetHostId = is_int($submittedSettings['host_id'] ?? null) ? $submittedSettings['host_id'] : -1;
+        $untemplated = (bool) ($submittedSettings['untemplated'] ?? false);
+        $graphFields = is_array($submittedSettings['graph_fields'] ?? null) ? $submittedSettings['graph_fields'] : [];
+        $inputValues = is_array($submittedSettings['input_values'] ?? null) ? $submittedSettings['input_values'] : [];
 
         if (!graphWorkerDeviceIdAllowed($targetHostId)) {
             throw new DataInputWorkerDenied('Access denied.');

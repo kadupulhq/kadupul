@@ -148,8 +148,8 @@ try {
         $db->rollBack();
         $status = 'ok';
     } elseif ($command['action'] === 'save') {
-        $settings = DeviceTemplateSettings::fromArray(is_array($payload['settings'] ?? null) ? $payload['settings'] : []);
-        if (!array_key_exists($settings->class, $device_classes)) {
+        $submittedSettings = DeviceTemplateSettings::fromArray(is_array($payload['settings'] ?? null) ? $payload['settings'] : []);
+        if (!array_key_exists($submittedSettings->class, $device_classes)) {
             throw new DeviceTemplateRejected('Choose a valid device class.', [], 'class');
         }
         if ($id > 0) {
@@ -161,12 +161,12 @@ try {
                 throw new DeviceTemplateConflict();
             }
         }
-        $saved = (int) sql_save(['id' => $id, 'hash' => get_hash_host_template($id)] + $settings->columns(), 'host_template');
+        $saved = (int) sql_save(['id' => $id, 'hash' => get_hash_host_template($id)] + $submittedSettings->columns(), 'host_template');
         if ($saved < 1 || ($id > 0 && $saved !== $id)) {
             throw new RuntimeException('Save was not confirmed.');
         }
         $stored = deviceTemplateWorkerRow($db, $saved, true);
-        if ($stored === null || $stored['name'] !== $settings->name || $stored['class'] !== $settings->class) {
+        if ($stored === null || $stored['name'] !== $submittedSettings->name || $stored['class'] !== $submittedSettings->class) {
             throw new RuntimeException('Save was not confirmed.');
         }
         if (!$db->commit()) {

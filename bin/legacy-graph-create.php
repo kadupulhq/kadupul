@@ -447,7 +447,7 @@ try {
         $status = 'ok';
         $result = ['reloaded' => $queryId];
     } elseif ($command['action'] === 'preference') {
-        $settings = is_array($payload['settings'] ?? null) ? $payload['settings'] : [];
+        $submittedSettings = is_array($payload['settings'] ?? null) ? $payload['settings'] : [];
         $query = (int) ($payload['query'] ?? 0);
         $item = is_int($payload['item'] ?? null) ? $payload['item'] : null;
         if ($query > 0) {
@@ -458,7 +458,7 @@ try {
                 throw new GraphRejected('Selected Data Query option does not exist.');
             }
         }
-        foreach ($settings as $name => $val) {
+        foreach ($submittedSettings as $name => $val) {
             if (is_string($name) && is_int($val)) {
                 set_user_setting($name, (string) $val, $command['actor']);
             }

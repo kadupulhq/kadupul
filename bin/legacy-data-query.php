@@ -87,7 +87,7 @@ try {
         $db->rollBack();
         $status = 'ok';
     } else {
-        $settings = DataQuerySettings::fromArray(is_array($payload['settings'] ?? null) ? $payload['settings'] : []);
+        $submittedSettings = DataQuerySettings::fromArray(is_array($payload['settings'] ?? null) ? $payload['settings'] : []);
         $previous = null;
         if ($id > 0) {
             $previous = dataQueryWorkerRow($db, $id, true);
@@ -99,19 +99,19 @@ try {
             }
         }
         $input = $db->prepare('SELECT id FROM data_input WHERE id = ? AND type_id IN (' . implode(',', DataQuerySettings::INPUT_TYPES) . ') LOCK IN SHARE MODE');
-        $input->execute([$settings->dataInputId]);
+        $input->execute([$submittedSettings->dataInputId]);
         if ($input->fetchColumn() === false) {
             throw new DataQueryRejected('Choose an existing Data Input Method.', [], 'data_input_id');
         }
-        if (dataQueryWorkerXmlFile($config['base_path'], $settings->xmlPath) === null) {
+        if (dataQueryWorkerXmlFile($config['base_path'], $submittedSettings->xmlPath) === null) {
             throw new DataQueryRejected('Enter the path of a readable XML file under the resource directory.', [], 'xml_path');
         }
-        $saved = (int) sql_save(['id' => $id, 'hash' => get_hash_data_query($id)] + $settings->columns(), 'snmp_query');
+        $saved = (int) sql_save(['id' => $id, 'hash' => get_hash_data_query($id)] + $submittedSettings->columns(), 'snmp_query');
         if ($saved < 1 || ($id > 0 && $saved !== $id)) {
             throw new RuntimeException('Save was not confirmed.');
         }
         $stored = dataQueryWorkerRow($db, $saved, true);
-        if ($stored === null || array_diff_assoc(array_map('strval', $settings->columns()), array_map('strval', array_diff_key($stored, ['id' => true]))) !== []) {
+        if ($stored === null || array_diff_assoc(array_map('strval', $submittedSettings->columns()), array_map('strval', array_diff_key($stored, ['id' => true]))) !== []) {
             throw new RuntimeException('Save was not confirmed.');
         }
         // data_queries.php ran the push-out whenever the query already had a
@@ -120,7 +120,7 @@ try {
         // that collector's own connection; that part is outside this
         // transaction, as it was outside any transaction before.
         if ($previous !== null && $previous['data_input_id'] > 0) {
-            data_query_update_input_method($saved, $previous['data_input_id'], $settings->dataInputId);
+            data_query_update_input_method($saved, $previous['data_input_id'], $submittedSettings->dataInputId);
         }
         update_replication_crc(0, 'poller_replicate_snmp_query_crc');
         if (!$db->commit()) {
