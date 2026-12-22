@@ -328,13 +328,9 @@ try {
                         throw new InvalidArgumentException('Selected device does not exist.');
                     }
                 } elseif ((int) $parsedNode['graph'] > 0) {
+                    // Only an existing graph can be allowed.
                     if (!is_graph_allowed((int) $parsedNode['graph'])) {
                         throw new DataInputWorkerDenied();
-                    }
-                    $graphStmt = $db->prepare('SELECT id FROM graph_local WHERE id = ?');
-                    $graphStmt->execute([(int) $parsedNode['graph']]);
-                    if ($graphStmt->fetchColumn() === false) {
-                        throw new InvalidArgumentException('Selected graph does not exist.');
                     }
                 } elseif ((int) $parsedNode['site'] > 0) {
                     $siteStmt = $db->prepare('SELECT id FROM sites WHERE id = ?');

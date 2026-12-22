@@ -184,13 +184,9 @@ function graphWorkerTreeBranches(PDO $db, int $treeId): array
         $parent = (int) ($row['parent'] ?? 0);
         $byParent[$parent][] = ['id' => (int) $row['id'], 'title' => (string) ($row['title'] ?? '')];
     }
-    $visited = [0 => true];
-    $walk = static function (int $parentId, string $prefix) use (&$walk, &$branches, &$visited, $byParent): void {
+    // Every branch has one parent, so branches that hold each other are never reached from the root.
+    $walk = static function (int $parentId, string $prefix) use (&$walk, &$branches, $byParent): void {
         foreach ($byParent[$parentId] ?? [] as $node) {
-            if (isset($visited[$node['id']])) {
-                continue;
-            }
-            $visited[$node['id']] = true;
             $label = $prefix === '' ? $node['title'] : $prefix . ' / ' . $node['title'];
             $branches[$node['id']] = $label !== '' ? $label : sprintf('#%d', $node['id']);
             $walk($node['id'], $label);

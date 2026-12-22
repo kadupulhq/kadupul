@@ -312,10 +312,10 @@ dynamic_include	./lib/functions.php:663	    include_once($config['base_path'] . 
 dynamic_include	./lib/graph_variables.php:50	    include_once($config['library_path'] . '/rrd.php');
 dynamic_include	./lib/html.php:1359	    include($config['include_path'] . '/global_arrays.php');
 dynamic_include	./lib/html_tree.php:114	    include_once($config['library_path'] . '/data_query.php');
-dynamic_include	./lib/html_tree.php:524	    include_once($config['base_path'] . '/lib/data_query.php');
-dynamic_include	./lib/html_tree.php:880	    include($config['include_path'] . '/global_arrays.php');
-dynamic_include	./lib/html_tree.php:881	    include_once($config['library_path'] . '/data_query.php');
-dynamic_include	./lib/html_tree.php:882	    include_once($config['library_path'] . '/html_utility.php');
+dynamic_include	./lib/html_tree.php:475	    include_once($config['base_path'] . '/lib/data_query.php');
+dynamic_include	./lib/html_tree.php:831	    include($config['include_path'] . '/global_arrays.php');
+dynamic_include	./lib/html_tree.php:832	    include_once($config['library_path'] . '/data_query.php');
+dynamic_include	./lib/html_tree.php:833	    include_once($config['library_path'] . '/html_utility.php');
 dynamic_include	./lib/import.php:16	    include_once($config['library_path'] . '/xml.php');
 dynamic_include	./lib/import.php:2304	    include_once($config['library_path'] . '/vdef.php');
 dynamic_include	./lib/installer.php:3926	                include_once($upgrade_file);

@@ -110,11 +110,7 @@ final readonly class DbalTreeCatalog implements TreeCatalog
         // The script compared the parent with 0 by PHP's rules: a node id never matches, and neither does text that is not a number.
         $root = is_int($parent) ? $parent === 0 : is_numeric($parent) && (float) $parent === 0.0;
         if (!$root && is_numeric($parent)) {
-            $parentId = (int) $parent;
-            if (isset($visited[$parentId])) {
-                return;
-            }
-            $visited[$parentId] = true;
+            $visited[(int) $parent] = true;
         }
         $label = $root ? 'N/A' : (string) $parent;
         $children = $connection->fetchAllNumeric('SELECT i.id, i.local_graph_id, i.title, i.host_id, i.host_grouping_type, i.sort_children_type, i.site_id,

@@ -1523,9 +1523,6 @@ function api_tree_sort_recursive($branch, $tree_id, &$visited = array())
 {
     $branch  = (int) $branch;
     $tree_id = (int) $tree_id;
-    if (isset($visited[$branch])) {
-        return;
-    }
     $visited[$branch] = true;
 
     if ($branch === 0) {
