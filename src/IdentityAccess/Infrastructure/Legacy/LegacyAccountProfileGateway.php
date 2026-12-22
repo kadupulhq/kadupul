@@ -172,12 +172,7 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
         try {
             $result = $this->runWorker($actorId, 'logout_everywhere', ['credential' => $credential], true);
             $revoked = ($result['revoked'] ?? false) === true;
-            $this->auditLogout(
-                $correlationId,
-                $actorId,
-                $revoked ? AuditEvent::ALLOWED : AuditEvent::DENIED,
-                $revoked ? AuditEvent::SUCCEEDED : AuditEvent::FAILED,
-            );
+            $this->auditLogout($correlationId, $actorId, $revoked ? AuditEvent::SUCCEEDED : AuditEvent::FAILED);
             if ($revoked) {
                 try {
                     $this->session->revoke();
@@ -187,15 +182,16 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
 
             return $revoked;
         } catch (\Throwable) {
-            $this->auditLogout($correlationId, $actorId, AuditEvent::ALLOWED, AuditEvent::FAILED);
+            $this->auditLogout($correlationId, $actorId, AuditEvent::FAILED);
 
             return false;
         }
     }
 
-    private function auditLogout(string $correlationId, int $actorId, string $decision, string $outcome): void
+    /** An account may always end its own sessions, so only the outcome differs. */
+    private function auditLogout(string $correlationId, int $actorId, string $outcome): void
     {
-        $this->worker->record($correlationId, $actorId, 'account_profile.logout_everywhere', self::TARGET_TYPE, (string) $actorId, $decision, $outcome);
+        $this->worker->record($correlationId, $actorId, 'account_profile.logout_everywhere', self::TARGET_TYPE, (string) $actorId, AuditEvent::ALLOWED, $outcome);
     }
 
     /** @param array<string, mixed> $payload */
