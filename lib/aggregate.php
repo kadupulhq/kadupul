@@ -1337,12 +1337,9 @@ function api_aggregate_convert_to_graph($graphs)
     }
 }
 
+/** @param non-empty-array<int> $local_graph_ids */
 function aggregate_migration_graph_templates(array $local_graph_ids): array
 {
-    if (!cacti_sizeof($local_graph_ids)) {
-        return array();
-    }
-
     $task_items = array_rekey(db_fetch_assoc_prepared(
         'SELECT DISTINCT task_item_id
 		FROM graph_templates_item

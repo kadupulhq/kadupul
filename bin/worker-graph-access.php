@@ -78,16 +78,15 @@ function graph_access(array $policies, array $graphIds, string $disabled): array
 }
 
 /**
- * The label and plain-text reason in get_permission_string() markup. The
- * reason is unescaped, so whoever prints it must escape it.
+ * The label and plain-text reason in get_permission_string() markup, or that
+ * answer itself when it has no markup. The reason is unescaped, so whoever
+ * prints it must escape it.
  *
  * @return array{effective: string, reason: string}
  */
 function graph_access_text(string $markup): array
 {
-    if (preg_match('/\A<span data-tooltip=\'([^\']*)\' class=\'access(?:Granted|Restricted)\'>([^<]*)<\/span>\z/', $markup, $match) !== 1) {
-        return ['effective' => $markup, 'reason' => ''];
-    }
+    preg_match('/\A<span data-tooltip=\'([^\']*)\' class=\'access(?:Granted|Restricted)\'>([^<]*)<\/span>\z/', $markup, $match);
 
-    return ['effective' => $match[2], 'reason' => htmlspecialchars_decode($match[1], ENT_QUOTES)];
+    return ['effective' => $match[2] ?? $markup, 'reason' => htmlspecialchars_decode($match[1] ?? '', ENT_QUOTES)];
 }

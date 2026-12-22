@@ -566,4 +566,20 @@ final class UserAdminWorkerNativeTest extends TestCase
         self::assertStringContainsString('"status":"failed"', $process->getOutput());
         self::assertSame(['7'], $this->column('SELECT realm_id FROM user_auth_realm WHERE user_id = 43'));
     }
+
+    public function testTheGraphListExplainsWhatGivesAccess(): void
+    {
+        $this->db->exec("INSERT INTO graph_local (id, graph_template_id, host_id, snmp_query_id, snmp_index) VALUES (9, 0, 0, 0, ''), (10, 0, 0, 0, '');
+            INSERT INTO graph_templates_graph (id, local_graph_id, title, title_cache) VALUES (9, 9, 'Alpha', 'Alpha'), (10, 10, 'Beta', 'Beta');
+            DELETE FROM user_auth_group_members WHERE user_id = 42;
+            UPDATE user_auth SET policy_graphs = 2, policy_hosts = 2, policy_graph_templates = 2 WHERE id = 42;
+            REPLACE INTO settings (name, value) VALUES ('graph_auth_method', '1')");
+        $items = $this->permissionTab(42, 'permsg')['permission_items'];
+        self::assertSame(['Granted', 'Restricted'], array_column($items, 'effective'));
+        self::assertStringStartsWith('Granted By: Graph:(User)', $items[0]['reason']);
+        self::assertSame([], $this->permissionTab(42, 'permsg', ['filter' => 'no such graph'])['permission_items']);
+
+        require_once __DIR__ . '/../../bin/worker-graph-access.php';
+        self::assertSame(['effective' => 'Unknown', 'reason' => ''], \Kadupul\LegacyWorker\graph_access_text('Unknown'));
+    }
 }
