@@ -138,6 +138,18 @@ final readonly class LegacyTemplateWorker
         ];
     }
 
+    /**
+     * The records a Graph or Data Source create wrote: none when it only chose what the
+     * record is built from, else the new record, which only the answer names.
+     *
+     * @param array{id: int, changed: bool, untemplated_step: bool, host_id: int} $saved
+     * @return list<string>
+     */
+    public static function created(array $saved): array
+    {
+        return $saved['untemplated_step'] ? [] : [(string) $saved['id']];
+    }
+
     /** @param array<mixed> $result */
     public static function field(array $result): ?string
     {

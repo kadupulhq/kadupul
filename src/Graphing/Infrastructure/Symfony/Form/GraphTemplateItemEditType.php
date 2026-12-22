@@ -99,7 +99,7 @@ final class GraphTemplateItemEditType extends AbstractType
                 'empty_data' => '',
                 'attr' => ['maxlength' => 4, 'size' => 4],
             ])
-                        ->add('revision', HiddenType::class, ['required' => false]);
+            ->add('revision', HiddenType::class, ['required' => false]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

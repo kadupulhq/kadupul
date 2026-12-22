@@ -63,6 +63,7 @@ final readonly class LegacyGraphCreationGateway implements GraphCreationGateway
             'overrides_submitted' => $overridesSubmitted,
         ];
 
+        // An answer that asks for values wrote nothing, so it records nothing.
         return $this->worker->change('graph_creation.create', [(string) $hostId], $actorId, 'create', $hostId, $payload, 120.0, static function (array $result): array {
             if (!is_int($result['created'] ?? null) || !is_array($result['prompts'] ?? null)) {
                 throw new \RuntimeException('Graph creation outcome could not be verified.');
@@ -79,7 +80,7 @@ final readonly class LegacyGraphCreationGateway implements GraphCreationGateway
             }
 
             return ['created' => $result['created'], 'prompts' => $prompts];
-        });
+        }, static fn(array $answer): array => $answer['prompts'] === [] ? [(string) $hostId] : []);
     }
 
     #[\Override]

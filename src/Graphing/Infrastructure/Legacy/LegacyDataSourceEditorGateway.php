@@ -54,7 +54,7 @@ final readonly class LegacyDataSourceEditorGateway implements DataSourceEditorGa
     #[\Override]
     public function save(int $actorId, int $id, DataSourceEdit $edit, string $revision): array
     {
-        return $this->worker->change($id === 0 ? 'data_source.create' : 'data_source.save', [(string) $id], $actorId, 'save', $id, ['settings' => $edit->toArray(), 'revision' => $revision], 60.0, LegacyTemplateWorker::saved(...));
+        return $this->worker->change($id === 0 ? 'data_source.create' : 'data_source.save', [(string) $id], $actorId, 'save', $id, ['settings' => $edit->toArray(), 'revision' => $revision], 60.0, LegacyTemplateWorker::saved(...), $id === 0 ? LegacyTemplateWorker::created(...) : null);
     }
 
     #[\Override]
