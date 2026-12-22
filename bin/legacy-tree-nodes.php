@@ -46,6 +46,12 @@ function treeNodeWorkerIdList(string $raw, int $max): array
     return array_values(array_unique($ids));
 }
 
+/** Whether an answer of the tree library names a node that has an id, which a node that was not saved has not. */
+function treeNodeWorkerNamesStoredNode(mixed $node): bool
+{
+    return is_string($node) && preg_match('/\Atbranch:[1-9][0-9]*\z/', $node) === 1;
+}
+
 /**
  * @return array{html: string, items: list<array{node_id: string, id: int, label: string}>}
  */
@@ -395,17 +401,17 @@ try {
 
         if ($writes) {
             if ($nodeAction === TreeNodeAction::Copy) {
-                $copiedOk = str_starts_with($body, 'tbranch:');
+                $copiedOk = treeNodeWorkerNamesStoredNode($body);
                 if (!$copiedOk && $body !== '') {
                     $decoded = json_decode($body, true);
-                    $copiedOk = is_array($decoded) && is_string($decoded['id'] ?? null) && str_starts_with($decoded['id'], 'tbranch:');
+                    $copiedOk = is_array($decoded) && treeNodeWorkerNamesStoredNode($decoded['id'] ?? null);
                 }
                 if (!$copiedOk) {
                     throw new RuntimeException('Tree node copy was not confirmed.');
                 }
             } elseif ($nodeAction === TreeNodeAction::Create) {
                 $decoded = $body !== '' ? json_decode($body, true) : null;
-                if (!is_array($decoded) || !is_string($decoded['id'] ?? null) || !str_starts_with($decoded['id'], 'tbranch:')) {
+                if (!is_array($decoded) || !treeNodeWorkerNamesStoredNode($decoded['id'] ?? null)) {
                     throw new RuntimeException('Tree branch creation was not confirmed.');
                 }
             } elseif ($nodeAction === TreeNodeAction::Rename) {

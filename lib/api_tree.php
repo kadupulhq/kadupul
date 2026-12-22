@@ -302,6 +302,10 @@ function api_tree_copy_node($tree_id, $node_id, $new_parent, $new_position)
 
     $id = api_tree_insert_node($tree_id, $pdata['leaf_id'], $new_position, $title, $data['graph'], $data['host'], $data['site']);
 
+    if (!$id) {
+        return;
+    }
+
     header('Content-Type: application/json; charset=utf-8');
     print json_encode(array('id' => 'tbranch:' . $id));
 }
@@ -374,15 +378,17 @@ function api_tree_insert_node($tree_id, $parent, $position, $title, $local_graph
 
     $id = sql_save($save, 'graph_tree_items');
 
-    if ($id) {
-        $ordered_ids = array_map(static fn(array $row): int => (int) $row['id'], is_array($siblings) ? $siblings : array());
-        array_splice($ordered_ids, $insert_index, 0, array((int) $id));
-        foreach ($ordered_ids as $idx => $item_id) {
-            db_execute_prepared(
-                'UPDATE graph_tree_items SET position = ? WHERE id = ? AND graph_tree_id = ?',
-                array($idx + 1, $item_id, $tree_id)
-            );
-        }
+    if (!$id) {
+        return 0;
+    }
+
+    $ordered_ids = array_map(static fn(array $row): int => (int) $row['id'], is_array($siblings) ? $siblings : array());
+    array_splice($ordered_ids, $insert_index, 0, array((int) $id));
+    foreach ($ordered_ids as $idx => $item_id) {
+        db_execute_prepared(
+            'UPDATE graph_tree_items SET position = ? WHERE id = ? AND graph_tree_id = ?',
+            array($idx + 1, $item_id, $tree_id)
+        );
     }
 
     api_tree_sort_branch($id, $tree_id);
@@ -452,6 +458,10 @@ function api_tree_create_node($tree_id, $node_id, $position, $title = '')
     input_validate_input_number($data['leaf_id']);
 
     $id = api_tree_insert_node($tree_id, $data['leaf_id'], $position, $title, 0, 0, 0);
+
+    if (!$id) {
+        return false;
+    }
 
     header('Content-Type: application/json; charset=utf-8');
     print json_encode(array('id' => 'tbranch:' . $id, 'text' => $title));
@@ -779,7 +789,8 @@ function api_tree_parse_node_data($variable)
         $ndata   = explode('_', $variable);
         if (cacti_sizeof($ndata)) {
             foreach ($ndata as $data) {
-                list($type, $tid) = explode(':', $data);
+                // The second colon gives a part without an id an empty one.
+                list($type, $tid) = explode(':', $data . ':');
 
                 /* watch out for monkey business */
                 input_validate_input_number($tid);
