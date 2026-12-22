@@ -56,6 +56,8 @@ final class AggregateTemplateEditorAccessTest extends TestCase
             "UPDATE settings SET value='9' WHERE name='guest_user'" => "UPDATE settings SET value='0' WHERE name='guest_user'",
             "UPDATE settings SET value='operator' WHERE name='guest_user'" => "UPDATE settings SET value='0' WHERE name='guest_user'",
             "UPDATE settings SET value='7' WHERE name='auth_method'" => "UPDATE settings SET value='1' WHERE name='auth_method'",
+            // No authentication: nobody has signed in, so no editor opens.
+            "UPDATE settings SET value='0' WHERE name='auth_method'" => "UPDATE settings SET value='1' WHERE name='auth_method'",
             "UPDATE user_auth SET must_change_password='on'" => "UPDATE user_auth SET must_change_password=''",
             'DELETE FROM user_auth WHERE id=9' => "INSERT INTO user_auth (id,username,enabled,locked,must_change_password) VALUES (9,'operator','on','','')",
         ] as $break => $repair) {
