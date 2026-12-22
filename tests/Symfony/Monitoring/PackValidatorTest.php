@@ -46,6 +46,16 @@ final class PackValidatorTest extends TestCase
         self::assertSame(['Interface traffic', 'Interface errors'], array_map(static fn($g): string => $g->name, $pack->graphs));
     }
 
+    public function testANetconfMappingIsAddressedByItsXpath(): void
+    {
+        $document = PackDocuments::example();
+        $document->metrics[0]->mappings->netconf = (object) ['xpath' => '/interfaces/interface/state/counters/in-octets'];
+
+        $pack = (new PackValidator(self::RUNNING))->parse($document, 'netconf.pack.json');
+
+        self::assertSame('/interfaces/interface/state/counters/in-octets', $pack->metric('interface.in_octets')?->mapping('netconf')?->path);
+    }
+
     public function testAWholeFloatSchemaVersionIsTheSameVersion(): void
     {
         $document = PackDocuments::example();
