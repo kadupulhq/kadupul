@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "მოქმედებები"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "გაუქმება"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "გაგრძელება"
-"Create Graph Rule": "გრაფიკის შექმნის წესი"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "წაშლა"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "მოწყობილობის შესატყვისობის წესი"
-"Device Selection Criteria": "მოწყობილობის არჩევის კრიტერიუმები"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "ველი"
-"Field Name": "ველის სახელი"
-"Graph Creation Criteria": "გრაფიკის შექმნის კრიტერიუმები"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "ელემენტი"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "ლოგიკური ოპერაცია წესების გასაერთიანებლად."
-"Matching Pattern": "შესატყვისი შაბლონი"
-"Move Down": "ქვემოთ გადატანა"
-"Move Up": "ზემოთ გადატანა"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "მოწყობილობის შერჩევის კრიტერიუმები არ არის"
-"No Graph Creation Criteria": "გრაფიკის შექმნის კრიტერიუმები არ არის"
-"None": "არცერთი"
-"Operation": "ოპერაცია"
-"Operator": "ოპერატორი"
-"Operator.": "ოპერატორი."
-"Order": "რიგითობა"
-"Pattern": "შაბლონი"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "წესი ვერ მოიძებნა."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "შენახვა"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "თანმიმდევრობა"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "ველის სახელი, რომელიც გამოიყენება ამ წესის ელემენტისთვის."
-"The Pattern to be matched against.": "შაბლონი, რომელთანაც უნდა მოხდეს შედარება."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "იწყება"
-"contains": "შეიცავს"
-"does not begin with": "არ იწყება"
-"does not contain": "არ შეიცავს"
-"does not end with": "არ მთავრდება"
-"does not match regular expression": "არ ემთხვევა რეგულარულ გამოსახულებას"
-"ends with": "მთავრდება"
-"is empty": "ცარიელია"
-"is greater than": "მეტია"
-"is greater than or equal": "მეტია ან ტოლია"
-"is less than": "ნაკლებია"
-"is less than or equal": "ნაკლებია ან ტოლია"
-"is not empty": "არ არის ცარიელი"
-"is not equal to": "არ არის ტოლი"
-"is not unknown": "არ არის უცნობი"
-"is unknown": "უცნობია"
-"matches": "ემთხვევა"
-"matches regular expression": "ემთხვევა რეგულარულ გამოსახულებას"
+'Access denied.': 'Access denied.'
+Actions: მოქმედებები
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'ანბანური დალაგება'
+Any: ნებისმიერი
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: გაუქმება
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: გაგრძელება
+'Create Graph Rule': 'გრაფიკის შექმნის წესი'
+'Create Tree Rule (Device)': 'ხის შექმნის წესი (მოწყობილობა)'
+'Create Tree Rule (Graph)': 'ხის შექმნის წესი (გრაფიკი)'
+'Created Trees': 'შექმნილი ხეები'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'მონაცემთა წყაროები'
+Default: ნაგულისხმევი
+Delete: წაშლა
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: აღწერა
+Device: მოწყობილობა
+'Device Description': 'მოწყობილობის აღწერა'
+'Device Match Rule': 'მოწყობილობის შესატყვისობის წესი'
+'Device Selection Criteria': 'მოწყობილობის არჩევის კრიტერიუმები'
+'Device Status': 'მოწყობილობის სტატუსი'
+'Device Template': 'მოწყობილობის შაბლონი'
+'Device Template Name': 'მოწყობილობის შაბლონის სახელი'
+Disabled: გამორთული
+Down: გათიშულია
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'შესაფერისი ობიექტები'
+Enabled: ჩართული
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: არსებობს
+Field: ველი
+'Field Name': 'ველის სახელი'
+'Fixed String': 'ფიქსირებული სტრიქონი'
+Go: გადასვლა
+'Graph Creation Criteria': 'გრაფიკის შექმნის კრიტერიუმები'
+'Graph ID': 'გრაფიკის ID'
+'Graph Match Rule': 'გრაფიკის შესატყვისობის წესი'
+'Graph Template': 'გრაფიკის შაბლონი'
+'Graph Template Name': 'გრაფიკის შაბლონის სახელი'
+'Graph Title': 'გრაფიკის სათაური'
+Graphs: გრაფიკები
+'Header Type': 'სათაურის ტიპი'
+Hostname: 'ჰოსტის სახელი'
+ID: ID
+'Inherit Parent Sorting': 'მშობლის დალაგების მემკვიდრეობა'
+'Invalid Graph Rule selection.': 'გრაფიკის წესების არჩევანი არასწორია.'
+'Invalid Tree Rule selection.': 'ხის წესების არჩევანი არასწორია.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'სიის ფილტრები არასწორია.'
+Item: ელემენტი
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'ლოგიკური ოპერაცია წესების გასაერთიანებლად.'
+'Manual Ordering (No Sorting)': 'ხელით დალაგება (დალაგების გარეშე)'
+'Matching Devices': 'შესაბამისი მოწყობილობები'
+'Matching Objects': 'შესაბამისი ობიექტები'
+'Matching Pattern': 'შესატყვისი შაბლონი'
+'Move Down': 'ქვემოთ გადატანა'
+'Move Up': 'ზემოთ გადატანა'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'ბუნებრივი დალაგება'
+Next: შემდეგი
+'No': არა
+'No Device Selection Criteria': 'მოწყობილობის შერჩევის კრიტერიუმები არ არის'
+'No Graph Creation Criteria': 'გრაფიკის შექმნის კრიტერიუმები არ არის'
+'No Items Found': 'ელემენტები ვერ მოიძებნა'
+'No Tree Creation Criteria': 'ხის შექმნის კრიტერიუმები არ არის'
+None: არცერთი
+'Not Up': 'არ არის ჩართული'
+'Numeric Ordering': 'რიცხვითი დალაგება'
+'Object Selection Criteria': 'ობიექტის არჩევის კრიტერიუმები'
+Operation: ოპერაცია
+Operator: ოპერატორი
+Operator.: ოპერატორი.
+Order: რიგითობა
+Pattern: შაბლონი
+Previous: წინა
+'Propagate Changes': 'ცვლილებების გავრცელება'
+Recovering: 'აღდგენა მიმდინარეობს'
+'Replacement Pattern': 'ჩანაცვლების შაბლონი'
+'Resulting Branch': 'შედეგად მიღებული ტოტი'
+Rows: სტრიქონები
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'წესი ვერ მოიძებნა.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: შენახვა
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: ძიება
+Sequence: თანმიმდევრობა
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'დალაგების ტიპი'
+Status: სტატუსი
+'The Field Name that shall be used for this Rule Item.': 'ველის სახელი, რომელიც გამოიყენება ამ წესის ელემენტისთვის.'
+'The Pattern to be matched against.': 'შაბლონი, რომელთანაც უნდა მოხდეს შედარება.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'გრაფიკის წესის ეს ფორმა ვადაგასულია. ხელახლა გახსენით წესი და გამოიყენეთ მისი მიმდინარე ფორმა.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'ხის წესის ეს ფორმა ვადაგასულია. ხელახლა გახსენით წესი და გამოიყენეთ მისი მიმდინარე ფორმა.'
+'Tree Creation Criteria': 'ხის შექმნის კრიტერიუმები'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: უცნობი
+'Unknown: %field%': 'Unknown: %field%'
+Up: ჩართულია
+'Yes': დიახ
+'begins with': იწყება
+contains: შეიცავს
+'does not begin with': 'არ იწყება'
+'does not contain': 'არ შეიცავს'
+'does not end with': 'არ მთავრდება'
+'does not match regular expression': 'არ ემთხვევა რეგულარულ გამოსახულებას'
+'ends with': მთავრდება
+'is empty': ცარიელია
+'is greater than': მეტია
+'is greater than or equal': 'მეტია ან ტოლია'
+'is less than': ნაკლებია
+'is less than or equal': 'ნაკლებია ან ტოლია'
+'is not empty': 'არ არის ცარიელი'
+'is not equal to': 'არ არის ტოლი'
+'is not unknown': 'არ არის უცნობი'
+'is unknown': უცნობია
+matches: ემთხვევა
+'matches regular expression': 'ემთხვევა რეგულარულ გამოსახულებას'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

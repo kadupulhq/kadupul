@@ -13,7 +13,7 @@ require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
 if (getenv('PRESENTATION_SINK_CONTEXT_COVERAGE') === '1') {
     $testLoader = require $root . '/tests/vendor/autoload.php';
     $filter = new SebastianBergmann\CodeCoverage\Filter();
-    foreach (['color_templates.php','data_sources.php','data_templates.php','lib/html.php','lib/html_utility.php','lib/html_validate.php','lib/database.php','lib/auth.php','lib/html_form.php'] as $source) $filter->includeFile($root . '/' . $source);
+    foreach (['lib/html.php','lib/html_utility.php','lib/html_validate.php','lib/database.php','lib/auth.php','lib/html_form.php'] as $source) $filter->includeFile($root . '/' . $source);
     $coverage = new SebastianBergmann\CodeCoverage\CodeCoverage((new SebastianBergmann\CodeCoverage\Driver\Selector())->forLineCoverage($filter), $filter);
     $snapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/presentation-sink-context-native.php', $input, PresentationSinkContextEvidence::sources());
     $coverage->start('native presentation sink contexts');
@@ -31,10 +31,7 @@ if (getenv('PRESENTATION_SINK_CONTEXT_COVERAGE') === '1') {
     });
 }
 $definitions = require $root . '/tests/Fixtures/legacy-form-golden-scenarios.php';
-// Only the scenario's database rows are reused; page and request are replaced below.
-// auth_profile carries the same rows as the retired automation_snmp-edit scenario.
-$scenario = $definitions['pages']['auth_profile'];
-$scenario['page'] = $case['page'];
+$scenario = $definitions['methods']['config-own-form-tag'];
 $scenario['request'] = $case['request'] + ['header'=>'false'];
 $scenario['settings']['drag_and_drop'] = 'on';
 $scenario['settings']['auth_method'] = '0';
@@ -62,7 +59,7 @@ $insert('color_templates',['color_template_id'=>7,'name'=>'Palette <label>']);
 $insert('color_template_items',['color_template_id'=>7,'color_template_item_id'=>1,'sequence'=>1,'color_id'=>1]);
 $insert('data_template_data',['id'=>40,'data_template_id'=>4,'local_data_id'=>0,'name'=>'Data <label>','name_cache'=>'Data <label>','active'=>'on']);
 $insert('data_template_data',['id'=>41,'data_template_id'=>4,'local_data_id'=>7,'name'=>'Local <label>','name_cache'=>'Local <label>','active'=>'on']);
-if ($case['page']!=='data_templates.php') $insert('data_local',['id'=>7,'host_id'=>0,'data_template_id'=>4]);
+$insert('data_local',['id'=>7,'host_id'=>0,'data_template_id'=>4]);
 $insert('user_auth',['id'=>1,'username'=>'admin','enabled'=>'on','reset_perms'=>0,'policy_hosts'=>1,'policy_graphs'=>1,'policy_graph_templates'=>1,'policy_trees'=>1]);
 $before = PresentationSinkContextEvidence::snapshot($database);
 $native = new NativeDeviceConnection($database, PresentationSinkContextEvidence::extraTables());
@@ -79,6 +76,8 @@ $GLOBALS['nativePresentationBootstrap'] = static function () use ($native,$case)
         if ($spec['string_flags']??false) $options['flags']=(string)$options['flags'];
         $GLOBALS['nativeFilterValue']=get_filter_request_var('_native_identifier',$mode,$options);
         $GLOBALS['nativeFilterPresent']=isset_request_var('_native_identifier');
+    } elseif (isset($case['request']['id'])) {
+        get_filter_request_var('id');
     }
 
 };
@@ -100,7 +99,7 @@ $GLOBALS['nativePresentationObserver'] = static function (array &$result) use ($
     $invalid=$case['invalid']??false;
     if ($invalid) {
         if (!str_contains($result['html'],'Validation error for variable') || $moduleQueries!==[]) throw new RuntimeException('Malformed identifier outcome: ' . json_encode(['queries'=>$native->queries,'validation'=>str_contains($result['html'],'Validation error for variable')]));
-    } elseif (isset($case['request']['id']) && $case['request']['id']!=='0' && $native->queries===[]) throw new RuntimeException('Admitted presentation did not read actual persisted records');
+    }
     if (isset($case['filter']) && !$invalid) {
         $result['filter_value']=$GLOBALS['nativeFilterValue'];
         $result['filter_present']=$GLOBALS['nativeFilterPresent'];

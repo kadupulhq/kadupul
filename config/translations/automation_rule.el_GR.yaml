@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Ενέργειες"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Ακύρωση"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Συνέχεια"
-"Create Graph Rule": "Δημιουργία κανόνα γραφήματος"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Διαγραφή"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Κανόνας αντιστοιχίας συσκευής"
-"Device Selection Criteria": "Κριτήρια επιλογής συσκευής"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Πεδίο"
-"Field Name": "Όνομα Πεδίου"
-"Graph Creation Criteria": "Κριτήρια δημιουργίας γραφήματος"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Είδος"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Λογική λειτουργία για να συνδυάσετε κανόνες."
-"Matching Pattern": "Αντιστοίχιση μοτίβου"
-"Move Down": "Προς τα κάτω"
-"Move Up": "Προς τα πάνω"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Δεν υπάρχουν κριτήρια επιλογής συσκευής"
-"No Graph Creation Criteria": "Δεν υπάρχουν κριτήρια δημιουργίας γραφήματος"
-"None": "Κανένα"
-"Operation": "Λειτουργία"
-"Operator": "Χειριστής"
-"Operator.": "Χειριστής."
-"Order": "Παραγγελία"
-"Pattern": "Σχέδιο"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "Ο κανόνας δεν βρέθηκε."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Αποθήκευση"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Αλληλουχία"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "Το όνομα πεδίου που θα χρησιμοποιηθεί για αυτό το στοιχείο του κανόνα."
-"The Pattern to be matched against.": "Το μοτίβο πρέπει να ταιριάζει."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "αρχίζει με"
-"contains": "περιέχει"
-"does not begin with": "δεν αρχίζει με"
-"does not contain": "δεν περιέχει"
-"does not end with": "δεν τελειώνει με"
-"does not match regular expression": "δεν ταιριάζει με την κανονική έκφραση"
-"ends with": "τελειώνει με"
-"is empty": "είναι κενό"
-"is greater than": "είναι μεγαλύτερο από"
-"is greater than or equal": "είναι μεγαλύτερη ή ίση"
-"is less than": "είναι μικρότερο από"
-"is less than or equal": "είναι μικρότερη ή ίση"
-"is not empty": "δεν είναι κενό"
-"is not equal to": "δεν είναι ίσο με"
-"is not unknown": "δεν είναι άγνωστο"
-"is unknown": "Άγνωστο"
-"matches": "αντιστοιχεί"
-"matches regular expression": "ταιριάζει με κανονική έκφραση"
+'Access denied.': 'Access denied.'
+Actions: Ενέργειες
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Αλφαβητική παραγγελία'
+Any: Οποιοδήποτε
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Ακύρωση
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: Συνέχεια
+'Create Graph Rule': 'Δημιουργία κανόνα γραφήματος'
+'Create Tree Rule (Device)': 'Δημιουργία κανόνα δέντρου (Συσκευή)'
+'Create Tree Rule (Graph)': 'Δημιουργία κανόνων δέντρου (γράφημα)'
+'Created Trees': 'Δημιουργία δέντρων'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Πηγές δεδομένων'
+Default: Προεπιλογή
+Delete: Διαγραφή
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Περιγραφή
+Device: Συσκευή
+'Device Description': 'Περιγραφή Συσκευής'
+'Device Match Rule': 'Κανόνας αντιστοιχίας συσκευής'
+'Device Selection Criteria': 'Κριτήρια επιλογής συσκευής'
+'Device Status': 'Κατάσταση συσκευών'
+'Device Template': 'Πρότυπο συσκευής'
+'Device Template Name': 'Όνομα προτύπου συσκευής'
+Disabled: Απενεργοποιημένο
+Down: Πεσμένος
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Επιλέξιμα αντικείμενα'
+Enabled: Ενεργοποιημένο
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: Υπάρχει
+Field: Πεδίο
+'Field Name': 'Όνομα Πεδίου'
+'Fixed String': 'Σταθερή ακολουθία'
+Go: Πήγαινε
+'Graph Creation Criteria': 'Κριτήρια δημιουργίας γραφήματος'
+'Graph ID': 'Αναγνωριστικό γράφου'
+'Graph Match Rule': 'Πρόγραμμα αντιστοίχισης γραφήματος'
+'Graph Template': 'Πρότυπο γραφήματος'
+'Graph Template Name': 'Όνομα προτύπου γραφήματος'
+'Graph Title': 'Τίτλος γραφήματος'
+Graphs: Γραφήματα
+'Header Type': 'Τύπος Κεφαλίδας'
+Hostname: 'Νέο όνομα φιλοξενίας'
+ID: ID
+'Inherit Parent Sorting': 'Κληρονομήστε τη γονική ταξινόμηση'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Μη έγκυρα φίλτρα λίστας.'
+Item: Είδος
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'Λογική λειτουργία για να συνδυάσετε κανόνες.'
+'Manual Ordering (No Sorting)': 'Χειροκίνητη παραγγελία (χωρίς ταξινόμηση)'
+'Matching Devices': 'Συσκευές αντιστοίχισης'
+'Matching Objects': 'Αντιστοιχία αντικειμένων'
+'Matching Pattern': 'Αντιστοίχιση μοτίβου'
+'Move Down': 'Προς τα κάτω'
+'Move Up': 'Προς τα πάνω'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Φυσική παραγγελία'
+Next: Επόμενο
+'No': Όχι
+'No Device Selection Criteria': 'Δεν υπάρχουν κριτήρια επιλογής συσκευής'
+'No Graph Creation Criteria': 'Δεν υπάρχουν κριτήρια δημιουργίας γραφήματος'
+'No Items Found': 'Δε βρέθηκαν αντικείμενα'
+'No Tree Creation Criteria': 'Δεν υπάρχουν κριτήρια δημιουργίας δέντρων'
+None: Κανένα
+'Not Up': 'Δεν είναι επάνω'
+'Numeric Ordering': 'Αριθμητική παραγγελία'
+'Object Selection Criteria': 'Κριτήρια επιλογής αντικειμένου'
+Operation: Λειτουργία
+Operator: Χειριστής
+Operator.: Χειριστής.
+Order: Παραγγελία
+Pattern: Σχέδιο
+Previous: Προηγούμενο
+'Propagate Changes': 'Πολλαπλασιάστε τις αλλαγές'
+Recovering: αναληπτικό
+'Replacement Pattern': 'Αντικατάσταση μοτίβου'
+'Resulting Branch': 'Καταληκτικός κλάδος'
+Rows: Σειρές
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'Ο κανόνας δεν βρέθηκε.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Αποθήκευση
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Αναζήτηση
+Sequence: Αλληλουχία
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'Τύπος ταξινόμησης'
+Status: Κατάσταση
+'The Field Name that shall be used for this Rule Item.': 'Το όνομα πεδίου που θα χρησιμοποιηθεί για αυτό το στοιχείο του κανόνα.'
+'The Pattern to be matched against.': 'Το μοτίβο πρέπει να ταιριάζει.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Αυτή η φόρμα κανόνα γραφήματος έχει λήξει. Ανοίξτε ξανά τον κανόνα και χρησιμοποιήστε την τρέχουσα φόρμα του.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'Αυτή η φόρμα κανόνα δέντρου έχει λήξει. Ανοίξτε ξανά τον κανόνα και χρησιμοποιήστε την τρέχουσα φόρμα του.'
+'Tree Creation Criteria': 'Κριτήρια δημιουργίας δέντρου'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: Άγνωστο
+'Unknown: %field%': 'Unknown: %field%'
+Up: Πάνω
+'Yes': Ναι
+'begins with': 'αρχίζει με'
+contains: περιέχει
+'does not begin with': 'δεν αρχίζει με'
+'does not contain': 'δεν περιέχει'
+'does not end with': 'δεν τελειώνει με'
+'does not match regular expression': 'δεν ταιριάζει με την κανονική έκφραση'
+'ends with': 'τελειώνει με'
+'is empty': 'είναι κενό'
+'is greater than': 'είναι μεγαλύτερο από'
+'is greater than or equal': 'είναι μεγαλύτερη ή ίση'
+'is less than': 'είναι μικρότερο από'
+'is less than or equal': 'είναι μικρότερη ή ίση'
+'is not empty': 'δεν είναι κενό'
+'is not equal to': 'δεν είναι ίσο με'
+'is not unknown': 'δεν είναι άγνωστο'
+'is unknown': Άγνωστο
+matches: αντιστοιχεί
+'matches regular expression': 'ταιριάζει με κανονική έκφραση'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

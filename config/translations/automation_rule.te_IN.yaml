@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "చర్యలు"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "రద్దు చేయి"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "కొనసాగించు"
-"Create Graph Rule": "గ్రాఫ్ నియమాన్ని సృష్టించు"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "తొలగించు"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "పరికర సరిపోలిక నియమం"
-"Device Selection Criteria": "పరికర ఎంపిక ప్రమాణాలు"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "ఫీల్డ్"
-"Field Name": "ఫీల్డ్ పేరు"
-"Graph Creation Criteria": "గ్రాఫ్ సృష్టి ప్రమాణాలు"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "అంశం"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "నియమాలను కలపడానికి తార్కిక ఆపరేషన్."
-"Matching Pattern": "సరిపోలే నమూనా"
-"Move Down": "కిందికి జరుపు"
-"Move Up": "పైకి జరుపు"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "పరికర ఎంపిక ప్రమాణాలు లేవు"
-"No Graph Creation Criteria": "గ్రాఫ్ సృష్టి ప్రమాణాలు లేవు"
-"None": "ఏదీ లేదు"
-"Operation": "చర్య"
-"Operator": "ఆపరేటర్"
-"Operator.": "ఆపరేటర్."
-"Order": "క్రమం"
-"Pattern": "నమూనా"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "నియమం కనుగొనబడలేదు."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "సేవ్ చేయి"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "క్రమం"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "ఈ నియమం అంశం కోసం ఉపయోగించబడే ఫీల్డ్ పేరు."
-"The Pattern to be matched against.": "సరిపోల్చవలసిన నమూనా."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "దీనితో ప్రారంభమవుతుంది"
-"contains": "దీనిని కలిగి ఉంది"
-"does not begin with": "దీనితో ప్రారంభం కాదు"
-"does not contain": "దీనిని కలిగి లేదు"
-"does not end with": "దీనితో ముగియదు"
-"does not match regular expression": "రెగ్యులర్ ఎక్స్‌ప్రెషన్‌తో సరిపోలదు"
-"ends with": "దీనితో ముగుస్తుంది"
-"is empty": "ఖాళీగా ఉంది"
-"is greater than": "కంటే ఎక్కువ"
-"is greater than or equal": "కంటే ఎక్కువ లేదా సమానం"
-"is less than": "కంటే తక్కువ"
-"is less than or equal": "కంటే తక్కువ లేదా సమానం"
-"is not empty": "ఖాళీగా లేదు"
-"is not equal to": "సమానం కాదు"
-"is not unknown": "తెలియనిది కాదు"
-"is unknown": "తెలియనిది"
-"matches": "సరిపోలుతుంది"
-"matches regular expression": "రెగ్యులర్ ఎక్స్‌ప్రెషన్‌తో సరిపోలుతుంది"
+'Access denied.': 'Access denied.'
+Actions: చర్యలు
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'అక్షరక్రమ అమరిక'
+Any: ఏదైనా
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: 'రద్దు చేయి'
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: కొనసాగించు
+'Create Graph Rule': 'గ్రాఫ్ నియమాన్ని సృష్టించు'
+'Create Tree Rule (Device)': 'ట్రీ నియమాన్ని సృష్టించు (పరికరం)'
+'Create Tree Rule (Graph)': 'ట్రీ నియమాన్ని సృష్టించు (గ్రాఫ్)'
+'Created Trees': 'సృష్టించబడిన ట్రీలు'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'డేటా మూలాలు'
+Default: డిఫాల్ట్
+Delete: తొలగించు
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: వివరణ
+Device: పరికరం
+'Device Description': 'పరికర వివరణ'
+'Device Match Rule': 'పరికర సరిపోలిక నియమం'
+'Device Selection Criteria': 'పరికర ఎంపిక ప్రమాణాలు'
+'Device Status': 'పరికర స్థితి'
+'Device Template': 'పరికర టెంప్లేట్'
+'Device Template Name': 'పరికర టెంప్లేట్ పేరు'
+Disabled: నిలిపివేయబడింది
+Down: డౌన్
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'అర్హత గల ఆబ్జెక్ట్‌లు'
+Enabled: ప్రారంభించబడింది
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: ఉంది
+Field: ఫీల్డ్
+'Field Name': 'ఫీల్డ్ పేరు'
+'Fixed String': 'స్థిర స్ట్రింగ్'
+Go: వెళ్ళు
+'Graph Creation Criteria': 'గ్రాఫ్ సృష్టి ప్రమాణాలు'
+'Graph ID': 'గ్రాఫ్ ID'
+'Graph Match Rule': 'గ్రాఫ్ సరిపోలిక నియమం'
+'Graph Template': 'గ్రాఫ్ టెంప్లేట్'
+'Graph Template Name': 'గ్రాఫ్ టెంప్లేట్ పేరు'
+'Graph Title': 'గ్రాఫ్ శీర్షిక'
+Graphs: గ్రాఫ్‌లు
+'Header Type': 'హెడర్ రకం'
+Hostname: హోస్ట్‌నేమ్
+ID: ID
+'Inherit Parent Sorting': 'పేరెంట్ క్రమబద్ధీకరణను వారసత్వంగా పొందు'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'చెల్లని జాబితా ఫిల్టర్లు.'
+Item: అంశం
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'నియమాలను కలపడానికి తార్కిక ఆపరేషన్.'
+'Manual Ordering (No Sorting)': 'మాన్యువల్ క్రమబద్ధీకరణ (క్రమబద్ధీకరణ లేదు)'
+'Matching Devices': 'సరిపోలే పరికరాలు'
+'Matching Objects': 'సరిపోలే ఆబ్జెక్ట్‌లు'
+'Matching Pattern': 'సరిపోలే నమూనా'
+'Move Down': 'కిందికి జరుపు'
+'Move Up': 'పైకి జరుపు'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'సహజ క్రమబద్ధీకరణ'
+Next: తదుపరి
+'No': కాదు
+'No Device Selection Criteria': 'పరికర ఎంపిక ప్రమాణాలు లేవు'
+'No Graph Creation Criteria': 'గ్రాఫ్ సృష్టి ప్రమాణాలు లేవు'
+'No Items Found': 'అంశాలేవీ కనుగొనబడలేదు'
+'No Tree Creation Criteria': 'ట్రీ సృష్టి ప్రమాణాలు లేవు'
+None: 'ఏదీ లేదు'
+'Not Up': 'అప్‌లో లేదు'
+'Numeric Ordering': 'సంఖ్యా క్రమం'
+'Object Selection Criteria': 'వస్తువు ఎంపిక ప్రమాణాలు'
+Operation: చర్య
+Operator: ఆపరేటర్
+Operator.: ఆపరేటర్.
+Order: క్రమం
+Pattern: నమూనా
+Previous: మునుపటి
+'Propagate Changes': 'మార్పులను ప్రచారం చేయి'
+Recovering: 'రికవర్ చేస్తోంది'
+'Replacement Pattern': 'భర్తీ నమూనా'
+'Resulting Branch': 'ఫలిత శాఖ'
+Rows: 'అడ్డు వరుసలు'
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'నియమం కనుగొనబడలేదు.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: 'సేవ్ చేయి'
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: శోధించు
+Sequence: క్రమం
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'క్రమబద్ధీకరణ రకం'
+Status: స్థితి
+'The Field Name that shall be used for this Rule Item.': 'ఈ నియమం అంశం కోసం ఉపయోగించబడే ఫీల్డ్ పేరు.'
+'The Pattern to be matched against.': 'సరిపోల్చవలసిన నమూనా.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'ఈ గ్రాఫ్ నియమం ఫారమ్ గడువు ముగిసింది. నియమాన్ని మళ్లీ తెరిచి దాని ప్రస్తుత ఫారమ్‌ను ఉపయోగించండి.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'ఈ ట్రీ నియమం ఫారమ్ గడువు ముగిసింది. నియమాన్ని మళ్లీ తెరిచి దాని ప్రస్తుత ఫారమ్‌ను ఉపయోగించండి.'
+'Tree Creation Criteria': 'ట్రీ సృష్టి ప్రమాణాలు'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: తెలియనిది
+'Unknown: %field%': 'Unknown: %field%'
+Up: అప్
+'Yes': అవును
+'begins with': 'దీనితో ప్రారంభమవుతుంది'
+contains: 'దీనిని కలిగి ఉంది'
+'does not begin with': 'దీనితో ప్రారంభం కాదు'
+'does not contain': 'దీనిని కలిగి లేదు'
+'does not end with': 'దీనితో ముగియదు'
+'does not match regular expression': 'రెగ్యులర్ ఎక్స్‌ప్రెషన్‌తో సరిపోలదు'
+'ends with': 'దీనితో ముగుస్తుంది'
+'is empty': 'ఖాళీగా ఉంది'
+'is greater than': 'కంటే ఎక్కువ'
+'is greater than or equal': 'కంటే ఎక్కువ లేదా సమానం'
+'is less than': 'కంటే తక్కువ'
+'is less than or equal': 'కంటే తక్కువ లేదా సమానం'
+'is not empty': 'ఖాళీగా లేదు'
+'is not equal to': 'సమానం కాదు'
+'is not unknown': 'తెలియనిది కాదు'
+'is unknown': తెలియనిది
+matches: సరిపోలుతుంది
+'matches regular expression': 'రెగ్యులర్ ఎక్స్‌ప్రెషన్‌తో సరిపోలుతుంది'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

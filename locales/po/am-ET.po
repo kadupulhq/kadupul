@@ -41,433 +41,6 @@ msgstr "ፈቃድ"
 msgid "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
 msgstr "ይህ ፕሮግራም ጠቃሚ ይሆናል በሚል ተስፋ ይሰራጫል፣ ነገር ግን ያለምንም ዋስትና፤ ለንግድነት ወይም ለተወሰነ ዓላማ ተስማሚነት የውስጥ ዋስትና እንኳን ሳይኖር። ለተጨማሪ ዝርዝሮች የGNU General Public License ን ይመልከቱ።"
 
-#: aggregate_graphs.php
-msgid " [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr " [ ብጁ የግራፎች ዝርዝር ተተግብሯል - ዳግም ለማስጀመር ያጽዱ ]"
-
-#: aggregate_graphs.php graphs.php
-msgid "Add Graphs to Report"
-msgstr "ግራፎችን ወደ ሪፖርት አክል"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Graph %s"
-msgstr "ጥምር ግራፍ %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph Accessed does not Exist"
-msgstr "የተጠየቀው ጥምር ግራፍ የለም"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph does not Exist"
-msgstr "ጥምር ግራፍ የለም"
-
-#: aggregate_graphs.php include/global_arrays.php
-msgid "Aggregate Graphs"
-msgstr "ጥምር ግራፎች"
-
-#: aggregate_graphs.php
-msgid "Aggregate Name:"
-msgstr "የጥምር ስም:"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Preview %s"
-msgstr "የጥምር ቅድመ-ዕይታ %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Preview Does Not Exist"
-msgstr "የጥምር ቅድመ-ዕይታ የለም"
-
-#: aggregate_graphs.php graphs.php
-msgid "Aggregate Template"
-msgstr "የጥምር አብነት"
-
-#: aggregate_graphs.php
-msgid "Aggregate Template:"
-msgstr "የጥምር አብነት:"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Graph regeneration could not be confirmed; review the settings before retrying."
-msgstr "የጥምር ግራፍ ዳግም ማመንጨት አልተሳካም። የግራፍ ዳግም ማመንጨት ሊረጋገጥ አልቻለም፤ እንደገና ከመሞከርዎ በፊት ቅንብሮቹን ይገምግሙ።"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Other graph settings may already have been saved; review them before retrying."
-msgstr "የጥምር ግራፍ ዳግም ማመንጨት አልተሳካም። ሌሎች የግራፍ ቅንብሮች ቀድሞውኑ ተቀምጠው ሊሆን ይችላል፤ እንደገና ከመሞከርዎ በፊት ይገምግሟቸው።"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
-msgstr "የጥምር ግራፍ ቅንብሮች ሊረጋገጡ አልቻሉም። ሌሎች ቅንብሮች ቀድሞውኑ ተቀምጠው ሊሆን ይችላል፤ እንደገና ከመሞከርዎ በፊት ይገምግሟቸው።"
-
-#: aggregate_graphs.php
-msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
-msgstr "ጥምር ንጥሎች ሊቀመጡ አልቻሉም። ሌሎች የግራፍ ቅንብሮች ቀድሞውኑ ተቀምጠው ሊሆን ይችላል፤ እንደገና ከመሞከርዎ በፊት ይገምግሟቸው።"
-
-#: aggregate_graphs.php graph_view.php graphs.php
-msgid "Align"
-msgstr "አሰልፍ"
-
-#: aggregate_graphs.php graphs.php
-msgid "All Items"
-msgstr "ሁሉም ንጥሎች"
-
-#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
-#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Any"
-msgstr "ማንኛውም"
-
-#: aggregate_graphs.php
-msgid "Associate Graph(s)"
-msgstr "ግራፍ(ፎች) አቁራኝ"
-
-#: aggregate_graphs.php
-msgid "Associate with Aggregate"
-msgstr "ከጥምር ጋር አቁራኝ"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
-msgid "Cancel"
-msgstr "ይቅር"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php user_domains.php
-msgid "Clear"
-msgstr "አጽዳ"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Clear Filters"
-msgstr "ማጣሪያዎችን አጽዳ"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' and the following Aggregate Graph(s) will be migrated to use the Aggregate Template that you choose below."
-msgstr "'ቀጥል' የሚለውን ጠቅ ያድርጉ እና የሚከተሉት ጥምር ግራፍ(ፎች) ከታች የመረጡትን የጥምር አብነት እንዲጠቀሙ ይሸጋገራሉ።"
-
-#: aggregate_graphs.php graphs.php
-msgid "Click 'Continue' to add the selected Graphs to the Report below."
-msgstr "የተመረጡትን ግራፎች ከታች ባለው ሪፖርት ላይ ለማከል 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to associate the following Graph(s) with the Aggregate Graph."
-msgstr "የሚከተሉትን ግራፍ(ፎች) ከጥምር ግራፉ ጋር ለማቆራኘት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to combine the following Aggregate Graph(s) into a single Aggregate Graph."
-msgstr "የሚከተሉትን ጥምር ግራፍ(ፎች) ወደ አንድ ጥምር ግራፍ ለማዋሃድ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to convert the following Aggregate Graph(s) into a normal Graph."
-msgstr "የሚከተሉትን ጥምር ግራፍ(ፎች) ወደ መደበኛ ግራፍ ለመቀየር 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
-msgstr "የሚከተሉትን ጥምር ግራፍ(ፎች) ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to disassociate the following Graph(s) from the Aggregate."
-msgstr "የሚከተሉትን ግራፍ(ፎች) ከጥምሩ ለማላቀቅ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
-msgstr "የሚከተሉትን ጥምር ግራፍ(ፎች) በዛፍ ቅርንጫፉ ስር ለማስቀመጥ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Continue"
-msgstr "ቀጥል"
-
-#: aggregate_graphs.php
-msgid "Convert to Normal Graph"
-msgstr "ወደ መደበኛ ግራፍ ቀይር"
-
-#: aggregate_graphs.php
-msgid "Convert to normal Graph(s)"
-msgstr "ወደ መደበኛ ግራፍ(ፎች) ቀይር"
-
-#: aggregate_graphs.php
-msgid "Create New Aggregate from Aggregates"
-msgstr "ከጥምሮች አዲስ ጥምር ፍጠር"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Default"
-msgstr "ነባሪ"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Delete"
-msgstr "ሰርዝ"
-
-#: aggregate_graphs.php graphs.php
-msgid "Delete Graph(s)"
-msgstr "ግራፍ(ፎች) ሰርዝ"
-
-#: aggregate_graphs.php
-msgid "Destination Branch:"
-msgstr "መድረሻ ቅርንጫፍ:"
-
-#: aggregate_graphs.php lib/html_reports.php
-msgid "Details"
-msgstr "ዝርዝሮች"
-
-#: aggregate_graphs.php
-msgid "Dis-Associate Graph(s)"
-msgstr "ግራፍ(ፎች) አላቅቅ"
-
-#: aggregate_graphs.php
-msgid "Disassociate with Aggregate"
-msgstr "ከጥምር አላቅቅ"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php
-msgid "Go"
-msgstr "ሂድ"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Graph Configuration"
-msgstr "የግራፍ ውቅር"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Title"
-msgstr "የግራፍ ርዕስ"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graphs"
-msgstr "ግራፎች"
-
-#: aggregate_graphs.php
-msgid "Hide Item Details"
-msgstr "የንጥል ዝርዝሮችን ደብቅ"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php user_admin.php user_group_admin.php
-msgid "ID"
-msgstr "ID"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, first create an Aggregate Template for the Graph Template '%s'."
-msgstr "ከታች ያሉትን Aggregate ግራፎች በአብነት ላይ ወደተመሠረተ Aggregate ለማዛወር፣ መጀመሪያ ለግራፍ አብነት '%s' Aggregate አብነት ይፍጠሩ።"
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
-msgstr "ከታች ያሉትን Aggregate ግራፎች በአብነት ላይ ወደተመሠረተ Aggregate ለማዛወር፣ አንድ የግራፍ አብነት ብቻ የሚጠቀሙ መሆን አለባቸው። እባክዎ 'Return'ን ይጫኑ እና ከዚያ ተመሳሳዩን የግራፍ አብነት የሚጠቀሙትን Aggregate ግራፎች ብቻ ይምረጡ።"
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to use an Aggregate Template, one must already exist.  Please press 'Return' and then first create your Aggregate Template before retrying."
-msgstr "ከታች ያሉትን Aggregate ግራፎች የAggregate አብነት እንዲጠቀሙ ለማዛወር አንድ ቀድሞውኑ መኖር አለበት። እባክዎ 'Return'ን ይጫኑ እና ከዚያ እንደገና ከመሞከርዎ በፊት መጀመሪያ የAggregate አብነትዎን ይፍጠሩ።"
-
-#: aggregate_graphs.php
-msgid "Included in Aggregate"
-msgstr "በAggregate ውስጥ ተካትቷል"
-
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php
-msgid "Items"
-msgstr "ንጥሎች"
-
-#: aggregate_graphs.php
-msgid "Matching Graphs"
-msgstr "የሚዛመዱ ግራፎች"
-
-#: aggregate_graphs.php
-msgid "Migrate Aggregate to use a Template"
-msgstr "Aggregate አብነትን እንዲጠቀም አዛውር"
-
-#: aggregate_graphs.php
-msgid "New Aggregate"
-msgstr "አዲስ Aggregate"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
-msgid "No"
-msgstr "አይ"
-
-#: aggregate_graphs.php
-msgid "No Aggregate Graphs Found"
-msgstr "ምንም Aggregate ግራፎች አልተገኙም"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php
-msgid "No Graphs Found"
-msgstr "ምንም ግራፎች አልተገኙም"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php graph_templates_items.php graphs.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "ምንም"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "Not Checked"
-msgstr "አልተፈተሸም"
-
-#: aggregate_graphs.php
-msgid "Part of Aggregate"
-msgstr "የAggregate አካል"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graph(s) on Tree"
-msgstr "ግራፍ(ፎች)ን በዛፍ ላይ አስቀምጥ"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graphs on Report"
-msgstr "ግራፎችን በሪፖርት ላይ አስቀምጥ"
-
-#: aggregate_graphs.php graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "በዛፍ ላይ አስቀምጥ (%s)"
-
-#: aggregate_graphs.php
-msgid "Please press 'Return' to continue."
-msgstr "ለመቀጠል እባክዎ 'Return'ን ይጫኑ።"
-
-#: aggregate_graphs.php graphs.php
-msgid "Prefix Replacement Values"
-msgstr "የቅድመ-ቅጥያ ምትክ እሴቶች"
-
-#: aggregate_graphs.php lib/html.php lib/html_reports.php
-msgid "Preview"
-msgstr "ቅድመ እይታ"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Command:"
-msgstr "የRRDtool ትዕዛዝ:"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Says:"
-msgstr "RRDtool እንዲህ ይላል:"
-
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
-msgid "Report Name"
-msgstr "የሪፖርት ስም"
-
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php graphs.php
-#: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php templates/platform/permission_denied.html.twig
-msgid "Return"
-msgstr "ተመለስ"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Search"
-msgstr "ፈልግ"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Set/Refresh Filters"
-msgstr "ማጣሪያዎችን አዘጋጅ/አድስ"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-msgid "Show"
-msgstr "አሳይ"
-
-#: aggregate_graphs.php
-msgid "Show Item Details"
-msgstr "የንጥል ዝርዝሮችን አሳይ"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/spikekill.php
-msgid "Size"
-msgstr "መጠን"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Template"
-msgstr "አብነት"
-
-#: aggregate_graphs.php
-msgid "The Aggregate Template that this Aggregate Graph is based upon"
-msgstr "ይህ ጥምር ግራፍ የተመሰረተበት የጥምር አብነት"
-
-#: aggregate_graphs.php
-msgid "The internal database identifier for this object"
-msgstr "ለዚህ ነገር ውስጣዊ የውሂብ ጎታ ለዪ"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs do not appear to have any matching Aggregate Templates."
-msgstr "የተመረጡት ጥምር ግራፎች ምንም ተዛማጅ የጥምር አብነቶች ያሏቸው አይመስልም።"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs represent elements from more than one Graph Template."
-msgstr "የተመረጡት ጥምር ግራፎች ከአንድ በላይ የግራፍ አብነት የመጡ ንጥረ ነገሮችን ይወክላሉ።"
-
-#: aggregate_graphs.php
-msgid "The title for the Aggregate Graphs"
-msgstr "ለጥምር ግራፎች ርዕስ"
-
-#: aggregate_graphs.php
-msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
-msgstr "በአሁኑ ጊዜ ለተመረጡት የቆዩ ጥምሮች የተገለጹ ምንም የጥምር አብነቶች የሉም።"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/html_reports.php
-msgid "Timespan"
-msgstr "የጊዜ ክፍተት"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Total"
-msgstr "ጠቅላላ"
-
-#: aggregate_graphs.php
-msgid "Turn Off Graph Debug Mode"
-msgstr "የግራፍ ማረም ሁነታን አጥፋ"
-
-#: aggregate_graphs.php
-msgid "Turn On Graph Debug Mode"
-msgstr "የግራፍ ማረም ሁነታን አብራ"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Yes"
-msgstr "አዎ"
-
-#: aggregate_graphs.php graphs.php
-msgid "You currently have no reports defined."
-msgstr "በአሁኑ ጊዜ የተገለጹ ሪፖርቶች የሉዎትም።"
-
-#: aggregate_graphs.php graphs.php
-msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
-msgstr "እነዚህን ምትክ እሴቶች በጥምር ግራፍ ውስጥ ለቅድመ-ቅጥያ መጠቀም ይችላሉ"
-
-#: aggregate_graphs.php data_sources.php lib/html_reports.php user_admin.php
-#, php-format
-msgid "[edit: %s]"
-msgstr "[አርትዕ: %s]"
-
 #: auth_changepassword.php
 #, php-format
 msgid "Cannot be reused for %d password changes"
@@ -511,11 +84,11 @@ msgstr "የተቀላቀሉ አቢይ እና ንዑስ ፊደላትን ማካተ�
 msgid "New password"
 msgstr "አዲስ የይለፍ ቃል"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "የይለፍ ቃል በጣም አጭር ነው"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "የይለፍ ቃል ማረጋገጫ አልፏል"
 
@@ -523,11 +96,11 @@ msgstr "የይለፍ ቃል ማረጋገጫ አልፏል"
 msgid "Password requirements include:"
 msgstr "የይለፍ ቃል መስፈርቶች የሚከተሉትን ያካትታሉ:"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "የይለፍ ቃሎች ይዛመዳሉ"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "የይለፍ ቃሎች አይዛመዱም"
 
@@ -539,8 +112,14 @@ msgstr "እባክዎ የአሁኑን የይለፍ ቃልዎን እና አዲሱ�
 msgid "Please enter your new Kadupul password."
 msgstr "እባክዎ አዲሱን የKadupul የይለፍ ቃልዎን ያስገቡ።"
 
-#: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
+#: auth_changepassword.php include/auth.php lib/api_aggregate.php
+#: lib/html_form.php lib/html_reports.php
+#: templates/platform/permission_denied.html.twig
+msgid "Return"
+msgstr "ተመለስ"
+
+#: auth_changepassword.php lib/html_form.php lib/html_graph.php
+#: lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "አስቀምጥ"
 
@@ -558,7 +137,7 @@ msgstr "የተጠቃሚ ስም"
 msgid "Version %s | %s"
 msgstr "ስሪት %s | %s"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "ቀደም ብለው ያስገቡትን የይለፍ ቃል መጠቀም አይችሉም!"
 
@@ -609,7 +188,7 @@ msgstr "ገብቼ እንድቆይ አድርገኝ"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "አካባቢያዊ"
 
@@ -625,7 +204,7 @@ msgstr "ወደ Kadupul ግባ"
 msgid "Password"
 msgstr "የይለፍ ቃል"
 
-#: auth_login.php user_admin.php user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Realm"
 
@@ -645,228 +224,165 @@ msgstr "ተጠቃሚው ተረጋግጧል፣ ነገር ግን የአብነት �
 msgid "You do not have access to any area of Kadupul.  Contact your administrator."
 msgstr "የማንኛውም የKadupul አካባቢ መዳረሻ የለዎትም። አስተዳዳሪዎን ያግኙ።"
 
-#: auth_profile.php include/global_form.php
-msgid "A more descriptive name for this user, that can include spaces or special characters."
-msgstr "ክፍተቶችን ወይም ልዩ ቁምፊዎችን ሊያካትት የሚችል ለዚህ ተጠቃሚ ይበልጥ ገላጭ ስም።"
-
-#: auth_profile.php
-msgid "All your login sessions have been cleared."
-msgstr "ሁሉም የመግቢያ ክፍለ ጊዜዎችዎ ጸድተዋል።"
-
-#: auth_profile.php
-msgid "An Email Address you can be reached at."
-msgstr "እርስዎ ሊገኙበት የሚችሉበት የኢሜይል አድራሻ።"
-
-#: auth_profile.php
-msgid "Clear Private Data"
-msgstr "የግል ውሂብ አጽዳ"
-
-#: auth_profile.php
-msgid "Clear Private Data including Column sizing."
-msgstr "የዓምድ መጠን ማስተካከልን ጨምሮ የግል ውሂብ አጽዳ።"
-
-#: auth_profile.php
-msgid "Clear User Settings"
-msgstr "የተጠቃሚ ቅንብሮችን አጽዳ"
-
-#: auth_profile.php
-msgid "Clear all your Login Session Tokens."
-msgstr "ሁሉንም የመግቢያ ክፍለ ጊዜ ቶከኖችዎን ያጽዱ።"
-
-#: auth_profile.php include/global_form.php
-msgid "Email Address"
-msgstr "የኢሜይል አድራሻ"
-
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Full Name"
-msgstr "ሙሉ ስም"
-
-#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
-#: user_group_admin.php
+#: bin/legacy-account-profile.php include/global_settings.php lib/html.php
 msgid "General"
 msgstr "አጠቃላይ"
 
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "የዝርዝር እይታ"
 
-#: auth_profile.php
-msgid "Logout Everywhere"
-msgstr "በሁሉም ቦታ ውጣ"
-
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
 msgstr "የቅድመ እይታ እይታ"
 
-#: auth_profile.php
-msgid "Private Data Cleared"
-msgstr "የግል ውሂብ ጸድቷል"
-
-#: auth_profile.php
-msgid "Reset"
-msgstr "ዳግም አስጀምር"
-
-#: auth_profile.php
-msgid "Return all User Settings to Default values."
-msgstr "ሁሉንም የተጠቃሚ ቅንብሮች ወደ ነባሪ እሴቶች መልስ።"
-
-#: auth_profile.php include/global_form.php
-msgid "The login name for this user."
-msgstr "ለዚህ ተጠቃሚ የመግቢያ ስም።"
-
-#: auth_profile.php include/global_arrays.php include/global_settings.php
-#: lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php
+#: include/global_settings.php lib/html.php
 msgid "Tree View"
 msgstr "የዛፍ እይታ"
 
-#: auth_profile.php
-msgid "User Account Details"
-msgstr "የተጠቃሚ መለያ ዝርዝሮች"
-
-#: auth_profile.php include/global_form.php user_admin.php
-msgid "User Name"
-msgstr "የተጠቃሚ ስም"
-
-#: auth_profile.php
-msgid "User Sessions Cleared"
-msgstr "የተጠቃሚ ክፍለ ጊዜዎች ጸድተዋል"
-
-#: auth_profile.php user_admin.php user_group_admin.php
-msgid "User Settings"
-msgstr "የተጠቃሚ ቅንብሮች"
-
-#: auth_profile.php
-msgid "Your Private Data has been cleared."
-msgstr "የግል ውሂብዎ ጸድቷል።"
-
-#: automation_graph_rules.php
-msgid "An attempt was made to perform a SQL injection in Graph automation"
-msgstr "በግራፍ አውቶሜሽን ውስጥ SQL injection ለመፈጸም ሙከራ ተደርጓል"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Are You Sure?"
-msgstr "እርግጠኛ ነዎት?"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Are you sure you want to delete the Rule '%s'?"
-msgstr "እርግጠኛ ነዎት ደንቡን '%s' መሰረዝ ይፈልጋሉ?"
+msgid "%d Minutes"
+msgstr "%d ደቂቃዎች"
 
-#: automation_graph_rules.php graphs.php include/global_arrays.php
-#: include/global_form.php
-msgid "Data Query"
-msgstr "የውሂብ መጠይቅ"
-
-#: automation_graph_rules.php
-msgid "Device Selection Criteria"
-msgstr "የመሣሪያ ምርጫ መስፈርቶች"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Don't Show"
-msgstr "አታሳይ"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Edit Rule Settings"
-msgstr "የደንብ ቅንብሮችን አርትዕ"
-
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enabled"
-msgstr "የነቃ"
-
-#: automation_graph_rules.php
-msgid "Graph Creation Criteria"
-msgstr "ግራፍ መፍጠሪያ መስፈርቶች"
-
-#: automation_graph_rules.php include/global_form.php
-msgid "Graph Type"
-msgstr "የግራፍ ዓይነት"
-
-#: automation_graph_rules.php
-msgid "Matching Devices."
-msgstr "የሚዛመዱ መሣሪያዎች።"
-
-#: automation_graph_rules.php
-msgid "Matching Objects."
-msgstr "የሚዛመዱ ነገሮች።"
-
-#: automation_graph_rules.php
-msgid "Rule Details."
-msgstr "የደንብ ዝርዝሮች።"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Rule Selection [edit: %s]"
-msgstr "የደንብ ምርጫ [አርትዕ: %s]"
+msgid "%d Seconds"
+msgstr "%d ሰከንዶች"
 
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Rule not found."
-msgstr "ደንብ አልተገኘም።"
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
+msgid "1 Minute"
+msgstr "1 ደቂቃ"
 
-#: automation_graph_rules.php
-msgid "This Graph Rule form has expired. Open the rule again and use its current form."
-msgstr "ይህ የግራፍ ደንብ ቅጽ ጊዜው አልፎበታል። ደንቡን እንደገና ይክፈቱ እና የአሁኑን ቅጽ ይጠቀሙ።"
+#: bin/legacy-data-source-editor.php
+msgid "Damaged Data Source Name"
+msgstr "የተጎዳ የውሂብ ምንጭ ስም"
 
-#: automation_tree_rules.php
-msgid "An attempt was made to perform a SQL injection in Tree automation"
-msgstr "በዛፍ አውቶሜሽን ውስጥ SQL injection ለመፈጸም ሙከራ ተደርጓል"
-
-#: automation_tree_rules.php
+#: bin/legacy-data-source-editor.php
 #, php-format
-msgid "Are you sure you want to DELETE the Rule '%s'?"
-msgstr "እርግጠኛ ነዎት ደንቡን '%s' መሰረዝ ይፈልጋሉ?"
+msgid "Data Sources [ %s ]"
+msgstr "የውሂብ ምንጮች [ %s ]"
 
-#: automation_tree_rules.php
-msgid "Created Trees"
-msgstr "የተፈጠሩ ዛፎች"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ All Devices ]"
+msgstr "የውሂብ ምንጮች [ ሁሉም መሣሪያዎች ]"
 
-#: automation_tree_rules.php
-msgid "Eligible Objects"
-msgstr "ብቁ የሆኑ ነገሮች"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ Non Device Based ]"
+msgstr "የውሂብ ምንጮች [ በመሣሪያ ያልተመሰረቱ ]"
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Graph Grouping Style"
-msgstr "የግራፍ መመደቢያ ዘይቤ"
+#: bin/legacy-data-source-editor.php
+msgid "Delete Graph Items referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php
-msgid "Invalid Field Name specified for Tree Rule Item."
-msgstr "ለዛፍ ደንብ ንጥል ልክ ያልሆነ የመስክ ስም ተገልጿል።"
+#: bin/legacy-data-source-editor.php
+msgid "Delete all Graphs referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Leaf Item Type"
-msgstr "የቅጠል ንጥል ዓይነት"
+#: bin/legacy-data-source-editor.php include/global_form.php
+msgid "External"
+msgstr "ውጫዊ"
 
-#: automation_tree_rules.php
-msgid "Object Selection Criteria"
-msgstr "የነገር መምረጫ መስፈርቶች"
+#: bin/legacy-data-source-editor.php
+msgid "Leave dependent Graphs untouched."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Optional: Sub-Tree Item"
-msgstr "አማራጭ: ንዑስ-ዛፍ ንጥል"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "ምንም"
 
-#: automation_tree_rules.php
-msgid "This Tree Rule form has expired. Open the rule again and use its current form."
-msgstr "ይህ የዛፍ ደንብ ቅጽ ጊዜው አልፎበታል። ደንቡን እንደገና ይክፈቱ እና የአሁኑን ቅጽ ይጠቀሙ።"
-
-#: automation_tree_rules.php include/global_arrays.php include/global_form.php
-msgid "Tree"
-msgstr "ዛፍ"
-
-#: automation_tree_rules.php
-msgid "Tree Creation Criteria"
-msgstr "የዛፍ መፍጠሪያ መስፈርቶች"
-
-#: automation_tree_rules.php
-#, php-format
-msgid "Tree Rule Selection [edit: %s]"
-msgstr "የዛፍ ደንብ ምርጫ [አርትዕ: %s]"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
+msgid "Not Selected"
+msgstr "አልተመረጠም"
 
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "በመሣሪያ አውቶሜሽን በይነገጽ በኩል በእጅ የታከለ።"
+
+#: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php
+msgid "All"
+msgstr "ሁሉም"
+
+#: bin/legacy-graph-create.php include/global_settings.php
+msgid "Graph Template Based"
+msgstr "በግራፍ አብነት ላይ የተመሠረተ"
+
+#: bin/legacy-graph-create.php
+msgid "New Graphs for None Host Type"
+msgstr "ለNone አስተናጋጅ ዓይነት አዲስ ግራፎች"
+
+#: bin/legacy-graph-create.php
+#, php-format
+msgid "New Graphs for [ %s ] (%s %s)"
+msgstr "ለ[ %s ] (%s %s) አዲስ ግራፎች"
+
+#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
+#: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
+msgid "Any"
+msgstr "ማንኛውም"
+
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "የተጎዳ ግራፍ"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php
+msgid "Data Query"
+msgstr "የውሂብ መጠይቅ"
+
+#: bin/legacy-graph-editor.php
+msgid "Delete Data Sources referenced only by these Graphs."
+msgstr ""
+
+#: bin/legacy-graph-editor.php
+#, php-format
+msgid "Graph Management [ %s ]"
+msgstr "የግራፍ አስተዳደር [ %s ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ All Devices ]"
+msgstr "የግራፍ አስተዳደር [ ሁሉም መሣሪያዎች ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
+msgstr "የግራፍ አስተዳደር [ ብጁ የግራፎች ዝርዝር ተተግብሯል - ዳግም ለማስጀመር አጽዳ ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Non Device Based ]"
+msgstr "የግራፍ አስተዳደር [ በመሣሪያ ላይ ያልተመሠረተ ]"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php
+msgid "Graph Template"
+msgstr "የግራፍ አብነት"
+
+#: bin/legacy-graph-editor.php
+msgid "Leave referenced Data Sources untouched."
+msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "አልተገኘም"
+
+#: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
+#: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
+msgid "Not Templated"
+msgstr "በአብነት ያልተሠራ"
+
+#: bin/legacy-graph-editor.php
+msgid "[Root]"
+msgstr ""
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -1027,6 +543,57 @@ msgstr "በKadupul ውስጥ ብዙ የውሂብ ሰብሳቢዎችን ሲያን
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "የውሂብ ምንጮችን ከKadupul ሲሰርዙ፣ ተጓዳኝ RRDfiles በራስ-ሰር አይወገዱም። እነዚህን የቆዩ ፋይሎች ማስወገድን ለማመቻቸት ይህን መገልገያ ይጠቀሙ።"
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "የታችኛው ኮንሶል"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "ኮንሶል"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "የውጫዊ አገናኝ ፈቃዶች"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "ውጫዊ አገናኞች"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "ተሰጥቷል"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "አባል"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "የተገደበ"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "ከፍተኛ ኮንሶል"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "የላይኛው ትር"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "ያልታወቀ"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1319,531 +886,6 @@ msgstr "የተፈቀደ ዝርዝር ማረጋገጫ አልተሳካም። ለ�
 msgid "White List Verification Succeeded."
 msgstr "የተፈቀደ ዝርዝር ማረጋገጫ ተሳክቷል።"
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d ደቂቃዎች"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d ሰከንዶች"
-
-#: data_sources.php
-msgid "(From Data Template)"
-msgstr "(ከውሂብ አብነት)"
-
-#: data_sources.php
-#, php-format
-msgid "(From Device: %s)"
-msgstr "(ከመሣሪያ: %s)"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-msgid "1 Minute"
-msgstr "1 ደቂቃ"
-
-#: data_sources.php data_templates.php
-msgid "Active"
-msgstr "ንቁ"
-
-#: data_sources.php include/global_arrays.php
-msgid "Aggregates"
-msgstr "ጥምሮች"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php
-msgid "All"
-msgstr "ሁሉም"
-
-#: data_sources.php
-msgid "Bad Indexes"
-msgstr "መጥፎ ኢንዴክሶች"
-
-#: data_sources.php graphs.php
-msgid "Change Device"
-msgstr "መሣሪያ ቀይር"
-
-#: data_sources.php
-msgid "Choose a new Device for this Data Source and click 'Continue'."
-msgid_plural "Choose a new Device for these Data Sources and click 'Continue'"
-msgstr[0] "ለዚህ የውሂብ ምንጭ አዲስ መሣሪያ ይምረጡ እና 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "ለእነዚህ የውሂብ ምንጮች አዲስ መሣሪያ ይምረጡ እና 'ቀጥል' የሚለውን ጠቅ ያድርጉ"
-
-#: data_sources.php
-msgid "Choose the Device that this Data Source belongs to."
-msgstr "ይህ የውሂብ ምንጭ የሚገኝበትን መሣሪያ ይምረጡ።"
-
-#: data_sources.php
-msgid "Click 'Continue' to delete the following Data Source"
-msgid_plural "Click 'Continue' to delete the following Data Sources"
-msgstr[0] "የሚከተለውን የውሂብ ምንጭ ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ"
-msgstr[1] "የሚከተሉትን የውሂብ ምንጮች ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ"
-
-#: data_sources.php
-msgid "Click 'Continue' to disable the following Data Source."
-msgid_plural "Click 'Continue' to disable all following Data Sources."
-msgstr[0] "የሚከተለውን የውሂብ ምንጭ ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የውሂብ ምንጮች በሙሉ ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: data_sources.php
-msgid "Click 'Continue' to enable the following Data Source."
-msgid_plural "Click 'Continue' to enable all following Data Sources."
-msgstr[0] "የሚከተለውን የውሂብ ምንጭ ለማንቃት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የውሂብ ምንጮች በሙሉ ለማንቃት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: data_sources.php
-msgid "Click 'Continue' to re-apply the suggested name to the following Data Source."
-msgid_plural "Click 'Continue' to re-apply the suggested names to all following Data Sources."
-msgstr[0] "ለሚከተለው የውሂብ ምንጭ የተጠቆመውን ስም እንደገና ለመተግበር 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "ለሚከተሉት የውሂብ ምንጮች በሙሉ የተጠቆሙትን ስሞች እንደገና ለመተግበር 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: data_sources.php
-msgid "Custom Data"
-msgstr "ብጁ ውሂብ"
-
-#: data_sources.php data_templates.php
-#, php-format
-msgid "Custom Data [data input: %s]"
-msgstr "ብጁ ውሂብ [የውሂብ ግቤት: %s]"
-
-#: data_sources.php
-msgid "Damaged Data Source Name"
-msgstr "የተጎዳ የውሂብ ምንጭ ስም"
-
-#: data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "የውሂብ ምንጭ"
-
-#: data_sources.php
-msgid "Data Source Debug"
-msgstr "የውሂብ ምንጭ ማረም (Debug)"
-
-#: data_sources.php
-msgid "Data Source Fields"
-msgstr "የውሂብ ምንጭ መስኮች"
-
-#: data_sources.php
-#, php-format
-msgid "Data Source Item %s"
-msgstr "የውሂብ ምንጭ ንጥል %s"
-
-#: data_sources.php
-msgid "Data Source Item Fields"
-msgstr "የውሂብ ምንጭ ንጥል መስኮች"
-
-#: data_sources.php
-msgid "Data Source Name"
-msgstr "የውሂብ ምንጭ ስም"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php
-msgid "Data Sources"
-msgstr "የውሂብ ምንጮች"
-
-#: data_sources.php
-#, php-format
-msgid "Data Sources [ %s ]"
-msgstr "የውሂብ ምንጮች [ %s ]"
-
-#: data_sources.php
-msgid "Data Sources [ All Devices ]"
-msgstr "የውሂብ ምንጮች [ ሁሉም መሣሪያዎች ]"
-
-#: data_sources.php
-msgid "Data Sources [ Non Device Based ]"
-msgstr "የውሂብ ምንጮች [ በመሣሪያ ያልተመሰረቱ ]"
-
-#: data_sources.php
-#, php-format
-msgid "Data Template Selection [edit: %s]"
-msgstr "የውሂብ አብነት ምርጫ [አርትዕ: %s]"
-
-#: data_sources.php
-msgid "Data Template Selection [new]"
-msgstr "የውሂብ አብነት ምርጫ [አዲስ]"
-
-#: data_sources.php data_templates.php
-msgid "Deletable"
-msgstr "ሊሰረዝ የሚችል"
-
-#: data_sources.php
-msgid "Delete Data Source"
-msgid_plural "Delete Data Sources"
-msgstr[0] "የውሂብ ምንጭ ሰርዝ"
-msgstr[1] "የውሂብ ምንጮችን ሰርዝ"
-
-#: data_sources.php
-msgid "Delete all <strong>Graph Items</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graph Items</strong> that reference these Data Sources."
-msgstr[0] "ይህንን የውሂብ ምንጭ የሚጠቅሱ ሁሉንም <strong>የግራፍ ንጥሎች</strong> ሰርዝ።"
-msgstr[1] "እነዚህን የውሂብ ምንጮች የሚጠቅሱ ሁሉንም <strong>የግራፍ ንጥሎች</strong> ሰርዝ።"
-
-#: data_sources.php
-msgid "Delete all <strong>Graphs</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sources."
-msgstr[0] "ይህንን የውሂብ ምንጭ የሚጠቅሱ ሁሉንም <strong>ግራፎች</strong> ሰርዝ።"
-msgstr[1] "እነዚህን የውሂብ ምንጮች የሚጠቅሱ ሁሉንም <strong>ግራፎች</strong> ሰርዝ።"
-
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-msgid "Device"
-msgstr "መሣሪያ"
-
-#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "አቦዝን"
-
-#: data_sources.php
-msgid "Disable Data Source"
-msgid_plural "Disable Data Sources"
-msgstr[0] "የውሂብ ምንጭ አቦዝን"
-msgstr[1] "የውሂብ ምንጮችን አቦዝን"
-
-#: data_sources.php
-msgid "Disable Data Source."
-msgstr "የውሂብ ምንጭን አቦዝን።"
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disabled"
-msgstr "የቦዘነ"
-
-#: data_sources.php
-msgid "Edit Data Template."
-msgstr "የውሂብ አብነት አርትዕ።"
-
-#: data_sources.php graphs.php
-msgid "Edit Device."
-msgstr "መሣሪያ አርትዕ።"
-
-#: data_sources.php
-#, php-format
-msgid "Edit Graph: '%s'."
-msgstr "ግራፍ አርትዕ: '%s'።"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "አንቃ"
-
-#: data_sources.php
-msgid "Enable Data Source"
-msgid_plural "Enable Data Sources"
-msgstr[0] "የውሂብ ምንጭ አንቃ"
-msgstr[1] "የውሂብ ምንጮችን አንቃ"
-
-#: data_sources.php
-msgid "Enable Data Source."
-msgstr "የውሂብ ምንጭን አንቃ።"
-
-#: data_sources.php data_templates.php include/global_form.php
-msgid "External"
-msgstr "ውጫዊ"
-
-#: data_sources.php
-msgid "If this Data Source is no longer in use by Graphs, it can be Deleted."
-msgstr "ይህ የውሂብ ምንጭ ከአሁን በኋላ በግራፎች ጥቅም ላይ ካልዋለ ሊሰረዝ ይችላል።"
-
-#: data_sources.php
-msgid "Leave the <strong>Graph</strong> untouched."
-msgid_plural "Leave all <strong>Graphs</strong> untouched."
-msgstr[0] "<strong>ግራፉን</strong> እንዳለ ተው።"
-msgstr[1] "ሁሉንም <strong>ግራፎች</strong> እንዳሉ ተው።"
-
-#: data_sources.php data_templates.php lib/import.php
-msgid "New"
-msgstr "አዲስ"
-
-#: data_sources.php
-msgid "New Device:"
-msgstr "አዲስ መሣሪያ:"
-
-#: data_sources.php
-msgid "No Aggregates"
-msgstr "ምንም Aggregates የሉም"
-
-#: data_sources.php
-msgid "No Data Sources Found"
-msgstr "ምንም የውሂብ ምንጮች አልተገኙም"
-
-#: data_sources.php
-msgid "No Graphs"
-msgstr "ምንም ግራፎች የሉም"
-
-#: data_sources.php data_templates.php
-msgid "No Input Fields for the Selected Data Input Source"
-msgstr "ለተመረጠው የውሂብ ግቤት ምንጭ ምንም የግቤት መስኮች የሉም"
-
-#: data_sources.php graphs.php
-msgid "Note that this query may take some time to run."
-msgstr "ይህ መጠይቅ ለመስራት የተወሰነ ጊዜ ሊወስድ እንደሚችል ልብ ይበሉ።"
-
-#: data_sources.php
-msgid "Nothing Entered"
-msgstr "ምንም አልገባም"
-
-#: data_sources.php graphs.php
-msgid "Orphaned"
-msgstr "ወላጅ አልባ"
-
-#: data_sources.php include/global_settings.php
-msgid "Poller Interval"
-msgstr "የPoller ክፍተት"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "መገለጫ"
-
-#: data_sources.php
-msgid "RRDtool Tune Info"
-msgstr "የRRDtool ማስተካከያ መረጃ"
-
-#: data_sources.php graphs.php
-msgid "Reapply Suggested Names"
-msgstr "የተጠቆሙ ስሞችን እንደገና ተግብር"
-
-#: data_sources.php
-msgid "Reapply Suggested Naming to Data Source"
-msgid_plural "Reapply Suggested Naming to Data Sources"
-msgstr[0] "የተጠቆመ ስያሜን ወደ የውሂብ ምንጭ እንደገና ተግብር"
-msgstr[1] "የተጠቆመ ስያሜን ወደ የውሂብ ምንጮች እንደገና ተግብር"
-
-#: data_sources.php
-msgid "Selected Data Template"
-msgstr "የተመረጠ የውሂብ አብነት"
-
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-msgid "Status"
-msgstr "ሁኔታ"
-
-#: data_sources.php
-msgid "Supplemental Data Template Data"
-msgstr "ተጨማሪ የውሂብ አብነት ውሂብ"
-
-#: data_sources.php user_admin.php user_group_admin.php
-msgid "Template Name"
-msgstr "የአብነት ስም"
-
-#: data_sources.php
-msgid "The Data Template that this Data Source was based upon."
-msgstr "ይህ የውሂብ ምንጭ የተመሰረተበት የውሂብ አብነት።"
-
-#: data_sources.php
-msgid "The following graph is using these data sources:"
-msgid_plural "The following graphs are using these data sources:"
-msgstr[0] "የሚከተለው ግራፍ እነዚህን የውሂብ ምንጮች እየተጠቀመ ነው:"
-msgstr[1] "የሚከተሉት ግራፎች እነዚህን የውሂብ ምንጮች እየተጠቀሙ ናቸው:"
-
-#: data_sources.php
-msgid "The frequency that data is collected for this Data Source."
-msgstr "ለዚህ የውሂብ ምንጭ ውሂብ የሚሰበሰብበት ድግግሞሽ።"
-
-#: data_sources.php
-msgid "The internal database ID for this Data Source. Useful when performing automation or debugging."
-msgstr "ለዚህ የውሂብ ምንጭ ውስጣዊ የውሂብ ጎታ መለያ። ራስ-ሰር ማድረግ ወይም ማረም ሲሰሩ ጠቃሚ ነው።"
-
-#: data_sources.php
-msgid "The name given to this data template.  Please note that you may only change Graph Templates to a 100%$ compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "ለዚህ የውሂብ አብነት የተሰጠ ስም። እባክዎ የግራፍ አብነቶችን መለወጥ የሚችሉት ወደ 100%$ ተኳሃኝ የግራፍ አብነት ብቻ መሆኑን ልብ ይበሉ፣ ይህም ተመሳሳይ የውሂብ ምንጮችን ያካትታል ማለት ነው።"
-
-#: data_sources.php
-msgid "The name of this Data Source. Generally programmatically generated from the Data Template definition."
-msgstr "የዚህ የውሂብ ምንጭ ስም። በአጠቃላይ በፕሮግራም ከውሂብ አብነት ፍቺ ይፈጠራል።"
-
-#: data_sources.php
-msgid "The number of Graphs and Aggregate Graphs that are using the Data Source."
-msgstr "የውሂብ ምንጩን የሚጠቀሙ ግራፎች እና ጥምር ግራፎች ብዛት።"
-
-#: data_sources.php
-msgid "Turn Off Data Source Debug Mode."
-msgstr "የውሂብ ምንጭ ማረም ሁነታን አጥፋ።"
-
-#: data_sources.php
-msgid "Turn Off Data Source Info Mode."
-msgstr "የውሂብ ምንጭ መረጃ ሁነታን አጥፋ።"
-
-#: data_sources.php
-msgid "Turn On Data Source Debug Mode."
-msgstr "የውሂብ ምንጭ ማረም ሁነታን አብራ።"
-
-#: data_sources.php
-msgid "Turn On Data Source Info Mode."
-msgstr "የውሂብ ምንጭ መረጃ ሁነታን አብራ።"
-
-#: data_sources.php
-msgid "Whether or not data will be collected for this Data Source. Controlled at the Data Template level."
-msgstr "ለዚህ የውሂብ ምንጭ ውሂብ ይሰበሰብ እንደሆነ ወይም እንዳልሆነ። በውሂብ አብነት ደረጃ ይቆጣጠራል።"
-
-#: data_templates.php
-msgid "After you uncheck this checkbox and then Save the Data Template, any existing Data Sources based on this Data Template will lose their Custom Data.  This can result in broken Data Collection and Graphs"
-msgstr "ይህንን አመልካች ሳጥን ምልክት ካነሱ እና ከዚያ የውሂብ አብነቱን ካስቀመጡ በኋላ፣ በዚህ የውሂብ አብነት ላይ የተመሰረቱ ማናቸውም ነባር የውሂብ ምንጮች ብጁ ውሂባቸውን ያጣሉ። ይህ የተበላሸ የውሂብ መሰብሰብ እና ግራፎችን ሊያስከትል ይችላል"
-
-#: data_templates.php
-msgid "Change Data Source Profile"
-msgstr "የውሂብ ምንጭ መገለጫ ቀይር"
-
-#: data_templates.php
-msgid "Change Profile"
-msgstr "መገለጫ ቀይር"
-
-#: data_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Data Source creation."
-msgstr "በውሂብ ምንጭ መፍጠር ወቅት ተጠቃሚው በቀኝ ያለውን እሴት እንዲሽር መፍቀድ ከፈለጉ ይህንን አመልካች ሳጥን ምልክት ያድርጉ።"
-
-#: data_templates.php
-msgid "Click 'Continue' to change the default Data Source Profile for the following Data Template(s)."
-msgstr "ለሚከተሉት የውሂብ አብነት(ቶች) ነባሪውን የውሂብ ምንጭ መገለጫ ለመቀየር 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: data_templates.php
-msgid "Click 'Continue' to delete the following Data Template(s).  Any data sources attached to these templates will become individual Data Source(s) and all Templating benefits will be removed."
-msgstr "የሚከተሉትን የውሂብ አብነት(ቶች) ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ። ከእነዚህ አብነቶች ጋር የተያያዙ ማናቸውም የውሂብ ምንጮች ነጠላ የውሂብ ምንጭ(ጮች) ይሆናሉ እና ሁሉም የአብነት ጥቅሞች ይወገዳሉ።"
-
-#: data_templates.php
-msgid "Click 'Continue' to duplicate the following Data Template(s). You can optionally change the title format for the new Data Template(s)."
-msgstr "የሚከተሉትን የውሂብ አብነት(ቶች) ለማባዛት 'ቀጥል' የሚለውን ጠቅ ያድርጉ። ለአዲሶቹ የውሂብ አብነት(ቶች) የርዕስ ቅርጸቱን በአማራጭ መቀየር ይችላሉ።"
-
-#: data_templates.php
-msgid "Custom Data Warning Message"
-msgstr "የብጁ ውሂብ ማስጠንቀቂያ መልዕክት"
-
-#: data_templates.php
-#, php-format
-msgid "Data Source Item [%s]"
-msgstr "የውሂብ ምንጭ ንጥል [%s]"
-
-#: data_templates.php
-msgid "Data Sources Using"
-msgstr "የሚጠቀሙ የውሂብ ምንጮች"
-
-#: data_templates.php
-msgid "Data Sources based on Inactive Data Templates will not be updated when the poller runs."
-msgstr "ንቁ ባልሆኑ የውሂብ አብነቶች ላይ የተመሰረቱ የውሂብ ምንጮች ፖለሩ ሲሄድ አይዘመኑም።"
-
-#: data_templates.php
-msgid "Data Template Name"
-msgstr "የውሂብ አብነት ስም"
-
-#: data_templates.php include/global_arrays.php
-msgid "Data Templates"
-msgstr "የውሂብ አብነቶች"
-
-#: data_templates.php
-#, php-format
-msgid "Data Templates [edit: %s]"
-msgstr "የውሂብ አብነቶች [አርትዕ: %s]"
-
-#: data_templates.php
-msgid "Data Templates [new]"
-msgstr "የውሂብ አብነቶች [አዲስ]"
-
-#: data_templates.php
-msgid "Data Templates in use cannot be modified"
-msgstr "ጥቅም ላይ የዋሉ የውሂብ አብነቶች ሊቀየሩ አይችሉም"
-
-#: data_templates.php
-msgid "Data Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Data Source."
-msgstr "ጥቅም ላይ የዋሉ የውሂብ አብነቶች ሊሰረዙ አይችሉም። ጥቅም ላይ የዋለ ማለት በውሂብ ምንጭ የተጠቀሰ ማለት ነው።"
-
-#: data_templates.php
-msgid "Delete Data Template(s)"
-msgstr "የውሂብ አብነት(ቶች) ሰርዝ"
-
-#: data_templates.php graphs.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "አባዛ"
-
-#: data_templates.php
-msgid "Duplicate Data Template(s)"
-msgstr "የውሂብ አብነት(ቶች) አባዛ"
-
-#: data_templates.php
-msgid "Edit Data Input Method."
-msgstr "የውሂብ ግቤት ዘዴን አርትዕ።"
-
-#: data_templates.php
-#, php-format
-msgid "Field \"%s\" is missing an Output Field"
-msgstr "መስክ \"%s\" የውጤት መስክ ይጎድለዋል"
-
-#: data_templates.php
-msgid "Has Data Sources"
-msgstr "የውሂብ ምንጮች አሉት"
-
-#: data_templates.php
-msgid "Input Method"
-msgstr "የግቤት ዘዴ"
-
-#: data_templates.php
-msgid "NOTE: This change only will affect future Data Sources and does not alter existing Data Sources."
-msgstr "ማስታወሻ: ይህ ለውጥ የወደፊት የውሂብ ምንጮችን ብቻ ይነካል እና ነባር የውሂብ ምንጮችን አይለውጥም።"
-
-#: data_templates.php
-msgid "New Data Source Profile"
-msgstr "አዲስ የውሂብ ምንጭ መገለጫ"
-
-#: data_templates.php
-msgid "No Data Templates Found"
-msgstr "ምንም የውሂብ አብነቶች አልተገኙም"
-
-#: data_templates.php
-msgid "Profile Name"
-msgstr "የመገለጫ ስም"
-
-#: data_templates.php
-msgid "The default Data Source Profile for this Data Template."
-msgstr "ለዚህ የውሂብ አብነት ነባሪው የውሂብ ምንጭ መገለጫ።"
-
-#: data_templates.php
-msgid "The internal database ID for this Data Template.  Useful when performing automation or debugging."
-msgstr "ለዚህ የውሂብ አብነት ውስጣዊ የውሂብ ጎታ መለያ። ራስ-ሰር ማድረግ ወይም ማረም ሲሰሩ ጠቃሚ ነው።"
-
-#: data_templates.php
-msgid "The method that is used to place Data into the Data Source RRDfile."
-msgstr "ውሂብን ወደ የውሂብ ምንጭ RRDfile ለማስገባት የሚያገለግለው ዘዴ።"
-
-#: data_templates.php
-msgid "The name of this Data Template."
-msgstr "የዚህ የውሂብ አብነት ስም።"
-
-#: data_templates.php
-msgid "The number of Data Sources using this Data Template."
-msgstr "ይህን የውሂብ አብነት የሚጠቀሙ የውሂብ ምንጮች ብዛት።"
-
-#: data_templates.php
-msgid "This field is always templated."
-msgstr "ይህ መስክ ሁልጊዜ አብነት የተደረገ ነው።"
-
-#: data_templates.php
-msgid "This value is disabled due to it being derived from the Device and read only."
-msgstr "ይህ እሴት ከመሣሪያው የመነጨ እና ተነባቢ-ብቻ በመሆኑ ተሰናክሏል።"
-
-#: data_templates.php
-msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
-msgstr "ይህ እሴት ከመሣሪያው የመነጨ ወይም ወሳኝ የውሂብ መጠይቅ ግንኙነቶችን የሚከታተል ልዩ የውሂብ መጠይቅ ነገር በመሆኑ ተሰናክሏል።"
-
-#: data_templates.php
-msgid "Title Format:"
-msgstr "የርዕስ ቅርጸት:"
-
-#: data_templates.php
-msgid "Value will be derived from the Device if this field is left empty."
-msgstr "ይህ መስክ ባዶ ከተተወ እሴቱ ከመሣሪያው ይወሰዳል።"
-
-#: data_templates.php
-msgid "WARNING: Data Loss can Occur"
-msgstr "ማስጠንቀቂያ: የውሂብ መጥፋት ሊከሰት ይችላል"
-
-#: data_templates.php
-msgid "template_title"
-msgstr "የአብነት ርዕስ"
-
 #: graph.php
 msgid "CSV Export"
 msgstr "የ CSV መላክ"
@@ -1877,8 +919,20 @@ msgid "Graph Utility View"
 msgstr "የግራፍ መገልገያ እይታ"
 
 #: graph.php
+msgid "Not Checked"
+msgstr "አልተፈተሸም"
+
+#: graph.php
+msgid "RRDtool Command:"
+msgstr "የRRDtool ትዕዛዝ:"
+
+#: graph.php
 msgid "RRDtool Graph Syntax"
 msgstr "የRRDtool ግራፍ አገባብ"
+
+#: graph.php
+msgid "RRDtool Says:"
+msgstr "RRDtool እንዲህ ይላል:"
 
 #: graph.php
 msgid "The Graph you requested does not exist."
@@ -1905,18 +959,26 @@ msgstr " ሰከንዶች ቀርተዋል።"
 msgid "%d seconds left."
 msgstr "%d ሰከንዶች ቀርተዋል።"
 
+#: graph_realtime.php lib/html_graph.php
+msgid "Interval"
+msgstr "ክፍተት"
+
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul Real-time ግራፊንግ"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig tree.php
+#: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr "ፈቃድ ተከልክሏል"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
 msgstr "Real-time በአስተዳዳሪዎ ተሰናክሏል።"
+
+#: graph_realtime.php graph_view.php lib/spikekill.php
+msgid "Size"
+msgstr "መጠን"
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
@@ -1934,6 +996,10 @@ msgstr "የKadupul ሰብሳቢ እስካሁን አልሄደም።"
 msgid "Thumbnails"
 msgstr "ድንክዬዎች"
 
+#: graph_realtime.php graph_view.php lib/html_reports.php
+msgid "Timespan"
+msgstr "የጊዜ ክፍተት"
+
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "አማካይ:"
@@ -1941,15 +1007,6 @@ msgstr "አማካይ:"
 #: graph_templates_items.php graphs_items.php
 msgid "Cur:"
 msgstr "የአሁኑ:"
-
-#: graph_templates_items.php
-msgid "Data Template Filter"
-msgstr "የውሂብ አብነት ማጣሪያ"
-
-#: graph_templates_items.php
-#, php-format
-msgid "Graph Template Items [edit graph: %s]"
-msgstr "የግራፍ አብነት ንጥሎች [ግራፍ አርትዕ: %s]"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Max:"
@@ -1959,14 +1016,6 @@ msgstr "ከፍተኛ:"
 msgid "Min:"
 msgstr "ዝቅተኛ:"
 
-#: graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates_items.php
-msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
-msgstr "ይህ ማጣሪያ በውሂብ ምንጭ ተቆልቋይ ዝርዝር ውስጥ የሚታዩትን የውሂብ ምንጮች ይገድባል።"
-
 #: graph_view.php
 msgid "Add Selected Graphs to Report"
 msgstr "የተመረጡ ግራፎችን ወደ ሪፖርት አክል"
@@ -1975,16 +1024,50 @@ msgstr "የተመረጡ ግራፎችን ወደ ሪፖርት አክል"
 msgid "Add to a Report"
 msgstr "ወደ ሪፖርት አክል"
 
+#: graph_view.php
+msgid "Align"
+msgstr "አሰልፍ"
+
 #: graph_view.php lib/html.php lib/html_graph.php lib/html_tree.php
 msgid "All Graphs & Templates"
 msgstr "ሁሉም ግራፎች እና አብነቶች"
+
+#: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php
+msgid "Cancel"
+msgstr "ይቅር"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Clear"
+msgstr "አጽዳ"
+
+#: graph_view.php lib/html_graph.php lib/html_tree.php
+msgid "Clear Filters"
+msgstr "ማጣሪያዎችን አጽዳ"
+
+#: graph_view.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
+msgid "Default"
+msgstr "ነባሪ"
+
+#: graph_view.php include/global_arrays.php lib/api_automation.php
+#: lib/functions.php lib/html.php lib/html_reports.php
+msgid "Device"
+msgstr "መሣሪያ"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Go"
+msgstr "ሂድ"
 
 #: graph_view.php
 msgid "Graph List View Filters"
 msgstr "የግራፍ ዝርዝር እይታ ማጣሪያዎች"
 
-#: graph_view.php graphs.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: graph_view.php include/global_form.php lib/html_reports.php
 msgid "Graph Name"
 msgstr "የግራፍ ስም"
 
@@ -1992,10 +1075,10 @@ msgstr "የግራፍ ስም"
 msgid "Graph Preview Filters"
 msgstr "የግራፍ ቅድመ እይታ ማጣሪያዎች"
 
-#: graph_view.php include/global_arrays.php lib/graphs.php lib/html.php
+#: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php
-msgid "Not Templated"
-msgstr "በአብነት ያልተሠራ"
+msgid "Graphs"
+msgstr "ግራፎች"
 
 #: graph_view.php lib/html.php
 msgid "Ok"
@@ -2009,23 +1092,42 @@ msgstr "የቅድመ እይታ ሁነታ"
 msgid "Report"
 msgstr "ሪፖርት"
 
+#: graph_view.php lib/html_reports.php
+msgid "Report Name"
+msgstr "የሪፖርት ስም"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Search"
+msgstr "ፈልግ"
+
 #: graph_view.php
 msgid "Select the Report to add the selected Graphs to."
 msgstr "የተመረጡት ግራፎች የሚታከሉበትን ሪፖርት ይምረጡ።"
 
-#: graph_view.php graphs.php
+#: graph_view.php lib/html_graph.php
+msgid "Set/Refresh Filters"
+msgstr "ማጣሪያዎችን አዘጋጅ/አድስ"
+
+#: graph_view.php
 msgid "Source Name"
 msgstr "የምንጭ ስም"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "Source Type"
 msgstr "የምንጭ ዓይነት"
 
-#: graph_view.php graphs.php
+#: graph_view.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+msgid "Template"
+msgstr "አብነት"
+
+#: graph_view.php
 msgid "The Graph Template or Data Query that this Graph was based upon."
 msgstr "ይህ ግራፍ የተመሰረተበት የግራፍ አብነት ወይም የውሂብ መጠይቅ።"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The Title of this Graph.  Generally programmatically generated from the Graph Template definition or Suggested Naming rules.  The max length of the Title is controlled under Settings->Visual."
 msgstr "የዚህ ግራፍ ርዕስ። በአጠቃላይ በፕሮግራም ከግራፍ አብነት ፍቺ ወይም ከተጠቆመ የስም አሰጣጥ ደንቦች ይፈጠራል። የርዕሱ ከፍተኛ ርዝመት በቅንብሮች->ምስላዊ ስር ይቆጣጠራል።"
 
@@ -2033,11 +1135,11 @@ msgstr "የዚህ ግራፍ ርዕስ። በአጠቃላይ በፕሮግራም �
 msgid "The device for this Graph."
 msgstr "ለዚህ ግራፍ መሣሪያ።"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The size of this Graph when not in Preview mode."
 msgstr "በቅድመ-እይታ ሁነታ ላይ ሳይሆን የዚህ ግራፍ መጠን።"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The underlying source that this Graph was based upon."
 msgstr "ይህ ግራፍ የተመሰረተበት መሠረታዊ ምንጭ።"
 
@@ -2120,418 +1222,6 @@ msgstr "ጠቅላላ ረድፎች"
 #: graph_xport.php
 msgid "Vertical Label"
 msgstr "አቀባዊ መለያ"
-
-#: graphs.php
-msgid "<graph_title> (1)"
-msgstr "<graph_title> (1)"
-
-#: graphs.php
-msgid "<graph_title> Template"
-msgstr "<graph_title> አብነት"
-
-#: graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "የግራፍ ንጥል ግቤት ልክ ያልሆነ እሴት ይዟል።"
-
-#: graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "የጥምር ግራፍ መፈጠር ሊረጋገጥ አልቻለም። እንደገና ከመሞከርዎ በፊት የግራፍ ቅንብሮችን ይገምግሙ።"
-
-#: graphs.php
-msgid "Apply Automation Rules"
-msgstr "የአውቶሜሽን ደንቦችን ተግብር"
-
-#: graphs.php include/global_arrays.php
-msgid "Change Graph Template"
-msgstr "የግራፍ አብነት ቀይር"
-
-#: graphs.php
-msgid "Change Graph(s) Associated Device"
-msgstr "የግራፍ(ፎች) የተቆራኘ መሣሪያ ቀይር"
-
-#: graphs.php
-msgid "Choose a Graph Template and click 'Continue' to change the Graph Template for the following Graph(s). Please note that only compatible Graph Templates will be displayed.  Compatible is identified by those having identical Data Sources."
-msgstr "ለሚከተለው ግራፍ(ፎች) የግራፍ አብነቱን ለመቀየር የግራፍ አብነት ይምረጡ እና 'ቀጥል' የሚለውን ጠቅ ያድርጉ። እባክዎ ልብ ይበሉ፣ ተኳሃኝ የግራፍ አብነቶች ብቻ ይታያሉ። ተኳሃኝ ማለት ተመሳሳይ የውሂብ ምንጮች ያላቸው ተብለው ይለያሉ።"
-
-#: graphs.php
-#, php-format
-msgid "Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "በዚህ ግራፍ ላይ የሚተገበር የግራፍ አብነት ይምረጡ። እባክዎ የግራፍ አብነቶችን ወደ 100%% ተኳሃኝ የግራፍ አብነት ብቻ መቀየር እንደሚችሉ ልብ ይበሉ፣ ይህም ተመሳሳይ የውሂብ ምንጮችን ያካትታል ማለት ነው።"
-
-#: graphs.php
-msgid "Choose a new Device for these Graph(s) and click 'Continue'."
-msgstr "ለእነዚህ ግራፍ(ፎች) አዲስ መሣሪያ ይምረጡ እና 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: graphs.php
-msgid "Choose the Device that this Graph belongs to."
-msgstr "ይህ ግራፍ የሚገኝበትን መሣሪያ ይምረጡ።"
-
-#: graphs.php
-msgid "Click 'Continue' to apply Automation Rules to the following Graphs."
-msgstr "በሚከተሉት ግራፎች ላይ የአውቶሜሽን ደንቦችን ለመተግበር 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: graphs.php
-msgid "Click 'Continue' to convert the following Graph(s) into Graph Template(s).  You can optionally change the title format for the new Graph Template(s)."
-msgstr "የሚከተሉትን ግራፍ(ፎች) ወደ ግራፍ አብነት(ቶች) ለመቀየር 'ቀጥል' የሚለውን ጠቅ ያድርጉ። ለአዲሶቹ የግራፍ አብነት(ቶች) የርዕስ ቅርጸቱን በአማራጭ መቀየር ይችላሉ።"
-
-#: graphs.php
-msgid "Click 'Continue' to create an Aggregate Graph from the selected Graph(s)."
-msgstr "ከተመረጡት ግራፍ(ፎች) ጥምር ግራፍ ለመፍጠር 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: graphs.php
-msgid "Click 'Continue' to delete the following Graph(s).  Note that if you choose to Delete Data Sources, only those Data Sources not in use elsewhere will also be Deleted."
-msgstr "የሚከተሉትን ግራፍ(ፎች) ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ። የውሂብ ምንጮችን ለመሰረዝ ከመረጡ፣ ሌላ ቦታ ጥቅም ላይ ያልዋሉት የውሂብ ምንጮች ብቻ እንደሚሰረዙ ልብ ይበሉ።"
-
-#: graphs.php
-msgid "Click 'Continue' to duplicate the following Graph(s). You can optionally change the title format for the new Graph(s)."
-msgstr "የሚከተሉትን ግራፍ(ፎች) ለማባዛት 'ቀጥል' የሚለውን ጠቅ ያድርጉ። ለአዲሶቹ ግራፍ(ፎች) የርዕስ ቅርጸቱን በአማራጭ መቀየር ይችላሉ።"
-
-#: graphs.php
-msgid "Click 'Continue' to place the following Graph(s) under the Tree Branch selected below."
-msgstr "የሚከተሉትን ግራፍ(ፎች) ከታች በተመረጠው የዛፍ ቅርንጫፍ ስር ለማስቀመጥ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: graphs.php
-msgid "Click 'Continue' to re-apply suggested naming to the following Graph(s)."
-msgstr "ለሚከተሉት ግራፍ(ፎች) የተጠቆመውን ስያሜ እንደገና ለመተግበር 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: graphs.php
-msgid "Convert to Graph Template"
-msgstr "ወደ ግራፍ አብነት ቀይር"
-
-#: graphs.php
-msgid "Create Aggregate Graph"
-msgstr "ጥምር ግራፍ ፍጠር"
-
-#: graphs.php
-msgid "Create Aggregate from Template"
-msgstr "ከአብነት ጥምር ፍጠር"
-
-#: graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "የተፈጠረ ግራፍ: %s"
-
-#: graphs.php
-msgid "Delete all Data Source(s) referenced by these Graph(s) that are not in use elsewhere."
-msgstr "ሌላ ቦታ ጥቅም ላይ ያልዋሉትን በእነዚህ ግራፍ(ፎች) የተጠቀሱ ሁሉንም የውሂብ ምንጭ(ጮች) ሰርዝ።"
-
-#: graphs.php
-msgid "Destination Branch"
-msgstr "መድረሻ ቅርንጫፍ"
-
-#: graphs.php
-msgid "Duplicate Graph(s)"
-msgstr "ግራፍ(ፎች) አባዛ"
-
-#: graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "ስህተት: ምንም የውሂብ ምንጭ አልተቆራኘም። አብነቱን ይፈትሹ"
-
-#: graphs.php
-#, php-format
-msgid "Edit Data Source: '%s'."
-msgstr "የውሂብ ምንጭ አርትዕ: '%s'።"
-
-#: graphs.php
-msgid "Edit Graph Template."
-msgstr "የግራፍ አብነት አርትዕ።"
-
-#: graphs.php
-msgid "Empty Graph"
-msgstr "ባዶ ግራፍ"
-
-#: graphs.php
-msgid "Graph Fields"
-msgstr "የግራፍ መስኮች"
-
-#: graphs.php
-msgid "Graph Item Fields"
-msgstr "የግራፍ ንጥል መስኮች"
-
-#: graphs.php
-#, php-format
-msgid "Graph Items [edit: %s]"
-msgstr "የግራፍ ንጥሎች [አርትዕ: %s]"
-
-#: graphs.php
-msgid "Graph Items [new]"
-msgstr "የግራፍ ንጥሎች [አዲስ]"
-
-#: graphs.php
-#, php-format
-msgid "Graph Management [ %s ]"
-msgstr "የግራፍ አስተዳደር [ %s ]"
-
-#: graphs.php
-msgid "Graph Management [ All Devices ]"
-msgstr "የግራፍ አስተዳደር [ ሁሉም መሣሪያዎች ]"
-
-#: graphs.php
-msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr "የግራፍ አስተዳደር [ ብጁ የግራፎች ዝርዝር ተተግብሯል - ዳግም ለማስጀመር አጽዳ ]"
-
-#: graphs.php
-msgid "Graph Management [ Non Device Based ]"
-msgstr "የግራፍ አስተዳደር [ በመሣሪያ ላይ ያልተመሠረተ ]"
-
-#: graphs.php
-msgid "Graph Source"
-msgstr "የግራፍ ምንጭ"
-
-#: graphs.php include/global_arrays.php include/global_form.php
-#: lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "የግራፍ አብነት"
-
-#: graphs.php
-#, php-format
-msgid "Graph [edit: %s]"
-msgstr "ግራፍ [አርትዕ: %s]"
-
-#: graphs.php
-msgid "Graph [new]"
-msgstr "ግራፍ [አዲስ]"
-
-#: graphs.php
-msgid "Graph access denied"
-msgstr "የግራፍ መዳረሻ ተከልክሏል"
-
-#: graphs.php
-msgid "Leave the Data Source(s) untouched."
-msgstr "የውሂብ ምንጭ(ጮቹን) እንዳሉ ይተዉ።"
-
-#: graphs.php
-msgid "Lock Graph."
-msgstr "ግራፉን ቆልፍ።"
-
-#: graphs.php include/global_arrays.php
-msgid "New Device"
-msgstr "አዲስ መሣሪያ"
-
-#: graphs.php graphs_new.php
-msgid "New Graph Template"
-msgstr "አዲስ የግራፍ አብነት"
-
-#: graphs.php
-msgid "Non Templated"
-msgstr "በአብነት ያልተሠራ"
-
-#: graphs.php
-msgid "Please confirm"
-msgstr "እባክዎ ያረጋግጡ"
-
-#: graphs.php
-msgid "Press 'Return' to return and select different Graphs."
-msgstr "ለመመለስ እና የተለያዩ ግራፎችን ለመምረጥ 'Return'ን ይጫኑ።"
-
-#: graphs.php
-msgid "Reapply Suggested Naming to Graph(s)"
-msgstr "የተጠቆመ ስም መስጠትን ወደ ግራፍ(ፎች) እንደገና ተግብር"
-
-#: graphs.php
-msgid "Select the Aggregate Template to use and press 'Continue' to create your Aggregate Graph.  Otherwise press 'Cancel' to return."
-msgstr "የጥምር ግራፍዎን ለመፍጠር የሚያገለግለውን የጥምር አብነት ይምረጡ እና 'ቀጥል' የሚለውን ይጫኑ። አለበለዚያ ለመመለስ 'ሰርዝ' የሚለውን ይጫኑ።"
-
-#: graphs.php
-msgid "Selected Graph Template"
-msgstr "የተመረጠ የግራፍ አብነት"
-
-#: graphs.php
-msgid "Supplemental Graph Template Data"
-msgstr "ተጨማሪ የግራፍ አብነት ውሂብ"
-
-#: graphs.php
-msgid "The following Data Source(s) are in use by these Graph(s)."
-msgstr "የሚከተሉት የውሂብ ምንጭ(ጮች) በእነዚህ ግራፍ(ፎች) ጥቅም ላይ ውለዋል።"
-
-#: graphs.php
-msgid "The following Data Sources are in use by these Graphs:"
-msgstr "የሚከተሉት የውሂብ ምንጮች በእነዚህ ግራፎች ጥቅም ላይ ውለዋል:"
-
-#: graphs.php
-msgid "The internal database ID for this Graph.  Useful when performing automation or debugging."
-msgstr "ለዚህ ግራፍ ውስጣዊ የውሂብ ጎታ መለያ። ራስ-ሰር ማድረግ ወይም ማረም ሲሰሩ ጠቃሚ ነው።"
-
-#: graphs.php
-msgid "The selected Device is not available."
-msgstr "የተመረጠው መሣሪያ አይገኝም።"
-
-#: graphs.php
-msgid "The selected Tree is not available."
-msgstr "የተመረጠው ዛፍ አይገኝም።"
-
-#: graphs.php
-msgid "There are presently no Aggregate Templates defined for this Graph Template.  Please either first create an Aggregate Template for the selected Graphs' Graph Template and try again, or simply create an un-templated Aggregate Graph."
-msgstr "በአሁኑ ጊዜ ለዚህ የግራፍ አብነት የተገለጹ የጥምር አብነቶች የሉም። እባክዎ መጀመሪያ ለተመረጠው የግራፎች ግራፍ አብነት የጥምር አብነት ይፍጠሩ እና እንደገና ይሞክሩ፣ ወይም በቀላሉ አብነት የሌለው ጥምር ግራፍ ይፍጠሩ።"
-
-#: graphs.php
-msgid "Title Format"
-msgstr "የርዕስ ቅርጸት"
-
-#: graphs.php
-msgid "Turn Off Graph Debug Mode."
-msgstr "የግራፍ ማረም ሁነታን አጥፋ።"
-
-#: graphs.php
-msgid "Turn On Graph Debug Mode."
-msgstr "የግራፍ ማረም ሁነታን አብራ።"
-
-#: graphs.php
-msgid "Unlock Graph."
-msgstr "ግራፍ ክፈት።"
-
-#: graphs_items.php
-msgid "Choose the Data Source to associate with this Graph Item."
-msgstr "ከዚህ የውሂብ ግራፍ ንጥል ጋር የሚቆራኘውን የውሂብ ምንጭ ይምረጡ።"
-
-#: graphs_items.php
-#, php-format
-msgid "Data Sources [%s]"
-msgstr "የውሂብ ምንጮች [%s]"
-
-#: graphs_items.php
-msgid "Data Sources [No Device]"
-msgstr "የውሂብ ምንጮች [መሣሪያ የለም]"
-
-#: graphs_items.php include/global_arrays.php include/global_form.php
-msgid "Data Template"
-msgstr "የውሂብ አብነት"
-
-#: graphs_items.php
-#, php-format
-msgid "Graph Items [graph: %s]"
-msgstr "የግራፍ ንጥሎች [ግራፍ: %s]"
-
-#: graphs_new.php
-msgid "(Select a graph type to create)"
-msgstr "(ለመፍጠር የግራፍ ዓይነት ይምረጡ)"
-
-#: graphs_new.php include/global_arrays.php lib/html_form.php tree.php
-msgid "Create"
-msgstr "ፍጠር"
-
-#: graphs_new.php
-msgid "Create New Device"
-msgstr "አዲስ መሣሪያ ፍጠር"
-
-#: graphs_new.php
-#, php-format
-msgid "Data Query [%s]"
-msgstr "የውሂብ መጠይቅ [%s]"
-
-#: graphs_new.php
-msgid "Default Settings Saved"
-msgstr "ነባሪ ቅንብሮች ተቀምጠዋል"
-
-#: graphs_new.php
-msgid "Edit this Device"
-msgstr "ይህንን መሣሪያ አርትዕ"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'"
-msgstr "ለውሂብ መጠይቅ '%s' ከመታወቂያ '%s' ጋር የውሂብ መጠይቅ Resource XML ፋይል በመተንተን ላይ ስህተት"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'.  Field Name '%s' missing a 'direction' attribute"
-msgstr "ለውሂብ መጠይቅ '%s' ከመታወቂያ '%s' ጋር የውሂብ መጠይቅ Resource XML ፋይል በመተንተን ላይ ስህተት። የመስክ ስም '%s' 'direction' ባህሪ ይጎድለዋል"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id of '%s'"
-msgstr "ለውሂብ መጠይቅ '%s' ከመታወቂያ '%s' ጋር የውሂብ መጠይቅ Resource XML ፋይል በመተንተን ላይ ስህተት"
-
-#: graphs_new.php
-msgid "Error in Data Query.  This could be due to the following: File Permissions, or a missing or improperly formatted Data Query XML file."
-msgstr "በውሂብ መጠይቅ ውስጥ ስህተት። ይህ በሚከተሉት ምክንያቶች ሊሆን ይችላል: የፋይል ፈቃዶች፣ ወይም የጎደለ ወይም በአግባቡ ያልተቀረጸ የውሂብ መጠይቅ XML ፋይል።"
-
-#: graphs_new.php lib/html.php
-msgid "Filter Settings Saved"
-msgstr "የማጣሪያ ቅንብሮች ተቀምጠዋል"
-
-#: graphs_new.php
-msgid "From there you can get more information."
-msgstr "ከዚያ ተጨማሪ መረጃ ማግኘት ይችላሉ።"
-
-#: graphs_new.php include/global_settings.php
-msgid "Graph Template Based"
-msgstr "በግራፍ አብነት ላይ የተመሠረተ"
-
-#: graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "የግራፍ አብነት ስም"
-
-#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Templates"
-msgstr "የግራፍ አብነቶች"
-
-#: graphs_new.php
-msgid "Graph Types"
-msgstr "የግራፍ ዓይነቶች"
-
-#: graphs_new.php
-msgid "Make selection default"
-msgstr "ምርጫውን ነባሪ አድርግ"
-
-#: graphs_new.php
-msgid "New Graphs for None Host Type"
-msgstr "ለNone አስተናጋጅ ዓይነት አዲስ ግራፎች"
-
-#: graphs_new.php
-#, php-format
-msgid "New Graphs for [ %s ] (%s %s)"
-msgstr "ለ[ %s ] (%s %s) አዲስ ግራፎች"
-
-#: graphs_new.php
-msgid "New Graphs for [ All Devices ]"
-msgstr "ለ[ ሁሉም መሣሪያዎች ] አዲስ ግራፎች"
-
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php
-msgid "Rows"
-msgstr "ረድፎች"
-
-#: graphs_new.php
-msgid "Save Filters"
-msgstr "ማጣሪያዎችን አስቀምጥ"
-
-#: graphs_new.php
-msgid "Search Returned no Rows."
-msgstr "ፍለጋው ምንም ረድፎችን አላመጣም።"
-
-#: graphs_new.php lib/html.php user_admin.php user_group_admin.php
-msgid "Select All"
-msgstr "ሁሉንም ምረጥ"
-
-#: graphs_new.php lib/html.php
-msgid "Select All Rows"
-msgstr "ሁሉንም ረድፎች ምረጥ"
-
-#: graphs_new.php
-msgid "Select a Graph Type to Create"
-msgstr "ለመፍጠር የግራፍ ዓይነት ይምረጡ"
-
-#: graphs_new.php
-msgid "Set Default"
-msgstr "ነባሪ አዘጋጅ"
-
-#: graphs_new.php
-msgid "The index is disabled due to the Data Query having no associated Graph Templates."
-msgstr "የውሂብ መጠይቁ የተዛመዱ የግራፍ አብነቶች ስለሌለው መረጃ ጠቋሚው ተሰናክሏል።"
-
-#: graphs_new.php
-msgid "The requested device is not available."
-msgstr "የተጠየቀው መሣሪያ አይገኝም።"
-
-#: graphs_new.php
-msgid "This Data Query returned 0 rows, perhaps there was a problem executing this Data Query."
-msgstr "ይህ የውሂብ መጠይቅ 0 ረድፎችን መልሷል፣ ምናልባት ይህን የውሂብ መጠይቅ በማስፈጸም ላይ ችግር ነበር።"
-
-#: graphs_new.php
-msgid "You can run this Data Query in debug mode"
-msgstr "ይህን የውሂብ መጠይቅ በማረም ሁነታ ማሄድ ይችላሉ"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -2819,8 +1509,16 @@ msgid "Aggregate"
 msgstr "ጥምር (Aggregate)"
 
 #: include/global_arrays.php
+msgid "Aggregate Graphs"
+msgstr "ጥምር ግራፎች"
+
+#: include/global_arrays.php
 msgid "Aggregate Templates"
 msgstr "የጥምር አብነቶች"
+
+#: include/global_arrays.php
+msgid "Aggregates"
+msgstr "ጥምሮች"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -2866,7 +1564,7 @@ msgstr "ሁሉም ተመሳሳይ የውሂብ ምንጮች (ድግግሞሾች�
 msgid "All User Settings have been returned to their default values."
 msgstr "ሁሉም የተጠቃሚ ቅንብሮች ወደ ነባሪ እሴቶቻቸው ተመልሰዋል።"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "ፍቀድ"
 
@@ -2977,6 +1675,10 @@ msgid "Center"
 msgstr "መሃል"
 
 #: include/global_arrays.php
+msgid "Change Graph Template"
+msgstr "የግራፍ አብነት ቀይር"
+
+#: include/global_arrays.php
 msgid "Chinese (China)"
 msgstr "ቻይንኛ (ቻይና)"
 
@@ -3011,11 +1713,6 @@ msgstr "ቀለሞች"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "ውቅር"
-
-#: include/global_arrays.php lib/functions.php lib/html.php user_admin.php
-#: user_group_admin.php
-msgid "Console"
-msgstr "ኮንሶል"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -3068,6 +1765,10 @@ msgstr "የሁሉም ተመሳሳይ የውሂብ ምንጮች ብዛት (ድግ
 #: include/global_arrays.php
 msgid "Count of All Similar Data Sources (Include Duplicates)"
 msgstr "የሁሉም ተመሳሳይ የውሂብ ምንጮች ብዛት (ድግግሞሾችን ያካትቱ)"
+
+#: include/global_arrays.php lib/html_form.php
+msgid "Create"
+msgstr "ፍጠር"
 
 #: include/global_arrays.php
 msgid "Create Graphs from Data Query"
@@ -3181,13 +1882,18 @@ msgstr "የውሂብ መገለጫዎች"
 msgid "Data Queries"
 msgstr "የውሂብ መጠይቆች"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Data Query Index"
 msgstr "የውሂብ መጠይቅ ኢንዴክስ"
 
 #: include/global_arrays.php
 msgid "Data Query not found during Export.  Please run database repair script to identify."
 msgstr "በመላክ ጊዜ የውሂብ መጠይቅ አልተገኘም። እባክዎ ለመለየት የዳታቤዝ ጥገና ስክሪፕቱን ያስኪዱ።"
+
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "የውሂብ ምንጭ"
 
 #: include/global_arrays.php
 msgid "Data Source Item field holds a value the Data Source form would reject."
@@ -3209,6 +1915,14 @@ msgstr "የውሂብ ምንጭ የለም።"
 msgid "Data Source, Graph"
 msgstr "የውሂብ ምንጭ፣ ግራፍ"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Sources"
+msgstr "የውሂብ ምንጮች"
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Template"
+msgstr "የውሂብ አብነት"
+
 #: include/global_arrays.php
 msgid "Data Template Item"
 msgstr "የውሂብ አብነት ንጥል"
@@ -3220,6 +1934,10 @@ msgstr "የውሂብ አብነት የተሰረዘ የውሂብ ምንጭ መገ�
 #: include/global_arrays.php
 msgid "Data Template not found during Export.  Please run database repair script to identify."
 msgstr "በመላክ ጊዜ የውሂብ አብነት አልተገኘም። እባክዎ ለመለየት የዳታቤዝ ጥገና ስክሪፕቱን ያስኪዱ።"
+
+#: include/global_arrays.php
+msgid "Data Templates"
+msgstr "የውሂብ አብነቶች"
 
 #: include/global_arrays.php
 msgid "Database Related"
@@ -3250,6 +1968,11 @@ msgstr "ታኅሣሥ"
 msgid "December"
 msgstr "ታኅሣሥ"
 
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
+msgid "Delete"
+msgstr "ሰርዝ"
+
 #: include/global_arrays.php
 msgid "Demand"
 msgstr "ፍላጎት"
@@ -3274,10 +1997,19 @@ msgstr "የመሣሪያ አብነት ተዘምኗል። ይህንን የመሣ�
 msgid "Device Templates"
 msgstr "የመሣሪያ አብነቶች"
 
-#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "መሣሪያዎች"
+
+#: include/global_arrays.php
+msgid "Disable"
+msgstr "አቦዝን"
+
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
+#: lib/html_utility.php
+msgid "Disabled"
+msgstr "የቦዘነ"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3286,6 +2018,10 @@ msgstr "የቦዘነ/በእጅ"
 #: include/global_arrays.php
 msgid "Discovered Devices"
 msgstr "የተገኙ መሣሪያዎች"
+
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "አባዛ"
 
 #: include/global_arrays.php
 msgid "Duration"
@@ -3298,6 +2034,15 @@ msgstr "ደች"
 #: include/global_arrays.php
 msgid "East"
 msgstr "ምስራቅ"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Enable"
+msgstr "አንቃ"
+
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+msgid "Enabled"
+msgstr "የነቃ"
 
 #: include/global_arrays.php
 msgid "Enabled (strict mode)"
@@ -3371,10 +2116,6 @@ msgstr "አብነቶችን ወደ ውጭ ላክ"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "ውጫዊ አገናኝ"
-
-#: include/global_arrays.php user_admin.php user_group_admin.php
-msgid "External Links"
-msgstr "ውጫዊ አገናኞች"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -3485,6 +2226,10 @@ msgstr "የግራፍ አብነት የተሰረዘ GPrint ቅድመ-ቅጥያን 
 #: include/global_arrays.php
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "በመላክ ጊዜ የግራፍ አብነት አልተገኘም። እባክዎ ለመለየት የውሂብ ጎታ መጠገኛ ስክሪፕት ያሂዱ።"
+
+#: include/global_arrays.php lib/html_tree.php
+msgid "Graph Templates"
+msgstr "የግራፍ አብነቶች"
 
 #: include/global_arrays.php
 msgid "Graph Trees"
@@ -3910,9 +2655,12 @@ msgid "Networks"
 msgstr "አውታረ መረቦች"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
 msgid "Never"
 msgstr "በፍጹም"
+
+#: include/global_arrays.php
+msgid "New Device"
+msgstr "አዲስ መሣሪያ"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -3955,7 +2703,7 @@ msgstr "ኅዳ"
 msgid "November"
 msgstr "ኅዳር"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Numeric"
 msgstr "ቁጥራዊ"
 
@@ -4279,7 +3027,7 @@ msgstr "የግራፍ እርምጃ አዶዎችን አሳይ"
 msgid "Show User Help Links"
 msgstr "የተጠቃሚ እገዛ አገናኞችን አሳይ"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Sites"
 msgstr "ጣቢያዎች"
 
@@ -4384,8 +3132,7 @@ msgstr "ከቴሌኮም ጋር የተያያዘ"
 msgid "Template Editor"
 msgstr "የአብነት አርታኢ"
 
-#: include/global_arrays.php lib/installer.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "አብነቶች"
 
@@ -4454,6 +3201,10 @@ msgstr "ጠቅላላ ሁሉም የውሂብ ምንጮች"
 msgid "Total Similar Data Sources"
 msgstr "ጠቅላላ ተመሳሳይ የውሂብ ምንጮች"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Tree"
+msgstr "ዛፍ"
+
 #: include/global_arrays.php
 msgid "Tree Mode"
 msgstr "የዛፍ ሁነታ"
@@ -4466,7 +3217,7 @@ msgstr "የዛፍ ደንብ ንጥሎች"
 msgid "Tree Rules"
 msgstr "የዛፍ ደንቦች"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "ዛፎች"
 
@@ -4571,7 +3322,7 @@ msgstr "የOscarotero GetText ተቆጣጣሪን ተጠቀም"
 msgid "Use the PHP GetText Handler"
 msgstr "የPHP GetText ተቆጣጣሪን ተጠቀም"
 
-#: include/global_arrays.php user_domains.php
+#: include/global_arrays.php
 msgid "User Domains"
 msgstr "የተጠቃሚ ጎራዎች"
 
@@ -4603,7 +3354,7 @@ msgstr "የተጠቃሚ ስሙ ቀድሞውኑ በጥቅም ላይ ነው።"
 msgid "Username change not permitted for designated template or guest user."
 msgstr "ለተሰየመ አብነት ወይም እንግዳ ተጠቃሚ የተጠቃሚ ስም ለውጥ አይፈቀድም።"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "ተጠቃሚዎች"
 
@@ -4934,6 +3685,10 @@ msgid "A description for this data query."
 msgstr "ለዚህ የውሂብ መጠይቅ መግለጫ።"
 
 #: include/global_form.php
+msgid "A more descriptive name for this user, that can include spaces or special characters."
+msgstr "ክፍተቶችን ወይም ልዩ ቁምፊዎችን ሊያካትት የሚችል ለዚህ ተጠቃሚ ይበልጥ ገላጭ ስም።"
+
+#: include/global_form.php
 msgid "A name for this associated graph."
 msgstr "ለዚህ ተዛማጅ ግራፍ ስም።"
 
@@ -5240,7 +3995,6 @@ msgid "Default Timespan"
 msgstr "ነባሪ የጊዜ ገደብ"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "መግለጫ"
 
@@ -5248,7 +4002,7 @@ msgstr "መግለጫ"
 msgid "Determines if the user account is locked."
 msgstr "የተጠቃሚ መለያው የተቆለፈ መሆኑን ይወስናል።"
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "ተጠቃሚው መግባት የሚችል መሆኑን ይወስናል።"
 
@@ -5275,6 +4029,10 @@ msgstr "የመስመር ምልክቶችን እንደ መስመር ሳል።"
 #: include/global_form.php
 msgid "Dynamic Labels (--dynamic-labels)"
 msgstr "ተለዋዋጭ መለያዎች (--dynamic-labels)"
+
+#: include/global_form.php
+msgid "Email Address"
+msgstr "የኢሜይል አድራሻ"
 
 #: include/global_form.php
 msgid "Enable Rule"
@@ -5370,6 +4128,10 @@ msgstr "ከዚህ ንጥል በኋላ መግለጫውን ወደ ቀጣዩ መስ
 msgid "Friendly Name"
 msgstr "ተስማሚ ስም"
 
+#: include/global_form.php include/global_settings.php
+msgid "Full Name"
+msgstr "ሙሉ ስም"
+
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
 msgstr "ለዚህ መሣሪያ ሙሉ ብቁ የአስተናጋጅ ስም ወይም የIP አድራሻ።"
@@ -5394,6 +4156,10 @@ msgstr "አጠቃላይ ቅንብሮች"
 msgid "Give this host a meaningful description."
 msgstr "ለዚህ አስተናጋጅ ትርጉም ያለው መግለጫ ይስጡ።"
 
+#: include/global_form.php
+msgid "Graph Grouping Style"
+msgstr "የግራፍ መመደቢያ ዘይቤ"
+
 #: include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Graph Item Type"
 msgstr "የግራፍ ንጥል ዓይነት"
@@ -5413,6 +4179,10 @@ msgstr "የግራፍ አብነት ምስል ቅርጸት"
 #: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "የግራፍ አብነት ስፋት"
+
+#: include/global_form.php
+msgid "Graph Type"
+msgstr "የግራፍ ዓይነት"
 
 #: include/global_form.php
 msgid "Graph/Data Template Overrides"
@@ -5438,8 +4208,7 @@ msgstr "ቁመት (--height)"
 msgid "Hex Value"
 msgstr "የሄክስ እሴት"
 
-#: include/global_form.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "የአስተናጋጅ ስም"
 
@@ -5545,6 +4314,10 @@ msgid "Is this to carry the template?"
 msgstr "ይህ አብነቱን ለመሸከም ነው?"
 
 #: include/global_form.php
+msgid "Leaf Item Type"
+msgstr "የቅጠል ንጥል ዓይነት"
+
+#: include/global_form.php
 msgid "Left Axis Formatter (--left-axis-formatter &lt;formatname&gt;)"
 msgstr "የግራ ዘንግ ቅርጸት አዘጋጅ (--left-axis-formatter &lt;formatname&gt;)"
 
@@ -5580,7 +4353,7 @@ msgstr "ሎጋሪዝሚክ ልኬት (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "ደንቦችን ለማጣመር የሎጂክ ክንውን።"
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "የመግቢያ አማራጮች"
 
@@ -5616,8 +4389,7 @@ msgstr "ብዙ አጋጣሚዎች"
 msgid "Must Change Password at Next Login"
 msgstr "በሚቀጥለው መግቢያ ላይ የይለፍ ቃል መቀየር አለበት"
 
-#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "ስም"
 
@@ -5632,10 +4404,6 @@ msgstr "አዲስ የመገለጫ RRA"
 #: include/global_form.php
 msgid "No Gridfit (--no-gridfit)"
 msgstr "Gridfit የለም (--no-gridfit)"
-
-#: include/global_form.php lib/html_utility.php
-msgid "Not Selected"
-msgstr "አልተመረጠም"
 
 #: include/global_form.php
 msgid "Notes"
@@ -5664,6 +4432,10 @@ msgstr "ክንውን"
 #: include/global_form.php
 msgid "Operator."
 msgstr "ኦፕሬተር።"
+
+#: include/global_form.php
+msgid "Optional: Sub-Tree Item"
+msgstr "አማራጭ: ንዑስ-ዛፍ ንጥል"
 
 #: include/global_form.php
 msgid "Output Field"
@@ -5801,6 +4573,11 @@ msgstr "የቀኝ ዘንግ መሰየሚያ (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "ጠንካራ የድንበሮች ሁነታ (--rigid)"
 
+#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
+#: lib/rrd.php
+msgid "Rows"
+msgstr "ረድፎች"
+
 #: include/global_form.php
 msgid "SI Units for Logarithmic Scaling (--units=si)"
 msgstr "ለሎጋሪዝሚክ ልኬት SI አሃዶች (--units=si)"
@@ -5929,7 +4706,7 @@ msgstr "ተጠቃሚው አሳሹን የጠቆመበትን ገጽ አሳይ።"
 msgid "Slope Mode (--slope-mode)"
 msgstr "ተዳፋት ሁነታ (--slope-mode)"
 
-#: include/global_form.php lib/api_automation.php tree.php
+#: include/global_form.php lib/api_automation.php
 msgid "Sorting Type"
 msgstr "የመደርደሪያ ዓይነት"
 
@@ -6060,6 +4837,10 @@ msgstr "ለቀኝ ዘንግ መለያ።"
 #: include/global_form.php
 msgid "The label vertically printed to the left of the graph."
 msgstr "በግራፉ በግራ በኩል በአቀባዊ የታተመ መለያ።"
+
+#: include/global_form.php
+msgid "The login name for this user."
+msgstr "ለዚህ ተጠቃሚ የመግቢያ ስም።"
 
 #: include/global_form.php
 msgid "The maximum amount of time that can pass before data is entered as 'unknown'. (Usually 2x300=600)"
@@ -6236,6 +5017,10 @@ msgstr "ተጠቃሚው የቅድመ-እይታ መብቶች አሉት"
 #: include/global_form.php
 msgid "User Has Rights to Tree View"
 msgstr "ተጠቃሚው የዛፍ እይታ መብቶች አሉት"
+
+#: include/global_form.php
+msgid "User Name"
+msgstr "የተጠቃሚ ስም"
 
 #: include/global_form.php
 msgid "Using Slope Mode evens out the shape of the graphs at the expense of some on screen resolution."
@@ -6466,7 +5251,7 @@ msgstr "በውሂብ መሰብሰብ ጊዜ በ Debug ሁነታ እንዲሆኑ 
 msgid "A developer only option to trace the creation of Data Sources mainly around checks for uniqueness"
 msgstr "በዋናነት ለብቸኝነት ማረጋገጫዎች ዙሪያ የውሂብ ምንጮችን መፈጠር ለመከታተል ለገንቢ ብቻ የሆነ አማራጭ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "A space delimited list of DNS hostnames or IP addresses for valid LDAP servers.  Kadupul will attempt to use the LDAP servers from left to right to authenticate a user."
 msgstr "ለትክክለኛ LDAP አገልጋዮች በክፍተት የተለየ የ DNS አስተናጋጅ ስሞች ወይም IP አድራሻ ዝርዝር። Kadupul ተጠቃሚን ለማረጋገጥ ከግራ ወደ ቀኝ የ LDAP አገልጋዮችን ለመጠቀም ይሞክራል።"
 
@@ -6938,7 +5723,7 @@ msgstr "ለዚህ ስርዓት ነባሪ ቋንቋ።"
 msgid "Default number of lines of the Kadupul log file to tail."
 msgstr "የ Kadupul መዝገብ ፋይል የሚታዩ ነባሪ የመስመሮች ብዛት።"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Defines if users use full Distinguished Name or just Username in the defined Group Member Attribute."
 msgstr "ተጠቃሚዎች በተገለጸው የቡድን አባል ባህሪ ውስጥ ሙሉ Distinguished Name ወይም የተጠቃሚ ስም ብቻ የሚጠቀሙ መሆናቸውን ይገልጻል።"
 
@@ -7010,15 +5795,15 @@ msgstr "አሳሹን በመጠቀም መፈለግ እንዲቻል የግራፉ�
 msgid "Distinguished Name"
 msgstr "Distinguished Name"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name (DN)"
 msgstr "Distinguished Name (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name for Specific Searching binding to the LDAP directory."
 msgstr "ወደ LDAP ማውጫ ለተወሰነ ፍለጋ ለመታሰር የሚውል Distinguished Name።"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name of the group that user must have membership."
 msgstr "ተጠቃሚው አባልነት ሊኖረው የሚገባው የቡድኑ Distinguished Name።"
 
@@ -7098,7 +5883,7 @@ msgstr "ለ Lotus Notes የደብዳቤ ደንበኞች ልዩ አያያዝ የ�
 msgid "Enable direct population of poller_output_boost table"
 msgstr "የ poller_output_boost ሰንጠረዥን በቀጥታ መሙላትን አንቃ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Enable or Disable LDAP referrals.  If disabled, it may increase the speed of searches."
 msgstr "የ LDAP ማጣቀሻዎችን አንቃ ወይም አቦዝን። ከቦዘነ፣ የፍለጋዎችን ፍጥነት ሊጨምር ይችላል።"
 
@@ -7110,7 +5895,7 @@ msgstr "ለ AREA እና STACK ቻርቶች የ Gradient ድጋፍ ነቅቷል�
 msgid "Enables direct insert of records into poller output boost which results in a 25% time reduction in each poll cycle."
 msgstr "በእያንዳንዱ የፖል ዑደት ውስጥ የ 25% ጊዜ ቅነሳን በሚያስገኝ ውጤት መዝገቦችን በቀጥታ ወደ poller output boost ማስገባትን ያነቃል።"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Encryption"
 msgstr "ምስጠራ"
 
@@ -7178,7 +5963,7 @@ msgstr "የውድቀት ብዛት"
 msgid "Field that will replace the Email taken from LDAP. (on windows: mail)"
 msgstr "ከLDAP የተወሰደውን ኢሜይል የሚተካ መስክ። (በWindows ላይ: mail)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) "
 msgstr "አዲስ ተጠቃሚ ሲፈጠር ከLDAP የተወሰደውን ሙሉ ስም የሚተካ መስክ። (በWindows ላይ: displayname) "
 
@@ -7282,15 +6067,15 @@ msgstr "ግራፎች በራስ-ሰር መክፈት"
 msgid "Graphs Per Page"
 msgstr "ግራፎች በገጽ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Distinguished Name (DN)"
 msgstr "የቡድን Distinguished Name (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Attribute"
 msgstr "የቡድን አባል ባህሪ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Type"
 msgstr "የቡድን አባል ዓይነት"
 
@@ -7486,7 +6271,7 @@ msgstr "የKadupul አገልጋይ የሰዓት ሰቅ"
 msgid "Kadupul includes support for multiple alternate Language Translation Processors.  If none is selected Kadupul will attempt to use the first one found."
 msgstr "Kadupul ለበርካታ ተለዋጭ የቋንቋ ትርጉም ፕሮሰሰሮች ድጋፍን ያካትታል። አንዱም ካልተመረጠ Kadupul የተገኘውን የመጀመሪያውን ለመጠቀም ይሞክራል።"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP CN Settings"
 msgstr "LDAP CN ቅንብሮች"
 
@@ -7498,11 +6283,11 @@ msgstr "LDAP የማረሚያ ሁነታ"
 msgid "LDAP General Settings"
 msgstr "LDAP አጠቃላይ ቅንብሮች"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Group Settings"
 msgstr "LDAP የቡድን ቅንብሮች"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Specific Search Settings"
 msgstr "LDAP የተወሰነ የፍለጋ ቅንብሮች"
 
@@ -7670,11 +6455,11 @@ msgstr "ዝቅተኛ የማደስ ክፍተት"
 msgid "Minimum Tree Width"
 msgstr "ዝቅተኛ የዛፍ ስፋት"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode"
 msgstr "ሁነታ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode which cacti will attempt to authenticate against the LDAP server.<blockquote><i>No Searching</i> - No Distinguished Name (DN) searching occurs, just attempt to bind with the provided Distinguished Name (DN) format.<br><br><i>Anonymous Searching</i> - Attempts to search for username against LDAP directory via anonymous binding to locate the user's Distinguished Name (DN).<br><br><i>Specific Searching</i> - Attempts to search for username against LDAP directory via Specific Distinguished Name (DN) and Specific Password for binding to locate the user's Distinguished Name (DN)."
 msgstr "cacti ከLDAP አገልጋይ ጋር ማረጋገጫ ለማድረግ የሚሞክርበት ሁነታ።<blockquote><i>No Searching</i> - ምንም የDistinguished Name (DN) ፍለጋ አይከሰትም፣ በቀረበው የDistinguished Name (DN) ቅርጸት bind ለማድረግ ብቻ ይሞክራል።<br><br><i>Anonymous Searching</i> - የተጠቃሚውን Distinguished Name (DN) ለማግኘት በanonymous binding በኩል በLDAP ማውጫ ውስጥ የተጠቃሚ ስም ለመፈለግ ይሞክራል።<br><br><i>Specific Searching</i> - የተጠቃሚውን Distinguished Name (DN) ለማግኘት በSpecific Distinguished Name (DN) እና በSpecific Password binding በኩል በLDAP ማውጫ ውስጥ የተጠቃሚ ስም ፍለጋን ይሞክራል።"
 
@@ -7698,7 +6483,12 @@ msgstr "ቤተኛ ማንቂያ"
 msgid "New Window"
 msgstr "አዲስ መስኮት"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php
+msgid "No"
+msgstr "አይ"
+
+#: include/global_settings.php
 msgid "No User"
 msgstr "ምንም ተጠቃሚ የለም"
 
@@ -7762,7 +6552,7 @@ msgstr "የገጽ ማደስ"
 msgid "Password History"
 msgstr "የይለፍ ቃል ታሪክ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Password for Specific Searching binding to the LDAP directory."
 msgstr "ወደ LDAP ማውጫ Specific Searching binding ለማድረግ የይለፍ ቃል።"
 
@@ -7819,6 +6609,10 @@ msgid "Poller Commands Timeout"
 msgstr "የPoller ትዕዛዞች ጊዜ ማለቂያ"
 
 #: include/global_settings.php
+msgid "Poller Interval"
+msgstr "የPoller ክፍተት"
+
+#: include/global_settings.php
 msgid "Poller Logging Level for Kadupul Reporting"
 msgstr "ለKadupul ሪፖርት ማድረጊያ የPoller ምዝግብ ማስታወሻ ደረጃ"
 
@@ -7838,11 +6632,11 @@ msgstr "የPoller ዓይነት"
 msgid "Port Number"
 msgstr "የወደብ ቁጥር"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port SSL"
 msgstr "ወደብ SSL"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port Standard"
 msgstr "መደበኛ ወደብ"
 
@@ -7878,7 +6672,7 @@ msgstr "የግላዊነት ፕሮቶኮል (v3)"
 msgid "Prompt user before item deletion."
 msgstr "ንጥል ከመሰረዙ በፊት ተጠቃሚውን ጠይቅ።"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Protocol Version"
 msgstr "የፕሮቶኮል ስሪት"
 
@@ -7966,7 +6760,7 @@ msgstr "የጥያቄ መስኮች ተገቢ የግቤት ማረጋገጫ ሳያ�
 msgid "Recovery Count"
 msgstr "የማገገሚያ ብዛት"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Referrals"
 msgstr "ሪፈራሎች"
 
@@ -8010,7 +6804,7 @@ msgstr "የሪፖርት ማመንጨት ጊዜ ማለቂያ"
 msgid "Reporting Presets"
 msgstr "የሪፖርት ማድረጊያ ቅድመ-ዝግጅቶች"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require Group Membership"
 msgstr "የቡድን አባልነትን ጠይቅ"
 
@@ -8026,7 +6820,7 @@ msgstr "ቁጥርን ጠይቅ"
 msgid "Require Special Character"
 msgstr "ልዩ ቁምፊን ጠይቅ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require user to be member of group to authenticate. Group settings must be set for this to work, enabling without proper group settings will cause authentication failure."
 msgstr "ተጠቃሚው ማረጋገጫ ለማድረግ የቡድኑ አባል እንዲሆን ጠይቅ። ይህ እንዲሰራ የቡድን ቅንብሮች መቀናበር አለባቸው፣ ያለ ትክክለኛ የቡድን ቅንብሮች ማንቃት የማረጋገጫ ውድቀትን ያስከትላል።"
 
@@ -8110,19 +6904,19 @@ msgstr "SSL"
 msgid "Script and Script Server Timeout Value"
 msgstr "የስክሪፕት እና የስክሪፕት አገልጋይ የጊዜ ማብቂያ እሴት"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Base"
 msgstr "የፍለጋ መሠረት"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Distinguished Name (DN)"
 msgstr "የፍለጋ ልዩ ስም (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Filter"
 msgstr "የፍለጋ ማጣሪያ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Password"
 msgstr "የፍለጋ የይለፍ ቃል"
 
@@ -8178,7 +6972,7 @@ msgstr "የSendmail ዱካ"
 msgid "Server Base URL"
 msgstr "የአገልጋይ መሠረታዊ URL"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Server(s)"
 msgstr "አገልጋይ(ዎች)"
 
@@ -8370,7 +7164,7 @@ msgstr "የሙከራ ኢሜይል"
 msgid "Text placed at the bottom center of every Graph."
 msgstr "በእያንዳንዱ ግራፍ የታችኛው መሃል ላይ የሚቀመጥ ጽሑፍ።"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "The \"Distinguished Name\" syntax, applicable for both OpenLDAP and Windows AD configurations, offers flexibility in defining user identity. For OpenLDAP, the format follows this structure: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD provides an alternative syntax: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, commonly known as \"userPrincipalName (UPN)\". In this context, \"&lt;username&gt;\" represents the specific username provided during the login prompt. This is particularly pertinent when operating in \"No Searching\" mode, or \"Require Group Membership\" enabled."
 msgstr "ለOpenLDAP እና ለWindows AD ውቅሮች የሚተገበረው \"Distinguished Name\" አገባብ የተጠቃሚ ማንነትን በመግለጽ ረገድ ተለዋዋጭነትን ይሰጣል። ለOpenLDAP ቅርጸቱ ይህን መዋቅር ይከተላል: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>። Windows AD አማራጭ አገባብ ይሰጣል: <i>\"&lt;username&gt;@win2kdomain.local\"</i>፣ በተለምዶ \"userPrincipalName (UPN)\" በመባል ይታወቃል። በዚህ አውድ ውስጥ፣ \"&lt;username&gt;\" በመግቢያ መጠየቂያው ወቅት የቀረበውን የተወሰነ የተጠቃሚ ስም ይወክላል። ይህ በተለይ \"ፍለጋ የለም\" ሁነታ ላይ ሲሰራ ወይም \"የቡድን አባልነትን ጠይቅ\" ሲነቃ ጠቃሚ ነው።"
 
@@ -8866,7 +7660,7 @@ msgstr "ይህ ወደ Kadupul ጣቢያ ለሚወስዱ አገናኞች የሚ�
 msgid "This option will rotate the Kadupul Log periodically."
 msgstr "ይህ አማራጭ የKadupul ምዝግብ ማስታወሻን በየጊዜው ያዞራል።"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "This refers to the specific attribute within the LDAP directory that holds the usernames of group members. It is crucial to ensure that the attribute value aligns with the configuration specified in the \"Distinguished Name\" or that the actual attribute value is searchable using the settings outlined in the \"Distinguished Name\"."
 msgstr "ይህ በLDAP ማውጫ ውስጥ የቡድን አባላትን የተጠቃሚ ስሞች የያዘውን የተወሰነ ባህሪ ያመለክታል። የባህሪው እሴት በ\"Distinguished Name\" ውስጥ ከተገለጸው ውቅር ጋር መጣጣሙን ወይም ትክክለኛው የባህሪ እሴት በ\"Distinguished Name\" ውስጥ የተዘረዘሩትን ቅንብሮች በመጠቀም ሊፈለግ የሚችል መሆኑን ማረጋገጥ ወሳኝ ነው።"
 
@@ -8995,7 +7789,7 @@ msgstr "ለእያንዳንዱ አስተናጋጅ RRD ፋይሎች የተለየ �
 msgid "User Language"
 msgstr "የተጠቃሚ ቋንቋ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "User Template"
 msgstr "የተጠቃሚ አብነት"
 
@@ -9135,6 +7929,11 @@ msgstr "የKadupul የትኞቹ ክፍሎች በነባሪነት ድንክዬዎ�
 msgid "Word Wrap"
 msgstr "የቃላት መጠቅለያ"
 
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/installer.php
+msgid "Yes"
+msgstr "አዎ"
+
 #: include/global_settings.php
 msgid "snmpbulkwalk Binary Path"
 msgstr "የsnmpbulkwalk ሁለትዮሽ ዱካ"
@@ -9175,6 +7974,10 @@ msgstr "የ CF ዓይነት"
 msgid "Color Template"
 msgstr "የቀለም አብነት"
 
+#: lib/api_aggregate.php
+msgid "Graph Configuration"
+msgstr "የግራፍ ውቅር"
+
 #: lib/api_aggregate.php lib/html.php
 msgid "Graph Item"
 msgstr "የግራፍ ንጥል"
@@ -9212,6 +8015,10 @@ msgstr "ከታች ለጥምር ግራፉ የተመረጡት ግራፎች ከብ�
 msgid "The Graphs chosen for the Aggregate Graph do not use Graph Templates.  Aggregate does not support creating Aggregate Graphs from non-templated graphs."
 msgstr "ለጥምር ግራፉ የተመረጡት ግራፎች የግራፍ አብነቶችን አይጠቀሙም። ጥምር አብነት ከሌላቸው ግራፎች ጥምር ግራፎችን መፍጠርን አይደግፍም።"
 
+#: lib/api_aggregate.php
+msgid "Total"
+msgstr "ጠቅላላ"
+
 #: lib/api_automation.php
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "ሰማያዊ የቅርጸ-ቁምፊ ቀለም ደንቡ በተጠቀሱት ነገሮች ላይ እንደሚተገበር ያመለክታል። ሌሎች ነገሮች ለደንቡ ተገዢ አይሆኑም።"
@@ -9232,7 +8039,7 @@ msgstr "የዛፍ ደንብ ፍጠር (መሣሪያ)"
 msgid "Create Tree Rule (Graph)"
 msgstr "የዛፍ ደንብ ፍጠር (ግራፍ)"
 
-#: lib/api_automation.php tree.php
+#: lib/api_automation.php
 msgid "Device Description"
 msgstr "የመሣሪያ መግለጫ"
 
@@ -9267,6 +8074,18 @@ msgstr "መስክ"
 #: lib/api_automation.php
 msgid "Graph Match Rule"
 msgstr "የግራፍ ማዛመጃ ደንብ"
+
+#: lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "የግራፍ አብነት ስም"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "የግራፍ ርዕስ"
+
+#: lib/api_automation.php
+msgid "ID"
+msgstr "ID"
 
 #: lib/api_automation.php lib/html_reports.php
 msgid "Item"
@@ -9311,6 +8130,10 @@ msgid "No Graph Creation Criteria"
 msgstr "ምንም የግራፍ መፍጠሪያ መስፈርቶች የሉም"
 
 #: lib/api_automation.php
+msgid "No Graphs Found"
+msgstr "ምንም ግራፎች አልተገኙም"
+
+#: lib/api_automation.php
 msgid "No Items Found"
 msgstr "ምንም ንጥሎች አልተገኙም"
 
@@ -9321,10 +8144,6 @@ msgstr "ምንም የሚዛመዱ መሣሪያዎች የሉም"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "ምንም የዛፍ መፍጠሪያ መስፈርቶች የሉም"
-
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "አልተገኘም"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9368,6 +8187,10 @@ msgstr "የደንብ ንጥል [ለ%s አዲስ የደንብ ንጥል: %s]"
 msgid "Search Pattern"
 msgstr "የፍለጋ ንድፍ"
 
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+msgid "Status"
+msgstr "ሁኔታ"
+
 #: lib/api_automation.php
 msgid "There are no Objects that match this rule."
 msgstr "ከዚህ ደንብ ጋር የሚዛመዱ ነገሮች የሉም።"
@@ -9375,11 +8198,6 @@ msgstr "ከዚህ ደንብ ጋር የሚዛመዱ ነገሮች የሉም።"
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "ዓይነት"
-
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "ያልታወቀ"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -9476,6 +8294,31 @@ msgstr "የሥራ ጊዜ:"
 msgid "New Branch"
 msgstr "አዲስ ቅርንጫፍ"
 
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "alpha"
+msgstr "አልፋ"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "inherit"
+msgstr "ውረስ"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "manual"
+msgstr "በእጅ"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "natural"
+msgstr "ተፈጥሯዊ"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "numeric"
+msgstr "ቁጥራዊ"
+
 #: lib/auth.php
 #, php-format
 msgid "%s authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul."
@@ -9525,10 +8368,6 @@ msgid "Device:(Hide Disabled)"
 msgstr "መሣሪያ:(የቦዘኑትን ደብቅ)"
 
 #: lib/auth.php
-msgid "Granted"
-msgstr "ተሰጥቷል"
-
-#: lib/auth.php
 msgid "Granted By: "
 msgstr "የተሰጠው በ: "
 
@@ -9545,10 +8384,6 @@ msgstr "ግራፍ:(%s%s)"
 #: lib/auth.php
 msgid "Kadupul Login Failure"
 msgstr "የKadupul መግቢያ ውድቀት"
-
-#: lib/auth.php
-msgid "Restricted"
-msgstr "የተገደበ"
 
 #: lib/auth.php
 msgid "Restricted By: "
@@ -9615,6 +8450,10 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "የመዝገብ ፋይሉን ለማጽዳት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።<br><br><br>ማስታወሻ: መመዝገብ ወደ ሁለቱም Kadupul እና Syslog ከተዋቀረ፣ የመዝገብ መረጃው በ Syslog ውስጥ ይቆያል።"
 
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
+msgid "Continue"
+msgstr "ቀጥል"
+
 #: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Debug"
@@ -9623,7 +8462,7 @@ msgstr "Debug"
 msgid "Device Up/Down"
 msgstr "መሣሪያ በርቷል/ጠፍቷል"
 
-#: lib/clog_webapi.php tree.php
+#: lib/clog_webapi.php
 msgid "Display"
 msgstr "አሳይ"
 
@@ -10211,7 +9050,7 @@ msgstr "ታልፏል"
 msgid "Checking Configuration...<br>"
 msgstr "ውቅር በመፈተሽ ላይ...<br>"
 
-#: lib/functions.php tree.php user_admin.php user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "ቅዳ"
 
@@ -10297,7 +9136,6 @@ msgid "Method: SMTP"
 msgstr "ዘዴ: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php
 msgid "N/A"
 msgstr "የማይገኝ"
 
@@ -10413,10 +9251,6 @@ msgstr "የመስመር ስፋት"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "የተጣመረ መሣሪያ"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "የተጎዳ ግራፍ"
 
 #: lib/graphs.php
 msgid "Not Applicable"
@@ -10633,6 +9467,10 @@ msgstr "ድርጊት አስፈጽም"
 msgid "Failed to find data to copy!"
 msgstr "የሚቀዳ ውሂብ ማግኘት አልተቻለም!"
 
+#: lib/html.php
+msgid "Filter Settings Saved"
+msgstr "የማጣሪያ ቅንብሮች ተቀምጠዋል"
+
 #: lib/html.php lib/spikekill.php
 msgid "Float Range"
 msgstr "የFloat ክልል"
@@ -10766,9 +9604,17 @@ msgstr "የይለፍ ሐረጎች ይዛመዳሉ"
 msgid "Pause"
 msgstr "ለአፍታ አቁም"
 
+#: lib/html.php lib/html_reports.php
+msgid "Preview"
+msgstr "ቅድመ እይታ"
+
 #: lib/html.php lib/installer.php
 msgid "Previous"
 msgstr "ቀዳሚ"
+
+#: lib/html.php
+msgid "Profile"
+msgstr "መገለጫ"
 
 #: lib/html.php
 msgid "Quick"
@@ -10799,10 +9645,18 @@ msgid "Save graph"
 msgstr "ግራፍ አስቀምጥ"
 
 #: lib/html.php
+msgid "Select All"
+msgstr "ሁሉንም ምረጥ"
+
+#: lib/html.php
+msgid "Select All Rows"
+msgstr "ሁሉንም ረድፎች ምረጥ"
+
+#: lib/html.php
 msgid "Shortcuts"
 msgstr "አቋራጮች"
 
-#: lib/html.php user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "ሁሉንም አሳይ"
 
@@ -11028,10 +9882,6 @@ msgstr "የግራፍ ንጥሎች [አብነት: %s]"
 msgid "Graph [Template: %s]"
 msgstr "ግራፍ [አብነት: %s]"
 
-#: graph_realtime.php lib/html_graph.php
-msgid "Interval"
-msgstr "ክፍተት"
-
 #: lib/html_graph.php lib/html_tree.php
 msgid "Refresh selected time span"
 msgstr "የተመረጠውን የጊዜ ክፍተት አድስ"
@@ -11193,6 +10043,10 @@ msgid "Defines the default font size for all text in the report including the Re
 msgstr "የሪፖርቱን ርዕስ ጨምሮ በሪፖርቱ ውስጥ ላለው ሁሉም ጽሑፍ ነባሪውን የቅርጸ-ቁምፊ መጠን ይገልጻል።"
 
 #: lib/html_reports.php
+msgid "Details"
+msgstr "ዝርዝሮች"
+
+#: lib/html_reports.php
 #, php-format
 msgid "Details %s"
 msgstr "ዝርዝሮች %s"
@@ -11306,6 +10160,10 @@ msgstr "የንጥል ዝርዝሮች"
 #: lib/html_reports.php
 msgid "Item Type to be added."
 msgstr "የሚታከል የንጥል ዓይነት።"
+
+#: lib/html_reports.php
+msgid "Items"
+msgstr "ንጥሎች"
 
 #: lib/html_reports.php
 msgid "Kadupul Report"
@@ -11534,7 +10392,12 @@ msgstr "የተጠቃሚ ደረጃ"
 msgid "Using CSS"
 msgstr "CSS መጠቀም"
 
-#: lib/html_reports.php lib/import.php user_admin.php
+#: lib/html_reports.php
+#, php-format
+msgid "[edit: %s]"
+msgstr "[አርትዕ: %s]"
+
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[አዲስ]"
 
@@ -11687,6 +10550,10 @@ msgstr "አብነቱ ከገባ Kadupul የሚከተሉትን ለውጦች ያደ
 #: lib/import.php
 msgid "Legacy system input fields and mappings will be checked for repairs only when the template is imported."
 msgstr "የቆዩ የስርዓት ግቤት መስኮች እና ካርታዎች ለጥገና የሚፈተሹት አብነቱ ሲገባ ብቻ ነው።"
+
+#: lib/import.php
+msgid "New"
+msgstr "አዲስ"
 
 #: lib/import.php
 #, php-format
@@ -13718,6 +12585,10 @@ msgid "Created: %s"
 msgstr "ተፈጥሯል: %s"
 
 #: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "ስህተት: ምንም የውሂብ ምንጭ አልተቆራኘም። አብነቱን ይፈትሹ"
+
+#: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"
 msgstr "ስህተት: የ Whitelist ማረጋገጫ አልተሳካም። የውሂብ ግቤት ዘዴውን ይፈትሹ"
 
@@ -13730,6 +12601,10 @@ msgstr "በተበላሸ ውሂብ ምክንያት ለ%s ግራፍ አልተፈ�
 #, php-format
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "ማስታወሻ: በውሂብ ምንጭ ማረጋገጫ ውድቀት ምክንያት ለውሂብ መጠይቅ %s እና ማውጫ %s ግራፍ አልታከለም"
+
+#: lib/user_group_admin.php
+msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
+msgstr "የተቀዳው የቡድን ስም የቁጥር ቅጥያውን ጨምሮ ከ20 ቁምፊዎች መብለጥ የለበትም።"
 
 #: lib/utility.php
 #, php-format
@@ -14468,871 +13343,6 @@ msgstr "የርቀት ውሂብ ሰብሳቢ ሁኔታ:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "አሁን ወደ <a href=\"%s\"><b>Kadupul</b></a> ገብተዋል። ለመጀመር እነዚህን መሠረታዊ ደረጃዎች መከተል ይችላሉ።"
-
-#: tree.php
-msgid "Add Root Branch"
-msgstr "ዋና ቅርንጫፍ አክል"
-
-#: tree.php
-msgid "Alphabetic"
-msgstr "በፊደል ቅደም ተከተል"
-
-#: tree.php
-msgid "Available Devices"
-msgstr "የሚገኙ መሣሪያዎች"
-
-#: tree.php
-msgid "Available Graphs"
-msgstr "የሚገኙ ግራፎች"
-
-#: tree.php
-msgid "Available Sites"
-msgstr "የሚገኙ ጣቢያዎች"
-
-#: tree.php
-msgid "Branch Sorting"
-msgstr "የቅርንጫፍ አደራደር"
-
-#: tree.php
-msgid "Cut"
-msgstr "ቁረጥ"
-
-#: tree.php
-msgid "Edit"
-msgstr "አርትዕ"
-
-#: tree.php
-msgid "Edit Tree"
-msgstr "ዛፍ አርትዕ"
-
-#: tree.php
-msgid "Inherit"
-msgstr "ውረስ"
-
-#: tree.php
-msgid "Manual"
-msgstr "በእጅ"
-
-#: tree.php
-msgid "Natural"
-msgstr "ተፈጥሯዊ"
-
-#: tree.php
-msgid "New Node"
-msgstr "አዲስ ኖድ"
-
-#: tree.php
-msgid "Paste"
-msgstr "ለጥፍ"
-
-#: tree.php
-msgid "Rename"
-msgstr "እንደገና ሰይም"
-
-#: tree.php
-msgid "Site Name"
-msgstr "የጣቢያ ስም"
-
-#: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr ""
-
-#: tree.php
-#, php-format
-msgid "This tree has been locked for Editing on %s by %s."
-msgstr "ይህ ዛፍ ለአርትዖት በ%s በ%s ተቆልፏል።"
-
-#: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
-msgstr "ይህን ዛፍ ለማርትዕ፣ መጀመሪያ ዛፍ አርትዕ የሚለውን ቁልፍ በመጫን መቆለፍ አለብዎት።"
-
-#: tree.php
-msgid "To edit the tree, you must first unlock it and then lock it as yourself"
-msgstr "ዛፉን ለማርትዕ፣ መጀመሪያ መክፈት እና ከዚያ እንደ እርስዎ መቆለፍ አለብዎት"
-
-#: tree.php
-msgid "Tree Items"
-msgstr "የዛፍ ንጥሎች"
-
-#: tree.php
-#, php-format
-msgid "Trees [edit: %s]"
-msgstr "ዛፎች [አርትዕ: %s]"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "alpha"
-msgstr "አልፋ"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "inherit"
-msgstr "ውረስ"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "manual"
-msgstr "በእጅ"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "natural"
-msgstr "ተፈጥሯዊ"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "numeric"
-msgstr "ቁጥራዊ"
-
-#: user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 ወር በፊት"
-
-#: user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 ሳምንት በፊት"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>ማስታወሻ:</b> የስርዓት ግራፍ ፖሊሲ 'Device' ነው፤ ይህም ማለት ተጠቃሚው ግራፉን ለማግኘት የግራፉ ወይም የመሣሪያው መዳረሻ ሊኖረው ይገባል"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>ማስታወሻ:</b> የስርዓት ግራፍ ፖሊሲ 'Graph Template' ነው፤ ይህም ማለት ተጠቃሚው ግራፉን ለማግኘት የግራፉ ወይም የግራፍ አብነቱ መዳረሻ ሊኖረው ይገባል"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>ማስታወሻ:</b> የስርዓት ግራፍ ፖሊሲ 'Permissive' ነው፤ ይህም ማለት ተጠቃሚው ግራፉን ለማግኘት ቢያንስ ከግራፍ፣ ከመሣሪያ ወይም ከግራፍ አብነት አንዱን መዳረሻ ሊኖረው ይገባል"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>ማስታወሻ:</b> የስርዓት ግራፍ ፖሊሲ 'Restrictive' ነው፤ ይህም ማለት ተጠቃሚው ግራፉን ለማግኘት የግራፉ ወይም የመሣሪያው እና የግራፍ አብነቱ መዳረሻ ሊኖረው ይገባል"
-
-#: user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 ወር በፊት"
-
-#: user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 ወራት በፊት"
-
-#: user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 ወራት በፊት"
-
-#: user_admin.php user_group_admin.php
-msgid "ALLOW"
-msgstr "ፍቀድ"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Granted"
-msgstr "መዳረሻ ተፈቅዷል"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Restricted"
-msgstr "መዳረሻ የተገደበ"
-
-#: user_admin.php
-msgid "Assign Membership"
-msgstr "አባልነት መድብ"
-
-#: user_admin.php
-msgid "Basic"
-msgstr "መሰረታዊ"
-
-#: user_admin.php
-msgid "Batch Copy"
-msgstr "በቡድን ቅጂ"
-
-#: user_admin.php user_group_admin.php
-msgid "Bottom Console"
-msgstr "የታችኛው ኮንሶል"
-
-#: user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "የተመረጠውን ተጠቃሚ ከታች ወዳለ አዲስ ተጠቃሚ ለመቅዳት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "የተመረጡትን ተጠቃሚ(ዎች) ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "የተመረጡትን ተጠቃሚ(ዎች) ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "የተመረጡትን ተጠቃሚ(ዎች) ለማንቃት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "የተጠቃሚ(ዎች) ቅንብሮችን በተመረጠው አብነት የተጠቃሚ ቅንብሮች እና ፈቃዶች ለመተካት 'ቀጥል' የሚለውን ጠቅ ያድርጉ። የመጀመሪያዎቹ ተጠቃሚዎች ሙሉ ስም፣ የይለፍ ቃል፣ ግዛት እና የነቃ ሁኔታ ይቀመጣሉ፣ ሌሎች ሁሉም መስኮች ከአብነት ተጠቃሚው ይተካሉ።"
-
-#: user_admin.php
-msgid "Copy User"
-msgstr "ተጠቃሚ ቅዳ"
-
-#: user_admin.php user_group_admin.php
-msgid "DENY"
-msgstr "ከልክል"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Device Policy"
-msgstr "ነባሪ የመሣሪያ ፖሊሲ"
-
-#: user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "ለዚህ ተጠቃሚ ነባሪ የመሣሪያ ፖሊሲ"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "ነባሪ የግራፍ ፖሊሲ"
-
-#: user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "ለዚህ ተጠቃሚ ነባሪ የግራፍ ፖሊሲ"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "ነባሪ የግራፍ አብነት ፖሊሲ"
-
-#: user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "ለዚህ ተጠቃሚ ነባሪ የግራፍ አብነት ፖሊሲ"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "ነባሪ የዛፍ ፖሊሲ"
-
-#: user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "ለዚህ ተጠቃሚ ነባሪ የዛፍ ፖሊሲ"
-
-#: user_admin.php
-msgid "Delete User(s)"
-msgstr "ተጠቃሚ(ዎች) ሰርዝ"
-
-#: user_admin.php user_group_admin.php
-msgid "Deny"
-msgstr "ከልክል"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Perms"
-msgstr "የመሣሪያ ፈቃዶች"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Policy"
-msgstr "የመሣሪያ ፖሊሲ"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "የመሣሪያዎች ፈቃድ %s"
-
-#: user_admin.php
-msgid "Disable User(s)"
-msgstr "ተጠቃሚ(ዎች) አቦዝን"
-
-#: user_admin.php
-msgid "Domain"
-msgstr "ጎራ (Domain)"
-
-#: user_admin.php user_group_admin.php
-msgid "Effective Policy"
-msgstr "ውጤታማ ፖሊሲ"
-
-#: user_admin.php
-msgid "Enable User(s)"
-msgstr "ተጠቃሚ(ዎች) አንቃ"
-
-#: user_admin.php user_group_admin.php
-msgid "External Link Permissions"
-msgstr "የውጫዊ አገናኝ ፈቃዶች"
-
-#: user_admin.php
-msgid "Full Name:"
-msgstr "ሙሉ ስም:"
-
-#: user_admin.php user_group_admin.php
-msgid "Grant Access"
-msgstr "መዳረሻ ስጥ"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "የግራፍ ፈቃዶች %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Perms"
-msgstr "የግራፍ ፈቃዶች"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Policy"
-msgstr "የግራፍ መመሪያ"
-
-#: user_admin.php
-msgid "Group"
-msgstr "ቡድን"
-
-#: user_admin.php
-msgid "Group Membership"
-msgstr "የቡድን አባልነት"
-
-#: user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "የቡድን አባልነት %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Groups"
-msgstr "ቡድኖች"
-
-#: user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: user_admin.php
-msgid "Last Login"
-msgstr "የመጨረሻ መግቢያ"
-
-#: user_admin.php user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "የቆዩ ፈቃዶች"
-
-#: user_admin.php
-msgid "Member"
-msgstr "አባል"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "ምንም የሚዛመዱ መሣሪያዎች አልተገኙም"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "ምንም የሚዛመዱ የግራፍ አብነቶች አልተገኙም"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "ምንም የሚዛመዱ ግራፎች አልተገኙም"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "ምንም የሚዛመዱ ዛፎች አልተገኙም"
-
-#: user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "ምንም የሚዛመዱ የተጠቃሚ ቡድኖች አልተገኙም"
-
-#: user_admin.php
-msgid "No Users Found"
-msgstr "ምንም ተጠቃሚዎች አልተገኙም"
-
-#: user_admin.php user_group_admin.php
-msgid "Non Member"
-msgstr "አባል ያልሆነ"
-
-#: user_admin.php user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "ልዩ ሁኔታዎችን ብቻ አሳይ"
-
-#: user_admin.php user_group_admin.php
-msgid "Permissions"
-msgstr "ፈቃዶች"
-
-#: user_admin.php user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "የተሰኪ ፈቃዶች"
-
-#: user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "መመሪያዎች (ግራፍ/መሣሪያ/አብነት)"
-
-#: user_admin.php
-msgid "Realm:"
-msgstr "Realm:"
-
-#: user_admin.php
-msgid "Remove Membership"
-msgstr "አባልነትን አስወግድ"
-
-#: user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "የተጠቃሚ(ዎች) ቅንብሮችን ዳግም አስጀምር"
-
-#: user_admin.php user_group_admin.php
-msgid "Revoke Access"
-msgstr "መዳረሻ ሰርዝ"
-
-#: user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "ይህን መለያ ወደ አካባቢያዊ ግዛት ለማዛወር አዲስ የይለፍ ቃል ያዘጋጁ።"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "የአብነት ፈቃድ %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Perms"
-msgstr "የአብነት ፈቃዶች"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Policy"
-msgstr "የአብነት መመሪያ"
-
-#: user_admin.php
-msgid "Template User:"
-msgstr "የአብነት ተጠቃሚ:"
-
-#: user_admin.php
-msgid "Template Username:"
-msgstr "የአብነት የተጠቃሚ ስም:"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Console"
-msgstr "ከፍተኛ ኮንሶል"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Tab"
-msgstr "የላይኛው ትር"
-
-#: user_admin.php user_group_admin.php
-msgid "Total Graphs"
-msgstr "ጠቅላላ ግራፎች"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "የዛፍ ስም"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "የዛፍ ፈቃድ %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Perms"
-msgstr "የዛፍ ፈቃዶች"
-
-#: user_admin.php
-msgid "Unavailable"
-msgstr "አይገኝም"
-
-#: user_admin.php user_group_admin.php
-msgid "Update"
-msgstr "አዘምን"
-
-#: user_admin.php
-msgid "User ID"
-msgstr "የተጠቃሚ መለያ"
-
-#: user_admin.php
-msgid "User Management"
-msgstr "የተጠቃሚ አስተዳደር"
-
-#: user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "የተጠቃሚ አስተዳደር %s"
-
-#: user_admin.php user_group_admin.php
-msgid "User Permissions"
-msgstr "የተጠቃሚ ፈቃዶች"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "የተጠቃሚ ቅንብሮች %s"
-
-#: user_admin.php
-msgid "User not found."
-msgstr "ተጠቃሚው አልተገኘም።"
-
-#: user_admin.php
-msgid "User(s) to update:"
-msgstr "የሚዘመን ተጠቃሚ(ዎች):"
-
-#: user_admin.php
-msgid "Username:"
-msgstr "የተጠቃሚ ስም:"
-
-#: user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "የአሁኑን የመግቢያ መለያ መሰረዝ አይፈቀድልዎትም"
-
-#: user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "የአሁኑን የመግቢያ መለያ ማሰናከል አይፈቀድልዎትም"
-
-#: user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "ዋናውን የአስተዳዳሪ መለያ ማሰናከል አይፈቀድልዎትም"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "የአሁኑን የመግቢያ መለያ መተካት አይፈቀድልዎትም"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "ዋናውን የአስተዳዳሪ መለያ መተካት አይፈቀድልዎትም"
-
-#: user_domains.php
-msgid "CN FullName"
-msgstr "CN ሙሉ ስም"
-
-#: user_domains.php
-msgid "CN eMail"
-msgstr "CN ኢሜይል"
-
-#: user_domains.php
-msgid "Choose what type of domain this is."
-msgstr "ይህ ምን ዓይነት ጎራ እንደሆነ ይምረጡ።"
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Click 'Continue' to delete the following User Domain."
-msgid_plural "Click 'Continue' to delete the following User Domains."
-msgstr[0] "የሚከተለውን የተጠቃሚ ጎራ ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የተጠቃሚ ጎራዎች ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: user_domains.php
-msgid "Click 'Continue' to disable the following User Domain."
-msgid_plural "Click 'Continue' to disable the following User Domains."
-msgstr[0] "የሚከተለውን የተጠቃሚ ጎራ ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የተጠቃሚ ጎራዎች ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: user_domains.php
-msgid "Click 'Continue' to enable the following User Domain."
-msgstr "የሚከተለውን የተጠቃሚ ጎራ ለማንቃት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: user_domains.php
-msgid "Click 'Continue' to make the following User Domain the default one."
-msgstr "የሚከተለውን የተጠቃሚ ጎራ ነባሪ ለማድረግ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: user_domains.php
-msgid "Delete User Domain"
-msgid_plural "Delete User Domains"
-msgstr[0] "የተጠቃሚ ጎራ ሰርዝ"
-msgstr[1] "የተጠቃሚ ጎራዎችን ሰርዝ"
-
-#: user_domains.php
-msgid "Disable User Domain"
-msgid_plural "Disable User Domains"
-msgstr[0] "የተጠቃሚ ጎራ አቦዝን"
-msgstr[1] "የተጠቃሚ ጎራዎችን አቦዝን"
-
-#: user_domains.php
-msgid "Domain Name"
-msgstr "የጎራ ስም"
-
-#: user_domains.php
-msgid "Domain Properties"
-msgstr "የጎራ ባህሪያት"
-
-#: user_domains.php
-msgid "Domain Type"
-msgstr "የጎራ ዓይነት"
-
-#: user_domains.php
-msgid "Domains"
-msgstr "ጎራዎች"
-
-#: user_domains.php
-msgid "Effective User"
-msgstr "ውጤታማ ተጠቃሚ"
-
-#: user_domains.php
-msgid "Enable User Domain"
-msgid_plural "Enable User Domains"
-msgstr[0] "የተጠቃሚ ጎራ አንቃ"
-msgstr[1] "የተጠቃሚ ጎራዎችን አንቃ"
-
-#: user_domains.php
-msgid "Encryption that the server supports. TLS is only supported by Protocol Version 3."
-msgstr "አገልጋዩ የሚደግፈው ምስጠራ። TLS የሚደገፈው በፕሮቶኮል ስሪት 3 ብቻ ነው።"
-
-#: user_domains.php
-msgid "Enter a meaningful name for this domain. This will be the name that appears in the Login Realm during login."
-msgstr "ለዚህ ጎራ ትርጉም ያለው ስም ያስገቡ። ይህ በመግቢያ ጊዜ በ Login Realm ውስጥ የሚታየው ስም ይሆናል።"
-
-#: user_domains.php
-msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
-msgstr "ከLDAP የተወሰደውን ኢሜይል የሚተካ መስክ። (በWindows ላይ: mail) "
-
-#: user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "ሂድ"
-
-#: user_domains.php
-msgid "If this checkbox is checked, users will be able to log in using this domain."
-msgstr "ይህ አመልካች ሳጥን ከተመረጠ ተጠቃሚዎች ይህን ጎራ በመጠቀም መግባት ይችላሉ።"
-
-#: user_domains.php
-msgid "Make Selected Domain Default"
-msgstr "የተመረጠውን ጎራ ነባሪ አድርግ"
-
-#: user_domains.php
-msgid "No User Domains Found"
-msgstr "ምንም የተጠቃሚ ጎራዎች አልተገኙም"
-
-#: user_domains.php
-msgid "None Selected"
-msgstr "ምንም አልተመረጠም"
-
-#: user_domains.php
-msgid "Protocol Version that the server supports."
-msgstr "አገልጋዩ የሚደግፈው የፕሮቶኮል ስሪት።"
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""
-
-#: user_domains.php
-msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-msgstr "የLDAP ማውጫውን ለመፈለግ የፍለጋ መሠረት፣ ለምሳሌ <i>\"dc=win2kdomain,dc=local\"</i> ወይም <i>\"ou=people,dc=domain,dc=local\"</i>።"
-
-#: user_domains.php
-msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
-msgstr "በLDAP ማውጫ ውስጥ ተጠቃሚውን ለማግኘት የሚያገለግል የፍለጋ ማጣሪያ፣ ለምሳሌ ለWindows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> ወይም ለOpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>። \"&lt;username&gt\" በመግቢያ መጠየቂያው ላይ በቀረበው የተጠቃሚ ስም ይተካል።"
-
-#: user_domains.php
-msgid "TCP/UDP port for Non SSL communications."
-msgstr "SSL ላልሆኑ ግንኙነቶች የTCP/UDP ወደብ።"
-
-#: user_domains.php
-msgid "TCP/UDP port for SSL communications."
-msgstr "ለSSL ግንኙነቶች የTCP/UDP ወደብ።"
-
-#: user_domains.php
-msgid "The name of the user that Kadupul will use as a template for new user accounts."
-msgstr "Kadupul ለአዲስ የተጠቃሚ መለያዎች እንደ አብነት የሚጠቀምበት የተጠቃሚ ስም።"
-
-#: user_domains.php
-#, php-format
-msgid "User Domain [edit: %s]"
-msgstr "የተጠቃሚ ጎራ [አርትዕ: %s]"
-
-#: user_domains.php
-msgid "User Domain [new]"
-msgstr "የተጠቃሚ ጎራ [አዲስ]"
-
-#: user_domains.php
-msgid "eMail"
-msgstr "ኢሜይል"
-
-#: user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "ክፍተቶችን ወይም ልዩ ቁምፊዎችን ሊያካትት የሚችል ለዚህ ቡድን ይበልጥ ገላጭ ስም።"
-
-#: user_group_admin.php
-msgid "Add to Group"
-msgstr "ወደ ቡድን አክል"
-
-#: user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "የዚህ ቡድን ተጠቃሚዎች ብጁ የተጠቃሚ ቅንብሮችን እንዲያስቀምጡ ፍቀድ"
-
-#: user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "አጽዳ"
-
-#: user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "አጽዳ"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "የሚከተለውን የተጠቃሚ ቡድን ወደ አዲስ የተጠቃሚ ቡድን ለመቅዳት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የተጠቃሚ ቡድኖች ወደ አዲስ የተጠቃሚ ቡድኖች ለመቅዳት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "የሚከተለውን የተጠቃሚ ቡድን ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ"
-msgstr[1] "የሚከተሉትን የተጠቃሚ ቡድኖች ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "የሚከተለውን የተጠቃሚ ቡድን ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የተጠቃሚ ቡድኖች ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "የሚከተለውን የተጠቃሚ ቡድን ለማንቃት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የተጠቃሚ ቡድኖች ለማንቃት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "የተጠቃሚ ቡድን ቅዳ"
-msgstr[1] "የተጠቃሚ ቡድኖችን ቅዳ"
-
-#: user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "ለዚህ የተጠቃሚ ቡድን ነባሪ የግራፍ ፖሊሲ"
-
-#: user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "ለዚህ የተጠቃሚ ቡድን ነባሪ የግራፍ አብነት ፖሊሲ"
-
-#: user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "ለዚህ የተጠቃሚ ቡድን ነባሪ የዛፍ ፖሊሲ"
-
-#: user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "ወደ ተጠቃሚው ቅንብር አስተላልፍ"
-
-#: user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "የተጠቃሚ ቡድን ሰርዝ"
-msgstr[1] "የተጠቃሚ ቡድኖችን ሰርዝ"
-
-#: user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "የተጠቃሚ ቡድን አቦዝን"
-msgstr[1] "የተጠቃሚ ቡድኖችን አቦዝን"
-
-#: user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "የተጠቃሚ ቡድን አንቃ"
-msgstr[1] "የተጠቃሚ ቡድኖችን አንቃ"
-
-#: user_group_admin.php
-msgid "General Group Options"
-msgstr "አጠቃላይ የቡድን አማራጮች"
-
-#: user_group_admin.php
-msgid "Graph List Rights"
-msgstr "የግራፍ ዝርዝር መብቶች"
-
-#: user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "የግራፍ ቅድመ እይታ መብቶች"
-
-#: user_group_admin.php
-msgid "Group Description"
-msgstr "የቡድን መግለጫ"
-
-#: user_group_admin.php
-msgid "Group Member"
-msgstr "የቡድን አባል"
-
-#: user_group_admin.php
-msgid "Group Name"
-msgstr "የቡድን ስም"
-
-#: user_group_admin.php
-msgid "Group Prefix:"
-msgstr "የቡድን ቅድመ-ቅጥያ:"
-
-#: user_group_admin.php
-msgid "Login Name"
-msgstr "የመግቢያ ስም"
-
-#: user_group_admin.php
-msgid "Members"
-msgstr "አባላት"
-
-#: user_group_admin.php
-msgid "Membership"
-msgstr "አባልነት"
-
-#: user_group_admin.php
-msgid "New Group"
-msgstr "አዲስ ቡድን"
-
-#: user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "ምንም የሚዛመዱ የቡድን አባላት አልተገኙም"
-
-#: user_group_admin.php
-msgid "No User Groups Found"
-msgstr "ምንም የተጠቃሚ ቡድኖች አልተገኙም"
-
-#: user_group_admin.php
-msgid "Remove from Group"
-msgstr "ከቡድን አስወግድ"
-
-#: user_group_admin.php
-msgid "Restrict Access"
-msgstr "መዳረሻ ገድብ"
-
-#: user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "ማንኛውንም የተጠቃሚ መለያ-ተኮር አማራጮች እዚህ ያዘጋጁ።"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "የዚህ ቡድን ተጠቃሚዎች የግራፍ ዝርዝሩን መዳረሻ ሊኖራቸው ይገባል?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "የዚህ ቡድን ተጠቃሚዎች የግራፍ ቅድመ-እይታውን መዳረሻ ሊኖራቸው ይገባል?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "የዚህ ቡድን ተጠቃሚዎች የዛፉን መዳረሻ ሊኖራቸው ይገባል?"
-
-#: user_group_admin.php
-msgid "Show Members"
-msgstr "አባላትን አሳይ"
-
-#: user_group_admin.php
-msgid "Show the Console"
-msgstr "ኮንሶሉን አሳይ"
-
-#: user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "ተጠቃሚው አሳሹን የጠቆመበትን ገጽ አሳይ"
-
-#: user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "ነባሪውን የግራፍ ማያ ገጽ አሳይ"
-
-#: user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "የቡድን ቅድመ-ቅጥያው ፊደላትን፣ ቁጥሮችን፣ ክፍተቶችን እና . _ \\ @ - ቁምፊዎችን ብቻ ሊይዝ ይችላል"
-
-#: user_group_admin.php
-msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
-msgstr "የተቀዳው የቡድን ስም የቁጥር ቅጥያውን ጨምሮ ከ20 ቁምፊዎች መብለጥ የለበትም።"
-
-#: user_group_admin.php
-msgid "The name of this Group."
-msgstr "የዚህ ቡድን ስም።"
-
-#: user_group_admin.php
-msgid "Tree Rights"
-msgstr "የዛፍ መብቶች"
-
-#: user_group_admin.php
-msgid "User Group Management"
-msgstr "የተጠቃሚ ቡድን አስተዳደር"
-
-#: user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "የተጠቃሚ ቡድን አስተዳደር [አርትዕ: %s]"
-
-#: user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "የተጠቃሚ ቡድን አስተዳደር [አዲስ]"
-
-#: user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "ከዚህ የተጠቃሚ ቡድን አንድ ተጠቃሚ ሲገባ ምን ማድረግ እንዳለበት።"
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

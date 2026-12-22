@@ -54,7 +54,7 @@ function cacti_log(...$args) {} function cacti_debug_backtrace(...$args) {}
 $root = dirname(__DIR__, 2);
 require $root . '/lib/database.php';
 require $root . '/lib/auth.php';
-$source = file_get_contents($root . '/user_group_admin.php');
+$source = file_get_contents($root . '/lib/user_group_admin.php');
 eval(test_php_function_source($source, 'user_group_copy'));
 eval(test_php_function_source($source, 'user_group_remove'));
 if (($scenario['action'] ?? 'copy') === 'remove') {

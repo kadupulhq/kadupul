@@ -26,7 +26,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
-/** The settings of an automation_tree_rules.php rule; its criteria and previews remain legacy. */
+/** The settings of an automation_tree_rules.php rule; the criteria and preview routes share its Automation realm. */
 final class TreeRuleEditController
 {
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];

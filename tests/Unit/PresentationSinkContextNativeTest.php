@@ -50,19 +50,15 @@ test('actual presentation consumers preserve encoded links and reject malformed 
         if ($case['invalid'] ?? false) {
             expect($result['html'])->toContain('Validation error for variable');
             expect($result['module_queries'])->toBe([]);
-        } elseif ($case['page'] === 'data_templates.php') {
-            expect($xpath->query('//a[contains(@href,"data_templates.php?action=template_edit&id=4&view_rrd=")]')->length)->toBe(2);
-            expect($xpath->query('//a[contains(@data-url,"data_templates.php?action=rrd_remove&id=")]')->length)->toBe(2);
-        } elseif ($case['page'] === 'data_sources.php') {
-            expect($xpath->query('//a[@data-url="data_sources.php?action=ds_disable&id=7"]')->length)->toBe(1);
+        } else {
+            expect($xpath->query('//form')->length)->toBe(1);
         }
         if ($coverage !== null) {
             $report = $directory . '/context.coverage';
             $sources = \PresentationSinkContextEvidence::sources();
             $markers = \PresentationSinkContextEvidence::markers();
-            $hits = ($case['invalid'] ?? false) ? ['lib/html_utility.php','lib/html_validate.php'] : [$case['page'],'lib/html.php'];
+            $hits = ($case['invalid'] ?? false) ? ['lib/html_utility.php','lib/html_validate.php'] : ['lib/html_form.php','lib/html.php'];
             $child = \NativeChildCoverageEvidence::load($report, $root, 'tests/Fixtures/presentation-sink-context-native.php', $input, $sources, $markers, $hits);
-            if ($case['page'] === 'data_templates.php' && !($case['invalid'] ?? false) && !isset($case['filter'])) expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/presentation-sink-context-native.php', $input, $sources, $markers, $hits, 'cli/md5sum.php'))->toBe(count($sources) + count($markers) + 10);
             $coverage->merge($child);
         }
     } finally {
@@ -72,28 +68,26 @@ test('actual presentation consumers preserve encoded links and reject malformed 
         rmdir($directory);
     }
 })->with([
-    'persisted datasource activation link' => [['page' => 'data_sources.php','request' => ['action' => 'ds_edit','id' => '7','host_id' => '0']]],
-    'persisted template RRD tabs and removal links' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4']]],
-    'array datasource identifier rejects before policy reads' => [['page' => 'data_sources.php','invalid' => true,'request' => ['action' => 'ds_edit','id' => ['7'],'host_id' => '0']]],
-    'array template identifier rejects before reads' => [['page' => 'data_templates.php','invalid' => true,'request' => ['action' => 'template_edit','id' => []]]],
-    'absent integer preserves absence' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => false,'value' => null,'mode' => 'integer','options' => [],'expected' => null,'expected_present' => false]]],
-    'configured absent integer default' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => false,'value' => null,'mode' => 'integer','options' => ['default' => 17],'expected' => 17,'expected_present' => true]]],
-    'null integer uses configured default' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => null,'mode' => 'integer','options' => ['default' => 17],'expected' => 17,'expected_present' => true]]],
-    'empty integer preserves empty sentinel' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => '','mode' => 'integer','options' => [],'expected' => '','expected_present' => true]]],
-    'zero integer preserves zero string' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => '0','mode' => 'integer','options' => [],'expected' => '0','expected_present' => true]]],
-    'scalar integer retains normalization' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => '17','mode' => 'integer','options' => [],'expected' => 17,'expected_present' => true]]],
-    'negative integer retains grammar' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => '-2','mode' => 'integer','options' => [],'expected' => -2,'expected_present' => true]]],
-    'whitespace integer retains original grammar' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => ' 17 ','mode' => 'integer','options' => [],'expected' => 17,'expected_present' => true]]],
-    'custom numeric array filter preserves values' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => [1,'2'],'mode' => 'numeric-array','options' => [],'expected' => [1,'2'],'expected_present' => true]]],
-    'empty custom numeric array retains empty' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => [],'mode' => 'numeric-array','options' => [],'expected' => [],'expected_present' => true]]],
-    'explicit required array integer mode' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => ['1','2'],'mode' => 'integer','options' => ['flags' => 'FILTER_REQUIRE_ARRAY'],'expected' => [1,2],'expected_present' => true]]],
-    'explicit forced array integer mode' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => '7','mode' => 'integer','options' => ['flags' => 'FILTER_FORCE_ARRAY'],'expected' => [7],'expected_present' => true]]],
-    'null configured default preserves absence' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => false,'value' => null,'mode' => 'integer','options' => ['default' => null],'expected' => null,'expected_present' => false]]],
-    'undefined integer retains empty sentinel' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => 'undefined','mode' => 'integer','options' => [],'expected' => '','expected_present' => true]]],
-    'fractional template identifier retains rejection' => [['page' => 'data_templates.php','invalid' => true,'request' => ['action' => 'template_edit','id' => '1.5']]],
-    'numeric string required-array flag preserves values' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => ['1','2'],'mode' => 'integer','options' => ['flags' => 'FILTER_REQUIRE_ARRAY'],'string_flags' => true,'expected' => [1,2],'expected_present' => true]]],
-    'numeric string forced-array flag preserves scalar' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => '7','mode' => 'integer','options' => ['flags' => 'FILTER_FORCE_ARRAY'],'string_flags' => true,'expected' => [7],'expected_present' => true]]],
-    'numeric string integer filter retains scalar' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => '17','mode' => 'integer-string','options' => [],'expected' => 17,'expected_present' => true]]],
-    'numeric string integer filter rejects empty array' => [['page' => 'data_templates.php','invalid' => true,'request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => [],'mode' => 'integer-string','options' => []]]],
-    'numeric string integer filter and array flag preserve values' => [['page' => 'data_templates.php','request' => ['action' => 'template_edit','id' => '4'],'filter' => ['present' => true,'value' => ['1','2'],'mode' => 'integer-string','options' => ['flags' => 'FILTER_REQUIRE_ARRAY'],'string_flags' => true,'expected' => [1,2],'expected_present' => true]]],
+    'persisted form rendering' => [['request' => ['id' => '7']]],
+    'array identifier rejects before policy reads' => [['invalid' => true,'request' => ['id' => ['7']]]],
+    'absent integer preserves absence' => [['request' => ['id' => '7'],'filter' => ['present' => false,'value' => null,'mode' => 'integer','options' => [],'expected' => null,'expected_present' => false]]],
+    'configured absent integer default' => [['request' => ['id' => '7'],'filter' => ['present' => false,'value' => null,'mode' => 'integer','options' => ['default' => 17],'expected' => 17,'expected_present' => true]]],
+    'null integer uses configured default' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => null,'mode' => 'integer','options' => ['default' => 17],'expected' => 17,'expected_present' => true]]],
+    'empty integer preserves empty sentinel' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => '','mode' => 'integer','options' => [],'expected' => '','expected_present' => true]]],
+    'zero integer preserves zero string' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => '0','mode' => 'integer','options' => [],'expected' => '0','expected_present' => true]]],
+    'scalar integer retains normalization' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => '17','mode' => 'integer','options' => [],'expected' => 17,'expected_present' => true]]],
+    'negative integer retains grammar' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => '-2','mode' => 'integer','options' => [],'expected' => -2,'expected_present' => true]]],
+    'whitespace integer retains original grammar' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => ' 17 ','mode' => 'integer','options' => [],'expected' => 17,'expected_present' => true]]],
+    'custom numeric array filter preserves values' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => [1,'2'],'mode' => 'numeric-array','options' => [],'expected' => [1,'2'],'expected_present' => true]]],
+    'empty custom numeric array retains empty' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => [],'mode' => 'numeric-array','options' => [],'expected' => [],'expected_present' => true]]],
+    'explicit required array integer mode' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => ['1','2'],'mode' => 'integer','options' => ['flags' => 'FILTER_REQUIRE_ARRAY'],'expected' => [1,2],'expected_present' => true]]],
+    'explicit forced array integer mode' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => '7','mode' => 'integer','options' => ['flags' => 'FILTER_FORCE_ARRAY'],'expected' => [7],'expected_present' => true]]],
+    'null configured default preserves absence' => [['request' => ['id' => '7'],'filter' => ['present' => false,'value' => null,'mode' => 'integer','options' => ['default' => null],'expected' => null,'expected_present' => false]]],
+    'undefined integer retains empty sentinel' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => 'undefined','mode' => 'integer','options' => [],'expected' => '','expected_present' => true]]],
+    'fractional identifier retains rejection' => [['invalid' => true,'request' => ['id' => '1.5']]],
+    'numeric string required-array flag preserves values' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => ['1','2'],'mode' => 'integer','options' => ['flags' => 'FILTER_REQUIRE_ARRAY'],'string_flags' => true,'expected' => [1,2],'expected_present' => true]]],
+    'numeric string forced-array flag preserves scalar' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => '7','mode' => 'integer','options' => ['flags' => 'FILTER_FORCE_ARRAY'],'string_flags' => true,'expected' => [7],'expected_present' => true]]],
+    'numeric string integer filter retains scalar' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => '17','mode' => 'integer-string','options' => [],'expected' => 17,'expected_present' => true]]],
+    'numeric string integer filter rejects empty array' => [['invalid' => true,'request' => ['id' => '7'],'filter' => ['present' => true,'value' => [],'mode' => 'integer-string','options' => []]]],
+    'numeric string integer filter and array flag preserve values' => [['request' => ['id' => '7'],'filter' => ['present' => true,'value' => ['1','2'],'mode' => 'integer-string','options' => ['flags' => 'FILTER_REQUIRE_ARRAY'],'string_flags' => true,'expected' => [1,2],'expected_present' => true]]],
 ]);

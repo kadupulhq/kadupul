@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Accions"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Cancel·la"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Continua"
-"Create Graph Rule": "Regla de creació de gràfics"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Suprimeix"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Regla de coincidència de dispositius"
-"Device Selection Criteria": "Criteris de selecció de dispositius"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Camp"
-"Field Name": "Nom del camp"
-"Graph Creation Criteria": "Criteris de creació de gràfics"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Element"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Operació lògica per combinar les regles."
-"Matching Pattern": "Patró de coincidència"
-"Move Down": "Mou avall"
-"Move Up": "Mou amunt"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Cap criteri de selecció de dispositius"
-"No Graph Creation Criteria": "Cap criteri de creació de gràfics"
-"None": "Cap"
-"Operation": "Operació"
-"Operator": "Operador"
-"Operator.": "Operador."
-"Order": "Ordre"
-"Pattern": "Patró"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "No s'ha trobat la regla."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Desa"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Seqüència"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "El nom de camp que s'utilitzarà per a aquest element de regla."
-"The Pattern to be matched against.": "El patró amb el qual s'ha de fer la coincidència."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "comença per"
-"contains": "conté"
-"does not begin with": "no comença per"
-"does not contain": "no conté"
-"does not end with": "no acaba en"
-"does not match regular expression": "no coincideix amb l'expressió regular"
-"ends with": "acaba en"
-"is empty": "és buit"
-"is greater than": "és major que"
-"is greater than or equal": "és major o igual que"
-"is less than": "és menor que"
-"is less than or equal": "és menor o igual que"
-"is not empty": "no és buit"
-"is not equal to": "no és igual a"
-"is not unknown": "no és desconegut"
-"is unknown": "és desconegut"
-"matches": "coincideix"
-"matches regular expression": "coincideix amb l'expressió regular"
+'Access denied.': 'Access denied.'
+Actions: Accions
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Ordenació alfabètica'
+Any: Qualsevol
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Cancel·la
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: Continua
+'Create Graph Rule': 'Regla de creació de gràfics'
+'Create Tree Rule (Device)': "Regla de creació d'arbres (dispositiu)"
+'Create Tree Rule (Graph)': "Regla de creació d'arbres (gràfic)"
+'Created Trees': 'Arbres creats'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Fonts de dades'
+Default: 'Per defecte'
+Delete: Suprimeix
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Descripció
+Device: Dispositiu
+'Device Description': 'Descripció del dispositiu'
+'Device Match Rule': 'Regla de coincidència de dispositius'
+'Device Selection Criteria': 'Criteris de selecció de dispositius'
+'Device Status': 'Estat del dispositiu'
+'Device Template': 'Plantilla de dispositiu'
+'Device Template Name': 'Nom de la plantilla de dispositiu'
+Disabled: Desactivat
+Down: Aturat
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Objectes elegibles'
+Enabled: Activat
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: Existeix
+Field: Camp
+'Field Name': 'Nom del camp'
+'Fixed String': 'Cadena fixa'
+Go: Vés
+'Graph Creation Criteria': 'Criteris de creació de gràfics'
+'Graph ID': 'ID del gràfic'
+'Graph Match Rule': 'Regla de coincidència de gràfics'
+'Graph Template': 'Plantilla de gràfic'
+'Graph Template Name': 'Nom de la plantilla de gràfic'
+'Graph Title': 'Títol del gràfic'
+Graphs: Gràfics
+'Header Type': 'Tipus de capçalera'
+Hostname: "Nom d'amfitrió"
+ID: ID
+'Inherit Parent Sorting': "Hereta l'ordenació del pare"
+'Invalid Graph Rule selection.': 'Selecció de regles de gràfics no vàlida.'
+'Invalid Tree Rule selection.': "Selecció de regles d'arbre no vàlida."
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Filtres de llista no vàlids.'
+Item: Element
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'Operació lògica per combinar les regles.'
+'Manual Ordering (No Sorting)': 'Ordenació manual (sense ordenar)'
+'Matching Devices': 'Dispositius coincidents'
+'Matching Objects': 'Objectes coincidents'
+'Matching Pattern': 'Patró de coincidència'
+'Move Down': 'Mou avall'
+'Move Up': 'Mou amunt'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Ordenació natural'
+Next: Següent
+'No': 'No'
+'No Device Selection Criteria': 'Cap criteri de selecció de dispositius'
+'No Graph Creation Criteria': 'Cap criteri de creació de gràfics'
+'No Items Found': "No s'ha trobat cap element"
+'No Tree Creation Criteria': "Cap criteri de creació d'arbres"
+None: Cap
+'Not Up': 'No actiu'
+'Numeric Ordering': 'Ordenació numèrica'
+'Object Selection Criteria': "Criteris de selecció d'objectes"
+Operation: Operació
+Operator: Operador
+Operator.: Operador.
+Order: Ordre
+Pattern: Patró
+Previous: Anterior
+'Propagate Changes': 'Propaga els canvis'
+Recovering: Recuperant
+'Replacement Pattern': 'Patró de substitució'
+'Resulting Branch': 'Branca resultant'
+Rows: Files
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': "No s'ha trobat la regla."
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Desa
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Cerca
+Sequence: Seqüència
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': "Tipus d'ordenació"
+Status: Estat
+'The Field Name that shall be used for this Rule Item.': "El nom de camp que s'utilitzarà per a aquest element de regla."
+'The Pattern to be matched against.': "El patró amb el qual s'ha de fer la coincidència."
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Aquest formulari de regla de gràfic ha caducat. Torneu a obrir la regla i utilitzeu-ne el formulari actual.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': "Aquest formulari de regla d'arbre ha caducat. Torneu a obrir la regla i utilitzeu-ne el formulari actual."
+'Tree Creation Criteria': "Criteris de creació d'arbres"
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: Desconegut
+'Unknown: %field%': 'Unknown: %field%'
+Up: Actiu
+'Yes': Sí
+'begins with': 'comença per'
+contains: conté
+'does not begin with': 'no comença per'
+'does not contain': 'no conté'
+'does not end with': 'no acaba en'
+'does not match regular expression': "no coincideix amb l'expressió regular"
+'ends with': 'acaba en'
+'is empty': 'és buit'
+'is greater than': 'és major que'
+'is greater than or equal': 'és major o igual que'
+'is less than': 'és menor que'
+'is less than or equal': 'és menor o igual que'
+'is not empty': 'no és buit'
+'is not equal to': 'no és igual a'
+'is not unknown': 'no és desconegut'
+'is unknown': 'és desconegut'
+matches: coincideix
+'matches regular expression': "coincideix amb l'expressió regular"
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

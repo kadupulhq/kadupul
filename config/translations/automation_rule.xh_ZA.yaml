@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Amanyathelo"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Rhoxisa"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Qhubeka"
-"Create Graph Rule": "Yila uMgaqo weGrafu"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Cima"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "UMgaqo wokuFana kweSixhobo"
-"Device Selection Criteria": "Imiqathango yokuKhetha iSixhobo"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Umhlaba"
-"Field Name": "Igama loMhlaba"
-"Graph Creation Criteria": "Imiqathango yokuDala iGrafu"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Into"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Umsebenzi wengqiqo wokudibanisa imithetho."
-"Matching Pattern": "Ipatheni eHambelanayo"
-"Move Down": "Hambisa Ezantsi"
-"Move Up": "Hambisa Phezulu"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Akukho Miqathango yoKhetho lweSixhobo"
-"No Graph Creation Criteria": "Akukho Miqathango yokuDala iGrafu"
-"None": "Akukho nto"
-"Operation": "Umsebenzi"
-"Operator": "Umqhubi"
-"Operator.": "Umqhubi."
-"Order": "Ulandelelwano"
-"Pattern": "Ipatheni"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "Umgaqo awufumanekanga."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Gcina"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Ulandelelwano"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "Igama lendawo eliya kusetyenziselwa le Nto yoMgaqo."
-"The Pattern to be matched against.": "Iphethini eza kuthelekiswa nayo."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "iqala ngo"
-"contains": "iqulethe"
-"does not begin with": "ayiqali ngo"
-"does not contain": "ayiqulethi"
-"does not end with": "ayipheli ngo"
-"does not match regular expression": "ayingqinelani ne-regular expression"
-"ends with": "iphela ngo"
-"is empty": "ayinanto"
-"is greater than": "inkulu kuno"
-"is greater than or equal": "inkulu okanye ilingana no"
-"is less than": "incinci kuno"
-"is less than or equal": "incinci okanye ilingana no"
-"is not empty": "ayikho ze"
-"is not equal to": "ayilingani no"
-"is not unknown": "ayiyo engaziwayo"
-"is unknown": "ayaziwa"
-"matches": "iyangqinelana"
-"matches regular expression": "iyangqinelana ne-regular expression"
+'Access denied.': 'Access denied.'
+Actions: Amanyathelo
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Ulandelelwano lwe-Alfabhethi'
+Any: 'Nayiphi na'
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Rhoxisa
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: Qhubeka
+'Create Graph Rule': 'Yila uMgaqo weGrafu'
+'Create Tree Rule (Device)': 'Yila uMgaqo woMthi (ISixhobo)'
+'Create Tree Rule (Graph)': 'Yila uMgaqo woMthi (IGrafu)'
+'Created Trees': 'Imithi eYiliweyo'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Imithombo yeDatha'
+Default: Okusisiseko
+Delete: Cima
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Inkcazelo
+Device: ISixhobo
+'Device Description': 'Inkcazelo yeSixhobo'
+'Device Match Rule': 'UMgaqo wokuFana kweSixhobo'
+'Device Selection Criteria': 'Imiqathango yokuKhetha iSixhobo'
+'Device Status': 'Isimo seSixhobo'
+'Device Template': 'ISakhelo seSixhobo'
+'Device Template Name': 'Igama leSakhelo seSixhobo'
+Disabled: Ikhubaziwe
+Down: Phantsi
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Izinto eziFanelekileyo'
+Enabled: Ivuliwe
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: Ikhona
+Field: Umhlaba
+'Field Name': 'Igama loMhlaba'
+'Fixed String': 'Umtya oMisiweyo'
+Go: Hamba
+'Graph Creation Criteria': 'Imiqathango yokuDala iGrafu'
+'Graph ID': 'I-ID yeGrafu'
+'Graph Match Rule': 'Umgaqo wokuHambelana kweGrafu'
+'Graph Template': 'Ithempleyithi yeGrafu'
+'Graph Template Name': 'Igama leThempleyithi yeGrafu'
+'Graph Title': 'Isihloko seGrafu'
+Graphs: Iigrafu
+'Header Type': 'Uhlobo lweSihloko esiphezulu'
+Hostname: 'Igama loMsingathi'
+ID: ID
+'Inherit Parent Sorting': 'Fumana njengelifa uHlengo loMzali'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Izihluzi zoluhlu ezingasebenziyo.'
+Item: Into
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'Umsebenzi wengqiqo wokudibanisa imithetho.'
+'Manual Ordering (No Sorting)': 'Ulandelelwano ngesandla (Akukho kuHlela)'
+'Matching Devices': 'Izixhobo eziHambelanayo'
+'Matching Objects': 'Izinto eziHambelanayo'
+'Matching Pattern': 'Ipatheni eHambelanayo'
+'Move Down': 'Hambisa Ezantsi'
+'Move Up': 'Hambisa Phezulu'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Ulandelelwano lweNdalo'
+Next: Okulandelayo
+'No': Hayi
+'No Device Selection Criteria': 'Akukho Miqathango yoKhetho lweSixhobo'
+'No Graph Creation Criteria': 'Akukho Miqathango yokuDala iGrafu'
+'No Items Found': 'Akukho zinto ziFunyenweyo'
+'No Tree Creation Criteria': 'Akukho Miqathango yokuDala uMthi'
+None: 'Akukho nto'
+'Not Up': 'Ayisebenzi (Not Up)'
+'Numeric Ordering': 'Ulandelelwano lwaManani'
+'Object Selection Criteria': 'Imiqathango yoKhetho lweNto'
+Operation: Umsebenzi
+Operator: Umqhubi
+Operator.: Umqhubi.
+Order: Ulandelelwano
+Pattern: Ipatheni
+Previous: Okudlulileyo
+'Propagate Changes': 'Sasaza uTshintsho'
+Recovering: Iyabuyisela
+'Replacement Pattern': 'Ipatheni yoTshintsho'
+'Resulting Branch': 'ISebe eliPhumayo'
+Rows: Imiqolo
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'Umgaqo awufumanekanga.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Gcina
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Khangela
+Sequence: Ulandelelwano
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'Uhlobo lokuhlela'
+Status: Imeko
+'The Field Name that shall be used for this Rule Item.': 'Igama lendawo eliya kusetyenziselwa le Nto yoMgaqo.'
+'The Pattern to be matched against.': 'Iphethini eza kuthelekiswa nayo.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Le fomu yoMgaqo weGrafu iphelelwe lixesha. Vula umgaqo kwakhona uze usebenzise ifom yawo yangoku.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'Le fomu yoMgaqo woMthi iphelelwe lixesha. Vula umgaqo kwakhona uze usebenzise ifom yawo yangoku.'
+'Tree Creation Criteria': 'Imiqathango yokudala umthi'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: Ayaziwa
+'Unknown: %field%': 'Unknown: %field%'
+Up: Phezulu
+'Yes': Ewe
+'begins with': 'iqala ngo'
+contains: iqulethe
+'does not begin with': 'ayiqali ngo'
+'does not contain': ayiqulethi
+'does not end with': 'ayipheli ngo'
+'does not match regular expression': 'ayingqinelani ne-regular expression'
+'ends with': 'iphela ngo'
+'is empty': ayinanto
+'is greater than': 'inkulu kuno'
+'is greater than or equal': 'inkulu okanye ilingana no'
+'is less than': 'incinci kuno'
+'is less than or equal': 'incinci okanye ilingana no'
+'is not empty': 'ayikho ze'
+'is not equal to': 'ayilingani no'
+'is not unknown': 'ayiyo engaziwayo'
+'is unknown': ayaziwa
+matches: iyangqinelana
+'matches regular expression': 'iyangqinelana ne-regular expression'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

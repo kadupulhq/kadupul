@@ -1,0 +1,297 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+'New Graphs': 新增圖表
+'Created %count% Graph(s).': 'Created %count% Graph(s).'
+'Data Query reloaded.': 'Data Query reloaded.'
+'Default Settings Saved': 'Default Settings Saved'
+'Supplemental Graph Template Data': 'Supplemental Graph Template Data'
+Create: 建立
+Cancel: 取消
+'Device Links': 'Device Links'
+'Edit this Device': 'Edit this Device'
+'Create New Device': 'Create New Device'
+Device: 裝置
+'Graph Types': 'Graph Types'
+Search: 搜尋
+Rows: 資料列數
+Default: 預設
+Go: 前往
+Clear: 清除
+'Save Filters': 'Save Filters'
+'New Graph Template': 'New Graph Template'
+'Select a graph type to create': 'Select a graph type to create'
+'(Select a graph type to create)': '(Select a graph type to create)'
+'Graph Templates': 圖表範本
+'Graph Template Name': 圖表範本名稱
+Select: Select
+'Select %name%': 'Select %name%'
+'Data Query [%name%]': 'Data Query [%name%]'
+'Reload Data Query': 'Reload Data Query'
+'Error in Data Query. Check file permissions and the Data Query XML definition.': 'Error in Data Query. Check file permissions and the Data Query XML definition.'
+'This Data Query returned 0 rows.': 'This Data Query returned 0 rows.'
+'Select a Graph Type to Create': 'Select a Graph Type to Create'
+'Set Default': 'Set Default'
+'Back to Graphs': 'Back to Graphs'
+'Graph [edit: %name%]': 'Graph [edit: %name%]'
+'Graph [new]': 'Graph [new]'
+'Record Updated': 'Record Updated'
+'No changes were necessary.': 'No changes were necessary.'
+'Graph Links': 'Graph Links'
+'Edit Graph Template.': 'Edit Graph Template.'
+'Edit Device.': 'Edit Device.'
+"Edit Data Source: '%name%'.": "Edit Data Source: '%name%'."
+'Graph Items': 圖表項目
+'Add Graph Item': 'Add Graph Item'
+'No Graph Items': 'No Graph Items'
+Item: 項目
+'Data Source': 資料來源
+'Graph Item Type': 圖表項目類型
+'CF Type': 'CF 類型'
+'Item Color': 項目色彩
+Actions: 動作
+'Item # %seq%': 'Item # %seq%'
+'Move Up': 上移
+'Move Down': 下移
+'Delete Item': 'Delete Item'
+'Graph Template Selection': 'Graph Template Selection'
+'Selected Graph Template': 'Selected Graph Template'
+None: 無
+'Multiple Devices': 'Multiple Devices'
+'Graph Item Fields': 'Graph Item Fields'
+Preview: Preview
+'RRDtool Command:': 'RRDtool Command:'
+'RRDtool Says:': 'RRDtool Says:'
+'Confirm Graph Action': 'Confirm Graph Action'
+'Referenced Data Sources': 'Referenced Data Sources'
+Continue: 繼續
+'Back to Graph': 'Back to Graph'
+'Graph Items [edit: %name%]': 'Graph Items [edit: %name%]'
+Save: 儲存
+Graphs: 圖表
+'Add Graph': 'Add Graph'
+Site: 站台
+Any: 任意
+Template: 範本
+Orphaned: Orphaned
+'Graph Source': 'Graph Source'
+All: 全部
+'Non Templated': 'Non Templated'
+'Graph Template': 圖表範本
+'Data Query': 資料查詢
+'No Graphs Found': 'No Graphs Found'
+'Graph Name': 圖表名稱
+ID: ID
+'Source Type': 'Source Type'
+'Source Name': 'Source Name'
+Size: 大小
+Delete: 刪除
+'Change Graph Template': 'Change Graph Template'
+'Change Device': 'Change Device'
+'Reapply Suggested Names': 'Reapply Suggested Names'
+Duplicate: 複製
+'Convert to Graph Template': 'Convert to Graph Template'
+'Create Aggregate Graph': 'Create Aggregate Graph'
+'Create Aggregate from Template': 'Create Aggregate from Template'
+'Apply Automation Rules': 'Apply Automation Rules'
+'Place Graphs on Report': 'Place Graphs on Report'
+'Place on a Tree': 'Place on a Tree'
+Previous: 上一步
+Next: 下一步
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'
+'Unsupported query graph catalog.': 'Unsupported query graph catalog.'
+'Invalid graph presentation sort.': 'Invalid graph presentation sort.'
+'Access denied.': 拒絕存取。
+'Unsupported graph authorization mode.': 'Unsupported graph authorization mode.'
+'Invalid realtime graph image identity.': 'Invalid realtime graph image identity.'
+'Unsupported graphing catalog.': 'Unsupported graphing catalog.'
+'Invalid catalog sort.': 'Invalid catalog sort.'
+'Invalid table alias.': 'Invalid table alias.'
+'Unsupported administration list.': 'Unsupported administration list.'
+'Invalid list sort.': 'Invalid list sort.'
+'Enter a value.': 'Enter a value.'
+'Invalid list filters.': 無效的清單篩選條件。
+'Invalid Graph request.': 'Invalid Graph request.'
+'Unlock the Graph before editing.': 'Unlock the Graph before editing.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+'Unable to load Graphs. Reload before retrying.': 'Unable to load Graphs. Reload before retrying.'
+'Graph not found.': 'Graph not found.'
+'The Graph changed since you opened this page. Reload before retrying.': 'The Graph changed since you opened this page. Reload before retrying.'
+'Invalid Graph selection.': 'Invalid Graph selection.'
+'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'One or more selected Graphs no longer exist.': 'One or more selected Graphs no longer exist.'
+'One or more selected Graphs changed since you opened this page. Reload before retrying.': 'One or more selected Graphs changed since you opened this page. Reload before retrying.'
+'Unable to load New Graphs. Reload before retrying.': 'Unable to load New Graphs. Reload before retrying.'
+'This New Graphs form has expired. Open New Graphs again and use the form.': 'This New Graphs form has expired. Open New Graphs again and use the form.'
+'Invalid New Graphs link.': 'Invalid New Graphs link.'
+'Open New Graphs and use its current form.': 'Open New Graphs and use its current form.'
+'Invalid Graph item request.': 'Invalid Graph item request.'
+'Graph item not found.': 'Graph item not found.'
+'Data query not found.': 找不到資料查詢。
+'Unable to load the data query. Reload before retrying.': 無法載入資料查詢。重試前請先重新載入。
+'Delete outcome is uncertain. Reload before retrying.': 刪除結果不確定。重試前請先重新載入。
+'This form has expired. Reload the page and try again.': 此表單已過期。請重新載入頁面後重試。
+'This Graph form has expired. Open Graphs again and use the editor.': 'This Graph form has expired. Open Graphs again and use the editor.'
+'Invalid Graph item link.': 'Invalid Graph item link.'
+'Open Graphs and use their current forms.': 'Open Graphs and use their current forms.'
+'Invalid Graph link.': 'Invalid Graph link.'
+'Invalid New Graphs request.': 'Invalid New Graphs request.'
+'Graph creation outcome is uncertain. Reload before retrying.': 'Graph creation outcome is uncertain. Reload before retrying.'
+'Enter a name for the tree.': 請輸入樹狀目錄的名稱。
+'The tree name must be at most 255 characters of valid text.': '樹狀目錄名稱必須是有效文字，且不超過 255 個字元。'
+'Enter a name of 1 to 100 characters.': '請輸入 1 到 100 個字元的名稱。'
+'Choose a Graph Template.': 請選擇圖表範本。
+'Graph, RRA and timespan ids must not be negative.': 'Graph, RRA and timespan ids must not be negative.'
+'Missing viewer input: ': 'Missing viewer input: '
+'The cache directory must be a non-empty path.': 'The cache directory must be a non-empty path.'
+'The theme name cannot be used in a cache file name.': 'The theme name cannot be used in a cache file name.'
+'Aggregate Graph not found.': 'Aggregate Graph not found.'
+'Invalid graph selection.': 'Invalid graph selection.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Invalid command.': 'Invalid command.'
+'Choose one of the offered values.': 'Choose one of the offered values.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 無效的選取項目。
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'
+'Select a valid Graph Template.': 'Select a valid Graph Template.'
+'Graph Template contains an unsupported input definition.': 'Graph Template contains an unsupported input definition.'
+'Enter a Graph title.': 'Enter a Graph title.'
+'Enter a positive integer.': 'Enter a positive integer.'
+'Enter a valid numeric limit or U.': 'Enter a valid numeric limit or U.'
+'Enter a valid integer exponent.': 'Enter a valid integer exponent.'
+'Enter right axis scale:shift numbers.': 'Enter right axis scale:shift numbers.'
+'Enter a non-negative integer.': 'Enter a non-negative integer.'
+'Unable to create Graph from the selected Graph Template.': 'Unable to create Graph from the selected Graph Template.'
+'Graph changed.': 'Graph changed.'
+'A Graph Item Input contains an invalid value.': 'A Graph Item Input contains an invalid value.'
+'Enter valid Graph item parameters.': 'Enter valid Graph item parameters.'
+'Invalid move direction.': 'Invalid move direction.'
+'Selected Graphs do not share compatible Data Sources for aggregation.': 'Selected Graphs do not share compatible Data Sources for aggregation.'
+'No Aggregate Templates exist for the selected Graph Template.': 'No Aggregate Templates exist for the selected Graph Template.'
+'Create a Report before adding Graphs to a Report.': 'Create a Report before adding Graphs to a Report.'
+'No accessible Graph Trees exist.': 'No accessible Graph Trees exist.'
+'One or more selected Graphs changed.': 'One or more selected Graphs changed.'
+'Invalid deletion mode.': 'Invalid deletion mode.'
+'Manual Graph duplication and template conversion are disabled.': 'Manual Graph duplication and template conversion are disabled.'
+'Enter a title format.': 'Enter a title format.'
+'Unable to add Graphs to the selected Report.': 'Unable to add Graphs to the selected Report.'
+'The selected destination branch does not belong to the chosen Tree.': 'The selected destination branch does not belong to the chosen Tree.'
+'Select an Aggregate Template.': 'Select an Aggregate Template.'
+'Unsupported Graph action.': 'Unsupported Graph action.'
+'Select at least one Graph Template or Data Query row.': 'Select at least one Graph Template or Data Query row.'
+'Select a valid Data Query Graph Type.': 'Select a valid Data Query Graph Type.'
+'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
+'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
+'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 資料範本
+Color: 色彩
+'Opacity/Alpha Channel': '不透明度/ Alpha通道'
+'Consolidation Function': 'Consolidation Function'
+'CDEF Function': 'CDEF Function'
+'VDEF Function': 'VDEF Function'
+'Shift Data': 'Shift Data'
+Value: 值
+'GPRINT Type': 'GPRINT Type'
+'Text Alignment': 'Text Alignment'
+'Text Format': 文字格式
+'Insert Hard Return': 'Insert Hard Return'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 選擇要用於此資料查詢圖表範本項目的圖表範本。
+'Choose a Graph Template': 選擇圖表範本
+Name: 名稱
+'A name for this associated graph.': 此關聯圖表的名稱。
+'XML output column': 'XML 輸出欄'
+'Map this data source': 對應此資料來源
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': '若此圖表範本需要左側的資料範本資料來源，請選取正確的 XML 輸出欄，然後在此勾選或切換以啟用對應。'
+Title: 標題
+vertical_label: vertical_label
+'Vertical Label': 垂直標籤
+image_format_id: image_format_id
+'Image Format': 影像格式
+height: height
+Height: 高度
+width: width
+Width: 寬度
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 自動縮放
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 自動縮放選項
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 對數縮放
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 自動對齊填充
+base_value: base_value
+'Base Value': 基礎值
+unit_value: unit_value
+'Unit Grid Value': 單位格線值
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 上限制
+lower_limit: lower_limit
+'Lower Limit': 下限制
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': '替代 Y 格線'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 右軸標籤
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 右軸格式器
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 左軸格式器
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 單位長度
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 動態標籤
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 強制顯示規則圖例
+legend_position: legend_position
+'Legend Position': 圖例位置
+legend_direction: legend_direction
+'Legend Direction': 圖例方向
+'New Device': 新裝置
+'Title Format': 標題格式
+'Graph Title': 圖表標題
+Prefix: 前綴
+'Include Prefix Text': 包含前綴文字
+'Graph Type': 圖表類型
+Totaling: 總計
+'Total Type': 總計類型
+'Prefix for GPRINT Totals': 'GPRINT 總計前綴'
+'Reorder Type': 重新排序類型
+'Aggregate Template': 彙總範本
+'Report Name': 報表名稱
+Timespan: 時間跨度
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'
+"List pages": "清單頁數"
+"Page %page%": "第 %page% 頁"
+"Leave blank to keep the stored value.": "留空以保留已儲存的值。"

@@ -1,0 +1,60 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'data_source' %}
+{% block title %}{{ 'Confirm Data Source Action'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+    <p><a href="{{ path('data_source_list') }}">{{ 'Back to Data Sources'|trans }}</a></p>
+    <h1>
+        {% if operation == 'delete' %}
+            {{ 'Delete Data Sources'|trans }}
+        {% elseif operation == 'change-device' %}
+            {{ 'Change Device'|trans }}
+        {% elseif operation == 'enable' %}
+            {{ 'Enable Data Sources'|trans }}
+        {% elseif operation == 'disable' %}
+            {{ 'Disable Data Sources'|trans }}
+        {% else %}
+            {{ 'Reapply Suggested Names'|trans }}
+        {% endif %}
+    </h1>
+
+    <ul>
+        {% for item in items %}
+            <li>{{ item.name }} (#{{ item.id }})</li>
+        {% endfor %}
+    </ul>
+
+    {% if operation == 'delete' and dependentGraphs is not empty %}
+        <section>
+            <h2>{{ 'Dependent Graphs'|trans }}</h2>
+            <ul>
+                {% for graphTitle in dependentGraphs %}
+                    <li>{{ graphTitle }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {% if form.delete_type is defined %}
+            {{ form_row(form.delete_type) }}
+        {% endif %}
+        {% if form.host_id is defined %}
+            {{ form_row(form.host_id) }}
+        {% endif %}
+        {{ form_widget(form.selection) }}
+        {{ form_widget(form.revisions) }}
+        <p>
+            <button type="submit">{{ 'Continue'|trans }}</button>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+            <a href="{{ path('data_source_list') }}">{{ 'Cancel'|trans }}</a>
+        </p>
+    {{ form_end(form) }}
+</main>
+{% endblock %}

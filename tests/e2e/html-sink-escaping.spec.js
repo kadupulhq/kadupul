@@ -1,40 +1,17 @@
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
-const fs = require('fs');
+const { execFileSync } = require('node:child_process');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 require('./browser-coverage').collectThemeCoverage(test);
 
 const root = path.join(__dirname, '..', '..');
 
-// Returns the body of a page's [data-tooltip] content callback, exactly as the
-// PHP file prints it.
-function permissionTooltipBody(file) {
-  const source = fs.readFileSync(path.join(root, file), 'utf8');
-  const match = source.match(/items: '\[data-tooltip\]',\s*content: function\(\)\s*\{([\s\S]*?)\n\s*\}/);
-
-  if (!match) {
-    throw new Error(`No permission tooltip callback in ${file}`);
-  }
-
-  return match[1];
-}
-
-// Returns tree.php's draggable() as the page prints it.
-function treeDraggable() {
-  const source = fs.readFileSync(path.join(root, 'tree.php'), 'utf8');
-  const start = source.indexOf('function draggable(element) {');
-  let depth = 0;
-
-  for (let offset = source.indexOf('{', start); offset < source.length; offset++) {
-    if (source[offset] === '{') {
-      depth++;
-    } else if (source[offset] === '}' && --depth === 0) {
-      return source.slice(start, offset + 1);
-    }
-  }
-
-  throw new Error('No draggable() in tree.php');
+// Renders the Graph Perms tab of a user or group, or the tree items editor,
+// through its real route and Twig template with these stored names.
+function renderPage(page, names) {
+  return execFileSync(process.env.PHP_BINARY || 'php',
+    [path.join(root, 'tests/Fixtures/permission-tree-pages-render.php'), page, JSON.stringify(names)], { encoding: 'utf8' });
 }
 
 async function loadLayout(page) {
@@ -87,81 +64,80 @@ test('an ordinary color name is shown in the color dropdown input', async ({ pag
   await expect(page.locator('#sandbox input')).toHaveValue('Red (FF0000)');
 });
 
-for (const file of ['user_admin.php', 'user_group_admin.php']) {
+// The Graph Perms tabs show the reason in a <details> element, which replaced
+// the hover tooltip. Insert it the way an AJAX page load does, and open it.
+for (const [file, kind] of [['user_admin.php', 'user'], ['user_group_admin.php', 'group']]) {
   test(`${file} shows permission reasons with markup as text`, async ({ page }) => {
-    // Two 20-character group names that only form a tag once the reason joins them.
-    const reasons = [
-      'Granted By: Group:(<img src=x a="), Group:(" onerror=window.pwn=1>)',
-      'Granted By: Group:(Operators)',
-    ];
+    const graph = names => names.map(name => `Graph:(Group/${name})`).join(', ');
+    const template = names => names.map(name => `Template:(Group/${name})`).join(', ');
+    // The first two group names only form a tag once the reason joins them.
+    const cases = [['<img src=x a="', '" onerror=window.pwn=1>'], ['<img src=x onerror=window.pwn=1>'], ['Operators']];
 
     await loadLayout(page);
-    await page.evaluate((body) => {
-      $(document).tooltip({ items: '[data-tooltip]', content: new Function(body) });
-    }, permissionTooltipBody(file));
 
-    for (const reason of reasons) {
-      await page.evaluate((text) => {
-        window.pwn = 0;
-        $('.ui-tooltip').remove();
-        const span = $('<span class="accessGranted">Granted</span>').attr('data-tooltip', text);
-        $('#sandbox').empty().append(span);
-      }, reason);
-      await page.locator('#sandbox span[data-tooltip]').hover();
-      await expect(page.locator('.ui-tooltip-content')).toBeVisible();
+    for (const names of cases) {
+      const reason = `Granted By: ${graph(names)}, Restricted By: ${template(names)}`;
+      const table = renderPage(kind, names).match(/<table class="cactiTable">[\s\S]*?<\/table>/);
+      if (!table) throw new Error(`${file} rendered no permission table`);
+      await page.evaluate((markup) => { window.pwn = 0; $('#sandbox').empty().html(markup); }, table[0]);
+
+      const details = page.locator('#sandbox td details');
+      await expect(details).toHaveCount(1);
+      await details.locator('summary').click();
+      await expect(details).toHaveAttribute('open', '');
       await page.waitForTimeout(100);
 
       const state = await page.evaluate(() => ({
-        images: $('.ui-tooltip img').length,
-        handlers: $('.ui-tooltip [onerror]').length,
+        summary: $('#sandbox details summary').text(),
+        reason: [...document.querySelector('#sandbox details').childNodes].filter(node => node.nodeName !== 'SUMMARY').map(node => node.textContent).join(''),
+        name: $('#sandbox tbody td').eq(1).text(),
+        detail: $('#sandbox tbody td').eq(3).text(),
+        images: $('#sandbox img').length,
+        handlers: $('#sandbox [onerror]').length,
         pwn: window.pwn,
       }));
 
-      expect(state).toEqual({ images: 0, handlers: 0, pwn: 0 });
-      await expect(page.locator('.ui-tooltip-content')).toHaveText(reason);
-      await page.mouse.move(0, 0);
+      expect(state).toEqual({ summary: 'Granted', reason, name: names[0], detail: names[0], images: 0, handlers: 0, pwn: 0 });
     }
   });
 }
 
-test('rebuilding a tree list keeps escaped names as text', async ({ page }) => {
+// tree.php rebuilt its lists from rendered nodes. The items editor that
+// replaced it filters the server-rendered lists in place.
+test('filtering the tree item lists keeps escaped names as text', async ({ page }) => {
   const names = [
     '<span style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:99999"><a href="https://example.invalid/">Session expired</a></span>',
     '<img src=x onerror=window.pwn=1>',
     'Traffic - eth0 & lo',
   ];
+  const main = renderPage('tree', names).match(/<main id="tree-items-editor"[\s\S]*<\/main>/);
+  if (!main) throw new Error('The tree items page has no editor');
 
   await loadLayout(page);
-  await page.addScriptTag({ url: '/include/js/purify.js' });
-  await page.addScriptTag({ url: '/include/js/jstree.js' });
-  await page.evaluate((code) => {
-    window.editable = false;
-    window.reset = false;
-    window.pwn = 0;
-    (0, eval)(code);
-  }, treeDraggable());
+  await page.evaluate((markup) => { window.pwn = 0; $('#sandbox').empty().append(new DOMParser().parseFromString(markup, 'text/html').querySelector('main')); }, main[0]);
+  await page.addScriptTag({ url: '/include/js/tree-items.js' });
 
-  for (const name of names) {
-    await page.evaluate((title) => {
-      // The same markup display_graphs() prints, with the title escaped.
-      const item = $('<li id="tgraph:7" data-jstree=\'{ "type": "graph" }\'></li>').text(title);
-      $('#sandbox').empty().append($('<div id="graphs"></div>').append($('<ul></ul>').append(item)));
-      draggable('graphs');
-    }, name);
-    await expect(page.locator('#graphs .jstree-anchor')).toHaveText(name);
+  const state = () => page.evaluate(() => ({
+    items: $('#sandbox tr[data-node-id]').get().map(row => row.cells[0].textContent),
+    branches: $('#new-branch-parent option').slice(1).get().map(option => option.textContent),
+    injected: $('#sandbox').find('img, a[href*="example.invalid"], span[style], [onerror]').length,
+    pwn: window.pwn,
+  }));
+  const clean = { items: names, branches: names, injected: 0, pwn: 0 };
+  expect(await state()).toEqual(clean);
 
-    // Locking the tree rebuilds the list from the rendered nodes.
-    await page.evaluate(() => draggable('graphs'));
-    await expect(page.locator('#graphs .jstree-anchor')).toHaveText(name);
+  for (const [input, panel] of [['sfilter', 'sites'], ['hfilter', 'hosts'], ['gfilter', 'graphs']]) {
+    const labels = page.locator(`[data-available-panel="${panel}"] li:visible > span`);
+    await expect(labels).toHaveText(names);
+    for (const name of names) {
+      // Filtering by the markup itself, then clearing, shows the same rows again.
+      await page.locator(`#${input}`).fill(name);
+      await expect(labels).toHaveText([name]);
+      await page.locator(`#${input}`).fill('');
+      await expect(labels).toHaveText(names);
+    }
     await page.waitForTimeout(50);
-
-    const state = await page.evaluate(() => ({
-      nodes: $('#graphs .jstree-node').length,
-      injected: $('#graphs .jstree-anchor').find('span, a, img').length,
-      pwn: window.pwn,
-    }));
-
-    expect(state).toEqual({ nodes: 1, injected: 0, pwn: 0 });
+    expect(await state()).toEqual(clean);
   }
 });
 
@@ -169,7 +145,6 @@ test('rebuilding a tree list keeps escaped names as text', async ({ page }) => {
 // <details> element. Render it through the real route and Twig, insert it the
 // way an AJAX page load does, and open it.
 test('SNMP notification names and descriptions on receiver logs show as text', async ({ page }) => {
-  const { execFileSync } = require('node:child_process');
   const notification = '<img src=x onerror=window.pwn=1>';
   const description = 'Line one\n</pre><img src=x onerror=window.pwn=1>';
   const rendered = execFileSync(process.env.PHP_BINARY || 'php',

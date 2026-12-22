@@ -11,20 +11,23 @@ SPDX-License-Identifier: GPL-2.0-or-later
 {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony generates the fixed management_snmp_mibs route without supplied URL or parameters. #}
 {% if screen.value in ['snmp-objects', 'snmp-notifications'] %}<p><a href="{{ path('management_snmp_mibs') }}">{{ 'Registered SNMP MIBs'|trans({}, 'management') }}</a></p>{% endif %}
 {# Screens whose bulk actions, and editor when it names one, are Symfony routes. The others still open their PHP forms.
-   A graph or tree rule's name still opens its criteria on the PHP page. Each screen's texts are in its own domain,
-   named literally below so the translation checks can follow them. #}
+   Each screen's texts are in its own domain, named literally below so the translation checks can follow them. #}
 {% set native = {
     'snmp-options': {create: 'automation_snmp_option_create', edit: 'automation_snmp_option_edit', action: 'automation_snmp_option_action', limit: constant('Kadupul\\Automation\\Application\\Port\\SnmpOptionStore::MAX_SELECTION')},
-    'graph-rules': {create: 'automation_graph_rule_create', action: 'automation_graph_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\GraphRuleStore::MAX_SELECTION')},
-    'tree-rules': {create: 'automation_tree_rule_create', action: 'automation_tree_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\TreeRuleStore::MAX_SELECTION')},
+    'graph-rules': {create: 'automation_graph_rule_create', edit: 'automation_graph_rule_edit', action: 'automation_graph_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\GraphRuleStore::MAX_SELECTION')},
+    'tree-rules': {create: 'automation_tree_rule_create', edit: 'automation_tree_rule_edit', action: 'automation_tree_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\TreeRuleStore::MAX_SELECTION')},
     'collectors': {edit: 'collection_collector_edit', action: 'collection_collector_action', limit: constant('Kadupul\\Collection\\Application\\Port\\CollectorEditor::MAX_SELECTION')},
     'notification-receivers': {create: 'notification_receiver_create', edit: 'notification_receiver_edit', action: 'notification_receiver_action', limit: constant('Kadupul\\Platform\\Application\\Port\\NotificationReceiverStore::MAX_SELECTION')},
     'graph-templates': {create: 'graph_template_create', edit: 'graph_template_edit', action: 'graph_template_action', limit: constant('Kadupul\\Graphing\\Domain\\GraphTemplateSelection::MAX')},
+    'data-templates': {create: 'data_template_create', edit: 'data_template_edit', action: 'data_template_action', limit: constant('Kadupul\\Graphing\\Domain\\DataTemplateSelection::MAX')},
     'aggregate-templates': {create: 'aggregate_template_create', edit: 'aggregate_template_edit', action: 'aggregate_template_action', limit: constant('Kadupul\\Graphing\\Domain\\AggregateTemplateSelection::MAX')},
     'device-templates': {create: 'device_template_create', edit: 'device_template_edit', action: 'device_template_action', limit: constant('Kadupul\\Inventory\\Domain\\DeviceTemplateSelection::MAX')},
     'data-queries': {create: 'data_query_create', edit: 'data_query_graphs', action: 'data_query_action', limit: constant('Kadupul\\Graphing\\Application\\Port\\DataQueryTemplateStore::MAX_SELECTION')},
     'networks': {create: 'automation_network_create', edit: 'automation_network_edit', action: 'automation_network_action', limit: constant('Kadupul\\Automation\\Application\\Port\\DiscoveryNetworkStore::MAX_SELECTION')},
     'trees': {create: 'graph_tree_create', edit: 'graph_tree_edit', action: 'graph_tree_action', limit: constant('Kadupul\\Graphing\\Application\\Port\\TreeStore::MAX_SELECTION')},
+    'users': {create: 'user_admin_create', edit: 'user_admin_edit', action: 'user_admin_action', limit: constant('Kadupul\\IdentityAccess\\Domain\\UserAdminEdit::MAX_SELECTION')},
+    'user-groups': {create: 'user_group_create', edit: 'user_group_edit', action: 'user_group_action', limit: constant('Kadupul\\IdentityAccess\\Domain\\UserGroupEdit::MAX_SELECTION')},
+    'user-domains': {create: 'user_domain_create', edit: 'user_domain_edit', action: 'user_domain_action', limit: constant('Kadupul\\IdentityAccess\\Domain\\UserDomainEdit::MAX_SELECTION')},
     'discovered-devices': {action: 'automation_discovered_device_action', limit: constant('Kadupul\\Automation\\Application\\Port\\DiscoveredDeviceStore::MAX_SELECTION')}
 }[screen.value] ?? null %}
 {# The order arrows move a tree past its neighbour in display order, so they show only while the list is in that order. #}
@@ -82,6 +85,21 @@ SPDX-License-Identifier: GPL-2.0-or-later
     {# An unchecked box sends nothing, so the hidden false keeps the configured default from re-checking it. #}
     <input type="hidden" name="has_hosts" value="false">
     <label for="has_hosts"><input id="has_hosts" type="checkbox" name="has_hosts" value="true"{% if filters.has_hosts == 'true' %} checked{% endif %}> {{ 'Devices in use'|trans }}</label>
+    {% elseif screen.value == 'users' %}
+    {# The old page's own filters, kept under their old parameter names. #}
+    {% for name, select in {
+        group: {label: 'Group', options: {'-1': 'All'}},
+        login: {label: 'Last Login', options: {'0': 'All', '1': '< 1 Week Ago', '2': '< 1 Month Ago', '3': '> 1 Month Ago', '4': '> 2 Months Ago', '5': '> 4 Months Ago', '6': 'Never'}},
+        realm: {label: 'Realm', options: {'-1': 'All', '0': 'Local', '2': 'Web Basic', '3': 'LDAP', '4': 'Domain'}}
+    } %}
+    <label for="{{ name }}">{{ select.label|trans }}</label>
+    <select id="{{ name }}" name="{{ name }}">
+        {% for value, text in select.options %}<option value="{{ value }}"{% if filters[name] == value %} selected{% endif %}>{{ text|trans }}</option>{% endfor %}
+        {% for id, text in choices[name] ?? {} %}<option value="{{ id }}"{% if filters[name] == id %} selected{% endif %}>{{ text }}</option>{% endfor %}
+        {# A chosen group that no longer exists stays visible, so the dropdown never claims All while the list is narrowed. #}
+        {% if select.options[filters[name]] is not defined and (choices[name] ?? {})[filters[name]] is not defined %}<option value="{{ filters[name] }}" selected>{{ filters[name] }}</option>{% endif %}
+    </select>
+    {% endfor %}
     {% elseif screen.value in ['aggregate-templates', 'graph-templates'] %}
     {# The old pages' Has Graphs switch; an unchecked box sends nothing, so the hidden false keeps the configured default from re-checking it. #}
     <input type="hidden" name="has_graphs" value="false">
@@ -116,15 +134,15 @@ SPDX-License-Identifier: GPL-2.0-or-later
 {# The selection is a GET form: each button opens its confirmation page, which carries the CSRF token and writes. #}
 {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
 <form method="get" action="{{ path(native.action, {operation: 'delete'}) }}" aria-describedby="administration-list-selection">
-<p id="administration-list-selection">{% if screen.value == 'collectors' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'collector') }}{% elseif screen.value == 'notification-receivers' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'notification_receiver') }}{% elseif screen.value == 'graph-rules' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'tree_rule') }}{% elseif screen.value == 'device-templates' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'device_template') }}{% elseif screen.value == 'aggregate-templates' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'aggregate_template') }}{% elseif screen.value == 'graph-templates' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'graph_template') }}{% elseif screen.value == 'trees' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'tree') }}{% elseif screen.value == 'data-queries' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'data_query') }}{% else %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'automation') }}{% endif %}</p>
+<p id="administration-list-selection">{% if screen.value == 'collectors' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'collector') }}{% elseif screen.value == 'notification-receivers' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'notification_receiver') }}{% elseif screen.value == 'graph-rules' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'tree_rule') }}{% elseif screen.value == 'device-templates' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'device_template') }}{% elseif screen.value == 'data-templates' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'data_template') }}{% elseif screen.value == 'aggregate-templates' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'aggregate_template') }}{% elseif screen.value == 'graph-templates' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'graph_template') }}{% elseif screen.value == 'trees' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'tree') }}{% elseif screen.value == 'data-queries' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'data_query') }}{% elseif screen.value == 'user-domains' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'user_domain') }}{% elseif screen.value == 'users' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'user_admin') }}{% elseif screen.value == 'user-groups' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'user_group') }}{% else %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'automation') }}{% endif %}</p>
 {% endif %}
 <table class="cactiTable" id="administration-list">
     <caption>{{ screen.title|trans }}</caption>
-    <thead><tr>{% if screen.value == 'collectors' %}<th scope="col">{{ 'Select'|trans({}, 'collector') }}</th>{% elseif screen.value == 'notification-receivers' %}<th scope="col">{{ 'Select'|trans({}, 'notification_receiver') }}</th>{% elseif screen.value == 'graph-rules' %}<th scope="col">{{ 'Select'|trans({}, 'graph_rule') }}</th>{% elseif screen.value == 'tree-rules' %}<th scope="col">{{ 'Select'|trans({}, 'tree_rule') }}</th>{% elseif screen.value == 'device-templates' %}<th scope="col">{{ 'Select'|trans({}, 'device_template') }}</th>{% elseif screen.value == 'aggregate-templates' %}<th scope="col">{{ 'Select'|trans({}, 'aggregate_template') }}</th>{% elseif screen.value == 'graph-templates' %}<th scope="col">{{ 'Select'|trans({}, 'graph_template') }}</th>{% elseif screen.value == 'trees' %}<th scope="col">{{ 'Select'|trans({}, 'tree') }}</th>{% elseif screen.value == 'data-queries' %}<th scope="col">{{ 'Select'|trans({}, 'data_query') }}</th>{% elseif native %}<th scope="col">{{ 'Select'|trans({}, 'automation') }}</th>{% endif %}{% for column, label in screen.columns %}{{ lists.sort_header(route, filters|merge({page: 1}), column, label, 'administration') }}{% endfor %}{% if tree_order %}<th scope="col">{{ 'Order'|trans({}, 'tree') }}</th>{% endif %}</tr></thead>
+    <thead><tr>{% if screen.value == 'collectors' %}<th scope="col">{{ 'Select'|trans({}, 'collector') }}</th>{% elseif screen.value == 'notification-receivers' %}<th scope="col">{{ 'Select'|trans({}, 'notification_receiver') }}</th>{% elseif screen.value == 'graph-rules' %}<th scope="col">{{ 'Select'|trans({}, 'graph_rule') }}</th>{% elseif screen.value == 'tree-rules' %}<th scope="col">{{ 'Select'|trans({}, 'tree_rule') }}</th>{% elseif screen.value == 'device-templates' %}<th scope="col">{{ 'Select'|trans({}, 'device_template') }}</th>{% elseif screen.value == 'data-templates' %}<th scope="col">{{ 'Select'|trans({}, 'data_template') }}</th>{% elseif screen.value == 'aggregate-templates' %}<th scope="col">{{ 'Select'|trans({}, 'aggregate_template') }}</th>{% elseif screen.value == 'graph-templates' %}<th scope="col">{{ 'Select'|trans({}, 'graph_template') }}</th>{% elseif screen.value == 'trees' %}<th scope="col">{{ 'Select'|trans({}, 'tree') }}</th>{% elseif screen.value == 'data-queries' %}<th scope="col">{{ 'Select'|trans({}, 'data_query') }}</th>{% elseif screen.value == 'user-domains' %}<th scope="col">{{ 'Select'|trans({}, 'user_domain') }}</th>{% elseif screen.value == 'users' %}<th scope="col">{{ 'Select'|trans({}, 'user_admin') }}</th>{% elseif screen.value == 'user-groups' %}<th scope="col">{{ 'Select'|trans({}, 'user_group') }}</th>{% elseif native %}<th scope="col">{{ 'Select'|trans({}, 'automation') }}</th>{% endif %}{% for column, label in screen.columns %}{{ lists.sort_header(route, filters|merge({page: 1}), column, label, 'administration') }}{% endfor %}{% if tree_order %}<th scope="col">{{ 'Order'|trans({}, 'tree') }}</th>{% endif %}</tr></thead>
     <tbody>
     {% for record in records %}
         <tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
-        {% if screen.value == 'collectors' %}{{ lists.selection_cell(record.id, record.name, 'collector') }}{% elseif screen.value == 'notification-receivers' %}{{ lists.selection_cell(record.id, record.name, 'notification_receiver') }}{% elseif screen.value == 'graph-rules' %}{{ lists.selection_cell(record.id, record.name, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ lists.selection_cell(record.id, record.name, 'tree_rule') }}{% elseif screen.value == 'device-templates' %}{{ lists.selection_cell(record.id, record.name, 'device_template') }}{% elseif screen.value == 'aggregate-templates' %}{{ lists.selection_cell(record.id, record.name, 'aggregate_template') }}{% elseif screen.value == 'graph-templates' %}{{ lists.selection_cell(record.id, record.name, 'graph_template') }}{% elseif screen.value == 'trees' %}{{ lists.selection_cell(record.id, record.name, 'tree') }}{% elseif screen.value == 'discovered-devices' %}{{ lists.selection_cell(record.id, (record.name is same as('') or record.name is null ? 'unknown' : record.name) ~ ' (' ~ record.ip ~ ')', 'automation') }}{% elseif screen.value == 'data-queries' %}{{ lists.selection_cell(record.id, record.name, 'data_query') }}{% elseif native %}{{ lists.selection_cell(record.id, record.name, 'automation') }}{% endif %}
+        {% if screen.value == 'collectors' %}{{ lists.selection_cell(record.id, record.name, 'collector') }}{% elseif screen.value == 'notification-receivers' %}{{ lists.selection_cell(record.id, record.name, 'notification_receiver') }}{% elseif screen.value == 'graph-rules' %}{{ lists.selection_cell(record.id, record.name, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ lists.selection_cell(record.id, record.name, 'tree_rule') }}{% elseif screen.value == 'device-templates' %}{{ lists.selection_cell(record.id, record.name, 'device_template') }}{% elseif screen.value == 'data-templates' %}{{ lists.selection_cell(record.id, record.name, 'data_template') }}{% elseif screen.value == 'aggregate-templates' %}{{ lists.selection_cell(record.id, record.name, 'aggregate_template') }}{% elseif screen.value == 'graph-templates' %}{{ lists.selection_cell(record.id, record.name, 'graph_template') }}{% elseif screen.value == 'trees' %}{{ lists.selection_cell(record.id, record.name, 'tree') }}{% elseif screen.value == 'discovered-devices' %}{{ lists.selection_cell(record.id, (record.name is same as('') or record.name is null ? 'unknown' : record.name) ~ ' (' ~ record.ip ~ ')', 'automation') }}{% elseif screen.value == 'data-queries' %}{{ lists.selection_cell(record.id, record.name, 'data_query') }}{% elseif screen.value == 'user-domains' %}{{ lists.selection_cell(record.id, record.name, 'user_domain') }}{% elseif screen.value == 'users' %}{{ lists.selection_cell(record.id, record.name, 'user_admin') }}{% elseif screen.value == 'user-groups' %}{{ lists.selection_cell(record.id, record.name, 'user_group') }}{% elseif native %}{{ lists.selection_cell(record.id, record.name, 'automation') }}{% endif %}
         {% for column, label in screen.columns %}
             {% set value = record[column] %}
             <td>{% if column == 'name' and screen.editable %}
@@ -305,6 +323,13 @@ SPDX-License-Identifier: GPL-2.0-or-later
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
     <button type="submit" formaction="{{ path(native.action, {operation: 'sync'}) }}">{{ 'Sync Devices of selected'|trans({}, 'device_template') }}</button>
 </form>
+{% elseif screen.value == 'data-templates' %}
+    <button type="submit">{{ 'Delete selected'|trans({}, 'data_template') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'duplicate'}) }}">{{ 'Duplicate selected'|trans({}, 'data_template') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'change-profile'}) }}">{{ 'Change Profile of selected'|trans({}, 'data_template') }}</button>
+</form>
 {% elseif screen.value == 'aggregate-templates' %}
     <button type="submit">{{ 'Delete selected'|trans({}, 'aggregate_template') }}</button>
 </form>
@@ -368,6 +393,37 @@ SPDX-License-Identifier: GPL-2.0-or-later
     <button type="submit">{{ 'Delete selected'|trans({}, 'automation') }}</button>
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
     <button type="submit" formaction="{{ path(native.action, {operation: 'add'}) }}">{{ 'Add selected as Devices'|trans({}, 'automation') }}</button>
+</form>
+{% elseif screen.value == 'user-domains' %}
+    <button type="submit">{{ 'Delete selected'|trans({}, 'user_domain') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'disable'}) }}">{{ 'Disable selected'|trans({}, 'user_domain') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'enable'}) }}">{{ 'Enable selected'|trans({}, 'user_domain') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'make-default'}) }}">{{ 'Make selected default'|trans({}, 'user_domain') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'duplicate'}) }}">{{ 'Duplicate selected'|trans({}, 'user_domain') }}</button>
+</form>
+{% elseif screen.value == 'users' %}
+    <button type="submit">{{ 'Delete selected'|trans({}, 'user_admin') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'copy'}) }}">{{ 'Copy selected'|trans({}, 'user_admin') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'enable'}) }}">{{ 'Enable selected'|trans({}, 'user_admin') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'disable'}) }}">{{ 'Disable selected'|trans({}, 'user_admin') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'batch-copy'}) }}">{{ 'Batch Copy selected'|trans({}, 'user_admin') }}</button>
+</form>
+{% elseif screen.value == 'user-groups' %}
+    <button type="submit">{{ 'Delete selected'|trans({}, 'user_group') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'copy'}) }}">{{ 'Copy selected'|trans({}, 'user_group') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'enable'}) }}">{{ 'Enable selected'|trans({}, 'user_group') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'disable'}) }}">{{ 'Disable selected'|trans({}, 'user_group') }}</button>
 </form>
 {% elseif native %}
     <button type="submit">{{ 'Delete selected'|trans({}, 'automation') }}</button>

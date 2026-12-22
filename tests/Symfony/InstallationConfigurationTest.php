@@ -130,6 +130,10 @@ final class InstallationConfigurationTest extends TestCase
             foreach ([
                 'collection_collectors_legacy', 'collection_collector_edit', 'collection_collector_connection_test', 'collection_collector_timezones', 'collection_collector_action',
                 'notification_receivers_legacy', 'notification_receiver_action', 'notification_receiver_notifications', 'notification_receiver_forwarding', 'notification_receiver_logs', 'notification_receiver_log_purge',
+                'account_profile', 'account_profile_reset', 'account_profile_logout_everywhere', 'account_profile_legacy',
+                'user_domain_create', 'user_domain_edit', 'user_domain_action', 'user_domain_legacy',
+                'user_admin_create', 'user_admin_edit', 'user_admin_permissions', 'user_admin_action', 'user_admin_legacy',
+                'user_group_create', 'user_group_edit', 'user_group_permissions', 'user_group_action', 'user_group_legacy',
             ] as $route) {
                 $requests = new RequestStack();
                 $request = Request::create('/');

@@ -37,13 +37,16 @@ final class AuthenticationHookInventoryTest extends TestCase
             'custom_password' => self::FUNCTION,
             'change_password_title' => self::FUNCTION,
         ],
-        'auth_profile.php' => [
+        'auth_profile.php' => [],
+        'lib/auth_profile.php' => [
             'auth_profile_update_data' => self::FUNCTION,
-            'auth_profile_tabs' => self::FUNCTION,
-            'auth_profile_run_action' => self::FUNCTION,
             'auth_profile_reset' => self::ACTION,
             'auth_profile_reset_value' => self::FUNCTION,
             'auth_profile_save' => self::ACTION,
+        ],
+        'bin/legacy-account-profile.php' => [
+            'auth_profile_tabs' => self::FUNCTION,
+            'auth_profile_run_action' => self::FUNCTION,
         ],
         'include/auth.php' => [
             'auth_alternate_realms' => self::FUNCTION,

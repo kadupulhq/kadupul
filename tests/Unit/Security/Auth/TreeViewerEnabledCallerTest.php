@@ -68,13 +68,12 @@ function tree_viewer_caller_arguments(): array
 
 test('viewer paths ask for an enabled tree', function () {
     expect(tree_viewer_caller_arguments())->toBe(array(
+        'bin/legacy-aggregate-graph-editor.php' => array('$tid', '$treeId'),
+        'bin/legacy-graph-editor.php' => array('$trId', '$trId'),
+        'bin/legacy-tree-nodes.php' => array('$treeId'),
         'graph_view.php' => array('$tree_id, 0, true'),
-        // Editors place and change items on disabled trees as well.
-        'graphs.php' => array('$tree[\'id\']', '$matches[1]'),
         'lib/api_tree.php' => array('$tree_id'),
         'lib/auth.php' => array('$h[\'tree_id\'], 0, true'),
         'lib/reports.php' => array('$item[\'tree_id\'], $report[\'user_id\'], true'),
-        // The item editor, which also edits unpublished trees.
-        'tree.php' => array('$tree_id'),
     ));
 });

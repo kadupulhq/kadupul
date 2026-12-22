@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Действия"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Отказ"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Продължи"
-"Create Graph Rule": "Създайте правило за графика"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Изтрий"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Правило за съвпадение на устройството"
-"Device Selection Criteria": "Критерии за избор на устройство"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Поле"
-"Field Name": "Име на поле"
-"Graph Creation Criteria": "Критерии за създаване на графики"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Артикул"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Логическа операция за комбиниране на правила."
-"Matching Pattern": "Съвпадащ шаблон"
-"Move Down": "Преместване надолу"
-"Move Up": "Преместване Нагоре"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Няма критерии за избор на устройства"
-"No Graph Creation Criteria": "Няма критерии за създаване на графики"
-"None": "Няма"
-"Operation": "Операция"
-"Operator": "Оператор"
-"Operator.": "Оператор."
-"Order": "Поръчка"
-"Pattern": "Шаблон"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "Правилото не е намерено."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Запази"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Последователност"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "Името на полето, което ще се използва за това правило."
-"The Pattern to be matched against.": "Образецът, който трябва да бъде съпоставен."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "Започва с"
-"contains": "съдържа"
-"does not begin with": "не започва с"
-"does not contain": "не съдържа"
-"does not end with": "не завършва с"
-"does not match regular expression": "не съответства на регулярния израз"
-"ends with": "завършва с"
-"is empty": "е празно"
-"is greater than": "е по- голямо от"
-"is greater than or equal": "е по-голямо или равно"
-"is less than": "е по- малко от"
-"is less than or equal": "е по-малко или равно"
-"is not empty": "не е празно"
-"is not equal to": "не е равно на"
-"is not unknown": "не е неизвестно"
-"is unknown": "е неизвестно"
-"matches": "съвпада с"
-"matches regular expression": "съответства на регулярния израз"
+'Access denied.': 'Access denied.'
+Actions: Действия
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Азбучен ред'
+Any: Всички
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Отказ
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: Продължи
+'Create Graph Rule': 'Създайте правило за графика'
+'Create Tree Rule (Device)': 'Създаване на правило за дърво (устройство)'
+'Create Tree Rule (Graph)': 'Създаване на правило за дърво (графика)'
+'Created Trees': 'Създадени дървета'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Източници на данни'
+Default: 'По подразбиране'
+Delete: Изтрий
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Описание
+Device: Устройство
+'Device Description': 'Описание на устройството'
+'Device Match Rule': 'Правило за съвпадение на устройството'
+'Device Selection Criteria': 'Критерии за избор на устройство'
+'Device Status': 'Състояние на устройството'
+'Device Template': 'Шаблон на устройството'
+'Device Template Name': 'Име на шаблон на устройството'
+Disabled: Изключен
+Down: Надолу
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Допустими обекти'
+Enabled: Разрешен
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: Съществува
+Field: Поле
+'Field Name': 'Име на поле'
+'Fixed String': 'Фиксирана низ'
+Go: Търси
+'Graph Creation Criteria': 'Критерии за създаване на графики'
+'Graph ID': 'Идентификатор на графиката'
+'Graph Match Rule': 'Правило за съответствие на графиката'
+'Graph Template': 'Graph Template'
+'Graph Template Name': 'Име на шаблона на графиката'
+'Graph Title': 'Заглавие на графиката'
+Graphs: Графики
+'Header Type': 'Тип на хедъра'
+Hostname: 'Име на хост'
+ID: ID
+'Inherit Parent Sorting': 'Наследи сортирането на родители'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Невалидни филтри за списъка.'
+Item: Артикул
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'Логическа операция за комбиниране на правила.'
+'Manual Ordering (No Sorting)': 'Ръчна поръчка (без сортиране)'
+'Matching Devices': 'Съответстващи устройства'
+'Matching Objects': 'Съответстващи обекти'
+'Matching Pattern': 'Съвпадащ шаблон'
+'Move Down': 'Преместване надолу'
+'Move Up': 'Преместване Нагоре'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Естествен ред'
+Next: Следващ
+'No': Не
+'No Device Selection Criteria': 'Няма критерии за избор на устройства'
+'No Graph Creation Criteria': 'Няма критерии за създаване на графики'
+'No Items Found': 'Няма намерени елементи'
+'No Tree Creation Criteria': 'Няма критерии за създаване на дърво'
+None: Няма
+'Not Up': 'Не е горе'
+'Numeric Ordering': 'Цифрова поръчка'
+'Object Selection Criteria': 'Критерии за избор на обекти'
+Operation: Операция
+Operator: Оператор
+Operator.: Оператор.
+Order: Поръчка
+Pattern: Шаблон
+Previous: Предишен
+'Propagate Changes': 'Пропагандирайте Промени'
+Recovering: Възстановяване
+'Replacement Pattern': 'Модел за заместване'
+'Resulting Branch': 'Резултатен клон'
+Rows: Редове
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'Правилото не е намерено.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Запази
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Търсене
+Sequence: Последователност
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'Тип сортиране'
+Status: Статус
+'The Field Name that shall be used for this Rule Item.': 'Името на полето, което ще се използва за това правило.'
+'The Pattern to be matched against.': 'Образецът, който трябва да бъде съпоставен.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Този формуляр за правило за графика е изтекъл. Отворете правилото отново и използвайте текущия му формуляр.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'Този формуляр за правило за дърво е изтекъл. Отворете правилото отново и използвайте текущия му формуляр.'
+'Tree Creation Criteria': 'Критерии за създаване на дърво'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: Unknown
+'Unknown: %field%': 'Unknown: %field%'
+Up: Нагоре
+'Yes': Да
+'begins with': 'Започва с'
+contains: съдържа
+'does not begin with': 'не започва с'
+'does not contain': 'не съдържа'
+'does not end with': 'не завършва с'
+'does not match regular expression': 'не съответства на регулярния израз'
+'ends with': 'завършва с'
+'is empty': 'е празно'
+'is greater than': 'е по- голямо от'
+'is greater than or equal': 'е по-голямо или равно'
+'is less than': 'е по- малко от'
+'is less than or equal': 'е по-малко или равно'
+'is not empty': 'не е празно'
+'is not equal to': 'не е равно на'
+'is not unknown': 'не е неизвестно'
+'is unknown': 'е неизвестно'
+matches: 'съвпада с'
+'matches regular expression': 'съответства на регулярния израз'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

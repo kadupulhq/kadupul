@@ -1,0 +1,28 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends '_action_confirm.html.twig' %}
+{% set domain = 'data_template' %}
+{% set heading = {
+    delete: t('Delete Data Templates', {}, 'data_template'),
+    duplicate: t('Duplicate Data Templates', {}, 'data_template'),
+    'change-profile': t('Change Data Source Profile', {}, 'data_template')
+}[operation] %}
+{% set intro = {
+    delete: t('Click Continue to delete the following Data Templates.', {}, 'data_template'),
+    duplicate: t('Click Continue to duplicate the following Data Templates. Optionally change the title format for the new Data Templates.', {}, 'data_template'),
+    'change-profile': t('Click Continue to change the default Data Source Profile for the following Data Templates.', {}, 'data_template')
+}[operation] %}
+{% set used_message = t('Data Templates that are in use by Data Sources or Graph Items cannot be deleted.', {}, 'data_template') %}
+{% set cancel_url = path('admin_data_templates') %}
+{% block extra_fields %}
+    {% if form.title_format is defined %}{{ form_row(form.title_format) }}{% endif %}
+    {% if form.data_source_profile_id is defined %}
+        {{ form_row(form.data_source_profile_id) }}
+        <p>{{ 'Note: This change affects future Data Sources and does not alter existing Data Sources.'|trans({}, 'data_template') }}</p>
+    {% endif %}
+{% endblock %}
+{# The count is filled in afterwards: with a %count% parameter the translator reads "References:" as a plural rule's label and drops it. #}
+{% set references = 'References: %count%'|trans({}, 'data_template') %}
+{% set item_names = templates|map(template => operation == 'delete' ? template.name ~ ' (' ~ references|replace({'%count%': template.usage}) ~ ')' : template.name) %}

@@ -1,25 +1,22 @@
 <?php
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-$aggregateGraphsSource = file_get_contents(__DIR__ . '/../../aggregate_graphs.php');
+$aggregateTemplateSource = file_get_contents(__DIR__ . '/../../templates/graphing/aggregate_graph_edit.html.twig');
+$aggregateWorkerSource   = file_get_contents(__DIR__ . '/../../bin/legacy-aggregate-graph-editor.php');
 
-test('GHSA-cfhh-pwvx-gp5g: aggregate rfilter text input is html_escape_request_var encoded', function () use ($aggregateGraphsSource) {
-	// The aggregate graph filter form round-trips the submitted value
-	// back into the input element. Raw output here yields reflected XSS.
-	expect($aggregateGraphsSource)->toContain("html_escape_request_var('rfilter')");
+test('GHSA-cfhh-pwvx-gp5g: aggregate rfilter text input is Twig auto-escaped', function () use ($aggregateTemplateSource) {
+    expect($aggregateTemplateSource)->toContain('value="{{ itemsFilters.rfilter }}"')
+        ->and($aggregateTemplateSource)->not->toContain('itemsFilters.rfilter|raw');
 });
 
-test('GHSA-cfhh-pwvx-gp5g: the encoded rfilter is emitted as the input value attribute', function () use ($aggregateGraphsSource) {
-	// Pin the exact render site so a reviewer who refactors the filter
-	// box cannot silently drop the escape helper.
-	expect($aggregateGraphsSource)->toContain("value='<?php print html_escape_request_var('rfilter');?>'");
+test('GHSA-cfhh-pwvx-gp5g: the encoded rfilter is emitted as the input value attribute', function () use ($aggregateTemplateSource) {
+    expect($aggregateTemplateSource)->toContain('<input id="rfilter" name="rfilter" value="{{ itemsFilters.rfilter }}" maxlength="50">');
 });
 
-test('GHSA-cfhh-pwvx-gp5g: rfilter SQL side still runs through db_qstr_rlike', function () use ($aggregateGraphsSource) {
-	// XSS fix must not regress the parallel SQL injection guard that
-	// covers the same request variable.
-	expect($aggregateGraphsSource)->toContain("db_qstr_rlike(get_request_var('rfilter'))");
+test('GHSA-cfhh-pwvx-gp5g: rfilter SQL side still runs through db_qstr_rlike', function () use ($aggregateWorkerSource) {
+    expect($aggregateWorkerSource)->toContain('db_qstr_rlike($rfilter)');
 });

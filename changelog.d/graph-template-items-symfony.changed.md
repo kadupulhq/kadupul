@@ -1,0 +1,1 @@
+- Migrate the Graph Template Item editor, Data Source options lookup, and `graph_templates_items.php` compatibility forwarder to Symfony controllers and Twig templates.

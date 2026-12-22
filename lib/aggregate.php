@@ -1336,3 +1336,25 @@ function api_aggregate_convert_to_graph($graphs)
         }
     }
 }
+
+/** @param non-empty-array<int> $local_graph_ids */
+function aggregate_migration_graph_templates(array $local_graph_ids): array
+{
+    $task_items = array_rekey(db_fetch_assoc_prepared(
+        'SELECT DISTINCT task_item_id
+		FROM graph_templates_item
+		WHERE local_graph_id IN (' . trim(str_repeat('?, ', cacti_sizeof($local_graph_ids)), ', ') . ')',
+        array_values($local_graph_ids)
+    ), 'task_item_id', 'task_item_id');
+
+    if (!cacti_sizeof($task_items)) {
+        return array();
+    }
+
+    return db_fetch_assoc_prepared(
+        'SELECT DISTINCT graph_template_id
+		FROM graph_templates_item
+		WHERE task_item_id IN (' . trim(str_repeat('?, ', cacti_sizeof($task_items)), ', ') . ') AND graph_template_id>0',
+        array_values($task_items)
+    );
+}

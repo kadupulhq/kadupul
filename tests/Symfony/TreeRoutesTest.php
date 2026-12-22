@@ -181,8 +181,8 @@ final class TreeRoutesTest extends TestCase
         self::assertSame(0, $xpath->query('//form[@name="graph_tree"]//button')->length);
         self::assertSame('/graphing/trees/3/unlock', $xpath->query('//form[@name="graph_tree_lock"]')->item(0)?->attributes?->getNamedItem('action')?->nodeValue);
         self::assertSame('Finish Editing Tree', trim((string) $xpath->query('//form[@name="graph_tree_lock"]/button')->item(0)?->textContent));
-        // The items are still edited on the legacy page.
-        self::assertSame('/tree.php?action=edit&id=3', $xpath->query('//a[normalize-space()="Tree Items"]')->item(0)?->attributes?->getNamedItem('href')?->nodeValue);
+        // The items open in the Symfony tree items editor.
+        self::assertSame('/graphing/trees/3/items', $xpath->query('//a[normalize-space()="Tree Items"]')->item(0)?->attributes?->getNamedItem('href')?->nodeValue);
 
         $mine = (string) $this->get('/graphing/trees/2/edit?saved=1')->getContent();
         self::assertStringContainsString('<output>Save Successful.</output>', $mine);

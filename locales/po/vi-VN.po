@@ -42,433 +42,6 @@ msgstr "Giấy phép"
 msgid "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
 msgstr "Chương trình này được phân phối với hy vọng nó sẽ hữu ích, nhưng KHÔNG CÓ BẤT KỲ BẢO ĐẢM NÀO; thậm chí không có bảo đảm ngụ ý về KHẢ NĂNG THƯƠNG MẠI hoặc TÍNH PHÙ HỢP CHO MỘT MỤC ĐÍCH CỤ THỂ. Xem Giấy phép Công cộng GNU để biết thêm chi tiết."
 
-#: aggregate_graphs.php
-msgid " [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr " [ Đã áp dụng danh sách biểu đồ tùy chỉnh - Xóa để đặt lại ]"
-
-#: aggregate_graphs.php graphs.php
-msgid "Add Graphs to Report"
-msgstr "Thêm đồ thị vào báo cáo"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Graph %s"
-msgstr "Đồ thị tổng hợp %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph Accessed does not Exist"
-msgstr "Đồ thị tổng hợp được truy cập không tồn tại"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph does not Exist"
-msgstr "Biểu đồ tổng hợp không tồn tại"
-
-#: aggregate_graphs.php include/global_arrays.php
-msgid "Aggregate Graphs"
-msgstr "Đồ thị tổng hợp"
-
-#: aggregate_graphs.php
-msgid "Aggregate Name:"
-msgstr "Tên tổng hợp:"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Preview %s"
-msgstr "Xem trước tổng hợp [ %s]"
-
-#: aggregate_graphs.php
-msgid "Aggregate Preview Does Not Exist"
-msgstr "Bản xem trước tổng hợp không tồn tại"
-
-#: aggregate_graphs.php graphs.php
-msgid "Aggregate Template"
-msgstr "Mẫu tổng hợp"
-
-#: aggregate_graphs.php
-msgid "Aggregate Template:"
-msgstr "Mẫu tổng hợp:"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Graph regeneration could not be confirmed; review the settings before retrying."
-msgstr "Tạo lại đồ thị tổng hợp thất bại. Không thể xác nhận việc tạo lại đồ thị; hãy xem lại cài đặt trước khi thử lại."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Other graph settings may already have been saved; review them before retrying."
-msgstr "Tạo lại đồ thị tổng hợp thất bại. Các cài đặt đồ thị khác có thể đã được lưu; hãy xem lại chúng trước khi thử lại."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
-msgstr "Không thể xác nhận cài đặt đồ thị tổng hợp. Các cài đặt khác có thể đã được lưu; hãy xem lại chúng trước khi thử lại."
-
-#: aggregate_graphs.php
-msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
-msgstr "Không thể lưu các mục tổng hợp. Các cài đặt đồ thị khác có thể đã được lưu; hãy xem lại chúng trước khi thử lại."
-
-#: aggregate_graphs.php graph_view.php graphs.php
-msgid "Align"
-msgstr "Căn chỉnh"
-
-#: aggregate_graphs.php graphs.php
-msgid "All Items"
-msgstr "Tất cả Item"
-
-#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
-#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Any"
-msgstr "Bất kỳ"
-
-#: aggregate_graphs.php
-msgid "Associate Graph(s)"
-msgstr "Đồ thị liên kết"
-
-#: aggregate_graphs.php
-msgid "Associate with Aggregate"
-msgstr "Liên kết với cốt liệu"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
-msgid "Cancel"
-msgstr "Hủy"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php user_domains.php
-msgid "Clear"
-msgstr "Xóa"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Clear Filters"
-msgstr "Xóa bộ lọc"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' and the following Aggregate Graph(s) will be migrated to use the Aggregate Template that you choose below."
-msgstr "Nhấp vào 'Tiếp tục' và (các) Biểu đồ Tổng hợp sau đây sẽ được di chuyển để sử dụng Mẫu Tổng hợp mà bạn chọn bên dưới."
-
-#: aggregate_graphs.php graphs.php
-msgid "Click 'Continue' to add the selected Graphs to the Report below."
-msgstr "Nhấp vào 'Tiếp tục' để thêm Đồ thị đã chọn vào Báo cáo bên dưới."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to associate the following Graph(s) with the Aggregate Graph."
-msgstr "Nhấp vào 'Tiếp tục' để liên kết (các) Biểu đồ sau với Biểu đồ Tổng hợp."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to combine the following Aggregate Graph(s) into a single Aggregate Graph."
-msgstr "Nhấp vào 'Tiếp tục' để kết hợp (các) Biểu đồ Tổng hợp sau vào một Biểu đồ Tổng hợp duy nhất."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to convert the following Aggregate Graph(s) into a normal Graph."
-msgstr "Nhấp vào 'Tiếp tục' để chuyển đổi (các) Biểu đồ tổng hợp sau thành Biểu đồ thông thường."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
-msgstr "Nhấp vào 'Tiếp tục' để xóa (các) Biểu đồ Tổng hợp sau."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to disassociate the following Graph(s) from the Aggregate."
-msgstr "Nhấp vào 'Tiếp tục' để tách liên kết (các) Biểu đồ sau khỏi Tổng hợp."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
-msgstr "Nhấp vào 'Tiếp tục' để đặt (các) Biểu đồ Tổng hợp sau dưới nhánh Cây."
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Continue"
-msgstr "Tiếp tục"
-
-#: aggregate_graphs.php
-msgid "Convert to Normal Graph"
-msgstr "Chuyển đổi sang đồ thị LINE1"
-
-#: aggregate_graphs.php
-msgid "Convert to normal Graph(s)"
-msgstr "Chuyển đổi sang đồ thị LINE1"
-
-#: aggregate_graphs.php
-msgid "Create New Aggregate from Aggregates"
-msgstr "Tạo tập hợp mới từ tập hợp"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Default"
-msgstr "Mặc định"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Delete"
-msgstr "Xóa"
-
-#: aggregate_graphs.php graphs.php
-msgid "Delete Graph(s)"
-msgstr "Xóa đồ thị"
-
-#: aggregate_graphs.php
-msgid "Destination Branch:"
-msgstr "Chi nhánh đích:"
-
-#: aggregate_graphs.php lib/html_reports.php
-msgid "Details"
-msgstr "Chi tiết"
-
-#: aggregate_graphs.php
-msgid "Dis-Associate Graph(s)"
-msgstr "Hủy liên kết (các) đồ thị"
-
-#: aggregate_graphs.php
-msgid "Disassociate with Aggregate"
-msgstr "Không liên kết với Uẩn"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php
-msgid "Go"
-msgstr "Đi"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Graph Configuration"
-msgstr "Cấu hình đồ thị"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Title"
-msgstr "Tiêu đề đồ thị"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graphs"
-msgstr "Đồ thị"
-
-#: aggregate_graphs.php
-msgid "Hide Item Details"
-msgstr "Ẩn chi tiết mục"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php user_admin.php user_group_admin.php
-msgid "ID"
-msgstr "ID"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, first create an Aggregate Template for the Graph Template '%s'."
-msgstr "Để di chuyển Biểu đồ tổng hợp bên dưới sang Tập hợp dựa trên mẫu, trước tiên hãy tạo Mẫu tổng hợp cho Mẫu biểu đồ ' %s'."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
-msgstr "Để di chuyển Biểu đồ tổng hợp bên dưới sang Tập hợp dựa trên mẫu, họ chỉ phải sử dụng một Mẫu biểu đồ. Vui lòng nhấn 'Trở về' và sau đó chỉ chọn Biểu đồ tổng hợp sử dụng cùng một Mẫu biểu đồ."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to use an Aggregate Template, one must already exist.  Please press 'Return' and then first create your Aggregate Template before retrying."
-msgstr "Để chuyển đổi các Đồ thị tổng hợp bên dưới sang sử dụng Mẫu tổng hợp, cần phải có sẵn một Mẫu tổng hợp. Vui lòng nhấn 'Trở về' rồi tạo Mẫu tổng hợp trước khi thử lại."
-
-#: aggregate_graphs.php
-msgid "Included in Aggregate"
-msgstr "Bao gồm trong cốt liệu"
-
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php
-msgid "Items"
-msgstr "Sản phẩm"
-
-#: aggregate_graphs.php
-msgid "Matching Graphs"
-msgstr "Kết hợp đồ thị"
-
-#: aggregate_graphs.php
-msgid "Migrate Aggregate to use a Template"
-msgstr "Di chuyển Uẩn để sử dụng Mẫu"
-
-#: aggregate_graphs.php
-msgid "New Aggregate"
-msgstr "Tập hợp mới"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
-msgid "No"
-msgstr "Không"
-
-#: aggregate_graphs.php
-msgid "No Aggregate Graphs Found"
-msgstr "Không tìm thấy đồ thị tổng hợp"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php
-msgid "No Graphs Found"
-msgstr "Không tìm thấy đồ thị"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php graph_templates_items.php graphs.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Không"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "Not Checked"
-msgstr "Không kiểm tra"
-
-#: aggregate_graphs.php
-msgid "Part of Aggregate"
-msgstr "Một phần của cốt liệu"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graph(s) on Tree"
-msgstr "Đặt đồ thị trên cây"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graphs on Report"
-msgstr "Đặt biểu đồ trên báo cáo"
-
-#: aggregate_graphs.php graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Đặt trên cây ( %s)"
-
-#: aggregate_graphs.php
-msgid "Please press 'Return' to continue."
-msgstr "Vui lòng nhấn 'Quay lại' để tiếp tục."
-
-#: aggregate_graphs.php graphs.php
-msgid "Prefix Replacement Values"
-msgstr "Mẫu thay thế"
-
-#: aggregate_graphs.php lib/html.php lib/html_reports.php
-msgid "Preview"
-msgstr "Xem trước"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Command:"
-msgstr "Lệnh RRDtool:"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Says:"
-msgstr "RRDtool nói:"
-
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
-msgid "Report Name"
-msgstr "Tên báo cáo"
-
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php graphs.php
-#: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php templates/platform/permission_denied.html.twig
-msgid "Return"
-msgstr "Trở về trang cài đặt bắt buộc Plugins"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Search"
-msgstr "Tìm kiếm"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Set/Refresh Filters"
-msgstr "Đặt / Làm mới Bộ lọc"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-msgid "Show"
-msgstr "Hiển thị"
-
-#: aggregate_graphs.php
-msgid "Show Item Details"
-msgstr "Hiển thị chi tiết mặt hàng"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/spikekill.php
-msgid "Size"
-msgstr "Kích thước"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Template"
-msgstr "Mẫu"
-
-#: aggregate_graphs.php
-msgid "The Aggregate Template that this Aggregate Graph is based upon"
-msgstr "Mẫu Tổng hợp mà Đồ thị Tổng hợp này dựa trên"
-
-#: aggregate_graphs.php
-msgid "The internal database identifier for this object"
-msgstr "Định danh cơ sở dữ liệu nội bộ cho đối tượng này"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs do not appear to have any matching Aggregate Templates."
-msgstr "Các Biểu đồ tổng hợp đã chọn dường như không có Mẫu tổng hợp nào khớp."
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs represent elements from more than one Graph Template."
-msgstr "Các đồ thị tổng hợp được chọn đại diện cho các yếu tố từ nhiều hơn một mẫu biểu đồ."
-
-#: aggregate_graphs.php
-msgid "The title for the Aggregate Graphs"
-msgstr "Tiêu đề cho đồ thị tổng hợp"
-
-#: aggregate_graphs.php
-msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
-msgstr "Hiện tại không có Mẫu tổng hợp nào được xác định cho các Tập hợp kế thừa đã chọn."
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/html_reports.php
-msgid "Timespan"
-msgstr "Thời gian"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Total"
-msgstr "Tổng"
-
-#: aggregate_graphs.php
-msgid "Turn Off Graph Debug Mode"
-msgstr "Tắt chế độ gỡ lỗi đồ thị"
-
-#: aggregate_graphs.php
-msgid "Turn On Graph Debug Mode"
-msgstr "Bật chế độ gỡ lỗi đồ thị"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Yes"
-msgstr "Có"
-
-#: aggregate_graphs.php graphs.php
-msgid "You currently have no reports defined."
-msgstr "Bạn hiện không có báo cáo được xác định."
-
-#: aggregate_graphs.php graphs.php
-msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
-msgstr "Bạn có thể sử dụng các giá trị thay thế này cho Tiền tố trong Đồ thị tổng hợp"
-
-#: aggregate_graphs.php data_sources.php lib/html_reports.php user_admin.php
-#, php-format
-msgid "[edit: %s]"
-msgstr "[chỉnh sửa: %s]"
-
 #: auth_changepassword.php
 #, php-format
 msgid "Cannot be reused for %d password changes"
@@ -512,11 +85,11 @@ msgstr "Phải bao gồm cả trường hợp hỗn hợp"
 msgid "New password"
 msgstr "Mật khẩu mới"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "Mật khẩu quá ngắn"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "Xác thực mật khẩu"
 
@@ -524,11 +97,11 @@ msgstr "Xác thực mật khẩu"
 msgid "Password requirements include:"
 msgstr "Yêu cầu mật khẩu bao gồm:"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "Kết hợp mật khẩu"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "Mất khẩu không hợp lệ"
 
@@ -540,8 +113,14 @@ msgstr "Vui lòng nhập mật khẩu hiện tại và mật khẩu<br>Kadupul m
 msgid "Please enter your new Kadupul password."
 msgstr "Vui lòng nhập mật khẩu Kadupul mới của bạn."
 
-#: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
+#: auth_changepassword.php include/auth.php lib/api_aggregate.php
+#: lib/html_form.php lib/html_reports.php
+#: templates/platform/permission_denied.html.twig
+msgid "Return"
+msgstr "Trở về trang cài đặt bắt buộc Plugins"
+
+#: auth_changepassword.php lib/html_form.php lib/html_graph.php
+#: lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Lưu"
 
@@ -559,7 +138,7 @@ msgstr "Tên đăng nhập"
 msgid "Version %s | %s"
 msgstr "Phiên bản %s %s"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "Bạn không thể sử dụng mật khẩu đã nhập trước đó!"
 
@@ -610,7 +189,7 @@ msgstr "Lưu đăng nhập"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Địa phương"
 
@@ -626,7 +205,7 @@ msgstr "Đăng nhập vào Kadupul"
 msgid "Password"
 msgstr "Mật khẩu"
 
-#: auth_login.php user_admin.php user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Địa hạt"
 
@@ -646,228 +225,165 @@ msgstr "Người dùng đã được Xác thực, nhưng Tài khoản Mẫu bị
 msgid "You do not have access to any area of Kadupul.  Contact your administrator."
 msgstr "Nếu bạn cảm thấy rằng đây là một lỗi. Vui lòng liên hệ với Quản trị viên Kadupul của bạn."
 
-#: auth_profile.php include/global_form.php
-msgid "A more descriptive name for this user, that can include spaces or special characters."
-msgstr "Một tên mô tả nhiều hơn cho người dùng này, có thể bao gồm khoảng trắng hoặc ký tự đặc biệt."
-
-#: auth_profile.php
-msgid "All your login sessions have been cleared."
-msgstr "Tất cả các phiên đăng nhập của bạn đã bị xóa."
-
-#: auth_profile.php
-msgid "An Email Address you can be reached at."
-msgstr "Địa chỉ Email bạn có thể truy cập tại."
-
-#: auth_profile.php
-msgid "Clear Private Data"
-msgstr "Xóa dữ liệu riêng tư"
-
-#: auth_profile.php
-msgid "Clear Private Data including Column sizing."
-msgstr "Xóa dữ liệu cá nhân bao gồm kích thước cột."
-
-#: auth_profile.php
-msgid "Clear User Settings"
-msgstr "Xóa cài đặt người dùng"
-
-#: auth_profile.php
-msgid "Clear all your Login Session Tokens."
-msgstr "Xóa tất cả các Mã thông báo phiên đăng nhập của bạn."
-
-#: auth_profile.php include/global_form.php
-msgid "Email Address"
-msgstr "Địa chỉ Email"
-
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Full Name"
-msgstr "Họ và tên"
-
-#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
-#: user_group_admin.php
+#: bin/legacy-account-profile.php include/global_settings.php lib/html.php
 msgid "General"
 msgstr "Chung"
 
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "Xem danh sách"
 
-#: auth_profile.php
-msgid "Logout Everywhere"
-msgstr "Thoát khỏi mọi nơi"
-
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
 msgstr "Xem trước"
 
-#: auth_profile.php
-msgid "Private Data Cleared"
-msgstr "Xóa dữ liệu cá nhân"
-
-#: auth_profile.php
-msgid "Reset"
-msgstr "Đặt lại"
-
-#: auth_profile.php
-msgid "Return all User Settings to Default values."
-msgstr "Trả lại tất cả Cài đặt người dùng về giá trị Mặc định."
-
-#: auth_profile.php include/global_form.php
-msgid "The login name for this user."
-msgstr "Tên đăng nhập cho người dùng này."
-
-#: auth_profile.php include/global_arrays.php include/global_settings.php
-#: lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php
+#: include/global_settings.php lib/html.php
 msgid "Tree View"
 msgstr "Xem dạng sơ đồ cây"
 
-#: auth_profile.php
-msgid "User Account Details"
-msgstr "Chi tiết tài khoản người dùng"
-
-#: auth_profile.php include/global_form.php user_admin.php
-msgid "User Name"
-msgstr "Tên người dùng"
-
-#: auth_profile.php
-msgid "User Sessions Cleared"
-msgstr "Phiên người dùng đã bị xóa"
-
-#: auth_profile.php user_admin.php user_group_admin.php
-msgid "User Settings"
-msgstr "Thiết lập người dùng"
-
-#: auth_profile.php
-msgid "Your Private Data has been cleared."
-msgstr "Dữ liệu cá nhân của bạn đã bị xóa."
-
-#: automation_graph_rules.php
-msgid "An attempt was made to perform a SQL injection in Graph automation"
-msgstr "Đã phát hiện nỗ lực thực hiện SQL injection trong tự động hóa Đồ thị"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Are You Sure?"
-msgstr "Bạn có chắc không?"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Are you sure you want to delete the Rule '%s'?"
-msgstr "Bạn có chắc chắn muốn xóa Quy tắc ' %s' không?"
+msgid "%d Minutes"
+msgstr "%d phút"
 
-#: automation_graph_rules.php graphs.php include/global_arrays.php
-#: include/global_form.php
-msgid "Data Query"
-msgstr "Truy vấn dữ liệu"
-
-#: automation_graph_rules.php
-msgid "Device Selection Criteria"
-msgstr "Tiêu chí lựa chọn thiết bị"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Don't Show"
-msgstr "Không hiển thị"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Edit Rule Settings"
-msgstr "Chỉnh sửa cài đặt Quy tắc"
-
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enabled"
-msgstr "Bật"
-
-#: automation_graph_rules.php
-msgid "Graph Creation Criteria"
-msgstr "Tiêu chí tạo đồ thị"
-
-#: automation_graph_rules.php include/global_form.php
-msgid "Graph Type"
-msgstr "Loại đồ thị"
-
-#: automation_graph_rules.php
-msgid "Matching Devices."
-msgstr "Thiết bị phù hợp."
-
-#: automation_graph_rules.php
-msgid "Matching Objects."
-msgstr "Đối tượng phù hợp."
-
-#: automation_graph_rules.php
-msgid "Rule Details."
-msgstr "Chi tiết quy tắc."
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Rule Selection [edit: %s]"
-msgstr "Lựa chọn quy tắc [chỉnh sửa: %s]"
+msgid "%d Seconds"
+msgstr "%d Giây"
 
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Rule not found."
-msgstr "Không tìm thấy quy tắc."
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
+msgid "1 Minute"
+msgstr "1 Phút"
 
-#: automation_graph_rules.php
-msgid "This Graph Rule form has expired. Open the rule again and use its current form."
-msgstr "Biểu mẫu Quy tắc đồ thị này đã hết hạn. Hãy mở lại quy tắc và sử dụng biểu mẫu hiện tại của nó."
+#: bin/legacy-data-source-editor.php
+msgid "Damaged Data Source Name"
+msgstr "Tên nguồn dữ liệu"
 
-#: automation_tree_rules.php
-msgid "An attempt was made to perform a SQL injection in Tree automation"
-msgstr "Đã phát hiện nỗ lực thực hiện SQL injection trong tự động hóa Cây"
-
-#: automation_tree_rules.php
+#: bin/legacy-data-source-editor.php
 #, php-format
-msgid "Are you sure you want to DELETE the Rule '%s'?"
-msgstr "Bạn có chắc chắn muốn XÓA quy tắc ' %s' không?"
+msgid "Data Sources [ %s ]"
+msgstr "Nguồn dữ liệu [ %s]"
 
-#: automation_tree_rules.php
-msgid "Created Trees"
-msgstr "Tạo cây"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ All Devices ]"
+msgstr "Nguồn dữ liệu [ Tất cả thiết bị ]"
 
-#: automation_tree_rules.php
-msgid "Eligible Objects"
-msgstr "Đối tượng đủ điều kiện"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ Non Device Based ]"
+msgstr "Nguồn dữ liệu [Không có thiết bị]"
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Graph Grouping Style"
-msgstr "Biểu đồ nhóm"
+#: bin/legacy-data-source-editor.php
+msgid "Delete Graph Items referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php
-msgid "Invalid Field Name specified for Tree Rule Item."
-msgstr "Tên trường không hợp lệ được chỉ định cho Mục quy tắc cây."
+#: bin/legacy-data-source-editor.php
+msgid "Delete all Graphs referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Leaf Item Type"
-msgstr "Loại vật phẩm lá"
+#: bin/legacy-data-source-editor.php include/global_form.php
+msgid "External"
+msgstr "Bên ngoài"
 
-#: automation_tree_rules.php
-msgid "Object Selection Criteria"
-msgstr "Tiêu chí lựa chọn đối tượng"
+#: bin/legacy-data-source-editor.php
+msgid "Leave dependent Graphs untouched."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Optional: Sub-Tree Item"
-msgstr "Tùy chọn: Mục cây"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Không"
 
-#: automation_tree_rules.php
-msgid "This Tree Rule form has expired. Open the rule again and use its current form."
-msgstr "Biểu mẫu Quy tắc cây này đã hết hạn. Hãy mở lại quy tắc và sử dụng biểu mẫu hiện tại của nó."
-
-#: automation_tree_rules.php include/global_arrays.php include/global_form.php
-msgid "Tree"
-msgstr "Cây thân gỗ"
-
-#: automation_tree_rules.php
-msgid "Tree Creation Criteria"
-msgstr "Tiêu chí tạo cây"
-
-#: automation_tree_rules.php
-#, php-format
-msgid "Tree Rule Selection [edit: %s]"
-msgstr "Lựa chọn quy tắc cây [chỉnh sửa: %s]"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
+msgid "Not Selected"
+msgstr "Không được chọn"
 
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Thêm thủ công thông qua giao diện tự động hóa thiết bị."
+
+#: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php
+msgid "All"
+msgstr "Tất cả"
+
+#: bin/legacy-graph-create.php include/global_settings.php
+msgid "Graph Template Based"
+msgstr "Dựa trên mẫu đồ thị"
+
+#: bin/legacy-graph-create.php
+msgid "New Graphs for None Host Type"
+msgstr "Đồ thị mới cho Không có Loại máy chủ"
+
+#: bin/legacy-graph-create.php
+#, php-format
+msgid "New Graphs for [ %s ] (%s %s)"
+msgstr "Đồ thị mới cho [ %s ] (%s %s)"
+
+#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
+#: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
+msgid "Any"
+msgstr "Bất kỳ"
+
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "Biểu đồ bị hỏng"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php
+msgid "Data Query"
+msgstr "Truy vấn dữ liệu"
+
+#: bin/legacy-graph-editor.php
+msgid "Delete Data Sources referenced only by these Graphs."
+msgstr ""
+
+#: bin/legacy-graph-editor.php
+#, php-format
+msgid "Graph Management [ %s ]"
+msgstr "Quản lý đồ thị [ %s ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ All Devices ]"
+msgstr "Đồ thị mới cho [Tất cả thiết bị]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
+msgstr "[Danh sách biểu đồ tùy chỉnh được áp dụng - Bộ lọc TỪ danh sách]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Non Device Based ]"
+msgstr "Quản lý đồ thị [ Không theo thiết bị ]"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php
+msgid "Graph Template"
+msgstr "Mẫu biểu đồ"
+
+#: bin/legacy-graph-editor.php
+msgid "Leave referenced Data Sources untouched."
+msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "Không tìm thấy"
+
+#: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
+#: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
+msgid "Not Templated"
+msgstr "Không khuôn mẫu"
+
+#: bin/legacy-graph-editor.php
+msgid "[Root]"
+msgstr ""
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -1028,6 +544,57 @@ msgstr "Khi vận hành nhiều Trình thu thập dữ liệu trong Kadupul, Kad
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Khi bạn xóa Nguồn dữ liệu khỏi Kadupul, RRDfiles tương ứng sẽ không bị xóa tự động. Sử dụng tiện ích này để tạo điều kiện cho việc loại bỏ các tập tin cũ."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "Bảng điều khiển dưới cùng"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "Bảng điều khiển"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Quyền liên kết ngoài"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Liên kết Bên ngoài"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "Chấp thuận quyền truy cập"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Thành viên"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Hạn chế"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "Bảng điều khiển hàng đầu"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "Tab hàng đầu"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Không xác định"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1316,518 +883,6 @@ msgstr "Xác minh danh sách trắng không thành công. Chạy tập lệnh CL
 msgid "White List Verification Succeeded."
 msgstr "Xác minh danh sách trắng thành công."
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d phút"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d Giây"
-
-#: data_sources.php
-msgid "(From Data Template)"
-msgstr "(Từ mẫu dữ liệu)"
-
-#: data_sources.php
-#, php-format
-msgid "(From Device: %s)"
-msgstr "(Từ thiết bị: %s)"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-msgid "1 Minute"
-msgstr "1 Phút"
-
-#: data_sources.php data_templates.php
-msgid "Active"
-msgstr "Kích hoạt"
-
-#: data_sources.php include/global_arrays.php
-msgid "Aggregates"
-msgstr "Cốt liệu"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php
-msgid "All"
-msgstr "Tất cả"
-
-#: data_sources.php
-msgid "Bad Indexes"
-msgstr "Lập chỉ mục"
-
-#: data_sources.php graphs.php
-msgid "Change Device"
-msgstr "Thay đổi thiết bị"
-
-#: data_sources.php
-msgid "Choose a new Device for this Data Source and click 'Continue'."
-msgid_plural "Choose a new Device for these Data Sources and click 'Continue'"
-msgstr[0] "Chọn một thiết bị mới cho Nguồn dữ liệu này và nhấp vào 'Tiếp tục'."
-
-#: data_sources.php
-msgid "Choose the Device that this Data Source belongs to."
-msgstr "Chọn thiết bị mà Nguồn dữ liệu này thuộc về."
-
-#: data_sources.php
-msgid "Click 'Continue' to delete the following Data Source"
-msgid_plural "Click 'Continue' to delete the following Data Sources"
-msgstr[0] "Nhấp vào 'Tiếp tục' để xóa Nguồn dữ liệu sau"
-
-#: data_sources.php
-msgid "Click 'Continue' to disable the following Data Source."
-msgid_plural "Click 'Continue' to disable all following Data Sources."
-msgstr[0] "Nhấp vào 'Tiếp tục' để tắt Nguồn dữ liệu sau."
-
-#: data_sources.php
-msgid "Click 'Continue' to enable the following Data Source."
-msgid_plural "Click 'Continue' to enable all following Data Sources."
-msgstr[0] "Nhấp vào 'Tiếp tục' để bật Nguồn dữ liệu sau."
-
-#: data_sources.php
-msgid "Click 'Continue' to re-apply the suggested name to the following Data Source."
-msgid_plural "Click 'Continue' to re-apply the suggested names to all following Data Sources."
-msgstr[0] "Nhấp vào 'Tiếp tục' để áp dụng lại tên được đề xuất cho Nguồn dữ liệu sau."
-
-#: data_sources.php
-msgid "Custom Data"
-msgstr "Dữ liệu Tuỳ chỉnh"
-
-#: data_sources.php data_templates.php
-#, php-format
-msgid "Custom Data [data input: %s]"
-msgstr "Dữ liệu tùy chỉnh [nhập dữ liệu: %s]"
-
-#: data_sources.php
-msgid "Damaged Data Source Name"
-msgstr "Tên nguồn dữ liệu"
-
-#: data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "Nguồn dữ liệu"
-
-#: data_sources.php
-msgid "Data Source Debug"
-msgstr "Gỡ lỗi nguồn dữ liệu"
-
-#: data_sources.php
-msgid "Data Source Fields"
-msgstr "Trường nguồn dữ liệu"
-
-#: data_sources.php
-#, php-format
-msgid "Data Source Item %s"
-msgstr "Mục nguồn dữ liệu %s"
-
-#: data_sources.php
-msgid "Data Source Item Fields"
-msgstr "Trường mục dữ liệu nguồn"
-
-#: data_sources.php
-msgid "Data Source Name"
-msgstr "Tên nguồn dữ liệu"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php
-msgid "Data Sources"
-msgstr "Nguồn dữ liệu"
-
-#: data_sources.php
-#, php-format
-msgid "Data Sources [ %s ]"
-msgstr "Nguồn dữ liệu [ %s]"
-
-#: data_sources.php
-msgid "Data Sources [ All Devices ]"
-msgstr "Nguồn dữ liệu [ Tất cả thiết bị ]"
-
-#: data_sources.php
-msgid "Data Sources [ Non Device Based ]"
-msgstr "Nguồn dữ liệu [Không có thiết bị]"
-
-#: data_sources.php
-#, php-format
-msgid "Data Template Selection [edit: %s]"
-msgstr "Lựa chọn mẫu dữ liệu [chỉnh sửa: %s]"
-
-#: data_sources.php
-msgid "Data Template Selection [new]"
-msgstr "Lựa chọn mẫu dữ liệu [mới]"
-
-#: data_sources.php data_templates.php
-msgid "Deletable"
-msgstr "Xóa"
-
-#: data_sources.php
-msgid "Delete Data Source"
-msgid_plural "Delete Data Sources"
-msgstr[0] "Xóa nguồn dữ liệu"
-
-#: data_sources.php
-msgid "Delete all <strong>Graph Items</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graph Items</strong> that reference these Data Sources."
-msgstr[0] "Xóa tất cả các <strong>Mục đồ thị</strong> tham chiếu Nguồn dữ liệu này."
-
-#: data_sources.php
-msgid "Delete all <strong>Graphs</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sources."
-msgstr[0] "Xóa tất cả các <strong>đồ thị</strong> tham chiếu Nguồn dữ liệu này."
-
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-msgid "Device"
-msgstr "Thiết bị"
-
-#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "Vô hiệu hóa"
-
-#: data_sources.php
-msgid "Disable Data Source"
-msgid_plural "Disable Data Sources"
-msgstr[0] "Vô hiệu hóa nguồn dữ liệu"
-
-#: data_sources.php
-msgid "Disable Data Source."
-msgstr "Vô hiệu hóa nguồn dữ liệu."
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disabled"
-msgstr "Vô hiệu hóa"
-
-#: data_sources.php
-msgid "Edit Data Template."
-msgstr "Chỉnh sửa mẫu dữ liệu."
-
-#: data_sources.php graphs.php
-msgid "Edit Device."
-msgstr "Chỉnh sửa thiết bị."
-
-#: data_sources.php
-#, php-format
-msgid "Edit Graph: '%s'."
-msgstr "Chỉnh sửa Đồ thị: '%s'."
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "Bật"
-
-#: data_sources.php
-msgid "Enable Data Source"
-msgid_plural "Enable Data Sources"
-msgstr[0] "Kích hoạt nguồn dữ liệu"
-
-#: data_sources.php
-msgid "Enable Data Source."
-msgstr "Kích hoạt nguồn dữ liệu."
-
-#: data_sources.php data_templates.php include/global_form.php
-msgid "External"
-msgstr "Bên ngoài"
-
-#: data_sources.php
-msgid "If this Data Source is no longer in use by Graphs, it can be Deleted."
-msgstr "Nếu Nguồn dữ liệu này không được sử dụng bởi Đồ thị, nó có thể bị xóa."
-
-#: data_sources.php
-msgid "Leave the <strong>Graph</strong> untouched."
-msgid_plural "Leave all <strong>Graphs</strong> untouched."
-msgstr[0] "Để <strong>đồ thị</strong> không bị ảnh hưởng."
-
-#: data_sources.php data_templates.php lib/import.php
-msgid "New"
-msgstr "Mới"
-
-#: data_sources.php
-msgid "New Device:"
-msgstr "Thiết bị mới:"
-
-#: data_sources.php
-msgid "No Aggregates"
-msgstr "Không có tổng hợp nào"
-
-#: data_sources.php
-msgid "No Data Sources Found"
-msgstr "Không tìm thấy nguồn dữ liệu"
-
-#: data_sources.php
-msgid "No Graphs"
-msgstr "Đồ thị"
-
-#: data_sources.php data_templates.php
-msgid "No Input Fields for the Selected Data Input Source"
-msgstr "Không có trường đầu vào cho nguồn đầu vào dữ liệu được chọn"
-
-#: data_sources.php graphs.php
-msgid "Note that this query may take some time to run."
-msgstr "Lưu ý rằng truy vấn này có thể mất một chút thời gian để chạy."
-
-#: data_sources.php
-msgid "Nothing Entered"
-msgstr "Không có gì được nhập"
-
-#: data_sources.php graphs.php
-msgid "Orphaned"
-msgstr "Mồ côi"
-
-#: data_sources.php include/global_settings.php
-msgid "Poller Interval"
-msgstr "Khoảng thời gian đẩy"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Hồ sơ"
-
-#: data_sources.php
-msgid "RRDtool Tune Info"
-msgstr "Thông tin điều chỉnh RRDtool"
-
-#: data_sources.php graphs.php
-msgid "Reapply Suggested Names"
-msgstr "Tên được đề xuất lại"
-
-#: data_sources.php
-msgid "Reapply Suggested Naming to Data Source"
-msgid_plural "Reapply Suggested Naming to Data Sources"
-msgstr[0] "Áp dụng lại việc đặt tên cho nguồn dữ liệu"
-
-#: data_sources.php
-msgid "Selected Data Template"
-msgstr "Mẫu dữ liệu đã chọn"
-
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-msgid "Status"
-msgstr "Trạng thái"
-
-#: data_sources.php
-msgid "Supplemental Data Template Data"
-msgstr "Dữ liệu bổ sung Dữ liệu mẫu"
-
-#: data_sources.php user_admin.php user_group_admin.php
-msgid "Template Name"
-msgstr "Tên mẫu"
-
-#: data_sources.php
-msgid "The Data Template that this Data Source was based upon."
-msgstr "Mẫu dữ liệu mà Nguồn dữ liệu này dựa trên."
-
-#: data_sources.php
-msgid "The following graph is using these data sources:"
-msgid_plural "The following graphs are using these data sources:"
-msgstr[0] "Biểu đồ sau đang sử dụng các nguồn dữ liệu này:"
-
-#: data_sources.php
-msgid "The frequency that data is collected for this Data Source."
-msgstr "Tần suất mà dữ liệu được thu thập cho Nguồn dữ liệu này."
-
-#: data_sources.php
-msgid "The internal database ID for this Data Source. Useful when performing automation or debugging."
-msgstr "ID cơ sở dữ liệu nội bộ cho Nguồn dữ liệu này. Hữu ích khi thực hiện tự động hóa hoặc gỡ lỗi."
-
-#: data_sources.php
-msgid "The name given to this data template.  Please note that you may only change Graph Templates to a 100%$ compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "Tên được đặt cho mẫu dữ liệu này. Xin lưu ý rằng bạn chỉ có thể thay đổi Mẫu biểu đồ thành Mẫu biểu đồ tương thích 100% $, có nghĩa là nó bao gồm Nguồn dữ liệu giống hệt nhau."
-
-#: data_sources.php
-msgid "The name of this Data Source. Generally programmatically generated from the Data Template definition."
-msgstr "Tên của nguồn dữ liệu này. Thường được lập trình tạo từ định nghĩa Mẫu dữ liệu."
-
-#: data_sources.php
-msgid "The number of Graphs and Aggregate Graphs that are using the Data Source."
-msgstr "Số lượng Biểu đồ và Biểu đồ tổng hợp đang sử dụng Nguồn dữ liệu này."
-
-#: data_sources.php
-msgid "Turn Off Data Source Debug Mode."
-msgstr "Tắt chế độ gỡ lỗi nguồn dữ liệu."
-
-#: data_sources.php
-msgid "Turn Off Data Source Info Mode."
-msgstr "Tắt chế độ thông tin nguồn dữ liệu."
-
-#: data_sources.php
-msgid "Turn On Data Source Debug Mode."
-msgstr "Bật chế độ gỡ lỗi nguồn dữ liệu."
-
-#: data_sources.php
-msgid "Turn On Data Source Info Mode."
-msgstr "Bật chế độ thông tin nguồn dữ liệu."
-
-#: data_sources.php
-msgid "Whether or not data will be collected for this Data Source. Controlled at the Data Template level."
-msgstr "Dữ liệu sẽ được thu thập cho Nguồn dữ liệu này hay không. Được kiểm soát ở cấp Mẫu dữ liệu."
-
-#: data_templates.php
-msgid "After you uncheck this checkbox and then Save the Data Template, any existing Data Sources based on this Data Template will lose their Custom Data.  This can result in broken Data Collection and Graphs"
-msgstr "Sau khi bạn bỏ chọn hộp kiểm này và sau đó Lưu Mẫu dữ liệu, bất kỳ Nguồn dữ liệu hiện có nào dựa trên Mẫu dữ liệu này sẽ mất Dữ liệu tùy chỉnh của chúng. Điều này có thể dẫn đến việc Thu thập dữ liệu và Đồ thị bị hỏng"
-
-#: data_templates.php
-msgid "Change Data Source Profile"
-msgstr "Thay đổi hồ sơ nguồn dữ liệu"
-
-#: data_templates.php
-msgid "Change Profile"
-msgstr "Thay đổi hồ sơ"
-
-#: data_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Data Source creation."
-msgstr "Chọn hộp kiểm này nếu bạn muốn cho phép người dùng ghi đè giá trị bên phải trong khi tạo Nguồn dữ liệu."
-
-#: data_templates.php
-msgid "Click 'Continue' to change the default Data Source Profile for the following Data Template(s)."
-msgstr "Nhấp vào 'Tiếp tục' để thay đổi Cấu hình nguồn dữ liệu mặc định cho (các) Mẫu dữ liệu sau."
-
-#: data_templates.php
-msgid "Click 'Continue' to delete the following Data Template(s).  Any data sources attached to these templates will become individual Data Source(s) and all Templating benefits will be removed."
-msgstr "Nhấp vào 'Tiếp tục' để xóa (các) Mẫu dữ liệu sau. Bất kỳ nguồn dữ liệu nào được đính kèm với các mẫu này sẽ trở thành (các) Nguồn dữ liệu riêng lẻ và tất cả các lợi ích Tạo khuôn sẽ bị xóa."
-
-#: data_templates.php
-msgid "Click 'Continue' to duplicate the following Data Template(s). You can optionally change the title format for the new Data Template(s)."
-msgstr "Nhấp vào 'Tiếp tục' để nhân đôi (các) Mẫu dữ liệu sau. Bạn có thể tùy ý thay đổi định dạng tiêu đề cho (các) Mẫu dữ liệu mới."
-
-#: data_templates.php
-msgid "Custom Data Warning Message"
-msgstr "Thông báo cảnh báo dữ liệu tùy chỉnh"
-
-#: data_templates.php
-#, php-format
-msgid "Data Source Item [%s]"
-msgstr "Mục nguồn dữ liệu [ %s]"
-
-#: data_templates.php
-msgid "Data Sources Using"
-msgstr "Nguồn dữ liệu sử dụng"
-
-#: data_templates.php
-msgid "Data Sources based on Inactive Data Templates will not be updated when the poller runs."
-msgstr "Nguồn dữ liệu dựa trên Mẫu dữ liệu không hoạt động sẽ không được cập nhật khi trình đẩy chạy."
-
-#: data_templates.php
-msgid "Data Template Name"
-msgstr "Tên mẫu dữ liệu"
-
-#: data_templates.php include/global_arrays.php
-msgid "Data Templates"
-msgstr "Mẫu dữ liệu"
-
-#: data_templates.php
-#, php-format
-msgid "Data Templates [edit: %s]"
-msgstr "Mẫu dữ liệu [chỉnh sửa: %s]"
-
-#: data_templates.php
-msgid "Data Templates [new]"
-msgstr "Mẫu dữ liệu [mới]"
-
-#: data_templates.php
-msgid "Data Templates in use cannot be modified"
-msgstr "Mẫu dữ liệu đang sử dụng không thể được sửa đổi"
-
-#: data_templates.php
-msgid "Data Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Data Source."
-msgstr "Mẫu dữ liệu đang sử dụng không thể bị xóa. Đang sử dụng được định nghĩa là được tham chiếu bởi Nguồn dữ liệu."
-
-#: data_templates.php
-msgid "Delete Data Template(s)"
-msgstr "Xóa (các) mẫu dữ liệu"
-
-#: data_templates.php graphs.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Bản sao"
-
-#: data_templates.php
-msgid "Duplicate Data Template(s)"
-msgstr "Mẫu dữ liệu trùng lặp"
-
-#: data_templates.php
-msgid "Edit Data Input Method."
-msgstr "Chỉnh sửa phương thức nhập dữ liệu."
-
-#: data_templates.php
-#, php-format
-msgid "Field \"%s\" is missing an Output Field"
-msgstr "Trường \"%s\" thiếu Trường đầu ra"
-
-#: data_templates.php
-msgid "Has Data Sources"
-msgstr "Có nguồn dữ liệu"
-
-#: data_templates.php
-msgid "Input Method"
-msgstr "Phương pháp nhập"
-
-#: data_templates.php
-msgid "NOTE: This change only will affect future Data Sources and does not alter existing Data Sources."
-msgstr "LƯU Ý: Thay đổi này sẽ chỉ ảnh hưởng đến Nguồn dữ liệu trong tương lai và không làm thay đổi Nguồn dữ liệu hiện tại."
-
-#: data_templates.php
-msgid "New Data Source Profile"
-msgstr "Hồ sơ nguồn dữ liệu mới"
-
-#: data_templates.php
-msgid "No Data Templates Found"
-msgstr "Không tìm thấy mẫu dữ liệu"
-
-#: data_templates.php
-msgid "Profile Name"
-msgstr "Tên quyền"
-
-#: data_templates.php
-msgid "The default Data Source Profile for this Data Template."
-msgstr "Hồ sơ nguồn dữ liệu mặc định cho mẫu dữ liệu này."
-
-#: data_templates.php
-msgid "The internal database ID for this Data Template.  Useful when performing automation or debugging."
-msgstr "ID cơ sở dữ liệu nội bộ cho Mẫu dữ liệu này. Hữu ích khi thực hiện tự động hóa hoặc gỡ lỗi."
-
-#: data_templates.php
-msgid "The method that is used to place Data into the Data Source RRDfile."
-msgstr "Phương thức được sử dụng để đặt Dữ liệu vào RRDfile Nguồn dữ liệu."
-
-#: data_templates.php
-msgid "The name of this Data Template."
-msgstr "Tên của Mẫu dữ liệu này."
-
-#: data_templates.php
-msgid "The number of Data Sources using this Data Template."
-msgstr "Số lượng Nguồn dữ liệu sử dụng Mẫu dữ liệu này."
-
-#: data_templates.php
-msgid "This field is always templated."
-msgstr "Lĩnh vực này luôn được templated."
-
-#: data_templates.php
-msgid "This value is disabled due to it being derived from the Device and read only."
-msgstr "Giá trị này bị vô hiệu hóa do nó được lấy từ Thiết bị và chỉ đọc."
-
-#: data_templates.php
-msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
-msgstr "Giá trị này bị vô hiệu hóa do nó có giá trị được lấy từ thiết bị hoặc đối tượng Truy vấn dữ liệu đặc biệt theo dõi các liên kết Truy vấn dữ liệu dữ liệu quan trọng."
-
-#: data_templates.php
-msgid "Title Format:"
-msgstr "Định dạng tiêu đề:"
-
-#: data_templates.php
-msgid "Value will be derived from the Device if this field is left empty."
-msgstr "Giá trị sẽ được lấy từ thiết bị nếu trường này bị bỏ trống."
-
-#: data_templates.php
-msgid "WARNING: Data Loss can Occur"
-msgstr "CẢNH BÁO: Có thể xảy ra mất dữ liệu"
-
-#: data_templates.php
-msgid "template_title"
-msgstr "Tiêu đề mẫu"
-
 #: graph.php
 msgid "CSV Export"
 msgstr "Xuất CSV"
@@ -1861,8 +916,20 @@ msgid "Graph Utility View"
 msgstr "Chế độ xem tiện ích"
 
 #: graph.php
+msgid "Not Checked"
+msgstr "Không kiểm tra"
+
+#: graph.php
+msgid "RRDtool Command:"
+msgstr "Lệnh RRDtool:"
+
+#: graph.php
 msgid "RRDtool Graph Syntax"
 msgstr "Cú pháp đồ thị RRDtool"
+
+#: graph.php
+msgid "RRDtool Says:"
+msgstr "RRDtool nói:"
 
 #: graph.php
 msgid "The Graph you requested does not exist."
@@ -1889,18 +956,26 @@ msgstr " Vài giây còn lại."
 msgid "%d seconds left."
 msgstr "%d giây còn lại."
 
+#: graph_realtime.php lib/html_graph.php
+msgid "Interval"
+msgstr "Interval"
+
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
 msgstr "Vẽ đồ thị theo thời gian thực của Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig tree.php
+#: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr "Quyền bị từ chối"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
 msgstr "Thời gian thực đã bị vô hiệu hóa bởi quản trị viên của bạn."
+
+#: graph_realtime.php graph_view.php lib/spikekill.php
+msgid "Size"
+msgstr "Kích thước"
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
@@ -1918,6 +993,10 @@ msgstr "Kadupul Poller chưa chạy."
 msgid "Thumbnails"
 msgstr "Ảnh thu nhỏ"
 
+#: graph_realtime.php graph_view.php lib/html_reports.php
+msgid "Timespan"
+msgstr "Thời gian"
+
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Trung bình:"
@@ -1925,15 +1004,6 @@ msgstr "Trung bình:"
 #: graph_templates_items.php graphs_items.php
 msgid "Cur:"
 msgstr "Hiện tại:"
-
-#: graph_templates_items.php
-msgid "Data Template Filter"
-msgstr "Mục mẫu dữ liệu"
-
-#: graph_templates_items.php
-#, php-format
-msgid "Graph Template Items [edit graph: %s]"
-msgstr "Mục mẫu biểu đồ [chỉnh sửa biểu đồ: %s]"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Max:"
@@ -1943,14 +1013,6 @@ msgstr "Tối đa:"
 msgid "Min:"
 msgstr "Tối thiểu:"
 
-#: graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates_items.php
-msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
-msgstr "Bộ lọc này sẽ giới hạn Nguồn dữ liệu hiển thị trong menu thả xuống Nguồn dữ liệu."
-
 #: graph_view.php
 msgid "Add Selected Graphs to Report"
 msgstr "Thêm đồ thị được chọn vào báo cáo"
@@ -1959,16 +1021,50 @@ msgstr "Thêm đồ thị được chọn vào báo cáo"
 msgid "Add to a Report"
 msgstr "Thêm vào báo cáo"
 
+#: graph_view.php
+msgid "Align"
+msgstr "Căn chỉnh"
+
 #: graph_view.php lib/html.php lib/html_graph.php lib/html_tree.php
 msgid "All Graphs & Templates"
 msgstr "Tất cả đồ thị và mẫu"
+
+#: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php
+msgid "Cancel"
+msgstr "Hủy"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Clear"
+msgstr "Xóa"
+
+#: graph_view.php lib/html_graph.php lib/html_tree.php
+msgid "Clear Filters"
+msgstr "Xóa bộ lọc"
+
+#: graph_view.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
+msgid "Default"
+msgstr "Mặc định"
+
+#: graph_view.php include/global_arrays.php lib/api_automation.php
+#: lib/functions.php lib/html.php lib/html_reports.php
+msgid "Device"
+msgstr "Thiết bị"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Go"
+msgstr "Đi"
 
 #: graph_view.php
 msgid "Graph List View Filters"
 msgstr "Danh sách đồ thị Xem bộ lọc"
 
-#: graph_view.php graphs.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: graph_view.php include/global_form.php lib/html_reports.php
 msgid "Graph Name"
 msgstr "Tên đồ thị"
 
@@ -1976,10 +1072,10 @@ msgstr "Tên đồ thị"
 msgid "Graph Preview Filters"
 msgstr "Bộ lọc xem trước đồ thị"
 
-#: graph_view.php include/global_arrays.php lib/graphs.php lib/html.php
+#: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php
-msgid "Not Templated"
-msgstr "Không khuôn mẫu"
+msgid "Graphs"
+msgstr "Đồ thị"
 
 #: graph_view.php lib/html.php
 msgid "Ok"
@@ -1993,23 +1089,42 @@ msgstr "Chế độ xem trước"
 msgid "Report"
 msgstr "Báo cáo"
 
+#: graph_view.php lib/html_reports.php
+msgid "Report Name"
+msgstr "Tên báo cáo"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Search"
+msgstr "Tìm kiếm"
+
 #: graph_view.php
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Chọn Báo cáo để thêm Đồ thị đã chọn vào."
 
-#: graph_view.php graphs.php
+#: graph_view.php lib/html_graph.php
+msgid "Set/Refresh Filters"
+msgstr "Đặt / Làm mới Bộ lọc"
+
+#: graph_view.php
 msgid "Source Name"
 msgstr "Tên Nguồn"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "Source Type"
 msgstr "Loại nguồn"
 
-#: graph_view.php graphs.php
+#: graph_view.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+msgid "Template"
+msgstr "Mẫu"
+
+#: graph_view.php
 msgid "The Graph Template or Data Query that this Graph was based upon."
 msgstr "Mẫu biểu đồ hoặc Truy vấn dữ liệu mà Biểu đồ này dựa trên."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The Title of this Graph.  Generally programmatically generated from the Graph Template definition or Suggested Naming rules.  The max length of the Title is controlled under Settings->Visual."
 msgstr "Tiêu đề của đồ thị này. Thường được lập trình tạo từ định nghĩa Mẫu biểu đồ hoặc quy tắc Đặt tên được đề xuất. Độ dài tối đa của Tiêu đề được kiểm soát trong Cài đặt-> Trực quan."
 
@@ -2017,11 +1132,11 @@ msgstr "Tiêu đề của đồ thị này. Thường được lập trình tạ
 msgid "The device for this Graph."
 msgstr "Thiết bị cho Biểu đồ này."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The size of this Graph when not in Preview mode."
 msgstr "Kích thước của đồ thị này khi không ở chế độ Xem trước."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The underlying source that this Graph was based upon."
 msgstr "Nguồn cơ bản mà đồ thị này dựa trên."
 
@@ -2104,418 +1219,6 @@ msgstr "Tổng số hàng"
 #: graph_xport.php
 msgid "Vertical Label"
 msgstr "Nhãn dọc"
-
-#: graphs.php
-msgid "<graph_title> (1)"
-msgstr "<graph_title> (1)"
-
-#: graphs.php
-msgid "<graph_title> Template"
-msgstr "<graph_title> Bản mẫu"
-
-#: graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "Đầu vào mục đồ thị chứa giá trị không hợp lệ."
-
-#: graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "Không thể xác nhận việc tạo đồ thị tổng hợp. Hãy xem lại cài đặt đồ thị trước khi thử lại."
-
-#: graphs.php
-msgid "Apply Automation Rules"
-msgstr "Áp dụng quy tắc tự động hóa"
-
-#: graphs.php include/global_arrays.php
-msgid "Change Graph Template"
-msgstr "Thay đổi mẫu biểu đồ"
-
-#: graphs.php
-msgid "Change Graph(s) Associated Device"
-msgstr "Thay đổi đồ thị liên kết"
-
-#: graphs.php
-msgid "Choose a Graph Template and click 'Continue' to change the Graph Template for the following Graph(s). Please note that only compatible Graph Templates will be displayed.  Compatible is identified by those having identical Data Sources."
-msgstr "Chọn Mẫu biểu đồ và nhấp vào 'Tiếp tục' để thay đổi Mẫu biểu đồ cho (các) biểu đồ sau. Xin lưu ý rằng chỉ các Mẫu biểu đồ tương thích sẽ được hiển thị. Tương thích được xác định bởi những người có Nguồn dữ liệu giống hệt nhau."
-
-#: graphs.php
-#, php-format
-msgid "Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "Chọn một Mẫu đồ thị để áp dụng cho Đồ thị này. Xin lưu ý rằng bạn chỉ có thể chuyển đổi sang một Mẫu đồ thị tương thích 100%%, nghĩa là mẫu đó bao gồm các Nguồn dữ liệu giống hệt nhau."
-
-#: graphs.php
-msgid "Choose a new Device for these Graph(s) and click 'Continue'."
-msgstr "Chọn một Thiết bị mới cho (các) Đồ thị này và nhấp vào 'Tiếp tục'."
-
-#: graphs.php
-msgid "Choose the Device that this Graph belongs to."
-msgstr "Chọn thiết bị mà đồ thị này thuộc về."
-
-#: graphs.php
-msgid "Click 'Continue' to apply Automation Rules to the following Graphs."
-msgstr "Nhấp vào 'Tiếp tục' để áp dụng Quy tắc tự động hóa cho các biểu đồ sau."
-
-#: graphs.php
-msgid "Click 'Continue' to convert the following Graph(s) into Graph Template(s).  You can optionally change the title format for the new Graph Template(s)."
-msgstr "Nhấp vào 'Tiếp tục' để chuyển đổi (các) Biểu đồ sau thành (các) Biểu đồ. Bạn có thể tùy ý thay đổi định dạng tiêu đề cho (các) Mẫu biểu đồ mới."
-
-#: graphs.php
-msgid "Click 'Continue' to create an Aggregate Graph from the selected Graph(s)."
-msgstr "Nhấp vào 'Tiếp tục' để tạo Biểu đồ Tổng hợp từ (các) Biểu đồ đã chọn."
-
-#: graphs.php
-msgid "Click 'Continue' to delete the following Graph(s).  Note that if you choose to Delete Data Sources, only those Data Sources not in use elsewhere will also be Deleted."
-msgstr "Nhấp vào 'Tiếp tục' để xóa (các) Biểu đồ sau. Lưu ý rằng nếu bạn chọn Xóa Nguồn dữ liệu, chỉ những Nguồn dữ liệu không sử dụng ở nơi khác cũng sẽ bị xóa."
-
-#: graphs.php
-msgid "Click 'Continue' to duplicate the following Graph(s). You can optionally change the title format for the new Graph(s)."
-msgstr "Nhấp vào 'Tiếp tục' để nhân đôi (các) Biểu đồ sau. Bạn có thể tùy ý thay đổi định dạng tiêu đề cho (các) Biểu đồ mới."
-
-#: graphs.php
-msgid "Click 'Continue' to place the following Graph(s) under the Tree Branch selected below."
-msgstr "Nhấp vào 'Tiếp tục' để đặt (các) Biểu đồ sau bên dưới Nhánh cây được chọn bên dưới."
-
-#: graphs.php
-msgid "Click 'Continue' to re-apply suggested naming to the following Graph(s)."
-msgstr "Nhấp vào 'Tiếp tục' để áp dụng lại cách đặt tên được đề xuất cho (các) Biểu đồ sau."
-
-#: graphs.php
-msgid "Convert to Graph Template"
-msgstr "Chuyển đổi sang mẫu biểu đồ"
-
-#: graphs.php
-msgid "Create Aggregate Graph"
-msgstr "Tạo đồ thị tổng hợp"
-
-#: graphs.php
-msgid "Create Aggregate from Template"
-msgstr "Tạo tổng hợp từ mẫu"
-
-#: graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "Biểu đồ đã tạo: %s"
-
-#: graphs.php
-msgid "Delete all Data Source(s) referenced by these Graph(s) that are not in use elsewhere."
-msgstr "Xóa tất cả (các) Nguồn dữ liệu được tham chiếu bởi (các) Biểu đồ không được sử dụng ở nơi khác."
-
-#: graphs.php
-msgid "Destination Branch"
-msgstr "Chi nhánh đích"
-
-#: graphs.php
-msgid "Duplicate Graph(s)"
-msgstr "Đồ thị trùng lặp"
-
-#: graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "LRI: Không có nguồn dữ liệu liên quan. Kiểm tra mẫu"
-
-#: graphs.php
-#, php-format
-msgid "Edit Data Source: '%s'."
-msgstr "Chỉnh sửa Nguồn dữ liệu: '%s'."
-
-#: graphs.php
-msgid "Edit Graph Template."
-msgstr "Chỉnh sửa mẫu biểu đồ."
-
-#: graphs.php
-msgid "Empty Graph"
-msgstr "Đồ thị trống"
-
-#: graphs.php
-msgid "Graph Fields"
-msgstr "Trường đồ thị"
-
-#: graphs.php
-msgid "Graph Item Fields"
-msgstr "Trường mục đồ thị"
-
-#: graphs.php
-#, php-format
-msgid "Graph Items [edit: %s]"
-msgstr "Mục đồ thị [chỉnh sửa: %s]"
-
-#: graphs.php
-msgid "Graph Items [new]"
-msgstr "Mục đồ thị [mới]"
-
-#: graphs.php
-#, php-format
-msgid "Graph Management [ %s ]"
-msgstr "Quản lý đồ thị [ %s ]"
-
-#: graphs.php
-msgid "Graph Management [ All Devices ]"
-msgstr "Đồ thị mới cho [Tất cả thiết bị]"
-
-#: graphs.php
-msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr "[Danh sách biểu đồ tùy chỉnh được áp dụng - Bộ lọc TỪ danh sách]"
-
-#: graphs.php
-msgid "Graph Management [ Non Device Based ]"
-msgstr "Quản lý đồ thị [ Không theo thiết bị ]"
-
-#: graphs.php
-msgid "Graph Source"
-msgstr "Biểu đồ, nguồn dữ liệu"
-
-#: graphs.php include/global_arrays.php include/global_form.php
-#: lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Mẫu biểu đồ"
-
-#: graphs.php
-#, php-format
-msgid "Graph [edit: %s]"
-msgstr "Biểu đồ [chỉnh sửa: %s]"
-
-#: graphs.php
-msgid "Graph [new]"
-msgstr "Biểu đồ [mới]"
-
-#: graphs.php
-msgid "Graph access denied"
-msgstr "Truy cập đồ thị bị từ chối"
-
-#: graphs.php
-msgid "Leave the Data Source(s) untouched."
-msgstr "Giữ nguyên (các) Nguồn dữ liệu."
-
-#: graphs.php
-msgid "Lock Graph."
-msgstr "Đồ thị khóa."
-
-#: graphs.php include/global_arrays.php
-msgid "New Device"
-msgstr "Thiết bị mới"
-
-#: graphs.php graphs_new.php
-msgid "New Graph Template"
-msgstr "Mẫu biểu đồ mới"
-
-#: graphs.php
-msgid "Non Templated"
-msgstr "Không khuôn mẫu"
-
-#: graphs.php
-msgid "Please confirm"
-msgstr "Vui lòng xác nhận"
-
-#: graphs.php
-msgid "Press 'Return' to return and select different Graphs."
-msgstr "Nhấn 'Return' để quay lại và chọn các Đồ thị khác nhau."
-
-#: graphs.php
-msgid "Reapply Suggested Naming to Graph(s)"
-msgstr "Đặt lại đề xuất Đặt tên cho đồ thị"
-
-#: graphs.php
-msgid "Select the Aggregate Template to use and press 'Continue' to create your Aggregate Graph.  Otherwise press 'Cancel' to return."
-msgstr "Chọn Mẫu tổng hợp để sử dụng và nhấn 'Tiếp tục' để tạo Biểu đồ tổng hợp của bạn. Nếu không, nhấn 'Hủy' để quay lại."
-
-#: graphs.php
-msgid "Selected Graph Template"
-msgstr "Mẫu đồ thị đã chọn"
-
-#: graphs.php
-msgid "Supplemental Graph Template Data"
-msgstr "Dữ liệu mẫu biểu đồ bổ sung"
-
-#: graphs.php
-msgid "The following Data Source(s) are in use by these Graph(s)."
-msgstr "Các nguồn dữ liệu sau đây được sử dụng bởi (các) biểu đồ này."
-
-#: graphs.php
-msgid "The following Data Sources are in use by these Graphs:"
-msgstr "Các nguồn dữ liệu sau đây được sử dụng bởi các biểu đồ này:"
-
-#: graphs.php
-msgid "The internal database ID for this Graph.  Useful when performing automation or debugging."
-msgstr "ID cơ sở dữ liệu nội bộ cho biểu đồ này. Hữu ích khi thực hiện tự động hóa hoặc gỡ lỗi."
-
-#: graphs.php
-msgid "The selected Device is not available."
-msgstr "Thiết bị đã chọn không khả dụng."
-
-#: graphs.php
-msgid "The selected Tree is not available."
-msgstr "Cây đã chọn không khả dụng."
-
-#: graphs.php
-msgid "There are presently no Aggregate Templates defined for this Graph Template.  Please either first create an Aggregate Template for the selected Graphs' Graph Template and try again, or simply create an un-templated Aggregate Graph."
-msgstr "Hiện tại không có Mẫu tổng hợp nào được xác định cho Mẫu biểu đồ này. Trước tiên, vui lòng tạo Mẫu tổng hợp cho Mẫu biểu đồ đồ thị đã chọn và thử lại hoặc chỉ đơn giản là tạo một biểu đồ tổng hợp chưa được tạo mẫu."
-
-#: graphs.php
-msgid "Title Format"
-msgstr "Định dạng tiêu đề"
-
-#: graphs.php
-msgid "Turn Off Graph Debug Mode."
-msgstr "Tắt chế độ gỡ lỗi đồ thị."
-
-#: graphs.php
-msgid "Turn On Graph Debug Mode."
-msgstr "Bật chế độ gỡ lỗi đồ thị."
-
-#: graphs.php
-msgid "Unlock Graph."
-msgstr "Mở khóa đồ thị."
-
-#: graphs_items.php
-msgid "Choose the Data Source to associate with this Graph Item."
-msgstr "Chọn Nguồn dữ liệu để liên kết với Mục đồ thị này."
-
-#: graphs_items.php
-#, php-format
-msgid "Data Sources [%s]"
-msgstr "Nguồn dữ liệu [ %s]"
-
-#: graphs_items.php
-msgid "Data Sources [No Device]"
-msgstr "Nguồn dữ liệu [Không có thiết bị]"
-
-#: graphs_items.php include/global_arrays.php include/global_form.php
-msgid "Data Template"
-msgstr "Mẫu dữ liệu"
-
-#: graphs_items.php
-#, php-format
-msgid "Graph Items [graph: %s]"
-msgstr "Mục đồ thị [đồ thị: %s]"
-
-#: graphs_new.php
-msgid "(Select a graph type to create)"
-msgstr "(Chọn một loại biểu đồ để tạo)"
-
-#: graphs_new.php include/global_arrays.php lib/html_form.php tree.php
-msgid "Create"
-msgstr "Tạo"
-
-#: graphs_new.php
-msgid "Create New Device"
-msgstr "Tạo thiết bị mới"
-
-#: graphs_new.php
-#, php-format
-msgid "Data Query [%s]"
-msgstr "Truy vấn dữ liệu [ %s]"
-
-#: graphs_new.php
-msgid "Default Settings Saved"
-msgstr "Cài đặt mặc định đã lưu"
-
-#: graphs_new.php
-msgid "Edit this Device"
-msgstr "Chỉnh sửa thiết bị này"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'"
-msgstr "Lỗi phân tích cú pháp tệp XML tài nguyên truy vấn dữ liệu cho Truy vấn dữ liệu '%s' với id '%s'"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'.  Field Name '%s' missing a 'direction' attribute"
-msgstr "Lỗi phân tích cú pháp tệp XML tài nguyên Truy vấn dữ liệu cho Truy vấn dữ liệu '%s' có id '%s'. Tên trường '%s' thiếu thuộc tính 'direction'"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id of '%s'"
-msgstr "Lỗi phân tích cú pháp tệp XML tài nguyên truy vấn dữ liệu cho Truy vấn dữ liệu '%s' với id '%s'"
-
-#: graphs_new.php
-msgid "Error in Data Query.  This could be due to the following: File Permissions, or a missing or improperly formatted Data Query XML file."
-msgstr "Lỗi trong Truy vấn Dữ liệu. Điều này có thể do các nguyên nhân sau: Quyền đối với Tệp, hoặc tệp XML Truy vấn Dữ liệu bị thiếu hoặc được định dạng không đúng."
-
-#: graphs_new.php lib/html.php
-msgid "Filter Settings Saved"
-msgstr "Cài đặt bộ lọc đã lưu"
-
-#: graphs_new.php
-msgid "From there you can get more information."
-msgstr "Từ đó bạn có thể có thêm thông tin."
-
-#: graphs_new.php include/global_settings.php
-msgid "Graph Template Based"
-msgstr "Dựa trên mẫu đồ thị"
-
-#: graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Tên mẫu biểu đồ"
-
-#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Templates"
-msgstr "Mẫu đồ thị"
-
-#: graphs_new.php
-msgid "Graph Types"
-msgstr "Các loại đồ thị"
-
-#: graphs_new.php
-msgid "Make selection default"
-msgstr "Đặt mặc định lựa chọn"
-
-#: graphs_new.php
-msgid "New Graphs for None Host Type"
-msgstr "Đồ thị mới cho Không có Loại máy chủ"
-
-#: graphs_new.php
-#, php-format
-msgid "New Graphs for [ %s ] (%s %s)"
-msgstr "Đồ thị mới cho [ %s ] (%s %s)"
-
-#: graphs_new.php
-msgid "New Graphs for [ All Devices ]"
-msgstr "Đồ thị mới cho [Tất cả thiết bị]"
-
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php
-msgid "Rows"
-msgstr "Hàng"
-
-#: graphs_new.php
-msgid "Save Filters"
-msgstr "Lưu bộ lọc"
-
-#: graphs_new.php
-msgid "Search Returned no Rows."
-msgstr "Tìm kiếm Trả về không có hàng."
-
-#: graphs_new.php lib/html.php user_admin.php user_group_admin.php
-msgid "Select All"
-msgstr "Chọn tất cả"
-
-#: graphs_new.php lib/html.php
-msgid "Select All Rows"
-msgstr "Chọn tất cả các hàng"
-
-#: graphs_new.php
-msgid "Select a Graph Type to Create"
-msgstr "Chọn một loại biểu đồ để tạo"
-
-#: graphs_new.php
-msgid "Set Default"
-msgstr "Thiết lập mặc định"
-
-#: graphs_new.php
-msgid "The index is disabled due to the Data Query having no associated Graph Templates."
-msgstr "Chỉ mục bị vô hiệu hóa do Truy vấn Dữ liệu không có Mẫu Đồ thị được liên kết."
-
-#: graphs_new.php
-msgid "The requested device is not available."
-msgstr "Thiết bị được yêu cầu không khả dụng."
-
-#: graphs_new.php
-msgid "This Data Query returned 0 rows, perhaps there was a problem executing this Data Query."
-msgstr "Truy vấn dữ liệu này trả về 0 hàng, có lẽ đã xảy ra sự cố khi thực hiện Truy vấn dữ liệu này."
-
-#: graphs_new.php
-msgid "You can run this Data Query in debug mode"
-msgstr "Bạn có thể chạy Truy vấn dữ liệu này trong chế độ gỡ lỗi"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -2803,8 +1506,16 @@ msgid "Aggregate"
 msgstr "cốt liệu"
 
 #: include/global_arrays.php
+msgid "Aggregate Graphs"
+msgstr "Đồ thị tổng hợp"
+
+#: include/global_arrays.php
 msgid "Aggregate Templates"
 msgstr "Mẫu tổng hợp"
+
+#: include/global_arrays.php
+msgid "Aggregates"
+msgstr "Cốt liệu"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -2850,7 +1561,7 @@ msgstr "Tất cả các nguồn dữ liệu tương tự (Bao gồm các bản s
 msgid "All User Settings have been returned to their default values."
 msgstr "Tất cả Cài đặt người dùng đã được trả về giá trị mặc định của họ."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Cho phép"
 
@@ -2961,6 +1672,10 @@ msgid "Center"
 msgstr "Giữa"
 
 #: include/global_arrays.php
+msgid "Change Graph Template"
+msgstr "Thay đổi mẫu biểu đồ"
+
+#: include/global_arrays.php
 msgid "Chinese (China)"
 msgstr "Trung Quốc (Trung Quốc)"
 
@@ -2995,11 +1710,6 @@ msgstr "Màu sắc"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Cấu hình"
-
-#: include/global_arrays.php lib/functions.php lib/html.php user_admin.php
-#: user_group_admin.php
-msgid "Console"
-msgstr "Bảng điều khiển"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -3052,6 +1762,10 @@ msgstr "Đếm tất cả các nguồn dữ liệu tương tự (Không bao gồ
 #: include/global_arrays.php
 msgid "Count of All Similar Data Sources (Include Duplicates)"
 msgstr "Đếm tất cả các nguồn dữ liệu tương tự (Bao gồm các bản sao)"
+
+#: include/global_arrays.php lib/html_form.php
+msgid "Create"
+msgstr "Tạo"
 
 #: include/global_arrays.php
 msgid "Create Graphs from Data Query"
@@ -3165,13 +1879,18 @@ msgstr "Hồ sơ dữ liệu"
 msgid "Data Queries"
 msgstr "Truy vấn dữ liệu"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Data Query Index"
 msgstr "Chỉ mục truy vấn dữ liệu"
 
 #: include/global_arrays.php
 msgid "Data Query not found during Export.  Please run database repair script to identify."
 msgstr "Truy vấn dữ liệu không được tìm thấy trong khi xuất. Vui lòng chạy tập lệnh sửa chữa cơ sở dữ liệu để xác định."
+
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Nguồn dữ liệu"
 
 #: include/global_arrays.php
 msgid "Data Source Item field holds a value the Data Source form would reject."
@@ -3193,6 +1912,14 @@ msgstr "Nguồn dữ liệu không tồn tại."
 msgid "Data Source, Graph"
 msgstr "Nguồn dữ liệu, đồ thị"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Sources"
+msgstr "Nguồn dữ liệu"
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Template"
+msgstr "Mẫu dữ liệu"
+
 #: include/global_arrays.php
 msgid "Data Template Item"
 msgstr "Mục mẫu dữ liệu"
@@ -3204,6 +1931,10 @@ msgstr "Mẫu dữ liệu bao gồm hồ sơ nguồn dữ liệu bị xóa. Vui 
 #: include/global_arrays.php
 msgid "Data Template not found during Export.  Please run database repair script to identify."
 msgstr "Không tìm thấy mẫu dữ liệu trong quá trình xuất. Vui lòng chạy tập lệnh sửa chữa cơ sở dữ liệu để xác định."
+
+#: include/global_arrays.php
+msgid "Data Templates"
+msgstr "Mẫu dữ liệu"
 
 #: include/global_arrays.php
 msgid "Database Related"
@@ -3234,6 +1965,11 @@ msgstr "Tháng 12"
 msgid "December"
 msgstr "Tháng 12"
 
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
+msgid "Delete"
+msgstr "Xóa"
+
 #: include/global_arrays.php
 msgid "Demand"
 msgstr "Yêu cầu"
@@ -3258,10 +1994,19 @@ msgstr "Mẫu thiết bị được cập nhật. Hãy nhớ Đồng bộ hóa M
 msgid "Device Templates"
 msgstr "Mẫu thiết bị"
 
-#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Thiết bị"
+
+#: include/global_arrays.php
+msgid "Disable"
+msgstr "Vô hiệu hóa"
+
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
+#: lib/html_utility.php
+msgid "Disabled"
+msgstr "Vô hiệu hóa"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3270,6 +2015,10 @@ msgstr "Vô hiệu hóa / Hướng dẫn sử dụng"
 #: include/global_arrays.php
 msgid "Discovered Devices"
 msgstr "Thiết bị được phát hiện"
+
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Bản sao"
 
 #: include/global_arrays.php
 msgid "Duration"
@@ -3282,6 +2031,15 @@ msgstr "Tiếng Hà Lan"
 #: include/global_arrays.php
 msgid "East"
 msgstr "Đông"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Enable"
+msgstr "Bật"
+
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+msgid "Enabled"
+msgstr "Bật"
 
 #: include/global_arrays.php
 msgid "Enabled (strict mode)"
@@ -3355,10 +2113,6 @@ msgstr "Xuất mẫu"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "Liên kết bên ngoài"
-
-#: include/global_arrays.php user_admin.php user_group_admin.php
-msgid "External Links"
-msgstr "Liên kết Bên ngoài"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -3469,6 +2223,10 @@ msgstr "Mẫu biểu đồ bao gồm tiền tố GPrint bị xóa. Vui lòng ch�
 #: include/global_arrays.php
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "Không tìm thấy mẫu biểu đồ trong quá trình xuất. Vui lòng chạy tập lệnh sửa chữa cơ sở dữ liệu để xác định."
+
+#: include/global_arrays.php lib/html_tree.php
+msgid "Graph Templates"
+msgstr "Mẫu đồ thị"
 
 #: include/global_arrays.php
 msgid "Graph Trees"
@@ -3894,9 +2652,12 @@ msgid "Networks"
 msgstr "Mạng"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
 msgid "Never"
 msgstr "Không bao giờ"
+
+#: include/global_arrays.php
+msgid "New Device"
+msgstr "Thiết bị mới"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -3939,7 +2700,7 @@ msgstr "Tháng 11"
 msgid "November"
 msgstr "Tháng 11"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Numeric"
 msgstr "Số"
 
@@ -4263,7 +3024,7 @@ msgstr "Hiển thị tiêu đề đồ thị"
 msgid "Show User Help Links"
 msgstr "Hiển thị Liên kết Trợ giúp Người dùng"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Sites"
 msgstr "Các địa điểm"
 
@@ -4368,8 +3129,7 @@ msgstr "Liên quan đến Viễn thông"
 msgid "Template Editor"
 msgstr "Trình chỉnh sửa mẫu"
 
-#: include/global_arrays.php lib/installer.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Giao diện"
 
@@ -4438,6 +3198,10 @@ msgstr "Tổng cộng tất cả các nguồn dữ liệu"
 msgid "Total Similar Data Sources"
 msgstr "Tổng nguồn dữ liệu tương tự"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Tree"
+msgstr "Cây thân gỗ"
+
 #: include/global_arrays.php
 msgid "Tree Mode"
 msgstr "Chế độ cây"
@@ -4450,7 +3214,7 @@ msgstr "Mục quy tắc cây"
 msgid "Tree Rules"
 msgstr "Quy tắc cây"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Cây"
 
@@ -4555,7 +3319,7 @@ msgstr "Sử dụng Oscarotero GetText Handler"
 msgid "Use the PHP GetText Handler"
 msgstr "Sử dụng Trình xử lý GetText PHP"
 
-#: include/global_arrays.php user_domains.php
+#: include/global_arrays.php
 msgid "User Domains"
 msgstr "Tên miền người dùng"
 
@@ -4587,7 +3351,7 @@ msgstr "Tên tài khoản đã được sử dụng."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "Thay đổi tên người dùng không được phép cho mẫu được chỉ định hoặc người dùng khách."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Người dùng"
 
@@ -4918,6 +3682,10 @@ msgid "A description for this data query."
 msgstr "Một mô tả cho truy vấn dữ liệu này."
 
 #: include/global_form.php
+msgid "A more descriptive name for this user, that can include spaces or special characters."
+msgstr "Một tên mô tả nhiều hơn cho người dùng này, có thể bao gồm khoảng trắng hoặc ký tự đặc biệt."
+
+#: include/global_form.php
 msgid "A name for this associated graph."
 msgstr "Một tên cho biểu đồ liên quan này."
 
@@ -5224,7 +3992,6 @@ msgid "Default Timespan"
 msgstr "Thời gian mặc định"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Mô tả"
 
@@ -5232,7 +3999,7 @@ msgstr "Mô tả"
 msgid "Determines if the user account is locked."
 msgstr "Xác định nếu tài khoản người dùng bị khóa."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Xác định xem người dùng có thể đăng nhập không."
 
@@ -5259,6 +4026,10 @@ msgstr "Vẽ vạch kẻ đường là đường kẻ."
 #: include/global_form.php
 msgid "Dynamic Labels (--dynamic-labels)"
 msgstr "Nhãn động (--dynamic-labels)"
+
+#: include/global_form.php
+msgid "Email Address"
+msgstr "Địa chỉ Email"
 
 #: include/global_form.php
 msgid "Enable Rule"
@@ -5354,6 +4125,10 @@ msgstr "Buộc các huyền thoại đến dòng tiếp theo sau mục này."
 msgid "Friendly Name"
 msgstr "Tên thân thiện"
 
+#: include/global_form.php include/global_settings.php
+msgid "Full Name"
+msgstr "Họ và tên"
+
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
 msgstr "Tên máy chủ hoặc địa chỉ IP đủ điều kiện cho thiết bị này."
@@ -5378,6 +4153,10 @@ msgstr "Cài đặt chung"
 msgid "Give this host a meaningful description."
 msgstr "Cung cấp cho chủ nhà này một mô tả có ý nghĩa."
 
+#: include/global_form.php
+msgid "Graph Grouping Style"
+msgstr "Biểu đồ nhóm"
+
 #: include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Graph Item Type"
 msgstr "Loại đồ thị"
@@ -5397,6 +4176,10 @@ msgstr "Định dạng hình ảnh mẫu"
 #: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Chiều rộng mẫu đồ thị"
+
+#: include/global_form.php
+msgid "Graph Type"
+msgstr "Loại đồ thị"
 
 #: include/global_form.php
 msgid "Graph/Data Template Overrides"
@@ -5422,8 +4205,7 @@ msgstr "Chiều cao (--height)"
 msgid "Hex Value"
 msgstr "Giá trị Hex"
 
-#: include/global_form.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Tên máy chủ"
 
@@ -5529,6 +4311,10 @@ msgid "Is this to carry the template?"
 msgstr "Đây có phải là để mang mẫu?"
 
 #: include/global_form.php
+msgid "Leaf Item Type"
+msgstr "Loại vật phẩm lá"
+
+#: include/global_form.php
 msgid "Left Axis Formatter (--left-axis-formatter &lt;formatname&gt;)"
 msgstr "Trình định dạng trục trái (--left-axis-formatter &lt;formatname&gt;)"
 
@@ -5564,7 +4350,7 @@ msgstr "Thu nhỏ logarit (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "Hoạt động hợp lý để kết hợp các quy tắc."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Tùy chọn đăng nhập"
 
@@ -5600,8 +4386,7 @@ msgstr "Đa thể hiện"
 msgid "Must Change Password at Next Login"
 msgstr "Phải thay đổi mật khẩu khi đăng nhập tiếp theo"
 
-#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Tên"
 
@@ -5616,10 +4401,6 @@ msgstr "Hồ sơ mới RRA"
 #: include/global_form.php
 msgid "No Gridfit (--no-gridfit)"
 msgstr "Không có Gridfit (--no-gridfit)"
-
-#: include/global_form.php lib/html_utility.php
-msgid "Not Selected"
-msgstr "Không được chọn"
 
 #: include/global_form.php
 msgid "Notes"
@@ -5648,6 +4429,10 @@ msgstr "Thao tác"
 #: include/global_form.php
 msgid "Operator."
 msgstr "Tổng đài xin nghe."
+
+#: include/global_form.php
+msgid "Optional: Sub-Tree Item"
+msgstr "Tùy chọn: Mục cây"
 
 #: include/global_form.php
 msgid "Output Field"
@@ -5785,6 +4570,11 @@ msgstr "Nhãn trục phải (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Chế độ ranh giới cứng nhắc (--rigid)"
 
+#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
+#: lib/rrd.php
+msgid "Rows"
+msgstr "Hàng"
+
 #: include/global_form.php
 msgid "SI Units for Logarithmic Scaling (--units=si)"
 msgstr "Đơn vị SI cho Thang đo logarit (--units=si)"
@@ -5913,7 +4703,7 @@ msgstr "Hiển thị trang mà người dùng đã chỉ trình duyệt của h�
 msgid "Slope Mode (--slope-mode)"
 msgstr "Chế độ dốc (--slope-mode)"
 
-#: include/global_form.php lib/api_automation.php tree.php
+#: include/global_form.php lib/api_automation.php
 msgid "Sorting Type"
 msgstr "Loại sắp xếp"
 
@@ -6044,6 +4834,10 @@ msgstr "Nhãn cho trục phải."
 #: include/global_form.php
 msgid "The label vertically printed to the left of the graph."
 msgstr "Nhãn được in theo chiều dọc ở bên trái của biểu đồ."
+
+#: include/global_form.php
+msgid "The login name for this user."
+msgstr "Tên đăng nhập cho người dùng này."
 
 #: include/global_form.php
 msgid "The maximum amount of time that can pass before data is entered as 'unknown'. (Usually 2x300=600)"
@@ -6220,6 +5014,10 @@ msgstr "Người dùng có quyền xem trước"
 #: include/global_form.php
 msgid "User Has Rights to Tree View"
 msgstr "Người dùng có quyền đối với Chế độ xem cây"
+
+#: include/global_form.php
+msgid "User Name"
+msgstr "Tên người dùng"
 
 #: include/global_form.php
 msgid "Using Slope Mode evens out the shape of the graphs at the expense of some on screen resolution."
@@ -6450,7 +5248,7 @@ msgstr "Danh sách được phân tách bằng dấu phẩy của ID thiết b�
 msgid "A developer only option to trace the creation of Data Sources mainly around checks for uniqueness"
 msgstr "Nhà phát triển chỉ có tùy chọn để theo dõi việc tạo Nguồn dữ liệu chủ yếu xung quanh việc kiểm tra tính duy nhất"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "A space delimited list of DNS hostnames or IP addresses for valid LDAP servers.  Kadupul will attempt to use the LDAP servers from left to right to authenticate a user."
 msgstr "Danh sách tên máy chủ DNS hoặc địa chỉ IP được phân tách bằng dấu cách cho các máy chủ LDAP hợp lệ. Kadupul sẽ cố gắng sử dụng các máy chủ LDAP từ trái sang phải để xác thực người dùng."
 
@@ -6922,7 +5720,7 @@ msgstr "Ngôn ngữ mặc định cho hệ thống này."
 msgid "Default number of lines of the Kadupul log file to tail."
 msgstr "Số dòng mặc định của tệp nhật ký Kadupul thành đuôi."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Defines if users use full Distinguished Name or just Username in the defined Group Member Attribute."
 msgstr "Xác định nếu người dùng sử dụng Tên phân biệt đầy đủ hoặc chỉ Tên người dùng trong Thuộc tính thành viên nhóm được xác định."
 
@@ -6994,15 +5792,15 @@ msgstr "Hiển thị tiêu đề biểu đồ trên trang để có thể tìm k
 msgid "Distinguished Name"
 msgstr "Tên phân biệt"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name (DN)"
 msgstr "Tên phân biệt (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name for Specific Searching binding to the LDAP directory."
 msgstr "Tên phân biệt cho Tìm kiếm cụ thể ràng buộc vào thư mục LDAP."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name of the group that user must have membership."
 msgstr "Tên phân biệt của nhóm mà người dùng phải có thành viên."
 
@@ -7082,7 +5880,7 @@ msgstr "Cho phép chỉnh sửa mã để xử lý cụ thể các Khách hàng 
 msgid "Enable direct population of poller_output_boost table"
 msgstr "Bật điền trực tiếp dữ liệu vào bảng poller_output_boost"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Enable or Disable LDAP referrals.  If disabled, it may increase the speed of searches."
 msgstr "Kích hoạt hoặc vô hiệu hóa các giới thiệu LDAP. Nếu bị tắt, nó có thể tăng tốc độ tìm kiếm."
 
@@ -7094,7 +5892,7 @@ msgstr "Đã bật hỗ trợ dải chuyển màu (Gradient) cho biểu đồ AR
 msgid "Enables direct insert of records into poller output boost which results in a 25% time reduction in each poll cycle."
 msgstr "Cho phép chèn trực tiếp các bản ghi vào tăng đầu ra của pug với kết quả giảm 25% thời gian trong mỗi chu kỳ thăm dò ý kiến."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Encryption"
 msgstr "Mã hóa"
 
@@ -7162,7 +5960,7 @@ msgstr "Đếm thất bại"
 msgid "Field that will replace the Email taken from LDAP. (on windows: mail)"
 msgstr "Trường sẽ thay thế Email được lấy từ LDAP. (trên windows: mail)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) "
 msgstr "Trường sẽ thay thế Tên đầy đủ khi tạo người dùng mới, được lấy từ LDAP. (trên windows: displayname) "
 
@@ -7266,15 +6064,15 @@ msgstr "Tự động mở khóa đồ thị"
 msgid "Graphs Per Page"
 msgstr "Đồ thị trên mỗi trang"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Distinguished Name (DN)"
 msgstr "Tên phân biệt nhóm (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Attribute"
 msgstr "Thuộc tính thành viên nhóm"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Type"
 msgstr "Loại thành viên nhóm"
 
@@ -7470,7 +6268,7 @@ msgstr "Múi giờ máy chủ Kadupul"
 msgid "Kadupul includes support for multiple alternate Language Translation Processors.  If none is selected Kadupul will attempt to use the first one found."
 msgstr "Kadupul bao gồm hỗ trợ cho nhiều Bộ xử lý dịch ngôn ngữ thay thế. Nó sẽ được mặc định sử dụng hỗ trợ tích hợp sẵn PHP, nhưng không phải tất cả các biến thể Linux đều bao gồm Hỗ trợ ngôn ngữ được tích hợp sẵn. Nếu không được chọn, Kadupul sẽ chọn cái đầu tiên được tìm thấy."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP CN Settings"
 msgstr "Cài đặt LDAP CN"
 
@@ -7482,11 +6280,11 @@ msgstr "Chế độ gỡ lỗi LDAP"
 msgid "LDAP General Settings"
 msgstr "Cài đặt chung LDAP"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Group Settings"
 msgstr "Cài đặt nhóm LDAP"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Specific Search Settings"
 msgstr "Cài đặt tìm kiếm cụ thể LDAP"
 
@@ -7654,11 +6452,11 @@ msgstr "Thời gian cập nhật"
 msgid "Minimum Tree Width"
 msgstr "Chiều rộng cây tối thiểu"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode"
 msgstr "Chế độ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode which cacti will attempt to authenticate against the LDAP server.<blockquote><i>No Searching</i> - No Distinguished Name (DN) searching occurs, just attempt to bind with the provided Distinguished Name (DN) format.<br><br><i>Anonymous Searching</i> - Attempts to search for username against LDAP directory via anonymous binding to locate the user's Distinguished Name (DN).<br><br><i>Specific Searching</i> - Attempts to search for username against LDAP directory via Specific Distinguished Name (DN) and Specific Password for binding to locate the user's Distinguished Name (DN)."
 msgstr "Chế độ mà Cacti sẽ sử dụng để cố gắng xác thực với máy chủ LDAP.<blockquote><i>Không tìm kiếm</i> - Không thực hiện tìm kiếm Tên phân biệt (DN), chỉ cố gắng liên kết (bind) bằng định dạng Tên phân biệt (DN) đã cung cấp.<br><br><i>Tìm kiếm ẩn danh</i> - Cố gắng tìm kiếm tên người dùng trong thư mục LDAP thông qua liên kết ẩn danh để xác định Tên phân biệt (DN) của người dùng.<br><br><i>Tìm kiếm cụ thể</i> - Cố gắng tìm kiếm tên người dùng trong thư mục LDAP thông qua Tên phân biệt (DN) cụ thể và Mật khẩu cụ thể để liên kết nhằm xác định Tên phân biệt (DN) của người dùng."
 
@@ -7682,7 +6480,12 @@ msgstr "Cảnh báo gốc"
 msgid "New Window"
 msgstr "Cửa sổ mới"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php
+msgid "No"
+msgstr "Không"
+
+#: include/global_settings.php
 msgid "No User"
 msgstr "Không có người dùng"
 
@@ -7746,7 +6549,7 @@ msgstr "Làm mới trang"
 msgid "Password History"
 msgstr "Lịch sử mật khẩu"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Password for Specific Searching binding to the LDAP directory."
 msgstr "Mật khẩu cho Tìm kiếm cụ thể ràng buộc vào thư mục LDAP."
 
@@ -7803,6 +6606,10 @@ msgid "Poller Commands Timeout"
 msgstr "Lệnh thời gian chờ"
 
 #: include/global_settings.php
+msgid "Poller Interval"
+msgstr "Khoảng thời gian đẩy"
+
+#: include/global_settings.php
 msgid "Poller Logging Level for Kadupul Reporting"
 msgstr "Mức độ đăng nhập của Poller cho báo cáo Kadupul"
 
@@ -7822,11 +6629,11 @@ msgstr "Loại bộ thăm dò"
 msgid "Port Number"
 msgstr "Mã cổng"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port SSL"
 msgstr "Cổng SSL"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port Standard"
 msgstr "Tiêu chuẩn cảng"
 
@@ -7862,7 +6669,7 @@ msgstr "Giao thức bảo mật (v3)"
 msgid "Prompt user before item deletion."
 msgstr "Nhắc người dùng trước khi xóa mục."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Protocol Version"
 msgstr "Phiên bản giao thức"
 
@@ -7950,7 +6757,7 @@ msgstr "Ghi lại khi các trường yêu cầu được truy cập mà không q
 msgid "Recovery Count"
 msgstr "Số lượng phục hồi"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Referrals"
 msgstr "Giới thiệu"
 
@@ -7994,7 +6801,7 @@ msgstr "Thời gian chờ tạo báo cáo"
 msgid "Reporting Presets"
 msgstr "Báo cáo cài đặt trước"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require Group Membership"
 msgstr "Yêu cầu thành viên nhóm"
 
@@ -8010,7 +6817,7 @@ msgstr "Yêu cầu số"
 msgid "Require Special Character"
 msgstr "Yêu cầu nhân vật đặc biệt"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require user to be member of group to authenticate. Group settings must be set for this to work, enabling without proper group settings will cause authentication failure."
 msgstr "Yêu cầu người dùng là thành viên của nhóm để xác thực. Cài đặt nhóm phải được đặt để hoạt động này, cho phép không có cài đặt nhóm thích hợp sẽ gây ra lỗi xác thực."
 
@@ -8094,19 +6901,19 @@ msgstr "SSL"
 msgid "Script and Script Server Timeout Value"
 msgstr "Giá trị hết thời gian chờ của Script và Script Server"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Base"
 msgstr "Cơ sở tìm kiếm"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Distinguished Name (DN)"
 msgstr "Tìm kiếm Tên phân biệt (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Filter"
 msgstr "Tìm kiếm Bộ lọc"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Password"
 msgstr "Tìm mật khẩu"
 
@@ -8162,7 +6969,7 @@ msgstr "Đường dẫn gửi thư"
 msgid "Server Base URL"
 msgstr "URL cơ sở máy chủ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Server(s)"
 msgstr "May chu"
 
@@ -8354,7 +7161,7 @@ msgstr "Email Kiểm tra"
 msgid "Text placed at the bottom center of every Graph."
 msgstr "Văn bản được đặt ở trung tâm dưới cùng của mỗi đồ thị."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "The \"Distinguished Name\" syntax, applicable for both OpenLDAP and Windows AD configurations, offers flexibility in defining user identity. For OpenLDAP, the format follows this structure: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD provides an alternative syntax: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, commonly known as \"userPrincipalName (UPN)\". In this context, \"&lt;username&gt;\" represents the specific username provided during the login prompt. This is particularly pertinent when operating in \"No Searching\" mode, or \"Require Group Membership\" enabled."
 msgstr "Cú pháp \"Distinguished Name\", áp dụng cho cả cấu hình OpenLDAP và Windows AD, mang lại sự linh hoạt trong việc định nghĩa danh tính người dùng. Đối với OpenLDAP, định dạng tuân theo cấu trúc sau: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD cung cấp một cú pháp thay thế: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, thường được gọi là \"userPrincipalName (UPN)\". Trong ngữ cảnh này, \"&lt;username&gt;\" đại diện cho tên người dùng cụ thể được cung cấp tại dấu nhắc đăng nhập. Điều này đặc biệt liên quan khi hoạt động ở chế độ \"Không tìm kiếm\" (No Searching) hoặc khi bật \"Yêu cầu tư cách thành viên nhóm\" (Require Group Membership)."
 
@@ -8850,7 +7657,7 @@ msgstr "Đây là một vị trí máy chủ sẽ được sử dụng cho các 
 msgid "This option will rotate the Kadupul Log periodically."
 msgstr "Tùy chọn này sẽ xoay Nhật ký Kadupul theo định kỳ."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "This refers to the specific attribute within the LDAP directory that holds the usernames of group members. It is crucial to ensure that the attribute value aligns with the configuration specified in the \"Distinguished Name\" or that the actual attribute value is searchable using the settings outlined in the \"Distinguished Name\"."
 msgstr "Điều này đề cập đến thuộc tính cụ thể trong thư mục LDAP chứa tên người dùng của các thành viên nhóm. Điều quan trọng là phải đảm bảo giá trị thuộc tính khớp với cấu hình được chỉ định trong \"Distinguished Name\" hoặc giá trị thuộc tính thực tế có thể tìm kiếm được bằng các cài đặt được nêu trong \"Distinguished Name\"."
 
@@ -8979,7 +7786,7 @@ msgstr "Sử dụng một thư mục con riêng cho các tệp RRD của mỗi m
 msgid "User Language"
 msgstr "Ngôn ngữ người dùng"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "User Template"
 msgstr "Mẫu người dùng"
 
@@ -9119,6 +7926,11 @@ msgstr "Những phần nào của Kadupul hiển thị hình thu nhỏ theo mặ
 msgid "Word Wrap"
 msgstr "Ngắt dòng tự động"
 
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/installer.php
+msgid "Yes"
+msgstr "Có"
+
 #: include/global_settings.php
 msgid "snmpbulkwalk Binary Path"
 msgstr "Đường dẫn nhị phân snmpbulkwalk"
@@ -9159,6 +7971,10 @@ msgstr "Loại CF"
 msgid "Color Template"
 msgstr "Mẫu màu"
 
+#: lib/api_aggregate.php
+msgid "Graph Configuration"
+msgstr "Cấu hình đồ thị"
+
 #: lib/api_aggregate.php lib/html.php
 msgid "Graph Item"
 msgstr "Mục đồ thị"
@@ -9196,6 +8012,10 @@ msgstr "Các biểu đồ được chọn cho Biểu đồ tổng hợp bên dư
 msgid "The Graphs chosen for the Aggregate Graph do not use Graph Templates.  Aggregate does not support creating Aggregate Graphs from non-templated graphs."
 msgstr "Các biểu đồ được chọn cho Biểu đồ tổng hợp không sử dụng Biểu đồ mẫu. Uẩn không hỗ trợ tạo Đồ thị tổng hợp từ các đồ thị không có templated."
 
+#: lib/api_aggregate.php
+msgid "Total"
+msgstr "Tổng"
+
 #: lib/api_automation.php
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Màu phông chữ màu xanh biểu thị rằng quy tắc sẽ được áp dụng cho các đối tượng được đề cập. Các đối tượng khác sẽ không phải tuân theo quy tắc."
@@ -9216,7 +8036,7 @@ msgstr "Tạo quy tắc cây (thiết bị)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Tạo quy tắc cây (đồ thị)"
 
-#: lib/api_automation.php tree.php
+#: lib/api_automation.php
 msgid "Device Description"
 msgstr "Mô tả thiết bị"
 
@@ -9251,6 +8071,18 @@ msgstr "Trường"
 #: lib/api_automation.php
 msgid "Graph Match Rule"
 msgstr "Quy tắc khớp đồ thị"
+
+#: lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Tên mẫu biểu đồ"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Tiêu đề đồ thị"
+
+#: lib/api_automation.php
+msgid "ID"
+msgstr "ID"
 
 #: lib/api_automation.php lib/html_reports.php
 msgid "Item"
@@ -9295,6 +8127,10 @@ msgid "No Graph Creation Criteria"
 msgstr "Không có tiêu chí tạo đồ thị"
 
 #: lib/api_automation.php
+msgid "No Graphs Found"
+msgstr "Không tìm thấy đồ thị"
+
+#: lib/api_automation.php
 msgid "No Items Found"
 msgstr "Không tìm thấy vật nào"
 
@@ -9305,10 +8141,6 @@ msgstr "Không có thiết bị phù hợp"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "Không có tiêu chí tạo cây"
-
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "Không tìm thấy"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9352,6 +8184,10 @@ msgstr "Mục quy tắc [mục quy tắc mới cho %s: %s]"
 msgid "Search Pattern"
 msgstr "Mẫu tìm kiếm"
 
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+msgid "Status"
+msgstr "Trạng thái"
+
 #: lib/api_automation.php
 msgid "There are no Objects that match this rule."
 msgstr "Không có đối tượng phù hợp với quy tắc này."
@@ -9359,11 +8195,6 @@ msgstr "Không có đối tượng phù hợp với quy tắc này."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Loại"
-
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Không xác định"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -9460,6 +8291,31 @@ msgstr "Thời gian hoạt động:"
 msgid "New Branch"
 msgstr "Chi nhánh mới"
 
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "alpha"
+msgstr "anfa"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "inherit"
+msgstr "kế thừa"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "manual"
+msgstr "Hướng dẫn"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "natural"
+msgstr "Thông thường"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "numeric"
+msgstr "Số"
+
 #: lib/auth.php
 #, php-format
 msgid "%s authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul."
@@ -9509,10 +8365,6 @@ msgid "Device:(Hide Disabled)"
 msgstr "Thiết bị:(Ẩn mục bị vô hiệu hóa)"
 
 #: lib/auth.php
-msgid "Granted"
-msgstr "Chấp thuận quyền truy cập"
-
-#: lib/auth.php
 msgid "Granted By: "
 msgstr "Dành được bởi: "
 
@@ -9529,10 +8381,6 @@ msgstr "Đồ thị:(%s%s)"
 #: lib/auth.php
 msgid "Kadupul Login Failure"
 msgstr "Đăng nhập Kadupul thất bại"
-
-#: lib/auth.php
-msgid "Restricted"
-msgstr "Hạn chế"
 
 #: lib/auth.php
 msgid "Restricted By: "
@@ -9599,6 +8447,10 @@ msgstr "Tăng cường"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Nhấp vào 'Tiếp tục' để xóa sạch tệp nhật ký.<br><br><br>Lưu ý: Nếu việc ghi nhật ký được đặt cho cả Kadupul và Syslog, thông tin nhật ký sẽ vẫn còn trong Syslog."
 
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
+msgid "Continue"
+msgstr "Tiếp tục"
+
 #: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Gỡ rối"
@@ -9607,7 +8459,7 @@ msgstr "Gỡ rối"
 msgid "Device Up/Down"
 msgstr "Thiết bị sử dụng"
 
-#: lib/clog_webapi.php tree.php
+#: lib/clog_webapi.php
 msgid "Display"
 msgstr "Hiển thị"
 
@@ -10195,7 +9047,7 @@ msgstr "Bỏ qua"
 msgid "Checking Configuration...<br>"
 msgstr "Kiểm tra cấu hình ... <br>"
 
-#: lib/functions.php tree.php user_admin.php user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Sao chép"
 
@@ -10281,7 +9133,6 @@ msgid "Method: SMTP"
 msgstr "Phương thức: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -10397,10 +9248,6 @@ msgstr "Độ rộng đường"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Thiết bị tổng hợp"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "Biểu đồ bị hỏng"
 
 #: lib/graphs.php
 msgid "Not Applicable"
@@ -10617,6 +9464,10 @@ msgstr "Thực thi hành động"
 msgid "Failed to find data to copy!"
 msgstr "Không thể tìm thấy dữ liệu để sao chép!"
 
+#: lib/html.php
+msgid "Filter Settings Saved"
+msgstr "Cài đặt bộ lọc đã lưu"
+
 #: lib/html.php lib/spikekill.php
 msgid "Float Range"
 msgstr "Phao nổi"
@@ -10750,9 +9601,17 @@ msgstr "Mật khẩu phù hợp"
 msgid "Pause"
 msgstr "Tạm dừng"
 
+#: lib/html.php lib/html_reports.php
+msgid "Preview"
+msgstr "Xem trước"
+
 #: lib/html.php lib/installer.php
 msgid "Previous"
 msgstr "Trước"
+
+#: lib/html.php
+msgid "Profile"
+msgstr "Hồ sơ"
 
 #: lib/html.php
 msgid "Quick"
@@ -10783,10 +9642,18 @@ msgid "Save graph"
 msgstr "Lưu đồ thị"
 
 #: lib/html.php
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+#: lib/html.php
+msgid "Select All Rows"
+msgstr "Chọn tất cả các hàng"
+
+#: lib/html.php
 msgid "Shortcuts"
 msgstr "Các Bố Trí Phím Tắt"
 
-#: lib/html.php user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Hiển thị tất cả"
 
@@ -11012,10 +9879,6 @@ msgstr "Mục đồ thị [Mẫu: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Biểu đồ [Mẫu: %s]"
 
-#: graph_realtime.php lib/html_graph.php
-msgid "Interval"
-msgstr "Interval"
-
 #: lib/html_graph.php lib/html_tree.php
 msgid "Refresh selected time span"
 msgstr "Làm mới khoảng thời gian đã chọn"
@@ -11177,6 +10040,10 @@ msgid "Defines the default font size for all text in the report including the Re
 msgstr "Xác định kích thước phông chữ mặc định cho tất cả văn bản trong báo cáo bao gồm Tiêu đề báo cáo."
 
 #: lib/html_reports.php
+msgid "Details"
+msgstr "Chi tiết"
+
+#: lib/html_reports.php
 #, php-format
 msgid "Details %s"
 msgstr "Chi tiết %s"
@@ -11290,6 +10157,10 @@ msgstr "Chi tiết mục"
 #: lib/html_reports.php
 msgid "Item Type to be added."
 msgstr "Loại mục sẽ được thêm vào."
+
+#: lib/html_reports.php
+msgid "Items"
+msgstr "Sản phẩm"
 
 #: lib/html_reports.php
 msgid "Kadupul Report"
@@ -11518,7 +10389,12 @@ msgstr "Cấp độ"
 msgid "Using CSS"
 msgstr "Sử dụng CSS"
 
-#: lib/html_reports.php lib/import.php user_admin.php
+#: lib/html_reports.php
+#, php-format
+msgid "[edit: %s]"
+msgstr "[chỉnh sửa: %s]"
+
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[Mới]"
 
@@ -11671,6 +10547,10 @@ msgstr "Kadupul sẽ thực hiện các thay đổi sau nếu Mẫu được nh�
 #: lib/import.php
 msgid "Legacy system input fields and mappings will be checked for repairs only when the template is imported."
 msgstr "Các trường đầu vào và ánh xạ của hệ thống cũ sẽ chỉ được kiểm tra để sửa chữa khi mẫu được nhập."
+
+#: lib/import.php
+msgid "New"
+msgstr "Mới"
 
 #: lib/import.php
 #, php-format
@@ -13702,6 +12582,10 @@ msgid "Created: %s"
 msgstr "Đã tạo: %s"
 
 #: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "LRI: Không có nguồn dữ liệu liên quan. Kiểm tra mẫu"
+
+#: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"
 msgstr "LRI: Xác thực danh sách trắng không thành công. Kiểm tra phương thức nhập dữ liệu"
 
@@ -13714,6 +12598,10 @@ msgstr "Đồ thị không được tạo cho %s do dữ liệu không hợp l�
 #, php-format
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "LƯU Ý: Đồ thị không được thêm cho Truy vấn dữ liệu %s và chỉ mục %s do xác minh Nguồn dữ liệu thất bại"
+
+#: lib/user_group_admin.php
+msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
+msgstr "Tên Nhóm được sao chép không được vượt quá 20 ký tự, bao gồm cả hậu tố số."
 
 #: lib/utility.php
 #, php-format
@@ -14448,858 +13336,6 @@ msgstr "Trạng thái thu thập dữ liệu từ xa:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Bây giờ bạn đã đăng nhập vào <a href=\"%s\"><b>Kadupul</b></a> . Bạn có thể làm theo các bước cơ bản để bắt đầu."
-
-#: tree.php
-msgid "Add Root Branch"
-msgstr "Thêm chi nhánh gốc"
-
-#: tree.php
-msgid "Alphabetic"
-msgstr "Chữ"
-
-#: tree.php
-msgid "Available Devices"
-msgstr "Thiết bị có sẵn"
-
-#: tree.php
-msgid "Available Graphs"
-msgstr "Đồ thị có sẵn"
-
-#: tree.php
-msgid "Available Sites"
-msgstr "Trang web có sẵn"
-
-#: tree.php
-msgid "Branch Sorting"
-msgstr "Sắp xếp chi nhánh"
-
-#: tree.php
-msgid "Cut"
-msgstr "Cắt"
-
-#: tree.php
-msgid "Edit"
-msgstr "Sửa"
-
-#: tree.php
-msgid "Edit Tree"
-msgstr "Chỉnh sửa cây"
-
-#: tree.php
-msgid "Inherit"
-msgstr "Thừa kế"
-
-#: tree.php
-msgid "Manual"
-msgstr "Thủ công"
-
-#: tree.php
-msgid "Natural"
-msgstr "Thông thường"
-
-#: tree.php
-msgid "New Node"
-msgstr "Nút mới"
-
-#: tree.php
-msgid "Paste"
-msgstr "Dán"
-
-#: tree.php
-msgid "Rename"
-msgstr "Đổi tên"
-
-#: tree.php
-msgid "Site Name"
-msgstr "Tên trang web"
-
-#: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr ""
-
-#: tree.php
-#, php-format
-msgid "This tree has been locked for Editing on %s by %s."
-msgstr "Cây này đã bị khóa chỉnh sửa vào %s bởi %s."
-
-#: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
-msgstr "Để chỉnh sửa cây này, trước tiên bạn phải khóa nó bằng cách nhấn nút Chỉnh sửa cây."
-
-#: tree.php
-msgid "To edit the tree, you must first unlock it and then lock it as yourself"
-msgstr "Để chỉnh sửa cây, trước tiên bạn phải mở khóa và sau đó tự khóa nó"
-
-#: tree.php
-msgid "Tree Items"
-msgstr "Các mục cây"
-
-#: tree.php
-#, php-format
-msgid "Trees [edit: %s]"
-msgstr "Cây [sửa: %s]"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "alpha"
-msgstr "anfa"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "inherit"
-msgstr "kế thừa"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "manual"
-msgstr "Hướng dẫn"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "natural"
-msgstr "Thông thường"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "numeric"
-msgstr "Số"
-
-#: user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 Tháng trước"
-
-#: user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 Tuần trước"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Lưu ý:</b> Chính sách biểu đồ hệ thống là 'Thiết bị', nghĩa là Người dùng phải có quyền truy cập vào Biểu đồ hoặc Thiết bị để truy cập Biểu đồ"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Lưu ý:</b> Chính sách biểu đồ hệ thống là 'Mẫu biểu đồ', nghĩa là Người dùng phải có quyền truy cập vào Biểu đồ hoặc Mẫu biểu đồ để truy cập Biểu đồ"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Lưu ý:</b> Chính sách biểu đồ hệ thống là 'Cho phép' nghĩa là Người dùng phải có quyền truy cập vào ít nhất một Biểu đồ, Thiết bị hoặc Mẫu biểu đồ để có quyền truy cập vào Biểu đồ"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Lưu ý:</b> Chính sách biểu đồ hệ thống là 'Hạn chế' nghĩa là Người dùng phải có quyền truy cập vào Biểu đồ hoặc Mẫu thiết bị và Biểu đồ để có quyền truy cập vào Biểu đồ"
-
-#: user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 Tháng trước"
-
-#: user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 Tháng trước"
-
-#: user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 Tháng trước"
-
-#: user_admin.php user_group_admin.php
-msgid "ALLOW"
-msgstr "Cho phép"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Granted"
-msgstr "Chấp thuận quyền truy cập"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Restricted"
-msgstr "Khu phận sự"
-
-#: user_admin.php
-msgid "Assign Membership"
-msgstr "Chỉ định thành viên"
-
-#: user_admin.php
-msgid "Basic"
-msgstr "Cơ bản"
-
-#: user_admin.php
-msgid "Batch Copy"
-msgstr "Sao chép hàng loạt"
-
-#: user_admin.php user_group_admin.php
-msgid "Bottom Console"
-msgstr "Bảng điều khiển dưới cùng"
-
-#: user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "Nhấp vào 'Tiếp tục' để sao chép Người dùng đã chọn sang Người dùng mới bên dưới."
-
-#: user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "Nhấp vào 'Tiếp tục' để xóa (các) Người dùng đã chọn."
-
-#: user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "Nhấp vào 'Tiếp tục' để tắt (các) Người dùng đã chọn."
-
-#: user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "Nhấp vào 'Tiếp tục' để bật (các) Người dùng đã chọn."
-
-#: user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "Nhấp vào 'Tiếp tục' để ghi đè cài đặt Người dùng bằng mẫu đã chọn Cài đặt và quyền của Người dùng. Người dùng ban đầu Tên đầy đủ, Mật khẩu, Địa hạt và trạng thái Bật sẽ được giữ lại, tất cả các trường khác sẽ được ghi đè từ Người dùng Mẫu."
-
-#: user_admin.php
-msgid "Copy User"
-msgstr "Sao chép người dùng"
-
-#: user_admin.php user_group_admin.php
-msgid "DENY"
-msgstr "Từ chối"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Device Policy"
-msgstr "Chính sách thiết bị mặc định"
-
-#: user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "Chính sách thiết bị mặc định cho người dùng này"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "Chính sách đồ thị mặc định"
-
-#: user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "Chính sách đồ thị mặc định cho người dùng này"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "Chính sách mẫu biểu đồ mặc định"
-
-#: user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "Chính sách mẫu biểu đồ mặc định cho người dùng này"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "Chính sách cây mặc định"
-
-#: user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "Chính sách cây mặc định cho người dùng này"
-
-#: user_admin.php
-msgid "Delete User(s)"
-msgstr "Xóa người dùng"
-
-#: user_admin.php user_group_admin.php
-msgid "Deny"
-msgstr "Từ chối"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Perms"
-msgstr "Giấy phép thiết bị"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Policy"
-msgstr "Chính sách thiết bị"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Quyền thiết bị %s"
-
-#: user_admin.php
-msgid "Disable User(s)"
-msgstr "Vô hiệu hóa người dùng"
-
-#: user_admin.php
-msgid "Domain"
-msgstr "Tên miền"
-
-#: user_admin.php user_group_admin.php
-msgid "Effective Policy"
-msgstr "Chính sách hiệu quả"
-
-#: user_admin.php
-msgid "Enable User(s)"
-msgstr "Cho phép người dùng"
-
-#: user_admin.php user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Quyền liên kết ngoài"
-
-#: user_admin.php
-msgid "Full Name:"
-msgstr "Tên đầy đủ:"
-
-#: user_admin.php user_group_admin.php
-msgid "Grant Access"
-msgstr "Cấp phép truy cập"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "Quyền đồ thị %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Perms"
-msgstr "Perm đồ thị"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Policy"
-msgstr "Chính sách đồ thị"
-
-#: user_admin.php
-msgid "Group"
-msgstr "Nhóm"
-
-#: user_admin.php
-msgid "Group Membership"
-msgstr "Thành viên nhóm"
-
-#: user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Tư cách thành viên nhóm %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Groups"
-msgstr "Nhóm"
-
-#: user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP"
-
-#: user_admin.php
-msgid "Last Login"
-msgstr "Lân đăng nhập cuối"
-
-#: user_admin.php user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Quyền Người dùng"
-
-#: user_admin.php
-msgid "Member"
-msgstr "Thành viên"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "Không tìm thấy thiết bị phù hợp"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "Không tìm thấy mẫu đồ thị phù hợp"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "Không tìm thấy đồ thị phù hợp"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "Không tìm thấy cây phù hợp"
-
-#: user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "Không tìm thấy nhóm người dùng phù hợp"
-
-#: user_admin.php
-msgid "No Users Found"
-msgstr "Không tìm thấy người dùng"
-
-#: user_admin.php user_group_admin.php
-msgid "Non Member"
-msgstr "Không phải thành viên"
-
-#: user_admin.php user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Hiển thị ngoại lệ"
-
-#: user_admin.php user_group_admin.php
-msgid "Permissions"
-msgstr "Quyền hạn"
-
-#: user_admin.php user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Quyền Plugin"
-
-#: user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Chính sách (Biểu đồ / Thiết bị / Mẫu)"
-
-#: user_admin.php
-msgid "Realm:"
-msgstr "Địa hạt:"
-
-#: user_admin.php
-msgid "Remove Membership"
-msgstr "Xóa tư cách thành viên"
-
-#: user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "Đặt lại cài đặt người dùng"
-
-#: user_admin.php user_group_admin.php
-msgid "Revoke Access"
-msgstr "Thu hồi truy cập"
-
-#: user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Đặt mật khẩu mới để chuyển tài khoản này sang vùng Cục bộ (Local)."
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Cho phép mẫu %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Perms"
-msgstr "Giấy phép mẫu"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Policy"
-msgstr "Chính sách mẫu"
-
-#: user_admin.php
-msgid "Template User:"
-msgstr "Người dùng mẫu:"
-
-#: user_admin.php
-msgid "Template Username:"
-msgstr "Tên người dùng mẫu:"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Console"
-msgstr "Bảng điều khiển hàng đầu"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Tab"
-msgstr "Tab hàng đầu"
-
-#: user_admin.php user_group_admin.php
-msgid "Total Graphs"
-msgstr "Tổng đồ thị"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Tên cây"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Giấy phép cây %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Perms"
-msgstr "Phân quyền cây"
-
-#: user_admin.php
-msgid "Unavailable"
-msgstr "Không có sẵn"
-
-#: user_admin.php user_group_admin.php
-msgid "Update"
-msgstr "Cập nhật"
-
-#: user_admin.php
-msgid "User ID"
-msgstr "ID người dùng"
-
-#: user_admin.php
-msgid "User Management"
-msgstr "Quản lý Người dùng"
-
-#: user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Quản lý người dùng %s"
-
-#: user_admin.php user_group_admin.php
-msgid "User Permissions"
-msgstr "Quyền Người dùng"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Cài đặt người dùng %s"
-
-#: user_admin.php
-msgid "User not found."
-msgstr "Không tìm thấy người dùng."
-
-#: user_admin.php
-msgid "User(s) to update:"
-msgstr "Người dùng để cập nhật:"
-
-#: user_admin.php
-msgid "Username:"
-msgstr "Tên đăng nhập:"
-
-#: user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "Bạn không được phép xóa tài khoản đăng nhập hiện tại"
-
-#: user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "Bạn không được phép vô hiệu hóa tài khoản đăng nhập hiện tại"
-
-#: user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "Bạn không được phép vô hiệu hóa tài khoản quản trị viên chính"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "Bạn không được phép ghi đè tài khoản đang đăng nhập hiện tại"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "Bạn không được phép ghi đè tài khoản quản trị viên chính"
-
-#: user_domains.php
-msgid "CN FullName"
-msgstr "Tên đầy đủ CN"
-
-#: user_domains.php
-msgid "CN eMail"
-msgstr "Email điện tử"
-
-#: user_domains.php
-msgid "Choose what type of domain this is."
-msgstr "Chọn loại tên miền này."
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Click 'Continue' to delete the following User Domain."
-msgid_plural "Click 'Continue' to delete the following User Domains."
-msgstr[0] "Nhấp vào 'Tiếp tục' để xóa Miền người dùng sau."
-
-#: user_domains.php
-msgid "Click 'Continue' to disable the following User Domain."
-msgid_plural "Click 'Continue' to disable the following User Domains."
-msgstr[0] "Nhấp vào 'Tiếp tục' để tắt Miền người dùng sau."
-
-#: user_domains.php
-msgid "Click 'Continue' to enable the following User Domain."
-msgstr "Nhấp vào 'Tiếp tục' để bật Miền người dùng sau."
-
-#: user_domains.php
-msgid "Click 'Continue' to make the following User Domain the default one."
-msgstr "Nhấp vào 'Tiếp tục' để biến Miền người dùng sau thành tên mặc định sau."
-
-#: user_domains.php
-msgid "Delete User Domain"
-msgid_plural "Delete User Domains"
-msgstr[0] "Xóa miền người dùng"
-
-#: user_domains.php
-msgid "Disable User Domain"
-msgid_plural "Disable User Domains"
-msgstr[0] "Vô hiệu hóa miền người dùng"
-
-#: user_domains.php
-msgid "Domain Name"
-msgstr "Tên miền Domain"
-
-#: user_domains.php
-msgid "Domain Properties"
-msgstr "Thuộc tính miền"
-
-#: user_domains.php
-msgid "Domain Type"
-msgstr "Loại tên miền"
-
-#: user_domains.php
-msgid "Domains"
-msgstr "Miền"
-
-#: user_domains.php
-msgid "Effective User"
-msgstr "Người dùng hiệu quả"
-
-#: user_domains.php
-msgid "Enable User Domain"
-msgid_plural "Enable User Domains"
-msgstr[0] "Tên miền người dùng được kích hoạt"
-
-#: user_domains.php
-msgid "Encryption that the server supports. TLS is only supported by Protocol Version 3."
-msgstr "Mã hóa mà máy chủ hỗ trợ. TLS chỉ được hỗ trợ bởi Giao thức Phiên bản 3."
-
-#: user_domains.php
-msgid "Enter a meaningful name for this domain. This will be the name that appears in the Login Realm during login."
-msgstr "Nhập một tên có ý nghĩa cho tên miền này. Đây sẽ là tên xuất hiện trong Vương quốc đăng nhập trong khi đăng nhập."
-
-#: user_domains.php
-msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
-msgstr "Trường sẽ thay thế email được lấy từ LDAP. (trên windows: mail) "
-
-#: user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Đi"
-
-#: user_domains.php
-msgid "If this checkbox is checked, users will be able to log in using this domain."
-msgstr "Nếu hộp kiểm này được chọn, người dùng sẽ có thể đăng nhập bằng tên miền này."
-
-#: user_domains.php
-msgid "Make Selected Domain Default"
-msgstr "Đặt tên miền mặc định"
-
-#: user_domains.php
-msgid "No User Domains Found"
-msgstr "Không tìm thấy tên miền người dùng"
-
-#: user_domains.php
-msgid "None Selected"
-msgstr "Chưa chọn mục nào"
-
-#: user_domains.php
-msgid "Protocol Version that the server supports."
-msgstr "Phiên bản giao thức mà máy chủ hỗ trợ."
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""
-
-#: user_domains.php
-msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-msgstr "Cơ sở tìm kiếm để tìm kiếm thư mục LDAP, chẳng hạn như <i>\"dc = win2kdomain, dc = local\"</i> hoặc <i>\"ou = people, dc = domain, dc = local\"</i> ."
-
-#: user_domains.php
-msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
-msgstr "Bộ lọc tìm kiếm dùng để xác định vị trí người dùng trong thư mục LDAP, chẳng hạn như đối với Windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> hoặc đối với OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" được thay thế bằng tên người dùng đã cung cấp tại dấu nhắc đăng nhập."
-
-#: user_domains.php
-msgid "TCP/UDP port for Non SSL communications."
-msgstr "Cổng TCP / UDP cho truyền thông không SSL."
-
-#: user_domains.php
-msgid "TCP/UDP port for SSL communications."
-msgstr "Cổng TCP / UDP để liên lạc SSL."
-
-#: user_domains.php
-msgid "The name of the user that Kadupul will use as a template for new user accounts."
-msgstr "Tên người dùng mà Kadupul sẽ sử dụng làm mẫu cho tài khoản người dùng mới."
-
-#: user_domains.php
-#, php-format
-msgid "User Domain [edit: %s]"
-msgstr "Tên miền người dùng [chỉnh sửa: %s]"
-
-#: user_domains.php
-msgid "User Domain [new]"
-msgstr "Tên miền người dùng [mới]"
-
-#: user_domains.php
-msgid "eMail"
-msgstr "Email"
-
-#: user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "Một tên mô tả nhiều hơn cho nhóm này, có thể bao gồm khoảng trắng hoặc ký tự đặc biệt."
-
-#: user_group_admin.php
-msgid "Add to Group"
-msgstr "Thêm vào nhóm"
-
-#: user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "Cho phép người dùng của nhóm này giữ cài đặt người dùng tùy chỉnh"
-
-#: user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "Xóa"
-
-#: user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Xóa"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "Nhấp vào 'Tiếp tục' để Sao chép Nhóm người dùng sau vào Nhóm người dùng mới."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "Nhấp vào 'Tiếp tục' để xóa Nhóm người dùng sau"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "Nhấp vào 'Tiếp tục' để tắt Nhóm người dùng sau."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "Nhấp vào 'Tiếp tục' để bật Nhóm người dùng sau."
-
-#: user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Sao chép nhóm người dùng"
-
-#: user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "Chính sách đồ thị mặc định cho nhóm người dùng này"
-
-#: user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "Chính sách mẫu biểu đồ mặc định cho nhóm người dùng này"
-
-#: user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "Chính sách cây mặc định cho nhóm người dùng này"
-
-#: user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "Trì hoãn cài đặt người dùng"
-
-#: user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Xóa nhóm người dùng"
-
-#: user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "Vô hiệu hóa nhóm người dùng"
-
-#: user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "Kích hoạt nhóm người dùng"
-
-#: user_group_admin.php
-msgid "General Group Options"
-msgstr "Tùy chọn nhóm chung"
-
-#: user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Danh sách đồ thị quyền"
-
-#: user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Quyền xem trước biểu đồ"
-
-#: user_group_admin.php
-msgid "Group Description"
-msgstr "Mô tả Hội nhóm"
-
-#: user_group_admin.php
-msgid "Group Member"
-msgstr "Nhóm Thành viên"
-
-#: user_group_admin.php
-msgid "Group Name"
-msgstr "Tên Hội nhóm"
-
-#: user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Tiền tố nhóm:"
-
-#: user_group_admin.php
-msgid "Login Name"
-msgstr "Tên đăng nhập"
-
-#: user_group_admin.php
-msgid "Members"
-msgstr "Thành viên"
-
-#: user_group_admin.php
-msgid "Membership"
-msgstr "Thành viên"
-
-#: user_group_admin.php
-msgid "New Group"
-msgstr "Nhóm Mới"
-
-#: user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "Không tìm thấy thành viên nhóm phù hợp"
-
-#: user_group_admin.php
-msgid "No User Groups Found"
-msgstr "Không tìm thấy nhóm người dùng"
-
-#: user_group_admin.php
-msgid "Remove from Group"
-msgstr "Bỏ khỏi nhóm"
-
-#: user_group_admin.php
-msgid "Restrict Access"
-msgstr "Hạn chế truy cập"
-
-#: user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Đặt bất kỳ tùy chọn tài khoản người dùng cụ thể ở đây."
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Người dùng của Nhóm này có nên truy cập vào Danh sách biểu đồ không?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Người dùng của Nhóm này có nên truy cập vào Bản xem trước đồ thị không?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Người dùng của Nhóm này có nên truy cập vào Cây không?"
-
-#: user_group_admin.php
-msgid "Show Members"
-msgstr "Hiển thị thành viên"
-
-#: user_group_admin.php
-msgid "Show the Console"
-msgstr "Hiển thị bảng điều khiển"
-
-#: user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Hiển thị Trang mà Người dùng đã chỉ trình duyệt của họ"
-
-#: user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Hiển thị màn hình đồ thị mặc định"
-
-#: user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "Tiền tố nhóm chỉ có thể chứa chữ cái, chữ số, dấu cách và các ký tự . _ \\ @ -"
-
-#: user_group_admin.php
-msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
-msgstr "Tên Nhóm được sao chép không được vượt quá 20 ký tự, bao gồm cả hậu tố số."
-
-#: user_group_admin.php
-msgid "The name of this Group."
-msgstr "Tên của nhóm này."
-
-#: user_group_admin.php
-msgid "Tree Rights"
-msgstr "Quyền cây"
-
-#: user_group_admin.php
-msgid "User Group Management"
-msgstr "Quản lý nhóm người dùng"
-
-#: user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Quản lý nhóm người dùng [chỉnh sửa: %s]"
-
-#: user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Quản lý nhóm người dùng [mới]"
-
-#: user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Phải làm gì khi Người dùng trong Nhóm Người dùng này đăng nhập."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

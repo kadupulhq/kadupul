@@ -42,433 +42,6 @@ msgstr "授权"
 msgid "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
 msgstr "本程序是基于帮助别人的想法而发布的,但它没有任何的保证; 甚至没对商用或特定用途的适用性有暗示性保证. 有关更多详细信息,请参阅GNU 通用公共许可证."
 
-#: aggregate_graphs.php
-msgid " [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr " [ 已应用自定义图形列表 - 清除以重置 ]"
-
-#: aggregate_graphs.php graphs.php
-msgid "Add Graphs to Report"
-msgstr "添加图形到报告"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Graph %s"
-msgstr "综合图 '%s'"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph Accessed does not Exist"
-msgstr "访问的聚合图形不存在"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph does not Exist"
-msgstr "聚合图形不存在"
-
-#: aggregate_graphs.php include/global_arrays.php
-msgid "Aggregate Graphs"
-msgstr "聚合图形"
-
-#: aggregate_graphs.php
-msgid "Aggregate Name:"
-msgstr "聚合名称:"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Preview %s"
-msgstr "聚合预览 [%s]"
-
-#: aggregate_graphs.php
-msgid "Aggregate Preview Does Not Exist"
-msgstr "聚合预览不存在"
-
-#: aggregate_graphs.php graphs.php
-msgid "Aggregate Template"
-msgstr "聚合模板"
-
-#: aggregate_graphs.php
-msgid "Aggregate Template:"
-msgstr "聚合模板:"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Graph regeneration could not be confirmed; review the settings before retrying."
-msgstr "聚合图形重新生成失败。无法确认图形重新生成；请先检查设置再重试。"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Other graph settings may already have been saved; review them before retrying."
-msgstr "聚合图形重新生成失败。其他图形设置可能已保存；请先检查再重试。"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
-msgstr "无法确认聚合图形设置。其他设置可能已保存；请先检查再重试。"
-
-#: aggregate_graphs.php
-msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
-msgstr "无法保存聚合项目。其他图形设置可能已保存；请先检查再重试。"
-
-#: aggregate_graphs.php graph_view.php graphs.php
-msgid "Align"
-msgstr "对齐"
-
-#: aggregate_graphs.php graphs.php
-msgid "All Items"
-msgstr "所有项目"
-
-#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
-#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Any"
-msgstr "任何"
-
-#: aggregate_graphs.php
-msgid "Associate Graph(s)"
-msgstr "关联图"
-
-#: aggregate_graphs.php
-msgid "Associate with Aggregate"
-msgstr "与聚合关联"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
-msgid "Cancel"
-msgstr "取消"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php user_domains.php
-msgid "Clear"
-msgstr "清除"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Clear Filters"
-msgstr "清除过滤器"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' and the following Aggregate Graph(s) will be migrated to use the Aggregate Template that you choose below."
-msgstr "点击 '继续',下面的聚合图形将被迁移到使用您在下面选择的聚合模板."
-
-#: aggregate_graphs.php graphs.php
-msgid "Click 'Continue' to add the selected Graphs to the Report below."
-msgstr "点击 '继续' 将选定的图形添加到下面的报告中."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to associate the following Graph(s) with the Aggregate Graph."
-msgstr "点击 '继续' 将以下图形与聚合图形相关联."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to combine the following Aggregate Graph(s) into a single Aggregate Graph."
-msgstr "点击 '继续',将下面的聚合图形组合成一个聚合图形."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to convert the following Aggregate Graph(s) into a normal Graph."
-msgstr "点击 '继续' 将以下聚合图形转换为普通图形。"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
-msgstr "点击 '继续' 删除以下聚合图形."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to disassociate the following Graph(s) from the Aggregate."
-msgstr "点击 '继续' 从聚合中取消关联以下图形."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
-msgstr "点击 '继续',在树形分支下放置下面的聚合图形."
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Continue"
-msgstr "继续"
-
-#: aggregate_graphs.php
-msgid "Convert to Normal Graph"
-msgstr "转换为一般图形"
-
-#: aggregate_graphs.php
-msgid "Convert to normal Graph(s)"
-msgstr "转换为LINE1图形"
-
-#: aggregate_graphs.php
-msgid "Create New Aggregate from Aggregates"
-msgstr "从聚合创建新聚合"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Default"
-msgstr "默认"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Delete"
-msgstr "删除"
-
-#: aggregate_graphs.php graphs.php
-msgid "Delete Graph(s)"
-msgstr "删除图形"
-
-#: aggregate_graphs.php
-msgid "Destination Branch:"
-msgstr "目标分支:"
-
-#: aggregate_graphs.php lib/html_reports.php
-msgid "Details"
-msgstr "详情"
-
-#: aggregate_graphs.php
-msgid "Dis-Associate Graph(s)"
-msgstr "分散关联图形"
-
-#: aggregate_graphs.php
-msgid "Disassociate with Aggregate"
-msgstr "解除与聚合的关联"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php
-msgid "Go"
-msgstr "Go"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Graph Configuration"
-msgstr "图形配置"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Title"
-msgstr "图形标题"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graphs"
-msgstr "图形"
-
-#: aggregate_graphs.php
-msgid "Hide Item Details"
-msgstr "隐藏项目详情"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php user_admin.php user_group_admin.php
-msgid "ID"
-msgstr "ID"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, first create an Aggregate Template for the Graph Template '%s'."
-msgstr "为了将下面的聚合图形迁移到基于模板的聚合,首先为图形模板 '%s'创建一个聚合模板."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
-msgstr "为了将下面的聚合图迁移到基于模板的聚合,它们只能使用一个图形模板. 请按 '返回',然后选择仅使用相同图形模板的聚合图形."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to use an Aggregate Template, one must already exist.  Please press 'Return' and then first create your Aggregate Template before retrying."
-msgstr "为了将下面的聚合图形迁移为使用聚合模板，必须先存在一个聚合模板。请按'返回'，先创建您的聚合模板，然后再重试。"
-
-#: aggregate_graphs.php
-msgid "Included in Aggregate"
-msgstr "包含在聚合中"
-
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php
-msgid "Items"
-msgstr "项目"
-
-#: aggregate_graphs.php
-msgid "Matching Graphs"
-msgstr "匹配图形"
-
-#: aggregate_graphs.php
-msgid "Migrate Aggregate to use a Template"
-msgstr "迁移聚合以使用模板"
-
-#: aggregate_graphs.php
-msgid "New Aggregate"
-msgstr "新建聚合"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
-msgid "No"
-msgstr "否"
-
-#: aggregate_graphs.php
-msgid "No Aggregate Graphs Found"
-msgstr "未找到聚合图形"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php
-msgid "No Graphs Found"
-msgstr "未找到图形"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php graph_templates_items.php graphs.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "无"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "Not Checked"
-msgstr "未检查"
-
-#: aggregate_graphs.php
-msgid "Part of Aggregate"
-msgstr "部分聚合"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graph(s) on Tree"
-msgstr "放置图形到树"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graphs on Report"
-msgstr "在报告上放置图表"
-
-#: aggregate_graphs.php graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "放在树上 (%s)"
-
-#: aggregate_graphs.php
-msgid "Please press 'Return' to continue."
-msgstr "请按 '返回' 继续."
-
-#: aggregate_graphs.php graphs.php
-msgid "Prefix Replacement Values"
-msgstr "替换模式"
-
-#: aggregate_graphs.php lib/html.php lib/html_reports.php
-msgid "Preview"
-msgstr "预览"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Command:"
-msgstr "RRDtool 命令:"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Says:"
-msgstr "RRDtool 说:"
-
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
-msgid "Report Name"
-msgstr "报告名称"
-
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php graphs.php
-#: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php templates/platform/permission_denied.html.twig
-msgid "Return"
-msgstr "返回"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Search"
-msgstr "搜索"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Set/Refresh Filters"
-msgstr "设置/刷新过滤器"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-msgid "Show"
-msgstr "显示"
-
-#: aggregate_graphs.php
-msgid "Show Item Details"
-msgstr "显示项目详情"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/spikekill.php
-msgid "Size"
-msgstr "大小"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Template"
-msgstr "模板"
-
-#: aggregate_graphs.php
-msgid "The Aggregate Template that this Aggregate Graph is based upon"
-msgstr "此聚合图形所基于的聚合模板"
-
-#: aggregate_graphs.php
-msgid "The internal database identifier for this object"
-msgstr "此对象的内部数据库标识符"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs do not appear to have any matching Aggregate Templates."
-msgstr "所选聚合图形似乎没有任何匹配的聚合模板。"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs represent elements from more than one Graph Template."
-msgstr "选定的聚合图形是来自多个图形模板的元素."
-
-#: aggregate_graphs.php
-msgid "The title for the Aggregate Graphs"
-msgstr "聚合图形的标题"
-
-#: aggregate_graphs.php
-msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
-msgstr "当前没有为选定的旧式聚合定义聚合模板."
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/html_reports.php
-msgid "Timespan"
-msgstr "时间跨度"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Total"
-msgstr "一共"
-
-#: aggregate_graphs.php
-msgid "Turn Off Graph Debug Mode"
-msgstr "关闭图形调试模式"
-
-#: aggregate_graphs.php
-msgid "Turn On Graph Debug Mode"
-msgstr "打开图形调试模式"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Yes"
-msgstr "是"
-
-#: aggregate_graphs.php graphs.php
-msgid "You currently have no reports defined."
-msgstr "您目前没有定义报告."
-
-#: aggregate_graphs.php graphs.php
-msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
-msgstr "您可以将这些替换值用于聚合图中的前缀"
-
-#: aggregate_graphs.php data_sources.php lib/html_reports.php user_admin.php
-#, php-format
-msgid "[edit: %s]"
-msgstr "[编辑:%s]"
-
 #: auth_changepassword.php
 #, php-format
 msgid "Cannot be reused for %d password changes"
@@ -512,11 +85,11 @@ msgstr "必须包括混合的情况"
 msgid "New password"
 msgstr "新密码"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "密码太短"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "密码验证通过"
 
@@ -524,11 +97,11 @@ msgstr "密码验证通过"
 msgid "Password requirements include:"
 msgstr "密码要求包括:"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "密码匹配"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "密码不匹配"
 
@@ -540,8 +113,14 @@ msgstr "请输入您当前的密码和新的<br>Kadupul 密码."
 msgid "Please enter your new Kadupul password."
 msgstr "请输入您的Kadupul新密码."
 
-#: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
+#: auth_changepassword.php include/auth.php lib/api_aggregate.php
+#: lib/html_form.php lib/html_reports.php
+#: templates/platform/permission_denied.html.twig
+msgid "Return"
+msgstr "返回"
+
+#: auth_changepassword.php lib/html_form.php lib/html_graph.php
+#: lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "保存"
 
@@ -559,7 +138,7 @@ msgstr "用户名"
 msgid "Version %s | %s"
 msgstr "版本 %s %s"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "您不能使用以前输入的密码!"
 
@@ -610,7 +189,7 @@ msgstr "保持登录状态"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "本地"
 
@@ -626,7 +205,7 @@ msgstr "登录到Kadupul"
 msgid "Password"
 msgstr "密码"
 
-#: auth_login.php user_admin.php user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "域"
 
@@ -646,228 +225,165 @@ msgstr "用户已通过身份验证，但模板帐户已禁用。使用访客帐
 msgid "You do not have access to any area of Kadupul.  Contact your administrator."
 msgstr "如果您觉得这是一个报错,请联系Kadupul 管理员."
 
-#: auth_profile.php include/global_form.php
-msgid "A more descriptive name for this user, that can include spaces or special characters."
-msgstr "此用户的更具描述性的名称,可以包含空格或特殊字符."
-
-#: auth_profile.php
-msgid "All your login sessions have been cleared."
-msgstr "您所有的登录会话已被清除."
-
-#: auth_profile.php
-msgid "An Email Address you can be reached at."
-msgstr "您的电子邮件地址."
-
-#: auth_profile.php
-msgid "Clear Private Data"
-msgstr "清除私人数据"
-
-#: auth_profile.php
-msgid "Clear Private Data including Column sizing."
-msgstr "清除私人数据,包括列大小."
-
-#: auth_profile.php
-msgid "Clear User Settings"
-msgstr "清除用户设置"
-
-#: auth_profile.php
-msgid "Clear all your Login Session Tokens."
-msgstr "清除所有登录会话标记."
-
-#: auth_profile.php include/global_form.php
-msgid "Email Address"
-msgstr "电子邮件地址"
-
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Full Name"
-msgstr "全名"
-
-#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
-#: user_group_admin.php
+#: bin/legacy-account-profile.php include/global_settings.php lib/html.php
 msgid "General"
 msgstr "基本"
 
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "列表视图"
 
-#: auth_profile.php
-msgid "Logout Everywhere"
-msgstr "注销所有登陆"
-
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
 msgstr "预览视图"
 
-#: auth_profile.php
-msgid "Private Data Cleared"
-msgstr "私人数据已清除"
-
-#: auth_profile.php
-msgid "Reset"
-msgstr "重置"
-
-#: auth_profile.php
-msgid "Return all User Settings to Default values."
-msgstr "将所有用户设置恢复为默认值."
-
-#: auth_profile.php include/global_form.php
-msgid "The login name for this user."
-msgstr "登录用户名."
-
-#: auth_profile.php include/global_arrays.php include/global_settings.php
-#: lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php
+#: include/global_settings.php lib/html.php
 msgid "Tree View"
 msgstr "树形视图"
 
-#: auth_profile.php
-msgid "User Account Details"
-msgstr "用户帐户详情"
-
-#: auth_profile.php include/global_form.php user_admin.php
-msgid "User Name"
-msgstr "用户名"
-
-#: auth_profile.php
-msgid "User Sessions Cleared"
-msgstr "用户会话已清除"
-
-#: auth_profile.php user_admin.php user_group_admin.php
-msgid "User Settings"
-msgstr "用户设置"
-
-#: auth_profile.php
-msgid "Your Private Data has been cleared."
-msgstr "您的私人资料已被清除."
-
-#: automation_graph_rules.php
-msgid "An attempt was made to perform a SQL injection in Graph automation"
-msgstr "检测到在图形自动化中尝试执行 SQL 注入"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Are You Sure?"
-msgstr "确定?"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Are you sure you want to delete the Rule '%s'?"
-msgstr "您确定要删除规则'%s'吗?"
+msgid "%d Minutes"
+msgstr "%d分钟"
 
-#: automation_graph_rules.php graphs.php include/global_arrays.php
-#: include/global_form.php
-msgid "Data Query"
-msgstr "数据查询"
-
-#: automation_graph_rules.php
-msgid "Device Selection Criteria"
-msgstr "设备选择标准"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Don't Show"
-msgstr "不显示"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Edit Rule Settings"
-msgstr "编辑规则设置"
-
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enabled"
-msgstr "已启用"
-
-#: automation_graph_rules.php
-msgid "Graph Creation Criteria"
-msgstr "图形创建标准"
-
-#: automation_graph_rules.php include/global_form.php
-msgid "Graph Type"
-msgstr "图形类型"
-
-#: automation_graph_rules.php
-msgid "Matching Devices."
-msgstr "匹配设备."
-
-#: automation_graph_rules.php
-msgid "Matching Objects."
-msgstr "匹配对象."
-
-#: automation_graph_rules.php
-msgid "Rule Details."
-msgstr "规则细节."
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Rule Selection [edit: %s]"
-msgstr "规则选择 [编辑: %s]"
+msgid "%d Seconds"
+msgstr "%d秒"
 
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Rule not found."
-msgstr "未找到规则。"
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
+msgid "1 Minute"
+msgstr "1 分钟"
 
-#: automation_graph_rules.php
-msgid "This Graph Rule form has expired. Open the rule again and use its current form."
-msgstr "此图形规则表单已过期。请重新打开规则并使用其当前表单。"
+#: bin/legacy-data-source-editor.php
+msgid "Damaged Data Source Name"
+msgstr "数据源名称"
 
-#: automation_tree_rules.php
-msgid "An attempt was made to perform a SQL injection in Tree automation"
-msgstr "检测到在树自动化中尝试执行 SQL 注入"
-
-#: automation_tree_rules.php
+#: bin/legacy-data-source-editor.php
 #, php-format
-msgid "Are you sure you want to DELETE the Rule '%s'?"
-msgstr "您确定要删除规则 '%s'吗?"
+msgid "Data Sources [ %s ]"
+msgstr "数据源 [%s]"
 
-#: automation_tree_rules.php
-msgid "Created Trees"
-msgstr "创建树"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ All Devices ]"
+msgstr "数据源 [ 所有设备 ]"
 
-#: automation_tree_rules.php
-msgid "Eligible Objects"
-msgstr "合格的对象"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ Non Device Based ]"
+msgstr "数据源 [无设备]"
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Graph Grouping Style"
-msgstr "图形分组风格"
+#: bin/legacy-data-source-editor.php
+msgid "Delete Graph Items referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php
-msgid "Invalid Field Name specified for Tree Rule Item."
-msgstr "为树规则项目指定的字段名称无效。"
+#: bin/legacy-data-source-editor.php
+msgid "Delete all Graphs referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Leaf Item Type"
-msgstr "Leaf 子项目类型"
+#: bin/legacy-data-source-editor.php include/global_form.php
+msgid "External"
+msgstr "外部"
 
-#: automation_tree_rules.php
-msgid "Object Selection Criteria"
-msgstr "对象选择标准"
+#: bin/legacy-data-source-editor.php
+msgid "Leave dependent Graphs untouched."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Optional: Sub-Tree Item"
-msgstr "可选: 子树项目"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "无"
 
-#: automation_tree_rules.php
-msgid "This Tree Rule form has expired. Open the rule again and use its current form."
-msgstr "此树规则表单已过期。请重新打开规则并使用其当前表单。"
-
-#: automation_tree_rules.php include/global_arrays.php include/global_form.php
-msgid "Tree"
-msgstr "树"
-
-#: automation_tree_rules.php
-msgid "Tree Creation Criteria"
-msgstr "树创建标准"
-
-#: automation_tree_rules.php
-#, php-format
-msgid "Tree Rule Selection [edit: %s]"
-msgstr "树规则选择 [编辑: %s]"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
+msgid "Not Selected"
+msgstr "未选择"
 
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "通过设备自动化接口手动添加."
+
+#: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php
+msgid "All"
+msgstr "所有"
+
+#: bin/legacy-graph-create.php include/global_settings.php
+msgid "Graph Template Based"
+msgstr "图形模板基础"
+
+#: bin/legacy-graph-create.php
+msgid "New Graphs for None Host Type"
+msgstr "无主机类型的新图形"
+
+#: bin/legacy-graph-create.php
+#, php-format
+msgid "New Graphs for [ %s ] (%s %s)"
+msgstr "新图形 [ %s ] (%s %s)"
+
+#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
+#: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
+msgid "Any"
+msgstr "任何"
+
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "已损坏的图形"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php
+msgid "Data Query"
+msgstr "数据查询"
+
+#: bin/legacy-graph-editor.php
+msgid "Delete Data Sources referenced only by these Graphs."
+msgstr ""
+
+#: bin/legacy-graph-editor.php
+#, php-format
+msgid "Graph Management [ %s ]"
+msgstr "图形管理[ %s ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ All Devices ]"
+msgstr "所有设备的新图"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
+msgstr "[自定义图形列表应用 - 过滤器从列表]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Non Device Based ]"
+msgstr "图形管理 [非基于设备]"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php
+msgid "Graph Template"
+msgstr "图形模板"
+
+#: bin/legacy-graph-editor.php
+msgid "Leave referenced Data Sources untouched."
+msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "未找到"
+
+#: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
+#: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
+msgid "Not Templated"
+msgstr "没有模板化"
+
+#: bin/legacy-graph-editor.php
+msgid "[Root]"
+msgstr ""
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -1028,6 +544,57 @@ msgstr "在Kadupul中操作多个数据采集器时，Kadupul将尝试维护所�
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "从Kadupul 中删除数据源时,相应的RRD 文件不会自动删除. 使用此工具来帮助删除这些旧文件."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "底部控制台"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "控制台"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "外部链接权限"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "外部链接"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "授予"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "成员"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "受限的"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "顶级控制台"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "顶部选项卡"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "未知"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1316,518 +883,6 @@ msgstr "白名单验证失败.运行CLI脚本input_whitelist.php进行更正."
 msgid "White List Verification Succeeded."
 msgstr "白名单验证成功."
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d分钟"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d秒"
-
-#: data_sources.php
-msgid "(From Data Template)"
-msgstr "(从数据模板)"
-
-#: data_sources.php
-#, php-format
-msgid "(From Device: %s)"
-msgstr "(来自设备: %s)"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-msgid "1 Minute"
-msgstr "1 分钟"
-
-#: data_sources.php data_templates.php
-msgid "Active"
-msgstr "活跃"
-
-#: data_sources.php include/global_arrays.php
-msgid "Aggregates"
-msgstr "聚合"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php
-msgid "All"
-msgstr "所有"
-
-#: data_sources.php
-msgid "Bad Indexes"
-msgstr "错误索引"
-
-#: data_sources.php graphs.php
-msgid "Change Device"
-msgstr "更改设备"
-
-#: data_sources.php
-msgid "Choose a new Device for this Data Source and click 'Continue'."
-msgid_plural "Choose a new Device for these Data Sources and click 'Continue'"
-msgstr[0] "为这些数据源选择一个新设备，然后单击“继续”。"
-
-#: data_sources.php
-msgid "Choose the Device that this Data Source belongs to."
-msgstr "选择此数据源所属的设备."
-
-#: data_sources.php
-msgid "Click 'Continue' to delete the following Data Source"
-msgid_plural "Click 'Continue' to delete the following Data Sources"
-msgstr[0] "点击 '继续' 删除以下数据源"
-
-#: data_sources.php
-msgid "Click 'Continue' to disable the following Data Source."
-msgid_plural "Click 'Continue' to disable all following Data Sources."
-msgstr[0] "点击 '继续' 以禁用以下数据源."
-
-#: data_sources.php
-msgid "Click 'Continue' to enable the following Data Source."
-msgid_plural "Click 'Continue' to enable all following Data Sources."
-msgstr[0] "点击 '继续' 以启用以下数据源."
-
-#: data_sources.php
-msgid "Click 'Continue' to re-apply the suggested name to the following Data Source."
-msgid_plural "Click 'Continue' to re-apply the suggested names to all following Data Sources."
-msgstr[0] "点击 '继续' 以将建议的名称重新应用于以下数据源."
-
-#: data_sources.php
-msgid "Custom Data"
-msgstr "自定义数据"
-
-#: data_sources.php data_templates.php
-#, php-format
-msgid "Custom Data [data input: %s]"
-msgstr "自定义数据[数据输入: %s]"
-
-#: data_sources.php
-msgid "Damaged Data Source Name"
-msgstr "数据源名称"
-
-#: data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "数据源"
-
-#: data_sources.php
-msgid "Data Source Debug"
-msgstr "数据源调试"
-
-#: data_sources.php
-msgid "Data Source Fields"
-msgstr "数据源字段"
-
-#: data_sources.php
-#, php-format
-msgid "Data Source Item %s"
-msgstr "数据源的项目%s"
-
-#: data_sources.php
-msgid "Data Source Item Fields"
-msgstr "数据源项字段"
-
-#: data_sources.php
-msgid "Data Source Name"
-msgstr "数据源名称"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php
-msgid "Data Sources"
-msgstr "数据源"
-
-#: data_sources.php
-#, php-format
-msgid "Data Sources [ %s ]"
-msgstr "数据源 [%s]"
-
-#: data_sources.php
-msgid "Data Sources [ All Devices ]"
-msgstr "数据源 [ 所有设备 ]"
-
-#: data_sources.php
-msgid "Data Sources [ Non Device Based ]"
-msgstr "数据源 [无设备]"
-
-#: data_sources.php
-#, php-format
-msgid "Data Template Selection [edit: %s]"
-msgstr "数据模板选择 [编辑: %s]"
-
-#: data_sources.php
-msgid "Data Template Selection [new]"
-msgstr "数据模板选择[新建]"
-
-#: data_sources.php data_templates.php
-msgid "Deletable"
-msgstr "可删除"
-
-#: data_sources.php
-msgid "Delete Data Source"
-msgid_plural "Delete Data Sources"
-msgstr[0] "删除数据源"
-
-#: data_sources.php
-msgid "Delete all <strong>Graph Items</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graph Items</strong> that reference these Data Sources."
-msgstr[0] "删除引用此数据源的所有 <strong>图形项</strong>."
-
-#: data_sources.php
-msgid "Delete all <strong>Graphs</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sources."
-msgstr[0] "删除引用此数据源的所有<strong>图形</strong>."
-
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-msgid "Device"
-msgstr "设备"
-
-#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "禁用"
-
-#: data_sources.php
-msgid "Disable Data Source"
-msgid_plural "Disable Data Sources"
-msgstr[0] "禁用数据源"
-
-#: data_sources.php
-msgid "Disable Data Source."
-msgstr "禁用数据源."
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disabled"
-msgstr "禁用"
-
-#: data_sources.php
-msgid "Edit Data Template."
-msgstr "编辑数据模板."
-
-#: data_sources.php graphs.php
-msgid "Edit Device."
-msgstr "编辑设备."
-
-#: data_sources.php
-#, php-format
-msgid "Edit Graph: '%s'."
-msgstr "编辑图形: '%s'."
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "启用"
-
-#: data_sources.php
-msgid "Enable Data Source"
-msgid_plural "Enable Data Sources"
-msgstr[0] "启用数据源"
-
-#: data_sources.php
-msgid "Enable Data Source."
-msgstr "启用数据源."
-
-#: data_sources.php data_templates.php include/global_form.php
-msgid "External"
-msgstr "外部"
-
-#: data_sources.php
-msgid "If this Data Source is no longer in use by Graphs, it can be Deleted."
-msgstr "如果此数据源没有被Graphs使用太久,则可以将其删除."
-
-#: data_sources.php
-msgid "Leave the <strong>Graph</strong> untouched."
-msgid_plural "Leave all <strong>Graphs</strong> untouched."
-msgstr[0] "保持<strong>图</strong>不变."
-
-#: data_sources.php data_templates.php lib/import.php
-msgid "New"
-msgstr "新"
-
-#: data_sources.php
-msgid "New Device:"
-msgstr "新设备:"
-
-#: data_sources.php
-msgid "No Aggregates"
-msgstr "无聚合"
-
-#: data_sources.php
-msgid "No Data Sources Found"
-msgstr "无数据源"
-
-#: data_sources.php
-msgid "No Graphs"
-msgstr "无图形"
-
-#: data_sources.php data_templates.php
-msgid "No Input Fields for the Selected Data Input Source"
-msgstr "所选数据输入源没有输入字段"
-
-#: data_sources.php graphs.php
-msgid "Note that this query may take some time to run."
-msgstr "请注意，此查询可能需要一些时间才能运行。"
-
-#: data_sources.php
-msgid "Nothing Entered"
-msgstr "无输入"
-
-#: data_sources.php graphs.php
-msgid "Orphaned"
-msgstr "孤立的"
-
-#: data_sources.php include/global_settings.php
-msgid "Poller Interval"
-msgstr "poller 周期"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "配置文件"
-
-#: data_sources.php
-msgid "RRDtool Tune Info"
-msgstr "RRDtool调谐信息"
-
-#: data_sources.php graphs.php
-msgid "Reapply Suggested Names"
-msgstr "重新使用建议的名称"
-
-#: data_sources.php
-msgid "Reapply Suggested Naming to Data Source"
-msgid_plural "Reapply Suggested Naming to Data Sources"
-msgstr[0] "重新向数据源提供建议的命名"
-
-#: data_sources.php
-msgid "Selected Data Template"
-msgstr "选定的数据模板"
-
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-msgid "Status"
-msgstr "状态"
-
-#: data_sources.php
-msgid "Supplemental Data Template Data"
-msgstr "补充数据模板数据"
-
-#: data_sources.php user_admin.php user_group_admin.php
-msgid "Template Name"
-msgstr "模板名称"
-
-#: data_sources.php
-msgid "The Data Template that this Data Source was based upon."
-msgstr "此数据源基于的数据模板."
-
-#: data_sources.php
-msgid "The following graph is using these data sources:"
-msgid_plural "The following graphs are using these data sources:"
-msgstr[0] "以下图形使用这些数据源:"
-
-#: data_sources.php
-msgid "The frequency that data is collected for this Data Source."
-msgstr "为此数据源收集数据的频率."
-
-#: data_sources.php
-msgid "The internal database ID for this Data Source. Useful when performing automation or debugging."
-msgstr "此数据源的内部数据库标识. 执行自动化或调试时很有用."
-
-#: data_sources.php
-msgid "The name given to this data template.  Please note that you may only change Graph Templates to a 100%$ compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "给这个数据模板的名字。 请注意，您只能将图形模板更改为百会之百兼容的图形模板，这意味着它包含相同的数据源。"
-
-#: data_sources.php
-msgid "The name of this Data Source. Generally programmatically generated from the Data Template definition."
-msgstr "此数据源的名称. 通常通过数据模板定义以编程方式生成."
-
-#: data_sources.php
-msgid "The number of Graphs and Aggregate Graphs that are using the Data Source."
-msgstr "正在使用此数据源的图形和聚合图形的数量。"
-
-#: data_sources.php
-msgid "Turn Off Data Source Debug Mode."
-msgstr "关闭数据源调试模式."
-
-#: data_sources.php
-msgid "Turn Off Data Source Info Mode."
-msgstr "关闭数据源信息模式."
-
-#: data_sources.php
-msgid "Turn On Data Source Debug Mode."
-msgstr "打开数据源调试模式."
-
-#: data_sources.php
-msgid "Turn On Data Source Info Mode."
-msgstr "打开数据源信息模式."
-
-#: data_sources.php
-msgid "Whether or not data will be collected for this Data Source. Controlled at the Data Template level."
-msgstr "是否收集这个数据源的数据. 在数据模板级别进行控制."
-
-#: data_templates.php
-msgid "After you uncheck this checkbox and then Save the Data Template, any existing Data Sources based on this Data Template will lose their Custom Data.  This can result in broken Data Collection and Graphs"
-msgstr "取消选中此复选框然后保存数据模板后，任何基于此数据模板的现有数据源都将丢失其自定义数据。这可能会导致数据收集和图表损坏"
-
-#: data_templates.php
-msgid "Change Data Source Profile"
-msgstr "更改数据源配置文件"
-
-#: data_templates.php
-msgid "Change Profile"
-msgstr "改变配置文件"
-
-#: data_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Data Source creation."
-msgstr "如果您希望允许用户在创建数据源期间覆盖右侧的值,请选中此复选框."
-
-#: data_templates.php
-msgid "Click 'Continue' to change the default Data Source Profile for the following Data Template(s)."
-msgstr "点击 '继续' 以更改以下数据模板的默认数据源配置文件."
-
-#: data_templates.php
-msgid "Click 'Continue' to delete the following Data Template(s).  Any data sources attached to these templates will become individual Data Source(s) and all Templating benefits will be removed."
-msgstr "点击 '继续' 删除以下数据模板. 任何关联到这些模板的数据源都将变成孤立的数据源,模板带来的所有好处都将失去."
-
-#: data_templates.php
-msgid "Click 'Continue' to duplicate the following Data Template(s). You can optionally change the title format for the new Data Template(s)."
-msgstr "点击 '继续' 复制下面的数据模板. 您可以选择更改新数据模板的标题格式."
-
-#: data_templates.php
-msgid "Custom Data Warning Message"
-msgstr "自定义数据警告消息"
-
-#: data_templates.php
-#, php-format
-msgid "Data Source Item [%s]"
-msgstr "数据源项目[%s]"
-
-#: data_templates.php
-msgid "Data Sources Using"
-msgstr "数据源使用"
-
-#: data_templates.php
-msgid "Data Sources based on Inactive Data Templates will not be updated when the poller runs."
-msgstr "poller 运行时,基于非活动数据模板的数据源将不会更新."
-
-#: data_templates.php
-msgid "Data Template Name"
-msgstr "数据模板名称"
-
-#: data_templates.php include/global_arrays.php
-msgid "Data Templates"
-msgstr "数据模板"
-
-#: data_templates.php
-#, php-format
-msgid "Data Templates [edit: %s]"
-msgstr "数据模板 [编辑: %s]"
-
-#: data_templates.php
-msgid "Data Templates [new]"
-msgstr "数据模板[新建]"
-
-#: data_templates.php
-msgid "Data Templates in use cannot be modified"
-msgstr "正在使用的数据模板无法修改"
-
-#: data_templates.php
-msgid "Data Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Data Source."
-msgstr "正在被数据源引用的数据模板不能被删除."
-
-#: data_templates.php
-msgid "Delete Data Template(s)"
-msgstr "删除数据模板"
-
-#: data_templates.php graphs.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "复制"
-
-#: data_templates.php
-msgid "Duplicate Data Template(s)"
-msgstr "重复数据模板"
-
-#: data_templates.php
-msgid "Edit Data Input Method."
-msgstr "编辑数据输入方法."
-
-#: data_templates.php
-#, php-format
-msgid "Field \"%s\" is missing an Output Field"
-msgstr "字段“%s”缺少输出字段"
-
-#: data_templates.php
-msgid "Has Data Sources"
-msgstr "有数据源"
-
-#: data_templates.php
-msgid "Input Method"
-msgstr "输入方法"
-
-#: data_templates.php
-msgid "NOTE: This change only will affect future Data Sources and does not alter existing Data Sources."
-msgstr "注:此更改只会影响未来的数据源,并不会更改现有的数据源."
-
-#: data_templates.php
-msgid "New Data Source Profile"
-msgstr "新的数据源配置文件"
-
-#: data_templates.php
-msgid "No Data Templates Found"
-msgstr "未找到数据模板"
-
-#: data_templates.php
-msgid "Profile Name"
-msgstr "配置文件名称"
-
-#: data_templates.php
-msgid "The default Data Source Profile for this Data Template."
-msgstr "此数据模板的默认数据源配置文件."
-
-#: data_templates.php
-msgid "The internal database ID for this Data Template.  Useful when performing automation or debugging."
-msgstr "此数据模板的内部数据库标识. 执行自动化或调试时很有用."
-
-#: data_templates.php
-msgid "The method that is used to place Data into the Data Source RRDfile."
-msgstr "用于将数据放入数据源RRD 文件的方法."
-
-#: data_templates.php
-msgid "The name of this Data Template."
-msgstr "这个数据模板的名字."
-
-#: data_templates.php
-msgid "The number of Data Sources using this Data Template."
-msgstr "使用此数据模板的数据源的数量."
-
-#: data_templates.php
-msgid "This field is always templated."
-msgstr "这个字段总是模板化的."
-
-#: data_templates.php
-msgid "This value is disabled due to it being derived from the Device and read only."
-msgstr "此值被禁用，因为它是从设备派生的并且是只读的。"
-
-#: data_templates.php
-msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
-msgstr "此值被禁用，因为它的值是从设备或特殊数据查询对象派生的，该对象跟踪关键数据数据查询关联。"
-
-#: data_templates.php
-msgid "Title Format:"
-msgstr "标题格式:"
-
-#: data_templates.php
-msgid "Value will be derived from the Device if this field is left empty."
-msgstr "如果此字段为空,则值将从设备派生."
-
-#: data_templates.php
-msgid "WARNING: Data Loss can Occur"
-msgstr "警告：可能会发生数据丢失"
-
-#: data_templates.php
-msgid "template_title"
-msgstr "模板标题"
-
 #: graph.php
 msgid "CSV Export"
 msgstr "CSV 导出"
@@ -1861,8 +916,20 @@ msgid "Graph Utility View"
 msgstr "图形工具视图"
 
 #: graph.php
+msgid "Not Checked"
+msgstr "未检查"
+
+#: graph.php
+msgid "RRDtool Command:"
+msgstr "RRDtool 命令:"
+
+#: graph.php
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool 图形语法"
+
+#: graph.php
+msgid "RRDtool Says:"
+msgstr "RRDtool 说:"
 
 #: graph.php
 msgid "The Graph you requested does not exist."
@@ -1889,18 +956,26 @@ msgstr " 秒了。"
 msgid "%d seconds left."
 msgstr "还有%d秒."
 
+#: graph_realtime.php lib/html_graph.php
+msgid "Interval"
+msgstr "间隔"
+
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul 实时画图"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig tree.php
+#: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr "没有权限"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
 msgstr "实时功能已被管理员禁用."
+
+#: graph_realtime.php graph_view.php lib/spikekill.php
+msgid "Size"
+msgstr "大小"
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
@@ -1918,6 +993,10 @@ msgstr "Kadupul Poller 尚未运行."
 msgid "Thumbnails"
 msgstr "缩略图"
 
+#: graph_realtime.php graph_view.php lib/html_reports.php
+msgid "Timespan"
+msgstr "时间跨度"
+
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "平均:"
@@ -1925,15 +1004,6 @@ msgstr "平均:"
 #: graph_templates_items.php graphs_items.php
 msgid "Cur:"
 msgstr "当前:"
-
-#: graph_templates_items.php
-msgid "Data Template Filter"
-msgstr "数据模板项目"
-
-#: graph_templates_items.php
-#, php-format
-msgid "Graph Template Items [edit graph: %s]"
-msgstr "图形模板项目[编辑图: %s]"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Max:"
@@ -1943,14 +1013,6 @@ msgstr "最大:"
 msgid "Min:"
 msgstr "最小:"
 
-#: graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates_items.php
-msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
-msgstr "此过滤器将限制数据源下拉列表中可见的数据源。"
-
 #: graph_view.php
 msgid "Add Selected Graphs to Report"
 msgstr "将所选图形添加到报告中"
@@ -1959,16 +1021,50 @@ msgstr "将所选图形添加到报告中"
 msgid "Add to a Report"
 msgstr "添加到报告"
 
+#: graph_view.php
+msgid "Align"
+msgstr "对齐"
+
 #: graph_view.php lib/html.php lib/html_graph.php lib/html_tree.php
 msgid "All Graphs & Templates"
 msgstr "所有图形和模板"
+
+#: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php
+msgid "Cancel"
+msgstr "取消"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Clear"
+msgstr "清除"
+
+#: graph_view.php lib/html_graph.php lib/html_tree.php
+msgid "Clear Filters"
+msgstr "清除过滤器"
+
+#: graph_view.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
+msgid "Default"
+msgstr "默认"
+
+#: graph_view.php include/global_arrays.php lib/api_automation.php
+#: lib/functions.php lib/html.php lib/html_reports.php
+msgid "Device"
+msgstr "设备"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Go"
+msgstr "Go"
 
 #: graph_view.php
 msgid "Graph List View Filters"
 msgstr "图形列表视图过滤器"
 
-#: graph_view.php graphs.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: graph_view.php include/global_form.php lib/html_reports.php
 msgid "Graph Name"
 msgstr "图形名称"
 
@@ -1976,10 +1072,10 @@ msgstr "图形名称"
 msgid "Graph Preview Filters"
 msgstr "图形预览过滤器"
 
-#: graph_view.php include/global_arrays.php lib/graphs.php lib/html.php
+#: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php
-msgid "Not Templated"
-msgstr "没有模板化"
+msgid "Graphs"
+msgstr "图形"
 
 #: graph_view.php lib/html.php
 msgid "Ok"
@@ -1993,23 +1089,42 @@ msgstr "预览模式"
 msgid "Report"
 msgstr "报告"
 
+#: graph_view.php lib/html_reports.php
+msgid "Report Name"
+msgstr "报告名称"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Search"
+msgstr "搜索"
+
 #: graph_view.php
 msgid "Select the Report to add the selected Graphs to."
 msgstr "选择将所选图形添加到哪个报告中."
 
-#: graph_view.php graphs.php
+#: graph_view.php lib/html_graph.php
+msgid "Set/Refresh Filters"
+msgstr "设置/刷新过滤器"
+
+#: graph_view.php
 msgid "Source Name"
 msgstr "源名称"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "Source Type"
 msgstr "来源类型"
 
-#: graph_view.php graphs.php
+#: graph_view.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+msgid "Template"
+msgstr "模板"
+
+#: graph_view.php
 msgid "The Graph Template or Data Query that this Graph was based upon."
 msgstr "此图形所基于的图形模板或数据查询."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The Title of this Graph.  Generally programmatically generated from the Graph Template definition or Suggested Naming rules.  The max length of the Title is controlled under Settings->Visual."
 msgstr "这个图形的标题. 通常以图形模板定义或建议的命名规则编程式生成. 标题的最大长度在 '设置' -> '外观' 下进行控制."
 
@@ -2017,11 +1132,11 @@ msgstr "这个图形的标题. 通常以图形模板定义或建议的命名规�
 msgid "The device for this Graph."
 msgstr "此图形对应的设备。"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The size of this Graph when not in Preview mode."
 msgstr "未处于预览模式时此图形的大小."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The underlying source that this Graph was based upon."
 msgstr "这个图形基于的数据源."
 
@@ -2104,418 +1219,6 @@ msgstr "总行数"
 #: graph_xport.php
 msgid "Vertical Label"
 msgstr "垂直标签"
-
-#: graphs.php
-msgid "<graph_title> (1)"
-msgstr "<graph_title> (1)"
-
-#: graphs.php
-msgid "<graph_title> Template"
-msgstr "<graph_title>模板"
-
-#: graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "图形项目输入包含无效的值。"
-
-#: graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "无法确认聚合图形创建。请先检查图形设置再重试。"
-
-#: graphs.php
-msgid "Apply Automation Rules"
-msgstr "应用自动化规则"
-
-#: graphs.php include/global_arrays.php
-msgid "Change Graph Template"
-msgstr "修改图形模板"
-
-#: graphs.php
-msgid "Change Graph(s) Associated Device"
-msgstr "更改关联设备图"
-
-#: graphs.php
-msgid "Choose a Graph Template and click 'Continue' to change the Graph Template for the following Graph(s). Please note that only compatible Graph Templates will be displayed.  Compatible is identified by those having identical Data Sources."
-msgstr "选择一个图形模板,然后点击 '继续' 以更改以下图形的图形模板. 请注意,只会显示兼容的图形模板. 兼容性由具有相同数据源的人员标识."
-
-#: graphs.php
-#, php-format
-msgid "Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "选择要应用到此图形的图形模板。请注意，您只能将图形模板更改为 100%% 兼容的图形模板，即包含相同数据源的模板。"
-
-#: graphs.php
-msgid "Choose a new Device for these Graph(s) and click 'Continue'."
-msgstr "为这些图选择一个新的设备,然后点击 '继续'."
-
-#: graphs.php
-msgid "Choose the Device that this Graph belongs to."
-msgstr "选择该图所属的设备."
-
-#: graphs.php
-msgid "Click 'Continue' to apply Automation Rules to the following Graphs."
-msgstr "点击 '继续' 以将自动化规则应用于以下图形."
-
-#: graphs.php
-msgid "Click 'Continue' to convert the following Graph(s) into Graph Template(s).  You can optionally change the title format for the new Graph Template(s)."
-msgstr "点击 '继续' 将以下图形转换为图形模板. 您可以选择更改新图形模板的标题格式."
-
-#: graphs.php
-msgid "Click 'Continue' to create an Aggregate Graph from the selected Graph(s)."
-msgstr "点击 '继续',从选定的图形创建一个聚合图形."
-
-#: graphs.php
-msgid "Click 'Continue' to delete the following Graph(s).  Note that if you choose to Delete Data Sources, only those Data Sources not in use elsewhere will also be Deleted."
-msgstr "点击 '继续' 删除以下图形. 请注意,如果您选择删除数据源,则只有那些未在别处使用的数据源也将被删除."
-
-#: graphs.php
-msgid "Click 'Continue' to duplicate the following Graph(s). You can optionally change the title format for the new Graph(s)."
-msgstr "点击 '继续' 复制以下图形。您可以选择更改新图形的标题格式。"
-
-#: graphs.php
-msgid "Click 'Continue' to place the following Graph(s) under the Tree Branch selected below."
-msgstr "点击 '继续' 在下面选择的树分支下面放置以下图形."
-
-#: graphs.php
-msgid "Click 'Continue' to re-apply suggested naming to the following Graph(s)."
-msgstr "点击 '继续' 重新将建议的命名应用于以下图形."
-
-#: graphs.php
-msgid "Convert to Graph Template"
-msgstr "转换为图形模板"
-
-#: graphs.php
-msgid "Create Aggregate Graph"
-msgstr "创建聚合图形"
-
-#: graphs.php
-msgid "Create Aggregate from Template"
-msgstr "从模板创建聚合"
-
-#: graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "创建图形: '%s'"
-
-#: graphs.php
-msgid "Delete all Data Source(s) referenced by these Graph(s) that are not in use elsewhere."
-msgstr "删除这些图形所引用的且未在其他地方使用的所有数据源。"
-
-#: graphs.php
-msgid "Destination Branch"
-msgstr "目的地分行"
-
-#: graphs.php
-msgid "Duplicate Graph(s)"
-msgstr "重复图"
-
-#: graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "ERROR: 没有关联数据源. 请检查模板"
-
-#: graphs.php
-#, php-format
-msgid "Edit Data Source: '%s'."
-msgstr "数据源: '%s'."
-
-#: graphs.php
-msgid "Edit Graph Template."
-msgstr "编辑图形模板."
-
-#: graphs.php
-msgid "Empty Graph"
-msgstr "空白图形"
-
-#: graphs.php
-msgid "Graph Fields"
-msgstr "图形字段"
-
-#: graphs.php
-msgid "Graph Item Fields"
-msgstr "图形项字段"
-
-#: graphs.php
-#, php-format
-msgid "Graph Items [edit: %s]"
-msgstr "图形项目 [编辑: %s]"
-
-#: graphs.php
-msgid "Graph Items [new]"
-msgstr "图形项[新建]"
-
-#: graphs.php
-#, php-format
-msgid "Graph Management [ %s ]"
-msgstr "图形管理[ %s ]"
-
-#: graphs.php
-msgid "Graph Management [ All Devices ]"
-msgstr "所有设备的新图"
-
-#: graphs.php
-msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr "[自定义图形列表应用 - 过滤器从列表]"
-
-#: graphs.php
-msgid "Graph Management [ Non Device Based ]"
-msgstr "图形管理 [非基于设备]"
-
-#: graphs.php
-msgid "Graph Source"
-msgstr "图形,数据源"
-
-#: graphs.php include/global_arrays.php include/global_form.php
-#: lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "图形模板"
-
-#: graphs.php
-#, php-format
-msgid "Graph [edit: %s]"
-msgstr "图形 [编辑: %s]"
-
-#: graphs.php
-msgid "Graph [new]"
-msgstr "图形[新建]"
-
-#: graphs.php
-msgid "Graph access denied"
-msgstr "图形访问被拒绝"
-
-#: graphs.php
-msgid "Leave the Data Source(s) untouched."
-msgstr "保持数据源不变."
-
-#: graphs.php
-msgid "Lock Graph."
-msgstr "锁图."
-
-#: graphs.php include/global_arrays.php
-msgid "New Device"
-msgstr "新设备"
-
-#: graphs.php graphs_new.php
-msgid "New Graph Template"
-msgstr "新的图形模板"
-
-#: graphs.php
-msgid "Non Templated"
-msgstr "非模板化"
-
-#: graphs.php
-msgid "Please confirm"
-msgstr "请确认"
-
-#: graphs.php
-msgid "Press 'Return' to return and select different Graphs."
-msgstr "按 '返回' 返回并选择不同的图形."
-
-#: graphs.php
-msgid "Reapply Suggested Naming to Graph(s)"
-msgstr "重新向图形重新应用建议的命名"
-
-#: graphs.php
-msgid "Select the Aggregate Template to use and press 'Continue' to create your Aggregate Graph.  Otherwise press 'Cancel' to return."
-msgstr "选择要使用的聚合模板,然后按 '继续' 创建聚合图形. 否则按 '取消' 返回."
-
-#: graphs.php
-msgid "Selected Graph Template"
-msgstr "选择图形模板"
-
-#: graphs.php
-msgid "Supplemental Graph Template Data"
-msgstr "补充图形模板数据"
-
-#: graphs.php
-msgid "The following Data Source(s) are in use by these Graph(s)."
-msgstr "以下数据源正在由这些图形使用."
-
-#: graphs.php
-msgid "The following Data Sources are in use by these Graphs:"
-msgstr "以下数据源正在由这些图形使用:"
-
-#: graphs.php
-msgid "The internal database ID for this Graph.  Useful when performing automation or debugging."
-msgstr "此图的内部数据库ID. 执行自动化或调试时很有用."
-
-#: graphs.php
-msgid "The selected Device is not available."
-msgstr "所选设备不可用。"
-
-#: graphs.php
-msgid "The selected Tree is not available."
-msgstr "所选树不可用。"
-
-#: graphs.php
-msgid "There are presently no Aggregate Templates defined for this Graph Template.  Please either first create an Aggregate Template for the selected Graphs' Graph Template and try again, or simply create an un-templated Aggregate Graph."
-msgstr "目前没有为此图形模板定义的聚合模板. 请先为选定的图形图形模板创建一个聚合模板,然后再试一次,或者简单地折叠一个没有模板的聚合图形."
-
-#: graphs.php
-msgid "Title Format"
-msgstr "标题格式"
-
-#: graphs.php
-msgid "Turn Off Graph Debug Mode."
-msgstr "关闭图形调试模式."
-
-#: graphs.php
-msgid "Turn On Graph Debug Mode."
-msgstr "打开图形调试模式."
-
-#: graphs.php
-msgid "Unlock Graph."
-msgstr "解锁图."
-
-#: graphs_items.php
-msgid "Choose the Data Source to associate with this Graph Item."
-msgstr "选择与此图形项目关联的数据源."
-
-#: graphs_items.php
-#, php-format
-msgid "Data Sources [%s]"
-msgstr "数据源 [%s]"
-
-#: graphs_items.php
-msgid "Data Sources [No Device]"
-msgstr "数据源 [无设备]"
-
-#: graphs_items.php include/global_arrays.php include/global_form.php
-msgid "Data Template"
-msgstr "数据模板"
-
-#: graphs_items.php
-#, php-format
-msgid "Graph Items [graph: %s]"
-msgstr "图形项目 [图形: %s]"
-
-#: graphs_new.php
-msgid "(Select a graph type to create)"
-msgstr "(选择要创建的图形类型)"
-
-#: graphs_new.php include/global_arrays.php lib/html_form.php tree.php
-msgid "Create"
-msgstr "创建"
-
-#: graphs_new.php
-msgid "Create New Device"
-msgstr "创建新设备"
-
-#: graphs_new.php
-#, php-format
-msgid "Data Query [%s]"
-msgstr "数据查询 [%s]"
-
-#: graphs_new.php
-msgid "Default Settings Saved"
-msgstr "默认设置已保存"
-
-#: graphs_new.php
-msgid "Edit this Device"
-msgstr "编辑设备"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'"
-msgstr "解析数据查询“%s”（ID 为“%s”）的数据查询资源 XML 文件时出错"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'.  Field Name '%s' missing a 'direction' attribute"
-msgstr "分析数据查询'%s'（id为'%s'）的数据查询资源XML文件时出错。字段名'%s'缺少“direction”属性"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id of '%s'"
-msgstr "解析数据查询“%s”（ID 为“%s”）的数据查询资源 XML 文件时出错"
-
-#: graphs_new.php
-msgid "Error in Data Query.  This could be due to the following: File Permissions, or a missing or improperly formatted Data Query XML file."
-msgstr "数据查询错误。这可能是由于以下原因： 文件权限，或丢失或格式不正确的数据查询 XML 文件。"
-
-#: graphs_new.php lib/html.php
-msgid "Filter Settings Saved"
-msgstr "过滤器设置已保存"
-
-#: graphs_new.php
-msgid "From there you can get more information."
-msgstr "从那里您可以得到更多的信息."
-
-#: graphs_new.php include/global_settings.php
-msgid "Graph Template Based"
-msgstr "图形模板基础"
-
-#: graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "图形模板名称"
-
-#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Templates"
-msgstr "图形模板"
-
-#: graphs_new.php
-msgid "Graph Types"
-msgstr "图形类型"
-
-#: graphs_new.php
-msgid "Make selection default"
-msgstr "选择默认"
-
-#: graphs_new.php
-msgid "New Graphs for None Host Type"
-msgstr "无主机类型的新图形"
-
-#: graphs_new.php
-#, php-format
-msgid "New Graphs for [ %s ] (%s %s)"
-msgstr "新图形 [ %s ] (%s %s)"
-
-#: graphs_new.php
-msgid "New Graphs for [ All Devices ]"
-msgstr "所有设备的新图"
-
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php
-msgid "Rows"
-msgstr "行数"
-
-#: graphs_new.php
-msgid "Save Filters"
-msgstr "保存过滤器"
-
-#: graphs_new.php
-msgid "Search Returned no Rows."
-msgstr "搜索没有返回行."
-
-#: graphs_new.php lib/html.php user_admin.php user_group_admin.php
-msgid "Select All"
-msgstr "选择全部"
-
-#: graphs_new.php lib/html.php
-msgid "Select All Rows"
-msgstr "选择所有行"
-
-#: graphs_new.php
-msgid "Select a Graph Type to Create"
-msgstr "选择要创建的图形类型"
-
-#: graphs_new.php
-msgid "Set Default"
-msgstr "默认设置"
-
-#: graphs_new.php
-msgid "The index is disabled due to the Data Query having no associated Graph Templates."
-msgstr "由于数据查询没有关联的图表模板，索引被禁用。"
-
-#: graphs_new.php
-msgid "The requested device is not available."
-msgstr "请求的设备不可用。"
-
-#: graphs_new.php
-msgid "This Data Query returned 0 rows, perhaps there was a problem executing this Data Query."
-msgstr "这个数据查询返回了0行,也许执行这个数据查询有问题."
-
-#: graphs_new.php
-msgid "You can run this Data Query in debug mode"
-msgstr "您可以在调试模式下运行此数据查询"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -2803,8 +1506,16 @@ msgid "Aggregate"
 msgstr "聚合"
 
 #: include/global_arrays.php
+msgid "Aggregate Graphs"
+msgstr "聚合图形"
+
+#: include/global_arrays.php
 msgid "Aggregate Templates"
 msgstr "聚合模板"
+
+#: include/global_arrays.php
+msgid "Aggregates"
+msgstr "聚合"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -2850,7 +1561,7 @@ msgstr "所有类型的数据源(包括重复)"
 msgid "All User Settings have been returned to their default values."
 msgstr "用户的所有设置已恢复到默认值."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "允许"
 
@@ -2961,6 +1672,10 @@ msgid "Center"
 msgstr "中间"
 
 #: include/global_arrays.php
+msgid "Change Graph Template"
+msgstr "修改图形模板"
+
+#: include/global_arrays.php
 msgid "Chinese (China)"
 msgstr "中文(中国)"
 
@@ -2995,11 +1710,6 @@ msgstr "颜色"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "系统配置"
-
-#: include/global_arrays.php lib/functions.php lib/html.php user_admin.php
-#: user_group_admin.php
-msgid "Console"
-msgstr "控制台"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -3052,6 +1762,10 @@ msgstr "所有类似数据源(不包括重复)"
 #: include/global_arrays.php
 msgid "Count of All Similar Data Sources (Include Duplicates)"
 msgstr "所有类似的数据源(包括重复的)"
+
+#: include/global_arrays.php lib/html_form.php
+msgid "Create"
+msgstr "创建"
 
 #: include/global_arrays.php
 msgid "Create Graphs from Data Query"
@@ -3165,13 +1879,18 @@ msgstr "数据配置文件"
 msgid "Data Queries"
 msgstr "数据查询"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Data Query Index"
 msgstr "数据查询索引"
 
 #: include/global_arrays.php
 msgid "Data Query not found during Export.  Please run database repair script to identify."
 msgstr "导出时未找到数据查询.  请运行数据库修复脚本来识别."
+
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "数据源"
 
 #: include/global_arrays.php
 msgid "Data Source Item field holds a value the Data Source form would reject."
@@ -3193,6 +1912,14 @@ msgstr "数据源不存在."
 msgid "Data Source, Graph"
 msgstr "数据源,图"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Sources"
+msgstr "数据源"
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Template"
+msgstr "数据模板"
+
 #: include/global_arrays.php
 msgid "Data Template Item"
 msgstr "数据模板项目"
@@ -3204,6 +1931,10 @@ msgstr "数据模板包括已删除的数据源配置文件,  请使用现有的
 #: include/global_arrays.php
 msgid "Data Template not found during Export.  Please run database repair script to identify."
 msgstr "导出时未找到数据模板.  请运行数据库修复脚本来识别."
+
+#: include/global_arrays.php
+msgid "Data Templates"
+msgstr "数据模板"
 
 #: include/global_arrays.php
 msgid "Database Related"
@@ -3234,6 +1965,11 @@ msgstr "十二月"
 msgid "December"
 msgstr "十二月"
 
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
+msgid "Delete"
+msgstr "删除"
+
 #: include/global_arrays.php
 msgid "Demand"
 msgstr "需求"
@@ -3258,10 +1994,19 @@ msgstr "设备模板已更新.  请记得同步模板以将所有更改推送到
 msgid "Device Templates"
 msgstr "设备模板"
 
-#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "设备"
+
+#: include/global_arrays.php
+msgid "Disable"
+msgstr "禁用"
+
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
+#: lib/html_utility.php
+msgid "Disabled"
+msgstr "禁用"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3270,6 +2015,10 @@ msgstr "禁用/手动"
 #: include/global_arrays.php
 msgid "Discovered Devices"
 msgstr "已发现的设备"
+
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "复制"
 
 #: include/global_arrays.php
 msgid "Duration"
@@ -3282,6 +2031,15 @@ msgstr "荷兰语"
 #: include/global_arrays.php
 msgid "East"
 msgstr "东"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Enable"
+msgstr "启用"
+
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+msgid "Enabled"
+msgstr "已启用"
 
 #: include/global_arrays.php
 msgid "Enabled (strict mode)"
@@ -3354,10 +2112,6 @@ msgstr "导出模板"
 
 #: include/global_arrays.php
 msgid "External Link"
-msgstr "外部链接"
-
-#: include/global_arrays.php user_admin.php user_group_admin.php
-msgid "External Links"
 msgstr "外部链接"
 
 #: include/global_arrays.php
@@ -3469,6 +2223,10 @@ msgstr "图形模板包含已删除的 GPrint 前缀.  请运行数据库修复�
 #: include/global_arrays.php
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "导出时未找到图形模板.  请运行数据库修复脚本来识别."
+
+#: include/global_arrays.php lib/html_tree.php
+msgid "Graph Templates"
+msgstr "图形模板"
 
 #: include/global_arrays.php
 msgid "Graph Trees"
@@ -3894,9 +2652,12 @@ msgid "Networks"
 msgstr "网络"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
 msgid "Never"
 msgstr "从不"
+
+#: include/global_arrays.php
+msgid "New Device"
+msgstr "新设备"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -3939,7 +2700,7 @@ msgstr "十一月"
 msgid "November"
 msgstr "十一月"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Numeric"
 msgstr "Numeric"
 
@@ -4263,7 +3024,7 @@ msgstr "显示图形操作图标"
 msgid "Show User Help Links"
 msgstr "显示用户帮助链接"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Sites"
 msgstr "站点"
 
@@ -4368,8 +3129,7 @@ msgstr "电信相关"
 msgid "Template Editor"
 msgstr "模板编辑器"
 
-#: include/global_arrays.php lib/installer.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "模板"
 
@@ -4438,6 +3198,10 @@ msgstr "总计所有数据源"
 msgid "Total Similar Data Sources"
 msgstr "总计相似的数据源"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Tree"
+msgstr "树"
+
 #: include/global_arrays.php
 msgid "Tree Mode"
 msgstr "树形模式"
@@ -4450,7 +3214,7 @@ msgstr "树规则项目"
 msgid "Tree Rules"
 msgstr "树规则"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "树"
 
@@ -4555,7 +3319,7 @@ msgstr "使用 Oscarotero GetText 处理程序"
 msgid "Use the PHP GetText Handler"
 msgstr "使用 PHP GetText 处理程序"
 
-#: include/global_arrays.php user_domains.php
+#: include/global_arrays.php
 msgid "User Domains"
 msgstr "用户域"
 
@@ -4587,7 +3351,7 @@ msgstr "用户名已被使用."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "指定模板或来宾用户不允许更改用户名."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "用户"
 
@@ -4918,6 +3682,10 @@ msgid "A description for this data query."
 msgstr "数据查询的描述."
 
 #: include/global_form.php
+msgid "A more descriptive name for this user, that can include spaces or special characters."
+msgstr "此用户的更具描述性的名称,可以包含空格或特殊字符."
+
+#: include/global_form.php
 msgid "A name for this associated graph."
 msgstr "关联图形的名称."
 
@@ -5224,7 +3992,6 @@ msgid "Default Timespan"
 msgstr "默认时间跨度"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "描述"
 
@@ -5232,7 +3999,7 @@ msgstr "描述"
 msgid "Determines if the user account is locked."
 msgstr "确定用户帐户是否被锁定."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "确定用户是否能够登录."
 
@@ -5259,6 +4026,10 @@ msgstr "画线标记为一条线."
 #: include/global_form.php
 msgid "Dynamic Labels (--dynamic-labels)"
 msgstr "动态标签 (--dynamic-labels)"
+
+#: include/global_form.php
+msgid "Email Address"
+msgstr "电子邮件地址"
 
 #: include/global_form.php
 msgid "Enable Rule"
@@ -5354,6 +4125,10 @@ msgstr "在这个项目之后强制图例到下一行."
 msgid "Friendly Name"
 msgstr "友好名称"
 
+#: include/global_form.php include/global_settings.php
+msgid "Full Name"
+msgstr "全名"
+
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
 msgstr "设备的FQDN 或者IP 地址."
@@ -5378,6 +4153,10 @@ msgstr "通用设置"
 msgid "Give this host a meaningful description."
 msgstr "请给主机一个有意义的描述."
 
+#: include/global_form.php
+msgid "Graph Grouping Style"
+msgstr "图形分组风格"
+
 #: include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Graph Item Type"
 msgstr "图形项类型"
@@ -5397,6 +4176,10 @@ msgstr "图形模板图像格式"
 #: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "图形模板宽度"
+
+#: include/global_form.php
+msgid "Graph Type"
+msgstr "图形类型"
 
 #: include/global_form.php
 msgid "Graph/Data Template Overrides"
@@ -5422,8 +4205,7 @@ msgstr "高度 (--height)"
 msgid "Hex Value"
 msgstr "16进制值"
 
-#: include/global_form.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "主机名"
 
@@ -5529,6 +4311,10 @@ msgid "Is this to carry the template?"
 msgstr "这是模板吗?"
 
 #: include/global_form.php
+msgid "Leaf Item Type"
+msgstr "Leaf 子项目类型"
+
+#: include/global_form.php
 msgid "Left Axis Formatter (--left-axis-formatter &lt;formatname&gt;)"
 msgstr "左轴格式器 (--left-axis-formatter &lt;formatname&gt;)"
 
@@ -5564,7 +4350,7 @@ msgstr "对数标度 (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "逻辑操作来组合规则."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "登录设置"
 
@@ -5600,8 +4386,7 @@ msgstr "多个实例"
 msgid "Must Change Password at Next Login"
 msgstr "下次登录时必须更改密码"
 
-#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "名称"
 
@@ -5616,10 +4401,6 @@ msgstr "新的配置文件RRA"
 #: include/global_form.php
 msgid "No Gridfit (--no-gridfit)"
 msgstr "没有网格适应 (--no-gridfit)"
-
-#: include/global_form.php lib/html_utility.php
-msgid "Not Selected"
-msgstr "未选择"
 
 #: include/global_form.php
 msgid "Notes"
@@ -5648,6 +4429,10 @@ msgstr "操作"
 #: include/global_form.php
 msgid "Operator."
 msgstr "操作员."
+
+#: include/global_form.php
+msgid "Optional: Sub-Tree Item"
+msgstr "可选: 子树项目"
 
 #: include/global_form.php
 msgid "Output Field"
@@ -5785,6 +4570,11 @@ msgstr "右轴标签 (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "刚性边界模式(--rigid)"
 
+#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
+#: lib/rrd.php
+msgid "Rows"
+msgstr "行数"
+
 #: include/global_form.php
 msgid "SI Units for Logarithmic Scaling (--units=si)"
 msgstr "用于对数标度的SI单位 (--units=si)"
@@ -5913,7 +4703,7 @@ msgstr "显示用户指向浏览器的页面."
 msgid "Slope Mode (--slope-mode)"
 msgstr "斜坡模式 (--slope-mode)"
 
-#: include/global_form.php lib/api_automation.php tree.php
+#: include/global_form.php lib/api_automation.php
 msgid "Sorting Type"
 msgstr "排序方式"
 
@@ -6044,6 +4834,10 @@ msgstr "右轴标签."
 #: include/global_form.php
 msgid "The label vertically printed to the left of the graph."
 msgstr "标签垂直打印在图形的左侧."
+
+#: include/global_form.php
+msgid "The login name for this user."
+msgstr "登录用户名."
 
 #: include/global_form.php
 msgid "The maximum amount of time that can pass before data is entered as 'unknown'. (Usually 2x300=600)"
@@ -6220,6 +5014,10 @@ msgstr "用户有权查看的预览图"
 #: include/global_form.php
 msgid "User Has Rights to Tree View"
 msgstr "用户有权查看的图形树"
+
+#: include/global_form.php
+msgid "User Name"
+msgstr "用户名"
 
 #: include/global_form.php
 msgid "Using Slope Mode evens out the shape of the graphs at the expense of some on screen resolution."
@@ -6450,7 +5248,7 @@ msgstr "在数据采集期间,您希望处于调试模式的设备ID 列表(以�
 msgid "A developer only option to trace the creation of Data Sources mainly around checks for uniqueness"
 msgstr "仅限开发人员选项，用于跟踪数据源的创建，主要围绕检查唯一性"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "A space delimited list of DNS hostnames or IP addresses for valid LDAP servers.  Kadupul will attempt to use the LDAP servers from left to right to authenticate a user."
 msgstr "有效 LDAP 服务器的 DNS 主机名或 IP 地址的空格分隔列表。 Kadupul 将尝试从左到右使用 LDAP 服务器来验证用户。"
 
@@ -6922,7 +5720,7 @@ msgstr "系统默认语言."
 msgid "Default number of lines of the Kadupul log file to tail."
 msgstr "Kadupul 日志文件的默认显示行数."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Defines if users use full Distinguished Name or just Username in the defined Group Member Attribute."
 msgstr "定义用户是否在定义的组成员属性中使用完整专有名称或用户名."
 
@@ -6994,15 +5792,15 @@ msgstr "在页面上显示图标,以便使用浏览器进行搜索."
 msgid "Distinguished Name"
 msgstr "专有名称"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name (DN)"
 msgstr "可分辨名称(DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name for Specific Searching binding to the LDAP directory."
 msgstr "特定搜索的可分辨名称绑定到LDAP 目录."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name of the group that user must have membership."
 msgstr "用户必须具有成员资格的组的可分辨名称."
 
@@ -7082,7 +5880,7 @@ msgstr "为Lotus Notes 邮件客户端开启代码专项优化."
 msgid "Enable direct population of poller_output_boost table"
 msgstr "开启poller_output_boost 表的直接填充"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Enable or Disable LDAP referrals.  If disabled, it may increase the speed of searches."
 msgstr "开启或关闭LDAP. 如果禁用,可能会增加搜索速度."
 
@@ -7094,7 +5892,7 @@ msgstr "启用了对 AREA 和 STACK 图表的渐变支持。"
 msgid "Enables direct insert of records into poller output boost which results in a 25% time reduction in each poll cycle."
 msgstr "允许将记录直接插入到poller 输出Boost 中,从而使每个采集周期的时间缩短25%."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Encryption"
 msgstr "加密"
 
@@ -7162,7 +5960,7 @@ msgstr "失败次数"
 msgid "Field that will replace the Email taken from LDAP. (on windows: mail)"
 msgstr "将替换从LDAP获取的电子邮件的字段。（在windows上：邮件）"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) "
 msgstr "创建新用户时, 将从LDAP 中取出全名的字段. ( windows: displayname ) "
 
@@ -7266,15 +6064,15 @@ msgstr "图形自动解锁"
 msgid "Graphs Per Page"
 msgstr "图形每页"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Distinguished Name (DN)"
 msgstr "组可分辨名称(DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Attribute"
 msgstr "组成员属性"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Type"
 msgstr "组成员类型"
 
@@ -7470,7 +6268,7 @@ msgstr "Kadupul 服务器时区"
 msgid "Kadupul includes support for multiple alternate Language Translation Processors.  If none is selected Kadupul will attempt to use the first one found."
 msgstr "Kadupul 包括对多个备用语言翻译处理器的支持。默认使用 PHP 内置支持，但并非所有 Linux 变体都包含内置语言支持。如果未选中，Kadupul 将选择找到的第一个。"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP CN Settings"
 msgstr "LDAP CN 设置"
 
@@ -7482,11 +6280,11 @@ msgstr "LDAP 调试模式"
 msgid "LDAP General Settings"
 msgstr "LDAP 基本设置"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Group Settings"
 msgstr "LDAP 组设置"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Specific Search Settings"
 msgstr "LDAP 具体的搜索设置"
 
@@ -7654,11 +6452,11 @@ msgstr "刷新频率"
 msgid "Minimum Tree Width"
 msgstr "最小长度"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode"
 msgstr "模式"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode which cacti will attempt to authenticate against the LDAP server.<blockquote><i>No Searching</i> - No Distinguished Name (DN) searching occurs, just attempt to bind with the provided Distinguished Name (DN) format.<br><br><i>Anonymous Searching</i> - Attempts to search for username against LDAP directory via anonymous binding to locate the user's Distinguished Name (DN).<br><br><i>Specific Searching</i> - Attempts to search for username against LDAP directory via Specific Distinguished Name (DN) and Specific Password for binding to locate the user's Distinguished Name (DN)."
 msgstr "模式: Kadupul 将尝试对LDAP 服务器进行身份认证.<blockquote><i>不搜索</i> 没有可分辨名称(DN)搜索,只是尝试使用提供的专有名称(DN)格式进行绑定.<br><br><i>匿名搜索</i>- 尝试通过匿名绑定搜索LDAP目录的用户名以找到用户的专有名称(DN).<br><br><i>特定搜索</i> - 尝试通过特定专有名称(DN)和特定密码搜索LDAP目录的用户名以进行绑定以找到用户的专有名称(DN)."
 
@@ -7682,7 +6480,12 @@ msgstr "原生告警"
 msgid "New Window"
 msgstr "新窗口"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php
+msgid "No"
+msgstr "否"
+
+#: include/global_settings.php
 msgid "No User"
 msgstr "没有用户"
 
@@ -7746,7 +6549,7 @@ msgstr "页面刷新频率"
 msgid "Password History"
 msgstr "历史密码"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Password for Specific Searching binding to the LDAP directory."
 msgstr "特定搜索的密码绑定到LDAP目录."
 
@@ -7803,6 +6606,10 @@ msgid "Poller Commands Timeout"
 msgstr "后台命令超时"
 
 #: include/global_settings.php
+msgid "Poller Interval"
+msgstr "poller 周期"
+
+#: include/global_settings.php
 msgid "Poller Logging Level for Kadupul Reporting"
 msgstr "Kadupul 报告中的采集日志级别"
 
@@ -7822,11 +6629,11 @@ msgstr "采集类型"
 msgid "Port Number"
 msgstr "端口号"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port SSL"
 msgstr "SSL 端口"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port Standard"
 msgstr "端口标准"
 
@@ -7862,7 +6669,7 @@ msgstr "隐私协议 (v3)"
 msgid "Prompt user before item deletion."
 msgstr "在删除项目之前提示用户."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Protocol Version"
 msgstr "协议版本"
 
@@ -7950,7 +6757,7 @@ msgstr "记录何时访问请求字段而不进行适当的输入验证"
 msgid "Recovery Count"
 msgstr "恢复计数"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Referrals"
 msgstr "推荐"
 
@@ -7994,7 +6801,7 @@ msgstr "报告生成超时"
 msgid "Reporting Presets"
 msgstr "报告预设"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require Group Membership"
 msgstr "需求成员"
 
@@ -8010,7 +6817,7 @@ msgstr "必须包含数字"
 msgid "Require Special Character"
 msgstr "必须包含特殊字符"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require user to be member of group to authenticate. Group settings must be set for this to work, enabling without proper group settings will cause authentication failure."
 msgstr "要求用户成为组的成员进行身份认证. 组设置必须设置为这个工作,启用不合适的组设置将导致身份认证失败."
 
@@ -8094,19 +6901,19 @@ msgstr "SSL"
 msgid "Script and Script Server Timeout Value"
 msgstr "脚本和脚本服务器超时值"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Base"
 msgstr "搜索基础"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Distinguished Name (DN)"
 msgstr "搜索专有名称(DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Filter"
 msgstr "搜索过滤器"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Password"
 msgstr "查询密码"
 
@@ -8162,7 +6969,7 @@ msgstr "Sendmail 路径"
 msgid "Server Base URL"
 msgstr "服务器根URL"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Server(s)"
 msgstr "服务器"
 
@@ -8354,7 +7161,7 @@ msgstr "测试邮件"
 msgid "Text placed at the bottom center of every Graph."
 msgstr "放置在每个图形的底部中心的文字."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "The \"Distinguished Name\" syntax, applicable for both OpenLDAP and Windows AD configurations, offers flexibility in defining user identity. For OpenLDAP, the format follows this structure: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD provides an alternative syntax: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, commonly known as \"userPrincipalName (UPN)\". In this context, \"&lt;username&gt;\" represents the specific username provided during the login prompt. This is particularly pertinent when operating in \"No Searching\" mode, or \"Require Group Membership\" enabled."
 msgstr "“可分辨名称”语法适用于 OpenLDAP 和 Windows AD 配置，在定义用户身份方面提供了灵活性。对于 OpenLDAP，格式遵循以下结构 <i>：“uid=&lt;username&gt;，ou=people，dc=domain，dc=local”</i>。Windows AD 提供了另一种语法 <i>：“&lt;username&gt;@win2kdomain.local”</i>，通常称为“userPrincipalName （UPN）”。在此上下文中，“&lt;username&gt;”表示在登录提示期间提供的特定用户名。在“无搜索”模式或启用“需要组成员身份”模式下操作时，这一点尤其重要。"
 
@@ -8850,7 +7657,7 @@ msgstr "这是一个服务器位置,将用于链接到Kadupul 网站."
 msgid "This option will rotate the Kadupul Log periodically."
 msgstr "此选项将定期轮转Kadupul 日志."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "This refers to the specific attribute within the LDAP directory that holds the usernames of group members. It is crucial to ensure that the attribute value aligns with the configuration specified in the \"Distinguished Name\" or that the actual attribute value is searchable using the settings outlined in the \"Distinguished Name\"."
 msgstr "这是指 LDAP 目录中保存组成员用户名的特定属性。确保属性值与“可分辨名称”中指定的配置一致，或者使用“可分辨名称”中概述的设置搜索实际属性值至关重要。"
 
@@ -8979,7 +7786,7 @@ msgstr "对每个主机 RRD 文件使用单独的子文件夹。 RRD文件的命
 msgid "User Language"
 msgstr "用户语言"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "User Template"
 msgstr "用户模板"
 
@@ -9119,6 +7926,11 @@ msgstr "Kadupul 的哪个部分默认显示缩略图."
 msgid "Word Wrap"
 msgstr "自动换行"
 
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/installer.php
+msgid "Yes"
+msgstr "是"
+
 #: include/global_settings.php
 msgid "snmpbulkwalk Binary Path"
 msgstr "snmpbulkwalk 路径"
@@ -9159,6 +7971,10 @@ msgstr "CF 类型"
 msgid "Color Template"
 msgstr "颜色模板"
 
+#: lib/api_aggregate.php
+msgid "Graph Configuration"
+msgstr "图形配置"
+
 #: lib/api_aggregate.php lib/html.php
 msgid "Graph Item"
 msgstr "图形项"
@@ -9196,6 +8012,10 @@ msgstr "为下面的聚合图形选择的图形表示来自多个图形模板的
 msgid "The Graphs chosen for the Aggregate Graph do not use Graph Templates.  Aggregate does not support creating Aggregate Graphs from non-templated graphs."
 msgstr "为聚合图形选择的图形不使用图形模板. 聚合不支持从非模板图创建聚合图形."
 
+#: lib/api_aggregate.php
+msgid "Total"
+msgstr "一共"
+
 #: lib/api_automation.php
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "蓝色的字体颜色表示该规则将应用于所讨论的对象. 其他物体将不受制于规则."
@@ -9216,7 +8036,7 @@ msgstr "创建树规则(设备)"
 msgid "Create Tree Rule (Graph)"
 msgstr "创建树规则(图)"
 
-#: lib/api_automation.php tree.php
+#: lib/api_automation.php
 msgid "Device Description"
 msgstr "设备描述"
 
@@ -9251,6 +8071,18 @@ msgstr "域"
 #: lib/api_automation.php
 msgid "Graph Match Rule"
 msgstr "图匹配规则"
+
+#: lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "图形模板名称"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "图形标题"
+
+#: lib/api_automation.php
+msgid "ID"
+msgstr "ID"
 
 #: lib/api_automation.php lib/html_reports.php
 msgid "Item"
@@ -9295,6 +8127,10 @@ msgid "No Graph Creation Criteria"
 msgstr "没有图形创建标准"
 
 #: lib/api_automation.php
+msgid "No Graphs Found"
+msgstr "未找到图形"
+
+#: lib/api_automation.php
 msgid "No Items Found"
 msgstr "未找到任何项目"
 
@@ -9305,10 +8141,6 @@ msgstr "没有匹配的设备"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "无树创建标准"
-
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "未找到"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9352,6 +8184,10 @@ msgstr "规则项目[新的规则项目 %s: %s]"
 msgid "Search Pattern"
 msgstr "查询样式"
 
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+msgid "Status"
+msgstr "状态"
+
 #: lib/api_automation.php
 msgid "There are no Objects that match this rule."
 msgstr "没有符合此规则的对象."
@@ -9359,11 +8195,6 @@ msgstr "没有符合此规则的对象."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Type"
-
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "未知"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -9460,6 +8291,31 @@ msgstr "运行时间:"
 msgid "New Branch"
 msgstr "新分支"
 
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "alpha"
+msgstr "alpha"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "inherit"
+msgstr "继承"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "manual"
+msgstr "手动"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "natural"
+msgstr "自然"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "numeric"
+msgstr "数字"
+
 #: lib/auth.php
 #, php-format
 msgid "%s authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul."
@@ -9509,10 +8365,6 @@ msgid "Device:(Hide Disabled)"
 msgstr "设备已禁用"
 
 #: lib/auth.php
-msgid "Granted"
-msgstr "授予"
-
-#: lib/auth.php
 msgid "Granted By: "
 msgstr "授予访问权限: "
 
@@ -9529,10 +8381,6 @@ msgstr "图形:(%s%s)"
 #: lib/auth.php
 msgid "Kadupul Login Failure"
 msgstr "Kadupul 登录失败"
-
-#: lib/auth.php
-msgid "Restricted"
-msgstr "受限的"
 
 #: lib/auth.php
 msgid "Restricted By: "
@@ -9599,6 +8447,10 @@ msgstr "Boost 加速"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "单击 '继续' 以清空日志文件.<br><br><br>注意: 如果将日志记录设置为Kadupul 和Syslog,则日志信息将保留在Syslog 中."
 
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
+msgid "Continue"
+msgstr "继续"
+
 #: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Debug"
@@ -9607,7 +8459,7 @@ msgstr "Debug"
 msgid "Device Up/Down"
 msgstr "设备在线/离线"
 
-#: lib/clog_webapi.php tree.php
+#: lib/clog_webapi.php
 msgid "Display"
 msgstr "显示"
 
@@ -10195,7 +9047,7 @@ msgstr "绕过"
 msgid "Checking Configuration...<br>"
 msgstr "检查配置... <br>"
 
-#: lib/functions.php tree.php user_admin.php user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "复制"
 
@@ -10281,7 +9133,6 @@ msgid "Method: SMTP"
 msgstr "方法: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php
 msgid "N/A"
 msgstr "不可用"
 
@@ -10397,10 +9248,6 @@ msgstr "线宽"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "已聚合的设备"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "已损坏的图形"
 
 #: lib/graphs.php
 msgid "Not Applicable"
@@ -10617,6 +9464,10 @@ msgstr "执行操作"
 msgid "Failed to find data to copy!"
 msgstr "无法找到要复制的数据!"
 
+#: lib/html.php
+msgid "Filter Settings Saved"
+msgstr "过滤器设置已保存"
+
 #: lib/html.php lib/spikekill.php
 msgid "Float Range"
 msgstr "浮动范围"
@@ -10750,9 +9601,17 @@ msgstr "口令匹配"
 msgid "Pause"
 msgstr "暂停"
 
+#: lib/html.php lib/html_reports.php
+msgid "Preview"
+msgstr "预览"
+
 #: lib/html.php lib/installer.php
 msgid "Previous"
 msgstr "上一页"
+
+#: lib/html.php
+msgid "Profile"
+msgstr "配置文件"
 
 #: lib/html.php
 msgid "Quick"
@@ -10783,10 +9642,18 @@ msgid "Save graph"
 msgstr "保存图形"
 
 #: lib/html.php
+msgid "Select All"
+msgstr "选择全部"
+
+#: lib/html.php
+msgid "Select All Rows"
+msgstr "选择所有行"
+
+#: lib/html.php
 msgid "Shortcuts"
 msgstr "快捷键"
 
-#: lib/html.php user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "显示所有"
 
@@ -11012,10 +9879,6 @@ msgstr "图形项目 [模板: %s]"
 msgid "Graph [Template: %s]"
 msgstr "图形 [模板: %s]"
 
-#: graph_realtime.php lib/html_graph.php
-msgid "Interval"
-msgstr "间隔"
-
 #: lib/html_graph.php lib/html_tree.php
 msgid "Refresh selected time span"
 msgstr "刷新选定的时间跨度"
@@ -11177,6 +10040,10 @@ msgid "Defines the default font size for all text in the report including the Re
 msgstr "定义报告中所有文本(包括报告标题)的默认字体大小."
 
 #: lib/html_reports.php
+msgid "Details"
+msgstr "详情"
+
+#: lib/html_reports.php
 #, php-format
 msgid "Details %s"
 msgstr "详情%s"
@@ -11290,6 +10157,10 @@ msgstr "项目细节"
 #: lib/html_reports.php
 msgid "Item Type to be added."
 msgstr "要添加的项目类型."
+
+#: lib/html_reports.php
+msgid "Items"
+msgstr "项目"
 
 #: lib/html_reports.php
 msgid "Kadupul Report"
@@ -11518,7 +10389,12 @@ msgstr "用户级别"
 msgid "Using CSS"
 msgstr "使用 CSS"
 
-#: lib/html_reports.php lib/import.php user_admin.php
+#: lib/html_reports.php
+#, php-format
+msgid "[edit: %s]"
+msgstr "[编辑:%s]"
+
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[新的]"
 
@@ -11671,6 +10547,10 @@ msgstr "如果导入模板,Kadupul 将做出以下更改:"
 #: lib/import.php
 msgid "Legacy system input fields and mappings will be checked for repairs only when the template is imported."
 msgstr "仅在导入模板时才会检查旧版系统输入字段和映射是否需要修复。"
+
+#: lib/import.php
+msgid "New"
+msgstr "新"
 
 #: lib/import.php
 #, php-format
@@ -13702,6 +12582,10 @@ msgid "Created: %s"
 msgstr "已创建图形: %s"
 
 #: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "ERROR: 没有关联数据源. 请检查模板"
+
+#: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"
 msgstr "ERROR: 白名单验证失败.请检查数据输入方法"
 
@@ -13714,6 +12598,10 @@ msgstr "由于数据不正确，未为%s创建图形"
 #, php-format
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "注意：由于数据源验证失败，未为数据查询%s和索引%s添加图形"
+
+#: lib/user_group_admin.php
+msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
+msgstr "复制的组名称（包括数字后缀）不得超过 20 个字符。"
 
 #: lib/utility.php
 #, php-format
@@ -14448,858 +13336,6 @@ msgstr "远程数据采集器状态:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "您已登录 <a href=\"%s\"><b>Kadupul</b></a>. 您可以从下列基本步骤开始."
-
-#: tree.php
-msgid "Add Root Branch"
-msgstr "添加根分支"
-
-#: tree.php
-msgid "Alphabetic"
-msgstr "字母"
-
-#: tree.php
-msgid "Available Devices"
-msgstr "可用设备"
-
-#: tree.php
-msgid "Available Graphs"
-msgstr "可用的图形"
-
-#: tree.php
-msgid "Available Sites"
-msgstr "可用站点"
-
-#: tree.php
-msgid "Branch Sorting"
-msgstr "分支排序"
-
-#: tree.php
-msgid "Cut"
-msgstr "剪切"
-
-#: tree.php
-msgid "Edit"
-msgstr "编辑"
-
-#: tree.php
-msgid "Edit Tree"
-msgstr "编辑树"
-
-#: tree.php
-msgid "Inherit"
-msgstr "继承"
-
-#: tree.php
-msgid "Manual"
-msgstr "手动"
-
-#: tree.php
-msgid "Natural"
-msgstr "自然"
-
-#: tree.php
-msgid "New Node"
-msgstr "新节点"
-
-#: tree.php
-msgid "Paste"
-msgstr "粘贴"
-
-#: tree.php
-msgid "Rename"
-msgstr "重命名"
-
-#: tree.php
-msgid "Site Name"
-msgstr "站点名称"
-
-#: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr ""
-
-#: tree.php
-#, php-format
-msgid "This tree has been locked for Editing on %s by %s."
-msgstr "此树已于 %s 由 %s 锁定以进行编辑。"
-
-#: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
-msgstr "要编辑这个树,您必须先按下编辑树按钮来锁定它."
-
-#: tree.php
-msgid "To edit the tree, you must first unlock it and then lock it as yourself"
-msgstr "要编辑树,您必须先解锁,然后为自己将其锁定"
-
-#: tree.php
-msgid "Tree Items"
-msgstr "树项目"
-
-#: tree.php
-#, php-format
-msgid "Trees [edit: %s]"
-msgstr "树 [编辑: %s]"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "alpha"
-msgstr "alpha"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "inherit"
-msgstr "继承"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "manual"
-msgstr "手动"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "natural"
-msgstr "自然"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "numeric"
-msgstr "数字"
-
-#: user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 个月前"
-
-#: user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 周前"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>注意:</b> 系统图形策略为 '设备'，这意味着用户必须有权访问该图形或设备才能访问该图形"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>注意:</b> 系统图形策略为 '图形模板'，这意味着用户必须有权访问该图形或图形模板才能访问该图形"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>注意:</b>系统图策略是 '允许',即用户必须有权访问图形,设备或图形模版中的至少一个才能访问图"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>注意:</b>系统图策略是 '限制性', 意味着用户必须能够访问图形或设备和图形模板才能访问图形"
-
-#: user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 个月前"
-
-#: user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 个月前"
-
-#: user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 个月前"
-
-#: user_admin.php user_group_admin.php
-msgid "ALLOW"
-msgstr "允许"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Granted"
-msgstr "授予访问权限"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Restricted"
-msgstr "访问受限"
-
-#: user_admin.php
-msgid "Assign Membership"
-msgstr "分配成员资格"
-
-#: user_admin.php
-msgid "Basic"
-msgstr "基本"
-
-#: user_admin.php
-msgid "Batch Copy"
-msgstr "批量复制"
-
-#: user_admin.php user_group_admin.php
-msgid "Bottom Console"
-msgstr "底部控制台"
-
-#: user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "点击 '继续' 将选定的用户复制到下面的新用户."
-
-#: user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "点击 '继续' 删除选定的用户."
-
-#: user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "点击 '继续' 以禁用选定的用户."
-
-#: user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "点击 '继续' 启用选定的用户."
-
-#: user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "点击 '继续',用选定的模板用户设置和权限覆盖用户设置. 原始用户全名,密码,领域和启用状态将被保留,所有其他字段将被模板用户覆盖."
-
-#: user_admin.php
-msgid "Copy User"
-msgstr "复制用户"
-
-#: user_admin.php user_group_admin.php
-msgid "DENY"
-msgstr "拒绝"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Device Policy"
-msgstr "默认设备策略"
-
-#: user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "此用户的默认设备策略"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "默认图形策略"
-
-#: user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "此用户的默认图策略"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "默认图形模板策略"
-
-#: user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "此用户的默认图形模板策略"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "默认树策略"
-
-#: user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "此用户的默认树策略"
-
-#: user_admin.php
-msgid "Delete User(s)"
-msgstr "删除用户"
-
-#: user_admin.php user_group_admin.php
-msgid "Deny"
-msgstr "拒绝"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Perms"
-msgstr "设备权限"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Policy"
-msgstr "设备策略"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "设备权限 %s"
-
-#: user_admin.php
-msgid "Disable User(s)"
-msgstr "禁用用户"
-
-#: user_admin.php
-msgid "Domain"
-msgstr "域"
-
-#: user_admin.php user_group_admin.php
-msgid "Effective Policy"
-msgstr "有效的策略"
-
-#: user_admin.php
-msgid "Enable User(s)"
-msgstr "启用用户"
-
-#: user_admin.php user_group_admin.php
-msgid "External Link Permissions"
-msgstr "外部链接权限"
-
-#: user_admin.php
-msgid "Full Name:"
-msgstr "全名:"
-
-#: user_admin.php user_group_admin.php
-msgid "Grant Access"
-msgstr "授予访问权限"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "图形权限 %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Perms"
-msgstr "图形权限"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Policy"
-msgstr "图策略"
-
-#: user_admin.php
-msgid "Group"
-msgstr "组"
-
-#: user_admin.php
-msgid "Group Membership"
-msgstr "组成员"
-
-#: user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "组成员 %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Groups"
-msgstr "组"
-
-#: user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP"
-
-#: user_admin.php
-msgid "Last Login"
-msgstr "上次登录"
-
-#: user_admin.php user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "用户权限"
-
-#: user_admin.php
-msgid "Member"
-msgstr "成员"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "未找到匹配的设备"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "未找到匹配的图形模板"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "未找到匹配的图形"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "未找到匹配的树"
-
-#: user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "未找到匹配的用户组"
-
-#: user_admin.php
-msgid "No Users Found"
-msgstr "未找到用户"
-
-#: user_admin.php user_group_admin.php
-msgid "Non Member"
-msgstr "非成员"
-
-#: user_admin.php user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "显示例外"
-
-#: user_admin.php user_group_admin.php
-msgid "Permissions"
-msgstr "权限"
-
-#: user_admin.php user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "插件权限"
-
-#: user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "策略(图形/设备/模板)"
-
-#: user_admin.php
-msgid "Realm:"
-msgstr "域:"
-
-#: user_admin.php
-msgid "Remove Membership"
-msgstr "删除会员"
-
-#: user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "重置用户设置"
-
-#: user_admin.php user_group_admin.php
-msgid "Revoke Access"
-msgstr "取消访问"
-
-#: user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "设置新密码以将此账户移至本地领域。"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "模板权限 %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Perms"
-msgstr "模板权限"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Policy"
-msgstr "模板策略"
-
-#: user_admin.php
-msgid "Template User:"
-msgstr "Template User:"
-
-#: user_admin.php
-msgid "Template Username:"
-msgstr "模板用户名:"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Console"
-msgstr "顶级控制台"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Tab"
-msgstr "顶部选项卡"
-
-#: user_admin.php user_group_admin.php
-msgid "Total Graphs"
-msgstr "总图数"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "树名"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "树权限 %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Perms"
-msgstr "树权限"
-
-#: user_admin.php
-msgid "Unavailable"
-msgstr "不可用"
-
-#: user_admin.php user_group_admin.php
-msgid "Update"
-msgstr "更新"
-
-#: user_admin.php
-msgid "User ID"
-msgstr "用户ID"
-
-#: user_admin.php
-msgid "User Management"
-msgstr "用户管理"
-
-#: user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "用户管理 %s"
-
-#: user_admin.php user_group_admin.php
-msgid "User Permissions"
-msgstr "用户权限"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "用户设置 %s"
-
-#: user_admin.php
-msgid "User not found."
-msgstr "未找到用户。"
-
-#: user_admin.php
-msgid "User(s) to update:"
-msgstr "要更新的用户:"
-
-#: user_admin.php
-msgid "Username:"
-msgstr "用户名:"
-
-#: user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "您不允许删除当前登陆账号"
-
-#: user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "您不允许禁用当前登陆账号"
-
-#: user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "您无权禁用主管理员账户"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "您无权覆盖当前登录账户"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "您无权覆盖主管理员账户"
-
-#: user_domains.php
-msgid "CN FullName"
-msgstr "CN 全名"
-
-#: user_domains.php
-msgid "CN eMail"
-msgstr "CN 邮件"
-
-#: user_domains.php
-msgid "Choose what type of domain this is."
-msgstr "选择这是什么类型的域."
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Click 'Continue' to delete the following User Domain."
-msgid_plural "Click 'Continue' to delete the following User Domains."
-msgstr[0] "点击 '继续' 删除下列用户域."
-
-#: user_domains.php
-msgid "Click 'Continue' to disable the following User Domain."
-msgid_plural "Click 'Continue' to disable the following User Domains."
-msgstr[0] "点击 '继续' 以禁用以下用户域."
-
-#: user_domains.php
-msgid "Click 'Continue' to enable the following User Domain."
-msgstr "点击 '继续' 以启用以下用户域."
-
-#: user_domains.php
-msgid "Click 'Continue' to make the following User Domain the default one."
-msgstr "点击 '继续', 将以下用户域设为默认域."
-
-#: user_domains.php
-msgid "Delete User Domain"
-msgid_plural "Delete User Domains"
-msgstr[0] "删除用户域"
-
-#: user_domains.php
-msgid "Disable User Domain"
-msgid_plural "Disable User Domains"
-msgstr[0] "禁用用户域"
-
-#: user_domains.php
-msgid "Domain Name"
-msgstr "域的名称"
-
-#: user_domains.php
-msgid "Domain Properties"
-msgstr "域属性"
-
-#: user_domains.php
-msgid "Domain Type"
-msgstr "域类型"
-
-#: user_domains.php
-msgid "Domains"
-msgstr "域"
-
-#: user_domains.php
-msgid "Effective User"
-msgstr "有效的用户"
-
-#: user_domains.php
-msgid "Enable User Domain"
-msgid_plural "Enable User Domains"
-msgstr[0] "启用用户域"
-
-#: user_domains.php
-msgid "Encryption that the server supports. TLS is only supported by Protocol Version 3."
-msgstr "服务器支持的加密. TLS仅受协议版本3的支持."
-
-#: user_domains.php
-msgid "Enter a meaningful name for this domain. This will be the name that appears in the Login Realm during login."
-msgstr "为此域输入一个有意义的名称. 这将是在登录时出现在登录域中的名称."
-
-#: user_domains.php
-msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
-msgstr "将替换从LDAP获取的电子邮件的字段。（在windows上：邮件） "
-
-#: user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Go"
-
-#: user_domains.php
-msgid "If this checkbox is checked, users will be able to log in using this domain."
-msgstr "如果选中此复选框,用户将能够使用此域进行登录."
-
-#: user_domains.php
-msgid "Make Selected Domain Default"
-msgstr "使选定的域默认"
-
-#: user_domains.php
-msgid "No User Domains Found"
-msgstr "没有找到用户域"
-
-#: user_domains.php
-msgid "None Selected"
-msgstr "未选择"
-
-#: user_domains.php
-msgid "Protocol Version that the server supports."
-msgstr "协议版本的服务器支持."
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""
-
-#: user_domains.php
-msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-msgstr "用于搜索LDAP 目录的搜索库,例如 <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-
-#: user_domains.php
-msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
-msgstr "搜索过滤器用于在LDAP 目录中找到用户,例如用于Windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> 或OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" 被在登录提示符处提供的用户名替换."
-
-#: user_domains.php
-msgid "TCP/UDP port for Non SSL communications."
-msgstr "用于非SSL通信的TCP/UDP端口。"
-
-#: user_domains.php
-msgid "TCP/UDP port for SSL communications."
-msgstr "用于SSL通信的TCP/UDP端口。"
-
-#: user_domains.php
-msgid "The name of the user that Kadupul will use as a template for new user accounts."
-msgstr "Kadupul 将用作新用户帐户的模板的用户名称."
-
-#: user_domains.php
-#, php-format
-msgid "User Domain [edit: %s]"
-msgstr "用户域 [编辑: %s]"
-
-#: user_domains.php
-msgid "User Domain [new]"
-msgstr "用户域[新建]"
-
-#: user_domains.php
-msgid "eMail"
-msgstr "邮件"
-
-#: user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "这个组的更具描述性的名称,可以包含空格或特殊字符."
-
-#: user_group_admin.php
-msgid "Add to Group"
-msgstr "添加到组"
-
-#: user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "允许此用户组用户使用自定义的用户设置"
-
-#: user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "清除"
-
-#: user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "清除"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "点击 '继续' 将下列用户组复制到新的用户组."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "点击 '继续' 删除下列用户组"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "点击 '继续' 以禁用以下用户组."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "点击 '继续' 以启用以下用户组."
-
-#: user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "复制用户组"
-
-#: user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "用户组默认图形策略"
-
-#: user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "此用户组的默认图形模板策略"
-
-#: user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "此用户组的默认图形树策略"
-
-#: user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "按照用户设置"
-
-#: user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "删除用户组"
-
-#: user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "禁用用户组"
-
-#: user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "启用用户组"
-
-#: user_group_admin.php
-msgid "General Group Options"
-msgstr "常规组选项"
-
-#: user_group_admin.php
-msgid "Graph List Rights"
-msgstr "图形列表权限"
-
-#: user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "图形预览权限"
-
-#: user_group_admin.php
-msgid "Group Description"
-msgstr "用户组描述"
-
-#: user_group_admin.php
-msgid "Group Member"
-msgstr "组成员"
-
-#: user_group_admin.php
-msgid "Group Name"
-msgstr "用户组名称"
-
-#: user_group_admin.php
-msgid "Group Prefix:"
-msgstr "组前缀:"
-
-#: user_group_admin.php
-msgid "Login Name"
-msgstr "登录名"
-
-#: user_group_admin.php
-msgid "Members"
-msgstr "成员"
-
-#: user_group_admin.php
-msgid "Membership"
-msgstr "会友"
-
-#: user_group_admin.php
-msgid "New Group"
-msgstr "新组"
-
-#: user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "未找到匹配的群组成员"
-
-#: user_group_admin.php
-msgid "No User Groups Found"
-msgstr "未找到用户组"
-
-#: user_group_admin.php
-msgid "Remove from Group"
-msgstr "从组中删除"
-
-#: user_group_admin.php
-msgid "Restrict Access"
-msgstr "限制访问"
-
-#: user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "在这里设置用户帐户特定的选项."
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "该组的用户是否可以访问图形列表?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "该组的用户是否可以访问图形预览?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "该组的用户是否可以访问该树?"
-
-#: user_group_admin.php
-msgid "Show Members"
-msgstr "显示成员"
-
-#: user_group_admin.php
-msgid "Show the Console"
-msgstr "显示控制台"
-
-#: user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "显示用户指向浏览器的页面"
-
-#: user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "显示默认的图形屏幕"
-
-#: user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "组前缀只能包含字母、数字、空格以及字符 . _ \\ @ -"
-
-#: user_group_admin.php
-msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
-msgstr "复制的组名称（包括数字后缀）不得超过 20 个字符。"
-
-#: user_group_admin.php
-msgid "The name of this Group."
-msgstr "这个用户组的名称."
-
-#: user_group_admin.php
-msgid "Tree Rights"
-msgstr "树形权限"
-
-#: user_group_admin.php
-msgid "User Group Management"
-msgstr "用户组管理"
-
-#: user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "用户组管理 [编辑: %s]"
-
-#: user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "用户组管理[新建]"
-
-#: user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "当此用户组中的用户登录时该怎么做."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

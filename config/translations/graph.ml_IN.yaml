@@ -1,0 +1,297 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+'New Graphs': 'പുതിയ ഗ്രാഫുകൾ'
+'Created %count% Graph(s).': 'Created %count% Graph(s).'
+'Data Query reloaded.': 'Data Query reloaded.'
+'Default Settings Saved': 'Default Settings Saved'
+'Supplemental Graph Template Data': 'Supplemental Graph Template Data'
+Create: സൃഷ്ടിക്കുക
+Cancel: റദ്ദാക്കുക
+'Device Links': 'Device Links'
+'Edit this Device': 'Edit this Device'
+'Create New Device': 'Create New Device'
+Device: ഉപകരണം
+'Graph Types': 'Graph Types'
+Search: തിരയുക
+Rows: വരികൾ
+Default: സ്ഥിരസ്ഥിതി
+Go: പോകൂ
+Clear: മായ്ക്കുക
+'Save Filters': 'Save Filters'
+'New Graph Template': 'New Graph Template'
+'Select a graph type to create': 'Select a graph type to create'
+'(Select a graph type to create)': '(Select a graph type to create)'
+'Graph Templates': 'ഗ്രാഫ് ടെംപ്ലേറ്റുകൾ'
+'Graph Template Name': 'ഗ്രാഫ് ടെംപ്ലേറ്റ് പേര്'
+Select: Select
+'Select %name%': 'Select %name%'
+'Data Query [%name%]': 'Data Query [%name%]'
+'Reload Data Query': 'Reload Data Query'
+'Error in Data Query. Check file permissions and the Data Query XML definition.': 'Error in Data Query. Check file permissions and the Data Query XML definition.'
+'This Data Query returned 0 rows.': 'This Data Query returned 0 rows.'
+'Select a Graph Type to Create': 'Select a Graph Type to Create'
+'Set Default': 'Set Default'
+'Back to Graphs': 'Back to Graphs'
+'Graph [edit: %name%]': 'Graph [edit: %name%]'
+'Graph [new]': 'Graph [new]'
+'Record Updated': 'Record Updated'
+'No changes were necessary.': 'No changes were necessary.'
+'Graph Links': 'Graph Links'
+'Edit Graph Template.': 'Edit Graph Template.'
+'Edit Device.': 'Edit Device.'
+"Edit Data Source: '%name%'.": "Edit Data Source: '%name%'."
+'Graph Items': 'ഗ്രാഫ് ഇനങ്ങൾ'
+'Add Graph Item': 'Add Graph Item'
+'No Graph Items': 'No Graph Items'
+Item: ഇനം
+'Data Source': 'ഡാറ്റ സോഴ്സ്'
+'Graph Item Type': 'ഗ്രാഫ് ഇനത്തിന്റെ തരം'
+'CF Type': 'CF തരം'
+'Item Color': 'ഇനത്തിന്റെ നിറം'
+Actions: പ്രവർത്തനങ്ങൾ
+'Item # %seq%': 'Item # %seq%'
+'Move Up': 'മുകളിലേക്ക് നീക്കുക'
+'Move Down': 'താഴേക്ക് നീക്കുക'
+'Delete Item': 'Delete Item'
+'Graph Template Selection': 'Graph Template Selection'
+'Selected Graph Template': 'Selected Graph Template'
+None: ഒന്നുമില്ല
+'Multiple Devices': 'Multiple Devices'
+'Graph Item Fields': 'Graph Item Fields'
+Preview: Preview
+'RRDtool Command:': 'RRDtool Command:'
+'RRDtool Says:': 'RRDtool Says:'
+'Confirm Graph Action': 'Confirm Graph Action'
+'Referenced Data Sources': 'Referenced Data Sources'
+Continue: തുടരുക
+'Back to Graph': 'Back to Graph'
+'Graph Items [edit: %name%]': 'Graph Items [edit: %name%]'
+Save: 'സേവ് ചെയ്യുക'
+Graphs: ഗ്രാഫുകൾ
+'Add Graph': 'Add Graph'
+Site: സൈറ്റ്
+Any: ഏതെങ്കിലും
+Template: ടെംപ്ലേറ്റ്
+Orphaned: അനാഥം
+'Graph Source': 'Graph Source'
+All: എല്ലാം
+'Non Templated': 'Non Templated'
+'Graph Template': 'ഗ്രാഫ് ടെംപ്ലേറ്റ്'
+'Data Query': 'ഡാറ്റ ക്വറി'
+'No Graphs Found': 'No Graphs Found'
+'Graph Name': 'ഗ്രാഫ് പേര്'
+ID: ID
+'Source Type': 'Source Type'
+'Source Name': 'Source Name'
+Size: വലുപ്പം
+Delete: ഇല്ലാതാക്കുക
+'Change Graph Template': 'Change Graph Template'
+'Change Device': 'Change Device'
+'Reapply Suggested Names': 'Reapply Suggested Names'
+Duplicate: ഡ്യൂപ്ലിക്കേറ്റ്
+'Convert to Graph Template': 'Convert to Graph Template'
+'Create Aggregate Graph': 'Create Aggregate Graph'
+'Create Aggregate from Template': 'Create Aggregate from Template'
+'Apply Automation Rules': 'Apply Automation Rules'
+'Place Graphs on Report': 'Place Graphs on Report'
+'Place on a Tree': 'Place on a Tree'
+Previous: മുമ്പത്തെ
+Next: അടുത്തത്
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'
+'Unsupported query graph catalog.': 'Unsupported query graph catalog.'
+'Invalid graph presentation sort.': 'Invalid graph presentation sort.'
+'Access denied.': 'ആക്സസ് നിഷേധിച്ചു.'
+'Unsupported graph authorization mode.': 'Unsupported graph authorization mode.'
+'Invalid realtime graph image identity.': 'Invalid realtime graph image identity.'
+'Unsupported graphing catalog.': 'Unsupported graphing catalog.'
+'Invalid catalog sort.': 'Invalid catalog sort.'
+'Invalid table alias.': 'Invalid table alias.'
+'Unsupported administration list.': 'Unsupported administration list.'
+'Invalid list sort.': 'Invalid list sort.'
+'Enter a value.': 'Enter a value.'
+'Invalid list filters.': 'അസാധുവായ ലിസ്റ്റ് ഫിൽട്ടറുകൾ.'
+'Invalid Graph request.': 'Invalid Graph request.'
+'Unlock the Graph before editing.': 'Unlock the Graph before editing.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+'Unable to load Graphs. Reload before retrying.': 'Unable to load Graphs. Reload before retrying.'
+'Graph not found.': 'Graph not found.'
+'The Graph changed since you opened this page. Reload before retrying.': 'The Graph changed since you opened this page. Reload before retrying.'
+'Invalid Graph selection.': 'Invalid Graph selection.'
+'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'One or more selected Graphs no longer exist.': 'One or more selected Graphs no longer exist.'
+'One or more selected Graphs changed since you opened this page. Reload before retrying.': 'One or more selected Graphs changed since you opened this page. Reload before retrying.'
+'Unable to load New Graphs. Reload before retrying.': 'Unable to load New Graphs. Reload before retrying.'
+'This New Graphs form has expired. Open New Graphs again and use the form.': 'This New Graphs form has expired. Open New Graphs again and use the form.'
+'Invalid New Graphs link.': 'Invalid New Graphs link.'
+'Open New Graphs and use its current form.': 'Open New Graphs and use its current form.'
+'Invalid Graph item request.': 'Invalid Graph item request.'
+'Graph item not found.': 'Graph item not found.'
+'Data query not found.': 'ഡാറ്റ ക്വറി കണ്ടെത്തിയില്ല.'
+'Unable to load the data query. Reload before retrying.': 'ഡാറ്റ ക്വറി ലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് റീലോഡ് ചെയ്യുക.'
+'Delete outcome is uncertain. Reload before retrying.': 'ഇല്ലാതാക്കലിന്റെ ഫലം അനിശ്ചിതമാണ്. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് റീലോഡ് ചെയ്യുക.'
+'This form has expired. Reload the page and try again.': 'ഈ ഫോമിന്റെ കാലാവധി കഴിഞ്ഞു. പേജ് റീലോഡ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.'
+'This Graph form has expired. Open Graphs again and use the editor.': 'This Graph form has expired. Open Graphs again and use the editor.'
+'Invalid Graph item link.': 'Invalid Graph item link.'
+'Open Graphs and use their current forms.': 'Open Graphs and use their current forms.'
+'Invalid Graph link.': 'Invalid Graph link.'
+'Invalid New Graphs request.': 'Invalid New Graphs request.'
+'Graph creation outcome is uncertain. Reload before retrying.': 'Graph creation outcome is uncertain. Reload before retrying.'
+'Enter a name for the tree.': 'ട്രീയുടെ പേര് നൽകുക.'
+'The tree name must be at most 255 characters of valid text.': 'ട്രീയുടെ പേര് സാധുവായ വാചകത്തിന്റെ പരമാവധി 255 പ്രതീകങ്ങൾ ആയിരിക്കണം.'
+'Enter a name of 1 to 100 characters.': '1 മുതൽ 100 വരെ അക്ഷരങ്ങളുള്ള ഒരു പേര് നൽകുക.'
+'Choose a Graph Template.': 'ഒരു ഗ്രാഫ് ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക.'
+'Graph, RRA and timespan ids must not be negative.': 'Graph, RRA and timespan ids must not be negative.'
+'Missing viewer input: ': 'Missing viewer input: '
+'The cache directory must be a non-empty path.': 'The cache directory must be a non-empty path.'
+'The theme name cannot be used in a cache file name.': 'The theme name cannot be used in a cache file name.'
+'Aggregate Graph not found.': 'Aggregate Graph not found.'
+'Invalid graph selection.': 'Invalid graph selection.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Invalid command.': 'Invalid command.'
+'Choose one of the offered values.': 'Choose one of the offered values.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'അസാധുവായ തിരഞ്ഞെടുപ്പ്.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'
+'Select a valid Graph Template.': 'Select a valid Graph Template.'
+'Graph Template contains an unsupported input definition.': 'Graph Template contains an unsupported input definition.'
+'Enter a Graph title.': 'Enter a Graph title.'
+'Enter a positive integer.': 'Enter a positive integer.'
+'Enter a valid numeric limit or U.': 'Enter a valid numeric limit or U.'
+'Enter a valid integer exponent.': 'Enter a valid integer exponent.'
+'Enter right axis scale:shift numbers.': 'Enter right axis scale:shift numbers.'
+'Enter a non-negative integer.': 'Enter a non-negative integer.'
+'Unable to create Graph from the selected Graph Template.': 'Unable to create Graph from the selected Graph Template.'
+'Graph changed.': 'Graph changed.'
+'A Graph Item Input contains an invalid value.': 'A Graph Item Input contains an invalid value.'
+'Enter valid Graph item parameters.': 'Enter valid Graph item parameters.'
+'Invalid move direction.': 'Invalid move direction.'
+'Selected Graphs do not share compatible Data Sources for aggregation.': 'Selected Graphs do not share compatible Data Sources for aggregation.'
+'No Aggregate Templates exist for the selected Graph Template.': 'No Aggregate Templates exist for the selected Graph Template.'
+'Create a Report before adding Graphs to a Report.': 'Create a Report before adding Graphs to a Report.'
+'No accessible Graph Trees exist.': 'No accessible Graph Trees exist.'
+'One or more selected Graphs changed.': 'One or more selected Graphs changed.'
+'Invalid deletion mode.': 'Invalid deletion mode.'
+'Manual Graph duplication and template conversion are disabled.': 'Manual Graph duplication and template conversion are disabled.'
+'Enter a title format.': 'Enter a title format.'
+'Unable to add Graphs to the selected Report.': 'Unable to add Graphs to the selected Report.'
+'The selected destination branch does not belong to the chosen Tree.': 'The selected destination branch does not belong to the chosen Tree.'
+'Select an Aggregate Template.': 'Select an Aggregate Template.'
+'Unsupported Graph action.': 'Unsupported Graph action.'
+'Select at least one Graph Template or Data Query row.': 'Select at least one Graph Template or Data Query row.'
+'Select a valid Data Query Graph Type.': 'Select a valid Data Query Graph Type.'
+'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
+'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
+'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'ഡാറ്റ ടെംപ്ലേറ്റ്'
+Color: നിറം
+'Opacity/Alpha Channel': 'ഒപാസിറ്റി/ആൽഫ ചാനൽ'
+'Consolidation Function': 'കൺസോളിഡേഷൻ ഫംഗ്ഷൻ'
+'CDEF Function': 'CDEF ഫംഗ്ഷൻ'
+'VDEF Function': 'VDEF ഫംഗ്ഷൻ'
+'Shift Data': 'ഡാറ്റ ഷിഫ്റ്റ് ചെയ്യുക'
+Value: മൂല്യം
+'GPRINT Type': 'GPRINT തരം'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'ടെക്സ്റ്റ് ഫോർമാറ്റ്'
+'Insert Hard Return': 'ഹാർഡ് റിട്ടേൺ ചേർക്കുക'
+'Line Width': 'ലൈൻ വീതി'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'ഈ ഡാറ്റ ക്വറി ഗ്രാഫ് ടെംപ്ലേറ്റ് ഇനത്തിന് ഉപയോഗിക്കേണ്ട ഗ്രാഫ് ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക.'
+'Choose a Graph Template': 'ഒരു ഗ്രാഫ് ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക'
+Name: പേര്
+'A name for this associated graph.': 'ബന്ധപ്പെട്ട ഈ ഗ്രാഫിന്റെ പേര്.'
+'XML output column': 'XML ഔട്ട്പുട്ട് കോളം'
+'Map this data source': 'ഈ ഡാറ്റ സോഴ്സ് മാപ്പ് ചെയ്യുക'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'ഈ ഗ്രാഫ് ടെംപ്ലേറ്റിന് ഇടതുവശത്തെ ഡാറ്റ ടെംപ്ലേറ്റ് ഡാറ്റ സോഴ്സ് ആവശ്യമാണെങ്കിൽ, ശരിയായ XML ഔട്ട്പുട്ട് കോളം തിരഞ്ഞെടുത്ത് മാപ്പിംഗ് പ്രവർത്തനക്ഷമമാക്കാൻ ഇവിടെ ചെക്ക് ചെയ്യുകയോ ടോഗിൾ ചെയ്യുകയോ ചെയ്യുക.'
+Title: ശീർഷകം
+vertical_label: vertical_label
+'Vertical Label': 'ലംബ ലേബൽ'
+image_format_id: image_format_id
+'Image Format': 'ചിത്ര ഫോർമാറ്റ്'
+height: height
+Height: ഉയരം
+width: width
+Width: വീതി
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'ഓട്ടോ സ്കെയിൽ'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'ഓട്ടോ സ്കെയിൽ ഓപ്ഷനുകൾ'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'ലോഗരിതമിക് സ്കെയിലിംഗ്'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'ഓട്ടോ പാഡിങ്'
+base_value: base_value
+'Base Value': 'അടിസ്ഥാന മൂല്യം'
+unit_value: unit_value
+'Unit Grid Value': 'യൂണിറ്റ് ഗ്രിഡ് മൂല്യം'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'ഉയർന്ന പരിധി'
+lower_limit: lower_limit
+'Lower Limit': 'താഴ്ന്ന പരിധി'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'ബദൽ Y ഗ്രിഡ്'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'വലത് അക്ഷ ലേബൽ'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'വലത് അക്ഷ ഫോർമാറ്റർ'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'ഇടത് അക്ഷ ഫോർമാറ്റർ'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'യൂണിറ്റ് ദൈർഘ്യം'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'ഡൈനാമിക് ലേബലുകൾ'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'റൂൾസ് ലെജൻഡ് നിർബന്ധമാക്കുക'
+legend_position: legend_position
+'Legend Position': 'ലെജൻഡ് സ്ഥാനം'
+legend_direction: legend_direction
+'Legend Direction': 'ലെജൻഡ് ദിശ'
+'New Device': 'പുതിയ ഉപകരണം'
+'Title Format': 'ശീർഷക ഫോർമാറ്റ്'
+'Graph Title': 'ഗ്രാഫ് ശീർഷകം'
+Prefix: പ്രിഫിക്സ്
+'Include Prefix Text': 'പ്രിഫിക്സ് ടെക്സ്റ്റ് ഉൾപ്പെടുത്തുക'
+'Graph Type': 'ഗ്രാഫ് തരം'
+Totaling: ആകെത്തുക
+'Total Type': 'ആകെത്തുക തരം'
+'Prefix for GPRINT Totals': 'GPRINT ആകെത്തുകകൾക്കുള്ള പ്രിഫിക്സ്'
+'Reorder Type': 'പുനഃക്രമീകരണ തരം'
+'Aggregate Template': 'അഗ്രിഗേറ്റ് ടെംപ്ലേറ്റ്'
+'Report Name': 'റിപ്പോർട്ട് പേര്'
+Timespan: ടൈംസ്പാൻ
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'
+"List pages": "ലിസ്റ്റ് പേജുകൾ"
+"Page %page%": "പേജ് %page%"
+"Leave blank to keep the stored value.": "സംഭരിച്ച മൂല്യം നിലനിർത്താൻ ശൂന്യമായി വിടുക."

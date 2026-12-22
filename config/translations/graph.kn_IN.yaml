@@ -1,0 +1,297 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+'New Graphs': 'ಹೊಸ ಗ್ರಾಫ್‌ಗಳು'
+'Created %count% Graph(s).': 'Created %count% Graph(s).'
+'Data Query reloaded.': 'Data Query reloaded.'
+'Default Settings Saved': 'Default Settings Saved'
+'Supplemental Graph Template Data': 'Supplemental Graph Template Data'
+Create: ರಚಿಸಿ
+Cancel: ರದ್ದುಮಾಡಿ
+'Device Links': 'Device Links'
+'Edit this Device': 'Edit this Device'
+'Create New Device': 'Create New Device'
+Device: ಸಾಧನ
+'Graph Types': 'Graph Types'
+Search: ಹುಡುಕಿ
+Rows: ಸಾಲುಗಳು
+Default: ಡೀಫಾಲ್ಟ್
+Go: ಹೋಗಿ
+Clear: ತೆರವುಗೊಳಿಸಿ
+'Save Filters': 'Save Filters'
+'New Graph Template': 'New Graph Template'
+'Select a graph type to create': 'Select a graph type to create'
+'(Select a graph type to create)': '(Select a graph type to create)'
+'Graph Templates': 'ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್‌ಗಳು'
+'Graph Template Name': 'ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಹೆಸರು'
+Select: Select
+'Select %name%': 'Select %name%'
+'Data Query [%name%]': 'Data Query [%name%]'
+'Reload Data Query': 'Reload Data Query'
+'Error in Data Query. Check file permissions and the Data Query XML definition.': 'Error in Data Query. Check file permissions and the Data Query XML definition.'
+'This Data Query returned 0 rows.': 'This Data Query returned 0 rows.'
+'Select a Graph Type to Create': 'Select a Graph Type to Create'
+'Set Default': 'Set Default'
+'Back to Graphs': 'Back to Graphs'
+'Graph [edit: %name%]': 'Graph [edit: %name%]'
+'Graph [new]': 'Graph [new]'
+'Record Updated': 'Record Updated'
+'No changes were necessary.': 'No changes were necessary.'
+'Graph Links': 'Graph Links'
+'Edit Graph Template.': 'Edit Graph Template.'
+'Edit Device.': 'Edit Device.'
+"Edit Data Source: '%name%'.": "Edit Data Source: '%name%'."
+'Graph Items': 'ಗ್ರಾಫ್ ಐಟಂಗಳು'
+'Add Graph Item': 'Add Graph Item'
+'No Graph Items': 'No Graph Items'
+Item: ಐಟಂ
+'Data Source': 'ಡೇಟಾ ಮೂಲ'
+'Graph Item Type': 'ಗ್ರಾಫ್ ಐಟಂ ಪ್ರಕಾರ'
+'CF Type': 'CF ಪ್ರಕಾರ'
+'Item Color': 'ಐಟಂ ಬಣ್ಣ'
+Actions: ಕ್ರಿಯೆಗಳು
+'Item # %seq%': 'Item # %seq%'
+'Move Up': 'ಮೇಲೆ ಸರಿಸಿ'
+'Move Down': 'ಕೆಳಗೆ ಸರಿಸಿ'
+'Delete Item': 'Delete Item'
+'Graph Template Selection': 'Graph Template Selection'
+'Selected Graph Template': 'Selected Graph Template'
+None: 'ಯಾವುದೂ ಇಲ್ಲ'
+'Multiple Devices': 'Multiple Devices'
+'Graph Item Fields': 'Graph Item Fields'
+Preview: Preview
+'RRDtool Command:': 'RRDtool Command:'
+'RRDtool Says:': 'RRDtool Says:'
+'Confirm Graph Action': 'Confirm Graph Action'
+'Referenced Data Sources': 'Referenced Data Sources'
+Continue: ಮುಂದುವರಿಸಿ
+'Back to Graph': 'Back to Graph'
+'Graph Items [edit: %name%]': 'Graph Items [edit: %name%]'
+Save: ಉಳಿಸಿ
+Graphs: ಗ್ರಾಫ್‌ಗಳು
+'Add Graph': 'Add Graph'
+Site: ಸೈಟ್
+Any: ಯಾವುದಾದರೂ
+Template: ಟೆಂಪ್ಲೇಟ್
+Orphaned: ಅನಾಥ
+'Graph Source': 'Graph Source'
+All: ಎಲ್ಲಾ
+'Non Templated': 'Non Templated'
+'Graph Template': 'ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್'
+'Data Query': 'ಡೇಟಾ ಕ್ವೆರಿ'
+'No Graphs Found': 'No Graphs Found'
+'Graph Name': 'ಗ್ರಾಫ್ ಹೆಸರು'
+ID: ID
+'Source Type': 'Source Type'
+'Source Name': 'Source Name'
+Size: ಗಾತ್ರ
+Delete: ಅಳಿಸಿ
+'Change Graph Template': 'Change Graph Template'
+'Change Device': 'Change Device'
+'Reapply Suggested Names': 'Reapply Suggested Names'
+Duplicate: ನಕಲು
+'Convert to Graph Template': 'Convert to Graph Template'
+'Create Aggregate Graph': 'Create Aggregate Graph'
+'Create Aggregate from Template': 'Create Aggregate from Template'
+'Apply Automation Rules': 'Apply Automation Rules'
+'Place Graphs on Report': 'Place Graphs on Report'
+'Place on a Tree': 'Place on a Tree'
+Previous: ಹಿಂದಿನ
+Next: ಮುಂದಿನ
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'
+'Unsupported query graph catalog.': 'Unsupported query graph catalog.'
+'Invalid graph presentation sort.': 'Invalid graph presentation sort.'
+'Access denied.': 'ಪ್ರವೇಶ ನಿರಾಕರಿಸಲಾಗಿದೆ.'
+'Unsupported graph authorization mode.': 'Unsupported graph authorization mode.'
+'Invalid realtime graph image identity.': 'Invalid realtime graph image identity.'
+'Unsupported graphing catalog.': 'Unsupported graphing catalog.'
+'Invalid catalog sort.': 'Invalid catalog sort.'
+'Invalid table alias.': 'Invalid table alias.'
+'Unsupported administration list.': 'Unsupported administration list.'
+'Invalid list sort.': 'Invalid list sort.'
+'Enter a value.': 'Enter a value.'
+'Invalid list filters.': 'ಅಮಾನ್ಯ ಪಟ್ಟಿ ಫಿಲ್ಟರ್‌ಗಳು.'
+'Invalid Graph request.': 'Invalid Graph request.'
+'Unlock the Graph before editing.': 'Unlock the Graph before editing.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+'Unable to load Graphs. Reload before retrying.': 'Unable to load Graphs. Reload before retrying.'
+'Graph not found.': 'Graph not found.'
+'The Graph changed since you opened this page. Reload before retrying.': 'The Graph changed since you opened this page. Reload before retrying.'
+'Invalid Graph selection.': 'Invalid Graph selection.'
+'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'One or more selected Graphs no longer exist.': 'One or more selected Graphs no longer exist.'
+'One or more selected Graphs changed since you opened this page. Reload before retrying.': 'One or more selected Graphs changed since you opened this page. Reload before retrying.'
+'Unable to load New Graphs. Reload before retrying.': 'Unable to load New Graphs. Reload before retrying.'
+'This New Graphs form has expired. Open New Graphs again and use the form.': 'This New Graphs form has expired. Open New Graphs again and use the form.'
+'Invalid New Graphs link.': 'Invalid New Graphs link.'
+'Open New Graphs and use its current form.': 'Open New Graphs and use its current form.'
+'Invalid Graph item request.': 'Invalid Graph item request.'
+'Graph item not found.': 'Graph item not found.'
+'Data query not found.': 'ಡೇಟಾ ಕ್ವೆರಿ ಕಂಡುಬಂದಿಲ್ಲ.'
+'Unable to load the data query. Reload before retrying.': 'ಡೇಟಾ ಕ್ವೆರಿಯನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮರುಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಮರುಲೋಡ್ ಮಾಡಿ.'
+'Delete outcome is uncertain. Reload before retrying.': 'ಅಳಿಸುವಿಕೆಯ ಫಲಿತಾಂಶ ಖಚಿತವಿಲ್ಲ. ಮರುಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಮರುಲೋಡ್ ಮಾಡಿ.'
+'This form has expired. Reload the page and try again.': 'ಈ ಫಾರ್ಮ್ ಅವಧಿ ಮೀರಿದೆ. ಪುಟವನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'
+'This Graph form has expired. Open Graphs again and use the editor.': 'This Graph form has expired. Open Graphs again and use the editor.'
+'Invalid Graph item link.': 'Invalid Graph item link.'
+'Open Graphs and use their current forms.': 'Open Graphs and use their current forms.'
+'Invalid Graph link.': 'Invalid Graph link.'
+'Invalid New Graphs request.': 'Invalid New Graphs request.'
+'Graph creation outcome is uncertain. Reload before retrying.': 'Graph creation outcome is uncertain. Reload before retrying.'
+'Enter a name for the tree.': 'ಟ್ರೀಗೆ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.'
+'The tree name must be at most 255 characters of valid text.': 'ಟ್ರೀ ಹೆಸರು ಮಾನ್ಯ ಪಠ್ಯದ ಗರಿಷ್ಠ 255 ಅಕ್ಷರಗಳಾಗಿರಬೇಕು.'
+'Enter a name of 1 to 100 characters.': '1 ರಿಂದ 100 ಅಕ್ಷರಗಳ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.'
+'Choose a Graph Template.': 'ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಆಯ್ಕೆಮಾಡಿ.'
+'Graph, RRA and timespan ids must not be negative.': 'Graph, RRA and timespan ids must not be negative.'
+'Missing viewer input: ': 'Missing viewer input: '
+'The cache directory must be a non-empty path.': 'The cache directory must be a non-empty path.'
+'The theme name cannot be used in a cache file name.': 'The theme name cannot be used in a cache file name.'
+'Aggregate Graph not found.': 'Aggregate Graph not found.'
+'Invalid graph selection.': 'Invalid graph selection.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Invalid command.': 'Invalid command.'
+'Choose one of the offered values.': 'Choose one of the offered values.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'ಅಮಾನ್ಯ ಆಯ್ಕೆ.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'
+'Select a valid Graph Template.': 'Select a valid Graph Template.'
+'Graph Template contains an unsupported input definition.': 'Graph Template contains an unsupported input definition.'
+'Enter a Graph title.': 'Enter a Graph title.'
+'Enter a positive integer.': 'Enter a positive integer.'
+'Enter a valid numeric limit or U.': 'Enter a valid numeric limit or U.'
+'Enter a valid integer exponent.': 'Enter a valid integer exponent.'
+'Enter right axis scale:shift numbers.': 'Enter right axis scale:shift numbers.'
+'Enter a non-negative integer.': 'Enter a non-negative integer.'
+'Unable to create Graph from the selected Graph Template.': 'Unable to create Graph from the selected Graph Template.'
+'Graph changed.': 'Graph changed.'
+'A Graph Item Input contains an invalid value.': 'A Graph Item Input contains an invalid value.'
+'Enter valid Graph item parameters.': 'Enter valid Graph item parameters.'
+'Invalid move direction.': 'Invalid move direction.'
+'Selected Graphs do not share compatible Data Sources for aggregation.': 'Selected Graphs do not share compatible Data Sources for aggregation.'
+'No Aggregate Templates exist for the selected Graph Template.': 'No Aggregate Templates exist for the selected Graph Template.'
+'Create a Report before adding Graphs to a Report.': 'Create a Report before adding Graphs to a Report.'
+'No accessible Graph Trees exist.': 'No accessible Graph Trees exist.'
+'One or more selected Graphs changed.': 'One or more selected Graphs changed.'
+'Invalid deletion mode.': 'Invalid deletion mode.'
+'Manual Graph duplication and template conversion are disabled.': 'Manual Graph duplication and template conversion are disabled.'
+'Enter a title format.': 'Enter a title format.'
+'Unable to add Graphs to the selected Report.': 'Unable to add Graphs to the selected Report.'
+'The selected destination branch does not belong to the chosen Tree.': 'The selected destination branch does not belong to the chosen Tree.'
+'Select an Aggregate Template.': 'Select an Aggregate Template.'
+'Unsupported Graph action.': 'Unsupported Graph action.'
+'Select at least one Graph Template or Data Query row.': 'Select at least one Graph Template or Data Query row.'
+'Select a valid Data Query Graph Type.': 'Select a valid Data Query Graph Type.'
+'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
+'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
+'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'ಡೇಟಾ ಟೆಂಪ್ಲೇಟ್'
+Color: ಬಣ್ಣ
+'Opacity/Alpha Channel': 'ಅಪಾರದರ್ಶಕತೆ/ಆಲ್ಫಾ ಚಾನೆಲ್'
+'Consolidation Function': 'ಕನ್ಸಾಲಿಡೇಶನ್ ಫಂಕ್ಷನ್'
+'CDEF Function': 'CDEF ಫಂಕ್ಷನ್'
+'VDEF Function': 'VDEF ಫಂಕ್ಷನ್'
+'Shift Data': 'ಡೇಟಾ ಶಿಫ್ಟ್'
+Value: ಮೌಲ್ಯ
+'GPRINT Type': 'GPRINT ಪ್ರಕಾರ'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'ಪಠ್ಯ ಸ್ವರೂಪ'
+'Insert Hard Return': 'ಹಾರ್ಡ್ ರಿಟರ್ನ್ ಸೇರಿಸಿ'
+'Line Width': 'ರೇಖೆಯ ಅಗಲ'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'ಈ ಡೇಟಾ ಕ್ವೆರಿ ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಐಟಂಗೆ ಬಳಸಬೇಕಾದ ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ.'
+'Choose a Graph Template': 'ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಆಯ್ಕೆಮಾಡಿ'
+Name: ಹೆಸರು
+'A name for this associated graph.': 'ಈ ಸಂಯೋಜಿತ ಗ್ರಾಫ್‌ಗೆ ಒಂದು ಹೆಸರು.'
+'XML output column': 'XML ಔಟ್‌ಪುಟ್ ಕಾಲಮ್'
+'Map this data source': 'ಈ ಡೇಟಾ ಮೂಲವನ್ನು ಮ್ಯಾಪ್ ಮಾಡಿ'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'ಈ ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್‌ಗೆ ಎಡಭಾಗದಲ್ಲಿರುವ ಡೇಟಾ ಟೆಂಪ್ಲೇಟ್ ಡೇಟಾ ಮೂಲ ಅಗತ್ಯವಿದ್ದರೆ, ಸರಿಯಾದ XML ಔಟ್‌ಪುಟ್ ಕಾಲಮ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ನಂತರ ಮ್ಯಾಪಿಂಗ್ ಸಕ್ರಿಯಗೊಳಿಸಲು ಇಲ್ಲಿ ಟಿಕ್ ಮಾಡಿ ಅಥವಾ ಟಾಗಲ್ ಮಾಡಿ.'
+Title: ಶೀರ್ಷಿಕೆ
+vertical_label: vertical_label
+'Vertical Label': 'ಲಂಬ ಲೇಬಲ್'
+image_format_id: image_format_id
+'Image Format': 'ಚಿತ್ರ ಸ್ವರೂಪ'
+height: height
+Height: ಎತ್ತರ
+width: width
+Width: ಅಗಲ
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'ಸ್ವಯಂ ಮಾಪನ'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'ಸ್ವಯಂ ಮಾಪನ ಆಯ್ಕೆಗಳು'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'ಲಾಗರಿಥಮಿಕ್ ಸ್ಕೇಲಿಂಗ್'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'ಸ್ವಯಂ ಪ್ಯಾಡಿಂಗ್'
+base_value: base_value
+'Base Value': 'ಮೂಲ ಮೌಲ್ಯ'
+unit_value: unit_value
+'Unit Grid Value': 'ಘಟಕ ಗ್ರಿಡ್ ಮೌಲ್ಯ'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'ಮೇಲಿನ ಮಿತಿ'
+lower_limit: lower_limit
+'Lower Limit': 'ಕೆಳ ಮಿತಿ'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'ಪರ್ಯಾಯ Y ಗ್ರಿಡ್'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'ಬಲ ಅಕ್ಷದ ಲೇಬಲ್'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'ಬಲ ಅಕ್ಷದ ಫಾರ್ಮ್ಯಾಟರ್'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'ಎಡ ಅಕ್ಷದ ಫಾರ್ಮ್ಯಾಟರ್'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'ಘಟಕ ಉದ್ದ'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'ಡೈನಾಮಿಕ್ ಲೇಬಲ್ಗಳು'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'ನಿಯಮ ಲೆಜೆಂಡ್ ಬಲವಂತವಾಗಿ ತೋರಿಸಿ'
+legend_position: legend_position
+'Legend Position': 'ಲೆಜೆಂಡ್ ಸ್ಥಾನ'
+legend_direction: legend_direction
+'Legend Direction': 'ಲೆಜೆಂಡ್ ದಿಕ್ಕು'
+'New Device': 'ಹೊಸ ಸಾಧನ'
+'Title Format': 'ಶೀರ್ಷಿಕೆ ಸ್ವರೂಪ'
+'Graph Title': 'ಗ್ರಾಫ್ ಶೀರ್ಷಿಕೆ'
+Prefix: ಪೂರ್ವಪ್ರತ್ಯಯ
+'Include Prefix Text': 'ಪೂರ್ವಪ್ರತ್ಯಯ ಪಠ್ಯವನ್ನು ಸೇರಿಸಿ'
+'Graph Type': 'ಗ್ರಾಫ್ ಪ್ರಕಾರ'
+Totaling: 'ಒಟ್ಟು ಮಾಡುವಿಕೆ'
+'Total Type': 'ಒಟ್ಟು ಪ್ರಕಾರ'
+'Prefix for GPRINT Totals': 'GPRINT ಒಟ್ಟುಗಳಿಗೆ ಪೂರ್ವಪ್ರತ್ಯಯ'
+'Reorder Type': 'ಮರುಕ್ರಮ ಪ್ರಕಾರ'
+'Aggregate Template': 'ಸಮುಚ್ಚಯ ಟೆಂಪ್ಲೇಟ್'
+'Report Name': 'ವರದಿಯ ಹೆಸರು'
+Timespan: ಕಾಲಾವಧಿ
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'
+"List pages": "ಪಟ್ಟಿ ಪುಟಗಳು"
+"Page %page%": "ಪುಟ %page%"
+"Leave blank to keep the stored value.": "ಸಂಗ್ರಹಿಸಿದ ಮೌಲ್ಯವನ್ನು ಉಳಿಸಿಕೊಳ್ಳಲು ಖಾಲಿ ಬಿಡಿ."

@@ -137,7 +137,7 @@ final class GraphTemplateEditorRoutesTest extends TestCase
         foreach (['Graph Template [edit: Edge &lt;i&gt;]', 'action="/templates/graphs/3/edit"', 'value="Edge &lt;i&gt;"', 'value="Edge &lt;t&gt;"', 'value="99"', 'value="600"', 'aria-label="Allow graphs to override Height (--height)"',
             'name="graph_template_edit[graph_template_graph_id]" value="31"', 'name="graph_template_edit[revision]" value="' . self::REVISION . '"',
             'Traffic &lt;b&gt; (traffic_in)', '&lt;HR&gt;', 'Item # 1', 'Item # 2', 'Graphs using it: 2', 'Allow graphs to override</label>', 'href="/graphing/graph-templates/3/inputs/new"', 'href="/graphing/graph-templates/3/inputs/7/delete"', 'aria-label="Delete Input &lt;one&gt;"', 'In &lt;i&gt;', '00FF00', 'Input &lt;one&gt;', 'href="/management/graph-template-inputs/3"', 'href="/graphing/graph-templates/3/inputs/7/edit"',
-            'graph_templates_items.php?action=item_edit&amp;graph_template_id=3', 'graph_templates_items.php?action=item_edit&amp;id=11&amp;graph_template_id=3'] as $text) {
+            'href="/templates/graphs/3/items/new"', 'href="/templates/graphs/3/items/11/edit"'] as $text) {
             self::assertStringContainsString($text, $page, $text);
         }
         foreach (['Edge <i>', 'Edge <t>', 'Input <one>', 'Traffic <b>'] as $raw) {
@@ -151,6 +151,7 @@ final class GraphTemplateEditorRoutesTest extends TestCase
         self::assertDoesNotMatchRegularExpression('/name="graph_template_edit\[parameters\]\[auto_scale_opts\]\[value\]"[^>]*value="1"[^>]*checked/', $page);
         self::assertSame(200, $this->get('/templates/graphs/3/edit?saved[]=1')->getStatusCode());
         self::assertStringContainsString('<output>Graph Template saved.</output>', (string) $this->get('/templates/graphs/3/edit?saved=1')->getContent());
+        self::assertStringContainsString('<output>Graph Template item saved.</output>', (string) $this->get('/templates/graphs/3/edit?item=saved')->getContent());
         self::assertStringNotContainsString('<output>', (string) $this->get('/templates/graphs/3/edit?saved=yes')->getContent());
         self::assertSame('', (string) $this->kernel->handle(Request::create('/templates/graphs/3/edit', 'HEAD'))->getContent());
     }
@@ -419,8 +420,8 @@ final class GraphTemplateEditorRoutesTest extends TestCase
         foreach (['action="/cacti/app.php/templates/graphs/3/edit"', 'href="/cacti/app.php/templates/graphs"', 'href="/cacti/app.php/management/graph-template-inputs/3"', 'href="/cacti/app.php/graphing/graph-templates/3/inputs/7/edit"'] as $text) {
             self::assertStringContainsString($text, $page, $text);
         }
-        // The old item editor is a page of the installation, reached below its directory.
-        self::assertMatchesRegularExpression('#href="/cacti/graph_templates_items\.php\?action=item_edit&amp;graph_template_id=3"#', $page);
+        // The item editor is a Symfony route below the front controller.
+        self::assertMatchesRegularExpression('#href="/cacti/app\.php/templates/graphs/3/items/new"#', $page);
         $new = (string) $this->kernel->handle(Request::create('/cacti/app.php/templates/graphs/new', server: $server))->getContent();
         self::assertStringContainsString('action="/cacti/app.php/templates/graphs/new"', $new);
     }

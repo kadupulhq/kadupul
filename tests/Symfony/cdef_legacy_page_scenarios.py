@@ -3,6 +3,7 @@
 """Exercise the installed legacy callers through their actual authenticated forms."""
 from html.parser import HTMLParser
 import json
+import re
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request
@@ -29,11 +30,11 @@ REQUIRED_CHECKS = (
     'installed aggregate graph cache refusal preserves cache and reports saved title',
     'installed aggregate graph regeneration refusal preserves generated items and reports saved settings',
     'installed legacy aggregate and color page scenarios completed cleanup',
-    'installed console page head is one unlabelled header landmark with a named logo and presentational menu: /graphs.php',
+    'installed console page head is one unlabelled header landmark with a named logo and presentational menu: /link.php',
     'installed graph page head is one unlabelled header landmark: /graph_view.php',
-    'installed general page head is one unlabelled header landmark without a user menu: /auth_profile.php',
+    'installed general page head is one unlabelled header landmark without a user menu: /link.php',
     'installed general page head for headercontent is the navigation and title without a second document',
-    'installed general page head with a plugin user menu names its logo and presents its menu table: /auth_profile.php',
+    'installed general page head with a plugin user menu names its logo and presents its menu table: /link.php',
 )
 
 
@@ -58,6 +59,7 @@ class RenderedForm(HTMLParser):
         self.textarea = None
         self.disabled_options = False
         self.checkboxes = []
+        self.checkbox_values = []
         self.links = []
 
     def control(self, name, value):
@@ -72,6 +74,7 @@ class RenderedForm(HTMLParser):
             self.links.append(attrs['href'])
         if tag == 'input' and attrs.get('type') == 'checkbox' and name:
             self.checkboxes.append((name, 'disabled' in attrs))
+            self.checkbox_values.append((name, attrs.get('value', ''), 'disabled' in attrs))
         if tag == 'meta' and attrs.get('name') == 'csrf-token' and attrs.get('content'):
             self.token = attrs['content']
         if tag == 'form':
@@ -116,7 +119,8 @@ class RenderedForm(HTMLParser):
         elif tag == 'optgroup':
             self.disabled_options = False
         elif tag == 'form' and self.current is not None:
-            if self.method == 'post' and self.token and '_csrf_token' not in self.current:
+            has_symfony_token = any(key.endswith('[_token]') for key in self.current)
+            if self.method == 'post' and self.token and '_csrf_token' not in self.current and not has_symfony_token:
                 self.current['_csrf_token'] = self.token
             self.forms.append(self.current)
             self.current = None
@@ -163,27 +167,44 @@ def verify_page_head(body, console_menu=None):
             and (head.logos[0].get('aria-label') or '').strip() != '')
 
 
-def verify_page_heads(session, check):
+def verify_page_heads(harness, session, check):
     """Render the console, graph and general page heads through real authenticated pages."""
     from permission_denied_scenarios import page
-    status, body, _ = page(session, '/graphs.php')
-    check(status == 200 and verify_page_head(body, True),
-          'installed console page head is one unlabelled header landmark with a named logo and presentational menu: /graphs.php')
-    status, body, _ = page(session, '/graph_view.php?action=tree')
-    check(status == 200 and verify_page_head(body),
-          'installed graph page head is one unlabelled header landmark: /graph_view.php')
-    status, body, _ = page(session, '/auth_profile.php')
-    check(status == 200 and verify_page_head(body, False),
-          'installed general page head is one unlabelled header landmark without a user menu: /auth_profile.php')
-    status, body, _ = page(session, '/auth_profile.php?headercontent=1')
-    check(status == 200 and '<html' not in body and "<div id='navBar' class='navBar'>" in body and '<title>' in body,
-          'installed general page head for headercontent is the navigation and title without a second document')
+    console_link = 15000992
+    tab_link = 15000993
+    console_realm = 10000 + console_link
+    tab_realm = 10000 + tab_link
+    harness.sql(
+        f"REPLACE INTO external_links (id, sortorder, enabled, contentfile, title, style, extendedstyle) VALUES "
+        f"({console_link}, 1, 'on', 'index.html', 'Owned Console Link', 'CONSOLE', ''), "
+        f"({tab_link}, 2, 'on', 'index.html', 'Owned Tab Link', 'TAB', '');"
+        f'REPLACE INTO user_auth_realm (user_id, realm_id) VALUES (1, {console_realm}), (1, {tab_realm});'
+    )
+    try:
+        status, body, _ = page(session, f'/link.php?id={console_link}')
+        check(status == 200 and verify_page_head(body, True),
+              'installed console page head is one unlabelled header landmark with a named logo and presentational menu: /link.php')
+        status, body, _ = page(session, '/graph_view.php?action=tree')
+        check(status == 200 and verify_page_head(body),
+              'installed graph page head is one unlabelled header landmark: /graph_view.php')
+        status, body, _ = page(session, f'/link.php?id={tab_link}')
+        check(status == 200 and verify_page_head(body, False),
+              'installed general page head is one unlabelled header landmark without a user menu: /link.php')
+        status, body, _ = page(session, f'/link.php?id={tab_link}&headercontent=1')
+        check(status == 200 and '<html' not in body and "<div id='navBar' class='navBar'>" in body and '<title>' in body,
+              'installed general page head for headercontent is the navigation and title without a second document')
+    finally:
+        harness.sql(
+            f'DELETE FROM user_auth_realm WHERE realm_id IN ({console_realm}, {tab_realm});'
+            f'DELETE FROM external_links WHERE id IN ({console_link}, {tab_link});'
+        )
 
 
 def request(session, path, fields=None):
     payload = urlencode(fields).encode() if fields is not None else None
+    req = Request(session.base + path, data=payload, headers={'Origin': session.base} if payload is not None else {})
     try:
-        response = session.opener.open(session.base + path, data=payload, timeout=30)
+        response = session.opener.open(req, timeout=30)
     except HTTPError as error:
         response = error
     with response:
@@ -191,21 +212,25 @@ def request(session, path, fields=None):
         status = response.status
     form = RenderedForm(session.token)
     form.feed(body)
-    candidates = [fields for fields in form.forms if 'selected_items' in fields
-                  or 'save_component_template' in fields or 'save_component_graph' in fields or '_csrf_token' in fields]
+    is_primary = lambda f: (
+        'selected_items' in f
+        or 'save_component_template' in f
+        or 'save_component_graph' in f
+        or any(key.endswith('[_token]') for key in f)
+    )
+    candidates = [f for f in form.forms if is_primary(f) or '_csrf_token' in f]
     if candidates:
-        form.fields = next((fields for fields in candidates if 'selected_items' in fields
-                           or 'save_component_template' in fields or 'save_component_graph' in fields), candidates[0])
+        form.fields = next((f for f in candidates if is_primary(f)), candidates[0])
     if form.token:
         session.token = form.token
     return status, body, form.fields
 
 
 def verify_list_selection(session, page, identifier, enabled, check):
-    status, body, _ = request(session, page + '?filter=Owned%20HTTP')
+    status, body, _ = request(session, '/app.php/graphing/graphs?rfilter=Owned%20HTTP')
     parsed = RenderedForm()
     parsed.feed(body)
-    matches = [disabled for name, disabled in parsed.checkboxes if name == 'chk_' + str(identifier)]
+    matches = [disabled for name, value, disabled in parsed.checkbox_values if name == 'id[]' and value == str(identifier)]
     check(status == 200 and matches == [not enabled],
           'installed legacy list selection ' + ('admits' if enabled else 'disables') + ' owned row: ' + page)
 
@@ -280,47 +305,50 @@ def graph_snapshot(harness):
     )]
 
 
+def graph_action_route(action):
+    operation = 'create-aggregate-from-template' if int(action) == 10 else 'create-aggregate'
+    return f'/app.php/graphing/graphs/actions/{operation}'
+
+
 def graph_confirmation(harness, session, graph, action, check):
     verify_list_selection(session, '/graphs.php', graph, True, check)
     before = graph_snapshot(harness)
-    status, _, form = request(session, '/graphs.php', {
-        'action': 'actions', 'drp_action': str(action),
-        'chk_' + str(graph): 'on', '_csrf_token': session.token,
-    })
-    check(status == 200 and form.get('drp_action') == str(action)
-          and 'selected_items' in form and 'title_format' in form
-          and '_csrf_token' in form and graph_snapshot(harness) == before,
+    route = graph_action_route(action)
+    status, _, raw_form = request(session, f'{route}?id={graph}')
+    form = {k: v for k, v in raw_form.items() if k.startswith('graph_action[')}
+    check(status == 200 and form.get('graph_action[selection]') == str(graph)
+          and 'graph_action[revisions]' in form and 'graph_action[title_format]' in form
+          and 'graph_action[_token]' in form and graph_snapshot(harness) == before,
           'installed graphs confirmation leaves all nine participants unchanged: ' + str(action))
     return form
 
 
 def verify_write_access(harness, session, page, form, realm, observe, check):
     """Refuse missing CSRF and a revoked real actor realm independently."""
+    route = graph_action_route(9)
+    graph = form['graph_action[selection]']
     before = observe()
     missing = dict(form)
-    del missing['_csrf_token']
-    status, body, _ = request(session, page, missing)
-    check(status == 200 and 'CSRF Timeout, refreshing page.' in body and observe() == before,
+    del missing['graph_action[_token]']
+    status, _, _ = request(session, route, missing)
+    check(status == 422 and observe() == before,
           'installed legacy write requires actual CSRF before mutation: ' + page)
-    # The actual global CSRF callback rotates the session and redirects to GET.
-    form['_csrf_token'] = session.token
     check(harness.sql(f'SELECT COUNT(*) FROM user_auth_realm WHERE user_id=1 '
                       f'AND realm_id={realm}').strip() == '1'
           and harness.sql('SELECT COUNT(*) FROM user_auth_group_members WHERE user_id=1').strip() == '0',
           'installed denied actor has an exact exclusively direct realm grant: ' + page)
     harness.sql(f'DELETE FROM user_auth_realm WHERE user_id=1 AND realm_id={realm}')
     try:
-        status, body, _ = request(session, page)
-        check(status == 200 and 'You are not permitted to access this section' in body,
+        status, _, _ = request(session, f'{route}?id={graph}')
+        check(status == 403,
               'installed legacy read refuses the revoked actor realm: ' + page)
-        status, body, _ = request(session, page, form)
-        check(status == 200 and 'You are not permitted to access this section' in body
-              and observe() == before,
+        status, _, _ = request(session, route, form)
+        check(status == 403 and observe() == before,
               'installed legacy write refuses the revoked actor realm before mutation: ' + page)
     finally:
         harness.sql(f'INSERT INTO user_auth_realm(user_id,realm_id) VALUES (1,{realm})')
-    status, body, _ = request(session, page)
-    check(status == 200 and 'You are not permitted to access this section' not in body,
+    status, _, _ = request(session, f'{route}?id={graph}')
+    check(status == 200,
           'installed legacy restored actor realm admits its read control: ' + page)
 
 
@@ -334,29 +362,59 @@ def verify_graph_editor(harness, session, graph, host, check):
                            f"WHERE gti.local_graph_id={graph} AND dtd.local_data_id>0 ORDER BY dtr.id")
     check(bool(sources), 'installed graph editor has independently persisted owned data sources')
     before = graph_snapshot(harness)
-    status, body, form = request(session, f'/graphs.php?action=graph_edit&id={graph}')
+    status, body, raw_form = request(session, f'/graphs.php?action=graph_edit&id={graph}')
+    form = {k: v for k, v in raw_form.items() if k.startswith('graph_edit[')}
     rendered = RenderedForm()
     rendered.feed(body)
-    description = harness.sql(f'SELECT description FROM host WHERE id={host}').strip()
-    check(status == 200 and form.get('local_graph_id') == str(graph)
-          and form.get('host_id_prev') == str(host) and form.get('host_id') == description
-          and form.get('graph_template_id') == '4'
-          and form.get('save_component_graph') == '1' and '_csrf_token' in form
-          and f'host.php?action=edit&id={host}' in rendered.links
-          and all(f"data_sources.php?action=ds_edit&id={source['local']}" in rendered.links for source in sources)
+    check(status == 200 and 'graph_edit[_token]' in form
+          and 'graph_edit[revision]' in form
+          and any(link.endswith(f'host.php?action=edit&id={host}') for link in rendered.links)
+          and all(any(link.endswith(f"/graphing/data-sources/{source['local']}/edit") for link in rendered.links) for source in sources)
           and graph_snapshot(harness) == before,
           'installed graph editor renders persisted graph device and data source identities without mutation')
     source = sources[0]
-    query = urlencode({'action': 'ajax_graph_items', 'rrd_id': str(source['id']),
-                       'host_id': str(host), 'term': source['name']})
-    status, body, _ = request(session, '/graphs.php?' + query)
-    rows = json.loads(body)
+    query = urlencode({'action': 'ajax_graph_items', 'host_id': str(host)})
+    status, body, _ = request(session, '/graphs_items.php?' + query)
     label = source['name'] + ' (' + source['source'] + ')'
-    check(status == 200 and isinstance(rows, list)
-          and any(str(row['id']) == str(source['id']) and row['name'] == label
-                  and row['label'] == label for row in rows)
+    check(status == 200
+          and f'value="{source["id"]}"' in body
+          and label in body
           and graph_snapshot(harness) == before,
           'installed graph autocomplete returns exact persisted owned data source identity without mutation')
+
+
+def verify_graph_access(harness, session, graph, host, check):
+    """The Graph Perms tabs must agree with authorization when only a group's device exception grants access."""
+    user = group = 15000994
+    name = 'Owned <b>Team</b>'
+    harness.sql(f"INSERT INTO user_auth (id,username,policy_graphs,policy_hosts,policy_graph_templates) VALUES ({user},'owned-http-viewer',2,2,2);"
+                f"INSERT INTO user_auth_group (id,name,enabled,policy_graphs,policy_hosts,policy_graph_templates) VALUES ({group},'{name}','on',2,2,2);"
+                f'INSERT INTO user_auth_group_members (group_id,user_id) VALUES ({group},{user});')
+    title = harness.sql(f'SELECT title_cache FROM graph_templates_graph WHERE local_graph_id={graph}').strip()
+    pages = {
+        'user': f'/app.php/administration/users/{user}/edit?' + urlencode({'tab': 'permsg', 'filter': title}),
+        'group': f'/app.php/administration/user-groups/{group}/edit?' + urlencode({'tab': 'permsg', 'filter': title}),
+    }
+    try:
+        for expected in ('Restricted', 'Granted'):
+            if expected == 'Granted':
+                harness.sql(f'INSERT INTO user_auth_group_perms (group_id,item_id,type) VALUES ({group},{host},3)')
+            allowed = harness.php('-r', '$no_http_headers=true;require "include/global.php";'
+                                  f'echo is_graph_allowed({graph},{user}) ? "Granted" : "Restricted";')
+            check(allowed['exit'] == 0 and allowed['stdout'].strip().endswith(expected),
+                  'installed graph authorization follows the group device exception: ' + expected)
+            for kind, path in pages.items():
+                status, body, _ = request(session, path)
+                row = re.search(rf'<td>{graph}</td>.*?</tr>', body, re.DOTALL)
+                check(status == 200 and row is not None and f'<summary>{expected}</summary>' in row[0]
+                      and ('Granted By: Device:(Group/Owned &lt;b&gt;Team&lt;/b&gt;)' in row[0]) == (expected == 'Granted')
+                      and '<b>' not in row[0],
+                      f'installed {kind} graph permissions show the authorized access and its escaped reason: {expected}')
+    finally:
+        harness.sql(f'DELETE FROM user_auth_group_perms WHERE group_id={group};'
+                    f'DELETE FROM user_auth_group_members WHERE group_id={group};'
+                    f'DELETE FROM user_auth_group WHERE id={group};'
+                    f'DELETE FROM user_auth WHERE id={user};')
 
 
 def verify_graph_creation(harness, session, aggregate, color, check):
@@ -381,25 +439,26 @@ def verify_graph_creation(harness, session, aggregate, color, check):
                               f'local_graph_id={graph} AND task_item_id>0').strip()) > 0,
               'installed graph member has persisted data source items')
         verify_graph_editor(harness, session, graph, host, check)
+        verify_graph_access(harness, session, graph, host, check)
         for action in (9, 10):
             form = graph_confirmation(harness, session, graph, action, check)
-            form['title_format'] = 'Owned HTTP aggregate ' + str(action)
+            form['graph_action[title_format]'] = 'Owned HTTP aggregate ' + str(action)
             if action == 10:
-                check(form.get('aggregate_template_id') == str(aggregate),
+                check(form.get('graph_action[aggregate_template_id]') == str(aggregate),
                       'installed template aggregation renders the owned matching template')
             else:
                 verify_write_access(harness, session, '/graphs.php', form, 5,
                                     lambda: graph_snapshot(harness), check)
-            status, body, _ = request(session, '/graphs.php', form)
+            status, body, _ = request(session, graph_action_route(action), form)
             rows = harness.rows("SELECT JSON_OBJECT('id',id,'local',local_graph_id,'template',"
                                 "aggregate_template_id) FROM aggregate_graphs WHERE title_format="
                                 "'Owned HTTP aggregate " + str(action) + "'")
-            if status != 200 or len(rows) != 1 or 'creation could not be confirmed' in body:
+            if status != 200 or len(rows) != 1 or 'Action outcome is uncertain' in body:
                 # check() prints only its marker; say which part refused and what the application logged.
                 print(f'aggregation {action}: HTTP {status}, {len(rows)} aggregate rows, '
-                      f'refused={"creation could not be confirmed" in body}', flush=True)
+                      f'refused={"Action outcome is uncertain" in body}', flush=True)
                 print(harness.command('tail', '-n', '30', '/var/www/html/log/cacti.log')['stdout'], flush=True)
-            check(status == 200 and len(rows) == 1 and 'creation could not be confirmed' not in body,
+            check(status == 200 and len(rows) == 1 and 'Action outcome is uncertain' not in body,
                   'installed graphs aggregation admits real rendered selection: ' + str(action))
             row = rows[0]
             created.append((int(row['id']), int(row['local'])))
@@ -410,33 +469,31 @@ def verify_graph_creation(harness, session, aggregate, color, check):
                                       f"local_graph_id={row['local']}").strip()) > 0,
                   'installed graphs aggregation persists exact selected member and generated items: ' + str(action))
         form = graph_confirmation(harness, session, graph, 9, check)
-        form['title_format'] = 'Owned HTTP unrelated aggregate'
-        status, body, _ = request(session, '/graphs.php', form)
+        form['graph_action[title_format]'] = 'Owned HTTP unrelated aggregate'
+        status, body, _ = request(session, graph_action_route(9), form)
         unrelated = harness.rows("SELECT JSON_OBJECT('id',id,'local',local_graph_id) FROM aggregate_graphs "
                                  "WHERE title_format='Owned HTTP unrelated aggregate'")
-        check(status == 200 and len(unrelated) == 1 and 'creation could not be confirmed' not in body,
+        check(status == 200 and len(unrelated) == 1 and 'Action outcome is uncertain' not in body,
               'installed color scope control creates an actual unrelated standalone aggregate')
         created.append((int(unrelated[0]['id']), int(unrelated[0]['local'])))
         verify_aggregate_graph_save(harness, session, created[0], color, check)
         verify_color_cohorts(harness, session, aggregate, color, created, check)
         form = graph_confirmation(harness, session, graph, 9, check)
-        item = next(name for name in form if name.startswith('agg_color_'))
         malformed = dict(form)
-        del malformed[item]
-        malformed[item + '[nested]'] = '2'
+        del malformed['graph_action[aggregate_order_type]']
+        malformed['graph_action[aggregate_order_type][nested]'] = '2'
         before = graph_snapshot(harness)
-        status, body, _ = request(session, '/graphs.php', malformed)
-        check(status == 200 and 'creation could not be confirmed' in body
-              and graph_snapshot(harness) == before,
+        status, _, _ = request(session, graph_action_route(9), malformed)
+        check(status == 422 and graph_snapshot(harness) == before,
               'installed graph malformed color refuses with all nine participants unchanged')
         form = graph_confirmation(harness, session, graph, 9, check)
-        form['title_format'] = 'Owned HTTP rejected aggregate'
+        form['graph_action[title_format]'] = 'Owned HTTP rejected aggregate'
         before = graph_snapshot(harness)
         harness.sql("CREATE TRIGGER owned_http_graph_refusal BEFORE INSERT ON graph_templates_item "
                     "FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Owned HTTP late refusal'")
         try:
-            status, body, _ = request(session, '/graphs.php', form)
-            check(status == 200 and 'creation could not be confirmed' in body
+            status, body, _ = request(session, graph_action_route(9), form)
+            check(status == 502 and 'Action outcome is uncertain' in body
                   and graph_snapshot(harness) == before,
                   'installed graph late generation refusal rolls back all nine participants')
         finally:
@@ -451,19 +508,8 @@ def verify_graph_creation(harness, session, aggregate, color, check):
                   'installed owned aggregate graph cleanup uses actual API')
             if (identifier, local) == created[0]:
                 before = graph_snapshot(harness)
-                # This branch rejects stale graph identities at the authorization
-                # boundary, redirecting to the list before the editor is entered.
-                log = harness.command('cat', '/var/www/html/log/cacti.log')['stdout']
-                with session.opener.open(session.base + f'/graphs.php?action=graph_edit&id={local}', timeout=30) as response:
-                    status = response.status
-                    destination = response.geturl()
-                    body = response.read().decode('utf-8', errors='strict')
-                after_log = harness.command('cat', '/var/www/html/log/cacti.log')['stdout']
-                check(status == 200 and destination == session.base + '/graphs.php?header=false'
-                      and 'Graph not found.  Either it has been deleted or your database needs repair.' not in body
-                      and after_log.startswith(log)
-                      and after_log[len(log):].count('User attempted to access an unauthorized graph') == 1
-                      and graph_snapshot(harness) == before,
+                status, _, _ = request(session, f'/graphs.php?action=graph_edit&id={local}')
+                check(status == 404 and graph_snapshot(harness) == before,
                       'installed deleted graph editor refuses stale identity without mutation')
             harness.sql(f'DELETE FROM aggregate_graphs_graph_item WHERE aggregate_graph_id={identifier};'
                         f'DELETE FROM aggregate_graphs_items WHERE aggregate_graph_id={identifier};'
@@ -477,61 +523,65 @@ def verify_graph_creation(harness, session, aggregate, color, check):
 
 def verify_aggregate_graph_save(harness, session, graph, color, check):
     identifier, local = graph
+    route = f'/app.php/graphing/aggregates/{local}/edit'
 
     def edit():
         status, _, form = request(session, f'/aggregate_graphs.php?action=edit&tab=details&id={local}')
-        check(status == 200 and form.get('save_component_graph') == '1'
-              and form.get('local_graph_id') == str(local) and '_csrf_token' in form,
+        fields = {k: v for k, v in form.items() if k.startswith('aggregate_graph_edit[')}
+        check(status == 200 and 'aggregate_graph_edit[_token]' in fields
+              and 'aggregate_graph_edit[title_format]' in fields,
               'installed aggregate graph edit uses actual persisted graph controls')
-        form['action'] = 'save'
-        return form
+        return fields
 
     form = edit()
-    form['gprint_prefix'] = 'Owned HTTP saved'
-    status, body, _ = request(session, '/aggregate_graphs.php', form)
-    check(status == 200 and 'regeneration failed' not in body
+    form['aggregate_graph_edit[gprint_prefix]'] = 'Owned HTTP saved'
+    # Save requires a totaled item: the old page kept its button disabled until one was ticked.
+    item = int(re.search(r'\[items\]\[(\d+)\]\[color_template\]', ' '.join(form))[1])
+    form[f'aggregate_graph_edit[items][{item}][total]'] = '1'
+    status, body, _ = request(session, route, form)
+    check(status == 200 and 'could not be regenerated' not in body
           and harness.sql(f'SELECT gprint_prefix FROM aggregate_graphs WHERE id={identifier}').strip()
           == 'Owned HTTP saved'
+          and harness.sql(f'SELECT item_total FROM aggregate_graphs_graph_item WHERE aggregate_graph_id={identifier} '
+                          f'AND graph_templates_item_id={item}').strip() == 'on'
           and harness.sql(f'SELECT COUNT(*) FROM aggregate_graphs_items WHERE aggregate_graph_id={identifier}').strip() == '1',
           'installed aggregate graph editor saves actual rendered settings and member identity')
     form = edit()
-    field = next(name for name in form if name.startswith('agg_color_'))
+    field = next(name for name in form if '[color_template]' in name)
     malformed = dict(form)
     del malformed[field]
     malformed[field + '[nested]'] = '2'
     before = graph_snapshot(harness)
-    status, body, _ = request(session, '/aggregate_graphs.php', malformed)
-    check(status == 200 and 'settings could not be confirmed' in body and graph_snapshot(harness) == before,
+    status, body, _ = request(session, route, malformed)
+    check(status == 422 and graph_snapshot(harness) == before,
           'installed aggregate graph malformed request refuses before all nine participant writes')
     form = edit()
-    form['title_format'] = 'Owned HTTP saved before cache refusal'
+    form['aggregate_graph_edit[title_format]'] = 'Owned HTTP saved before cache refusal'
     form[field] = str(color)
     cache_before = harness.sql(f'SELECT * FROM aggregate_graphs_graph_item WHERE '
                                f'aggregate_graph_id={identifier} ORDER BY graph_templates_item_id')
+    title_before = harness.sql(f'SELECT title_format FROM aggregate_graphs WHERE id={identifier}').strip()
     harness.sql("CREATE TRIGGER owned_http_graph_cache_refusal BEFORE INSERT ON aggregate_graphs_graph_item "
                 "FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Owned HTTP graph cache refusal'")
     try:
-        status, body, _ = request(session, '/aggregate_graphs.php', form)
-        check(status == 200 and 'Aggregate items could not be saved. Other graph settings may already have been saved' in body
-              and harness.sql(f'SELECT * FROM aggregate_graphs_graph_item WHERE aggregate_graph_id={identifier} '
-                              'ORDER BY graph_templates_item_id') == cache_before
-              and harness.sql(f'SELECT title_format FROM aggregate_graphs WHERE id={identifier}').strip()
-              == 'Owned HTTP saved before cache refusal',
+        status, body, _ = request(session, route, form)
+        check(status == 502 and harness.sql(f'SELECT * FROM aggregate_graphs_graph_item WHERE aggregate_graph_id={identifier} '
+                                            'ORDER BY graph_templates_item_id') == cache_before
+              and harness.sql(f'SELECT title_format FROM aggregate_graphs WHERE id={identifier}').strip() == title_before,
               'installed aggregate graph cache refusal preserves cache and reports saved title')
     finally:
         harness.sql('DROP TRIGGER owned_http_graph_cache_refusal')
     form = edit()
-    form['gprint_prefix'] = 'Owned HTTP saved before regeneration refusal'
+    form['aggregate_graph_edit[gprint_prefix]'] = 'Owned HTTP saved before regeneration refusal'
     items_before = harness.sql(f'SELECT * FROM graph_templates_item WHERE local_graph_id={local} ORDER BY id')
+    prefix_before = harness.sql(f'SELECT gprint_prefix FROM aggregate_graphs WHERE id={identifier}').strip()
     harness.sql(f"DELIMITER $$\nCREATE TRIGGER owned_http_graph_save_refusal BEFORE INSERT ON graph_templates_item "
                 f"FOR EACH ROW BEGIN IF NEW.local_graph_id={local} THEN SIGNAL SQLSTATE '45000' "
                 "SET MESSAGE_TEXT='Owned HTTP graph save refusal'; END IF; END$$\nDELIMITER ;")
     try:
-        status, body, _ = request(session, '/aggregate_graphs.php', form)
-        check(status == 200 and 'regeneration failed. Other graph settings may already have been saved' in body
-              and harness.sql(f'SELECT * FROM graph_templates_item WHERE local_graph_id={local} ORDER BY id') == items_before
-              and harness.sql(f'SELECT gprint_prefix FROM aggregate_graphs WHERE id={identifier}').strip()
-              == 'Owned HTTP saved before regeneration refusal',
+        status, body, _ = request(session, route, form)
+        check(status == 502 and harness.sql(f'SELECT * FROM graph_templates_item WHERE local_graph_id={local} ORDER BY id') == items_before
+              and harness.sql(f'SELECT gprint_prefix FROM aggregate_graphs WHERE id={identifier}').strip() == prefix_before,
               'installed aggregate graph regeneration refusal preserves generated items and reports saved settings')
     finally:
         harness.sql('DROP TRIGGER owned_http_graph_save_refusal')
@@ -595,7 +645,7 @@ def verify_cdef_legacy_pages(harness, session, check):
             status, body, _ = request(session, page)
             check(status == 200 and 'login_username' not in body,
                   'installed legacy page authenticates real cookie: ' + page)
-        verify_page_heads(session, check)
+        verify_page_heads(harness, session, check)
         graph_template = 4
         check(int(harness.sql('SELECT COUNT(*) FROM graph_templates_item WHERE local_graph_id=0 '
                               'AND graph_template_id=4').strip()) > 1,

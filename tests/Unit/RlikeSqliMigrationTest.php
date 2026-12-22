@@ -12,16 +12,16 @@
 
 $root = dirname(__DIR__, 2);
 
-$dataSources  = file_get_contents($root . '/data_sources.php');
+$dataSources  = file_get_contents($root . '/lib/api_data_source.php');
 $graphView    = file_get_contents($root . '/graph_view.php');
-$graphs       = file_get_contents($root . '/graphs.php');
+$graphs       = file_get_contents($root . '/lib/graphs.php');
 $removeGraphs = file_get_contents($root . '/cli/remove_graphs.php');
 $applyRules   = file_get_contents($root . '/cli/apply_automation_rules.php');
 
 $sources = array(
-	'data_sources.php'                => $dataSources,
+	'lib/api_data_source.php'         => $dataSources,
 	'graph_view.php'                  => $graphView,
-	'graphs.php'                      => $graphs,
+	'lib/graphs.php'                  => $graphs,
 	'cli/remove_graphs.php'           => $removeGraphs,
 	'cli/apply_automation_rules.php'  => $applyRules,
 );

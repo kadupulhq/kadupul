@@ -70,7 +70,7 @@ final class LegacySymfonyHandlerTest extends TestCase
 
         // Spot checks, so an oracle that broke would not make both sides agree on nothing.
         self::assertSame('Zielsysteme', $warm->result('de-DE', '__gettext', 'Devices')['value']);
-        self::assertSame('Zurücksetzen', $warm->result('de-DE', '__x', 'filter: reset', 'Clear')['value']);
+        self::assertSame('Kvě', $warm->result('cs-CZ', '__x', 'A short textual representation of a month, three letters', 'May')['value']);
         self::assertSame(['Удалить метод ввода данных', 'Удалить методы ввода данных', 'Удалить методы ввода данных'], array_map(static fn(int $n): mixed => $warm->result('ru-RU', '__n', 'Delete Data Input Method', 'Delete Data Input Methods', $n)['value'], [1, 2, 5]));
         self::assertSame('Sondengeräte', $warm->result('de-DE', '__', 'Devices', 'i18nprobe')['value']);
         self::assertSame('Sonde entfernen', $warm->result('de-DE', '__x', 'probe', 'Delete', 'i18nprobe')['value']);

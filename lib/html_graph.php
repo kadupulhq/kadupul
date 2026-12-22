@@ -640,3 +640,164 @@ function html_graph_custom_data($host_id, $host_template_id, $snmp_query_id, $fo
 
     return $num_output_fields;
 }
+
+/**
+ * Find the first device the current user is allowed to access.
+ *
+ * @return int Allowed device ID, or zero when none are available
+ */
+function graphs_new_default_host_id()
+{
+    $total_rows = 0;
+    $devices = get_allowed_management_devices('', 'description, hostname', '1', $total_rows);
+
+    return cacti_sizeof($devices) ? (int) $devices[0]['id'] : 0;
+}
+
+/**
+ * Check whether the current user may use a device for graph creation.
+ *
+ * @param mixed $host_id Device ID, or zero for a non-device template graph
+ * @param bool $requires_device Whether this action requires a real device
+ * @return bool
+ */
+function graphs_new_host_is_allowed($host_id, bool $requires_device = false)
+{
+    $host_id = auth_resource_id($host_id);
+    return $host_id !== null && ($host_id === 0 ? !$requires_device : is_device_allowed($host_id));
+}
+
+/**
+ * Whether a data input field holds a credential, by its device type or else by its names. New Graphs neither shows nor
+ * logs its value.
+ */
+function graphs_new_credential_field(array $field): bool
+{
+    foreach (array('type_code', 'data_name', 'name') as $column) {
+        $name = str_replace(' ', '_', (string) ($field[$column] ?? ''));
+
+        if (cacti_is_sensitive_key($name) || stripos($name, 'username') !== false) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function host_new_graphs_save($host_id)
+{
+    if (!graphs_new_host_is_allowed($host_id)) {
+        cacti_log('WARNING: Graph creation rejected for a device the current user cannot access.', false, 'AUTH');
+        return false;
+    }
+
+    $selected_graphs_array = cacti_unserialize(stripslashes(get_nfilter_request_var('selected_graphs_array')));
+
+    $values = array();
+
+    foreach ($_POST as $var => $val) {
+        if (preg_match('/^g_(\d+)_(\d+)_(\w+)/', $var, $matches)) {
+            if (empty($matches[1])) {
+                $values['cg'][$matches[2]]['graph_template'][$matches[3]] = $val;
+            } else {
+                $values['sg'][$matches[1]][$matches[2]]['graph_template'][$matches[3]] = $val;
+            }
+        } elseif (preg_match('/^gi_(\d+)_(\d+)_(\d+)_(\w+)/', $var, $matches)) {
+            input_validate_input_number($matches[3]);
+
+            $item_list = db_fetch_assoc_prepared(
+                'SELECT
+                graph_template_item_id
+                FROM graph_template_input_defs
+                WHERE graph_template_input_id = ?',
+                array($matches[3])
+            );
+
+            if (cacti_sizeof($item_list)) {
+                foreach ($item_list as $item) {
+                    if (empty($matches[1])) {
+                        $values['cg'][$matches[2]]['graph_template_item'][$item['graph_template_item_id']][$matches[4]] = $val;
+                    } else {
+                        $values['sg'][$matches[1]][$matches[2]]['graph_template_item'][$item['graph_template_item_id']][$matches[4]] = $val;
+                    }
+                }
+            }
+        } elseif (preg_match('/^d_(\d+)_(\d+)_(\d+)_(\w+)/', $var, $matches)) {
+            if (empty($matches[1])) {
+                $values['cg'][$matches[2]]['data_template'][$matches[3]][$matches[4]] = $val;
+            } else {
+                $values['sg'][$matches[1]][$matches[2]]['data_template'][$matches[3]][$matches[4]] = $val;
+            }
+        } elseif (preg_match('/^c_(\d+)_(\d+)_(\d+)_(\d+)/', $var, $matches)) {
+            $input_field_id = $matches[4];
+            $idata = db_fetch_row_prepared(
+                'SELECT *
+                FROM data_input_fields
+                WHERE id = ?',
+                array($input_field_id)
+            );
+
+            $val = form_input_validate($val, $var, $idata['regexp_match'] ?? '', $idata['allow_nulls'] ?? '', 3, graphs_new_credential_field($idata));
+
+            if (empty($matches[1])) {
+                $values['cg'][$matches[2]]['custom_data'][$matches[3]][$matches[4]] = $val;
+            } else {
+                $values['sg'][$matches[1]][$matches[2]]['custom_data'][$matches[3]][$matches[4]] = $val;
+            }
+        } elseif (preg_match('/^di_(\d+)_(\d+)_(\d+)_(\d+)_(\w+)/', $var, $matches)) {
+            if (empty($matches[1])) {
+                $values['cg'][$matches[2]]['data_template_item'][$matches[4]][$matches[5]] = $val;
+            } else {
+                $values['sg'][$matches[1]][$matches[2]]['data_template_item'][$matches[4]][$matches[5]] = $val;
+            }
+        }
+    }
+
+    if (!is_error_message() && is_array($selected_graphs_array)) {
+        debug_log_clear('new_graphs');
+
+        foreach ($selected_graphs_array as $form_type => $form_array) {
+            foreach ($form_array as $form_id1 => $form_array2) {
+                create_save_graph($host_id, $form_type, $form_id1, $form_array2, $values);
+            }
+        }
+        return true;
+    }
+
+    return false;
+}
+
+/**
+ * Quote stored host_snmp_cache snmp_index values into a safe IN() predicate when filtering data-query rows.
+ */
+function graphs_new_snmp_index_filter_where($host_id, $snmp_query_id, string $filter, ?array &$indexes = null): string
+{
+    $indexes = array();
+    if ($filter === '') {
+        return '';
+    }
+
+    $indexes = db_fetch_assoc_prepared(
+        'SELECT DISTINCT snmp_index
+        FROM host_snmp_cache
+        WHERE field_value LIKE ?
+        AND snmp_query_id = ?
+        AND host_id = ?',
+        array('%' . $filter . '%', $snmp_query_id, $host_id)
+    );
+
+    if (!cacti_sizeof($indexes)) {
+        return '';
+    }
+
+    $sql_where = '';
+    foreach ($indexes as $index) {
+        if ($sql_where !== '') {
+            $sql_where .= ', ' . db_qstr($index['snmp_index']);
+        } else {
+            $sql_where .= ' AND snmp_index IN(' . db_qstr($index['snmp_index']);
+        }
+    }
+
+    return $sql_where . ')';
+}

@@ -12,7 +12,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     {% if saved %}<output>{{ 'Tree rule saved.'|trans({}, 'tree_rule') }}</output>{% endif %}
     {% if rule %}
         {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed legacy page with a URL encoded numeric ID. #}
-        <p><a href="{{ installation_path('automation_tree_rules.php') }}?{{ {action: 'edit', id: rule.id}|url_encode }}">{{ 'Object Selection and Tree Creation Criteria'|trans({}, 'tree_rule') }}</a></p>
+        <p><a href="{{ path('automation_tree_rule_criteria', {id: rule.id}) }}">{{ 'Object Selection and Tree Creation Criteria'|trans({}, 'tree_rule') }}</a></p>
     {% else %}
         <p>{{ 'Save the rule first; its Object Selection and Tree Creation Criteria are added afterwards.'|trans({}, 'tree_rule') }}</p>
     {% endif %}

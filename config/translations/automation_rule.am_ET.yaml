@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "ድርጊቶች"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "ይቅር"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "ቀጥል"
-"Create Graph Rule": "የግራፍ ደንብ ፍጠር"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "ሰርዝ"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "የመሣሪያ ማዛመጃ ደንብ"
-"Device Selection Criteria": "የመሣሪያ ምርጫ መስፈርቶች"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "መስክ"
-"Field Name": "የመስክ ስም"
-"Graph Creation Criteria": "ግራፍ መፍጠሪያ መስፈርቶች"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "ንጥል"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "ደንቦችን ለማጣመር የሎጂክ ክንውን።"
-"Matching Pattern": "የሚዛመድ ንድፍ"
-"Move Down": "ወደ ታች ውሰድ"
-"Move Up": "ወደ ላይ ውሰድ"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "ምንም የመሣሪያ መምረጫ መስፈርቶች የሉም"
-"No Graph Creation Criteria": "ምንም የግራፍ መፍጠሪያ መስፈርቶች የሉም"
-"None": "ምንም"
-"Operation": "ክንውን"
-"Operator": "ኦፕሬተር"
-"Operator.": "ኦፕሬተር።"
-"Order": "ቅደም ተከተል"
-"Pattern": "ንድፍ"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "ደንብ አልተገኘም።"
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "አስቀምጥ"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "ቅደም ተከተል"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "ለዚህ የደንብ ንጥል ጥቅም ላይ የሚውለው የመስክ ስም።"
-"The Pattern to be matched against.": "የሚዛመደው ንድፍ።"
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "ይጀምራል በ"
-"contains": "ይዟል"
-"does not begin with": "አይጀምርም በ"
-"does not contain": "አልያዘም"
-"does not end with": "አያበቃም በ"
-"does not match regular expression": "ከመደበኛ አገላለጽ ጋር አይዛመድም"
-"ends with": "ያበቃል በ"
-"is empty": "ባዶ ነው"
-"is greater than": "ይበልጣል ከ"
-"is greater than or equal": "ይበልጣል ወይም እኩል ነው ከ"
-"is less than": "ያንሳል ከ"
-"is less than or equal": "ያንሳል ወይም እኩል ነው ከ"
-"is not empty": "ባዶ አይደለም"
-"is not equal to": "እኩል አይደለም ከ"
-"is not unknown": "የማይታወቅ አይደለም"
-"is unknown": "የማይታወቅ ነው"
-"matches": "ይዛመዳል"
-"matches regular expression": "ከመደበኛ አገላለጽ ጋር ይዛመዳል"
+'Access denied.': 'Access denied.'
+Actions: ድርጊቶች
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'የፊደል ቅደም ተከተል'
+Any: ማንኛውም
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: ይቅር
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: ቀጥል
+'Create Graph Rule': 'የግራፍ ደንብ ፍጠር'
+'Create Tree Rule (Device)': 'የዛፍ ደንብ ፍጠር (መሣሪያ)'
+'Create Tree Rule (Graph)': 'የዛፍ ደንብ ፍጠር (ግራፍ)'
+'Created Trees': 'የተፈጠሩ ዛፎች'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'የውሂብ ምንጮች'
+Default: ነባሪ
+Delete: ሰርዝ
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: መግለጫ
+Device: መሣሪያ
+'Device Description': 'የመሣሪያ መግለጫ'
+'Device Match Rule': 'የመሣሪያ ማዛመጃ ደንብ'
+'Device Selection Criteria': 'የመሣሪያ ምርጫ መስፈርቶች'
+'Device Status': 'የመሣሪያ ሁኔታ'
+'Device Template': 'የመሣሪያ አብነት'
+'Device Template Name': 'የመሣሪያ አብነት ስም'
+Disabled: የቦዘነ
+Down: 'ወርዷል (Down)'
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'ብቁ የሆኑ ነገሮች'
+Enabled: የነቃ
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: አለ
+Field: መስክ
+'Field Name': 'የመስክ ስም'
+'Fixed String': 'ቋሚ ሕብረቁምፊ'
+Go: ሂድ
+'Graph Creation Criteria': 'ግራፍ መፍጠሪያ መስፈርቶች'
+'Graph ID': 'የግራፍ ID'
+'Graph Match Rule': 'የግራፍ ማዛመጃ ደንብ'
+'Graph Template': 'የግራፍ አብነት'
+'Graph Template Name': 'የግራፍ አብነት ስም'
+'Graph Title': 'የግራፍ ርዕስ'
+Graphs: ግራፎች
+'Header Type': 'የራስጌ ዓይነት'
+Hostname: 'የአስተናጋጅ ስም'
+ID: ID
+'Inherit Parent Sorting': 'የወላጅ ድርደራን ውረስ'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'ልክ ያልሆኑ የዝርዝር ማጣሪያዎች።'
+Item: ንጥል
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'ደንቦችን ለማጣመር የሎጂክ ክንውን።'
+'Manual Ordering (No Sorting)': 'በእጅ ቅደም ተከተል ማስያዝ (ድርደራ የለም)'
+'Matching Devices': 'የሚዛመዱ መሣሪያዎች'
+'Matching Objects': 'የሚዛመዱ ነገሮች'
+'Matching Pattern': 'የሚዛመድ ንድፍ'
+'Move Down': 'ወደ ታች ውሰድ'
+'Move Up': 'ወደ ላይ ውሰድ'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'ተፈጥሯዊ ቅደም ተከተል'
+Next: ቀጣይ
+'No': አይ
+'No Device Selection Criteria': 'ምንም የመሣሪያ መምረጫ መስፈርቶች የሉም'
+'No Graph Creation Criteria': 'ምንም የግራፍ መፍጠሪያ መስፈርቶች የሉም'
+'No Items Found': 'ምንም ንጥሎች አልተገኙም'
+'No Tree Creation Criteria': 'ምንም የዛፍ መፍጠሪያ መስፈርቶች የሉም'
+None: ምንም
+'Not Up': አልተነሳም
+'Numeric Ordering': 'ቁጥራዊ ቅደም ተከተል'
+'Object Selection Criteria': 'የነገር መምረጫ መስፈርቶች'
+Operation: ክንውን
+Operator: ኦፕሬተር
+Operator.: ኦፕሬተር።
+Order: 'ቅደም ተከተል'
+Pattern: ንድፍ
+Previous: ቀዳሚ
+'Propagate Changes': 'ለውጦችን አሰራጭ'
+Recovering: 'በማገገም ላይ'
+'Replacement Pattern': 'የመተካት ንድፍ'
+'Resulting Branch': 'የሚገኝ ቅርንጫፍ'
+Rows: ረድፎች
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'ደንብ አልተገኘም።'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: አስቀምጥ
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: ፈልግ
+Sequence: 'ቅደም ተከተል'
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'የመደርደሪያ ዓይነት'
+Status: ሁኔታ
+'The Field Name that shall be used for this Rule Item.': 'ለዚህ የደንብ ንጥል ጥቅም ላይ የሚውለው የመስክ ስም።'
+'The Pattern to be matched against.': 'የሚዛመደው ንድፍ።'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'ይህ የግራፍ ደንብ ቅጽ ጊዜው አልፎበታል። ደንቡን እንደገና ይክፈቱ እና የአሁኑን ቅጽ ይጠቀሙ።'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'ይህ የዛፍ ደንብ ቅጽ ጊዜው አልፎበታል። ደንቡን እንደገና ይክፈቱ እና የአሁኑን ቅጽ ይጠቀሙ።'
+'Tree Creation Criteria': 'የዛፍ መፍጠሪያ መስፈርቶች'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: ያልታወቀ
+'Unknown: %field%': 'Unknown: %field%'
+Up: 'በርቷል (Up)'
+'Yes': አዎ
+'begins with': 'ይጀምራል በ'
+contains: ይዟል
+'does not begin with': 'አይጀምርም በ'
+'does not contain': አልያዘም
+'does not end with': 'አያበቃም በ'
+'does not match regular expression': 'ከመደበኛ አገላለጽ ጋር አይዛመድም'
+'ends with': 'ያበቃል በ'
+'is empty': 'ባዶ ነው'
+'is greater than': 'ይበልጣል ከ'
+'is greater than or equal': 'ይበልጣል ወይም እኩል ነው ከ'
+'is less than': 'ያንሳል ከ'
+'is less than or equal': 'ያንሳል ወይም እኩል ነው ከ'
+'is not empty': 'ባዶ አይደለም'
+'is not equal to': 'እኩል አይደለም ከ'
+'is not unknown': 'የማይታወቅ አይደለም'
+'is unknown': 'የማይታወቅ ነው'
+matches: ይዛመዳል
+'matches regular expression': 'ከመደበኛ አገላለጽ ጋር ይዛመዳል'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

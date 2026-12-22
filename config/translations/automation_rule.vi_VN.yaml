@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Hành động"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Hủy"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Tiếp tục"
-"Create Graph Rule": "Tạo quy tắc đồ thị"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Xóa"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Quy tắc đối sánh thiết bị"
-"Device Selection Criteria": "Tiêu chí lựa chọn thiết bị"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Trường"
-"Field Name": "Tên trường"
-"Graph Creation Criteria": "Tiêu chí tạo đồ thị"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Mục"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Hoạt động hợp lý để kết hợp các quy tắc."
-"Matching Pattern": "Kết hợp mẫu"
-"Move Down": "Chuyển xuống"
-"Move Up": "Chuyển lên"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Không có tiêu chí lựa chọn thiết bị"
-"No Graph Creation Criteria": "Không có tiêu chí tạo đồ thị"
-"None": "Không"
-"Operation": "Thao tác"
-"Operator": "Nhà điều hành"
-"Operator.": "Tổng đài xin nghe."
-"Order": "Đặt hàng"
-"Pattern": "Mẫu"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "Không tìm thấy quy tắc."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Lưu"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Thứ tự"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "Tên trường sẽ được sử dụng cho Mục quy tắc này."
-"The Pattern to be matched against.": "Các mẫu để được kết hợp với."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "bắt đầu là"
-"contains": "có chứa"
-"does not begin with": "không bắt đầu với"
-"does not contain": "không chứa"
-"does not end with": "không kết thúc với"
-"does not match regular expression": "không khớp với biểu thức chính quy"
-"ends with": "kết thúc với"
-"is empty": "trống"
-"is greater than": "là lớn hơn"
-"is greater than or equal": "lớn hơn hoặc bằng"
-"is less than": "là nhỏ hơn"
-"is less than or equal": "nhỏ hơn hoặc bằng"
-"is not empty": "không trống"
-"is not equal to": "không phải"
-"is not unknown": "không phải là không xác định"
-"is unknown": "Không xác định"
-"matches": "Phù hợp"
-"matches regular expression": "khớp với biểu thức chính quy"
+'Access denied.': 'Access denied.'
+Actions: 'Hành động'
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Đặt hàng chữ cái'
+Any: 'Bất kỳ'
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Hủy
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: 'Tiếp tục'
+'Create Graph Rule': 'Tạo quy tắc đồ thị'
+'Create Tree Rule (Device)': 'Tạo quy tắc cây (thiết bị)'
+'Create Tree Rule (Graph)': 'Tạo quy tắc cây (đồ thị)'
+'Created Trees': 'Tạo cây'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Nguồn dữ liệu'
+Default: 'Mặc định'
+Delete: Xóa
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: 'Mô tả'
+Device: 'Thiết bị'
+'Device Description': 'Mô tả thiết bị'
+'Device Match Rule': 'Quy tắc đối sánh thiết bị'
+'Device Selection Criteria': 'Tiêu chí lựa chọn thiết bị'
+'Device Status': 'Tình trạng thiết bị'
+'Device Template': 'Mẫu thiết bị'
+'Device Template Name': 'Tên mẫu thiết bị'
+Disabled: 'Vô hiệu hóa'
+Down: Xuống
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Đối tượng đủ điều kiện'
+Enabled: Bật
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: 'Tồn tại'
+Field: Trường
+'Field Name': 'Tên trường'
+'Fixed String': 'Chuỗi cố định'
+Go: Đi
+'Graph Creation Criteria': 'Tiêu chí tạo đồ thị'
+'Graph ID': 'ID đồ thị'
+'Graph Match Rule': 'Quy tắc khớp đồ thị'
+'Graph Template': 'Mẫu biểu đồ'
+'Graph Template Name': 'Tên mẫu biểu đồ'
+'Graph Title': 'Tiêu đề đồ thị'
+Graphs: 'Đồ thị'
+'Header Type': 'Loại tiêu đề'
+Hostname: 'Tên máy chủ'
+ID: ID
+'Inherit Parent Sorting': 'Kế thừa phân loại cha mẹ'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Bộ lọc danh sách không hợp lệ.'
+Item: Mục
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'Hoạt động hợp lý để kết hợp các quy tắc.'
+'Manual Ordering (No Sorting)': 'Đặt hàng thủ công (Không sắp xếp)'
+'Matching Devices': 'Thiết bị phù hợp'
+'Matching Objects': 'Đối tượng phù hợp'
+'Matching Pattern': 'Kết hợp mẫu'
+'Move Down': 'Chuyển xuống'
+'Move Up': 'Chuyển lên'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Trật tự tự nhiên'
+Next: Tiếp
+'No': Không
+'No Device Selection Criteria': 'Không có tiêu chí lựa chọn thiết bị'
+'No Graph Creation Criteria': 'Không có tiêu chí tạo đồ thị'
+'No Items Found': 'Không tìm thấy vật nào'
+'No Tree Creation Criteria': 'Không có tiêu chí tạo cây'
+None: Không
+'Not Up': 'Không lên'
+'Numeric Ordering': 'Đặt hàng số'
+'Object Selection Criteria': 'Tiêu chí lựa chọn đối tượng'
+Operation: 'Thao tác'
+Operator: 'Nhà điều hành'
+Operator.: 'Tổng đài xin nghe.'
+Order: 'Đặt hàng'
+Pattern: Mẫu
+Previous: Trước
+'Propagate Changes': 'Tuyên truyền thay đổi'
+Recovering: 'Phục hồi'
+'Replacement Pattern': 'Mẫu thay thế'
+'Resulting Branch': 'Chi nhánh kết quả'
+Rows: Hàng
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'Không tìm thấy quy tắc.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Lưu
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: 'Tìm kiếm'
+Sequence: 'Thứ tự'
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'Loại sắp xếp'
+Status: 'Trạng thái'
+'The Field Name that shall be used for this Rule Item.': 'Tên trường sẽ được sử dụng cho Mục quy tắc này.'
+'The Pattern to be matched against.': 'Các mẫu để được kết hợp với.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Biểu mẫu Quy tắc đồ thị này đã hết hạn. Hãy mở lại quy tắc và sử dụng biểu mẫu hiện tại của nó.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'Biểu mẫu Quy tắc cây này đã hết hạn. Hãy mở lại quy tắc và sử dụng biểu mẫu hiện tại của nó.'
+'Tree Creation Criteria': 'Tiêu chí tạo cây'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: 'Không xác định'
+'Unknown: %field%': 'Unknown: %field%'
+Up: 'Lên trên'
+'Yes': Có
+'begins with': 'bắt đầu là'
+contains: 'có chứa'
+'does not begin with': 'không bắt đầu với'
+'does not contain': 'không chứa'
+'does not end with': 'không kết thúc với'
+'does not match regular expression': 'không khớp với biểu thức chính quy'
+'ends with': 'kết thúc với'
+'is empty': trống
+'is greater than': 'là lớn hơn'
+'is greater than or equal': 'lớn hơn hoặc bằng'
+'is less than': 'là nhỏ hơn'
+'is less than or equal': 'nhỏ hơn hoặc bằng'
+'is not empty': 'không trống'
+'is not equal to': 'không phải'
+'is not unknown': 'không phải là không xác định'
+'is unknown': 'Không xác định'
+matches: 'Phù hợp'
+'matches regular expression': 'khớp với biểu thức chính quy'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

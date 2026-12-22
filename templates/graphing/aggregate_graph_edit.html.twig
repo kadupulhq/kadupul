@@ -1,0 +1,210 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% import '_list.html.twig' as lists %}
+{% trans_default_domain 'aggregate_graph' %}
+{% block title %}{{ 'Edit Aggregate Graph'|trans }} - {{ state.title }} · Kadupul{% endblock %}
+{% block body %}
+<main id="aggregate-graph-editor">
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
+    <p><a href="{{ path('aggregate_graph_list') }}">{{ 'Back to Aggregate Graphs'|trans }}</a></p>
+    <h1>{{ 'Aggregate Graph [edit: %name%]'|trans({'%name%': state.title}) }}</h1>
+
+    <nav aria-label="{{ 'Aggregate Graph sections'|trans }}">
+        <ul role="tablist" class="subTabs">
+            {% for key, label in {'details': 'Details', 'items': 'Items', 'preview': 'Preview'} %}
+                <li class="subTab">
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric graph ID. #}
+                    <a class="tab{{ tab == key ? ' selected' : '' }}" href="{{ path('aggregate_graph_edit', {id: state.localGraphId, tab: key}) }}"{% if tab == key %} aria-current="page"{% endif %}>{{ label|trans }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+
+    {% if saved == '1' %}<output>{{ 'Aggregate Graph saved.'|trans }}</output>{% endif %}
+    {% if saved == 'unchanged' %}<output>{{ 'Nothing changed, so nothing was saved.'|trans }}</output>{% endif %}
+
+    {% if tab == 'details' %}
+        {{ form_start(form) }}
+            {{ form_errors(form) }}
+            <section aria-labelledby="aggregate-graph-settings">
+                <h2 id="aggregate-graph-settings">{{ 'Aggregate Graph Settings'|trans }}</h2>
+                {% if state.aggregateTemplateId > 0 %}
+                    <p>{{ 'Aggregate Template'|trans }}: <strong>{{ state.aggregateTemplateName }}</strong></p>
+                {% endif %}
+                {% if state.graphTemplate is not null %}
+                    <p>{{ 'Source Graph Template'|trans }}: <strong>{{ state.graphTemplate.name }}</strong></p>
+                {% endif %}
+                {{ form_row(form.title_format) }}
+                {% if form.template_propagation is defined %}
+                    {{ form_row(form.template_propagation) }}
+                {% endif %}
+                {{ form_row(form.gprint_prefix) }}
+                {{ form_row(form.gprint_format) }}
+                {{ form_row(form.graph_type) }}
+                {{ form_row(form.total) }}
+                {{ form_row(form.total_type) }}
+                {{ form_row(form.total_prefix) }}
+                {{ form_row(form.order_type) }}
+                <p><strong>{{ 'Prefix Replacement Values'|trans }}</strong>: {{ state.helpers }}<br>{{ 'You may use these replacement values for the Prefix in the Aggregate Graph'|trans }}</p>
+            </section>
+
+            <section aria-labelledby="aggregate-graph-items">
+                <h2 id="aggregate-graph-items">{{ 'Graph Template Items'|trans }}</h2>
+                {{ form_errors(form.items) }}
+                {% if state.items is empty %}
+                    <p><em>{{ 'No Items'|trans }}</em></p>
+                {% else %}
+                    <table class="cactiTable">
+                        <thead>
+                        <tr>
+                            <th scope="col">{{ 'Graph Item'|trans }}</th>
+                            <th scope="col">{{ 'Data Source'|trans }}</th>
+                            <th scope="col">{{ 'Graph Item Type'|trans }}</th>
+                            <th scope="col">{{ 'CF Type'|trans }}</th>
+                            <th scope="col">{{ 'Item Color'|trans }}</th>
+                            <th scope="col">{{ 'Color Template'|trans }}</th>
+                            <th scope="col">{{ 'Skip'|trans }}</th>
+                            <th scope="col">{{ 'Total'|trans }}</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for item in state.items %}
+                            {% set row = form.items[item.id] %}
+                            <tr>
+                                <td>{{ 'Item # %number%'|trans({'%number%': loop.index}) }}</td>
+                                <td>{{ item.title }}{% if item.hard_return %} <strong>{{ '<HR>'|trans }}</strong>{% endif %}</td>
+                                <td>{{ item.type }}</td>
+                                <td>{{ item.consolidation }}</td>
+                                <td>{{ item.color }}</td>
+                                <td>{% if row.color_template is defined %}{{ form_widget(row.color_template, {attr: {'aria-label': 'Color Template %item%'|trans({'%item%': item.title})}}) }}{{ form_errors(row.color_template) }}{% endif %}</td>
+                                {% if item.forced %}
+                                    <td colspan="2"><em>{{ 'Skipped'|trans }}</em></td>
+                                {% else %}
+                                    <td>{{ form_widget(row.skip, {attr: {'aria-label': 'Skip %item%'|trans({'%item%': item.title})}}) }}</td>
+                                    <td>{{ form_widget(row.total, {attr: {'aria-label': 'Total %item%'|trans({'%item%': item.title})}}) }}</td>
+                                {% endif %}
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                {% endif %}
+            </section>
+
+            {% if state.fields is not empty %}
+                {% include 'graphing/_graph_parameters.html.twig' with {
+                    domain: 'aggregate_graph',
+                    fields: state.fields,
+                    form: form.parameters,
+                    id: 'aggregate-graph-configuration',
+                    heading: 'Graph Configuration'|trans,
+                    override_aria: 'Override %field%'|trans
+                } only %}
+            {% endif %}
+
+            {{ form_widget(form.revision) }}
+            <button type="submit">{{ 'Save'|trans }}</button>
+        {{ form_end(form) }}
+    {% elseif tab == 'items' %}
+        <section aria-labelledby="aggregate-matching-graphs">
+            <h2 id="aggregate-matching-graphs">{{ 'Matching Graphs'|trans }}</h2>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric graph ID. #}
+            <form method="get" action="{{ path('aggregate_graph_edit', {id: state.localGraphId}) }}" class="filterTable" aria-label="{{ 'Member graph filters'|trans }}">
+                <input type="hidden" name="tab" value="items">
+                <label for="rfilter">{{ 'Search'|trans }}</label>
+                <input id="rfilter" name="rfilter" value="{{ itemsFilters.rfilter }}" maxlength="50">
+
+                {{ lists.rows_per_page('member-rows', 'Graphs', {10: '10', 25: '25', 50: '50', 100: '100'}, itemsFilters.rows, 'aggregate_graph') }}
+
+                <input type="hidden" name="matching" value="0">
+                <label for="matching">
+                    <input type="checkbox" id="matching" name="matching" value="1"{% if itemsFilters.matching %} checked{% endif %}>
+                    {{ 'Part of Aggregate'|trans }}
+                </label>
+
+                <input type="hidden" name="sort_column" value="{{ itemsFilters.sort_column }}">
+                <input type="hidden" name="sort_direction" value="{{ itemsFilters.sort_direction }}">
+                <button type="submit">{{ 'Go'|trans }}</button>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric graph ID. #}
+                <a href="{{ path('aggregate_graph_edit', {id: state.localGraphId, tab: 'items'}) }}">{{ 'Clear'|trans }}</a>
+            </form>
+
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony action route. #}
+            <form method="get" action="{{ path('aggregate_graph_action', {operation: 'associate'}) }}">
+                <input type="hidden" name="aggregate_id" value="{{ state.localGraphId }}">
+                {% set itemRouteParams = {
+                    id: state.localGraphId,
+                    tab: 'items',
+                    rfilter: itemsFilters.rfilter,
+                    matching: itemsFilters.matching ? '1' : '0',
+                    rows: itemsFilters.rows,
+                    sort_column: itemsFilters.sort_column,
+                    sort_direction: itemsFilters.sort_direction,
+                    page: itemsFilters.page
+                } %}
+                <table class="cactiTable">
+                    <thead>
+                    <tr>
+                        {{ lists.sort_header('aggregate_graph_edit', itemRouteParams|merge({page: 1}), 'title_cache', 'Graph Title', 'aggregate_graph') }}
+                        {{ lists.sort_header('aggregate_graph_edit', itemRouteParams|merge({page: 1}), 'local_graph_id', 'ID', 'aggregate_graph') }}
+                        {{ lists.sort_header('aggregate_graph_edit', itemRouteParams|merge({page: 1}), 'agg_graph_id', 'Included in Aggregate', 'aggregate_graph') }}
+                        {{ lists.sort_header('aggregate_graph_edit', itemRouteParams|merge({page: 1}), 'height', 'Size', 'aggregate_graph') }}
+                        <th scope="col">{{ 'Select'|trans }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for member in state.memberRows %}
+                        <tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
+                            <td>{{ member.title is same as('') ? 'Unnamed'|trans : member.title }}</td>
+                            <td>{{ member.id }}</td>
+                            <td>{{ (member.included ? 'Yes' : 'No')|trans }}</td>
+                            <td>{{ member.size }}</td>
+                            <td>
+                                <input type="checkbox" name="ids[]" value="{{ member.id }}" aria-label="{{ 'Select %name%'|trans({'%name%': member.title}) }}">
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5">{{ 'No Graphs Found'|trans }}</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+
+                {% if state.memberRows is not empty %}
+                    <div class="bulkActions">
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony action routes. #}
+                        <button type="submit" formaction="{{ path('aggregate_graph_action', {operation: 'associate'}) }}">{{ 'Associate with Aggregate'|trans }}</button>
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony action routes. #}
+                        <button type="submit" formaction="{{ path('aggregate_graph_action', {operation: 'disassociate'}) }}">{{ 'Disassociate with Aggregate'|trans }}</button>
+                    </div>
+                {% endif %}
+            </form>
+
+            {{ lists.pagination('aggregate_graph_edit', itemRouteParams, itemsFilters.page, itemsFilters.page > 1, state.memberHasNext, 'Member graph pages', 'Page %page%', {'%page%': itemsFilters.page}, 'aggregate_graph') }}
+        </section>
+    {% else %}
+        <section aria-labelledby="aggregate-preview-heading">
+            <h2 id="aggregate-preview-heading">{{ 'Aggregate Preview'|trans }}</h2>
+            <p>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric graph ID. #}
+                <a href="{{ path('aggregate_graph_edit', {id: state.localGraphId, tab: 'preview', debug: debug ? '0' : '1'}) }}">
+                    {{ (debug ? 'Turn Off Graph Debug Mode' : 'Turn On Graph Debug Mode')|trans }}
+                </a>
+            </p>
+            <div id="imagewindow" class="center">
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed graph image endpoint with numeric IDs. #}
+                <img src="{{ installation_path('graph_image.php?action=edit&disable_cache=1&local_graph_id=' ~ state.localGraphId ~ '&rra_id=' ~ state.defaultRraId) }}" alt="{{ state.title }}">
+            </div>
+            {% if debug %}
+                <div id="rrdtoolinfo">
+                    <h3>{{ 'RRDtool Command:'|trans }}</h3>
+                    <pre class="monoSpace">{{ state.debugCommand }}</pre>
+                    <h3>{{ 'RRDtool Says:'|trans }}</h3>
+                    <pre class="monoSpace">{{ state.debugOutput }}</pre>
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

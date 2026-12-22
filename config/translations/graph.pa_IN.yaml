@@ -1,0 +1,297 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+'New Graphs': 'ਨਵੇਂ ਗ੍ਰਾਫ਼'
+'Created %count% Graph(s).': 'Created %count% Graph(s).'
+'Data Query reloaded.': 'Data Query reloaded.'
+'Default Settings Saved': 'Default Settings Saved'
+'Supplemental Graph Template Data': 'Supplemental Graph Template Data'
+Create: ਬਣਾਓ
+Cancel: 'ਰੱਦ ਕਰੋ'
+'Device Links': 'Device Links'
+'Edit this Device': 'Edit this Device'
+'Create New Device': 'Create New Device'
+Device: ਡਿਵਾਈਸ
+'Graph Types': 'Graph Types'
+Search: ਖੋਜੋ
+Rows: ਕਤਾਰਾਂ
+Default: ਮੂਲ
+Go: ਜਾਓ
+Clear: 'ਸਾਫ਼ ਕਰੋ'
+'Save Filters': 'Save Filters'
+'New Graph Template': 'New Graph Template'
+'Select a graph type to create': 'Select a graph type to create'
+'(Select a graph type to create)': '(Select a graph type to create)'
+'Graph Templates': 'ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ'
+'Graph Template Name': 'ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਦਾ ਨਾਮ'
+Select: Select
+'Select %name%': 'Select %name%'
+'Data Query [%name%]': 'Data Query [%name%]'
+'Reload Data Query': 'Reload Data Query'
+'Error in Data Query. Check file permissions and the Data Query XML definition.': 'Error in Data Query. Check file permissions and the Data Query XML definition.'
+'This Data Query returned 0 rows.': 'This Data Query returned 0 rows.'
+'Select a Graph Type to Create': 'Select a Graph Type to Create'
+'Set Default': 'Set Default'
+'Back to Graphs': 'Back to Graphs'
+'Graph [edit: %name%]': 'Graph [edit: %name%]'
+'Graph [new]': 'Graph [new]'
+'Record Updated': 'Record Updated'
+'No changes were necessary.': 'No changes were necessary.'
+'Graph Links': 'Graph Links'
+'Edit Graph Template.': 'Edit Graph Template.'
+'Edit Device.': 'Edit Device.'
+"Edit Data Source: '%name%'.": "Edit Data Source: '%name%'."
+'Graph Items': 'ਗ੍ਰਾਫ਼ ਆਈਟਮਾਂ'
+'Add Graph Item': 'Add Graph Item'
+'No Graph Items': 'No Graph Items'
+Item: ਆਈਟਮ
+'Data Source': 'ਡਾਟਾ ਸਰੋਤ'
+'Graph Item Type': 'ਗ੍ਰਾਫ਼ ਆਈਟਮ ਕਿਸਮ'
+'CF Type': 'CF ਕਿਸਮ'
+'Item Color': 'ਆਈਟਮ ਰੰਗ'
+Actions: ਕਾਰਵਾਈਆਂ
+'Item # %seq%': 'Item # %seq%'
+'Move Up': 'ਉੱਪਰ ਲਿਜਾਓ'
+'Move Down': 'ਹੇਠਾਂ ਲਿਜਾਓ'
+'Delete Item': 'Delete Item'
+'Graph Template Selection': 'Graph Template Selection'
+'Selected Graph Template': 'Selected Graph Template'
+None: 'ਕੋਈ ਨਹੀਂ'
+'Multiple Devices': 'Multiple Devices'
+'Graph Item Fields': 'Graph Item Fields'
+Preview: Preview
+'RRDtool Command:': 'RRDtool Command:'
+'RRDtool Says:': 'RRDtool Says:'
+'Confirm Graph Action': 'Confirm Graph Action'
+'Referenced Data Sources': 'Referenced Data Sources'
+Continue: 'ਜਾਰੀ ਰੱਖੋ'
+'Back to Graph': 'Back to Graph'
+'Graph Items [edit: %name%]': 'Graph Items [edit: %name%]'
+Save: ਸੰਭਾਲੋ
+Graphs: ਗ੍ਰਾਫ਼
+'Add Graph': 'Add Graph'
+Site: ਸਾਈਟ
+Any: 'ਕੋਈ ਵੀ'
+Template: ਟੈਮਪਲੇਟ
+Orphaned: ਅਨਾਥ
+'Graph Source': 'Graph Source'
+All: ਸਭ
+'Non Templated': 'Non Templated'
+'Graph Template': 'ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ'
+'Data Query': 'ਡਾਟਾ ਕੁਏਰੀ'
+'No Graphs Found': 'No Graphs Found'
+'Graph Name': 'ਗ੍ਰਾਫ਼ ਦਾ ਨਾਮ'
+ID: ID
+'Source Type': 'Source Type'
+'Source Name': 'Source Name'
+Size: ਆਕਾਰ
+Delete: ਮਿਟਾਓ
+'Change Graph Template': 'Change Graph Template'
+'Change Device': 'Change Device'
+'Reapply Suggested Names': 'Reapply Suggested Names'
+Duplicate: 'ਨਕਲ ਬਣਾਓ'
+'Convert to Graph Template': 'Convert to Graph Template'
+'Create Aggregate Graph': 'Create Aggregate Graph'
+'Create Aggregate from Template': 'Create Aggregate from Template'
+'Apply Automation Rules': 'Apply Automation Rules'
+'Place Graphs on Report': 'Place Graphs on Report'
+'Place on a Tree': 'Place on a Tree'
+Previous: ਪਿਛਲਾ
+Next: ਅਗਲਾ
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'
+'Unsupported query graph catalog.': 'Unsupported query graph catalog.'
+'Invalid graph presentation sort.': 'Invalid graph presentation sort.'
+'Access denied.': 'ਪਹੁੰਚ ਤੋਂ ਇਨਕਾਰ ਕੀਤਾ ਗਿਆ।'
+'Unsupported graph authorization mode.': 'Unsupported graph authorization mode.'
+'Invalid realtime graph image identity.': 'Invalid realtime graph image identity.'
+'Unsupported graphing catalog.': 'Unsupported graphing catalog.'
+'Invalid catalog sort.': 'Invalid catalog sort.'
+'Invalid table alias.': 'Invalid table alias.'
+'Unsupported administration list.': 'Unsupported administration list.'
+'Invalid list sort.': 'Invalid list sort.'
+'Enter a value.': 'Enter a value.'
+'Invalid list filters.': 'ਅਵੈਧ ਸੂਚੀ ਫ਼ਿਲਟਰ।'
+'Invalid Graph request.': 'Invalid Graph request.'
+'Unlock the Graph before editing.': 'Unlock the Graph before editing.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+'Unable to load Graphs. Reload before retrying.': 'Unable to load Graphs. Reload before retrying.'
+'Graph not found.': 'Graph not found.'
+'The Graph changed since you opened this page. Reload before retrying.': 'The Graph changed since you opened this page. Reload before retrying.'
+'Invalid Graph selection.': 'Invalid Graph selection.'
+'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'One or more selected Graphs no longer exist.': 'One or more selected Graphs no longer exist.'
+'One or more selected Graphs changed since you opened this page. Reload before retrying.': 'One or more selected Graphs changed since you opened this page. Reload before retrying.'
+'Unable to load New Graphs. Reload before retrying.': 'Unable to load New Graphs. Reload before retrying.'
+'This New Graphs form has expired. Open New Graphs again and use the form.': 'This New Graphs form has expired. Open New Graphs again and use the form.'
+'Invalid New Graphs link.': 'Invalid New Graphs link.'
+'Open New Graphs and use its current form.': 'Open New Graphs and use its current form.'
+'Invalid Graph item request.': 'Invalid Graph item request.'
+'Graph item not found.': 'Graph item not found.'
+'Data query not found.': 'ਡਾਟਾ ਕੁਏਰੀ ਨਹੀਂ ਮਿਲੀ।'
+'Unable to load the data query. Reload before retrying.': 'ਡਾਟਾ ਕੁਏਰੀ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਰੀਲੋਡ ਕਰੋ।'
+'Delete outcome is uncertain. Reload before retrying.': 'ਮਿਟਾਉਣ ਦਾ ਨਤੀਜਾ ਅਨਿਸ਼ਚਿਤ ਹੈ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਰੀਲੋਡ ਕਰੋ।'
+'This form has expired. Reload the page and try again.': 'ਇਸ ਫਾਰਮ ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ ਹੈ। ਪੰਨਾ ਰੀਲੋਡ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।'
+'This Graph form has expired. Open Graphs again and use the editor.': 'This Graph form has expired. Open Graphs again and use the editor.'
+'Invalid Graph item link.': 'Invalid Graph item link.'
+'Open Graphs and use their current forms.': 'Open Graphs and use their current forms.'
+'Invalid Graph link.': 'Invalid Graph link.'
+'Invalid New Graphs request.': 'Invalid New Graphs request.'
+'Graph creation outcome is uncertain. Reload before retrying.': 'Graph creation outcome is uncertain. Reload before retrying.'
+'Enter a name for the tree.': 'ਟ੍ਰੀ ਲਈ ਇੱਕ ਨਾਮ ਦਾਖਲ ਕਰੋ।'
+'The tree name must be at most 255 characters of valid text.': 'ਟ੍ਰੀ ਦਾ ਨਾਮ ਵੱਧ ਤੋਂ ਵੱਧ 255 ਅੱਖਰਾਂ ਦਾ ਵੈਧ ਪਾਠ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।'
+'Enter a name of 1 to 100 characters.': '1 ਤੋਂ 100 ਅੱਖਰਾਂ ਦਾ ਨਾਮ ਦਾਖਲ ਕਰੋ।'
+'Choose a Graph Template.': 'ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਚੁਣੋ।'
+'Graph, RRA and timespan ids must not be negative.': 'Graph, RRA and timespan ids must not be negative.'
+'Missing viewer input: ': 'Missing viewer input: '
+'The cache directory must be a non-empty path.': 'The cache directory must be a non-empty path.'
+'The theme name cannot be used in a cache file name.': 'The theme name cannot be used in a cache file name.'
+'Aggregate Graph not found.': 'Aggregate Graph not found.'
+'Invalid graph selection.': 'Invalid graph selection.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Invalid command.': 'Invalid command.'
+'Choose one of the offered values.': 'Choose one of the offered values.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'ਅਵੈਧ ਚੋਣ।'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'
+'Select a valid Graph Template.': 'Select a valid Graph Template.'
+'Graph Template contains an unsupported input definition.': 'Graph Template contains an unsupported input definition.'
+'Enter a Graph title.': 'Enter a Graph title.'
+'Enter a positive integer.': 'Enter a positive integer.'
+'Enter a valid numeric limit or U.': 'Enter a valid numeric limit or U.'
+'Enter a valid integer exponent.': 'Enter a valid integer exponent.'
+'Enter right axis scale:shift numbers.': 'Enter right axis scale:shift numbers.'
+'Enter a non-negative integer.': 'Enter a non-negative integer.'
+'Unable to create Graph from the selected Graph Template.': 'Unable to create Graph from the selected Graph Template.'
+'Graph changed.': 'Graph changed.'
+'A Graph Item Input contains an invalid value.': 'A Graph Item Input contains an invalid value.'
+'Enter valid Graph item parameters.': 'Enter valid Graph item parameters.'
+'Invalid move direction.': 'Invalid move direction.'
+'Selected Graphs do not share compatible Data Sources for aggregation.': 'Selected Graphs do not share compatible Data Sources for aggregation.'
+'No Aggregate Templates exist for the selected Graph Template.': 'No Aggregate Templates exist for the selected Graph Template.'
+'Create a Report before adding Graphs to a Report.': 'Create a Report before adding Graphs to a Report.'
+'No accessible Graph Trees exist.': 'No accessible Graph Trees exist.'
+'One or more selected Graphs changed.': 'One or more selected Graphs changed.'
+'Invalid deletion mode.': 'Invalid deletion mode.'
+'Manual Graph duplication and template conversion are disabled.': 'Manual Graph duplication and template conversion are disabled.'
+'Enter a title format.': 'Enter a title format.'
+'Unable to add Graphs to the selected Report.': 'Unable to add Graphs to the selected Report.'
+'The selected destination branch does not belong to the chosen Tree.': 'The selected destination branch does not belong to the chosen Tree.'
+'Select an Aggregate Template.': 'Select an Aggregate Template.'
+'Unsupported Graph action.': 'Unsupported Graph action.'
+'Select at least one Graph Template or Data Query row.': 'Select at least one Graph Template or Data Query row.'
+'Select a valid Data Query Graph Type.': 'Select a valid Data Query Graph Type.'
+'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
+'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
+'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'ਡਾਟਾ ਟੈਮਪਲੇਟ'
+Color: ਰੰਗ
+'Opacity/Alpha Channel': 'ਧੁੰਦਲਾਪਣ/ਅਲਫ਼ਾ ਚੈਨਲ'
+'Consolidation Function': 'ਕੰਸੋਲੀਡੇਸ਼ਨ ਫੰਕਸ਼ਨ'
+'CDEF Function': 'CDEF ਫ਼ੰਕਸ਼ਨ'
+'VDEF Function': 'VDEF ਫ਼ੰਕਸ਼ਨ'
+'Shift Data': 'ਡਾਟਾ ਸ਼ਿਫ਼ਟ ਕਰੋ'
+Value: ਮੁੱਲ
+'GPRINT Type': 'GPRINT ਕਿਸਮ'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'ਟੈਕਸਟ ਫਾਰਮੈਟ'
+'Insert Hard Return': 'ਹਾਰਡ ਰਿਟਰਨ ਪਾਓ'
+'Line Width': 'ਲਾਈਨ ਚੌੜਾਈ'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'ਇਸ ਡਾਟਾ ਕੁਏਰੀ ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਆਈਟਮ ਲਈ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਚੁਣੋ।'
+'Choose a Graph Template': 'ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਚੁਣੋ'
+Name: ਨਾਮ
+'A name for this associated graph.': 'ਇਸ ਜੁੜੇ ਹੋਏ ਗ੍ਰਾਫ਼ ਲਈ ਇੱਕ ਨਾਮ।'
+'XML output column': 'XML ਆਊਟਪੁੱਟ ਕਾਲਮ'
+'Map this data source': 'ਇਸ ਡਾਟਾ ਸਰੋਤ ਨੂੰ ਮੈਪ ਕਰੋ'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'ਜੇ ਇਸ ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਨੂੰ ਖੱਬੇ ਪਾਸੇ ਦੇ ਡਾਟਾ ਟੈਮਪਲੇਟ ਡਾਟਾ ਸਰੋਤ ਦੀ ਲੋੜ ਹੈ, ਤਾਂ ਸਹੀ XML ਆਉਟਪੁੱਟ ਕਾਲਮ ਚੁਣੋ ਅਤੇ ਫਿਰ ਮੈਪਿੰਗ ਸਮਰੱਥ ਕਰਨ ਲਈ ਇੱਥੇ ਚੈੱਕ ਜਾਂ ਟੌਗਲ ਕਰੋ।'
+Title: ਸਿਰਲੇਖ
+vertical_label: vertical_label
+'Vertical Label': 'ਲੰਬਕਾਰੀ ਲੇਬਲ'
+image_format_id: image_format_id
+'Image Format': 'ਚਿੱਤਰ ਫ਼ਾਰਮੈਟ'
+height: height
+Height: ਉਚਾਈ
+width: width
+Width: ਚੌੜਾਈ
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'ਆਟੋ ਸਕੇਲ'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'ਆਟੋ ਸਕੇਲ ਵਿਕਲਪ'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'ਲਘੂਗਣਕੀ ਸਕੇਲਿੰਗ'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'ਆਟੋ ਪੈਡਿੰਗ'
+base_value: base_value
+'Base Value': 'ਆਧਾਰ ਮੁੱਲ'
+unit_value: unit_value
+'Unit Grid Value': 'ਇਕਾਈ ਗ੍ਰਿੱਡ ਮੁੱਲ'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'ਉੱਪਰਲੀ ਸੀਮਾ'
+lower_limit: lower_limit
+'Lower Limit': 'ਹੇਠਲੀ ਸੀਮਾ'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'ਵਿਕਲਪਿਕ Y ਗ੍ਰਿੱਡ'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'ਸੱਜੇ ਧੁਰੇ ਦਾ ਲੇਬਲ'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'ਸੱਜੇ ਧੁਰੇ ਦਾ ਫ਼ਾਰਮੈਟਰ'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'ਖੱਬੇ ਧੁਰੇ ਦਾ ਫ਼ਾਰਮੈਟਰ'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'ਇਕਾਈ ਲੰਬਾਈ'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'ਗਤੀਸ਼ੀਲ ਲੇਬਲ'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'ਨਿਯਮ ਲੈਜੈਂਡ ਲਾਜ਼ਮੀ ਕਰੋ'
+legend_position: legend_position
+'Legend Position': 'ਲੈਜੈਂਡ ਸਥਿਤੀ'
+legend_direction: legend_direction
+'Legend Direction': 'ਲੈਜੈਂਡ ਦਿਸ਼ਾ'
+'New Device': 'ਨਵਾਂ ਡਿਵਾਈਸ'
+'Title Format': 'ਸਿਰਲੇਖ ਫ਼ਾਰਮੈਟ'
+'Graph Title': 'ਗ੍ਰਾਫ਼ ਦਾ ਸਿਰਲੇਖ'
+Prefix: ਅਗੇਤਰ
+'Include Prefix Text': 'ਅਗੇਤਰ ਟੈਕਸਟ ਸ਼ਾਮਲ ਕਰੋ'
+'Graph Type': 'ਗ੍ਰਾਫ਼ ਕਿਸਮ'
+Totaling: 'ਜੋੜ ਕਰਨਾ'
+'Total Type': 'ਜੋੜ ਦੀ ਕਿਸਮ'
+'Prefix for GPRINT Totals': 'GPRINT ਜੋੜਾਂ ਲਈ ਅਗੇਤਰ'
+'Reorder Type': 'ਮੁੜ-ਕ੍ਰਮ ਦੀ ਕਿਸਮ'
+'Aggregate Template': 'ਸੰਗ੍ਰਹਿ ਟੈਮਪਲੇਟ'
+'Report Name': 'ਰਿਪੋਰਟ ਦਾ ਨਾਮ'
+Timespan: ਸਮਾਂ-ਸੀਮਾ
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'
+"List pages": "ਸੂਚੀ ਪੰਨੇ"
+"Page %page%": "ਪੰਨਾ %page%"
+"Leave blank to keep the stored value.": "ਸਟੋਰ ਕੀਤਾ ਮੁੱਲ ਰੱਖਣ ਲਈ ਖਾਲੀ ਛੱਡੋ।"

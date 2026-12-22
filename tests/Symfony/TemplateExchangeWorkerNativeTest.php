@@ -279,7 +279,7 @@ final class TemplateExchangeWorkerNativeTest extends TestCase
      */
     private function runWorker(array $command): array
     {
-        $process = $this->runMeasuredWorker('legacy-template-exchange.php', json_encode($command, JSON_THROW_ON_ERROR));
+        $process = $this->runLegacyScript('legacy-template-exchange.php', json_encode($command, JSON_THROW_ON_ERROR));
         $lines = preg_grep('/^KADUPUL_TEMPLATE_EXCHANGE_RESULT=/', explode("\n", $process->getOutput()));
         self::assertCount(1, $lines, $process->getOutput() . $process->getErrorOutput());
         $result = json_decode(substr((string) reset($lines), strlen('KADUPUL_TEMPLATE_EXCHANGE_RESULT=')), true, 16, JSON_THROW_ON_ERROR);

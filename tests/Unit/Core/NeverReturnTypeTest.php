@@ -34,7 +34,6 @@ test('terminating production functions expose the never contract', function (str
     expect((string) $reflection->getReturnType())->toBe('never');
 })->with([
     ['cli/md5sum.php', 'fail'],
-    ['graphs.php', 'form_save'],
     ['include/csrf.php', 'csrf_error_callback'],
     ['lib/auth.php', 'auth_login_redirect'],
     ['lib/database.php', 'db_warning_handler'],
@@ -43,8 +42,6 @@ test('terminating production functions expose the never contract', function (str
     ['lib/functions.php', 'cacti_redirect'],
     ['lib/html_reports.php', 'reports_form_save'],
     ['lib/html_validate.php', 'die_html_input_error'],
-    ['user_admin.php', 'update_policies'],
-    ['user_group_admin.php', 'update_policies'],
     ['tools/migrate/assess.php', 'fail'],
 ]);
 

@@ -3,8 +3,8 @@
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// Exercise real admin handlers and cache-reset SQL after the separately tested
-// authorization/CSRF/bootstrap boundary. Controller functions are never copied.
+// Exercise the permission writes and cache-reset SQL the way the User and User
+// Group workers call them, on a database that can refuse one statement.
 if (PHP_SAPI !== 'cli') {
     exit(1);
 }
@@ -12,7 +12,7 @@ $root = dirname(__DIR__, 2);
 $scenario = json_decode($argv[1], true, 512, JSON_THROW_ON_ERROR);
 if (isset($argv[3])) {
     require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
-    $nativeChildCoverageSnapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/admin-permission-native.php', $argv[1], array('src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'tests/Unit/Security/Auth/AdminPermissionPersistenceNativeCoverageTest.php', 'tests/Unit/Security/Auth/AdminPolicyAndMembershipNativeCoverageTest.php', 'user_admin.php', 'user_group_admin.php', 'lib/auth.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php'));
+    $nativeChildCoverageSnapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/admin-permission-native.php', $argv[1], array('src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'tests/Unit/Security/Auth/AdminPermissionPersistenceNativeCoverageTest.php', 'tests/Unit/Security/Auth/AdminPolicyAndMembershipNativeCoverageTest.php', 'lib/auth.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php'));
 }
 $directory = $argv[2];
 chdir($directory);
@@ -20,41 +20,15 @@ $group = $scenario['group'];
 $target = 42;
 $config = ['cacti_db_version' => '1.2.33'];
 $operation = $scenario['operation'];
-$request = ['action' => $operation === 'realm' ? 'save' : 'perm_remove', 'id' => $operation === 'realm' ? $target : ($scenario['item_id'] ?? 100), 'user_id' => $target, 'group_id' => $target, 'type' => $scenario['type'] ?? 'graph'];
 $_POST = [];
-if ($operation === 'add') {
-    $request['action'] = 'save';
-    $request['id'] = $target;
-    $request['save_component_graph_perms'] = '1';
-    $request['add_' . $scenario['type'] . '_x'] = '1';
-    $request['perm_' . $scenario['field']] = $scenario['item'];
-    $request += $scenario['extra_add_buttons'] ?? array();
-    foreach (array('policy_graphs', 'policy_trees', 'policy_hosts', 'policy_graph_templates') as $policy) {
-        $request[$policy] = 1;
-    }
-} elseif ($operation === 'policy') {
-    $request['update_policy'] = '1';
-    $request['id'] = $target;
-    $request += $scenario['policies'];
-} elseif ($operation === 'membership' && !isset($scenario['replace'])) {
-    $request['action'] = 'fixture';
-}
-if ($operation === 'realm') {
-    $request['save_component_realm_perms'] = '1';
-    foreach ($scenario['realms'] as $realm) {
-        $_POST['section' . $realm] = 'on';
-    }
-    $_POST['unrelated_field'] = 'on';
-}
-if ($operation === 'bulk' || ($operation === 'membership' && isset($scenario['replace']))) {
-    $request['action'] = 'actions';
-    $request['id'] = $target;
-    $request['drp_action'] = $scenario['replace'] ? '1' : '2';
-    $request[$operation === 'membership' ? ($group ? 'associate_member' : 'associate_groups') : 'associate_' . $scenario['kind']] = '1';
+if ($operation !== 'policy') {
+    // The request both workers build from a checked command.
+    $_POST = ['id' => (string) $target, ($operation === 'membership' ? ($group ? 'associate_member' : 'associate_groups') : 'associate_' . $scenario['kind']) => '1', 'drp_action' => $scenario['replace'] ? '1' : '2'];
     foreach ($scenario['selected'] ?? array($operation === 'membership' ? 42 : 100) as $selected) {
         $_POST['chk_' . $selected] = 'on';
     }
 }
+$request = $_POST;
 $_SERVER['REQUEST_METHOD'] = 'POST';
 $_SESSION = ['sess_user_id' => ($scenario['self'] ?? false) ? $target : 41, 'sess_user_perms_key' => 0, 'sess_user_realms' => [99], 'sess_user_config_array' => ['stale'], 'sess_config_array' => ['stale'], 'sess_auth_names' => ['stale']];
 $initial_session = $_SESSION;
@@ -118,8 +92,8 @@ final class AdminPermissionPdo extends AdminPermissionPdoBase
 }
 $db = new AdminPermissionPdo($nativeDsn, getenv('KADUPUL_ADMIN_PERMISSION_TEST_USER') ?: null, getenv('KADUPUL_ADMIN_PERMISSION_TEST_PASSWORD') ?: null);
 $nativeSqlite = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite';
-if (!$nativeSqlite && $operation !== 'realm' && !($scenario['parent_contract'] ?? false)) {
-    throw new RuntimeException('The supported-engine admin fixture currently registers only realm scenarios.');
+if (!$nativeSqlite && !($scenario['parent_contract'] ?? false)) {
+    throw new RuntimeException('The supported-engine admin fixture registers only parent scenarios.');
 }
 $db->setAttribute(PDO::ATTR_STATEMENT_CLASS, array(AdminPermissionCountedStatement::class));
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -219,7 +193,7 @@ function db_execute_prepared($sql, $params = [], $log = true, $connection = fals
     if ($connection !== false && $connection !== $GLOBALS['db']) {
         throw new RuntimeException('Permission mutation changed PDO connection.');
     }
-    if (($GLOBALS['scenario']['write_error'] ?? false) && (str_starts_with($sql, 'REPLACE INTO user_auth_perms') || str_starts_with($sql, 'UPDATE `user_auth` SET `policy_') || str_starts_with($sql, 'UPDATE `user_auth_group` SET `policy_'))) {
+    if (($GLOBALS['scenario']['write_error'] ?? false) && (str_starts_with($sql, 'UPDATE `user_auth` SET `policy_') || str_starts_with($sql, 'UPDATE `user_auth_group` SET `policy_'))) {
         return false;
     }
     $GLOBALS['permission_affected_rows'] = 0;
@@ -261,15 +235,6 @@ function db_fetch_assoc_prepared($sql, $params = [])
     $q = $GLOBALS['db']->prepare($sql);
     $q->execute($params);
     return $q->fetchAll(PDO::FETCH_ASSOC);
-}
-function api_plugin_hook_function($hook, $value)
-{
-    // Isolate plugin routing so helper-only cases can load the real controller.
-    return true;
-}
-function cacti_require_post_request()
-{
-    cacti_require_post_actions(array());
 }
 function array_rekey($rows, $key, $value)
 {
@@ -318,11 +283,6 @@ function cacti_version_compare($left, $right, $operator)
 {
     return version_compare($left, $right, $operator);
 }
-function set_default_action() {}
-function is_error_message()
-{
-    return $GLOBALS['scenario']['error'] ?? false;
-}
 function kill_session_var($name)
 {
     unset($_SESSION[$name]);
@@ -331,20 +291,6 @@ function raise_message($key, ...$args)
 {
     $GLOBALS['messages'][] = $key;
 }
-function get_client_addr()
-{
-    return '127.0.0.1';
-}
-function cacti_log($message, ...$args)
-{
-    $GLOBALS['parent_refusal_logs'][] = $message;
-}
-function cacti_require_post_actions($actions)
-{
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        throw new RuntimeException('Native persistence fixture requires an intentional POST.');
-    }
-}
 require $root . '/include/global_constants.php';
 if (isset($argv[3])) {
     define('RRD_TEST_COVERAGE_DIRECTORY', $directory);
@@ -352,7 +298,6 @@ if (isset($argv[3])) {
     require __DIR__ . '/rrd-process-coverage.php';
 }
 require $root . '/lib/auth.php';
-$GLOBALS['parent_refusal_logs'] = array();
 if ($scenario['parent_missing'] ?? false) {
     $db->exec('DELETE FROM user_auth_group WHERE id=42');
 }
@@ -372,7 +317,7 @@ register_shutdown_function(static function () use ($db, $group, $initial_session
     $perms_valid = is_user_perms_valid($session['sess_user_id']);
     $next_valid = null;
     $next_valid_accounts = array();
-    if ($db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite' && (in_array($operation, array('add', 'policy', 'bulk'), true) || ($operation === 'membership' && isset($scenario['replace'])))) {
+    if ($db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite') {
         $program = <<<'PHP'
 $config = array('cacti_db_version' => '1.2.33');
 $account = (int) $argv[3];
@@ -399,7 +344,7 @@ PHP;
     $principal = $group ? 'group_id' : 'user_id';
     $realm_table = $group ? 'user_auth_group_realm' : 'user_auth_realm';
     $perm_table = $group ? 'user_auth_group_perms' : 'user_auth_perms';
-    $state = ['controller_returned' => $GLOBALS['controller_returned'] ?? false, 'next_valid' => $next_valid, 'memberships' => $db->query('SELECT * FROM user_auth_group_members ORDER BY group_id, user_id')->fetchAll(PDO::FETCH_ASSOC), 'realms' => $db->query('SELECT * FROM ' . $realm_table . ' ORDER BY ' . $principal . ', realm_id')->fetchAll(PDO::FETCH_ASSOC), 'permissions' => $db->query('SELECT * FROM ' . $perm_table . ' ORDER BY ' . $principal . ', item_id, type')->fetchAll(PDO::FETCH_ASSOC), 'reset' => $db->query('SELECT * FROM user_auth ORDER BY id')->fetchAll(PDO::FETCH_ASSOC), 'session' => $session, 'perms_valid' => $perms_valid, 'initial_session' => $initial_session, 'messages' => $GLOBALS['messages'], 'output' => $output, 'policies' => $db->query('SELECT id, policy_graphs, policy_trees, policy_hosts, policy_graph_templates FROM ' . ($group ? 'user_auth_group' : 'user_auth') . ' ORDER BY id')->fetchAll(PDO::FETCH_ASSOC), 'membership' => $GLOBALS['membership'] ?? null];
+    $state = ['policy_writes' => $GLOBALS['policy_writes'] ?? array(), 'next_valid' => $next_valid, 'memberships' => $db->query('SELECT * FROM user_auth_group_members ORDER BY group_id, user_id')->fetchAll(PDO::FETCH_ASSOC), 'realms' => $db->query('SELECT * FROM ' . $realm_table . ' ORDER BY ' . $principal . ', realm_id')->fetchAll(PDO::FETCH_ASSOC), 'permissions' => $db->query('SELECT * FROM ' . $perm_table . ' ORDER BY ' . $principal . ', item_id, type')->fetchAll(PDO::FETCH_ASSOC), 'reset' => $db->query('SELECT * FROM user_auth ORDER BY id')->fetchAll(PDO::FETCH_ASSOC), 'session' => $session, 'perms_valid' => $perms_valid, 'initial_session' => $initial_session, 'messages' => $GLOBALS['messages'], 'output' => $output, 'policies' => $db->query('SELECT id, policy_graphs, policy_trees, policy_hosts, policy_graph_templates FROM ' . ($group ? 'user_auth_group' : 'user_auth') . ' ORDER BY id')->fetchAll(PDO::FETCH_ASSOC)];
     $state['transaction_open'] = $db->inTransaction();
     $state['caller_work'] = ($scenario['caller_transaction'] ?? false) ? (int) $db->query('SELECT COUNT(*) FROM caller_work')->fetchColumn() : null;
     if ($scenario['caller_transaction'] ?? false) {
@@ -411,26 +356,27 @@ PHP;
     $state['write_outcomes'] = $GLOBALS['write_outcomes'];
     $state['permission_delete_calls'] = $GLOBALS['permission_delete_calls'];
     $state['parent_before_state'] = $GLOBALS['parent_before_state'];
-    $state['parent_refusal_logs'] = $GLOBALS['parent_refusal_logs'];
+    $state['missing_group'] = $GLOBALS['missing_group'] ?? false;
     $GLOBALS['nativeChildCoverageMarkers'] = array('admin-state-readback', 'permission-epoch-checked', 'mutation-sql-outcomes-readback');
     if ($next_valid !== null) {
         $GLOBALS['nativeChildCoverageMarkers'][] = 'next-request-epoch-checked';
     }
     print json_encode($state, JSON_THROW_ON_ERROR);
 });
-$controller_returned = false;
-require $root . ($group ? '/user_group_admin.php' : '/user_admin.php');
-$controller_returned = true;
-
-if ($operation === 'membership' && !isset($scenario['replace'])) {
-    $membership = array(
-        'target_member' => user_group_is_member(42, 42),
-        'other_member' => user_group_is_member(44, 42),
-        'foreign_member' => user_group_is_member(43, 42),
-        'foreign_group' => user_group_is_member(42, 43),
-        'target_realm' => is_user_group_realm_allowed(7, 42),
-        'foreign_realm' => is_user_group_realm_allowed(9, 42),
-        'foreign_realm_owner' => is_user_group_realm_allowed(9, 43),
-        'missing_group' => is_user_group_realm_allowed(7, 99),
-    );
+require $root . '/src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
+if ($operation === 'policy') {
+    $policy_writes = array();
+    foreach ($scenario['policies'] as $column => $value) {
+        $policy_writes[] = \Kadupul\IdentityAccess\Infrastructure\Legacy\PermissionMutation::write('UPDATE `' . ($group ? 'user_auth_group' : 'user_auth') . "` SET `$column` = ? WHERE `id` = ?", array($value, $target), $group, $target);
+    }
+} else {
+    try {
+        \Kadupul\IdentityAccess\Infrastructure\Legacy\PermissionAssociations::apply($group, array_keys($_POST));
+    } catch (\Kadupul\IdentityAccess\Infrastructure\Legacy\MissingPermissionGroup $error) {
+        // The worker answers "failed". Without a confirmed rollback the error itself has to survive.
+        if (!$error->rollbackConfirmed) {
+            throw $error;
+        }
+        $missing_group = true;
+    }
 }

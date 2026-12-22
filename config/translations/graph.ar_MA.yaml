@@ -1,0 +1,297 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+'New Graphs': 'مبيانات جديدة'
+'Created %count% Graph(s).': 'Created %count% Graph(s).'
+'Data Query reloaded.': 'Data Query reloaded.'
+'Default Settings Saved': 'Default Settings Saved'
+'Supplemental Graph Template Data': 'Supplemental Graph Template Data'
+Create: إنشاء
+Cancel: إلغاء
+'Device Links': 'Device Links'
+'Edit this Device': 'Edit this Device'
+'Create New Device': 'Create New Device'
+Device: جهاز
+'Graph Types': 'Graph Types'
+Search: بحث
+Rows: الصفوف
+Default: الافتراضي
+Go: تنفيذ
+Clear: مسح
+'Save Filters': 'Save Filters'
+'New Graph Template': 'New Graph Template'
+'Select a graph type to create': 'Select a graph type to create'
+'(Select a graph type to create)': '(Select a graph type to create)'
+'Graph Templates': 'قوالب المبيانات'
+'Graph Template Name': 'اسم قالب المبيان'
+Select: Select
+'Select %name%': 'Select %name%'
+'Data Query [%name%]': 'Data Query [%name%]'
+'Reload Data Query': 'Reload Data Query'
+'Error in Data Query. Check file permissions and the Data Query XML definition.': 'Error in Data Query. Check file permissions and the Data Query XML definition.'
+'This Data Query returned 0 rows.': 'This Data Query returned 0 rows.'
+'Select a Graph Type to Create': 'Select a Graph Type to Create'
+'Set Default': 'Set Default'
+'Back to Graphs': 'Back to Graphs'
+'Graph [edit: %name%]': 'Graph [edit: %name%]'
+'Graph [new]': 'Graph [new]'
+'Record Updated': 'Record Updated'
+'No changes were necessary.': 'No changes were necessary.'
+'Graph Links': 'Graph Links'
+'Edit Graph Template.': 'Edit Graph Template.'
+'Edit Device.': 'Edit Device.'
+"Edit Data Source: '%name%'.": "Edit Data Source: '%name%'."
+'Graph Items': 'عناصر المبيان'
+'Add Graph Item': 'Add Graph Item'
+'No Graph Items': 'No Graph Items'
+Item: عنصر
+'Data Source': 'مصدر المعطيات'
+'Graph Item Type': 'نوع عنصر المبيان'
+'CF Type': 'نوع CF'
+'Item Color': 'لون العنصر'
+Actions: إجراءات
+'Item # %seq%': 'Item # %seq%'
+'Move Up': 'تحريك للأعلى'
+'Move Down': 'تحريك للأسفل'
+'Delete Item': 'Delete Item'
+'Graph Template Selection': 'Graph Template Selection'
+'Selected Graph Template': 'Selected Graph Template'
+None: 'لا شيء'
+'Multiple Devices': 'Multiple Devices'
+'Graph Item Fields': 'Graph Item Fields'
+Preview: Preview
+'RRDtool Command:': 'RRDtool Command:'
+'RRDtool Says:': 'RRDtool Says:'
+'Confirm Graph Action': 'Confirm Graph Action'
+'Referenced Data Sources': 'Referenced Data Sources'
+Continue: متابعة
+'Back to Graph': 'Back to Graph'
+'Graph Items [edit: %name%]': 'Graph Items [edit: %name%]'
+Save: حفظ
+Graphs: المبيانات
+'Add Graph': 'Add Graph'
+Site: الموقع
+Any: الكل
+Template: قالب
+Orphaned: يتيمة
+'Graph Source': 'Graph Source'
+All: الكل
+'Non Templated': 'Non Templated'
+'Graph Template': 'قالب المبيان'
+'Data Query': 'استعلام المعطيات'
+'No Graphs Found': 'No Graphs Found'
+'Graph Name': 'اسم المبيان'
+ID: المعرف
+'Source Type': 'Source Type'
+'Source Name': 'Source Name'
+Size: الحجم
+Delete: حذف
+'Change Graph Template': 'Change Graph Template'
+'Change Device': 'Change Device'
+'Reapply Suggested Names': 'Reapply Suggested Names'
+Duplicate: تكرار
+'Convert to Graph Template': 'Convert to Graph Template'
+'Create Aggregate Graph': 'Create Aggregate Graph'
+'Create Aggregate from Template': 'Create Aggregate from Template'
+'Apply Automation Rules': 'Apply Automation Rules'
+'Place Graphs on Report': 'Place Graphs on Report'
+'Place on a Tree': 'Place on a Tree'
+Previous: السابق
+Next: التالي
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'
+'Unsupported query graph catalog.': 'Unsupported query graph catalog.'
+'Invalid graph presentation sort.': 'Invalid graph presentation sort.'
+'Access denied.': 'الولوج مرفوض.'
+'Unsupported graph authorization mode.': 'Unsupported graph authorization mode.'
+'Invalid realtime graph image identity.': 'Invalid realtime graph image identity.'
+'Unsupported graphing catalog.': 'Unsupported graphing catalog.'
+'Invalid catalog sort.': 'Invalid catalog sort.'
+'Invalid table alias.': 'Invalid table alias.'
+'Unsupported administration list.': 'Unsupported administration list.'
+'Invalid list sort.': 'Invalid list sort.'
+'Enter a value.': 'Enter a value.'
+'Invalid list filters.': 'عوامل تصفية القائمة غير صالحة.'
+'Invalid Graph request.': 'Invalid Graph request.'
+'Unlock the Graph before editing.': 'Unlock the Graph before editing.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+'Unable to load Graphs. Reload before retrying.': 'Unable to load Graphs. Reload before retrying.'
+'Graph not found.': 'Graph not found.'
+'The Graph changed since you opened this page. Reload before retrying.': 'The Graph changed since you opened this page. Reload before retrying.'
+'Invalid Graph selection.': 'Invalid Graph selection.'
+'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'One or more selected Graphs no longer exist.': 'One or more selected Graphs no longer exist.'
+'One or more selected Graphs changed since you opened this page. Reload before retrying.': 'One or more selected Graphs changed since you opened this page. Reload before retrying.'
+'Unable to load New Graphs. Reload before retrying.': 'Unable to load New Graphs. Reload before retrying.'
+'This New Graphs form has expired. Open New Graphs again and use the form.': 'This New Graphs form has expired. Open New Graphs again and use the form.'
+'Invalid New Graphs link.': 'Invalid New Graphs link.'
+'Open New Graphs and use its current form.': 'Open New Graphs and use its current form.'
+'Invalid Graph item request.': 'Invalid Graph item request.'
+'Graph item not found.': 'Graph item not found.'
+'Data query not found.': 'تعذّر العثور على استعلام المعطيات.'
+'Unable to load the data query. Reload before retrying.': 'تعذّر تحميل استعلام المعطيات. أعد التحميل قبل إعادة المحاولة.'
+'Delete outcome is uncertain. Reload before retrying.': 'نتيجة الحذف غير مؤكدة. أعد التحميل قبل إعادة المحاولة.'
+'This form has expired. Reload the page and try again.': 'انتهت صلاحية هذا النموذج. أعد تحميل الصفحة وحاول مرة أخرى.'
+'This Graph form has expired. Open Graphs again and use the editor.': 'This Graph form has expired. Open Graphs again and use the editor.'
+'Invalid Graph item link.': 'Invalid Graph item link.'
+'Open Graphs and use their current forms.': 'Open Graphs and use their current forms.'
+'Invalid Graph link.': 'Invalid Graph link.'
+'Invalid New Graphs request.': 'Invalid New Graphs request.'
+'Graph creation outcome is uncertain. Reload before retrying.': 'Graph creation outcome is uncertain. Reload before retrying.'
+'Enter a name for the tree.': 'أدخل اسمًا للشجرة.'
+'The tree name must be at most 255 characters of valid text.': 'يجب ألا يتجاوز اسم الشجرة 255 حرفًا من النص الصالح.'
+'Enter a name of 1 to 100 characters.': 'أدخل اسمًا من 1 إلى 100 حرف.'
+'Choose a Graph Template.': 'اختر قالب رسم بياني.'
+'Graph, RRA and timespan ids must not be negative.': 'Graph, RRA and timespan ids must not be negative.'
+'Missing viewer input: ': 'Missing viewer input: '
+'The cache directory must be a non-empty path.': 'The cache directory must be a non-empty path.'
+'The theme name cannot be used in a cache file name.': 'The theme name cannot be used in a cache file name.'
+'Aggregate Graph not found.': 'Aggregate Graph not found.'
+'Invalid graph selection.': 'Invalid graph selection.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Invalid command.': 'Invalid command.'
+'Choose one of the offered values.': 'Choose one of the offered values.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'تحديد غير صالح.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'
+'Select a valid Graph Template.': 'Select a valid Graph Template.'
+'Graph Template contains an unsupported input definition.': 'Graph Template contains an unsupported input definition.'
+'Enter a Graph title.': 'Enter a Graph title.'
+'Enter a positive integer.': 'Enter a positive integer.'
+'Enter a valid numeric limit or U.': 'Enter a valid numeric limit or U.'
+'Enter a valid integer exponent.': 'Enter a valid integer exponent.'
+'Enter right axis scale:shift numbers.': 'Enter right axis scale:shift numbers.'
+'Enter a non-negative integer.': 'Enter a non-negative integer.'
+'Unable to create Graph from the selected Graph Template.': 'Unable to create Graph from the selected Graph Template.'
+'Graph changed.': 'Graph changed.'
+'A Graph Item Input contains an invalid value.': 'A Graph Item Input contains an invalid value.'
+'Enter valid Graph item parameters.': 'Enter valid Graph item parameters.'
+'Invalid move direction.': 'Invalid move direction.'
+'Selected Graphs do not share compatible Data Sources for aggregation.': 'Selected Graphs do not share compatible Data Sources for aggregation.'
+'No Aggregate Templates exist for the selected Graph Template.': 'No Aggregate Templates exist for the selected Graph Template.'
+'Create a Report before adding Graphs to a Report.': 'Create a Report before adding Graphs to a Report.'
+'No accessible Graph Trees exist.': 'No accessible Graph Trees exist.'
+'One or more selected Graphs changed.': 'One or more selected Graphs changed.'
+'Invalid deletion mode.': 'Invalid deletion mode.'
+'Manual Graph duplication and template conversion are disabled.': 'Manual Graph duplication and template conversion are disabled.'
+'Enter a title format.': 'Enter a title format.'
+'Unable to add Graphs to the selected Report.': 'Unable to add Graphs to the selected Report.'
+'The selected destination branch does not belong to the chosen Tree.': 'The selected destination branch does not belong to the chosen Tree.'
+'Select an Aggregate Template.': 'Select an Aggregate Template.'
+'Unsupported Graph action.': 'Unsupported Graph action.'
+'Select at least one Graph Template or Data Query row.': 'Select at least one Graph Template or Data Query row.'
+'Select a valid Data Query Graph Type.': 'Select a valid Data Query Graph Type.'
+'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
+'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
+'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'قالب المعطيات'
+Color: اللون
+'Opacity/Alpha Channel': 'العتامة / قناة ألفا'
+'Consolidation Function': 'دالة التجميع'
+'CDEF Function': 'دالة CDEF'
+'VDEF Function': 'دالة VDEF'
+'Shift Data': 'إزاحة المعطيات'
+Value: القيمة
+'GPRINT Type': 'نوع GPRINT'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'تنسيق النص'
+'Insert Hard Return': 'إدراج فاصل سطر إجباري'
+'Line Width': 'عرض الخط'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'اختر قالب المبيان لاستخدامه في عنصر قالب المبيان لاستعلام المعطيات هذا.'
+'Choose a Graph Template': 'اختر قالب رسم بياني'
+Name: الاسم
+'A name for this associated graph.': 'اسم لهذا المبيان المرتبط.'
+'XML output column': 'عمود إخراج XML'
+'Map this data source': 'ربط مصدر المعطيات هذا'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'إذا كان قالب المبيان هذا يتطلب مصدر معطيات قالب المعطيات الموجود على اليسار، فاختر عمود إخراج XML الصحيح ثم فعّل المطابقة إما بالتحديد أو بالتبديل هنا.'
+Title: العنوان
+vertical_label: vertical_label
+'Vertical Label': 'التسمية العمودية'
+image_format_id: image_format_id
+'Image Format': 'تنسيق الصورة'
+height: height
+Height: الارتفاع
+width: width
+Width: العرض
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'المقياس التلقائي'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'خيارات المقياس التلقائي'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'التحجيم اللوغاريتمي'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'الحشو التلقائي'
+base_value: base_value
+'Base Value': 'القيمة الأساسية'
+unit_value: unit_value
+'Unit Grid Value': 'قيمة شبكة الوحدة'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'الحد الأعلى'
+lower_limit: lower_limit
+'Lower Limit': 'الحد الأدنى'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'شبكة Y بديلة'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'تسمية المحور الأيمن'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'منسّق المحور الأيمن'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'منسّق المحور الأيسر'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'طول الوحدة'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'تسميات ديناميكية'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'فرض مفتاح القواعد'
+legend_position: legend_position
+'Legend Position': 'موضع مفتاح الرسم'
+legend_direction: legend_direction
+'Legend Direction': 'اتجاه مفتاح الرسم'
+'New Device': 'جهاز جديد'
+'Title Format': 'تنسيق العنوان'
+'Graph Title': 'عنوان المبيان'
+Prefix: البادئة
+'Include Prefix Text': 'تضمين نص البادئة'
+'Graph Type': 'نوع المبيان'
+Totaling: التجميع
+'Total Type': 'نوع التجميع'
+'Prefix for GPRINT Totals': 'بادئة مجاميع GPRINT'
+'Reorder Type': 'نوع إعادة الترتيب'
+'Aggregate Template': 'قالب التجميع'
+'Report Name': 'اسم التقرير'
+Timespan: 'الفترة الزمنية'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'
+"List pages": "صفحات القائمة"
+"Page %page%": "الصفحة %page%"
+"Leave blank to keep the stored value.": "اتركه فارغًا للاحتفاظ بالقيمة المخزنة."

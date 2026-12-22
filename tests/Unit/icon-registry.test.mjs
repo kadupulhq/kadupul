@@ -76,12 +76,7 @@ for (const nativeApi of [true, false]) {
 const notMigrated = 'legacy page, not yet drawn from config/icons.json';
 const hardCoded = new Map([
   ['auth_changepassword.php', notMigrated],
-  ['auth_profile.php', notMigrated],
-  ['data_sources.php', notMigrated],
-  ['data_templates.php', notMigrated],
   ['graph_xport.php', notMigrated],
-  ['graphs.php', notMigrated],
-  ['graphs_new.php', notMigrated],
   ['install/install.js', notMigrated],
   ['lib/api_automation.php', notMigrated],
   ['lib/html_form.php', notMigrated],
@@ -91,9 +86,6 @@ const hardCoded = new Map([
   ['lib/html_utility.php', notMigrated],
   ['lib/installer.php', notMigrated],
   ['tools/dependencies/fontawesome.mjs', 'writes the fa-circle-thin alias into the built stylesheet'],
-  ['tree.php', notMigrated],
-  ['user_admin.php', notMigrated],
-  ['user_group_admin.php', notMigrated],
 ]);
 
 // html_start_box() documents the plugin 'class' format with a placeholder.

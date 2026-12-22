@@ -31,7 +31,18 @@ final class TemplateEditorForm
             return $form->get($field);
         }
 
-        return $field !== null && $form->get('parameters')->has($field) ? $form->get('parameters')->get($field)->get('value') : $form;
+        return $field !== null && $form->has('parameters') && $form->get('parameters')->has($field) ? $form->get('parameters')->get($field)->get('value') : $form;
+    }
+
+    /**
+     * The form control of that name, or the form itself.
+     *
+     * @param FormInterface<*> $form
+     * @return FormInterface<*>
+     */
+    public static function named(FormInterface $form, ?string $field): FormInterface
+    {
+        return $field !== null && $form->has($field) ? $form->get($field) : $form;
     }
 
     /**

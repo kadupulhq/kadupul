@@ -10,7 +10,7 @@ if (PHP_SAPI !== 'cli') {
 $root = $argv[1];
 $directory = $argv[2];
 $scenario = $argv[3];
-$controller = str_starts_with($scenario, 'templates-') ? 'graph_templates_items.php' : 'graphs_items.php';
+$controller = 'lib/graph_item_editor.php';
 if (getenv('NATIVE_ORDERING_COVERAGE') === '1') {
     define('THEME_SELECTION_TEST_COVERAGE', true);
     define('RRD_TEST_COVERAGE_DIRECTORY', $directory);
@@ -156,4 +156,15 @@ $_SERVER['REQUEST_METHOD'] = 'POST';
 $_POST['_csrf_token'] = kadupul_csrf_token();
 chdir($directory);
 ob_start();
-require $directory . '/' . $controller;
+require $directory . '/lib/graph_item_editor.php';
+require $root . '/lib/utility.php';
+if (str_starts_with($scenario, 'templates-')) {
+    http_response_code(409);
+    echo 'This Graph Template form has expired. Open Graph Templates again and use the editor.';
+    exit;
+}
+if (str_contains($scenario, 'save')) {
+    graph_item_editor_save_local();
+} else {
+    graph_item_editor_move_local($up ? 'up' : 'down');
+}

@@ -1,0 +1,128 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'data_template' %}
+{% set template = state.template %}
+{% block title %}{{ (template ? 'Edit Data Template' : 'Add Data Template')|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
+    <p><a href="{{ path('admin_data_templates') }}">{{ 'Back to Data Templates'|trans }}</a></p>
+    <h1>{% if template %}{{ 'Data Templates [edit: %name%]'|trans({'%name%': template.name}) }}{% else %}{{ 'Data Templates [new]'|trans }}{% endif %}</h1>
+    {% if saved %}<output>{{ 'Data Template saved.'|trans }}</output>{% endif %}
+    {% if item_notice == 'added' %}<output>{{ 'Data Source Item added.'|trans }}</output>{% elseif item_notice == 'removed' %}<output>{{ 'Data Source Item removed.'|trans }}</output>{% endif %}
+    {% for missing_ds in state.missingOutputWarnings %}
+        <p role="alert">{{ 'Field "%name%" is missing an Output Field.'|trans({'%name%': missing_ds}) }}</p>
+    {% endfor %}
+    {% if template %}
+        <p>{{ 'Data Sources using it: %count%'|trans({'%count%': state.dataSourcesCount}) }}
+        {% if state.nonSystemDataInputId > 0 %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+            · <a href="{{ path('data_input_edit', {id: state.nonSystemDataInputId}) }}">{{ 'Edit Data Input Method'|trans }}</a>
+        {% endif %}</p>
+    {% endif %}
+
+    {% if template and state.rrdTabs|length > 1 %}
+        <nav aria-label="{{ 'Data Source Items'|trans }}">
+            <ul>
+            {% for tab in state.rrdTabs %}
+                <li>
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
+                    <a id="data-source-item-{{ tab.id }}"{% if tab.id == state.viewRrd %} aria-current="page"{% endif %} href="{{ path('data_template_edit', {id: template.id, view_rrd: tab.id}) }}">{{ loop.index }}: {{ tab.name is same as('') ? 'Unnamed'|trans : tab.name }}</a>
+                    {% if not state.inUse %}
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
+                        · <a href="{{ path('data_template_item_remove', {id: template.id, item: tab.id}) }}" id="data-source-item-remove-{{ tab.id }}" aria-labelledby="data-source-item-remove-{{ tab.id }} data-source-item-{{ tab.id }}">{{ 'Remove'|trans }}</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+            </ul>
+        </nav>
+    {% endif %}
+
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        <section aria-labelledby="data-template-general">
+            <h2 id="data-template-general">{{ 'Data Template'|trans }}</h2>
+            {{ form_row(form.template_name) }}
+        </section>
+
+        <section aria-labelledby="data-template-source">
+            <h2 id="data-template-source">{{ 'Data Source'|trans }}</h2>
+            {{ form_row(form.t_name) }}
+            {{ form_row(form.name) }}
+            {{ form_row(form.data_input_id) }}
+            {{ form_row(form.t_data_source_profile_id) }}
+            {{ form_row(form.data_source_profile_id) }}
+            {{ form_row(form.t_active) }}
+            {{ form_row(form.active) }}
+        </section>
+
+        <section aria-labelledby="data-template-item">
+            <h2 id="data-template-item">{{ 'Data Source Item'|trans }}</h2>
+            {% if template and not state.inUse and not state.isSnmpGet %}
+                <p><button type="submit" form="data-template-item-add">{{ 'Add Data Source Item'|trans }}</button></p>
+            {% endif %}
+            {{ form_row(form.t_data_source_name) }}
+            {{ form_row(form.data_source_name) }}
+            {{ form_row(form.t_rrd_minimum) }}
+            {{ form_row(form.rrd_minimum) }}
+            {{ form_row(form.t_rrd_maximum) }}
+            {{ form_row(form.rrd_maximum) }}
+            {{ form_row(form.t_data_source_type_id) }}
+            {{ form_row(form.data_source_type_id) }}
+            {% if form.data_input_field_id is defined %}
+                {{ form_row(form.t_data_input_field_id) }}
+                {{ form_row(form.data_input_field_id) }}
+            {% endif %}
+        </section>
+
+        {% if template %}
+            <section aria-labelledby="data-template-custom">
+                <h2 id="data-template-custom">{{ 'Custom Data [data input: %name%]'|trans({'%name%': state.dataInputName}) }}</h2>
+                {% if state.customFields is empty %}
+                    <p><em>{{ 'No Input Fields for the Selected Data Input Source'|trans }}</em></p>
+                {% else %}
+                    {% for custom in state.customFields %}
+                        {% set key = custom.data_name %}
+                        <div class="custom-data-field">
+                            {{ form_row(attribute(form, 't_custom_' ~ key)) }}
+                            {{ form_row(attribute(form, 'custom_' ~ key)) }}
+                            {% if custom.secret and custom.has_stored_secret %}
+                                <p>{{ 'A value is currently stored. Leave blank to keep it.'|trans }}</p>
+                            {% endif %}
+                            {% if custom.secret %}
+                                {{ form_row(attribute(form, 'clear_custom_' ~ key)) }}
+                            {% endif %}
+                            {% if custom.derived_hint %}
+                                <p>{{ 'Value will be derived from the Device if this field is left empty.'|trans }}</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                <p id="custom-data-warning" role="alert" hidden>{{ 'After you uncheck this checkbox and Save the Data Template, existing Data Sources based on this Data Template will lose their Custom Data.'|trans }}</p>
+            </section>
+        {% endif %}
+
+        {{ form_widget(form.data_template_data_id) }}
+        {{ form_widget(form.data_template_rrd_id) }}
+        {{ form_widget(form.revision) }}
+        <p>
+            <button type="submit">{{ 'Save'|trans }}</button>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
+            <a href="{{ path('admin_data_templates') }}">{{ 'Cancel'|trans }}</a>
+        </p>
+    {{ form_end(form) }}
+
+    {% if template and not state.inUse and not state.isSnmpGet %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+        <form id="data-template-item-add" method="post" action="{{ path('data_template_item_add', {id: template.id}) }}">
+            <input type="hidden" name="data_template_rrd_action[revision]" value="{{ state.revision }}">
+            <input type="hidden" name="data_template_rrd_action[_token]" value="{{ csrf_token('data_template_rrd_add') }}">
+        </form>
+    {% endif %}
+    {# nosemgrep: html.security.audit.missing-integrity.missing-integrity -- Local first-party script served from the validated installation path. #}
+    <script src="{{ installation_path('include/js/data-template-editor.js') }}"></script>
+</main>
+{% endblock %}

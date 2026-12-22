@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Àwọn Ìgbésẹ̀"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Fagilé"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Tẹ̀síwájú"
-"Create Graph Rule": "Dá Òfin Àwòrán ìtọ́ka sílẹ̀"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Pa rẹ́"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Òfin Ìbámu Ẹ̀rọ"
-"Device Selection Criteria": "Àwọn Ìlànà Ìyàn Ẹ̀rọ"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Ààyè"
-"Field Name": "Orúkọ Ààyè"
-"Graph Creation Criteria": "Àwọn Ìlànà Ìṣẹ̀dá Àtẹ àwòrán"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Ohun Èlò"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Iṣẹ́ lọ́jìkì láti so àwọn òfin pọ̀."
-"Matching Pattern": "Àpẹẹrẹ Tí Ó Báramu"
-"Move Down": "Gbe Sísàlẹ̀"
-"Move Up": "Gbe Sókè"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Kò Sí Àwọn Ìlànà Yíyan Ẹ̀rọ"
-"No Graph Creation Criteria": "Kò Sí Àwọn Ìlànà Ìṣẹ̀dá Àtẹ àwòrán"
-"None": "Kò sí"
-"Operation": "Ìṣiṣẹ́"
-"Operator": "Olùṣiṣẹ́"
-"Operator.": "Olùṣiṣẹ́."
-"Order": "Ètò ìtẹ̀léra"
-"Pattern": "Àpẹẹrẹ"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "A kò rí òfin."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Fipamọ́"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Ìtẹ̀léra"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "Orúkọ Ààyè tí a ó lò fún Ohun Òfin yìí."
-"The Pattern to be matched against.": "Àpẹẹrẹ tí a ó fi wé."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "bẹ̀rẹ̀ pẹ̀lú"
-"contains": "ní nínú"
-"does not begin with": "kò bẹ̀rẹ̀ pẹ̀lú"
-"does not contain": "kò ní nínú"
-"does not end with": "kò parí pẹ̀lú"
-"does not match regular expression": "kò bá àpẹẹrẹ ọ̀rọ̀ déédé mu"
-"ends with": "parí pẹ̀lú"
-"is empty": "ṣófo"
-"is greater than": "pọ̀ ju"
-"is greater than or equal": "pọ̀ ju tàbí dọ́gba pẹ̀lú"
-"is less than": "kéré ju"
-"is less than or equal": "kéré ju tàbí dọ́gba pẹ̀lú"
-"is not empty": "kò ṣófo"
-"is not equal to": "kò dọ́gba pẹ̀lú"
-"is not unknown": "kì í ṣe àìmọ̀"
-"is unknown": "jẹ́ àìmọ̀"
-"matches": "báramu"
-"matches regular expression": "bá àpẹẹrẹ ọ̀rọ̀ déédé mu"
+'Access denied.': 'Access denied.'
+Actions: 'Àwọn Ìgbésẹ̀'
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Ìtò Lọ́nà Álífábẹ́ẹ̀tì'
+Any: Èyíkéyìí
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Fagilé
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: Tẹ̀síwájú
+'Create Graph Rule': 'Dá Òfin Àwòrán ìtọ́ka sílẹ̀'
+'Create Tree Rule (Device)': 'Dá Òfin Igi sílẹ̀ (Ẹ̀rọ)'
+'Create Tree Rule (Graph)': 'Dá Òfin Igi sílẹ̀ (Àwòrán ìtọ́ka)'
+'Created Trees': 'Àwọn Igi Tí A Dá Sílẹ̀'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Àwọn Orísun Dátà'
+Default: Ìpilẹ̀ṣẹ̀
+Delete: 'Pa rẹ́'
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Àpèjúwe
+Device: Ẹ̀rọ
+'Device Description': 'Àpèjúwe Ẹ̀rọ'
+'Device Match Rule': 'Òfin Ìbámu Ẹ̀rọ'
+'Device Selection Criteria': 'Àwọn Ìlànà Ìyàn Ẹ̀rọ'
+'Device Status': 'Ipò Ẹ̀rọ'
+'Device Template': 'Àdàkọ Ẹ̀rọ'
+'Device Template Name': 'Orúkọ Àdàkọ Ẹ̀rọ'
+Disabled: 'Ti Pa Lẹ́nu Iṣẹ́'
+Down: 'Wà Nísàlẹ̀'
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Àwọn Ohun Tó Yẹ'
+Enabled: 'Ti Mú Ṣiṣẹ́'
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: 'Ó Wà'
+Field: Ààyè
+'Field Name': 'Orúkọ Ààyè'
+'Fixed String': 'Okùn Tí Kò Yí Padà'
+Go: Lọ
+'Graph Creation Criteria': 'Àwọn Ìlànà Ìṣẹ̀dá Àtẹ àwòrán'
+'Graph ID': 'ID Àtẹ àwòrán'
+'Graph Match Rule': 'Òfin Ìbámu Àtẹ àwòrán'
+'Graph Template': 'Àdàkọ Àtẹ àwòrán'
+'Graph Template Name': 'Orúkọ Àdàkọ Àtẹ àwòrán'
+'Graph Title': 'Àkọlé Àtẹ àwòrán'
+Graphs: 'Àwọn Àtẹ àwòrán'
+'Header Type': 'Irú Àkọlé Òkè'
+Hostname: 'Orúkọ olùgbàlejò'
+ID: ID
+'Inherit Parent Sorting': 'Jogún Ìtòlésẹẹsẹ Òbí'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Àwọn àṣẹ̀ àtòjọ tí kò tọ́.'
+Item: 'Ohun Èlò'
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'Iṣẹ́ lọ́jìkì láti so àwọn òfin pọ̀.'
+'Manual Ordering (No Sorting)': 'Ètò Ìtẹ̀léra Ti Ọwọ́ (Kò Sí Ìtòlésẹẹsẹ)'
+'Matching Devices': 'Àwọn Ẹ̀rọ Tí Ó Báramu'
+'Matching Objects': 'Àwọn Ohun Tí Ó Báramu'
+'Matching Pattern': 'Àpẹẹrẹ Tí Ó Báramu'
+'Move Down': 'Gbe Sísàlẹ̀'
+'Move Up': 'Gbe Sókè'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Ètò Ìtẹ̀léra Àdánidá'
+Next: Tókàn
+'No': Rárá
+'No Device Selection Criteria': 'Kò Sí Àwọn Ìlànà Yíyan Ẹ̀rọ'
+'No Graph Creation Criteria': 'Kò Sí Àwọn Ìlànà Ìṣẹ̀dá Àtẹ àwòrán'
+'No Items Found': 'Kò Rí Àwọn Ohun Èlò Kankan'
+'No Tree Creation Criteria': 'Kò Sí Àwọn Ìlànà Ìṣẹ̀dá Igi'
+None: 'Kò sí'
+'Not Up': 'Kò Sókè'
+'Numeric Ordering': 'Ètò Ìtẹ̀léra Onínọ́ńbà'
+'Object Selection Criteria': 'Àwọn Ìlànà Yíyan Ohun'
+Operation: Ìṣiṣẹ́
+Operator: Olùṣiṣẹ́
+Operator.: Olùṣiṣẹ́.
+Order: 'Ètò ìtẹ̀léra'
+Pattern: Àpẹẹrẹ
+Previous: Tẹ́lẹ̀
+'Propagate Changes': 'Tan Àwọn Àyípadà Kálẹ̀'
+Recovering: 'Ń gba padà'
+'Replacement Pattern': 'Àpẹẹrẹ Àrọ́pò'
+'Resulting Branch': 'Ẹ̀ka Tí Ó Jáde'
+Rows: 'Àwọn Ìlà'
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'A kò rí òfin.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Fipamọ́
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Wá
+Sequence: Ìtẹ̀léra
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'Irú Ìtòlẹ́sẹẹsẹ'
+Status: Ipò
+'The Field Name that shall be used for this Rule Item.': 'Orúkọ Ààyè tí a ó lò fún Ohun Òfin yìí.'
+'The Pattern to be matched against.': 'Àpẹẹrẹ tí a ó fi wé.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Fọ́ọ̀mù Òfin Gíráfù yìí ti kọjá àkókò. Tún òfin ṣí kí o sì lo fọ́ọ̀mù rẹ̀ lọ́wọ́lọ́wọ́.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'Fọ́ọ̀mù Òfin Igi yìí ti kọjá àkókò. Tún òfin ṣí kí o sì lo fọ́ọ̀mù rẹ̀ lọ́wọ́lọ́wọ́.'
+'Tree Creation Criteria': 'Ìlànà Ìṣẹ̀dá Igi'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: Àìmọ̀
+'Unknown: %field%': 'Unknown: %field%'
+Up: Lókè
+'Yes': 'Bẹ́ẹ̀ ni'
+'begins with': 'bẹ̀rẹ̀ pẹ̀lú'
+contains: 'ní nínú'
+'does not begin with': 'kò bẹ̀rẹ̀ pẹ̀lú'
+'does not contain': 'kò ní nínú'
+'does not end with': 'kò parí pẹ̀lú'
+'does not match regular expression': 'kò bá àpẹẹrẹ ọ̀rọ̀ déédé mu'
+'ends with': 'parí pẹ̀lú'
+'is empty': ṣófo
+'is greater than': 'pọ̀ ju'
+'is greater than or equal': 'pọ̀ ju tàbí dọ́gba pẹ̀lú'
+'is less than': 'kéré ju'
+'is less than or equal': 'kéré ju tàbí dọ́gba pẹ̀lú'
+'is not empty': 'kò ṣófo'
+'is not equal to': 'kò dọ́gba pẹ̀lú'
+'is not unknown': 'kì í ṣe àìmọ̀'
+'is unknown': 'jẹ́ àìmọ̀'
+matches: báramu
+'matches regular expression': 'bá àpẹẹrẹ ọ̀rọ̀ déédé mu'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

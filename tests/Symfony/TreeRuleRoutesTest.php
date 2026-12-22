@@ -140,7 +140,7 @@ final class TreeRuleRoutesTest extends TestCase
         self::assertSame(200, $response->getStatusCode());
         self::assertSame('no-store, private', $response->headers->get('Cache-Control'));
         $page = (string) $response->getContent();
-        foreach (['Tree Rule Selection [edit: Routers &lt;b&gt;]', 'Network &lt;i&gt;', 'Core &lt;u&gt;', 'automation_tree_rules.php?action=edit&amp;id=7',
+        foreach (['Tree Rule Selection [edit: Routers &lt;b&gt;]', 'Network &lt;i&gt;', 'Core &lt;u&gt;', '/automation/tree-rules/7/criteria',
             'Remove graph-based criteria'] as $text) {
             self::assertStringContainsString($text, $page);
         }

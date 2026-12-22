@@ -1,0 +1,73 @@
+{#
+SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-2.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'user_domain' %}
+{% block title %}{{ state.id == 0 ? 'User Domain [new]'|trans : 'User Domain [edit: %name%]'|trans({'%name%': state.domainName}) }}{% endblock %}
+{% block body %}
+<h1>{{ state.id == 0 ? 'User Domain [new]'|trans : 'User Domain [edit: %name%]'|trans({'%name%': state.domainName}) }}</h1>
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+<p><a href="{{ path('admin_user_domains') }}">{{ 'Back to User Domains'|trans }}</a></p>
+
+{% if saved %}
+{{ include('identity_access/_status.html.twig', {message: 'User Domain saved.'|trans}, with_context = false) }}
+{% endif %}
+
+{{ form_start(form, {attr: {novalidate: 'novalidate', autocomplete: 'off'}}) }}
+{{ form_errors(form) }}
+
+<section class="cactiTable">
+    <div class="cactiTableTitle">{{ 'General Settings'|trans }}</div>
+    {{ form_row(form.domain_name) }}
+    {{ form_row(form.type) }}
+    {{ form_row(form.user_id) }}
+    {{ form_row(form.enabled) }}
+    {% if state.id > 0 %}
+    <p><strong>{{ 'Default Domain'|trans }}:</strong> {{ state.defaultDomain ? 'Yes'|trans : 'No'|trans }}</p>
+    {% endif %}
+</section>
+
+<section class="cactiTable">
+    <div class="cactiTableTitle">{{ 'Directory Connection'|trans }}</div>
+    {{ form_row(form.server) }}
+    {{ form_row(form.port) }}
+    {{ form_row(form.port_ssl) }}
+    {{ form_row(form.proto_version) }}
+    {{ form_row(form.encryption) }}
+    {{ form_row(form.referrals) }}
+    {{ form_row(form.mode) }}
+    {{ form_row(form.dn) }}
+</section>
+
+<section class="cactiTable">
+    <div class="cactiTableTitle">{{ 'LDAP Group Settings'|trans }}</div>
+    {{ form_row(form.group_require) }}
+    {{ form_row(form.group_dn) }}
+    {{ form_row(form.group_attrib) }}
+    {{ form_row(form.group_member_type) }}
+</section>
+
+<section class="cactiTable">
+    <div class="cactiTableTitle">{{ 'LDAP Specific Search & Attribute Mapping'|trans }}</div>
+    {{ form_row(form.search_base) }}
+    {{ form_row(form.search_filter) }}
+    {{ form_row(form.specific_dn) }}
+    {{ form_row(form.specific_password) }}
+    {% if state.hasStoredPassword %}
+    <p class="formFieldDescription">{{ 'A search password is stored. Leave Search Password blank to keep it, or select Clear Stored Search Password to remove it.'|trans }}</p>
+    {% endif %}
+    {{ form_row(form.specific_password_clear) }}
+    {{ form_row(form.cn_full_name) }}
+    {{ form_row(form.cn_email) }}
+</section>
+
+{{ form_widget(form.revision) }}
+<div class="saveRow">
+    <button type="submit">{{ state.id == 0 ? 'Create'|trans : 'Save'|trans }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <a href="{{ path('admin_user_domains') }}">{{ 'Cancel'|trans }}</a>
+</div>
+{{ form_end(form) }}
+{% endblock %}

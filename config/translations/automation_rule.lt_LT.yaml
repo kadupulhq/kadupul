@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Veiksmai"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Atšaukti"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Tęsti"
-"Create Graph Rule": "Grafiko kūrimo taisyklė"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Ištrinti"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Įrenginio atitikties taisyklė"
-"Device Selection Criteria": "Įrenginių atrankos kriterijai"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Laukas"
-"Field Name": "Lauko pavadinimas"
-"Graph Creation Criteria": "Grafikų kūrimo kriterijai"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Elementas"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Loginė operacija taisyklėms sujungti."
-"Matching Pattern": "Atitikties šablonas"
-"Move Down": "Perkelti žemyn"
-"Move Up": "Perkelti aukštyn"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Nėra įrenginių atrankos kriterijų"
-"No Graph Creation Criteria": "Nėra grafikų kūrimo kriterijų"
-"None": "Nėra"
-"Operation": "Operacija"
-"Operator": "Operatorius"
-"Operator.": "Operatorius."
-"Order": "Eilės tvarka"
-"Pattern": "Šablonas"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "Taisyklė nerasta."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Išsaugoti"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Eilės numeris"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "Lauko pavadinimas, naudojamas šiam taisyklės elementui."
-"The Pattern to be matched against.": "Šablonas, su kuriuo lyginama."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "prasideda"
-"contains": "turi"
-"does not begin with": "neprasideda"
-"does not contain": "neturi"
-"does not end with": "nesibaigia"
-"does not match regular expression": "neatitinka reguliariojo reiškinio"
-"ends with": "baigiasi"
-"is empty": "tuščia"
-"is greater than": "daugiau nei"
-"is greater than or equal": "daugiau arba lygu"
-"is less than": "mažiau nei"
-"is less than or equal": "mažiau arba lygu"
-"is not empty": "netuščia"
-"is not equal to": "nėra lygu"
-"is not unknown": "žinoma"
-"is unknown": "nežinoma"
-"matches": "atitinka"
-"matches regular expression": "atitinka reguliarųjį reiškinį"
+'Access denied.': 'Access denied.'
+Actions: Veiksmai
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Abėcėlinė tvarka'
+Any: 'Bet koks'
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Atšaukti
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: Tęsti
+'Create Graph Rule': 'Grafiko kūrimo taisyklė'
+'Create Tree Rule (Device)': 'Medžio kūrimo taisyklė (įrenginys)'
+'Create Tree Rule (Graph)': 'Medžio kūrimo taisyklė (grafikas)'
+'Created Trees': 'Sukurti medžiai'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Duomenų šaltiniai'
+Default: Numatytasis
+Delete: Ištrinti
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Aprašas
+Device: Įrenginys
+'Device Description': 'Įrenginio aprašymas'
+'Device Match Rule': 'Įrenginio atitikties taisyklė'
+'Device Selection Criteria': 'Įrenginių atrankos kriterijai'
+'Device Status': 'Įrenginio būsena'
+'Device Template': 'Įrenginio šablonas'
+'Device Template Name': 'Įrenginio šablono pavadinimas'
+Disabled: Išjungta
+Down: Neveikia
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Tinkami objektai'
+Enabled: Įjungta
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: Egzistuoja
+Field: Laukas
+'Field Name': 'Lauko pavadinimas'
+'Fixed String': 'Fiksuota eilutė'
+Go: Eiti
+'Graph Creation Criteria': 'Grafikų kūrimo kriterijai'
+'Graph ID': 'Grafiko ID'
+'Graph Match Rule': 'Grafiko atitikties taisyklė'
+'Graph Template': 'Grafiko šablonas'
+'Graph Template Name': 'Grafiko šablono pavadinimas'
+'Graph Title': 'Grafiko pavadinimas'
+Graphs: Grafikai
+'Header Type': 'Antraštės tipas'
+Hostname: 'Pagrindinio kompiuterio vardas'
+ID: ID
+'Inherit Parent Sorting': 'Paveldėti pirminį rūšiavimą'
+'Invalid Graph Rule selection.': 'Netinkamas grafikų taisyklių pasirinkimas.'
+'Invalid Tree Rule selection.': 'Netinkamas medžių taisyklių pasirinkimas.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Netinkami sąrašo filtrai.'
+Item: Elementas
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'Loginė operacija taisyklėms sujungti.'
+'Manual Ordering (No Sorting)': 'Rankinis tvarkymas (be rūšiavimo)'
+'Matching Devices': 'Atitinkantys įrenginiai'
+'Matching Objects': 'Atitinkantys objektai'
+'Matching Pattern': 'Atitikties šablonas'
+'Move Down': 'Perkelti žemyn'
+'Move Up': 'Perkelti aukštyn'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Natūrali tvarka'
+Next: Kitas
+'No': Ne
+'No Device Selection Criteria': 'Nėra įrenginių atrankos kriterijų'
+'No Graph Creation Criteria': 'Nėra grafikų kūrimo kriterijų'
+'No Items Found': 'Elementų nerasta'
+'No Tree Creation Criteria': 'Nėra medžio kūrimo kriterijų'
+None: Nėra
+'Not Up': Neveikia
+'Numeric Ordering': 'Skaitinė tvarka'
+'Object Selection Criteria': 'Objektų atrankos kriterijai'
+Operation: Operacija
+Operator: Operatorius
+Operator.: Operatorius.
+Order: 'Eilės tvarka'
+Pattern: Šablonas
+Previous: Ankstesnis
+'Propagate Changes': 'Skleisti pakeitimus'
+Recovering: Atkuriama
+'Replacement Pattern': 'Pakeitimo šablonas'
+'Resulting Branch': 'Gauta šaka'
+Rows: Eilutės
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'Taisyklė nerasta.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Išsaugoti
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Ieškoti
+Sequence: 'Eilės numeris'
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'Rūšiavimo tipas'
+Status: Būsena
+'The Field Name that shall be used for this Rule Item.': 'Lauko pavadinimas, naudojamas šiam taisyklės elementui.'
+'The Pattern to be matched against.': 'Šablonas, su kuriuo lyginama.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Šios grafiko taisyklės forma nebegalioja. Iš naujo atidarykite taisyklę ir naudokite jos dabartinę formą.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'Šios medžio taisyklės forma nebegalioja. Iš naujo atidarykite taisyklę ir naudokite jos dabartinę formą.'
+'Tree Creation Criteria': 'Medžio kūrimo kriterijai'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: Nežinoma
+'Unknown: %field%': 'Unknown: %field%'
+Up: Veikia
+'Yes': Taip
+'begins with': prasideda
+contains: turi
+'does not begin with': neprasideda
+'does not contain': neturi
+'does not end with': nesibaigia
+'does not match regular expression': 'neatitinka reguliariojo reiškinio'
+'ends with': baigiasi
+'is empty': tuščia
+'is greater than': 'daugiau nei'
+'is greater than or equal': 'daugiau arba lygu'
+'is less than': 'mažiau nei'
+'is less than or equal': 'mažiau arba lygu'
+'is not empty': netuščia
+'is not equal to': 'nėra lygu'
+'is not unknown': žinoma
+'is unknown': nežinoma
+matches: atitinka
+'matches regular expression': 'atitinka reguliarųjį reiškinį'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

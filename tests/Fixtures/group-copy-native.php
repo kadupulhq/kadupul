@@ -19,12 +19,10 @@ if (str_starts_with($scenario, 'wiring-')) {
 require $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
 $db = null;
 $messages = array();
-$message_texts = array();
 $status = null;
 $cause = null;
-$dispatch = false;
 // Observe actual persisted outcomes before the collector shutdown writer runs.
-register_shutdown_function(static function () use (&$db, &$messages, &$message_texts, &$status, &$cause, $directory, $scenario): void {
+register_shutdown_function(static function () use (&$db, &$messages, &$status, &$cause, $directory, $scenario): void {
     if (!$db instanceof PDO) {
         return;
     }
@@ -33,7 +31,6 @@ register_shutdown_function(static function () use (&$db, &$messages, &$message_t
     $state['status'] = $status;
     $state['cause'] = $cause;
     $state['messages'] = $messages;
-    $state['message_texts'] = $message_texts;
     $state['transaction'] = $db->inTransaction();
     $state['persisted_before_fault'] = $db->persistedFault;
     $state['parent_insert_refused'] = $db->parentInsertRefused;
@@ -50,13 +47,9 @@ register_shutdown_function(static function () use (&$db, &$messages, &$message_t
     foreach (array('caller_work', 'user_auth_group_realm', 'user_auth_group_perms', 'user_auth_group') as $table) {
         $db->exec('DROP TABLE IF EXISTS ' . $table);
     }
-    if (is_file($directory . '/include/auth.php')) {
-        unlink($directory . '/include/auth.php');
-        rmdir($directory . '/include');
-    }
 });
 if (($argv[3] ?? '') === 'coverage') {
-    $sources = array('composer.lock', 'tests/composer.lock', 'tests/Symfony/GroupCopyTransactionTest.php', 'cacti.sql', 'lib/auth.php', 'lib/functions.php', 'tests/Helpers/PhpSource.php', 'lib/database.php', 'user_group_admin.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
+    $sources = array('composer.lock', 'tests/composer.lock', 'tests/Symfony/GroupCopyTransactionTest.php', 'cacti.sql', 'lib/auth.php', 'lib/functions.php', 'tests/Helpers/PhpSource.php', 'lib/database.php', 'lib/user_group_admin.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
     if (str_starts_with($scenario, 'wiring-')) {
         $sources[] = 'tests/Unit/Security/Auth/GroupCopyTest.php';
     }
@@ -118,6 +111,11 @@ class GroupCopyPdo extends PDO
         }
         return parent::prepare($query, $options);
     }
+    public function lastInsertId(?string $name = null): string|false
+    {
+        // The database would still find the copy by this, so only a check of the id itself refuses it.
+        return ($this->fault === 'identity' ? '+' : '') . parent::lastInsertId($name);
+    }
     public function rollBack(): bool
     {
         return $this->fault === 'cleanup-failed' ? false : parent::rollBack();
@@ -146,39 +144,10 @@ function cacti_sizeof($value)
 {
     return is_array($value) ? count($value) : 0;
 }
-function cacti_log(...$args) {} function cacti_debug_backtrace(...$args) {} function cacti_require_post_actions($actions) {} function set_default_action() {}
-function isset_request_var($name)
-{
-    return $GLOBALS['dispatch'] && isset($_POST[$name]);
-}
-function get_request_var($name)
-{
-    return 'native-test';
-}
-function get_nfilter_request_var($name)
-{
-    return $_POST[$name] ?? '';
-}
-function sanitize_unserialize_selected_items($value)
-{
-    return unserialize($value, array('allowed_classes' => false));
-}
-function input_validate_input_number($value)
-{
-    if (!ctype_digit((string) $value)) {
-        throw new RuntimeException('Invalid fixture identifier');
-    }
-}
+function cacti_log(...$args) {} function cacti_debug_backtrace(...$args) {}
 function raise_message($code, ...$args)
 {
     $GLOBALS['messages'][] = $code;
-    if (isset($args[0])) {
-        $GLOBALS['message_texts'][] = $args[0];
-    }
-}
-function api_plugin_hook_function($name, $value = null)
-{
-    return true;
 }
 function __($value, ...$args)
 {
@@ -211,7 +180,7 @@ if (str_contains($scenario, 'empty')) {
     $db->exec('DELETE FROM user_auth_group_perms WHERE group_id=5');
     $db->exec('DELETE FROM user_auth_group_realm WHERE group_id=5');
 }
-$denied = str_contains($scenario, 'denied') || str_contains($scenario, 'bulk');
+$denied = str_contains($scenario, 'denied');
 if ($denied) {
     $sql = $mysql ? "CREATE TRIGGER deny_copy BEFORE INSERT ON user_auth_group_perms FOR EACH ROW BEGIN IF NEW.group_id NOT IN (5,7) AND NEW.item_id=10 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='fixture later child denied'; END IF; END" : "CREATE TRIGGER deny_copy BEFORE INSERT ON user_auth_group_perms WHEN NEW.group_id NOT IN (5,7) AND NEW.item_id=10 BEGIN SELECT RAISE(FAIL,'fixture later child denied'); END";
     if ($db->exec($sql) === false) {
@@ -224,7 +193,13 @@ if (str_contains($scenario, 'mismatch')) {
         throw new RuntimeException('Group-copy mismatch not installed');
     }
 }
-foreach (array('cleanup-failed', 'prepare', 'commit', 'parent-sqlstate', 'child-sqlstate', 'source-read', 'late-source', 'parent-insert') as $fault) {
+if (str_contains($scenario, 'altered')) {
+    $sql = $mysql ? "CREATE TRIGGER alter_copy BEFORE INSERT ON user_auth_group FOR EACH ROW SET NEW.policy_graphs=2" : 'CREATE TRIGGER alter_copy AFTER INSERT ON user_auth_group BEGIN UPDATE user_auth_group SET policy_graphs=2 WHERE id=NEW.id; END';
+    if ($db->exec($sql) === false) {
+        throw new RuntimeException('Group-copy alteration not installed');
+    }
+}
+foreach (array('identity', 'cleanup-failed', 'prepare', 'commit', 'parent-sqlstate', 'child-sqlstate', 'source-read', 'late-source', 'parent-insert') as $fault) {
     if (str_contains($scenario, $fault)) {
         $db->fault = $fault;
     }
@@ -233,15 +208,8 @@ if (str_contains($scenario, 'caller')) {
     $db->beginTransaction();
     $db->exec('INSERT INTO caller_work VALUES(77)');
 }
-mkdir($directory . '/include', 0700);
-file_put_contents($directory . '/include/auth.php', '<?php');
 chdir($directory);
-require $root . '/user_group_admin.php';
-if (str_contains($scenario, 'bulk') || $scenario === 'wiring-length-action') {
-    $_POST = array('selected_items' => serialize(str_contains($scenario, 'success-first') ? array(7,5) : array(5,7)), 'drp_action' => '2', 'group_prefix' => $scenario === 'wiring-length-action' ? str_repeat('A', 19) : 'Copied');
-    $dispatch = true;
-    form_actions();
-}
+require $root . '/lib/user_group_admin.php';
 try {
     if ($scenario === 'wiring-prefixes') {
         $status = true;

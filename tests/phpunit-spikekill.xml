@@ -48,7 +48,6 @@
       <file>Unit/Security/TitleAndExportOutputTest.php</file>
       <file>Unit/Security/SqlListBindingTest.php</file>
       <file>Unit/Security/AutomationSqlIdentifierTest.php</file>
-      <file>Unit/Security/Auth/AdminMutationCsrfTest.php</file>
       <file>Unit/Security/Auth/AllowedFilterGroupingTest.php</file>
       <file>Unit/Security/GraphTemplateInputTest.php</file>
       <file>Unit/Security/GraphTemplateInputValueTest.php</file>
@@ -168,10 +167,6 @@
       <file>Unit/Security/Auth/CredentialPreferenceIsolationTest.php</file>
       <file>Unit/Security/Auth/GroupChangeResetsPermsTest.php</file>
       <file>Unit/Security/Auth/GroupCopyTest.php</file>
-      <file>Unit/Security/Auth/GroupMissingIdTest.php</file>
-      <file>Unit/Security/Auth/AdminPasswordPolicyTest.php</file>
-      <file>Unit/Security/Auth/UserListGroupFilterTest.php</file>
-      <file>Unit/Security/Auth/BulkUserActionGuardTest.php</file>
       <file>Unit/Security/Auth/ChangePasswordLockoutTest.php</file>
       <file>Unit/Security/Auth/ChangePasswordUsernameRenderingTest.php</file>
       <file>Unit/SnmpPortIntegerTest.php</file>

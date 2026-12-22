@@ -221,3 +221,10 @@ Varbinds: Varbindovi
 Weekly: Sedmično
 'Windows Related': 'Povezano s Windowsima'
 'Yes': Da
+"< 1 Month Ago": "< 1 mjesec"
+"< 1 Week Ago": "Prije < 1 sedmice"
+"> 1 Month Ago": "> 1 mjesec"
+"> 2 Months Ago": "> 2 mjeseca"
+"> 4 Months Ago": "> 4 mjeseca"
+"Group": "Grupa"
+"Last Login": "Zadnja prijava"

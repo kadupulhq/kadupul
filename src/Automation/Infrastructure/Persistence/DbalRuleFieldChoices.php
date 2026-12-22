@@ -13,6 +13,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\Column;
 use Doctrine\DBAL\Types\Type;
 use Kadupul\Automation\Application\Port\RuleFieldChoices;
+use Kadupul\Automation\Application\Port\RuleQueryFields;
 use Kadupul\Automation\Domain\RuleCriteriaKind;
 use Kadupul\Automation\Domain\RuleSummary;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
@@ -30,19 +31,20 @@ final readonly class DbalRuleFieldChoices implements RuleFieldChoices
     /** TREE_ITEM_TYPE_GRAPH in include/global_constants.php. */
     private const int GRAPH_LEAF = 2;
 
-    public function __construct(#[Autowire(service: 'doctrine.dbal.web_connection')] private Connection $database) {}
+    public function __construct(#[Autowire(service: 'doctrine.dbal.web_connection')] private Connection $database, private RuleQueryFields $queryFields) {}
 
     public function choices(RuleCriteriaKind $kind, RuleSummary $rule): array
     {
         if ($kind === RuleCriteriaKind::GraphCreation) {
-            throw new \LogicException('Graph Creation fields come from the Data Query, not from table columns.');
+            return $rule->queryId > 0 ? $this->queryFields->inputs($rule->queryId) : [];
         }
         $choices = $this->columns('host_template', 'ht', ['id', 'hash']) + $this->columns('host', 'h', ['id', 'host_template_id']);
         if ($kind !== RuleCriteriaKind::DeviceMatch && $rule->leafType === self::GRAPH_LEAF) {
             $choices += $this->columns('graph_templates', 'gt', ['id', 'hash']);
             $choices += ['gtg.title' => 'GTG: title - varchar(255)', 'gtg.title_cache' => 'GTG: title_cache - varchar(255)'];
         }
-        return $choices;
+        $choices = array_filter($choices, $kind->permitsField(...), ARRAY_FILTER_USE_KEY);
+        return $kind === RuleCriteriaKind::TreeCreation ? [0 => 'Fixed String'] + $choices : $choices;
     }
 
     /**

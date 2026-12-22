@@ -214,7 +214,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    timeout-minutes: 45
+    timeout-minutes: 60
     name: Database contracts (${{ matrix.database }})
     needs: scope
     if: ${{ needs.scope.outputs.code == 'true' }}
@@ -282,10 +282,13 @@ jobs:
         sudo apt-get update -o Acquire::Retries=3
         sudo apt-get install -y --no-install-recommends rrdtool
 
-    - name: Allow failure-injection triggers in the disposable MySQL service
+    # MySQL syncs its binary log and redo log at every commit, and most classes
+    # below load cacti.sql into a schema of their own. The server is thrown away
+    # with the job, so it does not have to survive a crash.
+    - name: Prepare the disposable MySQL service for triggers and schema loads
       if: startsWith(matrix.database, 'mysql')
       run: |
-        docker exec "${{ job.services.mysql.id }}" sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -e "SET GLOBAL log_bin_trust_function_creators=1"'
+        docker exec "${{ job.services.mysql.id }}" sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -e "SET GLOBAL log_bin_trust_function_creators=1, GLOBAL sync_binlog=0, GLOBAL innodb_flush_log_at_trx_commit=0"'
     - name: Record database behavior and run contracts
       working-directory: tests
       env:
@@ -325,7 +328,6 @@ jobs:
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/administration-list-phpunit.cache" Symfony/AdministrationCatalogNativeTest.php Symfony/RelationshipCatalogNativeTest.php Symfony/IdentityRelationshipsNativeTest.php Symfony/IdentitySettingsNativeTest.php Symfony/NativeAdministrativeActorPolicyTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/system-diagnostics-phpunit.cache" Symfony/SystemDiagnosticsDatabaseTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/management-catalog-phpunit.cache" Symfony/ManagementCatalogNativeTest.php Symfony/MappingMetadataNativeTest.php Symfony/InstanceCatalogNativeTest.php Symfony/TemplateDetailsNativeTest.php Symfony/ConfigurationDetailsNativeTest.php Symfony/UsageDetailsNativeTest.php Symfony/ReportPluginDetailsNativeTest.php Symfony/OperationalStatusNativeTest.php Symfony/ReferenceDetailsNativeTest.php Symfony/TemplateDependenciesNativeTest.php Symfony/FunctionReferencesNativeTest.php Symfony/CollectionDetailsNativeTest.php Symfony/GraphPresentationNativeTest.php Symfony/QueueInspectionNativeTest.php
-        php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/group-settings-presence-phpunit.cache" Symfony/GroupSettingsPresenceNativeTest.php
         # The data query worker test loads cacti.sql into its own random schema,
         # which needs the disposable server's administrator identity.
         KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
@@ -346,6 +348,34 @@ jobs:
         KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
           KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
           php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/graph-template-worker-phpunit.cache" Symfony/GraphTemplateEditorWorkerNativeTest.php
+        # The graph editor's device-move cases run its worker the same way.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/graph-editor-worker-phpunit.cache" Symfony/GraphEditorDeviceWorkerNativeTest.php
+        # So do the aggregate graph editor, the tree item editor and the rule previews.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/aggregate-graph-worker-phpunit.cache" Symfony/AggregateGraphEditorWorkerNativeTest.php Symfony/TreeNodeWorkerNativeTest.php Symfony/AutomationRulePreviewWorkerNativeTest.php
+        # And New Graphs' device checks, with the graph editor's direct creation.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/graph-creation-worker-phpunit.cache" Symfony/GraphCreationWorkerNativeTest.php
+        # And adding or removing a data source item, with the lists' site and device choices.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/data-item-worker-phpunit.cache" Symfony/DataItemChangeWorkerNativeTest.php
+        # And everything else the data source editor's worker does.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/data-source-worker-phpunit.cache" Symfony/DataSourceEditorWorkerNativeTest.php
+        # So does the data template editor's worker.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/data-template-worker-phpunit.cache" Symfony/DataTemplateEditorWorkerNativeTest.php
+        # The user, group and profile workers' account, permission and session rules.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/identity-worker-phpunit.cache" Symfony/UserAdminWorkerNativeTest.php Symfony/UserGroupAdminWorkerNativeTest.php Symfony/IdentityWorkersNativeTest.php
         # The Boost application test also loads cacti.sql into its own random
         # schema, then runs poller_boost.php, bin/console kadupul:boost:run, a
         # Messenger consumer and cli/upgrade_database.php against it.
@@ -982,8 +1012,7 @@ jobs:
 
       - name: Set up PHP for controller fixtures
         if: steps.detect.outputs.found == 'true'
-        # The permission-filter JS test executes the actual PHP controllers.
-        # Its SQLite fixture and HTML renderer need these runtime extensions.
+        # Some of the JavaScript tests run PHP helpers and inventories.
         uses: ./.github/actions/setup-php # zizmor: ignore[self-repository]
         with:
           php-version: '8.4'
@@ -994,7 +1023,7 @@ jobs:
         if: steps.detect.outputs.found == 'true'
         run: |
           npm run --if-present test
-          node --test tests/Unit/security-inventory.test.mjs tests/Unit/sites-navigation.test.mjs tests/Unit/midwinter-cookie.test.mjs tests/Unit/midwinter-css-imports.test.mjs tests/Unit/theme-scripts.test.mjs tests/Unit/selectmenu-scroll.test.mjs tests/Unit/icon-classes.test.mjs tests/Unit/icon-registry.test.mjs tests/Unit/permission-filter.test.mjs tests/Unit/permission-denied.test.mjs tests/Unit/realtime-preferences.test.mjs tests/Unit/post-action-links.test.mjs tests/Unit/html-sink-escaping.test.mjs
+          node --test tests/Unit/security-inventory.test.mjs tests/Unit/sites-navigation.test.mjs tests/Unit/midwinter-cookie.test.mjs tests/Unit/midwinter-css-imports.test.mjs tests/Unit/theme-scripts.test.mjs tests/Unit/selectmenu-scroll.test.mjs tests/Unit/icon-classes.test.mjs tests/Unit/icon-registry.test.mjs tests/Unit/permission-denied.test.mjs tests/Unit/realtime-preferences.test.mjs tests/Unit/post-action-links.test.mjs tests/Unit/html-sink-escaping.test.mjs
 
   changelog:
     timeout-minutes: 5

@@ -1,0 +1,59 @@
+{#
+SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-2.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'user_group' %}
+{% set headings = {
+    'delete': 'Delete User Groups'|trans,
+    'copy': 'Copy User Groups'|trans,
+    'enable': 'Enable User Groups'|trans,
+    'disable': 'Disable User Groups'|trans
+} %}
+{% block title %}{{ headings[operation] ?? 'User Group Action'|trans }}{% endblock %}
+{% block body %}
+<h1>{{ headings[operation] ?? 'User Group Action'|trans }}</h1>
+
+{% if error_message is not null %}
+<div class="messageBox error" role="alert">{{ error_message }}</div>
+{% endif %}
+
+{% if changed is not null %}
+{{ include('identity_access/_partly_changed.html.twig', {items: items, changed: changed, skipped: skipped, domain: 'user_group'}, with_context = false) }}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+<p><a href="{{ path('admin_user_groups') }}">{{ 'Back to User Groups'|trans }}</a></p>
+{% else %}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template with route-constrained operation. #}
+<form method="post" action="{{ path('user_group_action', {operation: operation}) }}" autocomplete="off" novalidate>
+    <input type="hidden" name="_token" value="{{ csrf_token('user_group_action') }}">
+    {% for item in items %}
+        <input type="hidden" name="ids[]" value="{{ item.id }}">
+        <input type="hidden" name="revisions[{{ item.id }}]" value="{{ item.revision }}">
+    {% endfor %}
+
+    <section class="cactiTable">
+        <div class="cactiTableTitle">{{ headings[operation] ?? 'User Group Action'|trans }}</div>
+        <ul>
+            {% for item in items %}
+                <li>{{ item.name }} (#{{ item.id }})</li>
+            {% endfor %}
+        </ul>
+
+        {% if operation == 'copy' %}
+            <div class="formRow">
+                <label for="group-copy-prefix">{{ 'Group Prefix'|trans }}</label>
+                <input type="text" id="group-copy-prefix" name="group_prefix" value="{{ options.group_prefix }}" maxlength="18" required>
+                <p class="formFieldDescription">{{ 'Copied Group Names must not exceed 20 characters including the numeric suffix.'|trans }}</p>
+            </div>
+        {% endif %}
+    </section>
+
+    <div class="saveRow">
+        <button type="submit">{{ 'Continue'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+        <a href="{{ path('admin_user_groups') }}">{{ 'Cancel'|trans }}</a>
+    </div>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Akcje"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Anuluj"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Kontynuuj"
-"Create Graph Rule": "Utwórz regułę wykresu"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Usuń"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Zasada dopasowania urządzenia"
-"Device Selection Criteria": "Kryteria wyboru urządzeń"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Pole"
-"Field Name": "Nazwa pola"
-"Graph Creation Criteria": "Kryteria tworzenia wykresu"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Element"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Logiczne działanie w celu połączenia reguł."
-"Matching Pattern": "Wzór dopasowania"
-"Move Down": "Przesuń w dół"
-"Move Up": "Przesuń w górę"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Brak kryteriów wyboru urządzenia"
-"No Graph Creation Criteria": "Brak kryteriów tworzenia wykresów"
-"None": "Brak"
-"Operation": "Operacja"
-"Operator": "Operator"
-"Operator.": "Operator."
-"Order": "Zamówienie"
-"Pattern": "Wzór"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "Nie znaleziono reguły."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Zapisz"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Sekwencja"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "Nazwa pola, która ma być użyta dla niniejszego punktu Reguły."
-"The Pattern to be matched against.": "Wzór, który ma być dopasowany do siebie."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "zaczyna się od"
-"contains": "zawiera"
-"does not begin with": "nie zaczyna się od"
-"does not contain": "nie zawiera"
-"does not end with": "nie kończy się na"
-"does not match regular expression": "nie pasuje do wyrażenia regularnego"
-"ends with": "kończy się"
-"is empty": "jest pusty"
-"is greater than": "jest większa niż"
-"is greater than or equal": "jest większa lub równa"
-"is less than": "jest mniejszy niż"
-"is less than or equal": "jest mniejsza lub równa"
-"is not empty": "nie jest pusty"
-"is not equal to": "nie jest równy/a/e"
-"is not unknown": "nie jest nieznany"
-"is unknown": "jest nieznany"
-"matches": "dopasowania"
-"matches regular expression": "spełnia wyrażenie regularne"
+'Access denied.': 'Access denied.'
+Actions: Akcje
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Kolejność alfabetyczna'
+Any: Dowolny
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Anuluj
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: Kontynuuj
+'Create Graph Rule': 'Utwórz regułę wykresu'
+'Create Tree Rule (Device)': 'Tworzenie reguły drzewa (urządzenie)'
+'Create Tree Rule (Graph)': 'Utwórz regułę drzewa (wykres)'
+'Created Trees': 'Utworzone drzewa'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Źródła danych'
+Default: Domyślny
+Delete: Usuń
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Opis
+Device: Urządzenie
+'Device Description': 'Opis urządzenia'
+'Device Match Rule': 'Zasada dopasowania urządzenia'
+'Device Selection Criteria': 'Kryteria wyboru urządzeń'
+'Device Status': 'Status Urządzenia'
+'Device Template': 'Szablon urządzenia'
+'Device Template Name': 'Nazwa szablonu urządzenia'
+Disabled: Wyłączone
+Down: 'W dół'
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Kwalifikujące się obiekty'
+Enabled: Włączone
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: Istnieje
+Field: Pole
+'Field Name': 'Nazwa pola'
+'Fixed String': 'String stały'
+Go: Idź
+'Graph Creation Criteria': 'Kryteria tworzenia wykresu'
+'Graph ID': 'Identyfikator wykresu'
+'Graph Match Rule': 'Zasada dopasowania wykresu'
+'Graph Template': 'Szablon wykresu'
+'Graph Template Name': 'Nazwa szablonu wykresu'
+'Graph Title': 'Tytuł wykresu'
+Graphs: Wykresy
+'Header Type': 'Typ nagłówka'
+Hostname: 'Nazwa hosta'
+ID: ID
+'Inherit Parent Sorting': 'Sortowanie odziedziczonej jednostki dominującej'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Nieprawidłowe filtry listy.'
+Item: Element
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'Logiczne działanie w celu połączenia reguł.'
+'Manual Ordering (No Sorting)': 'Ręczna kolejność (bez sortowania)'
+'Matching Devices': 'Dopasowane urządzenia'
+'Matching Objects': 'Dopasowywanie obiektów'
+'Matching Pattern': 'Wzór dopasowania'
+'Move Down': 'Przesuń w dół'
+'Move Up': 'Przesuń w górę'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Kolejność naturalna'
+Next: Następny
+'No': Nie
+'No Device Selection Criteria': 'Brak kryteriów wyboru urządzenia'
+'No Graph Creation Criteria': 'Brak kryteriów tworzenia wykresów'
+'No Items Found': 'Nie znaleziono Elementów'
+'No Tree Creation Criteria': 'Kryteria braku drzew'
+None: Brak
+'Not Up': 'Nie w górę'
+'Numeric Ordering': 'Kolejność numeryczna'
+'Object Selection Criteria': 'Kryteria wyboru obiektu'
+Operation: Operacja
+Operator: Operator
+Operator.: Operator.
+Order: Zamówienie
+Pattern: Wzór
+Previous: Poprzedni
+'Propagate Changes': 'Propagat Zmiany'
+Recovering: Odzyskiwanie
+'Replacement Pattern': 'Wzór zastępczy'
+'Resulting Branch': 'Oddział wynikowy'
+Rows: Wiersze
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'Nie znaleziono reguły.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Zapisz
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Szukaj
+Sequence: Sekwencja
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'Typ sortowania'
+Status: Status
+'The Field Name that shall be used for this Rule Item.': 'Nazwa pola, która ma być użyta dla niniejszego punktu Reguły.'
+'The Pattern to be matched against.': 'Wzór, który ma być dopasowany do siebie.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Ten formularz reguły wykresu wygasł. Otwórz regułę ponownie i użyj bieżącego formularza.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'Ten formularz reguły drzewa wygasł. Otwórz regułę ponownie i użyj bieżącego formularza.'
+'Tree Creation Criteria': 'Kryteria tworzenia drzew'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: Nieznany
+'Unknown: %field%': 'Unknown: %field%'
+Up: 'Do góry'
+'Yes': Tak
+'begins with': 'zaczyna się od'
+contains: zawiera
+'does not begin with': 'nie zaczyna się od'
+'does not contain': 'nie zawiera'
+'does not end with': 'nie kończy się na'
+'does not match regular expression': 'nie pasuje do wyrażenia regularnego'
+'ends with': 'kończy się'
+'is empty': 'jest pusty'
+'is greater than': 'jest większa niż'
+'is greater than or equal': 'jest większa lub równa'
+'is less than': 'jest mniejszy niż'
+'is less than or equal': 'jest mniejsza lub równa'
+'is not empty': 'nie jest pusty'
+'is not equal to': 'nie jest równy/a/e'
+'is not unknown': 'nie jest nieznany'
+'is unknown': 'jest nieznany'
+matches: dopasowania
+'matches regular expression': 'spełnia wyrażenie regularne'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

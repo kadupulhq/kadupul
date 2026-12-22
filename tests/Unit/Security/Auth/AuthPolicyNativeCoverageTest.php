@@ -495,21 +495,14 @@ final class AuthPolicyNativeCoverageTest extends TestCase
     {
         $state = $this->runPolicy(['operation' => 'management-bulk', 'resource' => $resource,
             'phase' => $phase, 'size' => 5000, 'hide_disabled' => 'on', 'config' => ['graph_auth_method' => 3]])['result'];
-        self::assertSame($phase === 'execute' ? 'execution' : 'confirmation', $state['stage']);
+        self::assertSame('policy', $state['stage']);
         self::assertSame(range(1001, 6000), $state['selection']);
         self::assertSame(0, $state['owner_queries']);
-        self::assertSame(array_fill(0, $phase === 'execute' ? 10 : 5, 1000), $state['eligibility_rows']);
-        self::assertLessThanOrEqual($resource === 'graph' ? 30 : 22, $state['queries']);
+        self::assertSame(array_fill(0, 5, 1000), $state['eligibility_rows']);
+        self::assertLessThanOrEqual($resource === 'graph' ? 20 : 15, $state['queries']);
         self::assertSame('preserved previous diagnostic', $state['error_restored']);
-        if ($phase === 'execute') {
-            $prefix = $resource === 'graph' ? 'graphs' : 'data_source';
-            self::assertSame([$prefix . '_action_execute', 'snmp', $prefix . '_action_bottom'], array_column($state['events'], 0));
-            foreach ($state['events'] as $event) self::assertSame(range(1001, 6000), $event[1]);
-            self::assertSame([], $state['title_ids']);
-        } else {
-            self::assertSame(range(1001, 6000), $state['title_ids']);
-            self::assertSame([], $state['events']);
-        }
+        self::assertSame([], $state['events']);
+        self::assertSame([], $state['title_ids']);
     }
 
     public static function managementMaximumCases(): array
@@ -526,16 +519,8 @@ final class AuthPolicyNativeCoverageTest extends TestCase
         self::assertSame($selection, $state['selection']);
         self::assertSame(0, $state['owner_queries']);
         self::assertSame('preserved previous diagnostic', $state['error_restored']);
-        if ($stage === 'denied') {
-            self::assertSame([], $state['title_ids']);
-            if ($resource === 'graph') {
-                self::assertSame(['message'], array_column($state['events'], 0));
-            } elseif (($scenario['generation_change'] ?? '') === 'once') {
-                self::assertSame([['snmp', false], ['data_source_action_bottom', false]], $state['events']);
-            } else {
-                self::assertSame([], $state['events']);
-            }
-        }
+        self::assertSame([], $state['events']);
+        self::assertSame([], $state['title_ids']);
         if (($scenario['size'] ?? 0) === 10001) {
             self::assertSame(0, $state['queries']);
             self::assertSame([], $state['eligibility_rows']);
@@ -556,29 +541,28 @@ final class AuthPolicyNativeCoverageTest extends TestCase
             foreach (['actor_disabled', 'actor_locked', 'read_failure'] as $failure) {
                 $cases[$resource . ' ' . $failure] = [$resource, [$failure => true], 'denied', null];
             }
-            foreach (['once', 'repeat'] as $change) {
-                $cases[$resource . ' generation ' . $change] = [$resource, ['generation_change' => $change], 'denied', null];
-            }
+            $cases[$resource . ' generation once'] = [$resource, ['generation_change' => 'once'], 'policy', []];
+            $cases[$resource . ' generation repeat'] = [$resource, ['generation_change' => 'repeat'], 'denied', null];
             $cases[$resource . ' late chunk failure'] = [$resource, ['size' => 1001, 'read_failure' => 2], 'denied', null];
-            $cases[$resource . ' owner handoff'] = [$resource, ['restricted' => true, 'owner_change_between_boundaries' => true], 'denied', null];
-            $cases[$resource . ' duplicate representation'] = [$resource, ['selection' => ['01001', 1002, '1001 ', 1001]], 'execution', ['01001', 1002, '1001 ', 1001]];
-            $cases[$resource . ' unassigned'] = [$resource, ['owners' => [1001 => 0]], 'execution', [1001, 1002, 1003, 1004]];
-            $cases[$resource . ' disabled presentation host'] = [$resource, ['hide_disabled' => 'on'], 'execution', [1001, 1002, 1003, 1004]];
-            $cases[$resource . ' no authentication'] = [$resource, ['auth_method' => 0, 'anonymous' => true], 'execution', [1001, 1002, 1003, 1004]];
+            $cases[$resource . ' duplicate representation'] = [$resource, ['selection' => ['01001', 1002, '1001 ', 1001]], 'policy', ['01001', 1002, '1001 ', 1001]];
+            $cases[$resource . ' unassigned'] = [$resource, ['owners' => [1001 => 0]], 'policy', [1001, 1002, 1003, 1004]];
+            $cases[$resource . ' disabled presentation host'] = [$resource, ['hide_disabled' => 'on'], 'policy', [1001, 1002, 1003, 1004]];
+            $cases[$resource . ' no authentication'] = [$resource, ['auth_method' => 0, 'anonymous' => true], 'policy', [1001, 1002, 1003, 1004]];
         }
         foreach ([['owners' => [1001 => 999]], ['owners' => [1001 => -1]], ['selection' => [1001, 9999]], ['selection' => [1001, -1, 0]]] as $index => $scenario) {
-            $cases['graph invalid ' . $index] = ['graph', $scenario, 'denied', null];
-            $cases['data invalid partial ' . $index] = ['data', $scenario, 'execution', $index < 2 ? [1002, 1003, 1004] : [1001]];
+            $expected = $index < 2 ? [1002, 1003, 1004] : [1001];
+            $cases['graph invalid ' . $index] = ['graph', $scenario, 'policy', $expected];
+            $cases['data invalid partial ' . $index] = ['data', $scenario, 'policy', $expected];
         }
         foreach (['decimal text' => '1001.0', 'exponent text' => '1.001e3', 'fractional float' => 1001.5] as $name => $value) {
-            $cases['graph malformed numeric ' . $name] = ['graph', ['selection' => [$value, 1002]], 'denied', null];
-            $cases['data malformed numeric ' . $name] = ['data', ['selection' => [$value, 1002]], 'execution', [1002]];
+            $cases['graph malformed numeric ' . $name] = ['graph', ['selection' => [$value, 1002]], 'policy', [1002]];
+            $cases['data malformed numeric ' . $name] = ['data', ['selection' => [$value, 1002]], 'policy', [1002]];
         }
-        $cases['graph integral float'] = ['graph', ['integral_float' => true], 'denied', null];
-        $cases['data integral float'] = ['data', ['integral_float' => true], 'execution', [1002, 1003, 1004]];
-        $cases['graph restricted mixed'] = ['graph', ['restricted' => true, 'owners' => [1001 => 201]], 'denied', null];
-        $cases['data restricted mixed'] = ['data', ['restricted' => true, 'owners' => [1001 => 201]], 'execution', [1002, 1003, 1004]];
-        $cases['data restricted confirmation'] = ['data', ['restricted' => true, 'owners' => [1001 => 201], 'phase' => 'confirmation'], 'confirmation', [1002, 1003, 1004]];
+        $cases['graph integral float'] = ['graph', ['integral_float' => true], 'policy', [1002, 1003, 1004]];
+        $cases['data integral float'] = ['data', ['integral_float' => true], 'policy', [1002, 1003, 1004]];
+        $cases['graph restricted mixed'] = ['graph', ['restricted' => true, 'owners' => [1001 => 201]], 'policy', [1002, 1003, 1004]];
+        $cases['data restricted mixed'] = ['data', ['restricted' => true, 'owners' => [1001 => 201]], 'policy', [1002, 1003, 1004]];
+        $cases['data restricted confirmation'] = ['data', ['restricted' => true, 'owners' => [1001 => 201], 'phase' => 'confirmation'], 'policy', [1002, 1003, 1004]];
         return $cases;
     }
 
@@ -627,83 +611,6 @@ final class AuthPolicyNativeCoverageTest extends TestCase
             'duplicate representation' => [['selection' => ['01001', 1002, '1001 ', 1001]], 'policy', ['01001', 1002, '1001 ', 1001]],
             'no authentication' => [['auth_method' => 0, 'anonymous' => true], 'policy', [1001, 1002, 1003, 1004]],
             'hidden disabled devices remain manageable' => [['hide_disabled' => 'on'], 'policy', [1001, 1002, 1003, 1004]],
-        ];
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('managementListCases')]
-    public function testManagementListsUseActualPolicyAndMatchingCountBeforeRendering(string $resource, array $scenario, array $ids, ?int $totalRows = null): void
-    {
-        $state = $this->runPolicy(array_merge(['operation' => 'management-list', 'resource' => $resource,
-            'config' => ['graph_auth_method' => 1]], $scenario));
-        self::assertTrue($state['completed']);
-        self::assertStringNotContainsString('Fatal error', $state['html']);
-        $document = new DOMDocument();
-        self::assertTrue($document->loadHTML($state['html'], LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET));
-        $xpath = new DOMXPath($document);
-        $actual = [];
-        foreach ($xpath->query('//input[starts-with(@name,"chk_")]') as $input) $actual[] = (int) substr($input->getAttribute('name'), 4);
-        self::assertSame($ids, $actual);
-        // Request normalization keeps positive client IDs; SQL separately scopes visibility.
-        $normalizedRequests = ['1001,1002,0,ordinary,1003' => '1001,1002,1003', '1002,0,ordinary' => '1002', '0,ordinary' => '0'];
-        $requested = $scenario['request']['local_graph_ids'] ?? '';
-        if (isset($normalizedRequests[$requested])) self::assertSame($normalizedRequests[$requested], $state['request']['local_graph_ids']);
-        foreach ($xpath->query('//*[@data-total]') as $total) self::assertSame($totalRows ?? count($ids), (int) $total->getAttribute('data-total'));
-        self::assertGreaterThan(0, $xpath->query('//*[@data-total]')->length);
-        self::assertStringNotContainsString('Denied record', $state['html']);
-        if ($scenario['deny_template'] ?? false) {
-            self::assertSame(in_array(1001, $ids, true), $state['admission']['graph1001']);
-            self::assertTrue($state['admission']['device101']);
-        }
-        $inventories = array_filter($state['queries'], static fn(string $sql): bool => str_contains($sql, 'SELECT h1.*'));
-        self::assertSame([], array_values($inventories));
-        if (($scenario['device_count'] ?? false) || ($scenario['custom_maximum'] ?? false)) {
-            self::assertLessThanOrEqual(50, count($state['queries']));
-            self::assertLessThanOrEqual(3, max(array_column($state['row_counts'], 'rows')));
-        }
-    }
-
-    public static function managementListCases(): array
-    {
-        return [
-            'graph permitted disabled and nondevice' => ['graph', [], [1001,1003]],
-            'data permitted disabled and nondevice' => ['data', [], [1001,1003]],
-            'graph hide-disabled management' => ['graph', ['hide_disabled' => 'on'], [1001,1003]],
-            'data hide-disabled management' => ['data', ['hide_disabled' => 'on'], [1001,1003]],
-            'graph permissive policy parity' => ['graph', ['deny_template' => true, 'config' => ['graph_auth_method' => 1]], [1001,1003,1004]],
-            'graph restrictive policy parity' => ['graph', ['deny_template' => true, 'config' => ['graph_auth_method' => 2]], [1003,1004]],
-            'graph device policy parity' => ['graph', ['deny_template' => true, 'config' => ['graph_auth_method' => 3]], [1001,1003,1004]],
-            'graph template policy parity' => ['graph', ['deny_template' => true, 'config' => ['graph_auth_method' => 4]], [1003,1004]],
-            'graph no admitted device or graph' => ['graph', ['empty_devices' => true], []],
-            'data no admitted device keeps nondevice' => ['data', ['empty_devices' => true], [1003]],
-            'graph explicit permitted device' => ['graph', ['request' => ['host_id' => 101]], [1001]],
-            'data explicit permitted device' => ['data', ['request' => ['host_id' => 101]], [1001]],
-            'graph explicit denied device' => ['graph', ['request' => ['host_id' => 201]], []],
-            'data explicit denied device' => ['data', ['request' => ['host_id' => 201]], []],
-            'graph explicit nondevice' => ['graph', ['request' => ['host_id' => 0]], [1003]],
-            'data explicit nondevice' => ['data', ['request' => ['host_id' => 0]], [1003]],
-            'graph custom missing owner remains excluded' => ['graph', ['orphan_graph' => true, 'request' => ['local_graph_ids' => '1001,1003,1005']], [1001,1003]],
-            'graph maximum inventory' => ['graph', ['device_count' => 20000], [1001,1003]],
-            'data maximum inventory' => ['data', ['device_count' => 20000], [1001,1003]],
-            'graph next page' => ['graph', ['request' => ['rows' => 1, 'page' => 2]], [1003], 2],
-            'data next page' => ['data', ['request' => ['rows' => 1, 'page' => 2]], [1003], 2],
-            'graph configured rows sentinel' => ['graph', ['request' => ['rows' => -1], 'config' => ['graph_auth_method' => 1, 'num_rows_table' => 20]], [1001,1003]],
-            'data configured rows sentinel' => ['data', ['request' => ['rows' => -1], 'config' => ['graph_auth_method' => 1, 'num_rows_table' => 20]], [1001,1003]],
-            'graph maximum custom repeated IDs' => ['graph', ['custom_maximum' => true, 'request' => ['local_graph_ids' => implode(',', array_fill(0, 5000, '01001'))]], [1001]],
-            'graph custom malformed numeric IDs' => ['graph', ['request' => ['local_graph_ids' => '1001.5,1e3,1003']], [1003]],
-            'graph custom permitted plus denied' => ['graph', ['request' => ['local_graph_ids' => '1001,1002,1003']], [1001,1003]],
-            'graph Any with ordinary name filter' => ['graph', ['request' => ['host_id' => -1, 'rfilter' => '^Allowed record$']], [1001]],
-            'graph permitted device with ordinary name filter' => ['graph', ['request' => ['host_id' => 101, 'rfilter' => '^Allowed record$']], [1001]],
-            'graph permitted device filter excludes nonmatching name' => ['graph', ['request' => ['host_id' => 101, 'rfilter' => '^Non-device record$']], []],
-            'graph denied device with ordinary name filter' => ['graph', ['request' => ['host_id' => 201, 'rfilter' => 'record$']], []],
-            'graph direct excluded host sentinel' => ['graph', ['request' => ['host_id' => -2]], []],
-            'graph excluded host sentinel with ordinary name filter' => ['graph', ['request' => ['host_id' => -2, 'rfilter' => 'record$']], []],
-            'graph None with ordinary name filter' => ['graph', ['request' => ['host_id' => 0, 'rfilter' => '^Non-device record$']], [1003]],
-            'graph custom mixed permitted denied zero and text IDs' => ['graph', ['request' => ['local_graph_ids' => '1001,1002,0,ordinary,1003']], [1001,1003]],
-            'graph custom denied-only projection remains empty' => ['graph', ['request' => ['local_graph_ids' => '1002,0,ordinary']], []],
-            'graph custom nonpositive and text IDs use zero fallback' => ['graph', ['request' => ['local_graph_ids' => '0,ordinary']], []],
-            'data defensive NULL read projection Any' => ['data', ['null_read_projection' => true], [1001,1003]],
-            'data defensive NULL read projection without permitted devices' => ['data', ['null_read_projection' => true, 'empty_devices' => true], [1003]],
-            'data defensive NULL read projection None' => ['data', ['null_read_projection' => true, 'request' => ['host_id' => 0]], [1003]],
         ];
     }
 
@@ -802,15 +709,6 @@ final class AuthPolicyNativeCoverageTest extends TestCase
                         $expectedControls = 10 + count(GraphDeviceChangeCoverageRegistration::SOURCES) + count(GraphDeviceChangeCoverageRegistration::MARKERS);
                         self::assertSame($expectedControls, NativeChildCoverageEvidence::verifyRejections($reports[0], $root, 'tests/Fixtures/auth-policy-native.php', json_encode($scenario, JSON_THROW_ON_ERROR), GraphDeviceChangeCoverageRegistration::SOURCES, GraphDeviceChangeCoverageRegistration::MARKERS, $hits, 'lib/rrd.php'));
                         self::$coverageEvidenceChecked['graph-device-change'] = true;
-                    }
-                    $coverage->merge($childCoverage);
-                } elseif ($scenario['operation'] === 'management-list') {
-                    require_once $root . '/tests/Helpers/ManagementListCoverageRegistration.php';
-                    $hits = ['lib/auth.php', $scenario['resource'] === 'graph' ? 'graphs.php' : 'data_sources.php'];
-                    $childCoverage = NativeChildCoverageEvidence::load($reports[0], $root, 'tests/Fixtures/auth-policy-native.php', json_encode($scenario, JSON_THROW_ON_ERROR), ManagementListCoverageRegistration::SOURCES, ManagementListCoverageRegistration::MARKERS, $hits);
-                    if (!isset(self::$coverageEvidenceChecked['management-list'])) {
-                        self::assertSame(52, NativeChildCoverageEvidence::verifyRejections($reports[0], $root, 'tests/Fixtures/auth-policy-native.php', json_encode($scenario, JSON_THROW_ON_ERROR), ManagementListCoverageRegistration::SOURCES, ManagementListCoverageRegistration::MARKERS, $hits, 'lib/rrd.php'));
-                        self::$coverageEvidenceChecked['management-list'] = true;
                     }
                     $coverage->merge($childCoverage);
                 } elseif ($scenario['operation'] === 'management-bulk') {

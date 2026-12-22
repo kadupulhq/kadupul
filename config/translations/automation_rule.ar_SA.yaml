@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "أفعال"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "إلغاء"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "إستمرار"
-"Create Graph Rule": "إنشاء قاعدة الرسم البياني"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "حذف"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "قاعدة مطابقة الجهاز"
-"Device Selection Criteria": "معايير اختيار الجهاز"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "حقل"
-"Field Name": "اسم الحقل"
-"Graph Creation Criteria": "معايير إنشاء الرسم البياني"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "اعلان"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "عملية منطقية للجمع بين القواعد."
-"Matching Pattern": "نمط المطابقة"
-"Move Down": "تحريك للأسفل"
-"Move Up": "تحرك للأعلى"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "لا توجد معايير اختيار الأجهزة"
-"No Graph Creation Criteria": "لا يوجد معايير إنشاء الرسم البياني"
-"None": "لا شيء"
-"Operation": "العملية"
-"Operator": "جراح"
-"Operator.": "مشغل."
-"Order": "طلب"
-"Pattern": "طراز، مثال، نموذج، غرار"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "لم يتم العثور على القاعدة."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "حفظ"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "تسلسل، تتابع، متوالية"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "اسم الحقل الذي يجب استخدامه في عنصر القاعدة هذا."
-"The Pattern to be matched against.": "النمط المراد مقارنته."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "يبدأ مع"
-"contains": "يحتوي"
-"does not begin with": "لا يبدأ"
-"does not contain": "لا يحتوي"
-"does not end with": "لا تنتهي ب"
-"does not match regular expression": "لا يتطابق مع التعبير العادي"
-"ends with": "ينتهي مع"
-"is empty": "فارغ"
-"is greater than": "أكبر من"
-"is greater than or equal": "أكبر من او يساوي"
-"is less than": "أقل من"
-"is less than or equal": "أصغر من او يساوي"
-"is not empty": "( غير فارغ)"
-"is not equal to": "لا يساوي"
-"is not unknown": "ليس غير معروف"
-"is unknown": "غير معروف"
-"matches": "المتوافقات"
-"matches regular expression": "يطابق التعبير العادي"
+'Access denied.': 'Access denied.'
+Actions: أفعال
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'الترتيب الأبجدي'
+Any: الجميع
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: إلغاء
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: إستمرار
+'Create Graph Rule': 'إنشاء قاعدة الرسم البياني'
+'Create Tree Rule (Device)': 'إنشاء قاعدة شجرة (جهاز)'
+'Create Tree Rule (Graph)': 'إنشاء قاعدة شجرة (رسم بياني)'
+'Created Trees': 'الأشجار التي تم إنشاؤها'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'مصادر البيانات'
+Default: الافتراضي
+Delete: حذف
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: الوصف
+Device: جهاز
+'Device Description': 'وصف الجهاز'
+'Device Match Rule': 'قاعدة مطابقة الجهاز'
+'Device Selection Criteria': 'معايير اختيار الجهاز'
+'Device Status': 'حالة الجهاز'
+'Device Template': 'قالب الجهاز'
+'Device Template Name': 'اسم قالب الجهاز'
+Disabled: معطل
+Down: Down
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'كائنات مؤهلة'
+Enabled: مفعل
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: وجود
+Field: حقل
+'Field Name': 'اسم الحقل'
+'Fixed String': 'سلسلة ثابتة'
+Go: أذهب
+'Graph Creation Criteria': 'معايير إنشاء الرسم البياني'
+'Graph ID': 'معرف الرسم البياني'
+'Graph Match Rule': 'قاعدة مطابقة الرسم البياني'
+'Graph Template': 'قالب الرسم البياني'
+'Graph Template Name': 'اسم قالب الرسم البياني'
+'Graph Title': 'عنوان الرسم البياني'
+Graphs: الرسوم
+'Header Type': 'نوع العنوان'
+Hostname: 'اسم الخادم'
+ID: المعرف
+'Inherit Parent Sorting': 'اكتساب الفرز الأم'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'مرشحات القائمة غير صالحة.'
+Item: اعلان
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'عملية منطقية للجمع بين القواعد.'
+'Manual Ordering (No Sorting)': 'الطلب اليدوي (بدون فرز)'
+'Matching Devices': 'أجهزة المطابقة'
+'Matching Objects': 'كائنات مطابقة'
+'Matching Pattern': 'نمط المطابقة'
+'Move Down': 'تحريك للأسفل'
+'Move Up': 'تحرك للأعلى'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'الترتيب الطبيعي'
+Next: التالي
+'No': لا
+'No Device Selection Criteria': 'لا توجد معايير اختيار الأجهزة'
+'No Graph Creation Criteria': 'لا يوجد معايير إنشاء الرسم البياني'
+'No Items Found': 'لم يتم العثور على عناصر'
+'No Tree Creation Criteria': 'لا توجد معايير إنشاء الشجرة'
+None: 'لا شيء'
+'Not Up': 'لا يصل'
+'Numeric Ordering': 'طلب رقمي'
+'Object Selection Criteria': 'معايير اختيار الكائن'
+Operation: العملية
+Operator: جراح
+Operator.: مشغل.
+Order: طلب
+Pattern: 'طراز، مثال، نموذج، غرار'
+Previous: السابق
+'Propagate Changes': 'نشر التغييرات'
+Recovering: يستردّ
+'Replacement Pattern': 'نمط الاستبدال'
+'Resulting Branch': 'الفرع الناشئ'
+Rows: الصفوف
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'لم يتم العثور على القاعدة.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: حفظ
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: بحث
+Sequence: 'تسلسل، تتابع، متوالية'
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'نوع الفرز'
+Status: الحالة
+'The Field Name that shall be used for this Rule Item.': 'اسم الحقل الذي يجب استخدامه في عنصر القاعدة هذا.'
+'The Pattern to be matched against.': 'النمط المراد مقارنته.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'انتهت صلاحية نموذج قاعدة الرسم البياني هذا. افتح القاعدة مرة أخرى واستخدم نموذجها الحالي.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'انتهت صلاحية نموذج قاعدة الشجرة هذا. افتح القاعدة مرة أخرى واستخدم نموذجها الحالي.'
+'Tree Creation Criteria': 'معايير إنشاء الشجرة'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: 'غير معروف'
+'Unknown: %field%': 'Unknown: %field%'
+Up: أعلى
+'Yes': نعم
+'begins with': 'يبدأ مع'
+contains: يحتوي
+'does not begin with': 'لا يبدأ'
+'does not contain': 'لا يحتوي'
+'does not end with': 'لا تنتهي ب'
+'does not match regular expression': 'لا يتطابق مع التعبير العادي'
+'ends with': 'ينتهي مع'
+'is empty': فارغ
+'is greater than': 'أكبر من'
+'is greater than or equal': 'أكبر من او يساوي'
+'is less than': 'أقل من'
+'is less than or equal': 'أصغر من او يساوي'
+'is not empty': '( غير فارغ)'
+'is not equal to': 'لا يساوي'
+'is not unknown': 'ليس غير معروف'
+'is unknown': 'غير معروف'
+matches: المتوافقات
+'matches regular expression': 'يطابق التعبير العادي'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

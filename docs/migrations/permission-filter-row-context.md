@@ -1,5 +1,8 @@
 # Explicit row choices for legacy permission filters
 
+Historical record: the renderer, `PermissionFilter`, and the legacy edit pages
+described here were removed when the user and group pages moved to Symfony.
+
 The shared permission filter renderer now receives its row-choice catalog as an
 argument. Its `global $item_rows` declaration is removed. The existing bootstrap
 catalog is passed from the user/group edit dispatchers through the permission

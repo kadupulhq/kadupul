@@ -1,0 +1,278 @@
+{#
+SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-2.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'user_group' %}
+{% block title %}{{ state.id == 0 ? 'User Group Management [new]'|trans : 'User Group Management [edit: %name%]'|trans({'%name%': state.name}) }}{% endblock %}
+{% block body %}
+<h1>{{ state.id == 0 ? 'User Group Management [new]'|trans : 'User Group Management [edit: %name%]'|trans({'%name%': state.name}) }}</h1>
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+<p><a href="{{ path('admin_user_groups') }}">{{ 'Back to User Groups'|trans }}</a></p>
+
+{% if state.id > 0 %}
+{% set tabs = {
+    general: 'General'|trans,
+    members: 'Members'|trans,
+    realms: 'Permissions'|trans,
+    permsg: 'Graph Perms'|trans,
+    permsd: 'Device Perms'|trans,
+    permste: 'Template Perms'|trans,
+    permstr: 'Tree Perms'|trans,
+    settings: 'Group Settings'|trans
+} %}
+<nav aria-label="{{ 'User Group Editor Tabs'|trans }}">
+    <ul class="tabs">
+        {% for tabKey, tabLabel in tabs %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template with enum-validated tab key. #}
+            <li><a href="{{ path('user_group_edit', {id: state.id, tab: tabKey}) }}"{% if tabKey == state.current_tab %} aria-current="page"{% endif %}>{{ tabLabel }}</a></li>
+        {% endfor %}
+    </ul>
+</nav>
+{% endif %}
+
+{% if saved %}
+{{ include('identity_access/_status.html.twig', {message: 'User Group saved.'|trans}, with_context = false) }}
+{% endif %}
+{% if error_message is not null %}
+<div class="messageBox error" role="alert">{{ error_message }}</div>
+{% endif %}
+
+{% if state.current_tab == 'general' %}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+<form method="post" action="{{ state.id == 0 ? path('user_group_create') : path('user_group_edit', {id: state.id}) }}" autocomplete="off" novalidate>
+    <input type="hidden" name="_token" value="{{ state.id == 0 ? csrf_token('user_group_create') : csrf_token('user_group_edit') }}">
+    <input type="hidden" name="revision" value="{{ state.revision }}">
+
+    <section class="cactiTable">
+        <div class="cactiTableTitle">{{ 'General Group Options'|trans }}</div>
+        <div class="formRow">
+            <label for="group-name">{{ 'Group Name'|trans }}</label>
+            <input type="text" id="group-name" name="name" value="{{ form_values.name }}" maxlength="20" required{% if invalid_field == 'name' %} aria-invalid="true"{% endif %}>
+        </div>
+        <div class="formRow">
+            <label for="group-description">{{ 'Group Description'|trans }}</label>
+            <input type="text" id="group-description" name="description" value="{{ form_values.description }}" maxlength="255"{% if invalid_field == 'description' %} aria-invalid="true"{% endif %}>
+        </div>
+        <div class="formRow">
+            <input type="checkbox" id="group-enabled" name="enabled" value="on"{% if form_values.enabled %} checked{% endif %}>
+            <label for="group-enabled">{{ 'Enabled'|trans }}</label>
+        </div>
+        <div class="formRow">
+            <input type="checkbox" id="group-graph-settings" name="graph_settings" value="on"{% if form_values.graph_settings %} checked{% endif %}>
+            <label for="group-graph-settings">{{ 'Allow Users of this Group to keep custom User Settings'|trans }}</label>
+        </div>
+        <div class="formRow">
+            <label for="group-show-tree">{{ 'Tree Rights'|trans }}</label>
+            <select id="group-show-tree" name="show_tree">
+                <option value="1"{% if form_values.show_tree == '1' %} selected{% endif %}>{{ 'Defer to the User Setting'|trans }}</option>
+                <option value="2"{% if form_values.show_tree == '2' %} selected{% endif %}>{{ 'Grant Access'|trans }}</option>
+                <option value="3"{% if form_values.show_tree == '3' %} selected{% endif %}>{{ 'Restrict Access'|trans }}</option>
+            </select>
+        </div>
+        <div class="formRow">
+            <label for="group-show-list">{{ 'Graph List Rights'|trans }}</label>
+            <select id="group-show-list" name="show_list">
+                <option value="1"{% if form_values.show_list == '1' %} selected{% endif %}>{{ 'Defer to the User Setting'|trans }}</option>
+                <option value="2"{% if form_values.show_list == '2' %} selected{% endif %}>{{ 'Grant Access'|trans }}</option>
+                <option value="3"{% if form_values.show_list == '3' %} selected{% endif %}>{{ 'Restrict Access'|trans }}</option>
+            </select>
+        </div>
+        <div class="formRow">
+            <label for="group-show-preview">{{ 'Graph Preview Rights'|trans }}</label>
+            <select id="group-show-preview" name="show_preview">
+                <option value="1"{% if form_values.show_preview == '1' %} selected{% endif %}>{{ 'Defer to the User Setting'|trans }}</option>
+                <option value="2"{% if form_values.show_preview == '2' %} selected{% endif %}>{{ 'Grant Access'|trans }}</option>
+                <option value="3"{% if form_values.show_preview == '3' %} selected{% endif %}>{{ 'Restrict Access'|trans }}</option>
+            </select>
+        </div>
+        <div class="formRow">
+            <label for="group-login-opts">{{ 'Login Options'|trans }}</label>
+            <select id="group-login-opts" name="login_opts">
+                <option value="4"{% if form_values.login_opts == 4 %} selected{% endif %}>{{ 'Defer to the User Setting'|trans }}</option>
+                <option value="1"{% if form_values.login_opts == 1 %} selected{% endif %}>{{ 'Show the Page that the User pointed their browser to'|trans }}</option>
+                <option value="2"{% if form_values.login_opts == 2 %} selected{% endif %}>{{ 'Show the Console'|trans }}</option>
+                <option value="3"{% if form_values.login_opts == 3 %} selected{% endif %}>{{ 'Show the default Graph Screen'|trans }}</option>
+            </select>
+        </div>
+    </section>
+
+    <div class="saveRow">
+        <button type="submit">{{ state.id == 0 ? 'Create'|trans : 'Save'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+        <a href="{{ path('admin_user_groups') }}">{{ 'Cancel'|trans }}</a>
+    </div>
+</form>
+
+{% elseif state.current_tab == 'realms' %}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+<form method="post" action="{{ path('user_group_permissions', {id: state.id}) }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('user_group_perms') }}">
+    <input type="hidden" name="revision" value="{{ state.revision }}">
+    <input type="hidden" name="section" value="realms">
+    <input type="hidden" name="tab" value="realms">
+
+    {% for roleSection in state.realm_sections %}
+    <section class="cactiTable">
+        <div class="cactiTableTitle">{{ roleSection.title }}</div>
+        {% for realm in roleSection.items %}
+        <div class="formRow">
+            <input type="checkbox" id="group-realm-{{ realm.id }}" name="realms[]" value="{{ realm.id }}"{% if realm.checked %} checked{% endif %}>
+            <label for="group-realm-{{ realm.id }}">{{ realm.label }}</label>
+        </div>
+        {% endfor %}
+    </section>
+    {% endfor %}
+
+    <div class="saveRow">
+        <button type="submit">{{ 'Save Permissions'|trans }}</button>
+    </div>
+</form>
+
+{% elseif state.current_tab == 'settings' %}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+<form method="post" action="{{ path('user_group_permissions', {id: state.id}) }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('user_group_perms') }}">
+    <input type="hidden" name="revision" value="{{ state.revision }}">
+    <input type="hidden" name="section" value="settings">
+    <input type="hidden" name="tab" value="settings">
+
+    {% for section in state.setting_sections %}
+    <section class="cactiTable">
+        <div class="cactiTableTitle">{{ section.title }}</div>
+        {% for field in section.fields %}
+            {% set fid = 'group-setting-' ~ field.name %}
+            <div class="formRow">
+                {% if field.kind == 'checkbox' %}
+                    <input type="checkbox" id="{{ fid }}" name="settings[{{ field.name }}]" value="on"{% if field.value == 'on' %} checked{% endif %}>
+                    <label for="{{ fid }}">{{ field.label }}</label>
+                {% elseif field.kind == 'checkbox_group' %}
+                    <fieldset>
+                        <legend>{{ field.label }}</legend>
+                        {% for item in field.items %}
+                            {% set itemId = 'group-setting-' ~ item.name %}
+                            <input type="checkbox" id="{{ itemId }}" name="settings[{{ item.name }}]" value="on"{% if item.checked %} checked{% endif %}>
+                            <label for="{{ itemId }}">{{ item.label }}</label>
+                        {% endfor %}
+                    </fieldset>
+                {% elseif field.kind == 'select' %}
+                    <label for="{{ fid }}">{{ field.label }}</label>
+                    <select id="{{ fid }}" name="settings[{{ field.name }}]">
+                        {% for ck, cv in field.choices %}
+                            <option value="{{ ck }}"{% if ck == field.value %} selected{% endif %}>{{ cv }}</option>
+                        {% endfor %}
+                    </select>
+                {% else %}
+                    <label for="{{ fid }}">{{ field.label }}</label>
+                    <input type="text" id="{{ fid }}" name="settings[{{ field.name }}]" value="{{ field.value }}" maxlength="{{ field.max_length }}">
+                {% endif %}
+            </div>
+        {% endfor %}
+    </section>
+    {% endfor %}
+
+    <div class="saveRow">
+        <button type="submit">{{ 'Save Group Settings'|trans }}</button>
+    </div>
+</form>
+
+{% else %}
+    {% set permKind = {members: 'members', permsg: 'graphs', permsd: 'devices', permste: 'templates', permstr: 'trees'}[state.current_tab] %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <form method="get" action="{{ path('user_group_edit', {id: state.id}) }}" class="filterTable">
+        <input type="hidden" name="tab" value="{{ state.current_tab }}">
+        <label for="group-perm-filter">{{ 'Search'|trans }}</label>
+        <input type="text" id="group-perm-filter" name="filter" value="{{ filters.filter }}" maxlength="255">
+        <label for="group-perm-associated">
+            <input type="checkbox" id="group-perm-associated" name="associated" value="true"{% if filters.associated == 'true' %} checked{% endif %}>
+            {{ state.current_tab == 'members' ? 'Only Show Members'|trans : 'Only Show Exceptions'|trans }}
+        </label>
+        <button type="submit">{{ 'Go'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+        <a href="{{ path('user_group_edit', {id: state.id, tab: state.current_tab}) }}">{{ 'Clear'|trans }}</a>
+    </form>
+
+    {% if state.policy_column != '' %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <form method="post" action="{{ path('user_group_permissions', {id: state.id}) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('user_group_perms') }}">
+        <input type="hidden" name="revision" value="{{ state.revision }}">
+        <input type="hidden" name="section" value="policy">
+        <input type="hidden" name="tab" value="{{ state.current_tab }}">
+        <input type="hidden" name="policy_column" value="{{ state.policy_column }}">
+        <label for="group-default-policy">{{ 'Default Policy'|trans }}</label>
+        <select id="group-default-policy" name="policy_value">
+            <option value="1"{% if state.policy_value == 1 %} selected{% endif %}>{{ 'Allow'|trans }}</option>
+            <option value="2"{% if state.policy_value == 2 %} selected{% endif %}>{{ 'Deny'|trans }}</option>
+        </select>
+        <button type="submit">{{ 'Update Policy'|trans }}</button>
+    </form>
+    {% endif %}
+
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <form method="post" action="{{ path('user_group_permissions', {id: state.id}) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('user_group_perms') }}">
+        <input type="hidden" name="revision" value="{{ state.revision }}">
+        <input type="hidden" name="section" value="items">
+        <input type="hidden" name="tab" value="{{ state.current_tab }}">
+        <input type="hidden" name="perm_kind" value="{{ permKind }}">
+
+        <table class="cactiTable">
+            <thead>
+                <tr>
+                    <th scope="col">{{ 'Select'|trans }}</th>
+                    <th scope="col">{{ 'Name'|trans }}</th>
+                    <th scope="col">{{ 'ID'|trans }}</th>
+                    <th scope="col">{{ 'Details'|trans }}</th>
+                    <th scope="col">{{ 'Effective Access'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in state.permission_items %}
+                <tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
+                    <td><input type="checkbox" name="item_ids[]" value="{{ item.id }}" aria-label="{{ 'Select %name%'|trans({'%name%': item.name}) }}"></td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.detail }}</td>
+                    <td>{% if item.reason|default('') != '' %}<details><summary>{{ item.effective }}</summary>{{ item.reason }}</details>{% else %}{{ item.effective }}{% endif %}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5">{{ 'No matching records found.'|trans }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if filters.page > 1 or state.has_next_items %}
+        <nav aria-label="{{ 'Pagination'|trans }}">
+            {% if filters.page > 1 %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+                <a href="{{ path('user_group_edit', {id: state.id, tab: state.current_tab, filter: filters.filter, associated: filters.associated, page: filters.page - 1}) }}">{{ 'Previous'|trans }}</a>
+            {% endif %}
+            <span>{{ 'Page %page%'|trans({'%page%': filters.page}) }}</span>
+            {% if state.has_next_items %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+                <a href="{{ path('user_group_edit', {id: state.id, tab: state.current_tab, filter: filters.filter, associated: filters.associated, page: filters.page + 1}) }}">{{ 'Next'|trans }}</a>
+            {% endif %}
+        </nav>
+        {% endif %}
+
+        <div class="saveRow">
+            <label for="group-perm-operation">{{ 'Action'|trans }}</label>
+            <select id="group-perm-operation" name="operation">
+                {% if state.current_tab == 'members' %}
+                    <option value="add">{{ 'Add Member'|trans }}</option>
+                    <option value="remove">{{ 'Remove Member'|trans }}</option>
+                {% elseif state.policy_value == 1 %}
+                    <option value="add">{{ 'Revoke Access'|trans }}</option>
+                    <option value="remove">{{ 'Grant Access'|trans }}</option>
+                {% else %}
+                    <option value="add">{{ 'Grant Access'|trans }}</option>
+                    <option value="remove">{{ 'Revoke Access'|trans }}</option>
+                {% endif %}
+            </select>
+            <button type="submit">{{ 'Apply'|trans }}</button>
+        </div>
+    </form>
+{% endif %}
+{% endblock %}

@@ -147,3 +147,100 @@ function graph_item_editor_save_fields(array $item, mixed $graph_type_id): array
 
     return $fields;
 }
+
+/**
+ * Persist a concrete graph item through the shared validation rules. A legend is saved
+ * as several items.
+ *
+ * @return list<int> the saved items, with 0 for one the database refused
+ */
+function graph_item_editor_save_local(): array
+{
+    global $graph_item_types;
+
+    $associations = graph_item_editor_require_scope('graph_template_item_id', false);
+    get_filter_request_var('sequence');
+    get_filter_request_var('graph_type_id');
+    get_filter_request_var('local_graph_id');
+    get_filter_request_var('graph_template_item_id');
+    get_filter_request_var('graph_template_id');
+    get_filter_request_var('local_graph_template_item_id');
+
+    $typeName = $graph_item_types[get_nfilter_request_var('graph_type_id')] ?? '';
+    $items = graph_item_editor_legend_items((string) $typeName, $typeName !== 'LEGEND');
+    $sequence = get_nfilter_request_var('sequence');
+    $saved = array();
+
+    foreach ($items as $item) {
+        if (empty($sequence)) {
+            $sequence = get_sequence($sequence, 'sequence', 'graph_templates_item', array('local_graph_id' => get_nfilter_request_var('local_graph_id')));
+        }
+        $save = array();
+        $save['id']                           = get_nfilter_request_var('graph_template_item_id');
+        $save['graph_template_id']            = (int) $associations['graph_template_id'];
+        $save['local_graph_template_item_id'] = (int) $associations['local_graph_template_item_id'];
+        $save['local_graph_id']               = get_nfilter_request_var('local_graph_id');
+        $save['task_item_id']                 = form_input_validate(get_nfilter_request_var('task_item_id'), 'task_item_id', '^[0-9]+$', true, 3);
+        $save['color_id']                     = form_input_validate((isset($item['color_id']) ? $item['color_id'] : get_nfilter_request_var('color_id')), 'color_id', '^[0-9]+$', true, 3);
+
+        $save = array_merge($save, graph_item_editor_rrd_fields(isset($item['alpha']) ? $item['alpha'] : get_nfilter_request_var('alpha')));
+        $save['graph_type_id'] = form_input_validate((isset($item['graph_type_id']) ? $item['graph_type_id'] : get_nfilter_request_var('graph_type_id')), 'graph_type_id', '^[0-9]+$', true, 3);
+
+        $save = array_merge($save, graph_item_editor_save_fields($item, $save['graph_type_id']));
+        $save['sequence'] = $sequence;
+
+        if (!is_error_message()) {
+            $graph_template_item_id = (int) sql_save($save, 'graph_templates_item');
+            $saved[] = $graph_template_item_id;
+
+            if ($graph_template_item_id) {
+                raise_message(1);
+            } else {
+                raise_message(2);
+            }
+        }
+
+        $sequence = 0;
+    }
+
+    return $saved;
+}
+
+/** Reorder a concrete graph item or its item group within its owning graph. */
+function graph_item_editor_move_local(string $direction): void
+{
+    global $graph_item_types;
+    graph_item_editor_require_scope('id', true);
+    get_filter_request_var('id');
+    get_filter_request_var('local_graph_id');
+
+    $id = get_request_var('id');
+    $localGraphId = get_request_var('local_graph_id');
+    $arr = get_graph_group($id);
+    $peerDirection = $direction === 'up' ? 'previous' : 'next';
+    $peerId = get_graph_parent($id, $peerDirection);
+
+    if (!empty($peerId) && isset($arr[$id])) {
+        move_graph_group($id, $arr, $peerId, $peerDirection);
+        return;
+    }
+
+    $typeId = db_fetch_cell_prepared('SELECT graph_type_id FROM graph_templates_item WHERE id = ?', array($id));
+    $typeName = (string) ($graph_item_types[$typeId] ?? '');
+    if (preg_match('/(GPRINT|VRULE|HRULE|COMMENT)/', $typeName)) {
+        if ($direction === 'up') {
+            move_item_up('graph_templates_item', $id, array('local_graph_id' => $localGraphId));
+        } else {
+            move_item_down('graph_templates_item', $id, array('local_graph_id' => $localGraphId));
+        }
+    }
+}
+
+/** Remove a concrete graph item within its authorized owning graph. */
+function graph_item_editor_remove_local(): void
+{
+    graph_item_editor_require_scope('id', true);
+    get_filter_request_var('id');
+
+    db_execute_prepared('DELETE FROM graph_templates_item WHERE id = ? AND local_graph_id = ?', array(get_request_var('id'), get_request_var('local_graph_id')));
+}

@@ -1,0 +1,173 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'data_source' %}
+{% block title %}{{ (state.id > 0 ? 'Edit Data Source' : 'Add Data Source')|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+    <p><a href="{{ path('data_source_list') }}">{{ 'Back to Data Sources'|trans }}</a></p>
+    <h1>{{ state.id > 0 ? 'Data Template Selection [edit: %name%]'|trans({'%name%': state.title}) : 'Data Template Selection [new]'|trans }}</h1>
+
+    {% if saved == '1' %}
+        <p><output>{{ 'Record Updated'|trans }}</output></p>
+    {% elseif saved == 'unchanged' %}
+        <p><output>{{ 'No changes were necessary.'|trans }}</output></p>
+    {% endif %}
+
+    {% if state.id > 0 %}
+        <nav aria-label="{{ 'Data Source Links'|trans }}">
+            <ul>
+                <li>
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer parameters. #}
+                    <a href="{{ path('data_source_edit', {id: state.id, debug: debug ? '0' : '1'}) }}">
+                        {{ (debug ? 'Turn Off Data Source Debug Mode.' : 'Turn On Data Source Debug Mode.')|trans }}
+                    </a>
+                </li>
+                <li>
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer parameters. #}
+                    <a href="{{ path('data_source_edit', {id: state.id, info: info ? '0' : '1'}) }}">
+                        {{ (info ? 'Turn Off Data Source Info Mode.' : 'Turn On Data Source Info Mode.')|trans }}
+                    </a>
+                </li>
+                {% for graph in state.relatedGraphs %}
+                    <li>
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+                        <a href="{{ path('graph_edit', {id: graph.id}) }}">{{ "Edit Graph: '%name%'."|trans({'%name%': graph.title}) }}</a>
+                    </li>
+                {% endfor %}
+                {% if state.hostId > 0 %}
+                    <li>
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Validated installation_path() with integer host id. #}
+                        <a href="{{ installation_path('host.php?action=edit&id=' ~ state.hostId) }}">{{ 'Edit Device.'|trans }}</a>
+                    </li>
+                {% endif %}
+                {% if state.dataTemplateId > 0 %}
+                    <li>
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+                        <a href="{{ path('data_template_edit', {id: state.dataTemplateId}) }}">{{ 'Edit Data Template.'|trans }}</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+        <form method="post" action="{{ path('data_source_toggle', {id: state.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('data_source_toggle') }}">
+            <input type="hidden" name="revision" value="{{ state.revision }}">
+            <input type="hidden" name="enable" value="{{ state.active ? '0' : '1' }}">
+            <button type="submit">{{ (state.active ? 'Disable Data Source.' : 'Enable Data Source.')|trans }}</button>
+        </form>
+    {% endif %}
+
+    {% if state.id > 0 and state.dataTemplateId == 0 %}
+        <section>
+            <h2>{{ 'Data Source Items'|trans }}</h2>
+            {% if state.rrdItems|length > 1 %}
+                <ul>
+                    {% for rrd in state.rrdItems %}
+                        <li>
+                            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
+                            <a href="{{ path('data_source_edit', {id: state.id, view_rrd: rrd.id}) }}"{% if rrd.id == state.viewRrd %} aria-current="page"{% endif %}>{{ rrd.name }}</a>
+                            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
+                            <form method="post" action="{{ path('data_source_rrd_remove', {id: state.id, rrdId: rrd.id}) }}" style="display:inline">
+                                <input type="hidden" name="_token" value="{{ csrf_token('data_source_rrd_remove') }}">
+                                <input type="hidden" name="revision" value="{{ state.revision }}">
+                                <button type="submit">{{ 'Delete Item'|trans }}</button>
+                            </form>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+            <form method="post" action="{{ path('data_source_rrd_add', {id: state.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('data_source_rrd_add') }}">
+                <input type="hidden" name="revision" value="{{ state.revision }}">
+                <button type="submit">{{ 'New Data Source Item'|trans }}</button>
+            </form>
+        </section>
+    {% endif %}
+
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        <fieldset>
+            <legend>{{ 'Data Template Selection'|trans }}</legend>
+            {{ form_row(form.data_template_id) }}
+            {{ form_row(form.host_id) }}
+        </fieldset>
+
+        {% if state.editableSourceFields is not empty %}
+            <fieldset>
+                <legend>{{ (state.dataTemplateId > 0 ? 'Supplemental Data Template Data' : 'Data Source')|trans }}</legend>
+                {% for field, editable in state.editableSourceFields %}
+                    {% if editable and attribute(form, 'ds_' ~ field) is defined %}
+                        {{ form_row(attribute(form, 'ds_' ~ field)) }}
+                    {% endif %}
+                {% endfor %}
+            </fieldset>
+        {% endif %}
+
+        {% for rrd in state.visibleRrdItems %}
+            {% set hasRrdField = false %}
+            {% for field, editable in rrd.editable %}
+                {% if editable %}
+                    {% set hasRrdField = true %}
+                {% endif %}
+            {% endfor %}
+            {% if hasRrdField %}
+                <fieldset>
+                    <legend>{{ 'Data Source Item [%name%]'|trans({'%name%': rrd.name}) }}</legend>
+                    {% for field, editable in rrd.editable %}
+                        {% set fieldKey = 'rrd_' ~ rrd.id ~ '_' ~ field %}
+                        {% if editable and attribute(form, fieldKey) is defined %}
+                            {{ form_row(attribute(form, fieldKey)) }}
+                        {% endif %}
+                    {% endfor %}
+                </fieldset>
+            {% endif %}
+        {% endfor %}
+
+        {% if state.customFields is not empty %}
+            <fieldset>
+                <legend>{{ 'Custom Data'|trans }}</legend>
+                {% for cf in state.customFields %}
+                    {% set customKey = 'custom_' ~ cf.id %}
+                    {% if cf.editable and attribute(form, customKey) is defined %}
+                        {{ form_row(attribute(form, customKey)) }}
+                        {% if cf.secret and cf.has_stored_value %}
+                            <p><small>{{ 'Leave blank to keep the stored credential.'|trans }}</small></p>
+                        {% endif %}
+                    {% elseif cf.host_derived %}
+                        <p><strong>{{ cf.name }}</strong>: {{ '(From Device: %host%)'|trans({'%host%': cf.host_label}) }}</p>
+                    {% else %}
+                        <p><strong>{{ cf.name }}</strong>: {{ cf.value ?: ('(From Data Template)'|trans) }}</p>
+                    {% endif %}
+                {% endfor %}
+            </fieldset>
+        {% endif %}
+
+        {{ form_widget(form.revision) }}
+        <p>
+            <button type="submit">{{ (state.id > 0 ? 'Save' : 'Create')|trans }}</button>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+            <a href="{{ path('data_source_list') }}">{{ 'Cancel'|trans }}</a>
+        </p>
+    {{ form_end(form) }}
+
+    {% if debug and state.debugOutput is not null %}
+        <section>
+            <h2>{{ 'Data Source Debug'|trans }}</h2>
+            <pre>{{ state.debugOutput }}</pre>
+        </section>
+    {% endif %}
+
+    {% if info and state.infoOutput is not null %}
+        <section>
+            <h2>{{ 'Data Source Info'|trans }}</h2>
+            <pre>{{ state.infoOutput }}</pre>
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

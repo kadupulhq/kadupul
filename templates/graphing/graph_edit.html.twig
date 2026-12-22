@@ -1,0 +1,193 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'graph' %}
+{% block title %}{{ (state.id > 0 ? 'Edit Graph' : 'Add Graph')|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+    <p><a href="{{ path('graph_list') }}">{{ 'Back to Graphs'|trans }}</a></p>
+    <h1>{{ state.id > 0 ? 'Graph [edit: %name%]'|trans({'%name%': state.title}) : 'Graph [new]'|trans }}</h1>
+
+    {% if saved == '1' or saved == 'item' %}
+        <p><output>{{ 'Record Updated'|trans }}</output></p>
+    {% elseif saved == 'unchanged' %}
+        <p><output>{{ 'No changes were necessary.'|trans }}</output></p>
+    {% endif %}
+
+    {% if state.id > 0 %}
+        <nav aria-label="{{ 'Graph Links'|trans }}">
+            <ul>
+                <li>
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer parameters. #}
+                    <a href="{{ path('graph_edit', {id: state.id, debug: debug ? '0' : '1'}|merge(lock)) }}">
+                        {{ (debug ? 'Turn Off Graph Debug Mode.' : 'Turn On Graph Debug Mode.')|trans }}
+                    </a>
+                </li>
+                {% if state.graphTemplateId > 0 %}
+                    <li>
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+                        <a href="{{ path('graph_template_edit', {id: state.graphTemplateId}) }}">{{ 'Edit Graph Template.'|trans }}</a>
+                    </li>
+                {% endif %}
+                {% if state.hostId > 0 %}
+                    <li>
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Validated installation_path() with integer host id. #}
+                        <a href="{{ installation_path('host.php?action=edit&id=' ~ state.hostId) }}">{{ 'Edit Device.'|trans }}</a>
+                    </li>
+                {% endif %}
+                {% for ds in state.relatedDataSources %}
+                    <li>
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+                        <a href="{{ path('data_source_edit', {id: ds.id}) }}">{{ "Edit Data Source: '%name%'."|trans({'%name%': ds.name}) }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+
+        {% if state.graphTemplateId > 0 %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+            <form method="post" action="{{ path('graph_lock', {id: state.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('graph_lock') }}">
+                <input type="hidden" name="locked" value="{{ state.locked ? '0' : '1' }}">
+                <button type="submit">{{ (state.locked ? 'Unlock Graph' : 'Lock Graph')|trans }}</button>
+            </form>
+        {% endif %}
+    {% endif %}
+
+    {% if state.id > 0 and state.graphTemplateId == 0 %}
+        <section>
+            <h2>{{ 'Graph Items'|trans }}</h2>
+            {% if not state.locked %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
+                <p><a href="{{ path('graph_item_create', state.hostId > 0 ? {id: state.id, host_id: state.hostId} : {id: state.id}) }}">{{ 'Add Graph Item'|trans }}</a></p>
+            {% endif %}
+            {% if state.items is empty %}
+                <p>{{ 'No Graph Items'|trans }}</p>
+            {% else %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">{{ 'Item'|trans }}</th>
+                            <th scope="col">{{ 'Data Source'|trans }}</th>
+                            <th scope="col">{{ 'Graph Item Type'|trans }}</th>
+                            <th scope="col">{{ 'CF Type'|trans }}</th>
+                            <th scope="col">{{ 'Item Color'|trans }}</th>
+                            <th scope="col">{{ 'Actions'|trans }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in state.items %}
+                            <tr>
+                                <td>
+                                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
+                                    <a href="{{ path('graph_item_edit', {id: state.id, item: item.id}) }}">{{ 'Item # %seq%'|trans({'%seq%': item.sequence}) }}</a>
+                                </td>
+                                <td>{{ item.data_source }}</td>
+                                <td>{{ item.type }}{% if item.text_format %} ({{ item.text_format }}){% endif %}{% if item.hard_return %} <strong>{{ '<HR>'|trans }}</strong>{% endif %}</td>
+                                <td>{{ item.cf }}</td>
+                                <td>{{ item.color_hex ? '#' ~ item.color_hex : '' }}</td>
+                                <td>
+                                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
+                                    <form method="post" action="{{ path('graph_item_move', {id: state.id, item: item.id, direction: 'up'}) }}" style="display:inline">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('graph_item_move') }}">
+                                        <input type="hidden" name="revision" value="{{ state.revision }}">
+                                        <button type="submit">{{ 'Move Up'|trans }}</button>
+                                    </form>
+                                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
+                                    <form method="post" action="{{ path('graph_item_move', {id: state.id, item: item.id, direction: 'down'}) }}" style="display:inline">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('graph_item_move') }}">
+                                        <input type="hidden" name="revision" value="{{ state.revision }}">
+                                        <button type="submit">{{ 'Move Down'|trans }}</button>
+                                    </form>
+                                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
+                                    <form method="post" action="{{ path('graph_item_remove', {id: state.id, item: item.id}) }}" style="display:inline">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('graph_item_remove') }}">
+                                        <input type="hidden" name="revision" value="{{ state.revision }}">
+                                        <button type="submit">{{ 'Delete Item'|trans }}</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        </section>
+    {% endif %}
+
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        <fieldset>
+            <legend>{{ 'Graph Template Selection'|trans }}</legend>
+            {% if form.template_spec is defined %}
+                {{ form_row(form.template_spec) }}
+            {% else %}
+                <p><strong>{{ 'Selected Graph Template'|trans }}</strong>: {{ state.graphTemplateName ?: ('None'|trans) }}</p>
+            {% endif %}
+            {% if form.host_id is defined %}
+                {{ form_row(form.host_id) }}
+            {% else %}
+                <p><strong>{{ 'Device'|trans }}</strong>: {{ state.multiDevice ? ('Multiple Devices'|trans) : state.hostLabel }}</p>
+            {% endif %}
+        </fieldset>
+
+        {% if state.inputFields is not empty %}
+            <fieldset>
+                <legend>{{ 'Graph Item Fields'|trans }}</legend>
+                {% for inf in state.inputFields %}
+                    {% set inputKey = 'inp_' ~ inf.id %}
+                    {% if attribute(form, inputKey) is defined %}
+                        {{ form_row(attribute(form, inputKey)) }}
+                    {% endif %}
+                {% endfor %}
+            </fieldset>
+        {% endif %}
+
+        {% set hasEditableGraphField = false %}
+        {% for field, editable in state.editableGraphFields %}
+            {% if editable %}
+                {% set hasEditableGraphField = true %}
+            {% endif %}
+        {% endfor %}
+        {% if hasEditableGraphField %}
+            <fieldset>
+                <legend>{{ (state.graphTemplateId > 0 ? 'Supplemental Graph Template Data' : 'Graph Configuration')|trans }}</legend>
+                {% for field, editable in state.editableGraphFields %}
+                    {% set graphKey = 'g_' ~ field %}
+                    {% if editable and attribute(form, graphKey) is defined %}
+                        {{ form_row(attribute(form, graphKey)) }}
+                    {% endif %}
+                {% endfor %}
+            </fieldset>
+        {% endif %}
+
+        {{ form_widget(form.revision) }}
+        <p>
+            {% if not state.locked %}
+                <button type="submit">{{ (state.id > 0 ? 'Save' : 'Create')|trans }}</button>
+            {% endif %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+            <a href="{{ path('graph_list') }}">{{ 'Cancel'|trans }}</a>
+        </p>
+    {{ form_end(form) }}
+
+    {% if state.id > 0 %}
+        <section>
+            <h2>{{ 'Preview'|trans }}</h2>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Validated installation_path() with integer graph id. #}
+            <p><img src="{{ installation_path('graph_image.php?local_graph_id=' ~ state.id ~ '&rra_id=0') }}" alt="{{ state.title }}"></p>
+        </section>
+    {% endif %}
+
+    {% if debug and state.debugCommand is not null %}
+        <section>
+            <h2>{{ 'RRDtool Command:'|trans }}</h2>
+            <pre>{{ state.debugCommand }}</pre>
+            <h2>{{ 'RRDtool Says:'|trans }}</h2>
+            <pre>{{ state.debugOutput }}</pre>
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

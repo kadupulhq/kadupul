@@ -41,433 +41,6 @@ msgstr "Ìwé Àṣẹ"
 msgid "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
 msgstr "A pín ètò yìí ní ìrètí pé yóò wúlò, ṣùgbọ́n LÁÌSÍ ÀTÌLẸ́YÌN KANKAN; kódà láìsí àtìlẹ́yìn tí a gbà rò ti ÌṢÒWÒ tàbí ÌBÁMU FÚN ÈRÈDÍ PÀTÓ KAN. Wo Ìwé-àṣẹ Gbogbogbòò GNU fún ẹ̀kúnrẹ́rẹ́."
 
-#: aggregate_graphs.php
-msgid " [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr " [ Àtòjọ Àwòrán Àkànṣe Ti Wà Lílò - Nu Kúrò láti Tún Bẹ̀rẹ̀ ]"
-
-#: aggregate_graphs.php graphs.php
-msgid "Add Graphs to Report"
-msgstr "Fi Àwọn Àwòrán ìtọ́ka kún Ìròyìn"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Graph %s"
-msgstr "Àwòrán ìtọ́ka Àkójọpọ̀ %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph Accessed does not Exist"
-msgstr "Àwòrán ìtọ́ka Àkójọpọ̀ Tí A Wọlé Sí Kò Sí"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph does not Exist"
-msgstr "Àwòrán ìtọ́ka Àkójọpọ̀ Kò Sí"
-
-#: aggregate_graphs.php include/global_arrays.php
-msgid "Aggregate Graphs"
-msgstr "Àwọn Àwòrán ìtọ́ka Àkójọpọ̀"
-
-#: aggregate_graphs.php
-msgid "Aggregate Name:"
-msgstr "Orúkọ Àkójọpọ̀:"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Preview %s"
-msgstr "Àwòtẹ́lẹ̀ Àkójọpọ̀ %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Preview Does Not Exist"
-msgstr "Àwòtẹ́lẹ̀ Àkójọpọ̀ Kò Sí"
-
-#: aggregate_graphs.php graphs.php
-msgid "Aggregate Template"
-msgstr "Àdàkọ Àkójọpọ̀"
-
-#: aggregate_graphs.php
-msgid "Aggregate Template:"
-msgstr "Àdàkọ Àkójọpọ̀:"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Graph regeneration could not be confirmed; review the settings before retrying."
-msgstr "Àtúndá àwòrán ìtọ́ka àkójọpọ̀ kùnà. A kò lè fìdí àtúndá àwòrán ìtọ́ka múlẹ̀; ṣàyẹ̀wò àwọn ètò kí o tó tún gbìyànjú."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Other graph settings may already have been saved; review them before retrying."
-msgstr "Àtúndá àwòrán ìtọ́ka àkójọpọ̀ kùnà. A lè ti fi àwọn ètò àwòrán ìtọ́ka mìíràn pamọ́ tẹ́lẹ̀; ṣàyẹ̀wò wọn kí o tó tún gbìyànjú."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
-msgstr "A kò lè fìdí àwọn ètò àwòrán ìtọ́ka àkójọpọ̀ múlẹ̀. A lè ti fi àwọn ètò mìíràn pamọ́ tẹ́lẹ̀; ṣàyẹ̀wò wọn kí o tó tún gbìyànjú."
-
-#: aggregate_graphs.php
-msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
-msgstr "A kò lè fi àwọn ohun àkójọpọ̀ pamọ́. A lè ti fi àwọn ètò àwòrán ìtọ́ka mìíràn pamọ́ tẹ́lẹ̀; ṣàyẹ̀wò wọn kí o tó tún gbìyànjú."
-
-#: aggregate_graphs.php graph_view.php graphs.php
-msgid "Align"
-msgstr "Tò pọ̀"
-
-#: aggregate_graphs.php graphs.php
-msgid "All Items"
-msgstr "Gbogbo Àwọn Ohun"
-
-#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
-#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Any"
-msgstr "Èyíkéyìí"
-
-#: aggregate_graphs.php
-msgid "Associate Graph(s)"
-msgstr "So (Àwọn) Àwòrán ìtọ́ka Pọ̀"
-
-#: aggregate_graphs.php
-msgid "Associate with Aggregate"
-msgstr "So pọ̀ mọ́ Àkójọpọ̀"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
-msgid "Cancel"
-msgstr "Fagilé"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php user_domains.php
-msgid "Clear"
-msgstr "Nu kúrò"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Clear Filters"
-msgstr "Nu Àwọn Àlẹ̀mọ́ Kúrò"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' and the following Aggregate Graph(s) will be migrated to use the Aggregate Template that you choose below."
-msgstr "Tẹ 'Tẹ̀síwájú' a óò sì ṣí (Àwọn) Àwòrán ìtọ́ka Àkójọpọ̀ tó tẹ̀lé e láti lo Àdàkọ Àkójọpọ̀ tí o yàn nísàlẹ̀."
-
-#: aggregate_graphs.php graphs.php
-msgid "Click 'Continue' to add the selected Graphs to the Report below."
-msgstr "Tẹ 'Tẹ̀síwájú' láti fi Àwọn Àwòrán ìtọ́ka tí a yàn kún Ìròyìn ìsàlẹ̀."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to associate the following Graph(s) with the Aggregate Graph."
-msgstr "Tẹ 'Tẹ̀síwájú' láti so (Àwọn) Àwòrán ìtọ́ka tó tẹ̀lé e pọ̀ mọ́ Àwòrán ìtọ́ka Àkójọpọ̀ náà."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to combine the following Aggregate Graph(s) into a single Aggregate Graph."
-msgstr "Tẹ 'Tẹ̀síwájú' láti da (Àwọn) Àwòrán ìtọ́ka Àkójọpọ̀ tó tẹ̀lé e pọ̀ sí Àwòrán ìtọ́ka Àkójọpọ̀ kan ṣoṣo."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to convert the following Aggregate Graph(s) into a normal Graph."
-msgstr "Tẹ 'Tẹ̀síwájú' láti yí (Àwọn) Àwòrán ìtọ́ka Àkójọpọ̀ tó tẹ̀lé e padà sí Àwòrán ìtọ́ka déédéé."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti pa (Àwọn) Àwòrán ìtọ́ka Àkójọpọ̀ tó tẹ̀lé e rẹ́."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to disassociate the following Graph(s) from the Aggregate."
-msgstr "Tẹ 'Tẹ̀síwájú' láti yọ (Àwọn) Àwòrán ìtọ́ka tó tẹ̀lé e kúrò ní ìsopọ̀ pẹ̀lú Àkójọpọ̀."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
-msgstr "Tẹ 'Tẹ̀síwájú' láti fi (Àwọn) Àwòrán ìtọ́ka Àkójọpọ̀ tó tẹ̀lé e sábẹ́ Ẹ̀ka Igi náà."
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Continue"
-msgstr "Tẹ̀síwájú"
-
-#: aggregate_graphs.php
-msgid "Convert to Normal Graph"
-msgstr "Yí padà sí Àwòrán ìtọ́ka Déédéé"
-
-#: aggregate_graphs.php
-msgid "Convert to normal Graph(s)"
-msgstr "Yí padà sí (Àwọn) Àwòrán ìtọ́ka déédéé"
-
-#: aggregate_graphs.php
-msgid "Create New Aggregate from Aggregates"
-msgstr "Dá Àkójọpọ̀ Tuntun sílẹ̀ láti Àwọn Àkójọpọ̀"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Default"
-msgstr "Ìpilẹ̀ṣẹ̀"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Delete"
-msgstr "Pa rẹ́"
-
-#: aggregate_graphs.php graphs.php
-msgid "Delete Graph(s)"
-msgstr "Pa (Àwọn) Àwòrán ìtọ́ka Rẹ́"
-
-#: aggregate_graphs.php
-msgid "Destination Branch:"
-msgstr "Ẹ̀ka Ibi-àfojúsùn:"
-
-#: aggregate_graphs.php lib/html_reports.php
-msgid "Details"
-msgstr "Àwọn Àlàyé Kíkún"
-
-#: aggregate_graphs.php
-msgid "Dis-Associate Graph(s)"
-msgstr "Yọ (Àwọn) Àwòrán ìtọ́ka Kúrò Ní Ìsopọ̀"
-
-#: aggregate_graphs.php
-msgid "Disassociate with Aggregate"
-msgstr "Yọ ìsopọ̀ kúrò pẹ̀lú Àkójọpọ̀"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php
-msgid "Go"
-msgstr "Lọ"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Graph Configuration"
-msgstr "Ìṣètò Àtẹ àwòrán"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Title"
-msgstr "Àkọlé Àtẹ àwòrán"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graphs"
-msgstr "Àwọn Àtẹ àwòrán"
-
-#: aggregate_graphs.php
-msgid "Hide Item Details"
-msgstr "Fi Àlàyé Ohun Èlò Pamọ́"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php user_admin.php user_group_admin.php
-msgid "ID"
-msgstr "ID"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, first create an Aggregate Template for the Graph Template '%s'."
-msgstr "Láti ṣí Àwọn Àtẹ àwòrán Àkójọpọ̀ ìsàlẹ̀ lọ sí Àkójọpọ̀ olúborí Àdàkọ, kọ́kọ́ ṣẹ̀dá Àdàkọ Àkójọpọ̀ fún Àdàkọ Àtẹ àwòrán '%s'."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
-msgstr "Láti ṣí Àwọn Àtẹ àwòrán Àkójọpọ̀ ìsàlẹ̀ lọ sí Àkójọpọ̀ olúborí Àdàkọ, wọ́n gbọ́dọ̀ máa lo Àdàkọ Àtẹ àwòrán kan ṣoṣo. Jọ̀wọ́ tẹ 'Padà' lẹ́yìn náà yan Àtẹ àwòrán Àkójọpọ̀ tí ó ń lo Àdàkọ Àtẹ àwòrán kan náà nìkan."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to use an Aggregate Template, one must already exist.  Please press 'Return' and then first create your Aggregate Template before retrying."
-msgstr "Láti ṣí Àwọn Àtẹ àwòrán Àkójọpọ̀ ìsàlẹ̀ lọ láti lo Àdàkọ Àkójọpọ̀, ọ̀kan gbọ́dọ̀ ti wà tẹ́lẹ̀. Jọ̀wọ́ tẹ 'Padà' lẹ́yìn náà kọ́kọ́ ṣẹ̀dá Àdàkọ Àkójọpọ̀ rẹ kí o tó tún gbìyànjú."
-
-#: aggregate_graphs.php
-msgid "Included in Aggregate"
-msgstr "Ti Wà Nínú Àkójọpọ̀"
-
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php
-msgid "Items"
-msgstr "Àwọn Ohun Èlò"
-
-#: aggregate_graphs.php
-msgid "Matching Graphs"
-msgstr "Àwọn Àtẹ àwòrán Tí Ó Báramu"
-
-#: aggregate_graphs.php
-msgid "Migrate Aggregate to use a Template"
-msgstr "Ṣí Àkójọpọ̀ Lọ sí lílo Àdàkọ"
-
-#: aggregate_graphs.php
-msgid "New Aggregate"
-msgstr "Àkójọpọ̀ Tuntun"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
-msgid "No"
-msgstr "Rárá"
-
-#: aggregate_graphs.php
-msgid "No Aggregate Graphs Found"
-msgstr "Kò Rí Àwọn Àtẹ àwòrán Àkójọpọ̀ Kankan"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php
-msgid "No Graphs Found"
-msgstr "Kò Rí Àwọn Àtẹ àwòrán Kankan"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php graph_templates_items.php graphs.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Kò sí"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "Not Checked"
-msgstr "Kò Yẹ̀ Wò"
-
-#: aggregate_graphs.php
-msgid "Part of Aggregate"
-msgstr "Apá Kan Àkójọpọ̀"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graph(s) on Tree"
-msgstr "Fi Àtẹ àwòrán sí Orí Igi"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graphs on Report"
-msgstr "Fi Àwọn Àtẹ àwòrán sí Orí Ìjábọ̀"
-
-#: aggregate_graphs.php graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Fi sí Orí Igi kan (%s)"
-
-#: aggregate_graphs.php
-msgid "Please press 'Return' to continue."
-msgstr "Jọ̀wọ́ tẹ 'Padà' láti tẹ̀síwájú."
-
-#: aggregate_graphs.php graphs.php
-msgid "Prefix Replacement Values"
-msgstr "Àwọn Ìníyelórí Àrọ́pò Àtẹ́lẹ̀"
-
-#: aggregate_graphs.php lib/html.php lib/html_reports.php
-msgid "Preview"
-msgstr "Àyẹ̀wò ṣáájú"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Command:"
-msgstr "Àṣẹ RRDtool:"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Says:"
-msgstr "RRDtool Wí Pé:"
-
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
-msgid "Report Name"
-msgstr "Orúkọ Ìjábọ̀"
-
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php graphs.php
-#: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php templates/platform/permission_denied.html.twig
-msgid "Return"
-msgstr "Padà"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Search"
-msgstr "Wá"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Set/Refresh Filters"
-msgstr "Ṣètò/Tún Àwọn Àlẹ̀mọ́ Sọ Dọ̀tun"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-msgid "Show"
-msgstr "Fi Hàn"
-
-#: aggregate_graphs.php
-msgid "Show Item Details"
-msgstr "Fi Ẹ̀kúnrẹ́rẹ́ Ohun Hàn"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/spikekill.php
-msgid "Size"
-msgstr "Ìwọ̀n"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Template"
-msgstr "Àdàkọ"
-
-#: aggregate_graphs.php
-msgid "The Aggregate Template that this Aggregate Graph is based upon"
-msgstr "Àdàkọ Àpapọ̀ tí Gíráfù Àpapọ̀ yìí dá lé lórí"
-
-#: aggregate_graphs.php
-msgid "The internal database identifier for this object"
-msgstr "Olùdánimọ̀ dátàbéèsì inú fún ohun yìí"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs do not appear to have any matching Aggregate Templates."
-msgstr "Àwọn Gíráfù Àpapọ̀ tí a yàn kò dà bí ẹni pé wọ́n ní Àwọn Àdàkọ Àpapọ̀ tó báramu."
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs represent elements from more than one Graph Template."
-msgstr "Àwọn Gíráfù Àpapọ̀ tí a yàn dúró fún àwọn ohun láti inú ju Àdàkọ Gíráfù kan lọ."
-
-#: aggregate_graphs.php
-msgid "The title for the Aggregate Graphs"
-msgstr "Àkọlé fún Àwọn Gíráfù Àpapọ̀"
-
-#: aggregate_graphs.php
-msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
-msgstr "Lọ́wọ́lọ́wọ́ kò sí Àwọn Àdàkọ Àpapọ̀ tí a túmọ̀ fún Àwọn Àpapọ̀ Àtijọ́ tí a yàn."
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/html_reports.php
-msgid "Timespan"
-msgstr "Àkókò Ìgbà"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Total"
-msgstr "Àpapọ̀"
-
-#: aggregate_graphs.php
-msgid "Turn Off Graph Debug Mode"
-msgstr "Pa Ipò Debug Gíráfù"
-
-#: aggregate_graphs.php
-msgid "Turn On Graph Debug Mode"
-msgstr "Tan Ipò Debug Gíráfù"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Yes"
-msgstr "Bẹ́ẹ̀ ni"
-
-#: aggregate_graphs.php graphs.php
-msgid "You currently have no reports defined."
-msgstr "Lọ́wọ́lọ́wọ́ o kò ní ìròyìn kankan tí a túmọ̀."
-
-#: aggregate_graphs.php graphs.php
-msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
-msgstr "O lè lo àwọn iye ìrọ́pò wọ̀nyí fún Ìbẹ̀rẹ̀ nínú Gíráfù Àpapọ̀"
-
-#: aggregate_graphs.php data_sources.php lib/html_reports.php user_admin.php
-#, php-format
-msgid "[edit: %s]"
-msgstr "[ṣàtúnṣe: %s]"
-
 #: auth_changepassword.php
 #, php-format
 msgid "Cannot be reused for %d password changes"
@@ -511,11 +84,11 @@ msgstr "Gbọ́dọ̀ ní àdàlù lẹ́tà ńlá àti kékeré"
 msgid "New password"
 msgstr "Ọ̀rọ̀ aṣínà tuntun"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "Ọ̀rọ̀ Aṣínà Kúrú Jù"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "Ìfìdí Ọ̀rọ̀ Aṣínà Múlẹ̀ Kọjá"
 
@@ -523,11 +96,11 @@ msgstr "Ìfìdí Ọ̀rọ̀ Aṣínà Múlẹ̀ Kọjá"
 msgid "Password requirements include:"
 msgstr "Àwọn ohun tí ọ̀rọ̀ aṣínà nílò pẹ̀lú:"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "Àwọn Ọ̀rọ̀ Aṣínà Báramu"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "Àwọn Ọ̀rọ̀ Aṣínà Kò Báramu"
 
@@ -539,8 +112,14 @@ msgstr "Jọ̀wọ́ tẹ ọ̀rọ̀ aṣínà rẹ lọ́wọ́lọ́wọ́ à
 msgid "Please enter your new Kadupul password."
 msgstr "Jọ̀wọ́ tẹ ọ̀rọ̀ aṣínà Kadupul rẹ tuntun."
 
-#: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
+#: auth_changepassword.php include/auth.php lib/api_aggregate.php
+#: lib/html_form.php lib/html_reports.php
+#: templates/platform/permission_denied.html.twig
+msgid "Return"
+msgstr "Padà"
+
+#: auth_changepassword.php lib/html_form.php lib/html_graph.php
+#: lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Fipamọ́"
 
@@ -558,7 +137,7 @@ msgstr "Orúkọ olùlò"
 msgid "Version %s | %s"
 msgstr "Ẹ̀dà %s | %s"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "O kò lè lo ọ̀rọ̀ aṣínà tí a ti tẹ̀ sínú tẹ́lẹ̀!"
 
@@ -609,7 +188,7 @@ msgstr "Jẹ́ kí n wà ní ìwọlé"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Abẹ́lé"
 
@@ -625,7 +204,7 @@ msgstr "Wọlé sí Kadupul"
 msgid "Password"
 msgstr "Ọ̀rọ̀ aṣínà"
 
-#: auth_login.php user_admin.php user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Agbègbè ìjẹ́rìísí (Realm)"
 
@@ -645,228 +224,165 @@ msgstr "A ti Fìdí Olùlò Múlẹ̀, ṣùgbọ́n Àkọọ́lẹ̀ Àdàkọ
 msgid "You do not have access to any area of Kadupul.  Contact your administrator."
 msgstr "O kò ní ààyè sí èyíkéyìí agbègbè Kadupul. Kàn sí olùṣàkóso rẹ."
 
-#: auth_profile.php include/global_form.php
-msgid "A more descriptive name for this user, that can include spaces or special characters."
-msgstr "Orúkọ tó ṣàlàyé sí i fún olùlò yìí, tó lè ní àwọn àlàfo tàbí àwọn lẹ́tà àkànṣe."
-
-#: auth_profile.php
-msgid "All your login sessions have been cleared."
-msgstr "A ti nu gbogbo àwọn ìgbà ìwọlé rẹ kúrò."
-
-#: auth_profile.php
-msgid "An Email Address you can be reached at."
-msgstr "Àdírẹ́sì Ímeèlì kan tí a lè kàn sí ọ."
-
-#: auth_profile.php
-msgid "Clear Private Data"
-msgstr "Nu Dátà Àdáni Kúrò"
-
-#: auth_profile.php
-msgid "Clear Private Data including Column sizing."
-msgstr "Nu Dátà Àdáni kúrò pẹ̀lú ìwọ̀n Òpó."
-
-#: auth_profile.php
-msgid "Clear User Settings"
-msgstr "Nu Àwọn Ètò Olùlò Kúrò"
-
-#: auth_profile.php
-msgid "Clear all your Login Session Tokens."
-msgstr "Nu gbogbo Àwọn Àmì Ìgbà Ìwọlé rẹ Kúrò."
-
-#: auth_profile.php include/global_form.php
-msgid "Email Address"
-msgstr "Àdírẹ́sì Ímeèlì"
-
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Full Name"
-msgstr "Orúkọ Kíkún"
-
-#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
-#: user_group_admin.php
+#: bin/legacy-account-profile.php include/global_settings.php lib/html.php
 msgid "General"
 msgstr "Gbogbogbòò"
 
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "Ìwòran Àtòjọ"
 
-#: auth_profile.php
-msgid "Logout Everywhere"
-msgstr "Jáde Níbi Gbogbo"
-
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
 msgstr "Ìwòran Àyẹ̀wò Ṣáájú"
 
-#: auth_profile.php
-msgid "Private Data Cleared"
-msgstr "A Ti Pa Dátà Àdáni Rẹ́"
-
-#: auth_profile.php
-msgid "Reset"
-msgstr "Tún ṣètò"
-
-#: auth_profile.php
-msgid "Return all User Settings to Default values."
-msgstr "Da gbogbo Àwọn Ètò Olùmúlò padà sí àwọn ìníyelórí Àìyípadà."
-
-#: auth_profile.php include/global_form.php
-msgid "The login name for this user."
-msgstr "Orúkọ ìwọlé fún olùlò yìí."
-
-#: auth_profile.php include/global_arrays.php include/global_settings.php
-#: lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php
+#: include/global_settings.php lib/html.php
 msgid "Tree View"
 msgstr "Ìwòye Igi"
 
-#: auth_profile.php
-msgid "User Account Details"
-msgstr "Àlàyé Àkọọ́lẹ̀ Olùlò"
-
-#: auth_profile.php include/global_form.php user_admin.php
-msgid "User Name"
-msgstr "Orúkọ Olùlò"
-
-#: auth_profile.php
-msgid "User Sessions Cleared"
-msgstr "A Ti Pa Àwọn Ìgbà Ìṣiṣẹ́ Olùlò Rẹ́"
-
-#: auth_profile.php user_admin.php user_group_admin.php
-msgid "User Settings"
-msgstr "Àwọn Ètò Olùlò"
-
-#: auth_profile.php
-msgid "Your Private Data has been cleared."
-msgstr "A ti pa Dátà Àdáni rẹ rẹ́."
-
-#: automation_graph_rules.php
-msgid "An attempt was made to perform a SQL injection in Graph automation"
-msgstr "A ṣe ìgbìyànjú kan láti ṣe SQL injection nínú ìṣiṣẹ́ aládàáṣe Àwòrán ìtọ́ka"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Are You Sure?"
-msgstr "Ṣé Ó Dájú Lọ́kàn Rẹ?"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Are you sure you want to delete the Rule '%s'?"
-msgstr "Ṣé ó dájú pé o fẹ́ pa Òfin '%s' rẹ́?"
+msgid "%d Minutes"
+msgstr "Ìṣẹ́jú %d"
 
-#: automation_graph_rules.php graphs.php include/global_arrays.php
-#: include/global_form.php
-msgid "Data Query"
-msgstr "Ìbéèrè Dátà"
-
-#: automation_graph_rules.php
-msgid "Device Selection Criteria"
-msgstr "Àwọn Ìlànà Ìyàn Ẹ̀rọ"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Don't Show"
-msgstr "Má ṣe Fi Hàn"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Edit Rule Settings"
-msgstr "Ṣàtúnṣe Àwọn Ètò Òfin"
-
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enabled"
-msgstr "Ti Mú Ṣiṣẹ́"
-
-#: automation_graph_rules.php
-msgid "Graph Creation Criteria"
-msgstr "Àwọn Ìlànà Ìṣẹ̀dá Àtẹ àwòrán"
-
-#: automation_graph_rules.php include/global_form.php
-msgid "Graph Type"
-msgstr "Irú Àtẹ àwòrán"
-
-#: automation_graph_rules.php
-msgid "Matching Devices."
-msgstr "Àwọn Ẹ̀rọ Tí Ó Báramu."
-
-#: automation_graph_rules.php
-msgid "Matching Objects."
-msgstr "Àwọn Ohun Tí Ó Báramu."
-
-#: automation_graph_rules.php
-msgid "Rule Details."
-msgstr "Àlàyé Kíkún Òfin."
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Rule Selection [edit: %s]"
-msgstr "Àṣàyàn Òfin [ṣàtúnṣe: %s]"
+msgid "%d Seconds"
+msgstr "Ìṣẹ́jú-àáyá %d"
 
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Rule not found."
-msgstr "A kò rí òfin."
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
+msgid "1 Minute"
+msgstr "Ìṣẹ́jú 1"
 
-#: automation_graph_rules.php
-msgid "This Graph Rule form has expired. Open the rule again and use its current form."
-msgstr "Fọ́ọ̀mù Òfin Gíráfù yìí ti kọjá àkókò. Tún òfin ṣí kí o sì lo fọ́ọ̀mù rẹ̀ lọ́wọ́lọ́wọ́."
+#: bin/legacy-data-source-editor.php
+msgid "Damaged Data Source Name"
+msgstr "Orúkọ Orísun Dátà Tó Bàjẹ́"
 
-#: automation_tree_rules.php
-msgid "An attempt was made to perform a SQL injection in Tree automation"
-msgstr "A ṣe ìgbìyànjú kan láti ṣe SQL injection nínú ìṣiṣẹ́ aládàáṣe Igi"
-
-#: automation_tree_rules.php
+#: bin/legacy-data-source-editor.php
 #, php-format
-msgid "Are you sure you want to DELETE the Rule '%s'?"
-msgstr "Ṣé ó dájú pé o fẹ́ PA Òfin '%s' RẸ́?"
+msgid "Data Sources [ %s ]"
+msgstr "Àwọn Orísun Dátà [ %s ]"
 
-#: automation_tree_rules.php
-msgid "Created Trees"
-msgstr "Àwọn Igi Tí A Dá Sílẹ̀"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ All Devices ]"
+msgstr "Àwọn Orísun Dátà [ Gbogbo Àwọn Ẹ̀rọ ]"
 
-#: automation_tree_rules.php
-msgid "Eligible Objects"
-msgstr "Àwọn Ohun Tó Yẹ"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ Non Device Based ]"
+msgstr "Àwọn Orísun Dátà [ Kì í ṣe Orísun Ẹ̀rọ ]"
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Graph Grouping Style"
-msgstr "Àṣà Ìkójọpọ̀ Àtẹ àwòrán"
+#: bin/legacy-data-source-editor.php
+msgid "Delete Graph Items referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php
-msgid "Invalid Field Name specified for Tree Rule Item."
-msgstr "Orúkọ Ààyè Tí Kò Tọ́ tí a tọ́ka sí fún Ohun Èlò Òfin Igi."
+#: bin/legacy-data-source-editor.php
+msgid "Delete all Graphs referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Leaf Item Type"
-msgstr "Irú Ohun Èlò Ewé"
+#: bin/legacy-data-source-editor.php include/global_form.php
+msgid "External"
+msgstr "Ti Ìta"
 
-#: automation_tree_rules.php
-msgid "Object Selection Criteria"
-msgstr "Àwọn Ìlànà Yíyan Ohun"
+#: bin/legacy-data-source-editor.php
+msgid "Leave dependent Graphs untouched."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Optional: Sub-Tree Item"
-msgstr "Àṣàyàn: Ohun Èlò Abẹ́-Igi"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Kò sí"
 
-#: automation_tree_rules.php
-msgid "This Tree Rule form has expired. Open the rule again and use its current form."
-msgstr "Fọ́ọ̀mù Òfin Igi yìí ti kọjá àkókò. Tún òfin ṣí kí o sì lo fọ́ọ̀mù rẹ̀ lọ́wọ́lọ́wọ́."
-
-#: automation_tree_rules.php include/global_arrays.php include/global_form.php
-msgid "Tree"
-msgstr "Igi"
-
-#: automation_tree_rules.php
-msgid "Tree Creation Criteria"
-msgstr "Ìlànà Ìṣẹ̀dá Igi"
-
-#: automation_tree_rules.php
-#, php-format
-msgid "Tree Rule Selection [edit: %s]"
-msgstr "Ìyàn Òfin Igi [ṣàtúnṣe: %s]"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
+msgid "Not Selected"
+msgstr "Kò Yàn"
 
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Ti fi kún ní ọwọ́ nípasẹ̀ ojú-ọ̀nà ìṣiṣẹ́ aládàáṣe ẹ̀rọ."
+
+#: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php
+msgid "All"
+msgstr "Gbogbo"
+
+#: bin/legacy-graph-create.php include/global_settings.php
+msgid "Graph Template Based"
+msgstr "Olúborí Àdàkọ Àtẹ àwòrán"
+
+#: bin/legacy-graph-create.php
+msgid "New Graphs for None Host Type"
+msgstr "Àwọn Àtẹ àwòrán Tuntun fún Irú Olùgbàlejò Kò Sí"
+
+#: bin/legacy-graph-create.php
+#, php-format
+msgid "New Graphs for [ %s ] (%s %s)"
+msgstr "Àwọn Àtẹ àwòrán Tuntun fún [ %s ] (%s %s)"
+
+#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
+#: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
+msgid "Any"
+msgstr "Èyíkéyìí"
+
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "Àwòrán ìtọ́ka Tó Bàjẹ́"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php
+msgid "Data Query"
+msgstr "Ìbéèrè Dátà"
+
+#: bin/legacy-graph-editor.php
+msgid "Delete Data Sources referenced only by these Graphs."
+msgstr ""
+
+#: bin/legacy-graph-editor.php
+#, php-format
+msgid "Graph Management [ %s ]"
+msgstr "Ìṣàkóso Àtẹ àwòrán [ %s ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ All Devices ]"
+msgstr "Ìṣàkóso Àtẹ àwòrán [ Gbogbo Àwọn Ẹ̀rọ ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
+msgstr "Ìṣàkóso Àtẹ àwòrán [ A Ti Lo Àtòjọ Àwọn Àtẹ Àwòrán Àṣà - Pa rẹ́ láti Tún Ṣètò ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Non Device Based ]"
+msgstr "Ìṣàkóso Àtẹ àwòrán [ Kì Í Ṣe Olúborí Ẹ̀rọ ]"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php
+msgid "Graph Template"
+msgstr "Àdàkọ Àtẹ àwòrán"
+
+#: bin/legacy-graph-editor.php
+msgid "Leave referenced Data Sources untouched."
+msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "Kò Rí I"
+
+#: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
+#: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
+msgid "Not Templated"
+msgstr "Kì Í Ṣe Olú-Àdàkọ"
+
+#: bin/legacy-graph-editor.php
+msgid "[Root]"
+msgstr ""
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -1027,6 +543,57 @@ msgstr "Nígbà tí a bá ń ṣiṣẹ́ ọ̀pọ̀lọpọ̀ Olùkójọ Dát
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Nígbà tí o bá pa Àwọn Orísun Dátà rẹ́ kúrò nínú Kadupul, a kì í yọ àwọn RRDfile tó báramu kúrò fúnra wọn. Lo ohun èlò yìí láti mú ìyọkúrò àwọn fáìlì àtijọ́ wọ̀nyí rọrùn."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "Pátákó Ìsàlẹ̀"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "Pátákó ìṣàkóso"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Àwọn Àṣẹ Ìjápọ̀ Ìta"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Àwọn Ìjápọ̀ Ìta"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "Ti Fún ní Àṣẹ"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Ọmọ Ẹgbẹ́"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Tí A Dín Kù"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "Kọ́ńsólù Òkè"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "Taabu Òkè"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Àìmọ̀"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1315,518 +882,6 @@ msgstr "Ìfìdí Múlẹ̀ Àtòjọ Àṣẹ Kùnà. Ṣiṣẹ́ síkíríìt�
 msgid "White List Verification Succeeded."
 msgstr "Ìfìdí Múlẹ̀ Àtòjọ Àṣẹ Yọrí Sí Rere."
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Minutes"
-msgstr "Ìṣẹ́jú %d"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Seconds"
-msgstr "Ìṣẹ́jú-àáyá %d"
-
-#: data_sources.php
-msgid "(From Data Template)"
-msgstr "(Láti Àdàkọ Dátà)"
-
-#: data_sources.php
-#, php-format
-msgid "(From Device: %s)"
-msgstr "(Láti Ẹ̀rọ: %s)"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-msgid "1 Minute"
-msgstr "Ìṣẹ́jú 1"
-
-#: data_sources.php data_templates.php
-msgid "Active"
-msgstr "Ń ṣiṣẹ́"
-
-#: data_sources.php include/global_arrays.php
-msgid "Aggregates"
-msgstr "Àwọn Àkójọpọ̀"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php
-msgid "All"
-msgstr "Gbogbo"
-
-#: data_sources.php
-msgid "Bad Indexes"
-msgstr "Àwọn Àtọ́ka Búburú"
-
-#: data_sources.php graphs.php
-msgid "Change Device"
-msgstr "Yí Ẹ̀rọ Padà"
-
-#: data_sources.php
-msgid "Choose a new Device for this Data Source and click 'Continue'."
-msgid_plural "Choose a new Device for these Data Sources and click 'Continue'"
-msgstr[0] "Yan Ẹ̀rọ tuntun fún Orísun Dátà yìí kí o sì tẹ 'Tẹ̀síwájú'."
-
-#: data_sources.php
-msgid "Choose the Device that this Data Source belongs to."
-msgstr "Yan Ẹ̀rọ tí Orísun Dátà yìí jẹ́ tirẹ̀."
-
-#: data_sources.php
-msgid "Click 'Continue' to delete the following Data Source"
-msgid_plural "Click 'Continue' to delete the following Data Sources"
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti pa Orísun Dátà tó tẹ̀lé e rẹ́"
-
-#: data_sources.php
-msgid "Click 'Continue' to disable the following Data Source."
-msgid_plural "Click 'Continue' to disable all following Data Sources."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti pa Orísun Dátà tó tẹ̀lé e lẹ́nu iṣẹ́."
-
-#: data_sources.php
-msgid "Click 'Continue' to enable the following Data Source."
-msgid_plural "Click 'Continue' to enable all following Data Sources."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti mú Orísun Dátà tó tẹ̀lé e ṣiṣẹ́."
-
-#: data_sources.php
-msgid "Click 'Continue' to re-apply the suggested name to the following Data Source."
-msgid_plural "Click 'Continue' to re-apply the suggested names to all following Data Sources."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti tún orúkọ tí a dámọ̀ràn lò fún Orísun Dátà tó tẹ̀lé e."
-
-#: data_sources.php
-msgid "Custom Data"
-msgstr "Dátà Àkànṣe"
-
-#: data_sources.php data_templates.php
-#, php-format
-msgid "Custom Data [data input: %s]"
-msgstr "Dátà Àkànṣe [ìfisínú dátà: %s]"
-
-#: data_sources.php
-msgid "Damaged Data Source Name"
-msgstr "Orúkọ Orísun Dátà Tó Bàjẹ́"
-
-#: data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "Orísun Dátà"
-
-#: data_sources.php
-msgid "Data Source Debug"
-msgstr "Àtúnṣe Àṣìṣe Orísun Dátà"
-
-#: data_sources.php
-msgid "Data Source Fields"
-msgstr "Àwọn Pápá Orísun Dátà"
-
-#: data_sources.php
-#, php-format
-msgid "Data Source Item %s"
-msgstr "Ohun Orísun Dátà %s"
-
-#: data_sources.php
-msgid "Data Source Item Fields"
-msgstr "Àwọn Pápá Ohun Orísun Dátà"
-
-#: data_sources.php
-msgid "Data Source Name"
-msgstr "Orúkọ Orísun Dátà"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php
-msgid "Data Sources"
-msgstr "Àwọn Orísun Dátà"
-
-#: data_sources.php
-#, php-format
-msgid "Data Sources [ %s ]"
-msgstr "Àwọn Orísun Dátà [ %s ]"
-
-#: data_sources.php
-msgid "Data Sources [ All Devices ]"
-msgstr "Àwọn Orísun Dátà [ Gbogbo Àwọn Ẹ̀rọ ]"
-
-#: data_sources.php
-msgid "Data Sources [ Non Device Based ]"
-msgstr "Àwọn Orísun Dátà [ Kì í ṣe Orísun Ẹ̀rọ ]"
-
-#: data_sources.php
-#, php-format
-msgid "Data Template Selection [edit: %s]"
-msgstr "Ìyàn Àdàkọ Dátà [ṣàtúnṣe: %s]"
-
-#: data_sources.php
-msgid "Data Template Selection [new]"
-msgstr "Ìyàn Àdàkọ Dátà [tuntun]"
-
-#: data_sources.php data_templates.php
-msgid "Deletable"
-msgstr "Ṣeé pa rẹ́"
-
-#: data_sources.php
-msgid "Delete Data Source"
-msgid_plural "Delete Data Sources"
-msgstr[0] "Pa Orísun Dátà Rẹ́"
-
-#: data_sources.php
-msgid "Delete all <strong>Graph Items</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graph Items</strong> that reference these Data Sources."
-msgstr[0] "Pa gbogbo <strong>Àwọn Ohun Àwòrán ìtọ́ka</strong> tí ó tọ́ka sí Orísun Dátà yìí rẹ́."
-
-#: data_sources.php
-msgid "Delete all <strong>Graphs</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sources."
-msgstr[0] "Pa gbogbo <strong>Àwọn Àwòrán ìtọ́ka</strong> tí ó tọ́ka sí Orísun Dátà yìí rẹ́."
-
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-msgid "Device"
-msgstr "Ẹ̀rọ"
-
-#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "Pa lẹ́nu iṣẹ́"
-
-#: data_sources.php
-msgid "Disable Data Source"
-msgid_plural "Disable Data Sources"
-msgstr[0] "Pa Orísun Dátà Lẹ́nu Iṣẹ́"
-
-#: data_sources.php
-msgid "Disable Data Source."
-msgstr "Pa Orísun Dátà Lẹ́nu Iṣẹ́."
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disabled"
-msgstr "Ti Pa Lẹ́nu Iṣẹ́"
-
-#: data_sources.php
-msgid "Edit Data Template."
-msgstr "Ṣàtúnṣe Àdàkọ Dátà."
-
-#: data_sources.php graphs.php
-msgid "Edit Device."
-msgstr "Ṣàtúnṣe Ẹ̀rọ."
-
-#: data_sources.php
-#, php-format
-msgid "Edit Graph: '%s'."
-msgstr "Ṣàtúnṣe Àwòrán ìtọ́ka: '%s'."
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "Mú ṣiṣẹ́"
-
-#: data_sources.php
-msgid "Enable Data Source"
-msgid_plural "Enable Data Sources"
-msgstr[0] "Mú Orísun Dátà Ṣiṣẹ́"
-
-#: data_sources.php
-msgid "Enable Data Source."
-msgstr "Mú Orísun Dátà Ṣiṣẹ́."
-
-#: data_sources.php data_templates.php include/global_form.php
-msgid "External"
-msgstr "Ti Ìta"
-
-#: data_sources.php
-msgid "If this Data Source is no longer in use by Graphs, it can be Deleted."
-msgstr "Tí Orísun Dátà yìí kò bá sí ní lílo mọ́ láti ọwọ́ Àwọn Àtẹ àwòrán, ó lè di Píparẹ́."
-
-#: data_sources.php
-msgid "Leave the <strong>Graph</strong> untouched."
-msgid_plural "Leave all <strong>Graphs</strong> untouched."
-msgstr[0] "Fi <strong>Àwòrán ìtọ́ka</strong> sílẹ̀ láìfọwọ́kàn."
-
-#: data_sources.php data_templates.php lib/import.php
-msgid "New"
-msgstr "Tuntun"
-
-#: data_sources.php
-msgid "New Device:"
-msgstr "Ẹ̀rọ Tuntun:"
-
-#: data_sources.php
-msgid "No Aggregates"
-msgstr "Kò Sí Àwọn Àkójọpọ̀"
-
-#: data_sources.php
-msgid "No Data Sources Found"
-msgstr "Kò Rí Àwọn Orísun Dátà Kankan"
-
-#: data_sources.php
-msgid "No Graphs"
-msgstr "Kò Sí Àwọn Àtẹ àwòrán"
-
-#: data_sources.php data_templates.php
-msgid "No Input Fields for the Selected Data Input Source"
-msgstr "Kò Sí Àwọn Ààyè Àbáwọlé fún Orísun Àbáwọlé Dátà Tí A Yàn"
-
-#: data_sources.php graphs.php
-msgid "Note that this query may take some time to run."
-msgstr "Kíyè sí pé ìbéèrè yìí lè gba àkókò díẹ̀ láti ṣiṣẹ́."
-
-#: data_sources.php
-msgid "Nothing Entered"
-msgstr "Kò Sí Ohun Tí A Tẹ̀ Sínú"
-
-#: data_sources.php graphs.php
-msgid "Orphaned"
-msgstr "Àìlólùtọ́jú (Orphaned)"
-
-#: data_sources.php include/global_settings.php
-msgid "Poller Interval"
-msgstr "Àkókò Àárín Poller"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Prófáìlì"
-
-#: data_sources.php
-msgid "RRDtool Tune Info"
-msgstr "Àlàyé Ìtúnṣe RRDtool"
-
-#: data_sources.php graphs.php
-msgid "Reapply Suggested Names"
-msgstr "Tún Lo Àwọn Orúkọ Àbá"
-
-#: data_sources.php
-msgid "Reapply Suggested Naming to Data Source"
-msgid_plural "Reapply Suggested Naming to Data Sources"
-msgstr[0] "Tún Orúkọ Tí A Dámọ̀ràn Lò sí Orísun Dátà"
-
-#: data_sources.php
-msgid "Selected Data Template"
-msgstr "Àdàkọ Dátà Tí A Yàn"
-
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-msgid "Status"
-msgstr "Ipò"
-
-#: data_sources.php
-msgid "Supplemental Data Template Data"
-msgstr "Dátà Àdàkọ Dátà Àfikún"
-
-#: data_sources.php user_admin.php user_group_admin.php
-msgid "Template Name"
-msgstr "Orúkọ Àdàkọ"
-
-#: data_sources.php
-msgid "The Data Template that this Data Source was based upon."
-msgstr "Àdàkọ Dátà tí Orísun Dátà yìí dá lé lórí."
-
-#: data_sources.php
-msgid "The following graph is using these data sources:"
-msgid_plural "The following graphs are using these data sources:"
-msgstr[0] "Àwòrán ìtọ́ka tó tẹ̀lé e ń lo àwọn orísun dátà wọ̀nyí:"
-
-#: data_sources.php
-msgid "The frequency that data is collected for this Data Source."
-msgstr "Ìgbàgbọ̀ tí a fi ń kó dátà jọ fún Orísun Dátà yìí."
-
-#: data_sources.php
-msgid "The internal database ID for this Data Source. Useful when performing automation or debugging."
-msgstr "ID dátàbéèsì inú fún Orísun Dátà yìí. Ó wúlò nígbà tí a bá ń ṣe àdáṣe tàbí ìṣàtúnṣe debug."
-
-#: data_sources.php
-msgid "The name given to this data template.  Please note that you may only change Graph Templates to a 100%$ compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "Orúkọ tí a fún àdàkọ dátà yìí. Jọ̀wọ́ kíyèsí pé o lè yí Àwọn Àdàkọ Gíráfù padà sí Àdàkọ Gíráfù tó báramu 100%$ nìkan, èyí tó túmọ̀ sí pé ó ní Àwọn Orísun Dátà tó jọra."
-
-#: data_sources.php
-msgid "The name of this Data Source. Generally programmatically generated from the Data Template definition."
-msgstr "Orúkọ Orísun Dátà yìí. Lọ́pọ̀ ìgbà a máa ń ṣẹ̀dá rẹ̀ nípa ìlànà ètò láti inú ìtumọ̀ Àdàkọ Dátà."
-
-#: data_sources.php
-msgid "The number of Graphs and Aggregate Graphs that are using the Data Source."
-msgstr "Nọ́ńbà Àwọn Gíráfù àti Àwọn Gíráfù Àpapọ̀ tí ó ń lo Orísun Dátà náà."
-
-#: data_sources.php
-msgid "Turn Off Data Source Debug Mode."
-msgstr "Pa Ipò Debug Orísun Dátà."
-
-#: data_sources.php
-msgid "Turn Off Data Source Info Mode."
-msgstr "Pa Ipò Ìfitọ́nilétí Orísun Dátà."
-
-#: data_sources.php
-msgid "Turn On Data Source Debug Mode."
-msgstr "Tan Ipò Debug Orísun Dátà."
-
-#: data_sources.php
-msgid "Turn On Data Source Info Mode."
-msgstr "Tan Ipò Ìfitọ́nilétí Orísun Dátà."
-
-#: data_sources.php
-msgid "Whether or not data will be collected for this Data Source. Controlled at the Data Template level."
-msgstr "Bóyá a ó kó dátà jọ fún Orísun Dátà yìí tàbí bẹ́ẹ̀ kọ́. Dídarí ní ìpele Àdàkọ Dátà."
-
-#: data_templates.php
-msgid "After you uncheck this checkbox and then Save the Data Template, any existing Data Sources based on this Data Template will lose their Custom Data.  This can result in broken Data Collection and Graphs"
-msgstr "Lẹ́yìn tí o bá yọ àmì kúrò nínú àpótí yìí tí o sì Fi Àdàkọ Dátà Pamọ́, gbogbo Àwọn Orísun Dátà tó wà tẹ́lẹ̀ tí ó dá lórí Àdàkọ Dátà yìí yóò pàdánù Dátà Àkànṣe wọn. Èyí lè fa Ìkójọ Dátà àti Àwọn Àwòrán ìtọ́ka tí ó bàjẹ́"
-
-#: data_templates.php
-msgid "Change Data Source Profile"
-msgstr "Yí Àkọsílẹ̀ Orísun Dátà Padà"
-
-#: data_templates.php
-msgid "Change Profile"
-msgstr "Yí Àkọsílẹ̀ Padà"
-
-#: data_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Data Source creation."
-msgstr "Ṣàmì sí àpótí yìí tí o bá fẹ́ gba olùlò láàyè láti borí iye tí ó wà ní apá ọ̀tún nígbà ìdásílẹ̀ Orísun Dátà."
-
-#: data_templates.php
-msgid "Click 'Continue' to change the default Data Source Profile for the following Data Template(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti yí Àkọsílẹ̀ Orísun Dátà ìpilẹ̀ṣẹ̀ padà fún (Àwọn) Àdàkọ Dátà tó tẹ̀lé e."
-
-#: data_templates.php
-msgid "Click 'Continue' to delete the following Data Template(s).  Any data sources attached to these templates will become individual Data Source(s) and all Templating benefits will be removed."
-msgstr "Tẹ 'Tẹ̀síwájú' láti pa (Àwọn) Àdàkọ Dátà tó tẹ̀lé e rẹ́. Gbogbo àwọn orísun dátà tí ó somọ́ àwọn àdàkọ wọ̀nyí yóò di (Àwọn) Orísun Dátà ẹnìkọ̀ọ̀kan gbogbo àǹfààní Àdàkọ yóò sì kúrò."
-
-#: data_templates.php
-msgid "Click 'Continue' to duplicate the following Data Template(s). You can optionally change the title format for the new Data Template(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti ṣe ẹ̀dà (Àwọn) Àdàkọ Dátà tó tẹ̀lé e. O lè yí ọ̀nà àkọlé padà fún (Àwọn) Àdàkọ Dátà tuntun bí o bá fẹ́."
-
-#: data_templates.php
-msgid "Custom Data Warning Message"
-msgstr "Ìfiránṣẹ́ Ìkìlọ̀ Dátà Àkànṣe"
-
-#: data_templates.php
-#, php-format
-msgid "Data Source Item [%s]"
-msgstr "Ohun Orísun Dátà [%s]"
-
-#: data_templates.php
-msgid "Data Sources Using"
-msgstr "Àwọn Orísun Dátà Tí Ó Ń Lò"
-
-#: data_templates.php
-msgid "Data Sources based on Inactive Data Templates will not be updated when the poller runs."
-msgstr "Àwọn Orísun Dátà tí ó dá lórí Àwọn Àdàkọ Dátà Aláìṣiṣẹ́ kò ní di títúnṣe nígbà tí olùṣàyẹ̀wò bá ṣiṣẹ́."
-
-#: data_templates.php
-msgid "Data Template Name"
-msgstr "Orúkọ Àdàkọ Dátà"
-
-#: data_templates.php include/global_arrays.php
-msgid "Data Templates"
-msgstr "Àwọn Àdàkọ Dátà"
-
-#: data_templates.php
-#, php-format
-msgid "Data Templates [edit: %s]"
-msgstr "Àwọn Àdàkọ Dátà [ṣàtúnṣe: %s]"
-
-#: data_templates.php
-msgid "Data Templates [new]"
-msgstr "Àwọn Àdàkọ Dátà [tuntun]"
-
-#: data_templates.php
-msgid "Data Templates in use cannot be modified"
-msgstr "A kò lè ṣàtúnṣe Àwọn Àdàkọ Dátà tí ó wà nínú lílò"
-
-#: data_templates.php
-msgid "Data Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Data Source."
-msgstr "A kò lè Pa Àwọn Àdàkọ Dátà tí ó wà nínú lílò rẹ́. Nínú lílò túmọ̀ sí pé Orísun Dátà kan ń tọ́ka sí i."
-
-#: data_templates.php
-msgid "Delete Data Template(s)"
-msgstr "Pa (Àwọn) Àdàkọ Dátà Rẹ́"
-
-#: data_templates.php graphs.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Ṣe ẹ̀dà"
-
-#: data_templates.php
-msgid "Duplicate Data Template(s)"
-msgstr "Ṣe Ẹ̀dà (Àwọn) Àdàkọ Dátà"
-
-#: data_templates.php
-msgid "Edit Data Input Method."
-msgstr "Ṣàtúnṣe Ọ̀nà Ìfisínú Dátà."
-
-#: data_templates.php
-#, php-format
-msgid "Field \"%s\" is missing an Output Field"
-msgstr "Ààyè \"%s\" kò ní Ààyè Àbájáde"
-
-#: data_templates.php
-msgid "Has Data Sources"
-msgstr "Ó Ní Àwọn Orísun Dátà"
-
-#: data_templates.php
-msgid "Input Method"
-msgstr "Ọ̀nà Àbáwọlé"
-
-#: data_templates.php
-msgid "NOTE: This change only will affect future Data Sources and does not alter existing Data Sources."
-msgstr "ÀKÍYÈSÍ: Àyípadà yìí yóò ní ipa lórí Àwọn Orísun Dátà ọjọ́ iwájú nìkan kò sì yí Àwọn Orísun Dátà tí ó wà tẹ́lẹ̀ padà."
-
-#: data_templates.php
-msgid "New Data Source Profile"
-msgstr "Prófáìlì Orísun Dátà Tuntun"
-
-#: data_templates.php
-msgid "No Data Templates Found"
-msgstr "Kò Rí Àwọn Àdàkọ Dátà Kankan"
-
-#: data_templates.php
-msgid "Profile Name"
-msgstr "Orúkọ Prófáìlì"
-
-#: data_templates.php
-msgid "The default Data Source Profile for this Data Template."
-msgstr "Púrófáìlì Orísun Dátà àìyípadà fún Àdàkọ Dátà yìí."
-
-#: data_templates.php
-msgid "The internal database ID for this Data Template.  Useful when performing automation or debugging."
-msgstr "ID dátàbéèsì inú fún Àdàkọ Dátà yìí. Ó wúlò nígbà tí a bá ń ṣe àdáṣe tàbí ìṣàtúnṣe debug."
-
-#: data_templates.php
-msgid "The method that is used to place Data into the Data Source RRDfile."
-msgstr "Ọ̀nà tí a lò láti fi Dátà sínú RRDfile Orísun Dátà."
-
-#: data_templates.php
-msgid "The name of this Data Template."
-msgstr "Orúkọ Àdàkọ Dátà yìí."
-
-#: data_templates.php
-msgid "The number of Data Sources using this Data Template."
-msgstr "Nọ́ńbà Àwọn Orísun Dátà tí ó ń lo Àdàkọ Dátà yìí."
-
-#: data_templates.php
-msgid "This field is always templated."
-msgstr "Ààyè yìí wà ní àdàkọ nígbà gbogbo."
-
-#: data_templates.php
-msgid "This value is disabled due to it being derived from the Device and read only."
-msgstr "Iye yìí ti dá dúró nítorí pé ó wá láti inú Ẹ̀rọ náà ó sì jẹ́ kíkà nìkan."
-
-#: data_templates.php
-msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
-msgstr "Iye yìí ti dá dúró nítorí pé yálà iye rẹ̀ wá láti inú Ẹ̀rọ tàbí ohun Ìbéèrè Dátà pàtàkì tí ó ń tọ́pa àwọn ìsopọ̀ Ìbéèrè Dátà pàtàkì."
-
-#: data_templates.php
-msgid "Title Format:"
-msgstr "Ìtòlẹ́sẹẹsẹ Àkọlé:"
-
-#: data_templates.php
-msgid "Value will be derived from the Device if this field is left empty."
-msgstr "Iye yóò wá láti inú Ẹ̀rọ tí a bá fi ààyè yìí sílẹ̀ ní òfo."
-
-#: data_templates.php
-msgid "WARNING: Data Loss can Occur"
-msgstr "ÌKÌLỌ̀: Pípàdánù Dátà Lè Ṣẹlẹ̀"
-
-#: data_templates.php
-msgid "template_title"
-msgstr "àkọlé àdàkọ"
-
 #: graph.php
 msgid "CSV Export"
 msgstr "Ìkójáde CSV"
@@ -1860,8 +915,20 @@ msgid "Graph Utility View"
 msgstr "Ìwòran Irinṣẹ́ Àtẹ àwòrán"
 
 #: graph.php
+msgid "Not Checked"
+msgstr "Kò Yẹ̀ Wò"
+
+#: graph.php
+msgid "RRDtool Command:"
+msgstr "Àṣẹ RRDtool:"
+
+#: graph.php
 msgid "RRDtool Graph Syntax"
 msgstr "Ìṣètò Àṣẹ Àtẹ àwòrán RRDtool"
+
+#: graph.php
+msgid "RRDtool Says:"
+msgstr "RRDtool Wí Pé:"
 
 #: graph.php
 msgid "The Graph you requested does not exist."
@@ -1888,18 +955,26 @@ msgstr " ìṣẹ́jú-àáyá tó kù."
 msgid "%d seconds left."
 msgstr "ìṣẹ́jú-àáyá %d ló kù."
 
+#: graph_realtime.php lib/html_graph.php
+msgid "Interval"
+msgstr "Àkókò Àárín"
+
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
 msgstr "Yíyà Àtẹ àwòrán Àkókò Gidi Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig tree.php
+#: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr "A Kọ Àṣẹ"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
 msgstr "Olùṣàkóso rẹ ti pa àkókò gidi."
+
+#: graph_realtime.php graph_view.php lib/spikekill.php
+msgid "Size"
+msgstr "Ìwọ̀n"
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
@@ -1917,6 +992,10 @@ msgstr "Olùṣàkójọ Kadupul kò ì ṣiṣẹ́ síbẹ̀."
 msgid "Thumbnails"
 msgstr "Àwọn Àwòrán Kékeré"
 
+#: graph_realtime.php graph_view.php lib/html_reports.php
+msgid "Timespan"
+msgstr "Àkókò Ìgbà"
+
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Ìpín-àárín:"
@@ -1924,15 +1003,6 @@ msgstr "Ìpín-àárín:"
 #: graph_templates_items.php graphs_items.php
 msgid "Cur:"
 msgstr "Lọ́wọ́lọ́wọ́:"
-
-#: graph_templates_items.php
-msgid "Data Template Filter"
-msgstr "Àlẹ̀mọ́ Àdàkọ Dátà"
-
-#: graph_templates_items.php
-#, php-format
-msgid "Graph Template Items [edit graph: %s]"
-msgstr "Àwọn Ohun Èlò Àdàkọ Àtẹ àwòrán [ṣàtúnṣe àtẹ àwòrán: %s]"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Max:"
@@ -1942,14 +1012,6 @@ msgstr "Max:"
 msgid "Min:"
 msgstr "Min:"
 
-#: graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates_items.php
-msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
-msgstr "Àlẹ̀mọ́ yìí yóò dín Àwọn Orísun Dátà tó hàn nínú àtòjọ Orísun Dátà kù."
-
 #: graph_view.php
 msgid "Add Selected Graphs to Report"
 msgstr "Fi Àwọn Àwòrán ìtọ́ka Tí A Yàn kún Ìròyìn"
@@ -1958,16 +1020,50 @@ msgstr "Fi Àwọn Àwòrán ìtọ́ka Tí A Yàn kún Ìròyìn"
 msgid "Add to a Report"
 msgstr "Fi kún Ìròyìn kan"
 
+#: graph_view.php
+msgid "Align"
+msgstr "Tò pọ̀"
+
 #: graph_view.php lib/html.php lib/html_graph.php lib/html_tree.php
 msgid "All Graphs & Templates"
 msgstr "Gbogbo Àwọn Àwòrán ìtọ́ka & Àwọn Àdàkọ"
+
+#: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php
+msgid "Cancel"
+msgstr "Fagilé"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Clear"
+msgstr "Nu kúrò"
+
+#: graph_view.php lib/html_graph.php lib/html_tree.php
+msgid "Clear Filters"
+msgstr "Nu Àwọn Àlẹ̀mọ́ Kúrò"
+
+#: graph_view.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
+msgid "Default"
+msgstr "Ìpilẹ̀ṣẹ̀"
+
+#: graph_view.php include/global_arrays.php lib/api_automation.php
+#: lib/functions.php lib/html.php lib/html_reports.php
+msgid "Device"
+msgstr "Ẹ̀rọ"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Go"
+msgstr "Lọ"
 
 #: graph_view.php
 msgid "Graph List View Filters"
 msgstr "Àwọn Àṣẹ̀ Ìwòran Àtòjọ Àtẹ àwòrán"
 
-#: graph_view.php graphs.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: graph_view.php include/global_form.php lib/html_reports.php
 msgid "Graph Name"
 msgstr "Orúkọ Àtẹ àwòrán"
 
@@ -1975,10 +1071,10 @@ msgstr "Orúkọ Àtẹ àwòrán"
 msgid "Graph Preview Filters"
 msgstr "Àwọn Àṣẹ̀ Àyẹ̀wò Ṣáájú Àtẹ àwòrán"
 
-#: graph_view.php include/global_arrays.php lib/graphs.php lib/html.php
+#: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php
-msgid "Not Templated"
-msgstr "Kì Í Ṣe Olú-Àdàkọ"
+msgid "Graphs"
+msgstr "Àwọn Àtẹ àwòrán"
 
 #: graph_view.php lib/html.php
 msgid "Ok"
@@ -1992,23 +1088,42 @@ msgstr "Ipò Àyẹ̀wò Ṣáájú"
 msgid "Report"
 msgstr "Ìjábọ̀"
 
+#: graph_view.php lib/html_reports.php
+msgid "Report Name"
+msgstr "Orúkọ Ìjábọ̀"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Search"
+msgstr "Wá"
+
 #: graph_view.php
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Yan Ìròyìn láti fi àwọn Gíráfù tí a yàn kún."
 
-#: graph_view.php graphs.php
+#: graph_view.php lib/html_graph.php
+msgid "Set/Refresh Filters"
+msgstr "Ṣètò/Tún Àwọn Àlẹ̀mọ́ Sọ Dọ̀tun"
+
+#: graph_view.php
 msgid "Source Name"
 msgstr "Orúkọ Orísun"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "Source Type"
 msgstr "Irú Orísun"
 
-#: graph_view.php graphs.php
+#: graph_view.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+msgid "Template"
+msgstr "Àdàkọ"
+
+#: graph_view.php
 msgid "The Graph Template or Data Query that this Graph was based upon."
 msgstr "Àdàkọ Gíráfù tàbí Ìbéèrè Dátà tí Gíráfù yìí dá lé lórí."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The Title of this Graph.  Generally programmatically generated from the Graph Template definition or Suggested Naming rules.  The max length of the Title is controlled under Settings->Visual."
 msgstr "Àkọlé Gíráfù yìí. Lọ́pọ̀ ìgbà a máa ń ṣẹ̀dá rẹ̀ nípa ìlànà ètò láti inú ìtumọ̀ Àdàkọ Gíráfù tàbí àwọn òfin Orúkọ Tí A Dábàá. Gígùn pípọ̀jù Àkọlé jẹ́ dídarí lábẹ́ Ètò->Ìfihàn."
 
@@ -2016,11 +1131,11 @@ msgstr "Àkọlé Gíráfù yìí. Lọ́pọ̀ ìgbà a máa ń ṣẹ̀dá r�
 msgid "The device for this Graph."
 msgstr "Ẹ̀rọ fún Gíráfù yìí."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The size of this Graph when not in Preview mode."
 msgstr "Ìwọ̀n Gíráfù yìí nígbà tí kò bá sí ní ipò Àwòrán Àkọ́wò."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The underlying source that this Graph was based upon."
 msgstr "Orísun ìpilẹ̀ tí Gíráfù yìí dá lé lórí."
 
@@ -2103,418 +1218,6 @@ msgstr "Àpapọ̀ Àwọn Ìlà"
 #: graph_xport.php
 msgid "Vertical Label"
 msgstr "Àmì Inaro"
-
-#: graphs.php
-msgid "<graph_title> (1)"
-msgstr "<graph_title> (1)"
-
-#: graphs.php
-msgid "<graph_title> Template"
-msgstr "Àdàkọ <graph_title>"
-
-#: graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "Ìfisínú Ohun Àwòrán ìtọ́ka kan ní iye tí kò tọ́."
-
-#: graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "A kò lè fìdí ìdásílẹ̀ àwòrán ìtọ́ka àkójọpọ̀ múlẹ̀. Ṣàyẹ̀wò àwọn ètò àwòrán ìtọ́ka kí o tó tún gbìyànjú."
-
-#: graphs.php
-msgid "Apply Automation Rules"
-msgstr "Lo Àwọn Òfin Ìṣiṣẹ́ Aládàáṣe"
-
-#: graphs.php include/global_arrays.php
-msgid "Change Graph Template"
-msgstr "Yí Àdàkọ Àwòrán ìtọ́ka Padà"
-
-#: graphs.php
-msgid "Change Graph(s) Associated Device"
-msgstr "Yí Ẹ̀rọ Tí Ó Somọ́ (Àwọn) Àwòrán ìtọ́ka Padà"
-
-#: graphs.php
-msgid "Choose a Graph Template and click 'Continue' to change the Graph Template for the following Graph(s). Please note that only compatible Graph Templates will be displayed.  Compatible is identified by those having identical Data Sources."
-msgstr "Yan Àdàkọ Àwòrán ìtọ́ka kan kí o sì tẹ 'Tẹ̀síwájú' láti yí Àdàkọ Àwòrán ìtọ́ka padà fún (Àwọn) Àwòrán ìtọ́ka tó tẹ̀lé e. Jọ̀wọ́ kíyèsí pé, àwọn Àdàkọ Àwòrán ìtọ́ka tí ó bára mu nìkan ni a óò fi hàn. A mọ èyí tí ó bára mu nípasẹ̀ àwọn tí ó ní Àwọn Orísun Dátà kan náà."
-
-#: graphs.php
-#, php-format
-msgid "Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "Yan Àdàkọ Àwòrán ìtọ́ka kan láti lò fún Àwòrán ìtọ́ka yìí. Jọ̀wọ́ kíyèsí pé o lè yí Àdàkọ Àwòrán ìtọ́ka padà sí Àdàkọ Àwòrán ìtọ́ka tó bára mu ní 100%% nìkan, tó túmọ̀ sí pé ó ní Àwọn Orísun Dátà kan náà."
-
-#: graphs.php
-msgid "Choose a new Device for these Graph(s) and click 'Continue'."
-msgstr "Yan Ẹ̀rọ tuntun kan fún (Àwọn) Àwòrán ìtọ́ka wọ̀nyí kí o sì tẹ 'Tẹ̀síwájú'."
-
-#: graphs.php
-msgid "Choose the Device that this Graph belongs to."
-msgstr "Yan Ẹ̀rọ tí Àwòrán ìtọ́ka yìí jẹ́ tirẹ̀."
-
-#: graphs.php
-msgid "Click 'Continue' to apply Automation Rules to the following Graphs."
-msgstr "Tẹ 'Tẹ̀síwájú' láti lo Àwọn Òfin Ìṣiṣẹ́ Aládàáṣe fún Àwọn Àwòrán ìtọ́ka tó tẹ̀lé e."
-
-#: graphs.php
-msgid "Click 'Continue' to convert the following Graph(s) into Graph Template(s).  You can optionally change the title format for the new Graph Template(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti yí (Àwọn) Àwòrán ìtọ́ka tó tẹ̀lé e padà sí (Àwọn) Àdàkọ Àwòrán ìtọ́ka. O lè yí ọ̀nà àkọlé padà fún (Àwọn) Àdàkọ Àwòrán ìtọ́ka tuntun bí o bá fẹ́."
-
-#: graphs.php
-msgid "Click 'Continue' to create an Aggregate Graph from the selected Graph(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti dá Àwòrán ìtọ́ka Àkójọpọ̀ kan sílẹ̀ láti inú (Àwọn) Àwòrán ìtọ́ka tí a yàn."
-
-#: graphs.php
-msgid "Click 'Continue' to delete the following Graph(s).  Note that if you choose to Delete Data Sources, only those Data Sources not in use elsewhere will also be Deleted."
-msgstr "Tẹ 'Tẹ̀síwájú' láti pa (Àwọn) Àwòrán ìtọ́ka tó tẹ̀lé e rẹ́. Kíyèsí pé tí o bá yan láti Pa Àwọn Orísun Dátà Rẹ́, àwọn Orísun Dátà tí a kò lò níbòmíràn nìkan ni a óò Pa Rẹ́ pẹ̀lú."
-
-#: graphs.php
-msgid "Click 'Continue' to duplicate the following Graph(s). You can optionally change the title format for the new Graph(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti ṣe ẹ̀dà (Àwọn) Àwòrán ìtọ́ka tó tẹ̀lé e. O lè yí ọ̀nà àkọlé padà fún (Àwọn) Àwòrán ìtọ́ka tuntun bí o bá fẹ́."
-
-#: graphs.php
-msgid "Click 'Continue' to place the following Graph(s) under the Tree Branch selected below."
-msgstr "Tẹ 'Tẹ̀síwájú' láti fi (Àwọn) Àwòrán ìtọ́ka tó tẹ̀lé e sábẹ́ Ẹ̀ka Igi tí a yàn nísàlẹ̀."
-
-#: graphs.php
-msgid "Click 'Continue' to re-apply suggested naming to the following Graph(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti tún orúkọ tí a dámọ̀ràn lò fún (Àwọn) Àwòrán ìtọ́ka tó tẹ̀lé e."
-
-#: graphs.php
-msgid "Convert to Graph Template"
-msgstr "Yí padà sí Àdàkọ Àwòrán ìtọ́ka"
-
-#: graphs.php
-msgid "Create Aggregate Graph"
-msgstr "Dá Àwòrán ìtọ́ka Àkójọpọ̀ sílẹ̀"
-
-#: graphs.php
-msgid "Create Aggregate from Template"
-msgstr "Dá Àkójọpọ̀ sílẹ̀ láti Àdàkọ"
-
-#: graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "A dá àwòrán ìtọ́ka sílẹ̀: %s"
-
-#: graphs.php
-msgid "Delete all Data Source(s) referenced by these Graph(s) that are not in use elsewhere."
-msgstr "Pa gbogbo (Àwọn) Orísun Dátà tí (Àwọn) Àwòrán ìtọ́ka wọ̀nyí tọ́ka sí tí wọn kò sí ní lílò níbòmíràn rẹ́."
-
-#: graphs.php
-msgid "Destination Branch"
-msgstr "Ẹ̀ka Ibi-àfojúsùn"
-
-#: graphs.php
-msgid "Duplicate Graph(s)"
-msgstr "Ṣe Ẹ̀dà (Àwọn) Àwòrán ìtọ́ka"
-
-#: graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "ÀṢÌṢE: Kò sí Orísun Dátà tí ó somọ́. Ṣàyẹ̀wò Àdàkọ"
-
-#: graphs.php
-#, php-format
-msgid "Edit Data Source: '%s'."
-msgstr "Ṣàtúnṣe Orísun Dátà: '%s'."
-
-#: graphs.php
-msgid "Edit Graph Template."
-msgstr "Ṣàtúnṣe Àdàkọ Àwòrán ìtọ́ka."
-
-#: graphs.php
-msgid "Empty Graph"
-msgstr "Àwòrán Ìtọ́ka Òfo"
-
-#: graphs.php
-msgid "Graph Fields"
-msgstr "Àwọn Ààyè Àtẹ àwòrán"
-
-#: graphs.php
-msgid "Graph Item Fields"
-msgstr "Àwọn Ààyè Ohun Èlò Àtẹ àwòrán"
-
-#: graphs.php
-#, php-format
-msgid "Graph Items [edit: %s]"
-msgstr "Àwọn Ohun Èlò Àtẹ àwòrán [ṣàtúnṣe: %s]"
-
-#: graphs.php
-msgid "Graph Items [new]"
-msgstr "Àwọn Ohun Èlò Àtẹ àwòrán [tuntun]"
-
-#: graphs.php
-#, php-format
-msgid "Graph Management [ %s ]"
-msgstr "Ìṣàkóso Àtẹ àwòrán [ %s ]"
-
-#: graphs.php
-msgid "Graph Management [ All Devices ]"
-msgstr "Ìṣàkóso Àtẹ àwòrán [ Gbogbo Àwọn Ẹ̀rọ ]"
-
-#: graphs.php
-msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr "Ìṣàkóso Àtẹ àwòrán [ A Ti Lo Àtòjọ Àwọn Àtẹ Àwòrán Àṣà - Pa rẹ́ láti Tún Ṣètò ]"
-
-#: graphs.php
-msgid "Graph Management [ Non Device Based ]"
-msgstr "Ìṣàkóso Àtẹ àwòrán [ Kì Í Ṣe Olúborí Ẹ̀rọ ]"
-
-#: graphs.php
-msgid "Graph Source"
-msgstr "Orísun Àtẹ àwòrán"
-
-#: graphs.php include/global_arrays.php include/global_form.php
-#: lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Àdàkọ Àtẹ àwòrán"
-
-#: graphs.php
-#, php-format
-msgid "Graph [edit: %s]"
-msgstr "Àtẹ àwòrán [ṣàtúnṣe: %s]"
-
-#: graphs.php
-msgid "Graph [new]"
-msgstr "Àtẹ àwòrán [tuntun]"
-
-#: graphs.php
-msgid "Graph access denied"
-msgstr "A kọ àǹfààní àtẹ àwòrán"
-
-#: graphs.php
-msgid "Leave the Data Source(s) untouched."
-msgstr "Fi Orísun Dátà sílẹ̀ láìfọwọ́kàn."
-
-#: graphs.php
-msgid "Lock Graph."
-msgstr "Tì Àtẹ àwòrán Pa."
-
-#: graphs.php include/global_arrays.php
-msgid "New Device"
-msgstr "Ẹ̀rọ Tuntun"
-
-#: graphs.php graphs_new.php
-msgid "New Graph Template"
-msgstr "Àdàkọ Àtẹ àwòrán Tuntun"
-
-#: graphs.php
-msgid "Non Templated"
-msgstr "Kì Í Ṣe Olú-Àdàkọ"
-
-#: graphs.php
-msgid "Please confirm"
-msgstr "Jọ̀wọ́ fìdí rẹ̀ múlẹ̀"
-
-#: graphs.php
-msgid "Press 'Return' to return and select different Graphs."
-msgstr "Tẹ 'Padà' láti padà kí o sì yan Àwọn Àtẹ àwòrán ọ̀tọ̀ọ̀tọ̀."
-
-#: graphs.php
-msgid "Reapply Suggested Naming to Graph(s)"
-msgstr "Tún Lo Ìsọlórúkọ Àbá sí Àtẹ àwòrán"
-
-#: graphs.php
-msgid "Select the Aggregate Template to use and press 'Continue' to create your Aggregate Graph.  Otherwise press 'Cancel' to return."
-msgstr "Yan Àdàkọ Àpapọ̀ láti lò kí o sì tẹ 'Tẹ̀síwájú' láti ṣẹ̀dá Gíráfù Àpapọ̀ rẹ. Bí bẹ́ẹ̀ kọ́ tẹ 'Fagile' láti padà."
-
-#: graphs.php
-msgid "Selected Graph Template"
-msgstr "Àdàkọ Gíráfù Tí A Yàn"
-
-#: graphs.php
-msgid "Supplemental Graph Template Data"
-msgstr "Dátà Àdàkọ Gíráfù Àfikún"
-
-#: graphs.php
-msgid "The following Data Source(s) are in use by these Graph(s)."
-msgstr "Àwọn Orísun Dátà wọ̀nyí wà ní lílò láti ọwọ́ Àwọn Gíráfù wọ̀nyí."
-
-#: graphs.php
-msgid "The following Data Sources are in use by these Graphs:"
-msgstr "Àwọn Orísun Dátà wọ̀nyí wà ní lílò láti ọwọ́ Àwọn Gíráfù wọ̀nyí:"
-
-#: graphs.php
-msgid "The internal database ID for this Graph.  Useful when performing automation or debugging."
-msgstr "ID dátàbéèsì inú fún Gíráfù yìí. Ó wúlò nígbà tí a bá ń ṣe àdáṣe tàbí ìṣàtúnṣe debug."
-
-#: graphs.php
-msgid "The selected Device is not available."
-msgstr "Ẹ̀rọ tí a yàn kò sí."
-
-#: graphs.php
-msgid "The selected Tree is not available."
-msgstr "Igi tí a yàn kò sí."
-
-#: graphs.php
-msgid "There are presently no Aggregate Templates defined for this Graph Template.  Please either first create an Aggregate Template for the selected Graphs' Graph Template and try again, or simply create an un-templated Aggregate Graph."
-msgstr "Lọ́wọ́lọ́wọ́ kò sí Àwọn Àdàkọ Àpapọ̀ tí a túmọ̀ fún Àdàkọ Gíráfù yìí. Jọ̀wọ́ yálà kọ́kọ́ ṣẹ̀dá Àdàkọ Àpapọ̀ fún Àdàkọ Gíráfù Àwọn Gíráfù tí a yàn kí o sì tún gbìyànjú, tàbí kàn ṣẹ̀dá Gíráfù Àpapọ̀ tí kò ní àdàkọ."
-
-#: graphs.php
-msgid "Title Format"
-msgstr "Ìtòlẹ́sẹẹsẹ Àkọlé"
-
-#: graphs.php
-msgid "Turn Off Graph Debug Mode."
-msgstr "Pa Ipò Debug Gíráfù."
-
-#: graphs.php
-msgid "Turn On Graph Debug Mode."
-msgstr "Tan Ipò Debug Gíráfù."
-
-#: graphs.php
-msgid "Unlock Graph."
-msgstr "Ṣí Kọ́kọ́rọ́ Gíráfù."
-
-#: graphs_items.php
-msgid "Choose the Data Source to associate with this Graph Item."
-msgstr "Yan Orísun Dátà láti so pọ̀ mọ́ Ohun Àwòrán ìtọ́ka yìí."
-
-#: graphs_items.php
-#, php-format
-msgid "Data Sources [%s]"
-msgstr "Àwọn Orísun Dátà [%s]"
-
-#: graphs_items.php
-msgid "Data Sources [No Device]"
-msgstr "Àwọn Orísun Dátà [Kò sí Ẹ̀rọ]"
-
-#: graphs_items.php include/global_arrays.php include/global_form.php
-msgid "Data Template"
-msgstr "Àdàkọ Dátà"
-
-#: graphs_items.php
-#, php-format
-msgid "Graph Items [graph: %s]"
-msgstr "Àwọn Ohun Èlò Àtẹ àwòrán [àtẹ àwòrán: %s]"
-
-#: graphs_new.php
-msgid "(Select a graph type to create)"
-msgstr "(Yan irú àwòrán ìtọ́ka láti dá sílẹ̀)"
-
-#: graphs_new.php include/global_arrays.php lib/html_form.php tree.php
-msgid "Create"
-msgstr "Dá sílẹ̀"
-
-#: graphs_new.php
-msgid "Create New Device"
-msgstr "Dá Ẹ̀rọ Tuntun sílẹ̀"
-
-#: graphs_new.php
-#, php-format
-msgid "Data Query [%s]"
-msgstr "Ìbéèrè Dátà [%s]"
-
-#: graphs_new.php
-msgid "Default Settings Saved"
-msgstr "A Ti Fi Àwọn Ètò Ìpilẹ̀ṣẹ̀ Pamọ́"
-
-#: graphs_new.php
-msgid "Edit this Device"
-msgstr "Ṣàtúnṣe Ẹ̀rọ yìí"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'"
-msgstr "Àṣìṣe Ní Títúmọ̀ fáìlì XML Ohun Èlò Ìbéèrè Dátà fún Ìbéèrè Dátà '%s' pẹ̀lú id '%s'"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'.  Field Name '%s' missing a 'direction' attribute"
-msgstr "Àṣìṣe Ní Títúmọ̀ fáìlì XML Ohun Èlò Ìbéèrè Dátà fún Ìbéèrè Dátà '%s' pẹ̀lú id '%s'. Orúkọ Pápá '%s' ṣaláìní ànímọ́ 'direction'"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id of '%s'"
-msgstr "Àṣìṣe Ní Títúmọ̀ fáìlì XML Ohun Èlò Ìbéèrè Dátà fún Ìbéèrè Dátà '%s' pẹ̀lú id '%s'"
-
-#: graphs_new.php
-msgid "Error in Data Query.  This could be due to the following: File Permissions, or a missing or improperly formatted Data Query XML file."
-msgstr "Àṣìṣe nínú Ìbéèrè Dátà. Èyí lè jẹ́ nítorí àwọn wọ̀nyí: Àwọn Àṣẹ Fáìlì, tàbí fáìlì XML Ìbéèrè Dátà tó sọnù tàbí tí kò ní ìṣètò tó tọ́."
-
-#: graphs_new.php lib/html.php
-msgid "Filter Settings Saved"
-msgstr "A Ti Fipamọ́ Ètò Àṣẹ̀"
-
-#: graphs_new.php
-msgid "From there you can get more information."
-msgstr "Láti ibẹ̀ o lè rí àlàyé síwájú sí i."
-
-#: graphs_new.php include/global_settings.php
-msgid "Graph Template Based"
-msgstr "Olúborí Àdàkọ Àtẹ àwòrán"
-
-#: graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Orúkọ Àdàkọ Àtẹ àwòrán"
-
-#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Templates"
-msgstr "Àwọn Àdàkọ Àtẹ àwòrán"
-
-#: graphs_new.php
-msgid "Graph Types"
-msgstr "Àwọn Irú Àtẹ àwòrán"
-
-#: graphs_new.php
-msgid "Make selection default"
-msgstr "Sọ àṣàyàn di àìyípadà"
-
-#: graphs_new.php
-msgid "New Graphs for None Host Type"
-msgstr "Àwọn Àtẹ àwòrán Tuntun fún Irú Olùgbàlejò Kò Sí"
-
-#: graphs_new.php
-#, php-format
-msgid "New Graphs for [ %s ] (%s %s)"
-msgstr "Àwọn Àtẹ àwòrán Tuntun fún [ %s ] (%s %s)"
-
-#: graphs_new.php
-msgid "New Graphs for [ All Devices ]"
-msgstr "Àwọn Àtẹ àwòrán Tuntun fún [ Gbogbo Àwọn Ẹ̀rọ ]"
-
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php
-msgid "Rows"
-msgstr "Àwọn Ìlà"
-
-#: graphs_new.php
-msgid "Save Filters"
-msgstr "Fipamọ́ Àwọn Àṣẹ̀"
-
-#: graphs_new.php
-msgid "Search Returned no Rows."
-msgstr "Àwárí kò dá ìlà kankan padà."
-
-#: graphs_new.php lib/html.php user_admin.php user_group_admin.php
-msgid "Select All"
-msgstr "Yan Gbogbo Rẹ̀"
-
-#: graphs_new.php lib/html.php
-msgid "Select All Rows"
-msgstr "Yan Gbogbo Àwọn Ìlà"
-
-#: graphs_new.php
-msgid "Select a Graph Type to Create"
-msgstr "Yan Irú Gíráfù Láti Ṣẹ̀dá"
-
-#: graphs_new.php
-msgid "Set Default"
-msgstr "Ṣètò Àìyípadà"
-
-#: graphs_new.php
-msgid "The index is disabled due to the Data Query having no associated Graph Templates."
-msgstr "Àtọ́ka náà ti dá dúró nítorí pé Ìbéèrè Dátà kò ní Àwọn Àdàkọ Gíráfù tó sopọ̀ mọ́ ọn."
-
-#: graphs_new.php
-msgid "The requested device is not available."
-msgstr "Ẹ̀rọ tí a béèrè fún kò sí."
-
-#: graphs_new.php
-msgid "This Data Query returned 0 rows, perhaps there was a problem executing this Data Query."
-msgstr "Ìbéèrè Dátà yìí dá ìlà 0 padà, bóyá ìṣòro kan wáyé nígbà ṣíṣiṣẹ́ Ìbéèrè Dátà yìí."
-
-#: graphs_new.php
-msgid "You can run this Data Query in debug mode"
-msgstr "O lè ṣiṣẹ́ Ìbéèrè Dátà yìí ní ipò debug"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -2802,8 +1505,16 @@ msgid "Aggregate"
 msgstr "Àkójọpọ̀"
 
 #: include/global_arrays.php
+msgid "Aggregate Graphs"
+msgstr "Àwọn Àwòrán ìtọ́ka Àkójọpọ̀"
+
+#: include/global_arrays.php
 msgid "Aggregate Templates"
 msgstr "Àwọn Àdàkọ Àkójọpọ̀"
+
+#: include/global_arrays.php
+msgid "Aggregates"
+msgstr "Àwọn Àkójọpọ̀"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -2849,7 +1560,7 @@ msgstr "Gbogbo Àwọn Orísun Dátà Tó Jọra (Fi Àwọn Ẹ̀dà Kún)"
 msgid "All User Settings have been returned to their default values."
 msgstr "A ti dá Gbogbo Àwọn Ètò Olùlò padà sí àwọn iye ìpilẹ̀ṣẹ̀ wọn."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Gbà ààyè"
 
@@ -2960,6 +1671,10 @@ msgid "Center"
 msgstr "Àárín"
 
 #: include/global_arrays.php
+msgid "Change Graph Template"
+msgstr "Yí Àdàkọ Àwòrán ìtọ́ka Padà"
+
+#: include/global_arrays.php
 msgid "Chinese (China)"
 msgstr "Èdè Ṣáínà (Ṣáínà)"
 
@@ -2994,11 +1709,6 @@ msgstr "Àwọn Àwọ̀"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Ìṣètò"
-
-#: include/global_arrays.php lib/functions.php lib/html.php user_admin.php
-#: user_group_admin.php
-msgid "Console"
-msgstr "Pátákó ìṣàkóso"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -3051,6 +1761,10 @@ msgstr "Ìkà Gbogbo Àwọn Orísun Dátà Tó Jọra (Má ṣe Fi Àwọn Ẹ�
 #: include/global_arrays.php
 msgid "Count of All Similar Data Sources (Include Duplicates)"
 msgstr "Ìkà Gbogbo Àwọn Orísun Dátà Tó Jọra (Fi Àwọn Ẹ̀dà Kún)"
+
+#: include/global_arrays.php lib/html_form.php
+msgid "Create"
+msgstr "Dá sílẹ̀"
 
 #: include/global_arrays.php
 msgid "Create Graphs from Data Query"
@@ -3164,13 +1878,18 @@ msgstr "Àwọn Àkọsílẹ̀ Dátà"
 msgid "Data Queries"
 msgstr "Àwọn Ìbéèrè Dátà"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Data Query Index"
 msgstr "Àtọ́ka Ìbéèrè Dátà"
 
 #: include/global_arrays.php
 msgid "Data Query not found during Export.  Please run database repair script to identify."
 msgstr "A kò rí Ìbéèrè Dátà nígbà Ìkójáde. Jọ̀wọ́ ṣiṣẹ́ ìwé àṣẹ àtúnṣe ilé-ìkópamọ́ dátà láti dá a mọ̀."
+
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Orísun Dátà"
 
 #: include/global_arrays.php
 msgid "Data Source Item field holds a value the Data Source form would reject."
@@ -3192,6 +1911,14 @@ msgstr "Orísun Dátà kò sí."
 msgid "Data Source, Graph"
 msgstr "Orísun Dátà, Àwòrán ìtọ́ka"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Sources"
+msgstr "Àwọn Orísun Dátà"
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Template"
+msgstr "Àdàkọ Dátà"
+
 #: include/global_arrays.php
 msgid "Data Template Item"
 msgstr "Ohun Àdàkọ Dátà"
@@ -3203,6 +1930,10 @@ msgstr "Àdàkọ Dátà ní Àkọsílẹ̀ Orísun Dátà tí a ti pa rẹ́. 
 #: include/global_arrays.php
 msgid "Data Template not found during Export.  Please run database repair script to identify."
 msgstr "A kò rí Àdàkọ Dátà nígbà Ìkójáde. Jọ̀wọ́ ṣiṣẹ́ ìwé àṣẹ àtúnṣe ilé-ìkópamọ́ dátà láti dá a mọ̀."
+
+#: include/global_arrays.php
+msgid "Data Templates"
+msgstr "Àwọn Àdàkọ Dátà"
 
 #: include/global_arrays.php
 msgid "Database Related"
@@ -3233,6 +1964,11 @@ msgstr "Oṣù Kejìlá"
 msgid "December"
 msgstr "Oṣù Kejìlá"
 
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
+msgid "Delete"
+msgstr "Pa rẹ́"
+
 #: include/global_arrays.php
 msgid "Demand"
 msgstr "Ìbéèrè"
@@ -3257,10 +1993,19 @@ msgstr "A ti sọ Àdàkọ Ẹ̀rọ di tuntun. Rántí láti Mú Àwọn Ẹ̀
 msgid "Device Templates"
 msgstr "Àwọn Àdàkọ Ẹ̀rọ"
 
-#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Àwọn Ẹ̀rọ"
+
+#: include/global_arrays.php
+msgid "Disable"
+msgstr "Pa lẹ́nu iṣẹ́"
+
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
+#: lib/html_utility.php
+msgid "Disabled"
+msgstr "Ti Pa Lẹ́nu Iṣẹ́"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3269,6 +2014,10 @@ msgstr "Ti Pa Lẹ́nu Iṣẹ́/Ti Ọwọ́"
 #: include/global_arrays.php
 msgid "Discovered Devices"
 msgstr "Àwọn Ẹ̀rọ Tí A Wá Rí"
+
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Ṣe ẹ̀dà"
 
 #: include/global_arrays.php
 msgid "Duration"
@@ -3281,6 +2030,15 @@ msgstr "Èdè Dọ́ọ̀ṣì"
 #: include/global_arrays.php
 msgid "East"
 msgstr "Ìlà-oòrùn"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Enable"
+msgstr "Mú ṣiṣẹ́"
+
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+msgid "Enabled"
+msgstr "Ti Mú Ṣiṣẹ́"
 
 #: include/global_arrays.php
 msgid "Enabled (strict mode)"
@@ -3354,10 +2112,6 @@ msgstr "Kó Àwọn Àdàkọ Jáde"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "Ìjápọ̀ Ìta"
-
-#: include/global_arrays.php user_admin.php user_group_admin.php
-msgid "External Links"
-msgstr "Àwọn Ìjápọ̀ Ìta"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -3468,6 +2222,10 @@ msgstr "Àdàkọ Àtẹ àwòrán ní Àtẹ́lẹ̀ GPrint tí a ti pa rẹ́.
 #: include/global_arrays.php
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "A kò rí Àdàkọ Àtẹ àwòrán nígbà Ìkójáde. Jọ̀wọ́ ṣiṣẹ́ ìwé-àṣẹ àtúnṣe ibi-ìpamọ́ dátà láti ṣàwárí."
+
+#: include/global_arrays.php lib/html_tree.php
+msgid "Graph Templates"
+msgstr "Àwọn Àdàkọ Àtẹ àwòrán"
 
 #: include/global_arrays.php
 msgid "Graph Trees"
@@ -3893,9 +2651,12 @@ msgid "Networks"
 msgstr "Àwọn Nẹ́tíwọ́ọ̀kì"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
 msgid "Never"
 msgstr "Kò sí láé"
+
+#: include/global_arrays.php
+msgid "New Device"
+msgstr "Ẹ̀rọ Tuntun"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -3938,7 +2699,7 @@ msgstr "Nov"
 msgid "November"
 msgstr "Oṣù Kọkànlá"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Numeric"
 msgstr "Onínọ́ńbà"
 
@@ -4262,7 +3023,7 @@ msgstr "Fi Àwọn Àmì Ìgbésẹ̀ Gíráfù Hàn"
 msgid "Show User Help Links"
 msgstr "Fi Àwọn Ìjápọ̀ Ìrànlọ́wọ́ Olùlò Hàn"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Sites"
 msgstr "Àwọn Ibùdó"
 
@@ -4367,8 +3128,7 @@ msgstr "Tó Jẹ mọ́ Ìbánisọ̀rọ̀ Ọ̀pọ̀"
 msgid "Template Editor"
 msgstr "Olùṣàtúnṣe Àdàkọ"
 
-#: include/global_arrays.php lib/installer.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Àwọn Àdàkọ"
 
@@ -4437,6 +3197,10 @@ msgstr "Àpapọ̀ Gbogbo Àwọn Orísun Dátà"
 msgid "Total Similar Data Sources"
 msgstr "Àpapọ̀ Àwọn Orísun Dátà Tó Jọra"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Tree"
+msgstr "Igi"
+
 #: include/global_arrays.php
 msgid "Tree Mode"
 msgstr "Ipò Igi"
@@ -4449,7 +3213,7 @@ msgstr "Àwọn Ohun Òfin Igi"
 msgid "Tree Rules"
 msgstr "Àwọn Òfin Igi"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Àwọn Igi"
 
@@ -4554,7 +3318,7 @@ msgstr "Lo Olùtọ́jú GetText Oscarotero"
 msgid "Use the PHP GetText Handler"
 msgstr "Lo Olùtọ́jú GetText PHP"
 
-#: include/global_arrays.php user_domains.php
+#: include/global_arrays.php
 msgid "User Domains"
 msgstr "Àwọn Agbègbè Olùlò"
 
@@ -4586,7 +3350,7 @@ msgstr "Orúkọ olùlò ti wà ní lílò tẹ́lẹ̀."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "Ìyípadà orúkọ olùlò kò ní ìyọ̀ǹda fún àdàkọ tàbí olùlò àlejò tí a yàn."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Àwọn Olùlò"
 
@@ -4917,6 +3681,10 @@ msgid "A description for this data query."
 msgstr "Àpèjúwe fún ìbéèrè dátà yìí."
 
 #: include/global_form.php
+msgid "A more descriptive name for this user, that can include spaces or special characters."
+msgstr "Orúkọ tó ṣàlàyé sí i fún olùlò yìí, tó lè ní àwọn àlàfo tàbí àwọn lẹ́tà àkànṣe."
+
+#: include/global_form.php
 msgid "A name for this associated graph."
 msgstr "Orúkọ kan fún àwòrán ìtọ́ka tí ó somọ́ yìí."
 
@@ -5223,7 +3991,6 @@ msgid "Default Timespan"
 msgstr "Àkókò Ìpilẹ̀ṣẹ̀"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Àpèjúwe"
 
@@ -5231,7 +3998,7 @@ msgstr "Àpèjúwe"
 msgid "Determines if the user account is locked."
 msgstr "Ó ń pinnu bóyá àkọọ́lẹ̀ olùlò wà ní títìpa."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Ó ń pinnu bóyá olùlò lè wọlé."
 
@@ -5258,6 +4025,10 @@ msgstr "Ya àwọn àmì ìlà gẹ́gẹ́ bí ìlà kan."
 #: include/global_form.php
 msgid "Dynamic Labels (--dynamic-labels)"
 msgstr "Àwọn Àkọlé Aláyípadà (--dynamic-labels)"
+
+#: include/global_form.php
+msgid "Email Address"
+msgstr "Àdírẹ́sì Ímeèlì"
 
 #: include/global_form.php
 msgid "Enable Rule"
@@ -5353,6 +4124,10 @@ msgstr "Fi agbára mu àlàyé láti lọ sí ìlà tókàn lẹ́yìn ohun èl�
 msgid "Friendly Name"
 msgstr "Orúkọ Ọ̀rẹ́"
 
+#: include/global_form.php include/global_settings.php
+msgid "Full Name"
+msgstr "Orúkọ Kíkún"
+
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
 msgstr "Orúkọ olùgbàlejò tí ó péye tàbí àdírẹ́sì IP fún ẹ̀rọ yìí."
@@ -5377,6 +4152,10 @@ msgstr "Àwọn Ètò Gbogbogbòò"
 msgid "Give this host a meaningful description."
 msgstr "Fún olùgbàlejò yìí ní àpèjúwe tí ó ní ìtumọ̀."
 
+#: include/global_form.php
+msgid "Graph Grouping Style"
+msgstr "Àṣà Ìkójọpọ̀ Àtẹ àwòrán"
+
 #: include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Graph Item Type"
 msgstr "Irú Ohun Èlò Àtẹ àwòrán"
@@ -5396,6 +4175,10 @@ msgstr "Ọ̀nà Ìṣètò Àwòrán ti Àdàkọ Àtẹ àwòrán"
 #: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Ìbú Àdàkọ Àtẹ àwòrán"
+
+#: include/global_form.php
+msgid "Graph Type"
+msgstr "Irú Àtẹ àwòrán"
 
 #: include/global_form.php
 msgid "Graph/Data Template Overrides"
@@ -5421,8 +4204,7 @@ msgstr "Gíga (--height)"
 msgid "Hex Value"
 msgstr "Ìníyelórí Hex"
 
-#: include/global_form.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Orúkọ olùgbàlejò"
 
@@ -5528,6 +4310,10 @@ msgid "Is this to carry the template?"
 msgstr "Ṣé èyí ni láti gbé àdàkọ náà?"
 
 #: include/global_form.php
+msgid "Leaf Item Type"
+msgstr "Irú Ohun Èlò Ewé"
+
+#: include/global_form.php
 msgid "Left Axis Formatter (--left-axis-formatter &lt;formatname&gt;)"
 msgstr "Olùṣètò Àkọlé Òsì (--left-axis-formatter &lt;formatname&gt;)"
 
@@ -5563,7 +4349,7 @@ msgstr "Ìwọ̀n Logarithmic (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "Iṣẹ́ lọ́jìkì láti so àwọn òfin pọ̀."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Àwọn Àṣàyàn Ìwọlé"
 
@@ -5599,8 +4385,7 @@ msgstr "Ọ̀pọ̀lọpọ̀ Àwọn Àpẹẹrẹ"
 msgid "Must Change Password at Next Login"
 msgstr "Gbọ́dọ̀ Yí Ọ̀rọ̀ Aṣínà Padà Nígbà Ìwọlé Tókàn"
 
-#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Orúkọ"
 
@@ -5615,10 +4400,6 @@ msgstr "Prófáìlì RRA Tuntun"
 #: include/global_form.php
 msgid "No Gridfit (--no-gridfit)"
 msgstr "Kò Sí Gridfit (--no-gridfit)"
-
-#: include/global_form.php lib/html_utility.php
-msgid "Not Selected"
-msgstr "Kò Yàn"
 
 #: include/global_form.php
 msgid "Notes"
@@ -5647,6 +4428,10 @@ msgstr "Ìṣiṣẹ́"
 #: include/global_form.php
 msgid "Operator."
 msgstr "Olùṣiṣẹ́."
+
+#: include/global_form.php
+msgid "Optional: Sub-Tree Item"
+msgstr "Àṣàyàn: Ohun Èlò Abẹ́-Igi"
 
 #: include/global_form.php
 msgid "Output Field"
@@ -5784,6 +4569,11 @@ msgstr "Àmì Ààlà Ọ̀tún (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Ipò Àwọn Ààlà Lile (--rigid)"
 
+#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
+#: lib/rrd.php
+msgid "Rows"
+msgstr "Àwọn Ìlà"
+
 #: include/global_form.php
 msgid "SI Units for Logarithmic Scaling (--units=si)"
 msgstr "Àwọn Ẹ̀yà SI fún Ìwọ̀n Logarithmic (--units=si)"
@@ -5912,7 +4702,7 @@ msgstr "Fi ojú-òpó tí olùlò tọ́ka aṣàwárí wọn sí hàn."
 msgid "Slope Mode (--slope-mode)"
 msgstr "Ipò Ìtẹ̀sí (--slope-mode)"
 
-#: include/global_form.php lib/api_automation.php tree.php
+#: include/global_form.php lib/api_automation.php
 msgid "Sorting Type"
 msgstr "Irú Ìtòlẹ́sẹẹsẹ"
 
@@ -6043,6 +4833,10 @@ msgstr "Àmì fún ákísì ọ̀tún."
 #: include/global_form.php
 msgid "The label vertically printed to the left of the graph."
 msgstr "Àmì tí a tẹ̀ jáde ní inaro sí apá òsì gíráfù."
+
+#: include/global_form.php
+msgid "The login name for this user."
+msgstr "Orúkọ ìwọlé fún olùlò yìí."
 
 #: include/global_form.php
 msgid "The maximum amount of time that can pass before data is entered as 'unknown'. (Usually 2x300=600)"
@@ -6219,6 +5013,10 @@ msgstr "Olùlò Ní Ẹ̀tọ́ sí Ìwòye Àwòrán Àkọ́wò"
 #: include/global_form.php
 msgid "User Has Rights to Tree View"
 msgstr "Olùlò Ní Ẹ̀tọ́ sí Ìwòye Igi"
+
+#: include/global_form.php
+msgid "User Name"
+msgstr "Orúkọ Olùlò"
 
 #: include/global_form.php
 msgid "Using Slope Mode evens out the shape of the graphs at the expense of some on screen resolution."
@@ -6449,7 +5247,7 @@ msgstr "Àtòjọ àwọn ID Ẹ̀rọ tí a fi kọ́mà pín tí o fẹ́ kí 
 msgid "A developer only option to trace the creation of Data Sources mainly around checks for uniqueness"
 msgstr "Àṣàyàn fún olùgbédàgbà nìkan láti tọpinpin ìdásílẹ̀ Àwọn Orísun Dátà pàápàá nípa àyẹ̀wò fún ìṣọ̀kan ọ̀tọ̀"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "A space delimited list of DNS hostnames or IP addresses for valid LDAP servers.  Kadupul will attempt to use the LDAP servers from left to right to authenticate a user."
 msgstr "Àtòjọ àwọn orúkọ olùgbàlejò DNS tàbí àdírẹ́sì IP tí a fi àlàfo pín fún àwọn olùpèsè LDAP tó tọ́. Kadupul yóò gbìyànjú láti lo àwọn olùpèsè LDAP láti òsì sí ọ̀tún láti fìdí olùlò múlẹ̀."
 
@@ -6921,7 +5719,7 @@ msgstr "Èdè ìpilẹ̀ṣẹ̀ fún ètò yìí."
 msgid "Default number of lines of the Kadupul log file to tail."
 msgstr "Iye ìlà ìpilẹ̀ṣẹ̀ ti fáìlì àkọsílẹ̀ Kadupul láti tẹ̀lé."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Defines if users use full Distinguished Name or just Username in the defined Group Member Attribute."
 msgstr "Ó ṣàlàyé bóyá àwọn olùlò ń lo Orúkọ Ìyàtọ̀ Kíkún tàbí Orúkọ Olùlò nìkan nínú Ànímọ́ Ọmọ Ẹgbẹ́ tí a ṣàlàyé."
 
@@ -6993,15 +5791,15 @@ msgstr "Fi àkọlé àwòrán ìtọ́ka hàn lórí ojú-ewé kí a lè wá a 
 msgid "Distinguished Name"
 msgstr "Orúkọ Ìyàtọ̀"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name (DN)"
 msgstr "Orúkọ Ìyàtọ̀ (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name for Specific Searching binding to the LDAP directory."
 msgstr "Orúkọ Ìyàtọ̀ fún Ìsopọ̀ Ìwádìí Pàtó sí ìtọ́kasí LDAP."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name of the group that user must have membership."
 msgstr "Orúkọ Ìyàtọ̀ ti ẹgbẹ́ tí olùlò gbọ́dọ̀ jẹ́ ọmọ rẹ̀."
 
@@ -7081,7 +5879,7 @@ msgstr "Mú àtúnṣe kóòdù ṣiṣẹ́ fún ìtọ́jú pàtó ti Àwọn 
 msgid "Enable direct population of poller_output_boost table"
 msgstr "Mú ìkún tààrà ti tábìlì poller_output_boost ṣiṣẹ́"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Enable or Disable LDAP referrals.  If disabled, it may increase the speed of searches."
 msgstr "Mú Ṣiṣẹ́ tàbí Pa Àwọn Ìtọ́kasí LDAP Lẹ́nu Iṣẹ́. Tí a bá pa á lẹ́nu iṣẹ́, ó lè mú iyára àwọn ìwádìí pọ̀ sí i."
 
@@ -7093,7 +5891,7 @@ msgstr "Ti Mú Ìtìlẹ́yìn Ìyípadà Àwọ̀ (Gradient) Ṣiṣẹ́ fún 
 msgid "Enables direct insert of records into poller output boost which results in a 25% time reduction in each poll cycle."
 msgstr "Ó ń mú ìfisínú tààrà ti àwọn àkọsílẹ̀ sínú poller output boost ṣiṣẹ́ pẹ̀lú àbájáde ìdínkù àkókò 25% nínú ìyípo ìṣàyẹ̀wò kọ̀ọ̀kan."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Encryption"
 msgstr "Ìkọ̀kọ̀-àṣẹ (Encryption)"
 
@@ -7161,7 +5959,7 @@ msgstr "Iye Ìkùnà"
 msgid "Field that will replace the Email taken from LDAP. (on windows: mail)"
 msgstr "Ààyè tí yóò rọ́pò Ímeèlì tí a mú láti inú LDAP. (lórí Windows: mail)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) "
 msgstr "Ààyè tí yóò rọ́pò Orúkọ Kíkún nígbà tí a bá ń ṣẹ̀dá olùmúlò tuntun, tí a mú láti inú LDAP. (lórí Windows: displayname) "
 
@@ -7265,15 +6063,15 @@ msgstr "Ṣíṣí Àtẹ àwòrán Láìfọwọ́ṣe"
 msgid "Graphs Per Page"
 msgstr "Àwọn Àtẹ àwòrán Lójú-ewé Kọ̀ọ̀kan"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Distinguished Name (DN)"
 msgstr "Group Distinguished Name (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Attribute"
 msgstr "Àbùdá Ọmọ Ẹgbẹ́"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Type"
 msgstr "Irú Ọmọ Ẹgbẹ́"
 
@@ -7469,7 +6267,7 @@ msgstr "Agbègbè Àkókò Sẹ́fà Kadupul"
 msgid "Kadupul includes support for multiple alternate Language Translation Processors.  If none is selected Kadupul will attempt to use the first one found."
 msgstr "Kadupul ní àtìlẹ́yìn fún ọ̀pọ̀lọpọ̀ Àwọn Olùṣe Ìtúmọ̀ Èdè mìíràn. Tí a kò bá yan èyíkéyìí Kadupul yóò gbìyànjú láti lo èyí tí ó rí lákọ̀ọ́kọ́."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP CN Settings"
 msgstr "Àwọn Ètò LDAP CN"
 
@@ -7481,11 +6279,11 @@ msgstr "Ipò Àtúnṣe LDAP"
 msgid "LDAP General Settings"
 msgstr "Àwọn Ètò Gbogbogbòò LDAP"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Group Settings"
 msgstr "Àwọn Ètò Ẹgbẹ́ LDAP"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Specific Search Settings"
 msgstr "Àwọn Ètò Àwárí Pàtó LDAP"
 
@@ -7653,11 +6451,11 @@ msgstr "Àkókò Àárín Ìsọdọtun Tí Ó Kéré Jùlọ"
 msgid "Minimum Tree Width"
 msgstr "Ìbú Igi Tí Ó Kéré Jùlọ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode"
 msgstr "Ipò iṣẹ́"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode which cacti will attempt to authenticate against the LDAP server.<blockquote><i>No Searching</i> - No Distinguished Name (DN) searching occurs, just attempt to bind with the provided Distinguished Name (DN) format.<br><br><i>Anonymous Searching</i> - Attempts to search for username against LDAP directory via anonymous binding to locate the user's Distinguished Name (DN).<br><br><i>Specific Searching</i> - Attempts to search for username against LDAP directory via Specific Distinguished Name (DN) and Specific Password for binding to locate the user's Distinguished Name (DN)."
 msgstr "Ipò iṣẹ́ tí cacti yóò gbìyànjú láti fìdí ìdánimọ̀ múlẹ̀ sí sẹ́fà LDAP.<blockquote><i>No Searching</i> - Kò sí àwárí Distinguished Name (DN) tí ó ń ṣẹlẹ̀, kàn gbìyànjú láti so pọ̀ pẹ̀lú ọ̀nà ìṣètò Distinguished Name (DN) tí a pèsè.<br><br><i>Anonymous Searching</i> - Ó máa ń gbìyànjú láti wá orúkọ olùmúlò lára ìtòjọ LDAP nípasẹ̀ ìsopọ̀ àìmọ̀ láti wá Distinguished Name (DN) olùmúlò náà.<br><br><i>Specific Searching</i> - Ó máa ń gbìyànjú àwárí fún orúkọ olùmúlò lára ìtòjọ LDAP nípasẹ̀ Specific Distinguished Name (DN) àti Specific Password fún ìsopọ̀ láti wá Distinguished Name (DN) olùmúlò náà."
 
@@ -7681,7 +6479,12 @@ msgstr "Ìkìlọ̀ Abínibí"
 msgid "New Window"
 msgstr "Fèrèsé Tuntun"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php
+msgid "No"
+msgstr "Rárá"
+
+#: include/global_settings.php
 msgid "No User"
 msgstr "Kò Sí Olùmúlò"
 
@@ -7745,7 +6548,7 @@ msgstr "Ìsọdọtun Ojú-ewé"
 msgid "Password History"
 msgstr "Ìtàn Ọ̀rọ̀ Aṣínà"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Password for Specific Searching binding to the LDAP directory."
 msgstr "Ọ̀rọ̀ aṣínà fún ìsopọ̀ Specific Searching sí ìtòjọ LDAP."
 
@@ -7802,6 +6605,10 @@ msgid "Poller Commands Timeout"
 msgstr "Àkókò Ìparí Àwọn Àṣẹ Poller"
 
 #: include/global_settings.php
+msgid "Poller Interval"
+msgstr "Àkókò Àárín Poller"
+
+#: include/global_settings.php
 msgid "Poller Logging Level for Kadupul Reporting"
 msgstr "Ìpele Àkọsílẹ̀ Poller fún Ìjábọ̀ Kadupul"
 
@@ -7821,11 +6628,11 @@ msgstr "Irú Poller"
 msgid "Port Number"
 msgstr "Nọ́ńbà Pọ́ọ̀tì"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port SSL"
 msgstr "Pọ́ọ̀tì SSL"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port Standard"
 msgstr "Pọ́ọ̀tì Àṣà"
 
@@ -7861,7 +6668,7 @@ msgstr "Ìlànà Àṣírí (v3)"
 msgid "Prompt user before item deletion."
 msgstr "Béèrè lọ́wọ́ olùmúlò kí a tó pa ohun èlò rẹ́."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Protocol Version"
 msgstr "Ẹ̀yà Ìlànà"
 
@@ -7949,7 +6756,7 @@ msgstr "Kọ sílẹ̀ nígbà tí a bá ráyè sí àwọn ààyè ìbéèrè l
 msgid "Recovery Count"
 msgstr "Iye Ìgbàpadà"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Referrals"
 msgstr "Àwọn Ìtọ́kasí"
 
@@ -7993,7 +6800,7 @@ msgstr "Àkókò Ìparí Ìṣẹ̀dá Ìjábọ̀"
 msgid "Reporting Presets"
 msgstr "Àwọn Àṣàyàn Ìjábọ̀"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require Group Membership"
 msgstr "Béèrè fún Ìjẹ́-ọmọ-ẹgbẹ́"
 
@@ -8009,7 +6816,7 @@ msgstr "Béèrè fún Nọ́ńbà"
 msgid "Require Special Character"
 msgstr "Béèrè fún Àmì Pàtàkì"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require user to be member of group to authenticate. Group settings must be set for this to work, enabling without proper group settings will cause authentication failure."
 msgstr "Béèrè pé kí olùmúlò jẹ́ ọmọ ẹgbẹ́ láti fìdí ìdánimọ̀ múlẹ̀. A gbọ́dọ̀ ṣètò àwọn ètò ẹgbẹ́ kí èyí lè ṣiṣẹ́, mímú ṣiṣẹ́ láìsí àwọn ètò ẹgbẹ́ tí ó tọ́ yóò fa ìkùnà ìdánimọ̀."
 
@@ -8093,19 +6900,19 @@ msgstr "SSL"
 msgid "Script and Script Server Timeout Value"
 msgstr "Iye Àkókò Ìdádúró Síkíríìtì àti Olupin Síkíríìtì"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Base"
 msgstr "Ìpilẹ̀ Àwárí"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Distinguished Name (DN)"
 msgstr "Orúkọ Pàtó Àwárí (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Filter"
 msgstr "Àlẹ̀mọ́ Àwárí"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Password"
 msgstr "Ọ̀rọ̀ Aṣínà Àwárí"
 
@@ -8161,7 +6968,7 @@ msgstr "Ọ̀nà Sendmail"
 msgid "Server Base URL"
 msgstr "URL Ìpilẹ̀ Olupin"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Server(s)"
 msgstr "Olupin"
 
@@ -8353,7 +7160,7 @@ msgstr "Ímeèlì Àyẹ̀wò"
 msgid "Text placed at the bottom center of every Graph."
 msgstr "Ọ̀rọ̀ tí a fi sí ààrin ìsàlẹ̀ gbogbo Gíráfù."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "The \"Distinguished Name\" syntax, applicable for both OpenLDAP and Windows AD configurations, offers flexibility in defining user identity. For OpenLDAP, the format follows this structure: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD provides an alternative syntax: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, commonly known as \"userPrincipalName (UPN)\". In this context, \"&lt;username&gt;\" represents the specific username provided during the login prompt. This is particularly pertinent when operating in \"No Searching\" mode, or \"Require Group Membership\" enabled."
 msgstr "Ìtòlẹ́sẹẹsẹ \"Distinguished Name\", tó wúlò fún ètò OpenLDAP àti Windows AD méjèèjì, ń fúnni ní ìrọ̀rùn nípa ṣíṣàlàyé ìdánimọ̀ olùlò. Fún OpenLDAP, ìtòlẹ́sẹẹsẹ náà tẹ̀lé ètò yìí: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD ń pèsè ìtòlẹ́sẹẹsẹ mìíràn: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, tí a mọ̀ sí \"userPrincipalName (UPN)\". Nínú ọ̀rọ̀ yìí, \"&lt;username&gt;\" dúró fún orúkọ olùlò pàtó tí a pèsè nígbà ìwọlé. Èyí ṣe pàtàkì pàápàá nígbà tí a bá ń ṣiṣẹ́ ní ipò \"Kò sí Àwárí\", tàbí nígbà tí \"Béèrè Ìjọmọ́ Ẹgbẹ́\" bá wà ní títàn."
 
@@ -8849,7 +7656,7 @@ msgstr "Èyí ni ibi olupin tí a ó lò fún àwọn ìjápọ̀ sí ibùdó Ka
 msgid "This option will rotate the Kadupul Log periodically."
 msgstr "Àṣàyàn yìí yóò máa yí Àkọsílẹ̀ Kadupul po ní ìgbàkọ̀ọ̀kan."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "This refers to the specific attribute within the LDAP directory that holds the usernames of group members. It is crucial to ensure that the attribute value aligns with the configuration specified in the \"Distinguished Name\" or that the actual attribute value is searchable using the settings outlined in the \"Distinguished Name\"."
 msgstr "Èyí tọ́ka sí ànímọ́ pàtó nínú àtòjọ LDAP tí ó ní àwọn orúkọ olùlò àwọn ọmọ ẹgbẹ́. Ó ṣe pàtàkì láti rí i dájú pé iye ànímọ́ náà bá ìṣètò tí a sọ nínú \"Distinguished Name\" mu tàbí pé iye ànímọ́ gidi ṣeé wá nípa lílo àwọn ètò tí a ṣàlàyé nínú \"Distinguished Name\"."
 
@@ -8978,7 +7785,7 @@ msgstr "Lo fódà abẹ́lẹ̀ ọ̀tọ̀ fún àwọn fáìlì RRD agbàlejò
 msgid "User Language"
 msgstr "Èdè Olùlò"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "User Template"
 msgstr "Àdàkọ Olùlò"
 
@@ -9118,6 +7925,11 @@ msgstr "Àwọn apá Kadupul wo ni ó ń fi Àwọn Àwòrán Kékeré hàn níp
 msgid "Word Wrap"
 msgstr "Ìyípo Ọ̀rọ̀"
 
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/installer.php
+msgid "Yes"
+msgstr "Bẹ́ẹ̀ ni"
+
 #: include/global_settings.php
 msgid "snmpbulkwalk Binary Path"
 msgstr "Ọ̀nà Bínárì snmpbulkwalk"
@@ -9158,6 +7970,10 @@ msgstr "Irú CF"
 msgid "Color Template"
 msgstr "Àdàkọ Àwọ̀"
 
+#: lib/api_aggregate.php
+msgid "Graph Configuration"
+msgstr "Ìṣètò Àtẹ àwòrán"
+
 #: lib/api_aggregate.php lib/html.php
 msgid "Graph Item"
 msgstr "Ohun Èlò Àtẹ àwòrán"
@@ -9195,6 +8011,10 @@ msgstr "Àwọn Gíráfù tí a yàn fún Gíráfù Àpapọ̀ ní ìsàlẹ̀ d
 msgid "The Graphs chosen for the Aggregate Graph do not use Graph Templates.  Aggregate does not support creating Aggregate Graphs from non-templated graphs."
 msgstr "Àwọn Gíráfù tí a yàn fún Gíráfù Àpapọ̀ kò lo Àwọn Àdàkọ Gíráfù. Àpapọ̀ kò ṣe àtìlẹ́yìn fún ṣíṣẹ̀dá Àwọn Gíráfù Àpapọ̀ láti inú àwọn gíráfù tí kò ní àdàkọ."
 
+#: lib/api_aggregate.php
+msgid "Total"
+msgstr "Àpapọ̀"
+
 #: lib/api_automation.php
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Àwọ̀ lẹ́tà búlúù fi hàn pé a óò lo òfin náà fún àwọn ohun tí a ń sọ̀rọ̀ rẹ̀. Àwọn ohun mìíràn kò ní wà lábẹ́ òfin náà."
@@ -9215,7 +8035,7 @@ msgstr "Dá Òfin Igi sílẹ̀ (Ẹ̀rọ)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Dá Òfin Igi sílẹ̀ (Àwòrán ìtọ́ka)"
 
-#: lib/api_automation.php tree.php
+#: lib/api_automation.php
 msgid "Device Description"
 msgstr "Àpèjúwe Ẹ̀rọ"
 
@@ -9250,6 +8070,18 @@ msgstr "Ààyè"
 #: lib/api_automation.php
 msgid "Graph Match Rule"
 msgstr "Òfin Ìbámu Àtẹ àwòrán"
+
+#: lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Orúkọ Àdàkọ Àtẹ àwòrán"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Àkọlé Àtẹ àwòrán"
+
+#: lib/api_automation.php
+msgid "ID"
+msgstr "ID"
 
 #: lib/api_automation.php lib/html_reports.php
 msgid "Item"
@@ -9294,6 +8126,10 @@ msgid "No Graph Creation Criteria"
 msgstr "Kò Sí Àwọn Ìlànà Ìṣẹ̀dá Àtẹ àwòrán"
 
 #: lib/api_automation.php
+msgid "No Graphs Found"
+msgstr "Kò Rí Àwọn Àtẹ àwòrán Kankan"
+
+#: lib/api_automation.php
 msgid "No Items Found"
 msgstr "Kò Rí Àwọn Ohun Èlò Kankan"
 
@@ -9304,10 +8140,6 @@ msgstr "Kò Sí Àwọn Ẹ̀rọ Tí Ó Báramu"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "Kò Sí Àwọn Ìlànà Ìṣẹ̀dá Igi"
-
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "Kò Rí I"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9351,6 +8183,10 @@ msgstr "Ohun Èlò Òfin [ohun èlò òfin tuntun fún %s: %s]"
 msgid "Search Pattern"
 msgstr "Àpẹẹrẹ Àwárí"
 
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+msgid "Status"
+msgstr "Ipò"
+
 #: lib/api_automation.php
 msgid "There are no Objects that match this rule."
 msgstr "Kò sí Àwọn Ohun tí ó bá òfin yìí mu."
@@ -9358,11 +8194,6 @@ msgstr "Kò sí Àwọn Ohun tí ó bá òfin yìí mu."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Irú"
-
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Àìmọ̀"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -9459,6 +8290,31 @@ msgstr "Àkókò Ìṣiṣẹ́:"
 msgid "New Branch"
 msgstr "Ẹ̀ka Tuntun"
 
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "alpha"
+msgstr "alpha"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "inherit"
+msgstr "jogún"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "manual"
+msgstr "lọ́wọ́"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "natural"
+msgstr "àdánidá"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "numeric"
+msgstr "onínọ́ńbà"
+
 #: lib/auth.php
 #, php-format
 msgid "%s authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul."
@@ -9508,10 +8364,6 @@ msgid "Device:(Hide Disabled)"
 msgstr "Ẹ̀rọ:(Fi Èyí Tí A Pa Lẹ́nu Iṣẹ́ Pamọ́)"
 
 #: lib/auth.php
-msgid "Granted"
-msgstr "Ti Fún ní Àṣẹ"
-
-#: lib/auth.php
 msgid "Granted By: "
 msgstr "Ẹni Tí Ó Fún Ni: "
 
@@ -9528,10 +8380,6 @@ msgstr "Àtẹ àwòrán:(%s%s)"
 #: lib/auth.php
 msgid "Kadupul Login Failure"
 msgstr "Ìkùnà Ìwọlé Kadupul"
-
-#: lib/auth.php
-msgid "Restricted"
-msgstr "Tí A Dín Kù"
 
 #: lib/auth.php
 msgid "Restricted By: "
@@ -9598,6 +8446,10 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Tẹ 'Tẹ̀síwájú' láti nu Fáìlì Àkọsílẹ̀ Ìṣẹ̀lẹ̀ kúrò.<br><br><br>Àkíyèsí: Tí ìkọsílẹ̀ bá wà lórí Kadupul àti Syslog méjèèjì, ìròyìn àkọsílẹ̀ yóò ṣì wà nínú Syslog."
 
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
+msgid "Continue"
+msgstr "Tẹ̀síwájú"
+
 #: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Debug"
@@ -9606,7 +8458,7 @@ msgstr "Debug"
 msgid "Device Up/Down"
 msgstr "Ẹ̀rọ Lókè/Nísàlẹ̀"
 
-#: lib/clog_webapi.php tree.php
+#: lib/clog_webapi.php
 msgid "Display"
 msgstr "Ìfihàn"
 
@@ -10194,7 +9046,7 @@ msgstr "Ti Fò Rékọjá"
 msgid "Checking Configuration...<br>"
 msgstr "Ń Ṣàyẹ̀wò Ìṣètò...<br>"
 
-#: lib/functions.php tree.php user_admin.php user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Ṣe ẹ̀dà"
 
@@ -10280,7 +9132,6 @@ msgid "Method: SMTP"
 msgstr "Ọ̀nà: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -10396,10 +9247,6 @@ msgstr "Ìbú Ìlà"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Ẹ̀rọ Tí A Kójọpọ̀"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "Àwòrán ìtọ́ka Tó Bàjẹ́"
 
 #: lib/graphs.php
 msgid "Not Applicable"
@@ -10616,6 +9463,10 @@ msgstr "Ṣe Ìgbésẹ̀"
 msgid "Failed to find data to copy!"
 msgstr "Kùnà láti rí dátà láti ṣe ẹ̀dà!"
 
+#: lib/html.php
+msgid "Filter Settings Saved"
+msgstr "A Ti Fipamọ́ Ètò Àṣẹ̀"
+
 #: lib/html.php lib/spikekill.php
 msgid "Float Range"
 msgstr "Ààlà Float"
@@ -10749,9 +9600,17 @@ msgstr "Àwọn gbólóhùn ìgbaniwọlé báramu"
 msgid "Pause"
 msgstr "Dá dúró díẹ̀"
 
+#: lib/html.php lib/html_reports.php
+msgid "Preview"
+msgstr "Àyẹ̀wò ṣáájú"
+
 #: lib/html.php lib/installer.php
 msgid "Previous"
 msgstr "Tẹ́lẹ̀"
+
+#: lib/html.php
+msgid "Profile"
+msgstr "Prófáìlì"
 
 #: lib/html.php
 msgid "Quick"
@@ -10782,10 +9641,18 @@ msgid "Save graph"
 msgstr "Fipamọ́ àtẹ àwòrán"
 
 #: lib/html.php
+msgid "Select All"
+msgstr "Yan Gbogbo Rẹ̀"
+
+#: lib/html.php
+msgid "Select All Rows"
+msgstr "Yan Gbogbo Àwọn Ìlà"
+
+#: lib/html.php
 msgid "Shortcuts"
 msgstr "Àwọn Ọ̀nà Àbùjá"
 
-#: lib/html.php user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Fi Gbogbo Rẹ̀ Hàn"
 
@@ -11011,10 +9878,6 @@ msgstr "Àwọn Ohun Èlò Àtẹ àwòrán [Àdàkọ: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Àtẹ àwòrán [Àdàkọ: %s]"
 
-#: graph_realtime.php lib/html_graph.php
-msgid "Interval"
-msgstr "Àkókò Àárín"
-
 #: lib/html_graph.php lib/html_tree.php
 msgid "Refresh selected time span"
 msgstr "Sọ àkókò tí a yàn di tuntun"
@@ -11176,6 +10039,10 @@ msgid "Defines the default font size for all text in the report including the Re
 msgstr "Ó ṣàlàyé ìwọ̀n lẹ́tà ìpilẹ̀ṣẹ̀ fún gbogbo ọ̀rọ̀ nínú ìròyìn náà pẹ̀lú Àkọlé Ìròyìn."
 
 #: lib/html_reports.php
+msgid "Details"
+msgstr "Àwọn Àlàyé Kíkún"
+
+#: lib/html_reports.php
 #, php-format
 msgid "Details %s"
 msgstr "Àwọn Àlàyé Kíkún %s"
@@ -11289,6 +10156,10 @@ msgstr "Àlàyé Ohun Èlò"
 #: lib/html_reports.php
 msgid "Item Type to be added."
 msgstr "Irú Ohun Èlò tí a ó fi kún un."
+
+#: lib/html_reports.php
+msgid "Items"
+msgstr "Àwọn Ohun Èlò"
 
 #: lib/html_reports.php
 msgid "Kadupul Report"
@@ -11517,7 +10388,12 @@ msgstr "Ìpele Olùlò"
 msgid "Using CSS"
 msgstr "Ń Lo CSS"
 
-#: lib/html_reports.php lib/import.php user_admin.php
+#: lib/html_reports.php
+#, php-format
+msgid "[edit: %s]"
+msgstr "[ṣàtúnṣe: %s]"
+
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[tuntun]"
 
@@ -11670,6 +10546,10 @@ msgstr "Kadupul yóò ṣe àwọn àyípadà ìsàlẹ̀ wọ̀nyí tí a bá k
 #: lib/import.php
 msgid "Legacy system input fields and mappings will be checked for repairs only when the template is imported."
 msgstr "Àwọn ààyè àbáwọlé ètò àtijọ́ àti àwọn ìbámu ni a ó ṣàyẹ̀wò fún àtúnṣe nìkan nígbà tí a bá kó àdàkọ náà wọlé."
+
+#: lib/import.php
+msgid "New"
+msgstr "Tuntun"
 
 #: lib/import.php
 #, php-format
@@ -13701,6 +12581,10 @@ msgid "Created: %s"
 msgstr "Ti dá sílẹ̀: %s"
 
 #: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "ÀṢÌṢE: Kò sí Orísun Dátà tí ó somọ́. Ṣàyẹ̀wò Àdàkọ"
+
+#: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"
 msgstr "ÀṢÌṢE: Ìfìdímúlẹ̀ Àtòjọ Ìgbà-láàyè Kùnà. Ṣàyẹ̀wò Ọ̀nà Ìfisínú Dátà"
 
@@ -13713,6 +12597,10 @@ msgstr "A kò ṣẹ̀dá Àtẹ àwòrán fún %s nítorí dátà tí kò dára
 #, php-format
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "ÀKÍYÈSÍ: A kò fi Àtẹ àwòrán kún un fún Ìbéèrè Dátà %s àti àtọ́ka %s nítorí ìkùnà ìfìdí Orísun Dátà múlẹ̀"
+
+#: lib/user_group_admin.php
+msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
+msgstr "Orúkọ Ẹgbẹ́ tí a ṣe ẹ̀dà rẹ̀ kò gbọ́dọ̀ ju lẹ́tà 20 lọ, pẹ̀lú ìparí nọ́ńbà."
 
 #: lib/utility.php
 #, php-format
@@ -14447,858 +13335,6 @@ msgstr "Ipò Olùkó Dátà Òkèèrè:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "O ti wọ inú <a href=\"%s\"><b>Kadupul</b></a> báyìí. O lè tẹ̀lé àwọn ìgbésẹ̀ ìpilẹ̀ wọ̀nyí láti bẹ̀rẹ̀."
-
-#: tree.php
-msgid "Add Root Branch"
-msgstr "Fi Ẹ̀ka Gbòǹgbò kún"
-
-#: tree.php
-msgid "Alphabetic"
-msgstr "Lọ́nà álífábẹ́ẹ̀tì"
-
-#: tree.php
-msgid "Available Devices"
-msgstr "Àwọn Ẹ̀rọ Tó Wà"
-
-#: tree.php
-msgid "Available Graphs"
-msgstr "Àwọn Àwòrán ìtọ́ka Tó Wà"
-
-#: tree.php
-msgid "Available Sites"
-msgstr "Àwọn Ibùdó Tó Wà"
-
-#: tree.php
-msgid "Branch Sorting"
-msgstr "Ìtò Ẹ̀ka"
-
-#: tree.php
-msgid "Cut"
-msgstr "Gé"
-
-#: tree.php
-msgid "Edit"
-msgstr "Ṣàtúnṣe"
-
-#: tree.php
-msgid "Edit Tree"
-msgstr "Ṣàtúnṣe Igi"
-
-#: tree.php
-msgid "Inherit"
-msgstr "Jogún"
-
-#: tree.php
-msgid "Manual"
-msgstr "Ti Ọwọ́"
-
-#: tree.php
-msgid "Natural"
-msgstr "Àdánidá"
-
-#: tree.php
-msgid "New Node"
-msgstr "Nóòdù Tuntun"
-
-#: tree.php
-msgid "Paste"
-msgstr "Lẹ̀ mọ́"
-
-#: tree.php
-msgid "Rename"
-msgstr "Tún sọ lórúkọ"
-
-#: tree.php
-msgid "Site Name"
-msgstr "Orúkọ Ibùdó"
-
-#: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr ""
-
-#: tree.php
-#, php-format
-msgid "This tree has been locked for Editing on %s by %s."
-msgstr "Igi yìí ti di títìpa fún Ṣíṣàtúnṣe ní %s láti ọwọ́ %s."
-
-#: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
-msgstr "Láti Ṣàtúnṣe igi yìí, o gbọ́dọ̀ kọ́kọ́ tì í pa nípa títẹ bọ́tìnì Ṣàtúnṣe Igi."
-
-#: tree.php
-msgid "To edit the tree, you must first unlock it and then lock it as yourself"
-msgstr "Láti ṣàtúnṣe igi náà, o gbọ́dọ̀ kọ́kọ́ ṣí i lẹ́yìn náà tì í pa gẹ́gẹ́ bí ìwọ fúnra rẹ"
-
-#: tree.php
-msgid "Tree Items"
-msgstr "Àwọn Ohun Igi"
-
-#: tree.php
-#, php-format
-msgid "Trees [edit: %s]"
-msgstr "Àwọn Igi [ṣàtúnṣe: %s]"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "alpha"
-msgstr "alpha"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "inherit"
-msgstr "jogún"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "manual"
-msgstr "lọ́wọ́"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "natural"
-msgstr "àdánidá"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "numeric"
-msgstr "onínọ́ńbà"
-
-#: user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< Oṣù 1 Sẹ́yìn"
-
-#: user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< Ọ̀sẹ̀ 1 Sẹ́yìn"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Àkíyèsí:</b> Ìlànà Àwòrán ìtọ́ka Ètò jẹ́ 'Ẹ̀rọ', tó túmọ̀ sí pé Olùlò gbọ́dọ̀ ní àǹfààní sí Àwòrán ìtọ́ka tàbí Ẹ̀rọ láti rí Àwòrán ìtọ́ka náà"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Àkíyèsí:</b> Ìlànà Àwòrán ìtọ́ka Ètò jẹ́ 'Àdàkọ Àwòrán ìtọ́ka', tó túmọ̀ sí pé Olùlò gbọ́dọ̀ ní àǹfààní sí Àwòrán ìtọ́ka tàbí Àdàkọ Àwòrán ìtọ́ka láti rí Àwòrán ìtọ́ka náà"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Àkíyèsí:</b> Ìlànà Àwòrán ìtọ́ka Ètò jẹ́ 'Gbígbààyè', tó túmọ̀ sí pé Olùlò gbọ́dọ̀ ní àǹfààní sí o kéré jù ọ̀kan nínú Àwòrán ìtọ́ka, Ẹ̀rọ, tàbí Àdàkọ Àwòrán ìtọ́ka láti rí Àwòrán ìtọ́ka náà"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Àkíyèsí:</b> Ìlànà Àwòrán ìtọ́ka Ètò jẹ́ 'Ìdíwọ́', tó túmọ̀ sí pé Olùlò gbọ́dọ̀ ní àǹfààní sí yálà Àwòrán ìtọ́ka tàbí Ẹ̀rọ àti Àdàkọ Àwòrán ìtọ́ka láti rí Àwòrán ìtọ́ka náà"
-
-#: user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> Oṣù 1 Sẹ́yìn"
-
-#: user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> Oṣù 2 Sẹ́yìn"
-
-#: user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> Oṣù 4 Sẹ́yìn"
-
-#: user_admin.php user_group_admin.php
-msgid "ALLOW"
-msgstr "GBÀ ÀÀYÈ"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Granted"
-msgstr "A Fún Ní Ìráyè"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Restricted"
-msgstr "A Dín Ìráyè Kù"
-
-#: user_admin.php
-msgid "Assign Membership"
-msgstr "Yan Ẹgbẹ́-ọmọ"
-
-#: user_admin.php
-msgid "Basic"
-msgstr "Ìpilẹ̀"
-
-#: user_admin.php
-msgid "Batch Copy"
-msgstr "Àdàkọ Lọ́pọ̀"
-
-#: user_admin.php user_group_admin.php
-msgid "Bottom Console"
-msgstr "Pátákó Ìsàlẹ̀"
-
-#: user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "Tẹ 'Tẹ̀síwájú' láti ṣe ẹ̀dà Olùlò tí a yàn sí Olùlò tuntun nísàlẹ̀."
-
-#: user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti pa (Àwọn) Olùlò tí a yàn rẹ́."
-
-#: user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti pa (Àwọn) Olùlò tí a yàn lẹ́nu iṣẹ́."
-
-#: user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti mú (Àwọn) Olùlò tí a yàn ṣiṣẹ́."
-
-#: user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "Tẹ 'Tẹ̀síwájú' láti kọ sórí àwọn ètò (Àwọn) Olùlò pẹ̀lú àwọn ètò àti àṣẹ Olùlò àdàkọ tí a yàn. Orúkọ Kíkún, Ọ̀rọ̀ Aṣínà, Agbègbè àti ipò Mímú-ṣiṣẹ́ ti àwọn olùlò àtìlẹ̀wá yóò dúró, gbogbo àwọn pápá mìíràn ni a óò kọ sórí láti ọ̀dọ̀ Olùlò Àdàkọ."
-
-#: user_admin.php
-msgid "Copy User"
-msgstr "Ṣe Ẹ̀dà Olùlò"
-
-#: user_admin.php user_group_admin.php
-msgid "DENY"
-msgstr "KỌ̀"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Device Policy"
-msgstr "Ìlànà Ẹ̀rọ Ìpilẹ̀ṣẹ̀"
-
-#: user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "Ìlànà Ẹ̀rọ Ìpilẹ̀ṣẹ̀ fún Olùlò yìí"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "Ìlànà Àwòrán ìtọ́ka Ìpilẹ̀ṣẹ̀"
-
-#: user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "Ìlànà Àwòrán ìtọ́ka Ìpilẹ̀ṣẹ̀ fún Olùlò yìí"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "Ìlànà Àdàkọ Àwòrán ìtọ́ka Ìpilẹ̀ṣẹ̀"
-
-#: user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "Ìlànà Àdàkọ Àwòrán ìtọ́ka Ìpilẹ̀ṣẹ̀ fún Olùlò yìí"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "Ìlànà Igi Ìpilẹ̀ṣẹ̀"
-
-#: user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "Ìlànà Igi Ìpilẹ̀ṣẹ̀ fún Olùlò yìí"
-
-#: user_admin.php
-msgid "Delete User(s)"
-msgstr "Pa (Àwọn) Olùlò Rẹ́"
-
-#: user_admin.php user_group_admin.php
-msgid "Deny"
-msgstr "Kọ̀"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Perms"
-msgstr "Àṣẹ Ẹ̀rọ"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Policy"
-msgstr "Ìlànà Ẹ̀rọ"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Àṣẹ Àwọn Ẹ̀rọ %s"
-
-#: user_admin.php
-msgid "Disable User(s)"
-msgstr "Pa (Àwọn) Olùlò Lẹ́nu Iṣẹ́"
-
-#: user_admin.php
-msgid "Domain"
-msgstr "Agbègbè"
-
-#: user_admin.php user_group_admin.php
-msgid "Effective Policy"
-msgstr "Ìlànà Tó Munádóko"
-
-#: user_admin.php
-msgid "Enable User(s)"
-msgstr "Mú (Àwọn) Olùlò Ṣiṣẹ́"
-
-#: user_admin.php user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Àwọn Àṣẹ Ìjápọ̀ Ìta"
-
-#: user_admin.php
-msgid "Full Name:"
-msgstr "Orúkọ Kíkún:"
-
-#: user_admin.php user_group_admin.php
-msgid "Grant Access"
-msgstr "Fún ní Àṣẹ"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "Àwọn Àṣẹ Àtẹ àwòrán %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Perms"
-msgstr "Àwọn Àṣẹ Àtẹ"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Policy"
-msgstr "Ìlànà Àtẹ àwòrán"
-
-#: user_admin.php
-msgid "Group"
-msgstr "Ẹgbẹ́"
-
-#: user_admin.php
-msgid "Group Membership"
-msgstr "Ìjẹ́-ọmọ-ẹgbẹ́"
-
-#: user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Ìjẹ́-ọmọ-ẹgbẹ́ %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Groups"
-msgstr "Àwọn Ẹgbẹ́"
-
-#: user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: user_admin.php
-msgid "Last Login"
-msgstr "Ìwọlé Ìkẹyìn"
-
-#: user_admin.php user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Àwọn Àṣẹ Àtijọ́"
-
-#: user_admin.php
-msgid "Member"
-msgstr "Ọmọ Ẹgbẹ́"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "Kò Rí Àwọn Ẹ̀rọ Tí Ó Báramu Kankan"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "Kò Rí Àwọn Àdàkọ Àtẹ àwòrán Tí Ó Báramu Kankan"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "Kò Rí Àwọn Àtẹ àwòrán Tí Ó Báramu Kankan"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "Kò Rí Àwọn Igi Tí Ó Báramu Kankan"
-
-#: user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "Kò Rí Àwọn Ẹgbẹ́ Olùmúlò Tí Ó Báramu Kankan"
-
-#: user_admin.php
-msgid "No Users Found"
-msgstr "Kò Rí Àwọn Olùmúlò Kankan"
-
-#: user_admin.php user_group_admin.php
-msgid "Non Member"
-msgstr "Kì Í Ṣe Ọmọ Ẹgbẹ́"
-
-#: user_admin.php user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Fi Àwọn Àyọkúrò Nìkan Hàn"
-
-#: user_admin.php user_group_admin.php
-msgid "Permissions"
-msgstr "Àwọn Àṣẹ"
-
-#: user_admin.php user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Àwọn Àṣẹ Àfikún"
-
-#: user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Àwọn Ìlànà (Àtẹ àwòrán/Ẹ̀rọ/Àdàkọ)"
-
-#: user_admin.php
-msgid "Realm:"
-msgstr "Agbègbè ìjẹ́rìísí:"
-
-#: user_admin.php
-msgid "Remove Membership"
-msgstr "Yọ Ìjẹ́-ọmọ-ẹgbẹ́ Kúrò"
-
-#: user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "Tún Àwọn Ètò Olùmúlò Ṣètò"
-
-#: user_admin.php user_group_admin.php
-msgid "Revoke Access"
-msgstr "Gba Àṣẹ Padà"
-
-#: user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Ṣètò ọ̀rọ̀ aṣínà tuntun láti gbé àkọọ́lẹ̀ yìí lọ sí agbègbè Àdúgbò."
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Ìyọ̀ǹda Àdàkọ %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Perms"
-msgstr "Àwọn Ìyọ̀ǹda Àdàkọ"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Policy"
-msgstr "Ìlànà Àdàkọ"
-
-#: user_admin.php
-msgid "Template User:"
-msgstr "Olùlò Àdàkọ:"
-
-#: user_admin.php
-msgid "Template Username:"
-msgstr "Orúkọ Olùlò Àdàkọ:"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Console"
-msgstr "Kọ́ńsólù Òkè"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Tab"
-msgstr "Taabu Òkè"
-
-#: user_admin.php user_group_admin.php
-msgid "Total Graphs"
-msgstr "Àpapọ̀ Àwọn Gíráfù"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Orúkọ Igi"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Ìyọ̀ǹda Igi %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Perms"
-msgstr "Àwọn Ìyọ̀ǹda Igi"
-
-#: user_admin.php
-msgid "Unavailable"
-msgstr "Kò Sí"
-
-#: user_admin.php user_group_admin.php
-msgid "Update"
-msgstr "Sọ Dọ̀tun"
-
-#: user_admin.php
-msgid "User ID"
-msgstr "ID Olùlò"
-
-#: user_admin.php
-msgid "User Management"
-msgstr "Ìṣàkóso Olùlò"
-
-#: user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Ìṣàkóso Olùlò %s"
-
-#: user_admin.php user_group_admin.php
-msgid "User Permissions"
-msgstr "Àwọn Ìyọ̀ǹda Olùlò"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Àwọn Ètò Olùlò %s"
-
-#: user_admin.php
-msgid "User not found."
-msgstr "A kò rí olùlò."
-
-#: user_admin.php
-msgid "User(s) to update:"
-msgstr "Olùlò láti sọ dọ̀tun:"
-
-#: user_admin.php
-msgid "Username:"
-msgstr "Orúkọ olùlò:"
-
-#: user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "A kò gbà ọ́ láàyè láti pa àkọọ́lẹ̀ ìwọlé lọ́wọ́lọ́wọ́ rẹ́"
-
-#: user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "A kò gbà ọ́ láàyè láti dá àkọọ́lẹ̀ ìwọlé lọ́wọ́lọ́wọ́ dúró"
-
-#: user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "A kò gbà ọ́ láàyè láti dá àkọọ́lẹ̀ olùṣàkóso àkọ́kọ́ dúró"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "A kò gbà ọ́ láàyè láti kọ sórí àkọọ́lẹ̀ ìwọlé lọ́wọ́lọ́wọ́"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "A kò gbà ọ́ láàyè láti kọ sórí àkọọ́lẹ̀ olùṣàkóso àkọ́kọ́"
-
-#: user_domains.php
-msgid "CN FullName"
-msgstr "Orúkọ Kíkún CN"
-
-#: user_domains.php
-msgid "CN eMail"
-msgstr "Ímeèlì CN"
-
-#: user_domains.php
-msgid "Choose what type of domain this is."
-msgstr "Yan irú agbègbè tí èyí jẹ́."
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Click 'Continue' to delete the following User Domain."
-msgid_plural "Click 'Continue' to delete the following User Domains."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti pa Agbègbè Olùlò tó tẹ̀lé e rẹ́."
-
-#: user_domains.php
-msgid "Click 'Continue' to disable the following User Domain."
-msgid_plural "Click 'Continue' to disable the following User Domains."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti pa Agbègbè Olùlò tó tẹ̀lé e lẹ́nu iṣẹ́."
-
-#: user_domains.php
-msgid "Click 'Continue' to enable the following User Domain."
-msgstr "Tẹ 'Tẹ̀síwájú' láti mú Agbègbè Olùlò tó tẹ̀lé e ṣiṣẹ́."
-
-#: user_domains.php
-msgid "Click 'Continue' to make the following User Domain the default one."
-msgstr "Tẹ 'Tẹ̀síwájú' láti sọ Agbègbè Olùlò tó tẹ̀lé e di èyí ìpilẹ̀ṣẹ̀."
-
-#: user_domains.php
-msgid "Delete User Domain"
-msgid_plural "Delete User Domains"
-msgstr[0] "Pa Agbègbè Olùlò Rẹ́"
-
-#: user_domains.php
-msgid "Disable User Domain"
-msgid_plural "Disable User Domains"
-msgstr[0] "Pa Agbègbè Olùlò Lẹ́nu Iṣẹ́"
-
-#: user_domains.php
-msgid "Domain Name"
-msgstr "Orúkọ Agbègbè"
-
-#: user_domains.php
-msgid "Domain Properties"
-msgstr "Àwọn Ànímọ́ Agbègbè"
-
-#: user_domains.php
-msgid "Domain Type"
-msgstr "Irú Agbègbè"
-
-#: user_domains.php
-msgid "Domains"
-msgstr "Àwọn Agbègbè"
-
-#: user_domains.php
-msgid "Effective User"
-msgstr "Olùlò Tó Munádóko"
-
-#: user_domains.php
-msgid "Enable User Domain"
-msgid_plural "Enable User Domains"
-msgstr[0] "Mú Agbègbè Olùlò Ṣiṣẹ́"
-
-#: user_domains.php
-msgid "Encryption that the server supports. TLS is only supported by Protocol Version 3."
-msgstr "Ìkọ̀kọ̀-àṣẹ tí olùpèsè ṣètìlẹ́yìn fún. Ẹ̀yà Ìlànà 3 nìkan ló ṣètìlẹ́yìn fún TLS."
-
-#: user_domains.php
-msgid "Enter a meaningful name for this domain. This will be the name that appears in the Login Realm during login."
-msgstr "Tẹ orúkọ tó nítumọ̀ fún agbègbè yìí. Èyí yóò jẹ́ orúkọ tí ó ń hàn nínú Agbègbè Ìwọlé nígbà ìwọlé."
-
-#: user_domains.php
-msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
-msgstr "Ààyè tí yóò rọ́pò ímeèlì tí a mú láti inú LDAP. (lórí Windows: mail) "
-
-#: user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Lọ"
-
-#: user_domains.php
-msgid "If this checkbox is checked, users will be able to log in using this domain."
-msgstr "Tí a bá ṣàmì sí àpótí àyẹ̀wò yìí, àwọn olùmúlò yóò lè wọlé nípa lílo agbègbè yìí."
-
-#: user_domains.php
-msgid "Make Selected Domain Default"
-msgstr "Sọ Agbègbè Tí A Yàn Di Àìyípadà"
-
-#: user_domains.php
-msgid "No User Domains Found"
-msgstr "Kò Rí Àwọn Agbègbè Olùmúlò Kankan"
-
-#: user_domains.php
-msgid "None Selected"
-msgstr "Kò Sí Tí A Yàn"
-
-#: user_domains.php
-msgid "Protocol Version that the server supports."
-msgstr "Ẹ̀yà Ìlànà tí sẹ́fà ṣètìlẹ́yìn fún."
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""
-
-#: user_domains.php
-msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-msgstr "Ìpilẹ̀ àwárí fún wíwá àtòjọ LDAP, bíi <i>\"dc=win2kdomain,dc=local\"</i> tàbí <i>\"ou=people,dc=domain,dc=local\"</i>."
-
-#: user_domains.php
-msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
-msgstr "Àlẹ̀mọ́ àwárí láti fi wá olùlò nínú àtòjọ LDAP, bíi fún windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> tàbí fún OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>. A ó rọ́pò \"&lt;username&gt\" pẹ̀lú orúkọ olùlò tí a pèsè ní ojú-òpó ìwọlé."
-
-#: user_domains.php
-msgid "TCP/UDP port for Non SSL communications."
-msgstr "Pọ́ọ̀tì TCP/UDP fún àwọn ìbánisọ̀rọ̀ tí kì í ṣe SSL."
-
-#: user_domains.php
-msgid "TCP/UDP port for SSL communications."
-msgstr "Pọ́ọ̀tì TCP/UDP fún àwọn ìbánisọ̀rọ̀ SSL."
-
-#: user_domains.php
-msgid "The name of the user that Kadupul will use as a template for new user accounts."
-msgstr "Orúkọ olùlò tí Kadupul yóò lò gẹ́gẹ́ bí àdàkọ fún àwọn àkọọ́lẹ̀ olùlò tuntun."
-
-#: user_domains.php
-#, php-format
-msgid "User Domain [edit: %s]"
-msgstr "Agbègbè Olùlò [ṣàtúnṣe: %s]"
-
-#: user_domains.php
-msgid "User Domain [new]"
-msgstr "Agbègbè Olùlò [tuntun]"
-
-#: user_domains.php
-msgid "eMail"
-msgstr "Ímeèlì"
-
-#: user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "Orúkọ tó ṣàlàyé sí i fún ẹgbẹ́ yìí, tó lè ní àwọn àlàfo tàbí àwọn lẹ́tà àkànṣe."
-
-#: user_group_admin.php
-msgid "Add to Group"
-msgstr "Fi kún Ẹgbẹ́"
-
-#: user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "Gbà Àwọn Olùlò Ẹgbẹ́ yìí Láàyè láti pa àwọn Ètò Olùlò àkànṣe mọ́"
-
-#: user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "Nu kúrò"
-
-#: user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Nu kúrò"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti Ṣe Ẹ̀dà Ẹgbẹ́ Olùlò tó tẹ̀lé e sí Ẹgbẹ́ Olùlò tuntun."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti pa Ẹgbẹ́ Olùlò tó tẹ̀lé e rẹ́"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti pa Ẹgbẹ́ Olùlò tó tẹ̀lé e lẹ́nu iṣẹ́."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti mú Ẹgbẹ́ Olùlò tó tẹ̀lé e ṣiṣẹ́."
-
-#: user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Ṣe Ẹ̀dà Ẹgbẹ́ Olùlò"
-
-#: user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "Ìlànà Àwòrán ìtọ́ka Ìpilẹ̀ṣẹ̀ fún Ẹgbẹ́ Olùlò yìí"
-
-#: user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "Ìlànà Àdàkọ Àwòrán ìtọ́ka Ìpilẹ̀ṣẹ̀ fún Ẹgbẹ́ Olùlò yìí"
-
-#: user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "Ìlànà Igi Ìpilẹ̀ṣẹ̀ fún Ẹgbẹ́ Olùlò yìí"
-
-#: user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "Fi sí Ètò Àwọn Olùlò"
-
-#: user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Pa Ẹgbẹ́ Olùlò Rẹ́"
-
-#: user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "Pa Ẹgbẹ́ Olùlò Lẹ́nu Iṣẹ́"
-
-#: user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "Mú Ẹgbẹ́ Olùlò Ṣiṣẹ́"
-
-#: user_group_admin.php
-msgid "General Group Options"
-msgstr "Àwọn Àṣàyàn Ẹgbẹ́ Gbogbogbòò"
-
-#: user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Àwọn Ẹ̀tọ́ Àtòjọ Àtẹ àwòrán"
-
-#: user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Àwọn Ẹ̀tọ́ Àyẹ̀wò Ṣáájú Àtẹ àwòrán"
-
-#: user_group_admin.php
-msgid "Group Description"
-msgstr "Àpèjúwe Ẹgbẹ́"
-
-#: user_group_admin.php
-msgid "Group Member"
-msgstr "Ọmọ Ẹgbẹ́"
-
-#: user_group_admin.php
-msgid "Group Name"
-msgstr "Orúkọ Ẹgbẹ́"
-
-#: user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Àtẹ́lẹ̀ Ẹgbẹ́:"
-
-#: user_group_admin.php
-msgid "Login Name"
-msgstr "Orúkọ Ìwọlé"
-
-#: user_group_admin.php
-msgid "Members"
-msgstr "Àwọn Ọmọ Ẹgbẹ́"
-
-#: user_group_admin.php
-msgid "Membership"
-msgstr "Ìjẹ́-ọmọ-ẹgbẹ́"
-
-#: user_group_admin.php
-msgid "New Group"
-msgstr "Ẹgbẹ́ Tuntun"
-
-#: user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "Kò Rí Àwọn Ọmọ Ẹgbẹ́ Tí Ó Báramu Kankan"
-
-#: user_group_admin.php
-msgid "No User Groups Found"
-msgstr "Kò Rí Àwọn Ẹgbẹ́ Olùmúlò Kankan"
-
-#: user_group_admin.php
-msgid "Remove from Group"
-msgstr "Yọ Kúrò nínú Ẹgbẹ́"
-
-#: user_group_admin.php
-msgid "Restrict Access"
-msgstr "Dín Àǹfààní Kù"
-
-#: user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Ṣètò gbogbo àṣàyàn pàtó àkọọ́lẹ̀ olùlò níbí."
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Ṣé Àwọn Olùlò Ẹgbẹ́ yìí gbọ́dọ̀ ní ààyè sí Àtòjọ Gíráfù?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Ṣé Àwọn Olùlò Ẹgbẹ́ yìí gbọ́dọ̀ ní ààyè sí Àwòrán Àkọ́wò Gíráfù?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Ṣé Àwọn Olùlò Ẹgbẹ́ yìí gbọ́dọ̀ ní ààyè sí Igi?"
-
-#: user_group_admin.php
-msgid "Show Members"
-msgstr "Fi Àwọn Ọmọ Ẹgbẹ́ Hàn"
-
-#: user_group_admin.php
-msgid "Show the Console"
-msgstr "Fi Kọ́ńsólù Hàn"
-
-#: user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Fi Ojú-òpó tí Olùlò tọ́ka aṣàwárí wọn sí hàn"
-
-#: user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Fi Ojú-ìbòjú Gíráfù àìyípadà hàn"
-
-#: user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "Ìbẹ̀rẹ̀ Ẹgbẹ́ lè ní lẹ́tà, nọ́ńbà, ààyè àti àwọn àmì . _ \\ @ - nìkan"
-
-#: user_group_admin.php
-msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
-msgstr "Orúkọ Ẹgbẹ́ tí a ṣe ẹ̀dà rẹ̀ kò gbọ́dọ̀ ju lẹ́tà 20 lọ, pẹ̀lú ìparí nọ́ńbà."
-
-#: user_group_admin.php
-msgid "The name of this Group."
-msgstr "Orúkọ Ẹgbẹ́ yìí."
-
-#: user_group_admin.php
-msgid "Tree Rights"
-msgstr "Àwọn Ẹ̀tọ́ Igi"
-
-#: user_group_admin.php
-msgid "User Group Management"
-msgstr "Ìṣàkóso Ẹgbẹ́ Olùlò"
-
-#: user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Ìṣàkóso Ẹgbẹ́ Olùlò [ṣàtúnṣe: %s]"
-
-#: user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Ìṣàkóso Ẹgbẹ́ Olùlò [tuntun]"
-
-#: user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Ohun láti ṣe nígbà tí Olùlò kan láti Ẹgbẹ́ Olùlò yìí bá wọlé."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

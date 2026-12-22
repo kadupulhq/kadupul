@@ -10,6 +10,7 @@ declare(strict_types=1);
 use Kadupul\Graphing\Domain\GraphParameterField;
 use Kadupul\Graphing\Domain\GraphTemplateConflict;
 use Kadupul\Graphing\Domain\GraphTemplateEdit;
+use Kadupul\Graphing\Domain\GraphTemplateItemEdit;
 use Kadupul\Graphing\Domain\GraphTemplateNotFound;
 use Kadupul\Graphing\Domain\GraphTemplateRejected;
 use Kadupul\Graphing\Domain\GraphTemplateResize;
@@ -68,6 +69,7 @@ require __DIR__ . '/../include/cli_check.php';
 require_once __DIR__ . '/../lib/data_input_worker.php';
 require_once __DIR__ . '/worker-io.php';
 require_once __DIR__ . '/worker-graph-parameters.php';
+require_once __DIR__ . '/../lib/graph_item_editor.php';
 // The libraries graph_templates.php included, and the title cache its push-out updates.
 foreach (['api_graph', 'api_data_source', 'api_tree', 'html_tree', 'poller', 'template', 'utility', 'variables'] as $library) {
     require_once __DIR__ . "/../lib/$library.php";
@@ -75,6 +77,7 @@ foreach (['api_graph', 'api_data_source', 'api_tree', 'html_tree', 'poller', 'te
 
 const GRAPH_TEMPLATE_MARKER = 'KADUPUL_GRAPH_TEMPLATE_RESULT';
 const GRAPH_TEMPLATE_ITEM_ACTIONS = ['item_move_up', 'item_move_down', 'item_remove'];
+const GRAPH_TEMPLATE_ITEM_EDITOR_ACTIONS = ['item_find', 'item_save'];
 
 /** @return array<string, string>|null the graph_templates columns a revision covers */
 function graphTemplateWorkerTemplate(PDO $db, int $id, bool $lock): ?array
@@ -326,31 +329,318 @@ function graphTemplateWorkerErrors(): array
     return is_array($_SESSION['sess_error_fields'] ?? null) ? $_SESSION['sess_error_fields'] : [];
 }
 
+/**
+ * Checks that a selected foreign-key option exists when non-zero.
+ */
+function graphTemplateWorkerAssertExists(PDO $db, string $sql, array $params, string $field): void
+{
+    $stmt = $db->prepare($sql);
+    $stmt->execute($params);
+    if ($stmt->fetchColumn() === false) {
+        throw new GraphTemplateRejected('Choose one of the offered values.', [], $field);
+    }
+}
+
+/**
+ * Builds the snapshot for creating or editing a Graph Template item.
+ *
+ * @param array<int|string, string> $types
+ * @param array<int|string, string> $functions
+ * @param array<string, string> $alphas
+ * @param array<string, string> $alignments
+ * @return array<string, mixed>
+ */
+function graphTemplateWorkerFindItem(PDO $db, int $templateId, int $itemId, ?int $filter, array $types, array $functions, array $alphas, array $alignments): array
+{
+    $template = graphTemplateWorkerTemplate($db, $templateId, false);
+    if ($template === null) {
+        throw new GraphTemplateNotFound('Graph Template not found.');
+    }
+    $itemRow = null;
+    if ($itemId > 0) {
+        $stmt = $db->prepare('SELECT * FROM graph_templates_item WHERE id = ? AND graph_template_id = ? AND local_graph_id = 0');
+        $stmt->execute([$itemId, $templateId]);
+        $fetched = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($fetched)) {
+            throw new GraphTemplateNotFound('Graph Template item not found.');
+        }
+        $itemRow = $fetched;
+    }
+    $resolvedFilter = $filter;
+    if ($resolvedFilter === null) {
+        if ($itemId > 0) {
+            $dtQuery = $db->prepare('SELECT dtr.data_template_id FROM data_template_rrd AS dtr INNER JOIN graph_templates_item AS gti ON dtr.id = gti.task_item_id WHERE dtr.local_data_id = 0 AND gti.graph_template_id = ? AND gti.id = ? ORDER BY dtr.data_template_id LIMIT 1');
+            $dtQuery->execute([$templateId, $itemId]);
+        } else {
+            $dtQuery = $db->prepare('SELECT DISTINCT dtr.data_template_id FROM data_template_rrd AS dtr INNER JOIN graph_templates_item AS gti ON dtr.id = gti.task_item_id WHERE dtr.local_data_id = 0 AND gti.graph_template_id = ? ORDER BY dtr.data_template_id LIMIT 1');
+            $dtQuery->execute([$templateId]);
+        }
+        $firstDt = $dtQuery->fetchColumn();
+        $resolvedFilter = $firstDt === false ? 0 : (int) $firstDt;
+    }
+    $lastTaskStmt = $db->prepare('SELECT task_item_id FROM graph_templates_item WHERE graph_template_id = ? AND local_graph_id = 0 ORDER BY sequence DESC, id DESC LIMIT 1');
+    $lastTaskStmt->execute([$templateId]);
+    $lastTask = $lastTaskStmt->fetchColumn();
+    $defaultTaskItemId = $lastTask === false ? 0 : (int) $lastTask;
+    $currentTaskId = $itemRow !== null ? (int) ($itemRow['task_item_id'] ?? 0) : $defaultTaskItemId;
+
+    $pairMap = static function (PDOStatement $statement, array $initial = []): array {
+        $options = $initial;
+        foreach ($statement->fetchAll(PDO::FETCH_KEY_PAIR) as $id => $label) {
+            $options[(string) $id] = (string) $label;
+        }
+
+        return $options;
+    };
+    $dtStmt = $db->query('SELECT id, name FROM data_template ORDER BY name, id');
+    $dataTemplates = $pairMap($dtStmt, ['0' => __('Any')]);
+    if ($resolvedFilter > 0 && !isset($dataTemplates[(string) $resolvedFilter])) {
+        $resolvedFilter = 0;
+    }
+    if ($resolvedFilter > 0) {
+        $dsStmt = $db->prepare("SELECT dtr.id, CONCAT_WS('', dt.name, ' - ', ' (', dtr.data_source_name, ')') AS name FROM data_template_rrd AS dtr INNER JOIN data_template AS dt ON dtr.data_template_id = dt.id WHERE dtr.local_data_id = 0 AND (dtr.data_template_id = ? OR dtr.id = ?) ORDER BY dt.name, dtr.data_source_name, dtr.id");
+        $dsStmt->execute([$resolvedFilter, $currentTaskId]);
+    } else {
+        $dsStmt = $db->query("SELECT dtr.id, CONCAT_WS('', dt.name, ' - ', ' (', dtr.data_source_name, ')') AS name FROM data_template_rrd AS dtr INNER JOIN data_template AS dt ON dtr.data_template_id = dt.id WHERE dtr.local_data_id = 0 ORDER BY dt.name, dtr.data_source_name, dtr.id");
+    }
+    $dataSources = $pairMap($dsStmt, ['0' => __('None')]);
+    $colors = $pairMap($db->query("SELECT id, CASE WHEN name IS NOT NULL AND name <> '' THEN CONCAT(name, ' (', UPPER(hex), ')') ELSE UPPER(hex) END AS label FROM colors ORDER BY name, hex, id"), ['0' => __('None')]);
+    $cdefs = $pairMap($db->query('SELECT id, name FROM cdef ORDER BY name, id'), ['0' => __('None')]);
+    $vdefs = $pairMap($db->query('SELECT id, name FROM vdef ORDER BY name, id'), ['0' => __('None')]);
+    $gprints = $pairMap($db->query('SELECT id, name FROM graph_templates_gprint ORDER BY name, id'));
+
+    $stringMap = static function (array $source, array $initial = []): array {
+        $mapped = $initial;
+        foreach ($source as $key => $value) {
+            $mapped[(string) $key] = (string) $value;
+        }
+
+        return $mapped;
+    };
+
+    $normalizedItem = null;
+    if ($itemRow !== null) {
+        $normalizedItem = [
+            'id' => (int) $itemRow['id'],
+            'graph_type_id' => (int) ($itemRow['graph_type_id'] ?? 4),
+            'task_item_id' => (int) ($itemRow['task_item_id'] ?? 0),
+            'color_id' => (int) ($itemRow['color_id'] ?? 0),
+            'alpha' => strtoupper((string) ($itemRow['alpha'] ?? 'FF')),
+            'consolidation_function_id' => (int) ($itemRow['consolidation_function_id'] ?? 1),
+            'cdef_id' => (int) ($itemRow['cdef_id'] ?? 0),
+            'vdef_id' => (int) ($itemRow['vdef_id'] ?? 0),
+            'shift' => ($itemRow['shift'] ?? '') === 'on',
+            'value' => (string) ($itemRow['value'] ?? ''),
+            'gprint_id' => (int) ($itemRow['gprint_id'] ?? 0),
+            'textalign' => (string) ($itemRow['textalign'] ?? ''),
+            'text_format' => (string) ($itemRow['text_format'] ?? ''),
+            'hard_return' => ($itemRow['hard_return'] ?? '') === 'on',
+            'line_width' => (string) ($itemRow['line_width'] ?? '1.00'),
+            'dashes' => (string) ($itemRow['dashes'] ?? ''),
+            'dash_offset' => (string) ($itemRow['dash_offset'] ?? ''),
+            'sequence' => (int) ($itemRow['sequence'] ?? 0),
+        ];
+    }
+
+    return [
+        'template' => ['id' => $templateId, 'name' => $template['name']],
+        'item' => $normalizedItem,
+        'data_template_id' => $resolvedFilter,
+        'default_task_item_id' => $defaultTaskItemId,
+        'items_revision' => graphTemplateWorkerItemsRevision($db, $templateId, false)[0],
+        'choices' => [
+            'data_templates' => $dataTemplates,
+            'data_sources' => $dataSources,
+            'colors' => $colors,
+            'alphas' => $stringMap($alphas),
+            'graph_types' => $stringMap($types),
+            'consolidation_functions' => $stringMap($functions),
+            'cdefs' => $cdefs,
+            'vdefs' => $vdefs,
+            'gprints' => $gprints,
+            'textaligns' => $stringMap($alignments, ['' => __('None')]),
+        ],
+    ];
+}
+
+/**
+ * Saves a Graph Template item, updates Graph Item Inputs for task_item_id, and pushes out to graphs.
+ *
+ * @param array<int|string, string> $types
+ * @param array<int|string, string> $functions
+ * @param array<string, string> $alphas
+ * @param array<string, string> $alignments
+ */
+function graphTemplateWorkerSaveItem(PDO $db, int $templateId, int $itemId, GraphTemplateItemEdit $edit, array $types, array $functions, array $alphas, array $alignments): int
+{
+    if (!isset($types[$edit->graphTypeId])) {
+        throw new GraphTemplateRejected('Choose one of the offered values.', [], 'graph_type_id');
+    }
+    if ($edit->alpha !== '' && !isset($alphas[$edit->alpha])) {
+        throw new GraphTemplateRejected('Choose one of the offered values.', [], 'alpha');
+    }
+    if ($edit->consolidationFunctionId !== 0 && !isset($functions[$edit->consolidationFunctionId])) {
+        throw new GraphTemplateRejected('Choose one of the offered values.', [], 'consolidation_function_id');
+    }
+    if ($edit->textAlign !== '' && !isset($alignments[$edit->textAlign])) {
+        throw new GraphTemplateRejected('Choose one of the offered values.', [], 'textalign');
+    }
+    if ($edit->taskItemId > 0) {
+        graphTemplateWorkerAssertExists($db, 'SELECT id FROM data_template_rrd WHERE id = ? AND local_data_id = 0', [$edit->taskItemId], 'task_item_id');
+    }
+    if ($edit->colorId > 0) {
+        graphTemplateWorkerAssertExists($db, 'SELECT id FROM colors WHERE id = ?', [$edit->colorId], 'color_id');
+    }
+    if ($edit->cdefId > 0) {
+        graphTemplateWorkerAssertExists($db, 'SELECT id FROM cdef WHERE id = ?', [$edit->cdefId], 'cdef_id');
+    }
+    if ($edit->vdefId > 0) {
+        graphTemplateWorkerAssertExists($db, 'SELECT id FROM vdef WHERE id = ?', [$edit->vdefId], 'vdef_id');
+    }
+    if ($edit->gprintId > 0) {
+        graphTemplateWorkerAssertExists($db, 'SELECT id FROM graph_templates_gprint WHERE id = ?', [$edit->gprintId], 'gprint_id');
+    }
+
+    $origTaskItemId = 0;
+    $sequence = 0;
+    if ($itemId > 0) {
+        $prevStmt = $db->prepare('SELECT sequence, task_item_id FROM graph_templates_item WHERE id = ? AND graph_template_id = ? AND local_graph_id = 0 FOR UPDATE');
+        $prevStmt->execute([$itemId, $templateId]);
+        // The caller found the item among those it locked.
+        [$sequence, $origTaskItemId] = array_map('intval', $prevStmt->fetch(PDO::FETCH_NUM));
+    }
+
+    $legendItems = graph_item_editor_legend_items((string) $types[$edit->graphTypeId], true);
+    $currentRowId = $itemId;
+    $firstSavedId = 0;
+
+    foreach ($legendItems as $legendOverride) {
+        if ($sequence === 0) {
+            $sequence = (int) get_sequence(0, 'sequence', 'graph_templates_item', ['graph_template_id' => $templateId, 'local_graph_id' => 0]);
+        }
+        $taskItemChanged = $currentRowId === 0 || $origTaskItemId !== $edit->taskItemId;
+        $resolvedType = isset($legendOverride['graph_type_id']) ? (int) $legendOverride['graph_type_id'] : $edit->graphTypeId;
+        $resolvedColor = isset($legendOverride['color_id']) ? (int) $legendOverride['color_id'] : $edit->colorId;
+        $resolvedAlpha = $edit->alpha !== '' ? $edit->alpha : 'FF';
+        $resolvedCf = isset($legendOverride['consolidation_function_id']) ? (int) $legendOverride['consolidation_function_id'] : $edit->consolidationFunctionId;
+        $resolvedTextFormat = isset($legendOverride['text_format']) ? (string) $legendOverride['text_format'] : $edit->textFormat;
+        $resolvedHardReturn = isset($legendOverride['hard_return']) ? $legendOverride['hard_return'] === 'on' : $edit->hardReturn;
+        $resolvedLineWidth = match ($resolvedType) {
+            4 => '1.00',
+            5 => '2.00',
+            6 => '3.00',
+            20 => $edit->lineWidth,
+            default => '0.00',
+        };
+
+        $inputMapStmt = $db->prepare("SELECT gti.task_item_id, MIN(gtin.id) AS input_id
+            FROM graph_template_input AS gtin
+            INNER JOIN graph_template_input_defs AS gtid ON gtin.id = gtid.graph_template_input_id
+            INNER JOIN graph_templates_item AS gti ON gtid.graph_template_item_id = gti.id
+            WHERE gtin.graph_template_id = ? AND gtin.column_name = 'task_item_id'
+            GROUP BY gti.task_item_id");
+        $inputMapStmt->execute([$templateId]);
+        $origDataSourceToInput = [];
+        foreach ($inputMapStmt->fetchAll(PDO::FETCH_KEY_PAIR) as $dsId => $inId) {
+            $origDataSourceToInput[(int) $dsId] = (int) $inId;
+        }
+
+        $save = [
+            'id' => $currentRowId,
+            'hash' => get_hash_graph_template($currentRowId, 'graph_template_item'),
+            'graph_template_id' => $templateId,
+            'local_graph_id' => 0,
+            'task_item_id' => $edit->taskItemId,
+            'color_id' => $resolvedColor,
+            'alpha' => $resolvedAlpha,
+            'graph_type_id' => $resolvedType,
+            'cdef_id' => $edit->cdefId,
+            'vdef_id' => $edit->vdefId,
+            'line_width' => $resolvedLineWidth,
+            'dashes' => $edit->dashes,
+            'dash_offset' => $edit->dashOffset,
+            'shift' => $edit->shift ? 'on' : '',
+            'consolidation_function_id' => $resolvedCf,
+            'textalign' => $edit->textAlign,
+            'text_format' => $resolvedTextFormat,
+            'value' => $edit->value,
+            'hard_return' => $resolvedHardReturn ? 'on' : '',
+            'gprint_id' => $edit->gprintId,
+            'sequence' => $sequence,
+        ];
+
+        $savedId = (int) sql_save($save, 'graph_templates_item');
+        if ($savedId < 1 || ($currentRowId > 0 && $savedId !== $currentRowId)) {
+            throw new RuntimeException('Item save was not confirmed.');
+        }
+        if ($firstSavedId === 0) {
+            $firstSavedId = $savedId;
+        }
+
+        if ($edit->taskItemId > 0) {
+            if ($taskItemChanged) {
+                $delDefs = $db->prepare('DELETE FROM graph_template_input_defs WHERE graph_template_item_id = ?');
+                $delDefs->execute([$savedId]);
+                if (isset($origDataSourceToInput[$edit->taskItemId])) {
+                    $repDefs = $db->prepare('REPLACE INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES (?, ?)');
+                    $repDefs->execute([$origDataSourceToInput[$edit->taskItemId], $savedId]);
+                }
+            }
+            if (!isset($origDataSourceToInput[$edit->taskItemId])) {
+                $dsNameStmt = $db->prepare('SELECT data_source_name FROM data_template_rrd WHERE id = ?');
+                $dsNameStmt->execute([$edit->taskItemId]);
+                $dsName = (string) $dsNameStmt->fetchColumn();
+
+                $insInput = $db->prepare("REPLACE INTO graph_template_input (hash, graph_template_id, name, column_name) VALUES (?, ?, ?, 'task_item_id')");
+                $insInput->execute([get_hash_graph_template(0, 'graph_template_input'), $templateId, "Data Source [$dsName]"]);
+                $newInputId = (int) $db->lastInsertId();
+                if ($newInputId < 1) {
+                    throw new RuntimeException('Graph template input save was not confirmed.');
+                }
+
+                $itemsStmt = $db->prepare('SELECT id FROM graph_templates_item WHERE graph_template_id = ? AND local_graph_id = 0 AND task_item_id = ?');
+                $itemsStmt->execute([$templateId, $edit->taskItemId]);
+                $repDefs = $db->prepare('REPLACE INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES (?, ?)');
+                foreach ($itemsStmt->fetchAll(PDO::FETCH_COLUMN) as $matchingItemId) {
+                    $repDefs->execute([$newInputId, (int) $matchingItemId]);
+                }
+            }
+        } elseif ($taskItemChanged && $currentRowId > 0) {
+            // Without a data source the item leaves the input that chose it, and stays in every other input.
+            $delDefs = $db->prepare("DELETE gtid FROM graph_template_input_defs AS gtid INNER JOIN graph_template_input AS gtin ON gtin.id = gtid.graph_template_input_id WHERE gtid.graph_template_item_id = ? AND gtin.column_name = 'task_item_id'");
+            $delDefs->execute([$savedId]);
+        }
+
+        push_out_graph_item($savedId, $taskItemChanged);
+        if ($edit->taskItemId > 0 && isset($origDataSourceToInput[$edit->taskItemId])) {
+            push_out_graph_input($origDataSourceToInput[$edit->taskItemId], $savedId, [$savedId => $savedId]);
+        }
+
+        $sequence = 0;
+        $currentRowId = 0;
+    }
+
+    if ($firstSavedId < 1 || graphTemplateWorkerCount($db, 'graph_templates_item', 'id = ? AND graph_template_id = ? AND local_graph_id = 0', [$firstSavedId, $templateId]) !== 1) {
+        throw new RuntimeException('Item save was not confirmed.');
+    }
+
+    return $firstSavedId;
+}
+
 $status = 'failed';
 $result = [];
 $command = [];
 $db = null;
 try {
     $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 65536, 8, InvalidArgumentException::class, 'Invalid command.');
-    if (!is_array($command) || array_diff(array_keys($command), ['actor', 'action', 'id', 'nonce', 'payload']) !== []
-        || !is_int($command['actor'] ?? null) || $command['actor'] < 1
-        || !is_int($command['id'] ?? null) || $command['id'] < 0 || $command['id'] > GraphTemplateSelection::ID_MAX
-        || !is_string($command['nonce'] ?? null) || preg_match('/\A[a-f0-9]{32}\z/', $command['nonce']) !== 1
-        || !in_array($command['action'] ?? null, ['find', 'save', 'select', 'delete', 'duplicate', 'resize', 'sync', ...GRAPH_TEMPLATE_ITEM_ACTIONS], true) || !is_array($command['payload'] ?? null)
+    if (!\Kadupul\LegacyWorker\is_command_envelope($command, ['find', 'save', 'select', 'delete', 'duplicate', 'resize', 'sync', ...GRAPH_TEMPLATE_ITEM_ACTIONS, ...GRAPH_TEMPLATE_ITEM_EDITOR_ACTIONS], GraphTemplateSelection::ID_MAX)
         // A selection has no single template id; the nonce binds the answer to this call. An item action names its template.
-        || ($command['id'] !== 0 && !in_array($command['action'], ['find', 'save', ...GRAPH_TEMPLATE_ITEM_ACTIONS], true))
-        || ($command['id'] === 0 && in_array($command['action'], GRAPH_TEMPLATE_ITEM_ACTIONS, true))) {
+        || ($command['id'] !== 0 && !in_array($command['action'], ['find', 'save', ...GRAPH_TEMPLATE_ITEM_ACTIONS, ...GRAPH_TEMPLATE_ITEM_EDITOR_ACTIONS], true))
+        || ($command['id'] === 0 && in_array($command['action'], [...GRAPH_TEMPLATE_ITEM_ACTIONS, ...GRAPH_TEMPLATE_ITEM_EDITOR_ACTIONS], true))) {
         throw new InvalidArgumentException('Invalid command.');
     }
-    $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
-    if (!$db instanceof PDO || (int) ($config['poller_id'] ?? 0) !== 1) {
-        throw new RuntimeException('Primary database required.');
-    }
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-    if (!$db->beginTransaction()) {
-        throw new RuntimeException('Transaction unavailable.');
-    }
+    $db = \Kadupul\LegacyWorker\database_connection($database_sessions, "$database_hostname:$database_port:$database_default", $config['poller_id'] ?? 0);
+    \Kadupul\LegacyWorker\begin_repeatable_read($db);
     // The grant is read with shared locks inside the transaction that writes.
     dataInputWorkerAuthorize($db, $command['actor'], [8, 10]);
     $payload = $command['payload'];
@@ -510,6 +800,40 @@ try {
         $db->commit() || throw new RuntimeException('Commit was not confirmed.');
         $result = ['item' => $item];
         $status = 'ok';
+    } elseif ($command['action'] === 'item_find') {
+        $item = $payload['item'] ?? null;
+        $filter = $payload['data_template_id'] ?? null;
+        if (!is_int($item) || $item < 0 || $item > GraphTemplateEdit::ROW_ID_MAX
+            || ($filter !== null && (!is_int($filter) || $filter < 0 || $filter > GraphTemplateSelection::ID_MAX))) {
+            throw new GraphTemplateRejected('Invalid command.');
+        }
+        $result = graphTemplateWorkerFindItem($db, $id, $item, $filter, $graph_item_types, $consolidation_functions, $graph_color_alpha, $rrd_textalign);
+        $db->rollBack();
+        $status = 'ok';
+    } elseif ($command['action'] === 'item_save') {
+        $item = $payload['item'] ?? null;
+        $revision = $payload['revision'] ?? null;
+        if (!is_int($item) || $item < 0 || $item > GraphTemplateEdit::ROW_ID_MAX
+            || !is_string($revision) || preg_match('/\A[a-f0-9]{64}\z/', $revision) !== 1
+            || !is_array($payload['settings'] ?? null)) {
+            throw new GraphTemplateRejected('Invalid command.');
+        }
+        $edit = GraphTemplateItemEdit::fromArray($payload['settings']);
+        if (graphTemplateWorkerTemplate($db, $id, true) === null) {
+            throw new GraphTemplateNotFound('Graph Template not found.');
+        }
+        graphTemplateWorkerGraphs($db, $id, true);
+        [$current, $ids] = graphTemplateWorkerItemsRevision($db, $id, true);
+        if (!hash_equals($current, $revision)) {
+            throw new GraphTemplateConflict();
+        }
+        if ($item > 0 && !in_array($item, $ids, true)) {
+            throw new GraphTemplateNotFound('Graph Template item not found.');
+        }
+        $savedItem = graphTemplateWorkerSaveItem($db, $id, $item, $edit, $graph_item_types, $consolidation_functions, $graph_color_alpha, $rrd_textalign);
+        $db->commit() || throw new RuntimeException('Commit was not confirmed.');
+        $result = ['item' => $savedItem];
+        $status = 'ok';
     } elseif ($command['action'] === 'select') {
         $ids = GraphTemplateSelection::validateIds(is_array($payload['ids'] ?? null) ? $payload['ids'] : []);
         $rows = graphTemplateWorkerRows($db, $ids, false);
@@ -592,30 +916,14 @@ try {
         $db->commit() || throw new RuntimeException('Commit was not confirmed.');
         $status = 'ok';
     }
-} catch (DataInputWorkerDenied) {
-    $status = 'denied';
-} catch (GraphTemplateConflict) {
-    $status = 'conflict';
-} catch (GraphTemplateNotFound $error) {
-    $status = 'not_found';
-    $result = ['message' => $error->getMessage()];
-} catch (GraphTemplateRejected $error) {
-    $status = 'invalid';
-    $result = ['message' => $error->getMessage(), 'parameters' => $error->parameters, 'field' => $error->field];
-} catch (InvalidArgumentException|JsonException) {
-    $status = 'invalid';
-    $result = ['message' => 'Invalid command.', 'parameters' => [], 'field' => null];
 } catch (Throwable $error) {
-    $status = 'failed';
-    cacti_log('Graph template operation failed (' . get_class($error) . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'GRAPHTEMPLATE');
+    [$status, $result] = \Kadupul\LegacyWorker\form_failure($error, $result, GraphTemplateNotFound::class, GraphTemplateRejected::class, GraphTemplateConflict::class, 'Graph template operation', 'GRAPHTEMPLATE');
 } finally {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
+    \Kadupul\LegacyWorker\roll_back($db);
 }
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $status = 'failed';
+    $result = [];
 }
-echo GRAPH_TEMPLATE_MARKER . '=' . json_encode(['actor' => $command['actor'] ?? 0, 'action' => $command['action'] ?? '', 'request_id' => $command['id'] ?? 0,
-    'nonce' => $command['nonce'] ?? '', 'status' => $status, 'result' => $result], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+echo \Kadupul\LegacyWorker\command_result(GRAPH_TEMPLATE_MARKER, $command, $status, $result);
 exit($status === 'ok' ? 0 : 1);

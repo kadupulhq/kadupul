@@ -1,0 +1,251 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% import '_list.html.twig' as lists %}
+{% trans_default_domain 'graph' %}
+{% block title %}{{ 'New Graphs'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ catalog.header }}</h1>
+
+    {% if createdCount is not null %}
+        <p><output>{{ 'Created %count% Graph(s).'|trans({'%count%': createdCount}) }}</output></p>
+    {% endif %}
+    {% if reloaded %}
+        <p><output>{{ 'Data Query reloaded.'|trans }}</output></p>
+    {% endif %}
+    {% if prefSaved %}
+        <p><output>{{ 'Default Settings Saved'|trans }}</output></p>
+    {% endif %}
+    {% if errorMessage %}
+        <p role="alert">{{ errorMessage }}{% for prompt in prompts|filter(p => p.key in refused) %}<br>{{ prompt.label }}{% endfor %}</p>
+    {% endif %}
+
+    {% if prompts is not empty %}
+        <section>
+            <h2>{{ 'Supplemental Graph Template Data'|trans }}</h2>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+            <form method="post" action="{{ path('graph_creation') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('graph_creation_create') }}">
+                <input type="hidden" name="host_id" value="{{ catalog.host_id }}">
+                <input type="hidden" name="overrides_submitted" value="1">
+                {% for tid in pendingTemplates %}
+                    <input type="hidden" name="templates[]" value="{{ tid }}">
+                {% endfor %}
+                {% for qid, qSpec in pendingQueries %}
+                    <input type="hidden" name="sgg[{{ qid }}]" value="{{ qSpec.graph_type_id }}">
+                    {% for enc in qSpec.indexes %}
+                        <input type="hidden" name="queries[{{ qid }}][]" value="{{ enc }}">
+                    {% endfor %}
+                {% endfor %}
+
+                {% for prompt in prompts %}
+                    <p>
+                        <label for="override_{{ prompt.key }}">{{ prompt.label }}</label>
+                        {% if prompt.kind == 'choice' %}
+                            <select id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]"{% if prompt.key in refused %} aria-invalid="true"{% endif %}>
+                                {% for value, label in prompt.choices %}
+                                    <option value="{{ value }}"{% if (value ~ '') is same as(prompt.value) %} selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        {% elseif prompt.kind == 'checkbox' %}
+                            {# A browser sends nothing for a cleared box, so the empty value goes ahead of it. #}
+                            <input type="hidden" name="overrides[{{ prompt.key }}]" value="">
+                            <input type="checkbox" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" value="on"{% if prompt.value == 'on' %} checked{% endif %}{% if prompt.key in refused %} aria-invalid="true"{% endif %}>
+                        {% elseif prompt.kind == 'credential' %}
+                            <input type="password" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" autocomplete="new-password"{% if prompt.key in refused %} aria-invalid="true"{% endif %}{% if prompt.key in retype %} required{% elseif prompt.stored %} aria-describedby="stored_{{ prompt.key }}"{% endif %}>
+                            {% if prompt.stored and prompt.key not in retype %}<small id="stored_{{ prompt.key }}">{{ 'Leave blank to keep the stored value.'|trans }}</small>{% endif %}
+                        {% else %}
+                            <input type="text" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" value="{{ prompt.value }}"{% if prompt.max_length %} maxlength="{{ prompt.max_length }}"{% endif %}{% if prompt.key in refused %} aria-invalid="true"{% endif %}>
+                        {% endif %}
+                    </p>
+                {% endfor %}
+                <p>
+                    <button type="submit">{{ 'Create'|trans }}</button>
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+                    <a href="{{ path('graph_creation', {host_id: catalog.host_id}) }}">{{ 'Cancel'|trans }}</a>
+                </p>
+            </form>
+        </section>
+    {% else %}
+        <nav aria-label="{{ 'Device Links'|trans }}">
+            <ul>
+                {% if catalog.host_id > 0 %}
+                    <li>
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Validated installation_path() with integer host id. #}
+                        <a href="{{ installation_path('host.php?action=edit&id=' ~ catalog.host_id) }}">{{ 'Edit this Device'|trans }}</a>
+                    </li>
+                {% endif %}
+                <li>
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Validated installation_path(). #}
+                    <a href="{{ installation_path('host.php?action=edit') }}">{{ 'Create New Device'|trans }}</a>
+                </li>
+            </ul>
+        </nav>
+
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+        <form method="get" action="{{ path('graph_creation') }}">
+            <p>
+                <label for="host_id">{{ 'Device'|trans }}</label>
+                <select id="host_id" name="host_id">
+                    {% for device in catalog.devices %}
+                        <option value="{{ device.id }}"{% if catalog.host_id == device.id %} selected{% endif %}>{{ device.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="graph_type">{{ 'Graph Types'|trans }}</label>
+                <select id="graph_type" name="graph_type">
+                    {% for gt in catalog.graph_types %}
+                        <option value="{{ gt.id }}"{% if catalog.graph_type == gt.id %} selected{% endif %}>{{ gt.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="filter">{{ 'Search'|trans }}</label>
+                <input type="search" id="filter" name="filter" value="{{ catalog.filter }}" maxlength="255">
+
+                <label for="rows">{{ 'Rows'|trans }}</label>
+                <select id="rows" name="rows">
+                    <option value="-1"{% if catalog.rows == -1 %} selected{% endif %}>{{ 'Default'|trans }}</option>
+                    {% for choice in rowChoices %}
+                        <option value="{{ choice }}"{% if catalog.rows == choice %} selected{% endif %}>{{ choice }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">{{ 'Go'|trans }}</button>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+                <a href="{{ path('graph_creation') }}">{{ 'Clear'|trans }}</a>
+            </p>
+        </form>
+
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+        <form method="post" action="{{ path('graph_creation_preferences') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('graph_creation_preference') }}">
+            <input type="hidden" name="host_id" value="{{ catalog.host_id }}">
+            <input type="hidden" name="rows" value="{{ catalog.rows }}">
+            <input type="hidden" name="graph_type" value="{{ catalog.graph_type }}">
+            <button type="submit">{{ 'Save Filters'|trans }}</button>
+        </form>
+
+        {# Return reload forms outside the main POST form so forms are never nested. #}
+        {% for dq in catalog.data_queries %}
+            {% if catalog.host_id > 0 %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+                <form id="reload_form_{{ dq.id }}" method="post" action="{{ path('graph_creation_reload') }}" style="display:none">
+                    <input type="hidden" name="_token" value="{{ csrf_token('graph_creation_reload') }}">
+                    <input type="hidden" name="host_id" value="{{ catalog.host_id }}">
+                    <input type="hidden" name="query_id" value="{{ dq.id }}">
+                </form>
+            {% endif %}
+        {% endfor %}
+
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+        <form method="post" action="{{ path('graph_creation', {host_id: catalog.host_id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('graph_creation_create') }}">
+            <input type="hidden" name="host_id" value="{{ catalog.host_id }}">
+            {# The Enter key uses the first button of a form, which must not be one that sets a default. #}
+            <button type="submit" style="display:none" tabindex="-1">{{ 'Create'|trans }}</button>
+
+            {% if catalog.graph_type < 0 %}
+                <section>
+                    <h2>{{ 'New Graph Template'|trans }}</h2>
+                    <p>
+                        <label for="cg_g">{{ 'Select a graph type to create'|trans }}</label>
+                        <select id="cg_g" name="cg_g">
+                            <option value="0">{{ '(Select a graph type to create)'|trans }}</option>
+                            {% for at in catalog.available_templates %}
+                                <option value="{{ at.id }}">{{ at.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit">{{ 'Create'|trans }}</button>
+                    </p>
+                </section>
+
+                {% if catalog.host_templates is not empty %}
+                    <section>
+                        <h2>{{ 'Graph Templates'|trans }}</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">{{ 'Graph Template Name'|trans }}</th>
+                                    <th scope="col">{{ 'Select'|trans }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for ht in catalog.host_templates %}
+                                    <tr>
+                                        <td>{{ ht.name }}</td>
+                                        <td>
+                                            <input type="checkbox" name="templates[]" value="{{ ht.id }}"{% if ht.created %} disabled{% endif %} aria-label="{{ 'Select %name%'|trans({'%name%': ht.name}) }}">
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </section>
+                {% endif %}
+            {% endif %}
+
+            {% set listed = {host_id: catalog.host_id, graph_type: catalog.graph_type, filter: catalog.filter, rows: catalog.rows} %}
+            {% for dq in catalog.data_queries|filter(dq => dq.page > 1) %}
+                {% set listed = listed|merge({('page' ~ dq.id): dq.page}) %}
+            {% endfor %}
+            {% for dq in catalog.data_queries %}
+                <section>
+                    <h2>{{ 'Data Query [%name%]'|trans({'%name%': dq.name}) }}</h2>
+                    {% if catalog.host_id > 0 %}
+                        <p><button type="submit" form="reload_form_{{ dq.id }}">{{ 'Reload Data Query'|trans }}</button></p>
+                    {% endif %}
+                    {% if dq.xml_error %}
+                        <p>{{ 'Error in Data Query. Check file permissions and the Data Query XML definition.'|trans }}</p>
+                    {% elseif dq.rows is empty %}
+                        <p>{{ 'This Data Query returned 0 rows.'|trans }}</p>
+                    {% else %}
+                        <table>
+                            <thead>
+                                <tr>
+                                    {% for col in dq.columns %}
+                                        <th scope="col">{{ col.label }}</th>
+                                    {% endfor %}
+                                    <th scope="col">{{ 'Select'|trans }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in dq.rows %}
+                                    <tr>
+                                        {% for cell in row.cells %}
+                                            <td>{{ cell }}</td>
+                                        {% endfor %}
+                                        <td>
+                                            <input type="checkbox" name="queries[{{ dq.id }}][]" value="{{ row.encoded_index }}"{% if dq.graph_types is empty or row.created %} disabled{% endif %} aria-label="{{ 'Select'|trans }}">
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        {% if dq.page > 1 or dq.has_next %}
+                            {{ lists.pagination('graph_creation', listed, dq.page, dq.page > 1, dq.has_next, 'List pages', 'Page %page%', {'%page%': dq.page}, 'graph', 'page' ~ dq.id) }}
+                        {% endif %}
+                        {% if dq.graph_types|length == 1 %}
+                            <input type="hidden" name="sgg[{{ dq.id }}]" value="{{ dq.graph_types[0].id }}">
+                        {% elseif dq.graph_types|length > 1 %}
+                            <p>
+                                <label for="sgg_{{ dq.id }}">{{ 'Select a Graph Type to Create'|trans }}</label>
+                                <select id="sgg_{{ dq.id }}" name="sgg[{{ dq.id }}]">
+                                    {% for qg in dq.graph_types %}
+                                        <option value="{{ qg.id }}"{% if dq.selected_graph_type == qg.id %} selected{% endif %}>{{ qg.name }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button type="submit" name="default_query" value="{{ dq.id }}">{{ 'Set Default'|trans }}</button>
+                            </p>
+                        {% endif %}
+                    {% endif %}
+                </section>
+            {% endfor %}
+
+            <p><button type="submit">{{ 'Create'|trans }}</button></p>
+        </form>
+    {% endif %}
+</main>
+{% endblock %}

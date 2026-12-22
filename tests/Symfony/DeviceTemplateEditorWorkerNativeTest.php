@@ -9,6 +9,9 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+require_once __DIR__ . '/ApplicationWorker.php';
+require_once __DIR__ . '/UnremovableWorkerBuffer.php';
+
 use Kadupul\Inventory\Domain\DeviceTemplateSettings;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
@@ -20,6 +23,8 @@ use Symfony\Component\Process\Process;
  */
 final class DeviceTemplateEditorWorkerNativeTest extends TestCase
 {
+    use UnremovableWorkerBuffer;
+
     private static ?\PDO $administrator = null;
     private static string $candidate = '';
     private static string $directory = '';
@@ -430,11 +435,16 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame($before, $this->state());
     }
 
+    public function testOutputThatCannotBeDroppedFailsTheCommand(): void
+    {
+        [$status, $answer] = self::withUnremovableBuffer(fn(): array => $this->worker(9, 'find', 1, []));
+        self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']]);
+    }
+
     public function testAMalformedCommandIsRefusedBeforeTheDatabaseIsTouched(): void
     {
         foreach (['not json', '[]', '{"actor":1,"action":"find","id":0,"nonce":"x","payload":[]}', '{"actor":1,"action":"find","id":99999999,"nonce":"' . str_repeat('a', 32) . '","payload":[]}', '{"actor":1,"action":"find","id":0,"nonce":"' . str_repeat('a', 32) . '","payload":[],"extra":1}', str_repeat('x', 17000)] as $input) {
-            $process = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/bin/legacy-device-template-editor.php'], self::$candidate, ['KADUPUL_DEVICE_TEMPLATE_TEST_SCHEMA' => $this->schema], $input, 120);
-            $process->run();
+            $process = (new ApplicationWorker(self::$candidate, 'bin/legacy-device-template-editor.php'))->run($input, ['KADUPUL_DEVICE_TEMPLATE_TEST_SCHEMA' => $this->schema]);
             self::assertSame(1, $process->getExitCode(), $input);
             self::assertSame(1, preg_match('/^KADUPUL_DEVICE_TEMPLATE_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
             self::assertSame('invalid', json_decode($match[1], true)['status'], $input);
@@ -507,14 +517,10 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
     private function worker(int $actor, string $action, int $id, array $payload, string $poller = '1'): array
     {
         $nonce = bin2hex(random_bytes(16));
-        $process = new Process(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/bin/legacy-device-template-editor.php'],
-            self::$candidate,
-            ['KADUPUL_DEVICE_TEMPLATE_TEST_SCHEMA' => $this->schema, 'KADUPUL_DEVICE_TEMPLATE_TEST_POLLER' => $poller],
+        $process = (new ApplicationWorker(self::$candidate, 'bin/legacy-device-template-editor.php'))->run(
             json_encode(['actor' => $actor, 'action' => $action, 'id' => $id, 'nonce' => $nonce, 'payload' => $payload], JSON_THROW_ON_ERROR),
-            120
+            ['KADUPUL_DEVICE_TEMPLATE_TEST_SCHEMA' => $this->schema, 'KADUPUL_DEVICE_TEMPLATE_TEST_POLLER' => $poller]
         );
-        $process->run();
         self::assertSame('', $process->getErrorOutput());
         self::assertSame(1, preg_match('/^KADUPUL_DEVICE_TEMPLATE_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
         $answer = json_decode($match[1], true, 32, JSON_THROW_ON_ERROR);

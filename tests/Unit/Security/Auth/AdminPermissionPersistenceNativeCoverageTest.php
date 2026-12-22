@@ -21,7 +21,7 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
         $state = $this->runController(array('group' => $group, 'operation' => 'membership', 'replace' => $associate, 'selected' => array(43), 'affected_user_missing' => $missing, 'parent_contract' => true, 'caller_transaction' => $caller));
         $denied = $associate && $missing;
         self::assertSame($denied ? array(2) : array(), $state['messages']);
-        self::assertSame(array(), $state['parent_refusal_logs']);
+        self::assertFalse($state['missing_group']);
         self::assertSame($caller, $state['transaction_open']);
         $target = array_values(array_filter($state['memberships'], static fn($row) => (int) $row['group_id'] === ($group ? 42 : 43) && (int) $row['user_id'] === ($group ? 43 : 42)));
         self::assertCount($associate && !$missing ? 1 : 0, $target);
@@ -65,7 +65,7 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
         $state = $this->runController(array('group' => $group, 'operation' => 'membership', 'replace' => true, 'selected' => array(43), 'user_read_fault' => true, 'parent_read_fault' => $fault, 'parent_contract' => true, 'caller_transaction' => $caller));
         self::assertSame(array(2), $state['messages']);
         self::assertSame(array(), $state['write_outcomes']);
-        self::assertSame(array(), $state['parent_refusal_logs']);
+        self::assertFalse($state['missing_group']);
         self::assertSame($state['parent_before_state']['memberships'], $state['memberships']);
         self::assertSame($state['parent_before_state']['reset'], $state['reset']);
         self::assertSame($caller, $state['transaction_open']);
@@ -93,7 +93,7 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
         self::assertTrue($state['child_failed']);
         self::assertTrue($state['transaction_open']);
         self::assertSame(array(), $state['messages']);
-        self::assertSame(array(), $state['parent_refusal_logs']);
+        self::assertFalse($state['missing_group']);
         self::assertSame(array(), $state['write_outcomes']);
         self::assertSame($state['parent_before_state']['memberships'], $state['memberships']);
         self::assertSame($state['parent_before_state']['reset'], $state['reset']);
@@ -121,7 +121,7 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
     {
         $state = $this->runController(array('group' => false, 'operation' => 'membership', 'replace' => $associate, 'selected' => array(43), 'selected_group_missing' => $missing, 'parent_contract' => true, 'caller_transaction' => $caller));
         self::assertSame($caller, $state['transaction_open']);
-        self::assertSame(array(), $state['parent_refusal_logs']);
+        self::assertFalse($state['missing_group']);
         $denied = $associate && $missing;
         self::assertSame($denied ? array(2) : array(), $state['messages']);
         if ($denied) {
@@ -157,17 +157,15 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('parentCleanupFailures')]
     public function testUnconfirmedParentCleanupPreservesTheOriginalError(bool $group, string $operation, bool $caller, bool|string $fault): void
     {
-        $scenario = array('group' => $group, 'operation' => $operation, 'type' => 'graph', 'kind' => 'graph', 'type_id' => 1, 'parent_contract' => true, 'parent_cleanup_failure' => $fault, 'caller_transaction' => $caller);
+        $scenario = array('group' => $group, 'operation' => $operation, 'kind' => 'graph', 'type_id' => 1, 'parent_contract' => true, 'parent_cleanup_failure' => $fault, 'caller_transaction' => $caller);
         $scenario[$group ? 'parent_missing' : 'selected_group_missing'] = true;
-        if ($operation !== 'remove') {
-            $scenario['replace'] = true;
-            $scenario['selected'] = array($group ? 109 : 43);
-        }
+        $scenario['replace'] = true;
+        $scenario['selected'] = array($group ? 109 : 43);
         $state = $this->runController($scenario);
         self::assertTrue($state['child_failed']);
         self::assertTrue($state['transaction_open']);
         self::assertSame(array(), $state['messages']);
-        self::assertSame(array(), $state['parent_refusal_logs']);
+        self::assertFalse($state['missing_group']);
         self::assertSame(array(), $state['write_outcomes']);
         foreach (array('permissions', 'memberships', 'reset') as $component) {
             self::assertSame($state['parent_before_state'][$component], $state[$component]);
@@ -182,7 +180,7 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
 
     public static function parentCleanupFailures(): iterable
     {
-        foreach (array(array(true, 'remove'), array(true, 'bulk'), array(false, 'membership')) as [$group, $operation]) {
+        foreach (array(array(true, 'bulk'), array(false, 'membership')) as [$group, $operation]) {
             foreach (array(false, true) as $caller) {
                 yield ($group ? 'group ' : 'user ') . $operation . ($caller ? ' caller' : ' owned') => array($group, $operation, $caller, true);
             }
@@ -196,9 +194,10 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('parentReadFaults')]
     public function testFailedParentReadReceiptRefusesTheGroupWrite(string $fault, bool $caller): void
     {
-        $state = $this->runController(array('group' => true, 'operation' => 'remove', 'type' => 'graph', 'type_id' => 1, 'parent_contract' => true, 'parent_read_fault' => $fault, 'caller_transaction' => $caller));
-        self::assertSame(array(2), $state['messages']);
-        self::assertSame(array(), $state['parent_refusal_logs']);
+        $state = $this->runController(array('group' => true, 'operation' => 'bulk', 'kind' => 'graph', 'type_id' => 1, 'replace' => false, 'parent_contract' => true, 'parent_read_fault' => $fault, 'caller_transaction' => $caller));
+        self::assertTrue($state['child_failed']);
+        self::assertSame(array(), $state['messages']);
+        self::assertFalse($state['missing_group']);
         self::assertSame(array(), $state['write_outcomes']);
         foreach (array('permissions', 'memberships', 'reset') as $component) {
             self::assertSame($state['parent_before_state'][$component], $state[$component]);
@@ -222,9 +221,10 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('groupParentCases')]
     public function testGroupMutationsRequireTheirLockedParent(string $operation, bool $missing, bool $caller, bool $empty): void
     {
-        $scenario = array('group' => true, 'operation' => $operation, 'type' => 'graph', 'kind' => 'graph', 'type_id' => 1, 'parent_contract' => true, 'parent_missing' => $missing, 'caller_transaction' => $caller);
+        $scenario = array('group' => true, 'operation' => $operation === 'remove' ? 'bulk' : $operation, 'kind' => 'graph', 'type_id' => 1, 'parent_contract' => true, 'parent_missing' => $missing, 'caller_transaction' => $caller);
         if ($operation === 'remove') {
-            $scenario['item_id'] = $empty ? 109 : 100;
+            $scenario['replace'] = false;
+            $scenario['selected'] = array($empty ? 109 : 100);
         } else {
             $scenario['replace'] = true;
             $scenario['selected'] = $empty ? array() : array($operation === 'membership' ? 43 : 109);
@@ -233,16 +233,15 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
         self::assertSame($caller, $state['transaction_open']);
         self::assertSame('', $state['output']);
         if ($missing) {
-            self::assertSame(array('permission_denied'), $state['messages']);
-            self::assertCount(1, $state['parent_refusal_logs']);
-            self::assertStringContainsString('missing User Group ID 42', $state['parent_refusal_logs'][0]);
+            self::assertSame(array(), $state['messages']);
+            self::assertTrue($state['missing_group']);
             self::assertSame(array(), $state['write_outcomes']);
             self::assertSame($state['parent_before_state']['permissions'], $state['permissions']);
             self::assertSame($state['parent_before_state']['memberships'], $state['memberships']);
             self::assertSame($state['parent_before_state']['reset'], $state['reset']);
         } else {
             self::assertSame(array(), $state['messages']);
-            self::assertSame(array(), $state['parent_refusal_logs']);
+            self::assertFalse($state['missing_group']);
             if ($empty) {
                 self::assertSame($state['parent_before_state']['permissions'], $state['permissions']);
                 self::assertSame($state['parent_before_state']['memberships'], $state['memberships']);
@@ -276,7 +275,7 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('epochFailureCases')]
     public function testFailedEpochWritesUndoOnlyTheirPermissionUnit(bool $group, string $operation, string $failure, bool $caller): void
     {
-        $scenario = array('group' => $group, 'operation' => $operation, 'type' => 'graph', 'kind' => 'graph', 'type_id' => 1, 'replace' => false, $failure => $group ? 44 : 42, 'caller_transaction' => $caller);
+        $scenario = array('group' => $group, 'operation' => $operation, 'kind' => 'graph', 'type_id' => 1, 'replace' => false, $failure => $group ? 44 : 42, 'caller_transaction' => $caller);
         if ($operation === 'membership') {
             $scenario[$failure] = 42;
         }
@@ -300,7 +299,7 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
     {
         $cases = array();
         foreach (array(false, true) as $group) {
-            foreach (array('remove', 'bulk', 'membership') as $operation) {
+            foreach (array('bulk', 'membership') as $operation) {
                 foreach (array('epoch_failure', 'epoch_mismatch') as $failure) {
                     foreach (array(false, true) as $caller) {
                         $cases[($group ? 'group ' : 'user ') . $operation . ' ' . $failure . ($caller ? ' caller transaction' : '')] = array($group, $operation, $failure, $caller);
@@ -327,86 +326,9 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
         return array('failed epoch first' => array(array(42,44)), 'failed epoch last' => array(array(44,42)));
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('realmCases')]
-    public function testRealmSavesReplaceOnlyTheTargetPrincipalAndResetItsUsers(bool $group, array $realms, bool $self): void
-    {
-        $state = $this->runController(['group' => $group, 'operation' => 'realm', 'realms' => $realms, 'self' => $self]);
-        $principal = $group ? 'group_id' : 'user_id';
-        $expected = [];
-        sort($realms);
-        foreach ($realms as $realm) {
-            $expected[] = [$principal => 42, 'realm_id' => $realm];
-        }
-        $expected[] = [$principal => 43, 'realm_id' => 9];
-        self::assertSame($expected, $state['realms']);
-        self::assertCount(12, $state['permissions']);
-        foreach ($state['reset'] as $account) {
-            if ($account['id'] === 42 || ($group && $account['id'] === 44)) {
-                self::assertGreaterThan(0, $account['reset_perms']);
-            } else {
-                self::assertSame(0, $account['reset_perms']);
-            }
-        }
-        if (!$group && $self) {
-            self::assertSame(['sess_user_id' => 42, 'sess_user_perms_key' => 0], $state['session']);
-        } else {
-            self::assertSame($state['initial_session'], $state['session']);
-        }
-        self::assertSame([1], $state['messages']);
-        self::assertSame('', $state['output']);
-    }
-
-    public static function realmCases(): array
-    {
-        return [
-            'user replaces realms' => [false, [21, 8], false],
-            'self user clears cached permissions' => [false, [21, 8], true],
-            'user removes all realms' => [false, [], false],
-            'group replaces realms' => [true, [21, 8], false],
-            'group removes all realms' => [true, [], false],
-        ];
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('permissionCases')]
-    public function testPermissionRemovalPreservesOtherTypesItemsAndPrincipals(bool $group, string $typeName, int $typeId, bool $self): void
-    {
-        $state = $this->runController(['group' => $group, 'operation' => 'remove', 'type' => $typeName, 'self' => $self]);
-        $principal = $group ? 'group_id' : 'user_id';
-        $expected = [];
-        foreach ([42 => [100, 101], 43 => [100]] as $id => $items) {
-            foreach ($items as $item) {
-                foreach (range(1, 4) as $type) {
-                    if ($id === 42 && $item === 100 && $type === $typeId) {
-                        continue;
-                    }
-                    $expected[] = [$principal => $id, 'item_id' => $item, 'type' => $type];
-                }
-            }
-        }
-        self::assertSame($expected, $state['permissions']);
-        if ($group) {
-            self::assertSame($typeId === 0 ? 0 : 1, $state['permission_delete_calls']);
-        }
-        self::assertSame([[$principal => 42, 'realm_id' => 7], [$principal => 43, 'realm_id' => 9]], $state['realms']);
-        foreach ($state['reset'] as $account) {
-            if ($typeId !== 0 && ($account['id'] === 42 || ($group && $account['id'] === 44))) {
-                self::assertSame(1, $account['reset_perms']);
-            } else {
-                self::assertSame(0, $account['reset_perms']);
-            }
-        }
-        self::assertSame(!($self && $typeId !== 0), $state['perms_valid']);
-        if ($self && !$group && $typeId !== 0) {
-            self::assertSame(['sess_user_id' => 42, 'sess_user_perms_key' => 0], $state['session']);
-        } else {
-            self::assertSame($state['initial_session'], $state['session']);
-        }
-        self::assertSame('', $state['output']);
-    }
-
     public function testGroupRemovalPreservesTheCallerTransactionAndSingleAtomicEpoch(): void
     {
-        $state = $this->runController(array('group' => true, 'operation' => 'remove', 'type' => 'graph', 'caller_transaction' => true));
+        $state = $this->runController(array('group' => true, 'operation' => 'bulk', 'kind' => 'graph', 'type_id' => 1, 'replace' => false, 'caller_transaction' => true));
         self::assertSame(1, $state['permission_delete_calls']);
         self::assertTrue($state['transaction_open']);
         self::assertSame(1, $state['caller_work']);
@@ -415,20 +337,6 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
         self::assertCount(12, $state['after_caller_rollback']['permissions']);
         self::assertSame(array(0, 0, 0, 0), array_column($state['after_caller_rollback']['reset'], 'reset_perms'));
         self::assertSame(0, $state['after_caller_rollback']['caller_work']);
-    }
-
-    public static function permissionCases(): array
-    {
-        $cases = [];
-        foreach ([false, true] as $group) {
-            foreach (['graph' => 1, 'tree' => 2, 'host' => 3, 'graph_template' => 4, 'unknown' => 0] as $name => $id) {
-                $cases[($group ? 'group ' : 'user ') . $name] = [$group, $name, $id, false];
-                if ($id !== 0) {
-                    $cases[($group ? 'self group ' : 'self user ') . $name] = [$group, $name, $id, true];
-                }
-            }
-        }
-        return $cases;
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('bulkCases')]
@@ -484,27 +392,23 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('failedMutationCases')]
-    public function testNativeSqlFailuresPreserveUnchangedEpochsAndInvalidateOnlySuccessfulWrites(bool $group, string $operation, bool $replace, bool $partial, bool $failureLast = false, string $typeName = 'host'): void
+    public function testNativeSqlFailuresPreserveUnchangedEpochsAndInvalidateOnlySuccessfulWrites(bool $group, string $operation, bool $replace, bool $partial, bool $failureLast = false, string $kind = 'host'): void
     {
         $membership = $operation === 'membership';
-        $selected = $operation === 'remove' ? [100] : ($membership ? ($group ? [42, 44] : [42, 43]) : [100, 101]);
+        $selected = $membership ? ($group ? [42, 44] : [42, 43]) : [100, 101];
         $failed = $partial ? [$selected[$failureLast ? 1 : 0]] : $selected;
-        $typeId = ['graph' => 1, 'tree' => 2, 'host' => 3, 'graph_template' => 4][$typeName];
-        $state = $this->runController(['group' => $group, 'operation' => $operation, 'type' => $typeName, 'kind' => 'host', 'type_id' => $typeId, 'replace' => $replace, 'self' => true, 'selected' => $selected, 'failed_ids' => $failed]);
+        $typeId = ['graph' => 1, 'tree' => 2, 'host' => 3, 'template' => 4][$kind];
+        $state = $this->runController(['group' => $group, 'operation' => $operation, 'kind' => $kind, 'type_id' => $typeId, 'replace' => $replace, 'self' => true, 'selected' => $selected, 'failed_ids' => $failed]);
         self::assertCount(count($selected), $state['write_outcomes']);
         self::assertSame($partial ? ($failureLast ? [true, false] : [false, true]) : array_fill(0, count($selected), false), array_column($state['write_outcomes'], 'success'));
         foreach ($state['reset'] as $account) {
             $affected = $partial && ($group && $membership ? $account['id'] === $selected[$failureLast ? 0 : 1] : ($account['id'] === 42 || ($group && $account['id'] === 44)));
             $affected ? self::assertGreaterThan(0, $account['reset_perms']) : self::assertSame(0, $account['reset_perms']);
-            if ($operation !== 'remove') {
-                self::assertSame(!$affected, $state['next_valid_accounts'][$account['id']]);
-            }
+            self::assertSame(!$affected, $state['next_valid_accounts'][$account['id']]);
         }
         $targetChanged = $partial && (!$group || !$membership || !in_array(42, $failed, true));
         self::assertSame(!$targetChanged, $state['perms_valid']);
-        if ($operation !== 'remove') {
-            self::assertSame(!$targetChanged, $state['next_valid']);
-        }
+        self::assertSame(!$targetChanged, $state['next_valid']);
         self::assertSame($targetChanged && (!$group || $membership) ? ['sess_user_id' => 42, 'sess_user_perms_key' => 0] : $state['initial_session'], $state['session']);
         foreach ($selected as $id) {
             if ($membership) {
@@ -523,8 +427,8 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
     {
         $cases = [];
         foreach ([false, true] as $group) {
-            foreach (['graph', 'tree', 'host', 'graph_template'] as $typeName) {
-                $cases[] = [$group, 'remove', false, false, false, $typeName];
+            foreach (['graph', 'tree', 'template'] as $kind) {
+                $cases[] = [$group, 'bulk', false, false, false, $kind];
             }
             foreach (['bulk', 'membership'] as $operation) {
                 foreach ([false, true] as $replace) {
@@ -541,15 +445,9 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('absentDeleteCases')]
-    public function testDeletingAnAbsentExceptionLeavesEpochsUnchanged(bool $group, string $operation): void
+    public function testDeletingAnAbsentExceptionLeavesEpochsUnchanged(bool $group): void
     {
-        $scenario = ['group' => $group, 'operation' => $operation, 'type' => 'host', 'kind' => 'host', 'type_id' => 3, 'replace' => false, 'self' => true];
-        if ($operation === 'bulk') {
-            $scenario['selected'] = [999];
-        } else {
-            $scenario['item_id'] = 999;
-        }
-        $state = $this->runController($scenario);
+        $state = $this->runController(['group' => $group, 'operation' => 'bulk', 'kind' => 'host', 'type_id' => 3, 'replace' => false, 'self' => true, 'selected' => [999]]);
         self::assertSame([0, 0, 0, 0], array_column($state['reset'], 'reset_perms'));
         self::assertSame($state['initial_session'], $state['session']);
         self::assertTrue($state['perms_valid']);
@@ -557,7 +455,7 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
 
     public static function absentDeleteCases(): array
     {
-        return [[false, 'remove'], [true, 'remove'], [false, 'bulk'], [true, 'bulk']];
+        return ['user' => [false], 'group' => [true]];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('emptySelectionCases')]
@@ -580,7 +478,7 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
 
     private static function coverageSources(): array
     {
-        return array('src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'tests/Unit/Security/Auth/AdminPermissionPersistenceNativeCoverageTest.php', 'tests/Unit/Security/Auth/AdminPolicyAndMembershipNativeCoverageTest.php', 'user_admin.php', 'user_group_admin.php', 'lib/auth.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
+        return array('src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'tests/Unit/Security/Auth/AdminPermissionPersistenceNativeCoverageTest.php', 'tests/Unit/Security/Auth/AdminPolicyAndMembershipNativeCoverageTest.php', 'lib/auth.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
     }
 
     private function runController(array $scenario): array
@@ -606,6 +504,10 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
             if ($scenario['parent_cleanup_failure'] ?? false) {
                 self::assertNotSame(0, $status, $stderr . $stdout);
                 self::assertStringContainsString(($scenario['affected_user_missing'] ?? false) ? 'MissingPermissionUser: Permission user does not exist.' : 'MissingPermissionGroup: Permission group does not exist.', $stderr);
+            } elseif (isset($scenario['parent_read_fault']) && !($scenario['user_read_fault'] ?? false)) {
+                // An unread parent is no missing parent: the worker answers "failed".
+                self::assertNotSame(0, $status, $stderr . $stdout);
+                self::assertStringContainsString('PermissionEpochFailure: Permission mutation read failed.', $stderr);
             } else {
                 self::assertSame(0, $status, $stderr . $stdout);
                 self::assertSame('', $stderr);
@@ -615,17 +517,11 @@ final class AdminPermissionPersistenceNativeCoverageTest extends TestCase
                 self::assertCount(1, $reports);
                 require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
                 $markers = array('admin-state-readback', 'permission-epoch-checked', 'mutation-sql-outcomes-readback');
-                $association = $scenario['operation'] === 'bulk' || ($scenario['operation'] === 'membership' && isset($scenario['replace']));
-                $nextRequest = !str_starts_with(getenv('KADUPUL_ADMIN_PERMISSION_TEST_DSN') ?: 'sqlite:', 'mysql:') && (in_array($scenario['operation'], array('add', 'policy', 'bulk'), true) || $association);
-                if ($nextRequest) {
+                if (!str_starts_with(getenv('KADUPUL_ADMIN_PERMISSION_TEST_DSN') ?: 'sqlite:', 'mysql:')) {
                     $markers[] = 'next-request-epoch-checked';
                 }
-                $hits = array($scenario['group'] ? 'user_group_admin.php' : 'user_admin.php', 'lib/auth.php');
-                if ($association || ($scenario['operation'] === 'add' && !($scenario['error'] ?? false)) || $scenario['operation'] === 'remove') {
-                    $hits[] = 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
-                }
-                $mutation = in_array($scenario['operation'], array('add', 'policy', 'remove', 'bulk'), true) || $association;
-                if ($mutation && ($scenario['type'] ?? '') !== 'unknown' && (($scenario['group'] && $association) || !isset($scenario['selected']) || $scenario['selected'] !== array())) {
+                $hits = array('lib/auth.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php');
+                if ($scenario['group'] || !isset($scenario['selected']) || $scenario['selected'] !== array()) {
                     $hits[] = 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php';
                 }
                 $childCoverage = NativeChildCoverageEvidence::load($reports[0], $root, 'tests/Fixtures/admin-permission-native.php', json_encode($scenario, JSON_THROW_ON_ERROR), self::coverageSources(), $markers, $hits);

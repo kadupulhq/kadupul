@@ -983,3 +983,95 @@ function api_data_input_more_inputs($id, $input_string)
         return false;
     }
 }
+
+/**
+ * Check whether a data source belongs to a device visible to the current user.
+ *
+ * @param int $local_data_id Data source identifier.
+ *
+ * @return bool
+ */
+function data_source_device_is_allowed($local_data_id)
+{
+    $host_id = db_fetch_cell_prepared('SELECT host_id FROM data_local WHERE id = ?', array($local_data_id));
+
+    return $host_id !== false && $host_id !== null && ((int) $host_id === 0 || ((int) $host_id > 0 && is_device_allowed($host_id)));
+}
+
+/**
+ * Check an explicitly selected device, including verifying that it exists.
+ *
+ * @param int $host_id Device identifier.
+ *
+ * @return bool
+ */
+function data_source_device_id_is_allowed($host_id)
+{
+    // Only None (0) is a persisted device-less destination. Any (-1) is a list filter.
+    if ((int) $host_id === 0) {
+        return true;
+    }
+    if ((int) $host_id < 0) {
+        return false;
+    }
+
+    $found_host_id = db_fetch_cell_prepared('SELECT id FROM host WHERE id = ?', array($host_id));
+
+    return !empty($host_id) && $found_host_id !== false && $found_host_id !== null && is_device_allowed($host_id);
+}
+
+/**
+ * Check that an RRD path resolves inside the configured RRA directory.
+ *
+ * @param string $path Stored path, optionally using the <path_rra> prefix.
+ *
+ * @return bool
+ */
+function data_source_path_is_allowed($path)
+{
+    if ($path === '') {
+        return true;
+    }
+
+    $configured = (string) $GLOBALS['config']['rra_path'];
+    $base       = realpath($configured);
+    if ($base === false || strpbrk($path, "\0\r\n") !== false || str_contains($path, '\\')) {
+        return false;
+    }
+
+    if (str_starts_with($path, '<path_rra>/')) {
+        $relative = substr($path, strlen('<path_rra>/'));
+        if (str_contains($relative, '<path_rra>')) {
+            return false;
+        }
+        $candidate = $base . '/' . $relative;
+    } elseif (str_contains($path, '<path_rra>')) {
+        return false;
+    } elseif (!str_contains($path, '/')) {
+        $candidate = $base . '/' . $path;
+    } elseif (str_starts_with($path, $base . '/')) {
+        $candidate = $path;
+    } elseif (str_starts_with($path, rtrim($configured, '/') . '/')) {
+        $candidate = $base . '/' . substr($path, strlen(rtrim($configured, '/')) + 1);
+    } else {
+        // An absolute path elsewhere is allowed only below a directory config.php
+        // lists. rrd_additional_roots() accepts a drive-letter root, so accept a
+        // drive-letter path here too, or the poller would honour a root the form refuses.
+        return (str_starts_with($path, '/') || preg_match('~^[A-Za-z]:/~', $path) === 1) && !rrdtool_uses_proxy() && rrd_path_in_additional_root($path);
+    }
+
+    // The poller, graphing and maintenance paths apply the same rule.
+    return rrd_path_is_contained($candidate, $base);
+}
+
+function data_source_list_rfilter_where()
+{
+    if (get_request_var('rfilter') != '') {
+        return "WHERE (dtd.name_cache " . db_qstr_rlike(get_request_var('rfilter')) .
+            " OR dtd.local_data_id " . db_qstr_rlike(get_request_var('rfilter')) .
+            " OR dt.name " . db_qstr_rlike(get_request_var('rfilter')) .
+            " OR dl.id = " . (int) get_request_var('rfilter') . ")";
+    }
+
+    return '';
+}

@@ -1,0 +1,46 @@
+<?php
+
+// SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// Bootstrap/plugins are isolated; request and session validation execute natively.
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+$root = dirname(__DIR__, 2);
+$scenario = json_decode($argv[1], true, 512, JSON_THROW_ON_ERROR);
+if (isset($argv[3])) {
+    require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
+    $nativeChildCoverageSnapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/request-filter-session-native.php', $argv[1], array('lib/html.php', 'lib/html_utility.php', 'lib/functions.php', 'lib/variables.php', 'src/Platform/Infrastructure/Legacy/HostDataSubstitution.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php'));
+}
+$directory = $argv[2];
+mkdir($directory . '/include', 0700, true);
+file_put_contents($directory . '/include/auth.php', '<?php');
+chdir($directory);
+$_SERVER['SCRIPT_NAME'] = 'graphs.php';
+$_SERVER['SCRIPT_FILENAME'] = $root . '/graphs.php';
+$_SERVER['REQUEST_METHOD'] = 'GET';
+$_SESSION = $scenario['session'];
+$_REQUEST = array('action' => 'fixture') + $scenario['request'];
+$_GET = $_REQUEST;
+$_POST = array();
+$config = array('is_web' => false, 'config_options_array' => array('num_rows_table' => 23, 'log_validation' => 'off'));
+function __($text, ...$args)
+{
+    return $args ? vsprintf($text, $args) : $text;
+}
+require $root . '/include/global_constants.php';
+require $root . '/lib/functions.php';
+require $root . '/lib/html.php';
+require $root . '/lib/html_utility.php';
+require $root . '/lib/variables.php';
+if (isset($argv[3])) {
+    define('RRD_TEST_COVERAGE_DIRECTORY', $directory);
+    define('REQUEST_FILTER_TEST_COVERAGE', true);
+    require __DIR__ . '/rrd-process-coverage.php';
+}
+ob_start();
+validate_store_request_vars($scenario['filters'], $scenario['prefix']);
+$output = ob_get_clean();
+$nativeChildCoverageMarkers = array('request-validation-returned', 'request-session-observed');
+fwrite(STDOUT, json_encode(array('request' => $_REQUEST, 'session' => $_SESSION, 'output' => $output), JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT));

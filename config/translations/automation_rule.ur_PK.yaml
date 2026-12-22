@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "اعمال"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "منسوخ کریں"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "جاری رکھیں"
-"Create Graph Rule": "گراف اصول بنائیں"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "حذف کریں"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "ڈیوائس میچ اصول"
-"Device Selection Criteria": "ڈیوائس انتخاب کا معیار"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "فیلڈ"
-"Field Name": "فیلڈ کا نام"
-"Graph Creation Criteria": "گراف تخلیق کا معیار"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "آئٹم"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "اصولوں کو یکجا کرنے کے لیے منطقی عمل۔"
-"Matching Pattern": "مطابقت پذیر پیٹرن"
-"Move Down": "نیچے منتقل کریں"
-"Move Up": "اوپر منتقل کریں"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "ڈیوائس انتخاب کا کوئی معیار نہیں"
-"No Graph Creation Criteria": "گراف تخلیق کا کوئی معیار نہیں"
-"None": "کوئی نہیں"
-"Operation": "عمل"
-"Operator": "آپریٹر"
-"Operator.": "آپریٹر۔"
-"Order": "ترتیب"
-"Pattern": "پیٹرن"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "قانون نہیں ملا۔"
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "محفوظ کریں"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "ترتیب"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "وہ فیلڈ نام جو اس قانون کے آئٹم کے لیے استعمال کیا جائے گا۔"
-"The Pattern to be matched against.": "وہ پیٹرن جس کے خلاف مطابقت جانچنی ہے۔"
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "سے شروع ہوتا ہے"
-"contains": "پر مشتمل ہے"
-"does not begin with": "سے شروع نہیں ہوتا"
-"does not contain": "پر مشتمل نہیں ہے"
-"does not end with": "پر ختم نہیں ہوتا"
-"does not match regular expression": "ریگولر ایکسپریشن سے میل نہیں کھاتا"
-"ends with": "پر ختم ہوتا ہے"
-"is empty": "خالی ہے"
-"is greater than": "سے بڑا ہے"
-"is greater than or equal": "سے بڑا یا برابر ہے"
-"is less than": "سے کم ہے"
-"is less than or equal": "سے کم یا برابر ہے"
-"is not empty": "خالی نہیں ہے"
-"is not equal to": "کے برابر نہیں ہے"
-"is not unknown": "نامعلوم نہیں ہے"
-"is unknown": "نامعلوم ہے"
-"matches": "میل کھاتا ہے"
-"matches regular expression": "ریگولر ایکسپریشن سے میل کھاتا ہے"
+'Access denied.': 'Access denied.'
+Actions: اعمال
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'حروفِ تہجی کے مطابق ترتیب'
+Any: 'کوئی بھی'
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: 'منسوخ کریں'
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: 'جاری رکھیں'
+'Create Graph Rule': 'گراف اصول بنائیں'
+'Create Tree Rule (Device)': 'ٹری اصول بنائیں (ڈیوائس)'
+'Create Tree Rule (Graph)': 'ٹری اصول بنائیں (گراف)'
+'Created Trees': 'بنائے گئے ٹریز'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'ڈیٹا سورسز'
+Default: 'طے شدہ'
+Delete: 'حذف کریں'
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: تفصیل
+Device: ڈیوائس
+'Device Description': 'ڈیوائس کی تفصیل'
+'Device Match Rule': 'ڈیوائس میچ اصول'
+'Device Selection Criteria': 'ڈیوائس انتخاب کا معیار'
+'Device Status': 'ڈیوائس کی حالت'
+'Device Template': 'ڈیوائس ٹیمپلیٹ'
+'Device Template Name': 'ڈیوائس ٹیمپلیٹ کا نام'
+Disabled: 'غیر فعال'
+Down: بند
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'اہل اشیاء'
+Enabled: فعال
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: 'موجود ہے'
+Field: فیلڈ
+'Field Name': 'فیلڈ کا نام'
+'Fixed String': 'مقررہ اسٹرنگ'
+Go: جائیں
+'Graph Creation Criteria': 'گراف تخلیق کا معیار'
+'Graph ID': 'گراف ID'
+'Graph Match Rule': 'گراف میچ اصول'
+'Graph Template': 'گراف ٹیمپلیٹ'
+'Graph Template Name': 'گراف ٹیمپلیٹ کا نام'
+'Graph Title': 'گراف کا عنوان'
+Graphs: گرافس
+'Header Type': 'ہیڈر کی قسم'
+Hostname: 'ہوسٹ نام'
+ID: ID
+'Inherit Parent Sorting': 'پیرنٹ ترتیب وراثت میں لیں'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'فہرست کے غیر درست فلٹرز۔'
+Item: آئٹم
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'اصولوں کو یکجا کرنے کے لیے منطقی عمل۔'
+'Manual Ordering (No Sorting)': 'دستی ترتیب (کوئی ترتیب نہیں)'
+'Matching Devices': 'مطابقت پذیر ڈیوائسز'
+'Matching Objects': 'مطابقت پذیر اشیاء'
+'Matching Pattern': 'مطابقت پذیر پیٹرن'
+'Move Down': 'نیچے منتقل کریں'
+'Move Up': 'اوپر منتقل کریں'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'قدرتی ترتیب'
+Next: اگلا
+'No': نہیں
+'No Device Selection Criteria': 'ڈیوائس انتخاب کا کوئی معیار نہیں'
+'No Graph Creation Criteria': 'گراف تخلیق کا کوئی معیار نہیں'
+'No Items Found': 'کوئی آئٹمز نہیں ملے'
+'No Tree Creation Criteria': 'ٹری بنانے کا کوئی معیار نہیں'
+None: 'کوئی نہیں'
+'Not Up': 'فعال نہیں'
+'Numeric Ordering': 'عددی ترتیب'
+'Object Selection Criteria': 'آبجیکٹ کے انتخاب کا معیار'
+Operation: عمل
+Operator: آپریٹر
+Operator.: آپریٹر۔
+Order: ترتیب
+Pattern: پیٹرن
+Previous: پچھلا
+'Propagate Changes': 'تبدیلیاں آگے بھیجیں'
+Recovering: 'بحال کیا جا رہا ہے'
+'Replacement Pattern': 'متبادل پیٹرن'
+'Resulting Branch': 'نتیجے میں بننے والی شاخ'
+Rows: قطاریں
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'قانون نہیں ملا۔'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: 'محفوظ کریں'
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: 'تلاش کریں'
+Sequence: ترتیب
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'ترتیب دینے کی قسم'
+Status: حیثیت
+'The Field Name that shall be used for this Rule Item.': 'وہ فیلڈ نام جو اس قانون کے آئٹم کے لیے استعمال کیا جائے گا۔'
+'The Pattern to be matched against.': 'وہ پیٹرن جس کے خلاف مطابقت جانچنی ہے۔'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'اس Graph Rule فارم کی میعاد ختم ہو گئی ہے۔ قانون کو دوبارہ کھولیں اور اس کا موجودہ فارم استعمال کریں۔'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'اس Tree Rule فارم کی میعاد ختم ہو گئی ہے۔ قانون کو دوبارہ کھولیں اور اس کا موجودہ فارم استعمال کریں۔'
+'Tree Creation Criteria': 'ٹری بنانے کا معیار'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: نامعلوم
+'Unknown: %field%': 'Unknown: %field%'
+Up: فعال
+'Yes': ہاں
+'begins with': 'سے شروع ہوتا ہے'
+contains: 'پر مشتمل ہے'
+'does not begin with': 'سے شروع نہیں ہوتا'
+'does not contain': 'پر مشتمل نہیں ہے'
+'does not end with': 'پر ختم نہیں ہوتا'
+'does not match regular expression': 'ریگولر ایکسپریشن سے میل نہیں کھاتا'
+'ends with': 'پر ختم ہوتا ہے'
+'is empty': 'خالی ہے'
+'is greater than': 'سے بڑا ہے'
+'is greater than or equal': 'سے بڑا یا برابر ہے'
+'is less than': 'سے کم ہے'
+'is less than or equal': 'سے کم یا برابر ہے'
+'is not empty': 'خالی نہیں ہے'
+'is not equal to': 'کے برابر نہیں ہے'
+'is not unknown': 'نامعلوم نہیں ہے'
+'is unknown': 'نامعلوم ہے'
+matches: 'میل کھاتا ہے'
+'matches regular expression': 'ریگولر ایکسپریشن سے میل کھاتا ہے'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

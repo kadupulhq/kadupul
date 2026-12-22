@@ -59,7 +59,7 @@ test('the profile page leaves a font size it refuses unsaved', function () {
     $root = dirname(__DIR__, 4);
     $script = 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/lib/functions.php'), 'settings_value_passes_filter'), true) . ');'
         . rrd_font_settings_filters($root)
-        . 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/auth_profile.php'), 'api_auth_update_user_setting'), true) . ');'
+        . 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/lib/auth_profile.php'), 'api_auth_update_user_setting'), true) . ');'
         . <<<'PHP'
         $writes = array();
         function db_execute_prepared($sql, $params) { $GLOBALS['writes'][] = $params; }
@@ -178,52 +178,7 @@ test('loaded graph font metadata preserves original field order values and types
     expect($actual)->toBe($expected[$context]);
 })->with(array('System metadata' => 'system', 'profile metadata' => 'user'));
 
-test('group graph settings store the default for a font size they refuse', function ($submitted, $stored) {
-    $root = dirname(__DIR__, 4);
-    $script = 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/lib/functions.php'), 'settings_value_passes_filter'), true) . ');'
-        . rrd_font_settings_filters($root)
-        . 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/user_group_admin.php'), 'form_save'), true) . ');'
-        . <<<'PHP'
-        $writes = array();
-        function isset_request_var($name) { return isset($_REQUEST[$name]); }
-        function get_request_var($name) { return $_REQUEST[$name]; }
-        function get_filter_request_var($name) { return $_REQUEST[$name]; }
-        function get_nfilter_request_var($name, $default = '') { return $_REQUEST[$name] ?? $default; }
-        function db_execute_prepared($sql, $params) { $GLOBALS['writes'][] = $params; }
-        function kill_session_var($name) {}
-        function user_group_exists($id) { return $id === '3'; }
-        function user_group_execute_child($id, $sql, $params) { return db_execute_prepared($sql, $params); }
-        function reset_group_perms($id) {}
-        function raise_message($id) {}
-        $settings = array();
-        $settings_user = array('fonts' => array(
-            'title_size' => array('method' => 'textbox', 'default' => '12', 'filter' => FILTER_CALLBACK, 'options' => array('options' => 'graph_font_size_filter')),
-            'title_font' => array('method' => 'font'),
-        ));
-        $_REQUEST = array('save_component_graph_settings' => '1', 'id' => '3', 'title_size' => $argv[1], 'title_font' => 'DejaVu Sans');
-        register_shutdown_function(function () { echo json_encode($GLOBALS['writes']); });
-        form_save();
-        PHP;
-
-    $pipes = array();
-    $process = proc_open(array(PHP_BINARY, '-r', $script, '--', $submitted), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes);
-    $output = stream_get_contents($pipes[1]);
-    $error = stream_get_contents($pipes[2]);
-    fclose($pipes[1]);
-    fclose($pipes[2]);
-
-    expect(proc_close($process))->toBe(0, $error)
-        ->and(json_decode($output, true))->toBe(array(array('3', 'title_size', $stored), array('3', 'title_font', 'DejaVu Sans')));
-})->with(array(
-    'empty' => array('', '12'),
-    'at the lower bound' => array('4', '12'),
-    'just above the lower bound' => array('4.5', '4.5'),
-    'at the upper bound' => array('72', '72'),
-    'above the upper bound' => array('72.5', '12'),
-    'infinite' => array('1e400', '12'),
-));
-
-// user_admin.php and the profile Save All path both store graph settings through save_user_settings().
+// The user worker and the profile Save All path both store graph settings through save_user_settings().
 test('saving all user settings preserves a stored font size when its replacement is refused', function ($submitted, $stored) {
     $root = dirname(__DIR__, 4);
     $script = 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/lib/functions.php'), 'settings_value_passes_filter'), true) . ');'
@@ -479,7 +434,7 @@ test('Theme settings save the hidden fonts they already store, installed or not'
         ->and($switched)->toBe(array(array(), array(35, 3), array('path_rrdtool_default_font' => 'path_rrdtool_default_font', 'title_font' => 'title_font')));
 });
 
-test('user and group graph settings keep a font that is not installed unsaved', function () {
+test('user graph settings keep a font that is not installed unsaved', function () {
     $root = dirname(__DIR__, 4);
     $directory = rrd_font_settings_fc_list();
     $settings_user = '$settings = array(); $settings_user = array("fonts" => array(
@@ -487,25 +442,9 @@ test('user and group graph settings keep a font that is not installed unsaved', 
         "legend_font" => array("method" => "font", "filter" => FILTER_CALLBACK, "options" => array("options" => "graph_font_name_filter")),
     ));';
     $request = 'function isset_request_var($name) { return isset($_REQUEST[$name]); }
-        function get_request_var($name) { return $_REQUEST[$name]; }
-        function get_filter_request_var($name) { return $_REQUEST[$name]; }
         function get_nfilter_request_var($name, $default = "") { return $_REQUEST[$name] ?? $default; }
-        $_REQUEST = array("save_component_graph_settings" => "1", "id" => "3", "title_font" => "Roboto", "legend_font" => "DejaVu Sans Mono");';
+        $_REQUEST = array("title_font" => "Roboto", "legend_font" => "DejaVu Sans Mono");';
     $functions = file_get_contents($root . '/lib/functions.php');
-    $group = rrd_font_settings_name_filter($root)
-        . 'eval(' . var_export(test_php_function_source($functions, 'settings_value_passes_filter'), true) . ');'
-        . 'eval(' . var_export(test_php_function_source(file_get_contents($root . '/user_group_admin.php'), 'form_save'), true) . ');'
-        . $settings_user . $request . '
-        $writes = array();
-        $messages = array();
-        function db_execute_prepared($sql, $params) { $GLOBALS["writes"][] = $params; }
-        function kill_session_var($name) {}
-        function user_group_exists($id) { return $id === "3"; }
-        function user_group_execute_child($id, $sql, $params) { return db_execute_prepared($sql, $params); }
-        function reset_group_perms($id) {}
-        function raise_message($id) { $GLOBALS["messages"][] = $id; }
-        register_shutdown_function(function () { echo json_encode(array($GLOBALS["writes"], $GLOBALS["messages"], $_SESSION["sess_error_fields"] ?? array())); });
-        form_save();';
     $user = rrd_font_settings_name_filter($root)
         . 'eval(' . var_export(test_php_function_source($functions, 'settings_value_passes_filter'), true) . ');'
         . rrd_font_settings_storage($root)
@@ -518,14 +457,11 @@ test('user and group graph settings keep a font that is not installed unsaved', 
         echo json_encode($writes);';
 
     try {
-        $group_writes = rrd_font_settings_php($group, $directory);
         $user_writes = rrd_font_settings_php($user, $directory);
     } finally {
         unlink($directory . '/fc-list');
         rmdir($directory);
     }
 
-    // The group page reports the refusal as System settings do, not as a successful save.
-    expect($group_writes)->toBe(array(array(array('3', 'legend_font', 'DejaVu Sans Mono')), array(35, 3), array('title_font' => 'title_font')))
-        ->and($user_writes)->toBe(array(array(5, 'legend_font', 'DejaVu Sans Mono')));
+    expect($user_writes)->toBe(array(array(5, 'legend_font', 'DejaVu Sans Mono')));
 });

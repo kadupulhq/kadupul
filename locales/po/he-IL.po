@@ -42,433 +42,6 @@ msgstr "רישיון"
 msgid "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
 msgstr "תוכנית זו מופצת בתקווה שזה יהיה שימושי, אבל ללא אחריות כלשהי; אפילו ללא אחריות מרומזת של סחירות או התאמה למטרה מסוימת. למידע נוסף, עיין ברישיון הציבורי הכללי של גנו."
 
-#: aggregate_graphs.php
-msgid " [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr " [רשימת גרפים מותאמים אישית - מסנן מתוך רשימה]"
-
-#: aggregate_graphs.php graphs.php
-msgid "Add Graphs to Report"
-msgstr "הוסף גרפים לדוח"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Graph %s"
-msgstr "גרף מצטבר %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph Accessed does not Exist"
-msgstr "הגרף המצטבר שניגשו אליו אינו קיים"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph does not Exist"
-msgstr "גרף מצטבר אינו קיים"
-
-#: aggregate_graphs.php include/global_arrays.php
-msgid "Aggregate Graphs"
-msgstr "גרפים מצטברים"
-
-#: aggregate_graphs.php
-msgid "Aggregate Name:"
-msgstr "שם מצטבר:"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Preview %s"
-msgstr "תצוגה מקדימה מצטברת [ %s]"
-
-#: aggregate_graphs.php
-msgid "Aggregate Preview Does Not Exist"
-msgstr "תצוגה מקדימה מצטברת אינה קיימת"
-
-#: aggregate_graphs.php graphs.php
-msgid "Aggregate Template"
-msgstr "תבנית מצטברת"
-
-#: aggregate_graphs.php
-msgid "Aggregate Template:"
-msgstr "תבנית מצטברת:"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Graph regeneration could not be confirmed; review the settings before retrying."
-msgstr "יצירה מחדש של הגרף המצטבר נכשלה. לא ניתן היה לאשר את היצירה מחדש של הגרף; בדוק את ההגדרות לפני שתנסה שוב."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Other graph settings may already have been saved; review them before retrying."
-msgstr "יצירה מחדש של הגרף המצטבר נכשלה. ייתכן שהגדרות גרף אחרות כבר נשמרו; בדוק אותן לפני שתנסה שוב."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
-msgstr "לא ניתן היה לאשר את הגדרות הגרף המצטבר. ייתכן שהגדרות אחרות כבר נשמרו; בדוק אותן לפני שתנסה שוב."
-
-#: aggregate_graphs.php
-msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
-msgstr "לא ניתן היה לשמור פריטים מצטברים. ייתכן שהגדרות גרף אחרות כבר נשמרו; בדוק אותן לפני שתנסה שוב."
-
-#: aggregate_graphs.php graph_view.php graphs.php
-msgid "Align"
-msgstr "יישור"
-
-#: aggregate_graphs.php graphs.php
-msgid "All Items"
-msgstr "כל הפריטים"
-
-#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
-#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Any"
-msgstr "הכל"
-
-#: aggregate_graphs.php
-msgid "Associate Graph(s)"
-msgstr "גרף שותף (ים)"
-
-#: aggregate_graphs.php
-msgid "Associate with Aggregate"
-msgstr "חבר עם צבירה"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
-msgid "Cancel"
-msgstr "ביטול"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php user_domains.php
-msgid "Clear"
-msgstr "נקה"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Clear Filters"
-msgstr "מחיקת מסננים"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' and the following Aggregate Graph(s) will be migrated to use the Aggregate Template that you choose below."
-msgstr "לחץ על 'המשך' והגרפים המצטברים הבאים יועברו לשימוש בתבנית המצטברת שתבחר למטה."
-
-#: aggregate_graphs.php graphs.php
-msgid "Click 'Continue' to add the selected Graphs to the Report below."
-msgstr "לחץ על 'המשך' כדי להוסיף את הגרפים שנבחרו לדוח שלהלן."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to associate the following Graph(s) with the Aggregate Graph."
-msgstr "לחץ על 'המשך' כדי לקשר את הגרפים הבאים לגרף המצטבר."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to combine the following Aggregate Graph(s) into a single Aggregate Graph."
-msgstr "לחץ על 'המשך' כדי לשלב את הגרפים המצטברים הבאים בגרף מצטבר יחיד."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to convert the following Aggregate Graph(s) into a normal Graph."
-msgstr "לחץ על 'המשך' כדי להמיר את הגרפים המצטברים הבאים לגרף רגיל."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
-msgstr "לחץ על 'המשך' כדי למחוק את הגרפים המצטברים הבאים."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to disassociate the following Graph(s) from the Aggregate."
-msgstr "לחץ על 'המשך' כדי לנתק את הגרפים הבאים מהצבירה."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
-msgstr "לחץ על 'המשך' כדי להציב את הגרפים המצטברים הבאים מתחת לעץ העץ."
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Continue"
-msgstr "המשך"
-
-#: aggregate_graphs.php
-msgid "Convert to Normal Graph"
-msgstr "המר לגרף רגיל"
-
-#: aggregate_graphs.php
-msgid "Convert to normal Graph(s)"
-msgstr "המר לגרפים רגילים"
-
-#: aggregate_graphs.php
-msgid "Create New Aggregate from Aggregates"
-msgstr "צור צבירה חדשה מתוך צבירה"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Default"
-msgstr "ברירת מחדל"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Delete"
-msgstr "מחק"
-
-#: aggregate_graphs.php graphs.php
-msgid "Delete Graph(s)"
-msgstr "מחק גרפים"
-
-#: aggregate_graphs.php
-msgid "Destination Branch:"
-msgstr "סניף יעד:"
-
-#: aggregate_graphs.php lib/html_reports.php
-msgid "Details"
-msgstr "פרטים"
-
-#: aggregate_graphs.php
-msgid "Dis-Associate Graph(s)"
-msgstr "בטל שיוך גרף(ים)"
-
-#: aggregate_graphs.php
-msgid "Disassociate with Aggregate"
-msgstr "להתנתק עם צבירה"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php
-msgid "Go"
-msgstr "עבור"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Graph Configuration"
-msgstr "תצורת גרף"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Title"
-msgstr "כותרת גרף"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graphs"
-msgstr "גרפים"
-
-#: aggregate_graphs.php
-msgid "Hide Item Details"
-msgstr "הסתר פרטי פריט"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php user_admin.php user_group_admin.php
-msgid "ID"
-msgstr "מזהה"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, first create an Aggregate Template for the Graph Template '%s'."
-msgstr "כדי להעביר את הגרפים המצטברים למטה לצבירה מבוססת תבנית, צור תחילה תבנית מצטברת עבור 'תבנית גרף' %s."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
-msgstr "כדי להעביר את הגרפים המצטברים להלן לצבירה מבוססת תבנית, עליהם להשתמש רק בתבנית גרפית אחת. לחץ על 'Return' ולאחר מכן בחר רק תרשים מצטבר המשתמש באותה תבנית גרף."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to use an Aggregate Template, one must already exist.  Please press 'Return' and then first create your Aggregate Template before retrying."
-msgstr "כדי להעביר את הגרפים המצטברים להלן לשימוש בתבנית מצטברת, חייבת להיות קיימת תבנית כזו כבר. אנא לחץ על 'חזרה' ולאחר מכן צור תחילה את התבנית המצטברת שלך לפני שתנסה שוב."
-
-#: aggregate_graphs.php
-msgid "Included in Aggregate"
-msgstr "כלול במצטבר"
-
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php
-msgid "Items"
-msgstr "פריטים"
-
-#: aggregate_graphs.php
-msgid "Matching Graphs"
-msgstr "גרפים תואמים"
-
-#: aggregate_graphs.php
-msgid "Migrate Aggregate to use a Template"
-msgstr "הגדל צבירה כדי להשתמש בתבנית"
-
-#: aggregate_graphs.php
-msgid "New Aggregate"
-msgstr "צבירה חדשה"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
-msgid "No"
-msgstr "לא"
-
-#: aggregate_graphs.php
-msgid "No Aggregate Graphs Found"
-msgstr "לא נמצאו גרפים מצטברים"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php
-msgid "No Graphs Found"
-msgstr "לא נמצאו גרפים"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php graph_templates_items.php graphs.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "ללא"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "Not Checked"
-msgstr "לא נבדק"
-
-#: aggregate_graphs.php
-msgid "Part of Aggregate"
-msgstr "חלק מצטבר"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graph(s) on Tree"
-msgstr "גרף מקום על עץ"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graphs on Report"
-msgstr "מקום גרפים על הדו\"ח"
-
-#: aggregate_graphs.php graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "מקום על עץ ( %s)"
-
-#: aggregate_graphs.php
-msgid "Please press 'Return' to continue."
-msgstr "לחץ על 'Return' כדי להמשיך."
-
-#: aggregate_graphs.php graphs.php
-msgid "Prefix Replacement Values"
-msgstr "ערכי החלפת קידומת"
-
-#: aggregate_graphs.php lib/html.php lib/html_reports.php
-msgid "Preview"
-msgstr "תצוגה מקדימה"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Command:"
-msgstr "הפקודה RRDtool:"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Says:"
-msgstr "RRDtool אומר:"
-
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
-msgid "Report Name"
-msgstr "שם הדוח"
-
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php graphs.php
-#: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php templates/platform/permission_denied.html.twig
-msgid "Return"
-msgstr "חזרה"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Search"
-msgstr "חיפוש"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Set/Refresh Filters"
-msgstr "הגדר / רענן מסננים"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-msgid "Show"
-msgstr "הצג"
-
-#: aggregate_graphs.php
-msgid "Show Item Details"
-msgstr "הצג פרטי פריט"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/spikekill.php
-msgid "Size"
-msgstr "גודל"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Template"
-msgstr "תבנית"
-
-#: aggregate_graphs.php
-msgid "The Aggregate Template that this Aggregate Graph is based upon"
-msgstr "תבנית מצטברת כי זה גרפים מצטבר מבוסס על"
-
-#: aggregate_graphs.php
-msgid "The internal database identifier for this object"
-msgstr "מזהה מסד הנתונים הפנימי עבור אובייקט זה"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs do not appear to have any matching Aggregate Templates."
-msgstr "נראה שלגרפים המצטברים שנבחרו אין תבניות מצטברות תואמות."
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs represent elements from more than one Graph Template."
-msgstr "הגרפים המצטברים שנבחרו מייצגים אלמנטים מיותר מתבנית גרף אחת."
-
-#: aggregate_graphs.php
-msgid "The title for the Aggregate Graphs"
-msgstr "הכותרת של הגרפים המצטברים"
-
-#: aggregate_graphs.php
-msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
-msgstr "בשלב זה לא הוגדרו תבניות מצטברות עבור צבירת מדור קודם."
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/html_reports.php
-msgid "Timespan"
-msgstr "זמן"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Total"
-msgstr "סה\"כ"
-
-#: aggregate_graphs.php
-msgid "Turn Off Graph Debug Mode"
-msgstr "כיבוי גרף מצב באגים"
-
-#: aggregate_graphs.php
-msgid "Turn On Graph Debug Mode"
-msgstr "הפעל מצב גרף Debug"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Yes"
-msgstr "כן"
-
-#: aggregate_graphs.php graphs.php
-msgid "You currently have no reports defined."
-msgstr "בשלב זה אין לך דוחות מוגדרים."
-
-#: aggregate_graphs.php graphs.php
-msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
-msgstr "תוכל להשתמש בערכי החלפה אלה עבור הקידומת בגרף המצרף"
-
-#: aggregate_graphs.php data_sources.php lib/html_reports.php user_admin.php
-#, php-format
-msgid "[edit: %s]"
-msgstr "[עריכה: %s]"
-
 #: auth_changepassword.php
 #, php-format
 msgid "Cannot be reused for %d password changes"
@@ -512,11 +85,11 @@ msgstr "חייב לכלול מקרה מעורב"
 msgid "New password"
 msgstr "סיסמה חדשה"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "סיסמא קצרה מדי"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "אימות הסיסמה עובר"
 
@@ -524,11 +97,11 @@ msgstr "אימות הסיסמה עובר"
 msgid "Password requirements include:"
 msgstr "דרישות הסיסמה כוללות:"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "סיסמאות תואמות"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "סיסמאות לא תואמות"
 
@@ -540,8 +113,14 @@ msgstr "הזן את הסיסמה הנוכחית שלך ואת סיסמת<br>ה-K
 msgid "Please enter your new Kadupul password."
 msgstr "הזן את סיסמת ה-Kadupul החדשה שלך."
 
-#: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
+#: auth_changepassword.php include/auth.php lib/api_aggregate.php
+#: lib/html_form.php lib/html_reports.php
+#: templates/platform/permission_denied.html.twig
+msgid "Return"
+msgstr "חזרה"
+
+#: auth_changepassword.php lib/html_form.php lib/html_graph.php
+#: lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "שמור"
 
@@ -559,7 +138,7 @@ msgstr "שם משתמש"
 msgid "Version %s | %s"
 msgstr "גירסה %s | %s"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "לא ניתן להשתמש בסיסמה שהוזנה קודם לכן!"
 
@@ -610,7 +189,7 @@ msgstr "השאר אותי מחובר"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "מקומי"
 
@@ -626,7 +205,7 @@ msgstr "כניסה ל Kadupul"
 msgid "Password"
 msgstr "סיסמה"
 
-#: auth_login.php user_admin.php user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "תחום"
 
@@ -646,228 +225,165 @@ msgstr "המשתמש אומת, אך חשבון התבנית מושבת. שימו
 msgid "You do not have access to any area of Kadupul.  Contact your administrator."
 msgstr "אין לך גישה לאף אזור של Kadupul. פנה למנהל המערכת שלך."
 
-#: auth_profile.php include/global_form.php
-msgid "A more descriptive name for this user, that can include spaces or special characters."
-msgstr "שם תיאורי יותר עבור משתמש זה, שיכול לכלול רווחים או תווים מיוחדים."
-
-#: auth_profile.php
-msgid "All your login sessions have been cleared."
-msgstr "כל הפעלות ההתחברות שלך נמחקו."
-
-#: auth_profile.php
-msgid "An Email Address you can be reached at."
-msgstr "כתובת דוא\"ל שאליה הגעת."
-
-#: auth_profile.php
-msgid "Clear Private Data"
-msgstr "נקה נתונים פרטיים"
-
-#: auth_profile.php
-msgid "Clear Private Data including Column sizing."
-msgstr "נקה נתונים פרטיים כולל שינוי גודל עמודות."
-
-#: auth_profile.php
-msgid "Clear User Settings"
-msgstr "נקה הגדרות משתמש"
-
-#: auth_profile.php
-msgid "Clear all your Login Session Tokens."
-msgstr "נקה את כל אסימוני הכניסה לפעולה שלך."
-
-#: auth_profile.php include/global_form.php
-msgid "Email Address"
-msgstr "כתובת אימייל"
-
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Full Name"
-msgstr "שם מלא"
-
-#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
-#: user_group_admin.php
+#: bin/legacy-account-profile.php include/global_settings.php lib/html.php
 msgid "General"
 msgstr "כללי"
 
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "תצוגת רשימה"
 
-#: auth_profile.php
-msgid "Logout Everywhere"
-msgstr "יציאה בכל מקום"
-
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
 msgstr "הצג תצוגה מקדימה"
 
-#: auth_profile.php
-msgid "Private Data Cleared"
-msgstr "נתונים פרטיים מוסרים"
-
-#: auth_profile.php
-msgid "Reset"
-msgstr "איפוס"
-
-#: auth_profile.php
-msgid "Return all User Settings to Default values."
-msgstr "החזרת כל הגדרות המשתמש לערכי ברירת מחדל."
-
-#: auth_profile.php include/global_form.php
-msgid "The login name for this user."
-msgstr "שם ההתחברות של משתמש זה."
-
-#: auth_profile.php include/global_arrays.php include/global_settings.php
-#: lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php
+#: include/global_settings.php lib/html.php
 msgid "Tree View"
 msgstr "תצוגת עצים"
 
-#: auth_profile.php
-msgid "User Account Details"
-msgstr "פרטי חשבון משתמש"
-
-#: auth_profile.php include/global_form.php user_admin.php
-msgid "User Name"
-msgstr "שם משתמש"
-
-#: auth_profile.php
-msgid "User Sessions Cleared"
-msgstr "הפעלות המשתמש נמחקו"
-
-#: auth_profile.php user_admin.php user_group_admin.php
-msgid "User Settings"
-msgstr "הגדרות משתמש"
-
-#: auth_profile.php
-msgid "Your Private Data has been cleared."
-msgstr "הנתונים הפרטיים שלך נמחקו."
-
-#: automation_graph_rules.php
-msgid "An attempt was made to perform a SQL injection in Graph automation"
-msgstr "בוצע ניסיון לבצע הזרקת SQL באוטומציית גרפים"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Are You Sure?"
-msgstr "האם אתה בטוח?"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Are you sure you want to delete the Rule '%s'?"
-msgstr "האם אתה בטוח שברצונך למחוק את הכלל ' %s'?"
+msgid "%d Minutes"
+msgstr "דקות %d"
 
-#: automation_graph_rules.php graphs.php include/global_arrays.php
-#: include/global_form.php
-msgid "Data Query"
-msgstr "שאילתת נתונים"
-
-#: automation_graph_rules.php
-msgid "Device Selection Criteria"
-msgstr "קריטריונים לבחירת התקן"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Don't Show"
-msgstr "אל תציג"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Edit Rule Settings"
-msgstr "עריכת הגדרות כלל"
-
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enabled"
-msgstr "מאופשר"
-
-#: automation_graph_rules.php
-msgid "Graph Creation Criteria"
-msgstr "קריטריונים ליצירת גרף"
-
-#: automation_graph_rules.php include/global_form.php
-msgid "Graph Type"
-msgstr "סוג גרף סטטיסטיקה"
-
-#: automation_graph_rules.php
-msgid "Matching Devices."
-msgstr "התקנים תואמים."
-
-#: automation_graph_rules.php
-msgid "Matching Objects."
-msgstr "אובייקטים תואמים."
-
-#: automation_graph_rules.php
-msgid "Rule Details."
-msgstr "פרטי כלל."
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Rule Selection [edit: %s]"
-msgstr "בחירת כלל [עריכה: %s]"
+msgid "%d Seconds"
+msgstr "%d שניות"
 
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Rule not found."
-msgstr "כלל לא נמצא."
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
+msgid "1 Minute"
+msgstr "1 דקה"
 
-#: automation_graph_rules.php
-msgid "This Graph Rule form has expired. Open the rule again and use its current form."
-msgstr "פג תוקפו של טופס כלל גרף זה. פתח שוב את הכלל והשתמש בטופס הנוכחי שלו."
+#: bin/legacy-data-source-editor.php
+msgid "Damaged Data Source Name"
+msgstr "שם מקור הנתונים"
 
-#: automation_tree_rules.php
-msgid "An attempt was made to perform a SQL injection in Tree automation"
-msgstr "בוצע ניסיון לבצע הזרקת SQL באוטומציית עצים"
-
-#: automation_tree_rules.php
+#: bin/legacy-data-source-editor.php
 #, php-format
-msgid "Are you sure you want to DELETE the Rule '%s'?"
-msgstr "האם אתה בטוח שברצונך למחוק את הכלל ' %s'?"
+msgid "Data Sources [ %s ]"
+msgstr "מקורות נתונים [ %s]"
 
-#: automation_tree_rules.php
-msgid "Created Trees"
-msgstr "עצים שנוצרו"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ All Devices ]"
+msgstr "מקורות נתונים [ כל ההתקנים ]"
 
-#: automation_tree_rules.php
-msgid "Eligible Objects"
-msgstr "אובייקטים כשירים"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ Non Device Based ]"
+msgstr "מקורות נתונים [ללא מכשיר]"
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Graph Grouping Style"
-msgstr "סגנון קיבוץ גרפים"
+#: bin/legacy-data-source-editor.php
+msgid "Delete Graph Items referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php
-msgid "Invalid Field Name specified for Tree Rule Item."
-msgstr "צוין שם שדה לא חוקי עבור פריט כלל עץ."
+#: bin/legacy-data-source-editor.php
+msgid "Delete all Graphs referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Leaf Item Type"
-msgstr "סוג פריט עלה"
+#: bin/legacy-data-source-editor.php include/global_form.php
+msgid "External"
+msgstr "חיצוני"
 
-#: automation_tree_rules.php
-msgid "Object Selection Criteria"
-msgstr "קריטריונים לבחירת אובייקט"
+#: bin/legacy-data-source-editor.php
+msgid "Leave dependent Graphs untouched."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Optional: Sub-Tree Item"
-msgstr "אופציונלי: פריט משנה"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "ללא"
 
-#: automation_tree_rules.php
-msgid "This Tree Rule form has expired. Open the rule again and use its current form."
-msgstr "פג תוקפו של טופס כלל עץ זה. פתח שוב את הכלל והשתמש בטופס הנוכחי שלו."
-
-#: automation_tree_rules.php include/global_arrays.php include/global_form.php
-msgid "Tree"
-msgstr "עץ"
-
-#: automation_tree_rules.php
-msgid "Tree Creation Criteria"
-msgstr "קריטריונים ליצירת עץ"
-
-#: automation_tree_rules.php
-#, php-format
-msgid "Tree Rule Selection [edit: %s]"
-msgstr "בחירת כלל עץ [עריכה: %s]"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
+msgid "Not Selected"
+msgstr "לא נבחר"
 
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "נוסף ידנית דרך ממשק אוטומציה המכשיר."
+
+#: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php
+msgid "All"
+msgstr "הכל"
+
+#: bin/legacy-graph-create.php include/global_settings.php
+msgid "Graph Template Based"
+msgstr "תבנית גרף מבוססת"
+
+#: bin/legacy-graph-create.php
+msgid "New Graphs for None Host Type"
+msgstr "גרפים חדשים עבור אף סוג מארח"
+
+#: bin/legacy-graph-create.php
+#, php-format
+msgid "New Graphs for [ %s ] (%s %s)"
+msgstr "גרפים חדשים עבור [ %s ] (%s %s)"
+
+#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
+#: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
+msgid "Any"
+msgstr "הכל"
+
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "גרף פגום"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php
+msgid "Data Query"
+msgstr "שאילתת נתונים"
+
+#: bin/legacy-graph-editor.php
+msgid "Delete Data Sources referenced only by these Graphs."
+msgstr ""
+
+#: bin/legacy-graph-editor.php
+#, php-format
+msgid "Graph Management [ %s ]"
+msgstr "ניהול גרפים [%s]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ All Devices ]"
+msgstr "גרפים חדשים עבור [כל המכשירים]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
+msgstr "[רשימת גרפים מותאמים אישית - מסנן מתוך רשימה]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Non Device Based ]"
+msgstr "ניהול גרפים [ לא מבוסס התקן ]"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php
+msgid "Graph Template"
+msgstr "תבנית גרף"
+
+#: bin/legacy-graph-editor.php
+msgid "Leave referenced Data Sources untouched."
+msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "לא נמצא"
+
+#: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
+#: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
+msgid "Not Templated"
+msgstr "לא בתבנית"
+
+#: bin/legacy-graph-editor.php
+msgid "[Root]"
+msgstr ""
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -1028,6 +544,57 @@ msgstr "בעת הפעלת נתונים מרובים אספנים ב Kadupul, Kad
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "בעת מחיקת מקורות נתונים מ- Kadupul, ה- RRDfiles המקביל לא יוסרו באופן אוטומטי. השתמש בכלי זה כדי להקל על הסרת קבצים ישנים אלה."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "תחתון מסוף"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "מסוף"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "הרשאות קישור חיצוני"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "קישורים חיצוניים"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "ניתן"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "משתמש"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "מוגבל"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "קונסולת למעלה"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "הכרטיסייה העליונה"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "לא ידוע"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1328,557 +895,6 @@ msgstr "אימות רשימה לבנה נכשל. הפעל את סקריפט CLI 
 msgid "White List Verification Succeeded."
 msgstr "אימות רשימה לבנה עלה בהצלחה."
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Minutes"
-msgstr "דקות %d"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d שניות"
-
-#: data_sources.php
-msgid "(From Data Template)"
-msgstr "(מתוך תבנית נתונים)"
-
-#: data_sources.php
-#, php-format
-msgid "(From Device: %s)"
-msgstr "(מהמכשיר: %s)"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-msgid "1 Minute"
-msgstr "1 דקה"
-
-#: data_sources.php data_templates.php
-msgid "Active"
-msgstr "פעיל"
-
-#: data_sources.php include/global_arrays.php
-msgid "Aggregates"
-msgstr "אגרגטים"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php
-msgid "All"
-msgstr "הכל"
-
-#: data_sources.php
-msgid "Bad Indexes"
-msgstr "אינדקס"
-
-#: data_sources.php graphs.php
-msgid "Change Device"
-msgstr "שינוי התקן"
-
-#: data_sources.php
-msgid "Choose a new Device for this Data Source and click 'Continue'."
-msgid_plural "Choose a new Device for these Data Sources and click 'Continue'"
-msgstr[0] "בחר התקן חדש עבור מקור נתונים זה ולחץ על 'המשך'."
-msgstr[1] "בחר התקן חדש עבור מקורות נתונים אלה ולחץ על 'המשך'"
-msgstr[2] "בחר התקן חדש עבור מקורות נתונים אלה ולחץ על 'המשך'"
-msgstr[3] "בחר התקן חדש עבור מקורות נתונים אלה ולחץ על 'המשך'"
-
-#: data_sources.php
-msgid "Choose the Device that this Data Source belongs to."
-msgstr "בחר את ההתקן שאליו שייך מקור נתונים זה."
-
-#: data_sources.php
-msgid "Click 'Continue' to delete the following Data Source"
-msgid_plural "Click 'Continue' to delete the following Data Sources"
-msgstr[0] "לחץ על 'המשך' כדי למחוק את מקור הנתונים הבא"
-msgstr[1] "לחץ על 'המשך' כדי למחוק את שני מקורות הנתונים הבאים"
-msgstr[2] "לחץ על 'המשך' כדי למחוק את מקורות הנתונים הבאים"
-msgstr[3] "לחץ על 'המשך' כדי למחוק את מקורות הנתונים הבאים"
-
-#: data_sources.php
-msgid "Click 'Continue' to disable the following Data Source."
-msgid_plural "Click 'Continue' to disable all following Data Sources."
-msgstr[0] "לחץ על 'המשך' כדי להשבית את מקור הנתונים הבא."
-msgstr[1] "לחץ על 'המשך' כדי להשבית את כל שני מקורות הנתונים הבאים."
-msgstr[2] "לחץ על 'המשך' כדי להשבית את כל מקורות הנתונים הבאים."
-msgstr[3] "לחץ על 'המשך' כדי להשבית את כל מקורות הנתונים הבאים."
-
-#: data_sources.php
-msgid "Click 'Continue' to enable the following Data Source."
-msgid_plural "Click 'Continue' to enable all following Data Sources."
-msgstr[0] "לחץ על 'המשך' כדי להפעיל את מקור הנתונים הבא."
-msgstr[1] "לחץ על 'המשך' כדי להפעיל את כל שני מקורות הנתונים הבאים."
-msgstr[2] "לחץ על 'המשך' כדי להפעיל את כל מקורות הנתונים הבאים."
-msgstr[3] "לחץ על 'המשך' כדי להפעיל את כל מקורות הנתונים הבאים."
-
-#: data_sources.php
-msgid "Click 'Continue' to re-apply the suggested name to the following Data Source."
-msgid_plural "Click 'Continue' to re-apply the suggested names to all following Data Sources."
-msgstr[0] "לחץ על 'המשך' כדי להחיל מחדש את השם המוצע על מקור הנתונים הבא."
-msgstr[1] "לחץ על 'המשך' כדי להחיל מחדש את השמות המוצעים על כל שני מקורות הנתונים הבאים."
-msgstr[2] "לחץ על 'המשך' כדי להחיל מחדש את השמות המוצעים על כל מקורות הנתונים הבאים."
-msgstr[3] "לחץ על 'המשך' כדי להחיל מחדש את השמות המוצעים על כל מקורות הנתונים הבאים."
-
-#: data_sources.php
-msgid "Custom Data"
-msgstr "נתונים מותאמים אישית"
-
-#: data_sources.php data_templates.php
-#, php-format
-msgid "Custom Data [data input: %s]"
-msgstr "נתונים מותאמים אישית [קלט נתונים: %s]"
-
-#: data_sources.php
-msgid "Damaged Data Source Name"
-msgstr "שם מקור הנתונים"
-
-#: data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "מקור"
-
-#: data_sources.php
-msgid "Data Source Debug"
-msgstr "ניפוי באגים של מקור הנתונים"
-
-#: data_sources.php
-msgid "Data Source Fields"
-msgstr "שדות מקור נתונים"
-
-#: data_sources.php
-#, php-format
-msgid "Data Source Item %s"
-msgstr "פריט מקור נתונים %s"
-
-#: data_sources.php
-msgid "Data Source Item Fields"
-msgstr "שדות פריט מקור נתונים"
-
-#: data_sources.php
-msgid "Data Source Name"
-msgstr "שם מקור הנתונים"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php
-msgid "Data Sources"
-msgstr "מקורות מידע"
-
-#: data_sources.php
-#, php-format
-msgid "Data Sources [ %s ]"
-msgstr "מקורות נתונים [ %s]"
-
-#: data_sources.php
-msgid "Data Sources [ All Devices ]"
-msgstr "מקורות נתונים [ כל ההתקנים ]"
-
-#: data_sources.php
-msgid "Data Sources [ Non Device Based ]"
-msgstr "מקורות נתונים [ללא מכשיר]"
-
-#: data_sources.php
-#, php-format
-msgid "Data Template Selection [edit: %s]"
-msgstr "בחירת תבנית נתונים [עריכה: %s]"
-
-#: data_sources.php
-msgid "Data Template Selection [new]"
-msgstr "בחירת תבנית נתונים [חדש]"
-
-#: data_sources.php data_templates.php
-msgid "Deletable"
-msgstr "ניתן למחוק"
-
-#: data_sources.php
-msgid "Delete Data Source"
-msgid_plural "Delete Data Sources"
-msgstr[0] "מחק מקור נתונים"
-msgstr[1] "מחק מקורות נתונים"
-msgstr[2] "מחק מקורות נתונים"
-msgstr[3] "מחק מקורות נתונים"
-
-#: data_sources.php
-msgid "Delete all <strong>Graph Items</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graph Items</strong> that reference these Data Sources."
-msgstr[0] "מחק את כל <strong>פריטי הגרף</strong> המפנים למקור נתונים זה."
-msgstr[1] "מחק את כל <strong>פריטי הגרף</strong> המפנים לשני מקורות נתונים אלה."
-msgstr[2] "מחק את כל <strong>פריטי הגרף</strong> המפנים למקורות נתונים אלה."
-msgstr[3] "מחק את כל <strong>פריטי הגרף</strong> המפנים למקורות נתונים אלה."
-
-#: data_sources.php
-msgid "Delete all <strong>Graphs</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sources."
-msgstr[0] "מחק את כל <strong>הגרפים</strong> המפנים למקור נתונים זה."
-msgstr[1] "מחק את כל <strong>הגרפים</strong> המפנים לשני מקורות נתונים אלה."
-msgstr[2] "מחק את כל <strong>הגרפים</strong> המפנים למקורות נתונים אלה."
-msgstr[3] "מחק את כל <strong>הגרפים</strong> המפנים למקורות נתונים אלה."
-
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-msgid "Device"
-msgstr "התקן"
-
-#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "כיבוי"
-
-#: data_sources.php
-msgid "Disable Data Source"
-msgid_plural "Disable Data Sources"
-msgstr[0] "השבת מקור נתונים"
-msgstr[1] "השבת מקורות נתונים"
-msgstr[2] "השבת מקורות נתונים"
-msgstr[3] "השבת מקורות נתונים"
-
-#: data_sources.php
-msgid "Disable Data Source."
-msgstr "השבת מקור נתונים."
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disabled"
-msgstr "לא זמין"
-
-#: data_sources.php
-msgid "Edit Data Template."
-msgstr "ערוך תבנית נתונים."
-
-#: data_sources.php graphs.php
-msgid "Edit Device."
-msgstr "ערוך את המכשיר."
-
-#: data_sources.php
-#, php-format
-msgid "Edit Graph: '%s'."
-msgstr "עריכת גרף: '%s'."
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "אפשר"
-
-#: data_sources.php
-msgid "Enable Data Source"
-msgid_plural "Enable Data Sources"
-msgstr[0] "הפעל מקור נתונים"
-msgstr[1] "הפעל מקורות נתונים"
-msgstr[2] "הפעל מקורות נתונים"
-msgstr[3] "הפעל מקורות נתונים"
-
-#: data_sources.php
-msgid "Enable Data Source."
-msgstr "הפעל מקור נתונים."
-
-#: data_sources.php data_templates.php include/global_form.php
-msgid "External"
-msgstr "חיצוני"
-
-#: data_sources.php
-msgid "If this Data Source is no longer in use by Graphs, it can be Deleted."
-msgstr "אם מקור נתונים זה אינו נמצא בשימוש זמן רב על ידי גרפים, הוא יכול להימחק."
-
-#: data_sources.php
-msgid "Leave the <strong>Graph</strong> untouched."
-msgid_plural "Leave all <strong>Graphs</strong> untouched."
-msgstr[0] "השאר את <strong>הגרף</strong> ללא שינוי."
-msgstr[1] "השאר את כל <strong>הגרפים</strong> ללא שינוי."
-msgstr[2] "השאר את כל <strong>הגרפים</strong> ללא שינוי."
-msgstr[3] "השאר את כל <strong>הגרפים</strong> ללא שינוי."
-
-#: data_sources.php data_templates.php lib/import.php
-msgid "New"
-msgstr "חדש"
-
-#: data_sources.php
-msgid "New Device:"
-msgstr "מכשיר חדש:"
-
-#: data_sources.php
-msgid "No Aggregates"
-msgstr "אין אגרגטים"
-
-#: data_sources.php
-msgid "No Data Sources Found"
-msgstr "לא נמצאו מקורות נתונים"
-
-#: data_sources.php
-msgid "No Graphs"
-msgstr "אין גרפים"
-
-#: data_sources.php data_templates.php
-msgid "No Input Fields for the Selected Data Input Source"
-msgstr "אין שדות קלט עבור מקור קלט הנתונים הנבחר"
-
-#: data_sources.php graphs.php
-msgid "Note that this query may take some time to run."
-msgstr "שים לב שאילתה זו עשויה להימשך זמן מה עד להופעה."
-
-#: data_sources.php
-msgid "Nothing Entered"
-msgstr "שום דבר לא נכנס"
-
-#: data_sources.php graphs.php
-msgid "Orphaned"
-msgstr "יתמות"
-
-#: data_sources.php include/global_settings.php
-msgid "Poller Interval"
-msgstr "מרווח פולר"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "פרופיל"
-
-#: data_sources.php
-msgid "RRDtool Tune Info"
-msgstr "פרטי RRDtool Tune"
-
-#: data_sources.php graphs.php
-msgid "Reapply Suggested Names"
-msgstr "החל מחדש שמות מוצעים"
-
-#: data_sources.php
-msgid "Reapply Suggested Naming to Data Source"
-msgid_plural "Reapply Suggested Naming to Data Sources"
-msgstr[0] "החל מחדש מתן שמות מוצע על מקור נתונים"
-msgstr[1] "החל מחדש מתן שמות מוצע על מקורות נתונים"
-msgstr[2] "החל מחדש מתן שמות מוצע על מקורות נתונים"
-msgstr[3] "החל מחדש מתן שמות מוצע על מקורות נתונים"
-
-#: data_sources.php
-msgid "Selected Data Template"
-msgstr "תבנית נתונים נבחרת"
-
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-msgid "Status"
-msgstr "סטטוס"
-
-#: data_sources.php
-msgid "Supplemental Data Template Data"
-msgstr "נתונים משלימים נתוני תבנית"
-
-#: data_sources.php user_admin.php user_group_admin.php
-msgid "Template Name"
-msgstr "שם התבנית"
-
-#: data_sources.php
-msgid "The Data Template that this Data Source was based upon."
-msgstr "תבנית הנתונים שמבוססת על מקור נתונים זה."
-
-#: data_sources.php
-msgid "The following graph is using these data sources:"
-msgid_plural "The following graphs are using these data sources:"
-msgstr[0] "הגרף הבא משתמש במקורות נתונים אלה:"
-msgstr[1] "שני הגרפים הבאים משתמשים במקורות נתונים אלה:"
-msgstr[2] "הגרפים הבאים משתמשים במקורות נתונים אלה:"
-msgstr[3] "הגרפים הבאים משתמשים במקורות נתונים אלה:"
-
-#: data_sources.php
-msgid "The frequency that data is collected for this Data Source."
-msgstr "תדירות איסוף הנתונים עבור מקור נתונים זה."
-
-#: data_sources.php
-msgid "The internal database ID for this Data Source. Useful when performing automation or debugging."
-msgstr "מזהה מסד הנתונים הפנימי עבור מקור נתונים זה. שימושי בעת ביצוע אוטומציה או איתור באגים."
-
-#: data_sources.php
-msgid "The name given to this data template.  Please note that you may only change Graph Templates to a 100%$ compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "השם שניתן לתבנית נתונים זו. לידיעתך, תוכל לשנות רק תבניות גרף לתבנית גרף תואמת 100%, כלומר, היא כוללת מקורות נתונים זהים."
-
-#: data_sources.php
-msgid "The name of this Data Source. Generally programmatically generated from the Data Template definition."
-msgstr "השם של מקור נתונים זה. בדרך כלל נוצר באופן פרוגרטי מהגדרת תבנית הנתונים."
-
-#: data_sources.php
-msgid "The number of Graphs and Aggregate Graphs that are using the Data Source."
-msgstr "מספר הגרפים והגרפים המצטברים המשתמשים במקור הנתונים."
-
-#: data_sources.php
-msgid "Turn Off Data Source Debug Mode."
-msgstr "לכבות את מקור הנתונים Debug מצב."
-
-#: data_sources.php
-msgid "Turn Off Data Source Info Mode."
-msgstr "כבה את מצב פרטי מקור הנתונים."
-
-#: data_sources.php
-msgid "Turn On Data Source Debug Mode."
-msgstr "הפעל מקור נתונים מצב באגים."
-
-#: data_sources.php
-msgid "Turn On Data Source Info Mode."
-msgstr "הפעל מצב מידע על מקור הנתונים."
-
-#: data_sources.php
-msgid "Whether or not data will be collected for this Data Source. Controlled at the Data Template level."
-msgstr "בין אם ייאספו נתונים עבור מקור נתונים זה. נשלטת ברמת רמת הנתונים."
-
-#: data_templates.php
-msgid "After you uncheck this checkbox and then Save the Data Template, any existing Data Sources based on this Data Template will lose their Custom Data.  This can result in broken Data Collection and Graphs"
-msgstr "לאחר שתבטל את הסימון בתיבת הסימון הזו ולאחר מכן שמור את תבנית הנתונים, כל מקורות נתונים קיימים המבוססים על תבנית נתונים זו יאבדו את הנתונים המותאמים אישית שלהם. זה יכול לגרום לאיסוף נתונים וגרפים שבורים"
-
-#: data_templates.php
-msgid "Change Data Source Profile"
-msgstr "שינוי פרופיל מקור נתונים"
-
-#: data_templates.php
-msgid "Change Profile"
-msgstr "ערוך פרופיל"
-
-#: data_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Data Source creation."
-msgstr "סמן תיבה זו אם ברצונך לאפשר למשתמש לעקוף את הערך בצד ימין במהלך יצירת מקור הנתונים."
-
-#: data_templates.php
-msgid "Click 'Continue' to change the default Data Source Profile for the following Data Template(s)."
-msgstr "לחץ על 'המשך' כדי לשנות את פרופיל ברירת המחדל של Data Source עבור תבניות הנתונים הבאות."
-
-#: data_templates.php
-msgid "Click 'Continue' to delete the following Data Template(s).  Any data sources attached to these templates will become individual Data Source(s) and all Templating benefits will be removed."
-msgstr "לחץ על 'המשך' כדי למחוק את תבניות הנתונים הבאות. כל מקורות הנתונים המצורפים לתבניות אלה יהפכו למקור נתונים בודד וכל היתרונות של התבניות יוסרו."
-
-#: data_templates.php
-msgid "Click 'Continue' to duplicate the following Data Template(s). You can optionally change the title format for the new Data Template(s)."
-msgstr "לחץ על 'המשך' כדי לשכפל את תבניות הנתונים הבאות. ניתן לשנות את תבנית הכותרת עבור תבנית הנתונים החדשה."
-
-#: data_templates.php
-msgid "Custom Data Warning Message"
-msgstr "הודעת אזהרה לנתונים מותאמים אישית"
-
-#: data_templates.php
-#, php-format
-msgid "Data Source Item [%s]"
-msgstr "פריט מקור נתונים [ %s]"
-
-#: data_templates.php
-msgid "Data Sources Using"
-msgstr "מקורות נתונים"
-
-#: data_templates.php
-msgid "Data Sources based on Inactive Data Templates will not be updated when the poller runs."
-msgstr "מקורות נתונים המבוססים על תבניות נתונים לא פעילות לא יעודכנו עם הפעלת המארח."
-
-#: data_templates.php
-msgid "Data Template Name"
-msgstr "שם תבנית הנתונים"
-
-#: data_templates.php include/global_arrays.php
-msgid "Data Templates"
-msgstr "תבניות נתונים"
-
-#: data_templates.php
-#, php-format
-msgid "Data Templates [edit: %s]"
-msgstr "תבניות נתונים [עריכה: %s]"
-
-#: data_templates.php
-msgid "Data Templates [new]"
-msgstr "תבניות נתונים [חדש]"
-
-#: data_templates.php
-msgid "Data Templates in use cannot be modified"
-msgstr "לא ניתן לשנות תבניות נתונים בשימוש"
-
-#: data_templates.php
-msgid "Data Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Data Source."
-msgstr "לא ניתן למחוק תבניות נתונים הנמצאות בשימוש. בשימוש מוגדר כמקור נתונים."
-
-#: data_templates.php
-msgid "Delete Data Template(s)"
-msgstr "מחק תבניות נתונים"
-
-#: data_templates.php graphs.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "שכפל"
-
-#: data_templates.php
-msgid "Duplicate Data Template(s)"
-msgstr "תבנית נתונים כפולה (s)"
-
-#: data_templates.php
-msgid "Edit Data Input Method."
-msgstr "ערוך שיטת קלט נתונים."
-
-#: data_templates.php
-#, php-format
-msgid "Field \"%s\" is missing an Output Field"
-msgstr "שדה \"%s\" חסר שדה פלט"
-
-#: data_templates.php
-msgid "Has Data Sources"
-msgstr "יש מקורות נתונים"
-
-#: data_templates.php
-msgid "Input Method"
-msgstr "שיטת קלט"
-
-#: data_templates.php
-msgid "NOTE: This change only will affect future Data Sources and does not alter existing Data Sources."
-msgstr "הערה: שינוי זה ישפיע רק על מקורות נתונים עתידיים ולא ישנה את מקורות הנתונים הקיימים."
-
-#: data_templates.php
-msgid "New Data Source Profile"
-msgstr "פרופיל מקור נתונים חדש"
-
-#: data_templates.php
-msgid "No Data Templates Found"
-msgstr "לא נמצאו תבניות נתונים"
-
-#: data_templates.php
-msgid "Profile Name"
-msgstr "שם קובץ"
-
-#: data_templates.php
-msgid "The default Data Source Profile for this Data Template."
-msgstr "ברירת המחדל של פרופיל מקור הנתונים עבור תבנית נתונים זו."
-
-#: data_templates.php
-msgid "The internal database ID for this Data Template.  Useful when performing automation or debugging."
-msgstr "מזהה מסד הנתונים הפנימי עבור תבנית נתונים זו. שימושי בעת ביצוע אוטומציה או איתור באגים."
-
-#: data_templates.php
-msgid "The method that is used to place Data into the Data Source RRDfile."
-msgstr "השיטה המשמשת למיקום נתונים במקור הנתונים RRDfile."
-
-#: data_templates.php
-msgid "The name of this Data Template."
-msgstr "השם של תבנית נתונים זו."
-
-#: data_templates.php
-msgid "The number of Data Sources using this Data Template."
-msgstr "מספר מקורות הנתונים באמצעות תבנית נתונים זו."
-
-#: data_templates.php
-msgid "This field is always templated."
-msgstr "שדה זה תמיד בתבנית."
-
-#: data_templates.php
-msgid "This value is disabled due to it being derived from the Device and read only."
-msgstr "ערך זה מושבת בגלל שהוא נגזר מהמכשיר וקריאה בלבד."
-
-#: data_templates.php
-msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
-msgstr "ערך זה מושבת בגלל שערך זה נגזר מהמכשיר או מאובייקט Data Query המיוחד שעוקב אחר שיוך נתונים קריטיים של Data Query."
-
-#: data_templates.php
-msgid "Title Format:"
-msgstr "פורמט כותרת:"
-
-#: data_templates.php
-msgid "Value will be derived from the Device if this field is left empty."
-msgstr "הערך ייגזר מהמכשיר אם שדה זה יישאר ריק."
-
-#: data_templates.php
-msgid "WARNING: Data Loss can Occur"
-msgstr "אזהרה: אובדן נתונים יכול להתרחש"
-
-#: data_templates.php
-msgid "template_title"
-msgstr "תבנית"
-
 #: graph.php
 msgid "CSV Export"
 msgstr "יצוא CSV"
@@ -1912,8 +928,20 @@ msgid "Graph Utility View"
 msgstr "תצוגת השירות גרף"
 
 #: graph.php
+msgid "Not Checked"
+msgstr "לא נבדק"
+
+#: graph.php
+msgid "RRDtool Command:"
+msgstr "הפקודה RRDtool:"
+
+#: graph.php
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool גרף תחביר"
+
+#: graph.php
+msgid "RRDtool Says:"
+msgstr "RRDtool אומר:"
 
 #: graph.php
 msgid "The Graph you requested does not exist."
@@ -1940,18 +968,26 @@ msgstr " שניות נותרו."
 msgid "%d seconds left."
 msgstr "נותרו %d שניות."
 
+#: graph_realtime.php lib/html_graph.php
+msgid "Interval"
+msgstr "מרווח"
+
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
 msgstr "יצירת גרפים בזמן אמת של Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig tree.php
+#: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr "ההרשאה נדחתה"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
 msgstr "זמן אמת הושבת על ידי מנהל המערכת שלך."
+
+#: graph_realtime.php graph_view.php lib/spikekill.php
+msgid "Size"
+msgstr "גודל"
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
@@ -1969,6 +1005,10 @@ msgstr "Kadupul Poller עדיין לא רץ."
 msgid "Thumbnails"
 msgstr "תמונות ממוזערות"
 
+#: graph_realtime.php graph_view.php lib/html_reports.php
+msgid "Timespan"
+msgstr "זמן"
+
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "ממוצע:"
@@ -1976,15 +1016,6 @@ msgstr "ממוצע:"
 #: graph_templates_items.php graphs_items.php
 msgid "Cur:"
 msgstr "נוכ:"
-
-#: graph_templates_items.php
-msgid "Data Template Filter"
-msgstr "פריט תבנית נתונים"
-
-#: graph_templates_items.php
-#, php-format
-msgid "Graph Template Items [edit graph: %s]"
-msgstr "פריטי תבנית גרף [ערוך גרף: %s]"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Max:"
@@ -1994,14 +1025,6 @@ msgstr "לכל היותר:"
 msgid "Min:"
 msgstr "מינימום:"
 
-#: graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates_items.php
-msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
-msgstr "מסנן זה יגביל את מקורות הנתונים הגלויים בתפריט הנפתח מקור נתונים."
-
 #: graph_view.php
 msgid "Add Selected Graphs to Report"
 msgstr "הוסף גרפים נבחרים לדוח"
@@ -2010,16 +1033,50 @@ msgstr "הוסף גרפים נבחרים לדוח"
 msgid "Add to a Report"
 msgstr "הוסף לדוח"
 
+#: graph_view.php
+msgid "Align"
+msgstr "יישור"
+
 #: graph_view.php lib/html.php lib/html_graph.php lib/html_tree.php
 msgid "All Graphs & Templates"
 msgstr "כל הגרפים והתבניות"
+
+#: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php
+msgid "Cancel"
+msgstr "ביטול"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Clear"
+msgstr "נקה"
+
+#: graph_view.php lib/html_graph.php lib/html_tree.php
+msgid "Clear Filters"
+msgstr "מחיקת מסננים"
+
+#: graph_view.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
+msgid "Default"
+msgstr "ברירת מחדל"
+
+#: graph_view.php include/global_arrays.php lib/api_automation.php
+#: lib/functions.php lib/html.php lib/html_reports.php
+msgid "Device"
+msgstr "התקן"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Go"
+msgstr "עבור"
 
 #: graph_view.php
 msgid "Graph List View Filters"
 msgstr "מסננים של תצוגת רשימת גרפים"
 
-#: graph_view.php graphs.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: graph_view.php include/global_form.php lib/html_reports.php
 msgid "Graph Name"
 msgstr "שם תרשים"
 
@@ -2027,10 +1084,10 @@ msgstr "שם תרשים"
 msgid "Graph Preview Filters"
 msgstr "מסננים תצוגה מקדימה של גרף"
 
-#: graph_view.php include/global_arrays.php lib/graphs.php lib/html.php
+#: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php
-msgid "Not Templated"
-msgstr "לא בתבנית"
+msgid "Graphs"
+msgstr "גרפים"
 
 #: graph_view.php lib/html.php
 msgid "Ok"
@@ -2044,23 +1101,42 @@ msgstr "מצב תצוגה מקדימה"
 msgid "Report"
 msgstr "דו\"ח"
 
+#: graph_view.php lib/html_reports.php
+msgid "Report Name"
+msgstr "שם הדוח"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Search"
+msgstr "חיפוש"
+
 #: graph_view.php
 msgid "Select the Report to add the selected Graphs to."
 msgstr "בחר את הדוח כדי להוסיף את הגרפים שנבחרו."
 
-#: graph_view.php graphs.php
+#: graph_view.php lib/html_graph.php
+msgid "Set/Refresh Filters"
+msgstr "הגדר / רענן מסננים"
+
+#: graph_view.php
 msgid "Source Name"
 msgstr "שם המקור"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "Source Type"
 msgstr "סוג מקור"
 
-#: graph_view.php graphs.php
+#: graph_view.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+msgid "Template"
+msgstr "תבנית"
+
+#: graph_view.php
 msgid "The Graph Template or Data Query that this Graph was based upon."
 msgstr "תבנית הגרף או שאילתת הנתונים שהתבסס על גרף זה."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The Title of this Graph.  Generally programmatically generated from the Graph Template definition or Suggested Naming rules.  The max length of the Title is controlled under Settings->Visual."
 msgstr "כותרת גרף זה. בדרך כלל נוצר באופן שיטתי מהגדרת תבנית התרשים או הכללים למתן שמות לנתינה. האורך המרבי של הכותרת נשלט תחת הגדרות -> Visual."
 
@@ -2068,11 +1144,11 @@ msgstr "כותרת גרף זה. בדרך כלל נוצר באופן שיטתי �
 msgid "The device for this Graph."
 msgstr "ההתקן עבור גרף זה."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The size of this Graph when not in Preview mode."
 msgstr "הגודל של תרשים זה כאשר לא במצב תצוגה מקדימה."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The underlying source that this Graph was based upon."
 msgstr "המקור הבסיסי שהתבסס על גרף זה."
 
@@ -2155,418 +1231,6 @@ msgstr "סה\"כ שורות"
 #: graph_xport.php
 msgid "Vertical Label"
 msgstr "תווית אנכית"
-
-#: graphs.php
-msgid "<graph_title> (1)"
-msgstr "<graph_title> (1)"
-
-#: graphs.php
-msgid "<graph_title> Template"
-msgstr "<graph_title> תבנית"
-
-#: graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "קלט פריט גרף מכיל ערך לא חוקי."
-
-#: graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "לא ניתן היה לאשר את יצירת הגרף המצטבר. בדוק את הגדרות הגרף לפני שתנסה שוב."
-
-#: graphs.php
-msgid "Apply Automation Rules"
-msgstr "החלת כללי אוטומציה"
-
-#: graphs.php include/global_arrays.php
-msgid "Change Graph Template"
-msgstr "שינוי תבנית גרף"
-
-#: graphs.php
-msgid "Change Graph(s) Associated Device"
-msgstr "שינוי גרף משויך"
-
-#: graphs.php
-msgid "Choose a Graph Template and click 'Continue' to change the Graph Template for the following Graph(s). Please note that only compatible Graph Templates will be displayed.  Compatible is identified by those having identical Data Sources."
-msgstr "בחר תבנית גרף ולחץ על 'המשך' כדי לשנות את תבנית התרשים עבור הגרפים הבאים. שים לב, רק תבניות גרפיות תואמות יוצגו. תואם מזוהה על ידי בעלי מקורות נתונים זהים."
-
-#: graphs.php
-#, php-format
-msgid "Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "בחר תבנית גרף להחלה על גרף זה. שים לב שניתן לשנות תבניות גרף רק לתבנית גרף תואמת ב-100%%, כלומר כזו הכוללת מקורות נתונים זהים."
-
-#: graphs.php
-msgid "Choose a new Device for these Graph(s) and click 'Continue'."
-msgstr "בחר מכשיר חדש עבור גרפים אלה ולחץ על 'המשך'."
-
-#: graphs.php
-msgid "Choose the Device that this Graph belongs to."
-msgstr "בחר את ההתקן ששייך לגרף זה."
-
-#: graphs.php
-msgid "Click 'Continue' to apply Automation Rules to the following Graphs."
-msgstr "לחץ על 'המשך' כדי להחיל כללי אוטומציה על התרשימים הבאים."
-
-#: graphs.php
-msgid "Click 'Continue' to convert the following Graph(s) into Graph Template(s).  You can optionally change the title format for the new Graph Template(s)."
-msgstr "לחץ על 'המשך' כדי להמיר את הגרפים הבאים לתבניות גרף. ניתן לשנות את תבנית הכותרת עבור תבנית הגרפים החדשה."
-
-#: graphs.php
-msgid "Click 'Continue' to create an Aggregate Graph from the selected Graph(s)."
-msgstr "לחץ על 'המשך' כדי ליצור גרף מצטבר מהגרפים שנבחרו."
-
-#: graphs.php
-msgid "Click 'Continue' to delete the following Graph(s).  Note that if you choose to Delete Data Sources, only those Data Sources not in use elsewhere will also be Deleted."
-msgstr "לחץ על 'המשך' כדי למחוק את הגרפים הבאים. שים לב שאם תבחר למחוק מקורות נתונים, רק אותם מקורות נתונים שאינם בשימוש במקום אחר יימחקו."
-
-#: graphs.php
-msgid "Click 'Continue' to duplicate the following Graph(s). You can optionally change the title format for the new Graph(s)."
-msgstr "לחץ על 'המשך' כדי לשכפל את הגרפים הבאים. ניתן לשנות את פורמט הכותרת עבור הגרפים החדשים."
-
-#: graphs.php
-msgid "Click 'Continue' to place the following Graph(s) under the Tree Branch selected below."
-msgstr "לחץ על 'המשך' כדי להציב את הגרפים הבאים מתחת לעץ העץ שנבחר למטה."
-
-#: graphs.php
-msgid "Click 'Continue' to re-apply suggested naming to the following Graph(s)."
-msgstr "לחץ על 'המשך' כדי להחיל מחדש את השמות המוצעים על הגרפים הבאים."
-
-#: graphs.php
-msgid "Convert to Graph Template"
-msgstr "המר לתבנית גרף"
-
-#: graphs.php
-msgid "Create Aggregate Graph"
-msgstr "צור גרף מצטבר"
-
-#: graphs.php
-msgid "Create Aggregate from Template"
-msgstr "צור צבירה מתוך תבנית"
-
-#: graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "גרף שנוצר: %s"
-
-#: graphs.php
-msgid "Delete all Data Source(s) referenced by these Graph(s) that are not in use elsewhere."
-msgstr "מחק את כל מקור הנתונים (ים) שמפנה אליהם גרפים (ים) אלה שאינם בשימוש במקומות אחרים."
-
-#: graphs.php
-msgid "Destination Branch"
-msgstr "סניף יעד"
-
-#: graphs.php
-msgid "Duplicate Graph(s)"
-msgstr "גרפים כפולים (ים)"
-
-#: graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "שגיאה: אין מקור נתונים משויך. בדוק תבנית"
-
-#: graphs.php
-#, php-format
-msgid "Edit Data Source: '%s'."
-msgstr "ערוך מקור נתונים: '%s'."
-
-#: graphs.php
-msgid "Edit Graph Template."
-msgstr "ערוך תבנית גרף."
-
-#: graphs.php
-msgid "Empty Graph"
-msgstr "גרף ריק"
-
-#: graphs.php
-msgid "Graph Fields"
-msgstr "שדות גרף"
-
-#: graphs.php
-msgid "Graph Item Fields"
-msgstr "שדות שדה גרף"
-
-#: graphs.php
-#, php-format
-msgid "Graph Items [edit: %s]"
-msgstr "פריטים גרפיים [עריכה: %s]"
-
-#: graphs.php
-msgid "Graph Items [new]"
-msgstr "פריטים גרפיים [חדש]"
-
-#: graphs.php
-#, php-format
-msgid "Graph Management [ %s ]"
-msgstr "ניהול גרפים [%s]"
-
-#: graphs.php
-msgid "Graph Management [ All Devices ]"
-msgstr "גרפים חדשים עבור [כל המכשירים]"
-
-#: graphs.php
-msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr "[רשימת גרפים מותאמים אישית - מסנן מתוך רשימה]"
-
-#: graphs.php
-msgid "Graph Management [ Non Device Based ]"
-msgstr "ניהול גרפים [ לא מבוסס התקן ]"
-
-#: graphs.php
-msgid "Graph Source"
-msgstr "תרשים, מקור נתונים"
-
-#: graphs.php include/global_arrays.php include/global_form.php
-#: lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "תבנית גרף"
-
-#: graphs.php
-#, php-format
-msgid "Graph [edit: %s]"
-msgstr "גרף [עריכה: %s]"
-
-#: graphs.php
-msgid "Graph [new]"
-msgstr "גרף [חדש]"
-
-#: graphs.php
-msgid "Graph access denied"
-msgstr "הגישה לגרף נדחתה"
-
-#: graphs.php
-msgid "Leave the Data Source(s) untouched."
-msgstr "השאר את מקור הנתונים (ים) ללא שינוי."
-
-#: graphs.php
-msgid "Lock Graph."
-msgstr "גרף נעל."
-
-#: graphs.php include/global_arrays.php
-msgid "New Device"
-msgstr "מכשיר חדש"
-
-#: graphs.php graphs_new.php
-msgid "New Graph Template"
-msgstr "תבנית גרפים חדשה"
-
-#: graphs.php
-msgid "Non Templated"
-msgstr "לא בתבנית"
-
-#: graphs.php
-msgid "Please confirm"
-msgstr "אנא אשר"
-
-#: graphs.php
-msgid "Press 'Return' to return and select different Graphs."
-msgstr "לחץ על 'Return' כדי לחזור ולבחור גרפים שונים."
-
-#: graphs.php
-msgid "Reapply Suggested Naming to Graph(s)"
-msgstr "החל מחדש את השמות המוצעים לגרפים (ים)"
-
-#: graphs.php
-msgid "Select the Aggregate Template to use and press 'Continue' to create your Aggregate Graph.  Otherwise press 'Cancel' to return."
-msgstr "בחר את התבנית המצטברת שבה ברצונך להשתמש ולחץ על 'המשך' כדי ליצור את התרשים המצטבר. אחרת, לחץ על 'ביטול' כדי לחזור."
-
-#: graphs.php
-msgid "Selected Graph Template"
-msgstr "תבנית גרף נבחרת"
-
-#: graphs.php
-msgid "Supplemental Graph Template Data"
-msgstr "נתונים גרפיים משלימים"
-
-#: graphs.php
-msgid "The following Data Source(s) are in use by these Graph(s)."
-msgstr "מקור הנתונים (ים) שלהלן נמצא בשימוש על ידי גרפים (ים) אלה."
-
-#: graphs.php
-msgid "The following Data Sources are in use by these Graphs:"
-msgstr "מקורות הנתונים הבאים נמצאים בשימוש על ידי גרפים אלה:"
-
-#: graphs.php
-msgid "The internal database ID for this Graph.  Useful when performing automation or debugging."
-msgstr "מזהה מסד הנתונים הפנימי עבור גרף זה. שימושי בעת ביצוע אוטומציה או איתור באגים."
-
-#: graphs.php
-msgid "The selected Device is not available."
-msgstr "ההתקן שנבחר אינו זמין."
-
-#: graphs.php
-msgid "The selected Tree is not available."
-msgstr "העץ שנבחר אינו זמין."
-
-#: graphs.php
-msgid "There are presently no Aggregate Templates defined for this Graph Template.  Please either first create an Aggregate Template for the selected Graphs' Graph Template and try again, or simply create an un-templated Aggregate Graph."
-msgstr "כיום אין תבניות מצטברות המוגדרות עבור תבנית גרף זו. ראשית, צור תחילה תבנית מצטברת עבור תבנית גרף התרשימים שנבחרה ונסה שוב, או פשוט קמט גרף מצטבר ללא תבנית."
-
-#: graphs.php
-msgid "Title Format"
-msgstr "פורמט כותרת"
-
-#: graphs.php
-msgid "Turn Off Graph Debug Mode."
-msgstr "כיבוי גרף מצב באגים."
-
-#: graphs.php
-msgid "Turn On Graph Debug Mode."
-msgstr "הפעל מצב גרף Debug."
-
-#: graphs.php
-msgid "Unlock Graph."
-msgstr "בטל נעילת גרף."
-
-#: graphs_items.php
-msgid "Choose the Data Source to associate with this Graph Item."
-msgstr "בחר את מקור הנתונים כדי לקשר עם פריט תרשים זה."
-
-#: graphs_items.php
-#, php-format
-msgid "Data Sources [%s]"
-msgstr "מקורות נתונים [ %s]"
-
-#: graphs_items.php
-msgid "Data Sources [No Device]"
-msgstr "מקורות נתונים [ללא מכשיר]"
-
-#: graphs_items.php include/global_arrays.php include/global_form.php
-msgid "Data Template"
-msgstr "תבנית נתונים"
-
-#: graphs_items.php
-#, php-format
-msgid "Graph Items [graph: %s]"
-msgstr "גרף פריטים [גרף: %s]"
-
-#: graphs_new.php
-msgid "(Select a graph type to create)"
-msgstr "(בחר סוג תרשים ליצירת)"
-
-#: graphs_new.php include/global_arrays.php lib/html_form.php tree.php
-msgid "Create"
-msgstr "צור"
-
-#: graphs_new.php
-msgid "Create New Device"
-msgstr "צור התקן חדש"
-
-#: graphs_new.php
-#, php-format
-msgid "Data Query [%s]"
-msgstr "שאילתת נתונים [ %s]"
-
-#: graphs_new.php
-msgid "Default Settings Saved"
-msgstr "הגדרות ברירת המחדל נשמרו"
-
-#: graphs_new.php
-msgid "Edit this Device"
-msgstr "ערוך את המכשיר הזה"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'"
-msgstr "שגיאה בניתוח קובץ XML של משאב שאילתת נתונים עבור שאילתת נתונים '%s' עם המזהה '%s'"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'.  Field Name '%s' missing a 'direction' attribute"
-msgstr "שגיאה בפענוח קובץ XML של משאב שאילתת נתונים עבור שאילתת נתונים '%s' עם מזהה '%s'. בשם השדה '%s' חסרה התכונה 'direction'"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id of '%s'"
-msgstr "שגיאה בניתוח קובץ XML של משאב שאילתת נתונים עבור שאילתת נתונים '%s' עם המזהה '%s'"
-
-#: graphs_new.php
-msgid "Error in Data Query.  This could be due to the following: File Permissions, or a missing or improperly formatted Data Query XML file."
-msgstr "שגיאה בשאילתת נתונים. זה יכול לנבוע מהדברים הבאים: הרשאות קובץ, או קובץ XML של שאילתת נתונים חסר או בפורמט שגוי."
-
-#: graphs_new.php lib/html.php
-msgid "Filter Settings Saved"
-msgstr "הגדרות סינון נשמרו"
-
-#: graphs_new.php
-msgid "From there you can get more information."
-msgstr "משם אתה יכול לקבל מידע נוסף."
-
-#: graphs_new.php include/global_settings.php
-msgid "Graph Template Based"
-msgstr "תבנית גרף מבוססת"
-
-#: graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "שם תבנית גרף"
-
-#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Templates"
-msgstr "תבניות גרף"
-
-#: graphs_new.php
-msgid "Graph Types"
-msgstr "סוגי גרפים"
-
-#: graphs_new.php
-msgid "Make selection default"
-msgstr "הפוך ברירת מחדל לבחירה"
-
-#: graphs_new.php
-msgid "New Graphs for None Host Type"
-msgstr "גרפים חדשים עבור אף סוג מארח"
-
-#: graphs_new.php
-#, php-format
-msgid "New Graphs for [ %s ] (%s %s)"
-msgstr "גרפים חדשים עבור [ %s ] (%s %s)"
-
-#: graphs_new.php
-msgid "New Graphs for [ All Devices ]"
-msgstr "גרפים חדשים עבור [כל המכשירים]"
-
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php
-msgid "Rows"
-msgstr "שורות"
-
-#: graphs_new.php
-msgid "Save Filters"
-msgstr "שמור מסננים"
-
-#: graphs_new.php
-msgid "Search Returned no Rows."
-msgstr "חיפוש לא הוחזרו שורות."
-
-#: graphs_new.php lib/html.php user_admin.php user_group_admin.php
-msgid "Select All"
-msgstr "בחר הכל"
-
-#: graphs_new.php lib/html.php
-msgid "Select All Rows"
-msgstr "בחר את כל השורות"
-
-#: graphs_new.php
-msgid "Select a Graph Type to Create"
-msgstr "בחר סוג תרשים ליצירת"
-
-#: graphs_new.php
-msgid "Set Default"
-msgstr "קבע כברירת מחדל"
-
-#: graphs_new.php
-msgid "The index is disabled due to the Data Query having no associated Graph Templates."
-msgstr "האינדקס מושבת בגלל שאילתת הנתונים ללא תבניות גרפים משויכות."
-
-#: graphs_new.php
-msgid "The requested device is not available."
-msgstr "ההתקן המבוקש אינו זמין."
-
-#: graphs_new.php
-msgid "This Data Query returned 0 rows, perhaps there was a problem executing this Data Query."
-msgstr "שאילתת נתונים זו החזירה 0 שורות, אולי היתה בעיה בביצוע שאילתה זו."
-
-#: graphs_new.php
-msgid "You can run this Data Query in debug mode"
-msgstr "ניתן להפעיל את שאילתת הנתונים במצב איתור הבאגים"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -2854,8 +1518,16 @@ msgid "Aggregate"
 msgstr "מצטבר"
 
 #: include/global_arrays.php
+msgid "Aggregate Graphs"
+msgstr "גרפים מצטברים"
+
+#: include/global_arrays.php
 msgid "Aggregate Templates"
 msgstr "תבניות מצטברות"
+
+#: include/global_arrays.php
+msgid "Aggregates"
+msgstr "אגרגטים"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -2901,7 +1573,7 @@ msgstr "כל מקורות הנתונים הדומים (כולל כפילויות
 msgid "All User Settings have been returned to their default values."
 msgstr "כל הגדרות המשתמש הוחזרו לערכי ברירת המחדל שלהן."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "לאפשר"
 
@@ -3012,6 +1684,10 @@ msgid "Center"
 msgstr "מרכז"
 
 #: include/global_arrays.php
+msgid "Change Graph Template"
+msgstr "שינוי תבנית גרף"
+
+#: include/global_arrays.php
 msgid "Chinese (China)"
 msgstr "סינית (סין)"
 
@@ -3046,11 +1722,6 @@ msgstr "צבעים"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "הגדרות תצורה"
-
-#: include/global_arrays.php lib/functions.php lib/html.php user_admin.php
-#: user_group_admin.php
-msgid "Console"
-msgstr "מסוף"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -3103,6 +1774,10 @@ msgstr "ספירת כל מקורות הנתונים הדומים (אל תכלו�
 #: include/global_arrays.php
 msgid "Count of All Similar Data Sources (Include Duplicates)"
 msgstr "ספירת כל מקורות הנתונים הדומים (כולל כפילויות)"
+
+#: include/global_arrays.php lib/html_form.php
+msgid "Create"
+msgstr "צור"
 
 #: include/global_arrays.php
 msgid "Create Graphs from Data Query"
@@ -3216,13 +1891,18 @@ msgstr "פרופילי נתונים"
 msgid "Data Queries"
 msgstr "שאילתות נתונים"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Data Query Index"
 msgstr "אינדקס שאילתת הנתונים"
 
 #: include/global_arrays.php
 msgid "Data Query not found during Export.  Please run database repair script to identify."
 msgstr "שאילתת הנתונים לא נמצאה במהלך ייצוא. הפעל סקריפט תיקון מסד נתונים כדי לזהות."
+
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "מקור"
 
 #: include/global_arrays.php
 msgid "Data Source Item field holds a value the Data Source form would reject."
@@ -3244,6 +1924,14 @@ msgstr "מקור הנתונים אינו קיים."
 msgid "Data Source, Graph"
 msgstr "מקור נתונים, גרף"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Sources"
+msgstr "מקורות מידע"
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Template"
+msgstr "תבנית נתונים"
+
 #: include/global_arrays.php
 msgid "Data Template Item"
 msgstr "פריט תבנית נתונים"
@@ -3255,6 +1943,10 @@ msgstr "תבנית הנתונים כוללת פרופיל Data Source שנמחק
 #: include/global_arrays.php
 msgid "Data Template not found during Export.  Please run database repair script to identify."
 msgstr "תבנית הנתונים לא נמצאה במהלך ייצוא. הפעל סקריפט תיקון מסד נתונים כדי לזהות."
+
+#: include/global_arrays.php
+msgid "Data Templates"
+msgstr "תבניות נתונים"
 
 #: include/global_arrays.php
 msgid "Database Related"
@@ -3285,6 +1977,11 @@ msgstr "דצמבר"
 msgid "December"
 msgstr "דצמבר"
 
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
+msgid "Delete"
+msgstr "מחק"
+
 #: include/global_arrays.php
 msgid "Demand"
 msgstr "ביקוש"
@@ -3309,10 +2006,19 @@ msgstr "תבנית המכשיר עודכנה. זכור לסנכרן תבניות
 msgid "Device Templates"
 msgstr "תבניות מכשיר"
 
-#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "התקנים"
+
+#: include/global_arrays.php
+msgid "Disable"
+msgstr "כיבוי"
+
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
+#: lib/html_utility.php
+msgid "Disabled"
+msgstr "לא זמין"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3321,6 +2027,10 @@ msgstr "מושבת / ידני"
 #: include/global_arrays.php
 msgid "Discovered Devices"
 msgstr "התקנים שנתגלו"
+
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "שכפל"
 
 #: include/global_arrays.php
 msgid "Duration"
@@ -3333,6 +2043,15 @@ msgstr "הולנדית"
 #: include/global_arrays.php
 msgid "East"
 msgstr "מזרח"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Enable"
+msgstr "אפשר"
+
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+msgid "Enabled"
+msgstr "מאופשר"
 
 #: include/global_arrays.php
 msgid "Enabled (strict mode)"
@@ -3406,10 +2125,6 @@ msgstr "תבניות ייצוא"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "קישור חיצוני"
-
-#: include/global_arrays.php user_admin.php user_group_admin.php
-msgid "External Links"
-msgstr "קישורים חיצוניים"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -3520,6 +2235,10 @@ msgstr "תבנית גרף כוללת קידומת GPrint שנמחקה. הפעל 
 #: include/global_arrays.php
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "תבנית גרף לא נמצאה במהלך ייצוא. הפעל סקריפט תיקון מסד נתונים כדי לזהות."
+
+#: include/global_arrays.php lib/html_tree.php
+msgid "Graph Templates"
+msgstr "תבניות גרף"
 
 #: include/global_arrays.php
 msgid "Graph Trees"
@@ -3945,9 +2664,12 @@ msgid "Networks"
 msgstr "רשתות"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
 msgid "Never"
 msgstr "לעולם לא"
+
+#: include/global_arrays.php
+msgid "New Device"
+msgstr "מכשיר חדש"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -3990,7 +2712,7 @@ msgstr "נובמבר"
 msgid "November"
 msgstr "נובמבר"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Numeric"
 msgstr "מספריים"
 
@@ -4314,7 +3036,7 @@ msgstr "הצג סמלי פעולה של גרף"
 msgid "Show User Help Links"
 msgstr "הצג קישורי עזרה למשתמשים"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Sites"
 msgstr "אתרים"
 
@@ -4419,8 +3141,7 @@ msgstr "קשור לטלקום"
 msgid "Template Editor"
 msgstr "עורך תבנית"
 
-#: include/global_arrays.php lib/installer.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "תבניות"
 
@@ -4489,6 +3210,10 @@ msgstr "סך הכל"
 msgid "Total Similar Data Sources"
 msgstr "סך הכל מקורות נתונים דומים"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Tree"
+msgstr "עץ"
+
 #: include/global_arrays.php
 msgid "Tree Mode"
 msgstr "מצב עץ"
@@ -4501,7 +3226,7 @@ msgstr "עץ כלל פריטים"
 msgid "Tree Rules"
 msgstr "חוקי עץ"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "עצים"
 
@@ -4606,7 +3331,7 @@ msgstr "השתמש ב-Oscarotero GetText Handler"
 msgid "Use the PHP GetText Handler"
 msgstr "השתמש ב-PHP GetText Handler"
 
-#: include/global_arrays.php user_domains.php
+#: include/global_arrays.php
 msgid "User Domains"
 msgstr "דומיינים של משתמשים"
 
@@ -4638,7 +3363,7 @@ msgstr "שם משתמש כבר בשימוש."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "שינוי שם משתמש אינו מותר לתבנית ייעודית או למשתמש אורח."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "משתמשים"
 
@@ -4969,6 +3694,10 @@ msgid "A description for this data query."
 msgstr "תיאור עבור שאילתת נתונים זו."
 
 #: include/global_form.php
+msgid "A more descriptive name for this user, that can include spaces or special characters."
+msgstr "שם תיאורי יותר עבור משתמש זה, שיכול לכלול רווחים או תווים מיוחדים."
+
+#: include/global_form.php
 msgid "A name for this associated graph."
 msgstr "שם עבור התרשים המשויך הזה."
 
@@ -5275,7 +4004,6 @@ msgid "Default Timespan"
 msgstr "ברירת מחדל"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "תיאור"
 
@@ -5283,7 +4011,7 @@ msgstr "תיאור"
 msgid "Determines if the user account is locked."
 msgstr "קובע אם חשבון המשתמש נעול."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "קובע אם המשתמש יכול להתחבר."
 
@@ -5310,6 +4038,10 @@ msgstr "צייר סמני קו כשורה."
 #: include/global_form.php
 msgid "Dynamic Labels (--dynamic-labels)"
 msgstr "תוויות דינמיות (--dynamic-labels)"
+
+#: include/global_form.php
+msgid "Email Address"
+msgstr "כתובת אימייל"
 
 #: include/global_form.php
 msgid "Enable Rule"
@@ -5405,6 +4137,10 @@ msgstr "מכריח את האגדה לשורה הבאה אחרי פריט זה."
 msgid "Friendly Name"
 msgstr "בחירת שם נוח"
 
+#: include/global_form.php include/global_settings.php
+msgid "Full Name"
+msgstr "שם מלא"
+
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
 msgstr "שם מארח או כתובת IP מתאימים לחלוטין עבור התקן זה."
@@ -5429,6 +4165,10 @@ msgstr "הגדרות כלליות"
 msgid "Give this host a meaningful description."
 msgstr "תן למארח זה תיאור משמעותי."
 
+#: include/global_form.php
+msgid "Graph Grouping Style"
+msgstr "סגנון קיבוץ גרפים"
+
 #: include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Graph Item Type"
 msgstr "סוג פריט גרף"
@@ -5448,6 +4188,10 @@ msgstr "פורמט תמונה של תבנית גרף"
 #: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "רוחב תבנית גרף"
+
+#: include/global_form.php
+msgid "Graph Type"
+msgstr "סוג גרף סטטיסטיקה"
 
 #: include/global_form.php
 msgid "Graph/Data Template Overrides"
@@ -5473,8 +4217,7 @@ msgstr "גובה (--height)"
 msgid "Hex Value"
 msgstr "ערך Hex"
 
-#: include/global_form.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Hostname"
 
@@ -5580,6 +4323,10 @@ msgid "Is this to carry the template?"
 msgstr "האם זה נושא את התבנית?"
 
 #: include/global_form.php
+msgid "Leaf Item Type"
+msgstr "סוג פריט עלה"
+
+#: include/global_form.php
 msgid "Left Axis Formatter (--left-axis-formatter &lt;formatname&gt;)"
 msgstr "מעצב ציר שמאלי (--left-axis-formatter &lt;formatname&gt;)"
 
@@ -5615,7 +4362,7 @@ msgstr "קנה מידה לוגריתמי (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "פעולה לוגית לשלב הכללים."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "אפשרויות כניסה"
 
@@ -5651,8 +4398,7 @@ msgstr "אובייקטי ריצה מרובים"
 msgid "Must Change Password at Next Login"
 msgstr "חובה לשנות את הסיסמה ב הבא התחברות"
 
-#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "שם"
 
@@ -5667,10 +4413,6 @@ msgstr "פרופיל חדש RRA"
 #: include/global_form.php
 msgid "No Gridfit (--no-gridfit)"
 msgstr "ללא Gridfit (--no-gridfit)"
-
-#: include/global_form.php lib/html_utility.php
-msgid "Not Selected"
-msgstr "לא נבחר"
 
 #: include/global_form.php
 msgid "Notes"
@@ -5699,6 +4441,10 @@ msgstr "פעולה"
 #: include/global_form.php
 msgid "Operator."
 msgstr "מפעיל."
+
+#: include/global_form.php
+msgid "Optional: Sub-Tree Item"
+msgstr "אופציונלי: פריט משנה"
 
 #: include/global_form.php
 msgid "Output Field"
@@ -5836,6 +4582,11 @@ msgstr "תווית ציר ימני (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "מצב קשיח גבולות (--rigid)"
 
+#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
+#: lib/rrd.php
+msgid "Rows"
+msgstr "שורות"
+
 #: include/global_form.php
 msgid "SI Units for Logarithmic Scaling (--units=si)"
 msgstr "יחידות SI עבור דירוג לוגריתמי (--units=si)"
@@ -5964,7 +4715,7 @@ msgstr "הצג את הדף שהמשתמש הצביע על הדפדפן שלו."
 msgid "Slope Mode (--slope-mode)"
 msgstr "מצב שיפוע (--slope-mode)"
 
-#: include/global_form.php lib/api_automation.php tree.php
+#: include/global_form.php lib/api_automation.php
 msgid "Sorting Type"
 msgstr "סוג מיון"
 
@@ -6095,6 +4846,10 @@ msgstr "התווית של הציר הימני."
 #: include/global_form.php
 msgid "The label vertically printed to the left of the graph."
 msgstr "התווית מודפסת אנכית בצד שמאל של התרשים."
+
+#: include/global_form.php
+msgid "The login name for this user."
+msgstr "שם ההתחברות של משתמש זה."
 
 #: include/global_form.php
 msgid "The maximum amount of time that can pass before data is entered as 'unknown'. (Usually 2x300=600)"
@@ -6271,6 +5026,10 @@ msgstr "למשתמש יש זכויות להציג תצוגה מקדימה"
 #: include/global_form.php
 msgid "User Has Rights to Tree View"
 msgstr "למשתמש יש זכויות להציג עץ"
+
+#: include/global_form.php
+msgid "User Name"
+msgstr "שם משתמש"
 
 #: include/global_form.php
 msgid "Using Slope Mode evens out the shape of the graphs at the expense of some on screen resolution."
@@ -6501,7 +5260,7 @@ msgstr "רשימה של מזהי התקן שמורכבת בפסיקים שברצ
 msgid "A developer only option to trace the creation of Data Sources mainly around checks for uniqueness"
 msgstr "מפתח רק אפשרות לעקוב אחר יצירת מקורות נתונים בעיקר סביב בדיקות ייחודיות"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "A space delimited list of DNS hostnames or IP addresses for valid LDAP servers.  Kadupul will attempt to use the LDAP servers from left to right to authenticate a user."
 msgstr "רשימה מופרדת ברווחים של שמות מארחי DNS או כתובות IP של שרתי LDAP חוקיים. Kadupul ינסה להשתמש בשרתי ה-LDAP משמאל לימין כדי לאמת משתמש."
 
@@ -6973,7 +5732,7 @@ msgstr "שפת ברירת המחדל עבור מערכת זו."
 msgid "Default number of lines of the Kadupul log file to tail."
 msgstr "מספר השורות המוגדר כברירת מחדל להצגה מזנב קובץ היומן של Kadupul."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Defines if users use full Distinguished Name or just Username in the defined Group Member Attribute."
 msgstr "מגדיר אם המשתמשים עושים שימוש ב-Distinguished Name מלא או רק בשם המשתמש בתכונת חבר הקבוצה המוגדרת."
 
@@ -7045,15 +5804,15 @@ msgstr "הצג את כותרת הגרף בדף, כך שניתן יהיה לחפ�
 msgid "Distinguished Name"
 msgstr "שם מכובד"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name (DN)"
 msgstr "שם ייחודי (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name for Specific Searching binding to the LDAP directory."
 msgstr "שם ייחודי לחיפוש ספציפי המחייב לספריית LDAP."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name of the group that user must have membership."
 msgstr "שם ייחודי של הקבוצה כי המשתמש חייב להיות חברות."
 
@@ -7133,7 +5892,7 @@ msgstr "אפשר צופן קוד עבור טיפול ספציפי של לקוח�
 msgid "Enable direct population of poller_output_boost table"
 msgstr "הפעל אכלוס ישיר של הטבלה poller_output_boost"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Enable or Disable LDAP referrals.  If disabled, it may increase the speed of searches."
 msgstr "הפעלה או השבתה של הפניות LDAP. אם היא מושבתת, היא עשויה להגדיל את מהירות החיפושים."
 
@@ -7145,7 +5904,7 @@ msgstr "תמיכה הדרגתית מופעלת עבור תרשימי אזור ו
 msgid "Enables direct insert of records into poller output boost which results in a 25% time reduction in each poll cycle."
 msgstr "מאפשר הוספה ישירה של הרשומות להגברת תפוקת הפולרים עם תוצאות בהפחתת זמן של 25% בכל מחזור סקר."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Encryption"
 msgstr "הצפנה"
 
@@ -7213,7 +5972,7 @@ msgstr "ספירת כשל"
 msgid "Field that will replace the Email taken from LDAP. (on windows: mail)"
 msgstr "שדה שיחליף את האימייל שנלקח מ- LDAP. (בחלונות: דואר)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) "
 msgstr "שדה שיחליף את השם המלא בעת יצירת משתמש חדש, שנלקח מ- LDAP. (ב- windows: displayname) "
 
@@ -7317,15 +6076,15 @@ msgstr "ביטול נעילה אוטומטי של גרפים"
 msgid "Graphs Per Page"
 msgstr "גרפים לעמוד"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Distinguished Name (DN)"
 msgstr "שם קבוצה ייחודי (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Attribute"
 msgstr "מאפיין חבר בקבוצה"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Type"
 msgstr "סוג חבר בקבוצה"
 
@@ -7521,7 +6280,7 @@ msgstr "אזור הזמן של שרת Kadupul"
 msgid "Kadupul includes support for multiple alternate Language Translation Processors.  If none is selected Kadupul will attempt to use the first one found."
 msgstr "Kadupul כולל תמיכה במספר מעבדי תרגום שפות חלופיות. זה יהיה ברירת המחדל להשתמש בתמיכה המובנית ב-PHP, אך לא כל גרסאות לינוקס כוללות תמיכת שפה מובנית. אם לא נבחר, Kadupul יבחר את הראשון שנמצא."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP CN Settings"
 msgstr "הגדרות LDAP CN"
 
@@ -7533,11 +6292,11 @@ msgstr "מצב ניפוי באגים LDAP"
 msgid "LDAP General Settings"
 msgstr "הגדרות כלליות של LDAP"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Group Settings"
 msgstr "הגדרות קבוצת LDAP"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Specific Search Settings"
 msgstr "הגדרות חיפוש ספציפיות של LDAP"
 
@@ -7705,11 +6464,11 @@ msgstr "מרווח רענון"
 msgid "Minimum Tree Width"
 msgstr "אורך מינימלי"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode"
 msgstr "מצב"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode which cacti will attempt to authenticate against the LDAP server.<blockquote><i>No Searching</i> - No Distinguished Name (DN) searching occurs, just attempt to bind with the provided Distinguished Name (DN) format.<br><br><i>Anonymous Searching</i> - Attempts to search for username against LDAP directory via anonymous binding to locate the user's Distinguished Name (DN).<br><br><i>Specific Searching</i> - Attempts to search for username against LDAP directory via Specific Distinguished Name (DN) and Specific Password for binding to locate the user's Distinguished Name (DN)."
 msgstr "מצב אשר Kadupul ינסה לאמת מול שרת LDAP. <blockquote> <i>אין חיפוש</i> - לא מתבצע חיפוש שם ייחודי (DN), רק לנסות לאגד עם שם (שם מובחן) DN. <br><br> <i>חיפוש אנונימי</i> - ניסיונות לחפש שם משתמש נגד ספריית LDAP דרך מחייב אנונימי כדי לאתר את השם הייחודי של המשתמש (DN). <br><br> <i>חיפוש ספציפי</i> - ניסיונות לחפש שם משתמש נגד ספריית LDAP באמצעות שם ייחודי (DN) ו סיסמא ספציפית עבור מחייב לאתר את שם ייחודי של המשתמש (DN)."
 
@@ -7733,7 +6492,12 @@ msgstr "התראות מובנות"
 msgid "New Window"
 msgstr "בחלון חדש"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php
+msgid "No"
+msgstr "לא"
+
+#: include/global_settings.php
 msgid "No User"
 msgstr "אין משתמש"
 
@@ -7797,7 +6561,7 @@ msgstr "דף רענון"
 msgid "Password History"
 msgstr "היסטוריית סיסמאות"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Password for Specific Searching binding to the LDAP directory."
 msgstr "סיסמה לחיפוש ספציפי המחייב לספריית LDAP."
 
@@ -7854,6 +6618,10 @@ msgid "Poller Commands Timeout"
 msgstr "פסק זמן לפקודות רקע"
 
 #: include/global_settings.php
+msgid "Poller Interval"
+msgstr "מרווח פולר"
+
+#: include/global_settings.php
 msgid "Poller Logging Level for Kadupul Reporting"
 msgstr "רמת רישום ביומן של ה-Poller עבור דיווח Kadupul"
 
@@ -7873,11 +6641,11 @@ msgstr "סוג פולר"
 msgid "Port Number"
 msgstr "מספר נמל"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port SSL"
 msgstr "פורט SSL"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port Standard"
 msgstr "יציאה רגילה"
 
@@ -7913,7 +6681,7 @@ msgstr "פרוטוקול פרטיות (v3)"
 msgid "Prompt user before item deletion."
 msgstr "הצג את המשתמש לפני מחיקת הפריט."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Protocol Version"
 msgstr "גרסת פרוטוקול"
 
@@ -8001,7 +6769,7 @@ msgstr "הקלט כאשר ניתן לגשת לשדות הבקשה מבלי לע�
 msgid "Recovery Count"
 msgstr "ספירת השחזור"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Referrals"
 msgstr "הפניות"
 
@@ -8045,7 +6813,7 @@ msgstr "זמן קצוב לסוכן"
 msgid "Reporting Presets"
 msgstr "דיווחים קבועים מראש"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require Group Membership"
 msgstr "דרוש חברות בקבוצה"
 
@@ -8061,7 +6829,7 @@ msgstr "דרוש מספר"
 msgid "Require Special Character"
 msgstr "דרוש תו מיוחד"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require user to be member of group to authenticate. Group settings must be set for this to work, enabling without proper group settings will cause authentication failure."
 msgstr "דרוש מהמשתמש להיות חבר בקבוצה כדי לאמת. יש להגדיר את הגדרות הקבוצה כך שתפעל, ללא הגדרות קבוצה נאותות יגרום לכשל באימות."
 
@@ -8145,19 +6913,19 @@ msgstr "SSL"
 msgid "Script and Script Server Timeout Value"
 msgstr "ערך פסק זמן של סקריפט ושרת סקריפטים"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Base"
 msgstr "בסיס חיפוש"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Distinguished Name (DN)"
 msgstr "חפש שם ייחודי (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Filter"
 msgstr "מסנן חיפוש"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Password"
 msgstr "חיפוש סיסמה"
 
@@ -8213,7 +6981,7 @@ msgstr "נתיב Sendmail"
 msgid "Server Base URL"
 msgstr "כתובת אתר של שרת בסיס"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Server(s)"
 msgstr "שרת(ים)"
 
@@ -8405,7 +7173,7 @@ msgstr "בדיקת דוא\"ל"
 msgid "Text placed at the bottom center of every Graph."
 msgstr "טקסט ממוקם במרכז התחתון של כל גרף."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "The \"Distinguished Name\" syntax, applicable for both OpenLDAP and Windows AD configurations, offers flexibility in defining user identity. For OpenLDAP, the format follows this structure: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD provides an alternative syntax: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, commonly known as \"userPrincipalName (UPN)\". In this context, \"&lt;username&gt;\" represents the specific username provided during the login prompt. This is particularly pertinent when operating in \"No Searching\" mode, or \"Require Group Membership\" enabled."
 msgstr "תחביר ה-\"Distinguished Name\", המתאים הן לתצורות OpenLDAP והן לתצורות Windows AD, מציע גמישות בהגדרת זהות המשתמש. עבור OpenLDAP, הפורמט פועל לפי מבנה זה: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD מספק תחביר חלופי: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, המוכר בדרך כלל בשם \"userPrincipalName (UPN)\". בהקשר זה, \"&lt;username&gt;\" מייצג את שם המשתמש הספציפי שסופק בעת בקשת ההתחברות. הדבר רלוונטי במיוחד בעת הפעלה במצב \"ללא חיפוש\", או כאשר \"דרוש חברות בקבוצה\" מופעל."
 
@@ -8901,7 +7669,7 @@ msgstr "זהו מיקום השרת שישמש לקישורים לאתר Kadupul.
 msgid "This option will rotate the Kadupul Log periodically."
 msgstr "אפשרות זו תסובב את יומן Kadupul מעת לעת."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "This refers to the specific attribute within the LDAP directory that holds the usernames of group members. It is crucial to ensure that the attribute value aligns with the configuration specified in the \"Distinguished Name\" or that the actual attribute value is searchable using the settings outlined in the \"Distinguished Name\"."
 msgstr "הכוונה לתכונה הספציפית בספריית LDAP המחזיקה בשמות המשתמש של חברי הקבוצה. חשוב לוודא שערך התכונה מתיישר עם התצורה המצוינת ב \"שם הנכבד\" או שערך התכונה בפועל ניתן לחיפוש באמצעות ההגדרות המפורטות ב \"שם הנכבד \"."
 
@@ -9030,7 +7798,7 @@ msgstr "השתמש בתת-תיקייה נפרדת עבור קובצי ה-RRD ש�
 msgid "User Language"
 msgstr "שפת משתמש"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "User Template"
 msgstr "תבנית משתמש"
 
@@ -9170,6 +7938,11 @@ msgstr "אילו חלקים של Kadupul להציג תמונות ממוזערו�
 msgid "Word Wrap"
 msgstr "עטיפת מילה"
 
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/installer.php
+msgid "Yes"
+msgstr "כן"
+
 #: include/global_settings.php
 msgid "snmpbulkwalk Binary Path"
 msgstr "נתיב בינארי"
@@ -9210,6 +7983,10 @@ msgstr "סוג CF"
 msgid "Color Template"
 msgstr "תבנית צבע"
 
+#: lib/api_aggregate.php
+msgid "Graph Configuration"
+msgstr "תצורת גרף"
+
 #: lib/api_aggregate.php lib/html.php
 msgid "Graph Item"
 msgstr "גרף פריט"
@@ -9247,6 +8024,10 @@ msgstr "הגרפים שנבחרו עבור הגרף המצטבר מייצגים 
 msgid "The Graphs chosen for the Aggregate Graph do not use Graph Templates.  Aggregate does not support creating Aggregate Graphs from non-templated graphs."
 msgstr "הגרפים שנבחרו עבור הגרף המצטבר אינם משתמשים בתבניות גרף. צבירה אינה תומכת ביצירת גרפים מצטברים מתרשימים שאינם בתבנית."
 
+#: lib/api_aggregate.php
+msgid "Total"
+msgstr "סה\"כ"
+
 #: lib/api_automation.php
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "צבע גופן כחול מציין שהכלל יחול על האובייקטים הנדונים. אובייקטים אחרים לא יהיו כפופים לכלל."
@@ -9267,7 +8048,7 @@ msgstr "יצירת כלל עץ (התקן)"
 msgid "Create Tree Rule (Graph)"
 msgstr "יצירת כלל עץ (תרשים)"
 
-#: lib/api_automation.php tree.php
+#: lib/api_automation.php
 msgid "Device Description"
 msgstr "תיאור המכשיר"
 
@@ -9302,6 +8083,18 @@ msgstr "שדה"
 #: lib/api_automation.php
 msgid "Graph Match Rule"
 msgstr "כלל התאמה של גרף"
+
+#: lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "שם תבנית גרף"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "כותרת גרף"
+
+#: lib/api_automation.php
+msgid "ID"
+msgstr "מזהה"
 
 #: lib/api_automation.php lib/html_reports.php
 msgid "Item"
@@ -9346,6 +8139,10 @@ msgid "No Graph Creation Criteria"
 msgstr "אין קריטריונים ליצירת גרפים"
 
 #: lib/api_automation.php
+msgid "No Graphs Found"
+msgstr "לא נמצאו גרפים"
+
+#: lib/api_automation.php
 msgid "No Items Found"
 msgstr "לא נמצאו פריטים"
 
@@ -9356,10 +8153,6 @@ msgstr "אין מכשירים תואמים"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "אין קריטריונים ליצירת עץ"
-
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "לא נמצא"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9403,6 +8196,10 @@ msgstr "פריט כלל [פריט כלל חדש עבור %s: %s]"
 msgid "Search Pattern"
 msgstr "תבנית חיפוש"
 
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+msgid "Status"
+msgstr "סטטוס"
+
 #: lib/api_automation.php
 msgid "There are no Objects that match this rule."
 msgstr "אין אובייקטים שמתאימים לכלל זה."
@@ -9410,11 +8207,6 @@ msgstr "אין אובייקטים שמתאימים לכלל זה."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "סוג"
-
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "לא ידוע"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -9511,6 +8303,31 @@ msgstr "זמן פעילות:"
 msgid "New Branch"
 msgstr "סניף חדש"
 
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "alpha"
+msgstr "אלפביתי"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "inherit"
+msgstr "יורש"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "manual"
+msgstr "ידני"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "natural"
+msgstr "טבע"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "numeric"
+msgstr "מספריים"
+
 #: lib/auth.php
 #, php-format
 msgid "%s authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul."
@@ -9560,10 +8377,6 @@ msgid "Device:(Hide Disabled)"
 msgstr "המכשיר מושבת"
 
 #: lib/auth.php
-msgid "Granted"
-msgstr "ניתן"
-
-#: lib/auth.php
 msgid "Granted By: "
 msgstr "הוענק על ידי: "
 
@@ -9580,10 +8393,6 @@ msgstr "גרף:(%s%s)"
 #: lib/auth.php
 msgid "Kadupul Login Failure"
 msgstr "כשל התחברות ל-Kadupul"
-
-#: lib/auth.php
-msgid "Restricted"
-msgstr "מוגבל"
 
 #: lib/auth.php
 msgid "Restricted By: "
@@ -9650,6 +8459,10 @@ msgstr "קדם"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "לחץ על 'המשך' כדי לנקות את קובץ היומן. <br><br><br> הערה: אם יוגדר רישום הן ל- Kadupul והן ל- Syslog, פרטי היומן יישארו ב- Syslog."
 
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
+msgid "Continue"
+msgstr "המשך"
+
 #: lib/clog_webapi.php
 msgid "Debug"
 msgstr "איתור באגים"
@@ -9658,7 +8471,7 @@ msgstr "איתור באגים"
 msgid "Device Up/Down"
 msgstr "התקנים באמצעות"
 
-#: lib/clog_webapi.php tree.php
+#: lib/clog_webapi.php
 msgid "Display"
 msgstr "הצג"
 
@@ -10246,7 +9059,7 @@ msgstr "עקף"
 msgid "Checking Configuration...<br>"
 msgstr "בודק את התצורה ... <br>"
 
-#: lib/functions.php tree.php user_admin.php user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "העתק"
 
@@ -10332,7 +9145,6 @@ msgid "Method: SMTP"
 msgstr "שיטה: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php
 msgid "N/A"
 msgstr "לא זמין"
 
@@ -10448,10 +9260,6 @@ msgstr "רוחב קו"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "התקן מצטבר"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "גרף פגום"
 
 #: lib/graphs.php
 msgid "Not Applicable"
@@ -10668,6 +9476,10 @@ msgstr "בצע פעולה"
 msgid "Failed to find data to copy!"
 msgstr "נכשל הניסיון למצוא נתונים להעתקה!"
 
+#: lib/html.php
+msgid "Filter Settings Saved"
+msgstr "הגדרות סינון נשמרו"
+
 #: lib/html.php lib/spikekill.php
 msgid "Float Range"
 msgstr "טווח Float"
@@ -10801,9 +9613,17 @@ msgstr "ביטוי סיסמאות"
 msgid "Pause"
 msgstr "עצירה"
 
+#: lib/html.php lib/html_reports.php
+msgid "Preview"
+msgstr "תצוגה מקדימה"
+
 #: lib/html.php lib/installer.php
 msgid "Previous"
 msgstr "הקודם"
+
+#: lib/html.php
+msgid "Profile"
+msgstr "פרופיל"
 
 #: lib/html.php
 msgid "Quick"
@@ -10834,10 +9654,18 @@ msgid "Save graph"
 msgstr "שמור תרשים"
 
 #: lib/html.php
+msgid "Select All"
+msgstr "בחר הכל"
+
+#: lib/html.php
+msgid "Select All Rows"
+msgstr "בחר את כל השורות"
+
+#: lib/html.php
 msgid "Shortcuts"
 msgstr "קיצורי דרך"
 
-#: lib/html.php user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "הצג הכל"
 
@@ -11063,10 +9891,6 @@ msgstr "גרף פריטים [תבנית: %s]"
 msgid "Graph [Template: %s]"
 msgstr "גרף [תבנית: %s]"
 
-#: graph_realtime.php lib/html_graph.php
-msgid "Interval"
-msgstr "מרווח"
-
 #: lib/html_graph.php lib/html_tree.php
 msgid "Refresh selected time span"
 msgstr "רענן את טווח הזמן שנבחר"
@@ -11228,6 +10052,10 @@ msgid "Defines the default font size for all text in the report including the Re
 msgstr "מגדיר את גודל הגופן של ברירת המחדל עבור כל הטקסט בדוח, כולל כותרת הדוח."
 
 #: lib/html_reports.php
+msgid "Details"
+msgstr "פרטים"
+
+#: lib/html_reports.php
 #, php-format
 msgid "Details %s"
 msgstr "פרטים %s"
@@ -11341,6 +10169,10 @@ msgstr "פרטי פריט"
 #: lib/html_reports.php
 msgid "Item Type to be added."
 msgstr "סוג פריט שיש להוסיף."
+
+#: lib/html_reports.php
+msgid "Items"
+msgstr "פריטים"
 
 #: lib/html_reports.php
 msgid "Kadupul Report"
@@ -11569,7 +10401,12 @@ msgstr "משתמש"
 msgid "Using CSS"
 msgstr "שימוש ב-CSS"
 
-#: lib/html_reports.php lib/import.php user_admin.php
+#: lib/html_reports.php
+#, php-format
+msgid "[edit: %s]"
+msgstr "[עריכה: %s]"
+
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[חדש]"
 
@@ -11722,6 +10559,10 @@ msgstr "Kadupul תבצע את השינויים הבאים אם התבנית מי
 #: lib/import.php
 msgid "Legacy system input fields and mappings will be checked for repairs only when the template is imported."
 msgstr "שדות קלט ומיפויים של מערכת מדור קודם ייבדקו לצורך תיקונים רק בעת ייבוא התבנית."
+
+#: lib/import.php
+msgid "New"
+msgstr "חדש"
 
 #: lib/import.php
 #, php-format
@@ -13753,6 +12594,10 @@ msgid "Created: %s"
 msgstr "נוצר: %s"
 
 #: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "שגיאה: אין מקור נתונים משויך. בדוק תבנית"
+
+#: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"
 msgstr "שגיאה: ההיתרים נכשלו. בדוק שיטת קלט נתונים"
 
@@ -13765,6 +12610,10 @@ msgstr "הגרף לא נוצר עבור %s עקב נתונים שגויים"
 #, php-format
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "הערה: הגרף לא נוסף עבור שאילתת נתונים %s ואינדקס %s עקב כשל באימות מקור נתונים"
+
+#: lib/user_group_admin.php
+msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
+msgstr "שם הקבוצה המועתק לא יעלה על 20 תווים, כולל הסיומת המספרית."
 
 #: lib/utility.php
 #, php-format
@@ -14511,897 +13360,6 @@ msgstr "נתונים מרוחקים מצב אספן:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "כעת אתה מחובר אל <a href=\"%s\"><b>Kadupul</b></a> . תוכל לבצע את השלבים הבסיסיים האלה כדי להתחיל."
-
-#: tree.php
-msgid "Add Root Branch"
-msgstr "הוסף ענף שורש"
-
-#: tree.php
-msgid "Alphabetic"
-msgstr "סדר לפי א'-ב'"
-
-#: tree.php
-msgid "Available Devices"
-msgstr "התקנים זמינים"
-
-#: tree.php
-msgid "Available Graphs"
-msgstr "גרפים זמינים"
-
-#: tree.php
-msgid "Available Sites"
-msgstr "אתרים זמינים"
-
-#: tree.php
-msgid "Branch Sorting"
-msgstr "מיון סניף"
-
-#: tree.php
-msgid "Cut"
-msgstr "גזור"
-
-#: tree.php
-msgid "Edit"
-msgstr "ערוך"
-
-#: tree.php
-msgid "Edit Tree"
-msgstr "עריכת עץ"
-
-#: tree.php
-msgid "Inherit"
-msgstr "בירושה"
-
-#: tree.php
-msgid "Manual"
-msgstr "ידני"
-
-#: tree.php
-msgid "Natural"
-msgstr "טבע"
-
-#: tree.php
-msgid "New Node"
-msgstr "צומת חדש"
-
-#: tree.php
-msgid "Paste"
-msgstr "הדבק"
-
-#: tree.php
-msgid "Rename"
-msgstr "שינוי שם"
-
-#: tree.php
-msgid "Site Name"
-msgstr "שם אתר"
-
-#: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr ""
-
-#: tree.php
-#, php-format
-msgid "This tree has been locked for Editing on %s by %s."
-msgstr "עץ זה ננעל לעריכה בתאריך %s על ידי %s."
-
-#: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
-msgstr "כדי לערוך עץ זה, עליך לנעול אותו תחילה על-ידי לחיצה על הלחצן ערוך עץ."
-
-#: tree.php
-msgid "To edit the tree, you must first unlock it and then lock it as yourself"
-msgstr "כדי לערוך את העץ, עליך לפתוח אותו תחילה ולאחר מכן לנעול אותו בעצמך"
-
-#: tree.php
-msgid "Tree Items"
-msgstr "פריטי עץ"
-
-#: tree.php
-#, php-format
-msgid "Trees [edit: %s]"
-msgstr "עצים [עריכה: %s]"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "alpha"
-msgstr "אלפביתי"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "inherit"
-msgstr "יורש"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "manual"
-msgstr "ידני"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "natural"
-msgstr "טבע"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "numeric"
-msgstr "מספריים"
-
-#: user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< לפני פחות מחודש"
-
-#: user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< לפני פחות משבוע"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>הערה:</b> מדיניות הגרפים של המערכת היא 'התקן', כלומר על המשתמש להיות בעל גישה לגרף או להתקן כדי לקבל גישה לגרף"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>הערה:</b> מדיניות הגרפים של המערכת היא 'תבנית גרף', כלומר על המשתמש להיות בעל גישה לגרף או לתבנית הגרף כדי לקבל גישה לגרף"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>הערה:</b> מדיניות התרשים של המערכת היא \"מתירנית\" כלומר, על המשתמש להיות בעל גישה לפחות לאחד מהתבניות של גרף, מכשיר או גרף כדי לקבל גישה לגרף"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>הערה:</b> מדיניות התרשים של המערכת היא \"מוגבלת\", כלומר למשתמש יש גישה לגרף או לתבנית גרף ולגרף כדי לקבל גישה לגרף"
-
-#: user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> לפני יותר מחודש"
-
-#: user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> לפני יותר מחודשיים"
-
-#: user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> לפני יותר מ-4 חודשים"
-
-#: user_admin.php user_group_admin.php
-msgid "ALLOW"
-msgstr "לאפשר"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Granted"
-msgstr "כניסה מורשית"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Restricted"
-msgstr "גישה מוגבלת"
-
-#: user_admin.php
-msgid "Assign Membership"
-msgstr "הקצה חברות"
-
-#: user_admin.php
-msgid "Basic"
-msgstr "בסיסי"
-
-#: user_admin.php
-msgid "Batch Copy"
-msgstr "העתק אצווה"
-
-#: user_admin.php user_group_admin.php
-msgid "Bottom Console"
-msgstr "תחתון מסוף"
-
-#: user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "לחץ על 'המשך' כדי להעתיק את המשתמש שנבחר למשתמש חדש למטה."
-
-#: user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "לחץ על 'המשך' כדי למחוק את המשתמשים שנבחרו."
-
-#: user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "לחץ על 'המשך' כדי להשבית את המשתמשים שנבחרו."
-
-#: user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "לחץ על 'המשך' כדי להפעיל את המשתמשים שנבחרו."
-
-#: user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "לחץ על 'המשך' כדי להחליף את הגדרות המשתמש עם התבנית שנבחרה הגדרות משתמש והרשאות. המשתמשים המקוריים שם מלא, סיסמה, תחום ולהפעיל מצב יישמרו, כל השדות האחרים יחלפו על ידי משתמש תבנית."
-
-#: user_admin.php
-msgid "Copy User"
-msgstr "העתק משתמש"
-
-#: user_admin.php user_group_admin.php
-msgid "DENY"
-msgstr "דחה"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Device Policy"
-msgstr "ברירת המחדל של מדיניות המכשיר"
-
-#: user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "ברירת המחדל של מדיניות המכשיר עבור משתמש זה"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "מדיניות גרף ברירת מחדל"
-
-#: user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "מדיניות גרף ברירת המחדל עבור משתמש זה"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "מדיניות תבנית גרף ברירת מחדל"
-
-#: user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "מדיניות תבנית גרף ברירת מחדל עבור משתמש זה"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "מדיניות ברירת מחדל לעץ"
-
-#: user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "מדיניות ברירת מחדל לעץ עבור משתמש זה"
-
-#: user_admin.php
-msgid "Delete User(s)"
-msgstr "מחק משתמשים"
-
-#: user_admin.php user_group_admin.php
-msgid "Deny"
-msgstr "דחה"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Perms"
-msgstr "הרשאות מכשיר"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Policy"
-msgstr "מדיניות מכשיר"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "הרשאות התקנים %s"
-
-#: user_admin.php
-msgid "Disable User(s)"
-msgstr "השבת משתמשים (משתמשים)"
-
-#: user_admin.php
-msgid "Domain"
-msgstr "דומיין"
-
-#: user_admin.php user_group_admin.php
-msgid "Effective Policy"
-msgstr "מדיניות אפקטיבית"
-
-#: user_admin.php
-msgid "Enable User(s)"
-msgstr "הפעלת משתמשים (ים)"
-
-#: user_admin.php user_group_admin.php
-msgid "External Link Permissions"
-msgstr "הרשאות קישור חיצוני"
-
-#: user_admin.php
-msgid "Full Name:"
-msgstr "שם מלא:"
-
-#: user_admin.php user_group_admin.php
-msgid "Grant Access"
-msgstr "הענקת גישה"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "הרשאות גרף %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Perms"
-msgstr "פרמי גרף"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Policy"
-msgstr "מדיניות גרף"
-
-#: user_admin.php
-msgid "Group"
-msgstr "קבוצה"
-
-#: user_admin.php
-msgid "Group Membership"
-msgstr "חברים בקבוצה"
-
-#: user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "חברות בקבוצה %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Groups"
-msgstr "קבוצות"
-
-#: user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP"
-
-#: user_admin.php
-msgid "Last Login"
-msgstr "התחברות אחרונה"
-
-#: user_admin.php user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "הרשאות משתמש"
-
-#: user_admin.php
-msgid "Member"
-msgstr "משתמש"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "לא נמצאו מכשירים תואמים"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "לא נמצאו תבניות גרף תואמות"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "לא נמצאו גרפים תואמים"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "לא נמצאו עצים תואמים"
-
-#: user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "לא נמצאו קבוצות משתמשים תואמות"
-
-#: user_admin.php
-msgid "No Users Found"
-msgstr "לא נמצאו משתמשים"
-
-#: user_admin.php user_group_admin.php
-msgid "Non Member"
-msgstr "לא חבר"
-
-#: user_admin.php user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "הצג חריגים"
-
-#: user_admin.php user_group_admin.php
-msgid "Permissions"
-msgstr "הרשאות"
-
-#: user_admin.php user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "הרשאות Plugin"
-
-#: user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "מדיניות (גרף / מכשיר / תבנית)"
-
-#: user_admin.php
-msgid "Realm:"
-msgstr "תחום:"
-
-#: user_admin.php
-msgid "Remove Membership"
-msgstr "הסר חברות"
-
-#: user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "אפס הגדרות משתמש (ים)"
-
-#: user_admin.php user_group_admin.php
-msgid "Revoke Access"
-msgstr "הפקעת גישה"
-
-#: user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "הגדר סיסמה חדשה כדי להעביר חשבון זה לתחום המקומי."
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "הרשאת תבנית %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Perms"
-msgstr "פרמיית תבנית"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Policy"
-msgstr "מדיניות תבנית"
-
-#: user_admin.php
-msgid "Template User:"
-msgstr "תבנית משתמש:"
-
-#: user_admin.php
-msgid "Template Username:"
-msgstr "שם משתמש:"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Console"
-msgstr "קונסולת למעלה"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Tab"
-msgstr "הכרטיסייה העליונה"
-
-#: user_admin.php user_group_admin.php
-msgid "Total Graphs"
-msgstr "סה\"כ גרפים"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "שם עץ"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "הרשאת עץ %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Perms"
-msgstr "עץ"
-
-#: user_admin.php
-msgid "Unavailable"
-msgstr "לא זמין"
-
-#: user_admin.php user_group_admin.php
-msgid "Update"
-msgstr "עדכון"
-
-#: user_admin.php
-msgid "User ID"
-msgstr "מזהה המשתמש"
-
-#: user_admin.php
-msgid "User Management"
-msgstr "משתמש"
-
-#: user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "ניהול משתמשים %s"
-
-#: user_admin.php user_group_admin.php
-msgid "User Permissions"
-msgstr "הרשאות משתמש"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "הגדרות משתמש %s"
-
-#: user_admin.php
-msgid "User not found."
-msgstr "משתמש לא נמצא."
-
-#: user_admin.php
-msgid "User(s) to update:"
-msgstr "משתמש (ים) לעדכון:"
-
-#: user_admin.php
-msgid "Username:"
-msgstr "שם משתמש:"
-
-#: user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "אינך מורשה למחוק את חשבון ההתחברות הנוכחי"
-
-#: user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "אינך מורשה להשבית את חשבון ההתחברות הנוכחי"
-
-#: user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "אינך מורשה להשבית את חשבון המנהל הראשי"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "אינך מורשה לדרוס את חשבון ההתחברות הנוכחי"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "אינך מורשה לדרוס את חשבון המנהל הראשי"
-
-#: user_domains.php
-msgid "CN FullName"
-msgstr "שם מלא"
-
-#: user_domains.php
-msgid "CN eMail"
-msgstr "CN דואר אלקטרוני"
-
-#: user_domains.php
-msgid "Choose what type of domain this is."
-msgstr "בחר איזה סוג של דומיין זה."
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Click 'Continue' to delete the following User Domain."
-msgid_plural "Click 'Continue' to delete the following User Domains."
-msgstr[0] "לחץ על 'המשך' כדי למחוק את דומיין המשתמשים הבא."
-msgstr[1] "לחץ על 'המשך' כדי למחוק את שני דומייני המשתמשים הבאים."
-msgstr[2] "לחץ על 'המשך' כדי למחוק את דומייני המשתמשים הבאים."
-msgstr[3] "לחץ על 'המשך' כדי למחוק את דומייני המשתמשים הבאים."
-
-#: user_domains.php
-msgid "Click 'Continue' to disable the following User Domain."
-msgid_plural "Click 'Continue' to disable the following User Domains."
-msgstr[0] "לחץ על 'המשך' כדי להשבית את דומיין המשתמשים הבא."
-msgstr[1] "לחץ על 'המשך' כדי להשבית את שני דומייני המשתמשים הבאים."
-msgstr[2] "לחץ על 'המשך' כדי להשבית את דומייני המשתמשים הבאים."
-msgstr[3] "לחץ על 'המשך' כדי להשבית את דומייני המשתמשים הבאים."
-
-#: user_domains.php
-msgid "Click 'Continue' to enable the following User Domain."
-msgstr "לחץ על 'המשך' כדי להפעיל את דומיין המשתמש הבא."
-
-#: user_domains.php
-msgid "Click 'Continue' to make the following User Domain the default one."
-msgstr "לחץ על 'המשך' כדי להפוך את דומיין המשתמש הבא לבעל ברירת המחדל."
-
-#: user_domains.php
-msgid "Delete User Domain"
-msgid_plural "Delete User Domains"
-msgstr[0] "מחק דומיין משתמשים"
-msgstr[1] "מחק דומייני משתמשים"
-msgstr[2] "מחק דומייני משתמשים"
-msgstr[3] "מחק דומייני משתמשים"
-
-#: user_domains.php
-msgid "Disable User Domain"
-msgid_plural "Disable User Domains"
-msgstr[0] "השבת דומיין משתמשים"
-msgstr[1] "השבת דומייני משתמשים"
-msgstr[2] "השבת דומייני משתמשים"
-msgstr[3] "השבת דומייני משתמשים"
-
-#: user_domains.php
-msgid "Domain Name"
-msgstr "שם דומיין"
-
-#: user_domains.php
-msgid "Domain Properties"
-msgstr "מאפייני דומיין"
-
-#: user_domains.php
-msgid "Domain Type"
-msgstr "סוג דומיין"
-
-#: user_domains.php
-msgid "Domains"
-msgstr "שמות מתחם"
-
-#: user_domains.php
-msgid "Effective User"
-msgstr "משתמש יעיל"
-
-#: user_domains.php
-msgid "Enable User Domain"
-msgid_plural "Enable User Domains"
-msgstr[0] "הפעל דומיין משתמשים"
-msgstr[1] "הפעל דומייני משתמשים"
-msgstr[2] "הפעל דומייני משתמשים"
-msgstr[3] "הפעל דומייני משתמשים"
-
-#: user_domains.php
-msgid "Encryption that the server supports. TLS is only supported by Protocol Version 3."
-msgstr "הצפנה שהשרת תומך בה. TLS נתמך רק באמצעות פרוטוקול גירסה 3."
-
-#: user_domains.php
-msgid "Enter a meaningful name for this domain. This will be the name that appears in the Login Realm during login."
-msgstr "הזן שם בעל משמעות עבור דומיין זה. זה יהיה השם שמופיע בשדה ההתחברות במהלך הכניסה."
-
-#: user_domains.php
-msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
-msgstr "שדה שיחליף את האימייל שנלקח מ- LDAP. (בחלונות: דואר) "
-
-#: user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "עבור"
-
-#: user_domains.php
-msgid "If this checkbox is checked, users will be able to log in using this domain."
-msgstr "אם תיבת סימון זו מסומנת, משתמשים יוכלו להתחבר באמצעות דומיין זה."
-
-#: user_domains.php
-msgid "Make Selected Domain Default"
-msgstr "הפוך ברירת מחדל נבחרת לתחום"
-
-#: user_domains.php
-msgid "No User Domains Found"
-msgstr "לא נמצאו דומיינים של משתמשים"
-
-#: user_domains.php
-msgid "None Selected"
-msgstr "לא נבחר"
-
-#: user_domains.php
-msgid "Protocol Version that the server supports."
-msgstr "גרסת פרוטוקול כי השרת תומך."
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""
-
-#: user_domains.php
-msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-msgstr "חפש בסיס לחיפוש במדריך LDAP, כגון <i>\"dc = win2kdomain, dc = local\"</i> או <i>\"ou = people, dc = domain, dc = local\"</i> ."
-
-#: user_domains.php
-msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
-msgstr "מסנן חיפוש לשימוש כדי לאתר את המשתמש בספריית LDAP, כגון עבור Windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> או עבור OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" מוחלף בשם המשתמש שסופק בהנחיית ההתחברות."
-
-#: user_domains.php
-msgid "TCP/UDP port for Non SSL communications."
-msgstr "יציאת TCP / UDP לתקשורת שאינה SSL."
-
-#: user_domains.php
-msgid "TCP/UDP port for SSL communications."
-msgstr "יציאת TCP / UDP עבור תקשורת SSL."
-
-#: user_domains.php
-msgid "The name of the user that Kadupul will use as a template for new user accounts."
-msgstr "שם המשתמש ש- Kadupul ישמש כתבנית עבור חשבונות משתמשים חדשים."
-
-#: user_domains.php
-#, php-format
-msgid "User Domain [edit: %s]"
-msgstr "דומיין משתמש [עריכה: %s]"
-
-#: user_domains.php
-msgid "User Domain [new]"
-msgstr "דומיין משתמש [חדש]"
-
-#: user_domains.php
-msgid "eMail"
-msgstr "אימייל"
-
-#: user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "שם תיאורי יותר עבור קבוצה זו, שיכול לכלול רווחים או תווים מיוחדים."
-
-#: user_group_admin.php
-msgid "Add to Group"
-msgstr "הוסף לקבוצה"
-
-#: user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "אפשר למשתמשים בקבוצה זו לשמור הגדרות משתמש מותאמות אישית"
-
-#: user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "נקה"
-
-#: user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "נקה"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "לחץ על 'המשך' כדי להעתיק את קבוצת המשתמשים הבאה לקבוצת משתמשים חדשה."
-msgstr[1] "לחץ על 'המשך' כדי להעתיק את שתי קבוצות המשתמשים הבאות לקבוצות משתמשים חדשות."
-msgstr[2] "לחץ על 'המשך' כדי להעתיק את קבוצות המשתמשים הבאות לקבוצות משתמשים חדשות."
-msgstr[3] "לחץ על 'המשך' כדי להעתיק את קבוצות המשתמשים הבאות לקבוצות משתמשים חדשות."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "לחץ על 'המשך' כדי למחוק את קבוצת המשתמשים הבאה"
-msgstr[1] "לחץ על 'המשך' כדי למחוק את שתי קבוצות המשתמשים הבאות"
-msgstr[2] "לחץ על 'המשך' כדי למחוק את קבוצות המשתמשים הבאות"
-msgstr[3] "לחץ על 'המשך' כדי למחוק את קבוצות המשתמשים הבאות"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "לחץ על 'המשך' כדי להשבית את קבוצת המשתמשים הבאה."
-msgstr[1] "לחץ על 'המשך' כדי להשבית את שתי קבוצות המשתמשים הבאות."
-msgstr[2] "לחץ על 'המשך' כדי להשבית את קבוצות המשתמשים הבאות."
-msgstr[3] "לחץ על 'המשך' כדי להשבית את קבוצות המשתמשים הבאות."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "לחץ על 'המשך' כדי להפעיל את קבוצת המשתמשים הבאה."
-msgstr[1] "לחץ על 'המשך' כדי להפעיל את שתי קבוצות המשתמשים הבאות."
-msgstr[2] "לחץ על 'המשך' כדי להפעיל את קבוצות המשתמשים הבאות."
-msgstr[3] "לחץ על 'המשך' כדי להפעיל את קבוצות המשתמשים הבאות."
-
-#: user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "העתק קבוצת משתמשים"
-msgstr[1] "העתק קבוצות משתמשים"
-msgstr[2] "העתק קבוצות משתמשים"
-msgstr[3] "העתק קבוצות משתמשים"
-
-#: user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "מדיניות גרף ברירת המחדל עבור קבוצת משתמשים זו"
-
-#: user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "מדיניות תבנית גרף ברירת המחדל עבור קבוצת משתמשים זו"
-
-#: user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "מדיניות ברירת מחדל לעץ עבור קבוצת משתמשים זו"
-
-#: user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "דחה להגדרת המשתמשים"
-
-#: user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "מחק קבוצת משתמשים"
-msgstr[1] "מחק קבוצות משתמשים"
-msgstr[2] "מחק קבוצות משתמשים"
-msgstr[3] "מחק קבוצות משתמשים"
-
-#: user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "השבת קבוצת משתמשים"
-msgstr[1] "השבת קבוצות משתמשים"
-msgstr[2] "השבת קבוצות משתמשים"
-msgstr[3] "השבת קבוצות משתמשים"
-
-#: user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "הפעל קבוצת משתמשים"
-msgstr[1] "הפעל קבוצות משתמשים"
-msgstr[2] "הפעל קבוצות משתמשים"
-msgstr[3] "הפעל קבוצות משתמשים"
-
-#: user_group_admin.php
-msgid "General Group Options"
-msgstr "אפשרויות קבוצה כלליות"
-
-#: user_group_admin.php
-msgid "Graph List Rights"
-msgstr "זכויות רשימת גרפים"
-
-#: user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "זכויות תצוגה מקדימה של גרף"
-
-#: user_group_admin.php
-msgid "Group Description"
-msgstr "תיאור קבוצה"
-
-#: user_group_admin.php
-msgid "Group Member"
-msgstr "חבר קבוצה"
-
-#: user_group_admin.php
-msgid "Group Name"
-msgstr "שם הקבוצה"
-
-#: user_group_admin.php
-msgid "Group Prefix:"
-msgstr "קידומת קבוצתית:"
-
-#: user_group_admin.php
-msgid "Login Name"
-msgstr "שם משתמש"
-
-#: user_group_admin.php
-msgid "Members"
-msgstr "חברים"
-
-#: user_group_admin.php
-msgid "Membership"
-msgstr "מנוי"
-
-#: user_group_admin.php
-msgid "New Group"
-msgstr "קבוצה חדשה"
-
-#: user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "לא נמצאו חברים בקבוצה"
-
-#: user_group_admin.php
-msgid "No User Groups Found"
-msgstr "לא נמצאו קבוצות משתמשים"
-
-#: user_group_admin.php
-msgid "Remove from Group"
-msgstr "הסר מקבוצה"
-
-#: user_group_admin.php
-msgid "Restrict Access"
-msgstr "הגבל גישה"
-
-#: user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "הגדר כאן אפשרויות ספציפיות לחשבון משתמש."
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "האם על המשתמשים בקבוצה זו לגשת לרשימת הגרפים?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "האם על המשתמשים בקבוצה זו לגשת לתצוגה המקדימה של גרף?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "האם על המשתמשים בקבוצה זו לגשת לעץ?"
-
-#: user_group_admin.php
-msgid "Show Members"
-msgstr "הצג חברים"
-
-#: user_group_admin.php
-msgid "Show the Console"
-msgstr "הצג את המסוף"
-
-#: user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "הצג את הדף שהמשתמש הצביע עליו"
-
-#: user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "הצג את מסך גרף ברירת המחדל"
-
-#: user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "קידומת הקבוצה רשאית להכיל רק אותיות, מספרים, רווחים ואת התווים . _ \\ @ -"
-
-#: user_group_admin.php
-msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
-msgstr "שם הקבוצה המועתק לא יעלה על 20 תווים, כולל הסיומת המספרית."
-
-#: user_group_admin.php
-msgid "The name of this Group."
-msgstr "שם קבוצה זו."
-
-#: user_group_admin.php
-msgid "Tree Rights"
-msgstr "זכויות עץ"
-
-#: user_group_admin.php
-msgid "User Group Management"
-msgstr "ניהול קבוצת משתמשים"
-
-#: user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "ניהול קבוצת משתמשים [עריכה: %s]"
-
-#: user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "ניהול קבוצות משתמשים [חדש]"
-
-#: user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "מה לעשות כאשר משתמש ממשתמש זה נכנס למערכת."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

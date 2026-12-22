@@ -1,0 +1,132 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+'Data Sources': 'Sources de données'
+'Add Data Source': 'Add Data Source'
+Site: Site
+Any: "N'importe lequel"
+None: Aucune
+Device: Appareil
+Template: Modèle
+Profile: Profil
+All: Tout
+Status: Statut
+Enabled: Activé
+Disabled: Désactivé
+'Bad Indexes': 'Bad Indexes'
+Orphaned: Orphelin
+Search: Rechercher
+Rows: Lignes
+Go: Aller
+Clear: Effacer
+'No Data Sources Found': 'No Data Sources Found'
+'Data Source Name': 'Nom de la source de données'
+ID: ID
+Graphs: Graphiques
+'Poller Interval': 'Intervalle du collecteur'
+Deletable: Supprimable
+Active: Actif
+'Template Name': 'Nom du modèle'
+Select: Sélectionner
+'Select %name%': 'Sélectionner %name%'
+Delete: Supprimer
+'Change Device': 'Change Device'
+'Reapply Suggested Names': 'Reapply Suggested Names'
+Enable: Activer
+Disable: Désactiver
+'Confirm Data Source Action': 'Confirm Data Source Action'
+'Back to Data Sources': 'Back to Data Sources'
+'Delete Data Sources': 'Delete Data Sources'
+'Enable Data Sources': 'Enable Data Sources'
+'Disable Data Sources': 'Disable Data Sources'
+'Dependent Graphs': 'Dependent Graphs'
+Continue: Continuer
+Cancel: Annuler
+'Data Template Selection [edit: %name%]': 'Data Template Selection [edit: %name%]'
+'Data Template Selection [new]': 'Data Template Selection [new]'
+'Record Updated': 'Record Updated'
+'No changes were necessary.': 'No changes were necessary.'
+'Data Source Links': 'Data Source Links'
+"Edit Graph: '%name%'.": "Edit Graph: '%name%'."
+'Edit Device.': 'Edit Device.'
+'Edit Data Template.': 'Edit Data Template.'
+'Data Source Items': 'Data Source Items'
+'Delete Item': 'Delete Item'
+'New Data Source Item': 'New Data Source Item'
+'Data Template Selection': 'Data Template Selection'
+'Data Source Item [%name%]': 'Data Source Item [%name%]'
+'Custom Data': 'Custom Data'
+'Leave blank to keep the stored credential.': 'Leave blank to keep the stored credential.'
+'(From Device: %host%)': '(From Device: %host%)'
+'(From Data Template)': '(From Data Template)'
+'Data Source Debug': 'Data Source Debug'
+'Data Source Info': 'Data Source Info'
+Previous: Précédent
+Next: Suivant
+'Select up to %count% rows at a time.': 'Sélectionnez jusqu’à %count% lignes à la fois.'
+'Access denied.': 'Accès refusé.'
+'Invalid Data Source selection.': 'Invalid Data Source selection.'
+'Unexpected fields were submitted.': 'Des champs inattendus ont été soumis.'
+'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'Unable to load Data Sources. Reload before retrying.': 'Unable to load Data Sources. Reload before retrying.'
+'One or more selected Data Sources no longer exist.': 'One or more selected Data Sources no longer exist.'
+'One or more selected Data Sources changed since you opened this page. Reload before retrying.': 'One or more selected Data Sources changed since you opened this page. Reload before retrying.'
+'Invalid list filters.': 'Filtres de liste invalides.'
+'Invalid Data Source request.': 'Invalid Data Source request.'
+'Save outcome is uncertain. Reload before retrying.': 'Le résultat de l’enregistrement est incertain. Rechargez la page avant de réessayer.'
+'Data Source not found.': 'Data Source not found.'
+'The Data Source changed since you opened this page. Reload before retrying.': 'The Data Source changed since you opened this page. Reload before retrying.'
+'Unable to load the Graph Template. Reload before retrying.': 'Impossible de charger le modèle de graphique. Rechargez la page avant de réessayer.'
+'Invalid Graph Template item request.': 'Requête d’élément de modèle de graphique non valide.'
+'This Data Source form has expired. Open Data Sources again and use the editor.': 'This Data Source form has expired. Open Data Sources again and use the editor.'
+'Invalid Data Source link.': 'Invalid Data Source link.'
+'Open Data Sources and use their current forms.': 'Open Data Sources and use their current forms.'
+'Invalid command.': 'Commande non valide.'
+'Data Source item not found.': 'Data Source item not found.'
+'Select a valid Data Template.': 'Select a valid Data Template.'
+'Enter a Data Source name.': 'Enter a Data Source name.'
+'Enter an allowed Data Source RRD path.': 'Enter an allowed Data Source RRD path.'
+'Enter a positive integer step.': 'Enter a positive integer step.'
+'Select a valid Data Source Profile.': 'Select a valid Data Source Profile.'
+'Enter a valid internal Data Source name (1-19 characters).': 'Enter a valid internal Data Source name (1-19 characters).'
+'Enter a valid minimum value.': 'Enter a valid minimum value.'
+'Enter a valid maximum value.': 'Enter a valid maximum value.'
+'The maximum value must be greater than the minimum value.': 'The maximum value must be greater than the minimum value.'
+'Enter a positive integer heartbeat.': 'Enter a positive integer heartbeat.'
+'Data Source changed.': 'Data Source changed.'
+'Invalid Data Source item.': 'Invalid Data Source item.'
+'This custom input field cannot be empty.': 'This custom input field cannot be empty.'
+'Custom input value does not match the required pattern.': 'Custom input value does not match the required pattern.'
+'Templated Data Sources inherit items from their Data Template.': 'Templated Data Sources inherit items from their Data Template.'
+'A Data Source must retain at least one Data Source item.': 'A Data Source must retain at least one Data Source item.'
+'One or more selected Data Sources changed.': 'One or more selected Data Sources changed.'
+'Invalid deletion mode.': 'Invalid deletion mode.'
+'Unsupported Data Source action.': 'Unsupported Data Source action.'
+'Selected Data Template': 'Selected Data Template'
+Name: Nom
+data_source_path: data_source_path
+'Data Source Path': 'Data Source Path'
+data_input_id: data_input_id
+'Data Input Method': 'Méthode d’entrée de données'
+data_source_profile_id: data_source_profile_id
+'Data Source Profile': 'Profil des sources de données'
+rrd_step: rrd_step
+Step: Step
+active: 'En service'
+'Data Source Active': 'Data Source Active'
+'Internal Data Source Name': 'Internal Data Source Name'
+rrd_minimum: rrd_minimum
+'Minimum Value ("U" for No Minimum)': 'Minimum Value ("U" for No Minimum)'
+rrd_maximum: rrd_maximum
+'Maximum Value ("U" for No Maximum)': 'Maximum Value ("U" for No Maximum)'
+data_source_type_id: data_source_type_id
+'Data Source Type': 'Type de source de données'
+rrd_heartbeat: rrd_heartbeat
+Heartbeat: 'Signal de présence'
+data_input_field_id: data_input_field_id
+'Output Field': 'Output Field'
+'New Device': 'Nouvel appareil'
+'Enter a Data Source Name.': 'Enter a Data Source Name.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid RRD limit or U.': 'Enter a valid RRD limit or U.'
+'Enter single-line text.': 'Saisissez un texte sur une seule ligne.'
+'Enter at most %count% characters.': 'Saisissez au plus %count% caractères.'

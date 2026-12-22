@@ -24,6 +24,20 @@ final readonly class DbalGraphTemplateInputCatalog implements GraphTemplateInput
         private Connection $database,
     ) {}
 
+    public function dataSources(int $templateId, int $taskItemId): array
+    {
+        $rows = $this->database->fetchAllAssociative('SELECT r.id, t.name AS template, r.data_source_name AS source
+            FROM data_template_rrd r INNER JOIN data_template t ON t.id = r.data_template_id
+            WHERE r.local_data_id = 0 AND (r.data_template_id = ? OR r.id = ?)
+            ORDER BY t.name, r.data_source_name, r.id', [$templateId, $taskItemId]);
+
+        return array_map(static fn(array $row): array => [
+            'id' => self::int($row['id']),
+            'template' => self::text($row['template']),
+            'source' => self::text($row['source']),
+        ], $rows);
+    }
+
     public function templateName(int $templateId): ?string
     {
         $name = $this->database->fetchOne('SELECT name FROM graph_templates WHERE id = ?', [$templateId]);

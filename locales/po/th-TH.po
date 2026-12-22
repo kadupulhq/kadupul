@@ -41,433 +41,6 @@ msgstr "สัญญาอนุญาต"
 msgid "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
 msgstr "โปรแกรมนี้เผยแพร่ด้วยความหวังว่าจะเป็นประโยชน์ แต่ไม่มีการรับประกันใดๆ ทั้งสิ้น รวมถึงไม่มีการรับประกันโดยนัยถึงความสามารถในการจำหน่ายหรือความเหมาะสมสำหรับวัตถุประสงค์เฉพาะ ดูรายละเอียดเพิ่มเติมได้ในสัญญาอนุญาตสาธารณะทั่วไปของกนู (GNU General Public License)"
 
-#: aggregate_graphs.php
-msgid " [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr " [ ใช้รายการกราฟแบบกำหนดเอง - ล้างเพื่อรีเซ็ต ]"
-
-#: aggregate_graphs.php graphs.php
-msgid "Add Graphs to Report"
-msgstr "เพิ่มกราฟไปยังรายงาน"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Graph %s"
-msgstr "กราฟรวม (Aggregate Graph) %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph Accessed does not Exist"
-msgstr "ไม่มี Aggregate Graph ที่เข้าถึงอยู่"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph does not Exist"
-msgstr "ไม่มี Aggregate Graph อยู่"
-
-#: aggregate_graphs.php include/global_arrays.php
-msgid "Aggregate Graphs"
-msgstr "กราฟรวม"
-
-#: aggregate_graphs.php
-msgid "Aggregate Name:"
-msgstr "ชื่อ Aggregate:"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Preview %s"
-msgstr "ตัวอย่าง Aggregate %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Preview Does Not Exist"
-msgstr "ไม่มีตัวอย่าง Aggregate อยู่"
-
-#: aggregate_graphs.php graphs.php
-msgid "Aggregate Template"
-msgstr "เทมเพลตกราฟรวม"
-
-#: aggregate_graphs.php
-msgid "Aggregate Template:"
-msgstr "Aggregate Template:"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Graph regeneration could not be confirmed; review the settings before retrying."
-msgstr "การสร้าง Aggregate Graph ใหม่ล้มเหลว ไม่สามารถยืนยันการสร้างกราฟใหม่ได้ โปรดตรวจสอบการตั้งค่าก่อนลองใหม่อีกครั้ง"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Other graph settings may already have been saved; review them before retrying."
-msgstr "การสร้าง Aggregate Graph ใหม่ล้มเหลว การตั้งค่ากราฟอื่นอาจถูกบันทึกไปแล้ว โปรดตรวจสอบก่อนลองใหม่อีกครั้ง"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
-msgstr "ไม่สามารถยืนยันการตั้งค่า Aggregate Graph ได้ การตั้งค่าอื่นอาจถูกบันทึกไปแล้ว โปรดตรวจสอบก่อนลองใหม่อีกครั้ง"
-
-#: aggregate_graphs.php
-msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
-msgstr "ไม่สามารถบันทึกรายการ Aggregate ได้ การตั้งค่ากราฟอื่นอาจถูกบันทึกไปแล้ว โปรดตรวจสอบก่อนลองใหม่อีกครั้ง"
-
-#: aggregate_graphs.php graph_view.php graphs.php
-msgid "Align"
-msgstr "จัดแนว"
-
-#: aggregate_graphs.php graphs.php
-msgid "All Items"
-msgstr "รายการทั้งหมด"
-
-#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
-#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Any"
-msgstr "ใดๆ"
-
-#: aggregate_graphs.php
-msgid "Associate Graph(s)"
-msgstr "เชื่อมโยงกราฟ"
-
-#: aggregate_graphs.php
-msgid "Associate with Aggregate"
-msgstr "เชื่อมโยงกับ Aggregate"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
-msgid "Cancel"
-msgstr "ยกเลิก"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php user_domains.php
-msgid "Clear"
-msgstr "ล้าง"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Clear Filters"
-msgstr "ล้างตัวกรอง"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' and the following Aggregate Graph(s) will be migrated to use the Aggregate Template that you choose below."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อย้าย Aggregate Graph ต่อไปนี้ไปใช้ Aggregate Template ที่คุณเลือกด้านล่าง"
-
-#: aggregate_graphs.php graphs.php
-msgid "Click 'Continue' to add the selected Graphs to the Report below."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อเพิ่มกราฟที่เลือกไปยังรายงานด้านล่าง"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to associate the following Graph(s) with the Aggregate Graph."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อเชื่อมโยงกราฟต่อไปนี้กับ Aggregate Graph"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to combine the following Aggregate Graph(s) into a single Aggregate Graph."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อรวม Aggregate Graph ต่อไปนี้ให้เป็น Aggregate Graph เดียว"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to convert the following Aggregate Graph(s) into a normal Graph."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อแปลง Aggregate Graph ต่อไปนี้ให้เป็นกราฟปกติ"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อลบ Aggregate Graph ต่อไปนี้"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to disassociate the following Graph(s) from the Aggregate."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อยกเลิกการเชื่อมโยงกราฟต่อไปนี้ออกจาก Aggregate"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อวาง Aggregate Graph ต่อไปนี้ไว้ใต้ Tree Branch"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Continue"
-msgstr "ดำเนินการต่อ"
-
-#: aggregate_graphs.php
-msgid "Convert to Normal Graph"
-msgstr "แปลงเป็นกราฟปกติ"
-
-#: aggregate_graphs.php
-msgid "Convert to normal Graph(s)"
-msgstr "แปลงเป็นกราฟปกติ"
-
-#: aggregate_graphs.php
-msgid "Create New Aggregate from Aggregates"
-msgstr "สร้าง Aggregate ใหม่จาก Aggregates"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Default"
-msgstr "ค่าเริ่มต้น"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Delete"
-msgstr "ลบ"
-
-#: aggregate_graphs.php graphs.php
-msgid "Delete Graph(s)"
-msgstr "ลบกราฟ"
-
-#: aggregate_graphs.php
-msgid "Destination Branch:"
-msgstr "สาขาปลายทาง:"
-
-#: aggregate_graphs.php lib/html_reports.php
-msgid "Details"
-msgstr "รายละเอียด"
-
-#: aggregate_graphs.php
-msgid "Dis-Associate Graph(s)"
-msgstr "ยกเลิกการเชื่อมโยงกราฟ"
-
-#: aggregate_graphs.php
-msgid "Disassociate with Aggregate"
-msgstr "ยกเลิกการเชื่อมโยงกับ Aggregate"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php
-msgid "Go"
-msgstr "ไป"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Graph Configuration"
-msgstr "การกำหนดค่ากราฟ"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Title"
-msgstr "ชื่อเรื่องกราฟ"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graphs"
-msgstr "กราฟ"
-
-#: aggregate_graphs.php
-msgid "Hide Item Details"
-msgstr "ซ่อนรายละเอียดรายการ"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php user_admin.php user_group_admin.php
-msgid "ID"
-msgstr "รหัส (ID)"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, first create an Aggregate Template for the Graph Template '%s'."
-msgstr "เพื่อย้าย Aggregate Graphs ด้านล่างไปยัง Aggregate ที่อิงตามเทมเพลต ให้สร้าง Aggregate Template สำหรับ Graph Template '%s' ก่อน"
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
-msgstr "เพื่อย้าย Aggregate Graphs ด้านล่างไปยัง Aggregate ที่อิงตามเทมเพลต กราฟเหล่านั้นต้องใช้ Graph Template เพียงตัวเดียวเท่านั้น โปรดกด 'ย้อนกลับ (Return)' แล้วเลือกเฉพาะ Aggregate Graph ที่ใช้ Graph Template เดียวกัน"
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to use an Aggregate Template, one must already exist.  Please press 'Return' and then first create your Aggregate Template before retrying."
-msgstr "เพื่อย้าย Aggregate Graphs ด้านล่างไปใช้ Aggregate Template จะต้องมีเทมเพลตอยู่แล้วก่อน โปรดกด 'ย้อนกลับ (Return)' แล้วสร้าง Aggregate Template ของคุณก่อนลองใหม่อีกครั้ง"
-
-#: aggregate_graphs.php
-msgid "Included in Aggregate"
-msgstr "รวมอยู่ใน Aggregate"
-
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php
-msgid "Items"
-msgstr "รายการ"
-
-#: aggregate_graphs.php
-msgid "Matching Graphs"
-msgstr "กราฟที่ตรงกัน"
-
-#: aggregate_graphs.php
-msgid "Migrate Aggregate to use a Template"
-msgstr "ย้าย Aggregate ไปใช้เทมเพลต"
-
-#: aggregate_graphs.php
-msgid "New Aggregate"
-msgstr "Aggregate ใหม่"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
-msgid "No"
-msgstr "ไม่"
-
-#: aggregate_graphs.php
-msgid "No Aggregate Graphs Found"
-msgstr "ไม่พบ Aggregate Graphs"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php
-msgid "No Graphs Found"
-msgstr "ไม่พบกราฟ"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php graph_templates_items.php graphs.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "ไม่มี"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "Not Checked"
-msgstr "ไม่ได้ตรวจสอบ"
-
-#: aggregate_graphs.php
-msgid "Part of Aggregate"
-msgstr "ส่วนหนึ่งของกราฟรวม"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graph(s) on Tree"
-msgstr "วางกราฟลงใน Tree"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graphs on Report"
-msgstr "วางกราฟลงในรายงาน"
-
-#: aggregate_graphs.php graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "วางลงใน Tree (%s)"
-
-#: aggregate_graphs.php
-msgid "Please press 'Return' to continue."
-msgstr "โปรดกด 'ย้อนกลับ' เพื่อดำเนินการต่อ"
-
-#: aggregate_graphs.php graphs.php
-msgid "Prefix Replacement Values"
-msgstr "ค่าแทนที่คำนำหน้า"
-
-#: aggregate_graphs.php lib/html.php lib/html_reports.php
-msgid "Preview"
-msgstr "แสดงตัวอย่าง"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Command:"
-msgstr "คำสั่ง RRDtool:"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Says:"
-msgstr "RRDtool แจ้งว่า:"
-
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
-msgid "Report Name"
-msgstr "ชื่อรายงาน"
-
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php graphs.php
-#: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php templates/platform/permission_denied.html.twig
-msgid "Return"
-msgstr "ย้อนกลับ"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Search"
-msgstr "ค้นหา"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Set/Refresh Filters"
-msgstr "ตั้งค่า/รีเฟรชตัวกรอง"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-msgid "Show"
-msgstr "แสดง"
-
-#: aggregate_graphs.php
-msgid "Show Item Details"
-msgstr "แสดงรายละเอียดรายการ"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/spikekill.php
-msgid "Size"
-msgstr "ขนาด"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Template"
-msgstr "เทมเพลต"
-
-#: aggregate_graphs.php
-msgid "The Aggregate Template that this Aggregate Graph is based upon"
-msgstr "เทมเพลตกราฟรวมที่กราฟรวมนี้อ้างอิงถึง"
-
-#: aggregate_graphs.php
-msgid "The internal database identifier for this object"
-msgstr "ตัวระบุฐานข้อมูลภายในสำหรับออบเจ็กต์นี้"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs do not appear to have any matching Aggregate Templates."
-msgstr "กราฟรวมที่เลือกดูเหมือนจะไม่มีเทมเพลตกราฟรวมที่ตรงกัน"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs represent elements from more than one Graph Template."
-msgstr "กราฟรวมที่เลือกแสดงองค์ประกอบจากเทมเพลตกราฟมากกว่าหนึ่งรายการ"
-
-#: aggregate_graphs.php
-msgid "The title for the Aggregate Graphs"
-msgstr "ชื่อเรื่องสำหรับกราฟรวม"
-
-#: aggregate_graphs.php
-msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
-msgstr "ขณะนี้ยังไม่มีเทมเพลตกราฟรวมที่กำหนดไว้สำหรับกราฟรวมรุ่นเก่าที่เลือก"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/html_reports.php
-msgid "Timespan"
-msgstr "ช่วงเวลา"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Total"
-msgstr "รวมทั้งหมด"
-
-#: aggregate_graphs.php
-msgid "Turn Off Graph Debug Mode"
-msgstr "ปิดโหมดดีบักกราฟ"
-
-#: aggregate_graphs.php
-msgid "Turn On Graph Debug Mode"
-msgstr "เปิดโหมดดีบักกราฟ"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Yes"
-msgstr "ใช่"
-
-#: aggregate_graphs.php graphs.php
-msgid "You currently have no reports defined."
-msgstr "ขณะนี้คุณยังไม่มีรายงานที่กำหนดไว้"
-
-#: aggregate_graphs.php graphs.php
-msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
-msgstr "คุณสามารถใช้ค่าแทนที่เหล่านี้สำหรับคำนำหน้าในกราฟรวม"
-
-#: aggregate_graphs.php data_sources.php lib/html_reports.php user_admin.php
-#, php-format
-msgid "[edit: %s]"
-msgstr "[แก้ไข: %s]"
-
 #: auth_changepassword.php
 #, php-format
 msgid "Cannot be reused for %d password changes"
@@ -511,11 +84,11 @@ msgstr "ต้องมีทั้งตัวพิมพ์ใหญ่แล
 msgid "New password"
 msgstr "รหัสผ่านใหม่"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "รหัสผ่านสั้นเกินไป"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "การตรวจสอบความถูกต้องของรหัสผ่านผ่านแล้ว"
 
@@ -523,11 +96,11 @@ msgstr "การตรวจสอบความถูกต้องของ
 msgid "Password requirements include:"
 msgstr "ข้อกำหนดรหัสผ่านประกอบด้วย:"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "รหัสผ่านตรงกัน"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "รหัสผ่านไม่ตรงกัน"
 
@@ -539,8 +112,14 @@ msgstr "โปรดป้อนรหัสผ่านปัจจุบัน
 msgid "Please enter your new Kadupul password."
 msgstr "โปรดป้อนรหัสผ่าน Kadupul ใหม่ของคุณ"
 
-#: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
+#: auth_changepassword.php include/auth.php lib/api_aggregate.php
+#: lib/html_form.php lib/html_reports.php
+#: templates/platform/permission_denied.html.twig
+msgid "Return"
+msgstr "ย้อนกลับ"
+
+#: auth_changepassword.php lib/html_form.php lib/html_graph.php
+#: lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "บันทึก"
 
@@ -558,7 +137,7 @@ msgstr "ชื่อผู้ใช้"
 msgid "Version %s | %s"
 msgstr "เวอร์ชัน %s | %s"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "คุณไม่สามารถใช้รหัสผ่านที่เคยป้อนไว้ก่อนหน้านี้ได้!"
 
@@ -609,7 +188,7 @@ msgstr "ให้ฉันลงชื่อเข้าใช้อยู่เ
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "ในเครื่อง (Local)"
 
@@ -625,7 +204,7 @@ msgstr "เข้าสู่ระบบ Kadupul"
 msgid "Password"
 msgstr "รหัสผ่าน"
 
-#: auth_login.php user_admin.php user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Realm"
 
@@ -645,228 +224,165 @@ msgstr "ผู้ใช้ผ่านการยืนยันตัวตน
 msgid "You do not have access to any area of Kadupul.  Contact your administrator."
 msgstr "คุณไม่มีสิทธิ์เข้าถึงพื้นที่ใดๆ ของ Kadupul โปรดติดต่อผู้ดูแลระบบของคุณ"
 
-#: auth_profile.php include/global_form.php
-msgid "A more descriptive name for this user, that can include spaces or special characters."
-msgstr "ชื่อที่อธิบายรายละเอียดเพิ่มเติมสำหรับผู้ใช้นี้ ซึ่งสามารถมีช่องว่างหรืออักขระพิเศษได้"
-
-#: auth_profile.php
-msgid "All your login sessions have been cleared."
-msgstr "ล้างเซสชันการเข้าสู่ระบบทั้งหมดของคุณแล้ว"
-
-#: auth_profile.php
-msgid "An Email Address you can be reached at."
-msgstr "ที่อยู่อีเมลที่สามารถติดต่อคุณได้"
-
-#: auth_profile.php
-msgid "Clear Private Data"
-msgstr "ล้างข้อมูลส่วนตัว"
-
-#: auth_profile.php
-msgid "Clear Private Data including Column sizing."
-msgstr "ล้างข้อมูลส่วนตัวรวมถึงการปรับขนาดคอลัมน์"
-
-#: auth_profile.php
-msgid "Clear User Settings"
-msgstr "ล้างการตั้งค่าผู้ใช้"
-
-#: auth_profile.php
-msgid "Clear all your Login Session Tokens."
-msgstr "ล้างโทเคนเซสชันการเข้าสู่ระบบทั้งหมดของคุณ"
-
-#: auth_profile.php include/global_form.php
-msgid "Email Address"
-msgstr "ที่อยู่อีเมล"
-
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Full Name"
-msgstr "ชื่อเต็ม"
-
-#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
-#: user_group_admin.php
+#: bin/legacy-account-profile.php include/global_settings.php lib/html.php
 msgid "General"
 msgstr "ทั่วไป"
 
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "มุมมองรายการ"
 
-#: auth_profile.php
-msgid "Logout Everywhere"
-msgstr "ออกจากระบบทุกที่"
-
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
 msgstr "มุมมองแสดงตัวอย่าง"
 
-#: auth_profile.php
-msgid "Private Data Cleared"
-msgstr "ล้างข้อมูลส่วนตัวแล้ว"
-
-#: auth_profile.php
-msgid "Reset"
-msgstr "รีเซ็ต"
-
-#: auth_profile.php
-msgid "Return all User Settings to Default values."
-msgstr "คืนค่าการตั้งค่าผู้ใช้ทั้งหมดเป็นค่าเริ่มต้น"
-
-#: auth_profile.php include/global_form.php
-msgid "The login name for this user."
-msgstr "ชื่อเข้าสู่ระบบสำหรับผู้ใช้นี้"
-
-#: auth_profile.php include/global_arrays.php include/global_settings.php
-#: lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php
+#: include/global_settings.php lib/html.php
 msgid "Tree View"
 msgstr "มุมมอง Tree"
 
-#: auth_profile.php
-msgid "User Account Details"
-msgstr "รายละเอียดบัญชีผู้ใช้"
-
-#: auth_profile.php include/global_form.php user_admin.php
-msgid "User Name"
-msgstr "ชื่อผู้ใช้"
-
-#: auth_profile.php
-msgid "User Sessions Cleared"
-msgstr "ล้างเซสชันผู้ใช้แล้ว"
-
-#: auth_profile.php user_admin.php user_group_admin.php
-msgid "User Settings"
-msgstr "การตั้งค่าผู้ใช้"
-
-#: auth_profile.php
-msgid "Your Private Data has been cleared."
-msgstr "ข้อมูลส่วนตัวของคุณถูกล้างแล้ว"
-
-#: automation_graph_rules.php
-msgid "An attempt was made to perform a SQL injection in Graph automation"
-msgstr "มีความพยายามทำการโจมตี SQL injection ในระบบอัตโนมัติของกราฟ"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Are You Sure?"
-msgstr "คุณแน่ใจหรือไม่?"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Are you sure you want to delete the Rule '%s'?"
-msgstr "คุณแน่ใจหรือไม่ว่าต้องการลบกฎ '%s'?"
+msgid "%d Minutes"
+msgstr "%d นาที"
 
-#: automation_graph_rules.php graphs.php include/global_arrays.php
-#: include/global_form.php
-msgid "Data Query"
-msgstr "คิวรีข้อมูล"
-
-#: automation_graph_rules.php
-msgid "Device Selection Criteria"
-msgstr "เกณฑ์การเลือกอุปกรณ์"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Don't Show"
-msgstr "ไม่ต้องแสดง"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Edit Rule Settings"
-msgstr "แก้ไขการตั้งค่ากฎ"
-
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enabled"
-msgstr "เปิดใช้งาน"
-
-#: automation_graph_rules.php
-msgid "Graph Creation Criteria"
-msgstr "เกณฑ์การสร้างกราฟ"
-
-#: automation_graph_rules.php include/global_form.php
-msgid "Graph Type"
-msgstr "ประเภทกราฟ"
-
-#: automation_graph_rules.php
-msgid "Matching Devices."
-msgstr "อุปกรณ์ที่ตรงกัน"
-
-#: automation_graph_rules.php
-msgid "Matching Objects."
-msgstr "อ็อบเจกต์ที่ตรงกัน"
-
-#: automation_graph_rules.php
-msgid "Rule Details."
-msgstr "รายละเอียดกฎ"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Rule Selection [edit: %s]"
-msgstr "การเลือกกฎ [แก้ไข: %s]"
+msgid "%d Seconds"
+msgstr "%d วินาที"
 
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Rule not found."
-msgstr "ไม่พบกฎ"
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
+msgid "1 Minute"
+msgstr "1 นาที"
 
-#: automation_graph_rules.php
-msgid "This Graph Rule form has expired. Open the rule again and use its current form."
-msgstr "ฟอร์มกฎกราฟนี้หมดอายุแล้ว เปิดกฎอีกครั้งและใช้ฟอร์มปัจจุบัน"
+#: bin/legacy-data-source-editor.php
+msgid "Damaged Data Source Name"
+msgstr "ชื่อ Data Source เสียหาย"
 
-#: automation_tree_rules.php
-msgid "An attempt was made to perform a SQL injection in Tree automation"
-msgstr "มีความพยายามทำการโจมตี SQL injection ในระบบอัตโนมัติของ Tree"
-
-#: automation_tree_rules.php
+#: bin/legacy-data-source-editor.php
 #, php-format
-msgid "Are you sure you want to DELETE the Rule '%s'?"
-msgstr "คุณแน่ใจหรือไม่ว่าต้องการลบกฎ '%s'?"
+msgid "Data Sources [ %s ]"
+msgstr "Data Sources [ %s ]"
 
-#: automation_tree_rules.php
-msgid "Created Trees"
-msgstr "Trees ที่สร้างขึ้น"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ All Devices ]"
+msgstr "Data Sources [ อุปกรณ์ทั้งหมด ]"
 
-#: automation_tree_rules.php
-msgid "Eligible Objects"
-msgstr "อ็อบเจกต์ที่มีสิทธิ์"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ Non Device Based ]"
+msgstr "Data Sources [ ไม่ได้อิงกับอุปกรณ์ ]"
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Graph Grouping Style"
-msgstr "รูปแบบการจัดกลุ่มกราฟ"
+#: bin/legacy-data-source-editor.php
+msgid "Delete Graph Items referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php
-msgid "Invalid Field Name specified for Tree Rule Item."
-msgstr "ระบุชื่อฟิลด์สำหรับรายการกฎ Tree ไม่ถูกต้อง"
+#: bin/legacy-data-source-editor.php
+msgid "Delete all Graphs referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Leaf Item Type"
-msgstr "ประเภทรายการปลายทาง (Leaf)"
+#: bin/legacy-data-source-editor.php include/global_form.php
+msgid "External"
+msgstr "ภายนอก"
 
-#: automation_tree_rules.php
-msgid "Object Selection Criteria"
-msgstr "เกณฑ์การเลือกออบเจ็กต์"
+#: bin/legacy-data-source-editor.php
+msgid "Leave dependent Graphs untouched."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Optional: Sub-Tree Item"
-msgstr "ทางเลือก: รายการโครงสร้างต้นไม้ย่อย"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "ไม่มี"
 
-#: automation_tree_rules.php
-msgid "This Tree Rule form has expired. Open the rule again and use its current form."
-msgstr "ฟอร์มกฎ Tree นี้หมดอายุแล้ว เปิดกฎอีกครั้งและใช้ฟอร์มปัจจุบัน"
-
-#: automation_tree_rules.php include/global_arrays.php include/global_form.php
-msgid "Tree"
-msgstr "โครงสร้างต้นไม้"
-
-#: automation_tree_rules.php
-msgid "Tree Creation Criteria"
-msgstr "เกณฑ์การสร้าง Tree"
-
-#: automation_tree_rules.php
-#, php-format
-msgid "Tree Rule Selection [edit: %s]"
-msgstr "การเลือกกฎ Tree [แก้ไข: %s]"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
+msgid "Not Selected"
+msgstr "ไม่ได้เลือก"
 
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "เพิ่มด้วยตนเองผ่านอินเทอร์เฟซการทำงานอัตโนมัติของอุปกรณ์"
+
+#: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php
+msgid "All"
+msgstr "ทั้งหมด"
+
+#: bin/legacy-graph-create.php include/global_settings.php
+msgid "Graph Template Based"
+msgstr "อิงตาม Graph Template"
+
+#: bin/legacy-graph-create.php
+msgid "New Graphs for None Host Type"
+msgstr "กราฟใหม่สำหรับประเภทโฮสต์ None"
+
+#: bin/legacy-graph-create.php
+#, php-format
+msgid "New Graphs for [ %s ] (%s %s)"
+msgstr "กราฟใหม่สำหรับ [ %s ] (%s %s)"
+
+#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
+#: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
+msgid "Any"
+msgstr "ใดๆ"
+
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "กราฟเสียหาย"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php
+msgid "Data Query"
+msgstr "คิวรีข้อมูล"
+
+#: bin/legacy-graph-editor.php
+msgid "Delete Data Sources referenced only by these Graphs."
+msgstr ""
+
+#: bin/legacy-graph-editor.php
+#, php-format
+msgid "Graph Management [ %s ]"
+msgstr "การจัดการกราฟ [ %s ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ All Devices ]"
+msgstr "การจัดการกราฟ [ อุปกรณ์ทั้งหมด ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
+msgstr "การจัดการกราฟ [ ใช้รายการกราฟแบบกำหนดเอง - ล้างเพื่อรีเซ็ต ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Non Device Based ]"
+msgstr "การจัดการกราฟ [ ไม่ได้อิงกับอุปกรณ์ ]"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php
+msgid "Graph Template"
+msgstr "เทมเพลตกราฟ"
+
+#: bin/legacy-graph-editor.php
+msgid "Leave referenced Data Sources untouched."
+msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "ไม่พบ"
+
+#: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
+#: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
+msgid "Not Templated"
+msgstr "ไม่ได้ใช้เทมเพลต"
+
+#: bin/legacy-graph-editor.php
+msgid "[Root]"
+msgstr ""
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -1027,6 +543,57 @@ msgstr "เมื่อใช้งานตัวเก็บข้อมูล
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "เมื่อคุณลบแหล่งข้อมูลออกจาก Kadupul ไฟล์ RRD ที่เกี่ยวข้องจะไม่ถูกลบโดยอัตโนมัติ ใช้เครื่องมืออรรถประโยชน์นี้เพื่อช่วยลบไฟล์เก่าเหล่านี้"
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "คอนโซลด้านล่าง"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "คอนโซล"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "สิทธิ์ลิงก์ภายนอก"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "ลิงก์ภายนอก"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "อนุญาตแล้ว"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "สมาชิก"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "ถูกจำกัด"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "คอนโซลบนสุด"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "แท็บด้านบน"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "ไม่ทราบ"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1315,518 +882,6 @@ msgstr "การตรวจสอบ White List ล้มเหลว รั�
 msgid "White List Verification Succeeded."
 msgstr "การตรวจสอบ White List สำเร็จแล้ว"
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d นาที"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d วินาที"
-
-#: data_sources.php
-msgid "(From Data Template)"
-msgstr "(จาก Data Template)"
-
-#: data_sources.php
-#, php-format
-msgid "(From Device: %s)"
-msgstr "(จากอุปกรณ์: %s)"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-msgid "1 Minute"
-msgstr "1 นาที"
-
-#: data_sources.php data_templates.php
-msgid "Active"
-msgstr "ใช้งานอยู่"
-
-#: data_sources.php include/global_arrays.php
-msgid "Aggregates"
-msgstr "กราฟรวม"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php
-msgid "All"
-msgstr "ทั้งหมด"
-
-#: data_sources.php
-msgid "Bad Indexes"
-msgstr "ดัชนี (Indexes) ไม่ถูกต้อง"
-
-#: data_sources.php graphs.php
-msgid "Change Device"
-msgstr "เปลี่ยนอุปกรณ์"
-
-#: data_sources.php
-msgid "Choose a new Device for this Data Source and click 'Continue'."
-msgid_plural "Choose a new Device for these Data Sources and click 'Continue'"
-msgstr[0] "เลือกอุปกรณ์ใหม่สำหรับ Data Source นี้แล้วคลิก 'ดำเนินการต่อ'"
-
-#: data_sources.php
-msgid "Choose the Device that this Data Source belongs to."
-msgstr "เลือกอุปกรณ์ที่ Data Source นี้สังกัดอยู่"
-
-#: data_sources.php
-msgid "Click 'Continue' to delete the following Data Source"
-msgid_plural "Click 'Continue' to delete the following Data Sources"
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อลบ Data Source ต่อไปนี้"
-
-#: data_sources.php
-msgid "Click 'Continue' to disable the following Data Source."
-msgid_plural "Click 'Continue' to disable all following Data Sources."
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อปิดใช้งาน Data Source ต่อไปนี้"
-
-#: data_sources.php
-msgid "Click 'Continue' to enable the following Data Source."
-msgid_plural "Click 'Continue' to enable all following Data Sources."
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อเปิดใช้งาน Data Source ต่อไปนี้"
-
-#: data_sources.php
-msgid "Click 'Continue' to re-apply the suggested name to the following Data Source."
-msgid_plural "Click 'Continue' to re-apply the suggested names to all following Data Sources."
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อนำชื่อที่แนะนำมาใช้ใหม่กับ Data Source ต่อไปนี้"
-
-#: data_sources.php
-msgid "Custom Data"
-msgstr "ข้อมูลกำหนดเอง"
-
-#: data_sources.php data_templates.php
-#, php-format
-msgid "Custom Data [data input: %s]"
-msgstr "ข้อมูลกำหนดเอง [data input: %s]"
-
-#: data_sources.php
-msgid "Damaged Data Source Name"
-msgstr "ชื่อ Data Source เสียหาย"
-
-#: data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "แหล่งข้อมูล"
-
-#: data_sources.php
-msgid "Data Source Debug"
-msgstr "ดีบัก Data Source"
-
-#: data_sources.php
-msgid "Data Source Fields"
-msgstr "ฟิลด์ Data Source"
-
-#: data_sources.php
-#, php-format
-msgid "Data Source Item %s"
-msgstr "รายการ Data Source %s"
-
-#: data_sources.php
-msgid "Data Source Item Fields"
-msgstr "ฟิลด์รายการ Data Source"
-
-#: data_sources.php
-msgid "Data Source Name"
-msgstr "ชื่อแหล่งข้อมูล"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php
-msgid "Data Sources"
-msgstr "แหล่งข้อมูล"
-
-#: data_sources.php
-#, php-format
-msgid "Data Sources [ %s ]"
-msgstr "Data Sources [ %s ]"
-
-#: data_sources.php
-msgid "Data Sources [ All Devices ]"
-msgstr "Data Sources [ อุปกรณ์ทั้งหมด ]"
-
-#: data_sources.php
-msgid "Data Sources [ Non Device Based ]"
-msgstr "Data Sources [ ไม่ได้อิงกับอุปกรณ์ ]"
-
-#: data_sources.php
-#, php-format
-msgid "Data Template Selection [edit: %s]"
-msgstr "การเลือก Data Template [แก้ไข: %s]"
-
-#: data_sources.php
-msgid "Data Template Selection [new]"
-msgstr "การเลือก Data Template [ใหม่]"
-
-#: data_sources.php data_templates.php
-msgid "Deletable"
-msgstr "ลบได้"
-
-#: data_sources.php
-msgid "Delete Data Source"
-msgid_plural "Delete Data Sources"
-msgstr[0] "ลบ Data Source"
-
-#: data_sources.php
-msgid "Delete all <strong>Graph Items</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graph Items</strong> that reference these Data Sources."
-msgstr[0] "ลบ <strong>Graph Items</strong> ทั้งหมดที่อ้างอิง Data Source นี้"
-
-#: data_sources.php
-msgid "Delete all <strong>Graphs</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sources."
-msgstr[0] "ลบ <strong>Graphs</strong> ทั้งหมดที่อ้างอิง Data Source นี้"
-
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-msgid "Device"
-msgstr "อุปกรณ์"
-
-#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "ปิดใช้งาน"
-
-#: data_sources.php
-msgid "Disable Data Source"
-msgid_plural "Disable Data Sources"
-msgstr[0] "ปิดใช้งาน Data Source"
-
-#: data_sources.php
-msgid "Disable Data Source."
-msgstr "ปิดใช้งาน Data Source"
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disabled"
-msgstr "ปิดใช้งาน"
-
-#: data_sources.php
-msgid "Edit Data Template."
-msgstr "แก้ไข Data Template"
-
-#: data_sources.php graphs.php
-msgid "Edit Device."
-msgstr "แก้ไขอุปกรณ์"
-
-#: data_sources.php
-#, php-format
-msgid "Edit Graph: '%s'."
-msgstr "แก้ไขกราฟ: '%s'"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "เปิดใช้งาน"
-
-#: data_sources.php
-msgid "Enable Data Source"
-msgid_plural "Enable Data Sources"
-msgstr[0] "เปิดใช้งาน Data Source"
-
-#: data_sources.php
-msgid "Enable Data Source."
-msgstr "เปิดใช้งาน Data Source"
-
-#: data_sources.php data_templates.php include/global_form.php
-msgid "External"
-msgstr "ภายนอก"
-
-#: data_sources.php
-msgid "If this Data Source is no longer in use by Graphs, it can be Deleted."
-msgstr "หาก Data Source นี้ไม่ได้ถูกใช้งานโดยกราฟแล้ว สามารถลบออกได้"
-
-#: data_sources.php
-msgid "Leave the <strong>Graph</strong> untouched."
-msgid_plural "Leave all <strong>Graphs</strong> untouched."
-msgstr[0] "ปล่อย <strong>Graph</strong> ทั้งหมดไว้ตามเดิม"
-
-#: data_sources.php data_templates.php lib/import.php
-msgid "New"
-msgstr "ใหม่"
-
-#: data_sources.php
-msgid "New Device:"
-msgstr "อุปกรณ์ใหม่:"
-
-#: data_sources.php
-msgid "No Aggregates"
-msgstr "ไม่มี Aggregates"
-
-#: data_sources.php
-msgid "No Data Sources Found"
-msgstr "ไม่พบ Data Sources"
-
-#: data_sources.php
-msgid "No Graphs"
-msgstr "ไม่มีกราฟ"
-
-#: data_sources.php data_templates.php
-msgid "No Input Fields for the Selected Data Input Source"
-msgstr "ไม่มีฟิลด์อินพุตสำหรับ Data Input Source ที่เลือก"
-
-#: data_sources.php graphs.php
-msgid "Note that this query may take some time to run."
-msgstr "โปรดทราบว่าคิวรีนี้อาจใช้เวลาในการรันสักครู่"
-
-#: data_sources.php
-msgid "Nothing Entered"
-msgstr "ไม่มีการป้อนข้อมูล"
-
-#: data_sources.php graphs.php
-msgid "Orphaned"
-msgstr "ที่ถูกทิ้งร้าง"
-
-#: data_sources.php include/global_settings.php
-msgid "Poller Interval"
-msgstr "ช่วงเวลา Poller"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "โปรไฟล์"
-
-#: data_sources.php
-msgid "RRDtool Tune Info"
-msgstr "ข้อมูลการปรับแต่ง RRDtool"
-
-#: data_sources.php graphs.php
-msgid "Reapply Suggested Names"
-msgstr "ใช้ชื่อที่แนะนำอีกครั้ง"
-
-#: data_sources.php
-msgid "Reapply Suggested Naming to Data Source"
-msgid_plural "Reapply Suggested Naming to Data Sources"
-msgstr[0] "นำการตั้งชื่อที่แนะนำมาใช้ใหม่กับ Data Source"
-
-#: data_sources.php
-msgid "Selected Data Template"
-msgstr "เทมเพลตข้อมูลที่เลือก"
-
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-msgid "Status"
-msgstr "สถานะ"
-
-#: data_sources.php
-msgid "Supplemental Data Template Data"
-msgstr "ข้อมูลเทมเพลตข้อมูลเพิ่มเติม"
-
-#: data_sources.php user_admin.php user_group_admin.php
-msgid "Template Name"
-msgstr "ชื่อเทมเพลต"
-
-#: data_sources.php
-msgid "The Data Template that this Data Source was based upon."
-msgstr "เทมเพลตข้อมูลที่แหล่งข้อมูลนี้อ้างอิงถึง"
-
-#: data_sources.php
-msgid "The following graph is using these data sources:"
-msgid_plural "The following graphs are using these data sources:"
-msgstr[0] "กราฟต่อไปนี้กำลังใช้ Data Sources เหล่านี้อยู่:"
-
-#: data_sources.php
-msgid "The frequency that data is collected for this Data Source."
-msgstr "ความถี่ในการเก็บข้อมูลสำหรับแหล่งข้อมูลนี้"
-
-#: data_sources.php
-msgid "The internal database ID for this Data Source. Useful when performing automation or debugging."
-msgstr "รหัสฐานข้อมูลภายในสำหรับแหล่งข้อมูลนี้ มีประโยชน์เมื่อทำระบบอัตโนมัติหรือการดีบัก"
-
-#: data_sources.php
-msgid "The name given to this data template.  Please note that you may only change Graph Templates to a 100%$ compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "ชื่อที่กำหนดให้กับเทมเพลตข้อมูลนี้ โปรดทราบว่าคุณสามารถเปลี่ยนเทมเพลตกราฟได้เฉพาะเทมเพลตที่เข้ากันได้ 100%$ เท่านั้น ซึ่งหมายความว่ามีแหล่งข้อมูลเหมือนกันทุกประการ"
-
-#: data_sources.php
-msgid "The name of this Data Source. Generally programmatically generated from the Data Template definition."
-msgstr "ชื่อของแหล่งข้อมูลนี้ โดยทั่วไปสร้างขึ้นโดยโปรแกรมจากนิยามเทมเพลตข้อมูล"
-
-#: data_sources.php
-msgid "The number of Graphs and Aggregate Graphs that are using the Data Source."
-msgstr "จำนวนกราฟและกราฟรวมที่กำลังใช้แหล่งข้อมูลนี้"
-
-#: data_sources.php
-msgid "Turn Off Data Source Debug Mode."
-msgstr "ปิดโหมดดีบักแหล่งข้อมูล"
-
-#: data_sources.php
-msgid "Turn Off Data Source Info Mode."
-msgstr "ปิดโหมดข้อมูลแหล่งข้อมูล"
-
-#: data_sources.php
-msgid "Turn On Data Source Debug Mode."
-msgstr "เปิดโหมดดีบักแหล่งข้อมูล"
-
-#: data_sources.php
-msgid "Turn On Data Source Info Mode."
-msgstr "เปิดโหมดข้อมูลแหล่งข้อมูล"
-
-#: data_sources.php
-msgid "Whether or not data will be collected for this Data Source. Controlled at the Data Template level."
-msgstr "กำหนดว่าจะมีการเก็บรวบรวมข้อมูลสำหรับแหล่งข้อมูลนี้หรือไม่ ควบคุมที่ระดับเทมเพลตข้อมูล"
-
-#: data_templates.php
-msgid "After you uncheck this checkbox and then Save the Data Template, any existing Data Sources based on this Data Template will lose their Custom Data.  This can result in broken Data Collection and Graphs"
-msgstr "หลังจากที่คุณยกเลิกการเลือกช่องทำเครื่องหมายนี้แล้วบันทึก Data Template Data Source ที่มีอยู่ทั้งหมดที่อิงตาม Data Template นี้จะสูญเสียข้อมูลกำหนดเอง (Custom Data) ซึ่งอาจส่งผลให้การเก็บข้อมูลและกราฟเสียหายได้"
-
-#: data_templates.php
-msgid "Change Data Source Profile"
-msgstr "เปลี่ยน Data Source Profile"
-
-#: data_templates.php
-msgid "Change Profile"
-msgstr "เปลี่ยนโปรไฟล์"
-
-#: data_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Data Source creation."
-msgstr "ทำเครื่องหมายที่ช่องทำเครื่องหมายนี้หากคุณต้องการอนุญาตให้ผู้ใช้เขียนทับค่าทางด้านขวาระหว่างการสร้าง Data Source"
-
-#: data_templates.php
-msgid "Click 'Continue' to change the default Data Source Profile for the following Data Template(s)."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อเปลี่ยน Data Source Profile เริ่มต้นสำหรับ Data Template ต่อไปนี้"
-
-#: data_templates.php
-msgid "Click 'Continue' to delete the following Data Template(s).  Any data sources attached to these templates will become individual Data Source(s) and all Templating benefits will be removed."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อลบ Data Template ต่อไปนี้ Data Source ใดๆ ที่แนบอยู่กับเทมเพลตเหล่านี้จะกลายเป็น Data Source อิสระ และสิทธิประโยชน์จากเทมเพลตทั้งหมดจะถูกลบออก"
-
-#: data_templates.php
-msgid "Click 'Continue' to duplicate the following Data Template(s). You can optionally change the title format for the new Data Template(s)."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อทำซ้ำ Data Template ต่อไปนี้ คุณสามารถเปลี่ยนรูปแบบชื่อสำหรับ Data Template ใหม่ได้ตามต้องการ"
-
-#: data_templates.php
-msgid "Custom Data Warning Message"
-msgstr "ข้อความเตือนข้อมูลกำหนดเอง"
-
-#: data_templates.php
-#, php-format
-msgid "Data Source Item [%s]"
-msgstr "รายการ Data Source [%s]"
-
-#: data_templates.php
-msgid "Data Sources Using"
-msgstr "แหล่งข้อมูลที่ใช้งาน"
-
-#: data_templates.php
-msgid "Data Sources based on Inactive Data Templates will not be updated when the poller runs."
-msgstr "Data Sources ที่อิงตาม Data Templates ที่ไม่ได้ใช้งานจะไม่ถูกอัปเดตเมื่อ poller ทำงาน"
-
-#: data_templates.php
-msgid "Data Template Name"
-msgstr "ชื่อ Data Template"
-
-#: data_templates.php include/global_arrays.php
-msgid "Data Templates"
-msgstr "เทมเพลตข้อมูล"
-
-#: data_templates.php
-#, php-format
-msgid "Data Templates [edit: %s]"
-msgstr "Data Templates [แก้ไข: %s]"
-
-#: data_templates.php
-msgid "Data Templates [new]"
-msgstr "Data Templates [ใหม่]"
-
-#: data_templates.php
-msgid "Data Templates in use cannot be modified"
-msgstr "ไม่สามารถแก้ไข Data Templates ที่กำลังถูกใช้งานอยู่ได้"
-
-#: data_templates.php
-msgid "Data Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Data Source."
-msgstr "ไม่สามารถลบ Data Templates ที่กำลังถูกใช้งานอยู่ได้ คำว่าใช้งานอยู่หมายถึงมีการอ้างอิงโดย Data Source"
-
-#: data_templates.php
-msgid "Delete Data Template(s)"
-msgstr "ลบ Data Template(s)"
-
-#: data_templates.php graphs.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "ทำสำเนา"
-
-#: data_templates.php
-msgid "Duplicate Data Template(s)"
-msgstr "ทำซ้ำ Data Template(s)"
-
-#: data_templates.php
-msgid "Edit Data Input Method."
-msgstr "แก้ไข Data Input Method"
-
-#: data_templates.php
-#, php-format
-msgid "Field \"%s\" is missing an Output Field"
-msgstr "ฟิลด์ \"%s\" ขาด Output Field"
-
-#: data_templates.php
-msgid "Has Data Sources"
-msgstr "มีแหล่งข้อมูล"
-
-#: data_templates.php
-msgid "Input Method"
-msgstr "วิธีการรับข้อมูลเข้า"
-
-#: data_templates.php
-msgid "NOTE: This change only will affect future Data Sources and does not alter existing Data Sources."
-msgstr "หมายเหตุ: การเปลี่ยนแปลงนี้จะมีผลเฉพาะกับ Data Sources ในอนาคตเท่านั้น และจะไม่เปลี่ยนแปลง Data Sources ที่มีอยู่เดิม"
-
-#: data_templates.php
-msgid "New Data Source Profile"
-msgstr "Data Source Profile ใหม่"
-
-#: data_templates.php
-msgid "No Data Templates Found"
-msgstr "ไม่พบ Data Templates"
-
-#: data_templates.php
-msgid "Profile Name"
-msgstr "ชื่อโปรไฟล์"
-
-#: data_templates.php
-msgid "The default Data Source Profile for this Data Template."
-msgstr "โปรไฟล์แหล่งข้อมูลเริ่มต้นสำหรับเทมเพลตข้อมูลนี้"
-
-#: data_templates.php
-msgid "The internal database ID for this Data Template.  Useful when performing automation or debugging."
-msgstr "รหัสฐานข้อมูลภายในสำหรับเทมเพลตข้อมูลนี้ มีประโยชน์เมื่อทำระบบอัตโนมัติหรือการดีบัก"
-
-#: data_templates.php
-msgid "The method that is used to place Data into the Data Source RRDfile."
-msgstr "วิธีที่ใช้ในการใส่ข้อมูลลงในไฟล์ RRD ของแหล่งข้อมูล"
-
-#: data_templates.php
-msgid "The name of this Data Template."
-msgstr "ชื่อของเทมเพลตข้อมูลนี้"
-
-#: data_templates.php
-msgid "The number of Data Sources using this Data Template."
-msgstr "จำนวนแหล่งข้อมูลที่ใช้เทมเพลตข้อมูลนี้"
-
-#: data_templates.php
-msgid "This field is always templated."
-msgstr "ฟิลด์นี้ใช้เทมเพลตเสมอ"
-
-#: data_templates.php
-msgid "This value is disabled due to it being derived from the Device and read only."
-msgstr "ค่านี้ถูกปิดใช้งานเนื่องจากได้มาจากอุปกรณ์และเป็นแบบอ่านอย่างเดียว"
-
-#: data_templates.php
-msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
-msgstr "ค่านี้ถูกปิดใช้งานเนื่องจากค่าที่ได้มาจากอุปกรณ์หรือออบเจ็กต์ Data Query พิเศษที่คอยติดตามการเชื่อมโยง Data Query ที่สำคัญ"
-
-#: data_templates.php
-msgid "Title Format:"
-msgstr "รูปแบบชื่อเรื่อง:"
-
-#: data_templates.php
-msgid "Value will be derived from the Device if this field is left empty."
-msgstr "ค่าจะถูกดึงมาจากอุปกรณ์หากปล่อยฟิลด์นี้ว่างไว้"
-
-#: data_templates.php
-msgid "WARNING: Data Loss can Occur"
-msgstr "คำเตือน: อาจเกิดการสูญหายของข้อมูล"
-
-#: data_templates.php
-msgid "template_title"
-msgstr "template_title"
-
 #: graph.php
 msgid "CSV Export"
 msgstr "ส่งออก CSV"
@@ -1860,8 +915,20 @@ msgid "Graph Utility View"
 msgstr "มุมมองเครื่องมือกราฟ"
 
 #: graph.php
+msgid "Not Checked"
+msgstr "ไม่ได้ตรวจสอบ"
+
+#: graph.php
+msgid "RRDtool Command:"
+msgstr "คำสั่ง RRDtool:"
+
+#: graph.php
 msgid "RRDtool Graph Syntax"
 msgstr "ไวยากรณ์กราฟ RRDtool"
+
+#: graph.php
+msgid "RRDtool Says:"
+msgstr "RRDtool แจ้งว่า:"
 
 #: graph.php
 msgid "The Graph you requested does not exist."
@@ -1888,18 +955,26 @@ msgstr " วินาทีที่เหลือ"
 msgid "%d seconds left."
 msgstr "เหลืออีก %d วินาที"
 
+#: graph_realtime.php lib/html_graph.php
+msgid "Interval"
+msgstr "ช่วงเวลา"
+
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
 msgstr "การสร้างกราฟแบบเรียลไทม์ของ Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig tree.php
+#: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr "ปฏิเสธสิทธิ์การเข้าถึง"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
 msgstr "โหมดเรียลไทม์ถูกปิดใช้งานโดยผู้ดูแลระบบของคุณ"
+
+#: graph_realtime.php graph_view.php lib/spikekill.php
+msgid "Size"
+msgstr "ขนาด"
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
@@ -1917,6 +992,10 @@ msgstr "Kadupul Poller ยังไม่เคยทำงาน"
 msgid "Thumbnails"
 msgstr "ภาพขนาดย่อ"
 
+#: graph_realtime.php graph_view.php lib/html_reports.php
+msgid "Timespan"
+msgstr "ช่วงเวลา"
+
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "เฉลี่ย:"
@@ -1924,15 +1003,6 @@ msgstr "เฉลี่ย:"
 #: graph_templates_items.php graphs_items.php
 msgid "Cur:"
 msgstr "ปัจจุบัน:"
-
-#: graph_templates_items.php
-msgid "Data Template Filter"
-msgstr "ตัวกรอง Data Template"
-
-#: graph_templates_items.php
-#, php-format
-msgid "Graph Template Items [edit graph: %s]"
-msgstr "รายการ Graph Template [แก้ไขกราฟ: %s]"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Max:"
@@ -1942,14 +1012,6 @@ msgstr "สูงสุด:"
 msgid "Min:"
 msgstr "ต่ำสุด:"
 
-#: graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates_items.php
-msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
-msgstr "ตัวกรองนี้จะจำกัดแหล่งข้อมูลที่มองเห็นได้ในเมนูดรอปดาวน์แหล่งข้อมูล"
-
 #: graph_view.php
 msgid "Add Selected Graphs to Report"
 msgstr "เพิ่มกราฟที่เลือกไปยังรายงาน"
@@ -1958,16 +1020,50 @@ msgstr "เพิ่มกราฟที่เลือกไปยังรา
 msgid "Add to a Report"
 msgstr "เพิ่มไปยังรายงาน"
 
+#: graph_view.php
+msgid "Align"
+msgstr "จัดแนว"
+
 #: graph_view.php lib/html.php lib/html_graph.php lib/html_tree.php
 msgid "All Graphs & Templates"
 msgstr "กราฟและเทมเพลตทั้งหมด"
+
+#: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Clear"
+msgstr "ล้าง"
+
+#: graph_view.php lib/html_graph.php lib/html_tree.php
+msgid "Clear Filters"
+msgstr "ล้างตัวกรอง"
+
+#: graph_view.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
+msgid "Default"
+msgstr "ค่าเริ่มต้น"
+
+#: graph_view.php include/global_arrays.php lib/api_automation.php
+#: lib/functions.php lib/html.php lib/html_reports.php
+msgid "Device"
+msgstr "อุปกรณ์"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Go"
+msgstr "ไป"
 
 #: graph_view.php
 msgid "Graph List View Filters"
 msgstr "ตัวกรองมุมมองรายการกราฟ"
 
-#: graph_view.php graphs.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: graph_view.php include/global_form.php lib/html_reports.php
 msgid "Graph Name"
 msgstr "ชื่อกราฟ"
 
@@ -1975,10 +1071,10 @@ msgstr "ชื่อกราฟ"
 msgid "Graph Preview Filters"
 msgstr "ตัวกรองตัวอย่างกราฟ"
 
-#: graph_view.php include/global_arrays.php lib/graphs.php lib/html.php
+#: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php
-msgid "Not Templated"
-msgstr "ไม่ได้ใช้เทมเพลต"
+msgid "Graphs"
+msgstr "กราฟ"
 
 #: graph_view.php lib/html.php
 msgid "Ok"
@@ -1992,23 +1088,42 @@ msgstr "โหมดแสดงตัวอย่าง"
 msgid "Report"
 msgstr "รายงาน"
 
+#: graph_view.php lib/html_reports.php
+msgid "Report Name"
+msgstr "ชื่อรายงาน"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Search"
+msgstr "ค้นหา"
+
 #: graph_view.php
 msgid "Select the Report to add the selected Graphs to."
 msgstr "เลือกรายงานที่จะเพิ่มกราฟที่เลือกเข้าไป"
 
-#: graph_view.php graphs.php
+#: graph_view.php lib/html_graph.php
+msgid "Set/Refresh Filters"
+msgstr "ตั้งค่า/รีเฟรชตัวกรอง"
+
+#: graph_view.php
 msgid "Source Name"
 msgstr "ชื่อต้นทาง"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "Source Type"
 msgstr "ประเภทต้นทาง"
 
-#: graph_view.php graphs.php
+#: graph_view.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+msgid "Template"
+msgstr "เทมเพลต"
+
+#: graph_view.php
 msgid "The Graph Template or Data Query that this Graph was based upon."
 msgstr "เทมเพลตกราฟหรือ Data Query ที่กราฟนี้อ้างอิงถึง"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The Title of this Graph.  Generally programmatically generated from the Graph Template definition or Suggested Naming rules.  The max length of the Title is controlled under Settings->Visual."
 msgstr "ชื่อเรื่องของกราฟนี้ โดยทั่วไปสร้างขึ้นโดยโปรแกรมจากนิยามเทมเพลตกราฟหรือกฎการตั้งชื่อที่แนะนำ ความยาวสูงสุดของชื่อเรื่องควบคุมได้ภายใต้ การตั้งค่า->การแสดงผล"
 
@@ -2016,11 +1131,11 @@ msgstr "ชื่อเรื่องของกราฟนี้ โดย�
 msgid "The device for this Graph."
 msgstr "อุปกรณ์สำหรับกราฟนี้"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The size of this Graph when not in Preview mode."
 msgstr "ขนาดของกราฟนี้เมื่อไม่ได้อยู่ในโหมดแสดงตัวอย่าง"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The underlying source that this Graph was based upon."
 msgstr "แหล่งที่มาพื้นฐานที่กราฟนี้อ้างอิงถึง"
 
@@ -2103,418 +1218,6 @@ msgstr "แถวทั้งหมด"
 #: graph_xport.php
 msgid "Vertical Label"
 msgstr "ป้ายกำกับแนวตั้ง"
-
-#: graphs.php
-msgid "<graph_title> (1)"
-msgstr "<graph_title> (1)"
-
-#: graphs.php
-msgid "<graph_title> Template"
-msgstr "เทมเพลต <graph_title>"
-
-#: graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "Graph Item Input มีค่าที่ไม่ถูกต้อง"
-
-#: graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "ไม่สามารถยืนยันการสร้าง Aggregate Graph ได้ โปรดตรวจสอบการตั้งค่ากราฟก่อนลองใหม่อีกครั้ง"
-
-#: graphs.php
-msgid "Apply Automation Rules"
-msgstr "ใช้กฎการทำงานอัตโนมัติ"
-
-#: graphs.php include/global_arrays.php
-msgid "Change Graph Template"
-msgstr "เปลี่ยน Graph Template"
-
-#: graphs.php
-msgid "Change Graph(s) Associated Device"
-msgstr "เปลี่ยนอุปกรณ์ที่เชื่อมโยงกับกราฟ"
-
-#: graphs.php
-msgid "Choose a Graph Template and click 'Continue' to change the Graph Template for the following Graph(s). Please note that only compatible Graph Templates will be displayed.  Compatible is identified by those having identical Data Sources."
-msgstr "เลือก Graph Template และคลิก 'ดำเนินการต่อ' เพื่อเปลี่ยน Graph Template สำหรับกราฟต่อไปนี้ โปรดทราบว่าจะแสดงเฉพาะ Graph Template ที่เข้ากันได้เท่านั้น ความเข้ากันได้ระบุได้จากการมี Data Source ที่เหมือนกันทุกประการ"
-
-#: graphs.php
-#, php-format
-msgid "Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "เลือก Graph Template ที่จะนำไปใช้กับกราฟนี้ โปรดทราบว่าคุณสามารถเปลี่ยน Graph Template เป็น Graph Template ที่เข้ากันได้ 100%% เท่านั้น ซึ่งหมายความว่าต้องมี Data Source ที่เหมือนกันทุกประการ"
-
-#: graphs.php
-msgid "Choose a new Device for these Graph(s) and click 'Continue'."
-msgstr "เลือกอุปกรณ์ใหม่สำหรับกราฟเหล่านี้แล้วคลิก 'ดำเนินการต่อ'"
-
-#: graphs.php
-msgid "Choose the Device that this Graph belongs to."
-msgstr "เลือกอุปกรณ์ที่กราฟนี้สังกัดอยู่"
-
-#: graphs.php
-msgid "Click 'Continue' to apply Automation Rules to the following Graphs."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อใช้กฎการทำงานอัตโนมัติกับกราฟต่อไปนี้"
-
-#: graphs.php
-msgid "Click 'Continue' to convert the following Graph(s) into Graph Template(s).  You can optionally change the title format for the new Graph Template(s)."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อแปลงกราฟต่อไปนี้ให้เป็น Graph Template คุณสามารถเปลี่ยนรูปแบบชื่อสำหรับ Graph Template ใหม่ได้ตามต้องการ"
-
-#: graphs.php
-msgid "Click 'Continue' to create an Aggregate Graph from the selected Graph(s)."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อสร้าง Aggregate Graph จากกราฟที่เลือก"
-
-#: graphs.php
-msgid "Click 'Continue' to delete the following Graph(s).  Note that if you choose to Delete Data Sources, only those Data Sources not in use elsewhere will also be Deleted."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อลบกราฟต่อไปนี้ โปรดทราบว่าหากคุณเลือก ลบ Data Sources ระบบจะลบเฉพาะ Data Source ที่ไม่ได้ถูกใช้งานที่อื่นเท่านั้น"
-
-#: graphs.php
-msgid "Click 'Continue' to duplicate the following Graph(s). You can optionally change the title format for the new Graph(s)."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อทำซ้ำกราฟต่อไปนี้ คุณสามารถเปลี่ยนรูปแบบชื่อสำหรับกราฟใหม่ได้ตามต้องการ"
-
-#: graphs.php
-msgid "Click 'Continue' to place the following Graph(s) under the Tree Branch selected below."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อวางกราฟต่อไปนี้ไว้ใต้ Tree Branch ที่เลือกด้านล่าง"
-
-#: graphs.php
-msgid "Click 'Continue' to re-apply suggested naming to the following Graph(s)."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อนำการตั้งชื่อที่แนะนำมาใช้ใหม่กับกราฟต่อไปนี้"
-
-#: graphs.php
-msgid "Convert to Graph Template"
-msgstr "แปลงเป็น Graph Template"
-
-#: graphs.php
-msgid "Create Aggregate Graph"
-msgstr "สร้าง Aggregate Graph"
-
-#: graphs.php
-msgid "Create Aggregate from Template"
-msgstr "สร้าง Aggregate จากเทมเพลต"
-
-#: graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "สร้างกราฟแล้ว: %s"
-
-#: graphs.php
-msgid "Delete all Data Source(s) referenced by these Graph(s) that are not in use elsewhere."
-msgstr "ลบ Data Source ทั้งหมดที่อ้างอิงโดยกราฟเหล่านี้และไม่ได้ถูกใช้งานที่อื่น"
-
-#: graphs.php
-msgid "Destination Branch"
-msgstr "สาขาปลายทาง"
-
-#: graphs.php
-msgid "Duplicate Graph(s)"
-msgstr "ทำซ้ำกราฟ"
-
-#: graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "ข้อผิดพลาด: ไม่มี Data Source เชื่อมโยงอยู่ โปรดตรวจสอบเทมเพลต"
-
-#: graphs.php
-#, php-format
-msgid "Edit Data Source: '%s'."
-msgstr "แก้ไข Data Source: '%s'"
-
-#: graphs.php
-msgid "Edit Graph Template."
-msgstr "แก้ไข Graph Template"
-
-#: graphs.php
-msgid "Empty Graph"
-msgstr "กราฟว่าง"
-
-#: graphs.php
-msgid "Graph Fields"
-msgstr "ฟิลด์กราฟ"
-
-#: graphs.php
-msgid "Graph Item Fields"
-msgstr "ฟิลด์รายการกราฟ"
-
-#: graphs.php
-#, php-format
-msgid "Graph Items [edit: %s]"
-msgstr "รายการกราฟ [แก้ไข: %s]"
-
-#: graphs.php
-msgid "Graph Items [new]"
-msgstr "รายการกราฟ [ใหม่]"
-
-#: graphs.php
-#, php-format
-msgid "Graph Management [ %s ]"
-msgstr "การจัดการกราฟ [ %s ]"
-
-#: graphs.php
-msgid "Graph Management [ All Devices ]"
-msgstr "การจัดการกราฟ [ อุปกรณ์ทั้งหมด ]"
-
-#: graphs.php
-msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr "การจัดการกราฟ [ ใช้รายการกราฟแบบกำหนดเอง - ล้างเพื่อรีเซ็ต ]"
-
-#: graphs.php
-msgid "Graph Management [ Non Device Based ]"
-msgstr "การจัดการกราฟ [ ไม่ได้อิงกับอุปกรณ์ ]"
-
-#: graphs.php
-msgid "Graph Source"
-msgstr "แหล่งที่มาของกราฟ"
-
-#: graphs.php include/global_arrays.php include/global_form.php
-#: lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "เทมเพลตกราฟ"
-
-#: graphs.php
-#, php-format
-msgid "Graph [edit: %s]"
-msgstr "กราฟ [แก้ไข: %s]"
-
-#: graphs.php
-msgid "Graph [new]"
-msgstr "กราฟ [ใหม่]"
-
-#: graphs.php
-msgid "Graph access denied"
-msgstr "ปฏิเสธการเข้าถึงกราฟ"
-
-#: graphs.php
-msgid "Leave the Data Source(s) untouched."
-msgstr "ปล่อย Data Source ไว้ตามเดิม"
-
-#: graphs.php
-msgid "Lock Graph."
-msgstr "ล็อกกราฟ"
-
-#: graphs.php include/global_arrays.php
-msgid "New Device"
-msgstr "อุปกรณ์ใหม่"
-
-#: graphs.php graphs_new.php
-msgid "New Graph Template"
-msgstr "Graph Template ใหม่"
-
-#: graphs.php
-msgid "Non Templated"
-msgstr "ไม่ได้ใช้เทมเพลต"
-
-#: graphs.php
-msgid "Please confirm"
-msgstr "โปรดยืนยัน"
-
-#: graphs.php
-msgid "Press 'Return' to return and select different Graphs."
-msgstr "กด 'ย้อนกลับ' เพื่อกลับไปและเลือกกราฟอื่น"
-
-#: graphs.php
-msgid "Reapply Suggested Naming to Graph(s)"
-msgstr "ใช้การตั้งชื่อที่แนะนำอีกครั้งกับกราฟ"
-
-#: graphs.php
-msgid "Select the Aggregate Template to use and press 'Continue' to create your Aggregate Graph.  Otherwise press 'Cancel' to return."
-msgstr "เลือกเทมเพลตกราฟรวมที่จะใช้แล้วกด 'ดำเนินการต่อ' เพื่อสร้างกราฟรวมของคุณ มิฉะนั้นกด 'ยกเลิก' เพื่อย้อนกลับ"
-
-#: graphs.php
-msgid "Selected Graph Template"
-msgstr "เทมเพลตกราฟที่เลือก"
-
-#: graphs.php
-msgid "Supplemental Graph Template Data"
-msgstr "ข้อมูลเทมเพลตกราฟเพิ่มเติม"
-
-#: graphs.php
-msgid "The following Data Source(s) are in use by these Graph(s)."
-msgstr "แหล่งข้อมูลต่อไปนี้ถูกใช้งานโดยกราฟเหล่านี้"
-
-#: graphs.php
-msgid "The following Data Sources are in use by these Graphs:"
-msgstr "แหล่งข้อมูลต่อไปนี้ถูกใช้งานโดยกราฟเหล่านี้:"
-
-#: graphs.php
-msgid "The internal database ID for this Graph.  Useful when performing automation or debugging."
-msgstr "รหัสฐานข้อมูลภายในสำหรับกราฟนี้ มีประโยชน์เมื่อทำระบบอัตโนมัติหรือการดีบัก"
-
-#: graphs.php
-msgid "The selected Device is not available."
-msgstr "อุปกรณ์ที่เลือกไม่พร้อมใช้งาน"
-
-#: graphs.php
-msgid "The selected Tree is not available."
-msgstr "Tree ที่เลือกไม่พร้อมใช้งาน"
-
-#: graphs.php
-msgid "There are presently no Aggregate Templates defined for this Graph Template.  Please either first create an Aggregate Template for the selected Graphs' Graph Template and try again, or simply create an un-templated Aggregate Graph."
-msgstr "ขณะนี้ยังไม่มีเทมเพลตกราฟรวมที่กำหนดไว้สำหรับเทมเพลตกราฟนี้ โปรดสร้างเทมเพลตกราฟรวมสำหรับเทมเพลตกราฟของกราฟที่เลือกก่อนแล้วลองอีกครั้ง หรือสร้างกราฟรวมแบบไม่ใช้เทมเพลต"
-
-#: graphs.php
-msgid "Title Format"
-msgstr "รูปแบบชื่อเรื่อง"
-
-#: graphs.php
-msgid "Turn Off Graph Debug Mode."
-msgstr "ปิดโหมดดีบักกราฟ"
-
-#: graphs.php
-msgid "Turn On Graph Debug Mode."
-msgstr "เปิดโหมดดีบักกราฟ"
-
-#: graphs.php
-msgid "Unlock Graph."
-msgstr "ปลดล็อกกราฟ"
-
-#: graphs_items.php
-msgid "Choose the Data Source to associate with this Graph Item."
-msgstr "เลือก Data Source ที่จะเชื่อมโยงกับ Graph Item นี้"
-
-#: graphs_items.php
-#, php-format
-msgid "Data Sources [%s]"
-msgstr "Data Sources [%s]"
-
-#: graphs_items.php
-msgid "Data Sources [No Device]"
-msgstr "Data Sources [ไม่มีอุปกรณ์]"
-
-#: graphs_items.php include/global_arrays.php include/global_form.php
-msgid "Data Template"
-msgstr "เทมเพลตข้อมูล"
-
-#: graphs_items.php
-#, php-format
-msgid "Graph Items [graph: %s]"
-msgstr "รายการกราฟ [กราฟ: %s]"
-
-#: graphs_new.php
-msgid "(Select a graph type to create)"
-msgstr "(เลือกประเภทกราฟที่จะสร้าง)"
-
-#: graphs_new.php include/global_arrays.php lib/html_form.php tree.php
-msgid "Create"
-msgstr "สร้าง"
-
-#: graphs_new.php
-msgid "Create New Device"
-msgstr "สร้างอุปกรณ์ใหม่"
-
-#: graphs_new.php
-#, php-format
-msgid "Data Query [%s]"
-msgstr "Data Query [%s]"
-
-#: graphs_new.php
-msgid "Default Settings Saved"
-msgstr "บันทึกการตั้งค่าเริ่มต้นแล้ว"
-
-#: graphs_new.php
-msgid "Edit this Device"
-msgstr "แก้ไขอุปกรณ์นี้"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'"
-msgstr "ข้อผิดพลาดในการแยกวิเคราะห์ไฟล์ XML ทรัพยากร Data Query สำหรับ Data Query '%s' ที่มี id '%s'"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'.  Field Name '%s' missing a 'direction' attribute"
-msgstr "ข้อผิดพลาดในการแยกวิเคราะห์ไฟล์ XML ทรัพยากร Data Query สำหรับ Data Query '%s' ที่มี id '%s' ชื่อฟิลด์ '%s' ขาดแอตทริบิวต์ 'direction'"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id of '%s'"
-msgstr "ข้อผิดพลาดในการแยกวิเคราะห์ไฟล์ XML ทรัพยากร Data Query สำหรับ Data Query '%s' ที่มี id '%s'"
-
-#: graphs_new.php
-msgid "Error in Data Query.  This could be due to the following: File Permissions, or a missing or improperly formatted Data Query XML file."
-msgstr "ข้อผิดพลาดใน Data Query อาจเกิดจากสาเหตุต่อไปนี้: สิทธิ์ของไฟล์ หรือไฟล์ XML ของ Data Query หายไปหรือจัดรูปแบบไม่ถูกต้อง"
-
-#: graphs_new.php lib/html.php
-msgid "Filter Settings Saved"
-msgstr "บันทึกการตั้งค่าตัวกรองแล้ว"
-
-#: graphs_new.php
-msgid "From there you can get more information."
-msgstr "จากตรงนั้นคุณสามารถรับข้อมูลเพิ่มเติมได้"
-
-#: graphs_new.php include/global_settings.php
-msgid "Graph Template Based"
-msgstr "อิงตาม Graph Template"
-
-#: graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "ชื่อ Graph Template"
-
-#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Templates"
-msgstr "เทมเพลตกราฟ"
-
-#: graphs_new.php
-msgid "Graph Types"
-msgstr "ประเภทกราฟ"
-
-#: graphs_new.php
-msgid "Make selection default"
-msgstr "ตั้งค่ารายการที่เลือกเป็นค่าเริ่มต้น"
-
-#: graphs_new.php
-msgid "New Graphs for None Host Type"
-msgstr "กราฟใหม่สำหรับประเภทโฮสต์ None"
-
-#: graphs_new.php
-#, php-format
-msgid "New Graphs for [ %s ] (%s %s)"
-msgstr "กราฟใหม่สำหรับ [ %s ] (%s %s)"
-
-#: graphs_new.php
-msgid "New Graphs for [ All Devices ]"
-msgstr "กราฟใหม่สำหรับ [ อุปกรณ์ทั้งหมด ]"
-
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php
-msgid "Rows"
-msgstr "แถว"
-
-#: graphs_new.php
-msgid "Save Filters"
-msgstr "บันทึกตัวกรอง"
-
-#: graphs_new.php
-msgid "Search Returned no Rows."
-msgstr "การค้นหาไม่พบข้อมูลใดๆ"
-
-#: graphs_new.php lib/html.php user_admin.php user_group_admin.php
-msgid "Select All"
-msgstr "เลือกทั้งหมด"
-
-#: graphs_new.php lib/html.php
-msgid "Select All Rows"
-msgstr "เลือกทุกแถว"
-
-#: graphs_new.php
-msgid "Select a Graph Type to Create"
-msgstr "เลือกประเภทกราฟที่จะสร้าง"
-
-#: graphs_new.php
-msgid "Set Default"
-msgstr "ตั้งเป็นค่าเริ่มต้น"
-
-#: graphs_new.php
-msgid "The index is disabled due to the Data Query having no associated Graph Templates."
-msgstr "ดัชนีถูกปิดใช้งานเนื่องจาก Data Query ไม่มีเทมเพลตกราฟที่เชื่อมโยงอยู่"
-
-#: graphs_new.php
-msgid "The requested device is not available."
-msgstr "อุปกรณ์ที่ร้องขอไม่พร้อมใช้งาน"
-
-#: graphs_new.php
-msgid "This Data Query returned 0 rows, perhaps there was a problem executing this Data Query."
-msgstr "Data Query นี้ส่งคืน 0 แถว อาจเกิดปัญหาในการดำเนินการ Data Query นี้"
-
-#: graphs_new.php
-msgid "You can run this Data Query in debug mode"
-msgstr "คุณสามารถรัน Data Query นี้ในโหมดดีบักได้"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -2802,8 +1505,16 @@ msgid "Aggregate"
 msgstr "การรวมข้อมูล (Aggregate)"
 
 #: include/global_arrays.php
+msgid "Aggregate Graphs"
+msgstr "กราฟรวม"
+
+#: include/global_arrays.php
 msgid "Aggregate Templates"
 msgstr "เทมเพลตกราฟรวม"
+
+#: include/global_arrays.php
+msgid "Aggregates"
+msgstr "กราฟรวม"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -2849,7 +1560,7 @@ msgstr "แหล่งข้อมูลที่คล้ายกันทั
 msgid "All User Settings have been returned to their default values."
 msgstr "การตั้งค่าผู้ใช้ทั้งหมดถูกคืนค่าเป็นค่าเริ่มต้นแล้ว"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "อนุญาต"
 
@@ -2960,6 +1671,10 @@ msgid "Center"
 msgstr "กึ่งกลาง"
 
 #: include/global_arrays.php
+msgid "Change Graph Template"
+msgstr "เปลี่ยน Graph Template"
+
+#: include/global_arrays.php
 msgid "Chinese (China)"
 msgstr "จีน (จีนแผ่นดินใหญ่)"
 
@@ -2994,11 +1709,6 @@ msgstr "สี"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "การกำหนดค่า"
-
-#: include/global_arrays.php lib/functions.php lib/html.php user_admin.php
-#: user_group_admin.php
-msgid "Console"
-msgstr "คอนโซล"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -3051,6 +1761,10 @@ msgstr "จำนวนแหล่งข้อมูลที่คล้าย
 #: include/global_arrays.php
 msgid "Count of All Similar Data Sources (Include Duplicates)"
 msgstr "จำนวนแหล่งข้อมูลที่คล้ายกันทั้งหมด (รวมรายการซ้ำ)"
+
+#: include/global_arrays.php lib/html_form.php
+msgid "Create"
+msgstr "สร้าง"
 
 #: include/global_arrays.php
 msgid "Create Graphs from Data Query"
@@ -3164,13 +1878,18 @@ msgstr "โปรไฟล์ข้อมูล"
 msgid "Data Queries"
 msgstr "คิวรีข้อมูล"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Data Query Index"
 msgstr "ดัชนีคิวรีข้อมูล"
 
 #: include/global_arrays.php
 msgid "Data Query not found during Export.  Please run database repair script to identify."
 msgstr "ไม่พบ Data Query ระหว่างการส่งออก โปรดรันสคริปต์ซ่อมแซมฐานข้อมูลเพื่อตรวจสอบ"
+
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "แหล่งข้อมูล"
 
 #: include/global_arrays.php
 msgid "Data Source Item field holds a value the Data Source form would reject."
@@ -3192,6 +1911,14 @@ msgstr "ไม่มี Data Source อยู่"
 msgid "Data Source, Graph"
 msgstr "Data Source, กราฟ"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Sources"
+msgstr "แหล่งข้อมูล"
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Template"
+msgstr "เทมเพลตข้อมูล"
+
 #: include/global_arrays.php
 msgid "Data Template Item"
 msgstr "รายการ Data Template"
@@ -3203,6 +1930,10 @@ msgstr "Data Template มี Data Source Profile ที่ถูกลบไป�
 #: include/global_arrays.php
 msgid "Data Template not found during Export.  Please run database repair script to identify."
 msgstr "ไม่พบ Data Template ระหว่างการส่งออก โปรดรันสคริปต์ซ่อมแซมฐานข้อมูลเพื่อตรวจสอบ"
+
+#: include/global_arrays.php
+msgid "Data Templates"
+msgstr "เทมเพลตข้อมูล"
 
 #: include/global_arrays.php
 msgid "Database Related"
@@ -3233,6 +1964,11 @@ msgstr "ธันวาคม"
 msgid "December"
 msgstr "ธันวาคม"
 
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
+msgid "Delete"
+msgstr "ลบ"
+
 #: include/global_arrays.php
 msgid "Demand"
 msgstr "ตามคำขอ (Demand)"
@@ -3257,10 +1993,19 @@ msgstr "อัปเดต Device Template แล้ว อย่าลืมซ
 msgid "Device Templates"
 msgstr "เทมเพลตอุปกรณ์"
 
-#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "อุปกรณ์"
+
+#: include/global_arrays.php
+msgid "Disable"
+msgstr "ปิดใช้งาน"
+
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
+#: lib/html_utility.php
+msgid "Disabled"
+msgstr "ปิดใช้งาน"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3269,6 +2014,10 @@ msgstr "ปิดใช้งาน/ทำด้วยตนเอง"
 #: include/global_arrays.php
 msgid "Discovered Devices"
 msgstr "อุปกรณ์ที่ค้นพบ"
+
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "ทำสำเนา"
 
 #: include/global_arrays.php
 msgid "Duration"
@@ -3281,6 +2030,15 @@ msgstr "ดัตช์"
 #: include/global_arrays.php
 msgid "East"
 msgstr "ตะวันออก"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Enable"
+msgstr "เปิดใช้งาน"
+
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+msgid "Enabled"
+msgstr "เปิดใช้งาน"
 
 #: include/global_arrays.php
 msgid "Enabled (strict mode)"
@@ -3353,10 +2111,6 @@ msgstr "ส่งออกเทมเพลต"
 
 #: include/global_arrays.php
 msgid "External Link"
-msgstr "ลิงก์ภายนอก"
-
-#: include/global_arrays.php user_admin.php user_group_admin.php
-msgid "External Links"
 msgstr "ลิงก์ภายนอก"
 
 #: include/global_arrays.php
@@ -3468,6 +2222,10 @@ msgstr "Graph Template มี GPrint Prefix ที่ถูกลบไปแล
 #: include/global_arrays.php
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "ไม่พบ Graph Template ระหว่างการส่งออก โปรดรันสคริปต์ซ่อมแซมฐานข้อมูลเพื่อตรวจสอบ"
+
+#: include/global_arrays.php lib/html_tree.php
+msgid "Graph Templates"
+msgstr "เทมเพลตกราฟ"
 
 #: include/global_arrays.php
 msgid "Graph Trees"
@@ -3893,9 +2651,12 @@ msgid "Networks"
 msgstr "เครือข่าย"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
 msgid "Never"
 msgstr "ไม่เคย"
+
+#: include/global_arrays.php
+msgid "New Device"
+msgstr "อุปกรณ์ใหม่"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -3938,7 +2699,7 @@ msgstr "พฤศจิกายน"
 msgid "November"
 msgstr "พฤศจิกายน"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Numeric"
 msgstr "ตัวเลข"
 
@@ -4262,7 +3023,7 @@ msgstr "แสดงไอคอนการดำเนินการของ
 msgid "Show User Help Links"
 msgstr "แสดงลิงก์วิธีใช้สำหรับผู้ใช้"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Sites"
 msgstr "ไซต์"
 
@@ -4367,8 +3128,7 @@ msgstr "เกี่ยวกับโทรคมนาคม"
 msgid "Template Editor"
 msgstr "ตัวแก้ไขเทมเพลต"
 
-#: include/global_arrays.php lib/installer.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "เทมเพลต"
 
@@ -4437,6 +3197,10 @@ msgstr "แหล่งข้อมูลทั้งหมดรวม"
 msgid "Total Similar Data Sources"
 msgstr "แหล่งข้อมูลที่คล้ายกันทั้งหมด"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Tree"
+msgstr "โครงสร้างต้นไม้"
+
 #: include/global_arrays.php
 msgid "Tree Mode"
 msgstr "โหมด Tree"
@@ -4449,7 +3213,7 @@ msgstr "รายการกฎ Tree"
 msgid "Tree Rules"
 msgstr "กฎโครงสร้างต้นไม้"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "โครงสร้างต้นไม้"
 
@@ -4554,7 +3318,7 @@ msgstr "ใช้ตัวจัดการ GetText ของ Oscarotero"
 msgid "Use the PHP GetText Handler"
 msgstr "ใช้ตัวจัดการ GetText ของ PHP"
 
-#: include/global_arrays.php user_domains.php
+#: include/global_arrays.php
 msgid "User Domains"
 msgstr "โดเมนผู้ใช้"
 
@@ -4586,7 +3350,7 @@ msgstr "ชื่อผู้ใช้นี้ถูกใช้งานอย
 msgid "Username change not permitted for designated template or guest user."
 msgstr "ไม่อนุญาตให้เปลี่ยนชื่อผู้ใช้สำหรับผู้ใช้เทมเพลตหรือผู้ใช้ชั่วคราว (guest) ที่กำหนดไว้"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "ผู้ใช้"
 
@@ -4917,6 +3681,10 @@ msgid "A description for this data query."
 msgstr "คำอธิบายสำหรับคิวรีข้อมูลนี้"
 
 #: include/global_form.php
+msgid "A more descriptive name for this user, that can include spaces or special characters."
+msgstr "ชื่อที่อธิบายรายละเอียดเพิ่มเติมสำหรับผู้ใช้นี้ ซึ่งสามารถมีช่องว่างหรืออักขระพิเศษได้"
+
+#: include/global_form.php
 msgid "A name for this associated graph."
 msgstr "ชื่อสำหรับกราฟที่เชื่อมโยงนี้"
 
@@ -5223,7 +3991,6 @@ msgid "Default Timespan"
 msgstr "ช่วงเวลาเริ่มต้น"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "คำอธิบาย"
 
@@ -5231,7 +3998,7 @@ msgstr "คำอธิบาย"
 msgid "Determines if the user account is locked."
 msgstr "กำหนดว่าบัญชีผู้ใช้ถูกล็อกหรือไม่"
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "กำหนดว่าผู้ใช้สามารถเข้าสู่ระบบได้หรือไม่"
 
@@ -5258,6 +4025,10 @@ msgstr "วาดเครื่องหมายเส้นเป็นเส
 #: include/global_form.php
 msgid "Dynamic Labels (--dynamic-labels)"
 msgstr "ป้ายกำกับแบบไดนามิก (--dynamic-labels)"
+
+#: include/global_form.php
+msgid "Email Address"
+msgstr "ที่อยู่อีเมล"
 
 #: include/global_form.php
 msgid "Enable Rule"
@@ -5353,6 +4124,10 @@ msgstr "บังคับให้คำอธิบายกราฟขึ้
 msgid "Friendly Name"
 msgstr "ชื่อที่เข้าใจง่าย"
 
+#: include/global_form.php include/global_settings.php
+msgid "Full Name"
+msgstr "ชื่อเต็ม"
+
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
 msgstr "ชื่อโฮสต์แบบเต็ม (FQDN) หรือที่อยู่ IP สำหรับอุปกรณ์นี้"
@@ -5377,6 +4152,10 @@ msgstr "การตั้งค่าทั่วไป"
 msgid "Give this host a meaningful description."
 msgstr "ระบุคำอธิบายที่มีความหมายสำหรับโฮสต์นี้"
 
+#: include/global_form.php
+msgid "Graph Grouping Style"
+msgstr "รูปแบบการจัดกลุ่มกราฟ"
+
 #: include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Graph Item Type"
 msgstr "ประเภทรายการกราฟ"
@@ -5396,6 +4175,10 @@ msgstr "รูปแบบรูปภาพ Graph Template"
 #: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "ความกว้าง Graph Template"
+
+#: include/global_form.php
+msgid "Graph Type"
+msgstr "ประเภทกราฟ"
 
 #: include/global_form.php
 msgid "Graph/Data Template Overrides"
@@ -5421,8 +4204,7 @@ msgstr "ความสูง (--height)"
 msgid "Hex Value"
 msgstr "ค่า Hex"
 
-#: include/global_form.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "ชื่อโฮสต์"
 
@@ -5528,6 +4310,10 @@ msgid "Is this to carry the template?"
 msgstr "สิ่งนี้ใช้สำหรับส่งต่อเทมเพลตหรือไม่?"
 
 #: include/global_form.php
+msgid "Leaf Item Type"
+msgstr "ประเภทรายการปลายทาง (Leaf)"
+
+#: include/global_form.php
 msgid "Left Axis Formatter (--left-axis-formatter &lt;formatname&gt;)"
 msgstr "ตัวจัดรูปแบบแกนซ้าย (--left-axis-formatter &lt;formatname&gt;)"
 
@@ -5563,7 +4349,7 @@ msgstr "สเกลลอการิทึม (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "ตัวดำเนินการเชิงตรรกะเพื่อรวมกฎเข้าด้วยกัน"
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "ตัวเลือกการเข้าสู่ระบบ"
 
@@ -5599,8 +4385,7 @@ msgstr "หลายอินสแตนซ์"
 msgid "Must Change Password at Next Login"
 msgstr "ต้องเปลี่ยนรหัสผ่านในการเข้าสู่ระบบครั้งถัดไป"
 
-#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "ชื่อ"
 
@@ -5615,10 +4400,6 @@ msgstr "RRA ของโปรไฟล์ใหม่"
 #: include/global_form.php
 msgid "No Gridfit (--no-gridfit)"
 msgstr "ไม่ใช้ Gridfit (--no-gridfit)"
-
-#: include/global_form.php lib/html_utility.php
-msgid "Not Selected"
-msgstr "ไม่ได้เลือก"
 
 #: include/global_form.php
 msgid "Notes"
@@ -5647,6 +4428,10 @@ msgstr "การดำเนินการ"
 #: include/global_form.php
 msgid "Operator."
 msgstr "ผู้ปฏิบัติการ"
+
+#: include/global_form.php
+msgid "Optional: Sub-Tree Item"
+msgstr "ทางเลือก: รายการโครงสร้างต้นไม้ย่อย"
 
 #: include/global_form.php
 msgid "Output Field"
@@ -5784,6 +4569,11 @@ msgstr "ป้ายกำกับแกนขวา (--right-axis-label &lt;st
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "โหมดขอบเขตคงที่ (--rigid)"
 
+#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
+#: lib/rrd.php
+msgid "Rows"
+msgstr "แถว"
+
 #: include/global_form.php
 msgid "SI Units for Logarithmic Scaling (--units=si)"
 msgstr "หน่วย SI สำหรับสเกลลอการิทึม (--units=si)"
@@ -5912,7 +4702,7 @@ msgstr "แสดงหน้าที่ผู้ใช้ชี้เบรา
 msgid "Slope Mode (--slope-mode)"
 msgstr "โหมดความชัน (--slope-mode)"
 
-#: include/global_form.php lib/api_automation.php tree.php
+#: include/global_form.php lib/api_automation.php
 msgid "Sorting Type"
 msgstr "ประเภทการจัดเรียง"
 
@@ -6043,6 +4833,10 @@ msgstr "ป้ายกำกับสำหรับแกนขวา"
 #: include/global_form.php
 msgid "The label vertically printed to the left of the graph."
 msgstr "ป้ายกำกับที่พิมพ์ในแนวตั้งทางด้านซ้ายของกราฟ"
+
+#: include/global_form.php
+msgid "The login name for this user."
+msgstr "ชื่อเข้าสู่ระบบสำหรับผู้ใช้นี้"
 
 #: include/global_form.php
 msgid "The maximum amount of time that can pass before data is entered as 'unknown'. (Usually 2x300=600)"
@@ -6219,6 +5013,10 @@ msgstr "ผู้ใช้มีสิทธิ์เข้าถึงมุม
 #: include/global_form.php
 msgid "User Has Rights to Tree View"
 msgstr "ผู้ใช้มีสิทธิ์เข้าถึงมุมมอง Tree"
+
+#: include/global_form.php
+msgid "User Name"
+msgstr "ชื่อผู้ใช้"
 
 #: include/global_form.php
 msgid "Using Slope Mode evens out the shape of the graphs at the expense of some on screen resolution."
@@ -6449,7 +5247,7 @@ msgstr "รายการ Device ID ที่คั่นด้วยเคร�
 msgid "A developer only option to trace the creation of Data Sources mainly around checks for uniqueness"
 msgstr "ตัวเลือกสำหรับนักพัฒนาเท่านั้น เพื่อติดตามการสร้าง Data Source โดยเฉพาะในส่วนของการตรวจสอบความซ้ำซ้อน"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "A space delimited list of DNS hostnames or IP addresses for valid LDAP servers.  Kadupul will attempt to use the LDAP servers from left to right to authenticate a user."
 msgstr "รายการชื่อโฮสต์ DNS หรือที่อยู่ IP ของเซิร์ฟเวอร์ LDAP ที่ใช้งานได้ คั่นด้วยช่องว่าง Kadupul จะพยายามใช้เซิร์ฟเวอร์ LDAP จากซ้ายไปขวาเพื่อยืนยันตัวตนผู้ใช้"
 
@@ -6921,7 +5719,7 @@ msgstr "ภาษาเริ่มต้นสำหรับระบบนี
 msgid "Default number of lines of the Kadupul log file to tail."
 msgstr "จำนวนบรรทัดเริ่มต้นของไฟล์บันทึก Kadupul ที่จะแสดงจากท้ายไฟล์"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Defines if users use full Distinguished Name or just Username in the defined Group Member Attribute."
 msgstr "กำหนดว่าผู้ใช้ใช้ Distinguished Name แบบเต็มหรือใช้เพียงชื่อผู้ใช้ใน Group Member Attribute ที่กำหนดไว้"
 
@@ -6993,15 +5791,15 @@ msgstr "แสดงชื่อกราฟบนหน้าเว็บเพ
 msgid "Distinguished Name"
 msgstr "Distinguished Name"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name (DN)"
 msgstr "Distinguished Name (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name for Specific Searching binding to the LDAP directory."
 msgstr "Distinguished Name สำหรับการ bind แบบระบุเฉพาะ (Specific Searching) เพื่อค้นหาไปยังไดเรกทอรี LDAP"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name of the group that user must have membership."
 msgstr "Distinguished Name ของกลุ่มที่ผู้ใช้ต้องเป็นสมาชิก"
 
@@ -7081,7 +5879,7 @@ msgstr "เปิดใช้งานการปรับแต่งโค้
 msgid "Enable direct population of poller_output_boost table"
 msgstr "เปิดใช้งานการใส่ข้อมูลลงในตาราง poller_output_boost โดยตรง"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Enable or Disable LDAP referrals.  If disabled, it may increase the speed of searches."
 msgstr "เปิดหรือปิดใช้งานการส่งต่อ LDAP referrals หากปิดใช้งาน อาจช่วยเพิ่มความเร็วในการค้นหา"
 
@@ -7093,7 +5891,7 @@ msgstr "เปิดใช้งานการรองรับการไล
 msgid "Enables direct insert of records into poller output boost which results in a 25% time reduction in each poll cycle."
 msgstr "เปิดใช้งานการแทรกข้อมูลลงใน poller output boost โดยตรง ซึ่งช่วยลดเวลาในแต่ละรอบโพลล์ลง 25%"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Encryption"
 msgstr "การเข้ารหัส"
 
@@ -7161,7 +5959,7 @@ msgstr "จำนวนครั้งที่ล้มเหลว"
 msgid "Field that will replace the Email taken from LDAP. (on windows: mail)"
 msgstr "ฟิลด์ที่จะใช้แทนที่อีเมลซึ่งดึงมาจาก LDAP (บน Windows: mail)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) "
 msgstr "ฟิลด์ที่จะใช้แทนที่ชื่อเต็มเมื่อสร้างผู้ใช้ใหม่ ซึ่งดึงมาจาก LDAP (บน Windows: displayname) "
 
@@ -7265,15 +6063,15 @@ msgstr "ปลดล็อกกราฟอัตโนมัติ"
 msgid "Graphs Per Page"
 msgstr "จำนวนกราฟต่อหน้า"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Distinguished Name (DN)"
 msgstr "Group Distinguished Name (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Attribute"
 msgstr "แอตทริบิวต์สมาชิกกลุ่ม"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Type"
 msgstr "ประเภทสมาชิกกลุ่ม"
 
@@ -7469,7 +6267,7 @@ msgstr "เขตเวลาของเซิร์ฟเวอร์ Kadupul"
 msgid "Kadupul includes support for multiple alternate Language Translation Processors.  If none is selected Kadupul will attempt to use the first one found."
 msgstr "Kadupul รองรับตัวประมวลผลการแปลภาษาทางเลือกหลายตัว หากไม่ได้เลือกไว้ Kadupul จะพยายามใช้ตัวแรกที่พบ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP CN Settings"
 msgstr "การตั้งค่า LDAP CN"
 
@@ -7481,11 +6279,11 @@ msgstr "โหมดดีบัก LDAP"
 msgid "LDAP General Settings"
 msgstr "การตั้งค่าทั่วไปของ LDAP"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Group Settings"
 msgstr "การตั้งค่ากลุ่ม LDAP"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Specific Search Settings"
 msgstr "การตั้งค่าการค้นหาเฉพาะของ LDAP"
 
@@ -7653,11 +6451,11 @@ msgstr "ช่วงเวลารีเฟรชขั้นต่ำ"
 msgid "Minimum Tree Width"
 msgstr "ความกว้าง Tree ขั้นต่ำ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode"
 msgstr "โหมด"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode which cacti will attempt to authenticate against the LDAP server.<blockquote><i>No Searching</i> - No Distinguished Name (DN) searching occurs, just attempt to bind with the provided Distinguished Name (DN) format.<br><br><i>Anonymous Searching</i> - Attempts to search for username against LDAP directory via anonymous binding to locate the user's Distinguished Name (DN).<br><br><i>Specific Searching</i> - Attempts to search for username against LDAP directory via Specific Distinguished Name (DN) and Specific Password for binding to locate the user's Distinguished Name (DN)."
 msgstr "โหมดที่ Cacti จะพยายามยืนยันตัวตนกับเซิร์ฟเวอร์ LDAP<blockquote><i>No Searching</i> - ไม่มีการค้นหา Distinguished Name (DN) เพียงแค่พยายาม bind ด้วยรูปแบบ Distinguished Name (DN) ที่ระบุไว้<br><br><i>Anonymous Searching</i> - พยายามค้นหาชื่อผู้ใช้ในไดเรกทอรี LDAP ผ่านการ bind แบบไม่ระบุตัวตนเพื่อค้นหา Distinguished Name (DN) ของผู้ใช้<br><br><i>Specific Searching</i> - พยายามค้นหาชื่อผู้ใช้ในไดเรกทอรี LDAP ผ่าน Distinguished Name (DN) เฉพาะและรหัสผ่านเฉพาะสำหรับการ bind เพื่อค้นหา Distinguished Name (DN) ของผู้ใช้</blockquote>"
 
@@ -7681,7 +6479,12 @@ msgstr "การแจ้งเตือนในตัว"
 msgid "New Window"
 msgstr "หน้าต่างใหม่"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php
+msgid "No"
+msgstr "ไม่"
+
+#: include/global_settings.php
 msgid "No User"
 msgstr "ไม่มีผู้ใช้"
 
@@ -7745,7 +6548,7 @@ msgstr "รีเฟรชหน้า"
 msgid "Password History"
 msgstr "ประวัติรหัสผ่าน"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Password for Specific Searching binding to the LDAP directory."
 msgstr "รหัสผ่านสำหรับการ Bind แบบค้นหาเฉพาะไปยังไดเรกทอรี LDAP"
 
@@ -7802,6 +6605,10 @@ msgid "Poller Commands Timeout"
 msgstr "เวลาหมดอายุคำสั่ง Poller"
 
 #: include/global_settings.php
+msgid "Poller Interval"
+msgstr "ช่วงเวลา Poller"
+
+#: include/global_settings.php
 msgid "Poller Logging Level for Kadupul Reporting"
 msgstr "ระดับการบันทึก Poller สำหรับการรายงานของ Kadupul"
 
@@ -7821,11 +6628,11 @@ msgstr "ประเภท Poller"
 msgid "Port Number"
 msgstr "หมายเลขพอร์ต"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port SSL"
 msgstr "พอร์ต SSL"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port Standard"
 msgstr "พอร์ตมาตรฐาน"
 
@@ -7861,7 +6668,7 @@ msgstr "โปรโตคอลความเป็นส่วนตัว (v
 msgid "Prompt user before item deletion."
 msgstr "แจ้งเตือนผู้ใช้ก่อนลบรายการ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Protocol Version"
 msgstr "เวอร์ชันโปรโตคอล"
 
@@ -7949,7 +6756,7 @@ msgstr "บันทึกเมื่อมีการเข้าถึงฟ
 msgid "Recovery Count"
 msgstr "จำนวนการกู้คืน"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Referrals"
 msgstr "การอ้างอิง"
 
@@ -7993,7 +6800,7 @@ msgstr "เวลาหมดอายุการสร้างรายงา
 msgid "Reporting Presets"
 msgstr "ค่าที่ตั้งไว้ล่วงหน้าสำหรับการรายงาน"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require Group Membership"
 msgstr "ต้องเป็นสมาชิกกลุ่ม"
 
@@ -8009,7 +6816,7 @@ msgstr "ต้องมีตัวเลข"
 msgid "Require Special Character"
 msgstr "ต้องมีอักขระพิเศษ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require user to be member of group to authenticate. Group settings must be set for this to work, enabling without proper group settings will cause authentication failure."
 msgstr "กำหนดให้ผู้ใช้ต้องเป็นสมาชิกของกลุ่มเพื่อยืนยันตัวตน ต้องกำหนดค่ากลุ่มเพื่อให้ทำงานได้ การเปิดใช้งานโดยไม่ตั้งค่ากลุ่มอย่างเหมาะสมจะทำให้การยืนยันตัวตนล้มเหลว"
 
@@ -8093,19 +6900,19 @@ msgstr "SSL"
 msgid "Script and Script Server Timeout Value"
 msgstr "ค่าเวลาหมดอายุสคริปต์และเซิร์ฟเวอร์สคริปต์"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Base"
 msgstr "ฐานการค้นหา"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Distinguished Name (DN)"
 msgstr "Distinguished Name (DN) สำหรับการค้นหา"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Filter"
 msgstr "ตัวกรองการค้นหา"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Password"
 msgstr "รหัสผ่านสำหรับค้นหา"
 
@@ -8161,7 +6968,7 @@ msgstr "พาธ Sendmail"
 msgid "Server Base URL"
 msgstr "URL พื้นฐานของเซิร์ฟเวอร์"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Server(s)"
 msgstr "เซิร์ฟเวอร์"
 
@@ -8353,7 +7160,7 @@ msgstr "ทดสอบอีเมล"
 msgid "Text placed at the bottom center of every Graph."
 msgstr "ข้อความที่วางไว้ตรงกลางด้านล่างของทุกกราฟ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "The \"Distinguished Name\" syntax, applicable for both OpenLDAP and Windows AD configurations, offers flexibility in defining user identity. For OpenLDAP, the format follows this structure: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD provides an alternative syntax: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, commonly known as \"userPrincipalName (UPN)\". In this context, \"&lt;username&gt;\" represents the specific username provided during the login prompt. This is particularly pertinent when operating in \"No Searching\" mode, or \"Require Group Membership\" enabled."
 msgstr "ไวยากรณ์ \"Distinguished Name\" ซึ่งใช้ได้ทั้งกับการกำหนดค่า OpenLDAP และ Windows AD ช่วยให้มีความยืดหยุ่นในการระบุตัวตนผู้ใช้ สำหรับ OpenLDAP รูปแบบจะเป็นไปตามโครงสร้างนี้: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i> ส่วน Windows AD มีรูปแบบทางเลือกคือ: <i>\"&lt;username&gt;@win2kdomain.local\"</i> ซึ่งรู้จักกันทั่วไปในชื่อ \"userPrincipalName (UPN)\" ในบริบทนี้ \"&lt;username&gt;\" หมายถึงชื่อผู้ใช้เฉพาะที่ระบุไว้ในหน้าเข้าสู่ระบบ ซึ่งมีประโยชน์อย่างยิ่งเมื่อทำงานในโหมด \"ไม่มีการค้นหา\" หรือเปิดใช้งาน \"ต้องเป็นสมาชิกกลุ่ม\""
 
@@ -8849,7 +7656,7 @@ msgstr "นี่คือตำแหน่งเซิร์ฟเวอร์
 msgid "This option will rotate the Kadupul Log periodically."
 msgstr "ตัวเลือกนี้จะหมุนเวียนบันทึกของ Kadupul เป็นระยะ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "This refers to the specific attribute within the LDAP directory that holds the usernames of group members. It is crucial to ensure that the attribute value aligns with the configuration specified in the \"Distinguished Name\" or that the actual attribute value is searchable using the settings outlined in the \"Distinguished Name\"."
 msgstr "ค่านี้หมายถึงแอตทริบิวต์เฉพาะภายในไดเรกทอรี LDAP ที่เก็บชื่อผู้ใช้ของสมาชิกกลุ่ม สิ่งสำคัญคือต้องตรวจสอบให้แน่ใจว่าค่าแอตทริบิวต์สอดคล้องกับการกำหนดค่าที่ระบุใน \"Distinguished Name\" หรือสามารถค้นหาค่าแอตทริบิวต์จริงได้โดยใช้การตั้งค่าที่ระบุไว้ใน \"Distinguished Name\""
 
@@ -8978,7 +7785,7 @@ msgstr "ใช้โฟลเดอร์ย่อยแยกต่างหา
 msgid "User Language"
 msgstr "ภาษาของผู้ใช้"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "User Template"
 msgstr "เทมเพลตผู้ใช้"
 
@@ -9118,6 +7925,11 @@ msgstr "ส่วนใดของ Kadupul ที่แสดงภาพขน
 msgid "Word Wrap"
 msgstr "ตัดคำอัตโนมัติ"
 
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/installer.php
+msgid "Yes"
+msgstr "ใช่"
+
 #: include/global_settings.php
 msgid "snmpbulkwalk Binary Path"
 msgstr "พาธไบนารี snmpbulkwalk"
@@ -9158,6 +7970,10 @@ msgstr "ประเภท CF"
 msgid "Color Template"
 msgstr "เทมเพลตสี"
 
+#: lib/api_aggregate.php
+msgid "Graph Configuration"
+msgstr "การกำหนดค่ากราฟ"
+
 #: lib/api_aggregate.php lib/html.php
 msgid "Graph Item"
 msgstr "รายการกราฟ"
@@ -9195,6 +8011,10 @@ msgstr "กราฟที่เลือกสำหรับกราฟรว
 msgid "The Graphs chosen for the Aggregate Graph do not use Graph Templates.  Aggregate does not support creating Aggregate Graphs from non-templated graphs."
 msgstr "กราฟที่เลือกสำหรับกราฟรวมไม่ได้ใช้เทมเพลตกราฟ กราฟรวมไม่รองรับการสร้างกราฟรวมจากกราฟที่ไม่ได้ใช้เทมเพลต"
 
+#: lib/api_aggregate.php
+msgid "Total"
+msgstr "รวมทั้งหมด"
+
 #: lib/api_automation.php
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "สีตัวอักษรสีน้ำเงินแสดงว่ากฎจะถูกนำไปใช้กับอ็อบเจกต์ที่เกี่ยวข้อง อ็อบเจกต์อื่นจะไม่อยู่ภายใต้กฎนี้"
@@ -9215,7 +8035,7 @@ msgstr "สร้างกฎ Tree (อุปกรณ์)"
 msgid "Create Tree Rule (Graph)"
 msgstr "สร้างกฎ Tree (กราฟ)"
 
-#: lib/api_automation.php tree.php
+#: lib/api_automation.php
 msgid "Device Description"
 msgstr "คำอธิบายอุปกรณ์"
 
@@ -9250,6 +8070,18 @@ msgstr "ฟิลด์"
 #: lib/api_automation.php
 msgid "Graph Match Rule"
 msgstr "กฎการจับคู่กราฟ"
+
+#: lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "ชื่อ Graph Template"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "ชื่อเรื่องกราฟ"
+
+#: lib/api_automation.php
+msgid "ID"
+msgstr "รหัส (ID)"
 
 #: lib/api_automation.php lib/html_reports.php
 msgid "Item"
@@ -9294,6 +8126,10 @@ msgid "No Graph Creation Criteria"
 msgstr "ไม่มีเกณฑ์การสร้างกราฟ"
 
 #: lib/api_automation.php
+msgid "No Graphs Found"
+msgstr "ไม่พบกราฟ"
+
+#: lib/api_automation.php
 msgid "No Items Found"
 msgstr "ไม่พบรายการ"
 
@@ -9304,10 +8140,6 @@ msgstr "ไม่มีอุปกรณ์ที่ตรงกัน"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "ไม่มีเกณฑ์การสร้าง Tree"
-
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "ไม่พบ"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9351,6 +8183,10 @@ msgstr "รายการกฎ [สร้างรายการกฎให�
 msgid "Search Pattern"
 msgstr "รูปแบบการค้นหา"
 
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+msgid "Status"
+msgstr "สถานะ"
+
 #: lib/api_automation.php
 msgid "There are no Objects that match this rule."
 msgstr "ไม่มีออบเจ็กต์ที่ตรงกับกฎนี้"
@@ -9358,11 +8194,6 @@ msgstr "ไม่มีออบเจ็กต์ที่ตรงกับก
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "ประเภท"
-
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "ไม่ทราบ"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -9459,6 +8290,31 @@ msgstr "เวลาทำงาน (Uptime):"
 msgid "New Branch"
 msgstr "สาขาใหม่"
 
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "alpha"
+msgstr "อัลฟา"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "inherit"
+msgstr "สืบทอด"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "manual"
+msgstr "กำหนดเอง"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "natural"
+msgstr "ธรรมชาติ"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "numeric"
+msgstr "ตัวเลข"
+
 #: lib/auth.php
 #, php-format
 msgid "%s authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul."
@@ -9508,10 +8364,6 @@ msgid "Device:(Hide Disabled)"
 msgstr "อุปกรณ์:(ซ่อนที่ปิดใช้งาน)"
 
 #: lib/auth.php
-msgid "Granted"
-msgstr "อนุญาตแล้ว"
-
-#: lib/auth.php
 msgid "Granted By: "
 msgstr "อนุญาตโดย: "
 
@@ -9528,10 +8380,6 @@ msgstr "กราฟ:(%s%s)"
 #: lib/auth.php
 msgid "Kadupul Login Failure"
 msgstr "การเข้าสู่ระบบ Kadupul ล้มเหลว"
-
-#: lib/auth.php
-msgid "Restricted"
-msgstr "ถูกจำกัด"
 
 #: lib/auth.php
 msgid "Restricted By: "
@@ -9598,6 +8446,10 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "คลิก 'ดำเนินการต่อ' เพื่อล้างไฟล์บันทึก<br><br><br>หมายเหตุ: หากตั้งค่าการบันทึกไว้ทั้ง Kadupul และ Syslog ข้อมูลบันทึกจะยังคงอยู่ใน Syslog"
 
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
+msgid "Continue"
+msgstr "ดำเนินการต่อ"
+
 #: lib/clog_webapi.php
 msgid "Debug"
 msgstr "ดีบัก"
@@ -9606,7 +8458,7 @@ msgstr "ดีบัก"
 msgid "Device Up/Down"
 msgstr "อุปกรณ์ทำงาน/หยุดทำงาน (Up/Down)"
 
-#: lib/clog_webapi.php tree.php
+#: lib/clog_webapi.php
 msgid "Display"
 msgstr "แสดงผล"
 
@@ -10194,7 +9046,7 @@ msgstr "ถูกข้าม (Bypassed)"
 msgid "Checking Configuration...<br>"
 msgstr "กำลังตรวจสอบการกำหนดค่า...<br>"
 
-#: lib/functions.php tree.php user_admin.php user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "คัดลอก"
 
@@ -10280,7 +9132,6 @@ msgid "Method: SMTP"
 msgstr "วิธีการ: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php
 msgid "N/A"
 msgstr "ไม่มีข้อมูล (N/A)"
 
@@ -10396,10 +9247,6 @@ msgstr "ความกว้างเส้น"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "อุปกรณ์ที่รวมกลุ่ม (Aggregated Device)"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "กราฟเสียหาย"
 
 #: lib/graphs.php
 msgid "Not Applicable"
@@ -10616,6 +9463,10 @@ msgstr "ดำเนินการ"
 msgid "Failed to find data to copy!"
 msgstr "ไม่พบข้อมูลที่จะคัดลอก!"
 
+#: lib/html.php
+msgid "Filter Settings Saved"
+msgstr "บันทึกการตั้งค่าตัวกรองแล้ว"
+
 #: lib/html.php lib/spikekill.php
 msgid "Float Range"
 msgstr "ช่วงทศนิยม (Float Range)"
@@ -10749,9 +9600,17 @@ msgstr "วลีรหัสผ่านตรงกัน"
 msgid "Pause"
 msgstr "หยุดชั่วคราว"
 
+#: lib/html.php lib/html_reports.php
+msgid "Preview"
+msgstr "แสดงตัวอย่าง"
+
 #: lib/html.php lib/installer.php
 msgid "Previous"
 msgstr "ก่อนหน้า"
+
+#: lib/html.php
+msgid "Profile"
+msgstr "โปรไฟล์"
 
 #: lib/html.php
 msgid "Quick"
@@ -10782,10 +9641,18 @@ msgid "Save graph"
 msgstr "บันทึกกราฟ"
 
 #: lib/html.php
+msgid "Select All"
+msgstr "เลือกทั้งหมด"
+
+#: lib/html.php
+msgid "Select All Rows"
+msgstr "เลือกทุกแถว"
+
+#: lib/html.php
 msgid "Shortcuts"
 msgstr "ทางลัด"
 
-#: lib/html.php user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "แสดงทั้งหมด"
 
@@ -11011,10 +9878,6 @@ msgstr "รายการกราฟ [เทมเพลต: %s]"
 msgid "Graph [Template: %s]"
 msgstr "กราฟ [เทมเพลต: %s]"
 
-#: graph_realtime.php lib/html_graph.php
-msgid "Interval"
-msgstr "ช่วงเวลา"
-
 #: lib/html_graph.php lib/html_tree.php
 msgid "Refresh selected time span"
 msgstr "รีเฟรชช่วงเวลาที่เลือก"
@@ -11176,6 +10039,10 @@ msgid "Defines the default font size for all text in the report including the Re
 msgstr "กำหนดขนาดฟอนต์เริ่มต้นสำหรับข้อความทั้งหมดในรายงานรวมถึงชื่อรายงาน"
 
 #: lib/html_reports.php
+msgid "Details"
+msgstr "รายละเอียด"
+
+#: lib/html_reports.php
 #, php-format
 msgid "Details %s"
 msgstr "รายละเอียด %s"
@@ -11289,6 +10156,10 @@ msgstr "รายละเอียดรายการ"
 #: lib/html_reports.php
 msgid "Item Type to be added."
 msgstr "ประเภทรายการที่จะเพิ่ม"
+
+#: lib/html_reports.php
+msgid "Items"
+msgstr "รายการ"
 
 #: lib/html_reports.php
 msgid "Kadupul Report"
@@ -11517,7 +10388,12 @@ msgstr "ระดับผู้ใช้"
 msgid "Using CSS"
 msgstr "ใช้ CSS"
 
-#: lib/html_reports.php lib/import.php user_admin.php
+#: lib/html_reports.php
+#, php-format
+msgid "[edit: %s]"
+msgstr "[แก้ไข: %s]"
+
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[ใหม่]"
 
@@ -11670,6 +10546,10 @@ msgstr "Kadupul จะทำการเปลี่ยนแปลงต่อ�
 #: lib/import.php
 msgid "Legacy system input fields and mappings will be checked for repairs only when the template is imported."
 msgstr "ฟิลด์อินพุตและการแมปของระบบดั้งเดิมจะถูกตรวจสอบเพื่อซ่อมแซมเฉพาะเมื่อมีการนำเข้าเทมเพลตเท่านั้น"
+
+#: lib/import.php
+msgid "New"
+msgstr "ใหม่"
 
 #: lib/import.php
 #, php-format
@@ -13701,6 +12581,10 @@ msgid "Created: %s"
 msgstr "สร้างเมื่อ: %s"
 
 #: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "ข้อผิดพลาด: ไม่มี Data Source เชื่อมโยงอยู่ โปรดตรวจสอบเทมเพลต"
+
+#: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"
 msgstr "ข้อผิดพลาด: การตรวจสอบ Whitelist ล้มเหลว โปรดตรวจสอบ Data Input Method"
 
@@ -13713,6 +12597,10 @@ msgstr "ไม่ได้สร้างกราฟสำหรับ %s เ�
 #, php-format
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "หมายเหตุ: ไม่ได้เพิ่มกราฟสำหรับ Data Query %s และดัชนี %s เนื่องจากการตรวจสอบ Data Source ล้มเหลว"
+
+#: lib/user_group_admin.php
+msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
+msgstr "ชื่อกลุ่มที่คัดลอกต้องไม่เกิน 20 ตัวอักษร รวมถึงคำต่อท้ายที่เป็นตัวเลข"
 
 #: lib/utility.php
 #, php-format
@@ -14447,858 +13335,6 @@ msgstr "สถานะตัวเก็บข้อมูลระยะไก
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "ขณะนี้คุณได้เข้าสู่ระบบ <a href=\"%s\"><b>Kadupul</b></a> แล้ว คุณสามารถทำตามขั้นตอนพื้นฐานเหล่านี้เพื่อเริ่มต้นใช้งาน"
-
-#: tree.php
-msgid "Add Root Branch"
-msgstr "เพิ่มสาขาราก (Root Branch)"
-
-#: tree.php
-msgid "Alphabetic"
-msgstr "ตามตัวอักษร"
-
-#: tree.php
-msgid "Available Devices"
-msgstr "อุปกรณ์ที่มีอยู่"
-
-#: tree.php
-msgid "Available Graphs"
-msgstr "กราฟที่มีอยู่"
-
-#: tree.php
-msgid "Available Sites"
-msgstr "ไซต์ที่มีอยู่"
-
-#: tree.php
-msgid "Branch Sorting"
-msgstr "การเรียงลำดับสาขา"
-
-#: tree.php
-msgid "Cut"
-msgstr "ตัด"
-
-#: tree.php
-msgid "Edit"
-msgstr "แก้ไข"
-
-#: tree.php
-msgid "Edit Tree"
-msgstr "แก้ไข Tree"
-
-#: tree.php
-msgid "Inherit"
-msgstr "สืบทอด"
-
-#: tree.php
-msgid "Manual"
-msgstr "ด้วยตนเอง"
-
-#: tree.php
-msgid "Natural"
-msgstr "ตามลำดับธรรมชาติ"
-
-#: tree.php
-msgid "New Node"
-msgstr "โหนดใหม่"
-
-#: tree.php
-msgid "Paste"
-msgstr "วาง"
-
-#: tree.php
-msgid "Rename"
-msgstr "เปลี่ยนชื่อ"
-
-#: tree.php
-msgid "Site Name"
-msgstr "ชื่อไซต์"
-
-#: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr ""
-
-#: tree.php
-#, php-format
-msgid "This tree has been locked for Editing on %s by %s."
-msgstr "Tree นี้ถูกล็อกสำหรับการแก้ไขเมื่อ %s โดย %s"
-
-#: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
-msgstr "หากต้องการแก้ไข Tree นี้ คุณต้องล็อกก่อนโดยกดปุ่มแก้ไข Tree"
-
-#: tree.php
-msgid "To edit the tree, you must first unlock it and then lock it as yourself"
-msgstr "หากต้องการแก้ไข Tree คุณต้องปลดล็อกก่อนแล้วจึงล็อกในชื่อของคุณเอง"
-
-#: tree.php
-msgid "Tree Items"
-msgstr "รายการโครงสร้างต้นไม้"
-
-#: tree.php
-#, php-format
-msgid "Trees [edit: %s]"
-msgstr "Tree [แก้ไข: %s]"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "alpha"
-msgstr "อัลฟา"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "inherit"
-msgstr "สืบทอด"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "manual"
-msgstr "กำหนดเอง"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "natural"
-msgstr "ธรรมชาติ"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "numeric"
-msgstr "ตัวเลข"
-
-#: user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 เดือนที่ผ่านมา"
-
-#: user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 สัปดาห์ที่ผ่านมา"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>หมายเหตุ:</b> นโยบายกราฟของระบบคือ 'Device' หมายความว่าผู้ใช้ต้องมีสิทธิ์เข้าถึงกราฟหรืออุปกรณ์จึงจะสามารถเข้าถึงกราฟได้"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>หมายเหตุ:</b> นโยบายกราฟของระบบคือ 'Graph Template' หมายความว่าผู้ใช้ต้องมีสิทธิ์เข้าถึงกราฟหรือ Graph Template จึงจะสามารถเข้าถึงกราฟได้"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>หมายเหตุ:</b> นโยบายกราฟของระบบคือ 'Permissive' หมายความว่าผู้ใช้ต้องมีสิทธิ์เข้าถึงอย่างน้อยหนึ่งอย่างจากกราฟ อุปกรณ์ หรือ Graph Template จึงจะสามารถเข้าถึงกราฟได้"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>หมายเหตุ:</b> นโยบายกราฟของระบบคือ 'Restrictive' หมายความว่าผู้ใช้ต้องมีสิทธิ์เข้าถึงกราฟ หรือทั้งอุปกรณ์และ Graph Template จึงจะสามารถเข้าถึงกราฟได้"
-
-#: user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 เดือนที่ผ่านมา"
-
-#: user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 เดือนที่ผ่านมา"
-
-#: user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 เดือนที่ผ่านมา"
-
-#: user_admin.php user_group_admin.php
-msgid "ALLOW"
-msgstr "อนุญาต"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Granted"
-msgstr "อนุญาตให้เข้าถึง"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Restricted"
-msgstr "จำกัดการเข้าถึง"
-
-#: user_admin.php
-msgid "Assign Membership"
-msgstr "กำหนดสมาชิกภาพ"
-
-#: user_admin.php
-msgid "Basic"
-msgstr "พื้นฐาน"
-
-#: user_admin.php
-msgid "Batch Copy"
-msgstr "คัดลอกแบบกลุ่ม"
-
-#: user_admin.php user_group_admin.php
-msgid "Bottom Console"
-msgstr "คอนโซลด้านล่าง"
-
-#: user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อคัดลอกผู้ใช้ที่เลือกไปยังผู้ใช้ใหม่ด้านล่าง"
-
-#: user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อลบผู้ใช้ที่เลือก"
-
-#: user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อปิดใช้งานผู้ใช้ที่เลือก"
-
-#: user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อเปิดใช้งานผู้ใช้ที่เลือก"
-
-#: user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อเขียนทับการตั้งค่าของผู้ใช้ด้วยสิทธิ์และการตั้งค่าของ Template User ที่เลือก ชื่อเต็ม รหัสผ่าน Realm และสถานะการเปิดใช้งานเดิมของผู้ใช้จะถูกเก็บรักษาไว้ ส่วนฟิลด์อื่นทั้งหมดจะถูกเขียนทับจาก Template User"
-
-#: user_admin.php
-msgid "Copy User"
-msgstr "คัดลอกผู้ใช้"
-
-#: user_admin.php user_group_admin.php
-msgid "DENY"
-msgstr "ปฏิเสธ"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Device Policy"
-msgstr "นโยบายอุปกรณ์เริ่มต้น"
-
-#: user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "นโยบายอุปกรณ์เริ่มต้นสำหรับผู้ใช้นี้"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "นโยบายกราฟเริ่มต้น"
-
-#: user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "นโยบายกราฟเริ่มต้นสำหรับผู้ใช้นี้"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "นโยบาย Graph Template เริ่มต้น"
-
-#: user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "นโยบาย Graph Template เริ่มต้นสำหรับผู้ใช้นี้"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "นโยบาย Tree เริ่มต้น"
-
-#: user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "นโยบาย Tree เริ่มต้นสำหรับผู้ใช้นี้"
-
-#: user_admin.php
-msgid "Delete User(s)"
-msgstr "ลบผู้ใช้"
-
-#: user_admin.php user_group_admin.php
-msgid "Deny"
-msgstr "ปฏิเสธ"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Perms"
-msgstr "สิทธิ์อุปกรณ์"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Policy"
-msgstr "นโยบายอุปกรณ์"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "สิทธิ์อุปกรณ์ %s"
-
-#: user_admin.php
-msgid "Disable User(s)"
-msgstr "ปิดใช้งานผู้ใช้"
-
-#: user_admin.php
-msgid "Domain"
-msgstr "โดเมน"
-
-#: user_admin.php user_group_admin.php
-msgid "Effective Policy"
-msgstr "นโยบายที่มีผล"
-
-#: user_admin.php
-msgid "Enable User(s)"
-msgstr "เปิดใช้งานผู้ใช้"
-
-#: user_admin.php user_group_admin.php
-msgid "External Link Permissions"
-msgstr "สิทธิ์ลิงก์ภายนอก"
-
-#: user_admin.php
-msgid "Full Name:"
-msgstr "ชื่อเต็ม:"
-
-#: user_admin.php user_group_admin.php
-msgid "Grant Access"
-msgstr "ให้สิทธิ์การเข้าถึง"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "สิทธิ์กราฟ %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Perms"
-msgstr "สิทธิ์กราฟ"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Policy"
-msgstr "นโยบายกราฟ"
-
-#: user_admin.php
-msgid "Group"
-msgstr "กลุ่ม"
-
-#: user_admin.php
-msgid "Group Membership"
-msgstr "การเป็นสมาชิกกลุ่ม"
-
-#: user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "การเป็นสมาชิกกลุ่ม %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Groups"
-msgstr "กลุ่ม"
-
-#: user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: user_admin.php
-msgid "Last Login"
-msgstr "เข้าสู่ระบบครั้งล่าสุด"
-
-#: user_admin.php user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "สิทธิ์แบบดั้งเดิม"
-
-#: user_admin.php
-msgid "Member"
-msgstr "สมาชิก"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "ไม่พบอุปกรณ์ที่ตรงกัน"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "ไม่พบ Graph Templates ที่ตรงกัน"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "ไม่พบกราฟที่ตรงกัน"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "ไม่พบ Tree ที่ตรงกัน"
-
-#: user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "ไม่พบกลุ่มผู้ใช้ที่ตรงกัน"
-
-#: user_admin.php
-msgid "No Users Found"
-msgstr "ไม่พบผู้ใช้"
-
-#: user_admin.php user_group_admin.php
-msgid "Non Member"
-msgstr "ไม่ได้เป็นสมาชิก"
-
-#: user_admin.php user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "แสดงเฉพาะข้อยกเว้น"
-
-#: user_admin.php user_group_admin.php
-msgid "Permissions"
-msgstr "สิทธิ์การเข้าถึง"
-
-#: user_admin.php user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "สิทธิ์ของปลั๊กอิน"
-
-#: user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "นโยบาย (กราฟ/อุปกรณ์/เทมเพลต)"
-
-#: user_admin.php
-msgid "Realm:"
-msgstr "ขอบเขต (Realm):"
-
-#: user_admin.php
-msgid "Remove Membership"
-msgstr "ลบการเป็นสมาชิก"
-
-#: user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "รีเซ็ตการตั้งค่าผู้ใช้"
-
-#: user_admin.php user_group_admin.php
-msgid "Revoke Access"
-msgstr "เพิกถอนการเข้าถึง"
-
-#: user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "ตั้งรหัสผ่านใหม่เพื่อย้ายบัญชีนี้ไปยังขอบเขต Local"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "สิทธิ์เทมเพลต %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Perms"
-msgstr "สิทธิ์เทมเพลต"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Policy"
-msgstr "นโยบายเทมเพลต"
-
-#: user_admin.php
-msgid "Template User:"
-msgstr "ผู้ใช้เทมเพลต:"
-
-#: user_admin.php
-msgid "Template Username:"
-msgstr "ชื่อผู้ใช้เทมเพลต:"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Console"
-msgstr "คอนโซลบนสุด"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Tab"
-msgstr "แท็บด้านบน"
-
-#: user_admin.php user_group_admin.php
-msgid "Total Graphs"
-msgstr "กราฟทั้งหมด"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "ชื่อ Tree"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "สิทธิ์ Tree %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Perms"
-msgstr "สิทธิ์ Tree"
-
-#: user_admin.php
-msgid "Unavailable"
-msgstr "ไม่พร้อมใช้งาน"
-
-#: user_admin.php user_group_admin.php
-msgid "Update"
-msgstr "อัปเดต"
-
-#: user_admin.php
-msgid "User ID"
-msgstr "รหัสผู้ใช้"
-
-#: user_admin.php
-msgid "User Management"
-msgstr "การจัดการผู้ใช้"
-
-#: user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "การจัดการผู้ใช้ %s"
-
-#: user_admin.php user_group_admin.php
-msgid "User Permissions"
-msgstr "สิทธิ์ของผู้ใช้"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "การตั้งค่าผู้ใช้ %s"
-
-#: user_admin.php
-msgid "User not found."
-msgstr "ไม่พบผู้ใช้"
-
-#: user_admin.php
-msgid "User(s) to update:"
-msgstr "ผู้ใช้ที่จะอัปเดต:"
-
-#: user_admin.php
-msgid "Username:"
-msgstr "ชื่อผู้ใช้:"
-
-#: user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "คุณไม่ได้รับอนุญาตให้ลบบัญชีที่กำลังเข้าสู่ระบบปัจจุบัน"
-
-#: user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "คุณไม่ได้รับอนุญาตให้ปิดใช้งานบัญชีที่กำลังเข้าสู่ระบบปัจจุบัน"
-
-#: user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "คุณไม่ได้รับอนุญาตให้ปิดใช้งานบัญชีผู้ดูแลระบบหลัก"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "คุณไม่ได้รับอนุญาตให้เขียนทับบัญชีที่กำลังเข้าสู่ระบบปัจจุบัน"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "คุณไม่ได้รับอนุญาตให้เขียนทับบัญชีผู้ดูแลระบบหลัก"
-
-#: user_domains.php
-msgid "CN FullName"
-msgstr "CN ชื่อเต็ม"
-
-#: user_domains.php
-msgid "CN eMail"
-msgstr "CN อีเมล"
-
-#: user_domains.php
-msgid "Choose what type of domain this is."
-msgstr "เลือกว่านี่คือโดเมนประเภทใด"
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Click 'Continue' to delete the following User Domain."
-msgid_plural "Click 'Continue' to delete the following User Domains."
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อลบ User Domain ต่อไปนี้"
-
-#: user_domains.php
-msgid "Click 'Continue' to disable the following User Domain."
-msgid_plural "Click 'Continue' to disable the following User Domains."
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อปิดใช้งาน User Domain ต่อไปนี้"
-
-#: user_domains.php
-msgid "Click 'Continue' to enable the following User Domain."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อเปิดใช้งาน User Domain ต่อไปนี้"
-
-#: user_domains.php
-msgid "Click 'Continue' to make the following User Domain the default one."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อตั้งค่า User Domain ต่อไปนี้เป็นค่าเริ่มต้น"
-
-#: user_domains.php
-msgid "Delete User Domain"
-msgid_plural "Delete User Domains"
-msgstr[0] "ลบ User Domain"
-
-#: user_domains.php
-msgid "Disable User Domain"
-msgid_plural "Disable User Domains"
-msgstr[0] "ปิดใช้งาน User Domain"
-
-#: user_domains.php
-msgid "Domain Name"
-msgstr "ชื่อโดเมน"
-
-#: user_domains.php
-msgid "Domain Properties"
-msgstr "คุณสมบัติโดเมน"
-
-#: user_domains.php
-msgid "Domain Type"
-msgstr "ประเภทโดเมน"
-
-#: user_domains.php
-msgid "Domains"
-msgstr "โดเมน"
-
-#: user_domains.php
-msgid "Effective User"
-msgstr "ผู้ใช้ที่มีผล (Effective User)"
-
-#: user_domains.php
-msgid "Enable User Domain"
-msgid_plural "Enable User Domains"
-msgstr[0] "เปิดใช้งาน User Domain"
-
-#: user_domains.php
-msgid "Encryption that the server supports. TLS is only supported by Protocol Version 3."
-msgstr "การเข้ารหัสที่เซิร์ฟเวอร์รองรับ TLS รองรับเฉพาะโดยโปรโตคอลเวอร์ชัน 3 เท่านั้น"
-
-#: user_domains.php
-msgid "Enter a meaningful name for this domain. This will be the name that appears in the Login Realm during login."
-msgstr "ป้อนชื่อที่มีความหมายสำหรับโดเมนนี้ นี่จะเป็นชื่อที่ปรากฏใน Login Realm ระหว่างการเข้าสู่ระบบ"
-
-#: user_domains.php
-msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
-msgstr "ฟิลด์ที่จะใช้แทนที่อีเมลซึ่งดึงมาจาก LDAP (บน Windows: mail) "
-
-#: user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "ไป"
-
-#: user_domains.php
-msgid "If this checkbox is checked, users will be able to log in using this domain."
-msgstr "หากเลือกช่องทำเครื่องหมายนี้ ผู้ใช้จะสามารถเข้าสู่ระบบโดยใช้โดเมนนี้ได้"
-
-#: user_domains.php
-msgid "Make Selected Domain Default"
-msgstr "ตั้งค่าโดเมนที่เลือกเป็นค่าเริ่มต้น"
-
-#: user_domains.php
-msgid "No User Domains Found"
-msgstr "ไม่พบโดเมนผู้ใช้"
-
-#: user_domains.php
-msgid "None Selected"
-msgstr "ไม่ได้เลือก"
-
-#: user_domains.php
-msgid "Protocol Version that the server supports."
-msgstr "เวอร์ชันโปรโตคอลที่เซิร์ฟเวอร์รองรับ"
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""
-
-#: user_domains.php
-msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-msgstr "ฐานการค้นหาสำหรับค้นหาไดเรกทอรี LDAP เช่น <i>\"dc=win2kdomain,dc=local\"</i> หรือ <i>\"ou=people,dc=domain,dc=local\"</i>"
-
-#: user_domains.php
-msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
-msgstr "ตัวกรองการค้นหาที่ใช้ระบุตำแหน่งผู้ใช้ในไดเรกทอรี LDAP เช่น สำหรับ Windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> หรือสำหรับ OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i> \"&lt;username&gt\" จะถูกแทนที่ด้วยชื่อผู้ใช้ที่ระบุไว้ที่หน้าเข้าสู่ระบบ"
-
-#: user_domains.php
-msgid "TCP/UDP port for Non SSL communications."
-msgstr "พอร์ต TCP/UDP สำหรับการสื่อสารแบบ Non-SSL"
-
-#: user_domains.php
-msgid "TCP/UDP port for SSL communications."
-msgstr "พอร์ต TCP/UDP สำหรับการสื่อสารแบบ SSL"
-
-#: user_domains.php
-msgid "The name of the user that Kadupul will use as a template for new user accounts."
-msgstr "ชื่อของผู้ใช้ที่ Kadupul จะใช้เป็นเทมเพลตสำหรับบัญชีผู้ใช้ใหม่"
-
-#: user_domains.php
-#, php-format
-msgid "User Domain [edit: %s]"
-msgstr "โดเมนผู้ใช้ [แก้ไข: %s]"
-
-#: user_domains.php
-msgid "User Domain [new]"
-msgstr "โดเมนผู้ใช้ [ใหม่]"
-
-#: user_domains.php
-msgid "eMail"
-msgstr "อีเมล"
-
-#: user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "ชื่อที่อธิบายรายละเอียดเพิ่มเติมสำหรับกลุ่มนี้ ซึ่งสามารถมีช่องว่างหรืออักขระพิเศษได้"
-
-#: user_group_admin.php
-msgid "Add to Group"
-msgstr "เพิ่มไปยังกลุ่ม"
-
-#: user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "อนุญาตให้ผู้ใช้ในกลุ่มนี้เก็บการตั้งค่าผู้ใช้แบบกำหนดเองไว้"
-
-#: user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "ล้าง"
-
-#: user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "ล้าง"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อคัดลอกกลุ่มผู้ใช้ต่อไปนี้ไปยังกลุ่มผู้ใช้ใหม่"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อลบกลุ่มผู้ใช้ต่อไปนี้"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อปิดใช้งานกลุ่มผู้ใช้ต่อไปนี้"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อเปิดใช้งานกลุ่มผู้ใช้ต่อไปนี้"
-
-#: user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "คัดลอกกลุ่มผู้ใช้"
-
-#: user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "นโยบายกราฟเริ่มต้นสำหรับกลุ่มผู้ใช้นี้"
-
-#: user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "นโยบาย Graph Template เริ่มต้นสำหรับกลุ่มผู้ใช้นี้"
-
-#: user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "นโยบาย Tree เริ่มต้นสำหรับกลุ่มผู้ใช้นี้"
-
-#: user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "อ้างอิงตามการตั้งค่าของผู้ใช้"
-
-#: user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "ลบกลุ่มผู้ใช้"
-
-#: user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "ปิดใช้งานกลุ่มผู้ใช้"
-
-#: user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "เปิดใช้งานกลุ่มผู้ใช้"
-
-#: user_group_admin.php
-msgid "General Group Options"
-msgstr "ตัวเลือกกลุ่มทั่วไป"
-
-#: user_group_admin.php
-msgid "Graph List Rights"
-msgstr "สิทธิ์มุมมองรายการกราฟ"
-
-#: user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "สิทธิ์ตัวอย่างกราฟ"
-
-#: user_group_admin.php
-msgid "Group Description"
-msgstr "คำอธิบายกลุ่ม"
-
-#: user_group_admin.php
-msgid "Group Member"
-msgstr "สมาชิกกลุ่ม"
-
-#: user_group_admin.php
-msgid "Group Name"
-msgstr "ชื่อกลุ่ม"
-
-#: user_group_admin.php
-msgid "Group Prefix:"
-msgstr "คำนำหน้ากลุ่ม:"
-
-#: user_group_admin.php
-msgid "Login Name"
-msgstr "ชื่อเข้าสู่ระบบ"
-
-#: user_group_admin.php
-msgid "Members"
-msgstr "สมาชิก"
-
-#: user_group_admin.php
-msgid "Membership"
-msgstr "สมาชิกภาพ"
-
-#: user_group_admin.php
-msgid "New Group"
-msgstr "กลุ่มใหม่"
-
-#: user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "ไม่พบสมาชิกกลุ่มที่ตรงกัน"
-
-#: user_group_admin.php
-msgid "No User Groups Found"
-msgstr "ไม่พบกลุ่มผู้ใช้"
-
-#: user_group_admin.php
-msgid "Remove from Group"
-msgstr "ลบออกจากกลุ่ม"
-
-#: user_group_admin.php
-msgid "Restrict Access"
-msgstr "จำกัดการเข้าถึง"
-
-#: user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "กำหนดตัวเลือกเฉพาะของบัญชีผู้ใช้ได้ที่นี่"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "ให้ผู้ใช้ในกลุ่มนี้สามารถเข้าถึงรายการกราฟได้หรือไม่?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "ให้ผู้ใช้ในกลุ่มนี้สามารถเข้าถึงตัวอย่างกราฟได้หรือไม่?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "ให้ผู้ใช้ในกลุ่มนี้สามารถเข้าถึง Tree ได้หรือไม่?"
-
-#: user_group_admin.php
-msgid "Show Members"
-msgstr "แสดงสมาชิก"
-
-#: user_group_admin.php
-msgid "Show the Console"
-msgstr "แสดงคอนโซล"
-
-#: user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "แสดงหน้าที่ผู้ใช้ชี้เบราว์เซอร์ไป"
-
-#: user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "แสดงหน้าจอกราฟเริ่มต้น"
-
-#: user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "คำนำหน้ากลุ่มอาจประกอบด้วยตัวอักษร ตัวเลข ช่องว่าง และอักขระ . _ \\ @ - เท่านั้น"
-
-#: user_group_admin.php
-msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
-msgstr "ชื่อกลุ่มที่คัดลอกต้องไม่เกิน 20 ตัวอักษร รวมถึงคำต่อท้ายที่เป็นตัวเลข"
-
-#: user_group_admin.php
-msgid "The name of this Group."
-msgstr "ชื่อของกลุ่มนี้"
-
-#: user_group_admin.php
-msgid "Tree Rights"
-msgstr "สิทธิ์ใช้งาน Tree"
-
-#: user_group_admin.php
-msgid "User Group Management"
-msgstr "การจัดการกลุ่มผู้ใช้"
-
-#: user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "การจัดการกลุ่มผู้ใช้ [แก้ไข: %s]"
-
-#: user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "การจัดการกลุ่มผู้ใช้ [ใหม่]"
-
-#: user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "สิ่งที่ต้องทำเมื่อผู้ใช้จากกลุ่มผู้ใช้นี้เข้าสู่ระบบ"
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

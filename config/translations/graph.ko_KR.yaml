@@ -1,0 +1,297 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+'New Graphs': '새 그래프'
+'Created %count% Graph(s).': 'Created %count% Graph(s).'
+'Data Query reloaded.': 'Data Query reloaded.'
+'Default Settings Saved': 'Default Settings Saved'
+'Supplemental Graph Template Data': 'Supplemental Graph Template Data'
+Create: 생성
+Cancel: 취소
+'Device Links': 'Device Links'
+'Edit this Device': 'Edit this Device'
+'Create New Device': 'Create New Device'
+Device: 장치
+'Graph Types': 'Graph Types'
+Search: 검색
+Rows: 행
+Default: 기본값
+Go: 가기
+Clear: 지우기
+'Save Filters': 'Save Filters'
+'New Graph Template': 'New Graph Template'
+'Select a graph type to create': 'Select a graph type to create'
+'(Select a graph type to create)': '(Select a graph type to create)'
+'Graph Templates': '그래프 템플릿'
+'Graph Template Name': '그래프 템플릿 이름'
+Select: Select
+'Select %name%': 'Select %name%'
+'Data Query [%name%]': 'Data Query [%name%]'
+'Reload Data Query': 'Reload Data Query'
+'Error in Data Query. Check file permissions and the Data Query XML definition.': 'Error in Data Query. Check file permissions and the Data Query XML definition.'
+'This Data Query returned 0 rows.': 'This Data Query returned 0 rows.'
+'Select a Graph Type to Create': 'Select a Graph Type to Create'
+'Set Default': 'Set Default'
+'Back to Graphs': 'Back to Graphs'
+'Graph [edit: %name%]': 'Graph [edit: %name%]'
+'Graph [new]': 'Graph [new]'
+'Record Updated': 'Record Updated'
+'No changes were necessary.': 'No changes were necessary.'
+'Graph Links': 'Graph Links'
+'Edit Graph Template.': 'Edit Graph Template.'
+'Edit Device.': 'Edit Device.'
+"Edit Data Source: '%name%'.": "Edit Data Source: '%name%'."
+'Graph Items': '그래프 항목'
+'Add Graph Item': 'Add Graph Item'
+'No Graph Items': 'No Graph Items'
+Item: 아이템
+'Data Source': '데이터 원본'
+'Graph Item Type': '그래프 항목 유형'
+'CF Type': 'CF 유형'
+'Item Color': '이이템 색상'
+Actions: 작업
+'Item # %seq%': 'Item # %seq%'
+'Move Up': '위로 이동'
+'Move Down': '아래로 이동'
+'Delete Item': 'Delete Item'
+'Graph Template Selection': 'Graph Template Selection'
+'Selected Graph Template': 'Selected Graph Template'
+None: 없음
+'Multiple Devices': 'Multiple Devices'
+'Graph Item Fields': 'Graph Item Fields'
+Preview: Preview
+'RRDtool Command:': 'RRDtool Command:'
+'RRDtool Says:': 'RRDtool Says:'
+'Confirm Graph Action': 'Confirm Graph Action'
+'Referenced Data Sources': 'Referenced Data Sources'
+Continue: 계속
+'Back to Graph': 'Back to Graph'
+'Graph Items [edit: %name%]': 'Graph Items [edit: %name%]'
+Save: 저장
+Graphs: 그래프
+'Add Graph': 'Add Graph'
+Site: 사이트
+Any: 일부
+Template: 템플릿
+Orphaned: Orphaned
+'Graph Source': 'Graph Source'
+All: 모두
+'Non Templated': 'Non Templated'
+'Graph Template': '그래프 템플릿'
+'Data Query': '데이터 쿼리'
+'No Graphs Found': 'No Graphs Found'
+'Graph Name': '그래프 이름'
+ID: ID
+'Source Type': 'Source Type'
+'Source Name': 'Source Name'
+Size: 크기
+Delete: 삭제
+'Change Graph Template': 'Change Graph Template'
+'Change Device': 'Change Device'
+'Reapply Suggested Names': 'Reapply Suggested Names'
+Duplicate: 복사
+'Convert to Graph Template': 'Convert to Graph Template'
+'Create Aggregate Graph': 'Create Aggregate Graph'
+'Create Aggregate from Template': 'Create Aggregate from Template'
+'Apply Automation Rules': 'Apply Automation Rules'
+'Place Graphs on Report': 'Place Graphs on Report'
+'Place on a Tree': 'Place on a Tree'
+Previous: 이전
+Next: 다음
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'
+'Unsupported query graph catalog.': 'Unsupported query graph catalog.'
+'Invalid graph presentation sort.': 'Invalid graph presentation sort.'
+'Access denied.': '액세스가 거부되었습니다.'
+'Unsupported graph authorization mode.': 'Unsupported graph authorization mode.'
+'Invalid realtime graph image identity.': 'Invalid realtime graph image identity.'
+'Unsupported graphing catalog.': 'Unsupported graphing catalog.'
+'Invalid catalog sort.': 'Invalid catalog sort.'
+'Invalid table alias.': 'Invalid table alias.'
+'Unsupported administration list.': 'Unsupported administration list.'
+'Invalid list sort.': 'Invalid list sort.'
+'Enter a value.': 'Enter a value.'
+'Invalid list filters.': '잘못된 목록 필터입니다.'
+'Invalid Graph request.': 'Invalid Graph request.'
+'Unlock the Graph before editing.': 'Unlock the Graph before editing.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+'Unable to load Graphs. Reload before retrying.': 'Unable to load Graphs. Reload before retrying.'
+'Graph not found.': 'Graph not found.'
+'The Graph changed since you opened this page. Reload before retrying.': 'The Graph changed since you opened this page. Reload before retrying.'
+'Invalid Graph selection.': 'Invalid Graph selection.'
+'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'One or more selected Graphs no longer exist.': 'One or more selected Graphs no longer exist.'
+'One or more selected Graphs changed since you opened this page. Reload before retrying.': 'One or more selected Graphs changed since you opened this page. Reload before retrying.'
+'Unable to load New Graphs. Reload before retrying.': 'Unable to load New Graphs. Reload before retrying.'
+'This New Graphs form has expired. Open New Graphs again and use the form.': 'This New Graphs form has expired. Open New Graphs again and use the form.'
+'Invalid New Graphs link.': 'Invalid New Graphs link.'
+'Open New Graphs and use its current form.': 'Open New Graphs and use its current form.'
+'Invalid Graph item request.': 'Invalid Graph item request.'
+'Graph item not found.': 'Graph item not found.'
+'Data query not found.': '데이터 쿼리를 찾을 수 없습니다.'
+'Unable to load the data query. Reload before retrying.': '데이터 쿼리를 불러올 수 없습니다. 다시 시도하기 전에 새로 고침하세요.'
+'Delete outcome is uncertain. Reload before retrying.': '삭제 결과를 확인할 수 없습니다. 다시 시도하기 전에 새로 고침하세요.'
+'This form has expired. Reload the page and try again.': '이 양식이 만료되었습니다. 페이지를 새로 고치고 다시 시도하십시오.'
+'This Graph form has expired. Open Graphs again and use the editor.': 'This Graph form has expired. Open Graphs again and use the editor.'
+'Invalid Graph item link.': 'Invalid Graph item link.'
+'Open Graphs and use their current forms.': 'Open Graphs and use their current forms.'
+'Invalid Graph link.': 'Invalid Graph link.'
+'Invalid New Graphs request.': 'Invalid New Graphs request.'
+'Graph creation outcome is uncertain. Reload before retrying.': 'Graph creation outcome is uncertain. Reload before retrying.'
+'Enter a name for the tree.': '트리 이름을 입력하세요.'
+'The tree name must be at most 255 characters of valid text.': '트리 이름은 유효한 텍스트 255자 이하여야 합니다.'
+'Enter a name of 1 to 100 characters.': '1자에서 100자 사이의 이름을 입력하십시오.'
+'Choose a Graph Template.': '그래프 템플릿을 선택하십시오.'
+'Graph, RRA and timespan ids must not be negative.': 'Graph, RRA and timespan ids must not be negative.'
+'Missing viewer input: ': 'Missing viewer input: '
+'The cache directory must be a non-empty path.': 'The cache directory must be a non-empty path.'
+'The theme name cannot be used in a cache file name.': 'The theme name cannot be used in a cache file name.'
+'Aggregate Graph not found.': 'Aggregate Graph not found.'
+'Invalid graph selection.': 'Invalid graph selection.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Invalid command.': 'Invalid command.'
+'Choose one of the offered values.': 'Choose one of the offered values.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': '잘못된 선택입니다.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'
+'Select a valid Graph Template.': 'Select a valid Graph Template.'
+'Graph Template contains an unsupported input definition.': 'Graph Template contains an unsupported input definition.'
+'Enter a Graph title.': 'Enter a Graph title.'
+'Enter a positive integer.': 'Enter a positive integer.'
+'Enter a valid numeric limit or U.': 'Enter a valid numeric limit or U.'
+'Enter a valid integer exponent.': 'Enter a valid integer exponent.'
+'Enter right axis scale:shift numbers.': 'Enter right axis scale:shift numbers.'
+'Enter a non-negative integer.': 'Enter a non-negative integer.'
+'Unable to create Graph from the selected Graph Template.': 'Unable to create Graph from the selected Graph Template.'
+'Graph changed.': 'Graph changed.'
+'A Graph Item Input contains an invalid value.': 'A Graph Item Input contains an invalid value.'
+'Enter valid Graph item parameters.': 'Enter valid Graph item parameters.'
+'Invalid move direction.': 'Invalid move direction.'
+'Selected Graphs do not share compatible Data Sources for aggregation.': 'Selected Graphs do not share compatible Data Sources for aggregation.'
+'No Aggregate Templates exist for the selected Graph Template.': 'No Aggregate Templates exist for the selected Graph Template.'
+'Create a Report before adding Graphs to a Report.': 'Create a Report before adding Graphs to a Report.'
+'No accessible Graph Trees exist.': 'No accessible Graph Trees exist.'
+'One or more selected Graphs changed.': 'One or more selected Graphs changed.'
+'Invalid deletion mode.': 'Invalid deletion mode.'
+'Manual Graph duplication and template conversion are disabled.': 'Manual Graph duplication and template conversion are disabled.'
+'Enter a title format.': 'Enter a title format.'
+'Unable to add Graphs to the selected Report.': 'Unable to add Graphs to the selected Report.'
+'The selected destination branch does not belong to the chosen Tree.': 'The selected destination branch does not belong to the chosen Tree.'
+'Select an Aggregate Template.': 'Select an Aggregate Template.'
+'Unsupported Graph action.': 'Unsupported Graph action.'
+'Select at least one Graph Template or Data Query row.': 'Select at least one Graph Template or Data Query row.'
+'Select a valid Data Query Graph Type.': 'Select a valid Data Query Graph Type.'
+'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
+'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
+'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': '데이터 템플릿'
+Color: 색상
+'Opacity/Alpha Channel': '불투명 / 알파 채널'
+'Consolidation Function': '통합 기능'
+'CDEF Function': 'CDEF 기능'
+'VDEF Function': 'VDEF 기능'
+'Shift Data': '시프트 데이터'
+Value: 값
+'GPRINT Type': 'GPRINT 유형'
+'Text Alignment': 'Text Alignment'
+'Text Format': '텍스트 형식'
+'Insert Hard Return': '하드 리턴 삽입'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': '이 데이터 쿼리 그래프 템플릿 항목에 사용할 그래프 템플릿을 선택하십시오.'
+'Choose a Graph Template': '그래프 템플릿 선택'
+Name: 이름
+'A name for this associated graph.': '관련 그래프의 이름입니다.'
+'XML output column': 'XML 출력 열'
+'Map this data source': '이 데이터 원본 매핑'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': '이 그래프 템플릿에 데이터 템플릿 데이터 소스가 왼쪽에 있어야하는 경우 올바른 XML 출력 열을 선택한 다음 매핑을 사용하려면 여기에서 확인하거나 전환하십시오.'
+Title: 제목
+vertical_label: vertical_label
+'Vertical Label': '세로 레이블'
+image_format_id: image_format_id
+'Image Format': '이미지 형식'
+height: height
+Height: 높이
+width: width
+Width: 너비
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': '자동 크기'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': '자동 스케일 옵션'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': '로그 스케일링'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': '자동 충전'
+base_value: base_value
+'Base Value': '기준 값'
+unit_value: unit_value
+'Unit Grid Value': '단위 격자 값'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 상한
+lower_limit: lower_limit
+'Lower Limit': 하한
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': '대체 Y 격자'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': '오른쪽 축 레이블'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': '오른쪽 축 포맷터'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': '왼쪽 축 포맷터'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': '단위 길이'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': '동적 레이블'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': '규칙 범례 강제 표시'
+legend_position: legend_position
+'Legend Position': '범례 위치'
+legend_direction: legend_direction
+'Legend Direction': '범례 방향'
+'New Device': '새 장치'
+'Title Format': '제목 형식'
+'Graph Title': '그래프 제목'
+Prefix: 접두사
+'Include Prefix Text': '인덱스 포함'
+'Graph Type': '그래프 유형'
+Totaling: 총계
+'Total Type': '총 유형'
+'Prefix for GPRINT Totals': 'GPRINT 합계에 대한 접두사'
+'Reorder Type': '순서 변경 유형'
+'Aggregate Template': '집계 템플릿'
+'Report Name': '이름 보고'
+Timespan: '시간 간격'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'
+"List pages": "목록 페이지"
+"Page %page%": "%page% 페이지"
+"Leave blank to keep the stored value.": "저장된 값을 유지하려면 비워 두세요."

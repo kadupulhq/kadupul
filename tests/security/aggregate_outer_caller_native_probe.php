@@ -28,7 +28,24 @@ eval(test_php_function_source(file_get_contents($root . '/tests/security/cdef_re
 // Execute actual first-party save helpers without page dispatch. These controls
 // cover the save/cache operation, not HTTP authentication/CSRF or predispatch
 // authorized orphan housekeeping; installed route proof remains separate.
-eval(test_php_function_source(file_get_contents($root . '/aggregate_graphs.php'), 'form_save'));
+// The graph editor's save is the worker's own function, run in the worker's
+// transaction shape by saveAggregateGraph() below.
+require_once $root . '/include/vendor/autoload.php';
+require_once $root . '/lib/data_input_worker.php';
+require_once $root . '/bin/worker-graph-parameters.php';
+$workerSource = file_get_contents($root . '/bin/legacy-aggregate-graph-editor.php');
+$workerFunctions = '';
+foreach (['aggregateGraphWorkerItems', 'aggregateGraphWorkerSnapshot', 'aggregateGraphWorkerSave'] as $workerFunction) {
+    $workerFunctions .= test_php_function_source($workerSource, $workerFunction) . "\n";
+}
+eval('use Kadupul\\Graphing\\Domain\\AggregateGraphEdit;'
+    . 'use Kadupul\\Graphing\\Domain\\AggregateTemplateConflict;'
+    . 'use Kadupul\\Graphing\\Domain\\AggregateTemplateNotFound;'
+    . 'use Kadupul\\Graphing\\Domain\\AggregateTemplateRegenerationFailed;'
+    . 'use Kadupul\\Graphing\\Domain\\AggregateTemplateRejected;'
+    . 'use Kadupul\\Graphing\\Domain\\GraphParameterField;'
+    . 'use function Kadupul\\LegacyWorker\\graph_parameter_fields;'
+    . $workerFunctions);
 $no_http_headers = true;
 define('IN_CACTI_INSTALL', 1);
 define('CACTI_VERSION', trim(file_get_contents($root . '/include/cacti_version')));
@@ -71,6 +88,48 @@ $database = new PDO($dsn, getenv('KADUPUL_REFERENCE_TEST_USER') ?: '', getenv('K
 $database_sessions = ["$database_hostname:$database_port:$database_default" => $database];
 echo "RUNTIME php=" . PHP_VERSION . " driver=" . $database->getAttribute(PDO::ATTR_DRIVER_NAME) . " server=" . $database->query('SELECT VERSION()')->fetchColumn() . "\n";
 
+
+/** A complete editor submission for one aggregate graph, at its current revision. */
+function aggregateGraphPayload(PDO $database, int $localGraphId, array $settings): array
+{
+    return ['revision' => aggregateGraphWorkerSnapshot($database, $localGraphId, false)['revision'], 'settings' => $settings + [
+        'title_format' => 'Refused form title', 'template_propagation' => false, 'graph_template_id' => 1,
+        'aggregate_template_id' => 0, 'gprint_prefix' => '', 'gprint_format' => false, 'graph_type' => 0,
+        'total' => 1, 'total_type' => 0, 'total_prefix' => '', 'order_type' => 1, 'parameters' => [], 'items' => [],
+    ]];
+}
+
+/**
+ * Returns the refusal, or null after a committed save. A caller's transaction is left open.
+ * The save runs inside LegacyDatabaseFailureScope, so a failed statement throws as it
+ * does in the worker, which defines KADUPUL_THROW_DATABASE_ERRORS for the same effect.
+ */
+function saveAggregateGraph(PDO $database, int $localGraphId, array $payload): ?Throwable
+{
+    $owned = !$database->inTransaction();
+    try {
+        if ($owned) {
+            $database->beginTransaction();
+        }
+        \Kadupul\Platform\Infrastructure\Legacy\LegacyDatabaseFailureScope::run(static fn(): array => aggregateGraphWorkerSave($database, $localGraphId, $payload, $GLOBALS['struct_graph'], [
+            'graph_type' => $GLOBALS['agg_graph_types'],
+            'total' => $GLOBALS['agg_totals'],
+            'total_type' => $GLOBALS['agg_totals_type'],
+            'order_type' => $GLOBALS['agg_order_types'],
+        ]));
+        if ($owned) {
+            $database->commit();
+        }
+
+        return null;
+    } catch (Throwable $error) {
+        return $error;
+    } finally {
+        if ($owned && $database->inTransaction()) {
+            $database->rollBack();
+        }
+    }
+}
 
 function outerSnapshot(PDO $database): array
 {
@@ -203,22 +262,36 @@ foreach ($operations as $name => $operation) {
                 $propagatedItem = (int) $database->lastInsertId();
                 $database->exec('SET @outer_header_attempts=0');
                 $database->exec("CREATE TRIGGER reject_outer_header BEFORE UPDATE ON graph_templates_graph FOR EACH ROW BEGIN SET @outer_header_attempts=COALESCE(@outer_header_attempts,0)+1; SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Task-owned refused graph header'; END");
-                $_POST = $_REQUEST = $_CACTI_REQUEST = [
-                    'save_component_graph' => '1', 'local_graph_id' => '15000001',
-                    'graph_template_id' => '1', 'aggregate_template_id' => '0',
-                    'title_format' => 'Refused form title', 'template_propogation' => 'on',
-                    'agg_color_' . $propagatedItem => [7],
-                ];
+                $database->exec('UPDATE aggregate_graphs SET aggregate_template_id=15000201 WHERE id=15000101');
                 $_SESSION['sess_error_fields'] = $_SESSION['sess_messages'] = [];
+                $payload = aggregateGraphPayload($database, 15000001, [
+                    'template_propagation' => true, 'aggregate_template_id' => 15000201,
+                    'items' => [$propagatedItem => ['color_template' => 7, 'skip' => true, 'total' => true]],
+                ]);
                 $formBefore = outerSnapshot($database);
                 try {
-                    form_save();
-                    callerAssert(isset($_SESSION['sess_messages']['aggregate_regeneration_failed']) && $_SESSION['sess_messages']['aggregate_regeneration_failed']['level'] === MESSAGE_LEVEL_ERROR && !isset($_SESSION['sess_messages'][1]), 'actual direct graph-header refusal returns controlled form error without success');
+                    $refusal = saveAggregateGraph($database, 15000001, $payload);
+                    // Not one of the domain refusals, so the worker answers 'failed';
+                    // AggregateGraphEditorWorkerNativeTest asserts that answer.
+                    callerAssert($refusal !== null && $refusal::class === Error::class && $refusal->getMessage() === 'Database operation failed.', 'actual direct graph-header refusal throws the database failure without success');
                     callerAssert((int) $database->query('SELECT @outer_header_attempts')->fetchColumn() === 1, 'actual propagated graph form ignores non-editable item payload before direct header attempt');
                     callerAssert(outerSnapshot($database) === $formBefore && !$database->inTransaction(), 'actual direct graph-header refusal preserves existing graph rows');
                 } finally {
                     $database->exec('DROP TRIGGER reject_outer_header');
-                    $_POST = $_REQUEST = $_CACTI_REQUEST = [];
+                }
+                // Propagation copies the source Graph Template's configuration onto the graph.
+                $database->beginTransaction();
+                try {
+                    $database->exec('DELETE FROM graph_templates_graph WHERE graph_template_id=1 AND local_graph_id=0');
+                    $database->exec("INSERT INTO graph_templates_graph (local_graph_id,graph_template_id,title,title_cache,height) VALUES(0,1,'Source template','',321)");
+                    // A stored aggregate graph's own row carries no graph template.
+                    $database->exec('UPDATE graph_templates_graph SET height=111,graph_template_id=0 WHERE local_graph_id=15000001');
+                    $payload = aggregateGraphPayload($database, 15000001, ['template_propagation' => true, 'aggregate_template_id' => 15000201]);
+                    $refusal = saveAggregateGraph($database, 15000001, $payload);
+                    callerAssert($refusal === null && (int) $database->query('SELECT height FROM graph_templates_graph WHERE local_graph_id=15000001')->fetchColumn() === 321, 'actual propagated graph form takes its configuration from the source graph template');
+                } finally {
+                    $database->rollBack();
+                    $database->exec('UPDATE aggregate_graphs SET aggregate_template_id=0 WHERE id=15000101');
                     $_SESSION['sess_error_fields'] = $_SESSION['sess_messages'] = [];
                 }
             }
@@ -257,22 +330,17 @@ foreach ($operations as $name => $operation) {
                         callerAssert($shapeResult === false && $writes === 0 && $webId === 0 && outerSnapshot($database) === $shapeBefore, "actual web malformed $prefix refuses before any parent or cache write");
                     }
                 }
-                // The aggregate template editor saves through its worker (bin/legacy-aggregate-template-editor.php); only the graph form is a page function here.
-                foreach (['agg_color_', 'agg_skip_', 'agg_total_'] as $prefix) {
-                    $_POST = $_REQUEST = $_CACTI_REQUEST = [
-                        'local_graph_id' => '15000001', 'graph_template_id' => '1',
-                        'aggregate_template_id' => '0', 'title_format' => 'Must not save malformed title',
-                        'gprint_prefix' => '', 'graph_type' => '0', 'total' => '1',
-                        'total_type' => '0', 'total_prefix' => '', 'order_type' => '1',
-                        $prefix . $templateItem => [7],
-                        'save_component_graph' => '1',
-                    ];
+                // Both editors save through workers; this is the graph editor's malformed item input.
+                foreach (['color_template', 'skip', 'total'] as $key) {
+                    $item = ['color_template' => 0, 'skip' => false, 'total' => false];
+                    $item[$key] = [7];
                     $_SESSION['sess_error_fields'] = $_SESSION['sess_messages'] = [];
+                    $payload = aggregateGraphPayload($database, 15000001, ['title_format' => 'Must not save malformed title', 'items' => [$templateItem => $item]]);
                     $database->exec('SET @outer_form_writes=0');
                     $formBefore = outerSnapshot($database);
-                    form_save();
+                    $refusal = saveAggregateGraph($database, 15000001, $payload);
                     $writes = (int) $database->query('SELECT @outer_form_writes')->fetchColumn();
-                    callerAssert($writes === 0 && outerSnapshot($database) === $formBefore && isset($_SESSION['sess_messages']['aggregate_regeneration_failed']) && $_SESSION['sess_messages']['aggregate_regeneration_failed']['level'] === MESSAGE_LEVEL_ERROR && !isset($_SESSION['sess_messages'][1]), "actual graph form malformed $prefix refuses before save/cache writes and reports controlled error");
+                    callerAssert($writes === 0 && outerSnapshot($database) === $formBefore && $refusal instanceof \Kadupul\Graphing\Domain\AggregateTemplateRejected, "actual graph form malformed $key refuses before save/cache writes and reports controlled error");
                     callerAssert($database->inTransaction() === $callerOwned, 'actual graph malformed form preserves caller ownership');
                 }
                 // Propagated graph items are not editable in this form. Irrelevant

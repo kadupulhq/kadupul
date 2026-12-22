@@ -1,0 +1,96 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+'User Domain [new]': 'User Domain [new]'
+'User Domain [edit: %name%]': 'User Domain [edit: %name%]'
+'Back to User Domains': 'Back to User Domains'
+'User Domain saved.': 'User Domain saved.'
+'General Settings': 'Általános beállítások'
+'Default Domain': 'Alapértelmezett tartomány'
+'Yes': Igen
+'No': Nem
+'Directory Connection': 'Directory Connection'
+'LDAP Group Settings': 'LDAP Group Settings'
+'LDAP Specific Search & Attribute Mapping': 'LDAP Specific Search & Attribute Mapping'
+'A search password is stored. Leave Search Password blank to keep it, or select Clear Stored Search Password to remove it.': 'A search password is stored. Leave Search Password blank to keep it, or select Clear Stored Search Password to remove it.'
+Create: Létrehozás
+Save: Mentés
+Cancel: Mégse
+'Delete User Domains': 'Delete User Domains'
+'Disable User Domains': 'Disable User Domains'
+'Enable User Domains': 'Enable User Domains'
+'Make Default User Domain': 'Make Default User Domain'
+'Duplicate User Domains': 'Duplicate User Domains'
+'Confirm deletion of the selected User Domains.': 'Confirm deletion of the selected User Domains.'
+'Confirm disabling the selected User Domains.': 'Confirm disabling the selected User Domains.'
+'Confirm enabling the selected User Domains.': 'Confirm enabling the selected User Domains.'
+'Confirm setting the selected User Domain as the default login domain.': 'Confirm setting the selected User Domain as the default login domain.'
+'Confirm duplicating the selected User Domains.': 'Confirm duplicating the selected User Domains.'
+'User Domain Action': 'User Domain Action'
+Continue: Folytatás
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'
+Select: Select
+'Delete selected': 'Delete selected'
+'Disable selected': 'Kijelöltek letiltása'
+'Enable selected': 'Kijelöltek engedélyezése'
+'Make selected default': 'Make selected default'
+'Duplicate selected': 'Kijelöltek megkettőzése'
+Previous: Előző
+Next: Következő
+'Select %name%': 'Select %name%'
+'User Domain not found.': 'User Domain not found.'
+'Select a valid local User Template.': 'Select a valid local User Template.'
+'The User Domain changed since you opened this page. Reload before retrying.': 'The User Domain changed since you opened this page. Reload before retrying.'
+'Invalid User Domain selection.': 'Invalid User Domain selection.'
+'Select a single User Domain to make default.': 'Select a single User Domain to make default.'
+'One or more selected User Domains no longer exist.': 'One or more selected User Domains no longer exist.'
+'Enter a title format.': 'Enter a title format.'
+'One or more selected User Domains changed since you opened this page.': 'One or more selected User Domains changed since you opened this page.'
+'Duplicated Domain Name must be between 1 and %max% characters.': 'Duplicated Domain Name must be between 1 and %max% characters.'
+'Enter a Domain Name between 1 and %max% characters.': 'Enter a Domain Name between 1 and %max% characters.'
+'Select a valid Domain Type.': 'Select a valid Domain Type.'
+'Enter LDAP server hostnames or addresses (1-%max% characters).': 'Enter LDAP server hostnames or addresses (1-%max% characters).'
+'Enter a standard port between 1 and 65535.': 'Enter a standard port between 1 and 65535.'
+'Enter an SSL port between 1 and 65535.': 'Enter an SSL port between 1 and 65535.'
+'Select a valid LDAP protocol version.': 'Select a valid LDAP protocol version.'
+'Select a valid LDAP encryption mode.': 'Select a valid LDAP encryption mode.'
+'TLS encryption requires LDAP Protocol Version 3.': 'TLS encryption requires LDAP Protocol Version 3.'
+'Select a valid LDAP referrals option.': 'Select a valid LDAP referrals option.'
+'Select a valid LDAP search mode.': 'Select a valid LDAP search mode.'
+'Select a valid LDAP group member type.': 'Select a valid LDAP group member type.'
+'Value exceeds the maximum length of %max% characters.': 'Value exceeds the maximum length of %max% characters.'
+'Access denied.': 'A hozzáférés megtagadva.'
+'Select at least one User Domain.': 'Select at least one User Domain.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'Unable to load User Domains. Reload before retrying.': 'Unable to load User Domains. Reload before retrying.'
+'One or more selected User Domains changed since you opened this page. Reload before retrying.': 'One or more selected User Domains changed since you opened this page. Reload before retrying.'
+'This User Domain form has expired. Open User Domains again and use the editor.': 'This User Domain form has expired. Open User Domains again and use the editor.'
+'Invalid User Domain link.': 'Invalid User Domain link.'
+'Open User Domains and use their current forms.': 'Open User Domains and use their current forms.'
+'Invalid User Domain request.': 'Invalid User Domain request.'
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+'Unable to load the User Domain. Reload before retrying.': 'Unable to load the User Domain. Reload before retrying.'
+Name: Név
+'Domain Type': 'Tartomány típusa'
+'User Template': 'User Template'
+Enabled: Engedélyezve
+Server(s): Server(s)
+'Port Standard': 'Port Standard'
+'Port SSL': 'Port SSL'
+'Protocol Version': 'Protocol Version'
+Encryption: Encryption
+Referrals: Referrals
+Mode: Mode
+'Distinguished Name (DN)': 'Distinguished Name (DN)'
+'Require Group Membership': 'Require Group Membership'
+'Group Distinguished Name (DN)': 'Group Distinguished Name (DN)'
+'Group Member Attribute': 'Group Member Attribute'
+'Group Member Type': 'Group Member Type'
+'Search Base': 'Search Base'
+'Search Filter': 'Search Filter'
+'Search Distinguished Name (DN)': 'Search Distinguished Name (DN)'
+'Search Password': 'Search Password'
+'Clear Stored Search Password': 'Clear Stored Search Password'
+'Full Name Attribute': 'Teljes név attribútuma'
+'Email Attribute': E-mail-attribútum
+'Title Format': Címformátum

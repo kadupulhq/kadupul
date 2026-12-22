@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 use Doctrine\DBAL\Connection;
+use Kadupul\Automation\Application\Port\RuleQueryFields;
 use Doctrine\DBAL\DriverManager;
 use Kadupul\Automation\Domain\RuleCriteria;
 use Kadupul\Automation\Domain\RuleCriteriaKind;
@@ -129,7 +130,7 @@ final class RuleCriteriaDomainTest extends TestCase
 
     public function testFieldChoicesKeepTheLegacyPrefixesAndTheTableOrder(): void
     {
-        $choices = new DbalRuleFieldChoices($this->tables());
+        $choices = new DbalRuleFieldChoices($this->tables(), $this->createStub(RuleQueryFields::class));
         $graph = new RuleSummary(1, 'Rule');
         self::assertSame(['ht.name' => 'HT: name - string(64)', 'ht.class' => 'HT: class - string(40)', 'h.hostname' => 'H: hostname - string(100)', 'h.disabled' => 'H: disabled - string(2)'], $choices->choices(RuleCriteriaKind::DeviceMatch, $graph));
 
@@ -137,12 +138,12 @@ final class RuleCriteriaDomainTest extends TestCase
         $device = new RuleSummary(1, 'Devices', 3);
         $graphLeaf = new RuleSummary(2, 'Graphs', 2);
         self::assertSame(array_keys($choices->choices(RuleCriteriaKind::DeviceMatch, $graph)), array_keys($choices->choices(RuleCriteriaKind::ObjectMatch, $device)));
-        self::assertSame(array_keys($choices->choices(RuleCriteriaKind::DeviceMatch, $graph)), array_keys($choices->choices(RuleCriteriaKind::TreeCreation, $device)));
+        self::assertSame([0, ...array_keys($choices->choices(RuleCriteriaKind::DeviceMatch, $graph))], array_keys($choices->choices(RuleCriteriaKind::TreeCreation, $device)));
         $objects = $choices->choices(RuleCriteriaKind::ObjectMatch, $graphLeaf);
         self::assertSame(['ht.name', 'ht.class', 'h.hostname', 'h.disabled', 'gt.name', 'gtg.title', 'gtg.title_cache'], array_keys($objects));
         self::assertSame('GTG: title_cache - varchar(255)', $objects['gtg.title_cache']);
         self::assertSame('GT: name - string(80)', $objects['gt.name']);
-        self::assertSame(array_keys($objects), array_keys($choices->choices(RuleCriteriaKind::TreeCreation, $graphLeaf)));
+        self::assertSame([0, ...array_keys($objects)], array_keys($choices->choices(RuleCriteriaKind::TreeCreation, $graphLeaf)));
         // A graph rule's own kinds never offer the graph template columns, whatever the summary says.
         self::assertSame(['ht.name', 'ht.class', 'h.hostname', 'h.disabled'], array_keys($choices->choices(RuleCriteriaKind::DeviceMatch, $graphLeaf)));
     }
@@ -164,8 +165,51 @@ final class RuleCriteriaDomainTest extends TestCase
 
     public function testGraphCreationFieldsAreNotTableColumns(): void
     {
-        $this->expectException(\LogicException::class);
-        (new DbalRuleFieldChoices($this->tables()))->choices(RuleCriteriaKind::GraphCreation, new RuleSummary(1, 'Rule'));
+        $xml = $this->createMock(RuleQueryFields::class);
+        $xml->expects(self::once())->method('inputs')->with(8)->willReturn(['ifName' => 'ifName - Interface']);
+        $choices = new DbalRuleFieldChoices($this->tables(), $xml);
+        self::assertSame([], $choices->choices(RuleCriteriaKind::GraphCreation, new RuleSummary(1, 'No query')));
+        self::assertSame(['ifName' => 'ifName - Interface'], $choices->choices(RuleCriteriaKind::GraphCreation, new RuleSummary(1, 'Rule', 0, 8)));
+    }
+
+    public function testGraphRuleWorkerReturnsOnlyInputAndBidirectionalFieldsOfTheSelectedQuery(): void
+    {
+        $dir = sys_get_temp_dir() . '/rule-query-fields-' . bin2hex(random_bytes(8));
+        $root = dirname(__DIR__, 2);
+        mkdir($dir . '/bin', 0700, true);
+        mkdir($dir . '/include');
+        mkdir($dir . '/lib');
+        try {
+            copy($root . '/bin/legacy-automation-rule-fields.php', $dir . '/bin/legacy-automation-rule-fields.php');
+            copy($root . '/bin/worker-io.php', $dir . '/bin/worker-io.php');
+            file_put_contents($dir . '/include/cli_check.php', '<?php function cacti_log(...$args) {}');
+            file_put_contents($dir . '/lib/data_query.php', <<<'PHP'
+                <?php
+                function get_data_query_array($id) {
+                    return $id === 9 ? ['fields' => [
+                        'index' => ['direction' => 'input', 'name' => 'Index'],
+                        'port' => ['direction' => 'input-output', 'name' => 'Port'],
+                        'bytes' => ['direction' => 'output', 'name' => 'Bytes'],
+                    ]] : [];
+                }
+                PHP);
+            $run = static function (mixed $id) use ($dir): array {
+                $process = new \Symfony\Component\Process\Process([PHP_BINARY, $dir . '/bin/legacy-automation-rule-fields.php'], $dir, null, json_encode(['snmp_query_id' => $id], JSON_THROW_ON_ERROR));
+                $process->run();
+                return [$process->getExitCode(), json_decode(substr(trim($process->getOutput()), strlen('KADUPUL_AUTOMATION_RULE_FIELDS_RESULT=')), true, 8, JSON_THROW_ON_ERROR)];
+            };
+            self::assertSame([0, ['status' => 'ok', 'result' => ['query_id' => 9, 'fields' => ['index' => 'index - Index', 'port' => 'port - Port']]]], $run(9));
+            self::assertSame([0, ['status' => 'ok', 'result' => ['query_id' => 10, 'fields' => []]]], $run(10));
+            self::assertSame([1, ['status' => 'failed', 'result' => []]], $run('9'));
+        } finally {
+            foreach (['bin/legacy-automation-rule-fields.php', 'bin/worker-io.php', 'include/cli_check.php', 'lib/data_query.php'] as $file) {
+                unlink($dir . '/' . $file);
+            }
+            foreach (['bin', 'include', 'lib'] as $subdir) {
+                rmdir($dir . '/' . $subdir);
+            }
+            rmdir($dir);
+        }
     }
 
     private function tables(): Connection
@@ -173,7 +217,7 @@ final class RuleCriteriaDomainTest extends TestCase
         $database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
         foreach ([
             'CREATE TABLE host_template (id INTEGER PRIMARY KEY, hash VARCHAR(32) NOT NULL, name VARCHAR(64) NOT NULL, class VARCHAR(40) NOT NULL)',
-            'CREATE TABLE host (id INTEGER PRIMARY KEY, host_template_id INT NOT NULL, hostname VARCHAR(100) NOT NULL, disabled VARCHAR(2) NOT NULL)',
+            'CREATE TABLE host (id INTEGER PRIMARY KEY, host_template_id INT NOT NULL, snmp_password VARCHAR(50), snmp_community VARCHAR(100), hostname VARCHAR(100) NOT NULL, disabled VARCHAR(2) NOT NULL)',
             'CREATE TABLE graph_templates (id INTEGER PRIMARY KEY, hash VARCHAR(32) NOT NULL, name VARCHAR(80) NOT NULL)',
         ] as $statement) {
             $database->executeStatement($statement);

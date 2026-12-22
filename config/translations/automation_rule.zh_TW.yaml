@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "動作"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "取消"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "繼續"
-"Create Graph Rule": "建立圖表規則"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "刪除"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "裝置比對規則"
-"Device Selection Criteria": "裝置選取準則"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "欄位"
-"Field Name": "欄位名稱"
-"Graph Creation Criteria": "圖表建立準則"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "項目"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "結合規則的邏輯運算。"
-"Matching Pattern": "比對模式"
-"Move Down": "下移"
-"Move Up": "上移"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "無裝置選取準則"
-"No Graph Creation Criteria": "無圖表建立準則"
-"None": "無"
-"Operation": "操作"
-"Operator": "運算子"
-"Operator.": "運算子。"
-"Order": "順序"
-"Pattern": "模式"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "找不到規則。"
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "儲存"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "順序"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "此規則項目要使用的欄位名稱。"
-"The Pattern to be matched against.": "要比對的模式。"
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "開頭為"
-"contains": "包含"
-"does not begin with": "開頭不為"
-"does not contain": "不包含"
-"does not end with": "結尾不為"
-"does not match regular expression": "不符合規則運算式"
-"ends with": "結尾為"
-"is empty": "為空"
-"is greater than": "大於"
-"is greater than or equal": "大於或等於"
-"is less than": "小於"
-"is less than or equal": "小於或等於"
-"is not empty": "不為空"
-"is not equal to": "不等於"
-"is not unknown": "非未知"
-"is unknown": "為未知"
-"matches": "符合"
-"matches regular expression": "符合規則運算式"
+'Access denied.': 'Access denied.'
+Actions: 動作
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 字母順序排列
+Any: 任意
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: 取消
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: 繼續
+'Create Graph Rule': 建立圖表規則
+'Create Tree Rule (Device)': 建立樹狀規則（裝置）
+'Create Tree Rule (Graph)': 建立樹狀規則（圖表）
+'Created Trees': 已建立樹狀目錄
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 資料來源
+Default: 預設
+Delete: 刪除
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: 說明
+Device: 裝置
+'Device Description': 裝置說明
+'Device Match Rule': 裝置比對規則
+'Device Selection Criteria': 裝置選取準則
+'Device Status': 裝置狀態
+'Device Template': 裝置範本
+'Device Template Name': 裝置範本名稱
+Disabled: 已停用
+Down: 離線
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 符合條件的物品
+Enabled: 已啟用
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: 存在
+Field: 欄位
+'Field Name': 欄位名稱
+'Fixed String': 固定字串
+Go: 前往
+'Graph Creation Criteria': 圖表建立準則
+'Graph ID': '圖表 ID'
+'Graph Match Rule': 圖表比對規則
+'Graph Template': 圖表範本
+'Graph Template Name': 圖表範本名稱
+'Graph Title': 圖表標題
+Graphs: 圖表
+'Header Type': 標頭類型
+Hostname: 主機名稱
+ID: ID
+'Inherit Parent Sorting': 繼承父層排序
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 無效的清單篩選條件。
+Item: 項目
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 結合規則的邏輯運算。
+'Manual Ordering (No Sorting)': 手動排序（不排序）
+'Matching Devices': 符合的裝置
+'Matching Objects': 符合的物件
+'Matching Pattern': 比對模式
+'Move Down': 下移
+'Move Up': 上移
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 自然排序
+Next: 下一步
+'No': 否
+'No Device Selection Criteria': 無裝置選取準則
+'No Graph Creation Criteria': 無圖表建立準則
+'No Items Found': 找不到項目
+'No Tree Creation Criteria': 無樹狀目錄建立準則
+None: 無
+'Not Up': 未上線
+'Numeric Ordering': 數字排序
+'Object Selection Criteria': 物件選取準則
+Operation: 操作
+Operator: 運算子
+Operator.: 運算子。
+Order: 順序
+Pattern: 模式
+Previous: 上一步
+'Propagate Changes': 傳播變更
+Recovering: 復原中
+'Replacement Pattern': 取代模式
+'Resulting Branch': 結果分支
+Rows: 資料列數
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 找不到規則。
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: 儲存
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: 搜尋
+Sequence: 順序
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 排序類型
+Status: 狀態
+'The Field Name that shall be used for this Rule Item.': 此規則項目要使用的欄位名稱。
+'The Pattern to be matched against.': 要比對的模式。
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 此圖表規則表單已過期。請重新開啟規則並使用其目前的表單。
+'This Tree Rule form has expired. Open the rule again and use its current form.': 此樹狀目錄規則表單已過期。請重新開啟規則並使用其目前的表單。
+'Tree Creation Criteria': 樹狀目錄建立準則
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: 未知
+'Unknown: %field%': 'Unknown: %field%'
+Up: 上線
+'Yes': 是
+'begins with': 開頭為
+contains: 包含
+'does not begin with': 開頭不為
+'does not contain': 不包含
+'does not end with': 結尾不為
+'does not match regular expression': 不符合規則運算式
+'ends with': 結尾為
+'is empty': 為空
+'is greater than': 大於
+'is greater than or equal': 大於或等於
+'is less than': 小於
+'is less than or equal': 小於或等於
+'is not empty': 不為空
+'is not equal to': 不等於
+'is not unknown': 非未知
+'is unknown': 為未知
+matches: 符合
+'matches regular expression': 符合規則運算式
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

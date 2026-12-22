@@ -1,0 +1,160 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% import '_list.html.twig' as lists %}
+{% trans_default_domain 'graph' %}
+{% block title %}{{ 'Graphs'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ header }}</h1>
+    {% if canCreate %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer query parameter. #}
+        <p><a href="{{ path('graph_create', filters.host_id > 0 ? {host_id: filters.host_id} : {}) }}">{{ 'Add Graph'|trans }}</a></p>
+    {% endif %}
+
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+    <form method="get" action="{{ path('graph_list') }}">
+        <p>
+            <label for="site_id">{{ 'Site'|trans }}</label>
+            <select id="site_id" name="site_id">
+                <option value="-1"{% if filters.site_id == -1 %} selected{% endif %}>{{ 'Any'|trans }}</option>
+                <option value="0"{% if filters.site_id == 0 %} selected{% endif %}>{{ 'None'|trans }}</option>
+                {% for site in sites %}
+                    <option value="{{ site.id }}"{% if filters.site_id == site.id %} selected{% endif %}>{{ site.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="host_id">{{ 'Device'|trans }}</label>
+            <select id="host_id" name="host_id">
+                <option value="-1"{% if filters.host_id == -1 %} selected{% endif %}>{{ 'Any'|trans }}</option>
+                <option value="0"{% if filters.host_id == 0 %} selected{% endif %}>{{ 'None'|trans }}</option>
+                {% for device in devices %}
+                    <option value="{{ device.id }}"{% if filters.host_id == device.id %} selected{% endif %}>{{ device.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="template_id">{{ 'Template'|trans }}</label>
+            <select id="template_id" name="template_id">
+                <option value="-1"{% if filters.template_id == '-1' %} selected{% endif %}>{{ 'Any'|trans }}</option>
+                <option value="0"{% if filters.template_id == '0' %} selected{% endif %}>{{ 'None'|trans }}</option>
+                {% for template in templates %}
+                    <option value="{{ template.id }}"{% if filters.template_id == template.id %} selected{% endif %}>{{ template.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="orphans">
+                <input type="checkbox" id="orphans" name="orphans" value="1"{% if filters.orphans %} checked{% endif %}>
+                {{ 'Orphaned'|trans }}
+            </label>
+        </p>
+        <p>
+            <label for="rfilter">{{ 'Search'|trans }}</label>
+            <input type="search" id="rfilter" name="rfilter" value="{{ filters.rfilter }}" maxlength="50">
+
+            <label for="source">{{ 'Graph Source'|trans }}</label>
+            <select id="source" name="source">
+                <option value="-1"{% if filters.source == -1 %} selected{% endif %}>{{ 'All'|trans }}</option>
+                <option value="0"{% if filters.source == 0 %} selected{% endif %}>{{ 'Non Templated'|trans }}</option>
+                <option value="1"{% if filters.source == 1 %} selected{% endif %}>{{ 'Graph Template'|trans }}</option>
+                <option value="2"{% if filters.source == 2 %} selected{% endif %}>{{ 'Data Query'|trans }}</option>
+            </select>
+
+            <label for="rows">{{ 'Rows'|trans }}</label>
+            <select id="rows" name="rows">
+                {% for choice in [10, 25, 50, 100] %}
+                    <option value="{{ choice }}"{% if filters.rows == choice %} selected{% endif %}>{{ choice }}</option>
+                {% endfor %}
+            </select>
+
+            <input type="hidden" name="sort_column" value="{{ filters.sort_column }}">
+            <input type="hidden" name="sort_direction" value="{{ filters.sort_direction }}">
+            <button type="submit">{{ 'Go'|trans }}</button>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+            <a href="{{ path('graph_list') }}">{{ 'Clear'|trans }}</a>
+        </p>
+    </form>
+
+    {% if records is empty %}
+        <p>{{ 'No Graphs Found'|trans }}</p>
+    {% else %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+        <form method="get" action="{{ path('graph_action', {operation: 'delete'}) }}">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">{{ 'Graph Name'|trans }}</th>
+                        <th scope="col">{{ 'ID'|trans }}</th>
+                        <th scope="col">{{ 'Source Type'|trans }}</th>
+                        <th scope="col">{{ 'Source Name'|trans }}</th>
+                        <th scope="col">{{ 'Size'|trans }}</th>
+                        <th scope="col">{{ 'Select'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                        <tr>
+                            <td>
+                                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+                                <a href="{{ path('graph_edit', {id: record.id}) }}">{{ record.title }}</a>
+                            </td>
+                            <td>{{ record.id }}</td>
+                            <td>{{ record.source_type }}</td>
+                            <td>{{ record.source_name }}</td>
+                            <td>{{ record.size }}</td>
+                            <td>
+                                <input type="checkbox" name="id[]" value="{{ record.id }}" aria-label="{{ 'Select %name%'|trans({'%name%': record.title}) }}">
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                <button type="submit" formaction="{{ path('graph_action', {operation: 'delete'}) }}">{{ 'Delete'|trans }}</button>
+                {% if filters.template_id != '-1' and filters.template_id != '0' %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                    <button type="submit" formaction="{{ path('graph_action', {operation: 'change-template'}) }}">{{ 'Change Graph Template'|trans }}</button>
+                {% endif %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                <button type="submit" formaction="{{ path('graph_action', {operation: 'change-device'}) }}">{{ 'Change Device'|trans }}</button>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                <button type="submit" formaction="{{ path('graph_action', {operation: 'reapply-names'}) }}">{{ 'Reapply Suggested Names'|trans }}</button>
+                {% if canCreate %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                    <button type="submit" formaction="{{ path('graph_action', {operation: 'duplicate'}) }}">{{ 'Duplicate'|trans }}</button>
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                    <button type="submit" formaction="{{ path('graph_action', {operation: 'convert-to-template'}) }}">{{ 'Convert to Graph Template'|trans }}</button>
+                {% endif %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                <button type="submit" formaction="{{ path('graph_action', {operation: 'create-aggregate'}) }}">{{ 'Create Aggregate Graph'|trans }}</button>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                <button type="submit" formaction="{{ path('graph_action', {operation: 'create-aggregate-from-template'}) }}">{{ 'Create Aggregate from Template'|trans }}</button>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                <button type="submit" formaction="{{ path('graph_action', {operation: 'apply-automation'}) }}">{{ 'Apply Automation Rules'|trans }}</button>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                <button type="submit" formaction="{{ path('graph_action', {operation: 'place-on-report'}) }}">{{ 'Place Graphs on Report'|trans }}</button>
+                {% if trees is not empty %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                    <button type="submit" formaction="{{ path('graph_action', {operation: 'place-on-tree'}) }}">{{ 'Place on a Tree'|trans }}</button>
+                {% endif %}
+            </p>
+        </form>
+        {% set query = {
+            site_id: filters.site_id,
+            host_id: filters.host_id,
+            template_id: filters.template_id,
+            source: filters.source,
+            orphans: filters.orphans ? 1 : '',
+            rfilter: filters.rfilter,
+            local_graph_ids: filters.local_graph_ids,
+            rows: filters.rows,
+            sort_column: filters.sort_column,
+            sort_direction: filters.sort_direction,
+            page: filters.page
+        } %}
+        {{ lists.pagination('graph_list', query, filters.page, filters.page > 1, hasNext, 'List pages', 'Page %page%', {'%page%': filters.page}, 'graph') }}
+    {% endif %}
+</main>
+{% endblock %}

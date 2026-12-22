@@ -41,433 +41,6 @@ msgstr "Licencia"
 msgid "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
 msgstr "Tento program je šírený v nádeji, že bude užitočný, ale BEZ AKEJKOĽVEK ZÁRUKY; dokonca aj bez predpokladanej záruky OBCHODOVATEĽNOSTI alebo VHODNOSTI NA KONKRÉTNY ÚČEL. Ďalšie podrobnosti nájdete v licencii GNU General Public License."
 
-#: aggregate_graphs.php
-msgid " [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr " [ Použitý vlastný zoznam grafov - vymazaním obnovíte ]"
-
-#: aggregate_graphs.php graphs.php
-msgid "Add Graphs to Report"
-msgstr "Pridať grafy do reportu"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Graph %s"
-msgstr "Agregovaný graf %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph Accessed does not Exist"
-msgstr "Požadovaný agregovaný graf neexistuje"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph does not Exist"
-msgstr "Agregovaný graf neexistuje"
-
-#: aggregate_graphs.php include/global_arrays.php
-msgid "Aggregate Graphs"
-msgstr "Agregované grafy"
-
-#: aggregate_graphs.php
-msgid "Aggregate Name:"
-msgstr "Názov agregátu:"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Preview %s"
-msgstr "Náhľad agregátu %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Preview Does Not Exist"
-msgstr "Náhľad agregátu neexistuje"
-
-#: aggregate_graphs.php graphs.php
-msgid "Aggregate Template"
-msgstr "Šablóna agregátu"
-
-#: aggregate_graphs.php
-msgid "Aggregate Template:"
-msgstr "Šablóna agregátu:"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Graph regeneration could not be confirmed; review the settings before retrying."
-msgstr "Opätovné vytvorenie agregovaného grafu zlyhalo. Opätovné vytvorenie grafu sa nepodarilo potvrdiť; pred opakovaním skontrolujte nastavenia."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Other graph settings may already have been saved; review them before retrying."
-msgstr "Opätovné vytvorenie agregovaného grafu zlyhalo. Ostatné nastavenia grafu už mohli byť uložené; pred opakovaním ich skontrolujte."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
-msgstr "Nastavenia agregovaného grafu sa nepodarilo potvrdiť. Ostatné nastavenia už mohli byť uložené; pred opakovaním ich skontrolujte."
-
-#: aggregate_graphs.php
-msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
-msgstr "Položky agregátu sa nepodarilo uložiť. Ostatné nastavenia grafu už mohli byť uložené; pred opakovaním ich skontrolujte."
-
-#: aggregate_graphs.php graph_view.php graphs.php
-msgid "Align"
-msgstr "Zarovnanie"
-
-#: aggregate_graphs.php graphs.php
-msgid "All Items"
-msgstr "Všetky položky"
-
-#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
-#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Any"
-msgstr "Ľubovoľné"
-
-#: aggregate_graphs.php
-msgid "Associate Graph(s)"
-msgstr "Priradiť grafy"
-
-#: aggregate_graphs.php
-msgid "Associate with Aggregate"
-msgstr "Priradiť k agregátu"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
-msgid "Cancel"
-msgstr "Zrušiť"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php user_domains.php
-msgid "Clear"
-msgstr "Vymazať"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Clear Filters"
-msgstr "Vymazať filtre"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' and the following Aggregate Graph(s) will be migrated to use the Aggregate Template that you choose below."
-msgstr "Kliknutím na „Pokračovať“ sa nasledujúce agregované grafy migrujú na použitie šablóny agregátu, ktorú vyberiete nižšie."
-
-#: aggregate_graphs.php graphs.php
-msgid "Click 'Continue' to add the selected Graphs to the Report below."
-msgstr "Kliknutím na „Pokračovať“ pridáte vybrané grafy do nižšie uvedeného reportu."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to associate the following Graph(s) with the Aggregate Graph."
-msgstr "Kliknutím na „Pokračovať“ priradíte nasledujúce grafy k agregovanému grafu."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to combine the following Aggregate Graph(s) into a single Aggregate Graph."
-msgstr "Kliknutím na „Pokračovať“ skombinujete nasledujúce agregované grafy do jedného agregovaného grafu."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to convert the following Aggregate Graph(s) into a normal Graph."
-msgstr "Kliknutím na „Pokračovať“ prevediete nasledujúce agregované grafy na normálne grafy."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
-msgstr "Kliknutím na „Pokračovať“ odstránite nasledujúce agregované grafy."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to disassociate the following Graph(s) from the Aggregate."
-msgstr "Kliknutím na „Pokračovať“ zrušíte priradenie nasledujúcich grafov k agregátu."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
-msgstr "Kliknutím na „Pokračovať“ umiestnite nasledujúce agregované grafy do vetvy stromu."
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Continue"
-msgstr "Pokračovať"
-
-#: aggregate_graphs.php
-msgid "Convert to Normal Graph"
-msgstr "Previesť na normálny graf"
-
-#: aggregate_graphs.php
-msgid "Convert to normal Graph(s)"
-msgstr "Previesť na normálne grafy"
-
-#: aggregate_graphs.php
-msgid "Create New Aggregate from Aggregates"
-msgstr "Vytvoriť nový agregát z agregátov"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Default"
-msgstr "Predvolené"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Delete"
-msgstr "Odstrániť"
-
-#: aggregate_graphs.php graphs.php
-msgid "Delete Graph(s)"
-msgstr "Odstrániť grafy"
-
-#: aggregate_graphs.php
-msgid "Destination Branch:"
-msgstr "Cieľová vetva:"
-
-#: aggregate_graphs.php lib/html_reports.php
-msgid "Details"
-msgstr "Podrobnosti"
-
-#: aggregate_graphs.php
-msgid "Dis-Associate Graph(s)"
-msgstr "Zrušiť priradenie grafov"
-
-#: aggregate_graphs.php
-msgid "Disassociate with Aggregate"
-msgstr "Zrušiť priradenie k agregátu"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php
-msgid "Go"
-msgstr "Spustiť"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Graph Configuration"
-msgstr "Konfigurácia grafu"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Title"
-msgstr "Názov grafu"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graphs"
-msgstr "Grafy"
-
-#: aggregate_graphs.php
-msgid "Hide Item Details"
-msgstr "Skryť podrobnosti položiek"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php user_admin.php user_group_admin.php
-msgid "ID"
-msgstr "ID"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, first create an Aggregate Template for the Graph Template '%s'."
-msgstr "Aby bolo možné nižšie uvedené agregované grafy migrovať na agregát založený na šablóne, najprv vytvorte šablónu agregátu pre šablónu grafu „%s“."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
-msgstr "Aby bolo možné nižšie uvedené agregované grafy migrovať na agregát založený na šablóne, musia používať iba jednu šablónu grafu.  Stlačte „Späť“ a potom vyberte iba agregované grafy, ktoré používajú rovnakú šablónu grafu."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to use an Aggregate Template, one must already exist.  Please press 'Return' and then first create your Aggregate Template before retrying."
-msgstr "Aby bolo možné nižšie uvedené agregované grafy migrovať na použitie šablóny agregátu, musí už nejaká existovať.  Stlačte „Späť“ a pred opakovaním najprv vytvorte šablónu agregátu."
-
-#: aggregate_graphs.php
-msgid "Included in Aggregate"
-msgstr "Zahrnuté v agregáte"
-
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php
-msgid "Items"
-msgstr "Položky"
-
-#: aggregate_graphs.php
-msgid "Matching Graphs"
-msgstr "Zodpovedajúce grafy"
-
-#: aggregate_graphs.php
-msgid "Migrate Aggregate to use a Template"
-msgstr "Migrovať agregát na použitie šablóny"
-
-#: aggregate_graphs.php
-msgid "New Aggregate"
-msgstr "Nový agregát"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
-msgid "No"
-msgstr "Nie"
-
-#: aggregate_graphs.php
-msgid "No Aggregate Graphs Found"
-msgstr "Nenašli sa žiadne agregované grafy"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php
-msgid "No Graphs Found"
-msgstr "Nenašli sa žiadne grafy"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php graph_templates_items.php graphs.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Žiadne"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "Not Checked"
-msgstr "Nekontrolované"
-
-#: aggregate_graphs.php
-msgid "Part of Aggregate"
-msgstr "Súčasť agregátu"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graph(s) on Tree"
-msgstr "Umiestniť grafy do stromu"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graphs on Report"
-msgstr "Umiestniť grafy do reportu"
-
-#: aggregate_graphs.php graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Umiestniť do stromu (%s)"
-
-#: aggregate_graphs.php
-msgid "Please press 'Return' to continue."
-msgstr "Pokračujte stlačením „Späť“."
-
-#: aggregate_graphs.php graphs.php
-msgid "Prefix Replacement Values"
-msgstr "Hodnoty nahradenia predpony"
-
-#: aggregate_graphs.php lib/html.php lib/html_reports.php
-msgid "Preview"
-msgstr "Náhľad"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Command:"
-msgstr "Príkaz RRDtool:"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Says:"
-msgstr "RRDtool hlási:"
-
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
-msgid "Report Name"
-msgstr "Názov reportu"
-
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php graphs.php
-#: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php templates/platform/permission_denied.html.twig
-msgid "Return"
-msgstr "Späť"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Search"
-msgstr "Hľadať"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Set/Refresh Filters"
-msgstr "Nastaviť/obnoviť filtre"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-msgid "Show"
-msgstr "Zobraziť"
-
-#: aggregate_graphs.php
-msgid "Show Item Details"
-msgstr "Zobraziť podrobnosti položiek"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/spikekill.php
-msgid "Size"
-msgstr "Veľkosť"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Template"
-msgstr "Šablóna"
-
-#: aggregate_graphs.php
-msgid "The Aggregate Template that this Aggregate Graph is based upon"
-msgstr "Šablóna agregátu, na ktorej je tento agregovaný graf založený"
-
-#: aggregate_graphs.php
-msgid "The internal database identifier for this object"
-msgstr "Interný databázový identifikátor tohto objektu"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs do not appear to have any matching Aggregate Templates."
-msgstr "Vybrané agregované grafy nemajú žiadne zodpovedajúce šablóny agregátov."
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs represent elements from more than one Graph Template."
-msgstr "Vybrané agregované grafy predstavujú prvky z viac ako jednej šablóny grafu."
-
-#: aggregate_graphs.php
-msgid "The title for the Aggregate Graphs"
-msgstr "Názov agregovaných grafov"
-
-#: aggregate_graphs.php
-msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
-msgstr "Pre vybrané staršie agregáty momentálne nie sú definované žiadne šablóny agregátov."
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/html_reports.php
-msgid "Timespan"
-msgstr "Časové obdobie"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Total"
-msgstr "Spolu"
-
-#: aggregate_graphs.php
-msgid "Turn Off Graph Debug Mode"
-msgstr "Vypnúť režim ladenia grafu"
-
-#: aggregate_graphs.php
-msgid "Turn On Graph Debug Mode"
-msgstr "Zapnúť režim ladenia grafu"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Yes"
-msgstr "Áno"
-
-#: aggregate_graphs.php graphs.php
-msgid "You currently have no reports defined."
-msgstr "Momentálne nemáte definované žiadne reporty."
-
-#: aggregate_graphs.php graphs.php
-msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
-msgstr "Tieto náhradné hodnoty môžete použiť pre predponu v agregovanom grafe"
-
-#: aggregate_graphs.php data_sources.php lib/html_reports.php user_admin.php
-#, php-format
-msgid "[edit: %s]"
-msgstr "[úprava: %s]"
-
 #: auth_changepassword.php
 #, php-format
 msgid "Cannot be reused for %d password changes"
@@ -511,11 +84,11 @@ msgstr "Musí obsahovať malé aj veľké písmená"
 msgid "New password"
 msgstr "Nové heslo"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "Heslo je príliš krátke"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "Heslo spĺňa požiadavky"
 
@@ -523,11 +96,11 @@ msgstr "Heslo spĺňa požiadavky"
 msgid "Password requirements include:"
 msgstr "Požiadavky na heslo zahŕňajú:"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "Heslá sa zhodujú"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "Heslá sa nezhodujú"
 
@@ -539,8 +112,14 @@ msgstr "Zadajte svoje aktuálne heslo a nové<br>heslo do Kadupul."
 msgid "Please enter your new Kadupul password."
 msgstr "Zadajte svoje nové heslo do Kadupul."
 
-#: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
+#: auth_changepassword.php include/auth.php lib/api_aggregate.php
+#: lib/html_form.php lib/html_reports.php
+#: templates/platform/permission_denied.html.twig
+msgid "Return"
+msgstr "Späť"
+
+#: auth_changepassword.php lib/html_form.php lib/html_graph.php
+#: lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Uložiť"
 
@@ -558,7 +137,7 @@ msgstr "Používateľské meno"
 msgid "Version %s | %s"
 msgstr "Verzia %s | %s"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "Nemôžete použiť predtým zadané heslo!"
 
@@ -609,7 +188,7 @@ msgstr "Zostať prihlásený"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Lokálne"
 
@@ -625,7 +204,7 @@ msgstr "Prihlásenie do Kadupul"
 msgid "Password"
 msgstr "Heslo"
 
-#: auth_login.php user_admin.php user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Oblasť"
 
@@ -645,228 +224,165 @@ msgstr "Používateľ bol overený, ale šablónový účet je zakázaný.  Pou�
 msgid "You do not have access to any area of Kadupul.  Contact your administrator."
 msgstr "Nemáte prístup do žiadnej oblasti Kadupul.  Kontaktujte svojho správcu."
 
-#: auth_profile.php include/global_form.php
-msgid "A more descriptive name for this user, that can include spaces or special characters."
-msgstr "Opisnejší názov tohto používateľa, ktorý môže obsahovať medzery alebo špeciálne znaky."
-
-#: auth_profile.php
-msgid "All your login sessions have been cleared."
-msgstr "Všetky vaše prihlasovacie relácie boli vymazané."
-
-#: auth_profile.php
-msgid "An Email Address you can be reached at."
-msgstr "E-mailová adresa, na ktorej vás možno zastihnúť."
-
-#: auth_profile.php
-msgid "Clear Private Data"
-msgstr "Vymazať súkromné údaje"
-
-#: auth_profile.php
-msgid "Clear Private Data including Column sizing."
-msgstr "Vymazať súkromné údaje vrátane veľkostí stĺpcov."
-
-#: auth_profile.php
-msgid "Clear User Settings"
-msgstr "Vymazať používateľské nastavenia"
-
-#: auth_profile.php
-msgid "Clear all your Login Session Tokens."
-msgstr "Vymazať všetky vaše tokeny prihlasovacích relácií."
-
-#: auth_profile.php include/global_form.php
-msgid "Email Address"
-msgstr "E-mailová adresa"
-
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Full Name"
-msgstr "Celé meno"
-
-#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
-#: user_group_admin.php
+#: bin/legacy-account-profile.php include/global_settings.php lib/html.php
 msgid "General"
 msgstr "Všeobecné"
 
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "Zobrazenie zoznamu"
 
-#: auth_profile.php
-msgid "Logout Everywhere"
-msgstr "Odhlásiť všade"
-
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
 msgstr "Zobrazenie náhľadu"
 
-#: auth_profile.php
-msgid "Private Data Cleared"
-msgstr "Súkromné údaje vymazané"
-
-#: auth_profile.php
-msgid "Reset"
-msgstr "Obnoviť"
-
-#: auth_profile.php
-msgid "Return all User Settings to Default values."
-msgstr "Vrátiť všetky používateľské nastavenia na predvolené hodnoty."
-
-#: auth_profile.php include/global_form.php
-msgid "The login name for this user."
-msgstr "Prihlasovacie meno tohto používateľa."
-
-#: auth_profile.php include/global_arrays.php include/global_settings.php
-#: lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php
+#: include/global_settings.php lib/html.php
 msgid "Tree View"
 msgstr "Zobrazenie stromu"
 
-#: auth_profile.php
-msgid "User Account Details"
-msgstr "Podrobnosti o používateľskom účte"
-
-#: auth_profile.php include/global_form.php user_admin.php
-msgid "User Name"
-msgstr "Používateľské meno"
-
-#: auth_profile.php
-msgid "User Sessions Cleared"
-msgstr "Používateľské relácie vymazané"
-
-#: auth_profile.php user_admin.php user_group_admin.php
-msgid "User Settings"
-msgstr "Používateľské nastavenia"
-
-#: auth_profile.php
-msgid "Your Private Data has been cleared."
-msgstr "Vaše súkromné údaje boli vymazané."
-
-#: automation_graph_rules.php
-msgid "An attempt was made to perform a SQL injection in Graph automation"
-msgstr "Došlo k pokusu o SQL injection v automatizácii grafov"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Are You Sure?"
-msgstr "Ste si istí?"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Are you sure you want to delete the Rule '%s'?"
-msgstr "Naozaj chcete odstrániť pravidlo „%s“?"
+msgid "%d Minutes"
+msgstr "%d min."
 
-#: automation_graph_rules.php graphs.php include/global_arrays.php
-#: include/global_form.php
-msgid "Data Query"
-msgstr "Dotaz na dáta"
-
-#: automation_graph_rules.php
-msgid "Device Selection Criteria"
-msgstr "Kritériá výberu zariadení"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Don't Show"
-msgstr "Nezobrazovať"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Edit Rule Settings"
-msgstr "Upraviť nastavenia pravidla"
-
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enabled"
-msgstr "Povolené"
-
-#: automation_graph_rules.php
-msgid "Graph Creation Criteria"
-msgstr "Kritériá vytvorenia grafov"
-
-#: automation_graph_rules.php include/global_form.php
-msgid "Graph Type"
-msgstr "Typ grafu"
-
-#: automation_graph_rules.php
-msgid "Matching Devices."
-msgstr "Zodpovedajúce zariadenia."
-
-#: automation_graph_rules.php
-msgid "Matching Objects."
-msgstr "Zodpovedajúce objekty."
-
-#: automation_graph_rules.php
-msgid "Rule Details."
-msgstr "Podrobnosti pravidla."
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Rule Selection [edit: %s]"
-msgstr "Výber pravidla [úprava: %s]"
+msgid "%d Seconds"
+msgstr "%d s"
 
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Rule not found."
-msgstr "Pravidlo sa nenašlo."
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
+msgid "1 Minute"
+msgstr "1 minúta"
 
-#: automation_graph_rules.php
-msgid "This Graph Rule form has expired. Open the rule again and use its current form."
-msgstr "Tento formulár pravidla grafu vypršal. Otvorte pravidlo znova a použite jeho aktuálny formulár."
+#: bin/legacy-data-source-editor.php
+msgid "Damaged Data Source Name"
+msgstr "Poškodený názov zdroja dát"
 
-#: automation_tree_rules.php
-msgid "An attempt was made to perform a SQL injection in Tree automation"
-msgstr "Došlo k pokusu o SQL injection v automatizácii stromov"
-
-#: automation_tree_rules.php
+#: bin/legacy-data-source-editor.php
 #, php-format
-msgid "Are you sure you want to DELETE the Rule '%s'?"
-msgstr "Naozaj chcete ODSTRÁNIŤ pravidlo „%s“?"
+msgid "Data Sources [ %s ]"
+msgstr "Zdroje dát [ %s ]"
 
-#: automation_tree_rules.php
-msgid "Created Trees"
-msgstr "Vytvorené stromy"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ All Devices ]"
+msgstr "Zdroje dát [ Všetky zariadenia ]"
 
-#: automation_tree_rules.php
-msgid "Eligible Objects"
-msgstr "Vhodné objekty"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ Non Device Based ]"
+msgstr "Zdroje dát [ Nezávislé od zariadenia ]"
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Graph Grouping Style"
-msgstr "Štýl zoskupenia grafov"
+#: bin/legacy-data-source-editor.php
+msgid "Delete Graph Items referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php
-msgid "Invalid Field Name specified for Tree Rule Item."
-msgstr "Pre položku pravidla stromu bol zadaný neplatný názov poľa."
+#: bin/legacy-data-source-editor.php
+msgid "Delete all Graphs referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Leaf Item Type"
-msgstr "Typ listovej položky"
+#: bin/legacy-data-source-editor.php include/global_form.php
+msgid "External"
+msgstr "Externé"
 
-#: automation_tree_rules.php
-msgid "Object Selection Criteria"
-msgstr "Kritériá výberu objektov"
+#: bin/legacy-data-source-editor.php
+msgid "Leave dependent Graphs untouched."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Optional: Sub-Tree Item"
-msgstr "Voliteľné: položka podstromu"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Žiadne"
 
-#: automation_tree_rules.php
-msgid "This Tree Rule form has expired. Open the rule again and use its current form."
-msgstr "Tento formulár pravidla stromu vypršal. Otvorte pravidlo znova a použite jeho aktuálny formulár."
-
-#: automation_tree_rules.php include/global_arrays.php include/global_form.php
-msgid "Tree"
-msgstr "Strom"
-
-#: automation_tree_rules.php
-msgid "Tree Creation Criteria"
-msgstr "Kritériá vytvorenia stromu"
-
-#: automation_tree_rules.php
-#, php-format
-msgid "Tree Rule Selection [edit: %s]"
-msgstr "Výber pravidla stromu [úprava: %s]"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
+msgid "Not Selected"
+msgstr "Nevybrané"
 
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Pridané manuálne cez rozhranie automatizácie zariadení."
+
+#: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php
+msgid "All"
+msgstr "Všetky"
+
+#: bin/legacy-graph-create.php include/global_settings.php
+msgid "Graph Template Based"
+msgstr "Založené na šablóne grafu"
+
+#: bin/legacy-graph-create.php
+msgid "New Graphs for None Host Type"
+msgstr "Nové grafy pre typ hostiteľa None"
+
+#: bin/legacy-graph-create.php
+#, php-format
+msgid "New Graphs for [ %s ] (%s %s)"
+msgstr "Nové grafy pre [ %s ] (%s %s)"
+
+#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
+#: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
+msgid "Any"
+msgstr "Ľubovoľné"
+
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "Poškodený graf"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php
+msgid "Data Query"
+msgstr "Dotaz na dáta"
+
+#: bin/legacy-graph-editor.php
+msgid "Delete Data Sources referenced only by these Graphs."
+msgstr ""
+
+#: bin/legacy-graph-editor.php
+#, php-format
+msgid "Graph Management [ %s ]"
+msgstr "Správa grafov [ %s ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ All Devices ]"
+msgstr "Správa grafov [ Všetky zariadenia ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
+msgstr "Správa grafov [ Použitý vlastný zoznam grafov - vymazaním obnovíte ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Non Device Based ]"
+msgstr "Správa grafov [ Nezávislé od zariadenia ]"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php
+msgid "Graph Template"
+msgstr "Šablóna grafu"
+
+#: bin/legacy-graph-editor.php
+msgid "Leave referenced Data Sources untouched."
+msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "Nenájdené"
+
+#: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
+#: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
+msgid "Not Templated"
+msgstr "Bez šablóny"
+
+#: bin/legacy-graph-editor.php
+msgid "[Root]"
+msgstr ""
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -1027,6 +543,57 @@ msgstr "Pri prevádzke viacerých zberačov dát v Kadupul sa Kadupul pokúsi ud
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Keď odstránite zdroje dát z Kadupul, zodpovedajúce RRDfiles sa automaticky neodstránia.  Pomocou tohto nástroja uľahčíte odstránenie týchto starých súborov."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "Dolná konzola"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "Konzola"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Oprávnenia externých odkazov"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Externé odkazy"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "Udelené"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Člen"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Obmedzené"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "Horná konzola"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "Horná karta"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Neznáme"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1323,544 +890,6 @@ msgstr "Overenie zoznamu povolených zlyhalo.  Spustite skript CLI input_whiteli
 msgid "White List Verification Succeeded."
 msgstr "Overenie zoznamu povolených bolo úspešné."
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d min."
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d s"
-
-#: data_sources.php
-msgid "(From Data Template)"
-msgstr "(Zo šablóny dát)"
-
-#: data_sources.php
-#, php-format
-msgid "(From Device: %s)"
-msgstr "(Zo zariadenia: %s)"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-msgid "1 Minute"
-msgstr "1 minúta"
-
-#: data_sources.php data_templates.php
-msgid "Active"
-msgstr "Aktívne"
-
-#: data_sources.php include/global_arrays.php
-msgid "Aggregates"
-msgstr "Agregáty"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php
-msgid "All"
-msgstr "Všetky"
-
-#: data_sources.php
-msgid "Bad Indexes"
-msgstr "Chybné indexy"
-
-#: data_sources.php graphs.php
-msgid "Change Device"
-msgstr "Zmeniť zariadenie"
-
-#: data_sources.php
-msgid "Choose a new Device for this Data Source and click 'Continue'."
-msgid_plural "Choose a new Device for these Data Sources and click 'Continue'"
-msgstr[0] "Vyberte nové zariadenie pre tento zdroj dát a kliknite na „Pokračovať“."
-msgstr[1] "Vyberte nové zariadenie pre tieto zdroje dát a kliknite na „Pokračovať“"
-msgstr[2] "Vyberte nové zariadenie pre tieto zdroje dát a kliknite na „Pokračovať“"
-
-#: data_sources.php
-msgid "Choose the Device that this Data Source belongs to."
-msgstr "Vyberte zariadenie, ku ktorému tento zdroj dát patrí."
-
-#: data_sources.php
-msgid "Click 'Continue' to delete the following Data Source"
-msgid_plural "Click 'Continue' to delete the following Data Sources"
-msgstr[0] "Kliknutím na „Pokračovať“ odstránite nasledujúci zdroj dát"
-msgstr[1] "Kliknutím na „Pokračovať“ odstránite nasledujúce zdroje dát"
-msgstr[2] "Kliknutím na „Pokračovať“ odstránite nasledujúce zdroje dát"
-
-#: data_sources.php
-msgid "Click 'Continue' to disable the following Data Source."
-msgid_plural "Click 'Continue' to disable all following Data Sources."
-msgstr[0] "Kliknutím na „Pokračovať“ zakážete nasledujúci zdroj dát."
-msgstr[1] "Kliknutím na „Pokračovať“ zakážete všetky nasledujúce zdroje dát."
-msgstr[2] "Kliknutím na „Pokračovať“ zakážete všetky nasledujúce zdroje dát."
-
-#: data_sources.php
-msgid "Click 'Continue' to enable the following Data Source."
-msgid_plural "Click 'Continue' to enable all following Data Sources."
-msgstr[0] "Kliknutím na „Pokračovať“ povolíte nasledujúci zdroj dát."
-msgstr[1] "Kliknutím na „Pokračovať“ povolíte všetky nasledujúce zdroje dát."
-msgstr[2] "Kliknutím na „Pokračovať“ povolíte všetky nasledujúce zdroje dát."
-
-#: data_sources.php
-msgid "Click 'Continue' to re-apply the suggested name to the following Data Source."
-msgid_plural "Click 'Continue' to re-apply the suggested names to all following Data Sources."
-msgstr[0] "Kliknutím na „Pokračovať“ znova použijete navrhovaný názov pre nasledujúci zdroj dát."
-msgstr[1] "Kliknutím na „Pokračovať“ znova použijete navrhované názvy pre všetky nasledujúce zdroje dát."
-msgstr[2] "Kliknutím na „Pokračovať“ znova použijete navrhované názvy pre všetky nasledujúce zdroje dát."
-
-#: data_sources.php
-msgid "Custom Data"
-msgstr "Vlastné dáta"
-
-#: data_sources.php data_templates.php
-#, php-format
-msgid "Custom Data [data input: %s]"
-msgstr "Vlastné dáta [vstup dát: %s]"
-
-#: data_sources.php
-msgid "Damaged Data Source Name"
-msgstr "Poškodený názov zdroja dát"
-
-#: data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "Zdroj dát"
-
-#: data_sources.php
-msgid "Data Source Debug"
-msgstr "Ladenie zdroja dát"
-
-#: data_sources.php
-msgid "Data Source Fields"
-msgstr "Polia zdroja dát"
-
-#: data_sources.php
-#, php-format
-msgid "Data Source Item %s"
-msgstr "Položka zdroja dát %s"
-
-#: data_sources.php
-msgid "Data Source Item Fields"
-msgstr "Polia položky zdroja dát"
-
-#: data_sources.php
-msgid "Data Source Name"
-msgstr "Názov zdroja dát"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php
-msgid "Data Sources"
-msgstr "Zdroje dát"
-
-#: data_sources.php
-#, php-format
-msgid "Data Sources [ %s ]"
-msgstr "Zdroje dát [ %s ]"
-
-#: data_sources.php
-msgid "Data Sources [ All Devices ]"
-msgstr "Zdroje dát [ Všetky zariadenia ]"
-
-#: data_sources.php
-msgid "Data Sources [ Non Device Based ]"
-msgstr "Zdroje dát [ Nezávislé od zariadenia ]"
-
-#: data_sources.php
-#, php-format
-msgid "Data Template Selection [edit: %s]"
-msgstr "Výber šablóny dát [úprava: %s]"
-
-#: data_sources.php
-msgid "Data Template Selection [new]"
-msgstr "Výber šablóny dát [nová]"
-
-#: data_sources.php data_templates.php
-msgid "Deletable"
-msgstr "Odstrániteľná"
-
-#: data_sources.php
-msgid "Delete Data Source"
-msgid_plural "Delete Data Sources"
-msgstr[0] "Odstrániť zdroj dát"
-msgstr[1] "Odstrániť zdroje dát"
-msgstr[2] "Odstrániť zdroje dát"
-
-#: data_sources.php
-msgid "Delete all <strong>Graph Items</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graph Items</strong> that reference these Data Sources."
-msgstr[0] "Odstrániť všetky <strong>položky grafu</strong>, ktoré odkazujú na tento zdroj dát."
-msgstr[1] "Odstrániť všetky <strong>položky grafu</strong>, ktoré odkazujú na tieto zdroje dát."
-msgstr[2] "Odstrániť všetky <strong>položky grafu</strong>, ktoré odkazujú na tieto zdroje dát."
-
-#: data_sources.php
-msgid "Delete all <strong>Graphs</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sources."
-msgstr[0] "Odstrániť všetky <strong>grafy</strong>, ktoré odkazujú na tento zdroj dát."
-msgstr[1] "Odstrániť všetky <strong>grafy</strong>, ktoré odkazujú na tieto zdroje dát."
-msgstr[2] "Odstrániť všetky <strong>grafy</strong>, ktoré odkazujú na tieto zdroje dát."
-
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-msgid "Device"
-msgstr "Zariadenie"
-
-#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "Zakázať"
-
-#: data_sources.php
-msgid "Disable Data Source"
-msgid_plural "Disable Data Sources"
-msgstr[0] "Zakázať zdroj dát"
-msgstr[1] "Zakázať zdroje dát"
-msgstr[2] "Zakázať zdroje dát"
-
-#: data_sources.php
-msgid "Disable Data Source."
-msgstr "Zakázať zdroj dát."
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disabled"
-msgstr "Zakázané"
-
-#: data_sources.php
-msgid "Edit Data Template."
-msgstr "Upraviť šablónu dát."
-
-#: data_sources.php graphs.php
-msgid "Edit Device."
-msgstr "Upraviť zariadenie."
-
-#: data_sources.php
-#, php-format
-msgid "Edit Graph: '%s'."
-msgstr "Upraviť graf: „%s“."
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "Povoliť"
-
-#: data_sources.php
-msgid "Enable Data Source"
-msgid_plural "Enable Data Sources"
-msgstr[0] "Povoliť zdroj dát"
-msgstr[1] "Povoliť zdroje dát"
-msgstr[2] "Povoliť zdroje dát"
-
-#: data_sources.php
-msgid "Enable Data Source."
-msgstr "Povoliť zdroj dát."
-
-#: data_sources.php data_templates.php include/global_form.php
-msgid "External"
-msgstr "Externé"
-
-#: data_sources.php
-msgid "If this Data Source is no longer in use by Graphs, it can be Deleted."
-msgstr "Ak tento zdroj dát už nepoužívajú žiadne grafy, možno ho odstrániť."
-
-#: data_sources.php
-msgid "Leave the <strong>Graph</strong> untouched."
-msgid_plural "Leave all <strong>Graphs</strong> untouched."
-msgstr[0] "Nechať <strong>graf</strong> bez zmeny."
-msgstr[1] "Nechať všetky <strong>grafy</strong> bez zmeny."
-msgstr[2] "Nechať všetky <strong>grafy</strong> bez zmeny."
-
-#: data_sources.php data_templates.php lib/import.php
-msgid "New"
-msgstr "Nové"
-
-#: data_sources.php
-msgid "New Device:"
-msgstr "Nové zariadenie:"
-
-#: data_sources.php
-msgid "No Aggregates"
-msgstr "Žiadne agregáty"
-
-#: data_sources.php
-msgid "No Data Sources Found"
-msgstr "Nenašli sa žiadne zdroje dát"
-
-#: data_sources.php
-msgid "No Graphs"
-msgstr "Žiadne grafy"
-
-#: data_sources.php data_templates.php
-msgid "No Input Fields for the Selected Data Input Source"
-msgstr "Žiadne vstupné polia pre vybraný zdroj vstupu dát"
-
-#: data_sources.php graphs.php
-msgid "Note that this query may take some time to run."
-msgstr "Upozornenie: spustenie tohto dotazu môže chvíľu trvať."
-
-#: data_sources.php
-msgid "Nothing Entered"
-msgstr "Nič nebolo zadané"
-
-#: data_sources.php graphs.php
-msgid "Orphaned"
-msgstr "Osirelé"
-
-#: data_sources.php include/global_settings.php
-msgid "Poller Interval"
-msgstr "Interval pollera"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Profil"
-
-#: data_sources.php
-msgid "RRDtool Tune Info"
-msgstr "Informácie o ladení RRDtool"
-
-#: data_sources.php graphs.php
-msgid "Reapply Suggested Names"
-msgstr "Znova použiť navrhované názvy"
-
-#: data_sources.php
-msgid "Reapply Suggested Naming to Data Source"
-msgid_plural "Reapply Suggested Naming to Data Sources"
-msgstr[0] "Znova použiť navrhované pomenovanie pre zdroj dát"
-msgstr[1] "Znova použiť navrhované pomenovanie pre zdroje dát"
-msgstr[2] "Znova použiť navrhované pomenovanie pre zdroje dát"
-
-#: data_sources.php
-msgid "Selected Data Template"
-msgstr "Vybraná šablóna dát"
-
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-msgid "Status"
-msgstr "Stav"
-
-#: data_sources.php
-msgid "Supplemental Data Template Data"
-msgstr "Doplnkové dáta šablóny dát"
-
-#: data_sources.php user_admin.php user_group_admin.php
-msgid "Template Name"
-msgstr "Názov šablóny"
-
-#: data_sources.php
-msgid "The Data Template that this Data Source was based upon."
-msgstr "Šablóna dát, na ktorej bol tento zdroj dát založený."
-
-#: data_sources.php
-msgid "The following graph is using these data sources:"
-msgid_plural "The following graphs are using these data sources:"
-msgstr[0] "Nasledujúci graf používa tieto zdroje dát:"
-msgstr[1] "Nasledujúce grafy používajú tieto zdroje dát:"
-msgstr[2] "Nasledujúce grafy používajú tieto zdroje dát:"
-
-#: data_sources.php
-msgid "The frequency that data is collected for this Data Source."
-msgstr "Frekvencia zberu dát pre tento zdroj dát."
-
-#: data_sources.php
-msgid "The internal database ID for this Data Source. Useful when performing automation or debugging."
-msgstr "Interné databázové ID tohto zdroja dát. Užitočné pri automatizácii alebo ladení."
-
-#: data_sources.php
-msgid "The name given to this data template.  Please note that you may only change Graph Templates to a 100%$ compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "Názov tejto šablóny dát.  Upozornenie: šablóny grafov môžete meniť iba na 100%$ kompatibilnú šablónu grafu, čo znamená, že obsahuje identické zdroje dát."
-
-#: data_sources.php
-msgid "The name of this Data Source. Generally programmatically generated from the Data Template definition."
-msgstr "Názov tohto zdroja dát. Zvyčajne generovaný programovo z definície šablóny dát."
-
-#: data_sources.php
-msgid "The number of Graphs and Aggregate Graphs that are using the Data Source."
-msgstr "Počet grafov a agregovaných grafov, ktoré používajú zdroj dát."
-
-#: data_sources.php
-msgid "Turn Off Data Source Debug Mode."
-msgstr "Vypnúť režim ladenia zdroja dát."
-
-#: data_sources.php
-msgid "Turn Off Data Source Info Mode."
-msgstr "Vypnúť informačný režim zdroja dát."
-
-#: data_sources.php
-msgid "Turn On Data Source Debug Mode."
-msgstr "Zapnúť režim ladenia zdroja dát."
-
-#: data_sources.php
-msgid "Turn On Data Source Info Mode."
-msgstr "Zapnúť informačný režim zdroja dát."
-
-#: data_sources.php
-msgid "Whether or not data will be collected for this Data Source. Controlled at the Data Template level."
-msgstr "Určuje, či sa budú pre tento zdroj dát zbierať dáta. Riadi sa na úrovni šablóny dát."
-
-#: data_templates.php
-msgid "After you uncheck this checkbox and then Save the Data Template, any existing Data Sources based on this Data Template will lose their Custom Data.  This can result in broken Data Collection and Graphs"
-msgstr "Po zrušení zaškrtnutia tohto políčka a uložení šablóny dát prídu všetky existujúce zdroje dát založené na tejto šablóne dát o svoje vlastné dáta.  To môže viesť k pokazenému zberu dát a grafom"
-
-#: data_templates.php
-msgid "Change Data Source Profile"
-msgstr "Zmeniť profil zdroja dát"
-
-#: data_templates.php
-msgid "Change Profile"
-msgstr "Zmeniť profil"
-
-#: data_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Data Source creation."
-msgstr "Zaškrtnite toto políčko, ak chcete používateľovi umožniť prepísať hodnotu vpravo počas vytvárania zdroja dát."
-
-#: data_templates.php
-msgid "Click 'Continue' to change the default Data Source Profile for the following Data Template(s)."
-msgstr "Kliknutím na „Pokračovať“ zmeníte predvolený profil zdroja dát pre nasledujúce šablóny dát."
-
-#: data_templates.php
-msgid "Click 'Continue' to delete the following Data Template(s).  Any data sources attached to these templates will become individual Data Source(s) and all Templating benefits will be removed."
-msgstr "Kliknutím na „Pokračovať“ odstránite nasledujúce šablóny dát.  Všetky zdroje dát pripojené k týmto šablónam sa stanú samostatnými zdrojmi dát a všetky výhody šablón sa odstránia."
-
-#: data_templates.php
-msgid "Click 'Continue' to duplicate the following Data Template(s). You can optionally change the title format for the new Data Template(s)."
-msgstr "Kliknutím na „Pokračovať“ duplikujete nasledujúce šablóny dát. Môžete voliteľne zmeniť formát názvu pre nové šablóny dát."
-
-#: data_templates.php
-msgid "Custom Data Warning Message"
-msgstr "Varovná správa o vlastných dátach"
-
-#: data_templates.php
-#, php-format
-msgid "Data Source Item [%s]"
-msgstr "Položka zdroja dát [%s]"
-
-#: data_templates.php
-msgid "Data Sources Using"
-msgstr "Používajúce zdroje dát"
-
-#: data_templates.php
-msgid "Data Sources based on Inactive Data Templates will not be updated when the poller runs."
-msgstr "Zdroje dát založené na neaktívnych šablónach dát sa nebudú pri behu pollera aktualizovať."
-
-#: data_templates.php
-msgid "Data Template Name"
-msgstr "Názov šablóny dát"
-
-#: data_templates.php include/global_arrays.php
-msgid "Data Templates"
-msgstr "Šablóny dát"
-
-#: data_templates.php
-#, php-format
-msgid "Data Templates [edit: %s]"
-msgstr "Šablóny dát [úprava: %s]"
-
-#: data_templates.php
-msgid "Data Templates [new]"
-msgstr "Šablóny dát [nové]"
-
-#: data_templates.php
-msgid "Data Templates in use cannot be modified"
-msgstr "Šablóny dát, ktoré sa používajú, nemožno upravovať"
-
-#: data_templates.php
-msgid "Data Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Data Source."
-msgstr "Šablóny dát, ktoré sa používajú, nie je možné odstrániť.  Používaná znamená, že sa na ňu odkazuje zdroj dát."
-
-#: data_templates.php
-msgid "Delete Data Template(s)"
-msgstr "Odstrániť šablóny dát"
-
-#: data_templates.php graphs.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Duplikovať"
-
-#: data_templates.php
-msgid "Duplicate Data Template(s)"
-msgstr "Duplikovať šablóny dát"
-
-#: data_templates.php
-msgid "Edit Data Input Method."
-msgstr "Upraviť metódu vstupu dát."
-
-#: data_templates.php
-#, php-format
-msgid "Field \"%s\" is missing an Output Field"
-msgstr "Poľu „%s“ chýba výstupné pole"
-
-#: data_templates.php
-msgid "Has Data Sources"
-msgstr "Má zdroje dát"
-
-#: data_templates.php
-msgid "Input Method"
-msgstr "Metóda vstupu"
-
-#: data_templates.php
-msgid "NOTE: This change only will affect future Data Sources and does not alter existing Data Sources."
-msgstr "POZNÁMKA: Táto zmena ovplyvní iba budúce zdroje dát a nezmení existujúce zdroje dát."
-
-#: data_templates.php
-msgid "New Data Source Profile"
-msgstr "Nový profil zdroja dát"
-
-#: data_templates.php
-msgid "No Data Templates Found"
-msgstr "Nenašli sa žiadne šablóny dát"
-
-#: data_templates.php
-msgid "Profile Name"
-msgstr "Názov profilu"
-
-#: data_templates.php
-msgid "The default Data Source Profile for this Data Template."
-msgstr "Predvolený profil zdroja dát pre túto šablónu dát."
-
-#: data_templates.php
-msgid "The internal database ID for this Data Template.  Useful when performing automation or debugging."
-msgstr "Interné databázové ID tejto šablóny dát.  Užitočné pri automatizácii alebo ladení."
-
-#: data_templates.php
-msgid "The method that is used to place Data into the Data Source RRDfile."
-msgstr "Metóda použitá na vkladanie dát do RRDfile zdroja dát."
-
-#: data_templates.php
-msgid "The name of this Data Template."
-msgstr "Názov tejto šablóny dát."
-
-#: data_templates.php
-msgid "The number of Data Sources using this Data Template."
-msgstr "Počet zdrojov dát používajúcich túto šablónu dát."
-
-#: data_templates.php
-msgid "This field is always templated."
-msgstr "Toto pole je vždy šablónované."
-
-#: data_templates.php
-msgid "This value is disabled due to it being derived from the Device and read only."
-msgstr "Táto hodnota je zakázaná, pretože je odvodená zo zariadenia a je len na čítanie."
-
-#: data_templates.php
-msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
-msgstr "Táto hodnota je zakázaná, pretože je odvodená zo zariadenia alebo zo špeciálneho objektu dotazu na dáta, ktorý sleduje kritické priradenia dotazov na dáta."
-
-#: data_templates.php
-msgid "Title Format:"
-msgstr "Formát názvu:"
-
-#: data_templates.php
-msgid "Value will be derived from the Device if this field is left empty."
-msgstr "Ak je toto pole prázdne, hodnota sa odvodí zo zariadenia."
-
-#: data_templates.php
-msgid "WARNING: Data Loss can Occur"
-msgstr "UPOZORNENIE: môže dôjsť k strate dát"
-
-#: data_templates.php
-msgid "template_title"
-msgstr "template_title"
-
 #: graph.php
 msgid "CSV Export"
 msgstr "Export CSV"
@@ -1894,8 +923,20 @@ msgid "Graph Utility View"
 msgstr "Zobrazenie nástrojov grafu"
 
 #: graph.php
+msgid "Not Checked"
+msgstr "Nekontrolované"
+
+#: graph.php
+msgid "RRDtool Command:"
+msgstr "Príkaz RRDtool:"
+
+#: graph.php
 msgid "RRDtool Graph Syntax"
 msgstr "Syntax grafu RRDtool"
+
+#: graph.php
+msgid "RRDtool Says:"
+msgstr "RRDtool hlási:"
 
 #: graph.php
 msgid "The Graph you requested does not exist."
@@ -1922,18 +963,26 @@ msgstr " s zostáva."
 msgid "%d seconds left."
 msgstr "Zostáva %d s."
 
+#: graph_realtime.php lib/html_graph.php
+msgid "Interval"
+msgstr "Interval"
+
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
 msgstr "Grafy Kadupul v reálnom čase"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig tree.php
+#: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr "Prístup zamietnutý"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
 msgstr "Zobrazenie v reálnom čase bolo vášmu správcovi zakázané."
+
+#: graph_realtime.php graph_view.php lib/spikekill.php
+msgid "Size"
+msgstr "Veľkosť"
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
@@ -1951,6 +1000,10 @@ msgstr "Poller Kadupul zatiaľ nebežal."
 msgid "Thumbnails"
 msgstr "Miniatúry"
 
+#: graph_realtime.php graph_view.php lib/html_reports.php
+msgid "Timespan"
+msgstr "Časové obdobie"
+
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Priem.:"
@@ -1958,15 +1011,6 @@ msgstr "Priem.:"
 #: graph_templates_items.php graphs_items.php
 msgid "Cur:"
 msgstr "Akt.:"
-
-#: graph_templates_items.php
-msgid "Data Template Filter"
-msgstr "Filter šablóny dát"
-
-#: graph_templates_items.php
-#, php-format
-msgid "Graph Template Items [edit graph: %s]"
-msgstr "Položky šablóny grafu [úprava grafu: %s]"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Max:"
@@ -1976,14 +1020,6 @@ msgstr "Max.:"
 msgid "Min:"
 msgstr "Min.:"
 
-#: graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates_items.php
-msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
-msgstr "Tento filter obmedzí zdroje dát viditeľné v rozbaľovacom zozname zdrojov dát."
-
 #: graph_view.php
 msgid "Add Selected Graphs to Report"
 msgstr "Pridať vybrané grafy do reportu"
@@ -1992,16 +1028,50 @@ msgstr "Pridať vybrané grafy do reportu"
 msgid "Add to a Report"
 msgstr "Pridať do reportu"
 
+#: graph_view.php
+msgid "Align"
+msgstr "Zarovnanie"
+
 #: graph_view.php lib/html.php lib/html_graph.php lib/html_tree.php
 msgid "All Graphs & Templates"
 msgstr "Všetky grafy a šablóny"
+
+#: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php
+msgid "Cancel"
+msgstr "Zrušiť"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Clear"
+msgstr "Vymazať"
+
+#: graph_view.php lib/html_graph.php lib/html_tree.php
+msgid "Clear Filters"
+msgstr "Vymazať filtre"
+
+#: graph_view.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
+msgid "Default"
+msgstr "Predvolené"
+
+#: graph_view.php include/global_arrays.php lib/api_automation.php
+#: lib/functions.php lib/html.php lib/html_reports.php
+msgid "Device"
+msgstr "Zariadenie"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Go"
+msgstr "Spustiť"
 
 #: graph_view.php
 msgid "Graph List View Filters"
 msgstr "Filtre zobrazenia zoznamu grafov"
 
-#: graph_view.php graphs.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: graph_view.php include/global_form.php lib/html_reports.php
 msgid "Graph Name"
 msgstr "Názov grafu"
 
@@ -2009,10 +1079,10 @@ msgstr "Názov grafu"
 msgid "Graph Preview Filters"
 msgstr "Filtre náhľadu grafov"
 
-#: graph_view.php include/global_arrays.php lib/graphs.php lib/html.php
+#: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php
-msgid "Not Templated"
-msgstr "Bez šablóny"
+msgid "Graphs"
+msgstr "Grafy"
 
 #: graph_view.php lib/html.php
 msgid "Ok"
@@ -2026,23 +1096,42 @@ msgstr "Režim náhľadu"
 msgid "Report"
 msgstr "Report"
 
+#: graph_view.php lib/html_reports.php
+msgid "Report Name"
+msgstr "Názov reportu"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Search"
+msgstr "Hľadať"
+
 #: graph_view.php
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Vyberte report, do ktorého sa majú vybrané grafy pridať."
 
-#: graph_view.php graphs.php
+#: graph_view.php lib/html_graph.php
+msgid "Set/Refresh Filters"
+msgstr "Nastaviť/obnoviť filtre"
+
+#: graph_view.php
 msgid "Source Name"
 msgstr "Názov zdroja"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "Source Type"
 msgstr "Typ zdroja"
 
-#: graph_view.php graphs.php
+#: graph_view.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+msgid "Template"
+msgstr "Šablóna"
+
+#: graph_view.php
 msgid "The Graph Template or Data Query that this Graph was based upon."
 msgstr "Šablóna grafu alebo dotaz na dáta, na ktorých bol tento graf založený."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The Title of this Graph.  Generally programmatically generated from the Graph Template definition or Suggested Naming rules.  The max length of the Title is controlled under Settings->Visual."
 msgstr "Titulok tohto grafu.  Zvyčajne generovaný programovo z definície šablóny grafu alebo pravidiel navrhovaného pomenovania.  Maximálnu dĺžku titulku určuje Nastavenia->Vzhľad."
 
@@ -2050,11 +1139,11 @@ msgstr "Titulok tohto grafu.  Zvyčajne generovaný programovo z definície šab
 msgid "The device for this Graph."
 msgstr "Zariadenie tohto grafu."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The size of this Graph when not in Preview mode."
 msgstr "Veľkosť tohto grafu mimo režimu náhľadu."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The underlying source that this Graph was based upon."
 msgstr "Podkladový zdroj, na ktorom bol tento graf založený."
 
@@ -2137,418 +1226,6 @@ msgstr "Celkový počet riadkov"
 #: graph_xport.php
 msgid "Vertical Label"
 msgstr "Zvislý popis"
-
-#: graphs.php
-msgid "<graph_title> (1)"
-msgstr "<graph_title> (1)"
-
-#: graphs.php
-msgid "<graph_title> Template"
-msgstr "Šablóna <graph_title>"
-
-#: graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "Vstup položky grafu obsahuje neplatnú hodnotu."
-
-#: graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "Vytvorenie agregovaného grafu sa nepodarilo potvrdiť. Pred opakovaním skontrolujte nastavenia grafu."
-
-#: graphs.php
-msgid "Apply Automation Rules"
-msgstr "Použiť pravidlá automatizácie"
-
-#: graphs.php include/global_arrays.php
-msgid "Change Graph Template"
-msgstr "Zmeniť šablónu grafu"
-
-#: graphs.php
-msgid "Change Graph(s) Associated Device"
-msgstr "Zmeniť zariadenie priradené ku grafom"
-
-#: graphs.php
-msgid "Choose a Graph Template and click 'Continue' to change the Graph Template for the following Graph(s). Please note that only compatible Graph Templates will be displayed.  Compatible is identified by those having identical Data Sources."
-msgstr "Vyberte šablónu grafu a kliknutím na „Pokračovať“ zmeňte šablónu grafu pre nasledujúce grafy. Upozornenie: zobrazia sa iba kompatibilné šablóny grafov.  Kompatibilné sú tie, ktoré majú identické zdroje dát."
-
-#: graphs.php
-#, php-format
-msgid "Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "Vyberte šablónu grafu, ktorá sa použije pre tento graf. Upozornenie: šablóny grafov môžete meniť iba na 100%% kompatibilnú šablónu grafu, čo znamená, že obsahuje identické zdroje dát."
-
-#: graphs.php
-msgid "Choose a new Device for these Graph(s) and click 'Continue'."
-msgstr "Vyberte nové zariadenie pre tieto grafy a kliknite na „Pokračovať“."
-
-#: graphs.php
-msgid "Choose the Device that this Graph belongs to."
-msgstr "Vyberte zariadenie, ku ktorému tento graf patrí."
-
-#: graphs.php
-msgid "Click 'Continue' to apply Automation Rules to the following Graphs."
-msgstr "Kliknutím na „Pokračovať“ použijete pravidlá automatizácie na nasledujúce grafy."
-
-#: graphs.php
-msgid "Click 'Continue' to convert the following Graph(s) into Graph Template(s).  You can optionally change the title format for the new Graph Template(s)."
-msgstr "Kliknutím na „Pokračovať“ prevediete nasledujúce grafy na šablóny grafov.  Môžete voliteľne zmeniť formát titulku pre nové šablóny grafov."
-
-#: graphs.php
-msgid "Click 'Continue' to create an Aggregate Graph from the selected Graph(s)."
-msgstr "Kliknutím na „Pokračovať“ vytvoríte agregovaný graf z vybraných grafov."
-
-#: graphs.php
-msgid "Click 'Continue' to delete the following Graph(s).  Note that if you choose to Delete Data Sources, only those Data Sources not in use elsewhere will also be Deleted."
-msgstr "Kliknutím na „Pokračovať“ odstránite nasledujúce grafy.  Ak sa rozhodnete odstrániť zdroje dát, odstránia sa iba tie zdroje dát, ktoré sa inde nepoužívajú."
-
-#: graphs.php
-msgid "Click 'Continue' to duplicate the following Graph(s). You can optionally change the title format for the new Graph(s)."
-msgstr "Kliknutím na „Pokračovať“ duplikujete nasledujúce grafy. Môžete voliteľne zmeniť formát titulku pre nové grafy."
-
-#: graphs.php
-msgid "Click 'Continue' to place the following Graph(s) under the Tree Branch selected below."
-msgstr "Kliknutím na „Pokračovať“ umiestnite nasledujúce grafy do nižšie vybranej vetvy stromu."
-
-#: graphs.php
-msgid "Click 'Continue' to re-apply suggested naming to the following Graph(s)."
-msgstr "Kliknutím na „Pokračovať“ znova použijete navrhované pomenovanie pre nasledujúce grafy."
-
-#: graphs.php
-msgid "Convert to Graph Template"
-msgstr "Previesť na šablónu grafu"
-
-#: graphs.php
-msgid "Create Aggregate Graph"
-msgstr "Vytvoriť agregovaný graf"
-
-#: graphs.php
-msgid "Create Aggregate from Template"
-msgstr "Vytvoriť agregát zo šablóny"
-
-#: graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "Vytvorený graf: %s"
-
-#: graphs.php
-msgid "Delete all Data Source(s) referenced by these Graph(s) that are not in use elsewhere."
-msgstr "Odstrániť všetky zdroje dát, na ktoré tieto grafy odkazujú a ktoré sa inde nepoužívajú."
-
-#: graphs.php
-msgid "Destination Branch"
-msgstr "Cieľová vetva"
-
-#: graphs.php
-msgid "Duplicate Graph(s)"
-msgstr "Duplikovať grafy"
-
-#: graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "CHYBA: Nie je priradený žiadny zdroj dát. Skontrolujte šablónu"
-
-#: graphs.php
-#, php-format
-msgid "Edit Data Source: '%s'."
-msgstr "Upraviť zdroj dát: „%s“."
-
-#: graphs.php
-msgid "Edit Graph Template."
-msgstr "Upraviť šablónu grafu."
-
-#: graphs.php
-msgid "Empty Graph"
-msgstr "Prázdny graf"
-
-#: graphs.php
-msgid "Graph Fields"
-msgstr "Polia grafu"
-
-#: graphs.php
-msgid "Graph Item Fields"
-msgstr "Polia položky grafu"
-
-#: graphs.php
-#, php-format
-msgid "Graph Items [edit: %s]"
-msgstr "Položky grafu [úprava: %s]"
-
-#: graphs.php
-msgid "Graph Items [new]"
-msgstr "Položky grafu [nové]"
-
-#: graphs.php
-#, php-format
-msgid "Graph Management [ %s ]"
-msgstr "Správa grafov [ %s ]"
-
-#: graphs.php
-msgid "Graph Management [ All Devices ]"
-msgstr "Správa grafov [ Všetky zariadenia ]"
-
-#: graphs.php
-msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr "Správa grafov [ Použitý vlastný zoznam grafov - vymazaním obnovíte ]"
-
-#: graphs.php
-msgid "Graph Management [ Non Device Based ]"
-msgstr "Správa grafov [ Nezávislé od zariadenia ]"
-
-#: graphs.php
-msgid "Graph Source"
-msgstr "Zdroj grafu"
-
-#: graphs.php include/global_arrays.php include/global_form.php
-#: lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Šablóna grafu"
-
-#: graphs.php
-#, php-format
-msgid "Graph [edit: %s]"
-msgstr "Graf [úprava: %s]"
-
-#: graphs.php
-msgid "Graph [new]"
-msgstr "Graf [nový]"
-
-#: graphs.php
-msgid "Graph access denied"
-msgstr "Prístup ku grafu zamietnutý"
-
-#: graphs.php
-msgid "Leave the Data Source(s) untouched."
-msgstr "Nechať zdroje dát bez zmeny."
-
-#: graphs.php
-msgid "Lock Graph."
-msgstr "Zamknúť graf."
-
-#: graphs.php include/global_arrays.php
-msgid "New Device"
-msgstr "Nové zariadenie"
-
-#: graphs.php graphs_new.php
-msgid "New Graph Template"
-msgstr "Nová šablóna grafu"
-
-#: graphs.php
-msgid "Non Templated"
-msgstr "Bez šablóny"
-
-#: graphs.php
-msgid "Please confirm"
-msgstr "Potvrďte"
-
-#: graphs.php
-msgid "Press 'Return' to return and select different Graphs."
-msgstr "Stlačením „Späť“ sa vrátite a vyberiete iné grafy."
-
-#: graphs.php
-msgid "Reapply Suggested Naming to Graph(s)"
-msgstr "Znova použiť navrhované pomenovanie pre grafy"
-
-#: graphs.php
-msgid "Select the Aggregate Template to use and press 'Continue' to create your Aggregate Graph.  Otherwise press 'Cancel' to return."
-msgstr "Vyberte šablónu agregátu, ktorá sa má použiť, a stlačením „Pokračovať“ vytvorte agregovaný graf.  Inak sa stlačením „Zrušiť“ vrátite späť."
-
-#: graphs.php
-msgid "Selected Graph Template"
-msgstr "Vybraná šablóna grafu"
-
-#: graphs.php
-msgid "Supplemental Graph Template Data"
-msgstr "Doplnkové dáta šablóny grafu"
-
-#: graphs.php
-msgid "The following Data Source(s) are in use by these Graph(s)."
-msgstr "Nasledujúce zdroje dát sú používané týmito grafmi."
-
-#: graphs.php
-msgid "The following Data Sources are in use by these Graphs:"
-msgstr "Nasledujúce zdroje dát sú používané týmito grafmi:"
-
-#: graphs.php
-msgid "The internal database ID for this Graph.  Useful when performing automation or debugging."
-msgstr "Interné databázové ID tohto grafu.  Užitočné pri automatizácii alebo ladení."
-
-#: graphs.php
-msgid "The selected Device is not available."
-msgstr "Vybrané zariadenie nie je k dispozícii."
-
-#: graphs.php
-msgid "The selected Tree is not available."
-msgstr "Vybraný strom nie je k dispozícii."
-
-#: graphs.php
-msgid "There are presently no Aggregate Templates defined for this Graph Template.  Please either first create an Aggregate Template for the selected Graphs' Graph Template and try again, or simply create an un-templated Aggregate Graph."
-msgstr "Pre túto šablónu grafu momentálne nie sú definované žiadne šablóny agregátov.  Buď najprv vytvorte šablónu agregátu pre šablónu grafu vybraných grafov a skúste to znova, alebo jednoducho vytvorte agregovaný graf bez šablóny."
-
-#: graphs.php
-msgid "Title Format"
-msgstr "Formát titulku"
-
-#: graphs.php
-msgid "Turn Off Graph Debug Mode."
-msgstr "Vypnúť režim ladenia grafu."
-
-#: graphs.php
-msgid "Turn On Graph Debug Mode."
-msgstr "Zapnúť režim ladenia grafu."
-
-#: graphs.php
-msgid "Unlock Graph."
-msgstr "Odomknúť graf."
-
-#: graphs_items.php
-msgid "Choose the Data Source to associate with this Graph Item."
-msgstr "Vyberte zdroj dát, ktorý sa má priradiť k tejto položke grafu."
-
-#: graphs_items.php
-#, php-format
-msgid "Data Sources [%s]"
-msgstr "Zdroje dát [%s]"
-
-#: graphs_items.php
-msgid "Data Sources [No Device]"
-msgstr "Zdroje dát [Žiadne zariadenie]"
-
-#: graphs_items.php include/global_arrays.php include/global_form.php
-msgid "Data Template"
-msgstr "Šablóna dát"
-
-#: graphs_items.php
-#, php-format
-msgid "Graph Items [graph: %s]"
-msgstr "Položky grafu [graf: %s]"
-
-#: graphs_new.php
-msgid "(Select a graph type to create)"
-msgstr "(Vyberte typ grafu na vytvorenie)"
-
-#: graphs_new.php include/global_arrays.php lib/html_form.php tree.php
-msgid "Create"
-msgstr "Vytvoriť"
-
-#: graphs_new.php
-msgid "Create New Device"
-msgstr "Vytvoriť nové zariadenie"
-
-#: graphs_new.php
-#, php-format
-msgid "Data Query [%s]"
-msgstr "Dotaz na dáta [%s]"
-
-#: graphs_new.php
-msgid "Default Settings Saved"
-msgstr "Predvolené nastavenia boli uložené"
-
-#: graphs_new.php
-msgid "Edit this Device"
-msgstr "Upraviť toto zariadenie"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'"
-msgstr "Chyba pri spracovaní súboru XML zdroja dotazu na dáta pre dotaz na dáta „%s“ s ID „%s“"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'.  Field Name '%s' missing a 'direction' attribute"
-msgstr "Chyba pri spracovaní súboru XML zdroja dotazu na dáta pre dotaz na dáta „%s“ s ID „%s“.  Poli s názvom „%s“ chýba atribút „direction“"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id of '%s'"
-msgstr "Chyba pri spracovaní súboru XML zdroja dotazu na dáta pre dotaz na dáta „%s“ s ID „%s“"
-
-#: graphs_new.php
-msgid "Error in Data Query.  This could be due to the following: File Permissions, or a missing or improperly formatted Data Query XML file."
-msgstr "Chyba v dotaze na dáta.  Môže to byť spôsobené nasledovným: oprávnenia súborov alebo chýbajúci či nesprávne formátovaný súbor XML dotazu na dáta."
-
-#: graphs_new.php lib/html.php
-msgid "Filter Settings Saved"
-msgstr "Nastavenia filtra boli uložené"
-
-#: graphs_new.php
-msgid "From there you can get more information."
-msgstr "Odtiaľ môžete získať ďalšie informácie."
-
-#: graphs_new.php include/global_settings.php
-msgid "Graph Template Based"
-msgstr "Založené na šablóne grafu"
-
-#: graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Názov šablóny grafu"
-
-#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Templates"
-msgstr "Šablóny grafov"
-
-#: graphs_new.php
-msgid "Graph Types"
-msgstr "Typy grafov"
-
-#: graphs_new.php
-msgid "Make selection default"
-msgstr "Nastaviť výber ako predvolený"
-
-#: graphs_new.php
-msgid "New Graphs for None Host Type"
-msgstr "Nové grafy pre typ hostiteľa None"
-
-#: graphs_new.php
-#, php-format
-msgid "New Graphs for [ %s ] (%s %s)"
-msgstr "Nové grafy pre [ %s ] (%s %s)"
-
-#: graphs_new.php
-msgid "New Graphs for [ All Devices ]"
-msgstr "Nové grafy pre [ Všetky zariadenia ]"
-
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php
-msgid "Rows"
-msgstr "Riadky"
-
-#: graphs_new.php
-msgid "Save Filters"
-msgstr "Uložiť filtre"
-
-#: graphs_new.php
-msgid "Search Returned no Rows."
-msgstr "Vyhľadávanie nevrátilo žiadne riadky."
-
-#: graphs_new.php lib/html.php user_admin.php user_group_admin.php
-msgid "Select All"
-msgstr "Vybrať všetko"
-
-#: graphs_new.php lib/html.php
-msgid "Select All Rows"
-msgstr "Vybrať všetky riadky"
-
-#: graphs_new.php
-msgid "Select a Graph Type to Create"
-msgstr "Vyberte typ grafu na vytvorenie"
-
-#: graphs_new.php
-msgid "Set Default"
-msgstr "Nastaviť predvolené"
-
-#: graphs_new.php
-msgid "The index is disabled due to the Data Query having no associated Graph Templates."
-msgstr "Index je zakázaný, pretože dotaz na dáta nemá žiadne priradené šablóny grafov."
-
-#: graphs_new.php
-msgid "The requested device is not available."
-msgstr "Požadované zariadenie nie je k dispozícii."
-
-#: graphs_new.php
-msgid "This Data Query returned 0 rows, perhaps there was a problem executing this Data Query."
-msgstr "Tento dotaz na dáta vrátil 0 riadkov, možno sa vyskytol problém pri jeho vykonávaní."
-
-#: graphs_new.php
-msgid "You can run this Data Query in debug mode"
-msgstr "Tento dotaz na dáta môžete spustiť v režime ladenia"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -2836,8 +1513,16 @@ msgid "Aggregate"
 msgstr "Agregát"
 
 #: include/global_arrays.php
+msgid "Aggregate Graphs"
+msgstr "Agregované grafy"
+
+#: include/global_arrays.php
 msgid "Aggregate Templates"
 msgstr "Šablóny agregátov"
+
+#: include/global_arrays.php
+msgid "Aggregates"
+msgstr "Agregáty"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -2883,7 +1568,7 @@ msgstr "Všetky podobné zdroje dát (vrátane duplikátov)"
 msgid "All User Settings have been returned to their default values."
 msgstr "Všetky používateľské nastavenia boli vrátené na predvolené hodnoty."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Povoliť"
 
@@ -2994,6 +1679,10 @@ msgid "Center"
 msgstr "Na stred"
 
 #: include/global_arrays.php
+msgid "Change Graph Template"
+msgstr "Zmeniť šablónu grafu"
+
+#: include/global_arrays.php
 msgid "Chinese (China)"
 msgstr "Čínština (Čína)"
 
@@ -3028,11 +1717,6 @@ msgstr "Farby"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Konfigurácia"
-
-#: include/global_arrays.php lib/functions.php lib/html.php user_admin.php
-#: user_group_admin.php
-msgid "Console"
-msgstr "Konzola"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -3085,6 +1769,10 @@ msgstr "Počet všetkých podobných zdrojov dát (bez duplikátov)"
 #: include/global_arrays.php
 msgid "Count of All Similar Data Sources (Include Duplicates)"
 msgstr "Počet všetkých podobných zdrojov dát (vrátane duplikátov)"
+
+#: include/global_arrays.php lib/html_form.php
+msgid "Create"
+msgstr "Vytvoriť"
 
 #: include/global_arrays.php
 msgid "Create Graphs from Data Query"
@@ -3198,13 +1886,18 @@ msgstr "Profily dát"
 msgid "Data Queries"
 msgstr "Dotazy na dáta"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Data Query Index"
 msgstr "Index dotazu na dáta"
 
 #: include/global_arrays.php
 msgid "Data Query not found during Export.  Please run database repair script to identify."
 msgstr "Dotaz na dáta sa pri exporte nenašiel.  Spustite skript na opravu databázy, aby sa problém identifikoval."
+
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Zdroj dát"
 
 #: include/global_arrays.php
 msgid "Data Source Item field holds a value the Data Source form would reject."
@@ -3226,6 +1919,14 @@ msgstr "Zdroj dát neexistuje."
 msgid "Data Source, Graph"
 msgstr "Zdroj dát, graf"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Sources"
+msgstr "Zdroje dát"
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Template"
+msgstr "Šablóna dát"
+
 #: include/global_arrays.php
 msgid "Data Template Item"
 msgstr "Položka šablóny dát"
@@ -3237,6 +1938,10 @@ msgstr "Šablóna dát obsahuje odstránený profil zdroja dát.  Uložte šabl�
 #: include/global_arrays.php
 msgid "Data Template not found during Export.  Please run database repair script to identify."
 msgstr "Šablóna dát sa pri exporte nenašla.  Spustite skript na opravu databázy, aby sa problém identifikoval."
+
+#: include/global_arrays.php
+msgid "Data Templates"
+msgstr "Šablóny dát"
 
 #: include/global_arrays.php
 msgid "Database Related"
@@ -3267,6 +1972,11 @@ msgstr "Dec"
 msgid "December"
 msgstr "December"
 
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
+msgid "Delete"
+msgstr "Odstrániť"
+
 #: include/global_arrays.php
 msgid "Demand"
 msgstr "Vyžadovať"
@@ -3291,10 +2001,19 @@ msgstr "Šablóna zariadenia bola aktualizovaná.  Nezabudnite použiť Synchron
 msgid "Device Templates"
 msgstr "Šablóny zariadení"
 
-#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Zariadenia"
+
+#: include/global_arrays.php
+msgid "Disable"
+msgstr "Zakázať"
+
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
+#: lib/html_utility.php
+msgid "Disabled"
+msgstr "Zakázané"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3303,6 +2022,10 @@ msgstr "Zakázané/manuálne"
 #: include/global_arrays.php
 msgid "Discovered Devices"
 msgstr "Objavené zariadenia"
+
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Duplikovať"
 
 #: include/global_arrays.php
 msgid "Duration"
@@ -3315,6 +2038,15 @@ msgstr "Holandčina"
 #: include/global_arrays.php
 msgid "East"
 msgstr "Východ"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Enable"
+msgstr "Povoliť"
+
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+msgid "Enabled"
+msgstr "Povolené"
 
 #: include/global_arrays.php
 msgid "Enabled (strict mode)"
@@ -3388,10 +2120,6 @@ msgstr "Exportovať šablóny"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "Externý odkaz"
-
-#: include/global_arrays.php user_admin.php user_group_admin.php
-msgid "External Links"
-msgstr "Externé odkazy"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -3502,6 +2230,10 @@ msgstr "Šablóna grafu obsahuje odstránenú predponu GPrint.  Spustite skript 
 #: include/global_arrays.php
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "Šablóna grafu sa pri exporte nenašla.  Spustite skript na opravu databázy, aby sa problém identifikoval."
+
+#: include/global_arrays.php lib/html_tree.php
+msgid "Graph Templates"
+msgstr "Šablóny grafov"
 
 #: include/global_arrays.php
 msgid "Graph Trees"
@@ -3927,9 +2659,12 @@ msgid "Networks"
 msgstr "Siete"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
 msgid "Never"
 msgstr "Nikdy"
+
+#: include/global_arrays.php
+msgid "New Device"
+msgstr "Nové zariadenie"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -3972,7 +2707,7 @@ msgstr "Nov"
 msgid "November"
 msgstr "November"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Numeric"
 msgstr "Číselné"
 
@@ -4296,7 +3031,7 @@ msgstr "Zobraziť ikony akcií grafu"
 msgid "Show User Help Links"
 msgstr "Zobraziť odkazy na pomoc pre používateľov"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Sites"
 msgstr "Lokality"
 
@@ -4401,8 +3136,7 @@ msgstr "Súvisiace s telekomunikáciami"
 msgid "Template Editor"
 msgstr "Editor šablón"
 
-#: include/global_arrays.php lib/installer.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Šablóny"
 
@@ -4471,6 +3205,10 @@ msgstr "Sčítať všetky zdroje dát"
 msgid "Total Similar Data Sources"
 msgstr "Sčítať podobné zdroje dát"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Tree"
+msgstr "Strom"
+
 #: include/global_arrays.php
 msgid "Tree Mode"
 msgstr "Režim stromu"
@@ -4483,7 +3221,7 @@ msgstr "Položky pravidla stromu"
 msgid "Tree Rules"
 msgstr "Pravidlá stromov"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Stromy"
 
@@ -4588,7 +3326,7 @@ msgstr "Použiť obsluhu Oscarotero GetText"
 msgid "Use the PHP GetText Handler"
 msgstr "Použiť obsluhu PHP GetText"
 
-#: include/global_arrays.php user_domains.php
+#: include/global_arrays.php
 msgid "User Domains"
 msgstr "Domény používateľov"
 
@@ -4620,7 +3358,7 @@ msgstr "Používateľské meno sa už používa."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "Zmena používateľského mena nie je povolená pre určenú šablónu alebo používateľa hosť."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Používatelia"
 
@@ -4951,6 +3689,10 @@ msgid "A description for this data query."
 msgstr "Popis tohto dotazu na dáta."
 
 #: include/global_form.php
+msgid "A more descriptive name for this user, that can include spaces or special characters."
+msgstr "Opisnejší názov tohto používateľa, ktorý môže obsahovať medzery alebo špeciálne znaky."
+
+#: include/global_form.php
 msgid "A name for this associated graph."
 msgstr "Názov tohto priradeného grafu."
 
@@ -5257,7 +3999,6 @@ msgid "Default Timespan"
 msgstr "Predvolené časové obdobie"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Popis"
 
@@ -5265,7 +4006,7 @@ msgstr "Popis"
 msgid "Determines if the user account is locked."
 msgstr "Určuje, či je používateľský účet uzamknutý."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Určuje, či sa používateľ môže prihlásiť."
 
@@ -5292,6 +4033,10 @@ msgstr "Vykreslí značky čiar ako čiaru."
 #: include/global_form.php
 msgid "Dynamic Labels (--dynamic-labels)"
 msgstr "Dynamické popisky (--dynamic-labels)"
+
+#: include/global_form.php
+msgid "Email Address"
+msgstr "E-mailová adresa"
 
 #: include/global_form.php
 msgid "Enable Rule"
@@ -5387,6 +4132,10 @@ msgstr "Vynúti presun legendy na nasledujúci riadok po tejto položke."
 msgid "Friendly Name"
 msgstr "Zrozumiteľný názov"
 
+#: include/global_form.php include/global_settings.php
+msgid "Full Name"
+msgstr "Celé meno"
+
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
 msgstr "Plne kvalifikovaný názov hostiteľa alebo adresa IP tohto zariadenia."
@@ -5411,6 +4160,10 @@ msgstr "Všeobecné nastavenia"
 msgid "Give this host a meaningful description."
 msgstr "Zadajte tomuto hostiteľovi výstižný popis."
 
+#: include/global_form.php
+msgid "Graph Grouping Style"
+msgstr "Štýl zoskupenia grafov"
+
 #: include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Graph Item Type"
 msgstr "Typ položky grafu"
@@ -5430,6 +4183,10 @@ msgstr "Formát obrázka šablóny grafu"
 #: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Šírka šablóny grafu"
+
+#: include/global_form.php
+msgid "Graph Type"
+msgstr "Typ grafu"
 
 #: include/global_form.php
 msgid "Graph/Data Template Overrides"
@@ -5455,8 +4212,7 @@ msgstr "Výška (--height)"
 msgid "Hex Value"
 msgstr "Hex hodnota"
 
-#: include/global_form.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Názov hostiteľa"
 
@@ -5562,6 +4318,10 @@ msgid "Is this to carry the template?"
 msgstr "Má sa prenášať šablóna?"
 
 #: include/global_form.php
+msgid "Leaf Item Type"
+msgstr "Typ listovej položky"
+
+#: include/global_form.php
 msgid "Left Axis Formatter (--left-axis-formatter &lt;formatname&gt;)"
 msgstr "Formátovač ľavej osi (--left-axis-formatter &lt;formatname&gt;)"
 
@@ -5597,7 +4357,7 @@ msgstr "Logaritmická škála (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "Logická operácia na kombinovanie pravidiel."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Možnosti prihlásenia"
 
@@ -5633,8 +4393,7 @@ msgstr "Viac inštancií"
 msgid "Must Change Password at Next Login"
 msgstr "Pri nasledujúcom prihlásení musí zmeniť heslo"
 
-#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Názov"
 
@@ -5649,10 +4408,6 @@ msgstr "Nové RRA profilu"
 #: include/global_form.php
 msgid "No Gridfit (--no-gridfit)"
 msgstr "Bez prispôsobenia mriežke (--no-gridfit)"
-
-#: include/global_form.php lib/html_utility.php
-msgid "Not Selected"
-msgstr "Nevybrané"
 
 #: include/global_form.php
 msgid "Notes"
@@ -5681,6 +4436,10 @@ msgstr "Operácia"
 #: include/global_form.php
 msgid "Operator."
 msgstr "Operátor."
+
+#: include/global_form.php
+msgid "Optional: Sub-Tree Item"
+msgstr "Voliteľné: položka podstromu"
 
 #: include/global_form.php
 msgid "Output Field"
@@ -5818,6 +4577,11 @@ msgstr "Popisok pravej osi (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Režim pevných hraníc (--rigid)"
 
+#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
+#: lib/rrd.php
+msgid "Rows"
+msgstr "Riadky"
+
 #: include/global_form.php
 msgid "SI Units for Logarithmic Scaling (--units=si)"
 msgstr "Jednotky SI pre logaritmickú škálu (--units=si)"
@@ -5946,7 +4710,7 @@ msgstr "Zobraziť stránku, na ktorú používateľ nasmeroval svoj prehliadač.
 msgid "Slope Mode (--slope-mode)"
 msgstr "Režim sklonu (--slope-mode)"
 
-#: include/global_form.php lib/api_automation.php tree.php
+#: include/global_form.php lib/api_automation.php
 msgid "Sorting Type"
 msgstr "Typ zoradenia"
 
@@ -6077,6 +4841,10 @@ msgstr "Popisok pravej osi."
 #: include/global_form.php
 msgid "The label vertically printed to the left of the graph."
 msgstr "Popis vytlačený zvisle vľavo od grafu."
+
+#: include/global_form.php
+msgid "The login name for this user."
+msgstr "Prihlasovacie meno tohto používateľa."
 
 #: include/global_form.php
 msgid "The maximum amount of time that can pass before data is entered as 'unknown'. (Usually 2x300=600)"
@@ -6253,6 +5021,10 @@ msgstr "Používateľ má práva na zobrazenie náhľadu"
 #: include/global_form.php
 msgid "User Has Rights to Tree View"
 msgstr "Používateľ má práva na zobrazenie stromu"
+
+#: include/global_form.php
+msgid "User Name"
+msgstr "Používateľské meno"
 
 #: include/global_form.php
 msgid "Using Slope Mode evens out the shape of the graphs at the expense of some on screen resolution."
@@ -6483,7 +5255,7 @@ msgstr "Zoznam ID zariadení oddelený čiarkami, ktoré chcete mať v režime l
 msgid "A developer only option to trace the creation of Data Sources mainly around checks for uniqueness"
 msgstr "Možnosť iba pre vývojárov na trasovanie vytvárania zdrojov dát, najmä pri kontrolách jedinečnosti"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "A space delimited list of DNS hostnames or IP addresses for valid LDAP servers.  Kadupul will attempt to use the LDAP servers from left to right to authenticate a user."
 msgstr "Zoznam názvov hostiteľov DNS alebo adries IP platných serverov LDAP oddelený medzerami.  Kadupul sa pokúsi použiť servery LDAP zľava doprava na overenie používateľa."
 
@@ -6955,7 +5727,7 @@ msgstr "Predvolený jazyk tohto systému."
 msgid "Default number of lines of the Kadupul log file to tail."
 msgstr "Predvolený počet riadkov súboru logu Kadupul, ktoré sa zobrazia od konca."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Defines if users use full Distinguished Name or just Username in the defined Group Member Attribute."
 msgstr "Určuje, či používatelia v definovanom atribúte člena skupiny používajú úplné rozlišovacie meno alebo iba používateľské meno."
 
@@ -7027,15 +5799,15 @@ msgstr "Zobraziť názov grafu na stránke, aby sa dal vyhľadávať pomocou pre
 msgid "Distinguished Name"
 msgstr "Rozlišovacie meno"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name (DN)"
 msgstr "Rozlišovacie meno (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name for Specific Searching binding to the LDAP directory."
 msgstr "Rozlišovacie meno na väzbu špecifického vyhľadávania s adresárom LDAP."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name of the group that user must have membership."
 msgstr "Rozlišovacie meno skupiny, v ktorej musí byť používateľ členom."
 
@@ -7115,7 +5887,7 @@ msgstr "Povoliť úpravu kódu pre špecifické spracovanie poštových klientov
 msgid "Enable direct population of poller_output_boost table"
 msgstr "Povoliť priame napĺňanie tabuľky poller_output_boost"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Enable or Disable LDAP referrals.  If disabled, it may increase the speed of searches."
 msgstr "Povoliť alebo zakázať odkazy LDAP.  Ak sú zakázané, môže sa zvýšiť rýchlosť vyhľadávania."
 
@@ -7127,7 +5899,7 @@ msgstr "Povolí podporu prechodov pre grafy AREA a STACK."
 msgid "Enables direct insert of records into poller output boost which results in a 25% time reduction in each poll cycle."
 msgstr "Povolí priame vkladanie záznamov do poller output boost, čo vedie k 25 % skráteniu času každého cyklu pollingu."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Encryption"
 msgstr "Šifrovanie"
 
@@ -7195,7 +5967,7 @@ msgstr "Počet zlyhaní"
 msgid "Field that will replace the Email taken from LDAP. (on windows: mail)"
 msgstr "Pole, ktoré nahradí e-mail prevzatý z LDAP. (vo Windows: mail)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) "
 msgstr "Pole, ktoré nahradí celé meno pri vytváraní nového používateľa, prevzaté z LDAP. (vo Windows: displayname) "
 
@@ -7299,15 +6071,15 @@ msgstr "Automatické odomykanie grafov"
 msgid "Graphs Per Page"
 msgstr "Grafov na stranu"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Distinguished Name (DN)"
 msgstr "Rozlišovacie meno skupiny (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Attribute"
 msgstr "Atribút člena skupiny"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Type"
 msgstr "Typ člena skupiny"
 
@@ -7503,7 +6275,7 @@ msgstr "Časové pásmo servera Kadupul"
 msgid "Kadupul includes support for multiple alternate Language Translation Processors.  If none is selected Kadupul will attempt to use the first one found."
 msgstr "Kadupul obsahuje podporu viacerých alternatívnych procesorov jazykového prekladu.  Ak nie je vybraný žiadny, Kadupul sa pokúsi použiť prvý nájdený."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP CN Settings"
 msgstr "Nastavenia LDAP CN"
 
@@ -7515,11 +6287,11 @@ msgstr "Režim ladenia LDAP"
 msgid "LDAP General Settings"
 msgstr "Všeobecné nastavenia LDAP"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Group Settings"
 msgstr "Nastavenia skupiny LDAP"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Specific Search Settings"
 msgstr "Nastavenia špecifického vyhľadávania LDAP"
 
@@ -7687,11 +6459,11 @@ msgstr "Minimálny interval obnovenia"
 msgid "Minimum Tree Width"
 msgstr "Minimálna šírka stromu"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode"
 msgstr "Režim"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode which cacti will attempt to authenticate against the LDAP server.<blockquote><i>No Searching</i> - No Distinguished Name (DN) searching occurs, just attempt to bind with the provided Distinguished Name (DN) format.<br><br><i>Anonymous Searching</i> - Attempts to search for username against LDAP directory via anonymous binding to locate the user's Distinguished Name (DN).<br><br><i>Specific Searching</i> - Attempts to search for username against LDAP directory via Specific Distinguished Name (DN) and Specific Password for binding to locate the user's Distinguished Name (DN)."
 msgstr "Režim, ktorým sa cacti pokúsi overiť voči serveru LDAP.<blockquote><i>Bez vyhľadávania</i> - Nevykonáva sa vyhľadávanie rozlišovacieho mena (DN), iba sa pokúsi o väzbu so zadaným formátom rozlišovacieho mena (DN).<br><br><i>Anonymné vyhľadávanie</i> - Pokúsi sa vyhľadať používateľské meno v adresári LDAP pomocou anonymnej väzby, aby našiel rozlišovacie meno (DN) používateľa.<br><br><i>Konkrétne vyhľadávanie</i> - Pokúsi sa vyhľadať používateľské meno v adresári LDAP pomocou konkrétneho rozlišovacieho mena (DN) a konkrétneho hesla na väzbu, aby našiel rozlišovacie meno (DN) používateľa."
 
@@ -7715,7 +6487,12 @@ msgstr "Natívne upozorňovanie"
 msgid "New Window"
 msgstr "Nové okno"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php
+msgid "No"
+msgstr "Nie"
+
+#: include/global_settings.php
 msgid "No User"
 msgstr "Žiadny používateľ"
 
@@ -7779,7 +6556,7 @@ msgstr "Obnovenie stránky"
 msgid "Password History"
 msgstr "História hesiel"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Password for Specific Searching binding to the LDAP directory."
 msgstr "Heslo na väzbu špecifického vyhľadávania s adresárom LDAP."
 
@@ -7836,6 +6613,10 @@ msgid "Poller Commands Timeout"
 msgstr "Časový limit príkazov pollera"
 
 #: include/global_settings.php
+msgid "Poller Interval"
+msgstr "Interval pollera"
+
+#: include/global_settings.php
 msgid "Poller Logging Level for Kadupul Reporting"
 msgstr "Úroveň logovania pollera pre reporty Kadupul"
 
@@ -7855,11 +6636,11 @@ msgstr "Typ pollera"
 msgid "Port Number"
 msgstr "Číslo portu"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port SSL"
 msgstr "Port SSL"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port Standard"
 msgstr "Štandardný port"
 
@@ -7895,7 +6676,7 @@ msgstr "Protokol súkromia (v3)"
 msgid "Prompt user before item deletion."
 msgstr "Pred odstránením položky sa opýtať používateľa."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Protocol Version"
 msgstr "Verzia protokolu"
 
@@ -7983,7 +6764,7 @@ msgstr "Zaznamenať, keď sa k poliam požiadavky pristupuje bez riadneho overen
 msgid "Recovery Count"
 msgstr "Počet obnovení"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Referrals"
 msgstr "Odkazy (referrals)"
 
@@ -8027,7 +6808,7 @@ msgstr "Časový limit generovania reportov"
 msgid "Reporting Presets"
 msgstr "Predvoľby reportov"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require Group Membership"
 msgstr "Vyžadovať členstvo v skupine"
 
@@ -8043,7 +6824,7 @@ msgstr "Vyžadovať číslo"
 msgid "Require Special Character"
 msgstr "Vyžadovať špeciálny znak"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require user to be member of group to authenticate. Group settings must be set for this to work, enabling without proper group settings will cause authentication failure."
 msgstr "Vyžadovať, aby bol používateľ na overenie členom skupiny. Aby to fungovalo, musia byť nastavené skupinové nastavenia; povolenie bez správnych skupinových nastavení spôsobí zlyhanie overenia."
 
@@ -8127,19 +6908,19 @@ msgstr "SSL"
 msgid "Script and Script Server Timeout Value"
 msgstr "Hodnota časového limitu skriptu a servera skriptov"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Base"
 msgstr "Základ vyhľadávania"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Distinguished Name (DN)"
 msgstr "Rozlišovacie meno vyhľadávania (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Filter"
 msgstr "Filter vyhľadávania"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Password"
 msgstr "Heslo vyhľadávania"
 
@@ -8195,7 +6976,7 @@ msgstr "Cesta k Sendmail"
 msgid "Server Base URL"
 msgstr "Základná URL servera"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Server(s)"
 msgstr "Server(y)"
 
@@ -8387,7 +7168,7 @@ msgstr "Testovací e-mail"
 msgid "Text placed at the bottom center of every Graph."
 msgstr "Text umiestnený v dolnej časti v strede každého grafu."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "The \"Distinguished Name\" syntax, applicable for both OpenLDAP and Windows AD configurations, offers flexibility in defining user identity. For OpenLDAP, the format follows this structure: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD provides an alternative syntax: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, commonly known as \"userPrincipalName (UPN)\". In this context, \"&lt;username&gt;\" represents the specific username provided during the login prompt. This is particularly pertinent when operating in \"No Searching\" mode, or \"Require Group Membership\" enabled."
 msgstr "Syntax \"Rozlišovacie meno\", použiteľná pre konfigurácie OpenLDAP aj Windows AD, ponúka flexibilitu pri definovaní identity používateľa. Pre OpenLDAP má formát túto štruktúru: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD poskytuje alternatívnu syntax: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, bežne známu ako \"userPrincipalName (UPN)\". V tomto kontexte \"&lt;username&gt;\" predstavuje konkrétne používateľské meno zadané pri výzve na prihlásenie. Je to obzvlášť dôležité pri prevádzke v režime \"Bez vyhľadávania\" alebo s povolenou možnosťou \"Vyžadovať členstvo v skupine\"."
 
@@ -8883,7 +7664,7 @@ msgstr "Toto je umiestnenie servera použité pre odkazy na lokalitu Kadupul. Ma
 msgid "This option will rotate the Kadupul Log periodically."
 msgstr "Táto možnosť bude pravidelne rotovať log Kadupul."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "This refers to the specific attribute within the LDAP directory that holds the usernames of group members. It is crucial to ensure that the attribute value aligns with the configuration specified in the \"Distinguished Name\" or that the actual attribute value is searchable using the settings outlined in the \"Distinguished Name\"."
 msgstr "Odkazuje na konkrétny atribút v adresári LDAP, ktorý obsahuje používateľské mená členov skupiny. Je dôležité zabezpečiť, aby hodnota atribútu zodpovedala konfigurácii zadanej v \"Rozlišovacie meno\" alebo aby sa skutočná hodnota atribútu dala vyhľadať pomocou nastavení uvedených v \"Rozlišovacie meno\"."
 
@@ -9012,7 +7793,7 @@ msgstr "Použiť samostatný podpriečinok pre súbory RRD každého hostiteľa.
 msgid "User Language"
 msgstr "Jazyk používateľa"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "User Template"
 msgstr "Šablóna používateľa"
 
@@ -9152,6 +7933,11 @@ msgstr "V ktorých častiach Kadupul sa štandardne zobrazujú miniatúry."
 msgid "Word Wrap"
 msgstr "Zalamovanie riadkov"
 
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/installer.php
+msgid "Yes"
+msgstr "Áno"
+
 #: include/global_settings.php
 msgid "snmpbulkwalk Binary Path"
 msgstr "Cesta k binárnemu súboru snmpbulkwalk"
@@ -9192,6 +7978,10 @@ msgstr "Typ CF"
 msgid "Color Template"
 msgstr "Farebná šablóna"
 
+#: lib/api_aggregate.php
+msgid "Graph Configuration"
+msgstr "Konfigurácia grafu"
+
 #: lib/api_aggregate.php lib/html.php
 msgid "Graph Item"
 msgstr "Položka grafu"
@@ -9229,6 +8019,10 @@ msgstr "Grafy vybrané pre agregovaný graf nižšie predstavujú grafy z viacer
 msgid "The Graphs chosen for the Aggregate Graph do not use Graph Templates.  Aggregate does not support creating Aggregate Graphs from non-templated graphs."
 msgstr "Grafy vybrané pre agregovaný graf nepoužívajú šablóny grafov.  Agregácia nepodporuje vytváranie agregovaných grafov z grafov bez šablóny."
 
+#: lib/api_aggregate.php
+msgid "Total"
+msgstr "Spolu"
+
 #: lib/api_automation.php
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Modrá farba písma označuje, že pravidlo sa použije na dané objekty.  Ostatné objekty pravidlu nepodliehajú."
@@ -9249,7 +8043,7 @@ msgstr "Pravidlo vytvorenia stromu (zariadenie)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Pravidlo vytvorenia stromu (graf)"
 
-#: lib/api_automation.php tree.php
+#: lib/api_automation.php
 msgid "Device Description"
 msgstr "Popis zariadenia"
 
@@ -9284,6 +8078,18 @@ msgstr "Pole"
 #: lib/api_automation.php
 msgid "Graph Match Rule"
 msgstr "Pravidlo zhody grafov"
+
+#: lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Názov šablóny grafu"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Názov grafu"
+
+#: lib/api_automation.php
+msgid "ID"
+msgstr "ID"
 
 #: lib/api_automation.php lib/html_reports.php
 msgid "Item"
@@ -9328,6 +8134,10 @@ msgid "No Graph Creation Criteria"
 msgstr "Žiadne kritériá vytvárania grafov"
 
 #: lib/api_automation.php
+msgid "No Graphs Found"
+msgstr "Nenašli sa žiadne grafy"
+
+#: lib/api_automation.php
 msgid "No Items Found"
 msgstr "Nenašli sa žiadne položky"
 
@@ -9338,10 +8148,6 @@ msgstr "Žiadne zodpovedajúce zariadenia"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "Žiadne kritériá vytvárania stromu"
-
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "Nenájdené"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9385,6 +8191,10 @@ msgstr "Položka pravidla [nová položka pravidla pre %s: %s]"
 msgid "Search Pattern"
 msgstr "Vzor vyhľadávania"
 
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+msgid "Status"
+msgstr "Stav"
+
 #: lib/api_automation.php
 msgid "There are no Objects that match this rule."
 msgstr "Neexistujú žiadne objekty zodpovedajúce tomuto pravidlu."
@@ -9392,11 +8202,6 @@ msgstr "Neexistujú žiadne objekty zodpovedajúce tomuto pravidlu."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Typ"
-
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Neznáme"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -9493,6 +8298,31 @@ msgstr "Doba prevádzky:"
 msgid "New Branch"
 msgstr "Nová vetva"
 
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "alpha"
+msgstr "abecedne"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "inherit"
+msgstr "zdedené"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "manual"
+msgstr "ručne"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "natural"
+msgstr "prirodzene"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "numeric"
+msgstr "numericky"
+
 #: lib/auth.php
 #, php-format
 msgid "%s authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul."
@@ -9542,10 +8372,6 @@ msgid "Device:(Hide Disabled)"
 msgstr "Zariadenie:(skryť zakázané)"
 
 #: lib/auth.php
-msgid "Granted"
-msgstr "Udelené"
-
-#: lib/auth.php
 msgid "Granted By: "
 msgstr "Udelené: "
 
@@ -9562,10 +8388,6 @@ msgstr "Graf:(%s%s)"
 #: lib/auth.php
 msgid "Kadupul Login Failure"
 msgstr "Zlyhanie prihlásenia do Kadupul"
-
-#: lib/auth.php
-msgid "Restricted"
-msgstr "Obmedzené"
 
 #: lib/auth.php
 msgid "Restricted By: "
@@ -9632,6 +8454,10 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Kliknutím na 'Pokračovať' vymažete súbor logu.<br><br><br>Poznámka: Ak je logovanie nastavené na Kadupul aj Syslog, informácie logu zostanú v Syslog."
 
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
+msgid "Continue"
+msgstr "Pokračovať"
+
 #: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Ladenie"
@@ -9640,7 +8466,7 @@ msgstr "Ladenie"
 msgid "Device Up/Down"
 msgstr "Zariadenie dostupné/nedostupné"
 
-#: lib/clog_webapi.php tree.php
+#: lib/clog_webapi.php
 msgid "Display"
 msgstr "Zobrazenie"
 
@@ -10228,7 +9054,7 @@ msgstr "Preskočené"
 msgid "Checking Configuration...<br>"
 msgstr "Kontrola konfigurácie...<br>"
 
-#: lib/functions.php tree.php user_admin.php user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Kopírovať"
 
@@ -10314,7 +9140,6 @@ msgid "Method: SMTP"
 msgstr "Metóda: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -10430,10 +9255,6 @@ msgstr "Šírka čiary"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Agregované zariadenie"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "Poškodený graf"
 
 #: lib/graphs.php
 msgid "Not Applicable"
@@ -10650,6 +9471,10 @@ msgstr "Vykonať akciu"
 msgid "Failed to find data to copy!"
 msgstr "Nepodarilo sa nájsť údaje na skopírovanie!"
 
+#: lib/html.php
+msgid "Filter Settings Saved"
+msgstr "Nastavenia filtra boli uložené"
+
 #: lib/html.php lib/spikekill.php
 msgid "Float Range"
 msgstr "Rozsah float"
@@ -10783,9 +9608,17 @@ msgstr "Prístupové frázy sa zhodujú"
 msgid "Pause"
 msgstr "Pozastaviť"
 
+#: lib/html.php lib/html_reports.php
+msgid "Preview"
+msgstr "Náhľad"
+
 #: lib/html.php lib/installer.php
 msgid "Previous"
 msgstr "Predchádzajúce"
+
+#: lib/html.php
+msgid "Profile"
+msgstr "Profil"
 
 #: lib/html.php
 msgid "Quick"
@@ -10816,10 +9649,18 @@ msgid "Save graph"
 msgstr "Uložiť graf"
 
 #: lib/html.php
+msgid "Select All"
+msgstr "Vybrať všetko"
+
+#: lib/html.php
+msgid "Select All Rows"
+msgstr "Vybrať všetky riadky"
+
+#: lib/html.php
 msgid "Shortcuts"
 msgstr "Skratky"
 
-#: lib/html.php user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Zobraziť všetko"
 
@@ -11045,10 +9886,6 @@ msgstr "Položky grafu [Šablóna: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Graf [Šablóna: %s]"
 
-#: graph_realtime.php lib/html_graph.php
-msgid "Interval"
-msgstr "Interval"
-
 #: lib/html_graph.php lib/html_tree.php
 msgid "Refresh selected time span"
 msgstr "Obnoviť vybrané časové rozpätie"
@@ -11210,6 +10047,10 @@ msgid "Defines the default font size for all text in the report including the Re
 msgstr "Definuje predvolenú veľkosť písma pre všetok text v reporte vrátane názvu reportu."
 
 #: lib/html_reports.php
+msgid "Details"
+msgstr "Podrobnosti"
+
+#: lib/html_reports.php
 #, php-format
 msgid "Details %s"
 msgstr "Podrobnosti %s"
@@ -11323,6 +10164,10 @@ msgstr "Podrobnosti položky"
 #: lib/html_reports.php
 msgid "Item Type to be added."
 msgstr "Typ položky, ktorá sa má pridať."
+
+#: lib/html_reports.php
+msgid "Items"
+msgstr "Položky"
 
 #: lib/html_reports.php
 msgid "Kadupul Report"
@@ -11551,7 +10396,12 @@ msgstr "Úroveň používateľa"
 msgid "Using CSS"
 msgstr "Použitie CSS"
 
-#: lib/html_reports.php lib/import.php user_admin.php
+#: lib/html_reports.php
+#, php-format
+msgid "[edit: %s]"
+msgstr "[úprava: %s]"
+
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[nový]"
 
@@ -11704,6 +10554,10 @@ msgstr "Kadupul by vykonal nasledujúce zmeny, ak by sa šablóna importovala:"
 #: lib/import.php
 msgid "Legacy system input fields and mappings will be checked for repairs only when the template is imported."
 msgstr "Staršie vstupné polia a mapovania systému sa skontrolujú na opravy iba pri importe šablóny."
+
+#: lib/import.php
+msgid "New"
+msgstr "Nové"
 
 #: lib/import.php
 #, php-format
@@ -13735,6 +12589,10 @@ msgid "Created: %s"
 msgstr "Vytvorené: %s"
 
 #: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "CHYBA: Nie je priradený žiadny zdroj dát. Skontrolujte šablónu"
+
+#: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"
 msgstr "CHYBA: Overenie zoznamu povolených zlyhalo. Skontrolujte metódu vstupu dát"
 
@@ -13747,6 +12605,10 @@ msgstr "Graf nebol vytvorený pre %s kvôli chybným dátam"
 #, php-format
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "POZNÁMKA: Graf nebol pridaný pre dotaz na dáta %s a index %s kvôli zlyhaniu overenia zdroja dát"
+
+#: lib/user_group_admin.php
+msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
+msgstr "Názov kopírovanej skupiny nesmie presiahnuť 20 znakov vrátane číselnej prípony."
 
 #: lib/utility.php
 #, php-format
@@ -14489,884 +13351,6 @@ msgstr "Stav vzdialeného zberača dát:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Teraz ste prihlásený do <a href=\"%s\"><b>Kadupul</b></a>. Na začiatok môžete postupovať podľa týchto základných krokov."
-
-#: tree.php
-msgid "Add Root Branch"
-msgstr "Pridať koreňovú vetvu"
-
-#: tree.php
-msgid "Alphabetic"
-msgstr "Abecedne"
-
-#: tree.php
-msgid "Available Devices"
-msgstr "Dostupné zariadenia"
-
-#: tree.php
-msgid "Available Graphs"
-msgstr "Dostupné grafy"
-
-#: tree.php
-msgid "Available Sites"
-msgstr "Dostupné lokality"
-
-#: tree.php
-msgid "Branch Sorting"
-msgstr "Triedenie vetvy"
-
-#: tree.php
-msgid "Cut"
-msgstr "Vystrihnúť"
-
-#: tree.php
-msgid "Edit"
-msgstr "Upraviť"
-
-#: tree.php
-msgid "Edit Tree"
-msgstr "Upraviť strom"
-
-#: tree.php
-msgid "Inherit"
-msgstr "Zdediť"
-
-#: tree.php
-msgid "Manual"
-msgstr "Manuálne"
-
-#: tree.php
-msgid "Natural"
-msgstr "Prirodzene"
-
-#: tree.php
-msgid "New Node"
-msgstr "Nový uzol"
-
-#: tree.php
-msgid "Paste"
-msgstr "Prilepiť"
-
-#: tree.php
-msgid "Rename"
-msgstr "Premenovať"
-
-#: tree.php
-msgid "Site Name"
-msgstr "Názov lokality"
-
-#: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr ""
-
-#: tree.php
-#, php-format
-msgid "This tree has been locked for Editing on %s by %s."
-msgstr "Tento strom bol zamknutý na úpravy dňa %s používateľom %s."
-
-#: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
-msgstr "Ak chcete tento strom upraviť, musíte ho najprv zamknúť stlačením tlačidla Upraviť strom."
-
-#: tree.php
-msgid "To edit the tree, you must first unlock it and then lock it as yourself"
-msgstr "Ak chcete strom upraviť, musíte ho najprv odomknúť a potom zamknúť pod svojím menom"
-
-#: tree.php
-msgid "Tree Items"
-msgstr "Položky stromu"
-
-#: tree.php
-#, php-format
-msgid "Trees [edit: %s]"
-msgstr "Stromy [upraviť: %s]"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "alpha"
-msgstr "abecedne"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "inherit"
-msgstr "zdedené"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "manual"
-msgstr "ručne"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "natural"
-msgstr "prirodzene"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "numeric"
-msgstr "numericky"
-
-#: user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< pred 1 mesiacom"
-
-#: user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< pred 1 týždňom"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Poznámka:</b> Systémová politika grafov je 'Zariadenie', čo znamená, že používateľ musí mať prístup ku grafu alebo zariadeniu, aby získal prístup ku grafu"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Poznámka:</b> Systémová politika grafov je 'Šablóna grafu', čo znamená, že používateľ musí mať prístup ku grafu alebo šablóne grafu, aby získal prístup ku grafu"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Poznámka:</b> Systémová politika grafov je 'Permisívna', čo znamená, že používateľ musí mať prístup aspoň k jednému z grafu, zariadenia alebo šablóny grafu, aby získal prístup ku grafu"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Poznámka:</b> Systémová politika grafov je 'Reštriktívna', čo znamená, že používateľ musí mať prístup buď ku grafu, alebo k zariadeniu a šablóne grafu, aby získal prístup ku grafu"
-
-#: user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> pred 1 mesiacom"
-
-#: user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> pred 2 mesiacmi"
-
-#: user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> pred 4 mesiacmi"
-
-#: user_admin.php user_group_admin.php
-msgid "ALLOW"
-msgstr "POVOLIŤ"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Granted"
-msgstr "Prístup udelený"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Restricted"
-msgstr "Prístup obmedzený"
-
-#: user_admin.php
-msgid "Assign Membership"
-msgstr "Priradiť členstvo"
-
-#: user_admin.php
-msgid "Basic"
-msgstr "Základné"
-
-#: user_admin.php
-msgid "Batch Copy"
-msgstr "Dávkové kopírovanie"
-
-#: user_admin.php user_group_admin.php
-msgid "Bottom Console"
-msgstr "Dolná konzola"
-
-#: user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "Kliknutím na 'Pokračovať' skopírujete vybraného používateľa do nového používateľa nižšie."
-
-#: user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "Kliknutím na 'Pokračovať' odstránite vybraných používateľov."
-
-#: user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "Kliknutím na 'Pokračovať' zakážete vybraných používateľov."
-
-#: user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "Kliknutím na 'Pokračovať' povolíte vybraných používateľov."
-
-#: user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "Kliknutím na 'Pokračovať' prepíšete nastavenia používateľov nastaveniami a oprávneniami vybraného používateľa šablóny.  Celé meno, heslo, oblasť a stav povolenia pôvodného používateľa sa zachovajú, všetky ostatné polia sa prepíšu z používateľa šablóny."
-
-#: user_admin.php
-msgid "Copy User"
-msgstr "Kopírovať používateľa"
-
-#: user_admin.php user_group_admin.php
-msgid "DENY"
-msgstr "ZAMIETNUŤ"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Device Policy"
-msgstr "Predvolená politika zariadení"
-
-#: user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "Predvolená politika zariadení pre tohto používateľa"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "Predvolená politika grafov"
-
-#: user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "Predvolená politika grafov pre tohto používateľa"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "Predvolená politika šablón grafov"
-
-#: user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "Predvolená politika šablón grafov pre tohto používateľa"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "Predvolená politika stromov"
-
-#: user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "Predvolená politika stromov pre tohto používateľa"
-
-#: user_admin.php
-msgid "Delete User(s)"
-msgstr "Odstrániť používateľov"
-
-#: user_admin.php user_group_admin.php
-msgid "Deny"
-msgstr "Zamietnuť"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Perms"
-msgstr "Opr. zariadení"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Policy"
-msgstr "Politika zariadení"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Oprávnenia zariadení %s"
-
-#: user_admin.php
-msgid "Disable User(s)"
-msgstr "Zakázať používateľov"
-
-#: user_admin.php
-msgid "Domain"
-msgstr "Doména"
-
-#: user_admin.php user_group_admin.php
-msgid "Effective Policy"
-msgstr "Efektívna politika"
-
-#: user_admin.php
-msgid "Enable User(s)"
-msgstr "Povoliť používateľov"
-
-#: user_admin.php user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Oprávnenia externých odkazov"
-
-#: user_admin.php
-msgid "Full Name:"
-msgstr "Celé meno:"
-
-#: user_admin.php user_group_admin.php
-msgid "Grant Access"
-msgstr "Udeliť prístup"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "Oprávnenia grafov %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Perms"
-msgstr "Opr. grafov"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Policy"
-msgstr "Politika grafov"
-
-#: user_admin.php
-msgid "Group"
-msgstr "Skupina"
-
-#: user_admin.php
-msgid "Group Membership"
-msgstr "Členstvo v skupinách"
-
-#: user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Členstvo v skupinách %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Groups"
-msgstr "Skupiny"
-
-#: user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: user_admin.php
-msgid "Last Login"
-msgstr "Posledné prihlásenie"
-
-#: user_admin.php user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Staršie oprávnenia"
-
-#: user_admin.php
-msgid "Member"
-msgstr "Člen"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "Nenašli sa žiadne zodpovedajúce zariadenia"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "Nenašli sa žiadne zodpovedajúce šablóny grafov"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "Nenašli sa žiadne zodpovedajúce grafy"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "Nenašli sa žiadne zodpovedajúce stromy"
-
-#: user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "Nenašli sa žiadne zodpovedajúce skupiny používateľov"
-
-#: user_admin.php
-msgid "No Users Found"
-msgstr "Nenašli sa žiadni používatelia"
-
-#: user_admin.php user_group_admin.php
-msgid "Non Member"
-msgstr "Nečlen"
-
-#: user_admin.php user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Zobraziť iba výnimky"
-
-#: user_admin.php user_group_admin.php
-msgid "Permissions"
-msgstr "Oprávnenia"
-
-#: user_admin.php user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Oprávnenia doplnkov"
-
-#: user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Politiky (graf/zariadenie/šablóna)"
-
-#: user_admin.php
-msgid "Realm:"
-msgstr "Oblasť:"
-
-#: user_admin.php
-msgid "Remove Membership"
-msgstr "Odobrať členstvo"
-
-#: user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "Obnoviť nastavenia používateľov"
-
-#: user_admin.php user_group_admin.php
-msgid "Revoke Access"
-msgstr "Odobrať prístup"
-
-#: user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Nastavte nové heslo, aby sa tento účet presunul do lokálnej oblasti."
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Oprávnenia šablón %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Perms"
-msgstr "Opr. šablón"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Policy"
-msgstr "Politika šablón"
-
-#: user_admin.php
-msgid "Template User:"
-msgstr "Používateľ šablóny:"
-
-#: user_admin.php
-msgid "Template Username:"
-msgstr "Používateľské meno šablóny:"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Console"
-msgstr "Horná konzola"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Tab"
-msgstr "Horná karta"
-
-#: user_admin.php user_group_admin.php
-msgid "Total Graphs"
-msgstr "Celkový počet grafov"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Názov stromu"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Oprávnenia stromov %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Perms"
-msgstr "Opr. stromov"
-
-#: user_admin.php
-msgid "Unavailable"
-msgstr "Nedostupné"
-
-#: user_admin.php user_group_admin.php
-msgid "Update"
-msgstr "Aktualizovať"
-
-#: user_admin.php
-msgid "User ID"
-msgstr "ID používateľa"
-
-#: user_admin.php
-msgid "User Management"
-msgstr "Správa používateľov"
-
-#: user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Správa používateľov %s"
-
-#: user_admin.php user_group_admin.php
-msgid "User Permissions"
-msgstr "Oprávnenia používateľa"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Nastavenia používateľa %s"
-
-#: user_admin.php
-msgid "User not found."
-msgstr "Používateľ sa nenašiel."
-
-#: user_admin.php
-msgid "User(s) to update:"
-msgstr "Používatelia na aktualizáciu:"
-
-#: user_admin.php
-msgid "Username:"
-msgstr "Používateľské meno:"
-
-#: user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "Nie je povolené odstrániť aktuálne prihlásený účet"
-
-#: user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "Nie je povolené zakázať aktuálne prihlásený účet"
-
-#: user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "Nie je povolené zakázať účet primárneho administrátora"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "Nie je povolené prepísať aktuálne prihlásený účet"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "Nie je povolené prepísať účet primárneho administrátora"
-
-#: user_domains.php
-msgid "CN FullName"
-msgstr "CN celé meno"
-
-#: user_domains.php
-msgid "CN eMail"
-msgstr "CN e-mail"
-
-#: user_domains.php
-msgid "Choose what type of domain this is."
-msgstr "Vyberte, aký typ domény ide."
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Click 'Continue' to delete the following User Domain."
-msgid_plural "Click 'Continue' to delete the following User Domains."
-msgstr[0] "Kliknutím na 'Pokračovať' odstránite nasledujúcu doménu používateľov."
-msgstr[1] "Kliknutím na 'Pokračovať' odstránite nasledujúce domény používateľov."
-msgstr[2] "Kliknutím na 'Pokračovať' odstránite nasledujúce domény používateľov."
-
-#: user_domains.php
-msgid "Click 'Continue' to disable the following User Domain."
-msgid_plural "Click 'Continue' to disable the following User Domains."
-msgstr[0] "Kliknutím na 'Pokračovať' zakážete nasledujúcu doménu používateľov."
-msgstr[1] "Kliknutím na 'Pokračovať' zakážete nasledujúce domény používateľov."
-msgstr[2] "Kliknutím na 'Pokračovať' zakážete nasledujúce domény používateľov."
-
-#: user_domains.php
-msgid "Click 'Continue' to enable the following User Domain."
-msgstr "Kliknutím na 'Pokračovať' povolíte nasledujúcu doménu používateľov."
-
-#: user_domains.php
-msgid "Click 'Continue' to make the following User Domain the default one."
-msgstr "Kliknutím na 'Pokračovať' nastavíte nasledujúcu doménu používateľov ako predvolenú."
-
-#: user_domains.php
-msgid "Delete User Domain"
-msgid_plural "Delete User Domains"
-msgstr[0] "Odstrániť doménu používateľov"
-msgstr[1] "Odstrániť domény používateľov"
-msgstr[2] "Odstrániť domény používateľov"
-
-#: user_domains.php
-msgid "Disable User Domain"
-msgid_plural "Disable User Domains"
-msgstr[0] "Zakázať doménu používateľov"
-msgstr[1] "Zakázať domény používateľov"
-msgstr[2] "Zakázať domény používateľov"
-
-#: user_domains.php
-msgid "Domain Name"
-msgstr "Názov domény"
-
-#: user_domains.php
-msgid "Domain Properties"
-msgstr "Vlastnosti domény"
-
-#: user_domains.php
-msgid "Domain Type"
-msgstr "Typ domény"
-
-#: user_domains.php
-msgid "Domains"
-msgstr "Domény"
-
-#: user_domains.php
-msgid "Effective User"
-msgstr "Efektívny používateľ"
-
-#: user_domains.php
-msgid "Enable User Domain"
-msgid_plural "Enable User Domains"
-msgstr[0] "Povoliť doménu používateľov"
-msgstr[1] "Povoliť domény používateľov"
-msgstr[2] "Povoliť domény používateľov"
-
-#: user_domains.php
-msgid "Encryption that the server supports. TLS is only supported by Protocol Version 3."
-msgstr "Šifrovanie, ktoré server podporuje. TLS je podporované iba protokolom verzie 3."
-
-#: user_domains.php
-msgid "Enter a meaningful name for this domain. This will be the name that appears in the Login Realm during login."
-msgstr "Zadajte zmysluplný názov tejto domény. Tento názov sa zobrazí v oblasti prihlásenia pri prihlasovaní."
-
-#: user_domains.php
-msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
-msgstr "Pole, ktoré nahradí e-mail získaný z LDAP. (vo Windows: mail) "
-
-#: user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Použiť"
-
-#: user_domains.php
-msgid "If this checkbox is checked, users will be able to log in using this domain."
-msgstr "Ak je toto políčko zaškrtnuté, používatelia sa budú môcť prihlasovať pomocou tejto domény."
-
-#: user_domains.php
-msgid "Make Selected Domain Default"
-msgstr "Nastaviť vybranú doménu ako predvolenú"
-
-#: user_domains.php
-msgid "No User Domains Found"
-msgstr "Nenašli sa žiadne domény používateľov"
-
-#: user_domains.php
-msgid "None Selected"
-msgstr "Nič nevybrané"
-
-#: user_domains.php
-msgid "Protocol Version that the server supports."
-msgstr "Verzia protokolu, ktorú server podporuje."
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""
-
-#: user_domains.php
-msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-msgstr "Základ vyhľadávania v adresári LDAP, napríklad <i>\"dc=win2kdomain,dc=local\"</i> alebo <i>\"ou=people,dc=domain,dc=local\"</i>."
-
-#: user_domains.php
-msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
-msgstr "Vyhľadávací filter na nájdenie používateľa v adresári LDAP, napríklad pre Windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> alebo pre OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" sa nahradí používateľským menom zadaným pri prihlásení."
-
-#: user_domains.php
-msgid "TCP/UDP port for Non SSL communications."
-msgstr "Port TCP/UDP pre komunikáciu bez SSL."
-
-#: user_domains.php
-msgid "TCP/UDP port for SSL communications."
-msgstr "Port TCP/UDP pre komunikáciu cez SSL."
-
-#: user_domains.php
-msgid "The name of the user that Kadupul will use as a template for new user accounts."
-msgstr "Meno používateľa, ktoré Kadupul použije ako šablónu pre nové používateľské účty."
-
-#: user_domains.php
-#, php-format
-msgid "User Domain [edit: %s]"
-msgstr "Doména používateľov [upraviť: %s]"
-
-#: user_domains.php
-msgid "User Domain [new]"
-msgstr "Doména používateľov [nová]"
-
-#: user_domains.php
-msgid "eMail"
-msgstr "E-mail"
-
-#: user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "Opisnejší názov tejto skupiny, ktorý môže obsahovať medzery alebo špeciálne znaky."
-
-#: user_group_admin.php
-msgid "Add to Group"
-msgstr "Pridať do skupiny"
-
-#: user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "Povoliť používateľom tejto skupiny ponechať si vlastné nastavenia používateľa"
-
-#: user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "Vymazať"
-
-#: user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Vymazať"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "Kliknutím na 'Pokračovať' skopírujete nasledujúcu skupinu používateľov do novej skupiny používateľov."
-msgstr[1] "Kliknutím na 'Pokračovať' skopírujete nasledujúce skupiny používateľov do nových skupín používateľov."
-msgstr[2] "Kliknutím na 'Pokračovať' skopírujete nasledujúce skupiny používateľov do nových skupín používateľov."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "Kliknutím na 'Pokračovať' odstránite nasledujúcu skupinu používateľov"
-msgstr[1] "Kliknutím na 'Pokračovať' odstránite nasledujúce skupiny používateľov"
-msgstr[2] "Kliknutím na 'Pokračovať' odstránite nasledujúce skupiny používateľov"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "Kliknutím na 'Pokračovať' zakážete nasledujúcu skupinu používateľov."
-msgstr[1] "Kliknutím na 'Pokračovať' zakážete nasledujúce skupiny používateľov."
-msgstr[2] "Kliknutím na 'Pokračovať' zakážete nasledujúce skupiny používateľov."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "Kliknutím na 'Pokračovať' povolíte nasledujúcu skupinu používateľov."
-msgstr[1] "Kliknutím na 'Pokračovať' povolíte nasledujúce skupiny používateľov."
-msgstr[2] "Kliknutím na 'Pokračovať' povolíte nasledujúce skupiny používateľov."
-
-#: user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Kopírovať skupinu používateľov"
-msgstr[1] "Kopírovať skupiny používateľov"
-msgstr[2] "Kopírovať skupiny používateľov"
-
-#: user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "Predvolená politika grafov pre túto skupinu používateľov"
-
-#: user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "Predvolená politika šablón grafov pre túto skupinu používateľov"
-
-#: user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "Predvolená politika stromov pre túto skupinu používateľov"
-
-#: user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "Ponechať na nastavení používateľa"
-
-#: user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Odstrániť skupinu používateľov"
-msgstr[1] "Odstrániť skupiny používateľov"
-msgstr[2] "Odstrániť skupiny používateľov"
-
-#: user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "Zakázať skupinu používateľov"
-msgstr[1] "Zakázať skupiny používateľov"
-msgstr[2] "Zakázať skupiny používateľov"
-
-#: user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "Povoliť skupinu používateľov"
-msgstr[1] "Povoliť skupiny používateľov"
-msgstr[2] "Povoliť skupiny používateľov"
-
-#: user_group_admin.php
-msgid "General Group Options"
-msgstr "Všeobecné možnosti skupiny"
-
-#: user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Práva k zoznamu grafov"
-
-#: user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Práva k ukážke grafov"
-
-#: user_group_admin.php
-msgid "Group Description"
-msgstr "Popis skupiny"
-
-#: user_group_admin.php
-msgid "Group Member"
-msgstr "Člen skupiny"
-
-#: user_group_admin.php
-msgid "Group Name"
-msgstr "Názov skupiny"
-
-#: user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Predpona skupiny:"
-
-#: user_group_admin.php
-msgid "Login Name"
-msgstr "Prihlasovacie meno"
-
-#: user_group_admin.php
-msgid "Members"
-msgstr "Členovia"
-
-#: user_group_admin.php
-msgid "Membership"
-msgstr "Členstvo"
-
-#: user_group_admin.php
-msgid "New Group"
-msgstr "Nová skupina"
-
-#: user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "Nenašli sa žiadni zodpovedajúci členovia skupiny"
-
-#: user_group_admin.php
-msgid "No User Groups Found"
-msgstr "Nenašli sa žiadne skupiny používateľov"
-
-#: user_group_admin.php
-msgid "Remove from Group"
-msgstr "Odstrániť zo skupiny"
-
-#: user_group_admin.php
-msgid "Restrict Access"
-msgstr "Obmedziť prístup"
-
-#: user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Tu nastavte všetky možnosti špecifické pre používateľský účet."
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Majú mať používatelia tejto skupiny prístup k zoznamu grafov?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Majú mať používatelia tejto skupiny prístup k ukážke grafov?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Majú mať používatelia tejto skupiny prístup k stromu?"
-
-#: user_group_admin.php
-msgid "Show Members"
-msgstr "Zobraziť členov"
-
-#: user_group_admin.php
-msgid "Show the Console"
-msgstr "Zobraziť konzolu"
-
-#: user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Zobraziť stránku, na ktorú používateľ nasmeroval prehliadač"
-
-#: user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Zobraziť predvolenú obrazovku grafov"
-
-#: user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "Predpona skupiny môže obsahovať iba písmená, číslice, medzery a znaky . _ \\ @ -"
-
-#: user_group_admin.php
-msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
-msgstr "Názov kopírovanej skupiny nesmie presiahnuť 20 znakov vrátane číselnej prípony."
-
-#: user_group_admin.php
-msgid "The name of this Group."
-msgstr "Názov tejto skupiny."
-
-#: user_group_admin.php
-msgid "Tree Rights"
-msgstr "Práva k stromu"
-
-#: user_group_admin.php
-msgid "User Group Management"
-msgstr "Správa skupín používateľov"
-
-#: user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Správa skupín používateľov [upraviť: %s]"
-
-#: user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Správa skupín používateľov [nová]"
-
-#: user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Čo sa má stať, keď sa prihlási používateľ z tejto skupiny používateľov."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

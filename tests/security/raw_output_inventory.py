@@ -29,6 +29,8 @@ across a concatenation is not seen; review covers that.
 The committed baseline is the allowlist. A count above it, or a file or kind
 it does not list, fails and names each use. A count below it also fails until
 the baseline is lowered, so removed uses cannot leave headroom for new ones.
+An iframe `srcdoc` turns an escaped value back into live markup. Those uses are
+held to PLUGIN_FRAMES here rather than to the baseline.
 With --base, the baseline itself may not allow more than it did at REF, except
 for the plugin hook output named in PLUGIN_HOOK_OUTPUT.
 
@@ -78,6 +80,10 @@ PLUGIN_HOOK_OUTPUT = {
     ("templates/platform/system_diagnostics.html.twig", "raw-filter"): 2,
 }
 
+# A plugin's own profile tab, printed by auth_profile_run_action.
+PLUGIN_FRAMES = {"templates/identity_access/account_profile.html.twig": 1}
+SRCDOC = re.compile(r"\bsrcdoc\s*=|['\"]srcdoc['\"]", re.I)
+
 
 def uses(relative, text):
     """[(kind, line)] for one file."""
@@ -101,9 +107,8 @@ def uses_possible(relative):
             or (relative.startswith("config/") and relative.endswith((".yaml", ".yml"))))
 
 
-def scan(root):
-    """{(file, kind): [lines]} for the whole tree."""
-    inventory = {}
+def files_of(root):
+    """(relative path, text) of every file that could hold a use."""
     for directory, dirs, files in os.walk(root):
         relative_dir = Path(directory).relative_to(root).as_posix()
         prefix = "" if relative_dir == "." else relative_dir + "/"
@@ -117,9 +122,27 @@ def scan(root):
             if not uses_possible(relative):
                 continue
             text = (Path(directory) / name).read_text(encoding="utf-8", errors="replace")
-            for kind, line in uses(relative, text):
-                inventory.setdefault((relative, kind), []).append(line)
+            yield relative, text
+
+
+def scan(root):
+    """{(file, kind): [lines]} for the whole tree."""
+    inventory = {}
+    for relative, text in files_of(root):
+        for kind, line in uses(relative, text):
+            inventory.setdefault((relative, kind), []).append(line)
     return inventory
+
+
+def frame_problems(root):
+    problems = []
+    for relative, text in files_of(root):
+        lines = [text.count("\n", 0, match.start()) + 1 for match in SRCDOC.finditer(text)]
+        limit = PLUGIN_FRAMES.get(relative, 0)
+        if len(lines) > limit:
+            where = ", ".join("%s:%d" % (relative, line) for line in lines)
+            problems.append("%s srcdoc: %d uses, PLUGIN_FRAMES allows %d (%s)" % (relative, len(lines), limit, where))
+    return problems
 
 
 def render(inventory):
@@ -194,7 +217,7 @@ def main(argv=None):
         return 0
     try:
         allowed = parse((args.root / args.baseline).read_text(), args.baseline)
-        problems = check(inventory, allowed)
+        problems = check(inventory, allowed) + frame_problems(args.root)
         if args.base:
             problems += compare(parse(base_text(args.root, args.base, args.baseline), args.baseline + "@" + args.base), allowed)
     except (OSError, ValueError) as error:

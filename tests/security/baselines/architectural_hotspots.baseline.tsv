@@ -462,5 +462,4 @@ dynamic_include	./src/Platform/Infrastructure/Legacy/InstallationConfiguration.p
 dynamic_include	./tools/verify-offline.php:17	$kernel = require $root . '/config/bootstrap.php';
 host_header	./lib/html_utility.php:1126	    } elseif (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] != '') {
 host_header	./lib/html_utility.php:1127	        $srv_host = preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']);
-sort_order_input	./graphs.php:1365				ORDER BY gti.sequence", array(get_request_var('id')));
 sort_order_input	./lib/api_automation.php:49	            <?php automation_template_options(db_fetch_assoc('SELECT id,name FROM host_template ORDER BY name'), get_request_var('host_template_id'));?>

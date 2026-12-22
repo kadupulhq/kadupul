@@ -231,34 +231,38 @@ def verify_tree_cli(harness, check):
         check(duplicate_host['exit'] == 1 and 'Failed to create the node' in duplicate_host['stderr'],
               'tree CLI reports duplicate node rejection as a failed command')
 
-        # Exercise the actual cookie-authenticated legacy confirmation flow;
+        # Exercise the actual cookie-authenticated Symfony confirmation flow;
         # the foreign branch is a tampered submitted value, not a UI choice.
         from cdef_legacy_page_scenarios import request as rendered_request
         placement_graph = int(harness.sql(
             f'INSERT INTO graph_local (host_id) VALUES ({host_id}); SELECT LAST_INSERT_ID()'
         ).strip())
         harness.sql(f"INSERT INTO graph_templates_graph (local_graph_id,title,title_cache) VALUES ({placement_graph},'native tree placement graph','native tree placement graph')")
-        _, _, listing = rendered_request(session, '/graphs.php')
-        confirmation_status, confirmation_body, fields = rendered_request(session, '/graphs.php', {
-            'action': 'actions', 'drp_action': f'tr_{tree_one}',
-            f'chk_{placement_graph}': 'on', '__csrf_magic': listing.get('_csrf_token', session.token),
-        })
+        place_route = '/app.php/graphing/graphs/actions/place-on-tree'
+        confirmation_status, confirmation_body, raw_fields = rendered_request(
+            session, f'{place_route}?id={placement_graph}&tree_id={tree_one}'
+        )
+        fields = {k: v for k, v in raw_fields.items() if k.startswith('graph_action[')}
         check(confirmation_status == 200 and 'native tree placement graph' in confirmation_body
-              and fields.get('tree_id') == str(tree_one) and fields.get('drp_action') == f'tr_{tree_one}'
-              and 'selected_items' in fields and 'tree_item_id' in fields and bool(fields.get('_csrf_token')),
+              and fields.get('graph_action[tree_id]') == str(tree_one)
+              and fields.get('graph_action[selection]') == str(placement_graph)
+              and 'graph_action[revisions]' in fields and 'graph_action[tree_item_id]' in fields
+              and bool(fields.get('graph_action[_token]')),
               'authenticated graph tree placement renders its selected graph and destination')
         before_web = harness.sql('SELECT COUNT(*) FROM graph_tree_items').strip()
-        foreign_fields = dict(fields, tree_item_id=str(parent_two))
-        foreign_status, _, _ = rendered_request(session, '/graphs.php', foreign_fields)
-        check(foreign_status == 200 and harness.sql('SELECT COUNT(*) FROM graph_tree_items').strip() == before_web
+        foreign_fields = dict(fields)
+        foreign_fields['graph_action[tree_item_id]'] = str(parent_two)
+        foreign_status, _, _ = rendered_request(session, place_route, foreign_fields)
+        check(foreign_status == 422 and harness.sql('SELECT COUNT(*) FROM graph_tree_items').strip() == before_web
               and harness.sql(f'SELECT COUNT(*) FROM graph_tree_items WHERE local_graph_id={placement_graph}').strip() == '0',
               'authenticated graph tree placement rejects a foreign parent without writes')
-        # Refresh the real form after the redirect; keep its selected-items and token.
-        _, _, fields = rendered_request(session, '/graphs.php', {
-            'action': 'actions', 'drp_action': f'tr_{tree_one}',
-            f'chk_{placement_graph}': 'on', '_csrf_token': session.token,
-        })
-        admitted_status, _, _ = rendered_request(session, '/graphs.php', dict(fields, tree_item_id=str(parent_one)))
+        _, _, raw_fields = rendered_request(
+            session, f'{place_route}?id={placement_graph}&tree_id={tree_one}'
+        )
+        fields = {k: v for k, v in raw_fields.items() if k.startswith('graph_action[')}
+        admitted_fields = dict(fields)
+        admitted_fields['graph_action[tree_item_id]'] = str(parent_one)
+        admitted_status, _, _ = rendered_request(session, place_route, admitted_fields)
         check(admitted_status == 200 and harness.sql(f'SELECT COUNT(*) FROM graph_tree_items WHERE local_graph_id={placement_graph}').strip() == '1'
               and harness.sql(f'SELECT graph_tree_id,parent FROM graph_tree_items WHERE local_graph_id={placement_graph}').strip() == f'{tree_one}\t{parent_one}',
               'authenticated graph tree placement admits one graph under a valid header')

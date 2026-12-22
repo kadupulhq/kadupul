@@ -17,6 +17,7 @@ use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\RuleCriteriaKind;
 use Kadupul\Automation\Domain\RuleCriterionChange;
+use Kadupul\Automation\Domain\RuleSummary;
 use Kadupul\Automation\Domain\RuleOperation;
 use Kadupul\Automation\Domain\RuleOperator;
 use Kadupul\Automation\Infrastructure\Persistence\DbalRuleCriteriaStore;
@@ -61,7 +62,7 @@ final class RuleCriteriaStoreTest extends TestCase
         self::assertInstanceOf(RuleCriteriaIdentityLessConnection::class, $connection);
         $this->database = $connection;
         foreach ([
-            "CREATE TABLE automation_graph_rules (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL DEFAULT '')",
+            "CREATE TABLE automation_graph_rules (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL DEFAULT '', snmp_query_id INT NOT NULL DEFAULT 0)",
             "CREATE TABLE automation_tree_rules (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL DEFAULT '', leaf_type INT NOT NULL DEFAULT 0)",
             "CREATE TABLE automation_graph_rule_items (id INTEGER PRIMARY KEY AUTOINCREMENT, rule_id INT NOT NULL DEFAULT 0, sequence INT NOT NULL DEFAULT 0,
                 operation INT NOT NULL DEFAULT 0, field TEXT NOT NULL DEFAULT '', operator INT NOT NULL DEFAULT 0, pattern TEXT NOT NULL DEFAULT '')",
@@ -69,7 +70,7 @@ final class RuleCriteriaStoreTest extends TestCase
                 sequence INT NOT NULL DEFAULT 0, operation INT NOT NULL DEFAULT 0, field TEXT NOT NULL DEFAULT '', operator INT NOT NULL DEFAULT 0, pattern TEXT NOT NULL DEFAULT '')",
             "CREATE TABLE automation_tree_rule_items (id INTEGER PRIMARY KEY AUTOINCREMENT, rule_id INT NOT NULL DEFAULT 0, sequence INT NOT NULL DEFAULT 0,
                 field TEXT NOT NULL DEFAULT '', sort_type INT NOT NULL DEFAULT 0, propagate_changes TEXT DEFAULT '', search_pattern TEXT NOT NULL DEFAULT '', replace_pattern TEXT NOT NULL DEFAULT '')",
-            "INSERT INTO automation_graph_rules VALUES (1, 'Traffic'), (2, 'Disks')",
+            "INSERT INTO automation_graph_rules (id, name) VALUES (1, 'Traffic'), (2, 'Disks')",
             "INSERT INTO automation_tree_rules VALUES (1, 'Devices', 3), (2, 'Graphs', 2)",
             // The seed of AutomationRuleWriterDatabaseTest: ids 1 to 3 belong to rule 1, id 4 to rule 2.
             "INSERT INTO automation_graph_rule_items (id, rule_id, sequence, operation, field, operator, pattern) VALUES (1, 1, 1, 0, 'ifOperStatus', 7, 'Up'), (2, 1, 2, 1, 'ifIP', 16, ''), (3, 1, 3, 1, 'ifHwAddr', 16, ''), (4, 2, 1, 0, 'ifOperStatus', 7, 'Up')",
@@ -92,6 +93,27 @@ final class RuleCriteriaStoreTest extends TestCase
         $configuration = $this->createMock(LegacyConfiguration::class);
         $configuration->method('values')->willReturn(['collector_id' => 1]);
         $this->store = new DbalRuleCriteriaStore($this->database, $access, $audit, $configuration);
+    }
+
+    private function parentRule(RuleCriteriaKind $kind, int $id): RuleSummary
+    {
+        return $this->store->rule($kind, $id) ?? new RuleSummary($id, 'Missing');
+    }
+
+    public function testTheRuleCannotChangeItsFieldSourceDuringAnEdit(): void
+    {
+        $kind = RuleCriteriaKind::ObjectMatch;
+        $rule = $this->parentRule($kind, 2);
+        $before = $this->store->criteria($kind, 2);
+        $change = RuleCriterionChange::selection($kind, RuleOperation::None, 'gt.name', RuleOperator::Matches, 'Traffic');
+        $this->database->update('automation_tree_rules', ['leaf_type' => 3], ['id' => 2]);
+        try {
+            $this->store->save(7, $kind, $rule, null, $change, null);
+            self::fail('A field from the old leaf type was accepted.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertStringContainsString('changed since', $error->getMessage());
+        }
+        self::assertEquals($before, $this->store->criteria($kind, 2));
     }
 
     public function testRulesAndCriteriaAreReadPerKindInListOrder(): void
@@ -149,7 +171,7 @@ final class RuleCriteriaStoreTest extends TestCase
     public function testASelectionCriterionIsAppendedToItsOwnList(): void
     {
         $change = RuleCriterionChange::selection(RuleCriteriaKind::DeviceMatch, RuleOperation::And, 'h.hostname', RuleOperator::Contains, 'edge');
-        self::assertSame(6, $this->store->save(7, RuleCriteriaKind::DeviceMatch, 1, null, $change, null));
+        self::assertSame(6, $this->store->save(7, RuleCriteriaKind::DeviceMatch, $this->parentRule(RuleCriteriaKind::DeviceMatch, 1), null, $change, null));
 
         $row = (array) $this->database->fetchAssociative('SELECT * FROM automation_match_rule_items WHERE id = 6');
         self::assertSame([1, 1, 3, 1, 'h.hostname', 1, 'edge'], [(int) $row['rule_id'], (int) $row['rule_type'], (int) $row['sequence'], (int) $row['operation'], $row['field'], (int) $row['operator'], $row['pattern']]);
@@ -159,20 +181,20 @@ final class RuleCriteriaStoreTest extends TestCase
         self::assertSame([true], $this->checkedInTransaction);
 
         // The tree kind shares the table and keeps its own sequence run.
-        self::assertSame(7, $this->store->save(7, RuleCriteriaKind::ObjectMatch, 1, null, RuleCriterionChange::selection(RuleCriteriaKind::ObjectMatch, RuleOperation::None, 'ht.name', RuleOperator::Matches, 'Switch'), null));
+        self::assertSame(7, $this->store->save(7, RuleCriteriaKind::ObjectMatch, $this->parentRule(RuleCriteriaKind::ObjectMatch, 1), null, RuleCriterionChange::selection(RuleCriteriaKind::ObjectMatch, RuleOperation::None, 'ht.name', RuleOperator::Matches, 'Switch'), null));
         self::assertSame([3, 3], [(int) $this->database->fetchOne('SELECT rule_type FROM automation_match_rule_items WHERE id = 7'), (int) $this->database->fetchOne('SELECT sequence FROM automation_match_rule_items WHERE id = 7')]);
 
         // A list with no criteria starts at 1, and a right bracket stores no field.
-        self::assertSame(8, $this->store->save(7, RuleCriteriaKind::DeviceMatch, 2, null, RuleCriterionChange::selection(RuleCriteriaKind::DeviceMatch, RuleOperation::RightBracket, 'h.hostname', RuleOperator::Contains, 'x'), null));
+        self::assertSame(8, $this->store->save(7, RuleCriteriaKind::DeviceMatch, $this->parentRule(RuleCriteriaKind::DeviceMatch, 2), null, RuleCriterionChange::selection(RuleCriteriaKind::DeviceMatch, RuleOperation::RightBracket, 'h.hostname', RuleOperator::Contains, 'x'), null));
         self::assertSame(['2', '', '0'], array_map('strval', [$this->database->fetchOne('SELECT sequence FROM automation_match_rule_items WHERE id = 8'), $this->database->fetchOne('SELECT field FROM automation_match_rule_items WHERE id = 8'), $this->database->fetchOne('SELECT operator FROM automation_match_rule_items WHERE id = 8')]));
     }
 
     public function testGraphAndTreeCreationCriteriaAreAppendedWithTheirOwnColumns(): void
     {
-        self::assertSame(5, $this->store->save(7, RuleCriteriaKind::GraphCreation, 1, null, RuleCriterionChange::selection(RuleCriteriaKind::GraphCreation, RuleOperation::And, 'ifName', RuleOperator::Contains, 'eth'), null));
+        self::assertSame(5, $this->store->save(7, RuleCriteriaKind::GraphCreation, $this->parentRule(RuleCriteriaKind::GraphCreation, 1), null, RuleCriterionChange::selection(RuleCriteriaKind::GraphCreation, RuleOperation::And, 'ifName', RuleOperator::Contains, 'eth'), null));
         self::assertSame([4, 'ifName', 'eth'], [(int) $this->database->fetchOne('SELECT sequence FROM automation_graph_rule_items WHERE id = 5'), $this->database->fetchOne('SELECT field FROM automation_graph_rule_items WHERE id = 5'), $this->database->fetchOne('SELECT pattern FROM automation_graph_rule_items WHERE id = 5')]);
 
-        self::assertSame(5, $this->store->save(7, RuleCriteriaKind::TreeCreation, 1, null, RuleCriterionChange::treeCreation('h.hostname', 2, true, '^(.*)$', '${1}'), null));
+        self::assertSame(5, $this->store->save(7, RuleCriteriaKind::TreeCreation, $this->parentRule(RuleCriteriaKind::TreeCreation, 1), null, RuleCriterionChange::treeCreation('h.hostname', 2, true, '^(.*)$', '${1}'), null));
         $row = (array) $this->database->fetchAssociative('SELECT * FROM automation_tree_rule_items WHERE id = 5');
         self::assertSame([1, 4, 'h.hostname', 2, 'on', '^(.*)$', '${1}'], [(int) $row['rule_id'], (int) $row['sequence'], $row['field'], (int) $row['sort_type'], $row['propagate_changes'], $row['search_pattern'], $row['replace_pattern']]);
         self::assertSame(['automation.rule_criteria.create', 'tree:1'], [$this->audit[1]->action, $this->audit[1]->targetId]);
@@ -183,7 +205,7 @@ final class RuleCriteriaStoreTest extends TestCase
         $shown = $this->store->find(RuleCriteriaKind::GraphCreation, 1, 2);
         self::assertNotNull($shown);
         $change = RuleCriterionChange::selection(RuleCriteriaKind::GraphCreation, RuleOperation::Or, 'ifAlias', RuleOperator::Begins, 'uplink');
-        self::assertSame(2, $this->store->save(7, RuleCriteriaKind::GraphCreation, 1, 2, $change, $shown->revision));
+        self::assertSame(2, $this->store->save(7, RuleCriteriaKind::GraphCreation, $this->parentRule(RuleCriteriaKind::GraphCreation, 1), 2, $change, $shown->revision));
 
         self::assertSame([2, 2, 'ifAlias', 3, 'uplink'], [(int) $this->database->fetchOne('SELECT sequence FROM automation_graph_rule_items WHERE id = 2'), (int) $this->database->fetchOne('SELECT operation FROM automation_graph_rule_items WHERE id = 2'),
             $this->database->fetchOne('SELECT field FROM automation_graph_rule_items WHERE id = 2'), (int) $this->database->fetchOne('SELECT operator FROM automation_graph_rule_items WHERE id = 2'), $this->database->fetchOne('SELECT pattern FROM automation_graph_rule_items WHERE id = 2')]);
@@ -194,7 +216,7 @@ final class RuleCriteriaStoreTest extends TestCase
         // The same form posted again is stale, whatever the values.
         foreach ([$shown->revision, null, ''] as $stale) {
             try {
-                $this->store->save(7, RuleCriteriaKind::GraphCreation, 1, 2, $change, $stale);
+                $this->store->save(7, RuleCriteriaKind::GraphCreation, $this->parentRule(RuleCriteriaKind::GraphCreation, 1), 2, $change, $stale);
                 self::fail('A stale criterion edit was accepted.');
             } catch (\InvalidArgumentException $error) {
                 self::assertStringContainsString('changed since', $error->getMessage());
@@ -209,14 +231,14 @@ final class RuleCriteriaStoreTest extends TestCase
         $revision = $this->store->find(RuleCriteriaKind::GraphCreation, 2, 4)?->revision;
         foreach ([[1, 4, 'Criterion not found.'], [1, 99, 'Criterion not found.'], [9, 1, 'Rule not found.']] as [$rule, $item, $message]) {
             try {
-                $this->store->save(7, RuleCriteriaKind::GraphCreation, $rule, $item, $change, $revision);
+                $this->store->save(7, RuleCriteriaKind::GraphCreation, $this->parentRule(RuleCriteriaKind::GraphCreation, $rule), $item, $change, $revision);
                 self::fail('A criterion outside the rule was saved.');
             } catch (\InvalidArgumentException $error) {
                 self::assertSame($message, $error->getMessage());
             }
         }
         try {
-            $this->store->save(7, RuleCriteriaKind::DeviceMatch, 1, null, $change, null);
+            $this->store->save(7, RuleCriteriaKind::DeviceMatch, $this->parentRule(RuleCriteriaKind::DeviceMatch, 1), null, $change, null);
             self::fail('A criterion validated for another kind was saved.');
         } catch (\LogicException) {
         }
@@ -230,8 +252,8 @@ final class RuleCriteriaStoreTest extends TestCase
         $revision = $this->store->find(RuleCriteriaKind::DeviceMatch, 1, 1)?->revision ?? '';
         $this->revoked = true;
         foreach ([
-            fn() => $this->store->save(7, RuleCriteriaKind::DeviceMatch, 1, null, $change, null),
-            fn() => $this->store->save(7, RuleCriteriaKind::DeviceMatch, 1, 1, $change, $revision),
+            fn() => $this->store->save(7, RuleCriteriaKind::DeviceMatch, $this->parentRule(RuleCriteriaKind::DeviceMatch, 1), null, $change, null),
+            fn() => $this->store->save(7, RuleCriteriaKind::DeviceMatch, $this->parentRule(RuleCriteriaKind::DeviceMatch, 1), 1, $change, $revision),
             fn() => $this->store->move(7, RuleCriteriaKind::DeviceMatch, 1, 1, 1, 'order'),
             fn() => $this->store->delete(7, RuleCriteriaKind::DeviceMatch, 1, 1, $revision),
         ] as $write) {
@@ -251,7 +273,7 @@ final class RuleCriteriaStoreTest extends TestCase
         $this->database->update('automation_graph_rule_items', ['sequence' => 65535], ['id' => 3]);
         $change = RuleCriterionChange::selection(RuleCriteriaKind::GraphCreation, RuleOperation::None, 'ifName', RuleOperator::Contains, 'x');
         try {
-            $this->store->save(7, RuleCriteriaKind::GraphCreation, 1, null, $change, null);
+            $this->store->save(7, RuleCriteriaKind::GraphCreation, $this->parentRule(RuleCriteriaKind::GraphCreation, 1), null, $change, null);
             self::fail('A criterion was appended past the sequence range.');
         } catch (\InvalidArgumentException $error) {
             self::assertSame('The list has no room for another criterion.', $error->getMessage());
@@ -265,7 +287,7 @@ final class RuleCriteriaStoreTest extends TestCase
         $this->database->identityLess = true;
         $change = RuleCriterionChange::selection(RuleCriteriaKind::GraphCreation, RuleOperation::None, 'ifName', RuleOperator::Contains, 'x');
         $this->expectExceptionMessage('Criterion creation was not confirmed.');
-        $this->store->save(7, RuleCriteriaKind::GraphCreation, 1, null, $change, null);
+        $this->store->save(7, RuleCriteriaKind::GraphCreation, $this->parentRule(RuleCriteriaKind::GraphCreation, 1), null, $change, null);
     }
 
     public function testMovingSwapsNeighboursNumbersTheListAndStaysInsideItsRuleAndKind(): void

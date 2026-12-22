@@ -3,13 +3,39 @@
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+function graph_item_native_runner_code(): string
+{
+    return <<<'PHP'
+<?php
+include './include/auth.php';
+include_once './lib/graph_item_editor.php';
+set_default_action();
+switch (get_request_var('action')) {
+    case 'save':
+        graph_item_editor_save_local();
+        break;
+    case 'item_remove':
+        graph_item_editor_remove_local();
+        break;
+    case 'item_movedown':
+    case 'item_moveup':
+        graph_item_editor_move_local((string) get_request_var('action'));
+        break;
+    case 'ajax_graph_items':
+        graph_item_editor_require_host_filter();
+        get_allowed_ajax_graph_items(false, '');
+        break;
+}
+PHP;
+}
+
 test('production graph item editors preserve fixed widths and source associations', function ($script, $mode) {
     $root = dirname(__DIR__, 2);
     $dir = sys_get_temp_dir() . '/graph-item-native-' . bin2hex(random_bytes(8));
     mkdir($dir, 0700);
     mkdir($dir . '/include', 0700);
     mkdir($dir . '/lib', 0700);
-    copy($root . '/' . $script, $dir . '/' . $script);
+    file_put_contents($dir . '/' . $script, graph_item_native_runner_code());
     foreach (array('poller', 'utility', 'api_data_source', 'template') as $name) {
         file_put_contents($dir . '/lib/' . $name . '.php', '<?php');
     }
@@ -17,7 +43,7 @@ test('production graph item editors preserve fixed widths and source association
     $coverage = $this->getTestResultObject()->getCodeCoverage();
     $bootstrap = '<?php define("GRAPH_ITEM_EDITOR_TEST_COVERAGE", true); ';
     if ($coverage !== null) {
-        foreach (array('RRD_TEST_COVERAGE_DIRECTORY' => $dir, 'RRD_TEST_CLI_COVERAGE_COPY' => $dir . '/' . $script, 'RRD_TEST_CLI_COVERAGE_SOURCE' => $root . '/' . $script) as $name => $coverageValue) {
+        foreach (array('RRD_TEST_COVERAGE_DIRECTORY' => $dir, 'RRD_TEST_CLI_COVERAGE_COPY' => $root . '/lib/graph_item_editor.php', 'RRD_TEST_CLI_COVERAGE_SOURCE' => $root . '/lib/graph_item_editor.php') as $name => $coverageValue) {
             $bootstrap .= 'define(' . var_export($name, true) . ',' . var_export($coverageValue, true) . ');';
         }
         $bootstrap .= 'require ' . var_export($root . '/tests/Fixtures/rrd-process-coverage.php', true) . ';';
@@ -81,12 +107,11 @@ test('production graph item editors preserve fixed widths and source association
         }
     }
 })->with(array(
-    array('graphs_items.php', 'invalid-line_width'), array('graph_templates_items.php', 'invalid-line_width'),
+    array('graphs_items.php', 'invalid-line_width'),
     array('graphs_items.php', 'invalid-alpha'), array('graphs_items.php', 'invalid-dashes'), array('graphs_items.php', 'invalid-dash_offset'),
-    array('graph_templates_items.php', 'invalid-alpha'), array('graph_templates_items.php', 'invalid-dashes'), array('graph_templates_items.php', 'invalid-dash_offset'),
-    array('graph_templates_items.php', 'item_moveup-single'), array('graph_templates_items.php', 'item_movedown-single'),
     array('graphs_items.php', 'save-5'), array('graphs_items.php', 'save-6'), array('graphs_items.php', 'save-20'), array('graphs_items.php', 'save-10'), array('graphs_items.php', 'save-15'),
-    array('graph_templates_items.php', 'save-5'), array('graph_templates_items.php', 'save-6'), array('graph_templates_items.php', 'save-20'), array('graph_templates_items.php', 'save-10'), array('graph_templates_items.php', 'save-15'),array('graphs_items.php','save'),array('graphs_items.php','item_edit'),array('graph_templates_items.php','save'),array('graph_templates_items.php','item_edit'),array('graph_templates_items.php','ajax_data_sources'),array('graph_templates_items.php','item_moveup'),array('graph_templates_items.php','item_movedown')));
+    array('graphs_items.php', 'save'),
+));
 
 
 test('graph item numeric form validation follows the fields used by rendering', function ($script, $value, $shift, $type, $invalid, $style = array(), $errorField = 'value') {
@@ -101,7 +126,7 @@ test('graph item numeric form validation follows the fields used by rendering', 
     $coverage = $this->getTestResultObject()->getCodeCoverage();
     $bootstrap = '<?php define("GRAPH_ITEM_EDITOR_TEST_COVERAGE", true); ';
     if ($coverage !== null) {
-        foreach (array('RRD_TEST_COVERAGE_DIRECTORY' => $directory, 'RRD_TEST_CLI_COVERAGE_COPY' => $directory . '/' . $script, 'RRD_TEST_CLI_COVERAGE_SOURCE' => $root . '/' . $script) as $name => $coverageValue) {
+        foreach (array('RRD_TEST_COVERAGE_DIRECTORY' => $directory, 'RRD_TEST_CLI_COVERAGE_COPY' => $root . '/lib/graph_item_editor.php', 'RRD_TEST_CLI_COVERAGE_SOURCE' => $root . '/lib/graph_item_editor.php') as $name => $coverageValue) {
             $bootstrap .= 'define(' . var_export($name, true) . ',' . var_export($coverageValue, true) . ');';
         }
         $bootstrap .= 'require ' . var_export($root . '/tests/Fixtures/rrd-process-coverage.php', true) . ';';
@@ -109,7 +134,7 @@ test('graph item numeric form validation follows the fields used by rendering', 
     $bootstrap .= 'require ' . var_export($root . '/tests/Fixtures/graph-item-native-bootstrap.php', true) . ';';
     file_put_contents($directory . '/include/auth.php', $bootstrap);
     file_put_contents($directory . '/lib/graph_item_editor.php', '<?php require_once ' . var_export($root . '/lib/graph_item_editor.php', true) . ';');
-    copy($root . '/' . $script, $directory . '/' . $script);
+    file_put_contents($directory . '/' . $script, graph_item_native_runner_code());
     try {
         $environment = array_replace(getenv(), array('GRAPH_ITEM_TEST_ROOT' => $root, 'GRAPH_ITEM_TEST_MODE' => 'save-' . $type,
             'GRAPH_ITEM_TEST_VALIDATION' => '1', 'GRAPH_ITEM_TEST_PAYLOAD' => json_encode(array('value' => $value, 'shift' => $shift) + $style, JSON_THROW_ON_ERROR)));
@@ -150,7 +175,7 @@ test('graph item numeric form validation follows the fields used by rendering', 
         }
     }
 })->with(function () {
-    foreach (array('graphs_items.php', 'graph_templates_items.php') as $script) {
+    foreach (array('graphs_items.php') as $script) {
         foreach (array(
             array('alpha' => 'CC', 'dashes' => '5,3', 'dash_offset' => '2'),
             array('alpha' => '80', 'dashes' => '2.5,1.5', 'dash_offset' => '1.5'),
@@ -192,7 +217,7 @@ test('graph item endpoint authorizes graph and device before scoped ownership an
     mkdir($directory, 0700);
     mkdir($directory . '/include', 0700);
     mkdir($directory . '/lib', 0700);
-    copy($root . '/graphs_items.php', $directory . '/graphs_items.php');
+    file_put_contents($directory . '/graphs_items.php', graph_item_native_runner_code());
     foreach (array('poller', 'utility') as $name) {
         file_put_contents($directory . '/lib/' . $name . '.php', '<?php');
     }
@@ -200,7 +225,7 @@ test('graph item endpoint authorizes graph and device before scoped ownership an
     $coverage = $this->getTestResultObject()->getCodeCoverage();
     $bootstrap = '<?php define("GRAPH_ITEM_EDITOR_TEST_COVERAGE", true); ';
     if ($coverage !== null) {
-        foreach (array('RRD_TEST_COVERAGE_DIRECTORY' => $directory, 'RRD_TEST_CLI_COVERAGE_COPY' => $directory . '/graphs_items.php', 'RRD_TEST_CLI_COVERAGE_SOURCE' => $root . '/graphs_items.php') as $name => $value) {
+        foreach (array('RRD_TEST_COVERAGE_DIRECTORY' => $directory, 'RRD_TEST_CLI_COVERAGE_COPY' => $root . '/lib/graph_item_editor.php', 'RRD_TEST_CLI_COVERAGE_SOURCE' => $root . '/lib/graph_item_editor.php') as $name => $value) {
             $bootstrap .= 'define(' . var_export($name, true) . ',' . var_export($value, true) . ');';
         }
         $bootstrap .= 'require ' . var_export($root . '/tests/Fixtures/rrd-process-coverage.php', true) . ';';
@@ -259,7 +284,7 @@ test('graph item endpoint authorizes graph and device before scoped ownership an
         }
     }
 })->with(function () {
-    foreach (array('save', 'item_remove', 'item_moveup', 'item_movedown', 'item_edit') as $action) {
+    foreach (array('save', 'item_remove', 'item_moveup', 'item_movedown') as $action) {
         yield $action . ' allowed' => array($action, array(), true);
         yield $action . ' hidden graph' => array($action, array('local_graph_id' => 3), false);
         yield $action . ' denied current device' => array($action, array('local_graph_id' => 5, 'id' => 9, 'graph_template_item_id' => 9), false);
@@ -267,14 +292,10 @@ test('graph item endpoint authorizes graph and device before scoped ownership an
         yield $action . ' missing item' => array($action, array('id' => 999, 'graph_template_item_id' => 999), false);
         yield $action . ' malformed graph' => array($action, array('local_graph_id' => array(4)), false);
     }
-    yield 'device-less item' => array('item_edit', array('local_graph_id' => 6, 'id' => 10), true);
-    yield 'actual create link omits item and device IDs' => array('item_edit', array('__unset_request_vars' => array('id', 'host_id')), true);
-    yield 'device-less create link omits item and device IDs' => array('item_edit', array('local_graph_id' => 6, '__unset_request_vars' => array('id', 'host_id')), true);
-    yield 'zero graph cannot select template items' => array('item_edit', array('local_graph_id' => 0), false);
-    yield 'negative current device' => array('item_edit', array('local_graph_id' => 7), false);
+    yield 'zero graph cannot select template items' => array('save', array('local_graph_id' => 0), false);
+    yield 'negative current device' => array('save', array('local_graph_id' => 7), false);
     yield 'create item ignores submitted template associations' => array('save', array('graph_template_item_id' => 0, 'graph_template_id' => 999, 'local_graph_template_item_id' => 999), true);
     yield 'existing item retains stored template associations' => array('save', array('graph_template_id' => 999, 'local_graph_template_item_id' => 999), true);
-    yield 'foreign renderer host filter' => array('item_edit', array('host_id' => 2), false);
     yield 'authorized AJAX device filter' => array('ajax_graph_items', array('host_id' => 1), true);
     yield 'foreign AJAX device filter' => array('ajax_graph_items', array('host_id' => 2), false);
     yield 'malformed AJAX device filter' => array('ajax_graph_items', array('host_id' => array(1)), false);

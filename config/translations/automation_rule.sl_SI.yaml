@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Dejanja"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Prekliči"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Nadaljuj"
-"Create Graph Rule": "Pravilo ustvarjanja grafov"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Izbriši"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Pravilo ujemanja naprav"
-"Device Selection Criteria": "Merila za izbiro naprav"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Polje"
-"Field Name": "Ime polja"
-"Graph Creation Criteria": "Merila za ustvarjanje grafov"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Element"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Logična operacija za združevanje pravil."
-"Matching Pattern": "Vzorec ujemanja"
-"Move Down": "Premakni dol"
-"Move Up": "Premakni gor"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Ni meril za izbiro naprav"
-"No Graph Creation Criteria": "Ni meril za ustvarjanje grafov"
-"None": "Brez"
-"Operation": "Operacija"
-"Operator": "Operator"
-"Operator.": "Operator."
-"Order": "Vrstni red"
-"Pattern": "Vzorec"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "Pravilo ni najdeno."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Shrani"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Zaporedje"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "Ime polja, ki se uporabi za ta element pravila."
-"The Pattern to be matched against.": "Vzorec, s katerim se išče ujemanje."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "se začne z"
-"contains": "vsebuje"
-"does not begin with": "se ne začne z"
-"does not contain": "ne vsebuje"
-"does not end with": "se ne konča z"
-"does not match regular expression": "se ne ujema z regularnim izrazom"
-"ends with": "se konča z"
-"is empty": "je prazno"
-"is greater than": "je večje od"
-"is greater than or equal": "je večje ali enako"
-"is less than": "je manjše od"
-"is less than or equal": "je manjše ali enako"
-"is not empty": "ni prazno"
-"is not equal to": "ni enako"
-"is not unknown": "ni neznano"
-"is unknown": "je neznano"
-"matches": "se ujema"
-"matches regular expression": "se ujema z regularnim izrazom"
+'Access denied.': 'Access denied.'
+Actions: Dejanja
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Abecedno razvrščanje'
+Any: Katerikoli
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Prekliči
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: Nadaljuj
+'Create Graph Rule': 'Pravilo ustvarjanja grafov'
+'Create Tree Rule (Device)': 'Pravilo ustvarjanja drevesa (naprava)'
+'Create Tree Rule (Graph)': 'Pravilo ustvarjanja drevesa (graf)'
+'Created Trees': 'Ustvarjena drevesa'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Viri podatkov'
+Default: Privzeto
+Delete: Izbriši
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Opis
+Device: Naprava
+'Device Description': 'Opis naprave'
+'Device Match Rule': 'Pravilo ujemanja naprav'
+'Device Selection Criteria': 'Merila za izbiro naprav'
+'Device Status': 'Stanje naprave'
+'Device Template': 'Predloga naprave'
+'Device Template Name': 'Ime predloge naprave'
+Disabled: Onemogočeno
+Down: 'Ne deluje'
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Primerni objekti'
+Enabled: Omogočeno
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: Obstaja
+Field: Polje
+'Field Name': 'Ime polja'
+'Fixed String': 'Fiksni niz'
+Go: Pojdi
+'Graph Creation Criteria': 'Merila za ustvarjanje grafov'
+'Graph ID': 'ID grafa'
+'Graph Match Rule': 'Pravilo ujemanja grafov'
+'Graph Template': 'Predloga grafa'
+'Graph Template Name': 'Ime predloge grafa'
+'Graph Title': 'Naslov grafa'
+Graphs: Grafi
+'Header Type': 'Vrsta glave'
+Hostname: 'Ime gostitelja'
+ID: ID
+'Inherit Parent Sorting': 'Podeduj razvrščanje nadrejenega'
+'Invalid Graph Rule selection.': 'Neveljavna izbira pravil za grafe.'
+'Invalid Tree Rule selection.': 'Neveljavna izbira pravil za drevesa.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Neveljavni filtri seznama.'
+Item: Element
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'Logična operacija za združevanje pravil.'
+'Manual Ordering (No Sorting)': 'Ročno razvrščanje (brez urejanja)'
+'Matching Devices': 'Ustrezne naprave'
+'Matching Objects': 'Ustrezni objekti'
+'Matching Pattern': 'Vzorec ujemanja'
+'Move Down': 'Premakni dol'
+'Move Up': 'Premakni gor'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Naravno razvrščanje'
+Next: Naprej
+'No': Ne
+'No Device Selection Criteria': 'Ni meril za izbiro naprav'
+'No Graph Creation Criteria': 'Ni meril za ustvarjanje grafov'
+'No Items Found': 'Ni najdenih elementov'
+'No Tree Creation Criteria': 'Ni meril za ustvarjanje drevesa'
+None: Brez
+'Not Up': 'Ne deluje'
+'Numeric Ordering': 'Številsko razvrščanje'
+'Object Selection Criteria': 'Merila za izbiro objektov'
+Operation: Operacija
+Operator: Operator
+Operator.: Operator.
+Order: 'Vrstni red'
+Pattern: Vzorec
+Previous: Nazaj
+'Propagate Changes': 'Razširi spremembe'
+Recovering: Okrevanje
+'Replacement Pattern': 'Vzorec zamenjave'
+'Resulting Branch': 'Nastala veja'
+Rows: Vrstice
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'Pravilo ni najdeno.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Shrani
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Išči
+Sequence: Zaporedje
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'Vrsta razvrščanja'
+Status: Stanje
+'The Field Name that shall be used for this Rule Item.': 'Ime polja, ki se uporabi za ta element pravila.'
+'The Pattern to be matched against.': 'Vzorec, s katerim se išče ujemanje.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Ta obrazec pravila grafa je potekel. Znova odprite pravilo in uporabite njegov trenutni obrazec.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'Ta obrazec pravila drevesa je potekel. Znova odprite pravilo in uporabite njegov trenutni obrazec.'
+'Tree Creation Criteria': 'Merila za ustvarjanje drevesa'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: Neznano
+'Unknown: %field%': 'Unknown: %field%'
+Up: Deluje
+'Yes': Da
+'begins with': 'se začne z'
+contains: vsebuje
+'does not begin with': 'se ne začne z'
+'does not contain': 'ne vsebuje'
+'does not end with': 'se ne konča z'
+'does not match regular expression': 'se ne ujema z regularnim izrazom'
+'ends with': 'se konča z'
+'is empty': 'je prazno'
+'is greater than': 'je večje od'
+'is greater than or equal': 'je večje ali enako'
+'is less than': 'je manjše od'
+'is less than or equal': 'je manjše ali enako'
+'is not empty': 'ni prazno'
+'is not equal to': 'ni enako'
+'is not unknown': 'ni neznano'
+'is unknown': 'je neznano'
+matches: 'se ujema'
+'matches regular expression': 'se ujema z regularnim izrazom'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

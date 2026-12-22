@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Akce"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Zrušit"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Pokračovat"
-"Create Graph Rule": "Pravidlo vytvoření grafu"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Odstranit"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Pravidlo shody zařízení"
-"Device Selection Criteria": "Kritéria výběru zařízení"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Pole"
-"Field Name": "Název pole"
-"Graph Creation Criteria": "Kritéria vytváření grafů"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Položka"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Logická operace pro kombinování pravidel."
-"Matching Pattern": "Odpovídající vzor"
-"Move Down": "Posunout dolů"
-"Move Up": "Posunout nahoru"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Žádná kritéria výběru zařízení"
-"No Graph Creation Criteria": "Žádná kritéria vytváření grafů"
-"None": "Žádná"
-"Operation": "Operace"
-"Operator": "Operátor"
-"Operator.": "Operátor."
-"Order": "Pořadí"
-"Pattern": "Vzor"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "Pravidlo nebylo nalezeno."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Uložit"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Pořadí"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "Název pole, které se má použít pro tuto položku pravidla."
-"The Pattern to be matched against.": "Vzor, se kterým se má porovnávat."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "začíná na"
-"contains": "obsahuje"
-"does not begin with": "nezačíná na"
-"does not contain": "neobsahuje"
-"does not end with": "nekončí na"
-"does not match regular expression": "neodpovídá regulárnímu výrazu"
-"ends with": "končí na"
-"is empty": "je prázdné"
-"is greater than": "je větší než"
-"is greater than or equal": "je větší nebo rovno"
-"is less than": "je menší než"
-"is less than or equal": "je menší nebo rovno"
-"is not empty": "není prázdné"
-"is not equal to": "se nerovná"
-"is not unknown": "není neznámé"
-"is unknown": "je neznámé"
-"matches": "odpovídá"
-"matches regular expression": "odpovídá regulárnímu výrazu"
+'Access denied.': 'Access denied.'
+Actions: Akce
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Abecední řazení'
+Any: Libovolná
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Zrušit
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: Pokračovat
+'Create Graph Rule': 'Pravidlo vytvoření grafu'
+'Create Tree Rule (Device)': 'Pravidlo vytvoření stromu (zařízení)'
+'Create Tree Rule (Graph)': 'Pravidlo vytvoření stromu (graf)'
+'Created Trees': 'Vytvořené stromy'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Zdroje dat'
+Default: Výchozí
+Delete: Odstranit
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Popis
+Device: Zařízení
+'Device Description': 'Popis zařízení'
+'Device Match Rule': 'Pravidlo shody zařízení'
+'Device Selection Criteria': 'Kritéria výběru zařízení'
+'Device Status': 'Stav zařízení'
+'Device Template': 'Šablona zařízení'
+'Device Template Name': 'Název šablony zařízení'
+Disabled: Zakázáno
+Down: Nedostupné
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Způsobilé objekty'
+Enabled: Povoleno
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: Existuje
+Field: Pole
+'Field Name': 'Název pole'
+'Fixed String': 'Pevný řetězec'
+Go: Přejít
+'Graph Creation Criteria': 'Kritéria vytváření grafů'
+'Graph ID': 'ID grafu'
+'Graph Match Rule': 'Pravidlo shody grafu'
+'Graph Template': 'Šablona grafu'
+'Graph Template Name': 'Název šablony grafu'
+'Graph Title': 'Název grafu'
+Graphs: Grafy
+'Header Type': 'Typ záhlaví'
+Hostname: 'Název hostitele'
+ID: ID
+'Inherit Parent Sorting': 'Zdědit řazení nadřazeného'
+'Invalid Graph Rule selection.': 'Neplatný výběr pravidel grafů.'
+'Invalid Tree Rule selection.': 'Neplatný výběr pravidel stromů.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Neplatné filtry seznamu.'
+Item: Položka
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'Logická operace pro kombinování pravidel.'
+'Manual Ordering (No Sorting)': 'Ruční řazení (bez třídění)'
+'Matching Devices': 'Odpovídající zařízení'
+'Matching Objects': 'Odpovídající objekty'
+'Matching Pattern': 'Odpovídající vzor'
+'Move Down': 'Posunout dolů'
+'Move Up': 'Posunout nahoru'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Přirozené řazení'
+Next: Další
+'No': Ne
+'No Device Selection Criteria': 'Žádná kritéria výběru zařízení'
+'No Graph Creation Criteria': 'Žádná kritéria vytváření grafů'
+'No Items Found': 'Nenalezeny žádné položky'
+'No Tree Creation Criteria': 'Žádná kritéria vytváření stromu'
+None: Žádná
+'Not Up': 'Není v provozu'
+'Numeric Ordering': 'Číselné řazení'
+'Object Selection Criteria': 'Kritéria výběru objektů'
+Operation: Operace
+Operator: Operátor
+Operator.: Operátor.
+Order: Pořadí
+Pattern: Vzor
+Previous: Předchozí
+'Propagate Changes': 'Propagovat změny'
+Recovering: 'Obnovuje se'
+'Replacement Pattern': 'Náhradní vzor'
+'Resulting Branch': 'Výsledná větev'
+Rows: Řádky
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'Pravidlo nebylo nalezeno.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Uložit
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Hledat
+Sequence: Pořadí
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'Typ řazení'
+Status: Stav
+'The Field Name that shall be used for this Rule Item.': 'Název pole, které se má použít pro tuto položku pravidla.'
+'The Pattern to be matched against.': 'Vzor, se kterým se má porovnávat.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Platnost tohoto formuláře pravidla grafu vypršela. Otevřete pravidlo znovu a použijte jeho aktuální formulář.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'Platnost tohoto formuláře pravidla stromu vypršela. Otevřete pravidlo znovu a použijte jeho aktuální formulář.'
+'Tree Creation Criteria': 'Kritéria vytváření stromu'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: Neznámé
+'Unknown: %field%': 'Unknown: %field%'
+Up: Dostupné
+'Yes': Ano
+'begins with': 'začíná na'
+contains: obsahuje
+'does not begin with': 'nezačíná na'
+'does not contain': neobsahuje
+'does not end with': 'nekončí na'
+'does not match regular expression': 'neodpovídá regulárnímu výrazu'
+'ends with': 'končí na'
+'is empty': 'je prázdné'
+'is greater than': 'je větší než'
+'is greater than or equal': 'je větší nebo rovno'
+'is less than': 'je menší než'
+'is less than or equal': 'je menší nebo rovno'
+'is not empty': 'není prázdné'
+'is not equal to': 'se nerovná'
+'is not unknown': 'není neznámé'
+'is unknown': 'je neznámé'
+matches: odpovídá
+'matches regular expression': 'odpovídá regulárnímu výrazu'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

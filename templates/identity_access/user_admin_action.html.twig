@@ -1,0 +1,91 @@
+{#
+SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-2.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'user_admin' %}
+{% set headings = {
+    'delete': 'Delete Users'|trans,
+    'copy': 'Copy User'|trans,
+    'enable': 'Enable Users'|trans,
+    'disable': 'Disable Users'|trans,
+    'batch-copy': 'Batch Copy Users'|trans
+} %}
+{% block title %}{{ headings[operation] ?? 'User Action'|trans }}{% endblock %}
+{% block body %}
+<h1>{{ headings[operation] ?? 'User Action'|trans }}</h1>
+
+{% if error_message is not null %}
+<div class="messageBox error" role="alert">{{ error_message }}</div>
+{% endif %}
+
+{% if changed is not null %}
+{{ include('identity_access/_partly_changed.html.twig', {items: items, changed: changed, skipped: skipped, domain: 'user_admin'}, with_context = false) }}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+<p><a href="{{ path('admin_users') }}">{{ 'Back to Users'|trans }}</a></p>
+{% elseif skipped is not empty %}
+<div class="messageBox">
+    <p><output>{{ 'The other selected Users were changed. These Users were skipped:'|trans }}</output></p>
+    <ul>
+        {% for item in skipped %}
+            <li>{{ item.name }} (#{{ item.id }}): {{ item.message|trans }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+<p><a href="{{ path('admin_users') }}">{{ 'Back to Users'|trans }}</a></p>
+{% else %}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template with route-constrained operation. #}
+<form method="post" action="{{ path('user_admin_action', {operation: operation}) }}" autocomplete="off" novalidate>
+    <input type="hidden" name="_token" value="{{ csrf_token('user_admin_action') }}">
+    {% for item in items %}
+        <input type="hidden" name="ids[]" value="{{ item.id }}">
+        <input type="hidden" name="revisions[{{ item.id }}]" value="{{ item.revision }}">
+    {% endfor %}
+
+    <section class="cactiTable">
+        <div class="cactiTableTitle">{{ headings[operation] ?? 'User Action'|trans }}</div>
+        <ul>
+            {% for item in items %}
+                <li>{{ item.name }} (#{{ item.id }})</li>
+            {% endfor %}
+        </ul>
+
+        {% if operation == 'copy' %}
+            <div class="formRow">
+                <label for="copy-new-username">{{ 'New User Name'|trans }}</label>
+                <input type="text" id="copy-new-username" name="new_username" value="{{ options.new_username }}" maxlength="50" required>
+            </div>
+            <div class="formRow">
+                <label for="copy-new-fullname">{{ 'New Full Name'|trans }}</label>
+                <input type="text" id="copy-new-fullname" name="new_fullname" value="{{ options.new_fullname }}" maxlength="100">
+            </div>
+            <div class="formRow">
+                <label for="copy-new-realm">{{ 'New Realm'|trans }}</label>
+                <select id="copy-new-realm" name="new_realm">
+                    {% for rk, rv in realms %}
+                        <option value="{{ rk }}"{% if rk == options.new_realm %} selected{% endif %}>{{ rv }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% elseif operation == 'batch-copy' %}
+            <div class="formRow">
+                <label for="batch-template-user">{{ 'Template User'|trans }}</label>
+                <select id="batch-template-user" name="template_user">
+                    {% for uk, uv in template_users %}
+                        <option value="{{ uk }}"{% if uk == options.template_user %} selected{% endif %}>{{ uv }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+    </section>
+
+    <div class="saveRow">
+        <button type="submit">{{ 'Continue'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+        <a href="{{ path('admin_users') }}">{{ 'Cancel'|trans }}</a>
+    </div>
+</form>
+{% endif %}
+{% endblock %}

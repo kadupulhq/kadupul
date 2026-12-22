@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Ayyuka"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Soke"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Ci gaba"
-"Create Graph Rule": "Ƙirƙiri Dokar Jadawali"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Goge"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Dokar Daidaita Na'ura"
-"Device Selection Criteria": "Sharuddan Zaɓin Na'ura"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Fage"
-"Field Name": "Sunan Fage"
-"Graph Creation Criteria": "Sharuddan Ƙirƙirar Jadawali"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Abu"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Aikin dabaru (Logical operation) don haɗa ƙa'idoji."
-"Matching Pattern": "Tsarin Dacewa"
-"Move Down": "Matsar Ƙasa"
-"Move Up": "Matsar Sama"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Babu Sharuddan Zaɓar Na'ura"
-"No Graph Creation Criteria": "Babu Sharuddan Ƙirƙirar Jadawali"
-"None": "Babu"
-"Operation": "Aiki"
-"Operator": "Mai Gudanarwa"
-"Operator.": "Mai Gudanarwa."
-"Order": "Jeri"
-"Pattern": "Tsari"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "Ba a sami ƙa'ida ba."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Ajiye"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Jeri"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "Sunan Filin da za a yi amfani da shi don wannan Abun Ƙa'ida."
-"The Pattern to be matched against.": "Tsarin da za a daidaita da shi."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "yana farawa da"
-"contains": "ya ƙunshi"
-"does not begin with": "ba ya farawa da"
-"does not contain": "ba ya ƙunsar"
-"does not end with": "ba ya ƙarewa da"
-"does not match regular expression": "ba ya dace da regular expression ba"
-"ends with": "yana ƙarewa da"
-"is empty": "fanko ne"
-"is greater than": "ya fi"
-"is greater than or equal": "ya fi ko ya yi daidai da"
-"is less than": "ya gaza"
-"is less than or equal": "ya gaza ko ya yi daidai da"
-"is not empty": "ba fanko ba ne"
-"is not equal to": "ba ya daidai da"
-"is not unknown": "ba a sani ba ne (ba unknown ba)"
-"is unknown": "ba a sani ba ne"
-"matches": "ya dace"
-"matches regular expression": "ya dace da regular expression"
+'Access denied.': 'Access denied.'
+Actions: Ayyuka
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Tsara Bisa Haruffa'
+Any: Kowane
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Soke
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: 'Ci gaba'
+'Create Graph Rule': 'Ƙirƙiri Dokar Jadawali'
+'Create Tree Rule (Device)': "Ƙirƙiri Dokar Bishiya (Na'ura)"
+'Create Tree Rule (Graph)': 'Ƙirƙiri Dokar Bishiya (Jadawali)'
+'Created Trees': 'Bishiyoyin da Aka Ƙirƙira'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Tushen Bayanai'
+Default: 'Na Asali'
+Delete: Goge
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Bayani
+Device: "Na'ura"
+'Device Description': "Bayanin Na'ura"
+'Device Match Rule': "Dokar Daidaita Na'ura"
+'Device Selection Criteria': "Sharuddan Zaɓin Na'ura"
+'Device Status': "Matsayin Na'ura"
+'Device Template': "Samfurin Na'ura"
+'Device Template Name': "Sunan Samfurin Na'ura"
+Disabled: 'An Kashe'
+Down: Ƙasa
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Abubuwan da Suka Cancanta'
+Enabled: 'An Kunna'
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: 'Yana Wanzu'
+Field: Fage
+'Field Name': 'Sunan Fage'
+'Fixed String': 'Ƙayyadadden Rubutu'
+Go: Je
+'Graph Creation Criteria': 'Sharuddan Ƙirƙirar Jadawali'
+'Graph ID': 'ID na Jadawali'
+'Graph Match Rule': "Ƙa'idar Dacewar Jadawali"
+'Graph Template': 'Samfurin Jadawali'
+'Graph Template Name': 'Sunan Samfurin Jadawali'
+'Graph Title': 'Taken Jadawali'
+Graphs: Jadawalai
+'Header Type': "Nau'in Kanun Labari"
+Hostname: 'Sunan Mai Masauki'
+ID: ID
+'Inherit Parent Sorting': 'Gado Jerin Iyaye'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Matatan jeri marasa inganci.'
+Item: Abu
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': "Aikin dabaru (Logical operation) don haɗa ƙa'idoji."
+'Manual Ordering (No Sorting)': 'Jera da Hannu (Ba Jeri Kai Tsaye Ba)'
+'Matching Devices': "Na'urori Masu Dacewa"
+'Matching Objects': 'Abubuwa Masu Dacewa'
+'Matching Pattern': 'Tsarin Dacewa'
+'Move Down': 'Matsar Ƙasa'
+'Move Up': 'Matsar Sama'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': "Jeri Na Dabi'a"
+Next: 'Na Gaba'
+'No': "A'a"
+'No Device Selection Criteria': "Babu Sharuddan Zaɓar Na'ura"
+'No Graph Creation Criteria': 'Babu Sharuddan Ƙirƙirar Jadawali'
+'No Items Found': 'Ba a Sami Abubuwa Ba'
+'No Tree Creation Criteria': 'Babu Sharuddan Ƙirƙirar Bishiya'
+None: Babu
+'Not Up': 'Ba Ya Aiki'
+'Numeric Ordering': 'Jeri Na Lamba'
+'Object Selection Criteria': 'Sharuddan Zaɓar Abu'
+Operation: Aiki
+Operator: 'Mai Gudanarwa'
+Operator.: 'Mai Gudanarwa.'
+Order: Jeri
+Pattern: Tsari
+Previous: 'Na Baya'
+'Propagate Changes': 'Yaɗa Sauye-sauye'
+Recovering: 'Ana Farfaɗowa'
+'Replacement Pattern': 'Tsarin Maye Gurbi'
+'Resulting Branch': 'Reshen da Ya Fito'
+Rows: Layuka
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': "Ba a sami ƙa'ida ba."
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Ajiye
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Bincika
+Sequence: Jeri
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': "Nau'in Tsarawa"
+Status: Matsayi
+'The Field Name that shall be used for this Rule Item.': "Sunan Filin da za a yi amfani da shi don wannan Abun Ƙa'ida."
+'The Pattern to be matched against.': 'Tsarin da za a daidaita da shi.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': "Wannan fom ɗin Ƙa'idar Jadawali ya ƙare. Sake buɗe ƙa'idar kuma yi amfani da fom ɗinta na yanzu."
+'This Tree Rule form has expired. Open the rule again and use its current form.': "Wannan fom ɗin Ƙa'idar Bishiya ya ƙare. Sake buɗe ƙa'idar kuma yi amfani da fom ɗinta na yanzu."
+'Tree Creation Criteria': "Ma'aunin Ƙirƙirar Bishiya"
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: 'Ba a Sani ba'
+'Unknown: %field%': 'Unknown: %field%'
+Up: 'A Kunne (Up)'
+'Yes': E
+'begins with': 'yana farawa da'
+contains: 'ya ƙunshi'
+'does not begin with': 'ba ya farawa da'
+'does not contain': 'ba ya ƙunsar'
+'does not end with': 'ba ya ƙarewa da'
+'does not match regular expression': 'ba ya dace da regular expression ba'
+'ends with': 'yana ƙarewa da'
+'is empty': 'fanko ne'
+'is greater than': 'ya fi'
+'is greater than or equal': 'ya fi ko ya yi daidai da'
+'is less than': 'ya gaza'
+'is less than or equal': 'ya gaza ko ya yi daidai da'
+'is not empty': 'ba fanko ba ne'
+'is not equal to': 'ba ya daidai da'
+'is not unknown': 'ba a sani ba ne (ba unknown ba)'
+'is unknown': 'ba a sani ba ne'
+matches: 'ya dace'
+'matches regular expression': 'ya dace da regular expression'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

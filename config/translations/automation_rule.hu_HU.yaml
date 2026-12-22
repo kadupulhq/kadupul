@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Műveletek"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Mégse"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Folytatás"
-"Create Graph Rule": "Grafikonlétrehozási szabály"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Törlés"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Eszközillesztési szabály"
-"Device Selection Criteria": "Eszközkiválasztási feltételek"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Mező"
-"Field Name": "Mező neve"
-"Graph Creation Criteria": "Grafikonlétrehozási feltételek"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Elem"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "A szabályok összekapcsolásának logikai művelete."
-"Matching Pattern": "Illesztési minta"
-"Move Down": "Mozgatás lefelé"
-"Move Up": "Mozgatás felfelé"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Nincs eszközkiválasztási feltétel"
-"No Graph Creation Criteria": "Nincs grafikonlétrehozási feltétel"
-"None": "Nincs"
-"Operation": "Művelet"
-"Operator": "Operátor"
-"Operator.": "Operátor."
-"Order": "Sorrend"
-"Pattern": "Minta"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "A szabály nem található."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Mentés"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Sorrend"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "A szabályelemhez használandó mezőnév."
-"The Pattern to be matched against.": "Az illesztendő minta."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "ezzel kezdődik"
-"contains": "tartalmazza"
-"does not begin with": "nem ezzel kezdődik"
-"does not contain": "nem tartalmazza"
-"does not end with": "nem ezzel végződik"
-"does not match regular expression": "nem felel meg a reguláris kifejezésnek"
-"ends with": "ezzel végződik"
-"is empty": "üres"
-"is greater than": "nagyobb, mint"
-"is greater than or equal": "nagyobb vagy egyenlő"
-"is less than": "kisebb, mint"
-"is less than or equal": "kisebb vagy egyenlő"
-"is not empty": "nem üres"
-"is not equal to": "nem egyenlő ezzel"
-"is not unknown": "nem ismeretlen"
-"is unknown": "ismeretlen"
-"matches": "egyezik"
-"matches regular expression": "megfelel a reguláris kifejezésnek"
+'Access denied.': 'Access denied.'
+Actions: Műveletek
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Betűrendes sorrend'
+Any: Bármely
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Mégse
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: Folytatás
+'Create Graph Rule': 'Grafikonlétrehozási szabály'
+'Create Tree Rule (Device)': 'Fa-létrehozási szabály (eszköz)'
+'Create Tree Rule (Graph)': 'Fa-létrehozási szabály (grafikon)'
+'Created Trees': 'Létrehozott fák'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': Adatforrások
+Default: Alapértelmezett
+Delete: Törlés
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Leírás
+Device: Eszköz
+'Device Description': 'Eszköz leírása'
+'Device Match Rule': 'Eszközillesztési szabály'
+'Device Selection Criteria': 'Eszközkiválasztási feltételek'
+'Device Status': 'Eszköz állapota'
+'Device Template': Eszközsablon
+'Device Template Name': 'Eszközsablon neve'
+Disabled: Letiltva
+Down: 'Nem működik'
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Jogosult objektumok'
+Enabled: Engedélyezve
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: Létezik
+Field: Mező
+'Field Name': 'Mező neve'
+'Fixed String': 'Rögzített karakterlánc'
+Go: Indítás
+'Graph Creation Criteria': 'Grafikonlétrehozási feltételek'
+'Graph ID': 'Grafikon azonosítója'
+'Graph Match Rule': 'Grafikonillesztési szabály'
+'Graph Template': Grafikonsablon
+'Graph Template Name': 'Grafikonsablon neve'
+'Graph Title': 'Grafikon címe'
+Graphs: Grafikonok
+'Header Type': 'Fejléc típusa'
+Hostname: Állomásnév
+ID: Azonosító
+'Inherit Parent Sorting': 'Szülő rendezésének öröklése'
+'Invalid Graph Rule selection.': 'Érvénytelen grafikonszabály-kijelölés.'
+'Invalid Tree Rule selection.': 'Érvénytelen faszabály-kijelölés.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Érvénytelen listaszűrők.'
+Item: Elem
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'A szabályok összekapcsolásának logikai művelete.'
+'Manual Ordering (No Sorting)': 'Kézi sorrend (nincs rendezés)'
+'Matching Devices': 'Egyező eszközök'
+'Matching Objects': 'Egyező objektumok'
+'Matching Pattern': 'Illesztési minta'
+'Move Down': 'Mozgatás lefelé'
+'Move Up': 'Mozgatás felfelé'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Természetes sorrend'
+Next: Következő
+'No': Nem
+'No Device Selection Criteria': 'Nincs eszközkiválasztási feltétel'
+'No Graph Creation Criteria': 'Nincs grafikonlétrehozási feltétel'
+'No Items Found': 'Nem található elem'
+'No Tree Creation Criteria': 'Nincs fa-létrehozási feltétel'
+None: Nincs
+'Not Up': 'Nem elérhető'
+'Numeric Ordering': 'Numerikus sorrend'
+'Object Selection Criteria': 'Objektumkiválasztási feltételek'
+Operation: Művelet
+Operator: Operátor
+Operator.: Operátor.
+Order: Sorrend
+Pattern: Minta
+Previous: Előző
+'Propagate Changes': 'Módosítások terjesztése'
+Recovering: Helyreállítás
+'Replacement Pattern': 'Helyettesítő minta'
+'Resulting Branch': 'Létrejövő ág'
+Rows: Sorok
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'A szabály nem található.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Mentés
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Keresés
+Sequence: Sorrend
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'Rendezés típusa'
+Status: Állapot
+'The Field Name that shall be used for this Rule Item.': 'A szabályelemhez használandó mezőnév.'
+'The Pattern to be matched against.': 'Az illesztendő minta.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Ez a grafikonszabály-űrlap lejárt. Nyissa meg újra a szabályt, és használja annak aktuális űrlapját.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'Ez a faszabály-űrlap lejárt. Nyissa meg újra a szabályt, és használja annak aktuális űrlapját.'
+'Tree Creation Criteria': 'Famegalkotási feltételek'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: Ismeretlen
+'Unknown: %field%': 'Unknown: %field%'
+Up: Működik
+'Yes': Igen
+'begins with': 'ezzel kezdődik'
+contains: tartalmazza
+'does not begin with': 'nem ezzel kezdődik'
+'does not contain': 'nem tartalmazza'
+'does not end with': 'nem ezzel végződik'
+'does not match regular expression': 'nem felel meg a reguláris kifejezésnek'
+'ends with': 'ezzel végződik'
+'is empty': üres
+'is greater than': 'nagyobb, mint'
+'is greater than or equal': 'nagyobb vagy egyenlő'
+'is less than': 'kisebb, mint'
+'is less than or equal': 'kisebb vagy egyenlő'
+'is not empty': 'nem üres'
+'is not equal to': 'nem egyenlő ezzel'
+'is not unknown': 'nem ismeretlen'
+'is unknown': ismeretlen
+matches: egyezik
+'matches regular expression': 'megfelel a reguláris kifejezésnek'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

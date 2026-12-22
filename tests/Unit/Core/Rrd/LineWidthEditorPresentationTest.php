@@ -5,7 +5,7 @@
 
 test('graph editors execute fixed and editable line visibility without changing other rows', function () {
     $root = dirname(__DIR__, 4);
-    foreach (array('graphs_items.php', 'graph_templates_items.php') as $editor) {
+    foreach (array('include/js/graph-item-editor.js') as $editor) {
         $process = proc_open(
             array('node', $root . '/tests/Fixtures/graph-item-visibility.mjs', $root . '/' . $editor),
             array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')),

@@ -5,25 +5,24 @@
 
 namespace DataTemplateFieldTooltipTest;
 
-$root = dirname(__DIR__, 3);
+use Kadupul\Graphing\Domain\DataTemplateEdit;
 
-require_once $root . '/tests/Helpers/PhpSource.php';
+$root = dirname(__DIR__, 3);
+require_once $root . '/src/Graphing/Domain/DataTemplateSelection.php';
+require_once $root . '/src/Graphing/Domain/EditRefusal.php';
+require_once $root . '/src/Graphing/Domain/DataTemplateRejected.php';
+require_once $root . '/src/Graphing/Domain/DataTemplateEdit.php';
+
 foreach (array('lib/html.php' => array('html_escape_charset', 'html_escape'), 'lib/html_utility.php' => array('display_tooltip')) as $file => $helpers) {
     $contents = file_get_contents($root . '/' . $file);
     if ($contents === false) {
         throw new \RuntimeException('Unreadable helper source: ' . $file);
     }
+    require_once $root . '/tests/Helpers/PhpSource.php';
     foreach ($helpers as $helper) {
         eval('namespace DataTemplateFieldTooltipTest; ' . \test_php_function_source($contents, $helper));
     }
 }
-
-// The custom data rows in template_edit() choose the tooltip text here.
-if (!preg_match('/if \\(\\$field\\[\'data_name\'\\] == \'management_ip\'\\) \\{.*?\\} else \\{\\s*\\$help = [^;]+;\\s*\\}/s', file_get_contents($root . '/data_templates.php'), $match)) {
-    throw new \RuntimeException('Missing data template tooltip selection');
-}
-
-$selectHelp = eval('namespace DataTemplateFieldTooltipTest; return function (array $field, array $fields_host_edit) { ' . $match[0] . ' return $help; };');
 
 function tooltip_span(string $html): \DOMElement
 {
@@ -54,18 +53,19 @@ dataset('data template field names', array(
     '"><svg onload=alert(1)>',
 ));
 
-test('data input field names reach the template tooltip as text', function ($name) use ($selectHelp) {
-    $help = $selectHelp(array('data_name' => 'custom_field', 'name' => $name), array());
+test('data input field names reach the template tooltip as text', function ($name) {
+    $help = DataTemplateEdit::customFieldHelp(array('data_name' => 'custom_field', 'name' => $name), array());
 
-    expect(tooltip_span(display_tooltip($help))->textContent)->toBe($name);
+    expect($help)->toBe($name)
+        ->and(tooltip_span(display_tooltip(html_escape($help)))->textContent)->toBe($name);
 })->with('data template field names');
 
-test('host field descriptions keep their existing tooltip text', function () use ($selectHelp) {
+test('host field descriptions keep their existing tooltip text', function () {
     $fields = array(
         'hostname'       => array('description' => 'Fully qualified hostname or IP address.'),
         'snmp_community' => array('description' => 'SNMP read community for this device.'),
     );
 
-    expect($selectHelp(array('data_name' => 'management_ip', 'name' => 'IP'), $fields))->toBe('Fully qualified hostname or IP address.');
-    expect($selectHelp(array('data_name' => 'snmp_community', 'name' => 'Community'), $fields))->toBe('SNMP read community for this device.');
+    expect(DataTemplateEdit::customFieldHelp(array('data_name' => 'management_ip', 'name' => 'IP'), $fields))->toBe('Fully qualified hostname or IP address.');
+    expect(DataTemplateEdit::customFieldHelp(array('data_name' => 'snmp_community', 'name' => 'Community'), $fields))->toBe('SNMP read community for this device.');
 });

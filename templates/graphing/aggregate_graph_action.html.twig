@@ -1,0 +1,46 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends '_action_confirm.html.twig' %}
+{% trans_default_domain 'aggregate_graph' %}
+{% set domain = 'aggregate_graph' %}
+{% set cancel_url = cancelUrl %}
+{% set item_names = names %}
+{% set used = blocked %}
+{% set used_message = blockedMessage %}
+{% set headings = {
+    'delete': t('Delete Aggregate Graphs', {}, 'aggregate_graph'),
+    'convert-to-normal': t('Convert to Normal Graph', {}, 'aggregate_graph'),
+    'migrate-template': t('Migrate Aggregate to use a Template', {}, 'aggregate_graph'),
+    'combine': t('Create New Aggregate from Aggregates', {}, 'aggregate_graph'),
+    'add-to-report': t('Place Graphs on Report', {}, 'aggregate_graph'),
+    'place-on-tree': t('Place on a Tree', {}, 'aggregate_graph'),
+    'associate': t('Associate with Aggregate', {}, 'aggregate_graph'),
+    'disassociate': t('Disassociate with Aggregate', {}, 'aggregate_graph')
+} %}
+{% set intros = {
+    'delete': t('Click Continue to delete the following Aggregate Graphs.', {}, 'aggregate_graph'),
+    'convert-to-normal': t('Click Continue to convert the following Aggregate Graphs into normal Graphs.', {}, 'aggregate_graph'),
+    'migrate-template': t('Click Continue to migrate the following Aggregate Graphs to the selected Aggregate Template.', {}, 'aggregate_graph'),
+    'combine': t('Click Continue to combine the following Aggregate Graphs into a single Aggregate Graph.', {}, 'aggregate_graph'),
+    'add-to-report': t('Click Continue to add the selected Graphs to the Report below.', {}, 'aggregate_graph'),
+    'place-on-tree': t('Click Continue to place the following Aggregate Graphs under the selected Tree Branch.', {}, 'aggregate_graph'),
+    'associate': t('Click Continue to associate the following Graphs with the Aggregate Graph.', {}, 'aggregate_graph'),
+    'disassociate': t('Click Continue to disassociate the following Graphs from the Aggregate Graph.', {}, 'aggregate_graph')
+} %}
+{% set heading = headings[operation] %}
+{% set intro = intros[operation] %}
+{% block extra_fields %}
+    {% if form.aggregate_template_id is defined %}{{ form_row(form.aggregate_template_id) }}{% endif %}
+    {% if form.aggregate_name is defined %}{{ form_row(form.aggregate_name) }}{% endif %}
+    {% if form.report_id is defined %}
+        {{ form_row(form.report_id) }}
+        {{ form_row(form.timespan) }}
+        {{ form_row(form.align) }}
+    {% endif %}
+    {% if form.tree_id is defined %}
+        {{ form_row(form.tree_id) }}
+        {{ form_row(form.tree_item_id) }}
+    {% endif %}
+{% endblock %}

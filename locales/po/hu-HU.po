@@ -41,433 +41,6 @@ msgstr "Licenc"
 msgid "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
 msgstr "Ezt a programot abban a reményben terjesztjük, hogy hasznos lesz, de MINDEN GARANCIA NÉLKÜL, még az eladhatóságra vagy az adott célra való alkalmasságra vonatkozó hallgatólagos garancia nélkül is. További részletekért lásd a GNU General Public License szövegét."
 
-#: aggregate_graphs.php
-msgid " [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr " [ Egyéni grafikonlista alkalmazva - törlés a visszaállításhoz ]"
-
-#: aggregate_graphs.php graphs.php
-msgid "Add Graphs to Report"
-msgstr "Grafikonok hozzáadása a jelentéshez"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Graph %s"
-msgstr "Aggregátum grafikon %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph Accessed does not Exist"
-msgstr "A megnyitott aggregátum grafikon nem létezik"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph does not Exist"
-msgstr "Az aggregátum grafikon nem létezik"
-
-#: aggregate_graphs.php include/global_arrays.php
-msgid "Aggregate Graphs"
-msgstr "Aggregátum grafikonok"
-
-#: aggregate_graphs.php
-msgid "Aggregate Name:"
-msgstr "Aggregátum neve:"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Preview %s"
-msgstr "Aggregátum előnézet %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Preview Does Not Exist"
-msgstr "Az aggregátum előnézet nem létezik"
-
-#: aggregate_graphs.php graphs.php
-msgid "Aggregate Template"
-msgstr "Aggregátum sablon"
-
-#: aggregate_graphs.php
-msgid "Aggregate Template:"
-msgstr "Aggregátum sablon:"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Graph regeneration could not be confirmed; review the settings before retrying."
-msgstr "Az aggregátum grafikon újragenerálása sikertelen volt. A grafikon újragenerálását nem sikerült megerősíteni; újrapróbálkozás előtt ellenőrizze a beállításokat."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Other graph settings may already have been saved; review them before retrying."
-msgstr "Az aggregátum grafikon újragenerálása sikertelen volt. Más grafikonbeállítások már mentésre kerülhettek; újrapróbálkozás előtt ellenőrizze őket."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
-msgstr "Az aggregátum grafikon beállításait nem sikerült megerősíteni. Más beállítások már mentésre kerülhettek; újrapróbálkozás előtt ellenőrizze őket."
-
-#: aggregate_graphs.php
-msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
-msgstr "Az aggregátum elemeket nem sikerült menteni. Más grafikonbeállítások már mentésre kerülhettek; újrapróbálkozás előtt ellenőrizze őket."
-
-#: aggregate_graphs.php graph_view.php graphs.php
-msgid "Align"
-msgstr "Igazítás"
-
-#: aggregate_graphs.php graphs.php
-msgid "All Items"
-msgstr "Minden elem"
-
-#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
-#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Any"
-msgstr "Bármely"
-
-#: aggregate_graphs.php
-msgid "Associate Graph(s)"
-msgstr "Grafikon(ok) társítása"
-
-#: aggregate_graphs.php
-msgid "Associate with Aggregate"
-msgstr "Társítás aggregátumhoz"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
-msgid "Cancel"
-msgstr "Mégse"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php user_domains.php
-msgid "Clear"
-msgstr "Törlés"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Clear Filters"
-msgstr "Szűrők törlése"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' and the following Aggregate Graph(s) will be migrated to use the Aggregate Template that you choose below."
-msgstr "Kattintson a „Folytatás” gombra, és a következő aggregátum grafikon(ok) az alább kiválasztott aggregátum sablon használatára lesznek áttelepítve."
-
-#: aggregate_graphs.php graphs.php
-msgid "Click 'Continue' to add the selected Graphs to the Report below."
-msgstr "Kattintson a „Folytatás” gombra a kijelölt grafikonok alábbi jelentéshez adásához."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to associate the following Graph(s) with the Aggregate Graph."
-msgstr "Kattintson a „Folytatás” gombra a következő grafikon(ok) aggregátum grafikonhoz társításához."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to combine the following Aggregate Graph(s) into a single Aggregate Graph."
-msgstr "Kattintson a „Folytatás” gombra a következő aggregátum grafikon(ok) egyetlen aggregátum grafikonná egyesítéséhez."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to convert the following Aggregate Graph(s) into a normal Graph."
-msgstr "Kattintson a „Folytatás” gombra a következő aggregátum grafikon(ok) normál grafikonná alakításához."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
-msgstr "Kattintson a „Folytatás” gombra a következő aggregátum grafikon(ok) törléséhez."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to disassociate the following Graph(s) from the Aggregate."
-msgstr "Kattintson a „Folytatás” gombra a következő grafikon(ok) aggregátumtól történő leválasztásához."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
-msgstr "Kattintson a „Folytatás” gombra a következő aggregátum grafikon(ok) fa ága alá helyezéséhez."
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Continue"
-msgstr "Folytatás"
-
-#: aggregate_graphs.php
-msgid "Convert to Normal Graph"
-msgstr "Átalakítás normál grafikonná"
-
-#: aggregate_graphs.php
-msgid "Convert to normal Graph(s)"
-msgstr "Átalakítás normál grafikon(ok)ká"
-
-#: aggregate_graphs.php
-msgid "Create New Aggregate from Aggregates"
-msgstr "Új aggregátum létrehozása aggregátumokból"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Default"
-msgstr "Alapértelmezett"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Delete"
-msgstr "Törlés"
-
-#: aggregate_graphs.php graphs.php
-msgid "Delete Graph(s)"
-msgstr "Grafikon(ok) törlése"
-
-#: aggregate_graphs.php
-msgid "Destination Branch:"
-msgstr "Cél ág:"
-
-#: aggregate_graphs.php lib/html_reports.php
-msgid "Details"
-msgstr "Részletek"
-
-#: aggregate_graphs.php
-msgid "Dis-Associate Graph(s)"
-msgstr "Grafikon(ok) leválasztása"
-
-#: aggregate_graphs.php
-msgid "Disassociate with Aggregate"
-msgstr "Társítás megszüntetése aggregátumtól"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php
-msgid "Go"
-msgstr "Indítás"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Graph Configuration"
-msgstr "Grafikon konfigurációja"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Title"
-msgstr "Grafikon címe"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graphs"
-msgstr "Grafikonok"
-
-#: aggregate_graphs.php
-msgid "Hide Item Details"
-msgstr "Elemrészletek elrejtése"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php user_admin.php user_group_admin.php
-msgid "ID"
-msgstr "Azonosító"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, first create an Aggregate Template for the Graph Template '%s'."
-msgstr "Az alábbi aggregátum grafikonok sablonalapú aggregátumra történő áttelepítéséhez először hozzon létre egy aggregátum sablont a(z) „%s” grafikonsablonhoz."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
-msgstr "Az alábbi aggregátum grafikonok sablonalapú aggregátumra történő áttelepítéséhez csak egyetlen grafikonsablont használhatnak.  Nyomja meg a „Vissza” gombot, majd csak olyan aggregátum grafikonokat jelöljön ki, amelyek ugyanazt a grafikonsablont használják."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to use an Aggregate Template, one must already exist.  Please press 'Return' and then first create your Aggregate Template before retrying."
-msgstr "Az alábbi aggregátum grafikonok aggregátum sablon használatára történő áttelepítéséhez már léteznie kell egy sablonnak.  Nyomja meg a „Vissza” gombot, majd újrapróbálkozás előtt hozza létre az aggregátum sablont."
-
-#: aggregate_graphs.php
-msgid "Included in Aggregate"
-msgstr "Az aggregátumban szerepel"
-
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php
-msgid "Items"
-msgstr "Elemek"
-
-#: aggregate_graphs.php
-msgid "Matching Graphs"
-msgstr "Egyező grafikonok"
-
-#: aggregate_graphs.php
-msgid "Migrate Aggregate to use a Template"
-msgstr "Aggregátum áttelepítése sablon használatára"
-
-#: aggregate_graphs.php
-msgid "New Aggregate"
-msgstr "Új aggregátum"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
-msgid "No"
-msgstr "Nem"
-
-#: aggregate_graphs.php
-msgid "No Aggregate Graphs Found"
-msgstr "Nem található aggregátum grafikon"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php
-msgid "No Graphs Found"
-msgstr "Nem található grafikon"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php graph_templates_items.php graphs.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Nincs"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "Not Checked"
-msgstr "Nincs ellenőrizve"
-
-#: aggregate_graphs.php
-msgid "Part of Aggregate"
-msgstr "Az aggregátum része"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graph(s) on Tree"
-msgstr "Grafikon(ok) elhelyezése fán"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graphs on Report"
-msgstr "Grafikonok elhelyezése jelentésben"
-
-#: aggregate_graphs.php graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Elhelyezés fán (%s)"
-
-#: aggregate_graphs.php
-msgid "Please press 'Return' to continue."
-msgstr "A folytatáshoz nyomja meg a „Vissza” gombot."
-
-#: aggregate_graphs.php graphs.php
-msgid "Prefix Replacement Values"
-msgstr "Előtag-helyettesítő értékek"
-
-#: aggregate_graphs.php lib/html.php lib/html_reports.php
-msgid "Preview"
-msgstr "Előnézet"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Command:"
-msgstr "RRDtool parancs:"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Says:"
-msgstr "Az RRDtool üzenete:"
-
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
-msgid "Report Name"
-msgstr "Jelentés neve"
-
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php graphs.php
-#: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php templates/platform/permission_denied.html.twig
-msgid "Return"
-msgstr "Vissza"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Search"
-msgstr "Keresés"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Set/Refresh Filters"
-msgstr "Szűrők beállítása/frissítése"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-msgid "Show"
-msgstr "Megjelenítés"
-
-#: aggregate_graphs.php
-msgid "Show Item Details"
-msgstr "Elemrészletek megjelenítése"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/spikekill.php
-msgid "Size"
-msgstr "Méret"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Template"
-msgstr "Sablon"
-
-#: aggregate_graphs.php
-msgid "The Aggregate Template that this Aggregate Graph is based upon"
-msgstr "Az aggregátum sablon, amelyen ez az aggregátum grafikon alapul"
-
-#: aggregate_graphs.php
-msgid "The internal database identifier for this object"
-msgstr "Az objektum belső adatbázis-azonosítója"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs do not appear to have any matching Aggregate Templates."
-msgstr "A kijelölt aggregátum grafikonokhoz nem található egyező aggregátum sablon."
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs represent elements from more than one Graph Template."
-msgstr "A kijelölt aggregátum grafikonok egynél több grafikonsablonból származó elemeket tartalmaznak."
-
-#: aggregate_graphs.php
-msgid "The title for the Aggregate Graphs"
-msgstr "Az aggregátum grafikonok címe"
-
-#: aggregate_graphs.php
-msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
-msgstr "A kijelölt örökölt aggregátumokhoz jelenleg nincs aggregátum sablon megadva."
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/html_reports.php
-msgid "Timespan"
-msgstr "Időtartam"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Total"
-msgstr "Összesen"
-
-#: aggregate_graphs.php
-msgid "Turn Off Graph Debug Mode"
-msgstr "Grafikon hibakeresési mód kikapcsolása"
-
-#: aggregate_graphs.php
-msgid "Turn On Graph Debug Mode"
-msgstr "Grafikon hibakeresési mód bekapcsolása"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Yes"
-msgstr "Igen"
-
-#: aggregate_graphs.php graphs.php
-msgid "You currently have no reports defined."
-msgstr "Jelenleg nincs jelentés megadva."
-
-#: aggregate_graphs.php graphs.php
-msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
-msgstr "Ezeket a helyettesítő értékeket használhatja az aggregátum grafikon előtagjában"
-
-#: aggregate_graphs.php data_sources.php lib/html_reports.php user_admin.php
-#, php-format
-msgid "[edit: %s]"
-msgstr "[szerkesztés: %s]"
-
 #: auth_changepassword.php
 #, php-format
 msgid "Cannot be reused for %d password changes"
@@ -511,11 +84,11 @@ msgstr "Tartalmaznia kell kis- és nagybetűket is"
 msgid "New password"
 msgstr "Új jelszó"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "A jelszó túl rövid"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "A jelszó megfelel az előírásoknak"
 
@@ -523,11 +96,11 @@ msgstr "A jelszó megfelel az előírásoknak"
 msgid "Password requirements include:"
 msgstr "A jelszókövetelmények:"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "A jelszavak egyeznek"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "A jelszavak nem egyeznek"
 
@@ -539,8 +112,14 @@ msgstr "Kérjük, adja meg jelenlegi jelszavát és új<br>Kadupul jelszavát."
 msgid "Please enter your new Kadupul password."
 msgstr "Kérjük, adja meg új Kadupul jelszavát."
 
-#: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
+#: auth_changepassword.php include/auth.php lib/api_aggregate.php
+#: lib/html_form.php lib/html_reports.php
+#: templates/platform/permission_denied.html.twig
+msgid "Return"
+msgstr "Vissza"
+
+#: auth_changepassword.php lib/html_form.php lib/html_graph.php
+#: lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Mentés"
 
@@ -558,7 +137,7 @@ msgstr "Felhasználónév"
 msgid "Version %s | %s"
 msgstr "Verzió: %s | %s"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "Korábban megadott jelszó nem használható!"
 
@@ -609,7 +188,7 @@ msgstr "Maradjak bejelentkezve"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Helyi"
 
@@ -625,7 +204,7 @@ msgstr "Bejelentkezés a Kadupulba"
 msgid "Password"
 msgstr "Jelszó"
 
-#: auth_login.php user_admin.php user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Hitelesítési kör"
 
@@ -645,228 +224,165 @@ msgstr "A felhasználó hitelesítése megtörtént, de a sablonfiók le van til
 msgid "You do not have access to any area of Kadupul.  Contact your administrator."
 msgstr "Nincs hozzáférése a Kadupul egyetlen területéhez sem.  Forduljon a rendszergazdához."
 
-#: auth_profile.php include/global_form.php
-msgid "A more descriptive name for this user, that can include spaces or special characters."
-msgstr "A felhasználó leíróbb neve, amely tartalmazhat szóközöket vagy speciális karaktereket."
-
-#: auth_profile.php
-msgid "All your login sessions have been cleared."
-msgstr "Az összes bejelentkezési munkamenete törlésre került."
-
-#: auth_profile.php
-msgid "An Email Address you can be reached at."
-msgstr "Egy e-mail-cím, amelyen elérhető."
-
-#: auth_profile.php
-msgid "Clear Private Data"
-msgstr "Személyes adatok törlése"
-
-#: auth_profile.php
-msgid "Clear Private Data including Column sizing."
-msgstr "Személyes adatok törlése, az oszlopméretezéssel együtt."
-
-#: auth_profile.php
-msgid "Clear User Settings"
-msgstr "Felhasználói beállítások törlése"
-
-#: auth_profile.php
-msgid "Clear all your Login Session Tokens."
-msgstr "Az összes bejelentkezési munkamenet-token törlése."
-
-#: auth_profile.php include/global_form.php
-msgid "Email Address"
-msgstr "E-mail-cím"
-
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Full Name"
-msgstr "Teljes név"
-
-#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
-#: user_group_admin.php
+#: bin/legacy-account-profile.php include/global_settings.php lib/html.php
 msgid "General"
 msgstr "Általános"
 
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "Listanézet"
 
-#: auth_profile.php
-msgid "Logout Everywhere"
-msgstr "Kijelentkezés mindenhol"
-
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
 msgstr "Előnézeti nézet"
 
-#: auth_profile.php
-msgid "Private Data Cleared"
-msgstr "A személyes adatok törölve"
-
-#: auth_profile.php
-msgid "Reset"
-msgstr "Visszaállítás"
-
-#: auth_profile.php
-msgid "Return all User Settings to Default values."
-msgstr "Az összes felhasználói beállítás visszaállítása az alapértékekre."
-
-#: auth_profile.php include/global_form.php
-msgid "The login name for this user."
-msgstr "A felhasználó bejelentkezési neve."
-
-#: auth_profile.php include/global_arrays.php include/global_settings.php
-#: lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php
+#: include/global_settings.php lib/html.php
 msgid "Tree View"
 msgstr "Fanézet"
 
-#: auth_profile.php
-msgid "User Account Details"
-msgstr "Felhasználói fiók részletei"
-
-#: auth_profile.php include/global_form.php user_admin.php
-msgid "User Name"
-msgstr "Felhasználónév"
-
-#: auth_profile.php
-msgid "User Sessions Cleared"
-msgstr "A felhasználói munkamenetek törölve"
-
-#: auth_profile.php user_admin.php user_group_admin.php
-msgid "User Settings"
-msgstr "Felhasználói beállítások"
-
-#: auth_profile.php
-msgid "Your Private Data has been cleared."
-msgstr "A személyes adatai törlésre kerültek."
-
-#: automation_graph_rules.php
-msgid "An attempt was made to perform a SQL injection in Graph automation"
-msgstr "SQL-injektálási kísérlet történt a grafikon-automatizálásban"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Are You Sure?"
-msgstr "Biztos benne?"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Are you sure you want to delete the Rule '%s'?"
-msgstr "Biztosan törölni szeretné a(z) „%s” szabályt?"
+msgid "%d Minutes"
+msgstr "%d perc"
 
-#: automation_graph_rules.php graphs.php include/global_arrays.php
-#: include/global_form.php
-msgid "Data Query"
-msgstr "Adatlekérdezés"
-
-#: automation_graph_rules.php
-msgid "Device Selection Criteria"
-msgstr "Eszközkiválasztási feltételek"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Don't Show"
-msgstr "Ne jelenjen meg"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Edit Rule Settings"
-msgstr "Szabálybeállítások szerkesztése"
-
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enabled"
-msgstr "Engedélyezve"
-
-#: automation_graph_rules.php
-msgid "Graph Creation Criteria"
-msgstr "Grafikonlétrehozási feltételek"
-
-#: automation_graph_rules.php include/global_form.php
-msgid "Graph Type"
-msgstr "Grafikon típusa"
-
-#: automation_graph_rules.php
-msgid "Matching Devices."
-msgstr "Egyező eszközök."
-
-#: automation_graph_rules.php
-msgid "Matching Objects."
-msgstr "Egyező objektumok."
-
-#: automation_graph_rules.php
-msgid "Rule Details."
-msgstr "Szabály részletei."
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Rule Selection [edit: %s]"
-msgstr "Szabály kiválasztása [szerkesztés: %s]"
+msgid "%d Seconds"
+msgstr "%d másodperc"
 
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Rule not found."
-msgstr "A szabály nem található."
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
+msgid "1 Minute"
+msgstr "1 perc"
 
-#: automation_graph_rules.php
-msgid "This Graph Rule form has expired. Open the rule again and use its current form."
-msgstr "Ez a grafikonszabály-űrlap lejárt. Nyissa meg újra a szabályt, és használja annak aktuális űrlapját."
+#: bin/legacy-data-source-editor.php
+msgid "Damaged Data Source Name"
+msgstr "Sérült adatforrásnév"
 
-#: automation_tree_rules.php
-msgid "An attempt was made to perform a SQL injection in Tree automation"
-msgstr "SQL-injektálási kísérlet történt a fa-automatizálásban"
-
-#: automation_tree_rules.php
+#: bin/legacy-data-source-editor.php
 #, php-format
-msgid "Are you sure you want to DELETE the Rule '%s'?"
-msgstr "Biztosan TÖRÖLNI szeretné a(z) „%s” szabályt?"
+msgid "Data Sources [ %s ]"
+msgstr "Adatforrások [ %s ]"
 
-#: automation_tree_rules.php
-msgid "Created Trees"
-msgstr "Létrehozott fák"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ All Devices ]"
+msgstr "Adatforrások [ Minden eszköz ]"
 
-#: automation_tree_rules.php
-msgid "Eligible Objects"
-msgstr "Jogosult objektumok"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ Non Device Based ]"
+msgstr "Adatforrások [ Nem eszközalapú ]"
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Graph Grouping Style"
-msgstr "Grafikoncsoportosítási stílus"
+#: bin/legacy-data-source-editor.php
+msgid "Delete Graph Items referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php
-msgid "Invalid Field Name specified for Tree Rule Item."
-msgstr "Érvénytelen mezőnév lett megadva a faszabály-elemhez."
+#: bin/legacy-data-source-editor.php
+msgid "Delete all Graphs referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Leaf Item Type"
-msgstr "Levélelem típusa"
+#: bin/legacy-data-source-editor.php include/global_form.php
+msgid "External"
+msgstr "Külső"
 
-#: automation_tree_rules.php
-msgid "Object Selection Criteria"
-msgstr "Objektumkiválasztási feltételek"
+#: bin/legacy-data-source-editor.php
+msgid "Leave dependent Graphs untouched."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Optional: Sub-Tree Item"
-msgstr "Választható: részfa-elem"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Nincs"
 
-#: automation_tree_rules.php
-msgid "This Tree Rule form has expired. Open the rule again and use its current form."
-msgstr "Ez a faszabály-űrlap lejárt. Nyissa meg újra a szabályt, és használja annak aktuális űrlapját."
-
-#: automation_tree_rules.php include/global_arrays.php include/global_form.php
-msgid "Tree"
-msgstr "Fa"
-
-#: automation_tree_rules.php
-msgid "Tree Creation Criteria"
-msgstr "Famegalkotási feltételek"
-
-#: automation_tree_rules.php
-#, php-format
-msgid "Tree Rule Selection [edit: %s]"
-msgstr "Faszabály kiválasztása [szerkesztés: %s]"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
+msgid "Not Selected"
+msgstr "Nincs kiválasztva"
 
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Az eszközautomatizálási felületen keresztül, kézzel hozzáadva."
+
+#: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php
+msgid "All"
+msgstr "Összes"
+
+#: bin/legacy-graph-create.php include/global_settings.php
+msgid "Graph Template Based"
+msgstr "Grafikonsablon-alapú"
+
+#: bin/legacy-graph-create.php
+msgid "New Graphs for None Host Type"
+msgstr "Új grafikonok eszköztípus nélkül"
+
+#: bin/legacy-graph-create.php
+#, php-format
+msgid "New Graphs for [ %s ] (%s %s)"
+msgstr "Új grafikonok ehhez: [ %s ] (%s %s)"
+
+#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
+#: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
+msgid "Any"
+msgstr "Bármely"
+
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "Sérült grafikon"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php
+msgid "Data Query"
+msgstr "Adatlekérdezés"
+
+#: bin/legacy-graph-editor.php
+msgid "Delete Data Sources referenced only by these Graphs."
+msgstr ""
+
+#: bin/legacy-graph-editor.php
+#, php-format
+msgid "Graph Management [ %s ]"
+msgstr "Grafikonkezelés [ %s ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ All Devices ]"
+msgstr "Grafikonkezelés [ Minden eszköz ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
+msgstr "Grafikonkezelés [ Egyéni grafikonlista alkalmazva - törlés a visszaállításhoz ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Non Device Based ]"
+msgstr "Grafikonkezelés [ Nem eszközalapú ]"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php
+msgid "Graph Template"
+msgstr "Grafikonsablon"
+
+#: bin/legacy-graph-editor.php
+msgid "Leave referenced Data Sources untouched."
+msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "Nem található"
+
+#: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
+#: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
+msgid "Not Templated"
+msgstr "Nem sablonozott"
+
+#: bin/legacy-graph-editor.php
+msgid "[Root]"
+msgstr ""
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -1027,6 +543,57 @@ msgstr "Több adatgyűjtő működtetésekor a Kadupul megpróbálja fenntartani
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Amikor adatforrásokat töröl a Kadupulból, a hozzájuk tartozó RRDfile fájlok nem törlődnek automatikusan.  Ezzel a segédprogrammal elősegítheti ezeknek a régi fájloknak az eltávolítását."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "Alsó konzol"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "Konzol"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Külső hivatkozások engedélyei"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Külső hivatkozások"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "Megadva"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Tag"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Korlátozva"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "Felső konzol"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "Felső lap"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Ismeretlen"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1319,531 +886,6 @@ msgstr "Az engedélyezési lista ellenőrzése sikertelen.  A javításhoz futta
 msgid "White List Verification Succeeded."
 msgstr "Az engedélyezési lista ellenőrzése sikeres."
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d perc"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d másodperc"
-
-#: data_sources.php
-msgid "(From Data Template)"
-msgstr "(Adatsablonból)"
-
-#: data_sources.php
-#, php-format
-msgid "(From Device: %s)"
-msgstr "(Eszközből: %s)"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-msgid "1 Minute"
-msgstr "1 perc"
-
-#: data_sources.php data_templates.php
-msgid "Active"
-msgstr "Aktív"
-
-#: data_sources.php include/global_arrays.php
-msgid "Aggregates"
-msgstr "Aggregátumok"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php
-msgid "All"
-msgstr "Összes"
-
-#: data_sources.php
-msgid "Bad Indexes"
-msgstr "Hibás indexek"
-
-#: data_sources.php graphs.php
-msgid "Change Device"
-msgstr "Eszköz módosítása"
-
-#: data_sources.php
-msgid "Choose a new Device for this Data Source and click 'Continue'."
-msgid_plural "Choose a new Device for these Data Sources and click 'Continue'"
-msgstr[0] "Válasszon új eszközt ehhez az adatforráshoz, és kattintson a „Folytatás” gombra."
-msgstr[1] "Válasszon új eszközt ezekhez az adatforrásokhoz, és kattintson a „Folytatás” gombra"
-
-#: data_sources.php
-msgid "Choose the Device that this Data Source belongs to."
-msgstr "Válassza ki azt az eszközt, amelyhez ez az adatforrás tartozik."
-
-#: data_sources.php
-msgid "Click 'Continue' to delete the following Data Source"
-msgid_plural "Click 'Continue' to delete the following Data Sources"
-msgstr[0] "Kattintson a „Folytatás” gombra a következő adatforrás törléséhez"
-msgstr[1] "Kattintson a „Folytatás” gombra a következő adatforrások törléséhez"
-
-#: data_sources.php
-msgid "Click 'Continue' to disable the following Data Source."
-msgid_plural "Click 'Continue' to disable all following Data Sources."
-msgstr[0] "Kattintson a „Folytatás” gombra a következő adatforrás letiltásához."
-msgstr[1] "Kattintson a „Folytatás” gombra az összes alábbi adatforrás letiltásához."
-
-#: data_sources.php
-msgid "Click 'Continue' to enable the following Data Source."
-msgid_plural "Click 'Continue' to enable all following Data Sources."
-msgstr[0] "Kattintson a „Folytatás” gombra a következő adatforrás engedélyezéséhez."
-msgstr[1] "Kattintson a „Folytatás” gombra az összes alábbi adatforrás engedélyezéséhez."
-
-#: data_sources.php
-msgid "Click 'Continue' to re-apply the suggested name to the following Data Source."
-msgid_plural "Click 'Continue' to re-apply the suggested names to all following Data Sources."
-msgstr[0] "Kattintson a „Folytatás” gombra a javasolt név újraalkalmazásához a következő adatforráson."
-msgstr[1] "Kattintson a „Folytatás” gombra a javasolt nevek újraalkalmazásához az összes alábbi adatforráson."
-
-#: data_sources.php
-msgid "Custom Data"
-msgstr "Egyéni adatok"
-
-#: data_sources.php data_templates.php
-#, php-format
-msgid "Custom Data [data input: %s]"
-msgstr "Egyéni adatok [adatbevitel: %s]"
-
-#: data_sources.php
-msgid "Damaged Data Source Name"
-msgstr "Sérült adatforrásnév"
-
-#: data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "Adatforrás"
-
-#: data_sources.php
-msgid "Data Source Debug"
-msgstr "Adatforrás hibakeresése"
-
-#: data_sources.php
-msgid "Data Source Fields"
-msgstr "Adatforrás-mezők"
-
-#: data_sources.php
-#, php-format
-msgid "Data Source Item %s"
-msgstr "Adatforrás-elem %s"
-
-#: data_sources.php
-msgid "Data Source Item Fields"
-msgstr "Adatforrás-elemmezők"
-
-#: data_sources.php
-msgid "Data Source Name"
-msgstr "Adatforrás neve"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php
-msgid "Data Sources"
-msgstr "Adatforrások"
-
-#: data_sources.php
-#, php-format
-msgid "Data Sources [ %s ]"
-msgstr "Adatforrások [ %s ]"
-
-#: data_sources.php
-msgid "Data Sources [ All Devices ]"
-msgstr "Adatforrások [ Minden eszköz ]"
-
-#: data_sources.php
-msgid "Data Sources [ Non Device Based ]"
-msgstr "Adatforrások [ Nem eszközalapú ]"
-
-#: data_sources.php
-#, php-format
-msgid "Data Template Selection [edit: %s]"
-msgstr "Adatsablon kiválasztása [szerkesztés: %s]"
-
-#: data_sources.php
-msgid "Data Template Selection [new]"
-msgstr "Adatsablon kiválasztása [új]"
-
-#: data_sources.php data_templates.php
-msgid "Deletable"
-msgstr "Törölhető"
-
-#: data_sources.php
-msgid "Delete Data Source"
-msgid_plural "Delete Data Sources"
-msgstr[0] "Adatforrás törlése"
-msgstr[1] "Adatforrások törlése"
-
-#: data_sources.php
-msgid "Delete all <strong>Graph Items</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graph Items</strong> that reference these Data Sources."
-msgstr[0] "Az adatforrásra hivatkozó összes <strong>grafikonelem</strong> törlése."
-msgstr[1] "Az ezekre az adatforrásokra hivatkozó összes <strong>grafikonelem</strong> törlése."
-
-#: data_sources.php
-msgid "Delete all <strong>Graphs</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sources."
-msgstr[0] "Az adatforrásra hivatkozó összes <strong>grafikon</strong> törlése."
-msgstr[1] "Az ezekre az adatforrásokra hivatkozó összes <strong>grafikon</strong> törlése."
-
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-msgid "Device"
-msgstr "Eszköz"
-
-#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "Letiltás"
-
-#: data_sources.php
-msgid "Disable Data Source"
-msgid_plural "Disable Data Sources"
-msgstr[0] "Adatforrás letiltása"
-msgstr[1] "Adatforrások letiltása"
-
-#: data_sources.php
-msgid "Disable Data Source."
-msgstr "Adatforrás letiltása."
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disabled"
-msgstr "Letiltva"
-
-#: data_sources.php
-msgid "Edit Data Template."
-msgstr "Adatsablon szerkesztése."
-
-#: data_sources.php graphs.php
-msgid "Edit Device."
-msgstr "Eszköz szerkesztése."
-
-#: data_sources.php
-#, php-format
-msgid "Edit Graph: '%s'."
-msgstr "Grafikon szerkesztése: „%s”."
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "Engedélyezés"
-
-#: data_sources.php
-msgid "Enable Data Source"
-msgid_plural "Enable Data Sources"
-msgstr[0] "Adatforrás engedélyezése"
-msgstr[1] "Adatforrások engedélyezése"
-
-#: data_sources.php
-msgid "Enable Data Source."
-msgstr "Adatforrás engedélyezése."
-
-#: data_sources.php data_templates.php include/global_form.php
-msgid "External"
-msgstr "Külső"
-
-#: data_sources.php
-msgid "If this Data Source is no longer in use by Graphs, it can be Deleted."
-msgstr "Ha ezt az adatforrást már egyetlen grafikon sem használja, törölhető."
-
-#: data_sources.php
-msgid "Leave the <strong>Graph</strong> untouched."
-msgid_plural "Leave all <strong>Graphs</strong> untouched."
-msgstr[0] "A <strong>grafikon</strong> érintetlenül hagyása."
-msgstr[1] "Az összes <strong>grafikon</strong> érintetlenül hagyása."
-
-#: data_sources.php data_templates.php lib/import.php
-msgid "New"
-msgstr "Új"
-
-#: data_sources.php
-msgid "New Device:"
-msgstr "Új eszköz:"
-
-#: data_sources.php
-msgid "No Aggregates"
-msgstr "Nincs aggregátum"
-
-#: data_sources.php
-msgid "No Data Sources Found"
-msgstr "Nem található adatforrás"
-
-#: data_sources.php
-msgid "No Graphs"
-msgstr "Nincs grafikon"
-
-#: data_sources.php data_templates.php
-msgid "No Input Fields for the Selected Data Input Source"
-msgstr "A kiválasztott adatbeviteli forráshoz nincsenek beviteli mezők"
-
-#: data_sources.php graphs.php
-msgid "Note that this query may take some time to run."
-msgstr "Vegye figyelembe, hogy ennek a lekérdezésnek a futtatása hosszabb ideig tarthat."
-
-#: data_sources.php
-msgid "Nothing Entered"
-msgstr "Nincs megadva semmi"
-
-#: data_sources.php graphs.php
-msgid "Orphaned"
-msgstr "Árva"
-
-#: data_sources.php include/global_settings.php
-msgid "Poller Interval"
-msgstr "Poller-intervallum"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Profil"
-
-#: data_sources.php
-msgid "RRDtool Tune Info"
-msgstr "RRDtool hangolási információk"
-
-#: data_sources.php graphs.php
-msgid "Reapply Suggested Names"
-msgstr "Javasolt nevek újraalkalmazása"
-
-#: data_sources.php
-msgid "Reapply Suggested Naming to Data Source"
-msgid_plural "Reapply Suggested Naming to Data Sources"
-msgstr[0] "Javasolt elnevezés újraalkalmazása az adatforráson"
-msgstr[1] "Javasolt elnevezés újraalkalmazása az adatforrásokon"
-
-#: data_sources.php
-msgid "Selected Data Template"
-msgstr "Kiválasztott adatsablon"
-
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-msgid "Status"
-msgstr "Állapot"
-
-#: data_sources.php
-msgid "Supplemental Data Template Data"
-msgstr "Kiegészítő adatsablon-adatok"
-
-#: data_sources.php user_admin.php user_group_admin.php
-msgid "Template Name"
-msgstr "Sablon neve"
-
-#: data_sources.php
-msgid "The Data Template that this Data Source was based upon."
-msgstr "Az az adatsablon, amelyen ez az adatforrás alapult."
-
-#: data_sources.php
-msgid "The following graph is using these data sources:"
-msgid_plural "The following graphs are using these data sources:"
-msgstr[0] "A következő grafikon használja ezeket az adatforrásokat:"
-msgstr[1] "A következő grafikonok használják ezeket az adatforrásokat:"
-
-#: data_sources.php
-msgid "The frequency that data is collected for this Data Source."
-msgstr "Az adatforrás adatgyűjtésének gyakorisága."
-
-#: data_sources.php
-msgid "The internal database ID for this Data Source. Useful when performing automation or debugging."
-msgstr "Az adatforrás belső adatbázis-azonosítója. Automatizáláskor vagy hibakeresésnél hasznos."
-
-#: data_sources.php
-msgid "The name given to this data template.  Please note that you may only change Graph Templates to a 100%$ compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "Az adatsablon neve.  Felhívjuk figyelmét, hogy a grafikonsablonok csak 100%$-ban kompatibilis grafikonsablonra módosíthatók, vagyis olyanra, amely azonos adatforrásokat tartalmaz."
-
-#: data_sources.php
-msgid "The name of this Data Source. Generally programmatically generated from the Data Template definition."
-msgstr "Az adatforrás neve. Általában programozottan jön létre az adatsablon definíciójából."
-
-#: data_sources.php
-msgid "The number of Graphs and Aggregate Graphs that are using the Data Source."
-msgstr "Az adatforrást használó grafikonok és aggregátum grafikonok száma."
-
-#: data_sources.php
-msgid "Turn Off Data Source Debug Mode."
-msgstr "Adatforrás hibakeresési mód kikapcsolása."
-
-#: data_sources.php
-msgid "Turn Off Data Source Info Mode."
-msgstr "Adatforrás információs mód kikapcsolása."
-
-#: data_sources.php
-msgid "Turn On Data Source Debug Mode."
-msgstr "Adatforrás hibakeresési mód bekapcsolása."
-
-#: data_sources.php
-msgid "Turn On Data Source Info Mode."
-msgstr "Adatforrás információs mód bekapcsolása."
-
-#: data_sources.php
-msgid "Whether or not data will be collected for this Data Source. Controlled at the Data Template level."
-msgstr "Gyűjtünk-e adatokat ehhez az adatforráshoz. Az adatsablon szintjén szabályozható."
-
-#: data_templates.php
-msgid "After you uncheck this checkbox and then Save the Data Template, any existing Data Sources based on this Data Template will lose their Custom Data.  This can result in broken Data Collection and Graphs"
-msgstr "Ha törli ennek a jelölőnégyzetnek a jelölését, majd menti az adatsablont, az ezen az adatsablonon alapuló meglévő adatforrások elveszítik egyéni adataikat.  Ez az adatgyűjtés és a grafikonok meghibásodásához vezethet"
-
-#: data_templates.php
-msgid "Change Data Source Profile"
-msgstr "Adatforrásprofil módosítása"
-
-#: data_templates.php
-msgid "Change Profile"
-msgstr "Profil módosítása"
-
-#: data_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Data Source creation."
-msgstr "Jelölje be ezt a jelölőnégyzetet, ha engedélyezni szeretné a felhasználónak a jobb oldali érték felülbírálását az adatforrás létrehozásakor."
-
-#: data_templates.php
-msgid "Click 'Continue' to change the default Data Source Profile for the following Data Template(s)."
-msgstr "Kattintson a „Folytatás” gombra a következő adatsablon(ok) alapértelmezett adatforrásprofiljának módosításához."
-
-#: data_templates.php
-msgid "Click 'Continue' to delete the following Data Template(s).  Any data sources attached to these templates will become individual Data Source(s) and all Templating benefits will be removed."
-msgstr "Kattintson a „Folytatás” gombra a következő adatsablon(ok) törléséhez.  A sablonokhoz csatolt adatforrások önálló adatforrásokká válnak, és minden sablonozási előny megszűnik."
-
-#: data_templates.php
-msgid "Click 'Continue' to duplicate the following Data Template(s). You can optionally change the title format for the new Data Template(s)."
-msgstr "Kattintson a „Folytatás” gombra a következő adatsablon(ok) megkettőzéséhez. Opcionálisan módosíthatja az új adatsablon(ok) címformátumát."
-
-#: data_templates.php
-msgid "Custom Data Warning Message"
-msgstr "Egyéni adatok figyelmeztető üzenete"
-
-#: data_templates.php
-#, php-format
-msgid "Data Source Item [%s]"
-msgstr "Adatforrás-elem [%s]"
-
-#: data_templates.php
-msgid "Data Sources Using"
-msgstr "Használó adatforrások"
-
-#: data_templates.php
-msgid "Data Sources based on Inactive Data Templates will not be updated when the poller runs."
-msgstr "A nem aktív adatsablonokon alapuló adatforrások nem frissülnek a poller futásakor."
-
-#: data_templates.php
-msgid "Data Template Name"
-msgstr "Adatsablon neve"
-
-#: data_templates.php include/global_arrays.php
-msgid "Data Templates"
-msgstr "Adatsablonok"
-
-#: data_templates.php
-#, php-format
-msgid "Data Templates [edit: %s]"
-msgstr "Adatsablonok [szerkesztés: %s]"
-
-#: data_templates.php
-msgid "Data Templates [new]"
-msgstr "Adatsablonok [új]"
-
-#: data_templates.php
-msgid "Data Templates in use cannot be modified"
-msgstr "A használatban lévő adatsablonok nem módosíthatók"
-
-#: data_templates.php
-msgid "Data Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Data Source."
-msgstr "A használatban lévő adatsablonok nem törölhetők.  Használatban lévőnek számít az az adatsablon, amelyre egy adatforrás hivatkozik."
-
-#: data_templates.php
-msgid "Delete Data Template(s)"
-msgstr "Adatsablon(ok) törlése"
-
-#: data_templates.php graphs.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Megkettőzés"
-
-#: data_templates.php
-msgid "Duplicate Data Template(s)"
-msgstr "Adatsablon(ok) megkettőzése"
-
-#: data_templates.php
-msgid "Edit Data Input Method."
-msgstr "Adatbeviteli módszer szerkesztése."
-
-#: data_templates.php
-#, php-format
-msgid "Field \"%s\" is missing an Output Field"
-msgstr "A(z) „%s” mezőhöz hiányzik a kimeneti mező"
-
-#: data_templates.php
-msgid "Has Data Sources"
-msgstr "Van adatforrása"
-
-#: data_templates.php
-msgid "Input Method"
-msgstr "Beviteli módszer"
-
-#: data_templates.php
-msgid "NOTE: This change only will affect future Data Sources and does not alter existing Data Sources."
-msgstr "MEGJEGYZÉS: Ez a módosítás csak a jövőbeli adatforrásokat érinti, a meglévőket nem változtatja."
-
-#: data_templates.php
-msgid "New Data Source Profile"
-msgstr "Új adatforrásprofil"
-
-#: data_templates.php
-msgid "No Data Templates Found"
-msgstr "Nem található adatsablon"
-
-#: data_templates.php
-msgid "Profile Name"
-msgstr "Profil neve"
-
-#: data_templates.php
-msgid "The default Data Source Profile for this Data Template."
-msgstr "Az adatsablon alapértelmezett adatforrásprofilja."
-
-#: data_templates.php
-msgid "The internal database ID for this Data Template.  Useful when performing automation or debugging."
-msgstr "Az adatsablon belső adatbázis-azonosítója.  Automatizáláskor vagy hibakeresésnél hasznos."
-
-#: data_templates.php
-msgid "The method that is used to place Data into the Data Source RRDfile."
-msgstr "Az adatok adatforrás RRDfile-jába helyezésére használt módszer."
-
-#: data_templates.php
-msgid "The name of this Data Template."
-msgstr "Az adatsablon neve."
-
-#: data_templates.php
-msgid "The number of Data Sources using this Data Template."
-msgstr "Az adatsablont használó adatforrások száma."
-
-#: data_templates.php
-msgid "This field is always templated."
-msgstr "Ez a mező mindig sablonozott."
-
-#: data_templates.php
-msgid "This value is disabled due to it being derived from the Device and read only."
-msgstr "Ez az érték le van tiltva, mert az eszközből származik, és csak olvasható."
-
-#: data_templates.php
-msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
-msgstr "Ez az érték le van tiltva, mert vagy az eszközből származik, vagy egy speciális adatlekérdezési objektumból, amely a kritikus adatlekérdezési társításokat tartja nyilván."
-
-#: data_templates.php
-msgid "Title Format:"
-msgstr "Címformátum:"
-
-#: data_templates.php
-msgid "Value will be derived from the Device if this field is left empty."
-msgstr "Az érték az eszközből származik, ha ez a mező üresen marad."
-
-#: data_templates.php
-msgid "WARNING: Data Loss can Occur"
-msgstr "FIGYELMEZTETÉS: Adatvesztés léphet fel"
-
-#: data_templates.php
-msgid "template_title"
-msgstr "template_title"
-
 #: graph.php
 msgid "CSV Export"
 msgstr "CSV-exportálás"
@@ -1877,8 +919,20 @@ msgid "Graph Utility View"
 msgstr "Grafikon-segédeszköznézet"
 
 #: graph.php
+msgid "Not Checked"
+msgstr "Nincs ellenőrizve"
+
+#: graph.php
+msgid "RRDtool Command:"
+msgstr "RRDtool parancs:"
+
+#: graph.php
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool grafikonszintaxis"
+
+#: graph.php
+msgid "RRDtool Says:"
+msgstr "Az RRDtool üzenete:"
 
 #: graph.php
 msgid "The Graph you requested does not exist."
@@ -1905,18 +959,26 @@ msgstr " másodperc van hátra."
 msgid "%d seconds left."
 msgstr "%d másodperc van hátra."
 
+#: graph_realtime.php lib/html_graph.php
+msgid "Interval"
+msgstr "Időköz"
+
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul valós idejű grafikonozás"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig tree.php
+#: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr "Hozzáférés megtagadva"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
 msgstr "A valós idejű működést a rendszergazda letiltotta."
+
+#: graph_realtime.php graph_view.php lib/spikekill.php
+msgid "Size"
+msgstr "Méret"
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
@@ -1934,6 +996,10 @@ msgstr "A Kadupul poller még nem futott."
 msgid "Thumbnails"
 msgstr "Miniatűrök"
 
+#: graph_realtime.php graph_view.php lib/html_reports.php
+msgid "Timespan"
+msgstr "Időtartam"
+
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Átl:"
@@ -1941,15 +1007,6 @@ msgstr "Átl:"
 #: graph_templates_items.php graphs_items.php
 msgid "Cur:"
 msgstr "Akt:"
-
-#: graph_templates_items.php
-msgid "Data Template Filter"
-msgstr "Adatsablon-szűrő"
-
-#: graph_templates_items.php
-#, php-format
-msgid "Graph Template Items [edit graph: %s]"
-msgstr "Grafikonsablon-elemek [grafikon szerkesztése: %s]"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Max:"
@@ -1959,14 +1016,6 @@ msgstr "Max:"
 msgid "Min:"
 msgstr "Min:"
 
-#: graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates_items.php
-msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
-msgstr "Ez a szűrő korlátozza az adatforrás-legördülő listában látható adatforrásokat."
-
 #: graph_view.php
 msgid "Add Selected Graphs to Report"
 msgstr "Kijelölt grafikonok hozzáadása a jelentéshez"
@@ -1975,16 +1024,50 @@ msgstr "Kijelölt grafikonok hozzáadása a jelentéshez"
 msgid "Add to a Report"
 msgstr "Hozzáadás jelentéshez"
 
+#: graph_view.php
+msgid "Align"
+msgstr "Igazítás"
+
 #: graph_view.php lib/html.php lib/html_graph.php lib/html_tree.php
 msgid "All Graphs & Templates"
 msgstr "Minden grafikon és sablon"
+
+#: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php
+msgid "Cancel"
+msgstr "Mégse"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Clear"
+msgstr "Törlés"
+
+#: graph_view.php lib/html_graph.php lib/html_tree.php
+msgid "Clear Filters"
+msgstr "Szűrők törlése"
+
+#: graph_view.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
+msgid "Default"
+msgstr "Alapértelmezett"
+
+#: graph_view.php include/global_arrays.php lib/api_automation.php
+#: lib/functions.php lib/html.php lib/html_reports.php
+msgid "Device"
+msgstr "Eszköz"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Go"
+msgstr "Indítás"
 
 #: graph_view.php
 msgid "Graph List View Filters"
 msgstr "Grafikon-listanézeti szűrők"
 
-#: graph_view.php graphs.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: graph_view.php include/global_form.php lib/html_reports.php
 msgid "Graph Name"
 msgstr "Grafikon neve"
 
@@ -1992,10 +1075,10 @@ msgstr "Grafikon neve"
 msgid "Graph Preview Filters"
 msgstr "Grafikon-előnézeti szűrők"
 
-#: graph_view.php include/global_arrays.php lib/graphs.php lib/html.php
+#: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php
-msgid "Not Templated"
-msgstr "Nem sablonozott"
+msgid "Graphs"
+msgstr "Grafikonok"
 
 #: graph_view.php lib/html.php
 msgid "Ok"
@@ -2009,23 +1092,42 @@ msgstr "Előnézeti mód"
 msgid "Report"
 msgstr "Jelentés"
 
+#: graph_view.php lib/html_reports.php
+msgid "Report Name"
+msgstr "Jelentés neve"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Search"
+msgstr "Keresés"
+
 #: graph_view.php
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Válassza ki azt a jelentést, amelyhez a kijelölt grafikonokat hozzá kívánja adni."
 
-#: graph_view.php graphs.php
+#: graph_view.php lib/html_graph.php
+msgid "Set/Refresh Filters"
+msgstr "Szűrők beállítása/frissítése"
+
+#: graph_view.php
 msgid "Source Name"
 msgstr "Forrás neve"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "Source Type"
 msgstr "Forrás típusa"
 
-#: graph_view.php graphs.php
+#: graph_view.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+msgid "Template"
+msgstr "Sablon"
+
+#: graph_view.php
 msgid "The Graph Template or Data Query that this Graph was based upon."
 msgstr "Az a grafikonsablon vagy adatlekérdezés, amelyen ez a grafikon alapult."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The Title of this Graph.  Generally programmatically generated from the Graph Template definition or Suggested Naming rules.  The max length of the Title is controlled under Settings->Visual."
 msgstr "A grafikon címe.  Általában programozottan jön létre a grafikonsablon definíciójából vagy a javasolt elnevezési szabályokból.  A cím maximális hosszát a Beállítások->Megjelenés szabályozza."
 
@@ -2033,11 +1135,11 @@ msgstr "A grafikon címe.  Általában programozottan jön létre a grafikonsabl
 msgid "The device for this Graph."
 msgstr "A grafikon eszköze."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The size of this Graph when not in Preview mode."
 msgstr "A grafikon mérete, ha nem előnézeti módban van."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The underlying source that this Graph was based upon."
 msgstr "Az alapul szolgáló forrás, amelyen ez a grafikon alapult."
 
@@ -2120,418 +1222,6 @@ msgstr "Sorok összesen"
 #: graph_xport.php
 msgid "Vertical Label"
 msgstr "Függőleges címke"
-
-#: graphs.php
-msgid "<graph_title> (1)"
-msgstr "<graph_title> (1)"
-
-#: graphs.php
-msgid "<graph_title> Template"
-msgstr "<graph_title> sablon"
-
-#: graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "A grafikonelem-bemenet érvénytelen értéket tartalmaz."
-
-#: graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "Az aggregátum grafikon létrehozását nem sikerült megerősíteni. Újrapróbálkozás előtt ellenőrizze a grafikonbeállításokat."
-
-#: graphs.php
-msgid "Apply Automation Rules"
-msgstr "Automatizálási szabályok alkalmazása"
-
-#: graphs.php include/global_arrays.php
-msgid "Change Graph Template"
-msgstr "Grafikonsablon módosítása"
-
-#: graphs.php
-msgid "Change Graph(s) Associated Device"
-msgstr "Grafikon(ok) társított eszközének módosítása"
-
-#: graphs.php
-msgid "Choose a Graph Template and click 'Continue' to change the Graph Template for the following Graph(s). Please note that only compatible Graph Templates will be displayed.  Compatible is identified by those having identical Data Sources."
-msgstr "Válasszon egy grafikonsablont, és kattintson a „Folytatás” gombra a következő grafikon(ok) grafikonsablonjának módosításához. Vegye figyelembe, hogy csak a kompatibilis grafikonsablonok jelennek meg.  Kompatibilisnek azok számítanak, amelyek azonos adatforrásokkal rendelkeznek."
-
-#: graphs.php
-#, php-format
-msgid "Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "Válasszon grafikonsablont, amelyet alkalmazni kíván erre a grafikonra. Felhívjuk figyelmét, hogy a grafikonsablonok csak 100%%-ban kompatibilis grafikonsablonra módosíthatók, vagyis olyanra, amely azonos adatforrásokat tartalmaz."
-
-#: graphs.php
-msgid "Choose a new Device for these Graph(s) and click 'Continue'."
-msgstr "Válasszon új eszközt ezekhez a grafikonokhoz, és kattintson a „Folytatás” gombra."
-
-#: graphs.php
-msgid "Choose the Device that this Graph belongs to."
-msgstr "Válassza ki azt az eszközt, amelyhez ez a grafikon tartozik."
-
-#: graphs.php
-msgid "Click 'Continue' to apply Automation Rules to the following Graphs."
-msgstr "Kattintson a „Folytatás” gombra az automatizálási szabályok alkalmazásához a következő grafikonokon."
-
-#: graphs.php
-msgid "Click 'Continue' to convert the following Graph(s) into Graph Template(s).  You can optionally change the title format for the new Graph Template(s)."
-msgstr "Kattintson a „Folytatás” gombra a következő grafikon(ok) grafikonsablon(ok)ká alakításához.  Opcionálisan módosíthatja az új grafikonsablon(ok) címformátumát."
-
-#: graphs.php
-msgid "Click 'Continue' to create an Aggregate Graph from the selected Graph(s)."
-msgstr "Kattintson a „Folytatás” gombra aggregátum grafikon létrehozásához a kijelölt grafikon(ok)ból."
-
-#: graphs.php
-msgid "Click 'Continue' to delete the following Graph(s).  Note that if you choose to Delete Data Sources, only those Data Sources not in use elsewhere will also be Deleted."
-msgstr "Kattintson a „Folytatás” gombra a következő grafikon(ok) törléséhez.  Vegye figyelembe, hogy ha az adatforrások törlését választja, csak azok az adatforrások törlődnek, amelyeket máshol nem használnak."
-
-#: graphs.php
-msgid "Click 'Continue' to duplicate the following Graph(s). You can optionally change the title format for the new Graph(s)."
-msgstr "Kattintson a „Folytatás” gombra a következő grafikon(ok) megkettőzéséhez. Opcionálisan módosíthatja az új grafikon(ok) címformátumát."
-
-#: graphs.php
-msgid "Click 'Continue' to place the following Graph(s) under the Tree Branch selected below."
-msgstr "Kattintson a „Folytatás” gombra a következő grafikon(ok) alább kiválasztott fa ág alá helyezéséhez."
-
-#: graphs.php
-msgid "Click 'Continue' to re-apply suggested naming to the following Graph(s)."
-msgstr "Kattintson a „Folytatás” gombra a javasolt elnevezés újraalkalmazásához a következő grafikon(ok)on."
-
-#: graphs.php
-msgid "Convert to Graph Template"
-msgstr "Átalakítás grafikonsablonná"
-
-#: graphs.php
-msgid "Create Aggregate Graph"
-msgstr "Aggregátum grafikon létrehozása"
-
-#: graphs.php
-msgid "Create Aggregate from Template"
-msgstr "Aggregátum létrehozása sablonból"
-
-#: graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "Létrehozott grafikon: %s"
-
-#: graphs.php
-msgid "Delete all Data Source(s) referenced by these Graph(s) that are not in use elsewhere."
-msgstr "Az ezekre a grafikonokra hivatkozó, máshol nem használt összes adatforrás törlése."
-
-#: graphs.php
-msgid "Destination Branch"
-msgstr "Cél ág"
-
-#: graphs.php
-msgid "Duplicate Graph(s)"
-msgstr "Grafikon(ok) megkettőzése"
-
-#: graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "HIBA: Nincs társított adatforrás. Ellenőrizze a sablont"
-
-#: graphs.php
-#, php-format
-msgid "Edit Data Source: '%s'."
-msgstr "Adatforrás szerkesztése: „%s”."
-
-#: graphs.php
-msgid "Edit Graph Template."
-msgstr "Grafikonsablon szerkesztése."
-
-#: graphs.php
-msgid "Empty Graph"
-msgstr "Üres grafikon"
-
-#: graphs.php
-msgid "Graph Fields"
-msgstr "Grafikonmezők"
-
-#: graphs.php
-msgid "Graph Item Fields"
-msgstr "Grafikonelem-mezők"
-
-#: graphs.php
-#, php-format
-msgid "Graph Items [edit: %s]"
-msgstr "Grafikonelemek [szerkesztés: %s]"
-
-#: graphs.php
-msgid "Graph Items [new]"
-msgstr "Grafikonelemek [új]"
-
-#: graphs.php
-#, php-format
-msgid "Graph Management [ %s ]"
-msgstr "Grafikonkezelés [ %s ]"
-
-#: graphs.php
-msgid "Graph Management [ All Devices ]"
-msgstr "Grafikonkezelés [ Minden eszköz ]"
-
-#: graphs.php
-msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr "Grafikonkezelés [ Egyéni grafikonlista alkalmazva - törlés a visszaállításhoz ]"
-
-#: graphs.php
-msgid "Graph Management [ Non Device Based ]"
-msgstr "Grafikonkezelés [ Nem eszközalapú ]"
-
-#: graphs.php
-msgid "Graph Source"
-msgstr "Grafikon forrása"
-
-#: graphs.php include/global_arrays.php include/global_form.php
-#: lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Grafikonsablon"
-
-#: graphs.php
-#, php-format
-msgid "Graph [edit: %s]"
-msgstr "Grafikon [szerkesztés: %s]"
-
-#: graphs.php
-msgid "Graph [new]"
-msgstr "Grafikon [új]"
-
-#: graphs.php
-msgid "Graph access denied"
-msgstr "A grafikon elérése megtagadva"
-
-#: graphs.php
-msgid "Leave the Data Source(s) untouched."
-msgstr "Az adatforrás(ok) érintetlenül hagyása."
-
-#: graphs.php
-msgid "Lock Graph."
-msgstr "Grafikon zárolása."
-
-#: graphs.php include/global_arrays.php
-msgid "New Device"
-msgstr "Új eszköz"
-
-#: graphs.php graphs_new.php
-msgid "New Graph Template"
-msgstr "Új grafikonsablon"
-
-#: graphs.php
-msgid "Non Templated"
-msgstr "Nem sablonozott"
-
-#: graphs.php
-msgid "Please confirm"
-msgstr "Kérjük, erősítse meg"
-
-#: graphs.php
-msgid "Press 'Return' to return and select different Graphs."
-msgstr "Nyomja meg a „Vissza” gombot a visszatéréshez és más grafikonok kiválasztásához."
-
-#: graphs.php
-msgid "Reapply Suggested Naming to Graph(s)"
-msgstr "Javasolt elnevezés újraalkalmazása a grafikon(ok)on"
-
-#: graphs.php
-msgid "Select the Aggregate Template to use and press 'Continue' to create your Aggregate Graph.  Otherwise press 'Cancel' to return."
-msgstr "Válassza ki a használni kívánt aggregátum sablont, és nyomja meg a „Folytatás” gombot az aggregátum grafikon létrehozásához.  Egyébként nyomja meg a „Mégse” gombot a visszatéréshez."
-
-#: graphs.php
-msgid "Selected Graph Template"
-msgstr "Kiválasztott grafikonsablon"
-
-#: graphs.php
-msgid "Supplemental Graph Template Data"
-msgstr "Kiegészítő grafikonsablon-adatok"
-
-#: graphs.php
-msgid "The following Data Source(s) are in use by these Graph(s)."
-msgstr "A következő adatforrás(oka)t ezek a grafikonok használják."
-
-#: graphs.php
-msgid "The following Data Sources are in use by these Graphs:"
-msgstr "A következő adatforrásokat ezek a grafikonok használják:"
-
-#: graphs.php
-msgid "The internal database ID for this Graph.  Useful when performing automation or debugging."
-msgstr "A grafikon belső adatbázis-azonosítója.  Automatizáláskor vagy hibakeresésnél hasznos."
-
-#: graphs.php
-msgid "The selected Device is not available."
-msgstr "A kiválasztott eszköz nem érhető el."
-
-#: graphs.php
-msgid "The selected Tree is not available."
-msgstr "A kiválasztott fa nem érhető el."
-
-#: graphs.php
-msgid "There are presently no Aggregate Templates defined for this Graph Template.  Please either first create an Aggregate Template for the selected Graphs' Graph Template and try again, or simply create an un-templated Aggregate Graph."
-msgstr "Ehhez a grafikonsablonhoz jelenleg nincs aggregátum sablon megadva.  Vagy először hozzon létre aggregátum sablont a kijelölt grafikonok grafikonsablonjához, és próbálja újra, vagy egyszerűen hozzon létre sablon nélküli aggregátum grafikont."
-
-#: graphs.php
-msgid "Title Format"
-msgstr "Címformátum"
-
-#: graphs.php
-msgid "Turn Off Graph Debug Mode."
-msgstr "Grafikon hibakeresési mód kikapcsolása."
-
-#: graphs.php
-msgid "Turn On Graph Debug Mode."
-msgstr "Grafikon hibakeresési mód bekapcsolása."
-
-#: graphs.php
-msgid "Unlock Graph."
-msgstr "Grafikon feloldása."
-
-#: graphs_items.php
-msgid "Choose the Data Source to associate with this Graph Item."
-msgstr "Válassza ki a grafikonelemhez társítandó adatforrást."
-
-#: graphs_items.php
-#, php-format
-msgid "Data Sources [%s]"
-msgstr "Adatforrások [%s]"
-
-#: graphs_items.php
-msgid "Data Sources [No Device]"
-msgstr "Adatforrások [Nincs eszköz]"
-
-#: graphs_items.php include/global_arrays.php include/global_form.php
-msgid "Data Template"
-msgstr "Adatsablon"
-
-#: graphs_items.php
-#, php-format
-msgid "Graph Items [graph: %s]"
-msgstr "Grafikonelemek [grafikon: %s]"
-
-#: graphs_new.php
-msgid "(Select a graph type to create)"
-msgstr "(Válassza ki a létrehozandó grafikon típusát)"
-
-#: graphs_new.php include/global_arrays.php lib/html_form.php tree.php
-msgid "Create"
-msgstr "Létrehozás"
-
-#: graphs_new.php
-msgid "Create New Device"
-msgstr "Új eszköz létrehozása"
-
-#: graphs_new.php
-#, php-format
-msgid "Data Query [%s]"
-msgstr "Adatlekérdezés [%s]"
-
-#: graphs_new.php
-msgid "Default Settings Saved"
-msgstr "Alapértelmezett beállítások mentve"
-
-#: graphs_new.php
-msgid "Edit this Device"
-msgstr "Az eszköz szerkesztése"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'"
-msgstr "Hiba az adatlekérdezés-erőforrás XML-fájljának feldolgozásakor a(z) „%s” adatlekérdezésnél, azonosító: „%s”"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'.  Field Name '%s' missing a 'direction' attribute"
-msgstr "Hiba az adatlekérdezés-erőforrás XML-fájljának feldolgozásakor a(z) „%s” adatlekérdezésnél, azonosító: „%s”.  A(z) „%s” mezőnévből hiányzik a „direction” attribútum"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id of '%s'"
-msgstr "Hiba az adatlekérdezés-erőforrás XML-fájljának feldolgozásakor a(z) „%s” adatlekérdezésnél, azonosító: „%s”"
-
-#: graphs_new.php
-msgid "Error in Data Query.  This could be due to the following: File Permissions, or a missing or improperly formatted Data Query XML file."
-msgstr "Hiba az adatlekérdezésben.  Ennek oka lehet a következő: fájlengedélyek, vagy hiányzó vagy hibásan formázott adatlekérdezés-XML-fájl."
-
-#: graphs_new.php lib/html.php
-msgid "Filter Settings Saved"
-msgstr "Szűrőbeállítások mentve"
-
-#: graphs_new.php
-msgid "From there you can get more information."
-msgstr "Innen további információkat kaphat."
-
-#: graphs_new.php include/global_settings.php
-msgid "Graph Template Based"
-msgstr "Grafikonsablon-alapú"
-
-#: graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Grafikonsablon neve"
-
-#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Templates"
-msgstr "Grafikonsablonok"
-
-#: graphs_new.php
-msgid "Graph Types"
-msgstr "Grafikontípusok"
-
-#: graphs_new.php
-msgid "Make selection default"
-msgstr "Kijelölés alapértelmezetté tétele"
-
-#: graphs_new.php
-msgid "New Graphs for None Host Type"
-msgstr "Új grafikonok eszköztípus nélkül"
-
-#: graphs_new.php
-#, php-format
-msgid "New Graphs for [ %s ] (%s %s)"
-msgstr "Új grafikonok ehhez: [ %s ] (%s %s)"
-
-#: graphs_new.php
-msgid "New Graphs for [ All Devices ]"
-msgstr "Új grafikonok [ Minden eszköz ]"
-
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php
-msgid "Rows"
-msgstr "Sorok"
-
-#: graphs_new.php
-msgid "Save Filters"
-msgstr "Szűrők mentése"
-
-#: graphs_new.php
-msgid "Search Returned no Rows."
-msgstr "A keresés nem adott vissza sorokat."
-
-#: graphs_new.php lib/html.php user_admin.php user_group_admin.php
-msgid "Select All"
-msgstr "Összes kijelölése"
-
-#: graphs_new.php lib/html.php
-msgid "Select All Rows"
-msgstr "Minden sor kijelölése"
-
-#: graphs_new.php
-msgid "Select a Graph Type to Create"
-msgstr "Válassza ki a létrehozandó grafikon típusát"
-
-#: graphs_new.php
-msgid "Set Default"
-msgstr "Alapértelmezés beállítása"
-
-#: graphs_new.php
-msgid "The index is disabled due to the Data Query having no associated Graph Templates."
-msgstr "Az index le van tiltva, mert az adatlekérdezéshez nincs társított grafikonsablon."
-
-#: graphs_new.php
-msgid "The requested device is not available."
-msgstr "A kért eszköz nem érhető el."
-
-#: graphs_new.php
-msgid "This Data Query returned 0 rows, perhaps there was a problem executing this Data Query."
-msgstr "Ez az adatlekérdezés 0 sort adott vissza, talán probléma volt az adatlekérdezés végrehajtásakor."
-
-#: graphs_new.php
-msgid "You can run this Data Query in debug mode"
-msgstr "Ezt az adatlekérdezést futtathatja hibakeresési módban"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -2819,8 +1509,16 @@ msgid "Aggregate"
 msgstr "Aggregátum"
 
 #: include/global_arrays.php
+msgid "Aggregate Graphs"
+msgstr "Aggregátum grafikonok"
+
+#: include/global_arrays.php
 msgid "Aggregate Templates"
 msgstr "Aggregátum sablonok"
+
+#: include/global_arrays.php
+msgid "Aggregates"
+msgstr "Aggregátumok"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -2866,7 +1564,7 @@ msgstr "Minden hasonló adatforrás (ismétlődésekkel)"
 msgid "All User Settings have been returned to their default values."
 msgstr "Az összes felhasználói beállítás visszaállt az alapértékekre."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Engedélyezés"
 
@@ -2977,6 +1675,10 @@ msgid "Center"
 msgstr "Középre"
 
 #: include/global_arrays.php
+msgid "Change Graph Template"
+msgstr "Grafikonsablon módosítása"
+
+#: include/global_arrays.php
 msgid "Chinese (China)"
 msgstr "kínai (Kína)"
 
@@ -3011,11 +1713,6 @@ msgstr "Színek"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Konfiguráció"
-
-#: include/global_arrays.php lib/functions.php lib/html.php user_admin.php
-#: user_group_admin.php
-msgid "Console"
-msgstr "Konzol"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -3068,6 +1765,10 @@ msgstr "Az összes hasonló adatforrás száma (ismétlődések nélkül)"
 #: include/global_arrays.php
 msgid "Count of All Similar Data Sources (Include Duplicates)"
 msgstr "Az összes hasonló adatforrás száma (ismétlődésekkel)"
+
+#: include/global_arrays.php lib/html_form.php
+msgid "Create"
+msgstr "Létrehozás"
 
 #: include/global_arrays.php
 msgid "Create Graphs from Data Query"
@@ -3181,13 +1882,18 @@ msgstr "Adatprofilok"
 msgid "Data Queries"
 msgstr "Adatlekérdezések"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Data Query Index"
 msgstr "Adatlekérdezési index"
 
 #: include/global_arrays.php
 msgid "Data Query not found during Export.  Please run database repair script to identify."
 msgstr "Az adatlekérdezés nem található az exportálás során.  Az azonosításhoz futtassa az adatbázis-javító szkriptet."
+
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Adatforrás"
 
 #: include/global_arrays.php
 msgid "Data Source Item field holds a value the Data Source form would reject."
@@ -3209,6 +1915,14 @@ msgstr "Az adatforrás nem létezik."
 msgid "Data Source, Graph"
 msgstr "Adatforrás, grafikon"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Sources"
+msgstr "Adatforrások"
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Template"
+msgstr "Adatsablon"
+
 #: include/global_arrays.php
 msgid "Data Template Item"
 msgstr "Adatsablon-elem"
@@ -3220,6 +1934,10 @@ msgstr "Az adatsablon törölt adatforrásprofilt tartalmaz.  Kérjük, mentse �
 #: include/global_arrays.php
 msgid "Data Template not found during Export.  Please run database repair script to identify."
 msgstr "Az adatsablon nem található az exportálás során.  Az azonosításhoz futtassa az adatbázis-javító szkriptet."
+
+#: include/global_arrays.php
+msgid "Data Templates"
+msgstr "Adatsablonok"
 
 #: include/global_arrays.php
 msgid "Database Related"
@@ -3250,6 +1968,11 @@ msgstr "dec."
 msgid "December"
 msgstr "december"
 
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
+msgid "Delete"
+msgstr "Törlés"
+
 #: include/global_arrays.php
 msgid "Demand"
 msgstr "Igény szerinti"
@@ -3274,10 +1997,19 @@ msgstr "Az eszközsablon frissítve.  Ne felejtse el szinkronizálni az eszköz�
 msgid "Device Templates"
 msgstr "Eszközsablonok"
 
-#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Eszközök"
+
+#: include/global_arrays.php
+msgid "Disable"
+msgstr "Letiltás"
+
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
+#: lib/html_utility.php
+msgid "Disabled"
+msgstr "Letiltva"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3286,6 +2018,10 @@ msgstr "Letiltva/kézi"
 #: include/global_arrays.php
 msgid "Discovered Devices"
 msgstr "Felderített eszközök"
+
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Megkettőzés"
 
 #: include/global_arrays.php
 msgid "Duration"
@@ -3298,6 +2034,15 @@ msgstr "holland"
 #: include/global_arrays.php
 msgid "East"
 msgstr "Kelet"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Enable"
+msgstr "Engedélyezés"
+
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+msgid "Enabled"
+msgstr "Engedélyezve"
 
 #: include/global_arrays.php
 msgid "Enabled (strict mode)"
@@ -3371,10 +2116,6 @@ msgstr "Sablonok exportálása"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "Külső hivatkozás"
-
-#: include/global_arrays.php user_admin.php user_group_admin.php
-msgid "External Links"
-msgstr "Külső hivatkozások"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -3485,6 +2226,10 @@ msgstr "A grafikonsablon törölt GPrint-előtagot tartalmaz.  Az azonosításho
 #: include/global_arrays.php
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "A grafikonsablon nem található az exportálás során.  Az azonosításhoz futtassa az adatbázis-javító szkriptet."
+
+#: include/global_arrays.php lib/html_tree.php
+msgid "Graph Templates"
+msgstr "Grafikonsablonok"
 
 #: include/global_arrays.php
 msgid "Graph Trees"
@@ -3910,9 +2655,12 @@ msgid "Networks"
 msgstr "Hálózatok"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
 msgid "Never"
 msgstr "Soha"
+
+#: include/global_arrays.php
+msgid "New Device"
+msgstr "Új eszköz"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -3955,7 +2703,7 @@ msgstr "nov."
 msgid "November"
 msgstr "november"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Numeric"
 msgstr "Numerikus"
 
@@ -4279,7 +3027,7 @@ msgstr "Grafikon-műveletikonok megjelenítése"
 msgid "Show User Help Links"
 msgstr "Felhasználói súgóhivatkozások megjelenítése"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Sites"
 msgstr "Telephelyek"
 
@@ -4384,8 +3132,7 @@ msgstr "Távközléssel kapcsolatos"
 msgid "Template Editor"
 msgstr "Sablonszerkesztő"
 
-#: include/global_arrays.php lib/installer.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Sablonok"
 
@@ -4454,6 +3201,10 @@ msgstr "Az összes adatforrás összegzése"
 msgid "Total Similar Data Sources"
 msgstr "Hasonló adatforrások összegzése"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Tree"
+msgstr "Fa"
+
 #: include/global_arrays.php
 msgid "Tree Mode"
 msgstr "Fanézet"
@@ -4466,7 +3217,7 @@ msgstr "Faszabály-elemek"
 msgid "Tree Rules"
 msgstr "Faszabályok"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Fák"
 
@@ -4571,7 +3322,7 @@ msgstr "Az Oscarotero GetText kezelő használata"
 msgid "Use the PHP GetText Handler"
 msgstr "A PHP GetText kezelő használata"
 
-#: include/global_arrays.php user_domains.php
+#: include/global_arrays.php
 msgid "User Domains"
 msgstr "Felhasználói tartományok"
 
@@ -4603,7 +3354,7 @@ msgstr "A felhasználónév már használatban van."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "A felhasználónév módosítása nem engedélyezett a kijelölt sablon- vagy vendégfelhasználónál."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Felhasználók"
 
@@ -4934,6 +3685,10 @@ msgid "A description for this data query."
 msgstr "Az adatlekérdezés leírása."
 
 #: include/global_form.php
+msgid "A more descriptive name for this user, that can include spaces or special characters."
+msgstr "A felhasználó leíróbb neve, amely tartalmazhat szóközöket vagy speciális karaktereket."
+
+#: include/global_form.php
 msgid "A name for this associated graph."
 msgstr "A társított grafikon neve."
 
@@ -5240,7 +3995,6 @@ msgid "Default Timespan"
 msgstr "Alapértelmezett időtartam"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Leírás"
 
@@ -5248,7 +4002,7 @@ msgstr "Leírás"
 msgid "Determines if the user account is locked."
 msgstr "Meghatározza, hogy a felhasználói fiók zárolva van-e."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Meghatározza, hogy a felhasználó be tud-e jelentkezni."
 
@@ -5275,6 +4029,10 @@ msgstr "A vonaljelölők megrajzolása vonalként."
 #: include/global_form.php
 msgid "Dynamic Labels (--dynamic-labels)"
 msgstr "Dinamikus feliratok (--dynamic-labels)"
+
+#: include/global_form.php
+msgid "Email Address"
+msgstr "E-mail-cím"
 
 #: include/global_form.php
 msgid "Enable Rule"
@@ -5370,6 +4128,10 @@ msgstr "Az elem után a jelmagyarázatot a következő sorba kényszeríti."
 msgid "Friendly Name"
 msgstr "Rövid név"
 
+#: include/global_form.php include/global_settings.php
+msgid "Full Name"
+msgstr "Teljes név"
+
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
 msgstr "Az eszköz teljesen minősített állomásneve vagy IP-címe."
@@ -5394,6 +4156,10 @@ msgstr "Általános beállítások"
 msgid "Give this host a meaningful description."
 msgstr "Adjon ennek a gazdagépnek egy beszédes leírást."
 
+#: include/global_form.php
+msgid "Graph Grouping Style"
+msgstr "Grafikoncsoportosítási stílus"
+
 #: include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Graph Item Type"
 msgstr "Grafikonelem típusa"
@@ -5413,6 +4179,10 @@ msgstr "Grafikonsablon képformátuma"
 #: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Grafikonsablon szélessége"
+
+#: include/global_form.php
+msgid "Graph Type"
+msgstr "Grafikon típusa"
 
 #: include/global_form.php
 msgid "Graph/Data Template Overrides"
@@ -5438,8 +4208,7 @@ msgstr "Magasság (--height)"
 msgid "Hex Value"
 msgstr "Hexadecimális érték"
 
-#: include/global_form.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Állomásnév"
 
@@ -5545,6 +4314,10 @@ msgid "Is this to carry the template?"
 msgstr "Ez hordozza a sablont?"
 
 #: include/global_form.php
+msgid "Leaf Item Type"
+msgstr "Levélelem típusa"
+
+#: include/global_form.php
 msgid "Left Axis Formatter (--left-axis-formatter &lt;formatname&gt;)"
 msgstr "Bal oldali tengely formázója (--left-axis-formatter &lt;formatname&gt;)"
 
@@ -5580,7 +4353,7 @@ msgstr "Logaritmikus méretezés (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "A szabályok összekapcsolásának logikai művelete."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Bejelentkezési beállítások"
 
@@ -5616,8 +4389,7 @@ msgstr "Több példány"
 msgid "Must Change Password at Next Login"
 msgstr "A jelszót meg kell változtatni a következő bejelentkezéskor"
 
-#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Név"
 
@@ -5632,10 +4404,6 @@ msgstr "Új profil-RRA"
 #: include/global_form.php
 msgid "No Gridfit (--no-gridfit)"
 msgstr "Nincs rácsillesztés (--no-gridfit)"
-
-#: include/global_form.php lib/html_utility.php
-msgid "Not Selected"
-msgstr "Nincs kiválasztva"
 
 #: include/global_form.php
 msgid "Notes"
@@ -5664,6 +4432,10 @@ msgstr "Művelet"
 #: include/global_form.php
 msgid "Operator."
 msgstr "Operátor."
+
+#: include/global_form.php
+msgid "Optional: Sub-Tree Item"
+msgstr "Választható: részfa-elem"
 
 #: include/global_form.php
 msgid "Output Field"
@@ -5801,6 +4573,11 @@ msgstr "Jobb oldali tengely felirata (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Merev határok módja (--rigid)"
 
+#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
+#: lib/rrd.php
+msgid "Rows"
+msgstr "Sorok"
+
 #: include/global_form.php
 msgid "SI Units for Logarithmic Scaling (--units=si)"
 msgstr "SI-egységek logaritmikus méretezéshez (--units=si)"
@@ -5929,7 +4706,7 @@ msgstr "A felhasználó által megcélzott oldal megjelenítése."
 msgid "Slope Mode (--slope-mode)"
 msgstr "Lejtési mód (--slope-mode)"
 
-#: include/global_form.php lib/api_automation.php tree.php
+#: include/global_form.php lib/api_automation.php
 msgid "Sorting Type"
 msgstr "Rendezés típusa"
 
@@ -6060,6 +4837,10 @@ msgstr "A jobb oldali tengely felirata."
 #: include/global_form.php
 msgid "The label vertically printed to the left of the graph."
 msgstr "A grafikontól balra függőlegesen kiírt címke."
+
+#: include/global_form.php
+msgid "The login name for this user."
+msgstr "A felhasználó bejelentkezési neve."
 
 #: include/global_form.php
 msgid "The maximum amount of time that can pass before data is entered as 'unknown'. (Usually 2x300=600)"
@@ -6236,6 +5017,10 @@ msgstr "A felhasználó jogosult az előnézetre"
 #: include/global_form.php
 msgid "User Has Rights to Tree View"
 msgstr "A felhasználó jogosult a fanézetre"
+
+#: include/global_form.php
+msgid "User Name"
+msgstr "Felhasználónév"
 
 #: include/global_form.php
 msgid "Using Slope Mode evens out the shape of the graphs at the expense of some on screen resolution."
@@ -6466,7 +5251,7 @@ msgstr "Azon eszközazonosítók vesszővel tagolt listája, amelyeket hibakeres
 msgid "A developer only option to trace the creation of Data Sources mainly around checks for uniqueness"
 msgstr "Csak fejlesztői beállítás az adatforrások létrehozásának nyomon követésére, főként az egyediség ellenőrzése körül"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "A space delimited list of DNS hostnames or IP addresses for valid LDAP servers.  Kadupul will attempt to use the LDAP servers from left to right to authenticate a user."
 msgstr "Az érvényes LDAP-kiszolgálók DNS-állomásneveinek vagy IP-címeinek szóközzel tagolt listája.  A Kadupul balról jobbra próbálja használni az LDAP-kiszolgálókat a felhasználó hitelesítéséhez."
 
@@ -6938,7 +5723,7 @@ msgstr "A rendszer alapértelmezett nyelve."
 msgid "Default number of lines of the Kadupul log file to tail."
 msgstr "A Kadupul naplófájl végéről megjelenítendő sorok alapértelmezett száma."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Defines if users use full Distinguished Name or just Username in the defined Group Member Attribute."
 msgstr "Meghatározza, hogy a felhasználók teljes megkülönböztető nevet vagy csak felhasználónevet használnak-e a megadott csoporttag-attribútumban."
 
@@ -7010,15 +5795,15 @@ msgstr "A grafikon címének megjelenítése az oldalon, hogy a böngészővel k
 msgid "Distinguished Name"
 msgstr "Megkülönböztető név"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name (DN)"
 msgstr "Megkülönböztető név (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name for Specific Searching binding to the LDAP directory."
 msgstr "Az LDAP-könyvtárhoz való speciális kereséshez használt kötés megkülönböztető neve."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name of the group that user must have membership."
 msgstr "Annak a csoportnak a megkülönböztető neve, amelynek a felhasználónak tagjának kell lennie."
 
@@ -7098,7 +5883,7 @@ msgstr "Kódfinomhangolás engedélyezése a Lotus Notes levelezőkliensek speci
 msgid "Enable direct population of poller_output_boost table"
 msgstr "A poller_output_boost tábla közvetlen feltöltésének engedélyezése"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Enable or Disable LDAP referrals.  If disabled, it may increase the speed of searches."
 msgstr "Az LDAP-hivatkozások (referrals) engedélyezése vagy letiltása.  Ha le van tiltva, növelheti a keresések sebességét."
 
@@ -7110,7 +5895,7 @@ msgstr "Engedélyezi a színátmenet-támogatást az AREA és STACK diagramokhoz
 msgid "Enables direct insert of records into poller output boost which results in a 25% time reduction in each poll cycle."
 msgstr "Engedélyezi a rekordok közvetlen beszúrását a poller output boost táblába, ami 25%-os időcsökkenést eredményez minden lekérdezési ciklusban."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Encryption"
 msgstr "Titkosítás"
 
@@ -7178,7 +5963,7 @@ msgstr "Hibaszám"
 msgid "Field that will replace the Email taken from LDAP. (on windows: mail)"
 msgstr "A mező, amely az LDAP-ből átvett e-mail-címet helyettesíti. (Windowson: mail)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) "
 msgstr "A mező, amely az LDAP-ből átvett teljes nevet helyettesíti új felhasználó létrehozásakor. (Windowson: displayname) "
 
@@ -7282,15 +6067,15 @@ msgstr "Grafikonok automatikus feloldása"
 msgid "Graphs Per Page"
 msgstr "Grafikonok oldalanként"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Distinguished Name (DN)"
 msgstr "Csoport megkülönböztető neve (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Attribute"
 msgstr "Csoporttag attribútuma"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Type"
 msgstr "Csoporttag típusa"
 
@@ -7486,7 +6271,7 @@ msgstr "Kadupul-kiszolgáló időzónája"
 msgid "Kadupul includes support for multiple alternate Language Translation Processors.  If none is selected Kadupul will attempt to use the first one found."
 msgstr "A Kadupul több alternatív nyelvi fordítófeldolgozó támogatását tartalmazza.  Ha egyik sincs kiválasztva, a Kadupul az első megtalálhatót próbálja használni."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP CN Settings"
 msgstr "LDAP CN beállítások"
 
@@ -7498,11 +6283,11 @@ msgstr "LDAP hibakeresési mód"
 msgid "LDAP General Settings"
 msgstr "LDAP általános beállítások"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Group Settings"
 msgstr "LDAP csoportbeállítások"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Specific Search Settings"
 msgstr "LDAP speciális keresési beállítások"
 
@@ -7670,11 +6455,11 @@ msgstr "Minimális frissítési időköz"
 msgid "Minimum Tree Width"
 msgstr "Minimális fa szélessége"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode"
 msgstr "Mód"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode which cacti will attempt to authenticate against the LDAP server.<blockquote><i>No Searching</i> - No Distinguished Name (DN) searching occurs, just attempt to bind with the provided Distinguished Name (DN) format.<br><br><i>Anonymous Searching</i> - Attempts to search for username against LDAP directory via anonymous binding to locate the user's Distinguished Name (DN).<br><br><i>Specific Searching</i> - Attempts to search for username against LDAP directory via Specific Distinguished Name (DN) and Specific Password for binding to locate the user's Distinguished Name (DN)."
 msgstr "Az a mód, amellyel a cacti megpróbál hitelesíteni az LDAP-kiszolgálón.<blockquote><i>Nincs keresés</i> - Nem történik megkülönböztető név (DN) keresés, csak a megadott megkülönböztető név (DN) formátummal próbál kötést létesíteni.<br><br><i>Névtelen keresés</i> - Megkísérli a felhasználónév keresését az LDAP-könyvtárban névtelen kötéssel, hogy megtalálja a felhasználó megkülönböztető nevét (DN).<br><br><i>Megadott keresés</i> - Megkísérli a felhasználónév keresését az LDAP-könyvtárban megadott megkülönböztető névvel (DN) és megadott jelszóval történő kötéssel, hogy megtalálja a felhasználó megkülönböztető nevét (DN)."
 
@@ -7698,7 +6483,12 @@ msgstr "Natív riasztás"
 msgid "New Window"
 msgstr "Új ablak"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php
+msgid "No"
+msgstr "Nem"
+
+#: include/global_settings.php
 msgid "No User"
 msgstr "Nincs felhasználó"
 
@@ -7762,7 +6552,7 @@ msgstr "Oldalfrissítés"
 msgid "Password History"
 msgstr "Jelszóelőzmények"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Password for Specific Searching binding to the LDAP directory."
 msgstr "Az LDAP-könyvtárhoz való speciális kereséshez használt kötés jelszava."
 
@@ -7819,6 +6609,10 @@ msgid "Poller Commands Timeout"
 msgstr "Poller-parancsok időtúllépése"
 
 #: include/global_settings.php
+msgid "Poller Interval"
+msgstr "Poller-intervallum"
+
+#: include/global_settings.php
 msgid "Poller Logging Level for Kadupul Reporting"
 msgstr "Poller naplózási szintje a Kadupul jelentéskészítéshez"
 
@@ -7838,11 +6632,11 @@ msgstr "Poller típusa"
 msgid "Port Number"
 msgstr "Portszám"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port SSL"
 msgstr "SSL-port"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port Standard"
 msgstr "Szabványos port"
 
@@ -7878,7 +6672,7 @@ msgstr "Titkosítási protokoll (v3)"
 msgid "Prompt user before item deletion."
 msgstr "Rákérdez a felhasználónál az elem törlése előtt."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Protocol Version"
 msgstr "Protokollverzió"
 
@@ -7966,7 +6760,7 @@ msgstr "Rögzíti, amikor a kérésmezőket a megfelelő bemeneti ellenőrzés n
 msgid "Recovery Count"
 msgstr "Helyreállási szám"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Referrals"
 msgstr "Hivatkozások"
 
@@ -8010,7 +6804,7 @@ msgstr "Jelentéskészítés időtúllépése"
 msgid "Reporting Presets"
 msgstr "Jelentés-előbeállítások"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require Group Membership"
 msgstr "Csoporttagság megkövetelése"
 
@@ -8026,7 +6820,7 @@ msgstr "Szám kötelező"
 msgid "Require Special Character"
 msgstr "Speciális karakter kötelező"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require user to be member of group to authenticate. Group settings must be set for this to work, enabling without proper group settings will cause authentication failure."
 msgstr "Megköveteli, hogy a felhasználó tagja legyen egy csoportnak a hitelesítéshez. A csoportbeállításokat meg kell adni ahhoz, hogy ez működjön; megfelelő csoportbeállítások nélküli engedélyezés hitelesítési hibát okoz."
 
@@ -8110,19 +6904,19 @@ msgstr "SSL"
 msgid "Script and Script Server Timeout Value"
 msgstr "Szkript és szkriptkiszolgáló időtúllépési értéke"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Base"
 msgstr "Keresési alap"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Distinguished Name (DN)"
 msgstr "Keresési megkülönböztető név (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Filter"
 msgstr "Keresési szűrő"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Password"
 msgstr "Keresési jelszó"
 
@@ -8178,7 +6972,7 @@ msgstr "Sendmail útvonala"
 msgid "Server Base URL"
 msgstr "Kiszolgáló alap-URL-je"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Server(s)"
 msgstr "Kiszolgáló(k)"
 
@@ -8370,7 +7164,7 @@ msgstr "Teszt e-mail"
 msgid "Text placed at the bottom center of every Graph."
 msgstr "Minden grafikon alsó közepén elhelyezett szöveg."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "The \"Distinguished Name\" syntax, applicable for both OpenLDAP and Windows AD configurations, offers flexibility in defining user identity. For OpenLDAP, the format follows this structure: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD provides an alternative syntax: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, commonly known as \"userPrincipalName (UPN)\". In this context, \"&lt;username&gt;\" represents the specific username provided during the login prompt. This is particularly pertinent when operating in \"No Searching\" mode, or \"Require Group Membership\" enabled."
 msgstr "A \"megkülönböztető név\" szintaxisa, amely az OpenLDAP és a Windows AD konfigurációkra is alkalmazható, rugalmasságot kínál a felhasználói identitás meghatározásában. OpenLDAP esetén a formátum ezt a szerkezetet követi: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. A Windows AD alternatív szintaxist biztosít: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, közismert nevén \"userPrincipalName (UPN)\". Ebben a környezetben a \"&lt;username&gt;\" a bejelentkezési kérésnél megadott konkrét felhasználónevet jelöli. Ez különösen akkor lényeges, ha \"Nincs keresés\" módban működik, vagy a \"Csoporttagság megkövetelése\" engedélyezve van."
 
@@ -8866,7 +7660,7 @@ msgstr "A Kadupul webhelyére mutató hivatkozásokhoz használt kiszolgálóhel
 msgid "This option will rotate the Kadupul Log periodically."
 msgstr "Ez a beállítás rendszeresen rotálja a Kadupul naplót."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "This refers to the specific attribute within the LDAP directory that holds the usernames of group members. It is crucial to ensure that the attribute value aligns with the configuration specified in the \"Distinguished Name\" or that the actual attribute value is searchable using the settings outlined in the \"Distinguished Name\"."
 msgstr "Az LDAP-könyvtár azon konkrét attribútuma, amely a csoporttagok felhasználóneveit tartalmazza. Elengedhetetlen annak biztosítása, hogy az attribútum értéke megfeleljen a \"Megkülönböztető név\" alatt megadott konfigurációnak, vagy hogy a tényleges attribútumérték kereshető legyen a \"Megkülönböztető név\" alatt leírt beállításokkal."
 
@@ -8995,7 +7789,7 @@ msgstr "Külön almappa használata minden gazdagép RRD-fájljaihoz.  Az RRDfil
 msgid "User Language"
 msgstr "Felhasználói nyelv"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "User Template"
 msgstr "Felhasználósablon"
 
@@ -9135,6 +7929,11 @@ msgstr "A Kadupul mely részei jelenítenek meg alapértelmezés szerint bélyeg
 msgid "Word Wrap"
 msgstr "Sortörés"
 
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/installer.php
+msgid "Yes"
+msgstr "Igen"
+
 #: include/global_settings.php
 msgid "snmpbulkwalk Binary Path"
 msgstr "Az snmpbulkwalk bináris elérési útja"
@@ -9175,6 +7974,10 @@ msgstr "CF típusa"
 msgid "Color Template"
 msgstr "Színsablon"
 
+#: lib/api_aggregate.php
+msgid "Graph Configuration"
+msgstr "Grafikon konfigurációja"
+
 #: lib/api_aggregate.php lib/html.php
 msgid "Graph Item"
 msgstr "Grafikonelem"
@@ -9212,6 +8015,10 @@ msgstr "Az alábbi összesített grafikonhoz kiválasztott grafikonok több graf
 msgid "The Graphs chosen for the Aggregate Graph do not use Graph Templates.  Aggregate does not support creating Aggregate Graphs from non-templated graphs."
 msgstr "Az összesített grafikonhoz kiválasztott grafikonok nem használnak grafikonsablonokat.  Az összesítés nem támogatja összesített grafikonok létrehozását nem sablonalapú grafikonokból."
 
+#: lib/api_aggregate.php
+msgid "Total"
+msgstr "Összesen"
+
 #: lib/api_automation.php
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "A kék betűszín azt jelzi, hogy a szabály alkalmazva lesz az adott objektumokra.  A többi objektumra a szabály nem vonatkozik."
@@ -9232,7 +8039,7 @@ msgstr "Fa-létrehozási szabály (eszköz)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Fa-létrehozási szabály (grafikon)"
 
-#: lib/api_automation.php tree.php
+#: lib/api_automation.php
 msgid "Device Description"
 msgstr "Eszköz leírása"
 
@@ -9267,6 +8074,18 @@ msgstr "Mező"
 #: lib/api_automation.php
 msgid "Graph Match Rule"
 msgstr "Grafikonillesztési szabály"
+
+#: lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Grafikonsablon neve"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Grafikon címe"
+
+#: lib/api_automation.php
+msgid "ID"
+msgstr "Azonosító"
 
 #: lib/api_automation.php lib/html_reports.php
 msgid "Item"
@@ -9311,6 +8130,10 @@ msgid "No Graph Creation Criteria"
 msgstr "Nincs grafikonlétrehozási feltétel"
 
 #: lib/api_automation.php
+msgid "No Graphs Found"
+msgstr "Nem található grafikon"
+
+#: lib/api_automation.php
 msgid "No Items Found"
 msgstr "Nem található elem"
 
@@ -9321,10 +8144,6 @@ msgstr "Nincsenek egyező eszközök"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "Nincs fa-létrehozási feltétel"
-
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "Nem található"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9368,6 +8187,10 @@ msgstr "Szabályelem [új szabályelem: %s: %s]"
 msgid "Search Pattern"
 msgstr "Keresési minta"
 
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+msgid "Status"
+msgstr "Állapot"
+
 #: lib/api_automation.php
 msgid "There are no Objects that match this rule."
 msgstr "Nincs olyan objektum, amely megfelelne ennek a szabálynak."
@@ -9375,11 +8198,6 @@ msgstr "Nincs olyan objektum, amely megfelelne ennek a szabálynak."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Típus"
-
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Ismeretlen"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -9476,6 +8294,31 @@ msgstr "Üzemidő:"
 msgid "New Branch"
 msgstr "Új ág"
 
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "alpha"
+msgstr "ábécé"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "inherit"
+msgstr "öröklött"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "manual"
+msgstr "kézi"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "natural"
+msgstr "természetes"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "numeric"
+msgstr "numerikus"
+
 #: lib/auth.php
 #, php-format
 msgid "%s authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul."
@@ -9525,10 +8368,6 @@ msgid "Device:(Hide Disabled)"
 msgstr "Eszköz:(Letiltottak elrejtése)"
 
 #: lib/auth.php
-msgid "Granted"
-msgstr "Megadva"
-
-#: lib/auth.php
 msgid "Granted By: "
 msgstr "Megadta: "
 
@@ -9545,10 +8384,6 @@ msgstr "Grafikon:(%s%s)"
 #: lib/auth.php
 msgid "Kadupul Login Failure"
 msgstr "Kadupul bejelentkezési hiba"
-
-#: lib/auth.php
-msgid "Restricted"
-msgstr "Korlátozva"
 
 #: lib/auth.php
 msgid "Restricted By: "
@@ -9615,6 +8450,10 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Kattintson a 'Folytatás' gombra a naplófájl törléséhez.<br><br><br>Megjegyzés: Ha a naplózás a Kadupulra és a Syslogra is be van állítva, a naplóinformációk megmaradnak a Syslogban."
 
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
+msgid "Continue"
+msgstr "Folytatás"
+
 #: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Hibakeresés"
@@ -9623,7 +8462,7 @@ msgstr "Hibakeresés"
 msgid "Device Up/Down"
 msgstr "Eszköz fel/le"
 
-#: lib/clog_webapi.php tree.php
+#: lib/clog_webapi.php
 msgid "Display"
 msgstr "Megjelenítés"
 
@@ -10211,7 +9050,7 @@ msgstr "Kihagyva"
 msgid "Checking Configuration...<br>"
 msgstr "Konfiguráció ellenőrzése...<br>"
 
-#: lib/functions.php tree.php user_admin.php user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Másolás"
 
@@ -10297,7 +9136,6 @@ msgid "Method: SMTP"
 msgstr "Módszer: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -10413,10 +9251,6 @@ msgstr "Vonalvastagság"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Összesített eszköz"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "Sérült grafikon"
 
 #: lib/graphs.php
 msgid "Not Applicable"
@@ -10633,6 +9467,10 @@ msgstr "Művelet végrehajtása"
 msgid "Failed to find data to copy!"
 msgstr "Nem található másolandó adat!"
 
+#: lib/html.php
+msgid "Filter Settings Saved"
+msgstr "Szűrőbeállítások mentve"
+
 #: lib/html.php lib/spikekill.php
 msgid "Float Range"
 msgstr "Lebegő tartomány"
@@ -10766,9 +9604,17 @@ msgstr "A jelmondatok egyeznek"
 msgid "Pause"
 msgstr "Szünet"
 
+#: lib/html.php lib/html_reports.php
+msgid "Preview"
+msgstr "Előnézet"
+
 #: lib/html.php lib/installer.php
 msgid "Previous"
 msgstr "Előző"
+
+#: lib/html.php
+msgid "Profile"
+msgstr "Profil"
 
 #: lib/html.php
 msgid "Quick"
@@ -10799,10 +9645,18 @@ msgid "Save graph"
 msgstr "Grafikon mentése"
 
 #: lib/html.php
+msgid "Select All"
+msgstr "Összes kijelölése"
+
+#: lib/html.php
+msgid "Select All Rows"
+msgstr "Minden sor kijelölése"
+
+#: lib/html.php
 msgid "Shortcuts"
 msgstr "Gyorsbillentyűk"
 
-#: lib/html.php user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Összes megjelenítése"
 
@@ -11028,10 +9882,6 @@ msgstr "Grafikonelemek [Sablon: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Grafikon [Sablon: %s]"
 
-#: graph_realtime.php lib/html_graph.php
-msgid "Interval"
-msgstr "Időköz"
-
 #: lib/html_graph.php lib/html_tree.php
 msgid "Refresh selected time span"
 msgstr "A kiválasztott időtartam frissítése"
@@ -11193,6 +10043,10 @@ msgid "Defines the default font size for all text in the report including the Re
 msgstr "Meghatározza a jelentés összes szövegének alapértelmezett betűméretét, beleértve a jelentés címét is."
 
 #: lib/html_reports.php
+msgid "Details"
+msgstr "Részletek"
+
+#: lib/html_reports.php
 #, php-format
 msgid "Details %s"
 msgstr "%s részletei"
@@ -11306,6 +10160,10 @@ msgstr "Elem részletei"
 #: lib/html_reports.php
 msgid "Item Type to be added."
 msgstr "Hozzáadandó elem típusa."
+
+#: lib/html_reports.php
+msgid "Items"
+msgstr "Elemek"
 
 #: lib/html_reports.php
 msgid "Kadupul Report"
@@ -11534,7 +10392,12 @@ msgstr "Felhasználói szint"
 msgid "Using CSS"
 msgstr "CSS használatával"
 
-#: lib/html_reports.php lib/import.php user_admin.php
+#: lib/html_reports.php
+#, php-format
+msgid "[edit: %s]"
+msgstr "[szerkesztés: %s]"
+
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[új]"
 
@@ -11687,6 +10550,10 @@ msgstr "A Kadupul a következő módosításokat végezné el, ha a sablon impor
 #: lib/import.php
 msgid "Legacy system input fields and mappings will be checked for repairs only when the template is imported."
 msgstr "A régi rendszer bemeneti mezőit és leképezéseit a program csak a sablon importálásakor ellenőrzi javítás céljából."
+
+#: lib/import.php
+msgid "New"
+msgstr "Új"
 
 #: lib/import.php
 #, php-format
@@ -13718,6 +12585,10 @@ msgid "Created: %s"
 msgstr "Létrehozva: %s"
 
 #: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "HIBA: Nincs társított adatforrás. Ellenőrizze a sablont"
+
+#: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"
 msgstr "HIBA: Az engedélyezési lista érvényesítése sikertelen. Ellenőrizze az adatbeviteli módszert"
 
@@ -13730,6 +12601,10 @@ msgstr "A grafikon nem lett létrehozva a következőhöz: %s, hibás adatok mia
 #, php-format
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "MEGJEGYZÉS: A grafikon nem lett hozzáadva a(z) %s adatlekérdezéshez és a(z) %s indexhez az adatforrás ellenőrzésének hibája miatt"
+
+#: lib/user_group_admin.php
+msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
+msgstr "A másolt csoportnév nem haladhatja meg a 20 karaktert a számjegyes utótaggal együtt."
 
 #: lib/utility.php
 #, php-format
@@ -14468,871 +13343,6 @@ msgstr "Távoli adatgyűjtő állapota:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Most be van jelentkezve a <a href=\"%s\"><b>Kadupulba</b></a>. Az induláshoz kövesse az alábbi alapvető lépéseket."
-
-#: tree.php
-msgid "Add Root Branch"
-msgstr "Gyökérág hozzáadása"
-
-#: tree.php
-msgid "Alphabetic"
-msgstr "Ábécé szerint"
-
-#: tree.php
-msgid "Available Devices"
-msgstr "Elérhető eszközök"
-
-#: tree.php
-msgid "Available Graphs"
-msgstr "Elérhető grafikonok"
-
-#: tree.php
-msgid "Available Sites"
-msgstr "Elérhető telephelyek"
-
-#: tree.php
-msgid "Branch Sorting"
-msgstr "Ágak rendezése"
-
-#: tree.php
-msgid "Cut"
-msgstr "Kivágás"
-
-#: tree.php
-msgid "Edit"
-msgstr "Szerkesztés"
-
-#: tree.php
-msgid "Edit Tree"
-msgstr "Fa szerkesztése"
-
-#: tree.php
-msgid "Inherit"
-msgstr "Öröklés"
-
-#: tree.php
-msgid "Manual"
-msgstr "Kézi"
-
-#: tree.php
-msgid "Natural"
-msgstr "Természetes"
-
-#: tree.php
-msgid "New Node"
-msgstr "Új csomópont"
-
-#: tree.php
-msgid "Paste"
-msgstr "Beillesztés"
-
-#: tree.php
-msgid "Rename"
-msgstr "Átnevezés"
-
-#: tree.php
-msgid "Site Name"
-msgstr "Telephely neve"
-
-#: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr ""
-
-#: tree.php
-#, php-format
-msgid "This tree has been locked for Editing on %s by %s."
-msgstr "Ezt a fát %s zárolta szerkesztésre ekkor: %s."
-
-#: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
-msgstr "A fa szerkesztéséhez először zárolnia kell a Fa szerkesztése gomb megnyomásával."
-
-#: tree.php
-msgid "To edit the tree, you must first unlock it and then lock it as yourself"
-msgstr "A fa szerkesztéséhez először fel kell oldania a zárolását, majd saját magaként kell zárolnia"
-
-#: tree.php
-msgid "Tree Items"
-msgstr "Fa elemei"
-
-#: tree.php
-#, php-format
-msgid "Trees [edit: %s]"
-msgstr "Fák [szerkesztés: %s]"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "alpha"
-msgstr "ábécé"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "inherit"
-msgstr "öröklött"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "manual"
-msgstr "kézi"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "natural"
-msgstr "természetes"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "numeric"
-msgstr "numerikus"
-
-#: user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 hónapja"
-
-#: user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 hete"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Megjegyzés:</b> A rendszer grafikonszabályzata 'Eszköz', ami azt jelenti, hogy a felhasználónak a grafikonhoz vagy az eszközhöz hozzáféréssel kell rendelkeznie a grafikon eléréséhez"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Megjegyzés:</b> A rendszer grafikonszabályzata 'Grafikonsablon', ami azt jelenti, hogy a felhasználónak a grafikonhoz vagy a grafikonsablonhoz hozzáféréssel kell rendelkeznie a grafikon eléréséhez"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Megjegyzés:</b> A rendszer grafikonszabályzata 'Megengedő', ami azt jelenti, hogy a felhasználónak legalább a grafikonhoz, az eszközhöz vagy a grafikonsablonhoz hozzáféréssel kell rendelkeznie a grafikon eléréséhez"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Megjegyzés:</b> A rendszer grafikonszabályzata 'Korlátozó', ami azt jelenti, hogy a felhasználónak vagy a grafikonhoz, vagy az eszközhöz és a grafikonsablonhoz hozzáféréssel kell rendelkeznie a grafikon eléréséhez"
-
-#: user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 hónapja"
-
-#: user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 hónapja"
-
-#: user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 hónapja"
-
-#: user_admin.php user_group_admin.php
-msgid "ALLOW"
-msgstr "ENGEDÉLYEZ"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Granted"
-msgstr "Hozzáférés megadva"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Restricted"
-msgstr "Hozzáférés korlátozva"
-
-#: user_admin.php
-msgid "Assign Membership"
-msgstr "Tagság hozzárendelése"
-
-#: user_admin.php
-msgid "Basic"
-msgstr "Alap"
-
-#: user_admin.php
-msgid "Batch Copy"
-msgstr "Kötegelt másolás"
-
-#: user_admin.php user_group_admin.php
-msgid "Bottom Console"
-msgstr "Alsó konzol"
-
-#: user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "Kattintson a 'Folytatás' gombra a kijelölt felhasználó új felhasználóba másolásához alább."
-
-#: user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "Kattintson a 'Folytatás' gombra a kijelölt felhasználók törléséhez."
-
-#: user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "Kattintson a 'Folytatás' gombra a kijelölt felhasználók letiltásához."
-
-#: user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "Kattintson a 'Folytatás' gombra a kijelölt felhasználók engedélyezéséhez."
-
-#: user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "Kattintson a 'Folytatás' gombra a felhasználók beállításainak felülírásához a kijelölt sablonfelhasználó beállításaival és engedélyeivel.  Az eredeti felhasználó teljes neve, jelszava, hitelesítési köre és engedélyezési állapota megmarad, minden más mező felül lesz írva a sablonfelhasználó adataival."
-
-#: user_admin.php
-msgid "Copy User"
-msgstr "Felhasználó másolása"
-
-#: user_admin.php user_group_admin.php
-msgid "DENY"
-msgstr "TILT"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Device Policy"
-msgstr "Alapértelmezett eszközszabályzat"
-
-#: user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "A felhasználó alapértelmezett eszközszabályzata"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "Alapértelmezett grafikonszabályzat"
-
-#: user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "A felhasználó alapértelmezett grafikonszabályzata"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "Alapértelmezett grafikonsablon-szabályzat"
-
-#: user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "A felhasználó alapértelmezett grafikonsablon-szabályzata"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "Alapértelmezett fa szabályzata"
-
-#: user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "A felhasználó alapértelmezett fa szabályzata"
-
-#: user_admin.php
-msgid "Delete User(s)"
-msgstr "Felhasználók törlése"
-
-#: user_admin.php user_group_admin.php
-msgid "Deny"
-msgstr "Megtagadás"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Perms"
-msgstr "Eszközengedélyek"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Policy"
-msgstr "Eszközszabályzat"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Eszközengedélyek %s"
-
-#: user_admin.php
-msgid "Disable User(s)"
-msgstr "Felhasználók letiltása"
-
-#: user_admin.php
-msgid "Domain"
-msgstr "Tartomány"
-
-#: user_admin.php user_group_admin.php
-msgid "Effective Policy"
-msgstr "Tényleges szabályzat"
-
-#: user_admin.php
-msgid "Enable User(s)"
-msgstr "Felhasználók engedélyezése"
-
-#: user_admin.php user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Külső hivatkozások engedélyei"
-
-#: user_admin.php
-msgid "Full Name:"
-msgstr "Teljes név:"
-
-#: user_admin.php user_group_admin.php
-msgid "Grant Access"
-msgstr "Hozzáférés megadása"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "Grafikonengedélyek %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Perms"
-msgstr "Grafikonengedélyek"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Policy"
-msgstr "Grafikonszabályzat"
-
-#: user_admin.php
-msgid "Group"
-msgstr "Csoport"
-
-#: user_admin.php
-msgid "Group Membership"
-msgstr "Csoporttagság"
-
-#: user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Csoporttagság %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Groups"
-msgstr "Csoportok"
-
-#: user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: user_admin.php
-msgid "Last Login"
-msgstr "Utolsó bejelentkezés"
-
-#: user_admin.php user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Régi engedélyek"
-
-#: user_admin.php
-msgid "Member"
-msgstr "Tag"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "Nem található egyező eszköz"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "Nem található egyező grafikonsablon"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "Nem található egyező grafikon"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "Nem található egyező fa"
-
-#: user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "Nem található egyező felhasználói csoport"
-
-#: user_admin.php
-msgid "No Users Found"
-msgstr "Nem található felhasználó"
-
-#: user_admin.php user_group_admin.php
-msgid "Non Member"
-msgstr "Nem tag"
-
-#: user_admin.php user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Csak a kivételek megjelenítése"
-
-#: user_admin.php user_group_admin.php
-msgid "Permissions"
-msgstr "Engedélyek"
-
-#: user_admin.php user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Bővítményengedélyek"
-
-#: user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Szabályzatok (grafikon/eszköz/sablon)"
-
-#: user_admin.php
-msgid "Realm:"
-msgstr "Hitelesítési kör:"
-
-#: user_admin.php
-msgid "Remove Membership"
-msgstr "Tagság eltávolítása"
-
-#: user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "Felhasználók beállításainak visszaállítása"
-
-#: user_admin.php user_group_admin.php
-msgid "Revoke Access"
-msgstr "Hozzáférés visszavonása"
-
-#: user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Állítson be új jelszót, hogy a fiók átkerüljön a helyi hitelesítési körbe."
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Sablonengedélyek %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Perms"
-msgstr "Sablonengedélyek"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Policy"
-msgstr "Sablonszabályzat"
-
-#: user_admin.php
-msgid "Template User:"
-msgstr "Sablonfelhasználó:"
-
-#: user_admin.php
-msgid "Template Username:"
-msgstr "Sablon felhasználóneve:"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Console"
-msgstr "Felső konzol"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Tab"
-msgstr "Felső lap"
-
-#: user_admin.php user_group_admin.php
-msgid "Total Graphs"
-msgstr "Grafikonok összesen"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Fa neve"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Faengedélyek %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Perms"
-msgstr "Faengedélyek"
-
-#: user_admin.php
-msgid "Unavailable"
-msgstr "Nem érhető el"
-
-#: user_admin.php user_group_admin.php
-msgid "Update"
-msgstr "Frissítés"
-
-#: user_admin.php
-msgid "User ID"
-msgstr "Felhasználóazonosító"
-
-#: user_admin.php
-msgid "User Management"
-msgstr "Felhasználókezelés"
-
-#: user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Felhasználókezelés %s"
-
-#: user_admin.php user_group_admin.php
-msgid "User Permissions"
-msgstr "Felhasználói engedélyek"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Felhasználói beállítások %s"
-
-#: user_admin.php
-msgid "User not found."
-msgstr "A felhasználó nem található."
-
-#: user_admin.php
-msgid "User(s) to update:"
-msgstr "Frissítendő felhasználók:"
-
-#: user_admin.php
-msgid "Username:"
-msgstr "Felhasználónév:"
-
-#: user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "Az aktuális bejelentkezési fiók törlése nem engedélyezett"
-
-#: user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "Az aktuális bejelentkezési fiók letiltása nem engedélyezett"
-
-#: user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "Az elsődleges rendszergazdai fiók letiltása nem engedélyezett"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "Az aktuális bejelentkezési fiók felülírása nem engedélyezett"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "Az elsődleges rendszergazdai fiók felülírása nem engedélyezett"
-
-#: user_domains.php
-msgid "CN FullName"
-msgstr "CN teljes név"
-
-#: user_domains.php
-msgid "CN eMail"
-msgstr "CN e-mail"
-
-#: user_domains.php
-msgid "Choose what type of domain this is."
-msgstr "Válassza ki, milyen típusú ez a tartomány."
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Click 'Continue' to delete the following User Domain."
-msgid_plural "Click 'Continue' to delete the following User Domains."
-msgstr[0] "Kattintson a 'Folytatás' gombra a következő felhasználói tartomány törléséhez."
-msgstr[1] "Kattintson a 'Folytatás' gombra a következő felhasználói tartományok törléséhez."
-
-#: user_domains.php
-msgid "Click 'Continue' to disable the following User Domain."
-msgid_plural "Click 'Continue' to disable the following User Domains."
-msgstr[0] "Kattintson a 'Folytatás' gombra a következő felhasználói tartomány letiltásához."
-msgstr[1] "Kattintson a 'Folytatás' gombra a következő felhasználói tartományok letiltásához."
-
-#: user_domains.php
-msgid "Click 'Continue' to enable the following User Domain."
-msgstr "Kattintson a 'Folytatás' gombra a következő felhasználói tartomány engedélyezéséhez."
-
-#: user_domains.php
-msgid "Click 'Continue' to make the following User Domain the default one."
-msgstr "Kattintson a 'Folytatás' gombra, hogy a következő felhasználói tartomány legyen az alapértelmezett."
-
-#: user_domains.php
-msgid "Delete User Domain"
-msgid_plural "Delete User Domains"
-msgstr[0] "Felhasználói tartomány törlése"
-msgstr[1] "Felhasználói tartományok törlése"
-
-#: user_domains.php
-msgid "Disable User Domain"
-msgid_plural "Disable User Domains"
-msgstr[0] "Felhasználói tartomány letiltása"
-msgstr[1] "Felhasználói tartományok letiltása"
-
-#: user_domains.php
-msgid "Domain Name"
-msgstr "Tartomány neve"
-
-#: user_domains.php
-msgid "Domain Properties"
-msgstr "Tartomány tulajdonságai"
-
-#: user_domains.php
-msgid "Domain Type"
-msgstr "Tartomány típusa"
-
-#: user_domains.php
-msgid "Domains"
-msgstr "Tartományok"
-
-#: user_domains.php
-msgid "Effective User"
-msgstr "Tényleges felhasználó"
-
-#: user_domains.php
-msgid "Enable User Domain"
-msgid_plural "Enable User Domains"
-msgstr[0] "Felhasználói tartomány engedélyezése"
-msgstr[1] "Felhasználói tartományok engedélyezése"
-
-#: user_domains.php
-msgid "Encryption that the server supports. TLS is only supported by Protocol Version 3."
-msgstr "A kiszolgáló által támogatott titkosítás. A TLS-t csak a 3-as protokollverzió támogatja."
-
-#: user_domains.php
-msgid "Enter a meaningful name for this domain. This will be the name that appears in the Login Realm during login."
-msgstr "Adjon meg értelmes nevet ehhez a tartományhoz. Ez a név jelenik meg a hitelesítési körök között bejelentkezéskor."
-
-#: user_domains.php
-msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
-msgstr "Az LDAP-ból átvett e-mail-címet helyettesítő mező. (Windowson: mail) "
-
-#: user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Mehet"
-
-#: user_domains.php
-msgid "If this checkbox is checked, users will be able to log in using this domain."
-msgstr "Ha ez a jelölőnégyzet be van jelölve, a felhasználók be tudnak jelentkezni ezzel a tartománnyal."
-
-#: user_domains.php
-msgid "Make Selected Domain Default"
-msgstr "A kijelölt tartomány legyen az alapértelmezett"
-
-#: user_domains.php
-msgid "No User Domains Found"
-msgstr "Nem található felhasználói tartomány"
-
-#: user_domains.php
-msgid "None Selected"
-msgstr "Nincs kijelölve"
-
-#: user_domains.php
-msgid "Protocol Version that the server supports."
-msgstr "A kiszolgáló által támogatott protokollverzió."
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""
-
-#: user_domains.php
-msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-msgstr "Keresési alap az LDAP-könyvtárban való kereséshez, például <i>\"dc=win2kdomain,dc=local\"</i> vagy <i>\"ou=people,dc=domain,dc=local\"</i>."
-
-#: user_domains.php
-msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
-msgstr "Keresési szűrő a felhasználó megkereséséhez az LDAP-könyvtárban, például Windows esetén: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> vagy OpenLDAP esetén: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  A \"&lt;username&gt\" helyére a bejelentkezési felületen megadott felhasználónév kerül."
-
-#: user_domains.php
-msgid "TCP/UDP port for Non SSL communications."
-msgstr "TCP/UDP-port a nem SSL-kommunikációhoz."
-
-#: user_domains.php
-msgid "TCP/UDP port for SSL communications."
-msgstr "TCP/UDP-port az SSL-kommunikációhoz."
-
-#: user_domains.php
-msgid "The name of the user that Kadupul will use as a template for new user accounts."
-msgstr "Annak a felhasználónak a neve, akit a Kadupul sablonként használ az új felhasználói fiókokhoz."
-
-#: user_domains.php
-#, php-format
-msgid "User Domain [edit: %s]"
-msgstr "Felhasználói tartomány [szerkesztés: %s]"
-
-#: user_domains.php
-msgid "User Domain [new]"
-msgstr "Felhasználói tartomány [új]"
-
-#: user_domains.php
-msgid "eMail"
-msgstr "E-mail"
-
-#: user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "A csoport leíróbb neve, amely szóközöket vagy speciális karaktereket is tartalmazhat."
-
-#: user_group_admin.php
-msgid "Add to Group"
-msgstr "Hozzáadás csoporthoz"
-
-#: user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "A csoport felhasználóinak engedélyezése az egyéni felhasználói beállítások megtartására"
-
-#: user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "Törlés"
-
-#: user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Törlés"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "Kattintson a 'Folytatás' gombra a következő felhasználói csoport új felhasználói csoportba másolásához."
-msgstr[1] "Kattintson a 'Folytatás' gombra a következő felhasználói csoportok új felhasználói csoportokba másolásához."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "Kattintson a 'Folytatás' gombra a következő felhasználói csoport törléséhez"
-msgstr[1] "Kattintson a 'Folytatás' gombra a következő felhasználói csoportok törléséhez"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "Kattintson a 'Folytatás' gombra a következő felhasználói csoport letiltásához."
-msgstr[1] "Kattintson a 'Folytatás' gombra a következő felhasználói csoportok letiltásához."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "Kattintson a 'Folytatás' gombra a következő felhasználói csoport engedélyezéséhez."
-msgstr[1] "Kattintson a 'Folytatás' gombra a következő felhasználói csoportok engedélyezéséhez."
-
-#: user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Felhasználói csoport másolása"
-msgstr[1] "Felhasználói csoportok másolása"
-
-#: user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "A felhasználói csoport alapértelmezett grafikonszabályzata"
-
-#: user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "A felhasználói csoport alapértelmezett grafikonsablon-szabályzata"
-
-#: user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "A felhasználói csoport alapértelmezett fa szabályzata"
-
-#: user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "A felhasználó beállításának követése"
-
-#: user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Felhasználói csoport törlése"
-msgstr[1] "Felhasználói csoportok törlése"
-
-#: user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "Felhasználói csoport letiltása"
-msgstr[1] "Felhasználói csoportok letiltása"
-
-#: user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "Felhasználói csoport engedélyezése"
-msgstr[1] "Felhasználói csoportok engedélyezése"
-
-#: user_group_admin.php
-msgid "General Group Options"
-msgstr "Általános csoportbeállítások"
-
-#: user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Grafikonlista-jogosultságok"
-
-#: user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Grafikon-előnézeti jogosultságok"
-
-#: user_group_admin.php
-msgid "Group Description"
-msgstr "Csoport leírása"
-
-#: user_group_admin.php
-msgid "Group Member"
-msgstr "Csoporttag"
-
-#: user_group_admin.php
-msgid "Group Name"
-msgstr "Csoport neve"
-
-#: user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Csoportelőtag:"
-
-#: user_group_admin.php
-msgid "Login Name"
-msgstr "Bejelentkezési név"
-
-#: user_group_admin.php
-msgid "Members"
-msgstr "Tagok"
-
-#: user_group_admin.php
-msgid "Membership"
-msgstr "Tagság"
-
-#: user_group_admin.php
-msgid "New Group"
-msgstr "Új csoport"
-
-#: user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "Nem található egyező csoporttag"
-
-#: user_group_admin.php
-msgid "No User Groups Found"
-msgstr "Nem található felhasználói csoport"
-
-#: user_group_admin.php
-msgid "Remove from Group"
-msgstr "Eltávolítás a csoportból"
-
-#: user_group_admin.php
-msgid "Restrict Access"
-msgstr "Hozzáférés korlátozása"
-
-#: user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Itt adhatja meg a felhasználói fiókra jellemző beállításokat."
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Legyen hozzáférése a csoport felhasználóinak a grafikonlistához?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Legyen hozzáférése a csoport felhasználóinak a grafikon-előnézethez?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Legyen hozzáférése a csoport felhasználóinak a fához?"
-
-#: user_group_admin.php
-msgid "Show Members"
-msgstr "Tagok megjelenítése"
-
-#: user_group_admin.php
-msgid "Show the Console"
-msgstr "A konzol megjelenítése"
-
-#: user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Annak az oldalnak a megjelenítése, amelyre a felhasználó a böngészőjét irányította"
-
-#: user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Az alapértelmezett grafikonképernyő megjelenítése"
-
-#: user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "A csoportelőtag csak betűket, számokat, szóközöket és a következő karaktereket tartalmazhatja: . _ \\ @ -"
-
-#: user_group_admin.php
-msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
-msgstr "A másolt csoportnév nem haladhatja meg a 20 karaktert a számjegyes utótaggal együtt."
-
-#: user_group_admin.php
-msgid "The name of this Group."
-msgstr "A csoport neve."
-
-#: user_group_admin.php
-msgid "Tree Rights"
-msgstr "Fajogosultságok"
-
-#: user_group_admin.php
-msgid "User Group Management"
-msgstr "Felhasználói csoportok kezelése"
-
-#: user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Felhasználói csoportok kezelése [szerkesztés: %s]"
-
-#: user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Felhasználói csoportok kezelése [új]"
-
-#: user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Mi történjen, amikor a felhasználói csoport egy felhasználója bejelentkezik."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

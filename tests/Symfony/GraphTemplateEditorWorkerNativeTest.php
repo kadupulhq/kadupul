@@ -9,14 +9,16 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+require_once __DIR__ . '/NativeWorkerCandidate.php';
+require_once __DIR__ . '/UnremovableWorkerBuffer.php';
+
 use Kadupul\Graphing\Domain\GraphParameterField;
 use Kadupul\Graphing\Domain\GraphTemplateEdit;
 use Kadupul\Graphing\Domain\GraphTemplateEditorState;
+use Kadupul\Graphing\Domain\GraphTemplateItemEdit;
 use Kadupul\Graphing\Domain\GraphTemplateSelection;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Filesystem\Filesystem;
-use Symfony\Component\Process\Process;
 use Symfony\Component\Yaml\Yaml;
 
 /**
@@ -27,74 +29,26 @@ use Symfony\Component\Yaml\Yaml;
  */
 final class GraphTemplateEditorWorkerNativeTest extends TestCase
 {
+    use NativeWorkerCandidate;
+    use UnremovableWorkerBuffer;
+
     private const array TABLES = [
         'graph_templates' => 'id', 'graph_templates_graph' => 'id', 'graph_templates_item' => 'id', 'graph_local' => 'id', 'graph_template_input' => 'id',
         'graph_template_input_defs' => 'graph_template_input_id, graph_template_item_id', 'snmp_query_graph' => 'id',
         'snmp_query_graph_rrd' => 'snmp_query_graph_id, data_template_id, data_template_rrd_id', 'snmp_query_graph_rrd_sv' => 'id', 'snmp_query_graph_sv' => 'id',
         'host_template_graph' => 'host_template_id, graph_template_id',
     ];
-    private static ?\PDO $administrator = null;
-    private static string $candidate = '';
-    private static string $directory = '';
-    private static string $dsn = '';
-    private ?\PDO $db = null;
-    private string $schema = '';
     /** @var array<string, list<array<string, string>>> */
     private array $seeded = [];
 
     public static function setUpBeforeClass(): void
     {
-        $dsn = getenv('KADUPUL_TEST_MYSQL_DSN');
-        if (!is_string($dsn) || !str_starts_with($dsn, 'mysql:')) {
-            return;
-        }
-        self::$dsn = $dsn;
-        self::$administrator = new \PDO($dsn, getenv('KADUPUL_TEST_MYSQL_USER') ?: 'root', getenv('KADUPUL_TEST_MYSQL_PASSWORD') ?: '', [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
-        $root = dirname(__DIR__, 2);
-        self::$directory = sys_get_temp_dir() . '/graph-template-native-' . bin2hex(random_bytes(8));
-        self::$candidate = self::$directory . '/source';
-        $filesystem = new Filesystem();
-        $tracked = new Process(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], $root);
-        self::assertSame(0, $tracked->run(), $tracked->getErrorOutput());
-        foreach (explode("\0", trim($tracked->getOutput(), "\0")) as $path) {
-            if (is_file($root . '/' . $path) && !is_link($root . '/' . $path)) {
-                $filesystem->copy($root . '/' . $path, self::$candidate . '/' . $path, true);
-            }
-        }
-        // The worker resolves include/ and lib/ through __DIR__, so they are
-        // copies; the vendored classes are the same source either way.
-        $filesystem->symlink($root . '/include/vendor', self::$candidate . '/include/vendor');
-        $filesystem->mkdir([self::$candidate . '/log', self::$candidate . '/cache', self::$candidate . '/rra'], 0700);
-        $filesystem->copy(self::$candidate . '/tests/Fixtures/graph-template-runtime-config.php', self::$candidate . '/include/config.php', true);
-        self::assertSame(hash_file('sha256', $root . '/bin/legacy-graph-template-editor.php'), hash_file('sha256', self::$candidate . '/bin/legacy-graph-template-editor.php'));
-    }
-
-    public static function tearDownAfterClass(): void
-    {
-        if (self::$directory !== '') {
-            (new Filesystem())->remove(self::$directory);
-        }
-        self::$administrator = null;
+        self::prepareCandidate('graph-template', 'bin/legacy-graph-template-editor.php');
     }
 
     protected function setUp(): void
     {
-        if (self::$administrator === null) {
-            self::markTestSkipped('Native MySQL/MariaDB DSN is required.');
-        }
-        $this->schema = 'kadupul_graph_template_' . bin2hex(random_bytes(8));
-        self::$administrator->exec('CREATE DATABASE `' . $this->schema . '`');
-        $this->db = new \PDO(
-            rtrim((string) preg_replace('/dbname=[^;]*/', '', self::$dsn), ';') . ';dbname=' . $this->schema,
-            getenv('KADUPUL_TEST_MYSQL_USER') ?: 'root',
-            getenv('KADUPUL_TEST_MYSQL_PASSWORD') ?: '',
-            [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION, \PDO::MYSQL_ATTR_MULTI_STATEMENTS => true, \PDO::ATTR_STRINGIFY_FETCHES => true]
-        );
-        // Legacy install DDL contains historical zero timestamp defaults.
-        $this->db->exec("SET SESSION sql_mode = ''");
-        foreach (self::statements((string) file_get_contents(dirname(__DIR__, 2) . '/cacti.sql')) as $statement) {
-            $this->db->exec($statement);
-        }
+        $this->createSchema('kadupul_graph_template_');
         // User 9 holds the console and Graph Templates realms; 10 the console and another page's realm; 11 the Graph Templates realm alone.
         // Graph template 1 ("Traffic", two items, a graph item input, a data query graph and a device template link) is used by graphs 10 and 11,
         // graph template 2 ("Errors") by graph 12, and graph template 3 by none. Each graph starts with values of its own for the fields a template can push out.
@@ -128,14 +82,6 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
             INSERT INTO snmp_query_graph_sv (id, hash, snmp_query_graph_id, sequence, field_name, text) VALUES (1, '', 1, 1, 'title', 'a'), (2, '', 2, 1, 'title', 'b');
             INSERT INTO host_template_graph (host_template_id, graph_template_id) VALUES (1, 1), (1, 2);");
         $this->seeded = $this->state();
-    }
-
-    protected function tearDown(): void
-    {
-        if ($this->schema !== '') {
-            self::$administrator?->exec('DROP DATABASE IF EXISTS `' . $this->schema . '`');
-        }
-        $this->db = null;
     }
 
     public function testFindReportsAnExistingTemplateWithItsFieldsItemsAndInputs(): void
@@ -441,7 +387,7 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
     /**
      * Graph template 4 ("Items") holds an area with its legend line (40, 41), a line with its legend line (42, 43) and a
      * comment (44), in that order; graph 20 uses it with a copy of each item. Input 3 names item 40 alone, and input 4
-     * names items 40 and 42. The same seed as the old page's characterization in GraphTemplateWriterDatabaseTest.
+     * names items 40 and 42. The same seed as the old page's characterization in the removed GraphTemplateWriterDatabaseTest.
      */
     private function seedItems(): void
     {
@@ -480,7 +426,7 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         return array_column($this->db->query('SELECT id, sequence FROM graph_templates_item WHERE graph_template_id = 4 ORDER BY id')->fetchAll(\PDO::FETCH_ASSOC), 'sequence', 'id');
     }
 
-    /** @return iterable<string, array{string, string, array<int, string>}> the cases GraphTemplateWriterDatabaseTest::itemMoves() characterizes in the old page */
+    /** @return iterable<string, array{string, string, array<int, string>}> the cases the removed GraphTemplateWriterDatabaseTest characterized in the old page */
     public static function itemMoves(): iterable
     {
         $swapped = ['40' => '3', '41' => '4', '42' => '1', '43' => '2', '44' => '5', '140' => '3', '141' => '4', '142' => '1', '143' => '2', '144' => '5'];
@@ -614,6 +560,213 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         // A definition that comes back after the item's rows were removed.
         $this->db->exec('CREATE TRIGGER revive AFTER DELETE ON graph_templates_item FOR EACH ROW INSERT INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES (4, OLD.id)');
         self::assertSame([1, 'failed'], $this->outcome($this->item('item_remove', 40)));
+        self::assertSame($this->seeded, $this->state());
+    }
+
+    /** The template data sources an item can name: two of data template 1, "Interface", and one of data template 2, "Collisions". */
+    private function seedDataSources(): void
+    {
+        $this->db->exec("INSERT INTO data_template (id, hash, name) VALUES (2, '89898989898989898989898989898989', 'Collisions');
+            INSERT INTO data_template_rrd (id, hash, local_data_id, local_data_template_rrd_id, data_template_id, data_source_name) VALUES
+                (401, '', 0, 0, 1, 'traffic_in'), (402, '', 0, 0, 1, 'traffic_out'), (403, '', 0, 0, 2, 'collisions')");
+        $this->seeded = $this->state();
+    }
+
+    /** @return array<string, mixed> what an open item form shows */
+    private function itemForm(int $item, ?int $filter = null, int $template = 1): array
+    {
+        [$status, $answer] = $this->worker(9, 'item_find', ['item' => $item] + ($filter === null ? [] : ['data_template_id' => $filter]), '1', $template);
+        self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
+
+        return $answer['result'];
+    }
+
+    /**
+     * Saves an item with the values that the page sends, the given ones replaced.
+     *
+     * @param array<string, mixed> $values
+     * @return array{int, array<string, mixed>}
+     */
+    private function saveItem(int $item, array $values, ?string $revision = null, int $template = 1): array
+    {
+        $settings = GraphTemplateItemEdit::fromArray($values + ['graph_type_id' => 4, 'gprint_id' => 2])->toArray();
+
+        return $this->worker(9, 'item_save', ['item' => $item, 'settings' => $settings, 'revision' => $revision ?? $this->itemsRevision($template)], '1', $template);
+    }
+
+    /** @return list<string> "input:item" for every input of template 1 that chooses a data source */
+    private function dataSourceInputs(): array
+    {
+        return $this->db->query("SELECT CONCAT(gti.name, ':', gtid.graph_template_item_id) FROM graph_template_input AS gti
+            INNER JOIN graph_template_input_defs AS gtid ON gtid.graph_template_input_id = gti.id
+            WHERE gti.graph_template_id = 1 AND gti.column_name = 'task_item_id' ORDER BY gti.id, gtid.graph_template_item_id")->fetchAll(\PDO::FETCH_COLUMN);
+    }
+
+    public function testTheItemFormOffersTheChoicesOfTheOldPage(): void
+    {
+        $this->seedDataSources();
+        // A new item of a template whose items name no data source starts with None and lists every one.
+        $new = $this->itemForm(0);
+        self::assertSame([['id' => 1, 'name' => 'Traffic'], null, 0, 0], [$new['template'], $new['item'], $new['data_template_id'], $new['default_task_item_id']]);
+        self::assertSame($this->itemsRevision(1), $new['items_revision']);
+        $every = ['0' => 'None', '403' => 'Collisions -  (collisions)', '401' => 'Interface -  (traffic_in)', '402' => 'Interface -  (traffic_out)'];
+        self::assertSame($every, $new['choices']['data_sources']);
+        self::assertSame(['0' => 'Any', '2' => 'Collisions', '1' => 'Interface'], $new['choices']['data_templates']);
+        self::assertSame(['LINE1', 'AREA', 'LEGEND'], [$new['choices']['graph_types'][4], $new['choices']['graph_types'][7], $new['choices']['graph_types'][10]]);
+        self::assertSame('AVERAGE', $new['choices']['consolidation_functions'][1]);
+        self::assertSame(['None', 'Black (000000)', 'FAFD9E'], [$new['choices']['colors'][0], $new['choices']['colors'][1], $new['choices']['colors'][4]]);
+        self::assertSame(['None', 'Turn Bytes into Bits'], [$new['choices']['cdefs'][0], $new['choices']['cdefs'][2]]);
+        self::assertSame('None', $new['choices']['vdefs'][0]);
+        self::assertSame('100%', $new['choices']['alphas']['FF']);
+        self::assertArrayNotHasKey('0', $new['choices']['gprints']);
+        self::assertContains('Normal', $new['choices']['gprints']);
+        self::assertSame(['', 'left'], array_slice(array_keys($new['choices']['textaligns']), 0, 2));
+
+        // The stored item, with its data source filtered to the data template that the item uses.
+        $this->db->exec("UPDATE graph_templates_item SET task_item_id = 402, alpha = '7f', shift = 'on', value = '-3600', hard_return = 'on', dashes = '2,1', dash_offset = '3', line_width = 2.5, graph_type_id = 20, cdef_id = 2, gprint_id = 3 WHERE id = 9");
+        $stored = $this->itemForm(9);
+        self::assertSame(['id' => 9, 'graph_type_id' => 20, 'task_item_id' => 402, 'color_id' => 2, 'alpha' => '7F', 'consolidation_function_id' => 1, 'cdef_id' => 2, 'vdef_id' => 0,
+            'shift' => true, 'value' => '-3600', 'gprint_id' => 3, 'textalign' => '', 'text_format' => 'Out', 'hard_return' => true, 'line_width' => '2.50', 'dashes' => '2,1', 'dash_offset' => '3', 'sequence' => 2], $stored['item']);
+        self::assertSame([1, ['0', '401', '402']], [$stored['data_template_id'], array_map(strval(...), array_keys($stored['choices']['data_sources']))]);
+        // A new item starts with the data source chosen last, and an item without one lists them all.
+        $next = $this->itemForm(0);
+        self::assertSame([1, 402], [$next['data_template_id'], $next['default_task_item_id']]);
+        self::assertSame([0, 0, $every], [$this->itemForm(5)['data_template_id'], $this->itemForm(5)['item']['task_item_id'], $this->itemForm(5)['choices']['data_sources']]);
+        // A chosen filter keeps the item's own data source in the list; a data template that is gone filters nothing.
+        self::assertSame([2, ['0', '403', '402']], [$this->itemForm(9, 2)['data_template_id'], array_map(strval(...), array_keys($this->itemForm(9, 2)['choices']['data_sources']))]);
+        self::assertSame([0, $every], [$this->itemForm(9, 999)['data_template_id'], $this->itemForm(9, 999)['choices']['data_sources']]);
+
+        foreach (['a missing template' => [99, ['item' => 0], 'not_found'], 'a missing item' => [1, ['item' => 999], 'not_found'], 'an item of another template' => [1, ['item' => 7], 'not_found'],
+            "a graph's own item" => [1, ['item' => 11], 'not_found'], 'no item' => [1, [], 'invalid'], 'a malformed filter' => [1, ['item' => 5, 'data_template_id' => '1'], 'invalid']] as $case => [$template, $payload, $status]) {
+            self::assertSame([1, $status], $this->outcome($this->worker(9, 'item_find', $payload, '1', $template)), $case);
+        }
+    }
+
+    public function testANewItemIsAddedToTheTemplateItsGraphsAndTheInputOfItsDataSource(): void
+    {
+        $this->seedDataSources();
+        [$status, $answer] = $this->saveItem(0, ['task_item_id' => 401, 'color_id' => 9, 'alpha' => '', 'text_format' => 'New', 'line_width' => '9', 'hard_return' => true]);
+        self::assertSame([0, ['item' => 32]], [$status, $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
+        $tables = $this->state();
+        $item = $this->row($tables, 'graph_templates_item', '32');
+        self::assertMatchesRegularExpression('/\A[0-9a-f]{32}\z/', $item['hash']);
+        self::assertSame(['0', '1', '0', '401', '9', 'FF', '4', '1.00', '2', 'New', 'on', '3'], [$item['local_graph_id'], $item['graph_template_id'], $item['local_graph_template_item_id'], $item['task_item_id'], $item['color_id'],
+            $item['alpha'], $item['graph_type_id'], $item['line_width'], $item['gprint_id'], $item['text_format'], $item['hard_return'], $item['sequence']]);
+        // Each graph of the template receives the item, drawn from its own data source of the same name.
+        $copies = array_values(array_filter($tables['graph_templates_item'], static fn(array $row): bool => $row['local_graph_template_item_id'] === '32'));
+        self::assertSame([['10', '101', 'New', '3'], ['11', '201', 'New', '3']], array_map(static fn(array $row): array => [$row['local_graph_id'], $row['task_item_id'], $row['text_format'], $row['sequence']], $copies));
+        // The data source had no input, so one is made for it; a second item with the same data source joins it.
+        self::assertSame(['Data Source [traffic_in]:32'], $this->dataSourceInputs());
+        self::assertSame(['1', '2'], array_column($this->seeded['graph_template_input'], 'id'));
+        [$status, $answer] = $this->saveItem(0, ['graph_type_id' => 9, 'task_item_id' => 401, 'text_format' => 'Last']);
+        self::assertSame(0, $status, json_encode($answer, JSON_THROW_ON_ERROR));
+        $second = $answer['result']['item'];
+        self::assertSame(['Data Source [traffic_in]:32', 'Data Source [traffic_in]:' . $second], $this->dataSourceInputs());
+        self::assertSame(['0.00', '4'], [$this->row($this->state(), 'graph_templates_item', (string) $second)['line_width'], $this->row($this->state(), 'graph_templates_item', (string) $second)['sequence']]);
+        // Nothing of another template or graph is touched.
+        self::assertSame($this->row($this->seeded, 'graph_templates_item', '31'), $this->row($this->state(), 'graph_templates_item', '31'));
+    }
+
+    public function testALineIsAsWideAsItsTypeSaysWhateverWidthIsPosted(): void
+    {
+        $widths = [];
+        foreach ([4, 5, 6, 7, 20] as $type) {
+            [$status, $answer] = $this->saveItem(5, ['graph_type_id' => $type, 'line_width' => '4.50']);
+            self::assertSame(0, $status, json_encode($answer, JSON_THROW_ON_ERROR));
+            // The item of the template, and its copies on both graphs.
+            $widths[$type] = array_map(fn(string $item): string => $this->row($this->state(), 'graph_templates_item', $item)['line_width'], ['5', '11', '21']);
+        }
+        self::assertSame(array_map(static fn(string $width): array => [$width, $width, $width], [4 => '1.00', 5 => '2.00', 6 => '3.00', 7 => '0.00', 20 => '4.50']), $widths);
+    }
+
+    public function testAnAnswerThatCannotBeSeparatedFromOtherOutputIsNoSuccess(): void
+    {
+        [$status, $answer] = self::withUnremovableBuffer(fn(): array => $this->worker(9, 'find', [], '1', 1));
+        self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']]);
+    }
+
+    public function testALegendIsSavedAsOneItemForEachOfItsLines(): void
+    {
+        $this->seedDataSources();
+        [$status, $answer] = $this->saveItem(9, ['graph_type_id' => 10, 'task_item_id' => 402, 'color_id' => 9, 'text_format' => 'ignored']);
+        self::assertSame([0, ['item' => 9]], [$status, $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
+        $lines = array_values(array_filter($this->state()['graph_templates_item'], static fn(array $row): bool => $row['graph_template_id'] === '1' && $row['local_graph_id'] === '0' && $row['id'] !== '5'));
+        self::assertSame([['9', '4', 'Cur:', '', '2'], ['1', 'Avg:', '', '3'], ['3', 'Max:', 'on', '4']], [
+            ['9', $lines[0]['consolidation_function_id'], $lines[0]['text_format'], $lines[0]['hard_return'], $lines[0]['sequence']],
+            ...array_map(static fn(array $row): array => [$row['consolidation_function_id'], $row['text_format'], $row['hard_return'], $row['sequence']], array_slice($lines, 1)),
+        ]);
+        self::assertSame([['9', '0', '402'], ['9', '0', '402'], ['9', '0', '402']], array_map(static fn(array $row): array => [$row['graph_type_id'], $row['color_id'], $row['task_item_id']], $lines));
+        self::assertSame(array_map(static fn(array $row): string => 'Data Source [traffic_out]:' . $row['id'], $lines), $this->dataSourceInputs());
+    }
+
+    public function testAnEditedItemReachesItsGraphsAndMovesBetweenTheInputsOfTheDataSources(): void
+    {
+        $this->seedDataSources();
+        // The data source of item 5 is chosen, then kept, then replaced by that of item 9, then removed.
+        self::assertSame(0, $this->saveItem(9, ['task_item_id' => 402])[0]);
+        self::assertSame(0, $this->saveItem(5, ['task_item_id' => 401])[0]);
+        self::assertSame(['Data Source [traffic_out]:9', 'Data Source [traffic_in]:5'], $this->dataSourceInputs());
+
+        [$status, $answer] = $this->saveItem(5, ['graph_type_id' => 20, 'task_item_id' => 401, 'color_id' => 9, 'alpha' => '7f', 'line_width' => '2,5', 'cdef_id' => 2, 'text_format' => 'Both', 'textalign' => 'left', 'value' => 'x', 'dashes' => '4', 'dash_offset' => '1']);
+        self::assertSame([0, ['item' => 5]], [$status, $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
+        $tables = $this->state();
+        foreach (['5' => '401', '11' => '101', '21' => '201'] as $id => $dataSource) {
+            $row = $this->row($tables, 'graph_templates_item', (string) $id);
+            self::assertSame([$dataSource, '20', '9', '7F', '2.50', '2', 'Both', 'left', 'x', '4', '1', '1'], [$row['task_item_id'], $row['graph_type_id'], $row['color_id'], $row['alpha'], $row['line_width'], $row['cdef_id'],
+                $row['text_format'], $row['textalign'], $row['value'], $row['dashes'], $row['dash_offset'], $row['sequence']], 'item ' . $id);
+        }
+
+        self::assertSame(0, $this->saveItem(5, ['task_item_id' => 402])[0]);
+        self::assertSame(['Data Source [traffic_out]:5', 'Data Source [traffic_out]:9'], $this->dataSourceInputs());
+        // The graph's copy follows the other items of the input that the item joined.
+        self::assertSame(['102', '202'], [$this->row($this->state(), 'graph_templates_item', '11')['task_item_id'], $this->row($this->state(), 'graph_templates_item', '21')['task_item_id']]);
+
+        $this->db->exec('INSERT INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES (1, 5)');
+        self::assertSame(0, $this->saveItem(5, ['task_item_id' => 0])[0]);
+        self::assertSame(['Data Source [traffic_out]:9'], $this->dataSourceInputs());
+        self::assertSame('0', $this->row($this->state(), 'graph_templates_item', '5')['task_item_id']);
+        // An input that does not choose the data source keeps the item.
+        self::assertSame(1, (int) $this->db->query('SELECT COUNT(*) FROM graph_template_input_defs WHERE graph_template_input_id = 1 AND graph_template_item_id = 5')->fetchColumn());
+    }
+
+    /** @return iterable<string, array{int, string}> the item saved as a legend and what goes wrong in the database */
+    public static function brokenLegends(): iterable
+    {
+        // The first line is stored, the second is refused.
+        $refused = "CREATE TRIGGER refuse_line BEFORE INSERT ON graph_templates_item FOR EACH ROW BEGIN IF NEW.consolidation_function_id = 1 AND NEW.text_format = 'Avg:' THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'; END IF; END";
+        // A table that lost its AUTO_INCREMENT stores a new row as 0 without an error, and the next one over it.
+        $items = 'ALTER TABLE graph_templates_item MODIFY id INT UNSIGNED NOT NULL';
+        $inputs = 'ALTER TABLE graph_template_input MODIFY id MEDIUMINT UNSIGNED NOT NULL';
+        yield 'a refused line of a new legend' => [0, $refused];
+        yield 'a refused line of an existing item' => [9, $refused];
+        yield 'a new legend without ids' => [0, $items];
+        yield 'later lines without ids' => [9, $items];
+        yield 'an input without an id' => [9, $inputs];
+    }
+
+    #[DataProvider('brokenLegends')]
+    public function testALegendIsSavedWithAllItsLinesOrNotAtAll(int $item, string $failure): void
+    {
+        $this->seedDataSources();
+        $this->db->exec($failure);
+        self::assertSame([1, 'failed'], $this->outcome($this->saveItem($item, ['graph_type_id' => 10, 'task_item_id' => 402])));
+        self::assertSame($this->seeded, $this->state());
+    }
+
+    public function testARefusedItemWritesNothing(): void
+    {
+        $this->seedDataSources();
+        foreach (['graph_type_id' => 99, 'alpha' => '01', 'consolidation_function_id' => 200, 'textalign' => 'middle', 'task_item_id' => 101, 'color_id' => 9999, 'cdef_id' => 9999, 'vdef_id' => 9999, 'gprint_id' => 9999] as $field => $value) {
+            [$status, $answer] = $this->saveItem(5, [$field => $value]);
+            self::assertSame([1, 'invalid', $field], [$status, $answer['status'], $answer['result']['field'] ?? null], $field);
+        }
+        self::assertSame([1, 'invalid'], $this->outcome($this->worker(9, 'item_save', ['item' => 5, 'settings' => 'text', 'revision' => $this->itemsRevision(1)], '1', 1)), 'malformed');
+        self::assertSame([1, 'conflict'], $this->outcome($this->saveItem(5, [], str_repeat('0', 64))), 'stale');
+        self::assertSame([1, 'not_found'], $this->outcome($this->saveItem(7, [])), 'an item of another template');
+        self::assertSame([1, 'not_found'], $this->outcome($this->saveItem(0, [], str_repeat('0', 64), 99)), 'a missing template');
+        // A trigger that stores the item elsewhere stands for a write that the database did not keep.
+        $this->db->exec('CREATE TRIGGER astray BEFORE INSERT ON graph_templates_item FOR EACH ROW SET NEW.graph_template_id = 3');
+        self::assertSame([1, 'failed'], $this->outcome($this->saveItem(0, [])), 'unconfirmed');
         self::assertSame($this->seeded, $this->state());
     }
 
@@ -921,44 +1074,11 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         $nonce = str_repeat('a', 32);
         foreach (['not json', '[]', '{"actor":1,"action":"select","id":0,"nonce":"x","payload":[]}', '{"actor":1,"action":"frobnicate","id":0,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"find","id":16777216,"nonce":"' . $nonce . '","payload":[]}',
             '{"actor":1,"action":"select","id":5,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"delete","id":1,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"select","id":0,"nonce":"' . $nonce . '","payload":[],"extra":1}', str_repeat('x', 70000)] as $input) {
-            $process = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/bin/legacy-graph-template-editor.php'], self::$candidate, ['KADUPUL_GRAPH_TEMPLATE_TEST_SCHEMA' => $this->schema], $input, 120);
-            $process->run();
+            $process = (new ApplicationWorker(self::$candidate, 'bin/legacy-graph-template-editor.php'))->run($input, ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema]);
             self::assertSame(1, $process->getExitCode(), $input);
             self::assertSame(1, preg_match('/^KADUPUL_GRAPH_TEMPLATE_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
             self::assertSame('invalid', json_decode($match[1], true)['status'], $input);
         }
-    }
-
-    /**
-     * Splits an install script the way the mysql client does, honouring its
-     * DELIMITER lines, which the server itself does not understand.
-     *
-     * @return list<string>
-     */
-    private static function statements(string $script): array
-    {
-        $statements = [];
-        $delimiter = ';';
-        $buffer = '';
-        foreach (preg_split('/\R/', $script) ?: [] as $line) {
-            if (preg_match('/^\s*DELIMITER\s+(\S+)\s*$/i', $line, $match) === 1) {
-                $delimiter = $match[1];
-                continue;
-            }
-            $buffer .= $line . "\n";
-            if (str_ends_with(rtrim($line), $delimiter)) {
-                $statement = trim(substr(rtrim($buffer), 0, -strlen($delimiter)));
-                if ($statement !== '') {
-                    $statements[] = $statement;
-                }
-                $buffer = '';
-            }
-        }
-        if (trim($buffer) !== '') {
-            $statements[] = trim($buffer);
-        }
-
-        return $statements;
     }
 
     /** @return string the revision an editor opened now would carry */
@@ -1066,20 +1186,6 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
      */
     private function worker(int $actor, string $action, array $payload, string $poller = '1', int $id = 0): array
     {
-        $nonce = bin2hex(random_bytes(16));
-        $process = new Process(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/bin/legacy-graph-template-editor.php'],
-            self::$candidate,
-            ['KADUPUL_GRAPH_TEMPLATE_TEST_SCHEMA' => $this->schema, 'KADUPUL_GRAPH_TEMPLATE_TEST_POLLER' => $poller],
-            json_encode(['actor' => $actor, 'action' => $action, 'id' => $id, 'nonce' => $nonce, 'payload' => $payload], JSON_THROW_ON_ERROR),
-            300
-        );
-        $process->run();
-        self::assertSame('', $process->getErrorOutput());
-        self::assertSame(1, preg_match('/^KADUPUL_GRAPH_TEMPLATE_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
-        $answer = json_decode($match[1], true, 32, JSON_THROW_ON_ERROR);
-        self::assertSame([$actor, $action, $id, $nonce], [$answer['actor'], $answer['action'], $answer['request_id'], $answer['nonce']]);
-
-        return [(int) $process->getExitCode(), $answer];
+        return $this->runWorker('bin/legacy-graph-template-editor.php', 'KADUPUL_GRAPH_TEMPLATE_RESULT', $actor, $action, $payload, $id, $poller);
     }
 }

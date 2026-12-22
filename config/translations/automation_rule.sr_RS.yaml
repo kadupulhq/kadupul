@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Радње"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Откажи"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Настави"
-"Create Graph Rule": "Правило креирања графикона"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Обриши"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Правило подударања уређаја"
-"Device Selection Criteria": "Критеријуми избора уређаја"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Поље"
-"Field Name": "Назив поља"
-"Graph Creation Criteria": "Критеријуми креирања графикона"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Ставка"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Логичка операција за комбиновање правила."
-"Matching Pattern": "Образац подударања"
-"Move Down": "Помери надоле"
-"Move Up": "Помери нагоре"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Нема критеријума избора уређаја"
-"No Graph Creation Criteria": "Нема критеријума креирања графикона"
-"None": "Ниједан"
-"Operation": "Операција"
-"Operator": "Оператор"
-"Operator.": "Оператор."
-"Order": "Редослед"
-"Pattern": "Образац"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "Правило није пронађено."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Сачувај"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Редослед"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "Назив поља које ће се користити за ову ставку правила."
-"The Pattern to be matched against.": "Образац са којим се врши поређење."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "почиње са"
-"contains": "садржи"
-"does not begin with": "не почиње са"
-"does not contain": "не садржи"
-"does not end with": "не завршава се са"
-"does not match regular expression": "не поклапа се са регуларним изразом"
-"ends with": "завршава се са"
-"is empty": "је празно"
-"is greater than": "је веће од"
-"is greater than or equal": "је веће или једнако"
-"is less than": "је мање од"
-"is less than or equal": "је мање или једнако"
-"is not empty": "није празно"
-"is not equal to": "није једнако"
-"is not unknown": "није непознато"
-"is unknown": "је непознато"
-"matches": "поклапа се"
-"matches regular expression": "поклапа се са регуларним изразом"
+'Access denied.': 'Access denied.'
+Actions: Радње
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Азбучно уређење'
+Any: 'Било који'
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Откажи
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: Настави
+'Create Graph Rule': 'Правило креирања графикона'
+'Create Tree Rule (Device)': 'Правило креирања стабла (уређај)'
+'Create Tree Rule (Graph)': 'Правило креирања стабла (графикон)'
+'Created Trees': 'Креирана стабла'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Извори података'
+Default: Подразумевано
+Delete: Обриши
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Опис
+Device: Уређај
+'Device Description': 'Опис уређаја'
+'Device Match Rule': 'Правило подударања уређаја'
+'Device Selection Criteria': 'Критеријуми избора уређаја'
+'Device Status': 'Статус уређаја'
+'Device Template': 'Шаблон уређаја'
+'Device Template Name': 'Назив шаблона уређаја'
+Disabled: Онемогућено
+Down: 'Не ради'
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Прихватљиви објекти'
+Enabled: Омогућено
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: Постоји
+Field: Поље
+'Field Name': 'Назив поља'
+'Fixed String': 'Фиксни низ'
+Go: Иди
+'Graph Creation Criteria': 'Критеријуми креирања графикона'
+'Graph ID': 'ИД графикона'
+'Graph Match Rule': 'Правило подударања графикона'
+'Graph Template': 'Шаблон графикона'
+'Graph Template Name': 'Назив шаблона графикона'
+'Graph Title': 'Наслов графикона'
+Graphs: Графикони
+'Header Type': 'Тип заглавља'
+Hostname: 'Име хоста'
+ID: ID
+'Inherit Parent Sorting': 'Наследи сортирање родитеља'
+'Invalid Graph Rule selection.': 'Неисправан избор правила за графиконе.'
+'Invalid Tree Rule selection.': 'Неисправан избор правила за стабла.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Неисправни филтери листе.'
+Item: Ставка
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'Логичка операција за комбиновање правила.'
+'Manual Ordering (No Sorting)': 'Ручно уређење (без сортирања)'
+'Matching Devices': 'Уређаји који одговарају'
+'Matching Objects': 'Објекти који одговарају'
+'Matching Pattern': 'Образац подударања'
+'Move Down': 'Помери надоле'
+'Move Up': 'Помери нагоре'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Природно уређење'
+Next: Следеће
+'No': Не
+'No Device Selection Criteria': 'Нема критеријума избора уређаја'
+'No Graph Creation Criteria': 'Нема критеријума креирања графикона'
+'No Items Found': 'Нису пронађене ставке'
+'No Tree Creation Criteria': 'Нема критеријума креирања стабла'
+None: Ниједан
+'Not Up': 'Није активан'
+'Numeric Ordering': 'Нумеричко уређење'
+'Object Selection Criteria': 'Критеријуми избора објеката'
+Operation: Операција
+Operator: Оператор
+Operator.: Оператор.
+Order: Редослед
+Pattern: Образац
+Previous: Претходно
+'Propagate Changes': 'Пропагирај промене'
+Recovering: 'Опоравља се'
+'Replacement Pattern': 'Образац замене'
+'Resulting Branch': 'Резултујућа грана'
+Rows: Редови
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'Правило није пронађено.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Сачувај
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Претрага
+Sequence: Редослед
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'Тип сортирања'
+Status: Статус
+'The Field Name that shall be used for this Rule Item.': 'Назив поља које ће се користити за ову ставку правила.'
+'The Pattern to be matched against.': 'Образац са којим се врши поређење.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Овај образац правила графикона је истекао. Поново отворите правило и користите његов тренутни образац.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'Овај образац правила стабла је истекао. Поново отворите правило и користите његов тренутни образац.'
+'Tree Creation Criteria': 'Критеријуми креирања стабла'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: Непознато
+'Unknown: %field%': 'Unknown: %field%'
+Up: Ради
+'Yes': Да
+'begins with': 'почиње са'
+contains: садржи
+'does not begin with': 'не почиње са'
+'does not contain': 'не садржи'
+'does not end with': 'не завршава се са'
+'does not match regular expression': 'не поклапа се са регуларним изразом'
+'ends with': 'завршава се са'
+'is empty': 'је празно'
+'is greater than': 'је веће од'
+'is greater than or equal': 'је веће или једнако'
+'is less than': 'је мање од'
+'is less than or equal': 'је мање или једнако'
+'is not empty': 'није празно'
+'is not equal to': 'није једнако'
+'is not unknown': 'није непознато'
+'is unknown': 'је непознато'
+matches: 'поклапа се'
+'matches regular expression': 'поклапа се са регуларним изразом'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

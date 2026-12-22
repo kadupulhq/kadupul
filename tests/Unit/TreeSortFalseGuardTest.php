@@ -17,7 +17,7 @@
  * false.
  */
 
-$source = file_get_contents(__DIR__ . '/../../tree.php');
+$source = file_get_contents(__DIR__ . '/../../lib/api_tree.php');
 
 function _tree_function_body(string $source, string $needle): string
 {
@@ -43,16 +43,15 @@ test('get_host_sort_type guards against a missing row before the constant compar
     expect($guardRegion)->toContain('return');
 });
 
-test('get_branch_sort_type guards against a missing row before the switch', function () use ($source) {
+test('get_branch_sort_type guards against a missing row before it names the ordering', function () use ($source) {
     $body = _tree_function_body($source, 'function get_branch_sort_type()');
 
     $guardPos  = strpos($body, '$sort_type === false');
-    preg_match('/switch\s*\(\$sort_type\)/', $body, $switch, PREG_OFFSET_CAPTURE);
-    $switchPos = $switch[0][1] ?? false;
+    $namesPos  = strpos($body, 'TREE_ORDERING_INHERIT');
 
     expect($guardPos)->not->toBeFalse('=== false guard must be present');
-    expect($switchPos)->not->toBeFalse();
-    expect($guardPos < $switchPos)->toBeTrue('guard must run before the switch');
+    expect($namesPos)->not->toBeFalse();
+    expect($guardPos < $namesPos)->toBeTrue('guard must run before the ordering is named');
 
     /* The guard prints empty and breaks out of the parent foreach so the
      * caller does not accidentally fall through into TREE_ORDERING_INHERIT. */

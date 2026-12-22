@@ -7,11 +7,11 @@
 Both paths use one shared resolver. Each scenario stores its settings, saved
 language and plugins in the Compose MariaDB, signs in as admin with a fresh
 cookie jar and one Accept-Language header, and then requests the legacy
-data_sources.php page (include/global.php and gettext) and the Symfony
+graph_view.php preview (include/global.php and gettext) and the Symfony
 /app.php/inventory/sites route with that same session. Both must render text
-of the same language: the German "Zielsysteme" (legacy gettext) and "Geräte"
-(Symfony YAML) for "Devices", or the French "Équipements" (legacy gettext) and
-"Appareils" (Symfony YAML).
+of the same language: the German "Zielsysteme" (legacy gettext, for "Device")
+and "Geräte" (Symfony YAML, for "Devices"), or the French "Équipement" (legacy
+gettext) and "Appareils" (Symfony YAML).
 
 Start a dedicated tests/e2e stack first, then run this from the repository
 root, for example:
@@ -41,15 +41,16 @@ SETTINGS = ("i18n_language_support", "i18n_auto_detection", "i18n_default_langua
 # plugin loader runs only enabled plugins, so no plugin code is needed.
 PROBE_PLUGIN = "localeprobe"
 
-# A console page that still renders through the legacy gettext catalogs; utilities.php and
-# rrdcleaner.php now forward to Symfony.
-LEGACY_PAGE = "/data_sources.php"
+# A page that still renders through the legacy gettext catalogs. The console pages now forward to
+# Symfony, so the scenario also checks that this page answers for itself.
+LEGACY_PAGE = "/graph_view.php"
+LEGACY_QUERY = "?action=preview"
 SYMFONY_ROUTE = "/app.php/inventory/sites"
 
 TEXT = {
-    "en": {"legacy": "Devices", "symfony": "Devices"},
+    "en": {"legacy": "Device", "symfony": "Devices"},
     "de": {"legacy": "Zielsysteme", "symfony": "Geräte"},
-    "fr": {"legacy": "Équipements", "symfony": "Appareils"},
+    "fr": {"legacy": "Équipement", "symfony": "Appareils"},
 }
 LANG = {"en": "en", "de": "de-DE", "fr": "fr"}
 
@@ -110,7 +111,7 @@ class Client:
         self.accept = accept
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
-    def request(self, path: str, data: dict[str, str] | None = None) -> tuple[int, str]:
+    def request(self, path: str, data: dict[str, str] | None = None) -> tuple[int, str, str]:
         body = urllib.parse.urlencode(data).encode() if data is not None else None
         headers = {"Accept-Language": self.accept}
         if data is not None:
@@ -118,17 +119,17 @@ class Client:
         request = urllib.request.Request(BASE_URL + path, data=body, headers=headers, method="POST" if data is not None else "GET")
         try:
             with self.opener.open(request) as response:
-                return response.status, response.read().decode("utf-8", "replace")
+                return response.status, response.read().decode("utf-8", "replace"), urllib.parse.urlparse(response.geturl()).path
         except urllib.error.HTTPError as error:
-            return error.code, error.read().decode("utf-8", "replace")
+            return error.code, error.read().decode("utf-8", "replace"), urllib.parse.urlparse(error.geturl()).path
 
     def login(self) -> None:
-        status, page = self.request("/")
+        status, page, _ = self.request("/")
         check(status == 200, f"login page answered HTTP {status}")
         action, fields = LoginForm().login(page)
         fields.update({"login_username": "admin", "login_password": "admin"})
         target = urllib.parse.urlparse(urllib.parse.urljoin(BASE_URL + "/", action))
-        status, page = self.request(target.path + ("?" + target.query if target.query else ""), fields)
+        status, page, _ = self.request(target.path + ("?" + target.query if target.query else ""), fields)
         check(status == 200 and "login_username" not in page, "admin login did not complete")
 
 
@@ -150,9 +151,10 @@ def scenario(name: str, expected: str, accept: str, settings: dict[str, str] | N
     configure(settings or {}, saved, plugins)
     client = Client(accept)
     client.login()
-    status, legacy = client.request(LEGACY_PAGE + legacy_query)
+    status, legacy, served = client.request(LEGACY_PAGE + LEGACY_QUERY + legacy_query)
     check(status == 200, f"{name}: legacy page answered HTTP {status}")
-    status, symfony = client.request(SYMFONY_ROUTE + symfony_query)
+    check(served == LEGACY_PAGE, f"{name}: {LEGACY_PAGE} forwarded to {served}, so it no longer tests the legacy catalogs")
+    status, symfony, _ = client.request(SYMFONY_ROUTE + symfony_query)
     check(status == 200, f"{name}: Symfony route answered HTTP {status}")
     results = (language_of(legacy, "legacy"), language_of(symfony, "symfony"))
     check(results == (expected, expected), f"{name}: expected {expected} on both paths, got legacy={results[0]} symfony={results[1]}")
@@ -173,7 +175,7 @@ def main() -> None:
         scenario("strict mode with a plugin lacking the language", "en", "de-DE", {"i18n_language_support": "2"}, plugins=True)
         scenario("strict mode keeps the language without plugins", "de", "de-DE", {"i18n_language_support": "2"})
         # The legacy parameter lasts through the session; Symfony ignores its own.
-        scenario("legacy ?language= carries to Symfony", "de", "en-US", legacy_query="?language=de-DE", symfony_query="?language=fr-FR")
+        scenario("legacy ?language= carries to Symfony", "de", "en-US", legacy_query="&language=de-DE", symfony_query="?language=fr-FR")
     finally:
         configure({}, None, False)
 

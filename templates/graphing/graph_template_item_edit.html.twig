@@ -1,0 +1,42 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'graph_template' %}
+{% block title %}{{ (state.item ? 'Edit Graph Template Item' : 'Add Graph Template Item')|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+    <p><a href="{{ path('graph_template_edit', {id: state.template.id}) }}">{{ 'Back to Graph Template'|trans }}</a></p>
+    <h1>{{ 'Graph Template Items [edit graph: %name%]'|trans({'%name%': state.template.name}) }}</h1>
+    {{ form_start(form, {attr: {'data-sources-url': path('graph_template_item_data_sources'), 'data-orig-task-item-id': state.item.task_item_id|default(0)}}) }}
+        {{ form_errors(form) }}
+        <div id="row_data_template_id">{{ form_row(form.data_template_id, {id: 'data_template_id'}) }}</div>
+        <div id="row_graph_type_id">{{ form_row(form.graph_type_id, {id: 'graph_type_id'}) }}</div>
+        <div id="row_task_item_id">{{ form_row(form.task_item_id, {id: 'task_item_id'}) }}</div>
+        <div id="row_color_id">{{ form_row(form.color_id, {id: 'color_id'}) }}</div>
+        <div id="row_alpha">{{ form_row(form.alpha, {id: 'alpha'}) }}</div>
+        <div id="row_consolidation_function_id">{{ form_row(form.consolidation_function_id, {id: 'consolidation_function_id'}) }}</div>
+        <div id="row_cdef_id">{{ form_row(form.cdef_id, {id: 'cdef_id'}) }}</div>
+        <div id="row_vdef_id">{{ form_row(form.vdef_id, {id: 'vdef_id'}) }}</div>
+        <div id="row_shift">{{ form_row(form.shift, {id: 'shift'}) }}</div>
+        <div id="row_value">{{ form_row(form.value, {id: 'value'}) }}</div>
+        <div id="row_gprint_id">{{ form_row(form.gprint_id, {id: 'gprint_id'}) }}</div>
+        <div id="row_textalign">{{ form_row(form.textalign, {id: 'textalign'}) }}</div>
+        <div id="row_text_format">{{ form_row(form.text_format, {id: 'text_format'}) }}</div>
+        <div id="row_hard_return">{{ form_row(form.hard_return, {id: 'hard_return'}) }}</div>
+        <div id="row_line_width">{{ form_row(form.line_width, {id: 'line_width'}) }}</div>
+        <div id="row_dashes">{{ form_row(form.dashes, {id: 'dashes'}) }}</div>
+        <div id="row_dash_offset">{{ form_row(form.dash_offset, {id: 'dash_offset'}) }}</div>
+        {{ form_widget(form.revision) }}
+        <p>
+            <button type="submit">{{ 'Save'|trans }}</button>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+            <a href="{{ path('graph_template_edit', {id: state.template.id}) }}">{{ 'Cancel'|trans }}</a>
+        </p>
+    {{ form_end(form) }}
+    {# nosemgrep: html.security.audit.missing-integrity.missing-integrity -- Local first-party script served from the validated installation path. #}
+    <script src="{{ installation_path('include/js/graph-item-editor.js') }}"></script>
+</main>
+{% endblock %}

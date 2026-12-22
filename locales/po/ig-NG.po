@@ -41,433 +41,6 @@ msgstr "Ikike"
 msgid "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
 msgstr "A na-ekesa mmemme a n'olileanya na ọ ga-aba uru, mana ENWEGHỊ NKWA Ọ BỤLA; ọbụlagodi na-enweghị nkwa ezoro ezo nke ỊZỤ AHỊA ma ọ bụ NTỌZU MAKA Otu EBUMNUCHE. Lee GNU General Public License maka nkọwa ndị ọzọ."
 
-#: aggregate_graphs.php
-msgid " [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr " [ Etinyere Ndepụta Eserese Omenala - Kpochaa iji Tọgharịa ]"
-
-#: aggregate_graphs.php graphs.php
-msgid "Add Graphs to Report"
-msgstr "Tinye Eserese na Akụkọ"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Graph %s"
-msgstr "Eserese Nchịkọta %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph Accessed does not Exist"
-msgstr "Eserese Nchịkọta Enwetara Adịghị"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph does not Exist"
-msgstr "Eserese Nchịkọta Adịghị"
-
-#: aggregate_graphs.php include/global_arrays.php
-msgid "Aggregate Graphs"
-msgstr "Eserese Nchịkọta"
-
-#: aggregate_graphs.php
-msgid "Aggregate Name:"
-msgstr "Aha Nchịkọta:"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Preview %s"
-msgstr "Nlele Mbụ Nchịkọta %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Preview Does Not Exist"
-msgstr "Nlele Mbụ Nchịkọta Adịghị"
-
-#: aggregate_graphs.php graphs.php
-msgid "Aggregate Template"
-msgstr "Tẹmpletị Nchịkọta"
-
-#: aggregate_graphs.php
-msgid "Aggregate Template:"
-msgstr "Tẹmpletị Nchịkọta:"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Graph regeneration could not be confirmed; review the settings before retrying."
-msgstr "Mmepụtaghachi eserese nchịkọta dara. Enweghị ike ikwado mmepụtaghachi eserese; nyochaa ntọala tupu ị nwaa ọzọ."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Other graph settings may already have been saved; review them before retrying."
-msgstr "Mmepụtaghachi eserese nchịkọta dara. O nwere ike ịbụ na echekwalarị ntọala eserese ndị ọzọ; nyochaa ha tupu ị nwaa ọzọ."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
-msgstr "Enweghị ike ikwado ntọala eserese nchịkọta. O nwere ike ịbụ na echekwalarị ntọala ndị ọzọ; nyochaa ha tupu ị nwaa ọzọ."
-
-#: aggregate_graphs.php
-msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
-msgstr "Enweghị ike ichekwa ihe nchịkọta. O nwere ike ịbụ na echekwalarị ntọala eserese ndị ọzọ; nyochaa ha tupu ị nwaa ọzọ."
-
-#: aggregate_graphs.php graph_view.php graphs.php
-msgid "Align"
-msgstr "Nhazi ahịrị"
-
-#: aggregate_graphs.php graphs.php
-msgid "All Items"
-msgstr "Ihe Niile"
-
-#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
-#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Any"
-msgstr "Ọ bụla"
-
-#: aggregate_graphs.php
-msgid "Associate Graph(s)"
-msgstr "Jikọọ Eserese"
-
-#: aggregate_graphs.php
-msgid "Associate with Aggregate"
-msgstr "Jikọọ na Nchịkọta"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
-msgid "Cancel"
-msgstr "Kagbuo"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php user_domains.php
-msgid "Clear"
-msgstr "Kpochaa"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Clear Filters"
-msgstr "Kpochaa Nzacha"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' and the following Aggregate Graph(s) will be migrated to use the Aggregate Template that you choose below."
-msgstr "Pịa 'Gaa n'ihu' ma a ga-ebufe Eserese Nchịkọta ndị a ka ha jiri Tẹmpletị Nchịkọta ị họọrọ n'okpuru."
-
-#: aggregate_graphs.php graphs.php
-msgid "Click 'Continue' to add the selected Graphs to the Report below."
-msgstr "Pịa 'Gaa n'ihu' iji tinye Eserese ahọpụtara na Akụkọ dị n'okpuru."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to associate the following Graph(s) with the Aggregate Graph."
-msgstr "Pịa 'Gaa n'ihu' iji jikọọ Eserese ndị a na Eserese Nchịkọta ahụ."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to combine the following Aggregate Graph(s) into a single Aggregate Graph."
-msgstr "Pịa 'Gaa n'ihu' iji jikọta Eserese Nchịkọta ndị a ka ọ bụrụ otu Eserese Nchịkọta."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to convert the following Aggregate Graph(s) into a normal Graph."
-msgstr "Pịa 'Gaa n'ihu' iji gbanwee Eserese Nchịkọta ndị a ka ọ bụrụ Eserese nkịtị."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
-msgstr "Pịa 'Gaa n'ihu' iji hichapụ Eserese Nchịkọta ndị a."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to disassociate the following Graph(s) from the Aggregate."
-msgstr "Pịa 'Gaa n'ihu' iji wepụ njikọ Eserese ndị a na Nchịkọta ahụ."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
-msgstr "Pịa 'Gaa n'ihu' iji tinye Eserese Nchịkọta ndị a n'okpuru Ngalaba Osisi ahụ."
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Continue"
-msgstr "Gaa n'ihu"
-
-#: aggregate_graphs.php
-msgid "Convert to Normal Graph"
-msgstr "Tụgharịa ka ọ bụrụ Eserese Nkịtị"
-
-#: aggregate_graphs.php
-msgid "Convert to normal Graph(s)"
-msgstr "Tụgharịa ka ọ bụrụ Eserese nkịtị"
-
-#: aggregate_graphs.php
-msgid "Create New Aggregate from Aggregates"
-msgstr "Mepụta Nchịkọta Ọhụrụ site na Nchịkọta"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Default"
-msgstr "Ndabere"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Delete"
-msgstr "Hichapụ"
-
-#: aggregate_graphs.php graphs.php
-msgid "Delete Graph(s)"
-msgstr "Hichapụ Eserese"
-
-#: aggregate_graphs.php
-msgid "Destination Branch:"
-msgstr "Ngalaba Ebe A Na-aga:"
-
-#: aggregate_graphs.php lib/html_reports.php
-msgid "Details"
-msgstr "Nkọwa"
-
-#: aggregate_graphs.php
-msgid "Dis-Associate Graph(s)"
-msgstr "Wepụ Njikọ Eserese"
-
-#: aggregate_graphs.php
-msgid "Disassociate with Aggregate"
-msgstr "Wepụ njikọ na Nchịkọta"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php
-msgid "Go"
-msgstr "Gaa"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Graph Configuration"
-msgstr "Nhazi Eserese"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Title"
-msgstr "Isiokwu Eserese"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graphs"
-msgstr "Eserese"
-
-#: aggregate_graphs.php
-msgid "Hide Item Details"
-msgstr "Zoo Nkọwa Ihe"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php user_admin.php user_group_admin.php
-msgid "ID"
-msgstr "ID"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, first create an Aggregate Template for the Graph Template '%s'."
-msgstr "Iji bufee Eserese Nchịkọta dị n'okpuru gaa na Nchịkọta dabere na Ndebiri, buru ụzọ mepụta Ndebiri Nchịkọta maka Ndebiri Eserese '%s'."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
-msgstr "Iji bufee Eserese Nchịkọta dị n'okpuru gaa na Nchịkọta dabere na Ndebiri, ha ga-ejirịrị naanị otu Ndebiri Eserese. Biko pịa 'Laghachi' wee họrọ naanị Eserese Nchịkọta na-eji otu Ndebiri Eserese ahụ."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to use an Aggregate Template, one must already exist.  Please press 'Return' and then first create your Aggregate Template before retrying."
-msgstr "Iji bufee Eserese Nchịkọta dị n'okpuru ka ha jiri Ndebiri Nchịkọta, otu ga-adịrịrị na mbụ. Biko pịa 'Laghachi' wee buru ụzọ mepụta Ndebiri Nchịkọta gị tupu ịnwaa ọzọ."
-
-#: aggregate_graphs.php
-msgid "Included in Aggregate"
-msgstr "Gụnyere na Nchịkọta"
-
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php
-msgid "Items"
-msgstr "Ihe"
-
-#: aggregate_graphs.php
-msgid "Matching Graphs"
-msgstr "Eserese Ndị Kwekọrọ"
-
-#: aggregate_graphs.php
-msgid "Migrate Aggregate to use a Template"
-msgstr "Bufee Nchịkọta iji Jiri Ndebiri"
-
-#: aggregate_graphs.php
-msgid "New Aggregate"
-msgstr "Nchịkọta Ọhụrụ"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
-msgid "No"
-msgstr "Mba"
-
-#: aggregate_graphs.php
-msgid "No Aggregate Graphs Found"
-msgstr "Ahụghị Eserese Nchịkọta"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php
-msgid "No Graphs Found"
-msgstr "Ahụghị Eserese"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php graph_templates_items.php graphs.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Ọ dịghị"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "Not Checked"
-msgstr "Enyochabeghị"
-
-#: aggregate_graphs.php
-msgid "Part of Aggregate"
-msgstr "Akụkụ nke Nchịkọta"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graph(s) on Tree"
-msgstr "Tinye Eserese n'Osisi"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graphs on Report"
-msgstr "Tinye Eserese n'Akụkọ"
-
-#: aggregate_graphs.php graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Tinye n'Osisi (%s)"
-
-#: aggregate_graphs.php
-msgid "Please press 'Return' to continue."
-msgstr "Biko pịa 'Laghachi' iji gaa n'ihu."
-
-#: aggregate_graphs.php graphs.php
-msgid "Prefix Replacement Values"
-msgstr "Uru Nnọchi Mmalite"
-
-#: aggregate_graphs.php lib/html.php lib/html_reports.php
-msgid "Preview"
-msgstr "Nlele Mbụ"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Command:"
-msgstr "Iwu RRDtool:"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Says:"
-msgstr "RRDtool Na-ekwu:"
-
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
-msgid "Report Name"
-msgstr "Aha Akụkọ"
-
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php graphs.php
-#: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php templates/platform/permission_denied.html.twig
-msgid "Return"
-msgstr "Laghachi"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Search"
-msgstr "Chọọ"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Set/Refresh Filters"
-msgstr "Tọọ/Megharịa Nzacha"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-msgid "Show"
-msgstr "Gosi"
-
-#: aggregate_graphs.php
-msgid "Show Item Details"
-msgstr "Gosi Nkọwa Ihe"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/spikekill.php
-msgid "Size"
-msgstr "Nha"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Template"
-msgstr "Atụmatụ"
-
-#: aggregate_graphs.php
-msgid "The Aggregate Template that this Aggregate Graph is based upon"
-msgstr "Atụmatụ Nchịkọta nke Eserese Nchịkọta a dabere na ya"
-
-#: aggregate_graphs.php
-msgid "The internal database identifier for this object"
-msgstr "Ihe njirimara database dị n'ime maka ihe a"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs do not appear to have any matching Aggregate Templates."
-msgstr "Eserese Nchịkọta ahọpụtara eyighị ka ha nwere Atụmatụ Nchịkọta dabara adaba."
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs represent elements from more than one Graph Template."
-msgstr "Eserese Nchịkọta ahọpụtara na-anọchite anya ihe sitere n'ihe karịrị otu Atụmatụ Eserese."
-
-#: aggregate_graphs.php
-msgid "The title for the Aggregate Graphs"
-msgstr "Aha maka Eserese Nchịkọta"
-
-#: aggregate_graphs.php
-msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
-msgstr "Enweghị Atụmatụ Nchịkọta akọwapụtara ugbu a maka Legacy Aggregates ahọpụtara."
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/html_reports.php
-msgid "Timespan"
-msgstr "Ogologo Oge"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Total"
-msgstr "Ngụkọta"
-
-#: aggregate_graphs.php
-msgid "Turn Off Graph Debug Mode"
-msgstr "Gbanyụọ Ọnọdụ Debug Eserese"
-
-#: aggregate_graphs.php
-msgid "Turn On Graph Debug Mode"
-msgstr "Gbanwuo Ọnọdụ Debug Eserese"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Yes"
-msgstr "Ee"
-
-#: aggregate_graphs.php graphs.php
-msgid "You currently have no reports defined."
-msgstr "Ị nweghị akụkọ akọwapụtara ugbu a."
-
-#: aggregate_graphs.php graphs.php
-msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
-msgstr "I nwere ike iji ọnụọgụgụ ndochi ndị a maka Mmalite na Eserese Nchịkọta"
-
-#: aggregate_graphs.php data_sources.php lib/html_reports.php user_admin.php
-#, php-format
-msgid "[edit: %s]"
-msgstr "[dezie: %s]"
-
 #: auth_changepassword.php
 #, php-format
 msgid "Cannot be reused for %d password changes"
@@ -511,11 +84,11 @@ msgstr "Ga-agụnyerịrị mkpụrụedemede ukwu na obere agwakọtara"
 msgid "New password"
 msgstr "Okwuntụghe ọhụrụ"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "Okwuntụghe Dị Mkpụmkpụ Karịa"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "Nkwado Okwuntụghe Gafere"
 
@@ -523,11 +96,11 @@ msgstr "Nkwado Okwuntụghe Gafere"
 msgid "Password requirements include:"
 msgstr "Ihe achọrọ maka okwuntụghe gụnyere:"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "Okwuntụghe Kwekọrọ"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "Okwuntụghe Ekwekọghị"
 
@@ -539,8 +112,14 @@ msgstr "Biko tinye okwuntụghe gị ugbu a na<br>okwuntụghe Kadupul ọhụr�
 msgid "Please enter your new Kadupul password."
 msgstr "Biko tinye okwuntụghe Kadupul ọhụrụ gị."
 
-#: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
+#: auth_changepassword.php include/auth.php lib/api_aggregate.php
+#: lib/html_form.php lib/html_reports.php
+#: templates/platform/permission_denied.html.twig
+msgid "Return"
+msgstr "Laghachi"
+
+#: auth_changepassword.php lib/html_form.php lib/html_graph.php
+#: lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Chekwaa"
 
@@ -558,7 +137,7 @@ msgstr "Aha onye ọrụ"
 msgid "Version %s | %s"
 msgstr "Ụdị %s | %s"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "Ị gaghị eji okwuntụghe e tinyeburu na mbụ!"
 
@@ -609,7 +188,7 @@ msgstr "Debe m na nbanye"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Mpaghara"
 
@@ -625,7 +204,7 @@ msgstr "Banye na Kadupul"
 msgid "Password"
 msgstr "Okwuntụghe"
 
-#: auth_login.php user_admin.php user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Mpaghara"
 
@@ -645,228 +224,165 @@ msgstr "Enyere Onye Ọrụ Nkwenye, mana Agbanyụọla Akaụntụ Atụmatụ
 msgid "You do not have access to any area of Kadupul.  Contact your administrator."
 msgstr "Ị nweghị ohere ịnweta mpaghara Kadupul ọ bụla. Kpọtụrụ onye nchịkwa gị."
 
-#: auth_profile.php include/global_form.php
-msgid "A more descriptive name for this user, that can include spaces or special characters."
-msgstr "Aha na-akọwa karịa maka onye ọrụ a, nke nwere ike ịgụnye oghere ma ọ bụ mkpụrụedemede pụrụ iche."
-
-#: auth_profile.php
-msgid "All your login sessions have been cleared."
-msgstr "Ekpochapụrụ oge nbanye gị niile."
-
-#: auth_profile.php
-msgid "An Email Address you can be reached at."
-msgstr "Adreesị Email a ga-eru gị."
-
-#: auth_profile.php
-msgid "Clear Private Data"
-msgstr "Kpochaa Data Nkeonwe"
-
-#: auth_profile.php
-msgid "Clear Private Data including Column sizing."
-msgstr "Kpochaa Data Nkeonwe gụnyere nhazi nha Kọlụm."
-
-#: auth_profile.php
-msgid "Clear User Settings"
-msgstr "Kpochaa Ntọala Onye Ọrụ"
-
-#: auth_profile.php
-msgid "Clear all your Login Session Tokens."
-msgstr "Kpochaa Token Oge Nbanye gị niile."
-
-#: auth_profile.php include/global_form.php
-msgid "Email Address"
-msgstr "Adreesị Email"
-
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Full Name"
-msgstr "Aha Zuruezu"
-
-#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
-#: user_group_admin.php
+#: bin/legacy-account-profile.php include/global_settings.php lib/html.php
 msgid "General"
 msgstr "Izụgbe"
 
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "Nlele Ndepụta"
 
-#: auth_profile.php
-msgid "Logout Everywhere"
-msgstr "Pụọ n'Ebe Niile"
-
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
 msgstr "Ọhụụ Nlele Mbụ"
 
-#: auth_profile.php
-msgid "Private Data Cleared"
-msgstr "Ekpochapụrụ Data Nzuzo"
-
-#: auth_profile.php
-msgid "Reset"
-msgstr "Tọgharịa"
-
-#: auth_profile.php
-msgid "Return all User Settings to Default values."
-msgstr "Weghachite Ntọala Onye Ọrụ niile ka ọ bụrụ uru Ndabara."
-
-#: auth_profile.php include/global_form.php
-msgid "The login name for this user."
-msgstr "Aha nbanye maka onye ọrụ a."
-
-#: auth_profile.php include/global_arrays.php include/global_settings.php
-#: lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php
+#: include/global_settings.php lib/html.php
 msgid "Tree View"
 msgstr "Nlele Osisi"
 
-#: auth_profile.php
-msgid "User Account Details"
-msgstr "Nkọwa Akaụntụ Onye Ọrụ"
-
-#: auth_profile.php include/global_form.php user_admin.php
-msgid "User Name"
-msgstr "Aha Onye Ọrụ"
-
-#: auth_profile.php
-msgid "User Sessions Cleared"
-msgstr "Ekpochapụla Nnọkọ Onye Ọrụ"
-
-#: auth_profile.php user_admin.php user_group_admin.php
-msgid "User Settings"
-msgstr "Ntọala Onye Ọrụ"
-
-#: auth_profile.php
-msgid "Your Private Data has been cleared."
-msgstr "Ekpochapụla Data Nzuzo gị."
-
-#: automation_graph_rules.php
-msgid "An attempt was made to perform a SQL injection in Graph automation"
-msgstr "E mere mgbalị ime SQL injection na nhazi akpaaka Eserese"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Are You Sure?"
-msgstr "Ị Dị Njikere?"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Are you sure you want to delete the Rule '%s'?"
-msgstr "Ị ji n'aka na ịchọrọ ihichapụ Iwu '%s'?"
+msgid "%d Minutes"
+msgstr "Nkeji %d"
 
-#: automation_graph_rules.php graphs.php include/global_arrays.php
-#: include/global_form.php
-msgid "Data Query"
-msgstr "Ajụjụ Data"
-
-#: automation_graph_rules.php
-msgid "Device Selection Criteria"
-msgstr "Njirimara Nhọrọ Ngwaọrụ"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Don't Show"
-msgstr "Egosila"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Edit Rule Settings"
-msgstr "Dezie Ntọala Iwu"
-
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enabled"
-msgstr "Agbanyere"
-
-#: automation_graph_rules.php
-msgid "Graph Creation Criteria"
-msgstr "Ụkpụrụ Mmepụta Eserese"
-
-#: automation_graph_rules.php include/global_form.php
-msgid "Graph Type"
-msgstr "Ụdị Eserese"
-
-#: automation_graph_rules.php
-msgid "Matching Devices."
-msgstr "Ngwaọrụ Ndị Kwekọrọ."
-
-#: automation_graph_rules.php
-msgid "Matching Objects."
-msgstr "Ihe Ndị Kwekọrọ."
-
-#: automation_graph_rules.php
-msgid "Rule Details."
-msgstr "Nkọwa Iwu."
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Rule Selection [edit: %s]"
-msgstr "Nhọrọ Iwu [dezie: %s]"
+msgid "%d Seconds"
+msgstr "Sekọnd %d"
 
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Rule not found."
-msgstr "Ahụghị iwu."
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
+msgid "1 Minute"
+msgstr "Nkeji 1"
 
-#: automation_graph_rules.php
-msgid "This Graph Rule form has expired. Open the rule again and use its current form."
-msgstr "Fọm Iwu Eserese a ekubiela. Meghee iwu ahụ ọzọ ma jiri fọm ya dị ugbu a."
+#: bin/legacy-data-source-editor.php
+msgid "Damaged Data Source Name"
+msgstr "Aha Isi Data Emebiri Emebi"
 
-#: automation_tree_rules.php
-msgid "An attempt was made to perform a SQL injection in Tree automation"
-msgstr "E mere mgbalị ime SQL injection na nhazi akpaaka Osisi"
-
-#: automation_tree_rules.php
+#: bin/legacy-data-source-editor.php
 #, php-format
-msgid "Are you sure you want to DELETE the Rule '%s'?"
-msgstr "Ị ji n'aka na ịchọrọ IHICHAPỤ Iwu '%s'?"
+msgid "Data Sources [ %s ]"
+msgstr "Isi Data [ %s ]"
 
-#: automation_tree_rules.php
-msgid "Created Trees"
-msgstr "Osisi Emepụtara"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ All Devices ]"
+msgstr "Isi Data [ Ngwaọrụ Niile ]"
 
-#: automation_tree_rules.php
-msgid "Eligible Objects"
-msgstr "Ihe Ruru Eru"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ Non Device Based ]"
+msgstr "Isi Data [ Ndị Na-abụghị Dabere na Ngwaọrụ ]"
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Graph Grouping Style"
-msgstr "Ụdị Nchịkọta Eserese"
+#: bin/legacy-data-source-editor.php
+msgid "Delete Graph Items referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php
-msgid "Invalid Field Name specified for Tree Rule Item."
-msgstr "Aha Ubi Adịghị Mma akọwapụtara maka Ihe Iwu Osisi."
+#: bin/legacy-data-source-editor.php
+msgid "Delete all Graphs referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Leaf Item Type"
-msgstr "Ụdị Ihe Akwụkwọ"
+#: bin/legacy-data-source-editor.php include/global_form.php
+msgid "External"
+msgstr "Nke Èzí"
 
-#: automation_tree_rules.php
-msgid "Object Selection Criteria"
-msgstr "Ụkpụrụ Nhọrọ Ihe"
+#: bin/legacy-data-source-editor.php
+msgid "Leave dependent Graphs untouched."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Optional: Sub-Tree Item"
-msgstr "Nhọrọ: Ihe Sub-Tree"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Ọ dịghị"
 
-#: automation_tree_rules.php
-msgid "This Tree Rule form has expired. Open the rule again and use its current form."
-msgstr "Fọm Iwu Osisi a ekubiela. Meghee iwu ahụ ọzọ ma jiri fọm ya dị ugbu a."
-
-#: automation_tree_rules.php include/global_arrays.php include/global_form.php
-msgid "Tree"
-msgstr "Osisi"
-
-#: automation_tree_rules.php
-msgid "Tree Creation Criteria"
-msgstr "Ụkpụrụ Imepụta Osisi"
-
-#: automation_tree_rules.php
-#, php-format
-msgid "Tree Rule Selection [edit: %s]"
-msgstr "Nhọrọ Iwu Osisi [dezie: %s]"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
+msgid "Not Selected"
+msgstr "Ahọpụtaghị"
 
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Ejiri aka tinye ya site na njikwa nhazi akpaaka ngwaọrụ."
+
+#: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php
+msgid "All"
+msgstr "Niile"
+
+#: bin/legacy-graph-create.php include/global_settings.php
+msgid "Graph Template Based"
+msgstr "Dabere na Ndebiri Eserese"
+
+#: bin/legacy-graph-create.php
+msgid "New Graphs for None Host Type"
+msgstr "Eserese Ọhụrụ maka Ụdị Host Ọ Dịghị"
+
+#: bin/legacy-graph-create.php
+#, php-format
+msgid "New Graphs for [ %s ] (%s %s)"
+msgstr "Eserese Ọhụrụ maka [ %s ] (%s %s)"
+
+#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
+#: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
+msgid "Any"
+msgstr "Ọ bụla"
+
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "Eserese Emebiri Emebi"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php
+msgid "Data Query"
+msgstr "Ajụjụ Data"
+
+#: bin/legacy-graph-editor.php
+msgid "Delete Data Sources referenced only by these Graphs."
+msgstr ""
+
+#: bin/legacy-graph-editor.php
+#, php-format
+msgid "Graph Management [ %s ]"
+msgstr "Nlekọta Eserese [ %s ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ All Devices ]"
+msgstr "Nlekọta Eserese [ Ngwaọrụ Niile ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
+msgstr "Nlekọta Eserese [ Etinyere Ndepụta Eserese Omenala - Kpochapụ iji Tọgharịa ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Non Device Based ]"
+msgstr "Nlekọta Eserese [ Nke Na-abụghị Dabere na Ngwaọrụ ]"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php
+msgid "Graph Template"
+msgstr "Ndebiri Eserese"
+
+#: bin/legacy-graph-editor.php
+msgid "Leave referenced Data Sources untouched."
+msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "Ahụghị"
+
+#: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
+#: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
+msgid "Not Templated"
+msgstr "Abụghị Ndebiri"
+
+#: bin/legacy-graph-editor.php
+msgid "[Root]"
+msgstr ""
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -1027,6 +543,57 @@ msgstr "Mgbe ị na-arụ ọrụ ọtụtụ Ndị Nchịkọta Data na Kadupul
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Mgbe i hichapụrụ Isi Iyi Data na Kadupul, anaghị ewepụ RRDfiles kwekọrọ na-akpaghị aka. Jiri ngwaọrụ a mee ka mwepụ nke faịlụ ochie ndị a dị mfe."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "Ala Kọnsol"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "Kọnsol"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Ikike Njikọ Dị N'èzí"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Njikọ Dị N'èzí"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "Enyere"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Onye Otu"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Egbochiri"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "Elu Console"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "Taabụ Elu"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Amaghị"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1315,518 +882,6 @@ msgstr "Nkwado Ndepụta Ọcha Adaghị. Gbaa script CLI input_whitelist.php ij
 msgid "White List Verification Succeeded."
 msgstr "Nkwado Ndepụta Ọcha Gara Nke Ọma."
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Minutes"
-msgstr "Nkeji %d"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Seconds"
-msgstr "Sekọnd %d"
-
-#: data_sources.php
-msgid "(From Data Template)"
-msgstr "(Site na Tẹmpletị Data)"
-
-#: data_sources.php
-#, php-format
-msgid "(From Device: %s)"
-msgstr "(Site na Ngwaọrụ: %s)"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-msgid "1 Minute"
-msgstr "Nkeji 1"
-
-#: data_sources.php data_templates.php
-msgid "Active"
-msgstr "Na-arụ ọrụ"
-
-#: data_sources.php include/global_arrays.php
-msgid "Aggregates"
-msgstr "Nchịkọta"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php
-msgid "All"
-msgstr "Niile"
-
-#: data_sources.php
-msgid "Bad Indexes"
-msgstr "Ndụkọta Ọjọọ"
-
-#: data_sources.php graphs.php
-msgid "Change Device"
-msgstr "Gbanwee Ngwaọrụ"
-
-#: data_sources.php
-msgid "Choose a new Device for this Data Source and click 'Continue'."
-msgid_plural "Choose a new Device for these Data Sources and click 'Continue'"
-msgstr[0] "Họrọ Ngwaọrụ ọhụrụ maka Isi Data ndị a ma pịa 'Gaa n'ihu'."
-
-#: data_sources.php
-msgid "Choose the Device that this Data Source belongs to."
-msgstr "Họrọ Ngwaọrụ nke Isi Data a bụ nke ya."
-
-#: data_sources.php
-msgid "Click 'Continue' to delete the following Data Source"
-msgid_plural "Click 'Continue' to delete the following Data Sources"
-msgstr[0] "Pịa 'Gaa n'ihu' iji hichapụ Isi Data ndị a"
-
-#: data_sources.php
-msgid "Click 'Continue' to disable the following Data Source."
-msgid_plural "Click 'Continue' to disable all following Data Sources."
-msgstr[0] "Pịa 'Gaa n'ihu' iji gbanyụọ Isi Data ndị a."
-
-#: data_sources.php
-msgid "Click 'Continue' to enable the following Data Source."
-msgid_plural "Click 'Continue' to enable all following Data Sources."
-msgstr[0] "Pịa 'Gaa n'ihu' iji gbanye Isi Data ndị a."
-
-#: data_sources.php
-msgid "Click 'Continue' to re-apply the suggested name to the following Data Source."
-msgid_plural "Click 'Continue' to re-apply the suggested names to all following Data Sources."
-msgstr[0] "Pịa 'Gaa n'ihu' iji tinyegharịa aha atụrụ aro na Isi Data ndị a."
-
-#: data_sources.php
-msgid "Custom Data"
-msgstr "Data Omenala"
-
-#: data_sources.php data_templates.php
-#, php-format
-msgid "Custom Data [data input: %s]"
-msgstr "Data Omenala [ntinye data: %s]"
-
-#: data_sources.php
-msgid "Damaged Data Source Name"
-msgstr "Aha Isi Data Emebiri Emebi"
-
-#: data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "Isi Data"
-
-#: data_sources.php
-msgid "Data Source Debug"
-msgstr "Debug Isi Data"
-
-#: data_sources.php
-msgid "Data Source Fields"
-msgstr "Mpaghara Isi Data"
-
-#: data_sources.php
-#, php-format
-msgid "Data Source Item %s"
-msgstr "Ihe Isi Data %s"
-
-#: data_sources.php
-msgid "Data Source Item Fields"
-msgstr "Mpaghara Ihe Isi Data"
-
-#: data_sources.php
-msgid "Data Source Name"
-msgstr "Aha Isi Data"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php
-msgid "Data Sources"
-msgstr "Isi Data"
-
-#: data_sources.php
-#, php-format
-msgid "Data Sources [ %s ]"
-msgstr "Isi Data [ %s ]"
-
-#: data_sources.php
-msgid "Data Sources [ All Devices ]"
-msgstr "Isi Data [ Ngwaọrụ Niile ]"
-
-#: data_sources.php
-msgid "Data Sources [ Non Device Based ]"
-msgstr "Isi Data [ Ndị Na-abụghị Dabere na Ngwaọrụ ]"
-
-#: data_sources.php
-#, php-format
-msgid "Data Template Selection [edit: %s]"
-msgstr "Nhọrọ Tẹmpletị Data [dezie: %s]"
-
-#: data_sources.php
-msgid "Data Template Selection [new]"
-msgstr "Nhọrọ Tẹmpletị Data [ọhụrụ]"
-
-#: data_sources.php data_templates.php
-msgid "Deletable"
-msgstr "Enwere ike ihichapụ"
-
-#: data_sources.php
-msgid "Delete Data Source"
-msgid_plural "Delete Data Sources"
-msgstr[0] "Hichapụ Isi Data"
-
-#: data_sources.php
-msgid "Delete all <strong>Graph Items</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graph Items</strong> that reference these Data Sources."
-msgstr[0] "Hichapụ <strong>Ihe Eserese</strong> niile na-ezo aka na Isi Data ndị a."
-
-#: data_sources.php
-msgid "Delete all <strong>Graphs</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sources."
-msgstr[0] "Hichapụ <strong>Eserese</strong> niile na-ezo aka na Isi Data ndị a."
-
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-msgid "Device"
-msgstr "Ngwaọrụ"
-
-#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "Gbanyụọ"
-
-#: data_sources.php
-msgid "Disable Data Source"
-msgid_plural "Disable Data Sources"
-msgstr[0] "Gbanyụọ Isi Data"
-
-#: data_sources.php
-msgid "Disable Data Source."
-msgstr "Gbanyụọ Isi Data."
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disabled"
-msgstr "Agbanyụrụ"
-
-#: data_sources.php
-msgid "Edit Data Template."
-msgstr "Dezie Tẹmpletị Data."
-
-#: data_sources.php graphs.php
-msgid "Edit Device."
-msgstr "Dezie Ngwaọrụ."
-
-#: data_sources.php
-#, php-format
-msgid "Edit Graph: '%s'."
-msgstr "Dezie Eserese: '%s'."
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "Gbanye"
-
-#: data_sources.php
-msgid "Enable Data Source"
-msgid_plural "Enable Data Sources"
-msgstr[0] "Gbanye Isi Data"
-
-#: data_sources.php
-msgid "Enable Data Source."
-msgstr "Gbanye Isi Data."
-
-#: data_sources.php data_templates.php include/global_form.php
-msgid "External"
-msgstr "Nke Èzí"
-
-#: data_sources.php
-msgid "If this Data Source is no longer in use by Graphs, it can be Deleted."
-msgstr "Ọ bụrụ na Eserese anaghịzi eji Isi Iyi Data a eme ihe, enwere ike Ihichapụ ya."
-
-#: data_sources.php
-msgid "Leave the <strong>Graph</strong> untouched."
-msgid_plural "Leave all <strong>Graphs</strong> untouched."
-msgstr[0] "Hapụ <strong>Eserese</strong> niile ka ha dị otu ha dị."
-
-#: data_sources.php data_templates.php lib/import.php
-msgid "New"
-msgstr "Ọhụrụ"
-
-#: data_sources.php
-msgid "New Device:"
-msgstr "Ngwaọrụ Ọhụrụ:"
-
-#: data_sources.php
-msgid "No Aggregates"
-msgstr "Enweghị Nchịkọta"
-
-#: data_sources.php
-msgid "No Data Sources Found"
-msgstr "Ahụghị Isi Iyi Data"
-
-#: data_sources.php
-msgid "No Graphs"
-msgstr "Enweghị Eserese"
-
-#: data_sources.php data_templates.php
-msgid "No Input Fields for the Selected Data Input Source"
-msgstr "Enweghị Ubi Ntinye maka Isi Iyi Ntinye Data Ahọpụtara"
-
-#: data_sources.php graphs.php
-msgid "Note that this query may take some time to run."
-msgstr "Rịba ama na ajụjụ a nwere ike iwe oge ụfọdụ iji gbaa."
-
-#: data_sources.php
-msgid "Nothing Entered"
-msgstr "Ọ Dịghị Ihe Etinyere"
-
-#: data_sources.php graphs.php
-msgid "Orphaned"
-msgstr "Enweghị Nne na Nna"
-
-#: data_sources.php include/global_settings.php
-msgid "Poller Interval"
-msgstr "Oge Poller"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Profaịlụ"
-
-#: data_sources.php
-msgid "RRDtool Tune Info"
-msgstr "Ozi Ndozi RRDtool"
-
-#: data_sources.php graphs.php
-msgid "Reapply Suggested Names"
-msgstr "Tinyegharịa Aha A Tụrụ Aro"
-
-#: data_sources.php
-msgid "Reapply Suggested Naming to Data Source"
-msgid_plural "Reapply Suggested Naming to Data Sources"
-msgstr[0] "Tinyegharịa Aha Atụrụ Aro na Isi Data"
-
-#: data_sources.php
-msgid "Selected Data Template"
-msgstr "Atụmatụ Data Ahọpụtara"
-
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-msgid "Status"
-msgstr "Ọnọdụ"
-
-#: data_sources.php
-msgid "Supplemental Data Template Data"
-msgstr "Data Atụmatụ Data Mgbakwunye"
-
-#: data_sources.php user_admin.php user_group_admin.php
-msgid "Template Name"
-msgstr "Aha Atụmatụ"
-
-#: data_sources.php
-msgid "The Data Template that this Data Source was based upon."
-msgstr "Atụmatụ Data nke Isi Iyi Data a dabere na ya."
-
-#: data_sources.php
-msgid "The following graph is using these data sources:"
-msgid_plural "The following graphs are using these data sources:"
-msgstr[0] "Eserese ndị a na-eji isi data ndị a:"
-
-#: data_sources.php
-msgid "The frequency that data is collected for this Data Source."
-msgstr "Ugboro ole a na-anakọta data maka Isi Iyi Data a."
-
-#: data_sources.php
-msgid "The internal database ID for this Data Source. Useful when performing automation or debugging."
-msgstr "ID database dị n'ime maka Isi Iyi Data a. Bara uru mgbe a na-eme akpaaka ma ọ bụ debugging."
-
-#: data_sources.php
-msgid "The name given to this data template.  Please note that you may only change Graph Templates to a 100%$ compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "Aha e nyere atụmatụ data a. Biko rịba ama na ị nwere ike ịgbanwe Atụmatụ Eserese naanị ka ọ bụrụ Atụmatụ Eserese kwekọrọ 100%$, nke pụtara na ọ gụnyere Isi Iyi Data yiri ya."
-
-#: data_sources.php
-msgid "The name of this Data Source. Generally programmatically generated from the Data Template definition."
-msgstr "Aha nke Isi Iyi Data a. A na-emepụta ya n'usoro mmemme site na nkọwa Atụmatụ Data."
-
-#: data_sources.php
-msgid "The number of Graphs and Aggregate Graphs that are using the Data Source."
-msgstr "Ọnụọgụ Eserese na Eserese Nchịkọta na-eji Isi Iyi Data ahụ."
-
-#: data_sources.php
-msgid "Turn Off Data Source Debug Mode."
-msgstr "Gbanyụọ Ọnọdụ Debug Isi Iyi Data."
-
-#: data_sources.php
-msgid "Turn Off Data Source Info Mode."
-msgstr "Gbanyụọ Ọnọdụ Ozi Isi Iyi Data."
-
-#: data_sources.php
-msgid "Turn On Data Source Debug Mode."
-msgstr "Gbanwuo Ọnọdụ Debug Isi Iyi Data."
-
-#: data_sources.php
-msgid "Turn On Data Source Info Mode."
-msgstr "Gbanwuo Ọnọdụ Ozi Isi Iyi Data."
-
-#: data_sources.php
-msgid "Whether or not data will be collected for this Data Source. Controlled at the Data Template level."
-msgstr "Ma a ga-anakọta data maka Isi Iyi Data a ma ọ bụ na a gaghị anakọta ya. A na-achịkwa ya n'ọkwa Atụmatụ Data."
-
-#: data_templates.php
-msgid "After you uncheck this checkbox and then Save the Data Template, any existing Data Sources based on this Data Template will lose their Custom Data.  This can result in broken Data Collection and Graphs"
-msgstr "Mgbe ị kagbuchara igbe nhọrọ a wee Chekwaa Tẹmpletị Data ahụ, Isi Data ọ bụla dị ugbu a dabere na Tẹmpletị Data a ga-efunarị Data Omenala ha. Nke a nwere ike ibute Nchịkọta Data na Eserese mebiri emebi"
-
-#: data_templates.php
-msgid "Change Data Source Profile"
-msgstr "Gbanwee Profaịlụ Isi Data"
-
-#: data_templates.php
-msgid "Change Profile"
-msgstr "Gbanwee Profaịlụ"
-
-#: data_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Data Source creation."
-msgstr "Kaa akara na igbe nhọrọ a ma ọ bụrụ na ịchọrọ ikwere ka onye ọrụ gbanwee uru dị n'aka nri n'oge mmepụta Isi Data."
-
-#: data_templates.php
-msgid "Click 'Continue' to change the default Data Source Profile for the following Data Template(s)."
-msgstr "Pịa 'Gaa n'ihu' iji gbanwee Profaịlụ Isi Data ndabere maka Tẹmpletị Data ndị a."
-
-#: data_templates.php
-msgid "Click 'Continue' to delete the following Data Template(s).  Any data sources attached to these templates will become individual Data Source(s) and all Templating benefits will be removed."
-msgstr "Pịa 'Gaa n'ihu' iji hichapụ Tẹmpletị Data ndị a. Isi Data ọ bụla ejikọtara na tẹmpletị ndị a ga-abụ Isi Data nkeonwe ma a ga-ewepụ uru Tẹmpletị niile."
-
-#: data_templates.php
-msgid "Click 'Continue' to duplicate the following Data Template(s). You can optionally change the title format for the new Data Template(s)."
-msgstr "Pịa 'Gaa n'ihu' iji mepụta oyiri Tẹmpletị Data ndị a. Ị nwere ike ịgbanwe usoro isiokwu maka Tẹmpletị Data ọhụrụ ma ọ bụrụ na ịchọrọ."
-
-#: data_templates.php
-msgid "Custom Data Warning Message"
-msgstr "Ozi Ịdọ Aka Ná Ntị Data Omenala"
-
-#: data_templates.php
-#, php-format
-msgid "Data Source Item [%s]"
-msgstr "Ihe Isi Data [%s]"
-
-#: data_templates.php
-msgid "Data Sources Using"
-msgstr "Isi Data Na-eji"
-
-#: data_templates.php
-msgid "Data Sources based on Inactive Data Templates will not be updated when the poller runs."
-msgstr "Agaghị emelite Isi Data dabere na Tẹmpletị Data Anaghị Arụ Ọrụ mgbe poller na-agba ọsọ."
-
-#: data_templates.php
-msgid "Data Template Name"
-msgstr "Aha Tẹmpletị Data"
-
-#: data_templates.php include/global_arrays.php
-msgid "Data Templates"
-msgstr "Tẹmpletị Data"
-
-#: data_templates.php
-#, php-format
-msgid "Data Templates [edit: %s]"
-msgstr "Tẹmpletị Data [dezie: %s]"
-
-#: data_templates.php
-msgid "Data Templates [new]"
-msgstr "Tẹmpletị Data [ọhụrụ]"
-
-#: data_templates.php
-msgid "Data Templates in use cannot be modified"
-msgstr "Enweghị ike ịgbanwe Tẹmpletị Data a na-eji eme ihe"
-
-#: data_templates.php
-msgid "Data Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Data Source."
-msgstr "Enweghị ike ihichapụ Tẹmpletị Data a na-eji eme ihe. Iji eme ihe pụtara na Isi Data na-ezo aka na ya."
-
-#: data_templates.php
-msgid "Delete Data Template(s)"
-msgstr "Hichapụ Tẹmpletị Data"
-
-#: data_templates.php graphs.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Mepụta oyiri"
-
-#: data_templates.php
-msgid "Duplicate Data Template(s)"
-msgstr "Mepụta oyiri Tẹmpletị Data"
-
-#: data_templates.php
-msgid "Edit Data Input Method."
-msgstr "Dezie Ụzọ Ntinye Data."
-
-#: data_templates.php
-#, php-format
-msgid "Field \"%s\" is missing an Output Field"
-msgstr "Ubi \"%s\" enweghị Ubi Mmepụta"
-
-#: data_templates.php
-msgid "Has Data Sources"
-msgstr "Nwere Isi Iyi Data"
-
-#: data_templates.php
-msgid "Input Method"
-msgstr "Ụzọ Ntinye"
-
-#: data_templates.php
-msgid "NOTE: This change only will affect future Data Sources and does not alter existing Data Sources."
-msgstr "RỊBA AMA: Mgbanwe a ga-emetụta naanị Isi Iyi Data n'ọdịnihu ma ọ naghị agbanwe Isi Iyi Data dị adị."
-
-#: data_templates.php
-msgid "New Data Source Profile"
-msgstr "Profaịlụ Isi Iyi Data Ọhụrụ"
-
-#: data_templates.php
-msgid "No Data Templates Found"
-msgstr "Ahụghị Ndebiri Data"
-
-#: data_templates.php
-msgid "Profile Name"
-msgstr "Aha Profaịlụ"
-
-#: data_templates.php
-msgid "The default Data Source Profile for this Data Template."
-msgstr "Profaịlụ Isi Iyi Data ndabere maka Atụmatụ Data a."
-
-#: data_templates.php
-msgid "The internal database ID for this Data Template.  Useful when performing automation or debugging."
-msgstr "ID database dị n'ime maka Atụmatụ Data a. Bara uru mgbe a na-eme akpaaka ma ọ bụ debugging."
-
-#: data_templates.php
-msgid "The method that is used to place Data into the Data Source RRDfile."
-msgstr "Ụzọ e ji etinye Data n'ime RRDfile Isi Iyi Data."
-
-#: data_templates.php
-msgid "The name of this Data Template."
-msgstr "Aha nke Atụmatụ Data a."
-
-#: data_templates.php
-msgid "The number of Data Sources using this Data Template."
-msgstr "Ọnụọgụ Isi Iyi Data na-eji Atụmatụ Data a."
-
-#: data_templates.php
-msgid "This field is always templated."
-msgstr "Ogige a na-abụ nke atụmatụ mgbe niile."
-
-#: data_templates.php
-msgid "This value is disabled due to it being derived from the Device and read only."
-msgstr "Agbanyụọla ọnụọgụgụ a n'ihi na ewepụtara ya site na Ngwaọrụ ahụ ma ọ bụ naanị-ọgụgụ."
-
-#: data_templates.php
-msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
-msgstr "Agbanyụọla ọnụọgụgụ a n'ihi na ewepụtara ọnụọgụgụ ya site na Ngwaọrụ ma ọ bụ ihe Ajụjụ Data pụrụ iche nke na-esochi njikọ Ajụjụ Data dị mkpa."
-
-#: data_templates.php
-msgid "Title Format:"
-msgstr "Ụdị Aha:"
-
-#: data_templates.php
-msgid "Value will be derived from the Device if this field is left empty."
-msgstr "A ga-ewepụta ọnụọgụgụ site na Ngwaọrụ ma ọ bụrụ na a hapụ ogige a efu."
-
-#: data_templates.php
-msgid "WARNING: Data Loss can Occur"
-msgstr "ỊDỌ AKA NÁ NTỊ: Mfu Data nwere ike ime"
-
-#: data_templates.php
-msgid "template_title"
-msgstr "aha atụmatụ"
-
 #: graph.php
 msgid "CSV Export"
 msgstr "Mbupụ CSV"
@@ -1860,8 +915,20 @@ msgid "Graph Utility View"
 msgstr "Nlele Ngwaọrụ Eserese"
 
 #: graph.php
+msgid "Not Checked"
+msgstr "Enyochabeghị"
+
+#: graph.php
+msgid "RRDtool Command:"
+msgstr "Iwu RRDtool:"
+
+#: graph.php
 msgid "RRDtool Graph Syntax"
 msgstr "Syntax Eserese RRDtool"
+
+#: graph.php
+msgid "RRDtool Says:"
+msgstr "RRDtool Na-ekwu:"
 
 #: graph.php
 msgid "The Graph you requested does not exist."
@@ -1888,18 +955,26 @@ msgstr " sekọnd fọdụrụ."
 msgid "%d seconds left."
 msgstr "sekọnd %d fọdụrụ."
 
+#: graph_realtime.php lib/html_graph.php
+msgid "Interval"
+msgstr "Oge"
+
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
 msgstr "Eserese Oge Ezigbo Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig tree.php
+#: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr "Ajụrụ Ikike"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
 msgstr "Onye nchịkwa gị agbanyụọla oge ezigbo."
+
+#: graph_realtime.php graph_view.php lib/spikekill.php
+msgid "Size"
+msgstr "Nha"
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
@@ -1917,6 +992,10 @@ msgstr "Kadupul Poller agbabeghị."
 msgid "Thumbnails"
 msgstr "Thumbnails"
 
+#: graph_realtime.php graph_view.php lib/html_reports.php
+msgid "Timespan"
+msgstr "Ogologo Oge"
+
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Nkezi:"
@@ -1924,15 +1003,6 @@ msgstr "Nkezi:"
 #: graph_templates_items.php graphs_items.php
 msgid "Cur:"
 msgstr "Ugbu a:"
-
-#: graph_templates_items.php
-msgid "Data Template Filter"
-msgstr "Nzacha Tẹmpletị Data"
-
-#: graph_templates_items.php
-#, php-format
-msgid "Graph Template Items [edit graph: %s]"
-msgstr "Ihe Ndebiri Eserese [dezie eserese: %s]"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Max:"
@@ -1942,14 +1012,6 @@ msgstr "Kachasị:"
 msgid "Min:"
 msgstr "Opekempe:"
 
-#: graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates_items.php
-msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
-msgstr "Nzacha a ga-amachi Isi Iyi Data ndị a na-ahụ na nbudata Isi Iyi Data."
-
 #: graph_view.php
 msgid "Add Selected Graphs to Report"
 msgstr "Tinye Eserese Ahọpụtara na Akụkọ"
@@ -1958,16 +1020,50 @@ msgstr "Tinye Eserese Ahọpụtara na Akụkọ"
 msgid "Add to a Report"
 msgstr "Tinye na Akụkọ"
 
+#: graph_view.php
+msgid "Align"
+msgstr "Nhazi ahịrị"
+
 #: graph_view.php lib/html.php lib/html_graph.php lib/html_tree.php
 msgid "All Graphs & Templates"
 msgstr "Eserese & Tẹmpletị Niile"
+
+#: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php
+msgid "Cancel"
+msgstr "Kagbuo"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Clear"
+msgstr "Kpochaa"
+
+#: graph_view.php lib/html_graph.php lib/html_tree.php
+msgid "Clear Filters"
+msgstr "Kpochaa Nzacha"
+
+#: graph_view.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
+msgid "Default"
+msgstr "Ndabere"
+
+#: graph_view.php include/global_arrays.php lib/api_automation.php
+#: lib/functions.php lib/html.php lib/html_reports.php
+msgid "Device"
+msgstr "Ngwaọrụ"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Go"
+msgstr "Gaa"
 
 #: graph_view.php
 msgid "Graph List View Filters"
 msgstr "Nzacha Nlele Ndepụta Eserese"
 
-#: graph_view.php graphs.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: graph_view.php include/global_form.php lib/html_reports.php
 msgid "Graph Name"
 msgstr "Aha Eserese"
 
@@ -1975,10 +1071,10 @@ msgstr "Aha Eserese"
 msgid "Graph Preview Filters"
 msgstr "Nzacha Nlele Mbụ Eserese"
 
-#: graph_view.php include/global_arrays.php lib/graphs.php lib/html.php
+#: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php
-msgid "Not Templated"
-msgstr "Abụghị Ndebiri"
+msgid "Graphs"
+msgstr "Eserese"
 
 #: graph_view.php lib/html.php
 msgid "Ok"
@@ -1992,23 +1088,42 @@ msgstr "Ọnọdụ Nlele Mbụ"
 msgid "Report"
 msgstr "Akụkọ"
 
+#: graph_view.php lib/html_reports.php
+msgid "Report Name"
+msgstr "Aha Akụkọ"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Search"
+msgstr "Chọọ"
+
 #: graph_view.php
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Họrọ Akụkọ ị ga-agbakwunye Eserese ndị ahọpụtara na ya."
 
-#: graph_view.php graphs.php
+#: graph_view.php lib/html_graph.php
+msgid "Set/Refresh Filters"
+msgstr "Tọọ/Megharịa Nzacha"
+
+#: graph_view.php
 msgid "Source Name"
 msgstr "Aha Isi Iyi"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "Source Type"
 msgstr "Ụdị Isi Iyi"
 
-#: graph_view.php graphs.php
+#: graph_view.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+msgid "Template"
+msgstr "Atụmatụ"
+
+#: graph_view.php
 msgid "The Graph Template or Data Query that this Graph was based upon."
 msgstr "Atụmatụ Eserese ma ọ bụ Ajụjụ Data nke Eserese a dabere na ya."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The Title of this Graph.  Generally programmatically generated from the Graph Template definition or Suggested Naming rules.  The max length of the Title is controlled under Settings->Visual."
 msgstr "Aha nke Eserese a. A na-emepụta ya n'usoro mmemme site na nkọwa Atụmatụ Eserese ma ọ bụ iwu Aha A Tụrụ Aro. A na-achịkwa ogologo kachasị nke Aha n'okpuru Ntọala->Visual."
 
@@ -2016,11 +1131,11 @@ msgstr "Aha nke Eserese a. A na-emepụta ya n'usoro mmemme site na nkọwa At�
 msgid "The device for this Graph."
 msgstr "Ngwaọrụ maka Eserese a."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The size of this Graph when not in Preview mode."
 msgstr "Nha nke Eserese a mgbe ọ na-anọghị n'ọnọdụ Nlele Mbụ (Preview)."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The underlying source that this Graph was based upon."
 msgstr "Isi iyi dị n'okpuru nke Eserese a dabere na ya."
 
@@ -2103,418 +1218,6 @@ msgstr "Ngụkọta Ahịrị"
 #: graph_xport.php
 msgid "Vertical Label"
 msgstr "Akara Kwụ Ọtọ"
-
-#: graphs.php
-msgid "<graph_title> (1)"
-msgstr "<graph_title> (1)"
-
-#: graphs.php
-msgid "<graph_title> Template"
-msgstr "Tẹmpletị <graph_title>"
-
-#: graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "Ntinye Ihe Eserese nwere uru na-abaghị uru."
-
-#: graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "Enweghị ike ikwado mmepụta eserese nchịkọta. Nyochaa ntọala eserese tupu ị nwaa ọzọ."
-
-#: graphs.php
-msgid "Apply Automation Rules"
-msgstr "Tinye Iwu Nhazi Akpaaka"
-
-#: graphs.php include/global_arrays.php
-msgid "Change Graph Template"
-msgstr "Gbanwee Tẹmpletị Eserese"
-
-#: graphs.php
-msgid "Change Graph(s) Associated Device"
-msgstr "Gbanwee Ngwaọrụ Jikọtara na Eserese"
-
-#: graphs.php
-msgid "Choose a Graph Template and click 'Continue' to change the Graph Template for the following Graph(s). Please note that only compatible Graph Templates will be displayed.  Compatible is identified by those having identical Data Sources."
-msgstr "Họrọ Tẹmpletị Eserese ma pịa 'Gaa n'ihu' iji gbanwee Tẹmpletị Eserese maka Eserese ndị a. Biko rịba ama, na ọ bụ naanị Tẹmpletị Eserese dakọtara ka a ga-egosipụta. A na-achọpụta ndakọrịta site na ndị nwere otu Isi Data."
-
-#: graphs.php
-#, php-format
-msgid "Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "Họrọ Tẹmpletị Eserese iji tinye na Eserese a. Biko rịba ama na ị nwere ike ịgbanwe Tẹmpletị Eserese ka ọ bụrụ naanị Tẹmpletị Eserese dakọtara 100%%, nke pụtara na ọ gụnyere otu Isi Data."
-
-#: graphs.php
-msgid "Choose a new Device for these Graph(s) and click 'Continue'."
-msgstr "Họrọ Ngwaọrụ ọhụrụ maka Eserese ndị a ma pịa 'Gaa n'ihu'."
-
-#: graphs.php
-msgid "Choose the Device that this Graph belongs to."
-msgstr "Họrọ Ngwaọrụ nke Eserese a bụ nke ya."
-
-#: graphs.php
-msgid "Click 'Continue' to apply Automation Rules to the following Graphs."
-msgstr "Pịa 'Gaa n'ihu' iji tinye Iwu Nhazi Akpaaka na Eserese ndị a."
-
-#: graphs.php
-msgid "Click 'Continue' to convert the following Graph(s) into Graph Template(s).  You can optionally change the title format for the new Graph Template(s)."
-msgstr "Pịa 'Gaa n'ihu' iji gbanwee Eserese ndị a ka ọ bụrụ Tẹmpletị Eserese. Ị nwere ike ịgbanwe usoro isiokwu maka Tẹmpletị Eserese ọhụrụ ma ọ bụrụ na ịchọrọ."
-
-#: graphs.php
-msgid "Click 'Continue' to create an Aggregate Graph from the selected Graph(s)."
-msgstr "Pịa 'Gaa n'ihu' iji mepụta Eserese Nchịkọta site na Eserese ahọpụtara."
-
-#: graphs.php
-msgid "Click 'Continue' to delete the following Graph(s).  Note that if you choose to Delete Data Sources, only those Data Sources not in use elsewhere will also be Deleted."
-msgstr "Pịa 'Gaa n'ihu' iji hichapụ Eserese ndị a. Rịba ama na ọ bụrụ na ị họrọ Ihichapụ Isi Data, naanị Isi Data ndị ahụ a na-ejighị ebe ọzọ ka a ga-ehichapụkwa."
-
-#: graphs.php
-msgid "Click 'Continue' to duplicate the following Graph(s). You can optionally change the title format for the new Graph(s)."
-msgstr "Pịa 'Gaa n'ihu' iji mepụta oyiri Eserese ndị a. Ị nwere ike ịgbanwe usoro isiokwu maka Eserese ọhụrụ ma ọ bụrụ na ịchọrọ."
-
-#: graphs.php
-msgid "Click 'Continue' to place the following Graph(s) under the Tree Branch selected below."
-msgstr "Pịa 'Gaa n'ihu' iji tinye Eserese ndị a n'okpuru Ngalaba Osisi ahọpụtara n'okpuru."
-
-#: graphs.php
-msgid "Click 'Continue' to re-apply suggested naming to the following Graph(s)."
-msgstr "Pịa 'Gaa n'ihu' iji tinyegharịa aha atụrụ aro na Eserese ndị a."
-
-#: graphs.php
-msgid "Convert to Graph Template"
-msgstr "Tụgharịa ka ọ bụrụ Tẹmpletị Eserese"
-
-#: graphs.php
-msgid "Create Aggregate Graph"
-msgstr "Mepụta Eserese Nchịkọta"
-
-#: graphs.php
-msgid "Create Aggregate from Template"
-msgstr "Mepụta Nchịkọta site na Tẹmpletị"
-
-#: graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "Eserese emepụtara: %s"
-
-#: graphs.php
-msgid "Delete all Data Source(s) referenced by these Graph(s) that are not in use elsewhere."
-msgstr "Hichapụ Isi Data niile nke Eserese ndị a na-ezo aka na ha nke a na-ejighị ebe ọzọ."
-
-#: graphs.php
-msgid "Destination Branch"
-msgstr "Ngalaba Ebe A Na-aga"
-
-#: graphs.php
-msgid "Duplicate Graph(s)"
-msgstr "Mepụta oyiri Eserese"
-
-#: graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "NJEHIE: Enweghị Isi Data jikọtara. Lelee Tẹmpletị"
-
-#: graphs.php
-#, php-format
-msgid "Edit Data Source: '%s'."
-msgstr "Dezie Isi Data: '%s'."
-
-#: graphs.php
-msgid "Edit Graph Template."
-msgstr "Dezie Tẹmpletị Eserese."
-
-#: graphs.php
-msgid "Empty Graph"
-msgstr "Eserese Oghere"
-
-#: graphs.php
-msgid "Graph Fields"
-msgstr "Ubi Eserese"
-
-#: graphs.php
-msgid "Graph Item Fields"
-msgstr "Ubi Ihe Eserese"
-
-#: graphs.php
-#, php-format
-msgid "Graph Items [edit: %s]"
-msgstr "Ihe Eserese [dezie: %s]"
-
-#: graphs.php
-msgid "Graph Items [new]"
-msgstr "Ihe Eserese [ọhụrụ]"
-
-#: graphs.php
-#, php-format
-msgid "Graph Management [ %s ]"
-msgstr "Nlekọta Eserese [ %s ]"
-
-#: graphs.php
-msgid "Graph Management [ All Devices ]"
-msgstr "Nlekọta Eserese [ Ngwaọrụ Niile ]"
-
-#: graphs.php
-msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr "Nlekọta Eserese [ Etinyere Ndepụta Eserese Omenala - Kpochapụ iji Tọgharịa ]"
-
-#: graphs.php
-msgid "Graph Management [ Non Device Based ]"
-msgstr "Nlekọta Eserese [ Nke Na-abụghị Dabere na Ngwaọrụ ]"
-
-#: graphs.php
-msgid "Graph Source"
-msgstr "Isi Iyi Eserese"
-
-#: graphs.php include/global_arrays.php include/global_form.php
-#: lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Ndebiri Eserese"
-
-#: graphs.php
-#, php-format
-msgid "Graph [edit: %s]"
-msgstr "Eserese [dezie: %s]"
-
-#: graphs.php
-msgid "Graph [new]"
-msgstr "Eserese [ọhụrụ]"
-
-#: graphs.php
-msgid "Graph access denied"
-msgstr "Ajụrụ ohere eserese"
-
-#: graphs.php
-msgid "Leave the Data Source(s) untouched."
-msgstr "Hapụ Isi Iyi Data n'emetụghị aka."
-
-#: graphs.php
-msgid "Lock Graph."
-msgstr "Kpọchie Eserese."
-
-#: graphs.php include/global_arrays.php
-msgid "New Device"
-msgstr "Ngwaọrụ Ọhụrụ"
-
-#: graphs.php graphs_new.php
-msgid "New Graph Template"
-msgstr "Ndebiri Eserese Ọhụrụ"
-
-#: graphs.php
-msgid "Non Templated"
-msgstr "Abụghị Ndebiri"
-
-#: graphs.php
-msgid "Please confirm"
-msgstr "Biko kwado"
-
-#: graphs.php
-msgid "Press 'Return' to return and select different Graphs."
-msgstr "Pịa 'Laghachi' iji laghachi ma họrọ Eserese dị iche iche."
-
-#: graphs.php
-msgid "Reapply Suggested Naming to Graph(s)"
-msgstr "Tinyegharịa Ịkpọ Aha A Tụrụ Aro n'Eserese"
-
-#: graphs.php
-msgid "Select the Aggregate Template to use and press 'Continue' to create your Aggregate Graph.  Otherwise press 'Cancel' to return."
-msgstr "Họrọ Atụmatụ Nchịkọta ị ga-eji wee pịa 'Gaa n'ihu' iji mepụta Eserese Nchịkọta gị. Ma ọ bụghị ya, pịa 'Kagbuo' iji laghachi."
-
-#: graphs.php
-msgid "Selected Graph Template"
-msgstr "Atụmatụ Eserese Ahọpụtara"
-
-#: graphs.php
-msgid "Supplemental Graph Template Data"
-msgstr "Data Atụmatụ Eserese Mgbakwunye"
-
-#: graphs.php
-msgid "The following Data Source(s) are in use by these Graph(s)."
-msgstr "Isi Iyi Data ndị a ka Eserese ndị a na-eji."
-
-#: graphs.php
-msgid "The following Data Sources are in use by these Graphs:"
-msgstr "Isi Iyi Data ndị a ka Eserese ndị a na-eji:"
-
-#: graphs.php
-msgid "The internal database ID for this Graph.  Useful when performing automation or debugging."
-msgstr "ID database dị n'ime maka Eserese a. Bara uru mgbe a na-eme akpaaka ma ọ bụ debugging."
-
-#: graphs.php
-msgid "The selected Device is not available."
-msgstr "Ngwaọrụ ahọpụtara adịghị."
-
-#: graphs.php
-msgid "The selected Tree is not available."
-msgstr "Osisi ahọpụtara adịghị."
-
-#: graphs.php
-msgid "There are presently no Aggregate Templates defined for this Graph Template.  Please either first create an Aggregate Template for the selected Graphs' Graph Template and try again, or simply create an un-templated Aggregate Graph."
-msgstr "Enweghị Atụmatụ Nchịkọta akọwapụtara ugbu a maka Atụmatụ Eserese a. Biko buru ụzọ mepụta Atụmatụ Nchịkọta maka Atụmatụ Eserese nke Eserese ahọpụtara ma nwaa ọzọ, ma ọ bụ mepụta Eserese Nchịkọta na-enweghị atụmatụ."
-
-#: graphs.php
-msgid "Title Format"
-msgstr "Ụdị Aha"
-
-#: graphs.php
-msgid "Turn Off Graph Debug Mode."
-msgstr "Gbanyụọ Ọnọdụ Debug Eserese."
-
-#: graphs.php
-msgid "Turn On Graph Debug Mode."
-msgstr "Gbanwuo Ọnọdụ Debug Eserese."
-
-#: graphs.php
-msgid "Unlock Graph."
-msgstr "Kpọghee Eserese."
-
-#: graphs_items.php
-msgid "Choose the Data Source to associate with this Graph Item."
-msgstr "Họrọ Isi Data iji jikọta na Ihe Eserese a."
-
-#: graphs_items.php
-#, php-format
-msgid "Data Sources [%s]"
-msgstr "Isi Data [%s]"
-
-#: graphs_items.php
-msgid "Data Sources [No Device]"
-msgstr "Isi Data [Enweghị Ngwaọrụ]"
-
-#: graphs_items.php include/global_arrays.php include/global_form.php
-msgid "Data Template"
-msgstr "Tẹmpletị Data"
-
-#: graphs_items.php
-#, php-format
-msgid "Graph Items [graph: %s]"
-msgstr "Ihe Eserese [eserese: %s]"
-
-#: graphs_new.php
-msgid "(Select a graph type to create)"
-msgstr "(Họrọ ụdị eserese ị ga-emepụta)"
-
-#: graphs_new.php include/global_arrays.php lib/html_form.php tree.php
-msgid "Create"
-msgstr "Mepụta"
-
-#: graphs_new.php
-msgid "Create New Device"
-msgstr "Mepụta Ngwaọrụ Ọhụrụ"
-
-#: graphs_new.php
-#, php-format
-msgid "Data Query [%s]"
-msgstr "Ajụjụ Data [%s]"
-
-#: graphs_new.php
-msgid "Default Settings Saved"
-msgstr "Echekwara Ntọala Ndabere"
-
-#: graphs_new.php
-msgid "Edit this Device"
-msgstr "Dezie Ngwaọrụ a"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'"
-msgstr "Njehie Ịkọwa Faịlụ XML Akụrụngwa Ajụjụ Data maka Ajụjụ Data '%s' nwere id '%s'"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'.  Field Name '%s' missing a 'direction' attribute"
-msgstr "Njehie Ịkọwa Faịlụ XML Akụrụngwa Ajụjụ Data maka Ajụjụ Data '%s' nwere id '%s'. Aha Mpaghara '%s' na-efu njirimara 'direction'"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id of '%s'"
-msgstr "Njehie Ịkọwa Faịlụ XML Akụrụngwa Ajụjụ Data maka Ajụjụ Data '%s' nwere id '%s'"
-
-#: graphs_new.php
-msgid "Error in Data Query.  This could be due to the following: File Permissions, or a missing or improperly formatted Data Query XML file."
-msgstr "Njehie na Ajụjụ Data. Nke a nwere ike ịbụ n'ihi ihe ndị a: Ikike Faịlụ, ma ọ bụ faịlụ XML Ajụjụ Data na-efu ma ọ bụ ahazighị nke ọma."
-
-#: graphs_new.php lib/html.php
-msgid "Filter Settings Saved"
-msgstr "Echekwara Ntọala Nzacha"
-
-#: graphs_new.php
-msgid "From there you can get more information."
-msgstr "Site ebe ahụ ị nwere ike inweta ozi ndị ọzọ."
-
-#: graphs_new.php include/global_settings.php
-msgid "Graph Template Based"
-msgstr "Dabere na Ndebiri Eserese"
-
-#: graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Aha Ndebiri Eserese"
-
-#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Templates"
-msgstr "Ndebiri Eserese"
-
-#: graphs_new.php
-msgid "Graph Types"
-msgstr "Ụdị Eserese"
-
-#: graphs_new.php
-msgid "Make selection default"
-msgstr "Mee nhọrọ ndabara"
-
-#: graphs_new.php
-msgid "New Graphs for None Host Type"
-msgstr "Eserese Ọhụrụ maka Ụdị Host Ọ Dịghị"
-
-#: graphs_new.php
-#, php-format
-msgid "New Graphs for [ %s ] (%s %s)"
-msgstr "Eserese Ọhụrụ maka [ %s ] (%s %s)"
-
-#: graphs_new.php
-msgid "New Graphs for [ All Devices ]"
-msgstr "Eserese Ọhụrụ maka [ Ngwaọrụ Niile ]"
-
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php
-msgid "Rows"
-msgstr "Ahịrị"
-
-#: graphs_new.php
-msgid "Save Filters"
-msgstr "Chekwaa Nzacha"
-
-#: graphs_new.php
-msgid "Search Returned no Rows."
-msgstr "Nchọta Eweghachiteghị Ahịrị Ọ Bụla."
-
-#: graphs_new.php lib/html.php user_admin.php user_group_admin.php
-msgid "Select All"
-msgstr "Họrọ Ha Niile"
-
-#: graphs_new.php lib/html.php
-msgid "Select All Rows"
-msgstr "Họrọ Ahịrị Niile"
-
-#: graphs_new.php
-msgid "Select a Graph Type to Create"
-msgstr "Họrọ Ụdị Eserese Ị Ga-emepụta"
-
-#: graphs_new.php
-msgid "Set Default"
-msgstr "Tọọ Ndabere"
-
-#: graphs_new.php
-msgid "The index is disabled due to the Data Query having no associated Graph Templates."
-msgstr "Agbanyụọla ndepụta ahụ n'ihi na Ajụjụ Data enweghị Atụmatụ Eserese jikọtara."
-
-#: graphs_new.php
-msgid "The requested device is not available."
-msgstr "Ngwaọrụ a rịọrọ adịghị."
-
-#: graphs_new.php
-msgid "This Data Query returned 0 rows, perhaps there was a problem executing this Data Query."
-msgstr "Ajụjụ Data a weghachitere ahịrị 0, ikekwe enwere nsogbu n'ịgba Ajụjụ Data a."
-
-#: graphs_new.php
-msgid "You can run this Data Query in debug mode"
-msgstr "I nwere ike ịgba Ajụjụ Data a n'ọnọdụ debug"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -2802,8 +1505,16 @@ msgid "Aggregate"
 msgstr "Nchịkọta"
 
 #: include/global_arrays.php
+msgid "Aggregate Graphs"
+msgstr "Eserese Nchịkọta"
+
+#: include/global_arrays.php
 msgid "Aggregate Templates"
 msgstr "Tẹmpletị Nchịkọta"
+
+#: include/global_arrays.php
+msgid "Aggregates"
+msgstr "Nchịkọta"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -2849,7 +1560,7 @@ msgstr "Isi Data Yiri Niile (Tinye Ndị Dị Abụọ)"
 msgid "All User Settings have been returned to their default values."
 msgstr "Eweghachila Ntọala Onye Ọrụ Niile na ọnụọgụ ndabere ha."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Kwere"
 
@@ -2960,6 +1671,10 @@ msgid "Center"
 msgstr "Etiti"
 
 #: include/global_arrays.php
+msgid "Change Graph Template"
+msgstr "Gbanwee Tẹmpletị Eserese"
+
+#: include/global_arrays.php
 msgid "Chinese (China)"
 msgstr "Asụsụ Chaịna (Chaịna)"
 
@@ -2994,11 +1709,6 @@ msgstr "Agba"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Nhazi"
-
-#: include/global_arrays.php lib/functions.php lib/html.php user_admin.php
-#: user_group_admin.php
-msgid "Console"
-msgstr "Kọnsol"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -3051,6 +1761,10 @@ msgstr "Ọnụọgụ Isi Data Yiri Niile (Etinyela Ndị Dị Abụọ)"
 #: include/global_arrays.php
 msgid "Count of All Similar Data Sources (Include Duplicates)"
 msgstr "Ọnụọgụ Isi Data Yiri Niile (Tinye Ndị Dị Abụọ)"
+
+#: include/global_arrays.php lib/html_form.php
+msgid "Create"
+msgstr "Mepụta"
 
 #: include/global_arrays.php
 msgid "Create Graphs from Data Query"
@@ -3164,13 +1878,18 @@ msgstr "Profaịlụ Data"
 msgid "Data Queries"
 msgstr "Ajụjụ Data"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Data Query Index"
 msgstr "Ndụkọta Ajụjụ Data"
 
 #: include/global_arrays.php
 msgid "Data Query not found during Export.  Please run database repair script to identify."
 msgstr "Ahụghị Ajụjụ Data n'oge Mbupụ. Biko gbaa skripụt nrụzi nchekwa data iji chọpụta."
+
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Isi Data"
 
 #: include/global_arrays.php
 msgid "Data Source Item field holds a value the Data Source form would reject."
@@ -3192,6 +1911,14 @@ msgstr "Isi Data adịghị."
 msgid "Data Source, Graph"
 msgstr "Isi Data, Eserese"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Sources"
+msgstr "Isi Data"
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Template"
+msgstr "Tẹmpletị Data"
+
 #: include/global_arrays.php
 msgid "Data Template Item"
 msgstr "Ihe Tẹmpletị Data"
@@ -3203,6 +1930,10 @@ msgstr "Tẹmpletị Data gụnyere Profaịlụ Isi Data ehichapụrụ. Biko c
 #: include/global_arrays.php
 msgid "Data Template not found during Export.  Please run database repair script to identify."
 msgstr "Ahụghị Tẹmpletị Data n'oge Mbupụ. Biko gbaa skripụt nrụzi nchekwa data iji chọpụta."
+
+#: include/global_arrays.php
+msgid "Data Templates"
+msgstr "Tẹmpletị Data"
 
 #: include/global_arrays.php
 msgid "Database Related"
@@ -3233,6 +1964,11 @@ msgstr "Dis"
 msgid "December"
 msgstr "Disemba"
 
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
+msgid "Delete"
+msgstr "Hichapụ"
+
 #: include/global_arrays.php
 msgid "Demand"
 msgstr "Ọchịchọ"
@@ -3257,10 +1993,19 @@ msgstr "Emelitela Tẹmpletị Ngwaọrụ. Cheta Ịmekọrịta Ngwaọrụ ij
 msgid "Device Templates"
 msgstr "Tẹmpletị Ngwaọrụ"
 
-#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Ngwaọrụ"
+
+#: include/global_arrays.php
+msgid "Disable"
+msgstr "Gbanyụọ"
+
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
+#: lib/html_utility.php
+msgid "Disabled"
+msgstr "Agbanyụrụ"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3269,6 +2014,10 @@ msgstr "Agbanyụrụ/Nke Aka"
 #: include/global_arrays.php
 msgid "Discovered Devices"
 msgstr "Ngwaọrụ Achọpụtara"
+
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Mepụta oyiri"
 
 #: include/global_arrays.php
 msgid "Duration"
@@ -3281,6 +2030,15 @@ msgstr "Asụsụ Dọchị"
 #: include/global_arrays.php
 msgid "East"
 msgstr "Ọwụwa Anyanwụ"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Enable"
+msgstr "Gbanye"
+
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+msgid "Enabled"
+msgstr "Agbanyere"
 
 #: include/global_arrays.php
 msgid "Enabled (strict mode)"
@@ -3353,10 +2111,6 @@ msgstr "Bupụ Tẹmpletị"
 
 #: include/global_arrays.php
 msgid "External Link"
-msgstr "Njikọ Dị N'èzí"
-
-#: include/global_arrays.php user_admin.php user_group_admin.php
-msgid "External Links"
 msgstr "Njikọ Dị N'èzí"
 
 #: include/global_arrays.php
@@ -3468,6 +2222,10 @@ msgstr "Ndebiri Eserese gụnyere Mmalite GPrint ehichapụrụ. Biko gbaa scrip
 #: include/global_arrays.php
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "Ahụghị Ndebiri Eserese n'oge Mbupụ. Biko gbaa script nrụzi nchekwa data iji chọpụta."
+
+#: include/global_arrays.php lib/html_tree.php
+msgid "Graph Templates"
+msgstr "Ndebiri Eserese"
 
 #: include/global_arrays.php
 msgid "Graph Trees"
@@ -3893,9 +2651,12 @@ msgid "Networks"
 msgstr "Netwọk"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
 msgid "Never"
 msgstr "Ọ dịghị mgbe ọ bụla"
+
+#: include/global_arrays.php
+msgid "New Device"
+msgstr "Ngwaọrụ Ọhụrụ"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -3938,7 +2699,7 @@ msgstr "Nov"
 msgid "November"
 msgstr "Nọvemba"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Numeric"
 msgstr "Ọnụọgụgụ"
 
@@ -4262,7 +3023,7 @@ msgstr "Gosi Akara Ngosi Omume Eserese"
 msgid "Show User Help Links"
 msgstr "Gosi Njikọ Enyemaka Onye Ọrụ"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Sites"
 msgstr "Saịtị"
 
@@ -4367,8 +3128,7 @@ msgstr "Metụtara Telco"
 msgid "Template Editor"
 msgstr "Onye Nchịkọta Atụmatụ"
 
-#: include/global_arrays.php lib/installer.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Atụmatụ"
 
@@ -4437,6 +3197,10 @@ msgstr "Ngụkọta Isi Iyi Data Niile"
 msgid "Total Similar Data Sources"
 msgstr "Ngụkọta Isi Iyi Data Yiri Ya"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Tree"
+msgstr "Osisi"
+
 #: include/global_arrays.php
 msgid "Tree Mode"
 msgstr "Ọnọdụ Osisi"
@@ -4449,7 +3213,7 @@ msgstr "Ihe Iwu Osisi"
 msgid "Tree Rules"
 msgstr "Iwu Osisi"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Osisi"
 
@@ -4554,7 +3318,7 @@ msgstr "Jiri Onye Njikwa GetText Oscarotero"
 msgid "Use the PHP GetText Handler"
 msgstr "Jiri Onye Njikwa GetText PHP"
 
-#: include/global_arrays.php user_domains.php
+#: include/global_arrays.php
 msgid "User Domains"
 msgstr "Ngalaba Onye Ọrụ"
 
@@ -4586,7 +3350,7 @@ msgstr "Aha onye ọrụ nọ n'ọrụ ugbu a."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "Ekwereghị mgbanwe aha onye ọrụ maka atụmatụ ahọpụtara ma ọ bụ onye ọrụ ọbịa."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Ndị Ọrụ"
 
@@ -4917,6 +3681,10 @@ msgid "A description for this data query."
 msgstr "Nkọwa maka ajụjụ data a."
 
 #: include/global_form.php
+msgid "A more descriptive name for this user, that can include spaces or special characters."
+msgstr "Aha na-akọwa karịa maka onye ọrụ a, nke nwere ike ịgụnye oghere ma ọ bụ mkpụrụedemede pụrụ iche."
+
+#: include/global_form.php
 msgid "A name for this associated graph."
 msgstr "Aha maka eserese jikọtara ọnụ a."
 
@@ -5223,7 +3991,6 @@ msgid "Default Timespan"
 msgstr "Oge Ngosi Ndabere"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Nkọwa"
 
@@ -5231,7 +3998,7 @@ msgstr "Nkọwa"
 msgid "Determines if the user account is locked."
 msgstr "Na-ekpebi ma akpọchịrị akaụntụ onye ọrụ."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Na-ekpebi ma onye ọrụ nwere ike ịbanye."
 
@@ -5258,6 +4025,10 @@ msgstr "See akara ahịrị dị ka ahịrị."
 #: include/global_form.php
 msgid "Dynamic Labels (--dynamic-labels)"
 msgstr "Akara Dynamic (--dynamic-labels)"
+
+#: include/global_form.php
+msgid "Email Address"
+msgstr "Adreesị Email"
 
 #: include/global_form.php
 msgid "Enable Rule"
@@ -5353,6 +4124,10 @@ msgstr "Na-amanye akụkọ ịga n'ahịrị ọzọ mgbe ihe a gasịrị."
 msgid "Friendly Name"
 msgstr "Aha Enyi"
 
+#: include/global_form.php include/global_settings.php
+msgid "Full Name"
+msgstr "Aha Zuruezu"
+
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
 msgstr "Aha host zuruezu ma ọ bụ adreesị IP maka ngwaọrụ a."
@@ -5377,6 +4152,10 @@ msgstr "Ntọala Izụgbe"
 msgid "Give this host a meaningful description."
 msgstr "Nye host a nkọwa nwere nghọta."
 
+#: include/global_form.php
+msgid "Graph Grouping Style"
+msgstr "Ụdị Nchịkọta Eserese"
+
 #: include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Graph Item Type"
 msgstr "Ụdị Ihe Eserese"
@@ -5396,6 +4175,10 @@ msgstr "Ụdị Onyonyo Ndebiri Eserese"
 #: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Obosara Ndebiri Eserese"
+
+#: include/global_form.php
+msgid "Graph Type"
+msgstr "Ụdị Eserese"
 
 #: include/global_form.php
 msgid "Graph/Data Template Overrides"
@@ -5421,8 +4204,7 @@ msgstr "Ogo (--height)"
 msgid "Hex Value"
 msgstr "Uru Hex"
 
-#: include/global_form.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Aha host"
 
@@ -5528,6 +4310,10 @@ msgid "Is this to carry the template?"
 msgstr "Nke a ọ bụ iji buo ndebiri ahụ?"
 
 #: include/global_form.php
+msgid "Leaf Item Type"
+msgstr "Ụdị Ihe Akwụkwọ"
+
+#: include/global_form.php
 msgid "Left Axis Formatter (--left-axis-formatter &lt;formatname&gt;)"
 msgstr "Onye Nhazi Axis Aka Ekpe (--left-axis-formatter &lt;formatname&gt;)"
 
@@ -5563,7 +4349,7 @@ msgstr "Nhazi Logarithmic (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "Ọrụ ezi uche iji jikọta iwu."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Nhọrọ Nbanye"
 
@@ -5599,8 +4385,7 @@ msgstr "Ọtụtụ Ihe Atụ"
 msgid "Must Change Password at Next Login"
 msgstr "Ga-agbanwe Okwuntụghe na Nbanye Ọzọ"
 
-#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Aha"
 
@@ -5615,10 +4400,6 @@ msgstr "Profaịlụ RRA Ọhụrụ"
 #: include/global_form.php
 msgid "No Gridfit (--no-gridfit)"
 msgstr "Enweghị Gridfit (--no-gridfit)"
-
-#: include/global_form.php lib/html_utility.php
-msgid "Not Selected"
-msgstr "Ahọpụtaghị"
 
 #: include/global_form.php
 msgid "Notes"
@@ -5647,6 +4428,10 @@ msgstr "Ọrụ"
 #: include/global_form.php
 msgid "Operator."
 msgstr "Onye Ọrụ."
+
+#: include/global_form.php
+msgid "Optional: Sub-Tree Item"
+msgstr "Nhọrọ: Ihe Sub-Tree"
 
 #: include/global_form.php
 msgid "Output Field"
@@ -5784,6 +4569,11 @@ msgstr "Akara Axis Aka Nri (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Ọnọdụ Oke Siri Ike (--rigid)"
 
+#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
+#: lib/rrd.php
+msgid "Rows"
+msgstr "Ahịrị"
+
 #: include/global_form.php
 msgid "SI Units for Logarithmic Scaling (--units=si)"
 msgstr "Nkeji SI maka Nhazi Logarithmic (--units=si)"
@@ -5912,7 +4702,7 @@ msgstr "Gosi ibe nke onye ọrụ tụrụ ihe nchọgharị ha aka na ya."
 msgid "Slope Mode (--slope-mode)"
 msgstr "Ọnọdụ Mkpọda (--slope-mode)"
 
-#: include/global_form.php lib/api_automation.php tree.php
+#: include/global_form.php lib/api_automation.php
 msgid "Sorting Type"
 msgstr "Ụdị Nhazi"
 
@@ -6043,6 +4833,10 @@ msgstr "Akara maka axis aka nri."
 #: include/global_form.php
 msgid "The label vertically printed to the left of the graph."
 msgstr "Akara e bipụtara kwụ ọtọ n'aka ekpe nke eserese ahụ."
+
+#: include/global_form.php
+msgid "The login name for this user."
+msgstr "Aha nbanye maka onye ọrụ a."
 
 #: include/global_form.php
 msgid "The maximum amount of time that can pass before data is entered as 'unknown'. (Usually 2x300=600)"
@@ -6219,6 +5013,10 @@ msgstr "Onye Ọrụ Nwere Ikike maka Nlele Mbụ"
 #: include/global_form.php
 msgid "User Has Rights to Tree View"
 msgstr "Onye Ọrụ Nwere Ikike maka Nlele Osisi"
+
+#: include/global_form.php
+msgid "User Name"
+msgstr "Aha Onye Ọrụ"
 
 #: include/global_form.php
 msgid "Using Slope Mode evens out the shape of the graphs at the expense of some on screen resolution."
@@ -6449,7 +5247,7 @@ msgstr "Ndepụta ID Ngwaọrụ e ji rikọm kewaa nke ị chọrọ ka ọ d�
 msgid "A developer only option to trace the creation of Data Sources mainly around checks for uniqueness"
 msgstr "Nhọrọ naanị maka onye mmepe iji chọpụta mmepụta Isi Data karịsịa gburugburu nyocha maka ịdị iche"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "A space delimited list of DNS hostnames or IP addresses for valid LDAP servers.  Kadupul will attempt to use the LDAP servers from left to right to authenticate a user."
 msgstr "Ndepụta aha host DNS ma ọ bụ adreesị IP e ji oghere kewaa maka sava LDAP ziri ezi. Kadupul ga-anwa iji sava LDAP site n'aka ekpe gaa n'aka nri iji kwado njirimara onye ọrụ."
 
@@ -6921,7 +5719,7 @@ msgstr "Asụsụ ndabere maka sistemụ a."
 msgid "Default number of lines of the Kadupul log file to tail."
 msgstr "Ọnụọgụ ahịrị ndabere nke faịlụ ndekọ Kadupul iji lee n'ọdụ."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Defines if users use full Distinguished Name or just Username in the defined Group Member Attribute."
 msgstr "Na-akọwa ma ndị ọrụ na-eji Aha Pụrụ Iche zuru ezu ma ọ bụ naanị Aha Njirimara na Njirimara Otu Onye Òtù akọwara."
 
@@ -6993,15 +5791,15 @@ msgstr "Gosipụta isiokwu eserese na ibe ka e nwee ike iji ihe nchọgharị ch
 msgid "Distinguished Name"
 msgstr "Aha Pụrụ Iche"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name (DN)"
 msgstr "Aha Pụrụ Iche (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name for Specific Searching binding to the LDAP directory."
 msgstr "Aha Pụrụ Iche maka njikọ Ọchụchọ Pụrụ Iche na ndekọ LDAP."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name of the group that user must have membership."
 msgstr "Aha Pụrụ Iche nke otu onye ọrụ ga-enwerịrị otu na ya."
 
@@ -7081,7 +5879,7 @@ msgstr "Gbanye mmezi koodu maka njikwa pụrụ iche nke Ndị Ahịa Ozi Lotus 
 msgid "Enable direct population of poller_output_boost table"
 msgstr "Gbanye ntinye ozugbo na tebụl poller_output_boost"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Enable or Disable LDAP referrals.  If disabled, it may increase the speed of searches."
 msgstr "Gbanye ma ọ bụ Gbanyụọ ntụnye aka LDAP. Ọ bụrụ na agbanyụrụ ya, o nwere ike ime ka ọchụchọ dị ngwa."
 
@@ -7093,7 +5891,7 @@ msgstr "Agbanyere Nkwado Gradient maka chaatị AREA na STACK."
 msgid "Enables direct insert of records into poller output boost which results in a 25% time reduction in each poll cycle."
 msgstr "Na-enyere ntinye ozugbo nke ndekọ n'ime poller output boost aka nke na-ebute mbelata oge 25% na usoro nnyocha ọ bụla."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Encryption"
 msgstr "Nzuzo Nzikọrịta"
 
@@ -7161,7 +5959,7 @@ msgstr "Ọnụọgụgụ Ọdịda"
 msgid "Field that will replace the Email taken from LDAP. (on windows: mail)"
 msgstr "Ubi ga-anọchi Email e wetara site na LDAP. (na windows: mail)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) "
 msgstr "Ubi ga-anọchi Aha Zuruezu mgbe a na-emepụta onye ọrụ ọhụrụ, e wetara site na LDAP. (na windows: displayname) "
 
@@ -7265,15 +6063,15 @@ msgstr "Mkpọghe Eserese Na-akpaghị Aka"
 msgid "Graphs Per Page"
 msgstr "Eserese n'Otu Ibe"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Distinguished Name (DN)"
 msgstr "Aha Pụrụ Iche Otu (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Attribute"
 msgstr "Njirimara Onye Otu"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Type"
 msgstr "Ụdị Onye Otu"
 
@@ -7469,7 +6267,7 @@ msgstr "Mpaghara Oge Seva Kadupul"
 msgid "Kadupul includes support for multiple alternate Language Translation Processors.  If none is selected Kadupul will attempt to use the first one found."
 msgstr "Kadupul gụnyere nkwado maka ọtụtụ Ndị Nhazi Nsụgharị Asụsụ ndị ọzọ. Ọ bụrụ na ahọpụtaghị nke ọ bụla Kadupul ga-anwa iji nke mbụ achọtara."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP CN Settings"
 msgstr "Ntọala LDAP CN"
 
@@ -7481,11 +6279,11 @@ msgstr "Ọnọdụ Ndozi LDAP"
 msgid "LDAP General Settings"
 msgstr "Ntọala LDAP Izụgbe"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Group Settings"
 msgstr "Ntọala Otu LDAP"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Specific Search Settings"
 msgstr "Ntọala Ọchụchọ Pụrụ Iche LDAP"
 
@@ -7653,11 +6451,11 @@ msgstr "Oge Mmegharị Opekempe"
 msgid "Minimum Tree Width"
 msgstr "Obosara Osisi Opekempe"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode"
 msgstr "Ọnọdụ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode which cacti will attempt to authenticate against the LDAP server.<blockquote><i>No Searching</i> - No Distinguished Name (DN) searching occurs, just attempt to bind with the provided Distinguished Name (DN) format.<br><br><i>Anonymous Searching</i> - Attempts to search for username against LDAP directory via anonymous binding to locate the user's Distinguished Name (DN).<br><br><i>Specific Searching</i> - Attempts to search for username against LDAP directory via Specific Distinguished Name (DN) and Specific Password for binding to locate the user's Distinguished Name (DN)."
 msgstr "Ụdị cacti ga-anwa iji nyochaa megide seva LDAP.<blockquote><i>Enweghị Nchọta</i> - Enweghị nchọta Aha Pụrụ Iche (DN) na-eme, naanị nwaa ijikọ na ụdị Aha Pụrụ Iche (DN) enyere.<br><br><i>Nchọta Amaghị Aha</i> - Na-anwa ịchọ aha njirimara megide ndekọ LDAP site na njikọ amaghị aha iji chọta Aha Pụrụ Iche (DN) nke onye ọrụ.<br><br><i>Nchọta Pụrụ Iche</i> - Na-anwa ịchọ aha njirimara megide ndekọ LDAP site na Aha Pụrụ Iche (DN) Pụrụ Iche na Okwuntụghe Pụrụ Iche maka njikọ iji chọta Aha Pụrụ Iche (DN) nke onye ọrụ."
 
@@ -7681,7 +6479,12 @@ msgstr "Ịdọ Aka Ná Ntị Nke Ime"
 msgid "New Window"
 msgstr "Windo Ọhụrụ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php
+msgid "No"
+msgstr "Mba"
+
+#: include/global_settings.php
 msgid "No User"
 msgstr "Enweghị Onye Ọrụ"
 
@@ -7745,7 +6548,7 @@ msgstr "Mmegharị Ibe"
 msgid "Password History"
 msgstr "Akụkọ Ihe Mere Eme Okwuntụghe"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Password for Specific Searching binding to the LDAP directory."
 msgstr "Okwuntụghe maka njikọ Nchọta Pụrụ Iche na ndekọ LDAP."
 
@@ -7802,6 +6605,10 @@ msgid "Poller Commands Timeout"
 msgstr "Oge Nkwụsị Iwu Poller"
 
 #: include/global_settings.php
+msgid "Poller Interval"
+msgstr "Oge Poller"
+
+#: include/global_settings.php
 msgid "Poller Logging Level for Kadupul Reporting"
 msgstr "Ọkwa Ndekọ Poller maka Akụkọ Kadupul"
 
@@ -7821,11 +6628,11 @@ msgstr "Ụdị Poller"
 msgid "Port Number"
 msgstr "Nọmba Port"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port SSL"
 msgstr "Port SSL"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port Standard"
 msgstr "Port Ọkọlọtọ"
 
@@ -7861,7 +6668,7 @@ msgstr "Usoro Nzuzo (v3)"
 msgid "Prompt user before item deletion."
 msgstr "Jụọ onye ọrụ tupu ihichapụ ihe."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Protocol Version"
 msgstr "Ụdị Usoro"
 
@@ -7949,7 +6756,7 @@ msgstr "Dekọọ mgbe a na-enweta ubi arịrịọ n'agabigaghị nkwado ntinye
 msgid "Recovery Count"
 msgstr "Ọnụọgụgụ Mgbake"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Referrals"
 msgstr "Ntụaka"
 
@@ -7993,7 +6800,7 @@ msgstr "Oge Nkwụsị Mmepụta Akụkọ"
 msgid "Reporting Presets"
 msgstr "Ntọala Nkwupụta Akụkọ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require Group Membership"
 msgstr "Chọọ Ndị Otu"
 
@@ -8009,7 +6816,7 @@ msgstr "Chọọ Ọnụọgụgụ"
 msgid "Require Special Character"
 msgstr "Chọọ Mkpụrụedemede Pụrụ Iche"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require user to be member of group to authenticate. Group settings must be set for this to work, enabling without proper group settings will cause authentication failure."
 msgstr "Chọọ ka onye ọrụ bụrụ onye otu iji nyochaa. A ga-edorịrị ntọala otu ka nke a wee rụọ ọrụ, ịgbanye na-enweghị ntọala otu kwesịrị ekwesị ga-ebute ọdịda nkwenye."
 
@@ -8093,19 +6900,19 @@ msgstr "SSL"
 msgid "Script and Script Server Timeout Value"
 msgstr "Ọnụọgụgụ Nkwụsị Oge nke Script na Seva Script"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Base"
 msgstr "Ntọala Nchọta (Search Base)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Distinguished Name (DN)"
 msgstr "Chọọ Distinguished Name (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Filter"
 msgstr "Nzacha Nchọta"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Password"
 msgstr "Okwuntụghe Nchọta"
 
@@ -8161,7 +6968,7 @@ msgstr "Ụzọ Sendmail"
 msgid "Server Base URL"
 msgstr "URL Ntọala Seva"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Server(s)"
 msgstr "Seva"
 
@@ -8353,7 +7160,7 @@ msgstr "Nwalee Ozi-e"
 msgid "Text placed at the bottom center of every Graph."
 msgstr "Ederede etinyere n'etiti ala nke Eserese ọ bụla."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "The \"Distinguished Name\" syntax, applicable for both OpenLDAP and Windows AD configurations, offers flexibility in defining user identity. For OpenLDAP, the format follows this structure: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD provides an alternative syntax: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, commonly known as \"userPrincipalName (UPN)\". In this context, \"&lt;username&gt;\" represents the specific username provided during the login prompt. This is particularly pertinent when operating in \"No Searching\" mode, or \"Require Group Membership\" enabled."
 msgstr "Usoro okwu \"Distinguished Name\", nke dị irè maka nhazi OpenLDAP na Windows AD, na-enye mgbanwe n'ịkọwa njirimara onye ọrụ. Maka OpenLDAP, usoro ahụ na-eso usoro a: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD na-enye usoro ọzọ: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, nke a maara nke ọma dịka \"userPrincipalName (UPN)\". N'ọnọdụ a, \"&lt;username&gt;\" na-anọchi anya aha onye ọrụ kpọmkwem e nyere n'oge ngosi nbanye. Nke a dị mkpa karịsịa mgbe ị na-arụ ọrụ n'ọnọdụ \"Enweghị Nchọta\", ma ọ bụ agbanwuola \"Chọọ Ndị Otu\"."
 
@@ -8849,7 +7656,7 @@ msgstr "Nke a bụ ebe seva a ga-eji maka njikọ gaa na saịtị Kadupul. Nke 
 msgid "This option will rotate the Kadupul Log periodically."
 msgstr "Nhọrọ a ga-agbagharị Ndekọ Kadupul kwa oge."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "This refers to the specific attribute within the LDAP directory that holds the usernames of group members. It is crucial to ensure that the attribute value aligns with the configuration specified in the \"Distinguished Name\" or that the actual attribute value is searchable using the settings outlined in the \"Distinguished Name\"."
 msgstr "Nke a na-ezo aka n'àgwà kpọmkwem dị n'ime ndekọ LDAP nke ji aha ndị ọrụ nke ndị otu. Ọ dị mkpa ijide n'aka na ọnụọgụgụ àgwà ahụ kwekọrọ na nhazi akọwapụtara na \"Distinguished Name\" ma ọ bụ na a ga-achọta ezigbo ọnụọgụgụ àgwà ahụ site na iji ntọala akọwapụtara na \"Distinguished Name\"."
 
@@ -8978,7 +7785,7 @@ msgstr "Jiri obere folda dị iche maka faịlụ RRD nke host ọ bụla. Aha R
 msgid "User Language"
 msgstr "Asụsụ Onye Ọrụ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "User Template"
 msgstr "Atụmatụ Onye Ọrụ"
 
@@ -9118,6 +7925,11 @@ msgstr "Kedu akụkụ nke Kadupul na-egosipụta Thumbnails na ndabere."
 msgid "Word Wrap"
 msgstr "Nkechi Okwu (Word Wrap)"
 
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/installer.php
+msgid "Yes"
+msgstr "Ee"
+
 #: include/global_settings.php
 msgid "snmpbulkwalk Binary Path"
 msgstr "Ụzọ Binary snmpbulkwalk"
@@ -9158,6 +7970,10 @@ msgstr "Ụdị CF"
 msgid "Color Template"
 msgstr "Tẹmpletị Agba"
 
+#: lib/api_aggregate.php
+msgid "Graph Configuration"
+msgstr "Nhazi Eserese"
+
 #: lib/api_aggregate.php lib/html.php
 msgid "Graph Item"
 msgstr "Ihe Eserese"
@@ -9195,6 +8011,10 @@ msgstr "Eserese ndị ahọpụtara maka Eserese Nchịkọta n'okpuru na-anọc
 msgid "The Graphs chosen for the Aggregate Graph do not use Graph Templates.  Aggregate does not support creating Aggregate Graphs from non-templated graphs."
 msgstr "Eserese ndị ahọpụtara maka Eserese Nchịkọta anaghị eji Atụmatụ Eserese. Aggregate anaghị akwado imepụta Eserese Nchịkọta site na eserese ndị na-enweghị atụmatụ."
 
+#: lib/api_aggregate.php
+msgid "Total"
+msgstr "Ngụkọta"
+
 #: lib/api_automation.php
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Agba mkpụrụedemede anụnụ anụnụ na-egosi na a ga-etinye iwu ahụ n'ihe ndị a na-ekwu maka ha. Ihe ndị ọzọ agaghị adị n'okpuru iwu ahụ."
@@ -9215,7 +8035,7 @@ msgstr "Mepụta Iwu Osisi (Ngwaọrụ)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Mepụta Iwu Osisi (Eserese)"
 
-#: lib/api_automation.php tree.php
+#: lib/api_automation.php
 msgid "Device Description"
 msgstr "Nkọwa Ngwaọrụ"
 
@@ -9250,6 +8070,18 @@ msgstr "Ubi"
 #: lib/api_automation.php
 msgid "Graph Match Rule"
 msgstr "Iwu Ndekọ Eserese"
+
+#: lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Aha Ndebiri Eserese"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Isiokwu Eserese"
+
+#: lib/api_automation.php
+msgid "ID"
+msgstr "ID"
 
 #: lib/api_automation.php lib/html_reports.php
 msgid "Item"
@@ -9294,6 +8126,10 @@ msgid "No Graph Creation Criteria"
 msgstr "Enweghị Ụkpụrụ Mmepụta Eserese"
 
 #: lib/api_automation.php
+msgid "No Graphs Found"
+msgstr "Ahụghị Eserese"
+
+#: lib/api_automation.php
 msgid "No Items Found"
 msgstr "Ahụghị Ihe"
 
@@ -9304,10 +8140,6 @@ msgstr "Enweghị Ngwaọrụ Kwekọrọ"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "Enweghị Ụkpụrụ Mmepụta Osisi"
-
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "Ahụghị"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9351,6 +8183,10 @@ msgstr "Ihe Iwu [ihe iwu ọhụrụ maka %s: %s]"
 msgid "Search Pattern"
 msgstr "Ụkpụrụ Nchọta"
 
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+msgid "Status"
+msgstr "Ọnọdụ"
+
 #: lib/api_automation.php
 msgid "There are no Objects that match this rule."
 msgstr "Enweghị Ihe kwekọrọ na iwu a."
@@ -9358,11 +8194,6 @@ msgstr "Enweghị Ihe kwekọrọ na iwu a."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Ụdị"
-
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Amaghị"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -9459,6 +8290,31 @@ msgstr "Oge Ọrụ:"
 msgid "New Branch"
 msgstr "Alaka Ọhụrụ"
 
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "alpha"
+msgstr "alpha"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "inherit"
+msgstr "keta"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "manual"
+msgstr "n'aka"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "natural"
+msgstr "keokike"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "numeric"
+msgstr "ọnụọgụ"
+
 #: lib/auth.php
 #, php-format
 msgid "%s authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul."
@@ -9508,10 +8364,6 @@ msgid "Device:(Hide Disabled)"
 msgstr "Ngwaọrụ:(Zoo Ndị Agbanyụrụ)"
 
 #: lib/auth.php
-msgid "Granted"
-msgstr "Enyere"
-
-#: lib/auth.php
 msgid "Granted By: "
 msgstr "Onye Nyere Ya: "
 
@@ -9528,10 +8380,6 @@ msgstr "Eserese:(%s%s)"
 #: lib/auth.php
 msgid "Kadupul Login Failure"
 msgstr "Ọdịda Nbanye Kadupul"
-
-#: lib/auth.php
-msgid "Restricted"
-msgstr "Egbochiri"
 
 #: lib/auth.php
 msgid "Restricted By: "
@@ -9598,6 +8446,10 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Pịa 'Gaa n'ihu' iji kpochapụ Faịlụ Ndekọ.<br><br><br>Nkọwa: Ọ bụrụ na etinyere ndekọ na ma Kadupul ma Syslog, ozi ndekọ ga-anọgide na Syslog."
 
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
+msgid "Continue"
+msgstr "Gaa n'ihu"
+
 #: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Debug"
@@ -9606,7 +8458,7 @@ msgstr "Debug"
 msgid "Device Up/Down"
 msgstr "Ngwaọrụ Elu/Ala"
 
-#: lib/clog_webapi.php tree.php
+#: lib/clog_webapi.php
 msgid "Display"
 msgstr "Ngosipụta"
 
@@ -10194,7 +9046,7 @@ msgstr "Agafere ya"
 msgid "Checking Configuration...<br>"
 msgstr "Na-enyocha Nhazi...<br>"
 
-#: lib/functions.php tree.php user_admin.php user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Detuo"
 
@@ -10280,7 +9132,6 @@ msgid "Method: SMTP"
 msgstr "Ụzọ: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php
 msgid "N/A"
 msgstr "Ọ dịghị"
 
@@ -10396,10 +9247,6 @@ msgstr "Obosara Ahịrị"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Ngwaọrụ Achịkọtara"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "Eserese Emebiri Emebi"
 
 #: lib/graphs.php
 msgid "Not Applicable"
@@ -10616,6 +9463,10 @@ msgstr "Mezuo Omume"
 msgid "Failed to find data to copy!"
 msgstr "Ọ dara ịchọta data ị ga-edetu!"
 
+#: lib/html.php
+msgid "Filter Settings Saved"
+msgstr "Echekwara Ntọala Nzacha"
+
 #: lib/html.php lib/spikekill.php
 msgid "Float Range"
 msgstr "Ọnụọgụgụ Float"
@@ -10749,9 +9600,17 @@ msgstr "Okwu nzuzo kwekọrọ"
 msgid "Pause"
 msgstr "Kwụsịtụ"
 
+#: lib/html.php lib/html_reports.php
+msgid "Preview"
+msgstr "Nlele Mbụ"
+
 #: lib/html.php lib/installer.php
 msgid "Previous"
 msgstr "Nke Gara Aga"
+
+#: lib/html.php
+msgid "Profile"
+msgstr "Profaịlụ"
 
 #: lib/html.php
 msgid "Quick"
@@ -10782,10 +9641,18 @@ msgid "Save graph"
 msgstr "Chekwaa eserese"
 
 #: lib/html.php
+msgid "Select All"
+msgstr "Họrọ Ha Niile"
+
+#: lib/html.php
+msgid "Select All Rows"
+msgstr "Họrọ Ahịrị Niile"
+
+#: lib/html.php
 msgid "Shortcuts"
 msgstr "Ụzọ Mkpirisi"
 
-#: lib/html.php user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Gosi Ha Niile"
 
@@ -11011,10 +9878,6 @@ msgstr "Ihe Eserese [Ndebiri: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Eserese [Ndebiri: %s]"
 
-#: graph_realtime.php lib/html_graph.php
-msgid "Interval"
-msgstr "Oge"
-
 #: lib/html_graph.php lib/html_tree.php
 msgid "Refresh selected time span"
 msgstr "Megharịa oge ahọpụtara"
@@ -11176,6 +10039,10 @@ msgid "Defines the default font size for all text in the report including the Re
 msgstr "Na-akọwa nha mkpụrụedemede ndabere maka ederede niile dị na akụkọ gụnyere Isiokwu Akụkọ."
 
 #: lib/html_reports.php
+msgid "Details"
+msgstr "Nkọwa"
+
+#: lib/html_reports.php
 #, php-format
 msgid "Details %s"
 msgstr "Nkọwa %s"
@@ -11289,6 +10156,10 @@ msgstr "Nkọwa Ihe"
 #: lib/html_reports.php
 msgid "Item Type to be added."
 msgstr "Ụdị Ihe a ga-etinye."
+
+#: lib/html_reports.php
+msgid "Items"
+msgstr "Ihe"
 
 #: lib/html_reports.php
 msgid "Kadupul Report"
@@ -11517,7 +10388,12 @@ msgstr "Ọkwa Onye Ọrụ"
 msgid "Using CSS"
 msgstr "Iji CSS"
 
-#: lib/html_reports.php lib/import.php user_admin.php
+#: lib/html_reports.php
+#, php-format
+msgid "[edit: %s]"
+msgstr "[dezie: %s]"
+
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[ọhụrụ]"
 
@@ -11670,6 +10546,10 @@ msgstr "Kadupul ga-eme mgbanwe ndị a ma ọ bụrụ na ebubatara Ndebiri ah�
 #: lib/import.php
 msgid "Legacy system input fields and mappings will be checked for repairs only when the template is imported."
 msgstr "A ga-enyocha ubi ntinye sistemụ ochie na nkwekọ maka nrụzi naanị mgbe ebubatara ndebiri ahụ."
+
+#: lib/import.php
+msgid "New"
+msgstr "Ọhụrụ"
 
 #: lib/import.php
 #, php-format
@@ -13701,6 +12581,10 @@ msgid "Created: %s"
 msgstr "Emepụtara: %s"
 
 #: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "NJEHIE: Enweghị Isi Data jikọtara. Lelee Tẹmpletị"
+
+#: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"
 msgstr "NJEHIE: Nkwado Whitelist Dara. Lelee Ụzọ Ntinye Data"
 
@@ -13713,6 +12597,10 @@ msgstr "Emepụtaghị Eserese maka %s n'ihi data ọjọọ"
 #, php-format
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "RỊBA AMA: Etinyeghị eserese maka Ajụjụ Data %s na ndeksi %s n'ihi ọdịda nkwado Isi Iyi Data"
+
+#: lib/user_group_admin.php
+msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
+msgstr "Aha Otu e depụtaghachiri agaghị agafe mkpụrụedemede 20, gụnyere suffix ọnụọgụ."
 
 #: lib/utility.php
 #, php-format
@@ -14447,858 +13335,6 @@ msgstr "Ọnọdụ Onye Nchịkọta Data Dị N'ebe Dị Anya:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Ị banyela na <a href=\"%s\"><b>Kadupul</b></a> ugbu a. I nwere ike iso nzọụkwụ ndị a dị mfe iji malite."
-
-#: tree.php
-msgid "Add Root Branch"
-msgstr "Tinye Ngalaba Mgbọrọgwụ"
-
-#: tree.php
-msgid "Alphabetic"
-msgstr "N'usoro mkpụrụedemede"
-
-#: tree.php
-msgid "Available Devices"
-msgstr "Ngwaọrụ Dị"
-
-#: tree.php
-msgid "Available Graphs"
-msgstr "Eserese Dị"
-
-#: tree.php
-msgid "Available Sites"
-msgstr "Saịtị Dị"
-
-#: tree.php
-msgid "Branch Sorting"
-msgstr "Nhazi Ngalaba"
-
-#: tree.php
-msgid "Cut"
-msgstr "Belata"
-
-#: tree.php
-msgid "Edit"
-msgstr "Dezie"
-
-#: tree.php
-msgid "Edit Tree"
-msgstr "Dezie Osisi"
-
-#: tree.php
-msgid "Inherit"
-msgstr "Keta"
-
-#: tree.php
-msgid "Manual"
-msgstr "Nke Aka"
-
-#: tree.php
-msgid "Natural"
-msgstr "Okike"
-
-#: tree.php
-msgid "New Node"
-msgstr "Node Ọhụrụ"
-
-#: tree.php
-msgid "Paste"
-msgstr "Tapawa"
-
-#: tree.php
-msgid "Rename"
-msgstr "Gbanwee Aha"
-
-#: tree.php
-msgid "Site Name"
-msgstr "Aha Saịtị"
-
-#: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr ""
-
-#: tree.php
-#, php-format
-msgid "This tree has been locked for Editing on %s by %s."
-msgstr "Onye kpọchiri osisi a maka Ndezi na %s bụ %s."
-
-#: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
-msgstr "Iji Dezie osisi a, ị ga-ebu ụzọ kpọchie ya site na ịpị bọtịnụ Dezie Osisi."
-
-#: tree.php
-msgid "To edit the tree, you must first unlock it and then lock it as yourself"
-msgstr "Iji dezie osisi ahụ, ị ga-ebu ụzọ kpọghee ya wee kpọchie ya dịka onwe gị"
-
-#: tree.php
-msgid "Tree Items"
-msgstr "Ihe Osisi"
-
-#: tree.php
-#, php-format
-msgid "Trees [edit: %s]"
-msgstr "Osisi [dezie: %s]"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "alpha"
-msgstr "alpha"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "inherit"
-msgstr "keta"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "manual"
-msgstr "n'aka"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "natural"
-msgstr "keokike"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "numeric"
-msgstr "ọnụọgụ"
-
-#: user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< Ọnwa 1 Gara Aga"
-
-#: user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< Izu 1 Gara Aga"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Nkọwa:</b> Ụkpụrụ Eserese Sistemụ bụ 'Ngwaọrụ' nke pụtara na Onye Ọrụ ga-enwerịrị ikike ịnweta Eserese ma ọ bụ Ngwaọrụ iji nweta ohere na Eserese ahụ"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Nkọwa:</b> Ụkpụrụ Eserese Sistemụ bụ 'Tẹmpletị Eserese' nke pụtara na Onye Ọrụ ga-enwerịrị ikike ịnweta Eserese ma ọ bụ Tẹmpletị Eserese iji nweta ohere na Eserese ahụ"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Nkọwa:</b> Ụkpụrụ Eserese Sistemụ bụ 'Nkwere' nke pụtara na Onye Ọrụ ga-enwerịrị ikike ịnweta opekata mpe otu n'ime Eserese, Ngwaọrụ, ma ọ bụ Tẹmpletị Eserese iji nweta ohere na Eserese ahụ"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Nkọwa:</b> Ụkpụrụ Eserese Sistemụ bụ 'Mgbochi' nke pụtara na Onye Ọrụ ga-enwerịrị ikike ịnweta ma ọ bụ Eserese ma ọ bụ ma Ngwaọrụ na Tẹmpletị Eserese iji nweta ohere na Eserese ahụ"
-
-#: user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> Ọnwa 1 Gara Aga"
-
-#: user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> Ọnwa 2 Gara Aga"
-
-#: user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> Ọnwa 4 Gara Aga"
-
-#: user_admin.php user_group_admin.php
-msgid "ALLOW"
-msgstr "KWERE"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Granted"
-msgstr "Enyere Ohere"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Restricted"
-msgstr "Egbuchiri Ohere"
-
-#: user_admin.php
-msgid "Assign Membership"
-msgstr "Kenye Otu"
-
-#: user_admin.php
-msgid "Basic"
-msgstr "Nkịtị"
-
-#: user_admin.php
-msgid "Batch Copy"
-msgstr "Ndetu Otu Ugboro"
-
-#: user_admin.php user_group_admin.php
-msgid "Bottom Console"
-msgstr "Ala Kọnsol"
-
-#: user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "Pịa 'Gaa n'ihu' iji detuo Onye Ọrụ ahọpụtara gaa na Onye Ọrụ ọhụrụ n'okpuru."
-
-#: user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "Pịa 'Gaa n'ihu' iji hichapụ Ndị Ọrụ ahọpụtara."
-
-#: user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "Pịa 'Gaa n'ihu' iji gbanyụọ Ndị Ọrụ ahọpụtara."
-
-#: user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "Pịa 'Gaa n'ihu' iji gbanye Ndị Ọrụ ahọpụtara."
-
-#: user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "Pịa 'Gaa n'ihu' iji jiri ntọala na ikike Onye Ọrụ tẹmpletị ahọpụtara dechie ntọala Ndị Ọrụ. A ga-edobe Aha Zuru Ezu nke ndị ọrụ mbụ, Okwuntụghe, Mpaghara na Ọnọdụ Nbanye, a ga-ejikwa Tẹmpletị Onye Ọrụ dechie mpaghara ndị ọzọ niile."
-
-#: user_admin.php
-msgid "Copy User"
-msgstr "Detuo Onye Ọrụ"
-
-#: user_admin.php user_group_admin.php
-msgid "DENY"
-msgstr "JỤ"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Device Policy"
-msgstr "Ụkpụrụ Ngwaọrụ Ndabere"
-
-#: user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "Ụkpụrụ Ngwaọrụ Ndabere maka Onye Ọrụ a"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "Ụkpụrụ Eserese Ndabere"
-
-#: user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "Ụkpụrụ Eserese Ndabere maka Onye Ọrụ a"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "Ụkpụrụ Tẹmpletị Eserese Ndabere"
-
-#: user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "Ụkpụrụ Tẹmpletị Eserese Ndabere maka Onye Ọrụ a"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "Ụkpụrụ Osisi Ndabere"
-
-#: user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "Ụkpụrụ Osisi Ndabere maka Onye Ọrụ a"
-
-#: user_admin.php
-msgid "Delete User(s)"
-msgstr "Hichapụ Ndị Ọrụ"
-
-#: user_admin.php user_group_admin.php
-msgid "Deny"
-msgstr "Jụ"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Perms"
-msgstr "Ikike Ngwaọrụ"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Policy"
-msgstr "Ụkpụrụ Ngwaọrụ"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Ikike Ngwaọrụ %s"
-
-#: user_admin.php
-msgid "Disable User(s)"
-msgstr "Gbanyụọ Ndị Ọrụ"
-
-#: user_admin.php
-msgid "Domain"
-msgstr "Dọmenị"
-
-#: user_admin.php user_group_admin.php
-msgid "Effective Policy"
-msgstr "Ụkpụrụ Dị Irè"
-
-#: user_admin.php
-msgid "Enable User(s)"
-msgstr "Gbanye Ndị Ọrụ"
-
-#: user_admin.php user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Ikike Njikọ Dị N'èzí"
-
-#: user_admin.php
-msgid "Full Name:"
-msgstr "Aha Zuruezu:"
-
-#: user_admin.php user_group_admin.php
-msgid "Grant Access"
-msgstr "Nye Ohere"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "Ikike Eserese %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Perms"
-msgstr "Ikike Eserese"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Policy"
-msgstr "Amụma Eserese"
-
-#: user_admin.php
-msgid "Group"
-msgstr "Otu"
-
-#: user_admin.php
-msgid "Group Membership"
-msgstr "Ndị Otu"
-
-#: user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Ndị Otu %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Groups"
-msgstr "Otu"
-
-#: user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: user_admin.php
-msgid "Last Login"
-msgstr "Nbanye Ikpeazụ"
-
-#: user_admin.php user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Ikike Ochie"
-
-#: user_admin.php
-msgid "Member"
-msgstr "Onye Otu"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "Ahụghị Ngwaọrụ Kwekọrọ"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "Ahụghị Ndebiri Eserese Kwekọrọ"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "Ahụghị Eserese Kwekọrọ"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "Ahụghị Osisi Kwekọrọ"
-
-#: user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "Ahụghị Otu Onye Ọrụ Kwekọrọ"
-
-#: user_admin.php
-msgid "No Users Found"
-msgstr "Ahụghị Ndị Ọrụ"
-
-#: user_admin.php user_group_admin.php
-msgid "Non Member"
-msgstr "Abụghị Onye Otu"
-
-#: user_admin.php user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Gosi Ndịiche Naanị"
-
-#: user_admin.php user_group_admin.php
-msgid "Permissions"
-msgstr "Ikike"
-
-#: user_admin.php user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Ikike Plugin"
-
-#: user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Amụma (Eserese/Ngwaọrụ/Ndebiri)"
-
-#: user_admin.php
-msgid "Realm:"
-msgstr "Mpaghara:"
-
-#: user_admin.php
-msgid "Remove Membership"
-msgstr "Wepụ Ndị Otu"
-
-#: user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "Tọgharịa Ntọala Ndị Ọrụ"
-
-#: user_admin.php user_group_admin.php
-msgid "Revoke Access"
-msgstr "Kagbuo Ohere"
-
-#: user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Tọọ okwuntụghe ọhụrụ iji bugharịa akaụntụ a gaa na mpaghara Local."
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Ikike Atụmatụ %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Perms"
-msgstr "Ikike Atụmatụ"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Policy"
-msgstr "Iwu Atụmatụ"
-
-#: user_admin.php
-msgid "Template User:"
-msgstr "Onye Ọrụ Atụmatụ:"
-
-#: user_admin.php
-msgid "Template Username:"
-msgstr "Aha Onye Ọrụ Atụmatụ:"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Console"
-msgstr "Elu Console"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Tab"
-msgstr "Taabụ Elu"
-
-#: user_admin.php user_group_admin.php
-msgid "Total Graphs"
-msgstr "Ngụkọta Eserese"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Aha Osisi"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Ikike Osisi %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Perms"
-msgstr "Ikike Osisi"
-
-#: user_admin.php
-msgid "Unavailable"
-msgstr "Adịghị"
-
-#: user_admin.php user_group_admin.php
-msgid "Update"
-msgstr "Melite"
-
-#: user_admin.php
-msgid "User ID"
-msgstr "ID Onye Ọrụ"
-
-#: user_admin.php
-msgid "User Management"
-msgstr "Njikwa Onye Ọrụ"
-
-#: user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Njikwa Onye Ọrụ %s"
-
-#: user_admin.php user_group_admin.php
-msgid "User Permissions"
-msgstr "Ikike Onye Ọrụ"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Ntọala Onye Ọrụ %s"
-
-#: user_admin.php
-msgid "User not found."
-msgstr "Achọtaghị onye ọrụ."
-
-#: user_admin.php
-msgid "User(s) to update:"
-msgstr "Onye(ndị) ọrụ a ga-emelite:"
-
-#: user_admin.php
-msgid "Username:"
-msgstr "Aha onye ọrụ:"
-
-#: user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "Ekwereghị gị ihichapụ akaụntụ nbanye dị ugbu a"
-
-#: user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "Ekwereghị gị ịgbanyụ akaụntụ nbanye dị ugbu a"
-
-#: user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "Ekwereghị gị ịgbanyụ akaụntụ onye nchịkwa mbụ"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "Ekwereghị gị ide n'elu akaụntụ nbanye dị ugbu a"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "Ekwereghị gị ide n'elu akaụntụ onye nchịkwa mbụ"
-
-#: user_domains.php
-msgid "CN FullName"
-msgstr "CN FullName"
-
-#: user_domains.php
-msgid "CN eMail"
-msgstr "CN eMail"
-
-#: user_domains.php
-msgid "Choose what type of domain this is."
-msgstr "Họrọ ụdị dọmenị nke a bụ."
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Click 'Continue' to delete the following User Domain."
-msgid_plural "Click 'Continue' to delete the following User Domains."
-msgstr[0] "Pịa 'Gaa n'ihu' iji hichapụ Dọmenị Onye Ọrụ ndị a."
-
-#: user_domains.php
-msgid "Click 'Continue' to disable the following User Domain."
-msgid_plural "Click 'Continue' to disable the following User Domains."
-msgstr[0] "Pịa 'Gaa n'ihu' iji gbanyụọ Dọmenị Onye Ọrụ ndị a."
-
-#: user_domains.php
-msgid "Click 'Continue' to enable the following User Domain."
-msgstr "Pịa 'Gaa n'ihu' iji gbanye Dọmenị Onye Ọrụ na-esonụ."
-
-#: user_domains.php
-msgid "Click 'Continue' to make the following User Domain the default one."
-msgstr "Pịa 'Gaa n'ihu' iji mee ka Dọmenị Onye Ọrụ na-esonụ bụrụ nke ndabere."
-
-#: user_domains.php
-msgid "Delete User Domain"
-msgid_plural "Delete User Domains"
-msgstr[0] "Hichapụ Dọmenị Onye Ọrụ"
-
-#: user_domains.php
-msgid "Disable User Domain"
-msgid_plural "Disable User Domains"
-msgstr[0] "Gbanyụọ Dọmenị Onye Ọrụ"
-
-#: user_domains.php
-msgid "Domain Name"
-msgstr "Aha Dọmenị"
-
-#: user_domains.php
-msgid "Domain Properties"
-msgstr "Njirimara Dọmenị"
-
-#: user_domains.php
-msgid "Domain Type"
-msgstr "Ụdị Dọmenị"
-
-#: user_domains.php
-msgid "Domains"
-msgstr "Dọmenị"
-
-#: user_domains.php
-msgid "Effective User"
-msgstr "Onye Ọrụ Dị Irè"
-
-#: user_domains.php
-msgid "Enable User Domain"
-msgid_plural "Enable User Domains"
-msgstr[0] "Gbanye Dọmenị Onye Ọrụ"
-
-#: user_domains.php
-msgid "Encryption that the server supports. TLS is only supported by Protocol Version 3."
-msgstr "Nzuzo nzikọrịta nke sava na-akwado. TLS ka Nsụgharị Usoro 3 na-akwado naanị."
-
-#: user_domains.php
-msgid "Enter a meaningful name for this domain. This will be the name that appears in the Login Realm during login."
-msgstr "Tinye aha bara uru maka dọmenị a. Nke a ga-abụ aha na-apụta na Mpaghara Nbanye n'oge nbanye."
-
-#: user_domains.php
-msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
-msgstr "Ubi ga-anọchi email e wetara site na LDAP. (na windows: mail) "
-
-#: user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Gaa"
-
-#: user_domains.php
-msgid "If this checkbox is checked, users will be able to log in using this domain."
-msgstr "Ọ bụrụ na enyochara igbe nlele a, ndị ọrụ ga-enwe ike ịbanye site na iji ngalaba a."
-
-#: user_domains.php
-msgid "Make Selected Domain Default"
-msgstr "Mee Ngalaba Ahọpụtara Ndabara"
-
-#: user_domains.php
-msgid "No User Domains Found"
-msgstr "Ahụghị Ngalaba Onye Ọrụ"
-
-#: user_domains.php
-msgid "None Selected"
-msgstr "Ahọpụtaghị Nke Ọ Bụla"
-
-#: user_domains.php
-msgid "Protocol Version that the server supports."
-msgstr "Ụdị Usoro nke seva na-akwado."
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""
-
-#: user_domains.php
-msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-msgstr "Ntọala nchọta maka ịchọ na ndekọ LDAP, dịka <i>\"dc=win2kdomain,dc=local\"</i> ma ọ bụ <i>\"ou=people,dc=domain,dc=local\"</i>."
-
-#: user_domains.php
-msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
-msgstr "Nzacha nchọta a ga-eji chọta onye ọrụ na ndekọ LDAP, dịka maka windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> ma ọ bụ maka OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>. A na-eji aha onye ọrụ e nyere n'ebe nbanye dochie \"&lt;username&gt\"."
-
-#: user_domains.php
-msgid "TCP/UDP port for Non SSL communications."
-msgstr "Ọdụ ụgbọ mmiri TCP/UDP maka nkwukọrịta na-abụghị SSL."
-
-#: user_domains.php
-msgid "TCP/UDP port for SSL communications."
-msgstr "Ọdụ ụgbọ mmiri TCP/UDP maka nkwukọrịta SSL."
-
-#: user_domains.php
-msgid "The name of the user that Kadupul will use as a template for new user accounts."
-msgstr "Aha nke onye ọrụ Kadupul ga-eji dịka atụmatụ maka akaụntụ onye ọrụ ọhụrụ."
-
-#: user_domains.php
-#, php-format
-msgid "User Domain [edit: %s]"
-msgstr "Ngalaba Onye Ọrụ [dezie: %s]"
-
-#: user_domains.php
-msgid "User Domain [new]"
-msgstr "Ngalaba Onye Ọrụ [ọhụrụ]"
-
-#: user_domains.php
-msgid "eMail"
-msgstr "eMail"
-
-#: user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "Aha na-akọwa karịa maka otu a, nke nwere ike ịgụnye oghere ma ọ bụ mkpụrụedemede pụrụ iche."
-
-#: user_group_admin.php
-msgid "Add to Group"
-msgstr "Tinye n'Otu"
-
-#: user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "Kwere Ndị Ọrụ Otu a ka ha debe Ntọala Onye Ọrụ omenala"
-
-#: user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "Kpochaa"
-
-#: user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Kpochaa"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "Pịa 'Gaa n'ihu' iji Detuo Otu Ndị Ọrụ ndị a gaa n'Otu Ndị Ọrụ ọhụrụ."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "Pịa 'Gaa n'ihu' iji hichapụ Otu Ndị Ọrụ ndị a"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "Pịa 'Gaa n'ihu' iji gbanyụọ Otu Ndị Ọrụ ndị a."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "Pịa 'Gaa n'ihu' iji gbanye Otu Ndị Ọrụ ndị a."
-
-#: user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Detuo Otu Ndị Ọrụ"
-
-#: user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "Ụkpụrụ Eserese Ndabere maka Otu Ndị Ọrụ a"
-
-#: user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "Ụkpụrụ Tẹmpletị Eserese Ndabere maka Otu Ndị Ọrụ a"
-
-#: user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "Ụkpụrụ Osisi Ndabere maka Otu Ndị Ọrụ a"
-
-#: user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "Zighachi na Ntọala Ndị Ọrụ"
-
-#: user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Hichapụ Otu Ndị Ọrụ"
-
-#: user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "Gbanyụọ Otu Ndị Ọrụ"
-
-#: user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "Gbanye Otu Ndị Ọrụ"
-
-#: user_group_admin.php
-msgid "General Group Options"
-msgstr "Nhọrọ Otu Izụgbe"
-
-#: user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Ikike Ndepụta Eserese"
-
-#: user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Ikike Nlele Mbụ Eserese"
-
-#: user_group_admin.php
-msgid "Group Description"
-msgstr "Nkọwa Otu"
-
-#: user_group_admin.php
-msgid "Group Member"
-msgstr "Onye Otu"
-
-#: user_group_admin.php
-msgid "Group Name"
-msgstr "Aha Otu"
-
-#: user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Mmalite Otu:"
-
-#: user_group_admin.php
-msgid "Login Name"
-msgstr "Aha Nbanye"
-
-#: user_group_admin.php
-msgid "Members"
-msgstr "Ndị Otu"
-
-#: user_group_admin.php
-msgid "Membership"
-msgstr "Ndị Otu"
-
-#: user_group_admin.php
-msgid "New Group"
-msgstr "Otu Ọhụrụ"
-
-#: user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "Ahụghị Ndị Otu Kwekọrọ"
-
-#: user_group_admin.php
-msgid "No User Groups Found"
-msgstr "Ahụghị Otu Onye Ọrụ"
-
-#: user_group_admin.php
-msgid "Remove from Group"
-msgstr "Wepụ n'Otu"
-
-#: user_group_admin.php
-msgid "Restrict Access"
-msgstr "Gbochie Ohere"
-
-#: user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Tọọ nhọrọ ọ bụla gbasara akaụntụ onye ọrụ ebe a."
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Ndị Ọrụ nke Otu a kwesịrị inwe ohere ịnweta Ndepụta Eserese?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Ndị Ọrụ nke Otu a kwesịrị inwe ohere ịnweta Nlele Mbụ Eserese?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Ndị Ọrụ nke Otu a kwesịrị inwe ohere ịnweta Osisi?"
-
-#: user_group_admin.php
-msgid "Show Members"
-msgstr "Gosi Ndị Otu"
-
-#: user_group_admin.php
-msgid "Show the Console"
-msgstr "Gosi Console"
-
-#: user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Gosi Ibe nke Onye Ọrụ tụrụ ihe nchọgharị ha aka na ya"
-
-#: user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Gosi Ihuenyo Eserese ndabere"
-
-#: user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "Mmalite Otu nwere ike ịnwe naanị mkpụrụedemede, ọnụọgụ, oghere na mkpụrụedemede ndị a . _ \\ @ -"
-
-#: user_group_admin.php
-msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
-msgstr "Aha Otu e depụtaghachiri agaghị agafe mkpụrụedemede 20, gụnyere suffix ọnụọgụ."
-
-#: user_group_admin.php
-msgid "The name of this Group."
-msgstr "Aha nke Otu a."
-
-#: user_group_admin.php
-msgid "Tree Rights"
-msgstr "Ikike Osisi"
-
-#: user_group_admin.php
-msgid "User Group Management"
-msgstr "Njikwa Otu Onye Ọrụ"
-
-#: user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Njikwa Otu Onye Ọrụ [dezie: %s]"
-
-#: user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Njikwa Otu Onye Ọrụ [ọhụrụ]"
-
-#: user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Ihe a ga-eme mgbe Onye Ọrụ si n'Otu Onye Ọrụ a banyere."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

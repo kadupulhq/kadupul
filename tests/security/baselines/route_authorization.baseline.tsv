@@ -38,11 +38,6 @@ automation_discovered_device_purge	legacy	Kadupul\Automation\Infrastructure\Symf
 automation_discovered_devices_legacy	legacy	Kadupul\Automation\Infrastructure\Symfony\Controller\LegacyAutomationPageController::discoveredDevices	imperative check in the action
 automation_graph_rule_action	legacy	Kadupul\Automation\Infrastructure\Symfony\Controller\GraphRuleActionController::__invoke	imperative check in the action
 automation_graph_rule_create	legacy	Kadupul\Automation\Infrastructure\Symfony\Controller\GraphRuleEditController::create	imperative check in the action
-automation_graph_rule_criteria	legacy	Kadupul\Automation\Infrastructure\Symfony\Controller\RuleCriteriaController::graph	imperative check in the action
-automation_graph_rule_criterion_create	legacy	Kadupul\Automation\Infrastructure\Symfony\Controller\RuleCriterionEditController::create	imperative check in the action
-automation_graph_rule_criterion_delete	legacy	Kadupul\Automation\Infrastructure\Symfony\Controller\RuleCriterionDeleteController::__invoke	imperative check in the action
-automation_graph_rule_criterion_edit	legacy	Kadupul\Automation\Infrastructure\Symfony\Controller\RuleCriterionEditController::update	imperative check in the action
-automation_graph_rule_criterion_move	legacy	Kadupul\Automation\Infrastructure\Symfony\Controller\RuleCriterionMoveController::__invoke	imperative check in the action
 automation_graph_rule_edit	legacy	Kadupul\Automation\Infrastructure\Symfony\Controller\GraphRuleEditController::update	imperative check in the action
 automation_network_action	legacy	Kadupul\Automation\Infrastructure\Symfony\Controller\DiscoveryNetworkActionController::__invoke	imperative check in the action
 automation_network_create	legacy	Kadupul\Automation\Infrastructure\Symfony\Controller\DiscoveryNetworkEditController::create	imperative check in the action

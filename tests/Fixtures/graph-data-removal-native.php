@@ -160,16 +160,132 @@ function graph_data_removal_fixture_run(): never
         $GLOBALS['nativeChildCoverageMarkers'] = array('native-policy-operation-returned','policy-session-observed','cascade-controller-state-observed');
         print json_encode(array('result' => $state, 'session' => $_SESSION), JSON_THROW_ON_ERROR);
     });
-    $controller = ($scenario['resource'] ?? 'graph') === 'graph' ? 'graphs.php' : 'data_sources.php';
+    $resource = ($scenario['resource'] ?? 'graph') === 'graph' ? 'graph' : 'data';
     ob_start();
     $GLOBALS['removalFixtureNativeQueries'] = 0;
-    $source = file_get_contents(getenv('GRAPH_DATA_REMOVAL_CONTROLLER_SOURCE') ?: $root . '/' . $controller);
-    if ($source === false) throw new RuntimeException('Cannot read native cascade controller.');
-    foreach (($scenario['resource'] ?? 'graph') === 'graph' ? array('graph_edit_graph_is_allowed','graph_edit_access_denied','form_actions') : array('data_source_device_is_allowed','data_source_access_denied','form_actions') as $function) {
-        eval(test_php_function_source($source, $function)); // nosemgrep: php.lang.security.eval-use.eval-use
-    }
-    form_actions();
+    graph_data_removal_fixture_action($resource);
     exit;
+}
+
+function graph_data_removal_fixture_action(string $resource): void
+{
+    $removal_scope = null;
+    $removal_item_preview = null;
+    $removal_preview = null;
+    try {
+        $selection = array();
+        if (isset_request_var('selected_items')) {
+            $selection = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
+            $mode = isset_request_var('delete_type') ? get_nfilter_request_var('delete_type') : 1;
+        } else {
+            foreach ($_POST as $key => $value) {
+                if (preg_match('/^chk_([0-9]+)$/D', (string) $key, $match)) {
+                    $selection[] = $match[1];
+                }
+            }
+            $mode = 1;
+        }
+        if (!is_array($selection)) {
+            throw new RuntimeException('Invalid removal selection.');
+        }
+        $removal_scope = GraphDataRemovalScope::review($resource, $selection, $mode);
+        if (!isset_request_var('selected_items')) {
+            if ($resource === 'graph') {
+                try {
+                    $removal_preview = GraphDataRemovalScope::review('graph', $selection, 2);
+                } catch (GraphDataRemovalAccessDenied|GraphDataRemovalBatchTooLarge) {
+                }
+            } else {
+                try {
+                    $removal_item_preview = GraphDataRemovalScope::review('data', $selection, 2);
+                } catch (GraphDataRemovalAccessDenied|GraphDataRemovalBatchTooLarge) {
+                }
+                try {
+                    $removal_preview = GraphDataRemovalScope::review('data', $selection, 3);
+                } catch (GraphDataRemovalAccessDenied|GraphDataRemovalBatchTooLarge) {
+                }
+            }
+        }
+    } catch (Throwable $error) {
+        graph_data_removal_failed($resource, $error);
+    }
+
+    if (isset_request_var('selected_items')) {
+        $selected_items = $removal_scope->selectedIds();
+        set_request_var('selected_items', serialize($selected_items));
+        if (!isset_request_var('delete_type')) {
+            set_request_var('delete_type', 1);
+        } else {
+            get_filter_request_var('delete_type');
+        }
+
+        try {
+            if ($resource === 'graph') {
+                $removal_scope->run(static function () use ($removal_scope, &$selected_items): void {
+                    api_delete_graphs($selected_items, (int) get_filter_request_var('delete_type'), $removal_scope->dataIds(), array($removal_scope, 'verify'), $removal_scope);
+                });
+                snmpagent_graphs_action_bottom(array(get_request_var('drp_action'), $selected_items));
+                api_plugin_hook_function('graphs_action_bottom', array(get_request_var('drp_action'), $selected_items));
+                header('Location: graphs.php?header=false');
+            } else {
+                $removal_scope->run(static function () use ($removal_scope, $selected_items): void {
+                    if (get_request_var('delete_type') == '2') {
+                        $removal_scope->deleteGraphItems();
+                    } elseif (get_request_var('delete_type') == '3') {
+                        $graphs = $removal_scope->graphsFromSources();
+                        api_graph_remove_multi($graphs, false, array($removal_scope, 'verify'), $removal_scope);
+                    }
+                    api_data_source_remove_multi($selected_items, true, array($removal_scope, 'verify'), $removal_scope);
+                });
+                snmpagent_data_source_action_bottom(array(get_nfilter_request_var('drp_action'), $selected_items));
+                api_plugin_hook_function('data_source_action_bottom', array(get_nfilter_request_var('drp_action'), $selected_items));
+                header('Location: data_sources.php?header=false');
+            }
+        } catch (Throwable $error) {
+            graph_data_removal_failed($resource, $error);
+        }
+        return;
+    }
+
+    $items = array();
+    $list = '';
+    foreach ($_POST as $var => $val) {
+        if (preg_match('/^chk_([0-9]+)$/', (string) $var, $matches)) {
+            input_validate_input_number($matches[1]);
+            $title = $resource === 'graph' ? get_graph_title($matches[1]) : get_data_source_title($matches[1]);
+            $list .= '<li>' . html_escape($title) . '</li>';
+            $items[] = $matches[1];
+        }
+    }
+    top_header();
+    form_start($resource === 'graph' ? 'graphs.php' : 'data_sources.php');
+    print "<ul>$list</ul>";
+    if ($resource === 'graph' && $items !== array() && $removal_preview !== null) {
+        $data_sources = db_fetch_assoc('SELECT DISTINCT dtd.local_data_id, dtd.name_cache FROM data_template_data AS dtd INNER JOIN data_template_rrd AS dtr ON dtr.local_data_id=dtd.local_data_id INNER JOIN graph_templates_item AS gti ON dtr.id=gti.task_item_id WHERE ' . array_to_sql_or($items, 'gti.local_graph_id') . ' AND dtd.local_data_id > 0');
+        if (cacti_sizeof($data_sources)) {
+            foreach ($data_sources as $ds) {
+                print '<li>' . html_escape($ds['name_cache']) . '</li>';
+            }
+            form_radio_button('delete_type', '1', '1', 'Leave Data Sources untouched.', '1');
+            form_radio_button('delete_type', '1', '2', 'Delete Data Sources.', '1');
+        }
+    } elseif ($resource === 'data' && $items !== array() && $removal_item_preview !== null) {
+        $graphs = db_fetch_assoc('SELECT graph_templates_graph.local_graph_id, graph_templates_graph.title_cache FROM (data_template_rrd,graph_templates_item,graph_templates_graph) WHERE graph_templates_item.task_item_id=data_template_rrd.id AND graph_templates_item.local_graph_id=graph_templates_graph.local_graph_id AND ' . array_to_sql_or($items, 'data_template_rrd.local_data_id') . ' AND graph_templates_graph.local_graph_id > 0 GROUP BY graph_templates_graph.local_graph_id ORDER BY graph_templates_graph.title_cache');
+        if (cacti_sizeof($graphs)) {
+            foreach ($graphs as $graph) {
+                print '<li>' . html_escape($graph['title_cache']) . '</li>';
+            }
+            $default_delete_type = $removal_preview !== null ? '3' : '1';
+            form_radio_button('delete_type', $default_delete_type, '1', 'Leave Graphs untouched.', '1');
+            form_radio_button('delete_type', $default_delete_type, '2', 'Delete Graph Items.', '1');
+            if ($removal_preview !== null) {
+                form_radio_button('delete_type', '3', '3', 'Delete Graphs.', '1');
+            }
+        }
+    }
+    print "<input type='hidden' name='action' value='actions'><input type='hidden' name='selected_items' value='" . serialize($items) . "'><input type='hidden' name='drp_action' value='" . html_escape(get_nfilter_request_var('drp_action')) . "'>";
+    form_end();
+    bottom_footer();
 }
 
 function graph_data_removal_fixture_execute(string $sql, array $params, mixed $connection): bool
@@ -299,7 +415,6 @@ function escape_page_action(...$args)
 {
     return '';
 }
-function add_tree_names_to_actions_array() {}
 function form_hidden_box(...$args) {}
 function form_save_button(...$args) {}
 function form_end() {}

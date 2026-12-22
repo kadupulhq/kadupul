@@ -42,433 +42,6 @@ msgstr "라이센스"
 msgid "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
 msgstr "이 프로그램은 유용 할 것이라는 희망으로 배포되었지만 어떠한 보증도하지 않습니다. 상품성 또는 특정 목적에의 적합성에 대한 묵시적 보증조차하지 않습니다. 자세한 내용은 GNU General Public License를 참조하십시오."
 
-#: aggregate_graphs.php
-msgid " [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr " [ 사용자 정의 그래프 목록 적용됨 - 재설정하려면 지우기 ]"
-
-#: aggregate_graphs.php graphs.php
-msgid "Add Graphs to Report"
-msgstr "보고서에 그래프 추가"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Graph %s"
-msgstr "그래프 %s 집계"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph Accessed does not Exist"
-msgstr "액세스한 집계 그래프가 존재하지 않습니다"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph does not Exist"
-msgstr "집계 그래프가 존재하지 않습니다"
-
-#: aggregate_graphs.php include/global_arrays.php
-msgid "Aggregate Graphs"
-msgstr "집계 그래프"
-
-#: aggregate_graphs.php
-msgid "Aggregate Name:"
-msgstr "집계 이름 :"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Preview %s"
-msgstr "집계 미리보기 [ %s]"
-
-#: aggregate_graphs.php
-msgid "Aggregate Preview Does Not Exist"
-msgstr "집계 미리보기가 존재하지 않습니다"
-
-#: aggregate_graphs.php graphs.php
-msgid "Aggregate Template"
-msgstr "집계 템플릿"
-
-#: aggregate_graphs.php
-msgid "Aggregate Template:"
-msgstr "집계 템플릿 :"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Graph regeneration could not be confirmed; review the settings before retrying."
-msgstr "집계 그래프 재생성에 실패했습니다. 그래프 재생성을 확인할 수 없으므로 다시 시도하기 전에 설정을 검토하세요."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Other graph settings may already have been saved; review them before retrying."
-msgstr "집계 그래프 재생성에 실패했습니다. 다른 그래프 설정이 이미 저장되었을 수 있으므로 다시 시도하기 전에 검토하세요."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
-msgstr "집계 그래프 설정을 확인할 수 없습니다. 다른 설정이 이미 저장되었을 수 있으므로 다시 시도하기 전에 검토하세요."
-
-#: aggregate_graphs.php
-msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
-msgstr "집계 항목을 저장할 수 없습니다. 다른 그래프 설정이 이미 저장되었을 수 있으므로 다시 시도하기 전에 검토하세요."
-
-#: aggregate_graphs.php graph_view.php graphs.php
-msgid "Align"
-msgstr "정렬"
-
-#: aggregate_graphs.php graphs.php
-msgid "All Items"
-msgstr "모든 항목"
-
-#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
-#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Any"
-msgstr "일부"
-
-#: aggregate_graphs.php
-msgid "Associate Graph(s)"
-msgstr "그래프 연결"
-
-#: aggregate_graphs.php
-msgid "Associate with Aggregate"
-msgstr "집계와 연결"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
-msgid "Cancel"
-msgstr "취소"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php user_domains.php
-msgid "Clear"
-msgstr "지우기"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Clear Filters"
-msgstr "필터 지우기"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' and the following Aggregate Graph(s) will be migrated to use the Aggregate Template that you choose below."
-msgstr "'계속'을 클릭하면 다음 집계 그래프가 마이그레이션되어 아래에서 선택한 집계 템플릿이 사용됩니다."
-
-#: aggregate_graphs.php graphs.php
-msgid "Click 'Continue' to add the selected Graphs to the Report below."
-msgstr "선택한 그래프를 아래의 보고서에 추가하려면 '계속'을 클릭하십시오."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to associate the following Graph(s) with the Aggregate Graph."
-msgstr "다음 그래프를 집계 그래프와 연결하려면 '계속'을 클릭하십시오."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to combine the following Aggregate Graph(s) into a single Aggregate Graph."
-msgstr "다음 집계 그래프를 하나의 집계 그래프로 결합하려면 '계속'을 클릭하십시오."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to convert the following Aggregate Graph(s) into a normal Graph."
-msgstr "다음 집계 그래프를 일반 그래프로 변환하려면 '계속'을 클릭하십시오."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
-msgstr "다음 집계 그래프를 삭제하려면 '계속'을 클릭하십시오."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to disassociate the following Graph(s) from the Aggregate."
-msgstr "다음 그래프를 집계에서 분리하려면 '계속'을 클릭하십시오."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
-msgstr "트리 분기 아래에 다음 집계 그래프를 배치하려면 '계속'을 클릭하십시오."
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Continue"
-msgstr "계속"
-
-#: aggregate_graphs.php
-msgid "Convert to Normal Graph"
-msgstr "LINE1 그래프로 변환"
-
-#: aggregate_graphs.php
-msgid "Convert to normal Graph(s)"
-msgstr "LINE1 그래프로 변환"
-
-#: aggregate_graphs.php
-msgid "Create New Aggregate from Aggregates"
-msgstr "집계에서 새 집계 만들기"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Default"
-msgstr "기본값"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Delete"
-msgstr "삭제"
-
-#: aggregate_graphs.php graphs.php
-msgid "Delete Graph(s)"
-msgstr "그래프 삭제"
-
-#: aggregate_graphs.php
-msgid "Destination Branch:"
-msgstr "대상 브랜치:"
-
-#: aggregate_graphs.php lib/html_reports.php
-msgid "Details"
-msgstr "상세정보"
-
-#: aggregate_graphs.php
-msgid "Dis-Associate Graph(s)"
-msgstr "그래프 연결 해제"
-
-#: aggregate_graphs.php
-msgid "Disassociate with Aggregate"
-msgstr "집계와의 연관성 해제"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php
-msgid "Go"
-msgstr "가기"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Graph Configuration"
-msgstr "그래프 구성"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Title"
-msgstr "그래프 제목"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graphs"
-msgstr "그래프"
-
-#: aggregate_graphs.php
-msgid "Hide Item Details"
-msgstr "상품 세부 정보 숨기기"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php user_admin.php user_group_admin.php
-msgid "ID"
-msgstr "ID"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, first create an Aggregate Template for the Graph Template '%s'."
-msgstr "아래의 집계 그래프를 템플릿 기반 집계로 마이그레이션하려면 먼저 그래프 템플릿 ' %s'의 집계 템플릿을 만드십시오."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
-msgstr "아래의 집계 그래프를 템플릿 기반 집계로 마이그레이션하려면 하나의 그래프 템플릿 만 사용해야합니다. 'Return'키를 누른 다음 동일한 그래프 템플릿을 사용하는 집계 그래프 만 선택하십시오."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to use an Aggregate Template, one must already exist.  Please press 'Return' and then first create your Aggregate Template before retrying."
-msgstr "아래의 집계 그래프를 집계 템플릿을 사용하도록 마이그레이션하려면 집계 템플릿이 이미 존재해야 합니다. 'Return'을 누른 다음 먼저 집계 템플릿을 생성한 후 다시 시도하십시오."
-
-#: aggregate_graphs.php
-msgid "Included in Aggregate"
-msgstr "집계에 포함됨"
-
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php
-msgid "Items"
-msgstr "아이템"
-
-#: aggregate_graphs.php
-msgid "Matching Graphs"
-msgstr "매칭 그래프"
-
-#: aggregate_graphs.php
-msgid "Migrate Aggregate to use a Template"
-msgstr "템플릿을 사용하도록 집계 마이그레이션"
-
-#: aggregate_graphs.php
-msgid "New Aggregate"
-msgstr "새 집계"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
-msgid "No"
-msgstr "아니오"
-
-#: aggregate_graphs.php
-msgid "No Aggregate Graphs Found"
-msgstr "누적 된 그래프 없음"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php
-msgid "No Graphs Found"
-msgstr "그래프가 없습니다"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php graph_templates_items.php graphs.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "없음"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "Not Checked"
-msgstr "체크되지 않음"
-
-#: aggregate_graphs.php
-msgid "Part of Aggregate"
-msgstr "집계의 일부"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graph(s) on Tree"
-msgstr "트리에 그래프 놓기"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graphs on Report"
-msgstr "보고서에 그래프 놓기"
-
-#: aggregate_graphs.php graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "나무 위에 놓기 ( %s)"
-
-#: aggregate_graphs.php
-msgid "Please press 'Return' to continue."
-msgstr "계속하려면 '돌아 가기'를 누르십시오."
-
-#: aggregate_graphs.php graphs.php
-msgid "Prefix Replacement Values"
-msgstr "대체 패턴"
-
-#: aggregate_graphs.php lib/html.php lib/html_reports.php
-msgid "Preview"
-msgstr "미리보기"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Command:"
-msgstr "RRDtool 명령 :"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Says:"
-msgstr "RRDtool 말한다 :"
-
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
-msgid "Report Name"
-msgstr "이름 보고"
-
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php graphs.php
-#: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php templates/platform/permission_denied.html.twig
-msgid "Return"
-msgstr "반환"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Search"
-msgstr "검색"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Set/Refresh Filters"
-msgstr "필터 설정 / 새로 고침"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-msgid "Show"
-msgstr "보이기"
-
-#: aggregate_graphs.php
-msgid "Show Item Details"
-msgstr "항목 세부 정보 표시"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/spikekill.php
-msgid "Size"
-msgstr "크기"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Template"
-msgstr "템플릿"
-
-#: aggregate_graphs.php
-msgid "The Aggregate Template that this Aggregate Graph is based upon"
-msgstr "이 집계 그래프가 기반으로하는 집계 템플릿"
-
-#: aggregate_graphs.php
-msgid "The internal database identifier for this object"
-msgstr "이 객체의 내부 데이터베이스 식별자"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs do not appear to have any matching Aggregate Templates."
-msgstr "선택한 집계 그래프에 일치하는 집계 템플릿이 없는 것 같습니다."
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs represent elements from more than one Graph Template."
-msgstr "선택한 집계 그래프는 둘 이상의 그래프 템플리트의 요소를 나타냅니다."
-
-#: aggregate_graphs.php
-msgid "The title for the Aggregate Graphs"
-msgstr "집계 그래프의 제목"
-
-#: aggregate_graphs.php
-msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
-msgstr "현재 선택된 레거시 집계에 대해 정의 된 집계 템플리트가 없습니다."
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/html_reports.php
-msgid "Timespan"
-msgstr "시간"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Total"
-msgstr "합계"
-
-#: aggregate_graphs.php
-msgid "Turn Off Graph Debug Mode"
-msgstr "그래프 디버그 모드 끄기"
-
-#: aggregate_graphs.php
-msgid "Turn On Graph Debug Mode"
-msgstr "그래프 디버그 모드 켜기"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Yes"
-msgstr "예"
-
-#: aggregate_graphs.php graphs.php
-msgid "You currently have no reports defined."
-msgstr "현재 정의 된 보고서가 없습니다."
-
-#: aggregate_graphs.php graphs.php
-msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
-msgstr "집계 그래프에서 접두사에 대해 이러한 대체 값을 사용할 수 있습니다"
-
-#: aggregate_graphs.php data_sources.php lib/html_reports.php user_admin.php
-#, php-format
-msgid "[edit: %s]"
-msgstr "[편집 : %s]"
-
 #: auth_changepassword.php
 #, php-format
 msgid "Cannot be reused for %d password changes"
@@ -512,11 +85,11 @@ msgstr "대소 문자가 혼합되어 있어야합니다"
 msgid "New password"
 msgstr "새 비밀번호"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "비밀번호가 너무 짧습니다"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "패스워드 검증 패스"
 
@@ -524,11 +97,11 @@ msgstr "패스워드 검증 패스"
 msgid "Password requirements include:"
 msgstr "암호 요구 사항은 다음과 같습니다:"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "암호 일치"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "비밀번호가 일치하지 않습니다"
 
@@ -540,8 +113,14 @@ msgstr "현재 비밀번호와 새<br>Kadupul 비밀번호를 입력하세요."
 msgid "Please enter your new Kadupul password."
 msgstr "새 Kadupul 비밀번호를 입력하세요."
 
-#: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
+#: auth_changepassword.php include/auth.php lib/api_aggregate.php
+#: lib/html_form.php lib/html_reports.php
+#: templates/platform/permission_denied.html.twig
+msgid "Return"
+msgstr "반환"
+
+#: auth_changepassword.php lib/html_form.php lib/html_graph.php
+#: lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "저장"
 
@@ -559,7 +138,7 @@ msgstr "아이디"
 msgid "Version %s | %s"
 msgstr "버전 %s %s"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "이전에 입력 한 암호는 사용할 수 없습니다!"
 
@@ -610,7 +189,7 @@ msgstr "로그인 유지"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "로컬"
 
@@ -626,7 +205,7 @@ msgstr "Kadupul에 로그인"
 msgid "Password"
 msgstr "비밀번호"
 
-#: auth_login.php user_admin.php user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "왕국"
 
@@ -646,228 +225,165 @@ msgstr "사용자가 인증되었지만 템플릿 계정이 비활성화되었�
 msgid "You do not have access to any area of Kadupul.  Contact your administrator."
 msgstr "이것이 오류라고 생각하면. Kadupul 관리자에게 문의하십시오."
 
-#: auth_profile.php include/global_form.php
-msgid "A more descriptive name for this user, that can include spaces or special characters."
-msgstr "공백이나 특수 문자를 포함 할 수있는이 사용자의 설명이 포함 된 이름입니다."
-
-#: auth_profile.php
-msgid "All your login sessions have been cleared."
-msgstr "모든 로그인 세션이 지워졌습니다."
-
-#: auth_profile.php
-msgid "An Email Address you can be reached at."
-msgstr "연락 할 이메일 주소."
-
-#: auth_profile.php
-msgid "Clear Private Data"
-msgstr "개인 정보 삭제"
-
-#: auth_profile.php
-msgid "Clear Private Data including Column sizing."
-msgstr "열 사이징을 포함한 개인 데이터 삭제."
-
-#: auth_profile.php
-msgid "Clear User Settings"
-msgstr "사용자 설정 지우기"
-
-#: auth_profile.php
-msgid "Clear all your Login Session Tokens."
-msgstr "모든 로그인 세션 토큰을 지 웁니다."
-
-#: auth_profile.php include/global_form.php
-msgid "Email Address"
-msgstr "이메일 주소"
-
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Full Name"
-msgstr "성명"
-
-#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
-#: user_group_admin.php
+#: bin/legacy-account-profile.php include/global_settings.php lib/html.php
 msgid "General"
 msgstr "일반"
 
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "목록형식 보기"
 
-#: auth_profile.php
-msgid "Logout Everywhere"
-msgstr "어디에서나 로그 아웃"
-
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
 msgstr "미리보기"
 
-#: auth_profile.php
-msgid "Private Data Cleared"
-msgstr "삭제 된 비공개 데이터"
-
-#: auth_profile.php
-msgid "Reset"
-msgstr "초기화"
-
-#: auth_profile.php
-msgid "Return all User Settings to Default values."
-msgstr "모든 사용자 설정을 기본값으로 되돌립니다."
-
-#: auth_profile.php include/global_form.php
-msgid "The login name for this user."
-msgstr "이 사용자의 로그인 이름입니다."
-
-#: auth_profile.php include/global_arrays.php include/global_settings.php
-#: lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php
+#: include/global_settings.php lib/html.php
 msgid "Tree View"
 msgstr "트리 보기"
 
-#: auth_profile.php
-msgid "User Account Details"
-msgstr "사용자 계정 정보"
-
-#: auth_profile.php include/global_form.php user_admin.php
-msgid "User Name"
-msgstr "사용자 이름"
-
-#: auth_profile.php
-msgid "User Sessions Cleared"
-msgstr "사용자 세션이 삭제되었습니다"
-
-#: auth_profile.php user_admin.php user_group_admin.php
-msgid "User Settings"
-msgstr "사용자 설정"
-
-#: auth_profile.php
-msgid "Your Private Data has been cleared."
-msgstr "개인 정보가 삭제되었습니다."
-
-#: automation_graph_rules.php
-msgid "An attempt was made to perform a SQL injection in Graph automation"
-msgstr "그래프 자동화에서 SQL 인젝션 시도가 감지되었습니다"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Are You Sure?"
-msgstr "정말 계속하시겠습니까?"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Are you sure you want to delete the Rule '%s'?"
-msgstr "규칙 ' %s'을 (를) 삭제 하시겠습니까?"
+msgid "%d Minutes"
+msgstr "%d 분"
 
-#: automation_graph_rules.php graphs.php include/global_arrays.php
-#: include/global_form.php
-msgid "Data Query"
-msgstr "데이터 쿼리"
-
-#: automation_graph_rules.php
-msgid "Device Selection Criteria"
-msgstr "장치 선택 기준"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Don't Show"
-msgstr "보이지 않기"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Edit Rule Settings"
-msgstr "규칙 설정 편집"
-
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enabled"
-msgstr "활성화"
-
-#: automation_graph_rules.php
-msgid "Graph Creation Criteria"
-msgstr "그래프 작성 기준"
-
-#: automation_graph_rules.php include/global_form.php
-msgid "Graph Type"
-msgstr "그래프 유형"
-
-#: automation_graph_rules.php
-msgid "Matching Devices."
-msgstr "매칭 장치."
-
-#: automation_graph_rules.php
-msgid "Matching Objects."
-msgstr "개체 일치."
-
-#: automation_graph_rules.php
-msgid "Rule Details."
-msgstr "규칙 세부 정보."
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Rule Selection [edit: %s]"
-msgstr "규칙 선택 [편집 : %s]"
+msgid "%d Seconds"
+msgstr "%d 초"
 
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Rule not found."
-msgstr "규칙을 찾을 수 없습니다."
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
+msgid "1 Minute"
+msgstr "1분"
 
-#: automation_graph_rules.php
-msgid "This Graph Rule form has expired. Open the rule again and use its current form."
-msgstr "이 그래프 규칙 양식이 만료되었습니다. 규칙을 다시 열고 현재 양식을 사용하세요."
+#: bin/legacy-data-source-editor.php
+msgid "Damaged Data Source Name"
+msgstr "데이터 원본 이름"
 
-#: automation_tree_rules.php
-msgid "An attempt was made to perform a SQL injection in Tree automation"
-msgstr "트리 자동화에서 SQL 인젝션 시도가 감지되었습니다"
-
-#: automation_tree_rules.php
+#: bin/legacy-data-source-editor.php
 #, php-format
-msgid "Are you sure you want to DELETE the Rule '%s'?"
-msgstr "규칙 ' %s'을 (를) 삭제 하시겠습니까?"
+msgid "Data Sources [ %s ]"
+msgstr "데이터 소스 [ %s]"
 
-#: automation_tree_rules.php
-msgid "Created Trees"
-msgstr "창조 된 나무들"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ All Devices ]"
+msgstr "데이터 소스 [ 모든 장치 ]"
 
-#: automation_tree_rules.php
-msgid "Eligible Objects"
-msgstr "적격 대상"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ Non Device Based ]"
+msgstr "데이터 소스 [기기 없음]"
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Graph Grouping Style"
-msgstr "그래프 그룹화 스타일"
+#: bin/legacy-data-source-editor.php
+msgid "Delete Graph Items referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php
-msgid "Invalid Field Name specified for Tree Rule Item."
-msgstr "트리 규칙 항목에 잘못된 필드 이름이 지정되었습니다."
+#: bin/legacy-data-source-editor.php
+msgid "Delete all Graphs referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Leaf Item Type"
-msgstr "리프 아이템 유형"
+#: bin/legacy-data-source-editor.php include/global_form.php
+msgid "External"
+msgstr "외부"
 
-#: automation_tree_rules.php
-msgid "Object Selection Criteria"
-msgstr "개체 선택 기준"
+#: bin/legacy-data-source-editor.php
+msgid "Leave dependent Graphs untouched."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Optional: Sub-Tree Item"
-msgstr "선택 사항 : 하위 트리 항목"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "없음"
 
-#: automation_tree_rules.php
-msgid "This Tree Rule form has expired. Open the rule again and use its current form."
-msgstr "이 트리 규칙 양식이 만료되었습니다. 규칙을 다시 열고 현재 양식을 사용하세요."
-
-#: automation_tree_rules.php include/global_arrays.php include/global_form.php
-msgid "Tree"
-msgstr "나무"
-
-#: automation_tree_rules.php
-msgid "Tree Creation Criteria"
-msgstr "트리 생성 기준"
-
-#: automation_tree_rules.php
-#, php-format
-msgid "Tree Rule Selection [edit: %s]"
-msgstr "트리 규칙 선택 [편집 : %s]"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
+msgid "Not Selected"
+msgstr "선택되지 않은"
 
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "장치 자동화 인터페이스를 통해 수동으로 추가되었습니다."
+
+#: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php
+msgid "All"
+msgstr "모두"
+
+#: bin/legacy-graph-create.php include/global_settings.php
+msgid "Graph Template Based"
+msgstr "그래프 템플릿 기반"
+
+#: bin/legacy-graph-create.php
+msgid "New Graphs for None Host Type"
+msgstr "없음 호스트 유형에 대한 새 그래프"
+
+#: bin/legacy-graph-create.php
+#, php-format
+msgid "New Graphs for [ %s ] (%s %s)"
+msgstr "[%s] (%s %s) 에 대한 새 그래프"
+
+#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
+#: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
+msgid "Any"
+msgstr "일부"
+
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "손상된 그래프"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php
+msgid "Data Query"
+msgstr "데이터 쿼리"
+
+#: bin/legacy-graph-editor.php
+msgid "Delete Data Sources referenced only by these Graphs."
+msgstr ""
+
+#: bin/legacy-graph-editor.php
+#, php-format
+msgid "Graph Management [ %s ]"
+msgstr "그래프 관리 [%s]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ All Devices ]"
+msgstr "[모든 장치]의 새로운 그래프"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
+msgstr "[사용자 정의 그래프 목록 적용 - 필터 FROM 목록]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Non Device Based ]"
+msgstr "그래프 관리 [ 비장치 기반 ]"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php
+msgid "Graph Template"
+msgstr "그래프 템플릿"
+
+#: bin/legacy-graph-editor.php
+msgid "Leave referenced Data Sources untouched."
+msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "찾을 수 없습니다"
+
+#: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
+#: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
+msgid "Not Templated"
+msgstr "템플리트되지 않음"
+
+#: bin/legacy-graph-editor.php
+msgid "[Root]"
+msgstr ""
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -1028,6 +544,57 @@ msgstr "Kadupul에서 여러 데이터 수집기를 운영 할 때 Kadupul는 �
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Kadupul에서 데이터 소스를 삭제하면 해당 RRD 파일이 자동으로 제거되지 않습니다. 이 유틸리티를 사용하여 이러한 오래된 파일을 쉽게 제거 할 수 있습니다."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "맨 아래 콘솔"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "콘솔"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "외부 링크 권한"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "외부링크"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "허락된"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "회원"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "제한됨"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "최고 콘솔"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "상단 탭"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "알 수 없음"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1316,518 +883,6 @@ msgstr "화이트리스트 확인에 실패했습니다. CLI 스크립트 input_
 msgid "White List Verification Succeeded."
 msgstr "화이트리스트 확인이 성공했습니다."
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d 분"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d 초"
-
-#: data_sources.php
-msgid "(From Data Template)"
-msgstr "(데이터 템플릿에서)"
-
-#: data_sources.php
-#, php-format
-msgid "(From Device: %s)"
-msgstr "(장치에서 : %s)"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-msgid "1 Minute"
-msgstr "1분"
-
-#: data_sources.php data_templates.php
-msgid "Active"
-msgstr "활성화"
-
-#: data_sources.php include/global_arrays.php
-msgid "Aggregates"
-msgstr "집합"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php
-msgid "All"
-msgstr "모두"
-
-#: data_sources.php
-msgid "Bad Indexes"
-msgstr "색인"
-
-#: data_sources.php graphs.php
-msgid "Change Device"
-msgstr "기기 변경"
-
-#: data_sources.php
-msgid "Choose a new Device for this Data Source and click 'Continue'."
-msgid_plural "Choose a new Device for these Data Sources and click 'Continue'"
-msgstr[0] "이 데이터 소스에 대한 새 장치를 선택하고 '계속'을 클릭하십시오."
-
-#: data_sources.php
-msgid "Choose the Device that this Data Source belongs to."
-msgstr "이 데이터 소스가 속한 장치를 선택하십시오."
-
-#: data_sources.php
-msgid "Click 'Continue' to delete the following Data Source"
-msgid_plural "Click 'Continue' to delete the following Data Sources"
-msgstr[0] "다음 데이터 소스를 삭제하려면 '계속'을 클릭하십시오"
-
-#: data_sources.php
-msgid "Click 'Continue' to disable the following Data Source."
-msgid_plural "Click 'Continue' to disable all following Data Sources."
-msgstr[0] "'계속'을 클릭하여 다음 데이터 소스를 비활성화하십시오."
-
-#: data_sources.php
-msgid "Click 'Continue' to enable the following Data Source."
-msgid_plural "Click 'Continue' to enable all following Data Sources."
-msgstr[0] "'계속'을 클릭하여 다음 데이터 소스를 활성화하십시오."
-
-#: data_sources.php
-msgid "Click 'Continue' to re-apply the suggested name to the following Data Source."
-msgid_plural "Click 'Continue' to re-apply the suggested names to all following Data Sources."
-msgstr[0] "제안 된 이름을 다음 데이터 소스에 다시 적용하려면 '계속'을 클릭하십시오."
-
-#: data_sources.php
-msgid "Custom Data"
-msgstr "맞춤 데이터"
-
-#: data_sources.php data_templates.php
-#, php-format
-msgid "Custom Data [data input: %s]"
-msgstr "맞춤 데이터 [데이터 입력 : %s]"
-
-#: data_sources.php
-msgid "Damaged Data Source Name"
-msgstr "데이터 원본 이름"
-
-#: data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "데이터 원본"
-
-#: data_sources.php
-msgid "Data Source Debug"
-msgstr "데이터 소스 디버그"
-
-#: data_sources.php
-msgid "Data Source Fields"
-msgstr "데이터 소스 필드"
-
-#: data_sources.php
-#, php-format
-msgid "Data Source Item %s"
-msgstr "데이터 소스 항목 %s"
-
-#: data_sources.php
-msgid "Data Source Item Fields"
-msgstr "데이터 소스 항목 필드"
-
-#: data_sources.php
-msgid "Data Source Name"
-msgstr "데이터 원본 이름"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php
-msgid "Data Sources"
-msgstr "데이터 원본"
-
-#: data_sources.php
-#, php-format
-msgid "Data Sources [ %s ]"
-msgstr "데이터 소스 [ %s]"
-
-#: data_sources.php
-msgid "Data Sources [ All Devices ]"
-msgstr "데이터 소스 [ 모든 장치 ]"
-
-#: data_sources.php
-msgid "Data Sources [ Non Device Based ]"
-msgstr "데이터 소스 [기기 없음]"
-
-#: data_sources.php
-#, php-format
-msgid "Data Template Selection [edit: %s]"
-msgstr "데이터 템플릿 선택 [편집 : %s]"
-
-#: data_sources.php
-msgid "Data Template Selection [new]"
-msgstr "데이터 템플릿 선택 [신규]"
-
-#: data_sources.php data_templates.php
-msgid "Deletable"
-msgstr "삭제 가능"
-
-#: data_sources.php
-msgid "Delete Data Source"
-msgid_plural "Delete Data Sources"
-msgstr[0] "데이터 소스 삭제"
-
-#: data_sources.php
-msgid "Delete all <strong>Graph Items</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graph Items</strong> that reference these Data Sources."
-msgstr[0] "이 데이터 소스를 참조하는 모든 <strong>그래프 항목</strong> 을 삭제하십시오."
-
-#: data_sources.php
-msgid "Delete all <strong>Graphs</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sources."
-msgstr[0] "이 데이터 소스를 참조하는 모든 <strong>그래프</strong> 를 삭제하십시오."
-
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-msgid "Device"
-msgstr "장치"
-
-#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "비활성화"
-
-#: data_sources.php
-msgid "Disable Data Source"
-msgid_plural "Disable Data Sources"
-msgstr[0] "데이터 원본 사용 안 함"
-
-#: data_sources.php
-msgid "Disable Data Source."
-msgstr "데이터 원본 사용 안 함."
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disabled"
-msgstr "비활성화"
-
-#: data_sources.php
-msgid "Edit Data Template."
-msgstr "데이터 템플릿 편집."
-
-#: data_sources.php graphs.php
-msgid "Edit Device."
-msgstr "장치 편집."
-
-#: data_sources.php
-#, php-format
-msgid "Edit Graph: '%s'."
-msgstr "그래프 편집: '%s'."
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "활성화"
-
-#: data_sources.php
-msgid "Enable Data Source"
-msgid_plural "Enable Data Sources"
-msgstr[0] "데이터 소스 사용"
-
-#: data_sources.php
-msgid "Enable Data Source."
-msgstr "데이터 소스 사용."
-
-#: data_sources.php data_templates.php include/global_form.php
-msgid "External"
-msgstr "외부"
-
-#: data_sources.php
-msgid "If this Data Source is no longer in use by Graphs, it can be Deleted."
-msgstr "이 데이터 소스가 그래프에서 오랫동안 사용되지 않으면 삭제 될 수 있습니다."
-
-#: data_sources.php
-msgid "Leave the <strong>Graph</strong> untouched."
-msgid_plural "Leave all <strong>Graphs</strong> untouched."
-msgstr[0] "<strong>그래프를</strong> 그대로 둡니다."
-
-#: data_sources.php data_templates.php lib/import.php
-msgid "New"
-msgstr "신규"
-
-#: data_sources.php
-msgid "New Device:"
-msgstr "새 기기:"
-
-#: data_sources.php
-msgid "No Aggregates"
-msgstr "집계 없음"
-
-#: data_sources.php
-msgid "No Data Sources Found"
-msgstr "데이터 소스 없음"
-
-#: data_sources.php
-msgid "No Graphs"
-msgstr "그래프 없음"
-
-#: data_sources.php data_templates.php
-msgid "No Input Fields for the Selected Data Input Source"
-msgstr "선택한 데이터 입력 소스에 대한 입력 필드가 없습니다"
-
-#: data_sources.php graphs.php
-msgid "Note that this query may take some time to run."
-msgstr "이 쿼리를 실행하는 데 시간이 걸릴 수 있습니다."
-
-#: data_sources.php
-msgid "Nothing Entered"
-msgstr "입력 한 내용 없음"
-
-#: data_sources.php graphs.php
-msgid "Orphaned"
-msgstr "고아"
-
-#: data_sources.php include/global_settings.php
-msgid "Poller Interval"
-msgstr "폴러 간격"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "프로필"
-
-#: data_sources.php
-msgid "RRDtool Tune Info"
-msgstr "RRDtool Tune Info"
-
-#: data_sources.php graphs.php
-msgid "Reapply Suggested Names"
-msgstr "제안 된 이름 재 적용"
-
-#: data_sources.php
-msgid "Reapply Suggested Naming to Data Source"
-msgid_plural "Reapply Suggested Naming to Data Sources"
-msgstr[0] "데이터 소스에 제안 된 이름 다시 적용"
-
-#: data_sources.php
-msgid "Selected Data Template"
-msgstr "선택한 데이터 템플릿"
-
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-msgid "Status"
-msgstr "상태"
-
-#: data_sources.php
-msgid "Supplemental Data Template Data"
-msgstr "추가 데이터 템플릿 데이터"
-
-#: data_sources.php user_admin.php user_group_admin.php
-msgid "Template Name"
-msgstr "템플릿 이름"
-
-#: data_sources.php
-msgid "The Data Template that this Data Source was based upon."
-msgstr "이 데이터 소스의 기반이 된 데이터 템플릿입니다."
-
-#: data_sources.php
-msgid "The following graph is using these data sources:"
-msgid_plural "The following graphs are using these data sources:"
-msgstr[0] "다음 그래프는 이 데이터 소스를 사용하고 있습니다:"
-
-#: data_sources.php
-msgid "The frequency that data is collected for this Data Source."
-msgstr "이 데이터 소스에 대해 수집 된 데이터의 빈도입니다."
-
-#: data_sources.php
-msgid "The internal database ID for this Data Source. Useful when performing automation or debugging."
-msgstr "이 데이터 소스의 내부 데이터베이스 ID입니다. 자동화 또는 디버깅을 수행 할 때 유용합니다."
-
-#: data_sources.php
-msgid "The name given to this data template.  Please note that you may only change Graph Templates to a 100%$ compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "이 데이터 템플릿에 주어진 이름입니다. 그래프 템플릿은 100 % $ 호환 그래프 템플릿으로 만 변경할 수 있습니다. 즉, 동일한 데이터 소스가 포함되어 있음을 의미합니다."
-
-#: data_sources.php
-msgid "The name of this Data Source. Generally programmatically generated from the Data Template definition."
-msgstr "이 데이터 소스의 이름입니다. 일반적으로 데이터 템플릿 정의에서 프로그래밍 방식으로 생성됩니다."
-
-#: data_sources.php
-msgid "The number of Graphs and Aggregate Graphs that are using the Data Source."
-msgstr "이 데이터 소스를 사용하는 그래프 및 집계 그래프 수입니다."
-
-#: data_sources.php
-msgid "Turn Off Data Source Debug Mode."
-msgstr "데이터 소스 디버그 모드를 끕니다."
-
-#: data_sources.php
-msgid "Turn Off Data Source Info Mode."
-msgstr "데이터 소스 정보 모드를 끕니다."
-
-#: data_sources.php
-msgid "Turn On Data Source Debug Mode."
-msgstr "데이터 소스 디버그 모드를 켭니다."
-
-#: data_sources.php
-msgid "Turn On Data Source Info Mode."
-msgstr "데이터 소스 정보 모드를 켭니다."
-
-#: data_sources.php
-msgid "Whether or not data will be collected for this Data Source. Controlled at the Data Template level."
-msgstr "이 데이터 소스에 대해 데이터 수집 여부. 데이터 템플릿 수준에서 제어됩니다."
-
-#: data_templates.php
-msgid "After you uncheck this checkbox and then Save the Data Template, any existing Data Sources based on this Data Template will lose their Custom Data.  This can result in broken Data Collection and Graphs"
-msgstr "이 확인란의 선택을 취소한 다음 데이터 템플릿을 저장하면 이 데이터 템플릿을 기반으로 하는 기존 데이터 소스의 사용자 지정 데이터가 손실됩니다. 이로 인해 데이터 수집 및 그래프가 손상될 수 있습니다"
-
-#: data_templates.php
-msgid "Change Data Source Profile"
-msgstr "데이터 원본 프로필 변경"
-
-#: data_templates.php
-msgid "Change Profile"
-msgstr "프로필 변경"
-
-#: data_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Data Source creation."
-msgstr "데이터 소스 생성 중에 사용자가 오른쪽 값을 무시할 수있게하려면이 체크 박스를 선택하십시오."
-
-#: data_templates.php
-msgid "Click 'Continue' to change the default Data Source Profile for the following Data Template(s)."
-msgstr "다음 데이터 템플릿의 기본 데이터 소스 프로필을 변경하려면 '계속'을 클릭하십시오."
-
-#: data_templates.php
-msgid "Click 'Continue' to delete the following Data Template(s).  Any data sources attached to these templates will become individual Data Source(s) and all Templating benefits will be removed."
-msgstr "다음 데이터 템플릿을 삭제하려면 '계속'을 클릭하십시오. 이러한 템플릿에 첨부 된 모든 데이터 소스는 개별 데이터 소스가되며 모든 템플릿 혜택은 제거됩니다."
-
-#: data_templates.php
-msgid "Click 'Continue' to duplicate the following Data Template(s). You can optionally change the title format for the new Data Template(s)."
-msgstr "다음 데이터 템플릿을 복제하려면 '계속'을 클릭하십시오. 새 데이터 템플리트의 제목 형식을 선택적으로 변경할 수 있습니다."
-
-#: data_templates.php
-msgid "Custom Data Warning Message"
-msgstr "사용자 지정 데이터 경고 메시지"
-
-#: data_templates.php
-#, php-format
-msgid "Data Source Item [%s]"
-msgstr "데이터 소스 항목 [ %s]"
-
-#: data_templates.php
-msgid "Data Sources Using"
-msgstr "사용하는 데이터 소스"
-
-#: data_templates.php
-msgid "Data Sources based on Inactive Data Templates will not be updated when the poller runs."
-msgstr "비활성 데이터 템플릿 기반의 데이터 소스는 폴러가 실행될 때 업데이트되지 않습니다."
-
-#: data_templates.php
-msgid "Data Template Name"
-msgstr "데이터 템플릿 이름"
-
-#: data_templates.php include/global_arrays.php
-msgid "Data Templates"
-msgstr "데이터 템플릿"
-
-#: data_templates.php
-#, php-format
-msgid "Data Templates [edit: %s]"
-msgstr "데이터 템플릿 [편집 : %s]"
-
-#: data_templates.php
-msgid "Data Templates [new]"
-msgstr "데이터 템플릿 [신규]"
-
-#: data_templates.php
-msgid "Data Templates in use cannot be modified"
-msgstr "사용 중인 데이터 템플릿은 수정할 수 없습니다"
-
-#: data_templates.php
-msgid "Data Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Data Source."
-msgstr "사용중인 데이터 템플릿은 삭제할 수 없습니다. 사용 중은 데이터 소스가 참조하는 것으로 정의됩니다."
-
-#: data_templates.php
-msgid "Delete Data Template(s)"
-msgstr "데이터 템플릿 삭제"
-
-#: data_templates.php graphs.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "복사"
-
-#: data_templates.php
-msgid "Duplicate Data Template(s)"
-msgstr "중복 데이터 템플릿"
-
-#: data_templates.php
-msgid "Edit Data Input Method."
-msgstr "데이터 입력 방법 편집."
-
-#: data_templates.php
-#, php-format
-msgid "Field \"%s\" is missing an Output Field"
-msgstr "필드 \"%s\"에 출력 필드가 없습니다"
-
-#: data_templates.php
-msgid "Has Data Sources"
-msgstr "데이터 소스 있음"
-
-#: data_templates.php
-msgid "Input Method"
-msgstr "입력 방식"
-
-#: data_templates.php
-msgid "NOTE: This change only will affect future Data Sources and does not alter existing Data Sources."
-msgstr "참고 :이 변경은 향후 데이터 소스에만 적용되며 기존 데이터 소스는 변경하지 않습니다."
-
-#: data_templates.php
-msgid "New Data Source Profile"
-msgstr "새 데이터 원본 프로필"
-
-#: data_templates.php
-msgid "No Data Templates Found"
-msgstr "데이터 템플릿 없음"
-
-#: data_templates.php
-msgid "Profile Name"
-msgstr "프로파일 이름"
-
-#: data_templates.php
-msgid "The default Data Source Profile for this Data Template."
-msgstr "이 데이터 템플릿의 기본 데이터 소스 프로필입니다."
-
-#: data_templates.php
-msgid "The internal database ID for this Data Template.  Useful when performing automation or debugging."
-msgstr "이 데이터 템플릿의 내부 데이터베이스 ID입니다. 자동화 또는 디버깅을 수행 할 때 유용합니다."
-
-#: data_templates.php
-msgid "The method that is used to place Data into the Data Source RRDfile."
-msgstr "데이터 원본 RRD 파일에 데이터를 저장하는 데 사용되는 메서드입니다."
-
-#: data_templates.php
-msgid "The name of this Data Template."
-msgstr "이 데이터 템플릿의 이름입니다."
-
-#: data_templates.php
-msgid "The number of Data Sources using this Data Template."
-msgstr "이 데이터 템플릿을 사용하는 데이터 소스의 수입니다."
-
-#: data_templates.php
-msgid "This field is always templated."
-msgstr "이 필드는 항상 템플릿입니다."
-
-#: data_templates.php
-msgid "This value is disabled due to it being derived from the Device and read only."
-msgstr "이 값은 장치에서 파생되고 읽기 전용이므로 비활성화됩니다."
-
-#: data_templates.php
-msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
-msgstr "이 값은 중요한 데이터 데이터 쿼리 연결을 추적하는 장치 또는 특수 데이터 쿼리 개체에서 파생되는 값으로 인해 비활성화됩니다."
-
-#: data_templates.php
-msgid "Title Format:"
-msgstr "제목 형식:"
-
-#: data_templates.php
-msgid "Value will be derived from the Device if this field is left empty."
-msgstr "이 필드를 비워두면 값이 장치에서 파생됩니다."
-
-#: data_templates.php
-msgid "WARNING: Data Loss can Occur"
-msgstr "경고: 데이터 손실이 발생할 수 있음"
-
-#: data_templates.php
-msgid "template_title"
-msgstr "템플릿 제목"
-
 #: graph.php
 msgid "CSV Export"
 msgstr "CSV"
@@ -1861,8 +916,20 @@ msgid "Graph Utility View"
 msgstr "그래프 유틸리티보기"
 
 #: graph.php
+msgid "Not Checked"
+msgstr "체크되지 않음"
+
+#: graph.php
+msgid "RRDtool Command:"
+msgstr "RRDtool 명령 :"
+
+#: graph.php
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool 그래프 구문"
+
+#: graph.php
+msgid "RRDtool Says:"
+msgstr "RRDtool 말한다 :"
 
 #: graph.php
 msgid "The Graph you requested does not exist."
@@ -1889,18 +956,26 @@ msgstr " 초 남았습니다."
 msgid "%d seconds left."
 msgstr "%d 초 남았습니다."
 
+#: graph_realtime.php lib/html_graph.php
+msgid "Interval"
+msgstr "간격"
+
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul 실시간 그래프"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig tree.php
+#: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr "사용 권한이 거부되었습니다"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
 msgstr "관리자가 실시간을 비활성화했습니다."
+
+#: graph_realtime.php graph_view.php lib/spikekill.php
+msgid "Size"
+msgstr "크기"
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
@@ -1918,6 +993,10 @@ msgstr "Kadupul Poller는 아직 운영되지 않았습니다."
 msgid "Thumbnails"
 msgstr "썸네일"
 
+#: graph_realtime.php graph_view.php lib/html_reports.php
+msgid "Timespan"
+msgstr "시간"
+
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "평균 :"
@@ -1925,15 +1004,6 @@ msgstr "평균 :"
 #: graph_templates_items.php graphs_items.php
 msgid "Cur:"
 msgstr "현재:"
-
-#: graph_templates_items.php
-msgid "Data Template Filter"
-msgstr "데이터 템플릿 항목"
-
-#: graph_templates_items.php
-#, php-format
-msgid "Graph Template Items [edit graph: %s]"
-msgstr "그래프 템플릿 항목 [그래프 편집 : %s]"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Max:"
@@ -1943,14 +1013,6 @@ msgstr "최대:"
 msgid "Min:"
 msgstr "최소"
 
-#: graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates_items.php
-msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
-msgstr "이 필터는 데이터 소스 드롭다운에 표시되는 데이터 소스를 제한합니다."
-
 #: graph_view.php
 msgid "Add Selected Graphs to Report"
 msgstr "선택한 그래프를 보고서에 추가"
@@ -1959,16 +1021,50 @@ msgstr "선택한 그래프를 보고서에 추가"
 msgid "Add to a Report"
 msgstr "보고서에 추가"
 
+#: graph_view.php
+msgid "Align"
+msgstr "정렬"
+
 #: graph_view.php lib/html.php lib/html_graph.php lib/html_tree.php
 msgid "All Graphs & Templates"
 msgstr "모든 그래프 및 템플릿"
+
+#: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php
+msgid "Cancel"
+msgstr "취소"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Clear"
+msgstr "지우기"
+
+#: graph_view.php lib/html_graph.php lib/html_tree.php
+msgid "Clear Filters"
+msgstr "필터 지우기"
+
+#: graph_view.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
+msgid "Default"
+msgstr "기본값"
+
+#: graph_view.php include/global_arrays.php lib/api_automation.php
+#: lib/functions.php lib/html.php lib/html_reports.php
+msgid "Device"
+msgstr "장치"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Go"
+msgstr "가기"
 
 #: graph_view.php
 msgid "Graph List View Filters"
 msgstr "그래프 목록보기 필터"
 
-#: graph_view.php graphs.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: graph_view.php include/global_form.php lib/html_reports.php
 msgid "Graph Name"
 msgstr "그래프 이름"
 
@@ -1976,10 +1072,10 @@ msgstr "그래프 이름"
 msgid "Graph Preview Filters"
 msgstr "그래프 미리보기 필터"
 
-#: graph_view.php include/global_arrays.php lib/graphs.php lib/html.php
+#: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php
-msgid "Not Templated"
-msgstr "템플리트되지 않음"
+msgid "Graphs"
+msgstr "그래프"
 
 #: graph_view.php lib/html.php
 msgid "Ok"
@@ -1993,23 +1089,42 @@ msgstr "미리 보기 모드"
 msgid "Report"
 msgstr "보고서"
 
+#: graph_view.php lib/html_reports.php
+msgid "Report Name"
+msgstr "이름 보고"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Search"
+msgstr "검색"
+
 #: graph_view.php
 msgid "Select the Report to add the selected Graphs to."
 msgstr "선택한 그래프를 추가하려면 보고서를 선택하십시오."
 
-#: graph_view.php graphs.php
+#: graph_view.php lib/html_graph.php
+msgid "Set/Refresh Filters"
+msgstr "필터 설정 / 새로 고침"
+
+#: graph_view.php
 msgid "Source Name"
 msgstr "소스 이름"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "Source Type"
 msgstr "소스 유형"
 
-#: graph_view.php graphs.php
+#: graph_view.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+msgid "Template"
+msgstr "템플릿"
+
+#: graph_view.php
 msgid "The Graph Template or Data Query that this Graph was based upon."
 msgstr "이 그래프가 기반으로 한 그래프 템플릿 또는 데이터 쿼리."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The Title of this Graph.  Generally programmatically generated from the Graph Template definition or Suggested Naming rules.  The max length of the Title is controlled under Settings->Visual."
 msgstr "이 그래프의 제목. 일반적으로 그래프 템플릿 정의 또는 제안 된 명명 규칙에서 프로그래밍 방식으로 생성됩니다. 제목의 최대 길이는 설정 -> 시각에서 조정됩니다."
 
@@ -2017,11 +1132,11 @@ msgstr "이 그래프의 제목. 일반적으로 그래프 템플릿 정의 또�
 msgid "The device for this Graph."
 msgstr "이 그래프의 장치입니다."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The size of this Graph when not in Preview mode."
 msgstr "미리보기 모드가 아닌 경우이 그래프의 크기입니다."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The underlying source that this Graph was based upon."
 msgstr "이 그래프가 기초가 된 근본 원인."
 
@@ -2104,418 +1219,6 @@ msgstr "총 행 수"
 #: graph_xport.php
 msgid "Vertical Label"
 msgstr "세로 레이블"
-
-#: graphs.php
-msgid "<graph_title> (1)"
-msgstr "<graph_title> (1)"
-
-#: graphs.php
-msgid "<graph_title> Template"
-msgstr "<graph_title> 주형"
-
-#: graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "그래프 항목 입력에 잘못된 값이 포함되어 있습니다."
-
-#: graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "집계 그래프 생성을 확인할 수 없습니다. 다시 시도하기 전에 그래프 설정을 검토하세요."
-
-#: graphs.php
-msgid "Apply Automation Rules"
-msgstr "자동화 규칙 적용"
-
-#: graphs.php include/global_arrays.php
-msgid "Change Graph Template"
-msgstr "그래프 템플릿 변경"
-
-#: graphs.php
-msgid "Change Graph(s) Associated Device"
-msgstr "그래프 변경 관련 장치"
-
-#: graphs.php
-msgid "Choose a Graph Template and click 'Continue' to change the Graph Template for the following Graph(s). Please note that only compatible Graph Templates will be displayed.  Compatible is identified by those having identical Data Sources."
-msgstr "다음 그래프에 대한 그래프 템플릿을 변경하려면 그래프 템플릿을 선택하고 '계속'을 클릭하십시오. 호환 가능한 그래프 템플릿 만 표시됩니다. 호환은 동일한 데이터 소스를 가진 사람이 식별합니다."
-
-#: graphs.php
-#, php-format
-msgid "Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "이 그래프에 적용할 그래프 템플릿을 선택하십시오. 동일한 데이터 소스를 포함하여 100%% 호환되는 그래프 템플릿으로만 변경할 수 있습니다."
-
-#: graphs.php
-msgid "Choose a new Device for these Graph(s) and click 'Continue'."
-msgstr "이 그래프에 대해 새 장치를 선택하고 '계속'을 클릭하십시오."
-
-#: graphs.php
-msgid "Choose the Device that this Graph belongs to."
-msgstr "이 그래프가 속한 장치를 선택하십시오."
-
-#: graphs.php
-msgid "Click 'Continue' to apply Automation Rules to the following Graphs."
-msgstr "자동 규칙을 다음 그래프에 적용하려면 '계속'을 클릭하십시오."
-
-#: graphs.php
-msgid "Click 'Continue' to convert the following Graph(s) into Graph Template(s).  You can optionally change the title format for the new Graph Template(s)."
-msgstr "다음 그래프를 그래프 템플릿으로 변환하려면 '계속'을 클릭하십시오. 새 그래프 템플리트의 제목 형식을 선택적으로 변경할 수 있습니다."
-
-#: graphs.php
-msgid "Click 'Continue' to create an Aggregate Graph from the selected Graph(s)."
-msgstr "선택한 그래프에서 전체 그래프를 만들려면 '계속'을 클릭하십시오."
-
-#: graphs.php
-msgid "Click 'Continue' to delete the following Graph(s).  Note that if you choose to Delete Data Sources, only those Data Sources not in use elsewhere will also be Deleted."
-msgstr "다음 그래프를 삭제하려면 '계속'을 클릭하십시오. 데이터 소스 삭제를 선택하면 다른 곳에서 사용되지 않는 데이터 소스 만 삭제됩니다."
-
-#: graphs.php
-msgid "Click 'Continue' to duplicate the following Graph(s). You can optionally change the title format for the new Graph(s)."
-msgstr "다음 그래프를 복제하려면 '계속'을 클릭하십시오. 선택적으로 새 그래프의 제목 형식을 변경할 수 있습니다."
-
-#: graphs.php
-msgid "Click 'Continue' to place the following Graph(s) under the Tree Branch selected below."
-msgstr "'계속'을 클릭하여 아래에 선택된 트리 분기 아래에 다음 그래프를 배치하십시오."
-
-#: graphs.php
-msgid "Click 'Continue' to re-apply suggested naming to the following Graph(s)."
-msgstr "다음 그래프에 제안 된 이름을 다시 적용하려면 '계속'을 클릭하십시오."
-
-#: graphs.php
-msgid "Convert to Graph Template"
-msgstr "그래프 템플릿으로 변환"
-
-#: graphs.php
-msgid "Create Aggregate Graph"
-msgstr "집계 그래프 만들기"
-
-#: graphs.php
-msgid "Create Aggregate from Template"
-msgstr "템플릿에서 집계 만들기"
-
-#: graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "그래프 생성 : %s"
-
-#: graphs.php
-msgid "Delete all Data Source(s) referenced by these Graph(s) that are not in use elsewhere."
-msgstr "다른 곳에서 사용되지 않는이 그래프가 참조하는 모든 데이터 소스를 삭제하십시오."
-
-#: graphs.php
-msgid "Destination Branch"
-msgstr "대상 브랜치"
-
-#: graphs.php
-msgid "Duplicate Graph(s)"
-msgstr "중복 그래프"
-
-#: graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "오류 : 연결된 데이터 소스가 없습니다. 템플릿 확인"
-
-#: graphs.php
-#, php-format
-msgid "Edit Data Source: '%s'."
-msgstr "데이터 소스 편집: '%s'."
-
-#: graphs.php
-msgid "Edit Graph Template."
-msgstr "그래프 템플릿 편집."
-
-#: graphs.php
-msgid "Empty Graph"
-msgstr "그래프 복사"
-
-#: graphs.php
-msgid "Graph Fields"
-msgstr "그래프 필드"
-
-#: graphs.php
-msgid "Graph Item Fields"
-msgstr "그래프 항목 필드"
-
-#: graphs.php
-#, php-format
-msgid "Graph Items [edit: %s]"
-msgstr "그래프 항목 [편집 : %s]"
-
-#: graphs.php
-msgid "Graph Items [new]"
-msgstr "그래프 항목 [새 항목]"
-
-#: graphs.php
-#, php-format
-msgid "Graph Management [ %s ]"
-msgstr "그래프 관리 [%s]"
-
-#: graphs.php
-msgid "Graph Management [ All Devices ]"
-msgstr "[모든 장치]의 새로운 그래프"
-
-#: graphs.php
-msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr "[사용자 정의 그래프 목록 적용 - 필터 FROM 목록]"
-
-#: graphs.php
-msgid "Graph Management [ Non Device Based ]"
-msgstr "그래프 관리 [ 비장치 기반 ]"
-
-#: graphs.php
-msgid "Graph Source"
-msgstr "그래프, 데이터 소스"
-
-#: graphs.php include/global_arrays.php include/global_form.php
-#: lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "그래프 템플릿"
-
-#: graphs.php
-#, php-format
-msgid "Graph [edit: %s]"
-msgstr "그래프 [편집 : %s]"
-
-#: graphs.php
-msgid "Graph [new]"
-msgstr "그래프 [신규]"
-
-#: graphs.php
-msgid "Graph access denied"
-msgstr "그래프 접근이 거부되었습니다"
-
-#: graphs.php
-msgid "Leave the Data Source(s) untouched."
-msgstr "데이터 소스를 그대로 둡니다."
-
-#: graphs.php
-msgid "Lock Graph."
-msgstr "잠금 그래프."
-
-#: graphs.php include/global_arrays.php
-msgid "New Device"
-msgstr "새 기기"
-
-#: graphs.php graphs_new.php
-msgid "New Graph Template"
-msgstr "새 그래프 템플릿"
-
-#: graphs.php
-msgid "Non Templated"
-msgstr "템플리트되지 않음"
-
-#: graphs.php
-msgid "Please confirm"
-msgstr "확인하십시오"
-
-#: graphs.php
-msgid "Press 'Return' to return and select different Graphs."
-msgstr "'돌아 가기'를 눌러 다른 그래프로 돌아가서 선택하십시오."
-
-#: graphs.php
-msgid "Reapply Suggested Naming to Graph(s)"
-msgstr "제안 된 이름을 그래프에 다시 적용"
-
-#: graphs.php
-msgid "Select the Aggregate Template to use and press 'Continue' to create your Aggregate Graph.  Otherwise press 'Cancel' to return."
-msgstr "사용할 집계 템플릿을 선택하고 '계속'을 눌러 집계 그래프를 만듭니다. 그렇지 않으면 '취소'를 눌러 돌아갑니다."
-
-#: graphs.php
-msgid "Selected Graph Template"
-msgstr "선택된 그래프 템플릿"
-
-#: graphs.php
-msgid "Supplemental Graph Template Data"
-msgstr "보조 그래프 템플릿 데이터"
-
-#: graphs.php
-msgid "The following Data Source(s) are in use by these Graph(s)."
-msgstr "다음 그래프는이 데이터 소스를 사용 중입니다."
-
-#: graphs.php
-msgid "The following Data Sources are in use by these Graphs:"
-msgstr "다음 데이터 소스가 이 그래프에서 사용 중입니다:"
-
-#: graphs.php
-msgid "The internal database ID for this Graph.  Useful when performing automation or debugging."
-msgstr "이 그래프의 내부 데이터베이스 ID입니다. 자동화 또는 디버깅을 수행 할 때 유용합니다."
-
-#: graphs.php
-msgid "The selected Device is not available."
-msgstr "선택한 장치를 사용할 수 없습니다."
-
-#: graphs.php
-msgid "The selected Tree is not available."
-msgstr "선택한 트리를 사용할 수 없습니다."
-
-#: graphs.php
-msgid "There are presently no Aggregate Templates defined for this Graph Template.  Please either first create an Aggregate Template for the selected Graphs' Graph Template and try again, or simply create an un-templated Aggregate Graph."
-msgstr "현재이 그래프 템플리트에 대해 정의 된 집계 템플리트가 없습니다. 먼저 선택한 그래프 그래프 템플릿에 대한 전체 템플릿을 만들고 다시 시도하거나 템플릿이 적용되지 않은 총 그래프를 작성하십시오."
-
-#: graphs.php
-msgid "Title Format"
-msgstr "제목 형식"
-
-#: graphs.php
-msgid "Turn Off Graph Debug Mode."
-msgstr "그래프 디버그 모드를 끕니다."
-
-#: graphs.php
-msgid "Turn On Graph Debug Mode."
-msgstr "그래프 디버그 모드를 켭니다."
-
-#: graphs.php
-msgid "Unlock Graph."
-msgstr "그래프를 잠금 해제하십시오."
-
-#: graphs_items.php
-msgid "Choose the Data Source to associate with this Graph Item."
-msgstr "이 그래프 항목과 연결할 데이터 소스를 선택하십시오."
-
-#: graphs_items.php
-#, php-format
-msgid "Data Sources [%s]"
-msgstr "데이터 소스 [ %s]"
-
-#: graphs_items.php
-msgid "Data Sources [No Device]"
-msgstr "데이터 소스 [기기 없음]"
-
-#: graphs_items.php include/global_arrays.php include/global_form.php
-msgid "Data Template"
-msgstr "데이터 템플릿"
-
-#: graphs_items.php
-#, php-format
-msgid "Graph Items [graph: %s]"
-msgstr "그래프 항목 [그래프 : %s]"
-
-#: graphs_new.php
-msgid "(Select a graph type to create)"
-msgstr "(만들 그래프 유형 선택)"
-
-#: graphs_new.php include/global_arrays.php lib/html_form.php tree.php
-msgid "Create"
-msgstr "생성"
-
-#: graphs_new.php
-msgid "Create New Device"
-msgstr "새 장치 만들기"
-
-#: graphs_new.php
-#, php-format
-msgid "Data Query [%s]"
-msgstr "데이터 쿼리 [ %s]"
-
-#: graphs_new.php
-msgid "Default Settings Saved"
-msgstr "저장된 기본 설정"
-
-#: graphs_new.php
-msgid "Edit this Device"
-msgstr "이 기기 수정"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'"
-msgstr "데이터 쿼리 '%s'(ID: '%s')의 데이터 쿼리 리소스 XML 파일을 구문 분석하는 중 오류가 발생했습니다"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'.  Field Name '%s' missing a 'direction' attribute"
-msgstr "ID가 '%s' 인 데이터 쿼리 '%s' 에 대한 데이터 쿼리 리소스 XML 파일을 구문 분석하는 중 오류가 발생했습니다. 필드 이름 '%s' 에 '방향' 속성이 누락됨"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id of '%s'"
-msgstr "데이터 쿼리 '%s'(ID: '%s')에 대한 데이터 쿼리 리소스 XML 파일을 구문 분석하는 동안 오류가 발생했습니다"
-
-#: graphs_new.php
-msgid "Error in Data Query.  This could be due to the following: File Permissions, or a missing or improperly formatted Data Query XML file."
-msgstr "데이터 쿼리에 오류가 있습니다. 이는 다음과 같은 이유 때문일 수 있습니다. 파일 사용 권한 또는 데이터 쿼리 XML 파일이 없거나 형식이 잘못되었습니다."
-
-#: graphs_new.php lib/html.php
-msgid "Filter Settings Saved"
-msgstr "저장된 필터 설정"
-
-#: graphs_new.php
-msgid "From there you can get more information."
-msgstr "거기에서 더 많은 정보를 얻을 수 있습니다."
-
-#: graphs_new.php include/global_settings.php
-msgid "Graph Template Based"
-msgstr "그래프 템플릿 기반"
-
-#: graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "그래프 템플릿 이름"
-
-#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Templates"
-msgstr "그래프 템플릿"
-
-#: graphs_new.php
-msgid "Graph Types"
-msgstr "그래프 유형"
-
-#: graphs_new.php
-msgid "Make selection default"
-msgstr "선택 항목을 기본값으로 지정"
-
-#: graphs_new.php
-msgid "New Graphs for None Host Type"
-msgstr "없음 호스트 유형에 대한 새 그래프"
-
-#: graphs_new.php
-#, php-format
-msgid "New Graphs for [ %s ] (%s %s)"
-msgstr "[%s] (%s %s) 에 대한 새 그래프"
-
-#: graphs_new.php
-msgid "New Graphs for [ All Devices ]"
-msgstr "[모든 장치]의 새로운 그래프"
-
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php
-msgid "Rows"
-msgstr "행"
-
-#: graphs_new.php
-msgid "Save Filters"
-msgstr "필터 저장"
-
-#: graphs_new.php
-msgid "Search Returned no Rows."
-msgstr "검색 결과 행이 없습니다."
-
-#: graphs_new.php lib/html.php user_admin.php user_group_admin.php
-msgid "Select All"
-msgstr "모두 선택"
-
-#: graphs_new.php lib/html.php
-msgid "Select All Rows"
-msgstr "모든 행 선택"
-
-#: graphs_new.php
-msgid "Select a Graph Type to Create"
-msgstr "생성 할 그래프 유형 선택"
-
-#: graphs_new.php
-msgid "Set Default"
-msgstr "기본 설정"
-
-#: graphs_new.php
-msgid "The index is disabled due to the Data Query having no associated Graph Templates."
-msgstr "연결된 그래프 템플릿이 없는 데이터 쿼리로 인해 인덱스가 비활성화되었습니다."
-
-#: graphs_new.php
-msgid "The requested device is not available."
-msgstr "요청한 장치를 사용할 수 없습니다."
-
-#: graphs_new.php
-msgid "This Data Query returned 0 rows, perhaps there was a problem executing this Data Query."
-msgstr "이 데이터 쿼리는 0 행을 반환했으며이 데이터 쿼리를 실행하는 중에 문제가 발생했을 수 있습니다."
-
-#: graphs_new.php
-msgid "You can run this Data Query in debug mode"
-msgstr "이 데이터 쿼리를 디버그 모드로 실행할 수 있습니다"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -2803,8 +1506,16 @@ msgid "Aggregate"
 msgstr "집계"
 
 #: include/global_arrays.php
+msgid "Aggregate Graphs"
+msgstr "집계 그래프"
+
+#: include/global_arrays.php
 msgid "Aggregate Templates"
 msgstr "집계 템플릿"
+
+#: include/global_arrays.php
+msgid "Aggregates"
+msgstr "집합"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -2850,7 +1561,7 @@ msgstr "모든 유사한 데이터 소스 (중복 포함)"
 msgid "All User Settings have been returned to their default values."
 msgstr "모든 사용자 설정이 기본값으로 되돌려졌습니다."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "허용"
 
@@ -2961,6 +1672,10 @@ msgid "Center"
 msgstr "중앙"
 
 #: include/global_arrays.php
+msgid "Change Graph Template"
+msgstr "그래프 템플릿 변경"
+
+#: include/global_arrays.php
 msgid "Chinese (China)"
 msgstr "중국어 (중국)"
 
@@ -2995,11 +1710,6 @@ msgstr "색상"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "구성"
-
-#: include/global_arrays.php lib/functions.php lib/html.php user_admin.php
-#: user_group_admin.php
-msgid "Console"
-msgstr "콘솔"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -3052,6 +1762,10 @@ msgstr "모든 유사한 데이터 소스 수 (중복되지 않음)"
 #: include/global_arrays.php
 msgid "Count of All Similar Data Sources (Include Duplicates)"
 msgstr "모든 유사한 데이터 소스 수 (중복 포함)"
+
+#: include/global_arrays.php lib/html_form.php
+msgid "Create"
+msgstr "생성"
 
 #: include/global_arrays.php
 msgid "Create Graphs from Data Query"
@@ -3165,13 +1879,18 @@ msgstr "데이터 프로파일"
 msgid "Data Queries"
 msgstr "데이터 쿼리"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Data Query Index"
 msgstr "데이터 쿼리 색인"
 
 #: include/global_arrays.php
 msgid "Data Query not found during Export.  Please run database repair script to identify."
 msgstr "내보내기 중에 데이터 쿼리를 찾을 수 없습니다. 신원을 확인하려면 데이터베이스 복구 스크립트를 실행하십시오."
+
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "데이터 원본"
 
 #: include/global_arrays.php
 msgid "Data Source Item field holds a value the Data Source form would reject."
@@ -3193,6 +1912,14 @@ msgstr "데이터 소스가 없습니다."
 msgid "Data Source, Graph"
 msgstr "데이터 소스, 그래프"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Sources"
+msgstr "데이터 원본"
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Template"
+msgstr "데이터 템플릿"
+
 #: include/global_arrays.php
 msgid "Data Template Item"
 msgstr "데이터 템플릿 항목"
@@ -3204,6 +1931,10 @@ msgstr "데이터 템플릿에 삭제 된 데이터 소스 프로필이 포함�
 #: include/global_arrays.php
 msgid "Data Template not found during Export.  Please run database repair script to identify."
 msgstr "내보내기 중에 데이터 템플릿을 찾을 수 없습니다. 신원을 확인하려면 데이터베이스 복구 스크립트를 실행하십시오."
+
+#: include/global_arrays.php
+msgid "Data Templates"
+msgstr "데이터 템플릿"
 
 #: include/global_arrays.php
 msgid "Database Related"
@@ -3234,6 +1965,11 @@ msgstr "12월"
 msgid "December"
 msgstr "12월"
 
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
+msgid "Delete"
+msgstr "삭제"
+
 #: include/global_arrays.php
 msgid "Demand"
 msgstr "명령어"
@@ -3258,10 +1994,19 @@ msgstr "기기 템플릿이 업데이트되었습니다. 템플릿을 동기화�
 msgid "Device Templates"
 msgstr "장치 템플릿"
 
-#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "장치"
+
+#: include/global_arrays.php
+msgid "Disable"
+msgstr "비활성화"
+
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
+#: lib/html_utility.php
+msgid "Disabled"
+msgstr "비활성화"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3270,6 +2015,10 @@ msgstr "사용 중지 / 수동"
 #: include/global_arrays.php
 msgid "Discovered Devices"
 msgstr "발견 된 장치"
+
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "복사"
 
 #: include/global_arrays.php
 msgid "Duration"
@@ -3282,6 +2031,15 @@ msgstr "네덜란드어"
 #: include/global_arrays.php
 msgid "East"
 msgstr "동"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Enable"
+msgstr "활성화"
+
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+msgid "Enabled"
+msgstr "활성화"
 
 #: include/global_arrays.php
 msgid "Enabled (strict mode)"
@@ -3355,10 +2113,6 @@ msgstr "템플릿 내보내기"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "외부 링크"
-
-#: include/global_arrays.php user_admin.php user_group_admin.php
-msgid "External Links"
-msgstr "외부링크"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -3469,6 +2223,10 @@ msgstr "그래프 템플릿에는 삭제 된 GPrint Prefix가 포함됩니다. �
 #: include/global_arrays.php
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "내보내기 중에 그래프 템플릿을 찾을 수 없습니다. 신원을 확인하려면 데이터베이스 복구 스크립트를 실행하십시오."
+
+#: include/global_arrays.php lib/html_tree.php
+msgid "Graph Templates"
+msgstr "그래프 템플릿"
 
 #: include/global_arrays.php
 msgid "Graph Trees"
@@ -3894,9 +2652,12 @@ msgid "Networks"
 msgstr "네트워크"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
 msgid "Never"
 msgstr "안함"
+
+#: include/global_arrays.php
+msgid "New Device"
+msgstr "새 기기"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -3939,7 +2700,7 @@ msgstr "11월"
 msgid "November"
 msgstr "11월"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Numeric"
 msgstr "숫자"
 
@@ -4263,7 +3024,7 @@ msgstr "그래프 제목 표시"
 msgid "Show User Help Links"
 msgstr "사용자 도움말 링크 표시"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Sites"
 msgstr "사이트"
 
@@ -4368,8 +3129,7 @@ msgstr "통신 관련"
 msgid "Template Editor"
 msgstr "템플릿 편집기"
 
-#: include/global_arrays.php lib/installer.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "템플릿"
 
@@ -4438,6 +3198,10 @@ msgstr "총 모든 데이터 소스"
 msgid "Total Similar Data Sources"
 msgstr "총 유사한 데이터 소스"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Tree"
+msgstr "나무"
+
 #: include/global_arrays.php
 msgid "Tree Mode"
 msgstr "트리 모드"
@@ -4450,7 +3214,7 @@ msgstr "트리 규칙 항목"
 msgid "Tree Rules"
 msgstr "트리 규칙"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "나무"
 
@@ -4555,7 +3319,7 @@ msgstr "Oscarotero GetText 처리기 사용"
 msgid "Use the PHP GetText Handler"
 msgstr "PHP GetText 처리기 사용"
 
-#: include/global_arrays.php user_domains.php
+#: include/global_arrays.php
 msgid "User Domains"
 msgstr "사용자 도메인"
 
@@ -4587,7 +3351,7 @@ msgstr "이미 사용중인 사용자 이름."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "지정된 템플리트 또는 게스트 사용자에게는 사용자 이름 변경이 허용되지 않습니다."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "사용자"
 
@@ -4918,6 +3682,10 @@ msgid "A description for this data query."
 msgstr "이 데이터 쿼리에 대한 설명입니다."
 
 #: include/global_form.php
+msgid "A more descriptive name for this user, that can include spaces or special characters."
+msgstr "공백이나 특수 문자를 포함 할 수있는이 사용자의 설명이 포함 된 이름입니다."
+
+#: include/global_form.php
 msgid "A name for this associated graph."
 msgstr "관련 그래프의 이름입니다."
 
@@ -5224,7 +3992,6 @@ msgid "Default Timespan"
 msgstr "기본 시간 간격"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "설명"
 
@@ -5232,7 +3999,7 @@ msgstr "설명"
 msgid "Determines if the user account is locked."
 msgstr "사용자 계정이 잠겨 있는지 확인합니다."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "사용자가 로그인 할 수 있는지 여부를 결정합니다."
 
@@ -5259,6 +4026,10 @@ msgstr "선 표식을 선으로 그립니다."
 #: include/global_form.php
 msgid "Dynamic Labels (--dynamic-labels)"
 msgstr "동적 라벨 (--dynamic-labels)"
+
+#: include/global_form.php
+msgid "Email Address"
+msgstr "이메일 주소"
 
 #: include/global_form.php
 msgid "Enable Rule"
@@ -5354,6 +4125,10 @@ msgstr "이 항목 다음에 범례를 다음 행으로 이동시킵니다."
 msgid "Friendly Name"
 msgstr "친절한 이름"
 
+#: include/global_form.php include/global_settings.php
+msgid "Full Name"
+msgstr "성명"
+
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
 msgstr "이 장치의 완전한 호스트 이름 또는 IP 주소."
@@ -5378,6 +4153,10 @@ msgstr "일반 설정"
 msgid "Give this host a meaningful description."
 msgstr "이 호스트에게 의미있는 설명을주십시오."
 
+#: include/global_form.php
+msgid "Graph Grouping Style"
+msgstr "그래프 그룹화 스타일"
+
 #: include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Graph Item Type"
 msgstr "그래프 항목 유형"
@@ -5397,6 +4176,10 @@ msgstr "그래프 템플릿 이미지 형식"
 #: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "그래프 템플릿 폭"
+
+#: include/global_form.php
+msgid "Graph Type"
+msgstr "그래프 유형"
 
 #: include/global_form.php
 msgid "Graph/Data Template Overrides"
@@ -5422,8 +4205,7 @@ msgstr "높이 (--height)"
 msgid "Hex Value"
 msgstr "색상 값"
 
-#: include/global_form.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "호스트명"
 
@@ -5529,6 +4311,10 @@ msgid "Is this to carry the template?"
 msgstr "이 템플릿을 가지고 있습니까?"
 
 #: include/global_form.php
+msgid "Leaf Item Type"
+msgstr "리프 아이템 유형"
+
+#: include/global_form.php
 msgid "Left Axis Formatter (--left-axis-formatter &lt;formatname&gt;)"
 msgstr "왼쪽 축 포매터 (--left-axis-formatter &lt;formatname&gt;)"
 
@@ -5564,7 +4350,7 @@ msgstr "로그 스케일링 (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "규칙을 결합하는 논리 연산."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "로그인 옵션"
 
@@ -5600,8 +4386,7 @@ msgstr "다중 인스턴스"
 msgid "Must Change Password at Next Login"
 msgstr "다음 로그인시 암호를 변경해야합니다"
 
-#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "이름"
 
@@ -5616,10 +4401,6 @@ msgstr "새 프로필 RRA"
 #: include/global_form.php
 msgid "No Gridfit (--no-gridfit)"
 msgstr "Gridfit 없음 (--no-gridfit)"
-
-#: include/global_form.php lib/html_utility.php
-msgid "Not Selected"
-msgstr "선택되지 않은"
 
 #: include/global_form.php
 msgid "Notes"
@@ -5648,6 +4429,10 @@ msgstr "연산"
 #: include/global_form.php
 msgid "Operator."
 msgstr "운영자."
+
+#: include/global_form.php
+msgid "Optional: Sub-Tree Item"
+msgstr "선택 사항 : 하위 트리 항목"
 
 #: include/global_form.php
 msgid "Output Field"
@@ -5785,6 +4570,11 @@ msgstr "오른쪽 축 레이블 (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "경직된 경계 모드 (--rigid)"
 
+#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
+#: lib/rrd.php
+msgid "Rows"
+msgstr "행"
+
 #: include/global_form.php
 msgid "SI Units for Logarithmic Scaling (--units=si)"
 msgstr "대수 스케일링을위한 SI 단위 (--units=si)"
@@ -5913,7 +4703,7 @@ msgstr "사용자가 브라우저를 가리키고있는 페이지를 표시하�
 msgid "Slope Mode (--slope-mode)"
 msgstr "슬로프 모드 (--slope-mode)"
 
-#: include/global_form.php lib/api_automation.php tree.php
+#: include/global_form.php lib/api_automation.php
 msgid "Sorting Type"
 msgstr "정렬 유형"
 
@@ -6044,6 +4834,10 @@ msgstr "오른쪽 축의 레이블입니다."
 #: include/global_form.php
 msgid "The label vertically printed to the left of the graph."
 msgstr "그래프 왼쪽에 수직으로 인쇄 된 라벨입니다."
+
+#: include/global_form.php
+msgid "The login name for this user."
+msgstr "이 사용자의 로그인 이름입니다."
 
 #: include/global_form.php
 msgid "The maximum amount of time that can pass before data is entered as 'unknown'. (Usually 2x300=600)"
@@ -6220,6 +5014,10 @@ msgstr "사용자에게 미리보기 권한이 있음"
 #: include/global_form.php
 msgid "User Has Rights to Tree View"
 msgstr "사용자가 트리보기 권한을 가짐"
+
+#: include/global_form.php
+msgid "User Name"
+msgstr "사용자 이름"
 
 #: include/global_form.php
 msgid "Using Slope Mode evens out the shape of the graphs at the expense of some on screen resolution."
@@ -6450,7 +5248,7 @@ msgstr "데이터 수집 중에 디버그 모드에 있기를 원하는 쉼표�
 msgid "A developer only option to trace the creation of Data Sources mainly around checks for uniqueness"
 msgstr "독창성 검사를 중심으로 데이터 소스 생성을 추적하는 개발자 전용 옵션"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "A space delimited list of DNS hostnames or IP addresses for valid LDAP servers.  Kadupul will attempt to use the LDAP servers from left to right to authenticate a user."
 msgstr "유효한 LDAP 서버의 DNS 호스트 이름 또는 IP 주소의 공백으로 구분된 목록입니다. Kadupul는 사용자 인증을 위해 왼쪽에서 오른쪽으로 LDAP 서버를 사용하려고 시도합니다."
 
@@ -6922,7 +5720,7 @@ msgstr "이 시스템의 기본 언어."
 msgid "Default number of lines of the Kadupul log file to tail."
 msgstr "Kadupul 로그 파일의 기본 줄 수."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Defines if users use full Distinguished Name or just Username in the defined Group Member Attribute."
 msgstr "사용자가 정의 된 그룹 구성원 속성에서 전체 고유 이름 또는 사용자 이름 만 사용하는지 정의합니다."
 
@@ -6994,15 +5792,15 @@ msgstr "브라우저에서 검색 할 수 있도록 페이지에 그래프 제�
 msgid "Distinguished Name"
 msgstr "고유 이름"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name (DN)"
 msgstr "고유 이름 (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name for Specific Searching binding to the LDAP directory."
 msgstr "LDAP 디렉토리에 대한 특정 검색 바인딩의 고유 이름."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name of the group that user must have membership."
 msgstr "사용자가 회원이어야하는 그룹의 고유 이름."
 
@@ -7082,7 +5880,7 @@ msgstr "Lotus Notes 메일 클라이언트의 특정 처리를 위해 코드 비
 msgid "Enable direct population of poller_output_boost table"
 msgstr "poller_output_boost 테이블의 직접 채우기 활성화"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Enable or Disable LDAP referrals.  If disabled, it may increase the speed of searches."
 msgstr "LDAP 참조를 활성화 또는 비활성화합니다. 사용 중지하면 검색 속도가 빨라질 수 있습니다."
 
@@ -7094,7 +5892,7 @@ msgstr "영역 및 스택 차트에 대해 그라디언트 지원을 활성화�
 msgid "Enables direct insert of records into poller output boost which results in a 25% time reduction in each poll cycle."
 msgstr "폴링 출력 향상에 레코드를 직접 삽입 할 수 있으므로 각 폴링 사이클의 시간이 25 % 단축됩니다."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Encryption"
 msgstr "암호화"
 
@@ -7162,7 +5960,7 @@ msgstr "실패 횟수"
 msgid "Field that will replace the Email taken from LDAP. (on windows: mail)"
 msgstr "LDAP에서 가져온 전자 메일을 대체 할 필드입니다. (창문에 : 메일)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) "
 msgstr "LDAP에서 가져온 새 사용자를 만들 때 성명을 대체 할 입력란입니다. (윈도우에서 : displayname) "
 
@@ -7266,15 +6064,15 @@ msgstr "그래프 일치 규칙"
 msgid "Graphs Per Page"
 msgstr "페이지 당 그래프"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Distinguished Name (DN)"
 msgstr "그룹 고유 이름 (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Attribute"
 msgstr "그룹 구성원 속성"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Type"
 msgstr "그룹 회원 유형"
 
@@ -7470,7 +6268,7 @@ msgstr "Kadupul 서버 시간대"
 msgid "Kadupul includes support for multiple alternate Language Translation Processors.  If none is selected Kadupul will attempt to use the first one found."
 msgstr "Kadupul는 여러 대체 언어 번역 프로세서에 대한 지원을 포함합니다. 기본적으로 PHP 내장 지원을 사용하지만 모든 Linux 변형에 내장 언어 지원이 포함되는 것은 아닙니다. 선택하지 않으면 Kadupul가 가장 먼저 발견된 것을 선택합니다."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP CN Settings"
 msgstr "LDAP 설정"
 
@@ -7482,11 +6280,11 @@ msgstr "LDAP 디버그 모드"
 msgid "LDAP General Settings"
 msgstr "LDAP 일반 설정"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Group Settings"
 msgstr "LDAP 그룹 설정"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Specific Search Settings"
 msgstr "LDAP 관련 검색 설정"
 
@@ -7654,11 +6452,11 @@ msgstr "새로 고침 간격"
 msgid "Minimum Tree Width"
 msgstr "최소 트리 너비"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode"
 msgstr "모드"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode which cacti will attempt to authenticate against the LDAP server.<blockquote><i>No Searching</i> - No Distinguished Name (DN) searching occurs, just attempt to bind with the provided Distinguished Name (DN) format.<br><br><i>Anonymous Searching</i> - Attempts to search for username against LDAP directory via anonymous binding to locate the user's Distinguished Name (DN).<br><br><i>Specific Searching</i> - Attempts to search for username against LDAP directory via Specific Distinguished Name (DN) and Specific Password for binding to locate the user's Distinguished Name (DN)."
 msgstr "Kadupul가 LDAP 서버에 대해 인증을 시도하는 모드. <blockquote> <i>검색하지 않음</i> - 고유 이름 (DN) 검색이 발생하지 않고 제공된 DN (고유 이름) 형식으로 바인딩을 시도합니다. <br><br> <i>익명 검색</i> - 익명 바인딩을 통해 LDAP 디렉토리에 대한 사용자 이름을 검색하여 사용자의 고유 이름 (DN)을 찾습니다. <br><br> <i>특정 검색</i> - 사용자의 고유 이름 (DN)을 찾기 위해 특정 식별 이름 (DN) 및 특정 암호를 통해 LDAP 디렉토리에 대한 사용자 이름을 검색하려고 시도합니다."
 
@@ -7682,7 +6480,12 @@ msgstr "기본 경고"
 msgid "New Window"
 msgstr "새 창"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php
+msgid "No"
+msgstr "아니오"
+
+#: include/global_settings.php
 msgid "No User"
 msgstr "사용자 없음"
 
@@ -7746,7 +6549,7 @@ msgstr "페이지 새로 고침"
 msgid "Password History"
 msgstr "비밀번호 기록"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Password for Specific Searching binding to the LDAP directory."
 msgstr "LDAP 디렉토리에 바인딩하는 특정 검색에 대한 비밀번호."
 
@@ -7803,6 +6606,10 @@ msgid "Poller Commands Timeout"
 msgstr "백그라운드 명령 시간 초과"
 
 #: include/global_settings.php
+msgid "Poller Interval"
+msgstr "폴러 간격"
+
+#: include/global_settings.php
 msgid "Poller Logging Level for Kadupul Reporting"
 msgstr "Kadupul보고를위한 폴러 로깅 수준"
 
@@ -7822,11 +6629,11 @@ msgstr "폴러 유형"
 msgid "Port Number"
 msgstr "포트 번호"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port SSL"
 msgstr "SSL 포트"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port Standard"
 msgstr "포트 표준"
 
@@ -7862,7 +6669,7 @@ msgstr "개인 정보 보호 프로토콜 (v3)"
 msgid "Prompt user before item deletion."
 msgstr "항목을 삭제하기 전에 사용자에게 알립니다."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Protocol Version"
 msgstr "프로토콜 버전"
 
@@ -7950,7 +6757,7 @@ msgstr "적절한 입력 유효성 검사를 거치지 않고 요청 필드에 �
 msgid "Recovery Count"
 msgstr "복구 횟수"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Referrals"
 msgstr "참조"
 
@@ -7994,7 +6801,7 @@ msgstr "원격 에이전트 시간 초과"
 msgid "Reporting Presets"
 msgstr "프리셋보고"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require Group Membership"
 msgstr "그룹 회원 가입 필요"
 
@@ -8010,7 +6817,7 @@ msgstr "번호 필요"
 msgid "Require Special Character"
 msgstr "특수 문자 필요"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require user to be member of group to authenticate. Group settings must be set for this to work, enabling without proper group settings will cause authentication failure."
 msgstr "사용자가 인증 할 그룹의 구성원이어야합니다. 이 기능을 사용하려면 그룹 설정을해야하며, 적절한 그룹 설정을하지 않으면 인증 실패가 발생할 수 있습니다."
 
@@ -8094,19 +6901,19 @@ msgstr "SSL"
 msgid "Script and Script Server Timeout Value"
 msgstr "스크립트 및 스크립트 서버 시간 초과 값"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Base"
 msgstr "검색 기준"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Distinguished Name (DN)"
 msgstr "고유 이름 검색 (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Filter"
 msgstr "검색 필터"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Password"
 msgstr "비밀번호 찾기"
 
@@ -8162,7 +6969,7 @@ msgstr "센드 메일 경로"
 msgid "Server Base URL"
 msgstr "서버 기본 URL"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Server(s)"
 msgstr "서버"
 
@@ -8354,7 +7161,7 @@ msgstr "전자 메일 테스트"
 msgid "Text placed at the bottom center of every Graph."
 msgstr "텍스트는 모든 그래프의 하단 중앙에 배치됩니다."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "The \"Distinguished Name\" syntax, applicable for both OpenLDAP and Windows AD configurations, offers flexibility in defining user identity. For OpenLDAP, the format follows this structure: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD provides an alternative syntax: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, commonly known as \"userPrincipalName (UPN)\". In this context, \"&lt;username&gt;\" represents the specific username provided during the login prompt. This is particularly pertinent when operating in \"No Searching\" mode, or \"Require Group Membership\" enabled."
 msgstr "\"고유 이름(Distinguished Name)\" 구문은 OpenLDAP 및 Windows AD 구성 모두에 적용되며 사용자 ID를 유연하게 정의할 수 있습니다. OpenLDAP의 경우 형식은 <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i> 구조를 따릅니다. Windows AD는 일반적으로 \"userPrincipalName (UPN)\"으로 알려진 대체 구문 <i>\"&lt;username&gt;@win2kdomain.local\"</i>을 제공합니다. 이 문맥에서 \"&lt;username&gt;\"은 로그인 프롬프트 중에 입력된 특정 사용자 이름을 나타냅니다. 이는 \"검색 안 함(No Searching)\" 모드에서 작동하거나 \"그룹 멤버십 필요(Require Group Membership)\"가 활성화된 경우 특히 중요합니다."
 
@@ -8850,7 +7657,7 @@ msgstr "이는 Kadupul 사이트에 대한 링크에 사용될 서버 위치입�
 msgid "This option will rotate the Kadupul Log periodically."
 msgstr "이 옵션은 Kadupul Log를 주기적으로 회전시킵니다."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "This refers to the specific attribute within the LDAP directory that holds the usernames of group members. It is crucial to ensure that the attribute value aligns with the configuration specified in the \"Distinguished Name\" or that the actual attribute value is searchable using the settings outlined in the \"Distinguished Name\"."
 msgstr "이는 그룹 구성원의 사용자 이름을 보유하는 LDAP 디렉토리 내의 특정 속성을 나타냅니다. 속성 값이 \"고유 이름\" 에 지정된 구성과 일치하는지 또는 \"고유 이름\" 에 설명된 설정을 사용하여 실제 속성 값을 검색할 수 있는지 확인하는 것이 중요합니다."
 
@@ -8979,7 +7786,7 @@ msgstr "각 호스트의 RRD 파일에 대해 별도의 하위 폴더를 사용�
 msgid "User Language"
 msgstr "사용자 언어"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "User Template"
 msgstr "사용자 템플릿"
 
@@ -9119,6 +7926,11 @@ msgstr "Kadupul의 어느 부분이 기본적으로 미리보기 이미지를 �
 msgid "Word Wrap"
 msgstr "자동 줄 바꿈"
 
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/installer.php
+msgid "Yes"
+msgstr "예"
+
 #: include/global_settings.php
 msgid "snmpbulkwalk Binary Path"
 msgstr "snmpbulkwalk 이진 경로"
@@ -9159,6 +7971,10 @@ msgstr "CF 유형"
 msgid "Color Template"
 msgstr "색상 템플릿"
 
+#: lib/api_aggregate.php
+msgid "Graph Configuration"
+msgstr "그래프 구성"
+
 #: lib/api_aggregate.php lib/html.php
 msgid "Graph Item"
 msgstr "그래프 항목"
@@ -9196,6 +8012,10 @@ msgstr "아래의 집계 그래프에 대해 선택된 그래프는 여러 그�
 msgid "The Graphs chosen for the Aggregate Graph do not use Graph Templates.  Aggregate does not support creating Aggregate Graphs from non-templated graphs."
 msgstr "집계 그래프 용으로 선택된 그래프는 그래프 템플릿을 사용하지 않습니다. 집계는 템플릿이 아닌 그래프에서 집계 그래프를 만드는 것을 지원하지 않습니다."
 
+#: lib/api_aggregate.php
+msgid "Total"
+msgstr "합계"
+
 #: lib/api_automation.php
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "파란색 글꼴 색은 규칙이 문제의 객체에 적용됨을 나타냅니다. 다른 오브젝트는 규칙의 적용을받지 않습니다."
@@ -9216,7 +8036,7 @@ msgstr "트리 규칙 생성 (장치)"
 msgid "Create Tree Rule (Graph)"
 msgstr "트리 규칙 생성 (그래프)"
 
-#: lib/api_automation.php tree.php
+#: lib/api_automation.php
 msgid "Device Description"
 msgstr "장치 설명"
 
@@ -9251,6 +8071,18 @@ msgstr "필드"
 #: lib/api_automation.php
 msgid "Graph Match Rule"
 msgstr "그래프 일치 규칙"
+
+#: lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "그래프 템플릿 이름"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "그래프 제목"
+
+#: lib/api_automation.php
+msgid "ID"
+msgstr "ID"
 
 #: lib/api_automation.php lib/html_reports.php
 msgid "Item"
@@ -9295,6 +8127,10 @@ msgid "No Graph Creation Criteria"
 msgstr "그래프 작성 기준 없음"
 
 #: lib/api_automation.php
+msgid "No Graphs Found"
+msgstr "그래프가 없습니다"
+
+#: lib/api_automation.php
 msgid "No Items Found"
 msgstr "찾을 수 없습니다"
 
@@ -9305,10 +8141,6 @@ msgstr "일치하는 장치 없음"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "트리 생성 기준 없음"
-
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "찾을 수 없습니다"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9352,6 +8184,10 @@ msgstr "규칙 항목 [ %s의 새 규칙 항목 : %s]"
 msgid "Search Pattern"
 msgstr "검색 패턴"
 
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+msgid "Status"
+msgstr "상태"
+
 #: lib/api_automation.php
 msgid "There are no Objects that match this rule."
 msgstr "이 규칙과 일치하는 개체가 없습니다."
@@ -9359,11 +8195,6 @@ msgstr "이 규칙과 일치하는 개체가 없습니다."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "유형"
-
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "알 수 없음"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -9460,6 +8291,31 @@ msgstr "가동 시간:"
 msgid "New Branch"
 msgstr "새로운 지회"
 
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "alpha"
+msgstr "알파"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "inherit"
+msgstr "상속"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "manual"
+msgstr "수동"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "natural"
+msgstr "자연의"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "numeric"
+msgstr "숫자"
+
 #: lib/auth.php
 #, php-format
 msgid "%s authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul."
@@ -9509,10 +8365,6 @@ msgid "Device:(Hide Disabled)"
 msgstr "기기:(사용 중지 숨기기)"
 
 #: lib/auth.php
-msgid "Granted"
-msgstr "허락된"
-
-#: lib/auth.php
 msgid "Granted By: "
 msgstr "부여 : "
 
@@ -9529,10 +8381,6 @@ msgstr "그래프:(%s%s)"
 #: lib/auth.php
 msgid "Kadupul Login Failure"
 msgstr "Kadupul 로그인 실패"
-
-#: lib/auth.php
-msgid "Restricted"
-msgstr "제한됨"
 
 #: lib/auth.php
 msgid "Restricted By: "
@@ -9599,6 +8447,10 @@ msgstr "상승"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "로그 파일을 제거하려면 '계속'을 클릭하십시오. <br><br><br> 참고 : 로깅이 Kadupul 및 Syslog로 설정된 경우 로그 정보는 Syslog에 남아 있습니다."
 
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
+msgid "Continue"
+msgstr "계속"
+
 #: lib/clog_webapi.php
 msgid "Debug"
 msgstr "디버그"
@@ -9607,7 +8459,7 @@ msgstr "디버그"
 msgid "Device Up/Down"
 msgstr "사용하는 장치"
 
-#: lib/clog_webapi.php tree.php
+#: lib/clog_webapi.php
 msgid "Display"
 msgstr "표시"
 
@@ -10195,7 +9047,7 @@ msgstr "우회"
 msgid "Checking Configuration...<br>"
 msgstr "구성 확인 중 ... <br>"
 
-#: lib/functions.php tree.php user_admin.php user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "복사"
 
@@ -10281,7 +9133,6 @@ msgid "Method: SMTP"
 msgstr "방법 : SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -10397,10 +9248,6 @@ msgstr "선 너비"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "집계 된 장치"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "손상된 그래프"
 
 #: lib/graphs.php
 msgid "Not Applicable"
@@ -10617,6 +9464,10 @@ msgstr "액션 실행"
 msgid "Failed to find data to copy!"
 msgstr "복사 할 데이터를 찾지 못했습니다!"
 
+#: lib/html.php
+msgid "Filter Settings Saved"
+msgstr "저장된 필터 설정"
+
 #: lib/html.php lib/spikekill.php
 msgid "Float Range"
 msgstr "플로트 범위"
@@ -10750,9 +9601,17 @@ msgstr "암호가 일치 함"
 msgid "Pause"
 msgstr "일시 정지"
 
+#: lib/html.php lib/html_reports.php
+msgid "Preview"
+msgstr "미리보기"
+
 #: lib/html.php lib/installer.php
 msgid "Previous"
 msgstr "이전"
+
+#: lib/html.php
+msgid "Profile"
+msgstr "프로필"
 
 #: lib/html.php
 msgid "Quick"
@@ -10783,10 +9642,18 @@ msgid "Save graph"
 msgstr "그래프 저장"
 
 #: lib/html.php
+msgid "Select All"
+msgstr "모두 선택"
+
+#: lib/html.php
+msgid "Select All Rows"
+msgstr "모든 행 선택"
+
+#: lib/html.php
 msgid "Shortcuts"
 msgstr "바로가기"
 
-#: lib/html.php user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "모두 보여주기"
 
@@ -11012,10 +9879,6 @@ msgstr "그래프 항목 [템플릿 : %s]"
 msgid "Graph [Template: %s]"
 msgstr "그래프 [템플릿 : %s]"
 
-#: graph_realtime.php lib/html_graph.php
-msgid "Interval"
-msgstr "간격"
-
 #: lib/html_graph.php lib/html_tree.php
 msgid "Refresh selected time span"
 msgstr "선택한 시간대 새로 고침"
@@ -11177,6 +10040,10 @@ msgid "Defines the default font size for all text in the report including the Re
 msgstr "보고서 제목을 포함하여 보고서의 모든 텍스트에 대한 기본 글꼴 크기를 정의합니다."
 
 #: lib/html_reports.php
+msgid "Details"
+msgstr "상세정보"
+
+#: lib/html_reports.php
 #, php-format
 msgid "Details %s"
 msgstr "세부 정보 %s"
@@ -11290,6 +10157,10 @@ msgstr "아이템 세부내역"
 #: lib/html_reports.php
 msgid "Item Type to be added."
 msgstr "추가 할 항목 유형입니다."
+
+#: lib/html_reports.php
+msgid "Items"
+msgstr "아이템"
 
 #: lib/html_reports.php
 msgid "Kadupul Report"
@@ -11518,7 +10389,12 @@ msgstr "사용자 레벨"
 msgid "Using CSS"
 msgstr "CSS 사용"
 
-#: lib/html_reports.php lib/import.php user_admin.php
+#: lib/html_reports.php
+#, php-format
+msgid "[edit: %s]"
+msgstr "[편집 : %s]"
+
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[새로운]"
 
@@ -11671,6 +10547,10 @@ msgstr "Kadupul은 템플릿을 가져온 경우 다음과 같이 변경합니�
 #: lib/import.php
 msgid "Legacy system input fields and mappings will be checked for repairs only when the template is imported."
 msgstr "레거시 시스템 입력 필드와 매핑은 템플릿을 가져올 때만 복구 여부를 확인합니다."
+
+#: lib/import.php
+msgid "New"
+msgstr "신규"
 
 #: lib/import.php
 #, php-format
@@ -13702,6 +12582,10 @@ msgid "Created: %s"
 msgstr "생성됨 : %s"
 
 #: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "오류 : 연결된 데이터 소스가 없습니다. 템플릿 확인"
+
+#: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"
 msgstr "오류 : 화이트리스트 검증에 실패했습니다. 데이터 입력 방법 확인"
 
@@ -13714,6 +12598,10 @@ msgstr "잘못된 데이터로 인해 %s 에 대해 그래프가 생성되지 �
 #, php-format
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "참고: 데이터 원본 확인 실패로 인해 데이터 쿼리 %s 및 인덱스 %s 에 그래프가 추가되지 않음"
+
+#: lib/user_group_admin.php
+msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
+msgstr "복사된 그룹 이름은 숫자 접미사를 포함하여 20자를 초과할 수 없습니다."
 
 #: lib/utility.php
 #, php-format
@@ -14448,858 +13336,6 @@ msgstr "원격 데이터 수집기 상태 :"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "<a href=\"%s\"><b>Kadupul에</b></a> 로그인했습니다. 다음 기본 단계를 수행하여 시작할 수 있습니다."
-
-#: tree.php
-msgid "Add Root Branch"
-msgstr "루트 지점 추가"
-
-#: tree.php
-msgid "Alphabetic"
-msgstr "알파벳"
-
-#: tree.php
-msgid "Available Devices"
-msgstr "사용 가능한 장치"
-
-#: tree.php
-msgid "Available Graphs"
-msgstr "사용 가능한 그래프"
-
-#: tree.php
-msgid "Available Sites"
-msgstr "사용 가능한 사이트"
-
-#: tree.php
-msgid "Branch Sorting"
-msgstr "분기 정렬"
-
-#: tree.php
-msgid "Cut"
-msgstr "잘라내기"
-
-#: tree.php
-msgid "Edit"
-msgstr "편집"
-
-#: tree.php
-msgid "Edit Tree"
-msgstr "트리 편집"
-
-#: tree.php
-msgid "Inherit"
-msgstr "상속"
-
-#: tree.php
-msgid "Manual"
-msgstr "수동"
-
-#: tree.php
-msgid "Natural"
-msgstr "뉴트럴"
-
-#: tree.php
-msgid "New Node"
-msgstr "새 노드"
-
-#: tree.php
-msgid "Paste"
-msgstr "붙여넣기"
-
-#: tree.php
-msgid "Rename"
-msgstr "이름 변경"
-
-#: tree.php
-msgid "Site Name"
-msgstr "사이트 이름"
-
-#: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr ""
-
-#: tree.php
-#, php-format
-msgid "This tree has been locked for Editing on %s by %s."
-msgstr "이 트리는 %s에 %s에 의해 편집 잠금되었습니다."
-
-#: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
-msgstr "이 트리를 편집하려면 먼저 트리 편집 버튼을 눌러 트리를 잠 가야합니다."
-
-#: tree.php
-msgid "To edit the tree, you must first unlock it and then lock it as yourself"
-msgstr "트리를 편집하려면 먼저 해당 트리를 잠금 해제 한 다음 자신대로 잠 가야합니다"
-
-#: tree.php
-msgid "Tree Items"
-msgstr "트리 항목"
-
-#: tree.php
-#, php-format
-msgid "Trees [edit: %s]"
-msgstr "나무 [편집 : %s]"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "alpha"
-msgstr "알파"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "inherit"
-msgstr "상속"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "manual"
-msgstr "수동"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "natural"
-msgstr "자연의"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "numeric"
-msgstr "숫자"
-
-#: user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1개월 전"
-
-#: user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1주 전"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>참고:</b> 시스템 그래프 정책이 '장치'이므로 사용자가 그래프에 액세스하려면 그래프 또는 장치에 대한 액세스 권한이 있어야 합니다"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>참고:</b> 시스템 그래프 정책이 '그래프 템플릿'이므로 사용자가 그래프에 액세스하려면 그래프 또는 그래프 템플릿에 대한 액세스 권한이 있어야 합니다"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>참고 :</b> 시스템 그래프 정책은 사용자가 그래프, 장치 또는 그래프 템플릿 중 하나 이상에 액세스 할 수 있어야 그래프에 액세스 할 수 있음을 의미하는 '허용'입니다"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>참고 :</b> 시스템 그래프 정책은 '제한적'입니다. 이는 사용자가 그래프 또는 장치 및 그래프 템플릿에 액세스하여 그래프에 액세스 할 수 있어야 함을 의미합니다"
-
-#: user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1개월 전"
-
-#: user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2개월 전"
-
-#: user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4개월 전"
-
-#: user_admin.php user_group_admin.php
-msgid "ALLOW"
-msgstr "허용"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Granted"
-msgstr "승인 된 액세스"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Restricted"
-msgstr "액세스 제한"
-
-#: user_admin.php
-msgid "Assign Membership"
-msgstr "회원 할당"
-
-#: user_admin.php
-msgid "Basic"
-msgstr "기본"
-
-#: user_admin.php
-msgid "Batch Copy"
-msgstr "일괄 복사"
-
-#: user_admin.php user_group_admin.php
-msgid "Bottom Console"
-msgstr "맨 아래 콘솔"
-
-#: user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "선택한 사용자를 아래의 새 사용자로 복사하려면 '계속'을 클릭하십시오."
-
-#: user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "선택한 사용자를 삭제하려면 '계속'을 클릭하십시오."
-
-#: user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "선택한 사용자를 사용하지 않으려면 '계속'을 클릭하십시오."
-
-#: user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "선택한 사용자를 사용하려면 '계속'을 클릭하십시오."
-
-#: user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "'계속'을 클릭하여 선택한 템플릿 사용자 설정 및 권한으로 사용자 설정을 덮어 씁니다. 원래 사용자의 전체 이름, 암호, 영역 및 사용 가능 상태가 유지되며 다른 모든 필드는 템플리트 사용자가 겹쳐 씁니다."
-
-#: user_admin.php
-msgid "Copy User"
-msgstr "사용자 복사"
-
-#: user_admin.php user_group_admin.php
-msgid "DENY"
-msgstr "거부"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Device Policy"
-msgstr "기본 장치 정책"
-
-#: user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "이 사용자의 기본 장치 정책"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "기본 그래프 정책"
-
-#: user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "이 사용자의 기본 그래프 정책"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "기본 그래프 템플릿 정책"
-
-#: user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "이 사용자에 대한 기본 그래프 템플릿 정책"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "기본 트리 정책"
-
-#: user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "이 사용자에 대한 기본 트리 정책"
-
-#: user_admin.php
-msgid "Delete User(s)"
-msgstr "사용자 삭제"
-
-#: user_admin.php user_group_admin.php
-msgid "Deny"
-msgstr "거부"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Perms"
-msgstr "장치 퍼미션"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Policy"
-msgstr "기기 정책"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "장치 사용 권한 %s"
-
-#: user_admin.php
-msgid "Disable User(s)"
-msgstr "사용자 비활성화"
-
-#: user_admin.php
-msgid "Domain"
-msgstr "도메인"
-
-#: user_admin.php user_group_admin.php
-msgid "Effective Policy"
-msgstr "효과적인 정책"
-
-#: user_admin.php
-msgid "Enable User(s)"
-msgstr "사용자 활성화"
-
-#: user_admin.php user_group_admin.php
-msgid "External Link Permissions"
-msgstr "외부 링크 권한"
-
-#: user_admin.php
-msgid "Full Name:"
-msgstr "성명:"
-
-#: user_admin.php user_group_admin.php
-msgid "Grant Access"
-msgstr "접근 부여"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "그래프 권한 %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Perms"
-msgstr "그래프 퍼밋"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Policy"
-msgstr "그래프 정책"
-
-#: user_admin.php
-msgid "Group"
-msgstr "그룹"
-
-#: user_admin.php
-msgid "Group Membership"
-msgstr "그룹 회원"
-
-#: user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "그룹 회원 %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Groups"
-msgstr "그룹"
-
-#: user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP"
-
-#: user_admin.php
-msgid "Last Login"
-msgstr "최근 로그인"
-
-#: user_admin.php user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "사용자 권한"
-
-#: user_admin.php
-msgid "Member"
-msgstr "회원"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "일치하는 장치를 찾을 수 없음"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "일치하는 그래프 템플릿을 찾을 수 없음"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "일치하는 그래프가 없습니다"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "일치하는 나무를 찾을 수 없음"
-
-#: user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "일치하는 사용자 그룹을 찾을 수 없음"
-
-#: user_admin.php
-msgid "No Users Found"
-msgstr "사용자가 없습니다"
-
-#: user_admin.php user_group_admin.php
-msgid "Non Member"
-msgstr "비 멤버"
-
-#: user_admin.php user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "예외 표시"
-
-#: user_admin.php user_group_admin.php
-msgid "Permissions"
-msgstr "권한"
-
-#: user_admin.php user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "플러그인 사용 권한"
-
-#: user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "정책 (그래프 / 장치 / 템플릿)"
-
-#: user_admin.php
-msgid "Realm:"
-msgstr "왕국:"
-
-#: user_admin.php
-msgid "Remove Membership"
-msgstr "회원 삭제"
-
-#: user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "사용자 재설정 설정"
-
-#: user_admin.php user_group_admin.php
-msgid "Revoke Access"
-msgstr "접근 취소하기"
-
-#: user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "이 계정을 로컬 영역으로 이동하려면 새 비밀번호를 설정하세요."
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "템플릿 권한 %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Perms"
-msgstr "템플릿 퍼미션"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Policy"
-msgstr "템플릿 정책"
-
-#: user_admin.php
-msgid "Template User:"
-msgstr "템플릿 사용자 :"
-
-#: user_admin.php
-msgid "Template Username:"
-msgstr "템플릿 사용자 이름 :"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Console"
-msgstr "최고 콘솔"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Tab"
-msgstr "상단 탭"
-
-#: user_admin.php user_group_admin.php
-msgid "Total Graphs"
-msgstr "총 그래프"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "트리 이름"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "트리 권한 %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Perms"
-msgstr "트리 퍼밋"
-
-#: user_admin.php
-msgid "Unavailable"
-msgstr "불가"
-
-#: user_admin.php user_group_admin.php
-msgid "Update"
-msgstr "업데이트"
-
-#: user_admin.php
-msgid "User ID"
-msgstr "사용자 ID"
-
-#: user_admin.php
-msgid "User Management"
-msgstr "사용자 관리"
-
-#: user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "사용자 관리 %s"
-
-#: user_admin.php user_group_admin.php
-msgid "User Permissions"
-msgstr "사용자 권한"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "사용자 설정 %s"
-
-#: user_admin.php
-msgid "User not found."
-msgstr "사용자를 찾을 수 없습니다."
-
-#: user_admin.php
-msgid "User(s) to update:"
-msgstr "업데이트 할 사용자 :"
-
-#: user_admin.php
-msgid "Username:"
-msgstr "사용자 이름:"
-
-#: user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "현재 로그인 계정은 삭제할 수 없습니다"
-
-#: user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "현재 로그인 계정은 비활성화할 수 없습니다"
-
-#: user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "주 관리자 계정은 비활성화할 수 없습니다"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "현재 로그인된 계정은 덮어쓸 수 없습니다"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "주 관리자 계정은 덮어쓸 수 없습니다"
-
-#: user_domains.php
-msgid "CN FullName"
-msgstr "CN FullName"
-
-#: user_domains.php
-msgid "CN eMail"
-msgstr "CN 이메일"
-
-#: user_domains.php
-msgid "Choose what type of domain this is."
-msgstr "도메인의 유형을 선택하십시오."
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Click 'Continue' to delete the following User Domain."
-msgid_plural "Click 'Continue' to delete the following User Domains."
-msgstr[0] "'계속'을 클릭하여 다음 사용자 도메인을 삭제하십시오."
-
-#: user_domains.php
-msgid "Click 'Continue' to disable the following User Domain."
-msgid_plural "Click 'Continue' to disable the following User Domains."
-msgstr[0] "'계속'을 클릭하여 다음 사용자 도메인을 사용 중지하십시오."
-
-#: user_domains.php
-msgid "Click 'Continue' to enable the following User Domain."
-msgstr "'계속'을 클릭하여 다음 사용자 도메인을 사용하도록 설정하십시오."
-
-#: user_domains.php
-msgid "Click 'Continue' to make the following User Domain the default one."
-msgstr "'계속'을 클릭하여 다음 사용자 도메인을 기본 도메인으로 만드십시오."
-
-#: user_domains.php
-msgid "Delete User Domain"
-msgid_plural "Delete User Domains"
-msgstr[0] "사용자 도메인 삭제"
-
-#: user_domains.php
-msgid "Disable User Domain"
-msgid_plural "Disable User Domains"
-msgstr[0] "사용자 도메인 사용 중지"
-
-#: user_domains.php
-msgid "Domain Name"
-msgstr "도메인 이름"
-
-#: user_domains.php
-msgid "Domain Properties"
-msgstr "도메인 등록 정보"
-
-#: user_domains.php
-msgid "Domain Type"
-msgstr "도메인 유형"
-
-#: user_domains.php
-msgid "Domains"
-msgstr "도메인"
-
-#: user_domains.php
-msgid "Effective User"
-msgstr "효과적인 사용자"
-
-#: user_domains.php
-msgid "Enable User Domain"
-msgid_plural "Enable User Domains"
-msgstr[0] "사용 가능한 사용자 도메인"
-
-#: user_domains.php
-msgid "Encryption that the server supports. TLS is only supported by Protocol Version 3."
-msgstr "서버가 지원하는 암호화. TLS는 프로토콜 버전 3에서만 지원됩니다."
-
-#: user_domains.php
-msgid "Enter a meaningful name for this domain. This will be the name that appears in the Login Realm during login."
-msgstr "이 도메인에 의미있는 이름을 입력하십시오. 이것은 로그인 중에 로그인 영역에 나타나는 이름입니다."
-
-#: user_domains.php
-msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
-msgstr "LDAP에서 가져온 전자 메일을 대체 할 필드입니다. (창문에 : 메일) "
-
-#: user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "가기"
-
-#: user_domains.php
-msgid "If this checkbox is checked, users will be able to log in using this domain."
-msgstr "이 확인란을 선택하면 사용자는이 도메인을 사용하여 로그인 할 수 있습니다."
-
-#: user_domains.php
-msgid "Make Selected Domain Default"
-msgstr "선택한 도메인 기본값으로 만들기"
-
-#: user_domains.php
-msgid "No User Domains Found"
-msgstr "사용자 도메인을 찾을 수 없음"
-
-#: user_domains.php
-msgid "None Selected"
-msgstr "선택된 것이 없습니다"
-
-#: user_domains.php
-msgid "Protocol Version that the server supports."
-msgstr "서버가 지원하는 프로토콜 버전."
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""
-
-#: user_domains.php
-msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-msgstr "<i>\"dc = win2kdomain, dc = local\"</i> 또는 <i>\"ou = people, dc = domain, dc = local\"</i> 과 같이 LDAP 디렉토리 검색을위한 기본 검색."
-
-#: user_domains.php
-msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
-msgstr "LDAP 디렉터리에서 사용자를 찾는 데 사용할 검색 필터입니다(예: Windows의 경우 <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> 또는 OpenLDAP의 경우 <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>). \"&lt;username&gt\"은 로그인 프롬프트에서 제공된 사용자 이름으로 대체됩니다."
-
-#: user_domains.php
-msgid "TCP/UDP port for Non SSL communications."
-msgstr "비 SSL 통신용 TCP / UDP 포트."
-
-#: user_domains.php
-msgid "TCP/UDP port for SSL communications."
-msgstr "SSL 통신을위한 TCP / UDP 포트."
-
-#: user_domains.php
-msgid "The name of the user that Kadupul will use as a template for new user accounts."
-msgstr "Kadupul가 새로운 사용자 계정을위한 템플릿으로 사용할 사용자의 이름."
-
-#: user_domains.php
-#, php-format
-msgid "User Domain [edit: %s]"
-msgstr "사용자 도메인 [편집 : %s]"
-
-#: user_domains.php
-msgid "User Domain [new]"
-msgstr "사용자 도메인 [신규]"
-
-#: user_domains.php
-msgid "eMail"
-msgstr "이메일"
-
-#: user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "공백이나 특수 문자를 포함 할 수있는이 그룹에 대한 설명이 포함 된 이름입니다."
-
-#: user_group_admin.php
-msgid "Add to Group"
-msgstr "그룹에 추가"
-
-#: user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "이 그룹의 사용자가 사용자 정의 사용자 설정을 유지하도록 허용"
-
-#: user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "지우기"
-
-#: user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "지우기"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "다음 사용자 그룹을 새 사용자 그룹에 복사하려면 '계속'을 클릭하십시오."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "다음 사용자 그룹을 삭제하려면 '계속'을 클릭하십시오"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "다음 사용자 그룹을 사용 중지하려면 '계속'을 클릭하십시오."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "다음 사용자 그룹을 사용하려면 '계속'을 클릭하십시오."
-
-#: user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "사용자 그룹 복사"
-
-#: user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "이 사용자 그룹의 기본 그래프 정책"
-
-#: user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "이 사용자 그룹의 기본 그래프 템플릿 정책"
-
-#: user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "이 사용자 그룹의 기본 트리 정책"
-
-#: user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "사용자 설정 따름"
-
-#: user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "사용자 그룹 삭제"
-
-#: user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "사용자 그룹 비활성화"
-
-#: user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "사용자 그룹 활성화"
-
-#: user_group_admin.php
-msgid "General Group Options"
-msgstr "일반 그룹 옵션"
-
-#: user_group_admin.php
-msgid "Graph List Rights"
-msgstr "그래프 목록 권한"
-
-#: user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "그래프 미리보기 권한"
-
-#: user_group_admin.php
-msgid "Group Description"
-msgstr "그룹 설명"
-
-#: user_group_admin.php
-msgid "Group Member"
-msgstr "그룹 멤버"
-
-#: user_group_admin.php
-msgid "Group Name"
-msgstr "그룹 이름"
-
-#: user_group_admin.php
-msgid "Group Prefix:"
-msgstr "그룹 접두사 :"
-
-#: user_group_admin.php
-msgid "Login Name"
-msgstr "로그인 이름"
-
-#: user_group_admin.php
-msgid "Members"
-msgstr "회원"
-
-#: user_group_admin.php
-msgid "Membership"
-msgstr "멤버쉽"
-
-#: user_group_admin.php
-msgid "New Group"
-msgstr "새 그룹"
-
-#: user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "일치하는 그룹 회원이 없습니다"
-
-#: user_group_admin.php
-msgid "No User Groups Found"
-msgstr "사용자 그룹을 찾을 수 없음"
-
-#: user_group_admin.php
-msgid "Remove from Group"
-msgstr "그룹에서 삭제"
-
-#: user_group_admin.php
-msgid "Restrict Access"
-msgstr "접근을 제한합니다"
-
-#: user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "여기에 사용자 계정 별 옵션을 설정하십시오."
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "이 그룹의 사용자는 그래프 목록에 액세스 할 수 있습니까?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "이 그룹의 사용자는 그래프 미리보기에 액세스 할 수 있습니까?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "이 그룹의 사용자는 트리에 액세스해야합니까?"
-
-#: user_group_admin.php
-msgid "Show Members"
-msgstr "회원 표시"
-
-#: user_group_admin.php
-msgid "Show the Console"
-msgstr "콘솔 표시"
-
-#: user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "사용자가 브라우저를 가리키는 페이지 표시"
-
-#: user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "기본 그래프 화면 표시"
-
-#: user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "그룹 접두사에는 영문자, 숫자, 공백 및 . _ \\ @ - 문자만 포함할 수 있습니다"
-
-#: user_group_admin.php
-msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
-msgstr "복사된 그룹 이름은 숫자 접미사를 포함하여 20자를 초과할 수 없습니다."
-
-#: user_group_admin.php
-msgid "The name of this Group."
-msgstr "이 그룹의 이름."
-
-#: user_group_admin.php
-msgid "Tree Rights"
-msgstr "트리 권한"
-
-#: user_group_admin.php
-msgid "User Group Management"
-msgstr "사용자 그룹 관리"
-
-#: user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "사용자 그룹 관리 [편집 : %s]"
-
-#: user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "사용자 그룹 관리 [신규]"
-
-#: user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "이 사용자 그룹의 사용자가 로그인 할 때 수행 할 작업."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

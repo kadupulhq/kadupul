@@ -9,7 +9,8 @@ declare(strict_types=1);
  * The tree editor sends a tree id and node ids separately. Node changes must
  * be refused for a tree the user may not access, and a branch of such a tree
  * must not be used as the parent or source of a change in an allowed tree.
- * The production tree, page and permission functions run against SQLite.
+ * The production tree and permission functions run against SQLite.
+ * GraphEditorWorkerAccessTest covers placing graphs on a tree.
  */
 
 namespace TreeNodeAccessTest;
@@ -30,9 +31,11 @@ $functions = array(
         'api_tree_move_node',
         'api_tree_parse_node_data',
         'api_tree_rename_node',
+        'tree_branch_editable',
+        'tree_sort_target',
+        'set_host_sort_type',
+        'set_branch_sort_type',
     ),
-    'tree.php' => array('tree_branch_editable', 'set_host_sort_type', 'set_branch_sort_type'),
-    'graphs.php' => array('add_tree_names_to_actions_array'),
 );
 foreach ($functions as $file => $names) {
     $source = file_get_contents($root . '/' . $file);
@@ -60,8 +63,6 @@ const TREE_ORDERING_NUMERIC = 4;
 const TREE_ORDERING_NATURAL = 5;
 const HOST_GROUPING_GRAPH_TEMPLATE = 1;
 const HOST_GROUPING_DATA_QUERY_INDEX = 2;
-const MESSAGE_LEVEL_ERROR = 3;
-const TREE_ITEM_TYPE_GRAPH = 2;
 
 function db(): \PDO
 {
@@ -154,46 +155,6 @@ function sanitize_search_string($value)
     return $value;
 }
 function header($value) {}
-function __esc($text, ...$arguments)
-{
-    return sprintf($text, ...$arguments);
-}
-function db_fetch_assoc($sql)
-{
-    return db_fetch_assoc_prepared($sql);
-}
-function get_filter_request_var($name)
-{
-    return get_request_var($name);
-}
-function get_nfilter_request_var($name)
-{
-    return get_request_var($name);
-}
-function cacti_count($value)
-{
-    return count($value);
-}
-function raise_message($id, $message = '', $level = 0)
-{
-    $GLOBALS['tree_node_access_log'][] = $message;
-}
-function api_tree_item_save(...$arguments)
-{
-    $GLOBALS['tree_node_access_placed'][] = array($arguments[1], $arguments[3], $arguments[5]);
-}
-
-/** The graphs.php form handler block that places the selected graphs on a tree. */
-function place_graphs(int $tree_id, int $branch): array
-{
-    $GLOBALS['tree_node_access_placed'] = array();
-    $GLOBALS['tree_node_access_request'] = array('drp_action' => 'tr_' . $tree_id, 'tree_id' => $tree_id, 'tree_item_id' => $branch);
-    $selected_items = array(100, 101);
-    $source = file_get_contents(dirname(__DIR__, 4) . '/graphs.php');
-    eval('namespace ' . __NAMESPACE__ . '; if (' . test_php_block_source($source, "preg_match('/^tr_([0-9]+)$/', get_request_var('drp_action'), \$matches))") . ';');
-
-    return $GLOBALS['tree_node_access_placed'];
-}
 
 /** Two trees: the user holds an exception for the first only, under a deny-all policy. */
 function seed(): void
@@ -248,7 +209,7 @@ function call(callable $operation): array
 }
 
 $previousGlobals = array();
-$fixtureKeys = array('tree_node_access_db', 'tree_node_access_log', 'tree_node_access_request', 'tree_node_access_placed', 'tree_node_access_denied_devices', 'tree_node_access_denied_graphs', 'graph_actions', '_SESSION');
+$fixtureKeys = array('tree_node_access_db', 'tree_node_access_log', 'tree_node_access_request', 'tree_node_access_denied_devices', 'tree_node_access_denied_graphs', '_SESSION');
 beforeEach(function () use (&$previousGlobals, $fixtureKeys): void {
     foreach ($fixtureKeys as $key) {
         $previousGlobals[$key] = array(array_key_exists($key, $GLOBALS), $GLOBALS[$key] ?? null);
@@ -322,19 +283,6 @@ test('node changes in an allowed tree still apply', function () {
     call(fn() => api_tree_delete_node(ALLOWED, 'tbranch:11'));
     expect(array_column(items(), null, 'id'))->not->toHaveKey(11)
         ->and(count(items()))->toBe(8);
-});
-
-test('graphs are placed only on a tree the user may access', function () {
-    expect(place_graphs(FORBIDDEN, 20))->toBe(array())
-        ->and(implode("\n", $GLOBALS['tree_node_access_log']))->toContain('not permitted')
-        ->and(place_graphs(ALLOWED, 10))->toBe(array(array(ALLOWED, 10, 100), array(ALLOWED, 10, 101)));
-});
-
-test('the graph action menu offers only trees the user may access', function () {
-    $GLOBALS['graph_actions'] = array();
-    add_tree_names_to_actions_array();
-
-    expect($GLOBALS['graph_actions'])->toBe(array('tr_1' => 'Place on a Tree (allowed)'));
 });
 
 test('moving a node in one tree leaves the root of another tree in place', function (string $node, string $parent, int $position) {

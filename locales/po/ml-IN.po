@@ -41,433 +41,6 @@ msgstr "ലൈസൻസ്"
 msgid "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
 msgstr "ഈ പ്രോഗ്രാം ഉപയോഗപ്രദമാകുമെന്ന പ്രതീക്ഷയോടെയാണ് വിതരണം ചെയ്യുന്നത്, എന്നാൽ ഒരു വാറന്റിയും ഇല്ലാതെ; വിപണനക്ഷമതയുടെയോ ഒരു പ്രത്യേക ആവശ്യത്തിനുള്ള അനുയോജ്യതയുടെയോ സൂചിത വാറന്റി പോലും ഇല്ല. കൂടുതൽ വിവരങ്ങൾക്ക് GNU ജനറൽ പബ്ലിക് ലൈസൻസ് കാണുക."
 
-#: aggregate_graphs.php
-msgid " [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr " [ ഇഷ്ടാനുസൃത ഗ്രാഫ് പട്ടിക പ്രയോഗിച്ചു - പുനഃസജ്ജമാക്കാൻ മായ്ക്കുക ]"
-
-#: aggregate_graphs.php graphs.php
-msgid "Add Graphs to Report"
-msgstr "റിപ്പോർട്ടിലേക്ക് ഗ്രാഫുകൾ ചേർക്കുക"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Graph %s"
-msgstr "അഗ്രഗേറ്റ് ഗ്രാഫ് %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph Accessed does not Exist"
-msgstr "ആക്സസ് ചെയ്ത അഗ്രഗേറ്റ് ഗ്രാഫ് നിലവിലില്ല"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph does not Exist"
-msgstr "അഗ്രഗേറ്റ് ഗ്രാഫ് നിലവിലില്ല"
-
-#: aggregate_graphs.php include/global_arrays.php
-msgid "Aggregate Graphs"
-msgstr "അഗ്രഗേറ്റ് ഗ്രാഫുകൾ"
-
-#: aggregate_graphs.php
-msgid "Aggregate Name:"
-msgstr "അഗ്രഗേറ്റ് പേര്:"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Preview %s"
-msgstr "അഗ്രഗേറ്റ് പ്രിവ്യൂ %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Preview Does Not Exist"
-msgstr "അഗ്രഗേറ്റ് പ്രിവ്യൂ നിലവിലില്ല"
-
-#: aggregate_graphs.php graphs.php
-msgid "Aggregate Template"
-msgstr "അഗ്രഗേറ്റ് ടെംപ്ലേറ്റ്"
-
-#: aggregate_graphs.php
-msgid "Aggregate Template:"
-msgstr "അഗ്രഗേറ്റ് ടെംപ്ലേറ്റ്:"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Graph regeneration could not be confirmed; review the settings before retrying."
-msgstr "അഗ്രഗേറ്റ് ഗ്രാഫ് പുനർനിർമ്മാണം പരാജയപ്പെട്ടു. ഗ്രാഫ് പുനർനിർമ്മാണം സ്ഥിരീകരിക്കാൻ കഴിഞ്ഞില്ല; വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് ക്രമീകരണങ്ങൾ പരിശോധിക്കുക."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Other graph settings may already have been saved; review them before retrying."
-msgstr "അഗ്രഗേറ്റ് ഗ്രാഫ് പുനർനിർമ്മാണം പരാജയപ്പെട്ടു. മറ്റ് ഗ്രാഫ് ക്രമീകരണങ്ങൾ ഇതിനകം സേവ് ചെയ്തിട്ടുണ്ടാകാം; വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് അവ പരിശോധിക്കുക."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
-msgstr "അഗ്രഗേറ്റ് ഗ്രാഫ് ക്രമീകരണങ്ങൾ സ്ഥിരീകരിക്കാൻ കഴിഞ്ഞില്ല. മറ്റ് ക്രമീകരണങ്ങൾ ഇതിനകം സേവ് ചെയ്തിട്ടുണ്ടാകാം; വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് അവ പരിശോധിക്കുക."
-
-#: aggregate_graphs.php
-msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
-msgstr "അഗ്രഗേറ്റ് ഇനങ്ങൾ സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല. മറ്റ് ഗ്രാഫ് ക്രമീകരണങ്ങൾ ഇതിനകം സേവ് ചെയ്തിട്ടുണ്ടാകാം; വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് അവ പരിശോധിക്കുക."
-
-#: aggregate_graphs.php graph_view.php graphs.php
-msgid "Align"
-msgstr "വിന്യാസം"
-
-#: aggregate_graphs.php graphs.php
-msgid "All Items"
-msgstr "എല്ലാ ഇനങ്ങളും"
-
-#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
-#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Any"
-msgstr "ഏതെങ്കിലും"
-
-#: aggregate_graphs.php
-msgid "Associate Graph(s)"
-msgstr "ഗ്രാഫ്(കൾ) ബന്ധപ്പെടുത്തുക"
-
-#: aggregate_graphs.php
-msgid "Associate with Aggregate"
-msgstr "അഗ്രഗേറ്റുമായി ബന്ധപ്പെടുത്തുക"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
-msgid "Cancel"
-msgstr "റദ്ദാക്കുക"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php user_domains.php
-msgid "Clear"
-msgstr "മായ്ക്കുക"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Clear Filters"
-msgstr "ഫിൽട്ടറുകൾ മായ്ക്കുക"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' and the following Aggregate Graph(s) will be migrated to use the Aggregate Template that you choose below."
-msgstr "'തുടരുക' ക്ലിക്ക് ചെയ്താൽ താഴെ കൊടുത്തിരിക്കുന്ന അഗ്രഗേറ്റ് ഗ്രാഫ്(കൾ) നിങ്ങൾ താഴെ തിരഞ്ഞെടുക്കുന്ന അഗ്രഗേറ്റ് ടെംപ്ലേറ്റ് ഉപയോഗിക്കാൻ മൈഗ്രേറ്റ് ചെയ്യപ്പെടും."
-
-#: aggregate_graphs.php graphs.php
-msgid "Click 'Continue' to add the selected Graphs to the Report below."
-msgstr "തിരഞ്ഞെടുത്ത ഗ്രാഫുകൾ താഴെയുള്ള റിപ്പോർട്ടിലേക്ക് ചേർക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to associate the following Graph(s) with the Aggregate Graph."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഗ്രാഫ്(കൾ) അഗ്രഗേറ്റ് ഗ്രാഫുമായി ബന്ധപ്പെടുത്താൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to combine the following Aggregate Graph(s) into a single Aggregate Graph."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന അഗ്രഗേറ്റ് ഗ്രാഫ്(കൾ) ഒരൊറ്റ അഗ്രഗേറ്റ് ഗ്രാഫായി സംയോജിപ്പിക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to convert the following Aggregate Graph(s) into a normal Graph."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന അഗ്രഗേറ്റ് ഗ്രാഫ്(കൾ) സാധാരണ ഗ്രാഫാക്കി മാറ്റാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന അഗ്രഗേറ്റ് ഗ്രാഫ്(കൾ) ഇല്ലാതാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to disassociate the following Graph(s) from the Aggregate."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഗ്രാഫ്(കൾ) അഗ്രഗേറ്റിൽ നിന്ന് വേർപെടുത്താൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന അഗ്രഗേറ്റ് ഗ്രാഫ്(കൾ) ട്രീ ശാഖയ്ക്ക് കീഴിൽ സ്ഥാപിക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Continue"
-msgstr "തുടരുക"
-
-#: aggregate_graphs.php
-msgid "Convert to Normal Graph"
-msgstr "സാധാരണ ഗ്രാഫിലേക്ക് മാറ്റുക"
-
-#: aggregate_graphs.php
-msgid "Convert to normal Graph(s)"
-msgstr "സാധാരണ ഗ്രാഫ്(കളാക്കി) മാറ്റുക"
-
-#: aggregate_graphs.php
-msgid "Create New Aggregate from Aggregates"
-msgstr "അഗ്രഗേറ്റുകളിൽ നിന്ന് പുതിയ അഗ്രഗേറ്റ് സൃഷ്ടിക്കുക"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Default"
-msgstr "സ്ഥിരസ്ഥിതി"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Delete"
-msgstr "ഇല്ലാതാക്കുക"
-
-#: aggregate_graphs.php graphs.php
-msgid "Delete Graph(s)"
-msgstr "ഗ്രാഫ്(കൾ) ഇല്ലാതാക്കുക"
-
-#: aggregate_graphs.php
-msgid "Destination Branch:"
-msgstr "ലക്ഷ്യ ശാഖ:"
-
-#: aggregate_graphs.php lib/html_reports.php
-msgid "Details"
-msgstr "വിശദാംശങ്ങൾ"
-
-#: aggregate_graphs.php
-msgid "Dis-Associate Graph(s)"
-msgstr "ഗ്രാഫ്(കളുടെ) ബന്ധം ഒഴിവാക്കുക"
-
-#: aggregate_graphs.php
-msgid "Disassociate with Aggregate"
-msgstr "അഗ്രഗേറ്റുമായുള്ള ബന്ധം ഒഴിവാക്കുക"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php
-msgid "Go"
-msgstr "പോകുക"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Graph Configuration"
-msgstr "ഗ്രാഫ് കോൺഫിഗറേഷൻ"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Title"
-msgstr "ഗ്രാഫ് ശീർഷകം"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graphs"
-msgstr "ഗ്രാഫുകൾ"
-
-#: aggregate_graphs.php
-msgid "Hide Item Details"
-msgstr "ഇന വിശദാംശങ്ങൾ മറയ്ക്കുക"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php user_admin.php user_group_admin.php
-msgid "ID"
-msgstr "ID"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, first create an Aggregate Template for the Graph Template '%s'."
-msgstr "താഴെയുള്ള അഗ്രഗേറ്റ് ഗ്രാഫുകൾ ടെംപ്ലേറ്റ് അധിഷ്ഠിത അഗ്രഗേറ്റിലേക്ക് മൈഗ്രേറ്റ് ചെയ്യുന്നതിന്, ആദ്യം ഗ്രാഫ് ടെംപ്ലേറ്റ് '%s'-നായി ഒരു അഗ്രഗേറ്റ് ടെംപ്ലേറ്റ് സൃഷ്ടിക്കുക."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
-msgstr "താഴെയുള്ള അഗ്രഗേറ്റ് ഗ്രാഫുകൾ ടെംപ്ലേറ്റ് അധിഷ്ഠിത അഗ്രഗേറ്റിലേക്ക് മൈഗ്രേറ്റ് ചെയ്യുന്നതിന്, അവ ഒരു ഗ്രാഫ് ടെംപ്ലേറ്റ് മാത്രമേ ഉപയോഗിക്കാവൂ.  ദയവായി 'മടങ്ങുക' അമർത്തി ഒരേ ഗ്രാഫ് ടെംപ്ലേറ്റ് ഉപയോഗിക്കുന്ന അഗ്രഗേറ്റ് ഗ്രാഫുകൾ മാത്രം തിരഞ്ഞെടുക്കുക."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to use an Aggregate Template, one must already exist.  Please press 'Return' and then first create your Aggregate Template before retrying."
-msgstr "താഴെയുള്ള അഗ്രഗേറ്റ് ഗ്രാഫുകൾ ഒരു അഗ്രഗേറ്റ് ടെംപ്ലേറ്റ് ഉപയോഗിക്കാൻ മൈഗ്രേറ്റ് ചെയ്യുന്നതിന്, ഒരെണ്ണം മുൻകൂട്ടി നിലവിലുണ്ടായിരിക്കണം.  ദയവായി 'മടങ്ങുക' അമർത്തി, വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് ആദ്യം നിങ്ങളുടെ അഗ്രഗേറ്റ് ടെംപ്ലേറ്റ് സൃഷ്ടിക്കുക."
-
-#: aggregate_graphs.php
-msgid "Included in Aggregate"
-msgstr "അഗ്രഗേറ്റിൽ ഉൾപ്പെടുത്തിയത്"
-
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php
-msgid "Items"
-msgstr "ഇനങ്ങൾ"
-
-#: aggregate_graphs.php
-msgid "Matching Graphs"
-msgstr "യോജിക്കുന്ന ഗ്രാഫുകൾ"
-
-#: aggregate_graphs.php
-msgid "Migrate Aggregate to use a Template"
-msgstr "ഒരു ടെംപ്ലേറ്റ് ഉപയോഗിക്കാൻ അഗ്രഗേറ്റ് മൈഗ്രേറ്റ് ചെയ്യുക"
-
-#: aggregate_graphs.php
-msgid "New Aggregate"
-msgstr "പുതിയ അഗ്രഗേറ്റ്"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
-msgid "No"
-msgstr "ഇല്ല"
-
-#: aggregate_graphs.php
-msgid "No Aggregate Graphs Found"
-msgstr "അഗ്രഗേറ്റ് ഗ്രാഫുകളൊന്നും കണ്ടെത്തിയില്ല"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php
-msgid "No Graphs Found"
-msgstr "ഗ്രാഫുകളൊന്നും കണ്ടെത്തിയില്ല"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php graph_templates_items.php graphs.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "ഒന്നുമില്ല"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "Not Checked"
-msgstr "പരിശോധിച്ചിട്ടില്ല"
-
-#: aggregate_graphs.php
-msgid "Part of Aggregate"
-msgstr "അഗ്രഗേറ്റിന്റെ ഭാഗം"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graph(s) on Tree"
-msgstr "ഗ്രാഫ്(കൾ) ട്രീയിൽ സ്ഥാപിക്കുക"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graphs on Report"
-msgstr "റിപ്പോർട്ടിൽ ഗ്രാഫുകൾ സ്ഥാപിക്കുക"
-
-#: aggregate_graphs.php graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "ഒരു ട്രീയിൽ സ്ഥാപിക്കുക (%s)"
-
-#: aggregate_graphs.php
-msgid "Please press 'Return' to continue."
-msgstr "തുടരാൻ ദയവായി 'മടങ്ങുക' അമർത്തുക."
-
-#: aggregate_graphs.php graphs.php
-msgid "Prefix Replacement Values"
-msgstr "പ്രിഫിക്സ് പകരം വയ്ക്കൽ മൂല്യങ്ങൾ"
-
-#: aggregate_graphs.php lib/html.php lib/html_reports.php
-msgid "Preview"
-msgstr "പ്രിവ്യൂ"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Command:"
-msgstr "RRDtool കമാൻഡ്:"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Says:"
-msgstr "RRDtool പറയുന്നത്:"
-
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
-msgid "Report Name"
-msgstr "റിപ്പോർട്ട് പേര്"
-
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php graphs.php
-#: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php templates/platform/permission_denied.html.twig
-msgid "Return"
-msgstr "മടങ്ങുക"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Search"
-msgstr "തിരയുക"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Set/Refresh Filters"
-msgstr "ഫിൽട്ടറുകൾ സജ്ജമാക്കുക/പുതുക്കുക"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-msgid "Show"
-msgstr "കാണിക്കുക"
-
-#: aggregate_graphs.php
-msgid "Show Item Details"
-msgstr "ഇന വിശദാംശങ്ങൾ കാണിക്കുക"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/spikekill.php
-msgid "Size"
-msgstr "വലുപ്പം"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Template"
-msgstr "ടെംപ്ലേറ്റ്"
-
-#: aggregate_graphs.php
-msgid "The Aggregate Template that this Aggregate Graph is based upon"
-msgstr "ഈ അഗ്രഗേറ്റ് ഗ്രാഫ് അടിസ്ഥാനമാക്കിയിരിക്കുന്ന അഗ്രഗേറ്റ് ടെംപ്ലേറ്റ്"
-
-#: aggregate_graphs.php
-msgid "The internal database identifier for this object"
-msgstr "ഈ ഒബ്ജക്റ്റിനുള്ള ആന്തരിക ഡാറ്റാബേസ് തിരിച്ചറിയൽ നമ്പർ"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs do not appear to have any matching Aggregate Templates."
-msgstr "തിരഞ്ഞെടുത്ത അഗ്രഗേറ്റ് ഗ്രാഫുകൾക്ക് യോജിച്ച അഗ്രഗേറ്റ് ടെംപ്ലേറ്റുകൾ ഉള്ളതായി കാണുന്നില്ല."
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs represent elements from more than one Graph Template."
-msgstr "തിരഞ്ഞെടുത്ത അഗ്രഗേറ്റ് ഗ്രാഫുകൾ ഒന്നിലധികം ഗ്രാഫ് ടെംപ്ലേറ്റുകളിലെ ഘടകങ്ങളെ പ്രതിനിധീകരിക്കുന്നു."
-
-#: aggregate_graphs.php
-msgid "The title for the Aggregate Graphs"
-msgstr "അഗ്രഗേറ്റ് ഗ്രാഫുകളുടെ ശീർഷകം"
-
-#: aggregate_graphs.php
-msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
-msgstr "തിരഞ്ഞെടുത്ത ലെഗസി അഗ്രഗേറ്റുകൾക്കായി നിലവിൽ അഗ്രഗേറ്റ് ടെംപ്ലേറ്റുകളൊന്നും നിർവചിച്ചിട്ടില്ല."
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/html_reports.php
-msgid "Timespan"
-msgstr "സമയപരിധി"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Total"
-msgstr "ആകെ"
-
-#: aggregate_graphs.php
-msgid "Turn Off Graph Debug Mode"
-msgstr "ഗ്രാഫ് ഡീബഗ് മോഡ് ഓഫാക്കുക"
-
-#: aggregate_graphs.php
-msgid "Turn On Graph Debug Mode"
-msgstr "ഗ്രാഫ് ഡീബഗ് മോഡ് ഓണാക്കുക"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Yes"
-msgstr "അതെ"
-
-#: aggregate_graphs.php graphs.php
-msgid "You currently have no reports defined."
-msgstr "നിലവിൽ നിങ്ങൾക്ക് റിപ്പോർട്ടുകളൊന്നും നിർവചിച്ചിട്ടില്ല."
-
-#: aggregate_graphs.php graphs.php
-msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
-msgstr "അഗ്രഗേറ്റ് ഗ്രാഫിലെ പ്രിഫിക്സിനായി നിങ്ങൾക്ക് ഈ പകരം വയ്ക്കൽ മൂല്യങ്ങൾ ഉപയോഗിക്കാം"
-
-#: aggregate_graphs.php data_sources.php lib/html_reports.php user_admin.php
-#, php-format
-msgid "[edit: %s]"
-msgstr "[എഡിറ്റ്: %s]"
-
 #: auth_changepassword.php
 #, php-format
 msgid "Cannot be reused for %d password changes"
@@ -511,11 +84,11 @@ msgstr "വലിയക്ഷരവും ചെറിയക്ഷരവും �
 msgid "New password"
 msgstr "പുതിയ പാസ്‌വേഡ്"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "പാസ്‌വേഡ് വളരെ ചെറുതാണ്"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "പാസ്‌വേഡ് സാധൂകരണം വിജയിച്ചു"
 
@@ -523,11 +96,11 @@ msgstr "പാസ്‌വേഡ് സാധൂകരണം വിജയിച�
 msgid "Password requirements include:"
 msgstr "പാസ്‌വേഡ് ആവശ്യകതകൾ ഇവയാണ്:"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "പാസ്‌വേഡുകൾ യോജിക്കുന്നു"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "പാസ്‌വേഡുകൾ യോജിക്കുന്നില്ല"
 
@@ -539,8 +112,14 @@ msgstr "ദയവായി നിങ്ങളുടെ നിലവിലെ പ
 msgid "Please enter your new Kadupul password."
 msgstr "ദയവായി നിങ്ങളുടെ പുതിയ Kadupul പാസ്‌വേഡ് നൽകുക."
 
-#: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
+#: auth_changepassword.php include/auth.php lib/api_aggregate.php
+#: lib/html_form.php lib/html_reports.php
+#: templates/platform/permission_denied.html.twig
+msgid "Return"
+msgstr "മടങ്ങുക"
+
+#: auth_changepassword.php lib/html_form.php lib/html_graph.php
+#: lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "സേവ് ചെയ്യുക"
 
@@ -558,7 +137,7 @@ msgstr "ഉപയോക്തൃനാമം"
 msgid "Version %s | %s"
 msgstr "പതിപ്പ് %s | %s"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "മുമ്പ് നൽകിയ പാസ്‌വേഡ് ഉപയോഗിക്കാൻ കഴിയില്ല!"
 
@@ -609,7 +188,7 @@ msgstr "എന്നെ സൈൻ ഇൻ ചെയ്ത നിലയിൽ ന�
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "ലോക്കൽ"
 
@@ -625,7 +204,7 @@ msgstr "Kadupul-ലേക്ക് ലോഗിൻ ചെയ്യുക"
 msgid "Password"
 msgstr "പാസ്‌വേഡ്"
 
-#: auth_login.php user_admin.php user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "റിയൽം"
 
@@ -645,228 +224,165 @@ msgstr "ഉപയോക്താവ് പ്രാമാണീകരിക്�
 msgid "You do not have access to any area of Kadupul.  Contact your administrator."
 msgstr "Kadupul-ന്റെ ഒരു ഭാഗത്തും നിങ്ങൾക്ക് ആക്സസ് ഇല്ല.  നിങ്ങളുടെ അഡ്മിനിസ്ട്രേറ്ററെ ബന്ധപ്പെടുക."
 
-#: auth_profile.php include/global_form.php
-msgid "A more descriptive name for this user, that can include spaces or special characters."
-msgstr "ഈ ഉപയോക്താവിനുള്ള കൂടുതൽ വിവരണാത്മകമായ പേര്, ഇതിൽ സ്പേസുകളോ പ്രത്യേക പ്രതീകങ്ങളോ ഉൾപ്പെടുത്താം."
-
-#: auth_profile.php
-msgid "All your login sessions have been cleared."
-msgstr "നിങ്ങളുടെ എല്ലാ ലോഗിൻ സെഷനുകളും മായ്ച്ചിരിക്കുന്നു."
-
-#: auth_profile.php
-msgid "An Email Address you can be reached at."
-msgstr "നിങ്ങളെ ബന്ധപ്പെടാൻ കഴിയുന്ന ഒരു ഇമെയിൽ വിലാസം."
-
-#: auth_profile.php
-msgid "Clear Private Data"
-msgstr "സ്വകാര്യ ഡാറ്റ മായ്ക്കുക"
-
-#: auth_profile.php
-msgid "Clear Private Data including Column sizing."
-msgstr "കോളം വലുപ്പം ഉൾപ്പെടെയുള്ള സ്വകാര്യ ഡാറ്റ മായ്ക്കുക."
-
-#: auth_profile.php
-msgid "Clear User Settings"
-msgstr "ഉപയോക്തൃ ക്രമീകരണങ്ങൾ മായ്ക്കുക"
-
-#: auth_profile.php
-msgid "Clear all your Login Session Tokens."
-msgstr "നിങ്ങളുടെ എല്ലാ ലോഗിൻ സെഷൻ ടോക്കണുകളും മായ്ക്കുക."
-
-#: auth_profile.php include/global_form.php
-msgid "Email Address"
-msgstr "ഇമെയിൽ വിലാസം"
-
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Full Name"
-msgstr "പൂർണ്ണ നാമം"
-
-#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
-#: user_group_admin.php
+#: bin/legacy-account-profile.php include/global_settings.php lib/html.php
 msgid "General"
 msgstr "പൊതുവായത്"
 
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "പട്ടിക കാഴ്ച"
 
-#: auth_profile.php
-msgid "Logout Everywhere"
-msgstr "എല്ലായിടത്തുനിന്നും ലോഗൗട്ട് ചെയ്യുക"
-
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
 msgstr "പ്രിവ്യൂ കാഴ്ച"
 
-#: auth_profile.php
-msgid "Private Data Cleared"
-msgstr "സ്വകാര്യ ഡാറ്റ മായ്ച്ചു"
-
-#: auth_profile.php
-msgid "Reset"
-msgstr "പുനഃസജ്ജമാക്കുക"
-
-#: auth_profile.php
-msgid "Return all User Settings to Default values."
-msgstr "എല്ലാ ഉപയോക്തൃ ക്രമീകരണങ്ങളും സ്ഥിര മൂല്യങ്ങളിലേക്ക് മടക്കുക."
-
-#: auth_profile.php include/global_form.php
-msgid "The login name for this user."
-msgstr "ഈ ഉപയോക്താവിനുള്ള ലോഗിൻ പേര്."
-
-#: auth_profile.php include/global_arrays.php include/global_settings.php
-#: lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php
+#: include/global_settings.php lib/html.php
 msgid "Tree View"
 msgstr "ട്രീ കാഴ്ച"
 
-#: auth_profile.php
-msgid "User Account Details"
-msgstr "ഉപയോക്തൃ അക്കൗണ്ട് വിശദാംശങ്ങൾ"
-
-#: auth_profile.php include/global_form.php user_admin.php
-msgid "User Name"
-msgstr "ഉപയോക്തൃനാമം"
-
-#: auth_profile.php
-msgid "User Sessions Cleared"
-msgstr "ഉപയോക്തൃ സെഷനുകൾ മായ്ച്ചു"
-
-#: auth_profile.php user_admin.php user_group_admin.php
-msgid "User Settings"
-msgstr "ഉപയോക്തൃ ക്രമീകരണങ്ങൾ"
-
-#: auth_profile.php
-msgid "Your Private Data has been cleared."
-msgstr "നിങ്ങളുടെ സ്വകാര്യ ഡാറ്റ മായ്ച്ചിരിക്കുന്നു."
-
-#: automation_graph_rules.php
-msgid "An attempt was made to perform a SQL injection in Graph automation"
-msgstr "ഗ്രാഫ് ഓട്ടോമേഷനിൽ SQL ഇൻജക്ഷൻ നടത്താൻ ശ്രമം നടന്നു"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Are You Sure?"
-msgstr "നിങ്ങൾക്ക് ഉറപ്പാണോ?"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Are you sure you want to delete the Rule '%s'?"
-msgstr "നിയമം '%s' ഇല്ലാതാക്കണമെന്ന് നിങ്ങൾക്ക് ഉറപ്പാണോ?"
+msgid "%d Minutes"
+msgstr "%d മിനിറ്റ്"
 
-#: automation_graph_rules.php graphs.php include/global_arrays.php
-#: include/global_form.php
-msgid "Data Query"
-msgstr "ഡാറ്റ ക്വറി"
-
-#: automation_graph_rules.php
-msgid "Device Selection Criteria"
-msgstr "ഉപകരണം തിരഞ്ഞെടുക്കാനുള്ള മാനദണ്ഡം"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Don't Show"
-msgstr "കാണിക്കരുത്"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Edit Rule Settings"
-msgstr "നിയമ ക്രമീകരണങ്ങൾ എഡിറ്റ് ചെയ്യുക"
-
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enabled"
-msgstr "പ്രവർത്തനക്ഷമമാക്കി"
-
-#: automation_graph_rules.php
-msgid "Graph Creation Criteria"
-msgstr "ഗ്രാഫ് സൃഷ്ടിക്കാനുള്ള മാനദണ്ഡം"
-
-#: automation_graph_rules.php include/global_form.php
-msgid "Graph Type"
-msgstr "ഗ്രാഫ് തരം"
-
-#: automation_graph_rules.php
-msgid "Matching Devices."
-msgstr "യോജിക്കുന്ന ഉപകരണങ്ങൾ."
-
-#: automation_graph_rules.php
-msgid "Matching Objects."
-msgstr "യോജിക്കുന്ന ഒബ്ജക്റ്റുകൾ."
-
-#: automation_graph_rules.php
-msgid "Rule Details."
-msgstr "നിയമ വിശദാംശങ്ങൾ."
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Rule Selection [edit: %s]"
-msgstr "നിയമ തിരഞ്ഞെടുപ്പ് [എഡിറ്റ്: %s]"
+msgid "%d Seconds"
+msgstr "%d സെക്കൻഡ്"
 
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Rule not found."
-msgstr "നിയമം കണ്ടെത്തിയില്ല."
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
+msgid "1 Minute"
+msgstr "1 മിനിറ്റ്"
 
-#: automation_graph_rules.php
-msgid "This Graph Rule form has expired. Open the rule again and use its current form."
-msgstr "ഈ ഗ്രാഫ് നിയമ ഫോമിന്റെ കാലാവധി കഴിഞ്ഞു. നിയമം വീണ്ടും തുറന്ന് അതിന്റെ നിലവിലെ ഫോം ഉപയോഗിക്കുക."
+#: bin/legacy-data-source-editor.php
+msgid "Damaged Data Source Name"
+msgstr "കേടായ ഡാറ്റ സോഴ്സ് പേര്"
 
-#: automation_tree_rules.php
-msgid "An attempt was made to perform a SQL injection in Tree automation"
-msgstr "ട്രീ ഓട്ടോമേഷനിൽ SQL ഇൻജക്ഷൻ നടത്താൻ ശ്രമം നടന്നു"
-
-#: automation_tree_rules.php
+#: bin/legacy-data-source-editor.php
 #, php-format
-msgid "Are you sure you want to DELETE the Rule '%s'?"
-msgstr "നിയമം '%s' ഇല്ലാതാക്കണമെന്ന് നിങ്ങൾക്ക് ഉറപ്പാണോ?"
+msgid "Data Sources [ %s ]"
+msgstr "ഡാറ്റ സോഴ്സുകൾ [ %s ]"
 
-#: automation_tree_rules.php
-msgid "Created Trees"
-msgstr "സൃഷ്ടിച്ച ട്രീകൾ"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ All Devices ]"
+msgstr "ഡാറ്റ സോഴ്സുകൾ [ എല്ലാ ഉപകരണങ്ങളും ]"
 
-#: automation_tree_rules.php
-msgid "Eligible Objects"
-msgstr "അർഹമായ ഒബ്ജക്റ്റുകൾ"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ Non Device Based ]"
+msgstr "ഡാറ്റ സോഴ്സുകൾ [ ഉപകരണ അധിഷ്ഠിതമല്ലാത്തവ ]"
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Graph Grouping Style"
-msgstr "ഗ്രാഫ് ഗ്രൂപ്പിംഗ് ശൈലി"
+#: bin/legacy-data-source-editor.php
+msgid "Delete Graph Items referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php
-msgid "Invalid Field Name specified for Tree Rule Item."
-msgstr "ട്രീ നിയമ ഇനത്തിന് അസാധുവായ ഫീൽഡ് നാമം നൽകിയിരിക്കുന്നു."
+#: bin/legacy-data-source-editor.php
+msgid "Delete all Graphs referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Leaf Item Type"
-msgstr "ലീഫ് ഇനത്തിന്റെ തരം"
+#: bin/legacy-data-source-editor.php include/global_form.php
+msgid "External"
+msgstr "ബാഹ്യം"
 
-#: automation_tree_rules.php
-msgid "Object Selection Criteria"
-msgstr "ഒബ്ജക്റ്റ് തിരഞ്ഞെടുക്കാനുള്ള മാനദണ്ഡം"
+#: bin/legacy-data-source-editor.php
+msgid "Leave dependent Graphs untouched."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Optional: Sub-Tree Item"
-msgstr "ഓപ്ഷണൽ: സബ്-ട്രീ ഇനം"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "ഒന്നുമില്ല"
 
-#: automation_tree_rules.php
-msgid "This Tree Rule form has expired. Open the rule again and use its current form."
-msgstr "ഈ ട്രീ നിയമ ഫോമിന്റെ കാലാവധി കഴിഞ്ഞു. നിയമം വീണ്ടും തുറന്ന് അതിന്റെ നിലവിലെ ഫോം ഉപയോഗിക്കുക."
-
-#: automation_tree_rules.php include/global_arrays.php include/global_form.php
-msgid "Tree"
-msgstr "ട്രീ"
-
-#: automation_tree_rules.php
-msgid "Tree Creation Criteria"
-msgstr "ട്രീ സൃഷ്ടിക്കാനുള്ള മാനദണ്ഡം"
-
-#: automation_tree_rules.php
-#, php-format
-msgid "Tree Rule Selection [edit: %s]"
-msgstr "ട്രീ നിയമ തിരഞ്ഞെടുപ്പ് [എഡിറ്റ്: %s]"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
+msgid "Not Selected"
+msgstr "തിരഞ്ഞെടുത്തിട്ടില്ല"
 
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "ഉപകരണ ഓട്ടോമേഷൻ ഇന്റർഫേസ് വഴി സ്വമേധയാ ചേർത്തത്."
+
+#: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php
+msgid "All"
+msgstr "എല്ലാം"
+
+#: bin/legacy-graph-create.php include/global_settings.php
+msgid "Graph Template Based"
+msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റ് അധിഷ്ഠിതം"
+
+#: bin/legacy-graph-create.php
+msgid "New Graphs for None Host Type"
+msgstr "ഹോസ്റ്റ് തരം ഇല്ലാത്തവയ്ക്കുള്ള പുതിയ ഗ്രാഫുകൾ"
+
+#: bin/legacy-graph-create.php
+#, php-format
+msgid "New Graphs for [ %s ] (%s %s)"
+msgstr "[ %s ] (%s %s)-നുള്ള പുതിയ ഗ്രാഫുകൾ"
+
+#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
+#: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
+msgid "Any"
+msgstr "ഏതെങ്കിലും"
+
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "കേടായ ഗ്രാഫ്"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php
+msgid "Data Query"
+msgstr "ഡാറ്റ ക്വറി"
+
+#: bin/legacy-graph-editor.php
+msgid "Delete Data Sources referenced only by these Graphs."
+msgstr ""
+
+#: bin/legacy-graph-editor.php
+#, php-format
+msgid "Graph Management [ %s ]"
+msgstr "ഗ്രാഫ് മാനേജ്മെന്റ് [ %s ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ All Devices ]"
+msgstr "ഗ്രാഫ് മാനേജ്മെന്റ് [ എല്ലാ ഉപകരണങ്ങളും ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
+msgstr "ഗ്രാഫ് മാനേജ്മെന്റ് [ ഇഷ്ടാനുസൃത ഗ്രാഫ് പട്ടിക പ്രയോഗിച്ചു - പുനഃസജ്ജമാക്കാൻ മായ്ക്കുക ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Non Device Based ]"
+msgstr "ഗ്രാഫ് മാനേജ്മെന്റ് [ ഉപകരണ അധിഷ്ഠിതമല്ലാത്തവ ]"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php
+msgid "Graph Template"
+msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റ്"
+
+#: bin/legacy-graph-editor.php
+msgid "Leave referenced Data Sources untouched."
+msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "കണ്ടെത്തിയില്ല"
+
+#: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
+#: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
+msgid "Not Templated"
+msgstr "ടെംപ്ലേറ്റ് ചെയ്തിട്ടില്ല"
+
+#: bin/legacy-graph-editor.php
+msgid "[Root]"
+msgstr ""
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -1027,6 +543,57 @@ msgstr "Kadupul-ൽ ഒന്നിലധികം ഡാറ്റ കളക്�
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "നിങ്ങൾ Kadupul-ൽ നിന്ന് ഡാറ്റ സോഴ്സുകൾ ഇല്ലാതാക്കുമ്പോൾ, അനുബന്ധ RRDfiles സ്വയമേവ നീക്കം ചെയ്യപ്പെടുന്നില്ല.  ഈ പഴയ ഫയലുകൾ നീക്കം ചെയ്യുന്നത് എളുപ്പമാക്കാൻ ഈ യൂട്ടിലിറ്റി ഉപയോഗിക്കുക."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "താഴെയുള്ള കൺസോൾ"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "കൺസോൾ"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "ബാഹ്യ ലിങ്ക് അനുമതികൾ"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "ബാഹ്യ ലിങ്കുകൾ"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "അനുവദിച്ചു"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "അംഗം"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "നിയന്ത്രിച്ചു"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "മുകളിലെ കൺസോൾ"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "മുകളിലെ ടാബ്"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "അജ്ഞാതം"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1319,531 +886,6 @@ msgstr "വൈറ്റ് ലിസ്റ്റ് പരിശോധന പര
 msgid "White List Verification Succeeded."
 msgstr "വൈറ്റ് ലിസ്റ്റ് പരിശോധന വിജയിച്ചു."
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d മിനിറ്റ്"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d സെക്കൻഡ്"
-
-#: data_sources.php
-msgid "(From Data Template)"
-msgstr "(ഡാറ്റ ടെംപ്ലേറ്റിൽ നിന്ന്)"
-
-#: data_sources.php
-#, php-format
-msgid "(From Device: %s)"
-msgstr "(ഉപകരണത്തിൽ നിന്ന്: %s)"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-msgid "1 Minute"
-msgstr "1 മിനിറ്റ്"
-
-#: data_sources.php data_templates.php
-msgid "Active"
-msgstr "സജീവം"
-
-#: data_sources.php include/global_arrays.php
-msgid "Aggregates"
-msgstr "അഗ്രഗേറ്റുകൾ"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php
-msgid "All"
-msgstr "എല്ലാം"
-
-#: data_sources.php
-msgid "Bad Indexes"
-msgstr "മോശം ഇൻഡെക്സുകൾ"
-
-#: data_sources.php graphs.php
-msgid "Change Device"
-msgstr "ഉപകരണം മാറ്റുക"
-
-#: data_sources.php
-msgid "Choose a new Device for this Data Source and click 'Continue'."
-msgid_plural "Choose a new Device for these Data Sources and click 'Continue'"
-msgstr[0] "ഈ ഡാറ്റ സോഴ്സിനായി ഒരു പുതിയ ഉപകരണം തിരഞ്ഞെടുത്ത് 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-msgstr[1] "ഈ ഡാറ്റ സോഴ്സുകൾക്കായി ഒരു പുതിയ ഉപകരണം തിരഞ്ഞെടുത്ത് 'തുടരുക' ക്ലിക്ക് ചെയ്യുക"
-
-#: data_sources.php
-msgid "Choose the Device that this Data Source belongs to."
-msgstr "ഈ ഡാറ്റ സോഴ്സ് ഉൾപ്പെടുന്ന ഉപകരണം തിരഞ്ഞെടുക്കുക."
-
-#: data_sources.php
-msgid "Click 'Continue' to delete the following Data Source"
-msgid_plural "Click 'Continue' to delete the following Data Sources"
-msgstr[0] "താഴെ കൊടുത്തിരിക്കുന്ന ഡാറ്റ സോഴ്സ് ഇല്ലാതാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക"
-msgstr[1] "താഴെ കൊടുത്തിരിക്കുന്ന ഡാറ്റ സോഴ്സുകൾ ഇല്ലാതാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക"
-
-#: data_sources.php
-msgid "Click 'Continue' to disable the following Data Source."
-msgid_plural "Click 'Continue' to disable all following Data Sources."
-msgstr[0] "താഴെ കൊടുത്തിരിക്കുന്ന ഡാറ്റ സോഴ്സ് പ്രവർത്തനരഹിതമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-msgstr[1] "താഴെ കൊടുത്തിരിക്കുന്ന എല്ലാ ഡാറ്റ സോഴ്സുകളും പ്രവർത്തനരഹിതമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: data_sources.php
-msgid "Click 'Continue' to enable the following Data Source."
-msgid_plural "Click 'Continue' to enable all following Data Sources."
-msgstr[0] "താഴെ കൊടുത്തിരിക്കുന്ന ഡാറ്റ സോഴ്സ് പ്രവർത്തനക്ഷമമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-msgstr[1] "താഴെ കൊടുത്തിരിക്കുന്ന എല്ലാ ഡാറ്റ സോഴ്സുകളും പ്രവർത്തനക്ഷമമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: data_sources.php
-msgid "Click 'Continue' to re-apply the suggested name to the following Data Source."
-msgid_plural "Click 'Continue' to re-apply the suggested names to all following Data Sources."
-msgstr[0] "താഴെ കൊടുത്തിരിക്കുന്ന ഡാറ്റ സോഴ്സിൽ നിർദ്ദേശിച്ച പേര് വീണ്ടും പ്രയോഗിക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-msgstr[1] "താഴെ കൊടുത്തിരിക്കുന്ന എല്ലാ ഡാറ്റ സോഴ്സുകളിലും നിർദ്ദേശിച്ച പേരുകൾ വീണ്ടും പ്രയോഗിക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: data_sources.php
-msgid "Custom Data"
-msgstr "ഇഷ്ടാനുസൃത ഡാറ്റ"
-
-#: data_sources.php data_templates.php
-#, php-format
-msgid "Custom Data [data input: %s]"
-msgstr "ഇഷ്ടാനുസൃത ഡാറ്റ [ഡാറ്റ ഇൻപുട്ട്: %s]"
-
-#: data_sources.php
-msgid "Damaged Data Source Name"
-msgstr "കേടായ ഡാറ്റ സോഴ്സ് പേര്"
-
-#: data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "ഡാറ്റ സോഴ്സ്"
-
-#: data_sources.php
-msgid "Data Source Debug"
-msgstr "ഡാറ്റ സോഴ്സ് ഡീബഗ്"
-
-#: data_sources.php
-msgid "Data Source Fields"
-msgstr "ഡാറ്റ സോഴ്സ് ഫീൽഡുകൾ"
-
-#: data_sources.php
-#, php-format
-msgid "Data Source Item %s"
-msgstr "ഡാറ്റ സോഴ്സ് ഇനം %s"
-
-#: data_sources.php
-msgid "Data Source Item Fields"
-msgstr "ഡാറ്റ സോഴ്സ് ഇന ഫീൽഡുകൾ"
-
-#: data_sources.php
-msgid "Data Source Name"
-msgstr "ഡാറ്റ സോഴ്സ് പേര്"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php
-msgid "Data Sources"
-msgstr "ഡാറ്റ സോഴ്സുകൾ"
-
-#: data_sources.php
-#, php-format
-msgid "Data Sources [ %s ]"
-msgstr "ഡാറ്റ സോഴ്സുകൾ [ %s ]"
-
-#: data_sources.php
-msgid "Data Sources [ All Devices ]"
-msgstr "ഡാറ്റ സോഴ്സുകൾ [ എല്ലാ ഉപകരണങ്ങളും ]"
-
-#: data_sources.php
-msgid "Data Sources [ Non Device Based ]"
-msgstr "ഡാറ്റ സോഴ്സുകൾ [ ഉപകരണ അധിഷ്ഠിതമല്ലാത്തവ ]"
-
-#: data_sources.php
-#, php-format
-msgid "Data Template Selection [edit: %s]"
-msgstr "ഡാറ്റ ടെംപ്ലേറ്റ് തിരഞ്ഞെടുപ്പ് [എഡിറ്റ്: %s]"
-
-#: data_sources.php
-msgid "Data Template Selection [new]"
-msgstr "ഡാറ്റ ടെംപ്ലേറ്റ് തിരഞ്ഞെടുപ്പ് [പുതിയത്]"
-
-#: data_sources.php data_templates.php
-msgid "Deletable"
-msgstr "ഇല്ലാതാക്കാവുന്നത്"
-
-#: data_sources.php
-msgid "Delete Data Source"
-msgid_plural "Delete Data Sources"
-msgstr[0] "ഡാറ്റ സോഴ്സ് ഇല്ലാതാക്കുക"
-msgstr[1] "ഡാറ്റ സോഴ്സുകൾ ഇല്ലാതാക്കുക"
-
-#: data_sources.php
-msgid "Delete all <strong>Graph Items</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graph Items</strong> that reference these Data Sources."
-msgstr[0] "ഈ ഡാറ്റ സോഴ്സിനെ റഫർ ചെയ്യുന്ന എല്ലാ <strong>ഗ്രാഫ് ഇനങ്ങളും</strong> ഇല്ലാതാക്കുക."
-msgstr[1] "ഈ ഡാറ്റ സോഴ്സുകളെ റഫർ ചെയ്യുന്ന എല്ലാ <strong>ഗ്രാഫ് ഇനങ്ങളും</strong> ഇല്ലാതാക്കുക."
-
-#: data_sources.php
-msgid "Delete all <strong>Graphs</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sources."
-msgstr[0] "ഈ ഡാറ്റ സോഴ്സിനെ റഫർ ചെയ്യുന്ന എല്ലാ <strong>ഗ്രാഫുകളും</strong> ഇല്ലാതാക്കുക."
-msgstr[1] "ഈ ഡാറ്റ സോഴ്സുകളെ റഫർ ചെയ്യുന്ന എല്ലാ <strong>ഗ്രാഫുകളും</strong> ഇല്ലാതാക്കുക."
-
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-msgid "Device"
-msgstr "ഉപകരണം"
-
-#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "പ്രവർത്തനരഹിതമാക്കുക"
-
-#: data_sources.php
-msgid "Disable Data Source"
-msgid_plural "Disable Data Sources"
-msgstr[0] "ഡാറ്റ സോഴ്സ് പ്രവർത്തനരഹിതമാക്കുക"
-msgstr[1] "ഡാറ്റ സോഴ്സുകൾ പ്രവർത്തനരഹിതമാക്കുക"
-
-#: data_sources.php
-msgid "Disable Data Source."
-msgstr "ഡാറ്റ സോഴ്സ് പ്രവർത്തനരഹിതമാക്കുക."
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disabled"
-msgstr "പ്രവർത്തനരഹിതം"
-
-#: data_sources.php
-msgid "Edit Data Template."
-msgstr "ഡാറ്റ ടെംപ്ലേറ്റ് എഡിറ്റ് ചെയ്യുക."
-
-#: data_sources.php graphs.php
-msgid "Edit Device."
-msgstr "ഉപകരണം എഡിറ്റ് ചെയ്യുക."
-
-#: data_sources.php
-#, php-format
-msgid "Edit Graph: '%s'."
-msgstr "ഗ്രാഫ് എഡിറ്റ് ചെയ്യുക: '%s'."
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "പ്രവർത്തനക്ഷമമാക്കുക"
-
-#: data_sources.php
-msgid "Enable Data Source"
-msgid_plural "Enable Data Sources"
-msgstr[0] "ഡാറ്റ സോഴ്സ് പ്രവർത്തനക്ഷമമാക്കുക"
-msgstr[1] "ഡാറ്റ സോഴ്സുകൾ പ്രവർത്തനക്ഷമമാക്കുക"
-
-#: data_sources.php
-msgid "Enable Data Source."
-msgstr "ഡാറ്റ സോഴ്സ് പ്രവർത്തനക്ഷമമാക്കുക."
-
-#: data_sources.php data_templates.php include/global_form.php
-msgid "External"
-msgstr "ബാഹ്യം"
-
-#: data_sources.php
-msgid "If this Data Source is no longer in use by Graphs, it can be Deleted."
-msgstr "ഈ ഡാറ്റ സോഴ്സ് ഇനി ഗ്രാഫുകൾ ഉപയോഗിക്കുന്നില്ലെങ്കിൽ, ഇത് ഇല്ലാതാക്കാം."
-
-#: data_sources.php
-msgid "Leave the <strong>Graph</strong> untouched."
-msgid_plural "Leave all <strong>Graphs</strong> untouched."
-msgstr[0] "<strong>ഗ്രാഫിൽ</strong> മാറ്റം വരുത്താതെ വിടുക."
-msgstr[1] "എല്ലാ <strong>ഗ്രാഫുകളിലും</strong> മാറ്റം വരുത്താതെ വിടുക."
-
-#: data_sources.php data_templates.php lib/import.php
-msgid "New"
-msgstr "പുതിയത്"
-
-#: data_sources.php
-msgid "New Device:"
-msgstr "പുതിയ ഉപകരണം:"
-
-#: data_sources.php
-msgid "No Aggregates"
-msgstr "അഗ്രഗേറ്റുകളില്ല"
-
-#: data_sources.php
-msgid "No Data Sources Found"
-msgstr "ഡാറ്റ സോഴ്സുകളൊന്നും കണ്ടെത്തിയില്ല"
-
-#: data_sources.php
-msgid "No Graphs"
-msgstr "ഗ്രാഫുകളില്ല"
-
-#: data_sources.php data_templates.php
-msgid "No Input Fields for the Selected Data Input Source"
-msgstr "തിരഞ്ഞെടുത്ത ഡാറ്റ ഇൻപുട്ട് സോഴ്സിന് ഇൻപുട്ട് ഫീൽഡുകളൊന്നുമില്ല"
-
-#: data_sources.php graphs.php
-msgid "Note that this query may take some time to run."
-msgstr "ഈ ക്വറി പ്രവർത്തിക്കാൻ കുറച്ച് സമയമെടുത്തേക്കാം എന്നത് ശ്രദ്ധിക്കുക."
-
-#: data_sources.php
-msgid "Nothing Entered"
-msgstr "ഒന്നും നൽകിയിട്ടില്ല"
-
-#: data_sources.php graphs.php
-msgid "Orphaned"
-msgstr "അനാഥമായവ"
-
-#: data_sources.php include/global_settings.php
-msgid "Poller Interval"
-msgstr "പോളർ ഇടവേള"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "പ്രൊഫൈൽ"
-
-#: data_sources.php
-msgid "RRDtool Tune Info"
-msgstr "RRDtool ട്യൂൺ വിവരം"
-
-#: data_sources.php graphs.php
-msgid "Reapply Suggested Names"
-msgstr "നിർദ്ദേശിച്ച പേരുകൾ വീണ്ടും പ്രയോഗിക്കുക"
-
-#: data_sources.php
-msgid "Reapply Suggested Naming to Data Source"
-msgid_plural "Reapply Suggested Naming to Data Sources"
-msgstr[0] "ഡാറ്റ സോഴ്സിൽ നിർദ്ദേശിച്ച പേരിടൽ വീണ്ടും പ്രയോഗിക്കുക"
-msgstr[1] "ഡാറ്റ സോഴ്സുകളിൽ നിർദ്ദേശിച്ച പേരിടൽ വീണ്ടും പ്രയോഗിക്കുക"
-
-#: data_sources.php
-msgid "Selected Data Template"
-msgstr "തിരഞ്ഞെടുത്ത ഡാറ്റ ടെംപ്ലേറ്റ്"
-
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-msgid "Status"
-msgstr "നില"
-
-#: data_sources.php
-msgid "Supplemental Data Template Data"
-msgstr "അനുബന്ധ ഡാറ്റ ടെംപ്ലേറ്റ് ഡാറ്റ"
-
-#: data_sources.php user_admin.php user_group_admin.php
-msgid "Template Name"
-msgstr "ടെംപ്ലേറ്റ് പേര്"
-
-#: data_sources.php
-msgid "The Data Template that this Data Source was based upon."
-msgstr "ഈ ഡാറ്റ സോഴ്സ് അടിസ്ഥാനമാക്കിയിരിക്കുന്ന ഡാറ്റ ടെംപ്ലേറ്റ്."
-
-#: data_sources.php
-msgid "The following graph is using these data sources:"
-msgid_plural "The following graphs are using these data sources:"
-msgstr[0] "താഴെ കൊടുത്തിരിക്കുന്ന ഗ്രാഫ് ഈ ഡാറ്റ സോഴ്സുകൾ ഉപയോഗിക്കുന്നു:"
-msgstr[1] "താഴെ കൊടുത്തിരിക്കുന്ന ഗ്രാഫുകൾ ഈ ഡാറ്റ സോഴ്സുകൾ ഉപയോഗിക്കുന്നു:"
-
-#: data_sources.php
-msgid "The frequency that data is collected for this Data Source."
-msgstr "ഈ ഡാറ്റ സോഴ്സിനായി ഡാറ്റ ശേഖരിക്കുന്ന ആവൃത്തി."
-
-#: data_sources.php
-msgid "The internal database ID for this Data Source. Useful when performing automation or debugging."
-msgstr "ഈ ഡാറ്റ സോഴ്സിനുള്ള ആന്തരിക ഡാറ്റാബേസ് ID. ഓട്ടോമേഷനോ ഡീബഗ്ഗിംഗോ നടത്തുമ്പോൾ ഉപയോഗപ്രദം."
-
-#: data_sources.php
-msgid "The name given to this data template.  Please note that you may only change Graph Templates to a 100%$ compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "ഈ ഡാറ്റ ടെംപ്ലേറ്റിന് നൽകിയ പേര്.  ഗ്രാഫ് ടെംപ്ലേറ്റുകൾ 100%$ പൊരുത്തമുള്ള ഒരു ഗ്രാഫ് ടെംപ്ലേറ്റിലേക്ക് മാത്രമേ മാറ്റാൻ കഴിയൂ എന്നത് ശ്രദ്ധിക്കുക, അതായത് അതിൽ ഒരേപോലുള്ള ഡാറ്റ സോഴ്സുകൾ ഉൾപ്പെടുന്നു."
-
-#: data_sources.php
-msgid "The name of this Data Source. Generally programmatically generated from the Data Template definition."
-msgstr "ഈ ഡാറ്റ സോഴ്സിന്റെ പേര്. സാധാരണയായി ഡാറ്റ ടെംപ്ലേറ്റ് നിർവചനത്തിൽ നിന്ന് പ്രോഗ്രാമാറ്റിക്കായി സൃഷ്ടിക്കപ്പെടുന്നു."
-
-#: data_sources.php
-msgid "The number of Graphs and Aggregate Graphs that are using the Data Source."
-msgstr "ഈ ഡാറ്റ സോഴ്സ് ഉപയോഗിക്കുന്ന ഗ്രാഫുകളുടെയും അഗ്രഗേറ്റ് ഗ്രാഫുകളുടെയും എണ്ണം."
-
-#: data_sources.php
-msgid "Turn Off Data Source Debug Mode."
-msgstr "ഡാറ്റ സോഴ്സ് ഡീബഗ് മോഡ് ഓഫാക്കുക."
-
-#: data_sources.php
-msgid "Turn Off Data Source Info Mode."
-msgstr "ഡാറ്റ സോഴ്സ് ഇൻഫോ മോഡ് ഓഫാക്കുക."
-
-#: data_sources.php
-msgid "Turn On Data Source Debug Mode."
-msgstr "ഡാറ്റ സോഴ്സ് ഡീബഗ് മോഡ് ഓണാക്കുക."
-
-#: data_sources.php
-msgid "Turn On Data Source Info Mode."
-msgstr "ഡാറ്റ സോഴ്സ് ഇൻഫോ മോഡ് ഓണാക്കുക."
-
-#: data_sources.php
-msgid "Whether or not data will be collected for this Data Source. Controlled at the Data Template level."
-msgstr "ഈ ഡാറ്റ സോഴ്സിനായി ഡാറ്റ ശേഖരിക്കുമോ ഇല്ലയോ എന്നത്. ഡാറ്റ ടെംപ്ലേറ്റ് തലത്തിൽ നിയന്ത്രിക്കപ്പെടുന്നു."
-
-#: data_templates.php
-msgid "After you uncheck this checkbox and then Save the Data Template, any existing Data Sources based on this Data Template will lose their Custom Data.  This can result in broken Data Collection and Graphs"
-msgstr "ഈ ചെക്ക്ബോക്സ് അൺചെക്ക് ചെയ്ത് ഡാറ്റ ടെംപ്ലേറ്റ് സേവ് ചെയ്താൽ, ഈ ഡാറ്റ ടെംപ്ലേറ്റ് അടിസ്ഥാനമാക്കിയുള്ള നിലവിലുള്ള ഡാറ്റ സോഴ്സുകൾക്ക് അവയുടെ ഇഷ്ടാനുസൃത ഡാറ്റ നഷ്ടപ്പെടും.  ഇത് ഡാറ്റ ശേഖരണവും ഗ്രാഫുകളും തകരാറിലാകാൻ കാരണമായേക്കാം"
-
-#: data_templates.php
-msgid "Change Data Source Profile"
-msgstr "ഡാറ്റ സോഴ്സ് പ്രൊഫൈൽ മാറ്റുക"
-
-#: data_templates.php
-msgid "Change Profile"
-msgstr "പ്രൊഫൈൽ മാറ്റുക"
-
-#: data_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Data Source creation."
-msgstr "ഡാറ്റ സോഴ്സ് സൃഷ്ടിക്കുമ്പോൾ വലതുവശത്തെ മൂല്യം മറികടക്കാൻ ഉപയോക്താവിനെ അനുവദിക്കണമെങ്കിൽ ഈ ചെക്ക്ബോക്സ് ചെക്ക് ചെയ്യുക."
-
-#: data_templates.php
-msgid "Click 'Continue' to change the default Data Source Profile for the following Data Template(s)."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഡാറ്റ ടെംപ്ലേറ്റ്(കൾ)ക്കായുള്ള സ്ഥിര ഡാറ്റ സോഴ്സ് പ്രൊഫൈൽ മാറ്റാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: data_templates.php
-msgid "Click 'Continue' to delete the following Data Template(s).  Any data sources attached to these templates will become individual Data Source(s) and all Templating benefits will be removed."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഡാറ്റ ടെംപ്ലേറ്റ്(കൾ) ഇല്ലാതാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക.  ഈ ടെംപ്ലേറ്റുകളുമായി ബന്ധിപ്പിച്ചിട്ടുള്ള ഡാറ്റ സോഴ്സുകൾ വ്യക്തിഗത ഡാറ്റ സോഴ്സ്(കൾ) ആയി മാറുകയും എല്ലാ ടെംപ്ലേറ്റിംഗ് ആനുകൂല്യങ്ങളും നീക്കം ചെയ്യപ്പെടുകയും ചെയ്യും."
-
-#: data_templates.php
-msgid "Click 'Continue' to duplicate the following Data Template(s). You can optionally change the title format for the new Data Template(s)."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഡാറ്റ ടെംപ്ലേറ്റ്(കൾ) ഡ്യൂപ്ലിക്കേറ്റ് ചെയ്യാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക. പുതിയ ഡാറ്റ ടെംപ്ലേറ്റ്(കൾ)ക്കായുള്ള ശീർഷക ഫോർമാറ്റ് നിങ്ങൾക്ക് ഓപ്ഷണലായി മാറ്റാം."
-
-#: data_templates.php
-msgid "Custom Data Warning Message"
-msgstr "ഇഷ്ടാനുസൃത ഡാറ്റ മുന്നറിയിപ്പ് സന്ദേശം"
-
-#: data_templates.php
-#, php-format
-msgid "Data Source Item [%s]"
-msgstr "ഡാറ്റ സോഴ്സ് ഇനം [%s]"
-
-#: data_templates.php
-msgid "Data Sources Using"
-msgstr "ഉപയോഗിക്കുന്ന ഡാറ്റ സോഴ്സുകൾ"
-
-#: data_templates.php
-msgid "Data Sources based on Inactive Data Templates will not be updated when the poller runs."
-msgstr "പ്രവർത്തനരഹിത ഡാറ്റ ടെംപ്ലേറ്റുകളെ അടിസ്ഥാനമാക്കിയുള്ള ഡാറ്റ സോഴ്സുകൾ പോളർ പ്രവർത്തിക്കുമ്പോൾ പുതുക്കപ്പെടില്ല."
-
-#: data_templates.php
-msgid "Data Template Name"
-msgstr "ഡാറ്റ ടെംപ്ലേറ്റ് പേര്"
-
-#: data_templates.php include/global_arrays.php
-msgid "Data Templates"
-msgstr "ഡാറ്റ ടെംപ്ലേറ്റുകൾ"
-
-#: data_templates.php
-#, php-format
-msgid "Data Templates [edit: %s]"
-msgstr "ഡാറ്റ ടെംപ്ലേറ്റുകൾ [എഡിറ്റ്: %s]"
-
-#: data_templates.php
-msgid "Data Templates [new]"
-msgstr "ഡാറ്റ ടെംപ്ലേറ്റുകൾ [പുതിയത്]"
-
-#: data_templates.php
-msgid "Data Templates in use cannot be modified"
-msgstr "ഉപയോഗത്തിലുള്ള ഡാറ്റ ടെംപ്ലേറ്റുകൾ പരിഷ്കരിക്കാൻ കഴിയില്ല"
-
-#: data_templates.php
-msgid "Data Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Data Source."
-msgstr "ഉപയോഗത്തിലുള്ള ഡാറ്റ ടെംപ്ലേറ്റുകൾ ഇല്ലാതാക്കാൻ കഴിയില്ല.  ഒരു ഡാറ്റ സോഴ്സ് റഫർ ചെയ്യുന്നതാണ് ഉപയോഗത്തിലുള്ളത് എന്ന് നിർവചിക്കുന്നത്."
-
-#: data_templates.php
-msgid "Delete Data Template(s)"
-msgstr "ഡാറ്റ ടെംപ്ലേറ്റ്(കൾ) ഇല്ലാതാക്കുക"
-
-#: data_templates.php graphs.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "ഡ്യൂപ്ലിക്കേറ്റ്"
-
-#: data_templates.php
-msgid "Duplicate Data Template(s)"
-msgstr "ഡാറ്റ ടെംപ്ലേറ്റ്(കൾ) ഡ്യൂപ്ലിക്കേറ്റ് ചെയ്യുക"
-
-#: data_templates.php
-msgid "Edit Data Input Method."
-msgstr "ഡാറ്റ ഇൻപുട്ട് രീതി എഡിറ്റ് ചെയ്യുക."
-
-#: data_templates.php
-#, php-format
-msgid "Field \"%s\" is missing an Output Field"
-msgstr "ഫീൽഡ് \"%s\"-ന് ഒരു ഔട്ട്പുട്ട് ഫീൽഡ് ഇല്ല"
-
-#: data_templates.php
-msgid "Has Data Sources"
-msgstr "ഡാറ്റ സോഴ്സുകൾ ഉണ്ട്"
-
-#: data_templates.php
-msgid "Input Method"
-msgstr "ഇൻപുട്ട് രീതി"
-
-#: data_templates.php
-msgid "NOTE: This change only will affect future Data Sources and does not alter existing Data Sources."
-msgstr "ശ്രദ്ധിക്കുക: ഈ മാറ്റം ഭാവിയിലെ ഡാറ്റ സോഴ്സുകളെ മാത്രമേ ബാധിക്കൂ, നിലവിലുള്ള ഡാറ്റ സോഴ്സുകളിൽ മാറ്റം വരുത്തുന്നില്ല."
-
-#: data_templates.php
-msgid "New Data Source Profile"
-msgstr "പുതിയ ഡാറ്റ സോഴ്സ് പ്രൊഫൈൽ"
-
-#: data_templates.php
-msgid "No Data Templates Found"
-msgstr "ഡാറ്റ ടെംപ്ലേറ്റുകളൊന്നും കണ്ടെത്തിയില്ല"
-
-#: data_templates.php
-msgid "Profile Name"
-msgstr "പ്രൊഫൈൽ പേര്"
-
-#: data_templates.php
-msgid "The default Data Source Profile for this Data Template."
-msgstr "ഈ ഡാറ്റ ടെംപ്ലേറ്റിനുള്ള സ്ഥിര ഡാറ്റ സോഴ്സ് പ്രൊഫൈൽ."
-
-#: data_templates.php
-msgid "The internal database ID for this Data Template.  Useful when performing automation or debugging."
-msgstr "ഈ ഡാറ്റ ടെംപ്ലേറ്റിനുള്ള ആന്തരിക ഡാറ്റാബേസ് ID.  ഓട്ടോമേഷനോ ഡീബഗ്ഗിംഗോ നടത്തുമ്പോൾ ഉപയോഗപ്രദം."
-
-#: data_templates.php
-msgid "The method that is used to place Data into the Data Source RRDfile."
-msgstr "ഡാറ്റ സോഴ്സ് RRDfile-ലേക്ക് ഡാറ്റ ചേർക്കാൻ ഉപയോഗിക്കുന്ന രീതി."
-
-#: data_templates.php
-msgid "The name of this Data Template."
-msgstr "ഈ ഡാറ്റ ടെംപ്ലേറ്റിന്റെ പേര്."
-
-#: data_templates.php
-msgid "The number of Data Sources using this Data Template."
-msgstr "ഈ ഡാറ്റ ടെംപ്ലേറ്റ് ഉപയോഗിക്കുന്ന ഡാറ്റ സോഴ്സുകളുടെ എണ്ണം."
-
-#: data_templates.php
-msgid "This field is always templated."
-msgstr "ഈ ഫീൽഡ് എല്ലായ്പ്പോഴും ടെംപ്ലേറ്റ് ചെയ്തതാണ്."
-
-#: data_templates.php
-msgid "This value is disabled due to it being derived from the Device and read only."
-msgstr "ഈ മൂല്യം ഉപകരണത്തിൽ നിന്ന് ലഭിക്കുന്നതും റീഡ്-ഓൺലിയും ആയതിനാൽ പ്രവർത്തനരഹിതമാക്കിയിരിക്കുന്നു."
-
-#: data_templates.php
-msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
-msgstr "ഈ മൂല്യം ഉപകരണത്തിൽ നിന്നോ നിർണായകമായ ഡാറ്റ ക്വറി അസോസിയേഷനുകൾ നിരീക്ഷിക്കുന്ന ഒരു പ്രത്യേക ഡാറ്റ ക്വറി ഒബ്ജക്റ്റിൽ നിന്നോ ലഭിക്കുന്നതായതിനാൽ പ്രവർത്തനരഹിതമാക്കിയിരിക്കുന്നു."
-
-#: data_templates.php
-msgid "Title Format:"
-msgstr "ശീർഷക ഫോർമാറ്റ്:"
-
-#: data_templates.php
-msgid "Value will be derived from the Device if this field is left empty."
-msgstr "ഈ ഫീൽഡ് ശൂന്യമായി വിട്ടാൽ മൂല്യം ഉപകരണത്തിൽ നിന്ന് എടുക്കും."
-
-#: data_templates.php
-msgid "WARNING: Data Loss can Occur"
-msgstr "മുന്നറിയിപ്പ്: ഡാറ്റ നഷ്ടം സംഭവിക്കാം"
-
-#: data_templates.php
-msgid "template_title"
-msgstr "template_title"
-
 #: graph.php
 msgid "CSV Export"
 msgstr "CSV എക്സ്പോർട്ട്"
@@ -1877,8 +919,20 @@ msgid "Graph Utility View"
 msgstr "ഗ്രാഫ് യൂട്ടിലിറ്റി കാഴ്ച"
 
 #: graph.php
+msgid "Not Checked"
+msgstr "പരിശോധിച്ചിട്ടില്ല"
+
+#: graph.php
+msgid "RRDtool Command:"
+msgstr "RRDtool കമാൻഡ്:"
+
+#: graph.php
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool ഗ്രാഫ് സിന്റാക്സ്"
+
+#: graph.php
+msgid "RRDtool Says:"
+msgstr "RRDtool പറയുന്നത്:"
 
 #: graph.php
 msgid "The Graph you requested does not exist."
@@ -1905,18 +959,26 @@ msgstr " സെക്കൻഡ് ബാക്കി."
 msgid "%d seconds left."
 msgstr "%d സെക്കൻഡ് ബാക്കി."
 
+#: graph_realtime.php lib/html_graph.php
+msgid "Interval"
+msgstr "ഇടവേള"
+
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul തത്സമയ ഗ്രാഫിംഗ്"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig tree.php
+#: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr "അനുമതി നിഷേധിച്ചു"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
 msgstr "നിങ്ങളുടെ അഡ്മിനിസ്ട്രേറ്റർ തത്സമയ കാഴ്ച പ്രവർത്തനരഹിതമാക്കിയിരിക്കുന്നു."
+
+#: graph_realtime.php graph_view.php lib/spikekill.php
+msgid "Size"
+msgstr "വലുപ്പം"
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
@@ -1934,6 +996,10 @@ msgstr "Kadupul പോളർ ഇതുവരെ പ്രവർത്തിച�
 msgid "Thumbnails"
 msgstr "ലഘുചിത്രങ്ങൾ"
 
+#: graph_realtime.php graph_view.php lib/html_reports.php
+msgid "Timespan"
+msgstr "സമയപരിധി"
+
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "ശരാശരി:"
@@ -1941,15 +1007,6 @@ msgstr "ശരാശരി:"
 #: graph_templates_items.php graphs_items.php
 msgid "Cur:"
 msgstr "നിലവിലെ:"
-
-#: graph_templates_items.php
-msgid "Data Template Filter"
-msgstr "ഡാറ്റ ടെംപ്ലേറ്റ് ഫിൽട്ടർ"
-
-#: graph_templates_items.php
-#, php-format
-msgid "Graph Template Items [edit graph: %s]"
-msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റ് ഇനങ്ങൾ [ഗ്രാഫ് എഡിറ്റ്: %s]"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Max:"
@@ -1959,14 +1016,6 @@ msgstr "കൂടിയത്:"
 msgid "Min:"
 msgstr "കുറഞ്ഞത്:"
 
-#: graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates_items.php
-msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
-msgstr "ഈ ഫിൽട്ടർ ഡാറ്റ സോഴ്സ് ഡ്രോപ്പ്ഡൗണിൽ ദൃശ്യമാകുന്ന ഡാറ്റ സോഴ്സുകളെ പരിമിതപ്പെടുത്തും."
-
 #: graph_view.php
 msgid "Add Selected Graphs to Report"
 msgstr "തിരഞ്ഞെടുത്ത ഗ്രാഫുകൾ റിപ്പോർട്ടിലേക്ക് ചേർക്കുക"
@@ -1975,16 +1024,50 @@ msgstr "തിരഞ്ഞെടുത്ത ഗ്രാഫുകൾ റിപ�
 msgid "Add to a Report"
 msgstr "ഒരു റിപ്പോർട്ടിലേക്ക് ചേർക്കുക"
 
+#: graph_view.php
+msgid "Align"
+msgstr "വിന്യാസം"
+
 #: graph_view.php lib/html.php lib/html_graph.php lib/html_tree.php
 msgid "All Graphs & Templates"
 msgstr "എല്ലാ ഗ്രാഫുകളും ടെംപ്ലേറ്റുകളും"
+
+#: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php
+msgid "Cancel"
+msgstr "റദ്ദാക്കുക"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Clear"
+msgstr "മായ്ക്കുക"
+
+#: graph_view.php lib/html_graph.php lib/html_tree.php
+msgid "Clear Filters"
+msgstr "ഫിൽട്ടറുകൾ മായ്ക്കുക"
+
+#: graph_view.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
+msgid "Default"
+msgstr "സ്ഥിരസ്ഥിതി"
+
+#: graph_view.php include/global_arrays.php lib/api_automation.php
+#: lib/functions.php lib/html.php lib/html_reports.php
+msgid "Device"
+msgstr "ഉപകരണം"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Go"
+msgstr "പോകുക"
 
 #: graph_view.php
 msgid "Graph List View Filters"
 msgstr "ഗ്രാഫ് പട്ടിക കാഴ്ച ഫിൽട്ടറുകൾ"
 
-#: graph_view.php graphs.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: graph_view.php include/global_form.php lib/html_reports.php
 msgid "Graph Name"
 msgstr "ഗ്രാഫ് പേര്"
 
@@ -1992,10 +1075,10 @@ msgstr "ഗ്രാഫ് പേര്"
 msgid "Graph Preview Filters"
 msgstr "ഗ്രാഫ് പ്രിവ്യൂ ഫിൽട്ടറുകൾ"
 
-#: graph_view.php include/global_arrays.php lib/graphs.php lib/html.php
+#: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php
-msgid "Not Templated"
-msgstr "ടെംപ്ലേറ്റ് ചെയ്തിട്ടില്ല"
+msgid "Graphs"
+msgstr "ഗ്രാഫുകൾ"
 
 #: graph_view.php lib/html.php
 msgid "Ok"
@@ -2009,23 +1092,42 @@ msgstr "പ്രിവ്യൂ മോഡ്"
 msgid "Report"
 msgstr "റിപ്പോർട്ട്"
 
+#: graph_view.php lib/html_reports.php
+msgid "Report Name"
+msgstr "റിപ്പോർട്ട് പേര്"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Search"
+msgstr "തിരയുക"
+
 #: graph_view.php
 msgid "Select the Report to add the selected Graphs to."
 msgstr "തിരഞ്ഞെടുത്ത ഗ്രാഫുകൾ ചേർക്കേണ്ട റിപ്പോർട്ട് തിരഞ്ഞെടുക്കുക."
 
-#: graph_view.php graphs.php
+#: graph_view.php lib/html_graph.php
+msgid "Set/Refresh Filters"
+msgstr "ഫിൽട്ടറുകൾ സജ്ജമാക്കുക/പുതുക്കുക"
+
+#: graph_view.php
 msgid "Source Name"
 msgstr "സോഴ്സ് പേര്"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "Source Type"
 msgstr "സോഴ്സ് തരം"
 
-#: graph_view.php graphs.php
+#: graph_view.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+msgid "Template"
+msgstr "ടെംപ്ലേറ്റ്"
+
+#: graph_view.php
 msgid "The Graph Template or Data Query that this Graph was based upon."
 msgstr "ഈ ഗ്രാഫ് അടിസ്ഥാനമാക്കിയിരിക്കുന്ന ഗ്രാഫ് ടെംപ്ലേറ്റ് അല്ലെങ്കിൽ ഡാറ്റ ക്വറി."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The Title of this Graph.  Generally programmatically generated from the Graph Template definition or Suggested Naming rules.  The max length of the Title is controlled under Settings->Visual."
 msgstr "ഈ ഗ്രാഫിന്റെ ശീർഷകം.  സാധാരണയായി ഗ്രാഫ് ടെംപ്ലേറ്റ് നിർവചനത്തിൽ നിന്നോ നിർദ്ദേശിച്ച പേരിടൽ നിയമങ്ങളിൽ നിന്നോ പ്രോഗ്രാമാറ്റിക്കായി സൃഷ്ടിക്കപ്പെടുന്നു.  ശീർഷകത്തിന്റെ പരമാവധി ദൈർഘ്യം Settings->Visual-ൽ നിയന്ത്രിക്കുന്നു."
 
@@ -2033,11 +1135,11 @@ msgstr "ഈ ഗ്രാഫിന്റെ ശീർഷകം.  സാധാര�
 msgid "The device for this Graph."
 msgstr "ഈ ഗ്രാഫിനുള്ള ഉപകരണം."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The size of this Graph when not in Preview mode."
 msgstr "പ്രിവ്യൂ മോഡിൽ അല്ലാത്തപ്പോൾ ഈ ഗ്രാഫിന്റെ വലുപ്പം."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The underlying source that this Graph was based upon."
 msgstr "ഈ ഗ്രാഫ് അടിസ്ഥാനമാക്കിയിരിക്കുന്ന അടിസ്ഥാന സോഴ്സ്."
 
@@ -2120,418 +1222,6 @@ msgstr "ആകെ വരികൾ"
 #: graph_xport.php
 msgid "Vertical Label"
 msgstr "ലംബ ലേബൽ"
-
-#: graphs.php
-msgid "<graph_title> (1)"
-msgstr "<graph_title> (1)"
-
-#: graphs.php
-msgid "<graph_title> Template"
-msgstr "<graph_title> ടെംപ്ലേറ്റ്"
-
-#: graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "ഒരു ഗ്രാഫ് ഇന ഇൻപുട്ടിൽ അസാധുവായ മൂല്യം അടങ്ങിയിരിക്കുന്നു."
-
-#: graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "അഗ്രഗേറ്റ് ഗ്രാഫ് സൃഷ്ടിക്കൽ സ്ഥിരീകരിക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് ഗ്രാഫ് ക്രമീകരണങ്ങൾ പരിശോധിക്കുക."
-
-#: graphs.php
-msgid "Apply Automation Rules"
-msgstr "ഓട്ടോമേഷൻ നിയമങ്ങൾ പ്രയോഗിക്കുക"
-
-#: graphs.php include/global_arrays.php
-msgid "Change Graph Template"
-msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റ് മാറ്റുക"
-
-#: graphs.php
-msgid "Change Graph(s) Associated Device"
-msgstr "ഗ്രാഫ്(കളുടെ) ബന്ധപ്പെട്ട ഉപകരണം മാറ്റുക"
-
-#: graphs.php
-msgid "Choose a Graph Template and click 'Continue' to change the Graph Template for the following Graph(s). Please note that only compatible Graph Templates will be displayed.  Compatible is identified by those having identical Data Sources."
-msgstr "ഒരു ഗ്രാഫ് ടെംപ്ലേറ്റ് തിരഞ്ഞെടുത്ത് താഴെയുള്ള ഗ്രാഫ്(കളുടെ) ഗ്രാഫ് ടെംപ്ലേറ്റ് മാറ്റാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക. യോജിച്ച ഗ്രാഫ് ടെംപ്ലേറ്റുകൾ മാത്രമേ പ്രദർശിപ്പിക്കൂ എന്നത് ശ്രദ്ധിക്കുക.  ഒരേപോലുള്ള ഡാറ്റ സോഴ്സുകൾ ഉള്ളവയാണ് യോജിച്ചവ എന്ന് തിരിച്ചറിയുന്നത്."
-
-#: graphs.php
-#, php-format
-msgid "Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "ഈ ഗ്രാഫിൽ പ്രയോഗിക്കാൻ ഒരു ഗ്രാഫ് ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക. ഗ്രാഫ് ടെംപ്ലേറ്റുകൾ 100%% പൊരുത്തമുള്ള ഒരു ഗ്രാഫ് ടെംപ്ലേറ്റിലേക്ക് മാത്രമേ മാറ്റാൻ കഴിയൂ എന്നത് ശ്രദ്ധിക്കുക, അതായത് അതിൽ ഒരേപോലുള്ള ഡാറ്റ സോഴ്സുകൾ ഉൾപ്പെടുന്നു."
-
-#: graphs.php
-msgid "Choose a new Device for these Graph(s) and click 'Continue'."
-msgstr "ഈ ഗ്രാഫ്(കൾ)ക്കായി ഒരു പുതിയ ഉപകരണം തിരഞ്ഞെടുത്ത് 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: graphs.php
-msgid "Choose the Device that this Graph belongs to."
-msgstr "ഈ ഗ്രാഫ് ഉൾപ്പെടുന്ന ഉപകരണം തിരഞ്ഞെടുക്കുക."
-
-#: graphs.php
-msgid "Click 'Continue' to apply Automation Rules to the following Graphs."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഗ്രാഫുകളിൽ ഓട്ടോമേഷൻ നിയമങ്ങൾ പ്രയോഗിക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: graphs.php
-msgid "Click 'Continue' to convert the following Graph(s) into Graph Template(s).  You can optionally change the title format for the new Graph Template(s)."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഗ്രാഫ്(കൾ) ഗ്രാഫ് ടെംപ്ലേറ്റ്(കളാക്കി) മാറ്റാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക.  പുതിയ ഗ്രാഫ് ടെംപ്ലേറ്റ്(കൾ)ക്കായുള്ള ശീർഷക ഫോർമാറ്റ് നിങ്ങൾക്ക് ഓപ്ഷണലായി മാറ്റാം."
-
-#: graphs.php
-msgid "Click 'Continue' to create an Aggregate Graph from the selected Graph(s)."
-msgstr "തിരഞ്ഞെടുത്ത ഗ്രാഫ്(കളിൽ) നിന്ന് ഒരു അഗ്രഗേറ്റ് ഗ്രാഫ് സൃഷ്ടിക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: graphs.php
-msgid "Click 'Continue' to delete the following Graph(s).  Note that if you choose to Delete Data Sources, only those Data Sources not in use elsewhere will also be Deleted."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഗ്രാഫ്(കൾ) ഇല്ലാതാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക.  നിങ്ങൾ ഡാറ്റ സോഴ്സുകൾ ഇല്ലാതാക്കാൻ തിരഞ്ഞെടുത്താൽ, മറ്റെവിടെയും ഉപയോഗത്തിലില്ലാത്ത ഡാറ്റ സോഴ്സുകൾ മാത്രമേ ഇല്ലാതാക്കപ്പെടൂ എന്നത് ശ്രദ്ധിക്കുക."
-
-#: graphs.php
-msgid "Click 'Continue' to duplicate the following Graph(s). You can optionally change the title format for the new Graph(s)."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഗ്രാഫ്(കൾ) ഡ്യൂപ്ലിക്കേറ്റ് ചെയ്യാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക. പുതിയ ഗ്രാഫ്(കൾ)ക്കായുള്ള ശീർഷക ഫോർമാറ്റ് നിങ്ങൾക്ക് ഓപ്ഷണലായി മാറ്റാം."
-
-#: graphs.php
-msgid "Click 'Continue' to place the following Graph(s) under the Tree Branch selected below."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഗ്രാഫ്(കൾ) താഴെ തിരഞ്ഞെടുത്ത ട്രീ ശാഖയ്ക്ക് കീഴിൽ സ്ഥാപിക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: graphs.php
-msgid "Click 'Continue' to re-apply suggested naming to the following Graph(s)."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഗ്രാഫ്(കളിൽ) നിർദ്ദേശിച്ച പേരിടൽ വീണ്ടും പ്രയോഗിക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: graphs.php
-msgid "Convert to Graph Template"
-msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റിലേക്ക് മാറ്റുക"
-
-#: graphs.php
-msgid "Create Aggregate Graph"
-msgstr "അഗ്രഗേറ്റ് ഗ്രാഫ് സൃഷ്ടിക്കുക"
-
-#: graphs.php
-msgid "Create Aggregate from Template"
-msgstr "ടെംപ്ലേറ്റിൽ നിന്ന് അഗ്രഗേറ്റ് സൃഷ്ടിക്കുക"
-
-#: graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "ഗ്രാഫ് സൃഷ്ടിച്ചു: %s"
-
-#: graphs.php
-msgid "Delete all Data Source(s) referenced by these Graph(s) that are not in use elsewhere."
-msgstr "ഈ ഗ്രാഫ്(കൾ) റഫർ ചെയ്യുന്ന, മറ്റെവിടെയും ഉപയോഗത്തിലില്ലാത്ത എല്ലാ ഡാറ്റ സോഴ്സ്(കളും) ഇല്ലാതാക്കുക."
-
-#: graphs.php
-msgid "Destination Branch"
-msgstr "ലക്ഷ്യ ശാഖ"
-
-#: graphs.php
-msgid "Duplicate Graph(s)"
-msgstr "ഗ്രാഫ്(കൾ) ഡ്യൂപ്ലിക്കേറ്റ് ചെയ്യുക"
-
-#: graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "പിശക്: ഡാറ്റ സോഴ്സ് ഒന്നും ബന്ധപ്പെടുത്തിയിട്ടില്ല. ടെംപ്ലേറ്റ് പരിശോധിക്കുക"
-
-#: graphs.php
-#, php-format
-msgid "Edit Data Source: '%s'."
-msgstr "ഡാറ്റ സോഴ്സ് എഡിറ്റ് ചെയ്യുക: '%s'."
-
-#: graphs.php
-msgid "Edit Graph Template."
-msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റ് എഡിറ്റ് ചെയ്യുക."
-
-#: graphs.php
-msgid "Empty Graph"
-msgstr "ശൂന്യ ഗ്രാഫ്"
-
-#: graphs.php
-msgid "Graph Fields"
-msgstr "ഗ്രാഫ് ഫീൽഡുകൾ"
-
-#: graphs.php
-msgid "Graph Item Fields"
-msgstr "ഗ്രാഫ് ഇന ഫീൽഡുകൾ"
-
-#: graphs.php
-#, php-format
-msgid "Graph Items [edit: %s]"
-msgstr "ഗ്രാഫ് ഇനങ്ങൾ [എഡിറ്റ്: %s]"
-
-#: graphs.php
-msgid "Graph Items [new]"
-msgstr "ഗ്രാഫ് ഇനങ്ങൾ [പുതിയത്]"
-
-#: graphs.php
-#, php-format
-msgid "Graph Management [ %s ]"
-msgstr "ഗ്രാഫ് മാനേജ്മെന്റ് [ %s ]"
-
-#: graphs.php
-msgid "Graph Management [ All Devices ]"
-msgstr "ഗ്രാഫ് മാനേജ്മെന്റ് [ എല്ലാ ഉപകരണങ്ങളും ]"
-
-#: graphs.php
-msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr "ഗ്രാഫ് മാനേജ്മെന്റ് [ ഇഷ്ടാനുസൃത ഗ്രാഫ് പട്ടിക പ്രയോഗിച്ചു - പുനഃസജ്ജമാക്കാൻ മായ്ക്കുക ]"
-
-#: graphs.php
-msgid "Graph Management [ Non Device Based ]"
-msgstr "ഗ്രാഫ് മാനേജ്മെന്റ് [ ഉപകരണ അധിഷ്ഠിതമല്ലാത്തവ ]"
-
-#: graphs.php
-msgid "Graph Source"
-msgstr "ഗ്രാഫ് സോഴ്സ്"
-
-#: graphs.php include/global_arrays.php include/global_form.php
-#: lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റ്"
-
-#: graphs.php
-#, php-format
-msgid "Graph [edit: %s]"
-msgstr "ഗ്രാഫ് [എഡിറ്റ്: %s]"
-
-#: graphs.php
-msgid "Graph [new]"
-msgstr "ഗ്രാഫ് [പുതിയത്]"
-
-#: graphs.php
-msgid "Graph access denied"
-msgstr "ഗ്രാഫ് ആക്സസ് നിഷേധിച്ചു"
-
-#: graphs.php
-msgid "Leave the Data Source(s) untouched."
-msgstr "ഡാറ്റ സോഴ്സ്(കളിൽ) മാറ്റം വരുത്താതെ വിടുക."
-
-#: graphs.php
-msgid "Lock Graph."
-msgstr "ഗ്രാഫ് ലോക്ക് ചെയ്യുക."
-
-#: graphs.php include/global_arrays.php
-msgid "New Device"
-msgstr "പുതിയ ഉപകരണം"
-
-#: graphs.php graphs_new.php
-msgid "New Graph Template"
-msgstr "പുതിയ ഗ്രാഫ് ടെംപ്ലേറ്റ്"
-
-#: graphs.php
-msgid "Non Templated"
-msgstr "ടെംപ്ലേറ്റ് ചെയ്തിട്ടില്ലാത്തവ"
-
-#: graphs.php
-msgid "Please confirm"
-msgstr "ദയവായി സ്ഥിരീകരിക്കുക"
-
-#: graphs.php
-msgid "Press 'Return' to return and select different Graphs."
-msgstr "മടങ്ങി മറ്റ് ഗ്രാഫുകൾ തിരഞ്ഞെടുക്കാൻ 'മടങ്ങുക' അമർത്തുക."
-
-#: graphs.php
-msgid "Reapply Suggested Naming to Graph(s)"
-msgstr "ഗ്രാഫ്(കളിൽ) നിർദ്ദേശിച്ച പേരിടൽ വീണ്ടും പ്രയോഗിക്കുക"
-
-#: graphs.php
-msgid "Select the Aggregate Template to use and press 'Continue' to create your Aggregate Graph.  Otherwise press 'Cancel' to return."
-msgstr "ഉപയോഗിക്കേണ്ട അഗ്രഗേറ്റ് ടെംപ്ലേറ്റ് തിരഞ്ഞെടുത്ത് നിങ്ങളുടെ അഗ്രഗേറ്റ് ഗ്രാഫ് സൃഷ്ടിക്കാൻ 'തുടരുക' അമർത്തുക.  അല്ലെങ്കിൽ മടങ്ങാൻ 'റദ്ദാക്കുക' അമർത്തുക."
-
-#: graphs.php
-msgid "Selected Graph Template"
-msgstr "തിരഞ്ഞെടുത്ത ഗ്രാഫ് ടെംപ്ലേറ്റ്"
-
-#: graphs.php
-msgid "Supplemental Graph Template Data"
-msgstr "അനുബന്ധ ഗ്രാഫ് ടെംപ്ലേറ്റ് ഡാറ്റ"
-
-#: graphs.php
-msgid "The following Data Source(s) are in use by these Graph(s)."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഡാറ്റ സോഴ്സ്(കൾ) ഈ ഗ്രാഫ്(കൾ) ഉപയോഗിക്കുന്നു."
-
-#: graphs.php
-msgid "The following Data Sources are in use by these Graphs:"
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഡാറ്റ സോഴ്സുകൾ ഈ ഗ്രാഫുകൾ ഉപയോഗിക്കുന്നു:"
-
-#: graphs.php
-msgid "The internal database ID for this Graph.  Useful when performing automation or debugging."
-msgstr "ഈ ഗ്രാഫിനുള്ള ആന്തരിക ഡാറ്റാബേസ് ID.  ഓട്ടോമേഷനോ ഡീബഗ്ഗിംഗോ നടത്തുമ്പോൾ ഉപയോഗപ്രദം."
-
-#: graphs.php
-msgid "The selected Device is not available."
-msgstr "തിരഞ്ഞെടുത്ത ഉപകരണം ലഭ്യമല്ല."
-
-#: graphs.php
-msgid "The selected Tree is not available."
-msgstr "തിരഞ്ഞെടുത്ത ട്രീ ലഭ്യമല്ല."
-
-#: graphs.php
-msgid "There are presently no Aggregate Templates defined for this Graph Template.  Please either first create an Aggregate Template for the selected Graphs' Graph Template and try again, or simply create an un-templated Aggregate Graph."
-msgstr "ഈ ഗ്രാഫ് ടെംപ്ലേറ്റിനായി നിലവിൽ അഗ്രഗേറ്റ് ടെംപ്ലേറ്റുകളൊന്നും നിർവചിച്ചിട്ടില്ല.  ദയവായി ആദ്യം തിരഞ്ഞെടുത്ത ഗ്രാഫുകളുടെ ഗ്രാഫ് ടെംപ്ലേറ്റിനായി ഒരു അഗ്രഗേറ്റ് ടെംപ്ലേറ്റ് സൃഷ്ടിച്ച് വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ ടെംപ്ലേറ്റ് ഇല്ലാത്ത ഒരു അഗ്രഗേറ്റ് ഗ്രാഫ് സൃഷ്ടിക്കുക."
-
-#: graphs.php
-msgid "Title Format"
-msgstr "ശീർഷക ഫോർമാറ്റ്"
-
-#: graphs.php
-msgid "Turn Off Graph Debug Mode."
-msgstr "ഗ്രാഫ് ഡീബഗ് മോഡ് ഓഫാക്കുക."
-
-#: graphs.php
-msgid "Turn On Graph Debug Mode."
-msgstr "ഗ്രാഫ് ഡീബഗ് മോഡ് ഓണാക്കുക."
-
-#: graphs.php
-msgid "Unlock Graph."
-msgstr "ഗ്രാഫ് അൺലോക്ക് ചെയ്യുക."
-
-#: graphs_items.php
-msgid "Choose the Data Source to associate with this Graph Item."
-msgstr "ഈ ഗ്രാഫ് ഇനവുമായി ബന്ധപ്പെടുത്തേണ്ട ഡാറ്റ സോഴ്സ് തിരഞ്ഞെടുക്കുക."
-
-#: graphs_items.php
-#, php-format
-msgid "Data Sources [%s]"
-msgstr "ഡാറ്റ സോഴ്സുകൾ [%s]"
-
-#: graphs_items.php
-msgid "Data Sources [No Device]"
-msgstr "ഡാറ്റ സോഴ്സുകൾ [ഉപകരണമില്ല]"
-
-#: graphs_items.php include/global_arrays.php include/global_form.php
-msgid "Data Template"
-msgstr "ഡാറ്റ ടെംപ്ലേറ്റ്"
-
-#: graphs_items.php
-#, php-format
-msgid "Graph Items [graph: %s]"
-msgstr "ഗ്രാഫ് ഇനങ്ങൾ [ഗ്രാഫ്: %s]"
-
-#: graphs_new.php
-msgid "(Select a graph type to create)"
-msgstr "(സൃഷ്ടിക്കാൻ ഒരു ഗ്രാഫ് തരം തിരഞ്ഞെടുക്കുക)"
-
-#: graphs_new.php include/global_arrays.php lib/html_form.php tree.php
-msgid "Create"
-msgstr "സൃഷ്ടിക്കുക"
-
-#: graphs_new.php
-msgid "Create New Device"
-msgstr "പുതിയ ഉപകരണം സൃഷ്ടിക്കുക"
-
-#: graphs_new.php
-#, php-format
-msgid "Data Query [%s]"
-msgstr "ഡാറ്റ ക്വറി [%s]"
-
-#: graphs_new.php
-msgid "Default Settings Saved"
-msgstr "സ്ഥിര ക്രമീകരണങ്ങൾ സേവ് ചെയ്തു"
-
-#: graphs_new.php
-msgid "Edit this Device"
-msgstr "ഈ ഉപകരണം എഡിറ്റ് ചെയ്യുക"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'"
-msgstr "ID '%s' ഉള്ള ഡാറ്റ ക്വറി '%s'-ന്റെ ഡാറ്റ ക്വറി റിസോഴ്സ് XML ഫയൽ പാഴ്സ് ചെയ്യുന്നതിൽ പിശക്"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'.  Field Name '%s' missing a 'direction' attribute"
-msgstr "ID '%s' ഉള്ള ഡാറ്റ ക്വറി '%s'-ന്റെ ഡാറ്റ ക്വറി റിസോഴ്സ് XML ഫയൽ പാഴ്സ് ചെയ്യുന്നതിൽ പിശക്.  ഫീൽഡ് നാമം '%s'-ന് 'direction' ആട്രിബ്യൂട്ട് ഇല്ല"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id of '%s'"
-msgstr "ID '%s' ഉള്ള ഡാറ്റ ക്വറി '%s'-ന്റെ ഡാറ്റ ക്വറി റിസോഴ്സ് XML ഫയൽ പാഴ്സ് ചെയ്യുന്നതിൽ പിശക്"
-
-#: graphs_new.php
-msgid "Error in Data Query.  This could be due to the following: File Permissions, or a missing or improperly formatted Data Query XML file."
-msgstr "ഡാറ്റ ക്വറിയിൽ പിശക്.  ഇതിന് കാരണം ഇവയിലൊന്നാകാം: ഫയൽ അനുമതികൾ, അല്ലെങ്കിൽ ഡാറ്റ ക്വറി XML ഫയൽ ഇല്ലാത്തതോ തെറ്റായി ഫോർമാറ്റ് ചെയ്തതോ."
-
-#: graphs_new.php lib/html.php
-msgid "Filter Settings Saved"
-msgstr "ഫിൽട്ടർ ക്രമീകരണങ്ങൾ സേവ് ചെയ്തു"
-
-#: graphs_new.php
-msgid "From there you can get more information."
-msgstr "അവിടെ നിന്ന് നിങ്ങൾക്ക് കൂടുതൽ വിവരങ്ങൾ ലഭിക്കും."
-
-#: graphs_new.php include/global_settings.php
-msgid "Graph Template Based"
-msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റ് അധിഷ്ഠിതം"
-
-#: graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റ് പേര്"
-
-#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Templates"
-msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റുകൾ"
-
-#: graphs_new.php
-msgid "Graph Types"
-msgstr "ഗ്രാഫ് തരങ്ങൾ"
-
-#: graphs_new.php
-msgid "Make selection default"
-msgstr "തിരഞ്ഞെടുപ്പ് സ്ഥിരസ്ഥിതിയാക്കുക"
-
-#: graphs_new.php
-msgid "New Graphs for None Host Type"
-msgstr "ഹോസ്റ്റ് തരം ഇല്ലാത്തവയ്ക്കുള്ള പുതിയ ഗ്രാഫുകൾ"
-
-#: graphs_new.php
-#, php-format
-msgid "New Graphs for [ %s ] (%s %s)"
-msgstr "[ %s ] (%s %s)-നുള്ള പുതിയ ഗ്രാഫുകൾ"
-
-#: graphs_new.php
-msgid "New Graphs for [ All Devices ]"
-msgstr "[ എല്ലാ ഉപകരണങ്ങൾക്കും ] പുതിയ ഗ്രാഫുകൾ"
-
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php
-msgid "Rows"
-msgstr "വരികൾ"
-
-#: graphs_new.php
-msgid "Save Filters"
-msgstr "ഫിൽട്ടറുകൾ സേവ് ചെയ്യുക"
-
-#: graphs_new.php
-msgid "Search Returned no Rows."
-msgstr "തിരയലിൽ വരികളൊന്നും ലഭിച്ചില്ല."
-
-#: graphs_new.php lib/html.php user_admin.php user_group_admin.php
-msgid "Select All"
-msgstr "എല്ലാം തിരഞ്ഞെടുക്കുക"
-
-#: graphs_new.php lib/html.php
-msgid "Select All Rows"
-msgstr "എല്ലാ വരികളും തിരഞ്ഞെടുക്കുക"
-
-#: graphs_new.php
-msgid "Select a Graph Type to Create"
-msgstr "സൃഷ്ടിക്കേണ്ട ഗ്രാഫ് തരം തിരഞ്ഞെടുക്കുക"
-
-#: graphs_new.php
-msgid "Set Default"
-msgstr "സ്ഥിരസ്ഥിതി സജ്ജമാക്കുക"
-
-#: graphs_new.php
-msgid "The index is disabled due to the Data Query having no associated Graph Templates."
-msgstr "ഡാറ്റ ക്വറിക്ക് ബന്ധപ്പെട്ട ഗ്രാഫ് ടെംപ്ലേറ്റുകളില്ലാത്തതിനാൽ ഇൻഡെക്സ് പ്രവർത്തനരഹിതമാണ്."
-
-#: graphs_new.php
-msgid "The requested device is not available."
-msgstr "അഭ്യർത്ഥിച്ച ഉപകരണം ലഭ്യമല്ല."
-
-#: graphs_new.php
-msgid "This Data Query returned 0 rows, perhaps there was a problem executing this Data Query."
-msgstr "ഈ ഡാറ്റ ക്വറി 0 വരികൾ നൽകി, ഒരുപക്ഷേ ഈ ഡാറ്റ ക്വറി പ്രവർത്തിപ്പിക്കുന്നതിൽ പ്രശ്നമുണ്ടായിരിക്കാം."
-
-#: graphs_new.php
-msgid "You can run this Data Query in debug mode"
-msgstr "നിങ്ങൾക്ക് ഈ ഡാറ്റ ക്വറി ഡീബഗ് മോഡിൽ പ്രവർത്തിപ്പിക്കാം"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -2819,8 +1509,16 @@ msgid "Aggregate"
 msgstr "അഗ്രഗേറ്റ്"
 
 #: include/global_arrays.php
+msgid "Aggregate Graphs"
+msgstr "അഗ്രഗേറ്റ് ഗ്രാഫുകൾ"
+
+#: include/global_arrays.php
 msgid "Aggregate Templates"
 msgstr "അഗ്രഗേറ്റ് ടെംപ്ലേറ്റുകൾ"
+
+#: include/global_arrays.php
+msgid "Aggregates"
+msgstr "അഗ്രഗേറ്റുകൾ"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -2866,7 +1564,7 @@ msgstr "സമാനമായ എല്ലാ ഡാറ്റ സോഴ്സു
 msgid "All User Settings have been returned to their default values."
 msgstr "എല്ലാ ഉപയോക്തൃ ക്രമീകരണങ്ങളും അവയുടെ സ്ഥിര മൂല്യങ്ങളിലേക്ക് മടക്കി."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "അനുവദിക്കുക"
 
@@ -2977,6 +1675,10 @@ msgid "Center"
 msgstr "മധ്യം"
 
 #: include/global_arrays.php
+msgid "Change Graph Template"
+msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റ് മാറ്റുക"
+
+#: include/global_arrays.php
 msgid "Chinese (China)"
 msgstr "ചൈനീസ് (ചൈന)"
 
@@ -3011,11 +1713,6 @@ msgstr "നിറങ്ങൾ"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "കോൺഫിഗറേഷൻ"
-
-#: include/global_arrays.php lib/functions.php lib/html.php user_admin.php
-#: user_group_admin.php
-msgid "Console"
-msgstr "കൺസോൾ"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -3068,6 +1765,10 @@ msgstr "സമാനമായ എല്ലാ ഡാറ്റ സോഴ്സു
 #: include/global_arrays.php
 msgid "Count of All Similar Data Sources (Include Duplicates)"
 msgstr "സമാനമായ എല്ലാ ഡാറ്റ സോഴ്സുകളുടെയും എണ്ണം (ഡ്യൂപ്ലിക്കേറ്റുകൾ ഉൾപ്പെടുത്തുക)"
+
+#: include/global_arrays.php lib/html_form.php
+msgid "Create"
+msgstr "സൃഷ്ടിക്കുക"
 
 #: include/global_arrays.php
 msgid "Create Graphs from Data Query"
@@ -3181,13 +1882,18 @@ msgstr "ഡാറ്റ പ്രൊഫൈലുകൾ"
 msgid "Data Queries"
 msgstr "ഡാറ്റ ക്വറികൾ"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Data Query Index"
 msgstr "ഡാറ്റ ക്വറി ഇൻഡെക്സ്"
 
 #: include/global_arrays.php
 msgid "Data Query not found during Export.  Please run database repair script to identify."
 msgstr "എക്സ്പോർട്ട് സമയത്ത് ഡാറ്റ ക്വറി കണ്ടെത്തിയില്ല.  തിരിച്ചറിയാൻ ദയവായി ഡാറ്റാബേസ് റിപ്പയർ സ്ക്രിപ്റ്റ് പ്രവർത്തിപ്പിക്കുക."
+
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "ഡാറ്റ സോഴ്സ്"
 
 #: include/global_arrays.php
 msgid "Data Source Item field holds a value the Data Source form would reject."
@@ -3209,6 +1915,14 @@ msgstr "ഡാറ്റ സോഴ്സ് നിലവിലില്ല."
 msgid "Data Source, Graph"
 msgstr "ഡാറ്റ സോഴ്സ്, ഗ്രാഫ്"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Sources"
+msgstr "ഡാറ്റ സോഴ്സുകൾ"
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Template"
+msgstr "ഡാറ്റ ടെംപ്ലേറ്റ്"
+
 #: include/global_arrays.php
 msgid "Data Template Item"
 msgstr "ഡാറ്റ ടെംപ്ലേറ്റ് ഇനം"
@@ -3220,6 +1934,10 @@ msgstr "ഡാറ്റ ടെംപ്ലേറ്റിൽ ഇല്ലാത�
 #: include/global_arrays.php
 msgid "Data Template not found during Export.  Please run database repair script to identify."
 msgstr "എക്സ്പോർട്ട് സമയത്ത് ഡാറ്റ ടെംപ്ലേറ്റ് കണ്ടെത്തിയില്ല.  തിരിച്ചറിയാൻ ദയവായി ഡാറ്റാബേസ് റിപ്പയർ സ്ക്രിപ്റ്റ് പ്രവർത്തിപ്പിക്കുക."
+
+#: include/global_arrays.php
+msgid "Data Templates"
+msgstr "ഡാറ്റ ടെംപ്ലേറ്റുകൾ"
 
 #: include/global_arrays.php
 msgid "Database Related"
@@ -3250,6 +1968,11 @@ msgstr "ഡിസം"
 msgid "December"
 msgstr "ഡിസംബർ"
 
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
+msgid "Delete"
+msgstr "ഇല്ലാതാക്കുക"
+
 #: include/global_arrays.php
 msgid "Demand"
 msgstr "ആവശ്യപ്പെടുക"
@@ -3274,10 +1997,19 @@ msgstr "ഉപകരണ ടെംപ്ലേറ്റ് പുതുക്ക�
 msgid "Device Templates"
 msgstr "ഉപകരണ ടെംപ്ലേറ്റുകൾ"
 
-#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "ഉപകരണങ്ങൾ"
+
+#: include/global_arrays.php
+msgid "Disable"
+msgstr "പ്രവർത്തനരഹിതമാക്കുക"
+
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
+#: lib/html_utility.php
+msgid "Disabled"
+msgstr "പ്രവർത്തനരഹിതം"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3286,6 +2018,10 @@ msgstr "പ്രവർത്തനരഹിതം/മാനുവൽ"
 #: include/global_arrays.php
 msgid "Discovered Devices"
 msgstr "കണ്ടെത്തിയ ഉപകരണങ്ങൾ"
+
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "ഡ്യൂപ്ലിക്കേറ്റ്"
 
 #: include/global_arrays.php
 msgid "Duration"
@@ -3298,6 +2034,15 @@ msgstr "ഡച്ച്"
 #: include/global_arrays.php
 msgid "East"
 msgstr "കിഴക്ക്"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Enable"
+msgstr "പ്രവർത്തനക്ഷമമാക്കുക"
+
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+msgid "Enabled"
+msgstr "പ്രവർത്തനക്ഷമമാക്കി"
 
 #: include/global_arrays.php
 msgid "Enabled (strict mode)"
@@ -3371,10 +2116,6 @@ msgstr "ടെംപ്ലേറ്റുകൾ എക്സ്പോർട്�
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "ബാഹ്യ ലിങ്ക്"
-
-#: include/global_arrays.php user_admin.php user_group_admin.php
-msgid "External Links"
-msgstr "ബാഹ്യ ലിങ്കുകൾ"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -3485,6 +2226,10 @@ msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റിൽ ഇല്ലാ�
 #: include/global_arrays.php
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "എക്സ്പോർട്ട് സമയത്ത് ഗ്രാഫ് ടെംപ്ലേറ്റ് കണ്ടെത്തിയില്ല.  തിരിച്ചറിയാൻ ദയവായി ഡാറ്റാബേസ് റിപ്പയർ സ്ക്രിപ്റ്റ് പ്രവർത്തിപ്പിക്കുക."
+
+#: include/global_arrays.php lib/html_tree.php
+msgid "Graph Templates"
+msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റുകൾ"
 
 #: include/global_arrays.php
 msgid "Graph Trees"
@@ -3910,9 +2655,12 @@ msgid "Networks"
 msgstr "നെറ്റ്‌വർക്കുകൾ"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
 msgid "Never"
 msgstr "ഒരിക്കലുമില്ല"
+
+#: include/global_arrays.php
+msgid "New Device"
+msgstr "പുതിയ ഉപകരണം"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -3955,7 +2703,7 @@ msgstr "നവം"
 msgid "November"
 msgstr "നവംബർ"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Numeric"
 msgstr "സംഖ്യ"
 
@@ -4279,7 +3027,7 @@ msgstr "ഗ്രാഫ് ആക്ഷൻ ഐക്കണുകൾ കാണി
 msgid "Show User Help Links"
 msgstr "ഉപയോക്തൃ സഹായ ലിങ്കുകൾ കാണിക്കുക"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Sites"
 msgstr "സൈറ്റുകൾ"
 
@@ -4384,8 +3132,7 @@ msgstr "ടെൽകോ സംബന്ധമായത്"
 msgid "Template Editor"
 msgstr "ടെംപ്ലേറ്റ് എഡിറ്റർ"
 
-#: include/global_arrays.php lib/installer.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "ടെംപ്ലേറ്റുകൾ"
 
@@ -4454,6 +3201,10 @@ msgstr "എല്ലാ ഡാറ്റ സോഴ്സുകളുടെയു�
 msgid "Total Similar Data Sources"
 msgstr "സമാനമായ ഡാറ്റ സോഴ്സുകളുടെ ആകെത്തുക"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Tree"
+msgstr "ട്രീ"
+
 #: include/global_arrays.php
 msgid "Tree Mode"
 msgstr "ട്രീ മോഡ്"
@@ -4466,7 +3217,7 @@ msgstr "ട്രീ നിയമ ഇനങ്ങൾ"
 msgid "Tree Rules"
 msgstr "ട്രീ നിയമങ്ങൾ"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "ട്രീകൾ"
 
@@ -4571,7 +3322,7 @@ msgstr "Oscarotero GetText ഹാൻഡ്‌ലർ ഉപയോഗിക്ക�
 msgid "Use the PHP GetText Handler"
 msgstr "PHP GetText ഹാൻഡ്‌ലർ ഉപയോഗിക്കുക"
 
-#: include/global_arrays.php user_domains.php
+#: include/global_arrays.php
 msgid "User Domains"
 msgstr "ഉപയോക്തൃ ഡൊമെയ്‌നുകൾ"
 
@@ -4603,7 +3354,7 @@ msgstr "ഉപയോക്തൃനാമം ഇതിനകം ഉപയോഗ�
 msgid "Username change not permitted for designated template or guest user."
 msgstr "നിശ്ചയിച്ച ടെംപ്ലേറ്റ് അല്ലെങ്കിൽ അതിഥി ഉപയോക്താവിന് ഉപയോക്തൃനാമം മാറ്റാൻ അനുവാദമില്ല."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "ഉപയോക്താക്കൾ"
 
@@ -4934,6 +3685,10 @@ msgid "A description for this data query."
 msgstr "ഈ ഡാറ്റ ക്വറിയുടെ വിവരണം."
 
 #: include/global_form.php
+msgid "A more descriptive name for this user, that can include spaces or special characters."
+msgstr "ഈ ഉപയോക്താവിനുള്ള കൂടുതൽ വിവരണാത്മകമായ പേര്, ഇതിൽ സ്പേസുകളോ പ്രത്യേക പ്രതീകങ്ങളോ ഉൾപ്പെടുത്താം."
+
+#: include/global_form.php
 msgid "A name for this associated graph."
 msgstr "ബന്ധപ്പെട്ട ഈ ഗ്രാഫിന്റെ പേര്."
 
@@ -5240,7 +3995,6 @@ msgid "Default Timespan"
 msgstr "സ്ഥിര സമയപരിധി"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "വിവരണം"
 
@@ -5248,7 +4002,7 @@ msgstr "വിവരണം"
 msgid "Determines if the user account is locked."
 msgstr "ഉപയോക്തൃ അക്കൗണ്ട് ലോക്ക് ചെയ്തിട്ടുണ്ടോ എന്ന് നിർണ്ണയിക്കുന്നു."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "ഉപയോക്താവിന് ലോഗിൻ ചെയ്യാൻ കഴിയുമോ എന്ന് നിർണ്ണയിക്കുന്നു."
 
@@ -5275,6 +4029,10 @@ msgstr "ലൈൻ മാർക്കറുകൾ ഒരു ലൈൻ ആയി �
 #: include/global_form.php
 msgid "Dynamic Labels (--dynamic-labels)"
 msgstr "ഡൈനാമിക് ലേബലുകൾ (--dynamic-labels)"
+
+#: include/global_form.php
+msgid "Email Address"
+msgstr "ഇമെയിൽ വിലാസം"
 
 #: include/global_form.php
 msgid "Enable Rule"
@@ -5370,6 +4128,10 @@ msgstr "ഈ ഇനത്തിന് ശേഷം ലെജൻഡ് അടു�
 msgid "Friendly Name"
 msgstr "സൗഹൃദ നാമം"
 
+#: include/global_form.php include/global_settings.php
+msgid "Full Name"
+msgstr "പൂർണ്ണ നാമം"
+
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
 msgstr "ഈ ഉപകരണത്തിന്റെ പൂർണ്ണ യോഗ്യതയുള്ള ഹോസ്റ്റ്നാമം അല്ലെങ്കിൽ IP വിലാസം."
@@ -5394,6 +4156,10 @@ msgstr "പൊതു ക്രമീകരണങ്ങൾ"
 msgid "Give this host a meaningful description."
 msgstr "ഈ ഹോസ്റ്റിന് അർത്ഥവത്തായ ഒരു വിവരണം നൽകുക."
 
+#: include/global_form.php
+msgid "Graph Grouping Style"
+msgstr "ഗ്രാഫ് ഗ്രൂപ്പിംഗ് ശൈലി"
+
 #: include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Graph Item Type"
 msgstr "ഗ്രാഫ് ഇനത്തിന്റെ തരം"
@@ -5413,6 +4179,10 @@ msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റ് ഇമേജ് ഫ
 #: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റ് വീതി"
+
+#: include/global_form.php
+msgid "Graph Type"
+msgstr "ഗ്രാഫ് തരം"
 
 #: include/global_form.php
 msgid "Graph/Data Template Overrides"
@@ -5438,8 +4208,7 @@ msgstr "ഉയരം (--height)"
 msgid "Hex Value"
 msgstr "ഹെക്സ് മൂല്യം"
 
-#: include/global_form.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "ഹോസ്റ്റ്നാമം"
 
@@ -5545,6 +4314,10 @@ msgid "Is this to carry the template?"
 msgstr "ഇത് ടെംപ്ലേറ്റ് വഹിക്കേണ്ടതുണ്ടോ?"
 
 #: include/global_form.php
+msgid "Leaf Item Type"
+msgstr "ലീഫ് ഇനത്തിന്റെ തരം"
+
+#: include/global_form.php
 msgid "Left Axis Formatter (--left-axis-formatter &lt;formatname&gt;)"
 msgstr "ഇടത് അക്ഷ ഫോർമാറ്റർ (--left-axis-formatter &lt;formatname&gt;)"
 
@@ -5580,7 +4353,7 @@ msgstr "ലോഗരിതമിക് സ്കെയിലിംഗ് (--loga
 msgid "Logical operation to combine rules."
 msgstr "നിയമങ്ങളെ സംയോജിപ്പിക്കാനുള്ള ലോജിക്കൽ ഓപ്പറേഷൻ."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "ലോഗിൻ ഓപ്ഷനുകൾ"
 
@@ -5616,8 +4389,7 @@ msgstr "ഒന്നിലധികം ഇൻസ്റ്റൻസുകൾ"
 msgid "Must Change Password at Next Login"
 msgstr "അടുത്ത ലോഗിനിൽ പാസ്‌വേഡ് മാറ്റണം"
 
-#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "പേര്"
 
@@ -5632,10 +4404,6 @@ msgstr "പുതിയ പ്രൊഫൈൽ RRA"
 #: include/global_form.php
 msgid "No Gridfit (--no-gridfit)"
 msgstr "ഗ്രിഡ്ഫിറ്റ് വേണ്ട (--no-gridfit)"
-
-#: include/global_form.php lib/html_utility.php
-msgid "Not Selected"
-msgstr "തിരഞ്ഞെടുത്തിട്ടില്ല"
 
 #: include/global_form.php
 msgid "Notes"
@@ -5664,6 +4432,10 @@ msgstr "ഓപ്പറേഷൻ"
 #: include/global_form.php
 msgid "Operator."
 msgstr "ഓപ്പറേറ്റർ."
+
+#: include/global_form.php
+msgid "Optional: Sub-Tree Item"
+msgstr "ഓപ്ഷണൽ: സബ്-ട്രീ ഇനം"
 
 #: include/global_form.php
 msgid "Output Field"
@@ -5801,6 +4573,11 @@ msgstr "വലത് അക്ഷ ലേബൽ (--right-axis-label &lt;string&gt
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "റിജിഡ് അതിർത്തി മോഡ് (--rigid)"
 
+#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
+#: lib/rrd.php
+msgid "Rows"
+msgstr "വരികൾ"
+
 #: include/global_form.php
 msgid "SI Units for Logarithmic Scaling (--units=si)"
 msgstr "ലോഗരിതമിക് സ്കെയിലിംഗിനുള്ള SI യൂണിറ്റുകൾ (--units=si)"
@@ -5929,7 +4706,7 @@ msgstr "ഉപയോക്താവ് ബ്രൗസർ ചൂണ്ടിയ 
 msgid "Slope Mode (--slope-mode)"
 msgstr "സ്ലോപ്പ് മോഡ് (--slope-mode)"
 
-#: include/global_form.php lib/api_automation.php tree.php
+#: include/global_form.php lib/api_automation.php
 msgid "Sorting Type"
 msgstr "സോർട്ടിങ് തരം"
 
@@ -6060,6 +4837,10 @@ msgstr "വലത് അക്ഷത്തിനുള്ള ലേബൽ."
 #: include/global_form.php
 msgid "The label vertically printed to the left of the graph."
 msgstr "ഗ്രാഫിന്റെ ഇടതുവശത്ത് ലംബമായി പ്രിന്റ് ചെയ്യുന്ന ലേബൽ."
+
+#: include/global_form.php
+msgid "The login name for this user."
+msgstr "ഈ ഉപയോക്താവിനുള്ള ലോഗിൻ പേര്."
 
 #: include/global_form.php
 msgid "The maximum amount of time that can pass before data is entered as 'unknown'. (Usually 2x300=600)"
@@ -6236,6 +5017,10 @@ msgstr "ഉപയോക്താവിന് പ്രിവ്യൂ കാഴ�
 #: include/global_form.php
 msgid "User Has Rights to Tree View"
 msgstr "ഉപയോക്താവിന് ട്രീ കാഴ്ചയ്ക്കുള്ള അവകാശങ്ങളുണ്ട്"
+
+#: include/global_form.php
+msgid "User Name"
+msgstr "ഉപയോക്തൃനാമം"
 
 #: include/global_form.php
 msgid "Using Slope Mode evens out the shape of the graphs at the expense of some on screen resolution."
@@ -6466,7 +5251,7 @@ msgstr "ഡാറ്റ ശേഖരണ സമയത്ത് ഡീബഗ് �
 msgid "A developer only option to trace the creation of Data Sources mainly around checks for uniqueness"
 msgstr "പ്രധാനമായും അതുല്യത പരിശോധനകൾ ചുറ്റിപ്പറ്റി ഡാറ്റ സോഴ്സുകളുടെ സൃഷ്ടി ട്രേസ് ചെയ്യാനുള്ള, ഡെവലപ്പർമാർക്ക് മാത്രമുള്ള ഓപ്ഷൻ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "A space delimited list of DNS hostnames or IP addresses for valid LDAP servers.  Kadupul will attempt to use the LDAP servers from left to right to authenticate a user."
 msgstr "സാധുവായ LDAP സെർവറുകളുടെ DNS ഹോസ്റ്റ്നാമങ്ങളുടെയോ IP വിലാസങ്ങളുടെയോ സ്പേസ് കൊണ്ട് വേർതിരിച്ച പട്ടിക.  ഒരു ഉപയോക്താവിനെ പ്രാമാണീകരിക്കാൻ Kadupul ഇടത്തുനിന്ന് വലത്തേക്ക് LDAP സെർവറുകൾ ഉപയോഗിക്കാൻ ശ്രമിക്കും."
 
@@ -6938,7 +5723,7 @@ msgstr "ഈ സിസ്റ്റത്തിനുള്ള സ്ഥിര ഭ
 msgid "Default number of lines of the Kadupul log file to tail."
 msgstr "Kadupul ലോഗ് ഫയലിൽ നിന്ന് ടെയിൽ ചെയ്യേണ്ട സ്ഥിര വരികളുടെ എണ്ണം."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Defines if users use full Distinguished Name or just Username in the defined Group Member Attribute."
 msgstr "നിർവചിച്ച ഗ്രൂപ്പ് അംഗ ആട്രിബ്യൂട്ടിൽ ഉപയോക്താക്കൾ പൂർണ്ണ ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം ആണോ ഉപയോക്തൃനാമം മാത്രമാണോ ഉപയോഗിക്കുന്നത് എന്ന് നിർവചിക്കുന്നു."
 
@@ -7010,15 +5795,15 @@ msgstr "ബ്രൗസർ ഉപയോഗിച്ച് തിരയാൻ ക
 msgid "Distinguished Name"
 msgstr "ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name (DN)"
 msgstr "ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name for Specific Searching binding to the LDAP directory."
 msgstr "LDAP ഡയറക്ടറിയിലേക്കുള്ള നിർദ്ദിഷ്ട തിരയൽ ബൈൻഡിങ്ങിനുള്ള ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name of the group that user must have membership."
 msgstr "ഉപയോക്താവിന് അംഗത്വം ഉണ്ടായിരിക്കേണ്ട ഗ്രൂപ്പിന്റെ ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം."
 
@@ -7098,7 +5883,7 @@ msgstr "Lotus Notes മെയിൽ ക്ലയന്റുകളുടെ പ�
 msgid "Enable direct population of poller_output_boost table"
 msgstr "poller_output_boost പട്ടികയുടെ നേരിട്ടുള്ള പൂരിപ്പിക്കൽ പ്രവർത്തനക്ഷമമാക്കുക"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Enable or Disable LDAP referrals.  If disabled, it may increase the speed of searches."
 msgstr "LDAP റഫറലുകൾ പ്രവർത്തനക്ഷമമാക്കുക അല്ലെങ്കിൽ പ്രവർത്തനരഹിതമാക്കുക.  പ്രവർത്തനരഹിതമാക്കിയാൽ, തിരയലുകളുടെ വേഗത വർദ്ധിച്ചേക്കാം."
 
@@ -7110,7 +5895,7 @@ msgstr "AREA, STACK ചാർട്ടുകൾക്ക് ഗ്രേഡി�
 msgid "Enables direct insert of records into poller output boost which results in a 25% time reduction in each poll cycle."
 msgstr "poller output boost ലേക്ക് റെക്കോർഡുകൾ നേരിട്ട് ചേർക്കാൻ അനുവദിക്കുന്നു, ഇത് ഓരോ പോൾ സൈക്കിളിലും 25% സമയം കുറയ്ക്കുന്നു."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Encryption"
 msgstr "എൻക്രിപ്ഷൻ"
 
@@ -7178,7 +5963,7 @@ msgstr "പരാജയ എണ്ണം"
 msgid "Field that will replace the Email taken from LDAP. (on windows: mail)"
 msgstr "LDAP ൽ നിന്നെടുത്ത് ഇമെയിലിന് പകരം വരുന്ന ഫീൽഡ്. (windows ൽ: mail)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) "
 msgstr "പുതിയ ഉപയോക്താവിനെ സൃഷ്ടിക്കുമ്പോൾ LDAP ൽ നിന്നെടുത്ത് പൂർണ്ണ നാമത്തിന് പകരം വരുന്ന ഫീൽഡ്. (windows ൽ: displayname) "
 
@@ -7282,15 +6067,15 @@ msgstr "ഗ്രാഫുകൾ ഓട്ടോ അൺലോക്ക്"
 msgid "Graphs Per Page"
 msgstr "ഓരോ പേജിലെയും ഗ്രാഫുകൾ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Distinguished Name (DN)"
 msgstr "ഗ്രൂപ്പ് ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Attribute"
 msgstr "ഗ്രൂപ്പ് അംഗ ആട്രിബ്യൂട്ട്"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Type"
 msgstr "ഗ്രൂപ്പ് അംഗ തരം"
 
@@ -7486,7 +6271,7 @@ msgstr "Kadupul സെർവർ ടൈം സോൺ"
 msgid "Kadupul includes support for multiple alternate Language Translation Processors.  If none is selected Kadupul will attempt to use the first one found."
 msgstr "Kadupul ൽ ഒന്നിലധികം ബദൽ ഭാഷാ വിവർത്തന പ്രോസസറുകൾക്കുള്ള പിന്തുണ ഉൾപ്പെടുന്നു.  ഒന്നും തിരഞ്ഞെടുത്തിട്ടില്ലെങ്കിൽ കണ്ടെത്തിയ ആദ്യത്തേത് ഉപയോഗിക്കാൻ Kadupul ശ്രമിക്കും."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP CN Settings"
 msgstr "LDAP CN ക്രമീകരണങ്ങൾ"
 
@@ -7498,11 +6283,11 @@ msgstr "LDAP ഡീബഗ് മോഡ്"
 msgid "LDAP General Settings"
 msgstr "LDAP പൊതു ക്രമീകരണങ്ങൾ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Group Settings"
 msgstr "LDAP ഗ്രൂപ്പ് ക്രമീകരണങ്ങൾ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Specific Search Settings"
 msgstr "LDAP നിർദ്ദിഷ്ട തിരയൽ ക്രമീകരണങ്ങൾ"
 
@@ -7670,11 +6455,11 @@ msgstr "കുറഞ്ഞ റിഫ്രഷ് ഇടവേള"
 msgid "Minimum Tree Width"
 msgstr "കുറഞ്ഞ ട്രീ വീതി"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode"
 msgstr "മോഡ്"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode which cacti will attempt to authenticate against the LDAP server.<blockquote><i>No Searching</i> - No Distinguished Name (DN) searching occurs, just attempt to bind with the provided Distinguished Name (DN) format.<br><br><i>Anonymous Searching</i> - Attempts to search for username against LDAP directory via anonymous binding to locate the user's Distinguished Name (DN).<br><br><i>Specific Searching</i> - Attempts to search for username against LDAP directory via Specific Distinguished Name (DN) and Specific Password for binding to locate the user's Distinguished Name (DN)."
 msgstr "LDAP സെർവറിനെതിരെ പ്രാമാണീകരിക്കാൻ cacti ശ്രമിക്കുന്ന മോഡ്.<blockquote><i>തിരയൽ ഇല്ല</i> - ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം (DN) തിരയൽ നടക്കുന്നില്ല, നൽകിയ ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം (DN) ഫോർമാറ്റ് ഉപയോഗിച്ച് ബൈൻഡ് ചെയ്യാൻ മാത്രം ശ്രമിക്കുന്നു.<br><br><i>അജ്ഞാത തിരയൽ</i> - ഉപയോക്താവിന്റെ ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം (DN) കണ്ടെത്താൻ അജ്ഞാത ബൈൻഡിങ് വഴി LDAP ഡയറക്ടറിയിൽ ഉപയോക്തൃനാമം തിരയാൻ ശ്രമിക്കുന്നു.<br><br><i>നിർദ്ദിഷ്ട തിരയൽ</i> - ഉപയോക്താവിന്റെ ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം (DN) കണ്ടെത്താൻ ബൈൻഡിങ്ങിനുള്ള നിർദ്ദിഷ്ട ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം (DN), നിർദ്ദിഷ്ട പാസ്‌വേഡ് എന്നിവ വഴി LDAP ഡയറക്ടറിയിൽ ഉപയോക്തൃനാമം തിരയാൻ ശ്രമിക്കുന്നു."
 
@@ -7698,7 +6483,12 @@ msgstr "നേറ്റീവ് അലേർട്ടിങ്"
 msgid "New Window"
 msgstr "പുതിയ വിൻഡോ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php
+msgid "No"
+msgstr "ഇല്ല"
+
+#: include/global_settings.php
 msgid "No User"
 msgstr "ഉപയോക്താവില്ല"
 
@@ -7762,7 +6552,7 @@ msgstr "പേജ് റിഫ്രഷ്"
 msgid "Password History"
 msgstr "പാസ്‌വേഡ് ചരിത്രം"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Password for Specific Searching binding to the LDAP directory."
 msgstr "LDAP ഡയറക്ടറിയിലേക്കുള്ള നിർദ്ദിഷ്ട തിരയൽ ബൈൻഡിങ്ങിനുള്ള പാസ്‌വേഡ്."
 
@@ -7819,6 +6609,10 @@ msgid "Poller Commands Timeout"
 msgstr "പോളർ കമാൻഡ് ടൈംഔട്ട്"
 
 #: include/global_settings.php
+msgid "Poller Interval"
+msgstr "പോളർ ഇടവേള"
+
+#: include/global_settings.php
 msgid "Poller Logging Level for Kadupul Reporting"
 msgstr "Kadupul റിപ്പോർട്ടിങ്ങിനുള്ള പോളർ ലോഗിങ് ലെവൽ"
 
@@ -7838,11 +6632,11 @@ msgstr "പോളർ തരം"
 msgid "Port Number"
 msgstr "പോർട്ട് നമ്പർ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port SSL"
 msgstr "SSL പോർട്ട്"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port Standard"
 msgstr "സ്റ്റാൻഡേർഡ് പോർട്ട്"
 
@@ -7878,7 +6672,7 @@ msgstr "പ്രൈവസി പ്രോട്ടോക്കോൾ (v3)"
 msgid "Prompt user before item deletion."
 msgstr "ഇനം ഇല്ലാതാക്കുന്നതിന് മുമ്പ് ഉപയോക്താവിനോട് ചോദിക്കുക."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Protocol Version"
 msgstr "പ്രോട്ടോക്കോൾ പതിപ്പ്"
 
@@ -7966,7 +6760,7 @@ msgstr "ശരിയായ ഇൻപുട്ട് വാലിഡേഷൻ വ
 msgid "Recovery Count"
 msgstr "വീണ്ടെടുക്കൽ എണ്ണം"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Referrals"
 msgstr "റഫറലുകൾ"
 
@@ -8010,7 +6804,7 @@ msgstr "റിപ്പോർട്ട് നിർമ്മാണ ടൈംഔ�
 msgid "Reporting Presets"
 msgstr "റിപ്പോർട്ടിങ് പ്രീസെറ്റുകൾ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require Group Membership"
 msgstr "ഗ്രൂപ്പ് അംഗത്വം ആവശ്യമാണ്"
 
@@ -8026,7 +6820,7 @@ msgstr "സംഖ്യ ആവശ്യമാണ്"
 msgid "Require Special Character"
 msgstr "പ്രത്യേക അക്ഷരം ആവശ്യമാണ്"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require user to be member of group to authenticate. Group settings must be set for this to work, enabling without proper group settings will cause authentication failure."
 msgstr "പ്രാമാണീകരിക്കാൻ ഉപയോക്താവ് ഗ്രൂപ്പിലെ അംഗമായിരിക്കണം. ഇത് പ്രവർത്തിക്കാൻ ഗ്രൂപ്പ് ക്രമീകരണങ്ങൾ സജ്ജമാക്കണം, ശരിയായ ഗ്രൂപ്പ് ക്രമീകരണങ്ങൾ ഇല്ലാതെ പ്രവർത്തനക്ഷമമാക്കിയാൽ പ്രാമാണീകരണം പരാജയപ്പെടും."
 
@@ -8110,19 +6904,19 @@ msgstr "SSL"
 msgid "Script and Script Server Timeout Value"
 msgstr "സ്ക്രിപ്റ്റ്, സ്ക്രിപ്റ്റ് സെർവർ ടൈംഔട്ട് മൂല്യം"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Base"
 msgstr "സെർച്ച് ബേസ്"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Distinguished Name (DN)"
 msgstr "സെർച്ച് ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Filter"
 msgstr "സെർച്ച് ഫിൽട്ടർ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Password"
 msgstr "സെർച്ച് പാസ്‌വേഡ്"
 
@@ -8178,7 +6972,7 @@ msgstr "Sendmail പാത്ത്"
 msgid "Server Base URL"
 msgstr "സെർവർ ബേസ് URL"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Server(s)"
 msgstr "സെർവർ(കൾ)"
 
@@ -8370,7 +7164,7 @@ msgstr "ടെസ്റ്റ് ഇമെയിൽ"
 msgid "Text placed at the bottom center of every Graph."
 msgstr "ഓരോ ഗ്രാഫിന്റെയും അടിയിൽ നടുവിൽ സ്ഥാപിക്കുന്ന ടെക്സ്റ്റ്."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "The \"Distinguished Name\" syntax, applicable for both OpenLDAP and Windows AD configurations, offers flexibility in defining user identity. For OpenLDAP, the format follows this structure: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD provides an alternative syntax: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, commonly known as \"userPrincipalName (UPN)\". In this context, \"&lt;username&gt;\" represents the specific username provided during the login prompt. This is particularly pertinent when operating in \"No Searching\" mode, or \"Require Group Membership\" enabled."
 msgstr "OpenLDAP, Windows AD കോൺഫിഗറേഷനുകൾക്ക് ബാധകമായ \"ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം\" വാക്യഘടന ഉപയോക്തൃ ഐഡന്റിറ്റി നിർവചിക്കുന്നതിൽ വഴക്കം നൽകുന്നു. OpenLDAP ന്, ഫോർമാറ്റ് ഈ ഘടന പിന്തുടരുന്നു: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD ഒരു ബദൽ വാക്യഘടന നൽകുന്നു: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, ഇത് സാധാരണയായി \"userPrincipalName (UPN)\" എന്നറിയപ്പെടുന്നു. ഈ സന്ദർഭത്തിൽ, \"&lt;username&gt;\" എന്നത് ലോഗിൻ പ്രോംപ്റ്റിൽ നൽകിയ നിർദ്ദിഷ്ട ഉപയോക്തൃനാമത്തെ പ്രതിനിധീകരിക്കുന്നു. \"No Searching\" മോഡിലോ \"Require Group Membership\" പ്രവർത്തനക്ഷമമാക്കിയിരിക്കുമ്പോഴോ ഇത് പ്രത്യേകിച്ചും പ്രസക്തമാണ്."
 
@@ -8866,7 +7660,7 @@ msgstr "Kadupul സൈറ്റിലേക്കുള്ള ലിങ്കു
 msgid "This option will rotate the Kadupul Log periodically."
 msgstr "ഈ ഓപ്ഷൻ Kadupul ലോഗ് ഇടയ്ക്കിടെ റൊട്ടേറ്റ് ചെയ്യും."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "This refers to the specific attribute within the LDAP directory that holds the usernames of group members. It is crucial to ensure that the attribute value aligns with the configuration specified in the \"Distinguished Name\" or that the actual attribute value is searchable using the settings outlined in the \"Distinguished Name\"."
 msgstr "ഗ്രൂപ്പ് അംഗങ്ങളുടെ ഉപയോക്തൃനാമങ്ങൾ സൂക്ഷിക്കുന്ന LDAP ഡയറക്ടറിയിലെ പ്രത്യേക ആട്രിബ്യൂട്ടിനെയാണ് ഇത് സൂചിപ്പിക്കുന്നത്. ആട്രിബ്യൂട്ട് മൂല്യം \"ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം\" ൽ വ്യക്തമാക്കിയ കോൺഫിഗറേഷനുമായി പൊരുത്തപ്പെടുന്നുവെന്നും അല്ലെങ്കിൽ യഥാർത്ഥ ആട്രിബ്യൂട്ട് മൂല്യം \"ഡിസ്റ്റിംഗ്വിഷ്ഡ് നെയിം\" ൽ വിവരിച്ച ക്രമീകരണങ്ങൾ ഉപയോഗിച്ച് തിരയാൻ കഴിയുമെന്നും ഉറപ്പാക്കേണ്ടത് അത്യന്താപേക്ഷിതമാണ്."
 
@@ -8995,7 +7789,7 @@ msgstr "ഓരോ ഹോസ്റ്റിന്റെയും RRD ഫയലു
 msgid "User Language"
 msgstr "ഉപയോക്തൃ ഭാഷ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "User Template"
 msgstr "ഉപയോക്തൃ ടെംപ്ലേറ്റ്"
 
@@ -9135,6 +7929,11 @@ msgstr "Kadupul ന്റെ ഏതൊക്കെ ഭാഗങ്ങൾ സ്�
 msgid "Word Wrap"
 msgstr "വേഡ് റാപ്പ്"
 
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/installer.php
+msgid "Yes"
+msgstr "അതെ"
+
 #: include/global_settings.php
 msgid "snmpbulkwalk Binary Path"
 msgstr "snmpbulkwalk ബൈനറി പാത്ത്"
@@ -9175,6 +7974,10 @@ msgstr "CF തരം"
 msgid "Color Template"
 msgstr "കളർ ടെംപ്ലേറ്റ്"
 
+#: lib/api_aggregate.php
+msgid "Graph Configuration"
+msgstr "ഗ്രാഫ് കോൺഫിഗറേഷൻ"
+
 #: lib/api_aggregate.php lib/html.php
 msgid "Graph Item"
 msgstr "ഗ്രാഫ് ഇനം"
@@ -9212,6 +8015,10 @@ msgstr "ചുവടെയുള്ള അഗ്രഗേറ്റ് ഗ്ര�
 msgid "The Graphs chosen for the Aggregate Graph do not use Graph Templates.  Aggregate does not support creating Aggregate Graphs from non-templated graphs."
 msgstr "അഗ്രഗേറ്റ് ഗ്രാഫിനായി തിരഞ്ഞെടുത്ത ഗ്രാഫുകൾ ഗ്രാഫ് ടെംപ്ലേറ്റുകൾ ഉപയോഗിക്കുന്നില്ല.  ടെംപ്ലേറ്റ് അല്ലാത്ത ഗ്രാഫുകളിൽ നിന്ന് അഗ്രഗേറ്റ് ഗ്രാഫുകൾ സൃഷ്ടിക്കുന്നത് അഗ്രഗേറ്റ് പിന്തുണയ്ക്കുന്നില്ല."
 
+#: lib/api_aggregate.php
+msgid "Total"
+msgstr "ആകെ"
+
 #: lib/api_automation.php
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "നീല ഫോണ്ട് നിറം സൂചിപ്പിക്കുന്നത് ബന്ധപ്പെട്ട ഒബ്ജക്റ്റുകൾക്ക് നിയമം ബാധകമാകും എന്നാണ്.  മറ്റ് ഒബ്ജക്റ്റുകൾ നിയമത്തിന് വിധേയമാകില്ല."
@@ -9232,7 +8039,7 @@ msgstr "ട്രീ സൃഷ്ടിക്കൽ നിയമം (ഉപക�
 msgid "Create Tree Rule (Graph)"
 msgstr "ട്രീ സൃഷ്ടിക്കൽ നിയമം (ഗ്രാഫ്)"
 
-#: lib/api_automation.php tree.php
+#: lib/api_automation.php
 msgid "Device Description"
 msgstr "ഉപകരണ വിവരണം"
 
@@ -9267,6 +8074,18 @@ msgstr "ഫീൽഡ്"
 #: lib/api_automation.php
 msgid "Graph Match Rule"
 msgstr "ഗ്രാഫ് പൊരുത്ത നിയമം"
+
+#: lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "ഗ്രാഫ് ടെംപ്ലേറ്റ് പേര്"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "ഗ്രാഫ് ശീർഷകം"
+
+#: lib/api_automation.php
+msgid "ID"
+msgstr "ID"
 
 #: lib/api_automation.php lib/html_reports.php
 msgid "Item"
@@ -9311,6 +8130,10 @@ msgid "No Graph Creation Criteria"
 msgstr "ഗ്രാഫ് സൃഷ്ടിക്കൽ മാനദണ്ഡങ്ങളില്ല"
 
 #: lib/api_automation.php
+msgid "No Graphs Found"
+msgstr "ഗ്രാഫുകളൊന്നും കണ്ടെത്തിയില്ല"
+
+#: lib/api_automation.php
 msgid "No Items Found"
 msgstr "ഇനങ്ങളൊന്നും കണ്ടെത്തിയില്ല"
 
@@ -9321,10 +8144,6 @@ msgstr "പൊരുത്തപ്പെടുന്ന ഉപകരണങ്�
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "ട്രീ സൃഷ്ടിക്കൽ മാനദണ്ഡങ്ങളില്ല"
-
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "കണ്ടെത്തിയില്ല"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9368,6 +8187,10 @@ msgstr "നിയമ ഇനം [%s: %s എന്നതിനായി പുത�
 msgid "Search Pattern"
 msgstr "തിരയൽ പാറ്റേൺ"
 
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+msgid "Status"
+msgstr "നില"
+
 #: lib/api_automation.php
 msgid "There are no Objects that match this rule."
 msgstr "ഈ നിയമവുമായി പൊരുത്തപ്പെടുന്ന ഒബ്ജക്റ്റുകളൊന്നുമില്ല."
@@ -9375,11 +8198,6 @@ msgstr "ഈ നിയമവുമായി പൊരുത്തപ്പെട�
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "തരം"
-
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "അജ്ഞാതം"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -9476,6 +8294,31 @@ msgstr "അപ്ടൈം:"
 msgid "New Branch"
 msgstr "പുതിയ ബ്രാഞ്ച്"
 
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "alpha"
+msgstr "ആൽഫബെറ്റിക്"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "inherit"
+msgstr "അനന്തരമെടുക്കുക"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "manual"
+msgstr "മാനുവൽ"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "natural"
+msgstr "നാച്ചുറൽ"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "numeric"
+msgstr "സംഖ്യാപരം"
+
 #: lib/auth.php
 #, php-format
 msgid "%s authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul."
@@ -9525,10 +8368,6 @@ msgid "Device:(Hide Disabled)"
 msgstr "ഉപകരണം:(പ്രവർത്തനരഹിതമായവ മറയ്ക്കുക)"
 
 #: lib/auth.php
-msgid "Granted"
-msgstr "അനുവദിച്ചു"
-
-#: lib/auth.php
 msgid "Granted By: "
 msgstr "അനുവദിച്ചത്: "
 
@@ -9545,10 +8384,6 @@ msgstr "ഗ്രാഫ്:(%s%s)"
 #: lib/auth.php
 msgid "Kadupul Login Failure"
 msgstr "Kadupul ലോഗിൻ പരാജയം"
-
-#: lib/auth.php
-msgid "Restricted"
-msgstr "നിയന്ത്രിച്ചു"
 
 #: lib/auth.php
 msgid "Restricted By: "
@@ -9615,6 +8450,10 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "ലോഗ് ഫയൽ ശുദ്ധീകരിക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക.<br><br><br>കുറിപ്പ്: ലോഗിങ് Kadupul, Syslog എന്നിവ രണ്ടിലേക്കും സജ്ജമാക്കിയിട്ടുണ്ടെങ്കിൽ, ലോഗ് വിവരങ്ങൾ Syslog ൽ നിലനിൽക്കും."
 
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
+msgid "Continue"
+msgstr "തുടരുക"
+
 #: lib/clog_webapi.php
 msgid "Debug"
 msgstr "ഡീബഗ്"
@@ -9623,7 +8462,7 @@ msgstr "ഡീബഗ്"
 msgid "Device Up/Down"
 msgstr "ഉപകരണം അപ്പ്/ഡൗൺ"
 
-#: lib/clog_webapi.php tree.php
+#: lib/clog_webapi.php
 msgid "Display"
 msgstr "പ്രദർശിപ്പിക്കുക"
 
@@ -10211,7 +9050,7 @@ msgstr "ഒഴിവാക്കി"
 msgid "Checking Configuration...<br>"
 msgstr "കോൺഫിഗറേഷൻ പരിശോധിക്കുന്നു...<br>"
 
-#: lib/functions.php tree.php user_admin.php user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "പകർത്തുക"
 
@@ -10297,7 +9136,6 @@ msgid "Method: SMTP"
 msgstr "രീതി: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php
 msgid "N/A"
 msgstr "ബാധകമല്ല"
 
@@ -10413,10 +9251,6 @@ msgstr "ലൈൻ വീതി"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "അഗ്രഗേറ്റ് ചെയ്ത ഉപകരണം"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "കേടായ ഗ്രാഫ്"
 
 #: lib/graphs.php
 msgid "Not Applicable"
@@ -10633,6 +9467,10 @@ msgstr "പ്രവർത്തനം നടപ്പിലാക്കുക"
 msgid "Failed to find data to copy!"
 msgstr "പകർത്താനുള്ള ഡാറ്റ കണ്ടെത്താനായില്ല!"
 
+#: lib/html.php
+msgid "Filter Settings Saved"
+msgstr "ഫിൽട്ടർ ക്രമീകരണങ്ങൾ സേവ് ചെയ്തു"
+
 #: lib/html.php lib/spikekill.php
 msgid "Float Range"
 msgstr "ഫ്ലോട്ട് ശ്രേണി"
@@ -10766,9 +9604,17 @@ msgstr "പാസ്ഫ്രേസുകൾ പൊരുത്തപ്പെ�
 msgid "Pause"
 msgstr "താൽക്കാലികമായി നിർത്തുക"
 
+#: lib/html.php lib/html_reports.php
+msgid "Preview"
+msgstr "പ്രിവ്യൂ"
+
 #: lib/html.php lib/installer.php
 msgid "Previous"
 msgstr "മുമ്പത്തേത്"
+
+#: lib/html.php
+msgid "Profile"
+msgstr "പ്രൊഫൈൽ"
 
 #: lib/html.php
 msgid "Quick"
@@ -10799,10 +9645,18 @@ msgid "Save graph"
 msgstr "ഗ്രാഫ് സംരക്ഷിക്കുക"
 
 #: lib/html.php
+msgid "Select All"
+msgstr "എല്ലാം തിരഞ്ഞെടുക്കുക"
+
+#: lib/html.php
+msgid "Select All Rows"
+msgstr "എല്ലാ വരികളും തിരഞ്ഞെടുക്കുക"
+
+#: lib/html.php
 msgid "Shortcuts"
 msgstr "കുറുക്കുവഴികൾ"
 
-#: lib/html.php user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "എല്ലാം കാണിക്കുക"
 
@@ -11028,10 +9882,6 @@ msgstr "ഗ്രാഫ് ഇനങ്ങൾ [ടെംപ്ലേറ്റ്
 msgid "Graph [Template: %s]"
 msgstr "ഗ്രാഫ് [ടെംപ്ലേറ്റ്: %s]"
 
-#: graph_realtime.php lib/html_graph.php
-msgid "Interval"
-msgstr "ഇടവേള"
-
 #: lib/html_graph.php lib/html_tree.php
 msgid "Refresh selected time span"
 msgstr "തിരഞ്ഞെടുത്ത സമയപരിധി റിഫ്രഷ് ചെയ്യുക"
@@ -11193,6 +10043,10 @@ msgid "Defines the default font size for all text in the report including the Re
 msgstr "റിപ്പോർട്ട് ശീർഷകം ഉൾപ്പെടെ റിപ്പോർട്ടിലെ എല്ലാ ടെക്സ്റ്റിനുമുള്ള സ്ഥിര ഫോണ്ട് വലുപ്പം നിർവചിക്കുന്നു."
 
 #: lib/html_reports.php
+msgid "Details"
+msgstr "വിശദാംശങ്ങൾ"
+
+#: lib/html_reports.php
 #, php-format
 msgid "Details %s"
 msgstr "വിശദാംശങ്ങൾ %s"
@@ -11306,6 +10160,10 @@ msgstr "ഇനം വിശദാംശങ്ങൾ"
 #: lib/html_reports.php
 msgid "Item Type to be added."
 msgstr "ചേർക്കേണ്ട ഇനത്തിന്റെ തരം."
+
+#: lib/html_reports.php
+msgid "Items"
+msgstr "ഇനങ്ങൾ"
 
 #: lib/html_reports.php
 msgid "Kadupul Report"
@@ -11534,7 +10392,12 @@ msgstr "ഉപയോക്തൃ തലം"
 msgid "Using CSS"
 msgstr "CSS ഉപയോഗിക്കുന്നു"
 
-#: lib/html_reports.php lib/import.php user_admin.php
+#: lib/html_reports.php
+#, php-format
+msgid "[edit: %s]"
+msgstr "[എഡിറ്റ്: %s]"
+
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[പുതിയത്]"
 
@@ -11687,6 +10550,10 @@ msgstr "ടെംപ്ലേറ്റ് ഇറക്കുമതി ചെയ�
 #: lib/import.php
 msgid "Legacy system input fields and mappings will be checked for repairs only when the template is imported."
 msgstr "ടെംപ്ലേറ്റ് ഇറക്കുമതി ചെയ്യുമ്പോൾ മാത്രമേ പഴയ സിസ്റ്റം ഇൻപുട്ട് ഫീൽഡുകളും മാപ്പിംഗുകളും തിരുത്തലിനായി പരിശോധിക്കുകയുള്ളൂ."
+
+#: lib/import.php
+msgid "New"
+msgstr "പുതിയത്"
 
 #: lib/import.php
 #, php-format
@@ -13718,6 +12585,10 @@ msgid "Created: %s"
 msgstr "സൃഷ്ടിച്ചത്: %s"
 
 #: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "പിശക്: ഡാറ്റ സോഴ്സ് ഒന്നും ബന്ധപ്പെടുത്തിയിട്ടില്ല. ടെംപ്ലേറ്റ് പരിശോധിക്കുക"
+
+#: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"
 msgstr "പിശക്: വൈറ്റ്‌ലിസ്റ്റ് വാലിഡേഷൻ പരാജയപ്പെട്ടു. ഡാറ്റ ഇൻപുട്ട് രീതി പരിശോധിക്കുക"
 
@@ -13730,6 +12601,10 @@ msgstr "മോശം ഡാറ്റ കാരണം %s-നായി ഗ്ര�
 #, php-format
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "ശ്രദ്ധിക്കുക: ഡാറ്റ സോഴ്സ് പരിശോധന പരാജയപ്പെട്ടതിനാൽ ഡാറ്റ ക്വറി %s, ഇൻഡെക്സ് %s എന്നിവയ്ക്കായി ഗ്രാഫ് ചേർത്തില്ല"
+
+#: lib/user_group_admin.php
+msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
+msgstr "പകർത്തിയ ഗ്രൂപ്പ് പേര് സംഖ്യാ സഫിക്സ് ഉൾപ്പെടെ 20 അക്ഷരങ്ങളിൽ കവിയരുത്."
 
 #: lib/utility.php
 #, php-format
@@ -14468,871 +13343,6 @@ msgstr "റിമോട്ട് ഡാറ്റ കളക്ടർ നില:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "നിങ്ങൾ ഇപ്പോൾ <a href=\"%s\"><b>Kadupul</b></a>-ൽ ലോഗിൻ ചെയ്തിരിക്കുന്നു. ആരംഭിക്കാൻ നിങ്ങൾക്ക് ഈ അടിസ്ഥാന ഘട്ടങ്ങൾ പിന്തുടരാം."
-
-#: tree.php
-msgid "Add Root Branch"
-msgstr "റൂട്ട് ബ്രാഞ്ച് ചേർക്കുക"
-
-#: tree.php
-msgid "Alphabetic"
-msgstr "ആൽഫബെറ്റിക്"
-
-#: tree.php
-msgid "Available Devices"
-msgstr "ലഭ്യമായ ഉപകരണങ്ങൾ"
-
-#: tree.php
-msgid "Available Graphs"
-msgstr "ലഭ്യമായ ഗ്രാഫുകൾ"
-
-#: tree.php
-msgid "Available Sites"
-msgstr "ലഭ്യമായ സൈറ്റുകൾ"
-
-#: tree.php
-msgid "Branch Sorting"
-msgstr "ബ്രാഞ്ച് ക്രമീകരണം"
-
-#: tree.php
-msgid "Cut"
-msgstr "മുറിക്കുക"
-
-#: tree.php
-msgid "Edit"
-msgstr "എഡിറ്റ് ചെയ്യുക"
-
-#: tree.php
-msgid "Edit Tree"
-msgstr "ട്രീ എഡിറ്റ് ചെയ്യുക"
-
-#: tree.php
-msgid "Inherit"
-msgstr "അനന്തരമെടുക്കുക"
-
-#: tree.php
-msgid "Manual"
-msgstr "മാനുവൽ"
-
-#: tree.php
-msgid "Natural"
-msgstr "നാച്ചുറൽ"
-
-#: tree.php
-msgid "New Node"
-msgstr "പുതിയ നോഡ്"
-
-#: tree.php
-msgid "Paste"
-msgstr "ഒട്ടിക്കുക"
-
-#: tree.php
-msgid "Rename"
-msgstr "പുനർനാമകരണം ചെയ്യുക"
-
-#: tree.php
-msgid "Site Name"
-msgstr "സൈറ്റ് പേര്"
-
-#: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr ""
-
-#: tree.php
-#, php-format
-msgid "This tree has been locked for Editing on %s by %s."
-msgstr "ഈ ട്രീ %s-ന് %s എഡിറ്റിംഗിനായി ലോക്ക് ചെയ്തിരിക്കുന്നു."
-
-#: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
-msgstr "ഈ ട്രീ എഡിറ്റ് ചെയ്യുന്നതിന്, നിങ്ങൾ ആദ്യം ട്രീ എഡിറ്റ് ചെയ്യുക ബട്ടൺ അമർത്തി അത് ലോക്ക് ചെയ്യണം."
-
-#: tree.php
-msgid "To edit the tree, you must first unlock it and then lock it as yourself"
-msgstr "ട്രീ എഡിറ്റ് ചെയ്യുന്നതിന്, നിങ്ങൾ ആദ്യം അത് അൺലോക്ക് ചെയ്യുകയും തുടർന്ന് സ്വയം ലോക്ക് ചെയ്യുകയും വേണം"
-
-#: tree.php
-msgid "Tree Items"
-msgstr "ട്രീ ഇനങ്ങൾ"
-
-#: tree.php
-#, php-format
-msgid "Trees [edit: %s]"
-msgstr "ട്രീകൾ [എഡിറ്റ്: %s]"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "alpha"
-msgstr "ആൽഫബെറ്റിക്"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "inherit"
-msgstr "അനന്തരമെടുക്കുക"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "manual"
-msgstr "മാനുവൽ"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "natural"
-msgstr "നാച്ചുറൽ"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "numeric"
-msgstr "സംഖ്യാപരം"
-
-#: user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 മാസം മുമ്പ്"
-
-#: user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 ആഴ്ച മുമ്പ്"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>ശ്രദ്ധിക്കുക:</b> സിസ്റ്റം ഗ്രാഫ് നയം 'ഉപകരണം' ആണ്, അതായത് ഗ്രാഫ് ആക്സസ് ചെയ്യാൻ ഉപയോക്താവിന് ഗ്രാഫിലോ ഉപകരണത്തിലോ ആക്സസ് ഉണ്ടായിരിക്കണം"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>ശ്രദ്ധിക്കുക:</b> സിസ്റ്റം ഗ്രാഫ് നയം 'ഗ്രാഫ് ടെംപ്ലേറ്റ്' ആണ്, അതായത് ഗ്രാഫ് ആക്സസ് ചെയ്യാൻ ഉപയോക്താവിന് ഗ്രാഫിലോ ഗ്രാഫ് ടെംപ്ലേറ്റിലോ ആക്സസ് ഉണ്ടായിരിക്കണം"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>ശ്രദ്ധിക്കുക:</b> സിസ്റ്റം ഗ്രാഫ് നയം 'അനുവദനീയം' ആണ്, അതായത് ഗ്രാഫ് ആക്സസ് ചെയ്യാൻ ഉപയോക്താവിന് ഗ്രാഫ്, ഉപകരണം, ഗ്രാഫ് ടെംപ്ലേറ്റ് എന്നിവയിൽ ഒന്നിലെങ്കിലും ആക്സസ് ഉണ്ടായിരിക്കണം"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>ശ്രദ്ധിക്കുക:</b> സിസ്റ്റം ഗ്രാഫ് നയം 'നിയന്ത്രിതം' ആണ്, അതായത് ഗ്രാഫ് ആക്സസ് ചെയ്യാൻ ഉപയോക്താവിന് ഗ്രാഫിലോ അല്ലെങ്കിൽ ഉപകരണത്തിലും ഗ്രാഫ് ടെംപ്ലേറ്റിലും ആക്സസ് ഉണ്ടായിരിക്കണം"
-
-#: user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 മാസം മുമ്പ്"
-
-#: user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 മാസം മുമ്പ്"
-
-#: user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 മാസം മുമ്പ്"
-
-#: user_admin.php user_group_admin.php
-msgid "ALLOW"
-msgstr "അനുവദിക്കുക"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Granted"
-msgstr "ആക്സസ് അനുവദിച്ചു"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Restricted"
-msgstr "ആക്സസ് നിയന്ത്രിച്ചിരിക്കുന്നു"
-
-#: user_admin.php
-msgid "Assign Membership"
-msgstr "അംഗത്വം നൽകുക"
-
-#: user_admin.php
-msgid "Basic"
-msgstr "അടിസ്ഥാനം"
-
-#: user_admin.php
-msgid "Batch Copy"
-msgstr "ബാച്ച് പകർപ്പ്"
-
-#: user_admin.php user_group_admin.php
-msgid "Bottom Console"
-msgstr "താഴെയുള്ള കൺസോൾ"
-
-#: user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "തിരഞ്ഞെടുത്ത ഉപയോക്താവിനെ താഴെയുള്ള ഒരു പുതിയ ഉപയോക്താവിലേക്ക് പകർത്താൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "തിരഞ്ഞെടുത്ത ഉപയോക്താവിനെ/ഉപയോക്താക്കളെ ഇല്ലാതാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "തിരഞ്ഞെടുത്ത ഉപയോക്താവിനെ/ഉപയോക്താക്കളെ പ്രവർത്തനരഹിതമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "തിരഞ്ഞെടുത്ത ഉപയോക്താവിനെ/ഉപയോക്താക്കളെ പ്രവർത്തനക്ഷമമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "തിരഞ്ഞെടുത്ത ടെംപ്ലേറ്റ് ഉപയോക്താവിന്റെ ക്രമീകരണങ്ങളും അനുമതികളും ഉപയോഗിച്ച് ഉപയോക്താവിന്റെ/ഉപയോക്താക്കളുടെ ക്രമീകരണങ്ങൾ ഓവർറൈറ്റ് ചെയ്യാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക.  യഥാർത്ഥ ഉപയോക്താവിന്റെ പൂർണ്ണ നാമം, പാസ്‌വേഡ്, റിയൽം, പ്രവർത്തനക്ഷമ നില എന്നിവ നിലനിർത്തും, മറ്റെല്ലാ ഫീൽഡുകളും ടെംപ്ലേറ്റ് ഉപയോക്താവിൽ നിന്ന് ഓവർറൈറ്റ് ചെയ്യപ്പെടും."
-
-#: user_admin.php
-msgid "Copy User"
-msgstr "ഉപയോക്താവിനെ പകർത്തുക"
-
-#: user_admin.php user_group_admin.php
-msgid "DENY"
-msgstr "നിരസിക്കുക"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Device Policy"
-msgstr "സ്ഥിര ഉപകരണ നയം"
-
-#: user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "ഈ ഉപയോക്താവിനുള്ള സ്ഥിര ഉപകരണ നയം"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "സ്ഥിര ഗ്രാഫ് നയം"
-
-#: user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "ഈ ഉപയോക്താവിനുള്ള സ്ഥിര ഗ്രാഫ് നയം"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "സ്ഥിര ഗ്രാഫ് ടെംപ്ലേറ്റ് നയം"
-
-#: user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "ഈ ഉപയോക്താവിനുള്ള സ്ഥിര ഗ്രാഫ് ടെംപ്ലേറ്റ് നയം"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "സ്ഥിര ട്രീ നയം"
-
-#: user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "ഈ ഉപയോക്താവിനുള്ള സ്ഥിര ട്രീ നയം"
-
-#: user_admin.php
-msgid "Delete User(s)"
-msgstr "ഉപയോക്താവിനെ/ഉപയോക്താക്കളെ ഇല്ലാതാക്കുക"
-
-#: user_admin.php user_group_admin.php
-msgid "Deny"
-msgstr "നിരസിക്കുക"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Perms"
-msgstr "ഉപകരണ അനുമതികൾ"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Policy"
-msgstr "ഉപകരണ നയം"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "ഉപകരണ അനുമതി %s"
-
-#: user_admin.php
-msgid "Disable User(s)"
-msgstr "ഉപയോക്താവിനെ/ഉപയോക്താക്കളെ പ്രവർത്തനരഹിതമാക്കുക"
-
-#: user_admin.php
-msgid "Domain"
-msgstr "ഡൊമെയ്ൻ"
-
-#: user_admin.php user_group_admin.php
-msgid "Effective Policy"
-msgstr "ഫലപ്രദമായ നയം"
-
-#: user_admin.php
-msgid "Enable User(s)"
-msgstr "ഉപയോക്താവിനെ/ഉപയോക്താക്കളെ പ്രവർത്തനക്ഷമമാക്കുക"
-
-#: user_admin.php user_group_admin.php
-msgid "External Link Permissions"
-msgstr "ബാഹ്യ ലിങ്ക് അനുമതികൾ"
-
-#: user_admin.php
-msgid "Full Name:"
-msgstr "പൂർണ്ണ നാമം:"
-
-#: user_admin.php user_group_admin.php
-msgid "Grant Access"
-msgstr "ആക്സസ് നൽകുക"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "ഗ്രാഫ് അനുമതികൾ %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Perms"
-msgstr "ഗ്രാഫ് അനുമതികൾ"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Policy"
-msgstr "ഗ്രാഫ് നയം"
-
-#: user_admin.php
-msgid "Group"
-msgstr "ഗ്രൂപ്പ്"
-
-#: user_admin.php
-msgid "Group Membership"
-msgstr "ഗ്രൂപ്പ് അംഗത്വം"
-
-#: user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "ഗ്രൂപ്പ് അംഗത്വം %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Groups"
-msgstr "ഗ്രൂപ്പുകൾ"
-
-#: user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: user_admin.php
-msgid "Last Login"
-msgstr "അവസാന ലോഗിൻ"
-
-#: user_admin.php user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "പഴയ അനുമതികൾ"
-
-#: user_admin.php
-msgid "Member"
-msgstr "അംഗം"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "പൊരുത്തപ്പെടുന്ന ഉപകരണങ്ങളൊന്നും കണ്ടെത്തിയില്ല"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "പൊരുത്തപ്പെടുന്ന ഗ്രാഫ് ടെംപ്ലേറ്റുകളൊന്നും കണ്ടെത്തിയില്ല"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "പൊരുത്തപ്പെടുന്ന ഗ്രാഫുകളൊന്നും കണ്ടെത്തിയില്ല"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "പൊരുത്തപ്പെടുന്ന ട്രീകളൊന്നും കണ്ടെത്തിയില്ല"
-
-#: user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "പൊരുത്തപ്പെടുന്ന ഉപയോക്തൃ ഗ്രൂപ്പുകളൊന്നും കണ്ടെത്തിയില്ല"
-
-#: user_admin.php
-msgid "No Users Found"
-msgstr "ഉപയോക്താക്കളെ ആരെയും കണ്ടെത്തിയില്ല"
-
-#: user_admin.php user_group_admin.php
-msgid "Non Member"
-msgstr "അംഗമല്ലാത്തത്"
-
-#: user_admin.php user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "ഒഴിവാക്കലുകൾ മാത്രം കാണിക്കുക"
-
-#: user_admin.php user_group_admin.php
-msgid "Permissions"
-msgstr "അനുമതികൾ"
-
-#: user_admin.php user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "പ്ലഗിൻ അനുമതികൾ"
-
-#: user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "നയങ്ങൾ (ഗ്രാഫ്/ഉപകരണം/ടെംപ്ലേറ്റ്)"
-
-#: user_admin.php
-msgid "Realm:"
-msgstr "റിയൽം:"
-
-#: user_admin.php
-msgid "Remove Membership"
-msgstr "അംഗത്വം നീക്കം ചെയ്യുക"
-
-#: user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "ഉപയോക്താവിന്റെ/ഉപയോക്താക്കളുടെ ക്രമീകരണങ്ങൾ പുനഃസജ്ജമാക്കുക"
-
-#: user_admin.php user_group_admin.php
-msgid "Revoke Access"
-msgstr "ആക്സസ് പിൻവലിക്കുക"
-
-#: user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "ഈ അക്കൗണ്ട് ലോക്കൽ റിയൽമിലേക്ക് മാറ്റാൻ ഒരു പുതിയ പാസ്‌വേഡ് സജ്ജമാക്കുക."
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "ടെംപ്ലേറ്റ് അനുമതി %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Perms"
-msgstr "ടെംപ്ലേറ്റ് അനുമതികൾ"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Policy"
-msgstr "ടെംപ്ലേറ്റ് നയം"
-
-#: user_admin.php
-msgid "Template User:"
-msgstr "ടെംപ്ലേറ്റ് ഉപയോക്താവ്:"
-
-#: user_admin.php
-msgid "Template Username:"
-msgstr "ടെംപ്ലേറ്റ് ഉപയോക്തൃനാമം:"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Console"
-msgstr "മുകളിലെ കൺസോൾ"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Tab"
-msgstr "മുകളിലെ ടാബ്"
-
-#: user_admin.php user_group_admin.php
-msgid "Total Graphs"
-msgstr "ആകെ ഗ്രാഫുകൾ"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "ട്രീ പേര്"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "ട്രീ അനുമതി %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Perms"
-msgstr "ട്രീ അനുമതികൾ"
-
-#: user_admin.php
-msgid "Unavailable"
-msgstr "ലഭ്യമല്ല"
-
-#: user_admin.php user_group_admin.php
-msgid "Update"
-msgstr "അപ്ഡേറ്റ് ചെയ്യുക"
-
-#: user_admin.php
-msgid "User ID"
-msgstr "ഉപയോക്തൃ ID"
-
-#: user_admin.php
-msgid "User Management"
-msgstr "ഉപയോക്തൃ മാനേജ്മെന്റ്"
-
-#: user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "ഉപയോക്തൃ മാനേജ്മെന്റ് %s"
-
-#: user_admin.php user_group_admin.php
-msgid "User Permissions"
-msgstr "ഉപയോക്തൃ അനുമതികൾ"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "ഉപയോക്തൃ ക്രമീകരണങ്ങൾ %s"
-
-#: user_admin.php
-msgid "User not found."
-msgstr "ഉപയോക്താവിനെ കണ്ടെത്തിയില്ല."
-
-#: user_admin.php
-msgid "User(s) to update:"
-msgstr "അപ്ഡേറ്റ് ചെയ്യേണ്ട ഉപയോക്താവ്/ഉപയോക്താക്കൾ:"
-
-#: user_admin.php
-msgid "Username:"
-msgstr "ഉപയോക്തൃനാമം:"
-
-#: user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "നിലവിലെ ലോഗിൻ അക്കൗണ്ട് ഇല്ലാതാക്കാൻ നിങ്ങൾക്ക് അനുവാദമില്ല"
-
-#: user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "നിലവിലെ ലോഗിൻ അക്കൗണ്ട് പ്രവർത്തനരഹിതമാക്കാൻ നിങ്ങൾക്ക് അനുവാദമില്ല"
-
-#: user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "പ്രാഥമിക അഡ്മിനിസ്ട്രേറ്റർ അക്കൗണ്ട് പ്രവർത്തനരഹിതമാക്കാൻ നിങ്ങൾക്ക് അനുവാദമില്ല"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "നിലവിലെ ലോഗിൻ അക്കൗണ്ട് ഓവർറൈറ്റ് ചെയ്യാൻ നിങ്ങൾക്ക് അനുവാദമില്ല"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "പ്രാഥമിക അഡ്മിനിസ്ട്രേറ്റർ അക്കൗണ്ട് ഓവർറൈറ്റ് ചെയ്യാൻ നിങ്ങൾക്ക് അനുവാദമില്ല"
-
-#: user_domains.php
-msgid "CN FullName"
-msgstr "CN പൂർണ്ണ നാമം"
-
-#: user_domains.php
-msgid "CN eMail"
-msgstr "CN ഇമെയിൽ"
-
-#: user_domains.php
-msgid "Choose what type of domain this is."
-msgstr "ഇത് ഏത് തരം ഡൊമെയ്ൻ ആണെന്ന് തിരഞ്ഞെടുക്കുക."
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Click 'Continue' to delete the following User Domain."
-msgid_plural "Click 'Continue' to delete the following User Domains."
-msgstr[0] "താഴെ പറയുന്ന ഉപയോക്തൃ ഡൊമെയ്ൻ ഇല്ലാതാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-msgstr[1] "താഴെ പറയുന്ന ഉപയോക്തൃ ഡൊമെയ്നുകൾ ഇല്ലാതാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: user_domains.php
-msgid "Click 'Continue' to disable the following User Domain."
-msgid_plural "Click 'Continue' to disable the following User Domains."
-msgstr[0] "താഴെ പറയുന്ന ഉപയോക്തൃ ഡൊമെയ്ൻ പ്രവർത്തനരഹിതമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-msgstr[1] "താഴെ പറയുന്ന ഉപയോക്തൃ ഡൊമെയ്നുകൾ പ്രവർത്തനരഹിതമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: user_domains.php
-msgid "Click 'Continue' to enable the following User Domain."
-msgstr "താഴെ പറയുന്ന ഉപയോക്തൃ ഡൊമെയ്ൻ പ്രവർത്തനക്ഷമമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: user_domains.php
-msgid "Click 'Continue' to make the following User Domain the default one."
-msgstr "താഴെ പറയുന്ന ഉപയോക്തൃ ഡൊമെയ്ൻ സ്ഥിരമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: user_domains.php
-msgid "Delete User Domain"
-msgid_plural "Delete User Domains"
-msgstr[0] "ഉപയോക്തൃ ഡൊമെയ്ൻ ഇല്ലാതാക്കുക"
-msgstr[1] "ഉപയോക്തൃ ഡൊമെയ്നുകൾ ഇല്ലാതാക്കുക"
-
-#: user_domains.php
-msgid "Disable User Domain"
-msgid_plural "Disable User Domains"
-msgstr[0] "ഉപയോക്തൃ ഡൊമെയ്ൻ പ്രവർത്തനരഹിതമാക്കുക"
-msgstr[1] "ഉപയോക്തൃ ഡൊമെയ്നുകൾ പ്രവർത്തനരഹിതമാക്കുക"
-
-#: user_domains.php
-msgid "Domain Name"
-msgstr "ഡൊമെയ്ൻ പേര്"
-
-#: user_domains.php
-msgid "Domain Properties"
-msgstr "ഡൊമെയ്ൻ ഗുണവിശേഷങ്ങൾ"
-
-#: user_domains.php
-msgid "Domain Type"
-msgstr "ഡൊമെയ്ൻ തരം"
-
-#: user_domains.php
-msgid "Domains"
-msgstr "ഡൊമെയ്നുകൾ"
-
-#: user_domains.php
-msgid "Effective User"
-msgstr "ഫലപ്രദമായ ഉപയോക്താവ്"
-
-#: user_domains.php
-msgid "Enable User Domain"
-msgid_plural "Enable User Domains"
-msgstr[0] "ഉപയോക്തൃ ഡൊമെയ്ൻ പ്രവർത്തനക്ഷമമാക്കുക"
-msgstr[1] "ഉപയോക്തൃ ഡൊമെയ്നുകൾ പ്രവർത്തനക്ഷമമാക്കുക"
-
-#: user_domains.php
-msgid "Encryption that the server supports. TLS is only supported by Protocol Version 3."
-msgstr "സെർവർ പിന്തുണയ്ക്കുന്ന എൻക്രിപ്ഷൻ. TLS പിന്തുണയ്ക്കുന്നത് പ്രോട്ടോക്കോൾ പതിപ്പ് 3 മാത്രമാണ്."
-
-#: user_domains.php
-msgid "Enter a meaningful name for this domain. This will be the name that appears in the Login Realm during login."
-msgstr "ഈ ഡൊമെയ്നിന് അർത്ഥവത്തായ ഒരു പേര് നൽകുക. ലോഗിൻ സമയത്ത് ലോഗിൻ റിയൽമിൽ ദൃശ്യമാകുന്ന പേര് ഇതായിരിക്കും."
-
-#: user_domains.php
-msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
-msgstr "LDAP-ൽ നിന്ന് എടുക്കുന്ന ഇമെയിലിന് പകരം വയ്ക്കുന്ന ഫീൽഡ്. (windows-ൽ: mail) "
-
-#: user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "പോകുക"
-
-#: user_domains.php
-msgid "If this checkbox is checked, users will be able to log in using this domain."
-msgstr "ഈ ചെക്ക്ബോക്സ് ടിക്ക് ചെയ്താൽ, ഉപയോക്താക്കൾക്ക് ഈ ഡൊമെയ്ൻ ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യാൻ കഴിയും."
-
-#: user_domains.php
-msgid "Make Selected Domain Default"
-msgstr "തിരഞ്ഞെടുത്ത ഡൊമെയ്ൻ സ്ഥിരമാക്കുക"
-
-#: user_domains.php
-msgid "No User Domains Found"
-msgstr "ഉപയോക്തൃ ഡൊമെയ്നുകളൊന്നും കണ്ടെത്തിയില്ല"
-
-#: user_domains.php
-msgid "None Selected"
-msgstr "ഒന്നും തിരഞ്ഞെടുത്തിട്ടില്ല"
-
-#: user_domains.php
-msgid "Protocol Version that the server supports."
-msgstr "സെർവർ പിന്തുണയ്ക്കുന്ന പ്രോട്ടോക്കോൾ പതിപ്പ്."
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""
-
-#: user_domains.php
-msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-msgstr "LDAP ഡയറക്ടറി തിരയുന്നതിനുള്ള സെർച്ച് ബേസ്, ഉദാഹരണത്തിന് <i>\"dc=win2kdomain,dc=local\"</i> അല്ലെങ്കിൽ <i>\"ou=people,dc=domain,dc=local\"</i>."
-
-#: user_domains.php
-msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
-msgstr "LDAP ഡയറക്ടറിയിൽ ഉപയോക്താവിനെ കണ്ടെത്താൻ ഉപയോഗിക്കേണ്ട സെർച്ച് ഫിൽട്ടർ, ഉദാഹരണത്തിന് windows-നായി: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> അല്ലെങ്കിൽ OpenLDAP-നായി: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" എന്നത് ലോഗിൻ പ്രോംപ്റ്റിൽ നൽകിയ ഉപയോക്തൃനാമം ഉപയോഗിച്ച് മാറ്റിസ്ഥാപിക്കപ്പെടും."
-
-#: user_domains.php
-msgid "TCP/UDP port for Non SSL communications."
-msgstr "SSL അല്ലാത്ത ആശയവിനിമയത്തിനുള്ള TCP/UDP പോർട്ട്."
-
-#: user_domains.php
-msgid "TCP/UDP port for SSL communications."
-msgstr "SSL ആശയവിനിമയത്തിനുള്ള TCP/UDP പോർട്ട്."
-
-#: user_domains.php
-msgid "The name of the user that Kadupul will use as a template for new user accounts."
-msgstr "പുതിയ ഉപയോക്തൃ അക്കൗണ്ടുകൾക്കുള്ള ടെംപ്ലേറ്റായി Kadupul ഉപയോഗിക്കുന്ന ഉപയോക്താവിന്റെ പേര്."
-
-#: user_domains.php
-#, php-format
-msgid "User Domain [edit: %s]"
-msgstr "ഉപയോക്തൃ ഡൊമെയ്ൻ [എഡിറ്റ്: %s]"
-
-#: user_domains.php
-msgid "User Domain [new]"
-msgstr "ഉപയോക്തൃ ഡൊമെയ്ൻ [പുതിയത്]"
-
-#: user_domains.php
-msgid "eMail"
-msgstr "ഇമെയിൽ"
-
-#: user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "ഈ ഗ്രൂപ്പിന്റെ കൂടുതൽ വിവരണാത്മകമായ പേര്, ഇതിൽ സ്പേസുകളോ പ്രത്യേക അക്ഷരങ്ങളോ ഉൾപ്പെടുത്താം."
-
-#: user_group_admin.php
-msgid "Add to Group"
-msgstr "ഗ്രൂപ്പിലേക്ക് ചേർക്കുക"
-
-#: user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "ഈ ഗ്രൂപ്പിലെ ഉപയോക്താക്കളെ ഇഷ്ടാനുസൃത ഉപയോക്തൃ ക്രമീകരണങ്ങൾ നിലനിർത്താൻ അനുവദിക്കുക"
-
-#: user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "മായ്ക്കുക"
-
-#: user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "മായ്ക്കുക"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "താഴെ പറയുന്ന ഉപയോക്തൃ ഗ്രൂപ്പ് ഒരു പുതിയ ഉപയോക്തൃ ഗ്രൂപ്പിലേക്ക് പകർത്താൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-msgstr[1] "താഴെ പറയുന്ന ഉപയോക്തൃ ഗ്രൂപ്പുകൾ പുതിയ ഉപയോക്തൃ ഗ്രൂപ്പുകളിലേക്ക് പകർത്താൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "താഴെ പറയുന്ന ഉപയോക്തൃ ഗ്രൂപ്പ് ഇല്ലാതാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക"
-msgstr[1] "താഴെ പറയുന്ന ഉപയോക്തൃ ഗ്രൂപ്പുകൾ ഇല്ലാതാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "താഴെ പറയുന്ന ഉപയോക്തൃ ഗ്രൂപ്പ് പ്രവർത്തനരഹിതമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-msgstr[1] "താഴെ പറയുന്ന ഉപയോക്തൃ ഗ്രൂപ്പുകൾ പ്രവർത്തനരഹിതമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "താഴെ പറയുന്ന ഉപയോക്തൃ ഗ്രൂപ്പ് പ്രവർത്തനക്ഷമമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-msgstr[1] "താഴെ പറയുന്ന ഉപയോക്തൃ ഗ്രൂപ്പുകൾ പ്രവർത്തനക്ഷമമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "ഉപയോക്തൃ ഗ്രൂപ്പ് പകർത്തുക"
-msgstr[1] "ഉപയോക്തൃ ഗ്രൂപ്പുകൾ പകർത്തുക"
-
-#: user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "ഈ ഉപയോക്തൃ ഗ്രൂപ്പിനുള്ള സ്ഥിര ഗ്രാഫ് നയം"
-
-#: user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "ഈ ഉപയോക്തൃ ഗ്രൂപ്പിനുള്ള സ്ഥിര ഗ്രാഫ് ടെംപ്ലേറ്റ് നയം"
-
-#: user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "ഈ ഉപയോക്തൃ ഗ്രൂപ്പിനുള്ള സ്ഥിര ട്രീ നയം"
-
-#: user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "ഉപയോക്താവിന്റെ ക്രമീകരണത്തിന് വിടുക"
-
-#: user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "ഉപയോക്തൃ ഗ്രൂപ്പ് ഇല്ലാതാക്കുക"
-msgstr[1] "ഉപയോക്തൃ ഗ്രൂപ്പുകൾ ഇല്ലാതാക്കുക"
-
-#: user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "ഉപയോക്തൃ ഗ്രൂപ്പ് പ്രവർത്തനരഹിതമാക്കുക"
-msgstr[1] "ഉപയോക്തൃ ഗ്രൂപ്പുകൾ പ്രവർത്തനരഹിതമാക്കുക"
-
-#: user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "ഉപയോക്തൃ ഗ്രൂപ്പ് പ്രവർത്തനക്ഷമമാക്കുക"
-msgstr[1] "ഉപയോക്തൃ ഗ്രൂപ്പുകൾ പ്രവർത്തനക്ഷമമാക്കുക"
-
-#: user_group_admin.php
-msgid "General Group Options"
-msgstr "പൊതുവായ ഗ്രൂപ്പ് ഓപ്ഷനുകൾ"
-
-#: user_group_admin.php
-msgid "Graph List Rights"
-msgstr "ഗ്രാഫ് ലിസ്റ്റ് അവകാശങ്ങൾ"
-
-#: user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "ഗ്രാഫ് പ്രിവ്യൂ അവകാശങ്ങൾ"
-
-#: user_group_admin.php
-msgid "Group Description"
-msgstr "ഗ്രൂപ്പ് വിവരണം"
-
-#: user_group_admin.php
-msgid "Group Member"
-msgstr "ഗ്രൂപ്പ് അംഗം"
-
-#: user_group_admin.php
-msgid "Group Name"
-msgstr "ഗ്രൂപ്പ് പേര്"
-
-#: user_group_admin.php
-msgid "Group Prefix:"
-msgstr "ഗ്രൂപ്പ് പ്രിഫിക്സ്:"
-
-#: user_group_admin.php
-msgid "Login Name"
-msgstr "ലോഗിൻ പേര്"
-
-#: user_group_admin.php
-msgid "Members"
-msgstr "അംഗങ്ങൾ"
-
-#: user_group_admin.php
-msgid "Membership"
-msgstr "അംഗത്വം"
-
-#: user_group_admin.php
-msgid "New Group"
-msgstr "പുതിയ ഗ്രൂപ്പ്"
-
-#: user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "പൊരുത്തപ്പെടുന്ന ഗ്രൂപ്പ് അംഗങ്ങളെ കണ്ടെത്തിയില്ല"
-
-#: user_group_admin.php
-msgid "No User Groups Found"
-msgstr "ഉപയോക്തൃ ഗ്രൂപ്പുകളൊന്നും കണ്ടെത്തിയില്ല"
-
-#: user_group_admin.php
-msgid "Remove from Group"
-msgstr "ഗ്രൂപ്പിൽ നിന്ന് നീക്കം ചെയ്യുക"
-
-#: user_group_admin.php
-msgid "Restrict Access"
-msgstr "ആക്സസ് നിയന്ത്രിക്കുക"
-
-#: user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "ഉപയോക്തൃ അക്കൗണ്ട്-നിർദ്ദിഷ്ട ഓപ്ഷനുകൾ ഇവിടെ സജ്ജമാക്കുക."
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "ഈ ഗ്രൂപ്പിലെ ഉപയോക്താക്കൾക്ക് ഗ്രാഫ് ലിസ്റ്റിലേക്ക് ആക്സസ് ഉണ്ടായിരിക്കണോ?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "ഈ ഗ്രൂപ്പിലെ ഉപയോക്താക്കൾക്ക് ഗ്രാഫ് പ്രിവ്യൂവിലേക്ക് ആക്സസ് ഉണ്ടായിരിക്കണോ?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "ഈ ഗ്രൂപ്പിലെ ഉപയോക്താക്കൾക്ക് ട്രീയിലേക്ക് ആക്സസ് ഉണ്ടായിരിക്കണോ?"
-
-#: user_group_admin.php
-msgid "Show Members"
-msgstr "അംഗങ്ങളെ കാണിക്കുക"
-
-#: user_group_admin.php
-msgid "Show the Console"
-msgstr "കൺസോൾ കാണിക്കുക"
-
-#: user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "ഉപയോക്താവ് ബ്രൗസർ ചൂണ്ടിയ പേജ് കാണിക്കുക"
-
-#: user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "സ്ഥിര ഗ്രാഫ് സ്ക്രീൻ കാണിക്കുക"
-
-#: user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "ഗ്രൂപ്പ് പ്രിഫിക്സിൽ അക്ഷരങ്ങൾ, അക്കങ്ങൾ, സ്പേസുകൾ, . _ \\ @ - എന്നീ ചിഹ്നങ്ങൾ എന്നിവ മാത്രമേ ഉൾപ്പെടുത്താവൂ"
-
-#: user_group_admin.php
-msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
-msgstr "പകർത്തിയ ഗ്രൂപ്പ് പേര് സംഖ്യാ സഫിക്സ് ഉൾപ്പെടെ 20 അക്ഷരങ്ങളിൽ കവിയരുത്."
-
-#: user_group_admin.php
-msgid "The name of this Group."
-msgstr "ഈ ഗ്രൂപ്പിന്റെ പേര്."
-
-#: user_group_admin.php
-msgid "Tree Rights"
-msgstr "ട്രീ അവകാശങ്ങൾ"
-
-#: user_group_admin.php
-msgid "User Group Management"
-msgstr "ഉപയോക്തൃ ഗ്രൂപ്പ് മാനേജ്മെന്റ്"
-
-#: user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "ഉപയോക്തൃ ഗ്രൂപ്പ് മാനേജ്മെന്റ് [എഡിറ്റ്: %s]"
-
-#: user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "ഉപയോക്തൃ ഗ്രൂപ്പ് മാനേജ്മെന്റ് [പുതിയത്]"
-
-#: user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "ഈ ഉപയോക്തൃ ഗ്രൂപ്പിലെ ഒരു ഉപയോക്താവ് ലോഗിൻ ചെയ്യുമ്പോൾ എന്തുചെയ്യണം."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

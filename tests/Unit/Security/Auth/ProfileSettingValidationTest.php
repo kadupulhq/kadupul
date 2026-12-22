@@ -34,7 +34,7 @@ function profile_setting_definitions(): array
     );
 }
 
-function profile_setting_run(string $function, array $request, bool $graph_settings = true, string $page = 'auth_profile.php', array $pluginFields = array()): array
+function profile_setting_run(string $function, array $request, bool $graph_settings = true, string $page = 'lib/auth_profile.php', array $pluginFields = array()): array
 {
     $functions = file_get_contents(dirname(__DIR__, 4) . '/lib/functions.php');
     $stubs = test_php_function_source($functions, 'user_setting_value_allowed') . "\n"
@@ -42,16 +42,17 @@ function profile_setting_run(string $function, array $request, bool $graph_setti
         . 'class_alias(' . var_export('Kadupul\Platform\Infrastructure\Legacy\LegacySettingsStorage', true) . ', "LegacySettingsStorage");' . "\n"
         . 'function is_view_allowed($realm) { return ' . var_export($graph_settings, true) . ' && $realm === "graph_settings"; }' . "\n"
         . 'function set_user_setting($name, $value, $user = -1) { $GLOBALS["executed"][] = array("sql" => "set_user_setting", "params" => array($name, $value, $user)); }';
+    $targetFn = ($page === 'lib/auth_profile.php' && $function === 'form_save') ? 'api_auth_profile_form_save' : $function;
 
     return admin_action_probe_run(array(
         'page' => $page,
-        'functions' => array($function),
+        'functions' => array($targetFn),
         'request' => $request,
         'session' => array('sess_user_id' => 5),
         'globals' => array('settings_user' => profile_setting_definitions() + array('plugin' => $pluginFields)),
         'stubs' => $stubs,
         'answers' => array(array('assoc', '/FROM graph_tree/', array(array('id' => '4', 'name' => 'Main')))),
-        'call' => $function === 'form_save' ? 'form_save()' : 'api_auth_update_user_setting(get_nfilter_request_var("name"), get_nfilter_request_var("value"))',
+        'call' => $function === 'form_save' ? $targetFn . '()' : 'api_auth_update_user_setting(get_nfilter_request_var("name"), get_nfilter_request_var("value"))',
     ));
 }
 
@@ -128,20 +129,6 @@ test('the form save rejects malformed numeric defaults without replacing the sub
         ->and($result['messages'])->toContain(35)->not->toContain(1);
 });
 
-
-test('administrator graph settings reports failure without a success message for rejected input', function () {
-    $result = profile_setting_run('form_save', array('id' => 42, 'save_component_graph_settings' => '1', 'min_tree_width' => 'invalid-number'), true, 'user_admin.php');
-    expect($result['session']['sess_error_fields'])->toHaveKey('min_tree_width')
-        ->and($result['messages'])->toContain(35)->not->toContain(1);
-});
-
-test('administrator graph settings reports a rejected user id as a failure without saving', function (int $id) {
-    $result = profile_setting_run('form_save', array('id' => $id, 'save_component_graph_settings' => '1', 'min_tree_width' => '300'), true, 'user_admin.php');
-    expect(admin_action_probe_writes($result, '/^set_user_setting$/'))->toBe(array())
-        ->and($result['session']['sess_error_fields'])->toBe(array('id' => 'id'))
-        ->and($result['messages'])->toContain(35)->not->toContain(1);
-})->with(array('negative' => array(-5), 'past the column' => array(16777216)));
-
 test('nested thumbnail checkboxes can be enabled and disabled', function (bool $enabled) {
     $request = array('tab' => 'general');
     if ($enabled) {
@@ -156,7 +143,7 @@ test('nested thumbnail checkboxes can be enabled and disabled', function (bool $
 
 test('profile autosave validates supported plugin fields before persistence', function (array $field, string $accepted, string $rejected) {
     foreach (array(array($accepted, true, true), array($rejected, true, false), array($accepted, false, false)) as [$value, $authorized, $stored]) {
-        $result = profile_setting_run('api_auth_update_user_setting', array('name' => 'plugin_setting', 'value' => $value), $authorized, 'auth_profile.php', array('plugin_setting' => $field));
+        $result = profile_setting_run('api_auth_update_user_setting', array('name' => 'plugin_setting', 'value' => $value), $authorized, 'lib/auth_profile.php', array('plugin_setting' => $field));
         $writes = admin_action_probe_writes($result, '/^REPLACE INTO settings_user/');
         expect($writes)->toHaveCount($stored ? 1 : 0);
         if ($stored) {
@@ -177,7 +164,7 @@ test('profile file fields accept only offered directory entries', function () {
             ->and(file_put_contents($directory . '/excluded', 'fixture'))->toBe(7);
         $field = array('method' => 'drop_files', 'directory' => $directory, 'exclusions' => array('excluded'));
         foreach (array('offered', 'excluded', 'missing', '.', '..', '../offered') as $value) {
-            $result = profile_setting_run('api_auth_update_user_setting', array('name' => 'plugin_file', 'value' => $value), true, 'auth_profile.php', array('plugin_file' => $field));
+            $result = profile_setting_run('api_auth_update_user_setting', array('name' => 'plugin_file', 'value' => $value), true, 'lib/auth_profile.php', array('plugin_file' => $field));
             $writes = admin_action_probe_writes($result, '/^REPLACE INTO settings_user/');
             expect($writes)->toHaveCount($value === 'offered' ? 1 : 0);
             if ($value === 'offered') {

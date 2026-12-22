@@ -39,433 +39,6 @@ msgstr "Лицензионное соглашение"
 msgid "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details."
 msgstr "Эта программа распространяется в надежде, что она будет полезна, но БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ; Даже без подразумеваемых гарантий КОММЕРЧЕСКОЙ ЦЕННОСТИ или ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЕННОЙ ЦЕЛИ. Для получения дополнительной информации см. GNU General Public License."
 
-#: aggregate_graphs.php
-msgid " [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr " [ Применяется пользовательский список графиков - очистить чтобы сбросить]"
-
-#: aggregate_graphs.php graphs.php
-msgid "Add Graphs to Report"
-msgstr "Добавить графики в Отчет"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Graph %s"
-msgstr "Агрегированный график %s"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph Accessed does not Exist"
-msgstr "Запрашиваемый агрегированный график не существует"
-
-#: aggregate_graphs.php
-msgid "Aggregate Graph does not Exist"
-msgstr "Агрегированный график не существует"
-
-#: aggregate_graphs.php include/global_arrays.php
-msgid "Aggregate Graphs"
-msgstr "Агрегированные графики"
-
-#: aggregate_graphs.php
-msgid "Aggregate Name:"
-msgstr "Общее название:"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "Aggregate Preview %s"
-msgstr "Агрегированный предпросмотр (%s)"
-
-#: aggregate_graphs.php
-msgid "Aggregate Preview Does Not Exist"
-msgstr "Агрегированный предварительный не существует"
-
-#: aggregate_graphs.php graphs.php
-msgid "Aggregate Template"
-msgstr "Агрегированный шаблон"
-
-#: aggregate_graphs.php
-msgid "Aggregate Template:"
-msgstr "Агрегированный шаблон:"
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Graph regeneration could not be confirmed; review the settings before retrying."
-msgstr "Не удалось пересоздать агрегированный график. Пересоздание графика не подтверждено; проверьте настройки перед повторной попыткой."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph regeneration failed. Other graph settings may already have been saved; review them before retrying."
-msgstr "Не удалось пересоздать агрегированный график. Другие настройки графика уже могли быть сохранены; проверьте их перед повторной попыткой."
-
-#: aggregate_graphs.php
-msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
-msgstr "Не удалось подтвердить настройки агрегированного графика. Другие настройки уже могли быть сохранены; проверьте их перед повторной попыткой."
-
-#: aggregate_graphs.php
-msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
-msgstr "Не удалось сохранить элементы агрегированного графика. Другие настройки графика уже могли быть сохранены; проверьте их перед повторной попыткой."
-
-#: aggregate_graphs.php graph_view.php graphs.php
-msgid "Align"
-msgstr "Выравнивание"
-
-#: aggregate_graphs.php graphs.php
-msgid "All Items"
-msgstr "Все элементы"
-
-#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
-#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Any"
-msgstr "Любой"
-
-#: aggregate_graphs.php
-msgid "Associate Graph(s)"
-msgstr "Ассоциированный График(и)"
-
-#: aggregate_graphs.php
-msgid "Associate with Aggregate"
-msgstr "Ассоциировать с агрегацией"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php user_admin.php user_domains.php user_group_admin.php
-msgid "Cancel"
-msgstr "Отмена"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php user_domains.php
-msgid "Clear"
-msgstr "Очистить"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Clear Filters"
-msgstr "Очистить фильтры"
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' and the following Aggregate Graph(s) will be migrated to use the Aggregate Template that you choose below."
-msgstr "Нажмите \"Продолжить\", и следующие агрегированные график(и) будут перенесены для использования агрегированного шаблона, который вы выберете ниже."
-
-#: aggregate_graphs.php graphs.php
-msgid "Click 'Continue' to add the selected Graphs to the Report below."
-msgstr "Нажмите \"Продолжить\", чтобы добавить выбранные графики в отчет ниже."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to associate the following Graph(s) with the Aggregate Graph."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы связать следующий график с агрегированным графиком."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to combine the following Aggregate Graph(s) into a single Aggregate Graph."
-msgstr "Нажмите \"Продолжить\", чтобы объединить следующие Агрегированные График(и) в один."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to convert the following Aggregate Graph(s) into a normal Graph."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы конвертировать следующие Агрегированные графики в один нормальный график."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
-msgstr "Нажмите \"Продолжить\", чтобы удалить следующие Агрегированные графики."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to disassociate the following Graph(s) from the Aggregate."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы отделить следующий(ие) график(и) от Агрегции."
-
-#: aggregate_graphs.php
-msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы поместить следующий график(и) агрегирования под ветвь дерева."
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Continue"
-msgstr "Продолжить"
-
-#: aggregate_graphs.php
-msgid "Convert to Normal Graph"
-msgstr "Преобразование в Нормальный График"
-
-#: aggregate_graphs.php
-msgid "Convert to normal Graph(s)"
-msgstr "Конвертировать в нормальный График(и)"
-
-#: aggregate_graphs.php
-msgid "Create New Aggregate from Aggregates"
-msgstr "Создать новую агрегацию из агрегаций"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Default"
-msgstr "Стандартно"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Delete"
-msgstr "Удалить"
-
-#: aggregate_graphs.php graphs.php
-msgid "Delete Graph(s)"
-msgstr "Удалить график(и)"
-
-#: aggregate_graphs.php
-msgid "Destination Branch:"
-msgstr "Ветка назначения:"
-
-#: aggregate_graphs.php lib/html_reports.php
-msgid "Details"
-msgstr "Детали"
-
-#: aggregate_graphs.php
-msgid "Dis-Associate Graph(s)"
-msgstr "Разъединить график(и)"
-
-#: aggregate_graphs.php
-msgid "Disassociate with Aggregate"
-msgstr "Отделить от агрегации"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php user_admin.php
-msgid "Go"
-msgstr "Выполнить"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Graph Configuration"
-msgstr "Настройки графика"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Title"
-msgstr "Название Графика"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graphs"
-msgstr "Графики"
-
-#: aggregate_graphs.php
-msgid "Hide Item Details"
-msgstr "Скрыть подробности"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
-#: lib/api_automation.php user_admin.php user_group_admin.php
-msgid "ID"
-msgstr "ИД"
-
-#: aggregate_graphs.php
-#, php-format
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, first create an Aggregate Template for the Graph Template '%s'."
-msgstr "Для того, чтобы перевести приведенные ниже агрегатные графики в агрегации на основе шаблонов, сначала создайте агрегатный шаблон для графического шаблона '%s'."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
-msgstr "Для переноса приведенных ниже агрегированных графиков в агрегированные на основе шаблона они должны использовать только один шаблон графика.  Пожалуйста, нажмите \"Назад\", а затем выберите только Агрегированный график, который использует тот же Шаблон графика."
-
-#: aggregate_graphs.php
-msgid "In order to migrate the Aggregate Graphs below to use an Aggregate Template, one must already exist.  Please press 'Return' and then first create your Aggregate Template before retrying."
-msgstr "Чтобы перенести приведенные ниже агрегированные графики с использованием агрегированного шаблона, он должен уже существовать.  Пожалуйста, нажмите 'Возврат', а затем сначала создайте свой агрегированный шаблон перед повторной попыткой."
-
-#: aggregate_graphs.php
-msgid "Included in Aggregate"
-msgstr "Включено в Агрегацию"
-
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php
-msgid "Items"
-msgstr "Элементы"
-
-#: aggregate_graphs.php
-msgid "Matching Graphs"
-msgstr "Сопоставление графиков"
-
-#: aggregate_graphs.php
-msgid "Migrate Aggregate to use a Template"
-msgstr "Мигрировать агрегированные данные для использования Шаблона"
-
-#: aggregate_graphs.php
-msgid "New Aggregate"
-msgstr "Новая Агрегация"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
-msgid "No"
-msgstr "Нет"
-
-#: aggregate_graphs.php
-msgid "No Aggregate Graphs Found"
-msgstr "Агрегированные графики не найдены"
-
-#: aggregate_graphs.php graphs.php lib/api_automation.php
-msgid "No Graphs Found"
-msgstr "Графики не найдены"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php graph_templates_items.php graphs.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Нет"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "Not Checked"
-msgstr "Не проверено"
-
-#: aggregate_graphs.php
-msgid "Part of Aggregate"
-msgstr "Часть совокупности"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graph(s) on Tree"
-msgstr "Поместить график(и) на дерево"
-
-#: aggregate_graphs.php graphs.php
-msgid "Place Graphs on Report"
-msgstr "Разместить графики на отчёте"
-
-#: aggregate_graphs.php graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Поместить в дерево (%s)"
-
-#: aggregate_graphs.php
-msgid "Please press 'Return' to continue."
-msgstr "Пожалуйста нажмите 'Вернуть' для продолжения."
-
-#: aggregate_graphs.php graphs.php
-msgid "Prefix Replacement Values"
-msgstr "Значение префикса для замены"
-
-#: aggregate_graphs.php lib/html.php lib/html_reports.php
-msgid "Preview"
-msgstr "Предпросмотр"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Command:"
-msgstr "RRDtool команда:"
-
-#: aggregate_graphs.php graph.php graphs.php
-msgid "RRDtool Says:"
-msgstr "RRDtool говорит:"
-
-#: aggregate_graphs.php graph_view.php graphs.php lib/html_reports.php
-msgid "Report Name"
-msgstr "Название отчета"
-
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php graphs.php
-#: include/auth.php lib/api_aggregate.php lib/html_form.php
-#: lib/html_reports.php templates/platform/permission_denied.html.twig
-msgid "Return"
-msgstr "Вернуть"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Search"
-msgstr "Поиск"
-
-#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Set/Refresh Filters"
-msgstr "Выбрать/Обновить фильтры"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-msgid "Show"
-msgstr "Показать"
-
-#: aggregate_graphs.php
-msgid "Show Item Details"
-msgstr "Показать подробности"
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/spikekill.php
-msgid "Size"
-msgstr "Размер"
-
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "Template"
-msgstr "Шаблон"
-
-#: aggregate_graphs.php
-msgid "The Aggregate Template that this Aggregate Graph is based upon"
-msgstr "Агрегированный шаблон, на основе которого построены данные Агрегированные графики"
-
-#: aggregate_graphs.php
-msgid "The internal database identifier for this object"
-msgstr "Идентификатор внутренней базы данных для данного объекта"
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs do not appear to have any matching Aggregate Templates."
-msgstr "Выбранные агрегированные графики, по-видимому, не имеют соответствующих шаблонов агрегирования."
-
-#: aggregate_graphs.php
-msgid "The selected Aggregate Graphs represent elements from more than one Graph Template."
-msgstr "Выбранные Агрегированные графики представляют собой элементы из более чем одного Шаблона графика."
-
-#: aggregate_graphs.php
-msgid "The title for the Aggregate Graphs"
-msgstr "Название для Агрегированных графиков"
-
-#: aggregate_graphs.php
-msgid "There are currently no Aggregate Templates defined for the selected Legacy Aggregates."
-msgstr "В настоящее время для выбранных старых агрегаций не определены шаблоны агрегирования."
-
-#: aggregate_graphs.php graph_realtime.php graph_view.php graphs.php
-#: lib/html_reports.php
-msgid "Timespan"
-msgstr "Продолжительность"
-
-#: aggregate_graphs.php graphs.php lib/api_aggregate.php
-msgid "Total"
-msgstr "Всего"
-
-#: aggregate_graphs.php
-msgid "Turn Off Graph Debug Mode"
-msgstr "Отключить режим отладки для графиков"
-
-#: aggregate_graphs.php
-msgid "Turn On Graph Debug Mode"
-msgstr "Включить режим отладки для графиков"
-
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_sources.php data_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Yes"
-msgstr "Да"
-
-#: aggregate_graphs.php graphs.php
-msgid "You currently have no reports defined."
-msgstr "В настоящее время у вас нет отчетов."
-
-#: aggregate_graphs.php graphs.php
-msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
-msgstr "Вы можете использовать эти замещающие значения для префикса в агрегированном графике"
-
-#: aggregate_graphs.php data_sources.php lib/html_reports.php user_admin.php
-#, php-format
-msgid "[edit: %s]"
-msgstr "[изменить: %s]"
-
 #: auth_changepassword.php
 #, php-format
 msgid "Cannot be reused for %d password changes"
@@ -509,11 +82,11 @@ msgstr "Вы должны использовать большие и мален�
 msgid "New password"
 msgstr "Новый пароль"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "Слишком короткий пароль"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "Проверка пароля"
 
@@ -521,11 +94,11 @@ msgstr "Проверка пароля"
 msgid "Password requirements include:"
 msgstr "Требования к паролю включают в себя:"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "Пароли совпадают"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "Пароли не совпадают"
 
@@ -537,8 +110,14 @@ msgstr "Пожалуйста, введите ваши текущий и новы
 msgid "Please enter your new Kadupul password."
 msgstr "Пожалуйста, введите ваш новый пароль Kadupul."
 
-#: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
+#: auth_changepassword.php include/auth.php lib/api_aggregate.php
+#: lib/html_form.php lib/html_reports.php
+#: templates/platform/permission_denied.html.twig
+msgid "Return"
+msgstr "Вернуть"
+
+#: auth_changepassword.php lib/html_form.php lib/html_graph.php
+#: lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Сохранить"
 
@@ -556,7 +135,7 @@ msgstr "Имя Пользователя"
 msgid "Version %s | %s"
 msgstr "Версия %s %s"
 
-#: auth_changepassword.php user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "Вы не можете использовать ранее введенный пароль!"
 
@@ -607,7 +186,7 @@ msgstr "Оставаться в сети"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Локальный"
 
@@ -623,7 +202,7 @@ msgstr "Вход на Kadupul"
 msgid "Password"
 msgstr "Пароль"
 
-#: auth_login.php user_admin.php user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Область"
 
@@ -643,228 +222,165 @@ msgstr "Пользователь прошел аутентификацию, но
 msgid "You do not have access to any area of Kadupul.  Contact your administrator."
 msgstr "У вас не определён доступ ни к одной области Kadupul. Пожалуйста, свяжитесь с администратором."
 
-#: auth_profile.php include/global_form.php
-msgid "A more descriptive name for this user, that can include spaces or special characters."
-msgstr "Более описательное имя для этого пользователя, которое может включать пробелы или специальные символы."
-
-#: auth_profile.php
-msgid "All your login sessions have been cleared."
-msgstr "Все ваши сеансы входа в систему были очищены."
-
-#: auth_profile.php
-msgid "An Email Address you can be reached at."
-msgstr "Адрес электронной почты, по которому с вами можно связаться."
-
-#: auth_profile.php
-msgid "Clear Private Data"
-msgstr "Очистить конфиденциальные данные"
-
-#: auth_profile.php
-msgid "Clear Private Data including Column sizing."
-msgstr "Очистить конфиденциальные данные, включая размер колонок."
-
-#: auth_profile.php
-msgid "Clear User Settings"
-msgstr "Очистить пользовательские настройки"
-
-#: auth_profile.php
-msgid "Clear all your Login Session Tokens."
-msgstr "Очистить все свои сеансовые токены входа в систему."
-
-#: auth_profile.php include/global_form.php
-msgid "Email Address"
-msgstr "Адрес электронной почты"
-
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Full Name"
-msgstr "Полное Имя"
-
-#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
-#: user_group_admin.php
+#: bin/legacy-account-profile.php include/global_settings.php lib/html.php
 msgid "General"
 msgstr "Общие"
 
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "Список"
 
-#: auth_profile.php
-msgid "Logout Everywhere"
-msgstr "Выход из системы Повсюду"
-
-#: auth_profile.php include/global_arrays.php lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
 msgstr "Предварительный просмотр Представления Toolset"
 
-#: auth_profile.php
-msgid "Private Data Cleared"
-msgstr "Приватные данные очищены"
-
-#: auth_profile.php
-msgid "Reset"
-msgstr "Сброс"
-
-#: auth_profile.php
-msgid "Return all User Settings to Default values."
-msgstr "Восстановление значений по умолчанию для всех пользовательских настроек."
-
-#: auth_profile.php include/global_form.php
-msgid "The login name for this user."
-msgstr "Логин для этого пользователя."
-
-#: auth_profile.php include/global_arrays.php include/global_settings.php
-#: lib/html.php
+#: bin/legacy-account-profile.php include/global_arrays.php
+#: include/global_settings.php lib/html.php
 msgid "Tree View"
 msgstr "В виде дерева"
 
-#: auth_profile.php
-msgid "User Account Details"
-msgstr "Данные учетной записи пользователя"
-
-#: auth_profile.php include/global_form.php user_admin.php
-msgid "User Name"
-msgstr "Имя Пользователя"
-
-#: auth_profile.php
-msgid "User Sessions Cleared"
-msgstr "Пользовательские сеансы Очищены"
-
-#: auth_profile.php user_admin.php user_group_admin.php
-msgid "User Settings"
-msgstr "Настройки"
-
-#: auth_profile.php
-msgid "Your Private Data has been cleared."
-msgstr "Ваши личные данные были удалены."
-
-#: automation_graph_rules.php
-msgid "An attempt was made to perform a SQL injection in Graph automation"
-msgstr "Зафиксирована попытка SQL-инъекции в автоматизации графиков"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Are You Sure?"
-msgstr "Вы уверены?"
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Are you sure you want to delete the Rule '%s'?"
-msgstr "Вы уверены, что хотите Удалить правило '%s'?"
+msgid "%d Minutes"
+msgstr "%d Минут"
 
-#: automation_graph_rules.php graphs.php include/global_arrays.php
-#: include/global_form.php
-msgid "Data Query"
-msgstr "Запрос данных"
-
-#: automation_graph_rules.php
-msgid "Device Selection Criteria"
-msgstr "Критерии выбора устройства"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Don't Show"
-msgstr "Не показывать"
-
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Edit Rule Settings"
-msgstr "Изменить параметры правила"
-
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enabled"
-msgstr "Включенные"
-
-#: automation_graph_rules.php
-msgid "Graph Creation Criteria"
-msgstr "Критерии создания Графиков"
-
-#: automation_graph_rules.php include/global_form.php
-msgid "Graph Type"
-msgstr "Тип диаграммы"
-
-#: automation_graph_rules.php
-msgid "Matching Devices."
-msgstr "Совпадающие устройства."
-
-#: automation_graph_rules.php
-msgid "Matching Objects."
-msgstr "Объекты совпадения."
-
-#: automation_graph_rules.php
-msgid "Rule Details."
-msgstr "Детали правил."
-
-#: automation_graph_rules.php
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
 #, php-format
-msgid "Rule Selection [edit: %s]"
-msgstr "Выбор правила [редактирование: %s]"
+msgid "%d Seconds"
+msgstr "%d секунд"
 
-#: automation_graph_rules.php automation_tree_rules.php
-msgid "Rule not found."
-msgstr "Правило не найдено."
+#: bin/legacy-data-source-editor.php include/global_arrays.php
+#: include/global_settings.php
+msgid "1 Minute"
+msgstr "1 минута"
 
-#: automation_graph_rules.php
-msgid "This Graph Rule form has expired. Open the rule again and use its current form."
-msgstr "Срок действия этой формы правила графика истёк. Откройте правило заново и используйте текущую форму."
+#: bin/legacy-data-source-editor.php
+msgid "Damaged Data Source Name"
+msgstr "Имя поврежденного источника данных"
 
-#: automation_tree_rules.php
-msgid "An attempt was made to perform a SQL injection in Tree automation"
-msgstr "Зафиксирована попытка SQL-инъекции в автоматизации деревьев"
-
-#: automation_tree_rules.php
+#: bin/legacy-data-source-editor.php
 #, php-format
-msgid "Are you sure you want to DELETE the Rule '%s'?"
-msgstr "Вы уверены, что хотите Удалить правило '%s'?"
+msgid "Data Sources [ %s ]"
+msgstr "Источники данных [%s]"
 
-#: automation_tree_rules.php
-msgid "Created Trees"
-msgstr "Созданные деревья"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ All Devices ]"
+msgstr "Источники данных [Все устройства]"
 
-#: automation_tree_rules.php
-msgid "Eligible Objects"
-msgstr "Допустимые объекты"
+#: bin/legacy-data-source-editor.php
+msgid "Data Sources [ Non Device Based ]"
+msgstr "Источники данных [Без привязки к устройству]"
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Graph Grouping Style"
-msgstr "Стиль группировки графиков"
+#: bin/legacy-data-source-editor.php
+msgid "Delete Graph Items referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php
-msgid "Invalid Field Name specified for Tree Rule Item."
-msgstr "Указано недопустимое имя поля для элемента правила дерева."
+#: bin/legacy-data-source-editor.php
+msgid "Delete all Graphs referencing the selected Data Sources."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Leaf Item Type"
-msgstr "Тип изделия листа"
+#: bin/legacy-data-source-editor.php include/global_form.php
+msgid "External"
+msgstr "Внешний"
 
-#: automation_tree_rules.php
-msgid "Object Selection Criteria"
-msgstr "Критерии выбора объекта"
+#: bin/legacy-data-source-editor.php
+msgid "Leave dependent Graphs untouched."
+msgstr ""
 
-#: automation_tree_rules.php include/global_form.php
-msgid "Optional: Sub-Tree Item"
-msgstr "Необязательно: Пункт поддерева"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Нет"
 
-#: automation_tree_rules.php
-msgid "This Tree Rule form has expired. Open the rule again and use its current form."
-msgstr "Срок действия этой формы правила дерева истёк. Откройте правило заново и используйте текущую форму."
-
-#: automation_tree_rules.php include/global_arrays.php include/global_form.php
-msgid "Tree"
-msgstr "Дерево"
-
-#: automation_tree_rules.php
-msgid "Tree Creation Criteria"
-msgstr "Критерии создания дерева"
-
-#: automation_tree_rules.php
-#, php-format
-msgid "Tree Rule Selection [edit: %s]"
-msgstr "Дерево Выбор Правил [Редактировать: %s]"
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
+msgid "Not Selected"
+msgstr "Не выбрано"
 
 #: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Добавлено вручную через интерфейс автоматизации устройства."
+
+#: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php
+msgid "All"
+msgstr "Все"
+
+#: bin/legacy-graph-create.php include/global_settings.php
+msgid "Graph Template Based"
+msgstr "Графический шаблон на основе шаблона"
+
+#: bin/legacy-graph-create.php
+msgid "New Graphs for None Host Type"
+msgstr "Новые графики для None Host Type (Нет типа хоста)"
+
+#: bin/legacy-graph-create.php
+#, php-format
+msgid "New Graphs for [ %s ] (%s %s)"
+msgstr "Новые графики для [ %s ] (%s %s)"
+
+#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
+#: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
+msgid "Any"
+msgstr "Любой"
+
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "Источник данных, график"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php
+msgid "Data Query"
+msgstr "Запрос данных"
+
+#: bin/legacy-graph-editor.php
+msgid "Delete Data Sources referenced only by these Graphs."
+msgstr ""
+
+#: bin/legacy-graph-editor.php
+#, php-format
+msgid "Graph Management [ %s ]"
+msgstr "Управление графиками [ %s ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ All Devices ]"
+msgstr "Новые графики для [ Все устройства ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
+msgstr "Управление графиками [ Применен пользовательский список графиков - очистите для сброса ]"
+
+#: bin/legacy-graph-editor.php
+msgid "Graph Management [ Non Device Based ]"
+msgstr "Управление графиками [ без привязки к устройству ]"
+
+#: bin/legacy-graph-editor.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php
+msgid "Graph Template"
+msgstr "Шаблон Графика"
+
+#: bin/legacy-graph-editor.php
+msgid "Leave referenced Data Sources untouched."
+msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "Не найдено"
+
+#: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
+#: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
+msgid "Not Templated"
+msgstr "Не шаблонированные"
+
+#: bin/legacy-graph-editor.php
+msgid "[Root]"
+msgstr ""
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -1025,6 +541,57 @@ msgstr "При работе с несколькими сборщиками да�
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "При удалении источников данных из Kadupul соответствующие RRD-файлы не удаляются автоматически.  Используйте эту утилиту для облегчения удаления этих старых файлов."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "Нижняя консоль"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "Консоль"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Разрешения на внешние ссылки"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Внешние ссылки"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "Награжденые"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Участник"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Ограниченный"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "Верхняя консоль"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "Верхняя Вкладка"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Неизвестно"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1321,544 +888,6 @@ msgstr "Проверка Белого списка не прошла.  Запу�
 msgid "White List Verification Succeeded."
 msgstr "Проверка Белого списка прошла успешно."
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d Минут"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d секунд"
-
-#: data_sources.php
-msgid "(From Data Template)"
-msgstr "(Из шаблона данных)"
-
-#: data_sources.php
-#, php-format
-msgid "(From Device: %s)"
-msgstr "(Из устройства: %s)"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-msgid "1 Minute"
-msgstr "1 минута"
-
-#: data_sources.php data_templates.php
-msgid "Active"
-msgstr "Активный"
-
-#: data_sources.php include/global_arrays.php
-msgid "Aggregates"
-msgstr "Агрегаты"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php tree.php
-#: user_admin.php
-msgid "All"
-msgstr "Все"
-
-#: data_sources.php
-msgid "Bad Indexes"
-msgstr "Сломанные индексы"
-
-#: data_sources.php graphs.php
-msgid "Change Device"
-msgstr "Изменить устройство"
-
-#: data_sources.php
-msgid "Choose a new Device for this Data Source and click 'Continue'."
-msgid_plural "Choose a new Device for these Data Sources and click 'Continue'"
-msgstr[0] "Выберите новое устройство для этого источника данных и нажмите 'Продолжить'."
-msgstr[1] "Выберите новое устройство для этих источников данных и нажмите 'Продолжить'"
-msgstr[2] "Выберите новое устройство для этих источников данных и нажмите 'Продолжить'"
-
-#: data_sources.php
-msgid "Choose the Device that this Data Source belongs to."
-msgstr "Выберите Устройство, к которому принадлежит этот Источник данных."
-
-#: data_sources.php
-msgid "Click 'Continue' to delete the following Data Source"
-msgid_plural "Click 'Continue' to delete the following Data Sources"
-msgstr[0] "Нажмите кнопку \"Продолжить\", чтобы удалить следующий Источник данных"
-msgstr[1] "Нажмите кнопку \"Продолжить\", чтобы удалить следующие Источники данных"
-msgstr[2] "Нажмите кнопку \"Продолжить\", чтобы удалить следующие Источники данных"
-
-#: data_sources.php
-msgid "Click 'Continue' to disable the following Data Source."
-msgid_plural "Click 'Continue' to disable all following Data Sources."
-msgstr[0] "Нажмите 'Продолжить', чтобы отключить следующий источник данных."
-msgstr[1] "Нажмите 'Продолжить', чтобы отключить все следующие источники данных."
-msgstr[2] "Нажмите 'Продолжить', чтобы отключить все следующие источники данных."
-
-#: data_sources.php
-msgid "Click 'Continue' to enable the following Data Source."
-msgid_plural "Click 'Continue' to enable all following Data Sources."
-msgstr[0] "Нажмите 'Продолжить', чтобы включить следующий источник данных."
-msgstr[1] "Нажмите 'Продолжить', чтобы включить все следующие источники данных."
-msgstr[2] "Нажмите 'Продолжить', чтобы включить все следующие источники данных."
-
-#: data_sources.php
-msgid "Click 'Continue' to re-apply the suggested name to the following Data Source."
-msgid_plural "Click 'Continue' to re-apply the suggested names to all following Data Sources."
-msgstr[0] "Нажмите 'Продолжить', чтобы повторно применить предлагаемое имя к следующему источнику данных."
-msgstr[1] "Нажмите 'Продолжить', чтобы повторно применить предлагаемые имена ко всем следующим источникам данных."
-msgstr[2] "Нажмите 'Продолжить', чтобы повторно применить предлагаемые имена ко всем следующим источникам данных."
-
-#: data_sources.php
-msgid "Custom Data"
-msgstr "Пользовательские данные"
-
-#: data_sources.php data_templates.php
-#, php-format
-msgid "Custom Data [data input: %s]"
-msgstr "Пользовательские данные [Ввод данных: %s]"
-
-#: data_sources.php
-msgid "Damaged Data Source Name"
-msgstr "Имя поврежденного источника данных"
-
-#: data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "Источник Данных"
-
-#: data_sources.php
-msgid "Data Source Debug"
-msgstr "Отладка источника данных"
-
-#: data_sources.php
-msgid "Data Source Fields"
-msgstr "Поля источника данных"
-
-#: data_sources.php
-#, php-format
-msgid "Data Source Item %s"
-msgstr "Источник данных Пункт %s"
-
-#: data_sources.php
-msgid "Data Source Item Fields"
-msgstr "Источник данных Поля позиций"
-
-#: data_sources.php
-msgid "Data Source Name"
-msgstr "Имя источника данных"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php
-msgid "Data Sources"
-msgstr "Источники Данных"
-
-#: data_sources.php
-#, php-format
-msgid "Data Sources [ %s ]"
-msgstr "Источники данных [%s]"
-
-#: data_sources.php
-msgid "Data Sources [ All Devices ]"
-msgstr "Источники данных [Все устройства]"
-
-#: data_sources.php
-msgid "Data Sources [ Non Device Based ]"
-msgstr "Источники данных [Без привязки к устройству]"
-
-#: data_sources.php
-#, php-format
-msgid "Data Template Selection [edit: %s]"
-msgstr "Выбор шаблона данных [редактирование: %s]"
-
-#: data_sources.php
-msgid "Data Template Selection [new]"
-msgstr "Выбор шаблона данных [New]"
-
-#: data_sources.php data_templates.php
-msgid "Deletable"
-msgstr "Удаляемый"
-
-#: data_sources.php
-msgid "Delete Data Source"
-msgid_plural "Delete Data Sources"
-msgstr[0] "Удалить источник данных"
-msgstr[1] "Удалить источники данных"
-msgstr[2] "Удалить источники данных"
-
-#: data_sources.php
-msgid "Delete all <strong>Graph Items</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graph Items</strong> that reference these Data Sources."
-msgstr[0] "Удалить все <strong>элементы графиков</strong>, ссылающиеся на этот источник данных."
-msgstr[1] "Удалить все <strong>элементы графиков</strong>, ссылающиеся на эти источники данных."
-msgstr[2] "Удалить все <strong>элементы графиков</strong>, ссылающиеся на эти источники данных."
-
-#: data_sources.php
-msgid "Delete all <strong>Graphs</strong> that reference this Data Source."
-msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sources."
-msgstr[0] "Удалить все <strong>графики</strong>, ссылающиеся на этот источник данных."
-msgstr[1] "Удалить все <strong>графики</strong>, ссылающиеся на эти источники данных."
-msgstr[2] "Удалить все <strong>графики</strong>, ссылающиеся на эти источники данных."
-
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-msgid "Device"
-msgstr "Устройство"
-
-#: data_sources.php include/global_arrays.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "Выключен вручную"
-
-#: data_sources.php
-msgid "Disable Data Source"
-msgid_plural "Disable Data Sources"
-msgstr[0] "Отключить источник данных"
-msgstr[1] "Отключить источники данных"
-msgstr[2] "Отключить источники данных"
-
-#: data_sources.php
-msgid "Disable Data Source."
-msgstr "Отключить источник данных."
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disabled"
-msgstr "Выключен"
-
-#: data_sources.php
-msgid "Edit Data Template."
-msgstr "Редактирование шаблона данных."
-
-#: data_sources.php graphs.php
-msgid "Edit Device."
-msgstr "Редактировать устройство."
-
-#: data_sources.php
-#, php-format
-msgid "Edit Graph: '%s'."
-msgstr "Редактировать граф '%s'."
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "Включить"
-
-#: data_sources.php
-msgid "Enable Data Source"
-msgid_plural "Enable Data Sources"
-msgstr[0] "Включить источник данных"
-msgstr[1] "Включить источники данных"
-msgstr[2] "Включить источники данных"
-
-#: data_sources.php
-msgid "Enable Data Source."
-msgstr "Включить источник данных."
-
-#: data_sources.php data_templates.php include/global_form.php
-msgid "External"
-msgstr "Внешний"
-
-#: data_sources.php
-msgid "If this Data Source is no longer in use by Graphs, it can be Deleted."
-msgstr "Если этот Источник данных больше не используется графиками, его можно удалить."
-
-#: data_sources.php
-msgid "Leave the <strong>Graph</strong> untouched."
-msgid_plural "Leave all <strong>Graphs</strong> untouched."
-msgstr[0] "Оставить <strong>график</strong> без изменений."
-msgstr[1] "Оставить все <strong>графики</strong> без изменений."
-msgstr[2] "Оставить все <strong>графики</strong> без изменений."
-
-#: data_sources.php data_templates.php lib/import.php
-msgid "New"
-msgstr "Новый"
-
-#: data_sources.php
-msgid "New Device:"
-msgstr "Новое устройство:"
-
-#: data_sources.php
-msgid "No Aggregates"
-msgstr "Нет агрегатов"
-
-#: data_sources.php
-msgid "No Data Sources Found"
-msgstr "Источники данных не найдены"
-
-#: data_sources.php
-msgid "No Graphs"
-msgstr "Нет графиков"
-
-#: data_sources.php data_templates.php
-msgid "No Input Fields for the Selected Data Input Source"
-msgstr "Отсутствие полей ввода для выбранного источника входных данных"
-
-#: data_sources.php graphs.php
-msgid "Note that this query may take some time to run."
-msgstr "Обратите внимание, что выполнение этого запроса может занять некоторое время."
-
-#: data_sources.php
-msgid "Nothing Entered"
-msgstr "Ничто не вошло"
-
-#: data_sources.php graphs.php
-msgid "Orphaned"
-msgstr "Осиротевший"
-
-#: data_sources.php include/global_settings.php
-msgid "Poller Interval"
-msgstr "Частота Опроса"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Профиль"
-
-#: data_sources.php
-msgid "RRDtool Tune Info"
-msgstr "Информация о настройке RRDtool Tune Info"
-
-#: data_sources.php graphs.php
-msgid "Reapply Suggested Names"
-msgstr "Применить Предлагаемые Имена"
-
-#: data_sources.php
-msgid "Reapply Suggested Naming to Data Source"
-msgid_plural "Reapply Suggested Naming to Data Sources"
-msgstr[0] "Повторно применить предлагаемое именование к источнику данных"
-msgstr[1] "Повторно применить предлагаемое именование к источникам данных"
-msgstr[2] "Повторно применить предлагаемое именование к источникам данных"
-
-#: data_sources.php
-msgid "Selected Data Template"
-msgstr "Выбранный шаблон данных"
-
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php user_admin.php user_group_admin.php
-msgid "Status"
-msgstr "Статус"
-
-#: data_sources.php
-msgid "Supplemental Data Template Data"
-msgstr "Дополнительные данные Шаблон данных Данные шаблона"
-
-#: data_sources.php user_admin.php user_group_admin.php
-msgid "Template Name"
-msgstr "Имя Шаблона"
-
-#: data_sources.php
-msgid "The Data Template that this Data Source was based upon."
-msgstr "Шаблон данных, на котором основан этот Источник данных."
-
-#: data_sources.php
-msgid "The following graph is using these data sources:"
-msgid_plural "The following graphs are using these data sources:"
-msgstr[0] "Следующий график использует эти источники данных:"
-msgstr[1] "Следующие графики используют эти источники данных:"
-msgstr[2] "Следующие графики используют эти источники данных:"
-
-#: data_sources.php
-msgid "The frequency that data is collected for this Data Source."
-msgstr "Частота сбора данных для данного Источника данных."
-
-#: data_sources.php
-msgid "The internal database ID for this Data Source. Useful when performing automation or debugging."
-msgstr "Идентификатор внутренней базы данных для данного Источника данных. Полезно при выполнении автоматизации или отладки."
-
-#: data_sources.php
-msgid "The name given to this data template.  Please note that you may only change Graph Templates to a 100%$ compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "Название, данное данному шаблону данных.  Обратите внимание, что вы можете изменить шаблоны только на 100% совместимые шаблоны графиков, что означает, что они включают идентичные источники данных."
-
-#: data_sources.php
-msgid "The name of this Data Source. Generally programmatically generated from the Data Template definition."
-msgstr "Название этого Источника данных. Как правило, программно генерируется на основе определения Шаблона данных."
-
-#: data_sources.php
-msgid "The number of Graphs and Aggregate Graphs that are using the Data Source."
-msgstr "Количество графиков и агрегированных графиков который использует данный запрос данных."
-
-#: data_sources.php
-msgid "Turn Off Data Source Debug Mode."
-msgstr "Выключить режим отладки источника данных."
-
-#: data_sources.php
-msgid "Turn Off Data Source Info Mode."
-msgstr "Выключите режим информации источника данных."
-
-#: data_sources.php
-msgid "Turn On Data Source Debug Mode."
-msgstr "Включить режим отладки источника данных."
-
-#: data_sources.php
-msgid "Turn On Data Source Info Mode."
-msgstr "Включите режим информации источника данных."
-
-#: data_sources.php
-msgid "Whether or not data will be collected for this Data Source. Controlled at the Data Template level."
-msgstr "Будут ли собираться данные для этого Источника данных или нет. Контролируется на уровне шаблона данных."
-
-#: data_templates.php
-msgid "After you uncheck this checkbox and then Save the Data Template, any existing Data Sources based on this Data Template will lose their Custom Data.  This can result in broken Data Collection and Graphs"
-msgstr "После того, как вы снимите этот флажок и сохраните шаблон данных, любые существующие источники данных, основанные на этом шаблоне данных, потеряют свои пользовательские данные. Это может привести к нарушению сбора данных и графиков"
-
-#: data_templates.php
-msgid "Change Data Source Profile"
-msgstr "Изменить Профиль источника данных"
-
-#: data_templates.php
-msgid "Change Profile"
-msgstr "Изменить профиль"
-
-#: data_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Data Source creation."
-msgstr "Отметьте этот флажок, если вы хотите разрешить пользователю переопределять значение справа во время создания Источника данных."
-
-#: data_templates.php
-msgid "Click 'Continue' to change the default Data Source Profile for the following Data Template(s)."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы изменить стандартный Профиль источника данных для следующего шаблона(ов) данных."
-
-#: data_templates.php
-msgid "Click 'Continue' to delete the following Data Template(s).  Any data sources attached to these templates will become individual Data Source(s) and all Templating benefits will be removed."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы удалить следующий(ые) шаблон(ы) данных. Любые источники данных, приложенные к этим шаблонам, станут индивидуальными источниками данных, и все преимущества шаблонирования будут удалены."
-
-#: data_templates.php
-msgid "Click 'Continue' to duplicate the following Data Template(s). You can optionally change the title format for the new Data Template(s)."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы скопировать следующий(ые) шаблон(ы) данных. Вы можете изменить формат заголовка нового шаблона (шаблонов) данных."
-
-#: data_templates.php
-msgid "Custom Data Warning Message"
-msgstr "Предупреждение для пользовательских данных"
-
-#: data_templates.php
-#, php-format
-msgid "Data Source Item [%s]"
-msgstr "Источник данных Пункт [%s]"
-
-#: data_templates.php
-msgid "Data Sources Using"
-msgstr "Источники данных Использование"
-
-#: data_templates.php
-msgid "Data Sources based on Inactive Data Templates will not be updated when the poller runs."
-msgstr "Источники данных, основанные на неактивных шаблонах данных, не будут обновляться при запуске опроса."
-
-#: data_templates.php
-msgid "Data Template Name"
-msgstr "Имя шаблона данных Название шаблона"
-
-#: data_templates.php include/global_arrays.php
-msgid "Data Templates"
-msgstr "Шаблоны данных"
-
-#: data_templates.php
-#, php-format
-msgid "Data Templates [edit: %s]"
-msgstr "Шаблоны данных [Редактировать: %s]"
-
-#: data_templates.php
-msgid "Data Templates [new]"
-msgstr "Шаблоны данных [новые]"
-
-#: data_templates.php
-msgid "Data Templates in use cannot be modified"
-msgstr "Используемые шаблоны данных не могут быть изменены"
-
-#: data_templates.php
-msgid "Data Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Data Source."
-msgstr "Используемые шаблоны данных удалить нельзя.  Под используемыми понимается ссылка на источник данных."
-
-#: data_templates.php
-msgid "Delete Data Template(s)"
-msgstr "Удалить шаблон(ы) данных"
-
-#: data_templates.php graphs.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Дублировать"
-
-#: data_templates.php
-msgid "Duplicate Data Template(s)"
-msgstr "Дублировать шаблон(ы) данных"
-
-#: data_templates.php
-msgid "Edit Data Input Method."
-msgstr "Редактирование метода ввода данных."
-
-#: data_templates.php
-#, php-format
-msgid "Field \"%s\" is missing an Output Field"
-msgstr "В поле \"%s\" отсутствует поле вывода"
-
-#: data_templates.php
-msgid "Has Data Sources"
-msgstr "Имеет ли источник данных"
-
-#: data_templates.php
-msgid "Input Method"
-msgstr "Метод ввода"
-
-#: data_templates.php
-msgid "NOTE: This change only will affect future Data Sources and does not alter existing Data Sources."
-msgstr "ПРИМЕЧАНИЕ: Это изменение повлияет только на будущие Источники данных и не изменит существующие Источники данных."
-
-#: data_templates.php
-msgid "New Data Source Profile"
-msgstr "Новый профиль источника данных"
-
-#: data_templates.php
-msgid "No Data Templates Found"
-msgstr "Шаблоны данных не найдены"
-
-#: data_templates.php
-msgid "Profile Name"
-msgstr "Имя профиля"
-
-#: data_templates.php
-msgid "The default Data Source Profile for this Data Template."
-msgstr "Профиль источника данных по умолчанию для данного Шаблона данных."
-
-#: data_templates.php
-msgid "The internal database ID for this Data Template.  Useful when performing automation or debugging."
-msgstr "Идентификатор внутренней базы данных для данного Шаблона данных.  Полезно при выполнении автоматизации или отладки."
-
-#: data_templates.php
-msgid "The method that is used to place Data into the Data Source RRDfile."
-msgstr "Метод, используемый для помещения данных в файл источника данных RRD."
-
-#: data_templates.php
-msgid "The name of this Data Template."
-msgstr "Название данного Шаблона данных."
-
-#: data_templates.php
-msgid "The number of Data Sources using this Data Template."
-msgstr "Количество источников данных, использующих данный шаблон данных."
-
-#: data_templates.php
-msgid "This field is always templated."
-msgstr "Это поле всегда является шаблонированным."
-
-#: data_templates.php
-msgid "This value is disabled due to it being derived from the Device and read only."
-msgstr "Это значение отключено, так как оно получено от устройства и доступно только для чтения."
-
-#: data_templates.php
-msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
-msgstr "Это значение отключено, так как либо оно получено из устройства, либо из специального объекта Data Query, который отслеживает критические ассоциации Data Query."
-
-#: data_templates.php
-msgid "Title Format:"
-msgstr "Формат заголовка:"
-
-#: data_templates.php
-msgid "Value will be derived from the Device if this field is left empty."
-msgstr "Если оставить это поле пустым, то значение будет выведено из устройства."
-
-#: data_templates.php
-msgid "WARNING: Data Loss can Occur"
-msgstr "ВНИМАНИЕ! Возможна потеря данных"
-
-#: data_templates.php
-msgid "template_title"
-msgstr "Название шаблона"
-
 #: graph.php
 msgid "CSV Export"
 msgstr "CSV экспорт"
@@ -1892,8 +921,20 @@ msgid "Graph Utility View"
 msgstr "Графическая утилита Вид графической утилиты"
 
 #: graph.php
+msgid "Not Checked"
+msgstr "Не проверено"
+
+#: graph.php
+msgid "RRDtool Command:"
+msgstr "RRDtool команда:"
+
+#: graph.php
 msgid "RRDtool Graph Syntax"
 msgstr "Синтаксис графиков RRDtool"
+
+#: graph.php
+msgid "RRDtool Says:"
+msgstr "RRDtool говорит:"
 
 #: graph.php
 msgid "The Graph you requested does not exist."
@@ -1920,18 +961,26 @@ msgstr " осталось секунд."
 msgid "%d seconds left."
 msgstr "%d секунд осталось."
 
+#: graph_realtime.php lib/html_graph.php
+msgid "Interval"
+msgstr "Интервал"
+
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
 msgstr "Построение графиков Kadupul в реальном времени"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig tree.php
+#: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr "Доступ запрещён"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
 msgstr "Режим реального времени был отключен вашим администратором."
+
+#: graph_realtime.php graph_view.php lib/spikekill.php
+msgid "Size"
+msgstr "Размер"
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
@@ -1949,6 +998,10 @@ msgstr "Опросчик Kadupul ещё не запускался."
 msgid "Thumbnails"
 msgstr "Миниатюры"
 
+#: graph_realtime.php graph_view.php lib/html_reports.php
+msgid "Timespan"
+msgstr "Продолжительность"
+
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "В среднем:"
@@ -1956,15 +1009,6 @@ msgstr "В среднем:"
 #: graph_templates_items.php graphs_items.php
 msgid "Cur:"
 msgstr "Кур:"
-
-#: graph_templates_items.php
-msgid "Data Template Filter"
-msgstr "Элемент шаблона данных"
-
-#: graph_templates_items.php
-#, php-format
-msgid "Graph Template Items [edit graph: %s]"
-msgstr "График Элементы шаблона [Редактировать график: %s]"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Max:"
@@ -1974,14 +1018,6 @@ msgstr "Макс:"
 msgid "Min:"
 msgstr "Мин:"
 
-#: graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates_items.php
-msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
-msgstr "Этот фильтр ограничит источники данных, видимые в раскрывающемся списке источников данных."
-
 #: graph_view.php
 msgid "Add Selected Graphs to Report"
 msgstr "Добавить выбранные графики в отчет"
@@ -1990,16 +1026,50 @@ msgstr "Добавить выбранные графики в отчет"
 msgid "Add to a Report"
 msgstr "Добавить в отчет"
 
+#: graph_view.php
+msgid "Align"
+msgstr "Выравнивание"
+
 #: graph_view.php lib/html.php lib/html_graph.php lib/html_tree.php
 msgid "All Graphs & Templates"
 msgstr "Все графики и шаблоны"
+
+#: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php
+msgid "Cancel"
+msgstr "Отмена"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Clear"
+msgstr "Очистить"
+
+#: graph_view.php lib/html_graph.php lib/html_tree.php
+msgid "Clear Filters"
+msgstr "Очистить фильтры"
+
+#: graph_view.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php
+msgid "Default"
+msgstr "Стандартно"
+
+#: graph_view.php include/global_arrays.php lib/api_automation.php
+#: lib/functions.php lib/html.php lib/html_reports.php
+msgid "Device"
+msgstr "Устройство"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Go"
+msgstr "Выполнить"
 
 #: graph_view.php
 msgid "Graph List View Filters"
 msgstr "Фильтры просмотра списка диаграмм"
 
-#: graph_view.php graphs.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: graph_view.php include/global_form.php lib/html_reports.php
 msgid "Graph Name"
 msgstr "Имя Графика"
 
@@ -2007,10 +1077,10 @@ msgstr "Имя Графика"
 msgid "Graph Preview Filters"
 msgstr "Фильтры предварительного просмотра графиков"
 
-#: graph_view.php include/global_arrays.php lib/graphs.php lib/html.php
+#: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
 #: lib/html_graph.php lib/html_tree.php
-msgid "Not Templated"
-msgstr "Не шаблонированные"
+msgid "Graphs"
+msgstr "Графики"
 
 #: graph_view.php lib/html.php
 msgid "Ok"
@@ -2024,23 +1094,42 @@ msgstr "Режим предварительного просмотра"
 msgid "Report"
 msgstr "Отчет"
 
+#: graph_view.php lib/html_reports.php
+msgid "Report Name"
+msgstr "Название отчета"
+
+#: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php
+msgid "Search"
+msgstr "Поиск"
+
 #: graph_view.php
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Выберите Отчет для добавления выбранных графиков."
 
-#: graph_view.php graphs.php
+#: graph_view.php lib/html_graph.php
+msgid "Set/Refresh Filters"
+msgstr "Выбрать/Обновить фильтры"
+
+#: graph_view.php
 msgid "Source Name"
 msgstr "Имя источника"
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "Source Type"
 msgstr "Тип источника"
 
-#: graph_view.php graphs.php
+#: graph_view.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+msgid "Template"
+msgstr "Шаблон"
+
+#: graph_view.php
 msgid "The Graph Template or Data Query that this Graph was based upon."
 msgstr "Шаблон графика или запрос данных, на основе которого был построен этот график."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The Title of this Graph.  Generally programmatically generated from the Graph Template definition or Suggested Naming rules.  The max length of the Title is controlled under Settings->Visual."
 msgstr "Название этого графика.  Обычно программируется на основе определения Шаблона графика или Рекомендуемых правил именования.  Максимальная длина заголовка регулируется в разделе Настройки->Видео."
 
@@ -2048,11 +1137,11 @@ msgstr "Название этого графика.  Обычно програм
 msgid "The device for this Graph."
 msgstr "Устройство для этого графика."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The size of this Graph when not in Preview mode."
 msgstr "Размер этого графика, когда он не находится в режиме предварительного просмотра."
 
-#: graph_view.php graphs.php
+#: graph_view.php
 msgid "The underlying source that this Graph was based upon."
 msgstr "Основополагающий источник, на котором был основан этот График."
 
@@ -2135,418 +1224,6 @@ msgstr "Всего Строк"
 #: graph_xport.php
 msgid "Vertical Label"
 msgstr "Вертикальная Метка"
-
-#: graphs.php
-msgid "<graph_title> (1)"
-msgstr "<graph_title> (1)"
-
-#: graphs.php
-msgid "<graph_title> Template"
-msgstr "<graph_title> Образец"
-
-#: graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "Поле ввода элемента графика содержит недопустимое значение."
-
-#: graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "Не удалось подтвердить создание агрегированного графика. Проверьте настройки графика перед повторной попыткой."
-
-#: graphs.php
-msgid "Apply Automation Rules"
-msgstr "Применять правила автоматизации"
-
-#: graphs.php include/global_arrays.php
-msgid "Change Graph Template"
-msgstr "Изменение Шаблона Графика"
-
-#: graphs.php
-msgid "Change Graph(s) Associated Device"
-msgstr "Изменить график(ы) Сопутствующее устройство"
-
-#: graphs.php
-msgid "Choose a Graph Template and click 'Continue' to change the Graph Template for the following Graph(s). Please note that only compatible Graph Templates will be displayed.  Compatible is identified by those having identical Data Sources."
-msgstr "Выберите шаблон графика и нажмите кнопку \"Продолжить\", чтобы изменить шаблон графика для следующего графика (графиков). Обратите внимание, что отображаются только совместимые шаблоны графиков.  Совместимость определяется теми, у кого есть идентичные источники данных."
-
-#: graphs.php
-#, php-format
-msgid "Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources."
-msgstr "Выберите шаблон графика для применения к этому графику. Обратите внимание, что шаблон графика можно сменить только на 100%% совместимый шаблон, то есть содержащий идентичные источники данных."
-
-#: graphs.php
-msgid "Choose a new Device for these Graph(s) and click 'Continue'."
-msgstr "Выберите новое устройство для этих графиков и нажмите кнопку \"Продолжить\"."
-
-#: graphs.php
-msgid "Choose the Device that this Graph belongs to."
-msgstr "Выберите Устройство, к которому относится данный график."
-
-#: graphs.php
-msgid "Click 'Continue' to apply Automation Rules to the following Graphs."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы применить правила автоматизации к следующим графикам."
-
-#: graphs.php
-msgid "Click 'Continue' to convert the following Graph(s) into Graph Template(s).  You can optionally change the title format for the new Graph Template(s)."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы преобразовать следующие графики в графические шаблоны.  Вы можете изменить формат заголовка для нового шаблона(ов) графика."
-
-#: graphs.php
-msgid "Click 'Continue' to create an Aggregate Graph from the selected Graph(s)."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы создать Агрегированный график из выбранных графиков."
-
-#: graphs.php
-msgid "Click 'Continue' to delete the following Graph(s).  Note that if you choose to Delete Data Sources, only those Data Sources not in use elsewhere will also be Deleted."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы удалить следующие графики.  Обратите внимание, что если вы выберете Удалить источники данных, будут удалены только те источники данных, которые не используются где-либо еще."
-
-#: graphs.php
-msgid "Click 'Continue' to duplicate the following Graph(s). You can optionally change the title format for the new Graph(s)."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы скопировать следующий график(ы). Можно также изменить формат заголовка для нового графика (графиков)."
-
-#: graphs.php
-msgid "Click 'Continue' to place the following Graph(s) under the Tree Branch selected below."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы поместить следующий(ые) график(ы) под ветвь дерева, выбранную ниже."
-
-#: graphs.php
-msgid "Click 'Continue' to re-apply suggested naming to the following Graph(s)."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы повторно применить предложенное имя к следующему графику (графикам)."
-
-#: graphs.php
-msgid "Convert to Graph Template"
-msgstr "Преобразовать в Шаблон Графика"
-
-#: graphs.php
-msgid "Create Aggregate Graph"
-msgstr "Создать агрегированный график"
-
-#: graphs.php
-msgid "Create Aggregate from Template"
-msgstr "Создать агрегированные данные из шаблона"
-
-#: graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "Созданный график: %s"
-
-#: graphs.php
-msgid "Delete all Data Source(s) referenced by these Graph(s) that are not in use elsewhere."
-msgstr "Удалить все источники данных, на которые ссылаются эти графики, но которые не используются где-либо еще."
-
-#: graphs.php
-msgid "Destination Branch"
-msgstr "Ветка назначения"
-
-#: graphs.php
-msgid "Duplicate Graph(s)"
-msgstr "Продублировать шаблоны графиков"
-
-#: graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "Источник данных не указан. Проверить шаблон"
-
-#: graphs.php
-#, php-format
-msgid "Edit Data Source: '%s'."
-msgstr "Редактирование источника данных: '%s'."
-
-#: graphs.php
-msgid "Edit Graph Template."
-msgstr "Редактирование шаблона графика."
-
-#: graphs.php
-msgid "Empty Graph"
-msgstr "Пустой график"
-
-#: graphs.php
-msgid "Graph Fields"
-msgstr "Графические поля"
-
-#: graphs.php
-msgid "Graph Item Fields"
-msgstr "Поля графических элементов"
-
-#: graphs.php
-#, php-format
-msgid "Graph Items [edit: %s]"
-msgstr "Графики [редактировать %s]"
-
-#: graphs.php
-msgid "Graph Items [new]"
-msgstr "Графики [новый]"
-
-#: graphs.php
-#, php-format
-msgid "Graph Management [ %s ]"
-msgstr "Управление графиками [ %s ]"
-
-#: graphs.php
-msgid "Graph Management [ All Devices ]"
-msgstr "Новые графики для [ Все устройства ]"
-
-#: graphs.php
-msgid "Graph Management [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr "Управление графиками [ Применен пользовательский список графиков - очистите для сброса ]"
-
-#: graphs.php
-msgid "Graph Management [ Non Device Based ]"
-msgstr "Управление графиками [ без привязки к устройству ]"
-
-#: graphs.php
-msgid "Graph Source"
-msgstr "График, источник данных"
-
-#: graphs.php include/global_arrays.php include/global_form.php
-#: lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Шаблон Графика"
-
-#: graphs.php
-#, php-format
-msgid "Graph [edit: %s]"
-msgstr "Графики [редактировать %s]"
-
-#: graphs.php
-msgid "Graph [new]"
-msgstr "Графики [новый]"
-
-#: graphs.php
-msgid "Graph access denied"
-msgstr "Доступ к графику запрещён"
-
-#: graphs.php
-msgid "Leave the Data Source(s) untouched."
-msgstr "Оставьте источник(ы) данных нетронутыми."
-
-#: graphs.php
-msgid "Lock Graph."
-msgstr "График блокировки."
-
-#: graphs.php include/global_arrays.php
-msgid "New Device"
-msgstr "Новое устройство"
-
-#: graphs.php graphs_new.php
-msgid "New Graph Template"
-msgstr "Новый шаблон графика"
-
-#: graphs.php
-msgid "Non Templated"
-msgstr "Не шаблонированные"
-
-#: graphs.php
-msgid "Please confirm"
-msgstr "Пожалуйста, подтвердите"
-
-#: graphs.php
-msgid "Press 'Return' to return and select different Graphs."
-msgstr "Нажмите кнопку \"Return\", чтобы вернуться и выбрать различные графики."
-
-#: graphs.php
-msgid "Reapply Suggested Naming to Graph(s)"
-msgstr "Повторно применить предложенные имена к графику(ам)"
-
-#: graphs.php
-msgid "Select the Aggregate Template to use and press 'Continue' to create your Aggregate Graph.  Otherwise press 'Cancel' to return."
-msgstr "Выберите используемый шаблон агрегирования и нажмите кнопку \"Продолжить\", чтобы создать свой график агрегирования.  В противном случае нажмите кнопку \"Отмена\" для возврата."
-
-#: graphs.php
-msgid "Selected Graph Template"
-msgstr "Выбранный шаблон графика"
-
-#: graphs.php
-msgid "Supplemental Graph Template Data"
-msgstr "Дополнительные данные шаблона графика"
-
-#: graphs.php
-msgid "The following Data Source(s) are in use by these Graph(s)."
-msgstr "Следующие Источники данных используются в настоящем графике (графиках)."
-
-#: graphs.php
-msgid "The following Data Sources are in use by these Graphs:"
-msgstr "Следующие источники данных используются этими графиками:"
-
-#: graphs.php
-msgid "The internal database ID for this Graph.  Useful when performing automation or debugging."
-msgstr "Идентификатор внутренней базы данных для данного Графа.  Полезно при выполнении автоматизации или отладки."
-
-#: graphs.php
-msgid "The selected Device is not available."
-msgstr "Выбранное устройство недоступно."
-
-#: graphs.php
-msgid "The selected Tree is not available."
-msgstr "Выбранное дерево недоступно."
-
-#: graphs.php
-msgid "There are presently no Aggregate Templates defined for this Graph Template.  Please either first create an Aggregate Template for the selected Graphs' Graph Template and try again, or simply create an un-templated Aggregate Graph."
-msgstr "В настоящее время для данного Шаблона графика не определены агрегированные шаблоны.  Пожалуйста, сначала создайте шаблон агрегата для выбранного шаблона и повторите попытку, или просто согните шаблон агрегата для выбранного графика."
-
-#: graphs.php
-msgid "Title Format"
-msgstr "Формат заголовка"
-
-#: graphs.php
-msgid "Turn Off Graph Debug Mode."
-msgstr "Отключить режим отладки для графиков."
-
-#: graphs.php
-msgid "Turn On Graph Debug Mode."
-msgstr "Включить режим отладки для графиков."
-
-#: graphs.php
-msgid "Unlock Graph."
-msgstr "Разблокировать график."
-
-#: graphs_items.php
-msgid "Choose the Data Source to associate with this Graph Item."
-msgstr "Выберите Источник данных для связи с этим графическим элементом."
-
-#: graphs_items.php
-#, php-format
-msgid "Data Sources [%s]"
-msgstr "Источники данных [%s]"
-
-#: graphs_items.php
-msgid "Data Sources [No Device]"
-msgstr "Источники данных [Нет устройства]"
-
-#: graphs_items.php include/global_arrays.php include/global_form.php
-msgid "Data Template"
-msgstr "Шаблон данных"
-
-#: graphs_items.php
-#, php-format
-msgid "Graph Items [graph: %s]"
-msgstr "Графические элементы [график: %s]"
-
-#: graphs_new.php
-msgid "(Select a graph type to create)"
-msgstr "(Выберите тип графика для создания)"
-
-#: graphs_new.php include/global_arrays.php lib/html_form.php tree.php
-msgid "Create"
-msgstr "Создать"
-
-#: graphs_new.php
-msgid "Create New Device"
-msgstr "Создать новое устройство"
-
-#: graphs_new.php
-#, php-format
-msgid "Data Query [%s]"
-msgstr "Запрос данных [%s]"
-
-#: graphs_new.php
-msgid "Default Settings Saved"
-msgstr "Настройки по умолчанию Сохранены"
-
-#: graphs_new.php
-msgid "Edit this Device"
-msgstr "Редактировать устройство"
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'"
-msgstr "Ошибка синтаксического анализа XML-файла ресурса запроса данных для запроса данных \"%s\" с идентификатором \"%s\""
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id '%s'.  Field Name '%s' missing a 'direction' attribute"
-msgstr "Ошибка синтаксического анализа XML-файла ресурса запроса данных для запроса данных '%s' с идентификатором '%s'. В имени поля '%s' отсутствует атрибут \"направление\""
-
-#: graphs_new.php
-#, php-format
-msgid "Error Parsing Data Query Resource XML file for Data Query '%s' with id of '%s'"
-msgstr "Ошибка синтаксического анализа XML-файла ресурса запроса данных для запроса данных \"%s\" с идентификатором \"%s\""
-
-#: graphs_new.php
-msgid "Error in Data Query.  This could be due to the following: File Permissions, or a missing or improperly formatted Data Query XML file."
-msgstr "Ошибка в запросе данных. Это может быть связано со следующими причинами: разрешениями на доступ к файлам, отсутствующим или неправильно отформатированным XML-файлом запроса данных."
-
-#: graphs_new.php lib/html.php
-msgid "Filter Settings Saved"
-msgstr "Настройки фильтра Сохранены"
-
-#: graphs_new.php
-msgid "From there you can get more information."
-msgstr "Оттуда вы можете получить дополнительную информацию."
-
-#: graphs_new.php include/global_settings.php
-msgid "Graph Template Based"
-msgstr "Графический шаблон на основе шаблона"
-
-#: graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Имя шаблона графика"
-
-#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
-#: user_group_admin.php
-msgid "Graph Templates"
-msgstr "Шаблоны Графиков"
-
-#: graphs_new.php
-msgid "Graph Types"
-msgstr "Сохранять типы графиков"
-
-#: graphs_new.php
-msgid "Make selection default"
-msgstr "Сделать выбор по умолчанию"
-
-#: graphs_new.php
-msgid "New Graphs for None Host Type"
-msgstr "Новые графики для None Host Type (Нет типа хоста)"
-
-#: graphs_new.php
-#, php-format
-msgid "New Graphs for [ %s ] (%s %s)"
-msgstr "Новые графики для [ %s ] (%s %s)"
-
-#: graphs_new.php
-msgid "New Graphs for [ All Devices ]"
-msgstr "Новые графики для [ Все устройства ]"
-
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php
-msgid "Rows"
-msgstr "Строк"
-
-#: graphs_new.php
-msgid "Save Filters"
-msgstr "Сохранить фильтры"
-
-#: graphs_new.php
-msgid "Search Returned no Rows."
-msgstr "Поиск Возвращено строк нет."
-
-#: graphs_new.php lib/html.php user_admin.php user_group_admin.php
-msgid "Select All"
-msgstr "Выбрать Все"
-
-#: graphs_new.php lib/html.php
-msgid "Select All Rows"
-msgstr "Выберите Все строки"
-
-#: graphs_new.php
-msgid "Select a Graph Type to Create"
-msgstr "Выберите тип графика для создания"
-
-#: graphs_new.php
-msgid "Set Default"
-msgstr "Установить по умолчанию"
-
-#: graphs_new.php
-msgid "The index is disabled due to the Data Query having no associated Graph Templates."
-msgstr "Индекс отключен из-за того, что запрос данных не имеет связанных шаблонов графика."
-
-#: graphs_new.php
-msgid "The requested device is not available."
-msgstr "Запрошенное устройство недоступно."
-
-#: graphs_new.php
-msgid "This Data Query returned 0 rows, perhaps there was a problem executing this Data Query."
-msgstr "Этот запрос данных возвращает 0 строк, возможно, возникли проблемы с выполнением этого запроса данных."
-
-#: graphs_new.php
-msgid "You can run this Data Query in debug mode"
-msgstr "Вы можете запустить этот запрос данных в режиме отладки"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -2834,8 +1511,16 @@ msgid "Aggregate"
 msgstr "Совокупный"
 
 #: include/global_arrays.php
+msgid "Aggregate Graphs"
+msgstr "Агрегированные графики"
+
+#: include/global_arrays.php
 msgid "Aggregate Templates"
 msgstr "Агрегированные Шаблоны"
+
+#: include/global_arrays.php
+msgid "Aggregates"
+msgstr "Агрегаты"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -2881,7 +1566,7 @@ msgstr "Все одинаковые источники данных (включ�
 msgid "All User Settings have been returned to their default values."
 msgstr "Все пользовательские настройки вернулись к значениям по умолчанию."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Разрешить"
 
@@ -2996,6 +1681,10 @@ msgid "Center"
 msgstr "Центр"
 
 #: include/global_arrays.php
+msgid "Change Graph Template"
+msgstr "Изменение Шаблона Графика"
+
+#: include/global_arrays.php
 msgid "Chinese (China)"
 msgstr "Китайский (Китай)"
 
@@ -3030,11 +1719,6 @@ msgstr "Цвета"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Конфигурация"
-
-#: include/global_arrays.php lib/functions.php lib/html.php user_admin.php
-#: user_group_admin.php
-msgid "Console"
-msgstr "Консоль"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -3087,6 +1771,10 @@ msgstr "Подсчет всех аналогичных источников да
 #: include/global_arrays.php
 msgid "Count of All Similar Data Sources (Include Duplicates)"
 msgstr "Подсчет всех аналогичных источников данных (включая дубликаты)"
+
+#: include/global_arrays.php lib/html_form.php
+msgid "Create"
+msgstr "Создать"
 
 #: include/global_arrays.php
 msgid "Create Graphs from Data Query"
@@ -3200,13 +1888,18 @@ msgstr "Профили данных"
 msgid "Data Queries"
 msgstr "Запросы данных"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Data Query Index"
 msgstr "Индекс запросов данных"
 
 #: include/global_arrays.php
 msgid "Data Query not found during Export.  Please run database repair script to identify."
 msgstr "Запрос данных не найден во время экспорта.  Пожалуйста, запустите скрипт восстановления базы данных, чтобы определить."
+
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Источник Данных"
 
 #: include/global_arrays.php
 msgid "Data Source Item field holds a value the Data Source form would reject."
@@ -3228,6 +1921,14 @@ msgstr "Источника данных не существует."
 msgid "Data Source, Graph"
 msgstr "Источник данных, график"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Sources"
+msgstr "Источники Данных"
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Template"
+msgstr "Шаблон данных"
+
 #: include/global_arrays.php
 msgid "Data Template Item"
 msgstr "Элемент шаблона данных"
@@ -3239,6 +1940,10 @@ msgstr "Шаблон данных включает удаленный Профи
 #: include/global_arrays.php
 msgid "Data Template not found during Export.  Please run database repair script to identify."
 msgstr "Шаблон данных не найден при экспорте.  Пожалуйста, запустите скрипт восстановления базы данных, чтобы определить."
+
+#: include/global_arrays.php
+msgid "Data Templates"
+msgstr "Шаблоны данных"
 
 #: include/global_arrays.php
 msgid "Database Related"
@@ -3271,6 +1976,11 @@ msgstr "Дек"
 msgid "December"
 msgstr "Декабрь"
 
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
+msgid "Delete"
+msgstr "Удалить"
+
 #: include/global_arrays.php
 msgid "Demand"
 msgstr "Требование"
@@ -3295,10 +2005,19 @@ msgstr "Обновлен шаблон устройства.  Не забудьт
 msgid "Device Templates"
 msgstr "Шаблон Устройства"
 
-#: include/global_arrays.php lib/api_automation.php tree.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Устройства"
+
+#: include/global_arrays.php
+msgid "Disable"
+msgstr "Выключен вручную"
+
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
+#: lib/html_utility.php
+msgid "Disabled"
+msgstr "Выключен"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3307,6 +2026,10 @@ msgstr "Отключён/В ручную"
 #: include/global_arrays.php
 msgid "Discovered Devices"
 msgstr "Открытые устройства"
+
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Дублировать"
 
 #: include/global_arrays.php
 msgid "Duration"
@@ -3319,6 +2042,15 @@ msgstr "Голландский"
 #: include/global_arrays.php
 msgid "East"
 msgstr "Восток"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Enable"
+msgstr "Включить"
+
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+msgid "Enabled"
+msgstr "Включенные"
 
 #: include/global_arrays.php
 msgid "Enabled (strict mode)"
@@ -3392,10 +2124,6 @@ msgstr "Экспорт Шаблонов"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "Внешняя ссылка"
-
-#: include/global_arrays.php user_admin.php user_group_admin.php
-msgid "External Links"
-msgstr "Внешние ссылки"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -3508,6 +2236,10 @@ msgstr "Графический шаблон включает удаленный 
 #: include/global_arrays.php
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "Шаблон графика не найден при экспорте.  Запустите скрипт восстановления базы данных для его определения."
+
+#: include/global_arrays.php lib/html_tree.php
+msgid "Graph Templates"
+msgstr "Шаблоны Графиков"
 
 #: include/global_arrays.php
 msgid "Graph Trees"
@@ -3941,9 +2673,12 @@ msgid "Networks"
 msgstr "Сети"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
 msgid "Never"
 msgstr "Никогда"
+
+#: include/global_arrays.php
+msgid "New Device"
+msgstr "Новое устройство"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -3988,7 +2723,7 @@ msgstr "Ноя"
 msgid "November"
 msgstr "Ноябрь"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Numeric"
 msgstr "Числовой"
 
@@ -4316,7 +3051,7 @@ msgstr "Показать название графика"
 msgid "Show User Help Links"
 msgstr "Показать ссылки на справку для пользователей"
 
-#: include/global_arrays.php tree.php
+#: include/global_arrays.php
 msgid "Sites"
 msgstr "Узлы"
 
@@ -4423,8 +3158,7 @@ msgstr "Связано с телекоммуникациями"
 msgid "Template Editor"
 msgstr "Редактор шаблонов"
 
-#: include/global_arrays.php lib/installer.php user_admin.php
-#: user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Шаблоны"
 
@@ -4493,6 +3227,10 @@ msgstr "Итого по всем источникам данных"
 msgid "Total Similar Data Sources"
 msgstr "Итого аналогичные источники данных"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Tree"
+msgstr "Дерево"
+
 #: include/global_arrays.php
 msgid "Tree Mode"
 msgstr "Режим дерева"
@@ -4505,7 +3243,7 @@ msgstr "Пункты правила деревьев"
 msgid "Tree Rules"
 msgstr "Правила Дерева"
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Деревья"
 
@@ -4610,7 +3348,7 @@ msgstr "Используйте обработчик GetText Oscarotero"
 msgid "Use the PHP GetText Handler"
 msgstr "Используйте обработчик PHP GetText"
 
-#: include/global_arrays.php user_domains.php
+#: include/global_arrays.php
 msgid "User Domains"
 msgstr "Домены пользователей"
 
@@ -4642,7 +3380,7 @@ msgstr "Имя пользователя уже используется."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "Изменение имени пользователя не разрешено для назначенного шаблона или гостевого пользователя."
 
-#: include/global_arrays.php user_admin.php user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Пользователи"
 
@@ -4973,6 +3711,10 @@ msgid "A description for this data query."
 msgstr "Описание этого запроса данных."
 
 #: include/global_form.php
+msgid "A more descriptive name for this user, that can include spaces or special characters."
+msgstr "Более описательное имя для этого пользователя, которое может включать пробелы или специальные символы."
+
+#: include/global_form.php
 msgid "A name for this associated graph."
 msgstr "Название для этого графика."
 
@@ -5279,7 +4021,6 @@ msgid "Default Timespan"
 msgstr "Время по умолчанию Время по умолчанию"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Описание"
 
@@ -5287,7 +4028,7 @@ msgstr "Описание"
 msgid "Determines if the user account is locked."
 msgstr "Определяет, заблокирована ли учетная запись пользователя."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Определяет, может ли пользователь войти в систему."
 
@@ -5314,6 +4055,10 @@ msgstr "Нарисуйте маркеры линий как линию."
 #: include/global_form.php
 msgid "Dynamic Labels (--dynamic-labels)"
 msgstr "Динамические метки (--dynamic-labels)"
+
+#: include/global_form.php
+msgid "Email Address"
+msgstr "Адрес электронной почты"
 
 #: include/global_form.php
 msgid "Enable Rule"
@@ -5409,6 +4154,10 @@ msgstr "Подталкивает легенду к следующей строк
 msgid "Friendly Name"
 msgstr "Дружественное имя"
 
+#: include/global_form.php include/global_settings.php
+msgid "Full Name"
+msgstr "Полное Имя"
+
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
 msgstr "Полностью квалифицированное имя хоста или IP-адрес для данного устройства."
@@ -5433,6 +4182,10 @@ msgstr "Общие Настройки"
 msgid "Give this host a meaningful description."
 msgstr "Дайте этому хосту содержательное описание."
 
+#: include/global_form.php
+msgid "Graph Grouping Style"
+msgstr "Стиль группировки графиков"
+
 #: include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Graph Item Type"
 msgstr "Тип графического элемента"
@@ -5452,6 +4205,10 @@ msgstr "Формат изображения Шаблона графика Фор
 #: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Ширина шаблона графика Ширина шаблона"
+
+#: include/global_form.php
+msgid "Graph Type"
+msgstr "Тип диаграммы"
 
 #: include/global_form.php
 msgid "Graph/Data Template Overrides"
@@ -5477,8 +4234,7 @@ msgstr "Высота (--height)"
 msgid "Hex Value"
 msgstr "Шестнадцатеричное значение"
 
-#: include/global_form.php lib/api_automation.php user_admin.php
-#: user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Имя хоста"
 
@@ -5584,6 +4340,10 @@ msgid "Is this to carry the template?"
 msgstr "Это для того, чтобы носить шаблон?"
 
 #: include/global_form.php
+msgid "Leaf Item Type"
+msgstr "Тип изделия листа"
+
+#: include/global_form.php
 msgid "Left Axis Formatter (--left-axis-formatter &lt;formatname&gt;)"
 msgstr "Форматтер левой оси (--left-axis-formatter &lt;formatname&gt;)"
 
@@ -5619,7 +4379,7 @@ msgstr "Логарифмическое масштабирование (--logarit
 msgid "Logical operation to combine rules."
 msgstr "Логическая операция по комбинированию правил."
 
-#: include/global_form.php user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Опции авторизации"
 
@@ -5655,8 +4415,7 @@ msgstr "Несколько экземпляров"
 msgid "Must Change Password at Next Login"
 msgstr "Должен изменить пароль при следующем входе в систему"
 
-#: include/global_form.php lib/installer.php lib/vdef.php user_admin.php
-#: user_domains.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Имя"
 
@@ -5671,10 +4430,6 @@ msgstr "Новый профиль RRA"
 #: include/global_form.php
 msgid "No Gridfit (--no-gridfit)"
 msgstr "Без подгонки сетки (--no-gridfit)"
-
-#: include/global_form.php lib/html_utility.php
-msgid "Not Selected"
-msgstr "Не выбрано"
 
 #: include/global_form.php
 msgid "Notes"
@@ -5703,6 +4458,10 @@ msgstr "Операция"
 #: include/global_form.php
 msgid "Operator."
 msgstr "Оператор."
+
+#: include/global_form.php
+msgid "Optional: Sub-Tree Item"
+msgstr "Необязательно: Пункт поддерева"
 
 #: include/global_form.php
 msgid "Output Field"
@@ -5840,6 +4599,11 @@ msgstr "Метка правой оси (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Режим жёстких границ (--rigid)"
 
+#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
+#: lib/rrd.php
+msgid "Rows"
+msgstr "Строк"
+
 #: include/global_form.php
 msgid "SI Units for Logarithmic Scaling (--units=si)"
 msgstr "Единицы СИ для логарифмического масштабирования (--units=si)"
@@ -5968,7 +4732,7 @@ msgstr "Покажите страницу, на которую пользова�
 msgid "Slope Mode (--slope-mode)"
 msgstr "Режим наклона (--slope-mode)"
 
-#: include/global_form.php lib/api_automation.php tree.php
+#: include/global_form.php lib/api_automation.php
 msgid "Sorting Type"
 msgstr "Тип сортировки"
 
@@ -6099,6 +4863,10 @@ msgstr "Этикетка для правой оси."
 #: include/global_form.php
 msgid "The label vertically printed to the left of the graph."
 msgstr "Метка, выводимая вертикально слева от графика."
+
+#: include/global_form.php
+msgid "The login name for this user."
+msgstr "Логин для этого пользователя."
 
 #: include/global_form.php
 msgid "The maximum amount of time that can pass before data is entered as 'unknown'. (Usually 2x300=600)"
@@ -6275,6 +5043,10 @@ msgstr "У пользователя есть права на предварит�
 #: include/global_form.php
 msgid "User Has Rights to Tree View"
 msgstr "Пользователь имеет права на просмотр дерева"
+
+#: include/global_form.php
+msgid "User Name"
+msgstr "Имя Пользователя"
 
 #: include/global_form.php
 msgid "Using Slope Mode evens out the shape of the graphs at the expense of some on screen resolution."
@@ -6505,7 +5277,7 @@ msgstr "Ограниченный запятыми список идентифи�
 msgid "A developer only option to trace the creation of Data Sources mainly around checks for uniqueness"
 msgstr "Возможность проследить создание Источников данных только для разработчиков, главным образом, вокруг проверки уникальности"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "A space delimited list of DNS hostnames or IP addresses for valid LDAP servers.  Kadupul will attempt to use the LDAP servers from left to right to authenticate a user."
 msgstr "Список имен хостов DNS или IP-адресов, разделенных пробелами, для допустимых серверов LDAP. Kadupul попытается использовать серверы LDAP слева направо для аутентификации пользователя."
 
@@ -6979,7 +5751,7 @@ msgstr "Язык по умолчанию для данной системы."
 msgid "Default number of lines of the Kadupul log file to tail."
 msgstr "Количество строк журнала Kadupul, выводимых в конце по умолчанию."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Defines if users use full Distinguished Name or just Username in the defined Group Member Attribute."
 msgstr "Определяет, используют ли пользователи полное Отличительное имя или только Имя пользователя в определенном атрибуте члена группы."
 
@@ -7051,15 +5823,15 @@ msgstr "Отобразите название графика на страниц
 msgid "Distinguished Name"
 msgstr "DN"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name (DN)"
 msgstr "Отличительное имя (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name for Specific Searching binding to the LDAP directory."
 msgstr "Отличительное имя для привязки к каталогу LDAP с помощью функции Особого поиска."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Distinguished Name of the group that user must have membership."
 msgstr "Отличительное имя группы, членом которой должен быть пользователь."
 
@@ -7139,7 +5911,7 @@ msgstr "Включить настройку кода для специфичес
 msgid "Enable direct population of poller_output_boost table"
 msgstr "Включить прямое заполнение таблицы poller_output_boost"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Enable or Disable LDAP referrals.  If disabled, it may increase the speed of searches."
 msgstr "Включить или отключить LDAP-рефералы.  Если отключено, это может увеличить скорость поиска."
 
@@ -7151,7 +5923,7 @@ msgstr "Включена поддержка градиента для диагр
 msgid "Enables direct insert of records into poller output boost which results in a 25% time reduction in each poll cycle."
 msgstr "Обеспечивает прямую вставку записей в ускорение выходных данных опросчика, что приводит к сокращению времени на 25 % в каждом цикле опроса."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Encryption"
 msgstr "Шифрование"
 
@@ -7219,7 +5991,7 @@ msgstr "Количество неудач"
 msgid "Field that will replace the Email taken from LDAP. (on windows: mail)"
 msgstr "Поле, которое заменит email, взятое из LDAP. (в windows: mail)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) "
 msgstr "Поле, которое заменит полное имя при создании нового пользователя, взятое из LDAP. (в windows: отображаемое имя) "
 
@@ -7323,15 +6095,15 @@ msgstr "Авто разблокирование графиков"
 msgid "Graphs Per Page"
 msgstr "Графики на страницу"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Distinguished Name (DN)"
 msgstr "Отличительное имя группы (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Attribute"
 msgstr "Атрибут члена группы"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Group Member Type"
 msgstr "Тип члена группы"
 
@@ -7527,7 +6299,7 @@ msgstr "Часовой пояс сервера Kadupul"
 msgid "Kadupul includes support for multiple alternate Language Translation Processors.  If none is selected Kadupul will attempt to use the first one found."
 msgstr "Kadupul включает поддержку нескольких альтернативных процессоров языкового перевода. По умолчанию будет использоваться встроенная поддержка PHP, но не все варианты Linux включают встроенную языковую поддержку. Если он не выбран, Kadupul выберет первый найденный."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP CN Settings"
 msgstr "LDAP CN Настройки LDAP CN"
 
@@ -7539,11 +6311,11 @@ msgstr "Режим отладки LDAP"
 msgid "LDAP General Settings"
 msgstr "Общие настройки LDAP Общие настройки"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Group Settings"
 msgstr "Настройки группы LDAP"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "LDAP Specific Search Settings"
 msgstr "Конкретные параметры поиска LDAP"
 
@@ -7711,11 +6483,11 @@ msgstr "Минимальный интервал обновления"
 msgid "Minimum Tree Width"
 msgstr "Минимальная длина"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode"
 msgstr "Режим"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Mode which cacti will attempt to authenticate against the LDAP server.<blockquote><i>No Searching</i> - No Distinguished Name (DN) searching occurs, just attempt to bind with the provided Distinguished Name (DN) format.<br><br><i>Anonymous Searching</i> - Attempts to search for username against LDAP directory via anonymous binding to locate the user's Distinguished Name (DN).<br><br><i>Specific Searching</i> - Attempts to search for username against LDAP directory via Specific Distinguished Name (DN) and Specific Password for binding to locate the user's Distinguished Name (DN)."
 msgstr "Режим, в котором Kadupul будет пытаться аутентифицироваться на сервере LDAP.<blockquote><i>Нет поиска</i> - Не происходит поиск по различающимся именам (DN), просто попытайтесь связать с предоставленным форматом Distinguished Name (DN).<br><br><i>Анонимный поиск</i> - Попытки найти имя пользователя в директории LDAP путем анонимной привязки для определения местоположения различающегося имени пользователя (DN).<br><br><i>Специальный поиск</i> - Попытки найти имя пользователя в директории LDAP посредством привязки конкретного различаемого имени пользователя (DN) и конкретного пароля)."
 
@@ -7739,7 +6511,12 @@ msgstr "Встроенные оповещения"
 msgid "New Window"
 msgstr "Новое окно"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php
+msgid "No"
+msgstr "Нет"
+
+#: include/global_settings.php
 msgid "No User"
 msgstr "Нет пользователя"
 
@@ -7803,7 +6580,7 @@ msgstr "Обновить страницу"
 msgid "Password History"
 msgstr "История паролей"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Password for Specific Searching binding to the LDAP directory."
 msgstr "Пароль привязки к каталогу LDAP для конкретного поиска."
 
@@ -7860,6 +6637,10 @@ msgid "Poller Commands Timeout"
 msgstr "Тайм-аут фоновых команд"
 
 #: include/global_settings.php
+msgid "Poller Interval"
+msgstr "Частота Опроса"
+
+#: include/global_settings.php
 msgid "Poller Logging Level for Kadupul Reporting"
 msgstr "Уровень журналирования поллера для отчётности Kadupul"
 
@@ -7879,11 +6660,11 @@ msgstr "Тип опросчика"
 msgid "Port Number"
 msgstr "Номер порта"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port SSL"
 msgstr "Порт SSL"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Port Standard"
 msgstr "Порт Стандартный"
 
@@ -7919,7 +6700,7 @@ msgstr "Протокол о конфиденциальности (v3)"
 msgid "Prompt user before item deletion."
 msgstr "Сообщите пользователю об удалении элемента перед удалением."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Protocol Version"
 msgstr "Версия протокола"
 
@@ -8007,7 +6788,7 @@ msgstr "Запись, когда доступ к полям запроса ос�
 msgid "Recovery Count"
 msgstr "Подсчёт выздоровления"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Referrals"
 msgstr "Рефералы"
 
@@ -8051,7 +6832,7 @@ msgstr "Таймаут удаленного агента"
 msgid "Reporting Presets"
 msgstr "Предварительные настройки отчетности"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require Group Membership"
 msgstr "Требовать членства в группе"
 
@@ -8067,7 +6848,7 @@ msgstr "Требовать номер"
 msgid "Require Special Character"
 msgstr "Требовать специальный символ"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Require user to be member of group to authenticate. Group settings must be set for this to work, enabling without proper group settings will cause authentication failure."
 msgstr "Требуется, чтобы пользователь был членом группы для аутентификации. Настройки группы должны быть установлены для того, чтобы это работало, включение без соответствующих настроек группы приведет к неудаче аутентификации."
 
@@ -8151,19 +6932,19 @@ msgstr "SSL"
 msgid "Script and Script Server Timeout Value"
 msgstr "Значение таймаута сервера сценариев и сценариев Значение таймаута сервера"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Base"
 msgstr "База поиска"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Distinguished Name (DN)"
 msgstr "Поисковое различающееся имя (DN)"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Filter"
 msgstr "Фильтр поиска"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Search Password"
 msgstr "Пароль для поиска"
 
@@ -8219,7 +7000,7 @@ msgstr "Sendmail Путь"
 msgid "Server Base URL"
 msgstr "URL-адрес базы сервера"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "Server(s)"
 msgstr "Серверы"
 
@@ -8411,7 +7192,7 @@ msgstr "Тестовый email"
 msgid "Text placed at the bottom center of every Graph."
 msgstr "Текст, расположенный в нижнем центре каждого графика."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "The \"Distinguished Name\" syntax, applicable for both OpenLDAP and Windows AD configurations, offers flexibility in defining user identity. For OpenLDAP, the format follows this structure: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD provides an alternative syntax: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, commonly known as \"userPrincipalName (UPN)\". In this context, \"&lt;username&gt;\" represents the specific username provided during the login prompt. This is particularly pertinent when operating in \"No Searching\" mode, or \"Require Group Membership\" enabled."
 msgstr "Синтаксис \"Distinguished Name\", применимый как для OpenLDAP, так и для Windows AD, обеспечивает гибкость при определении личности пользователя. Для OpenLDAP формат имеет следующую структуру: <i>\"uid=&lt;username&gt;,ou=people,dc=domain,dc=local\"</i>. Windows AD предоставляет альтернативный синтаксис: <i>\"&lt;username&gt;@win2kdomain.local\"</i>, известный как \"userPrincipalName (UPN)\". В этом контексте \"&lt;username&gt;\" представляет собой конкретное имя пользователя, введённое при входе. Это особенно важно при работе в режиме «Без поиска» (No Searching) или при включённом параметре «Требовать членство в группе»."
 
@@ -8907,7 +7688,7 @@ msgstr "Это расположение сервера, которое буде�
 msgid "This option will rotate the Kadupul Log periodically."
 msgstr "Этот параметр включает периодическую ротацию журнала Kadupul."
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "This refers to the specific attribute within the LDAP directory that holds the usernames of group members. It is crucial to ensure that the attribute value aligns with the configuration specified in the \"Distinguished Name\" or that the actual attribute value is searchable using the settings outlined in the \"Distinguished Name\"."
 msgstr "Это относится к определенному атрибуту в каталоге LDAP, который содержит имена пользователей членов группы. Крайне важно убедиться, что значение атрибута совпадает с конфигурацией, указанной в «Distinguished Name», или что фактическое значение атрибута доступно для поиска с использованием настроек, указанных в «Distinguished Name»."
 
@@ -9036,7 +7817,7 @@ msgstr "Используйте отдельную подпапку для каж
 msgid "User Language"
 msgstr "Язык пользователя"
 
-#: include/global_settings.php user_domains.php
+#: include/global_settings.php
 msgid "User Template"
 msgstr "Шаблон Пользователя"
 
@@ -9176,6 +7957,11 @@ msgstr "Какие части Kadupul отображают миниатюры п
 msgid "Word Wrap"
 msgstr "Перенос Строк"
 
+#: include/global_settings.php lib/api_automation.php
+#: lib/automation_rule_preview.php lib/installer.php
+msgid "Yes"
+msgstr "Да"
+
 #: include/global_settings.php
 msgid "snmpbulkwalk Binary Path"
 msgstr "Путь к исполняемому файлу snmpbulkwalk"
@@ -9216,6 +8002,10 @@ msgstr "Тип CF"
 msgid "Color Template"
 msgstr "Цветовой шаблон"
 
+#: lib/api_aggregate.php
+msgid "Graph Configuration"
+msgstr "Настройки графика"
+
 #: lib/api_aggregate.php lib/html.php
 msgid "Graph Item"
 msgstr "Элемент графа"
@@ -9253,6 +8043,10 @@ msgstr "Графики, выбранные для приведенного ни�
 msgid "The Graphs chosen for the Aggregate Graph do not use Graph Templates.  Aggregate does not support creating Aggregate Graphs from non-templated graphs."
 msgstr "Графики, выбранные для Агрегированного Графа, не используют Шаблоны Графика.  Aggregate не поддерживает создание Aggregate Graphs из нешаблонированных графиков."
 
+#: lib/api_aggregate.php
+msgid "Total"
+msgstr "Всего"
+
 #: lib/api_automation.php
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Синий цвет шрифта означает, что правило будет применяться к рассматриваемым объектам.  Другие объекты не будут подпадать под это правило."
@@ -9273,7 +8067,7 @@ msgstr "Создать правило дерева (устройство)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Создать правило дерева (график)"
 
-#: lib/api_automation.php tree.php
+#: lib/api_automation.php
 msgid "Device Description"
 msgstr "Описание устройства"
 
@@ -9308,6 +8102,18 @@ msgstr "Поле"
 #: lib/api_automation.php
 msgid "Graph Match Rule"
 msgstr "Правило сопоставления графиков"
+
+#: lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Имя шаблона графика"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Название Графика"
+
+#: lib/api_automation.php
+msgid "ID"
+msgstr "ИД"
 
 #: lib/api_automation.php lib/html_reports.php
 msgid "Item"
@@ -9352,6 +8158,10 @@ msgid "No Graph Creation Criteria"
 msgstr "Отсутствие критериев создания графиков"
 
 #: lib/api_automation.php
+msgid "No Graphs Found"
+msgstr "Графики не найдены"
+
+#: lib/api_automation.php
 msgid "No Items Found"
 msgstr "Ничего не найдено"
 
@@ -9362,10 +8172,6 @@ msgstr "Нет совпадающих устройств"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "Критерии создания деревьев отсутствуют"
-
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "Не найдено"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9409,6 +8215,10 @@ msgstr "Правило [новый пункт правила для %s: %s]"
 msgid "Search Pattern"
 msgstr "Шаблон поиска"
 
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+msgid "Status"
+msgstr "Статус"
+
 #: lib/api_automation.php
 msgid "There are no Objects that match this rule."
 msgstr "Нет объектов, соответствующих этому правилу."
@@ -9416,11 +8226,6 @@ msgstr "Нет объектов, соответствующих этому пр�
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Тип"
-
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Неизвестно"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -9517,6 +8322,39 @@ msgstr "Работает:"
 msgid "New Branch"
 msgstr "Новый филиал"
 
+# Translation for this string generated by http://littlesvr.ca/ostd/
+# based on translation from "gimp"
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "alpha"
+msgstr "альфа"
+
+# Translation for this string generated by http://littlesvr.ca/ostd/
+# based on translation from "gnome-orca"
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "inherit"
+msgstr "унаследовать"
+
+# Translation for this string generated by http://littlesvr.ca/ostd/
+# based on translation from "debian"
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "manual"
+msgstr "вручную"
+
+# Translation for this string generated by http://littlesvr.ca/ostd/
+# based on translation from "i18n"
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "natural"
+msgstr "натуральный"
+
+#: lib/api_tree.php
+msgctxt "ordering of tree items"
+msgid "numeric"
+msgstr "числовой"
+
 #: lib/auth.php
 #, php-format
 msgid "%s authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul."
@@ -9566,10 +8404,6 @@ msgid "Device:(Hide Disabled)"
 msgstr "Устройство отключено"
 
 #: lib/auth.php
-msgid "Granted"
-msgstr "Награжденые"
-
-#: lib/auth.php
 msgid "Granted By: "
 msgstr "Разрешено: "
 
@@ -9586,10 +8420,6 @@ msgstr "График:(%s%s)"
 #: lib/auth.php
 msgid "Kadupul Login Failure"
 msgstr "Ошибка входа в Kadupul"
-
-#: lib/auth.php
-msgid "Restricted"
-msgstr "Ограниченный"
 
 #: lib/auth.php
 msgid "Restricted By: "
@@ -9656,6 +8486,10 @@ msgstr "Ускорение"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Нажмите «Продолжить», чтобы очистить файл журнала.<br><br><br>Примечание: если журналирование настроено одновременно в Kadupul и Syslog, записи в Syslog сохранятся."
 
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
+msgid "Continue"
+msgstr "Продолжить"
+
 #: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Отладка"
@@ -9664,7 +8498,7 @@ msgstr "Отладка"
 msgid "Device Up/Down"
 msgstr "Устройства Использование"
 
-#: lib/clog_webapi.php tree.php
+#: lib/clog_webapi.php
 msgid "Display"
 msgstr "Показать"
 
@@ -10252,7 +9086,7 @@ msgstr "Без обработки"
 msgid "Checking Configuration...<br>"
 msgstr "Проверка конфигурации... <br>"
 
-#: lib/functions.php tree.php user_admin.php user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Копировать"
 
@@ -10338,7 +9172,6 @@ msgid "Method: SMTP"
 msgstr "Метод: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: user_admin.php
 msgid "N/A"
 msgstr "Н/Д"
 
@@ -10454,10 +9287,6 @@ msgstr "Толщина линии"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Агрегированное устройство"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "Источник данных, график"
 
 #: lib/graphs.php
 msgid "Not Applicable"
@@ -10674,6 +9503,10 @@ msgstr "Выполнить действие"
 msgid "Failed to find data to copy!"
 msgstr "Не удалось найти данные для копирования!"
 
+#: lib/html.php
+msgid "Filter Settings Saved"
+msgstr "Настройки фильтра Сохранены"
+
 #: lib/html.php lib/spikekill.php
 msgid "Float Range"
 msgstr "Диапазон поплавка"
@@ -10807,9 +9640,17 @@ msgstr "Парольные фразы совпадают"
 msgid "Pause"
 msgstr "Пауза"
 
+#: lib/html.php lib/html_reports.php
+msgid "Preview"
+msgstr "Предпросмотр"
+
 #: lib/html.php lib/installer.php
 msgid "Previous"
 msgstr "Предыдущая"
+
+#: lib/html.php
+msgid "Profile"
+msgstr "Профиль"
 
 #: lib/html.php
 msgid "Quick"
@@ -10840,10 +9681,18 @@ msgid "Save graph"
 msgstr "Сохранить график"
 
 #: lib/html.php
+msgid "Select All"
+msgstr "Выбрать Все"
+
+#: lib/html.php
+msgid "Select All Rows"
+msgstr "Выберите Все строки"
+
+#: lib/html.php
 msgid "Shortcuts"
 msgstr "Горячие клавиши"
 
-#: lib/html.php user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Показать все"
 
@@ -11069,10 +9918,6 @@ msgstr "Графические элементы [Шаблон: %s]"
 msgid "Graph [Template: %s]"
 msgstr "График [Шаблон: %s]"
 
-#: graph_realtime.php lib/html_graph.php
-msgid "Interval"
-msgstr "Интервал"
-
 #: lib/html_graph.php lib/html_tree.php
 msgid "Refresh selected time span"
 msgstr "Обновить выбранный промежуток времени"
@@ -11234,6 +10079,10 @@ msgid "Defines the default font size for all text in the report including the Re
 msgstr "Определяет размер шрифта по умолчанию для всего текста отчета, включая заголовок отчета."
 
 #: lib/html_reports.php
+msgid "Details"
+msgstr "Детали"
+
+#: lib/html_reports.php
 #, php-format
 msgid "Details %s"
 msgstr "Подробности %s"
@@ -11347,6 +10196,10 @@ msgstr "Детали элемента"
 #: lib/html_reports.php
 msgid "Item Type to be added."
 msgstr "Тип добавляемого элемента."
+
+#: lib/html_reports.php
+msgid "Items"
+msgstr "Элементы"
 
 #: lib/html_reports.php
 msgid "Kadupul Report"
@@ -11575,7 +10428,12 @@ msgstr "Уровень пользователя"
 msgid "Using CSS"
 msgstr "Использование CSS"
 
-#: lib/html_reports.php lib/import.php user_admin.php
+#: lib/html_reports.php
+#, php-format
+msgid "[edit: %s]"
+msgstr "[изменить: %s]"
+
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[новый]"
 
@@ -11728,6 +10586,10 @@ msgstr "Kadupul внёс бы следующие изменения при им�
 #: lib/import.php
 msgid "Legacy system input fields and mappings will be checked for repairs only when the template is imported."
 msgstr "Устаревшие системные поля ввода и сопоставления будут проверяться на необходимость исправления только при импорте шаблона."
+
+#: lib/import.php
+msgid "New"
+msgstr "Новый"
 
 #: lib/import.php
 #, php-format
@@ -13761,6 +12623,10 @@ msgid "Created: %s"
 msgstr "Создано: %s"
 
 #: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "Источник данных не указан. Проверить шаблон"
+
+#: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"
 msgstr "Ошибка с проверкой белого списка. Проверить метод ввода данных"
 
@@ -13773,6 +12639,10 @@ msgstr "График не создан для %s из-за неверных да
 #, php-format
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "ПРИМЕЧАНИЕ. График не добавлен для запроса данных %s и индекса %s из-за ошибки проверки источника данных"
+
+#: lib/user_group_admin.php
+msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
+msgstr "Скопированное имя группы не должно превышать 20 символов, включая числовой суффикс."
 
 #: lib/utility.php
 #, php-format
@@ -14515,896 +13385,6 @@ msgstr "Состояние Удалённого Сборщика Данных:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Вы вошли в <a href=\"%s\"><b>Kadupul</b></a>. Вы можете проделать эти простые шаги для начала."
-
-#: tree.php
-msgid "Add Root Branch"
-msgstr "Добавить корневую ветвь"
-
-#: tree.php
-msgid "Alphabetic"
-msgstr "В алфавитном порядке"
-
-#: tree.php
-msgid "Available Devices"
-msgstr "Доступные устройства"
-
-#: tree.php
-msgid "Available Graphs"
-msgstr "Доступные графики"
-
-#: tree.php
-msgid "Available Sites"
-msgstr "Доступные сайты"
-
-#: tree.php
-msgid "Branch Sorting"
-msgstr "Сортировка по ветвям Сортировка"
-
-#: tree.php
-msgid "Cut"
-msgstr "Вырезать"
-
-#: tree.php
-msgid "Edit"
-msgstr "Редактировать"
-
-#: tree.php
-msgid "Edit Tree"
-msgstr "Редактировать дерево"
-
-# Translation for this string generated by http://littlesvr.ca/ostd/
-# based on translation from "gnome-orca"
-#: tree.php
-msgid "Inherit"
-msgstr "Унаследовать"
-
-#: tree.php
-msgid "Manual"
-msgstr "Вручную"
-
-# Translation for this string generated by http://littlesvr.ca/ostd/
-# based on translation from "i18n"
-#: tree.php
-msgid "Natural"
-msgstr "Натуральный"
-
-#: tree.php
-msgid "New Node"
-msgstr "Новый узел"
-
-#: tree.php
-msgid "Paste"
-msgstr "Вставить"
-
-#: tree.php
-msgid "Rename"
-msgstr "Переименовать"
-
-#: tree.php
-msgid "Site Name"
-msgstr "Имя Узла"
-
-#: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr ""
-
-#: tree.php
-#, php-format
-msgid "This tree has been locked for Editing on %s by %s."
-msgstr "Это дерево было заблокировано для редактирования %s пользователем %s."
-
-#: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
-msgstr "Чтобы отредактировать это дерево, сначала необходимо заблокировать его, нажав кнопку Edit Tree (Редактировать дерево)."
-
-#: tree.php
-msgid "To edit the tree, you must first unlock it and then lock it as yourself"
-msgstr "Для редактирования дерева необходимо сначала разблокировать его, а затем заблокировать как самого себя"
-
-#: tree.php
-msgid "Tree Items"
-msgstr "Элементы дерева"
-
-#: tree.php
-#, php-format
-msgid "Trees [edit: %s]"
-msgstr "Деревья [редактировать: %s]"
-
-# Translation for this string generated by http://littlesvr.ca/ostd/
-# based on translation from "gimp"
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "alpha"
-msgstr "альфа"
-
-# Translation for this string generated by http://littlesvr.ca/ostd/
-# based on translation from "gnome-orca"
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "inherit"
-msgstr "унаследовать"
-
-# Translation for this string generated by http://littlesvr.ca/ostd/
-# based on translation from "debian"
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "manual"
-msgstr "вручную"
-
-# Translation for this string generated by http://littlesvr.ca/ostd/
-# based on translation from "i18n"
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "natural"
-msgstr "натуральный"
-
-#: tree.php
-msgctxt "ordering of tree items"
-msgid "numeric"
-msgstr "числовой"
-
-#: user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 месяца назад"
-
-#: user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 недели назад"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Примечание:</b> Системная политика графиков — 'Устройство', что означает, что пользователь должен иметь доступ к графику или устройству для получения доступа к графику"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Примечание:</b> Системная политика графиков — 'Шаблон графика', что означает, что пользователь должен иметь доступ к графику или шаблону графика для получения доступа к графику"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Примечание:</b> Политика системных графиков является 'Разрешающей', что означает, что для получения доступа к графику Пользователь должен иметь доступ по крайней мере к одному из графиков, устройств или шаблонов графиков"
-
-#: user_admin.php user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Примечание:</b> Политика системного графика является 'Ограничительной', что означает, что Пользователь должен иметь доступ либо к графику, либо к шаблону устройства и графика, чтобы получить доступ к графику"
-
-#: user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 месяца назад"
-
-#: user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 месяцев назад"
-
-#: user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 месяцев назад"
-
-#: user_admin.php user_group_admin.php
-msgid "ALLOW"
-msgstr "Разрешить"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Granted"
-msgstr "Доступ разрешен"
-
-#: user_admin.php user_group_admin.php
-msgid "Access Restricted"
-msgstr "Доступ ограничен"
-
-#: user_admin.php
-msgid "Assign Membership"
-msgstr "Назначить Членство"
-
-#: user_admin.php
-msgid "Basic"
-msgstr "Базовый"
-
-#: user_admin.php
-msgid "Batch Copy"
-msgstr "Пакетная копия"
-
-#: user_admin.php user_group_admin.php
-msgid "Bottom Console"
-msgstr "Нижняя консоль"
-
-#: user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы скопировать выбранного пользователя новому пользователю."
-
-#: user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы удалить выбранного пользователя (пользователей)."
-
-#: user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы отключить выбранного пользователя (пользователей)."
-
-#: user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы включить выбранного пользователя (пользователей)."
-
-#: user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы перезаписать настройки пользователя (пользователей) с выбранным шаблоном Настройки пользователя и разрешения.  Первоначальные пользователи Полное Имя, Пароль, Царство и Включить будут сохранены, все остальные поля будут перезаписаны от Пользователя шаблона."
-
-#: user_admin.php
-msgid "Copy User"
-msgstr "Копировать пользователя"
-
-#: user_admin.php user_group_admin.php
-msgid "DENY"
-msgstr "ОТКЛОНИТЬ"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Device Policy"
-msgstr "Политика устройства по умолчанию"
-
-#: user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "Политика устройства по умолчанию для данного пользователя"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "Политика построения графиков по умолчанию"
-
-#: user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "Политика построения графиков по умолчанию для данного пользователя"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "Политика шаблона графика по умолчанию"
-
-#: user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "Политика шаблона графика по умолчанию для данного пользователя"
-
-#: user_admin.php user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "Дерево политики по умолчанию"
-
-#: user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "Политика дерева по умолчанию для данного пользователя"
-
-#: user_admin.php
-msgid "Delete User(s)"
-msgstr "Удалить пользователя(ов)"
-
-#: user_admin.php user_group_admin.php
-msgid "Deny"
-msgstr "Отклонить"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Perms"
-msgstr "Условия устройства"
-
-#: user_admin.php user_group_admin.php
-msgid "Device Policy"
-msgstr "Политика устройства"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Устройства Разрешение %s"
-
-#: user_admin.php
-msgid "Disable User(s)"
-msgstr "Отключить пользователя(ов)"
-
-#: user_admin.php
-msgid "Domain"
-msgstr "Домен"
-
-#: user_admin.php user_group_admin.php
-msgid "Effective Policy"
-msgstr "Эффективная политика"
-
-#: user_admin.php
-msgid "Enable User(s)"
-msgstr "Включить пользователя(ов)"
-
-#: user_admin.php user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Разрешения на внешние ссылки"
-
-#: user_admin.php
-msgid "Full Name:"
-msgstr "Полное имя:"
-
-#: user_admin.php user_group_admin.php
-msgid "Grant Access"
-msgstr "Предоставить доступ"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "График Разрешения %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Perms"
-msgstr "Графическая терминология"
-
-#: user_admin.php user_group_admin.php
-msgid "Graph Policy"
-msgstr "Графическая политика"
-
-#: user_admin.php
-msgid "Group"
-msgstr "Группа"
-
-#: user_admin.php
-msgid "Group Membership"
-msgstr "Членство в сообществах"
-
-#: user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Членство в группе %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Groups"
-msgstr "Группы"
-
-#: user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP"
-
-#: user_admin.php
-msgid "Last Login"
-msgstr "Последний Вход"
-
-#: user_admin.php user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Пользовательские разрешения"
-
-#: user_admin.php
-msgid "Member"
-msgstr "Участник"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "Нет совпадающих устройств найдено"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "Отсутствие найденных шаблонов графиков соответствия"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "Нет найденных совпадающих графиков"
-
-#: user_admin.php user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "Не найдено подходящих деревьев"
-
-#: user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "Отсутствие совпадения групп пользователей найдено"
-
-#: user_admin.php
-msgid "No Users Found"
-msgstr "Пользователей не найдено"
-
-#: user_admin.php user_group_admin.php
-msgid "Non Member"
-msgstr "Не являясь членом"
-
-#: user_admin.php user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Показать исключения"
-
-#: user_admin.php user_group_admin.php
-msgid "Permissions"
-msgstr "Разрешения"
-
-#: user_admin.php user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Разрешения на установку плагина"
-
-#: user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Политики (график/устройство/шаблон)"
-
-#: user_admin.php
-msgid "Realm:"
-msgstr "Область:"
-
-#: user_admin.php
-msgid "Remove Membership"
-msgstr "Удалить членство"
-
-#: user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "Сброс настроек пользователя (пользователей)"
-
-#: user_admin.php user_group_admin.php
-msgid "Revoke Access"
-msgstr "Отозвать доступ"
-
-#: user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Задайте новый пароль, чтобы перенести эту учётную запись в локальную область."
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Шаблон Разрешение %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Perms"
-msgstr "Условия шаблонов"
-
-#: user_admin.php user_group_admin.php
-msgid "Template Policy"
-msgstr "Типовая политика"
-
-#: user_admin.php
-msgid "Template User:"
-msgstr "Шаблон Пользователь:"
-
-#: user_admin.php
-msgid "Template Username:"
-msgstr "Имя пользователя шаблона:"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Console"
-msgstr "Верхняя консоль"
-
-#: user_admin.php user_group_admin.php
-msgid "Top Tab"
-msgstr "Верхняя Вкладка"
-
-#: user_admin.php user_group_admin.php
-msgid "Total Graphs"
-msgstr "Общие графики"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Имя дерева"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Разрешение деревьев %s"
-
-#: user_admin.php user_group_admin.php
-msgid "Tree Perms"
-msgstr "Права на деревья"
-
-#: user_admin.php
-msgid "Unavailable"
-msgstr "Недоступно"
-
-#: user_admin.php user_group_admin.php
-msgid "Update"
-msgstr "Обновить"
-
-#: user_admin.php
-msgid "User ID"
-msgstr "ID пользователя"
-
-#: user_admin.php
-msgid "User Management"
-msgstr "Управление Пользователями"
-
-#: user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Управление пользователями %s"
-
-#: user_admin.php user_group_admin.php
-msgid "User Permissions"
-msgstr "Пользовательские разрешения"
-
-#: user_admin.php user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Настройки пользователя %s"
-
-#: user_admin.php
-msgid "User not found."
-msgstr "Пользователь не найден."
-
-#: user_admin.php
-msgid "User(s) to update:"
-msgstr "Пользователь(ы) для обновления:"
-
-#: user_admin.php
-msgid "Username:"
-msgstr "Имя Пользователя:"
-
-#: user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "Вам не разрешается удалять текущую учетную запись входа"
-
-#: user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "Вам не разрешается отключать текущую учетную запись входа"
-
-#: user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "Вам не разрешено отключать учётную запись основного администратора"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "Вам не разрешено перезаписывать текущую учётную запись входа"
-
-#: user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "Вам не разрешено перезаписывать учётную запись основного администратора"
-
-#: user_domains.php
-msgid "CN FullName"
-msgstr "CN Полное Имя"
-
-#: user_domains.php
-msgid "CN eMail"
-msgstr "CN eMail"
-
-#: user_domains.php
-msgid "Choose what type of domain this is."
-msgstr "Выберите тип домена."
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Click 'Continue' to delete the following User Domain."
-msgid_plural "Click 'Continue' to delete the following User Domains."
-msgstr[0] "Нажмите 'Продолжить', чтобы удалить следующий домен пользователей."
-msgstr[1] "Нажмите 'Продолжить', чтобы удалить следующие домены пользователей."
-msgstr[2] "Нажмите 'Продолжить', чтобы удалить следующие домены пользователей."
-
-#: user_domains.php
-msgid "Click 'Continue' to disable the following User Domain."
-msgid_plural "Click 'Continue' to disable the following User Domains."
-msgstr[0] "Нажмите 'Продолжить', чтобы отключить следующий домен пользователей."
-msgstr[1] "Нажмите 'Продолжить', чтобы отключить следующие домены пользователей."
-msgstr[2] "Нажмите 'Продолжить', чтобы отключить следующие домены пользователей."
-
-#: user_domains.php
-msgid "Click 'Continue' to enable the following User Domain."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы включить следующий домен пользователя."
-
-#: user_domains.php
-msgid "Click 'Continue' to make the following User Domain the default one."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы сделать следующий домен пользователя доменом по умолчанию."
-
-#: user_domains.php
-msgid "Delete User Domain"
-msgid_plural "Delete User Domains"
-msgstr[0] "Удалить домен пользователей"
-msgstr[1] "Удалить домены пользователей"
-msgstr[2] "Удалить домены пользователей"
-
-#: user_domains.php
-msgid "Disable User Domain"
-msgid_plural "Disable User Domains"
-msgstr[0] "Отключить домен пользователей"
-msgstr[1] "Отключить домены пользователей"
-msgstr[2] "Отключить домены пользователей"
-
-#: user_domains.php
-msgid "Domain Name"
-msgstr "Доменное имя"
-
-#: user_domains.php
-msgid "Domain Properties"
-msgstr "Свойства домена"
-
-#: user_domains.php
-msgid "Domain Type"
-msgstr "Тип домена"
-
-#: user_domains.php
-msgid "Domains"
-msgstr "Домены"
-
-#: user_domains.php
-msgid "Effective User"
-msgstr "Эффективный пользователь"
-
-#: user_domains.php
-msgid "Enable User Domain"
-msgid_plural "Enable User Domains"
-msgstr[0] "Включить домен пользователей"
-msgstr[1] "Включить домены пользователей"
-msgstr[2] "Включить домены пользователей"
-
-#: user_domains.php
-msgid "Encryption that the server supports. TLS is only supported by Protocol Version 3."
-msgstr "Шифрование, поддерживаемое сервером. TLS поддерживается только протоколом версии 3."
-
-#: user_domains.php
-msgid "Enter a meaningful name for this domain. This will be the name that appears in the Login Realm during login."
-msgstr "Введите значимое имя для этого домена. Это имя появится в области логина во время входа в систему."
-
-#: user_domains.php
-msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
-msgstr "Поле, которое заменит email, взятое из LDAP. (в windows: mail) "
-
-#: user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Перейти"
-
-#: user_domains.php
-msgid "If this checkbox is checked, users will be able to log in using this domain."
-msgstr "Если этот флажок установлен, пользователи смогут входить в систему, используя этот домен."
-
-#: user_domains.php
-msgid "Make Selected Domain Default"
-msgstr "Сделать выбранный домен по умолчанию по умолчанию"
-
-#: user_domains.php
-msgid "No User Domains Found"
-msgstr "Нет найденных доменов пользователей"
-
-#: user_domains.php
-msgid "None Selected"
-msgstr "Ничего не выбрано"
-
-#: user_domains.php
-msgid "Protocol Version that the server supports."
-msgstr "Версия протокола, поддерживаемая сервером."
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""
-
-#: user_domains.php
-msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-msgstr "Поисковая база для поиска в директории LDAP, такой как <i>\"dc=win2kdomain,dc=local\"</i> или <i>\"ou=people,dc=domain,dc=local\"</i>."
-
-#: user_domains.php
-msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
-msgstr "Фильтр поиска пользователя в каталоге LDAP, например для Windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> или для OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" заменяется именем пользователя, указанным при входе в систему."
-
-#: user_domains.php
-msgid "TCP/UDP port for Non SSL communications."
-msgstr "Порт TCP/UDP для не SSL соединений."
-
-#: user_domains.php
-msgid "TCP/UDP port for SSL communications."
-msgstr "TCP/UDP-порт для SSL-соединения."
-
-#: user_domains.php
-msgid "The name of the user that Kadupul will use as a template for new user accounts."
-msgstr "Имя пользователя, которое Kadupul будет использовать в качестве шаблона для новых учетных записей."
-
-#: user_domains.php
-#, php-format
-msgid "User Domain [edit: %s]"
-msgstr "Домен пользователя [редактировать: %s]"
-
-#: user_domains.php
-msgid "User Domain [new]"
-msgstr "Домен пользователя [новый]"
-
-#: user_domains.php
-msgid "eMail"
-msgstr "Email"
-
-#: user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "Более описательное название для этой группы, которое может включать пробелы или специальные символы."
-
-#: user_group_admin.php
-msgid "Add to Group"
-msgstr "Добавить в группу"
-
-#: user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "Разрешить пользователям этой группы сохранять собственные пользовательские настройки"
-
-#: user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "Очистить"
-
-#: user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Очистить"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "Нажмите 'Продолжить', чтобы скопировать следующую группу пользователей в новую группу пользователей."
-msgstr[1] "Нажмите 'Продолжить', чтобы скопировать следующие группы пользователей в новые группы пользователей."
-msgstr[2] "Нажмите 'Продолжить', чтобы скопировать следующие группы пользователей в новые группы пользователей."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "Нажмите 'Продолжить', чтобы удалить следующую группу пользователей"
-msgstr[1] "Нажмите 'Продолжить', чтобы удалить следующие группы пользователей"
-msgstr[2] "Нажмите 'Продолжить', чтобы удалить следующие группы пользователей"
-
-#: user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "Нажмите 'Продолжить', чтобы отключить следующую группу пользователей."
-msgstr[1] "Нажмите 'Продолжить', чтобы отключить следующие группы пользователей."
-msgstr[2] "Нажмите 'Продолжить', чтобы отключить следующие группы пользователей."
-
-#: user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "Нажмите 'Продолжить', чтобы включить следующую группу пользователей."
-msgstr[1] "Нажмите 'Продолжить', чтобы включить следующие группы пользователей."
-msgstr[2] "Нажмите 'Продолжить', чтобы включить следующие группы пользователей."
-
-#: user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Копировать группу пользователей"
-msgstr[1] "Копировать группы пользователей"
-msgstr[2] "Копировать группы пользователей"
-
-#: user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "Политика построения графиков по умолчанию для данной группы пользователей"
-
-#: user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "Политика шаблона графика по умолчанию для данной группы пользователей"
-
-#: user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "Политика дерева по умолчанию для данной группы пользователей"
-
-#: user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "Перейти к пользовательской настройке"
-
-#: user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Удалить группу пользователей"
-msgstr[1] "Удалить группы пользователей"
-msgstr[2] "Удалить группы пользователей"
-
-#: user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "Отключить группу пользователей"
-msgstr[1] "Отключить группы пользователей"
-msgstr[2] "Отключить группы пользователей"
-
-#: user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "Включить группу пользователей"
-msgstr[1] "Включить группы пользователей"
-msgstr[2] "Включить группы пользователей"
-
-#: user_group_admin.php
-msgid "General Group Options"
-msgstr "Общие параметры группы"
-
-#: user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Права на список графиков"
-
-#: user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Права на предварительный просмотр графика"
-
-#: user_group_admin.php
-msgid "Group Description"
-msgstr "Описание группы"
-
-#: user_group_admin.php
-msgid "Group Member"
-msgstr "Член группы"
-
-#: user_group_admin.php
-msgid "Group Name"
-msgstr "Имя группы"
-
-#: user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Групповой префикс:"
-
-#: user_group_admin.php
-msgid "Login Name"
-msgstr "Логин"
-
-#: user_group_admin.php
-msgid "Members"
-msgstr "Участники"
-
-#: user_group_admin.php
-msgid "Membership"
-msgstr "Членство"
-
-#: user_group_admin.php
-msgid "New Group"
-msgstr "Новая группа"
-
-#: user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "Отсутствие совпадающих членов группы Найдено"
-
-#: user_group_admin.php
-msgid "No User Groups Found"
-msgstr "Группы пользователей не найдены"
-
-#: user_group_admin.php
-msgid "Remove from Group"
-msgstr "Удалить из группы"
-
-#: user_group_admin.php
-msgid "Restrict Access"
-msgstr "Ограничение доступа"
-
-#: user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Здесь можно задать любые специальные параметры учетной записи пользователя."
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Должны ли пользователи этой группы иметь доступ к списку графиков?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Должны ли пользователи этой группы иметь доступ к предварительному просмотру графиков?"
-
-#: user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Должны ли пользователи этой группы иметь доступ к дереву?"
-
-#: user_group_admin.php
-msgid "Show Members"
-msgstr "Показать участникам"
-
-#: user_group_admin.php
-msgid "Show the Console"
-msgstr "Показать консоль"
-
-#: user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Показать страницу, на которую пользователь направил свой браузер"
-
-#: user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Показать экран графика по умолчанию"
-
-#: user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "Префикс группы может содержать только буквы, цифры, пробелы и символы . _ \\ @ -"
-
-#: user_group_admin.php
-msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
-msgstr "Скопированное имя группы не должно превышать 20 символов, включая числовой суффикс."
-
-#: user_group_admin.php
-msgid "The name of this Group."
-msgstr "Название этой группы."
-
-#: user_group_admin.php
-msgid "Tree Rights"
-msgstr "Права деревьев"
-
-#: user_group_admin.php
-msgid "User Group Management"
-msgstr "Управление группами пользователей"
-
-#: user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Управление группами пользователей [редактировать: %s]"
-
-#: user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Управление группами пользователей [новое]"
-
-#: user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Что делать при входе в систему пользователя из этой группы пользователей."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

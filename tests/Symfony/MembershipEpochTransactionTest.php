@@ -14,6 +14,16 @@ require_once dirname(__DIR__) . '/Helpers/NativeChildCoverageEvidence.php';
 
 final class MembershipEpochTransactionTest extends TestCase
 {
+    /** Removals that a member who joins meanwhile only delays. */
+    private const array RETRIED = array('remove-joined', 'remove-joined-stale', 'remove-joined-write');
+    /** Removals that give up because of members who join meanwhile, and why. */
+    private const array JOINED = array(
+        'remove-caller-joined' => 'Concurrent membership change requires retry outside caller transaction',
+        'remove-joined-repeatedly' => 'Group membership changed repeatedly during removal',
+        'remove-joined-stale-repeatedly' => 'Membership snapshot could not be confirmed',
+        'remove-joined-lost' => 'Membership snapshot could not be confirmed',
+    );
+
     #[DataProvider('cases')]
     public function testMembershipAndRemovalKeepConfirmedEpochs(string $scenario): void
     {
@@ -30,7 +40,7 @@ final class MembershipEpochTransactionTest extends TestCase
             self::assertSame(0, proc_close($process), $errors . $output);
             self::assertSame('', $errors);
             $state = json_decode($output, true, 512, JSON_THROW_ON_ERROR);
-            $refused = str_contains($scenario, 'denied') || str_contains($scenario, 'mismatch') || str_contains($scenario, 'prepare') || str_contains($scenario, 'sqlstate') || str_contains($scenario, 'commit') || str_contains($scenario, 'retry') || str_contains($scenario, 'myisam') || str_contains($scenario, 'temporary') || str_contains($scenario, 'metadata-') || str_contains($scenario, 'read-') || str_contains($scenario, 'write-');
+            $refused = str_contains($scenario, 'denied') || str_contains($scenario, 'mismatch') || str_contains($scenario, 'prepare') || str_contains($scenario, 'sqlstate') || str_contains($scenario, 'commit') || str_contains($scenario, 'retry') || str_contains($scenario, 'myisam') || str_contains($scenario, 'temporary') || str_contains($scenario, 'metadata-') || str_contains($scenario, 'read-') || str_contains($scenario, 'write-') || isset(self::JOINED[$scenario]);
             $remove = str_starts_with($scenario, 'remove');
             $caller = str_contains($scenario, 'caller');
             self::assertSame($refused ? 'refused' : 'complete', $state['status']);
@@ -44,7 +54,11 @@ final class MembershipEpochTransactionTest extends TestCase
             self::assertSame($refused || $unaffected ? (str_contains($scenario, 'wrap') ? 4294967295 : 7) : (str_contains($scenario, 'wrap') ? 1 : 8), (int) $state['epochs'][42]);
             self::assertSame($remove && !$refused && !$unaffected ? 1 : 0, (int) $state['epochs'][43]);
             self::assertSame(13, (int) $state['epochs'][7]);
-            self::assertSame(99, (int) $state['epochs'][44]);
+            // Whoever joins while the group goes away loses its rights like the others.
+            self::assertSame(in_array($scenario, self::RETRIED, true) ? 100 : 99, (int) $state['epochs'][44]);
+            if (str_contains($scenario, 'joined')) {
+                self::assertSame(self::JOINED[$scenario] ?? null, $state['cause']);
+            }
             self::assertSame($caller ? 1 : 0, $state['caller']);
             if (!$refused) {
                 self::assertSame(!$unaffected, $state['cache_cleared']);
@@ -83,7 +97,7 @@ final class MembershipEpochTransactionTest extends TestCase
                     $hits[] = 'lib/database.php';
                 }
                 if ($remove) {
-                    $hits[] = 'user_group_admin.php';
+                    $hits[] = 'lib/user_group_admin.php';
                 }
                 $child = \NativeChildCoverageEvidence::load($reports[0], dirname(__DIR__, 2), 'tests/Fixtures/membership-epoch-native.php', $scenario, self::sources(), array('persisted-membership-epochs-observed'), $hits);
                 if ($scenario === 'replace-success' || $scenario === 'remove-success') {
@@ -103,7 +117,7 @@ final class MembershipEpochTransactionTest extends TestCase
 
     private static function sources(): array
     {
-        return array('composer.lock', 'tests/composer.lock', 'tests/Symfony/MembershipEpochTransactionTest.php', 'cacti.sql', 'lib/auth.php', 'lib/functions.php', 'tests/Helpers/PhpSource.php', 'lib/database.php', 'user_group_admin.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
+        return array('composer.lock', 'tests/composer.lock', 'tests/Symfony/MembershipEpochTransactionTest.php', 'cacti.sql', 'lib/auth.php', 'lib/functions.php', 'tests/Helpers/PhpSource.php', 'lib/database.php', 'lib/user_group_admin.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
     }
 
     public static function cases(): iterable
@@ -125,6 +139,9 @@ final class MembershipEpochTransactionTest extends TestCase
         yield 'later removal epoch batch fails in caller' => array('remove-caller-later-denied');
         yield 'empty removal' => array('remove-empty');
         yield 'orphan-only removal' => array('remove-orphan');
+        foreach (array(...self::RETRIED, ...array_keys(self::JOINED)) as $case) {
+            yield $case => array($case);
+        }
         if (str_starts_with(getenv('KADUPUL_MEMBERSHIP_TEST_DSN') ?: '', 'mysql:')) {
             foreach (array('replace', 'remove') as $action) {
                 foreach (array('myisam', 'temporary', 'caller-myisam', 'caller-temporary', 'metadata-select', 'metadata-show', 'metadata-fetch', 'caller-metadata-select', 'caller-metadata-show', 'caller-metadata-fetch') as $case) {

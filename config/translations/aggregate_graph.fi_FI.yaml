@@ -1,0 +1,128 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+'Delete Aggregate Graphs': 'Delete Aggregate Graphs'
+'Convert to Normal Graph': 'Convert to Normal Graph'
+'Migrate Aggregate to use a Template': 'Migrate Aggregate to use a Template'
+'Create New Aggregate from Aggregates': 'Create New Aggregate from Aggregates'
+'Place Graphs on Report': 'Place Graphs on Report'
+'Place on a Tree': 'Place on a Tree'
+'Associate with Aggregate': 'Associate with Aggregate'
+'Disassociate with Aggregate': 'Disassociate with Aggregate'
+'Click Continue to delete the following Aggregate Graphs.': 'Click Continue to delete the following Aggregate Graphs.'
+'Click Continue to convert the following Aggregate Graphs into normal Graphs.': 'Click Continue to convert the following Aggregate Graphs into normal Graphs.'
+'Click Continue to migrate the following Aggregate Graphs to the selected Aggregate Template.': 'Click Continue to migrate the following Aggregate Graphs to the selected Aggregate Template.'
+'Click Continue to combine the following Aggregate Graphs into a single Aggregate Graph.': 'Click Continue to combine the following Aggregate Graphs into a single Aggregate Graph.'
+'Click Continue to add the selected Graphs to the Report below.': 'Click Continue to add the selected Graphs to the Report below.'
+'Click Continue to place the following Aggregate Graphs under the selected Tree Branch.': 'Click Continue to place the following Aggregate Graphs under the selected Tree Branch.'
+'Click Continue to associate the following Graphs with the Aggregate Graph.': 'Click Continue to associate the following Graphs with the Aggregate Graph.'
+'Click Continue to disassociate the following Graphs from the Aggregate Graph.': 'Click Continue to disassociate the following Graphs from the Aggregate Graph.'
+'Aggregate Graphs': Koontikaaviot
+'Back to Aggregate Graphs Catalog': 'Back to Aggregate Graphs Catalog'
+'Aggregate graph filters': 'Aggregate graph filters'
+Search: Haku
+Template: Malli
+Any: 'Mikä tahansa'
+None: 'Ei mitään'
+Go: Siirry
+Clear: Tyhjennä
+'Member Graphs': Jäsenkaaviot
+Select: Select
+Unnamed: Nimetön
+'Select %name%': 'Select %name%'
+'No Aggregate Graphs Found': 'No Aggregate Graphs Found'
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'
+'Edit Aggregate Graph': 'Edit Aggregate Graph'
+'Back to Aggregate Graphs': 'Back to Aggregate Graphs'
+'Aggregate Graph [edit: %name%]': 'Aggregate Graph [edit: %name%]'
+'Aggregate Graph sections': 'Aggregate Graph sections'
+'Aggregate Graph saved.': 'Aggregate Graph saved.'
+'Nothing changed, so nothing was saved.': 'Nothing changed, so nothing was saved.'
+'Aggregate Graph Settings': 'Aggregate Graph Settings'
+'Aggregate Template': Koontimalli
+'Source Graph Template': Lähdekaaviomalli
+'Prefix Replacement Values': 'Etuliitteen korvausarvot'
+'You may use these replacement values for the Prefix in the Aggregate Graph': 'Voit käyttää näitä korvausarvoja koontikaavion etuliitteessä'
+'Graph Template Items': 'Kaaviomallin kohteet'
+'No Items': 'Ei kohteita'
+'Graph Item': Kaaviokohde
+'Data Source': Tietolähde
+'Graph Item Type': 'Kaaviokohteen tyyppi'
+'CF Type': CF-tyyppi
+'Item Color': 'Kohteen väri'
+'Color Template': Värimalli
+Skip: Ohita
+Total: Yhteensä
+'Item # %number%': 'Item # %number%'
+'<HR>': '<HR>'
+'Color Template %item%': 'Color Template %item%'
+Skipped: Skipped
+'Skip %item%': 'Skip %item%'
+'Total %item%': 'Total %item%'
+'Graph Configuration': 'Kaavion asetukset'
+'Override %field%': 'Override %field%'
+Save: Tallenna
+'Matching Graphs': 'Matching Graphs'
+'Member graph filters': 'Member graph filters'
+'Part of Aggregate': 'Part of Aggregate'
+'No Graphs Found': 'No Graphs Found'
+'Aggregate Preview': 'Aggregate Preview'
+'RRDtool Command:': 'RRDtool Command:'
+'RRDtool Says:': 'RRDtool Says:'
+Continue: Jatka
+Cancel: Peruuta
+'Invalid list filters.': 'Virheelliset luettelosuodattimet.'
+'Access denied.': 'Pääsy estetty.'
+'Invalid Aggregate Graph request.': 'Invalid Aggregate Graph request.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+'The aggregate graph could not be regenerated, so nothing was saved. Try again.': 'The aggregate graph could not be regenerated, so nothing was saved. Try again.'
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+'Unable to load Aggregate Graphs. Reload before retrying.': 'Unable to load Aggregate Graphs. Reload before retrying.'
+'Aggregate Graph not found.': 'Aggregate Graph not found.'
+'The Aggregate Graph changed since you opened this page. Reload before retrying.': 'The Aggregate Graph changed since you opened this page. Reload before retrying.'
+'Invalid graph selection.': 'Invalid graph selection.'
+'New Aggregate': 'New Aggregate'
+'Aggregate graph regeneration failed, so no changes were saved. Try again.': 'Aggregate graph regeneration failed, so no changes were saved. Try again.'
+'Operation outcome is uncertain. Reload before retrying.': 'Operation outcome is uncertain. Reload before retrying.'
+'One or more selected graphs changed since you opened this confirmation. Review the selection again.': 'One or more selected graphs changed since you opened this confirmation. Review the selection again.'
+'This Aggregate Graph form has expired. Open Aggregate Graphs again and use the editor.': 'This Aggregate Graph form has expired. Open Aggregate Graphs again and use the editor.'
+'Invalid Aggregate Graph link.': 'Invalid Aggregate Graph link.'
+'Open Aggregate Graphs and use their current forms.': 'Open Aggregate Graphs and use their current forms.'
+'An item cannot be both skipped and totaled.': 'An item cannot be both skipped and totaled.'
+'Tick Total on at least one item.': 'Tick Total on at least one item.'
+'Enter a value.': 'Enter a value.'
+'Invalid command.': 'Invalid command.'
+'Choose one of the offered values.': 'Choose one of the offered values.'
+'Enter single-line text.': 'Enter single-line text.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+Previous: Edellinen
+Next: Seuraava
+'Aggregate Name': 'Aggregate Name'
+'Report Name': 'Raportin nimi'
+Timespan: Aikaväli
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Graph Title': 'Kaavion otsikko'
+'Template Propagation': 'Mallin levitys'
+'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.': 'Keep this Aggregate Graph synchronized with its Aggregate Template. Untick to detach and customize settings.'
+Prefix: Etuliite
+'Include Prefix Text': 'Sisällytä etuliiteteksti'
+'Prefix for GPRINT Totals': 'GPRINT-summien etuliite'
+'Graph Type': 'Kaavion tyyppi'
+'Select how the aggregated items are drawn on the graph.': 'Select how the aggregated items are drawn on the graph.'
+Totaling: Summaus
+'Select whether totaling lines are included on the graph.': 'Select whether totaling lines are included on the graph.'
+'Total Type': Summaustyyppi
+'Select which totaling method is applied.': 'Select which totaling method is applied.'
+'Reorder Type': 'Uudelleenjärjestyksen tyyppi'
+'Select how member graph items are ordered.': 'Select how member graph items are ordered.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'Virheellinen valinta.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'

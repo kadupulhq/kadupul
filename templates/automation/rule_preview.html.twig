@@ -1,0 +1,62 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% set title = {devices: 'Matching Devices', graphs: 'Matching Objects', objects: 'Eligible Objects', trees: 'Created Trees'}[panel] %}
+{% set route = prefix ~ '_preview' %}
+{% set context = {id: id, panel: panel} %}
+{% block title %}{{ title|trans({}, 'automation_rule') }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route and a validated numeric ID. #}
+    <p><a href="{{ path(prefix ~ '_criteria', {id: id}) }}">{{ 'Back to the rule criteria'|trans({}, 'automation_rule') }}</a></p>
+    <h1>{{ title|trans({}, 'automation_rule') }}</h1>
+    <form method="get" action="{{ path(route, context) }}">
+        {% if panel == 'trees' %}<input type="hidden" name="item" value="{{ filters.item }}">{% endif %}
+        <label>{{ 'Search'|trans({}, 'automation_rule') }} <input name="filter" value="{{ filters.filter }}" maxlength="255"></label>
+        {% set labels = {host_id: 'Device', host_template_id: 'Device Template', template_id: 'Graph Template'} %}
+        {% for key, choices in result.choices %}
+            <label>{{ labels[key]|trans({}, 'automation_rule') }} <select name="{{ key }}">
+                {% for value, label in {'-1': 'Any', '0': 'None'} %}<option value="{{ value }}"{% if filters[key] == value %} selected{% endif %}>{{ label|trans({}, 'automation_rule') }}</option>{% endfor %}
+                {% for value, label in choices %}<option value="{{ value }}"{% if filters[key] == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select></label>
+        {% endfor %}
+        {% if result.choices.host_template_id is defined %}
+            <label>{{ 'Status'|trans({}, 'automation_rule') }} <select name="host_status">{% for key, label in {'-1': 'Any', '-3': 'Enabled', '-2': 'Disabled', '-4': 'Not Up', '3': 'Up', '1': 'Down', '2': 'Recovering', '0': 'Unknown'} %}<option value="{{ key }}"{% if filters.host_status == key %} selected{% endif %}>{{ label|trans({}, 'automation_rule') }}</option>{% endfor %}</select></label>
+        {% endif %}
+        <label>{{ 'Rows'|trans({}, 'automation_rule') }} <select name="rows"><option value="-1"{% if filters.rows == -1 %} selected{% endif %}>{{ 'Default'|trans({}, 'automation_rule') }}</option>{% for size in sizes %}<option value="{{ size }}"{% if size == filters.rows %} selected{% endif %}>{{ size }}</option>{% endfor %}</select></label>
+        <input type="hidden" name="sort_column" value="{{ filters.sort_column }}">
+        <input type="hidden" name="sort_direction" value="{{ filters.sort_direction }}">
+        <button type="submit">{{ 'Go'|trans({}, 'automation_rule') }}</button>
+    </form>
+    {% set sorting = {'Description': 'description', 'Device Description': 'description', 'Hostname': 'hostname', 'Status': 'status', 'Device Template Name': 'host_template_name', 'ID': 'id', 'Graph Title': 'title_cache', 'Graph ID': 'local_graph_id', 'Graph Template Name': 'name'} %}
+    <table class="cactiTable"><thead><tr>
+        {% for label in result.columns %}
+            {% set column = sorting[label]|default('') %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route; the merged keys come from RulePreviewFilters and are encoded. #}
+            <th scope="col">{% if column and panel != 'graphs' %}<a href="{{ path(route, context|merge(filters)|merge({page: 1, sort_column: column, sort_direction: filters.sort_column == column and filters.sort_direction == 'ASC' ? 'DESC' : 'ASC'})) }}">{{ label|trans({}, 'automation_rule') }}</a>{% else %}{{ label|trans({}, 'automation_rule') }}{% endif %}</th>
+        {% endfor %}
+    </tr></thead><tbody>
+        {% for row in result.rows %}
+            {% set ids = result.links[loop.index0] %}
+            <tr>{% for cell in row %}
+                {% set heading = result.columns[loop.index0] %}
+                <td>{% if panel != 'graphs' and ids.device > 0 and loop.first %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed script below the validated installation path with an encoded integer ID. #}
+                    <a href="{{ installation_path('host.php') }}?{{ {action: 'edit', id: ids.device}|url_encode }}">{{ cell }}</a>
+                {% elseif panel == 'objects' and ids.graph > 0 and heading == 'Graph Title' %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed script below the validated installation path with an encoded integer ID. #}
+                    <a href="{{ installation_path('graphs.php') }}?{{ {action: 'graph_edit', id: ids.graph}|url_encode }}">{{ cell }}</a>
+                {% else %}{{ cell }}{% endif %}</td>
+            {% endfor %}</tr>
+        {% else %}<tr><td colspan="{{ max(1, result.columns|length) }}">{{ 'No Items Found'|trans({}, 'automation_rule') }}</td></tr>{% endfor %}
+    </tbody></table>
+    <nav>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route; the merged keys come from RulePreviewFilters and are encoded. #}
+        {% if filters.page > 1 %}<a href="{{ path(route, context|merge(filters)|merge({page: filters.page - 1})) }}">{{ 'Previous'|trans({}, 'automation_rule') }}</a>{% endif %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route; the merged keys come from RulePreviewFilters and are encoded. #}
+        {% if filters.page * result.per_page < result.total %}<a href="{{ path(route, context|merge(filters)|merge({page: filters.page + 1})) }}">{{ 'Next'|trans({}, 'automation_rule') }}</a>{% endif %}
+    </nav>
+</main>
+{% endblock %}

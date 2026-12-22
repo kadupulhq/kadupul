@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Acciones"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Cancelar"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Continuar"
-"Create Graph Rule": "Crear regla de gráficos"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Eliminar"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Regla de coincidencia dispositivos"
-"Device Selection Criteria": "Criterio de selección de Dispositivos"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Campo"
-"Field Name": "Nombre del campo"
-"Graph Creation Criteria": "Criterio de creación de gráficos"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Item"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Operación lógica para combinar reglas."
-"Matching Pattern": "Patrón de comparación"
-"Move Down": "Mover hacia abajo"
-"Move Up": "Mover hacia arriba"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Ningún criterio de selección de dispositivos"
-"No Graph Creation Criteria": "Ningún criterio de creación de gráfico"
-"None": "Ninguno"
-"Operation": "Operación"
-"Operator": "Operador"
-"Operator.": "Operador."
-"Order": "Orden"
-"Pattern": "Patrón"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "Regla no encontrada."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Guardar"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Secuencia"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "El nombre de campo que debería ser usado para este item de regla."
-"The Pattern to be matched against.": "El patrón a comparar."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "comienza con"
-"contains": "contiene"
-"does not begin with": "no comienza con"
-"does not contain": "no contiene"
-"does not end with": "no termina con"
-"does not match regular expression": "no coincide con expresión regular"
-"ends with": "termina con"
-"is empty": "esta vacio"
-"is greater than": "es mayor que"
-"is greater than or equal": "es mayor o igual que"
-"is less than": "es menor que"
-"is less than or equal": "es menor o igual que"
-"is not empty": "no está vacío"
-"is not equal to": "no es igual a"
-"is not unknown": "no es desconocido"
-"is unknown": "es desconocido"
-"matches": "coincidencias"
-"matches regular expression": "coincide con expresión regular"
+'Access denied.': 'Access denied.'
+Actions: Acciones
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Orden Alfabético'
+Any: Cualquiera
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Cancelar
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: Continuar
+'Create Graph Rule': 'Crear regla de gráficos'
+'Create Tree Rule (Device)': 'Crear regla de árbol (dispositivo)'
+'Create Tree Rule (Graph)': 'Crear regla de árbol (gráfico)'
+'Created Trees': 'Arboles creados'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Fuentes de datos'
+Default: Predeterminado
+Delete: Eliminar
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Descripción
+Device: Dispositivo
+'Device Description': 'Descripción de dispositivos'
+'Device Match Rule': 'Regla de coincidencia dispositivos'
+'Device Selection Criteria': 'Criterio de selección de Dispositivos'
+'Device Status': 'Estado de dispositivo'
+'Device Template': 'Plantilla de Dispositivo'
+'Device Template Name': 'Nombre de Plantilla de dispositivos'
+Disabled: Deshabilitado
+Down: Caído
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Objetos elegibles'
+Enabled: Habilitado
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: Existe
+Field: Campo
+'Field Name': 'Nombre del campo'
+'Fixed String': 'Cadena de texto fija'
+Go: Ir
+'Graph Creation Criteria': 'Criterio de creación de gráficos'
+'Graph ID': 'ID de Gráfico'
+'Graph Match Rule': 'Reglas de coincidencia gráficos'
+'Graph Template': 'Plantilla de gráficos'
+'Graph Template Name': 'Nombre de plantilla de gráficos'
+'Graph Title': 'Título de gráfico'
+Graphs: Gráficos
+'Header Type': 'Tipo de encabezado'
+Hostname: 'Nombre de equipo'
+ID: ID
+'Inherit Parent Sorting': 'Heredar clasificación de padres'
+'Invalid Graph Rule selection.': 'Selección de regla de gráfica no válida.'
+'Invalid Tree Rule selection.': 'Selección de reglas de árbol no válida.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Filtros de lista no válidos.'
+Item: Item
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'Operación lógica para combinar reglas.'
+'Manual Ordering (No Sorting)': 'Orden Manual (Sin clasificar)'
+'Matching Devices': 'Dispositivos coincidentes'
+'Matching Objects': 'Objetos coincidentes'
+'Matching Pattern': 'Patrón de comparación'
+'Move Down': 'Mover hacia abajo'
+'Move Up': 'Mover hacia arriba'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Orden natural'
+Next: Siguiente
+'No': 'No'
+'No Device Selection Criteria': 'Ningún criterio de selección de dispositivos'
+'No Graph Creation Criteria': 'Ningún criterio de creación de gráfico'
+'No Items Found': 'Ningún item encontrado'
+'No Tree Creation Criteria': 'Ningún criterio de creación de Arbol'
+None: Ninguno
+'Not Up': 'No esta arriba'
+'Numeric Ordering': 'Orden numérico'
+'Object Selection Criteria': 'Criterio de selección de objetos'
+Operation: Operación
+Operator: Operador
+Operator.: Operador.
+Order: Orden
+Pattern: Patrón
+Previous: Anterior
+'Propagate Changes': 'Propagar cambios'
+Recovering: Recuperando
+'Replacement Pattern': 'Patrón de reemplazo'
+'Resulting Branch': 'Rama resultante'
+Rows: Filas
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'Regla no encontrada.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Guardar
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Buscar
+Sequence: Secuencia
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'Tipo de orden'
+Status: Estado
+'The Field Name that shall be used for this Rule Item.': 'El nombre de campo que debería ser usado para este item de regla.'
+'The Pattern to be matched against.': 'El patrón a comparar.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Este formulario de regla de gráfico ha expirado. Abra la regla nuevamente y utilice su formulario actual.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'Este formulario de regla de árbol ha expirado. Abra la regla nuevamente y utilice su formulario actual.'
+'Tree Creation Criteria': 'Criterio de creación de Arbol'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: Desconocido
+'Unknown: %field%': 'Unknown: %field%'
+Up: Arriba
+'Yes': Sí
+'begins with': 'comienza con'
+contains: contiene
+'does not begin with': 'no comienza con'
+'does not contain': 'no contiene'
+'does not end with': 'no termina con'
+'does not match regular expression': 'no coincide con expresión regular'
+'ends with': 'termina con'
+'is empty': 'esta vacio'
+'is greater than': 'es mayor que'
+'is greater than or equal': 'es mayor o igual que'
+'is less than': 'es menor que'
+'is less than or equal': 'es menor o igual que'
+'is not empty': 'no está vacío'
+'is not equal to': 'no es igual a'
+'is not unknown': 'no es desconocido'
+'is unknown': 'es desconocido'
+matches: coincidencias
+'matches regular expression': 'coincide con expresión regular'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

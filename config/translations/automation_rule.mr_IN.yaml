@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "कृती"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "रद्द करा"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "सुरू ठेवा"
-"Create Graph Rule": "आलेख नियम तयार करा"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "हटवा"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "डिव्हाइस जुळणी नियम"
-"Device Selection Criteria": "डिव्हाइस निवड निकष"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "फील्ड"
-"Field Name": "फील्ड नाव"
-"Graph Creation Criteria": "आलेख निर्मिती निकष"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "आयटम"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "नियम एकत्र करण्यासाठी तार्किक क्रिया."
-"Matching Pattern": "जुळणारा नमुना"
-"Move Down": "खाली हलवा"
-"Move Up": "वर हलवा"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "डिव्हाइस निवड निकष नाही"
-"No Graph Creation Criteria": "आलेख निर्मिती निकष नाही"
-"None": "काहीही नाही"
-"Operation": "क्रिया"
-"Operator": "ऑपरेटर"
-"Operator.": "ऑपरेटर."
-"Order": "क्रम"
-"Pattern": "पॅटर्न"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "नियम आढळला नाही."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "जतन करा"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "अनुक्रम"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "या नियम आयटमसाठी वापरले जाणारे फील्ड नाव."
-"The Pattern to be matched against.": "ज्याविरुद्ध जुळवायचे आहे तो पॅटर्न."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "याने सुरू होते"
-"contains": "यामध्ये समाविष्ट आहे"
-"does not begin with": "याने सुरू होत नाही"
-"does not contain": "यामध्ये समाविष्ट नाही"
-"does not end with": "याने संपत नाही"
-"does not match regular expression": "नियमित अभिव्यक्तीशी जुळत नाही"
-"ends with": "याने संपते"
-"is empty": "रिकामे आहे"
-"is greater than": "पेक्षा मोठे आहे"
-"is greater than or equal": "पेक्षा मोठे किंवा समान आहे"
-"is less than": "पेक्षा लहान आहे"
-"is less than or equal": "पेक्षा लहान किंवा समान आहे"
-"is not empty": "रिकामे नाही"
-"is not equal to": "शी समान नाही"
-"is not unknown": "अज्ञात नाही"
-"is unknown": "अज्ञात आहे"
-"matches": "जुळते"
-"matches regular expression": "नियमित अभिव्यक्तीशी जुळते"
+'Access denied.': 'Access denied.'
+Actions: कृती
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'वर्णक्रमानुसार मांडणी'
+Any: कोणतेही
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: 'रद्द करा'
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: 'सुरू ठेवा'
+'Create Graph Rule': 'आलेख नियम तयार करा'
+'Create Tree Rule (Device)': 'वृक्ष नियम तयार करा (डिव्हाइस)'
+'Create Tree Rule (Graph)': 'वृक्ष नियम तयार करा (आलेख)'
+'Created Trees': 'तयार केलेले वृक्ष'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'डेटा स्रोत'
+Default: डीफॉल्ट
+Delete: हटवा
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: वर्णन
+Device: डिव्हाइस
+'Device Description': 'डिव्हाइस वर्णन'
+'Device Match Rule': 'डिव्हाइस जुळणी नियम'
+'Device Selection Criteria': 'डिव्हाइस निवड निकष'
+'Device Status': 'डिव्हाइस स्थिती'
+'Device Template': 'डिव्हाइस टेम्पलेट'
+'Device Template Name': 'डिव्हाइस टेम्पलेट नाव'
+Disabled: अक्षम
+Down: बंद
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'पात्र वस्तू'
+Enabled: सक्षम
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: 'अस्तित्वात आहे'
+Field: फील्ड
+'Field Name': 'फील्ड नाव'
+'Fixed String': 'निश्चित स्ट्रिंग'
+Go: जा
+'Graph Creation Criteria': 'आलेख निर्मिती निकष'
+'Graph ID': 'आलेख ID'
+'Graph Match Rule': 'आलेख जुळणी नियम'
+'Graph Template': 'ग्राफ टेम्पलेट'
+'Graph Template Name': 'आलेख टेम्पलेट नाव'
+'Graph Title': 'आलेख शीर्षक'
+Graphs: ग्राफ
+'Header Type': 'हेडर प्रकार'
+Hostname: होस्टनेम
+ID: ID
+'Inherit Parent Sorting': 'पालक क्रमवारी वारशाने घ्या'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'अवैध सूची फिल्टर्स.'
+Item: आयटम
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'नियम एकत्र करण्यासाठी तार्किक क्रिया.'
+'Manual Ordering (No Sorting)': 'मॅन्युअल क्रमवारी (क्रमवारी नाही)'
+'Matching Devices': 'जुळणारी डिव्हाइसेस'
+'Matching Objects': 'जुळणाऱ्या वस्तू'
+'Matching Pattern': 'जुळणारा नमुना'
+'Move Down': 'खाली हलवा'
+'Move Up': 'वर हलवा'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'नैसर्गिक क्रमवारी'
+Next: पुढील
+'No': नाही
+'No Device Selection Criteria': 'डिव्हाइस निवड निकष नाही'
+'No Graph Creation Criteria': 'आलेख निर्मिती निकष नाही'
+'No Items Found': 'कोणतेही घटक सापडले नाहीत'
+'No Tree Creation Criteria': 'ट्री निर्मितीचे कोणतेही निकष नाहीत'
+None: 'काहीही नाही'
+'Not Up': 'सक्रिय नाही'
+'Numeric Ordering': 'संख्यात्मक क्रमवारी'
+'Object Selection Criteria': 'ऑब्जेक्ट निवड निकष'
+Operation: क्रिया
+Operator: ऑपरेटर
+Operator.: ऑपरेटर.
+Order: क्रम
+Pattern: पॅटर्न
+Previous: मागील
+'Propagate Changes': 'बदल प्रसारित करा'
+Recovering: 'पुनर्प्राप्त करत आहे'
+'Replacement Pattern': 'बदलण्याचा पॅटर्न'
+'Resulting Branch': 'परिणामी शाखा'
+Rows: पंक्ती
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'नियम आढळला नाही.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: 'जतन करा'
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: शोधा
+Sequence: अनुक्रम
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'क्रमवारी प्रकार'
+Status: स्थिती
+'The Field Name that shall be used for this Rule Item.': 'या नियम आयटमसाठी वापरले जाणारे फील्ड नाव.'
+'The Pattern to be matched against.': 'ज्याविरुद्ध जुळवायचे आहे तो पॅटर्न.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'हा आलेख नियम फॉर्म कालबाह्य झाला आहे. नियम पुन्हा उघडा आणि त्याचा वर्तमान फॉर्म वापरा.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'हा ट्री नियम फॉर्म कालबाह्य झाला आहे. नियम पुन्हा उघडा आणि त्याचा वर्तमान फॉर्म वापरा.'
+'Tree Creation Criteria': 'ट्री निर्मिती निकष'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: अज्ञात
+'Unknown: %field%': 'Unknown: %field%'
+Up: सक्रिय
+'Yes': होय
+'begins with': 'याने सुरू होते'
+contains: 'यामध्ये समाविष्ट आहे'
+'does not begin with': 'याने सुरू होत नाही'
+'does not contain': 'यामध्ये समाविष्ट नाही'
+'does not end with': 'याने संपत नाही'
+'does not match regular expression': 'नियमित अभिव्यक्तीशी जुळत नाही'
+'ends with': 'याने संपते'
+'is empty': 'रिकामे आहे'
+'is greater than': 'पेक्षा मोठे आहे'
+'is greater than or equal': 'पेक्षा मोठे किंवा समान आहे'
+'is less than': 'पेक्षा लहान आहे'
+'is less than or equal': 'पेक्षा लहान किंवा समान आहे'
+'is not empty': 'रिकामे नाही'
+'is not equal to': 'शी समान नाही'
+'is not unknown': 'अज्ञात नाही'
+'is unknown': 'अज्ञात आहे'
+matches: जुळते
+'matches regular expression': 'नियमित अभिव्यक्तीशी जुळते'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

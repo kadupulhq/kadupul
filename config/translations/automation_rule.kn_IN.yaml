@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "ಕ್ರಿಯೆಗಳು"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "ರದ್ದುಮಾಡಿ"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "ಮುಂದುವರಿಸಿ"
-"Create Graph Rule": "ಗ್ರಾಫ್ ರಚನೆ ನಿಯಮ"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "ಅಳಿಸಿ"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "ಸಾಧನ ಹೊಂದಾಣಿಕೆ ನಿಯಮ"
-"Device Selection Criteria": "ಸಾಧನ ಆಯ್ಕೆ ಮಾನದಂಡ"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "ಕ್ಷೇತ್ರ"
-"Field Name": "ಕ್ಷೇತ್ರದ ಹೆಸರು"
-"Graph Creation Criteria": "ಗ್ರಾಫ್ ರಚನೆ ಮಾನದಂಡ"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "ಐಟಂ"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "ನಿಯಮಗಳನ್ನು ಸಂಯೋಜಿಸುವ ತಾರ್ಕಿಕ ಕಾರ್ಯಾಚರಣೆ."
-"Matching Pattern": "ಹೊಂದಾಣಿಕೆ ಮಾದರಿ"
-"Move Down": "ಕೆಳಗೆ ಸರಿಸಿ"
-"Move Up": "ಮೇಲೆ ಸರಿಸಿ"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "ಸಾಧನ ಆಯ್ಕೆ ಮಾನದಂಡಗಳಿಲ್ಲ"
-"No Graph Creation Criteria": "ಗ್ರಾಫ್ ರಚನೆ ಮಾನದಂಡಗಳಿಲ್ಲ"
-"None": "ಯಾವುದೂ ಇಲ್ಲ"
-"Operation": "ಕಾರ್ಯಾಚರಣೆ"
-"Operator": "ಆಪರೇಟರ್"
-"Operator.": "ಆಪರೇಟರ್."
-"Order": "ಕ್ರಮ"
-"Pattern": "ಮಾದರಿ"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "ನಿಯಮ ಕಂಡುಬಂದಿಲ್ಲ."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "ಉಳಿಸಿ"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "ಅನುಕ್ರಮ"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "ಈ ನಿಯಮ ಐಟಂಗೆ ಬಳಸಬೇಕಾದ ಕ್ಷೇತ್ರದ ಹೆಸರು."
-"The Pattern to be matched against.": "ಹೊಂದಿಸಬೇಕಾದ ಮಾದರಿ."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "ಇದರಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ"
-"contains": "ಒಳಗೊಂಡಿದೆ"
-"does not begin with": "ಇದರಿಂದ ಪ್ರಾರಂಭವಾಗುವುದಿಲ್ಲ"
-"does not contain": "ಒಳಗೊಂಡಿಲ್ಲ"
-"does not end with": "ಇದರಿಂದ ಕೊನೆಗೊಳ್ಳುವುದಿಲ್ಲ"
-"does not match regular expression": "ರೆಗ್ಯುಲರ್ ಎಕ್ಸ್‌ಪ್ರೆಶನ್‌ಗೆ ಹೊಂದುವುದಿಲ್ಲ"
-"ends with": "ಇದರಿಂದ ಕೊನೆಗೊಳ್ಳುತ್ತದೆ"
-"is empty": "ಖಾಲಿಯಾಗಿದೆ"
-"is greater than": "ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು"
-"is greater than or equal": "ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು ಅಥವಾ ಸಮ"
-"is less than": "ಇದಕ್ಕಿಂತ ಕಡಿಮೆ"
-"is less than or equal": "ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ಅಥವಾ ಸಮ"
-"is not empty": "ಖಾಲಿಯಿಲ್ಲ"
-"is not equal to": "ಇದಕ್ಕೆ ಸಮನಲ್ಲ"
-"is not unknown": "ಅಜ್ಞಾತವಲ್ಲ"
-"is unknown": "ಅಜ್ಞಾತ"
-"matches": "ಹೊಂದುತ್ತದೆ"
-"matches regular expression": "ರೆಗ್ಯುಲರ್ ಎಕ್ಸ್‌ಪ್ರೆಶನ್‌ಗೆ ಹೊಂದುತ್ತದೆ"
+'Access denied.': 'Access denied.'
+Actions: ಕ್ರಿಯೆಗಳು
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'ಅಕಾರಾದಿ ಕ್ರಮ'
+Any: ಯಾವುದಾದರೂ
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: ರದ್ದುಮಾಡಿ
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: ಮುಂದುವರಿಸಿ
+'Create Graph Rule': 'ಗ್ರಾಫ್ ರಚನೆ ನಿಯಮ'
+'Create Tree Rule (Device)': 'ಟ್ರೀ ರಚನೆ ನಿಯಮ (ಸಾಧನ)'
+'Create Tree Rule (Graph)': 'ಟ್ರೀ ರಚನೆ ನಿಯಮ (ಗ್ರಾಫ್)'
+'Created Trees': 'ರಚಿಸಿದ ಟ್ರೀಗಳು'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'ಡೇಟಾ ಮೂಲಗಳು'
+Default: ಡೀಫಾಲ್ಟ್
+Delete: ಅಳಿಸಿ
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: ವಿವರಣೆ
+Device: ಸಾಧನ
+'Device Description': 'ಸಾಧನ ವಿವರಣೆ'
+'Device Match Rule': 'ಸಾಧನ ಹೊಂದಾಣಿಕೆ ನಿಯಮ'
+'Device Selection Criteria': 'ಸಾಧನ ಆಯ್ಕೆ ಮಾನದಂಡ'
+'Device Status': 'ಸಾಧನ ಸ್ಥಿತಿ'
+'Device Template': 'ಸಾಧನ ಟೆಂಪ್ಲೇಟ್'
+'Device Template Name': 'ಸಾಧನ ಟೆಂಪ್ಲೇಟ್ ಹೆಸರು'
+Disabled: ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ
+Down: ಡೌನ್
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'ಅರ್ಹ ವಸ್ತುಗಳು'
+Enabled: ಸಕ್ರಿಯ
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ
+Field: ಕ್ಷೇತ್ರ
+'Field Name': 'ಕ್ಷೇತ್ರದ ಹೆಸರು'
+'Fixed String': 'ನಿಶ್ಚಿತ ಸ್ಟ್ರಿಂಗ್'
+Go: ಹೋಗಿ
+'Graph Creation Criteria': 'ಗ್ರಾಫ್ ರಚನೆ ಮಾನದಂಡ'
+'Graph ID': 'ಗ್ರಾಫ್ ID'
+'Graph Match Rule': 'ಗ್ರಾಫ್ ಹೊಂದಾಣಿಕೆ ನಿಯಮ'
+'Graph Template': 'ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್'
+'Graph Template Name': 'ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಹೆಸರು'
+'Graph Title': 'ಗ್ರಾಫ್ ಶೀರ್ಷಿಕೆ'
+Graphs: ಗ್ರಾಫ್‌ಗಳು
+'Header Type': 'ಹೆಡರ್ ಪ್ರಕಾರ'
+Hostname: ಹೋಸ್ಟ್‌ನೇಮ್
+ID: ID
+'Inherit Parent Sorting': 'ಪೇರೆಂಟ್ ವಿಂಗಡಣೆಯನ್ನು ಪಡೆದುಕೊಳ್ಳಿ'
+'Invalid Graph Rule selection.': 'ಅಮಾನ್ಯ ಗ್ರಾಫ್ ನಿಯಮ ಆಯ್ಕೆ.'
+'Invalid Tree Rule selection.': 'ಅಮಾನ್ಯ ಟ್ರೀ ನಿಯಮ ಆಯ್ಕೆ.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'ಅಮಾನ್ಯ ಪಟ್ಟಿ ಫಿಲ್ಟರ್‌ಗಳು.'
+Item: ಐಟಂ
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'ನಿಯಮಗಳನ್ನು ಸಂಯೋಜಿಸುವ ತಾರ್ಕಿಕ ಕಾರ್ಯಾಚರಣೆ.'
+'Manual Ordering (No Sorting)': 'ಕೈಯಾರೆ ಕ್ರಮ (ವಿಂಗಡಣೆ ಇಲ್ಲ)'
+'Matching Devices': 'ಹೊಂದುವ ಸಾಧನಗಳು'
+'Matching Objects': 'ಹೊಂದುವ ವಸ್ತುಗಳು'
+'Matching Pattern': 'ಹೊಂದಾಣಿಕೆ ಮಾದರಿ'
+'Move Down': 'ಕೆಳಗೆ ಸರಿಸಿ'
+'Move Up': 'ಮೇಲೆ ಸರಿಸಿ'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'ನೈಸರ್ಗಿಕ ಕ್ರಮ'
+Next: ಮುಂದಿನ
+'No': ಇಲ್ಲ
+'No Device Selection Criteria': 'ಸಾಧನ ಆಯ್ಕೆ ಮಾನದಂಡಗಳಿಲ್ಲ'
+'No Graph Creation Criteria': 'ಗ್ರಾಫ್ ರಚನೆ ಮಾನದಂಡಗಳಿಲ್ಲ'
+'No Items Found': 'ಯಾವುದೇ ಐಟಂಗಳು ಕಂಡುಬಂದಿಲ್ಲ'
+'No Tree Creation Criteria': 'ಟ್ರೀ ರಚನೆ ಮಾನದಂಡಗಳಿಲ್ಲ'
+None: 'ಯಾವುದೂ ಇಲ್ಲ'
+'Not Up': 'ಅಪ್ ಆಗಿಲ್ಲ'
+'Numeric Ordering': 'ಸಂಖ್ಯಾ ಕ್ರಮ'
+'Object Selection Criteria': 'ವಸ್ತು ಆಯ್ಕೆ ಮಾನದಂಡ'
+Operation: ಕಾರ್ಯಾಚರಣೆ
+Operator: ಆಪರೇಟರ್
+Operator.: ಆಪರೇಟರ್.
+Order: ಕ್ರಮ
+Pattern: ಮಾದರಿ
+Previous: ಹಿಂದಿನ
+'Propagate Changes': 'ಬದಲಾವಣೆಗಳನ್ನು ಪ್ರಸರಿಸಿ'
+Recovering: ಚೇತರಿಸಿಕೊಳ್ಳುತ್ತಿದೆ
+'Replacement Pattern': 'ಬದಲಿ ಮಾದರಿ'
+'Resulting Branch': 'ಫಲಿತಾಂಶದ ಶಾಖೆ'
+Rows: ಸಾಲುಗಳು
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'ನಿಯಮ ಕಂಡುಬಂದಿಲ್ಲ.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: ಉಳಿಸಿ
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: ಹುಡುಕಿ
+Sequence: ಅನುಕ್ರಮ
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'ವಿಂಗಡಣೆ ಪ್ರಕಾರ'
+Status: ಸ್ಥಿತಿ
+'The Field Name that shall be used for this Rule Item.': 'ಈ ನಿಯಮ ಐಟಂಗೆ ಬಳಸಬೇಕಾದ ಕ್ಷೇತ್ರದ ಹೆಸರು.'
+'The Pattern to be matched against.': 'ಹೊಂದಿಸಬೇಕಾದ ಮಾದರಿ.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'ಈ ಗ್ರಾಫ್ ನಿಯಮ ಫಾರ್ಮ್ ಅವಧಿ ಮುಗಿದಿದೆ. ನಿಯಮವನ್ನು ಮತ್ತೆ ತೆರೆದು ಅದರ ಪ್ರಸ್ತುತ ಫಾರ್ಮ್ ಬಳಸಿ.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'ಈ ಟ್ರೀ ನಿಯಮ ಫಾರ್ಮ್ ಅವಧಿ ಮುಗಿದಿದೆ. ನಿಯಮವನ್ನು ಮತ್ತೆ ತೆರೆದು ಅದರ ಪ್ರಸ್ತುತ ಫಾರ್ಮ್ ಬಳಸಿ.'
+'Tree Creation Criteria': 'ಟ್ರೀ ರಚನೆ ಮಾನದಂಡ'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: ಅಜ್ಞಾತ
+'Unknown: %field%': 'Unknown: %field%'
+Up: ಅಪ್
+'Yes': ಹೌದು
+'begins with': 'ಇದರಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ'
+contains: ಒಳಗೊಂಡಿದೆ
+'does not begin with': 'ಇದರಿಂದ ಪ್ರಾರಂಭವಾಗುವುದಿಲ್ಲ'
+'does not contain': ಒಳಗೊಂಡಿಲ್ಲ
+'does not end with': 'ಇದರಿಂದ ಕೊನೆಗೊಳ್ಳುವುದಿಲ್ಲ'
+'does not match regular expression': 'ರೆಗ್ಯುಲರ್ ಎಕ್ಸ್‌ಪ್ರೆಶನ್‌ಗೆ ಹೊಂದುವುದಿಲ್ಲ'
+'ends with': 'ಇದರಿಂದ ಕೊನೆಗೊಳ್ಳುತ್ತದೆ'
+'is empty': ಖಾಲಿಯಾಗಿದೆ
+'is greater than': 'ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು'
+'is greater than or equal': 'ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು ಅಥವಾ ಸಮ'
+'is less than': 'ಇದಕ್ಕಿಂತ ಕಡಿಮೆ'
+'is less than or equal': 'ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ಅಥವಾ ಸಮ'
+'is not empty': ಖಾಲಿಯಿಲ್ಲ
+'is not equal to': 'ಇದಕ್ಕೆ ಸಮನಲ್ಲ'
+'is not unknown': ಅಜ್ಞಾತವಲ್ಲ
+'is unknown': ಅಜ್ಞಾತ
+matches: ಹೊಂದುತ್ತದೆ
+'matches regular expression': 'ರೆಗ್ಯುಲರ್ ಎಕ್ಸ್‌ಪ್ರೆಶನ್‌ಗೆ ಹೊಂದುತ್ತದೆ'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

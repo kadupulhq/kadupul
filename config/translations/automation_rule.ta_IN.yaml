@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "செயல்கள்"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "ரத்துசெய்"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "தொடர்"
-"Create Graph Rule": "வரைபட விதியை உருவாக்கு"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "நீக்கு"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "சாதனப் பொருத்த விதி"
-"Device Selection Criteria": "சாதனத் தேர்வு அளவுகோல்கள்"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "புலம்"
-"Field Name": "புலப் பெயர்"
-"Graph Creation Criteria": "வரைபட உருவாக்க அளவுகோல்கள்"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "உருப்படி"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "விதிகளை இணைக்கத் தர்க்கரீதியான செயல்பாடு."
-"Matching Pattern": "பொருந்தும் முறைமை"
-"Move Down": "கீழே நகர்த்து"
-"Move Up": "மேலே நகர்த்து"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "சாதனத் தேர்வு அளவுகோல்கள் எதுவும் இல்லை"
-"No Graph Creation Criteria": "வரைபட உருவாக்க அளவுகோல்கள் எதுவும் இல்லை"
-"None": "ஏதுமில்லை"
-"Operation": "செயல்பாடு"
-"Operator": "செயலி"
-"Operator.": "செயற்குறி."
-"Order": "வரிசை"
-"Pattern": "முறைமை"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "விதி காணப்படவில்லை."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "சேமி"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "வரிசை"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "இந்த விதி உருப்படிக்குப் பயன்படுத்தப்பட வேண்டிய புலப் பெயர்."
-"The Pattern to be matched against.": "பொருந்த வேண்டிய வடிவம்."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "இதனுடன் தொடங்குகிறது"
-"contains": "உள்ளடக்கியது"
-"does not begin with": "இதனுடன் தொடங்கவில்லை"
-"does not contain": "உள்ளடக்கவில்லை"
-"does not end with": "இதனுடன் முடியவில்லை"
-"does not match regular expression": "வழக்கமான வெளிப்பாட்டுடன் பொருந்தவில்லை"
-"ends with": "இதனுடன் முடிகிறது"
-"is empty": "காலியாக உள்ளது"
-"is greater than": "இதைவிட அதிகம்"
-"is greater than or equal": "இதைவிட அதிகம் அல்லது சமம்"
-"is less than": "இதைவிடக் குறைவு"
-"is less than or equal": "இதைவிடக் குறைவு அல்லது சமம்"
-"is not empty": "காலியாக இல்லை"
-"is not equal to": "இதற்குச் சமமில்லை"
-"is not unknown": "தெரியாதது அல்ல"
-"is unknown": "தெரியாதது"
-"matches": "பொருந்துகிறது"
-"matches regular expression": "வழக்கமான வெளிப்பாட்டுடன் பொருந்துகிறது"
+'Access denied.': 'Access denied.'
+Actions: செயல்கள்
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'அகர வரிசைப்படுத்தல்'
+Any: ஏதேனும்
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: ரத்துசெய்
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: தொடர்
+'Create Graph Rule': 'வரைபட விதியை உருவாக்கு'
+'Create Tree Rule (Device)': 'மர விதியை உருவாக்கு (சாதனம்)'
+'Create Tree Rule (Graph)': 'மர விதியை உருவாக்கு (வரைபடம்)'
+'Created Trees': 'உருவாக்கப்பட்ட மரங்கள்'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'தரவு மூலங்கள்'
+Default: இயல்புநிலை
+Delete: நீக்கு
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: விளக்கம்
+Device: சாதனம்
+'Device Description': 'சாதன விளக்கம்'
+'Device Match Rule': 'சாதனப் பொருத்த விதி'
+'Device Selection Criteria': 'சாதனத் தேர்வு அளவுகோல்கள்'
+'Device Status': 'சாதன நிலை'
+'Device Template': 'சாதன வார்ப்புரு'
+'Device Template Name': 'சாதன வார்ப்புருப் பெயர்'
+Disabled: முடக்கப்பட்டது
+Down: செயலிழந்தது
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'தகுதியான பொருட்கள்'
+Enabled: இயக்கப்பட்டது
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: உள்ளது
+Field: புலம்
+'Field Name': 'புலப் பெயர்'
+'Fixed String': 'நிலையான சரம்'
+Go: செல்
+'Graph Creation Criteria': 'வரைபட உருவாக்க அளவுகோல்கள்'
+'Graph ID': 'வரைபட ஐடி'
+'Graph Match Rule': 'வரைபடப் பொருத்த விதி'
+'Graph Template': 'வரைபட வார்ப்புரு'
+'Graph Template Name': 'வரைபட வார்ப்புருப் பெயர்'
+'Graph Title': 'வரைபடத் தலைப்பு'
+Graphs: வரைபடங்கள்
+'Header Type': 'தலைப்பு வகை'
+Hostname: 'புரவலன் பெயர்'
+ID: ID
+'Inherit Parent Sorting': 'பெற்றோர் வரிசையாக்கத்தைப் பின்பற்று'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'தவறான பட்டியல் வடிகட்டிகள்.'
+Item: உருப்படி
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'விதிகளை இணைக்கத் தர்க்கரீதியான செயல்பாடு.'
+'Manual Ordering (No Sorting)': 'கைமுறை வரிசைப்படுத்தல் (வரிசைப்படுத்தல் இல்லை)'
+'Matching Devices': 'பொருந்தும் சாதனங்கள்'
+'Matching Objects': 'பொருந்தும் பொருட்கள்'
+'Matching Pattern': 'பொருந்தும் முறைமை'
+'Move Down': 'கீழே நகர்த்து'
+'Move Up': 'மேலே நகர்த்து'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'இயற்கை வரிசைப்படுத்தல்'
+Next: அடுத்து
+'No': இல்லை
+'No Device Selection Criteria': 'சாதனத் தேர்வு அளவுகோல்கள் எதுவும் இல்லை'
+'No Graph Creation Criteria': 'வரைபட உருவாக்க அளவுகோல்கள் எதுவும் இல்லை'
+'No Items Found': 'உருப்படிகள் எதுவும் கிடைக்கவில்லை'
+'No Tree Creation Criteria': 'மரம் உருவாக்க நிபந்தனைகள் இல்லை'
+None: ஏதுமில்லை
+'Not Up': இயங்கவில்லை
+'Numeric Ordering': 'எண் வரிசைப்படுத்தல்'
+'Object Selection Criteria': 'பொருள் தேர்வு நிபந்தனைகள்'
+Operation: செயல்பாடு
+Operator: செயலி
+Operator.: செயற்குறி.
+Order: வரிசை
+Pattern: முறைமை
+Previous: முந்தைய
+'Propagate Changes': 'மாற்றங்களைப் பரப்பு'
+Recovering: மீட்டெடுக்கிறது
+'Replacement Pattern': 'மாற்று முறைமை'
+'Resulting Branch': 'விளையும் கிளை'
+Rows: வரிசைகள்
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'விதி காணப்படவில்லை.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: சேமி
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: தேடு
+Sequence: வரிசை
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'வரிசைப்படுத்தும் வகை'
+Status: நிலை
+'The Field Name that shall be used for this Rule Item.': 'இந்த விதி உருப்படிக்குப் பயன்படுத்தப்பட வேண்டிய புலப் பெயர்.'
+'The Pattern to be matched against.': 'பொருந்த வேண்டிய வடிவம்.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'இந்த வரைபட விதி படிவம் காலாவதியாகிவிட்டது. விதியை மீண்டும் திறந்து அதன் தற்போதைய படிவத்தைப் பயன்படுத்தவும்.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'இந்த மரம் விதி படிவம் காலாவதியாகிவிட்டது. விதியை மீண்டும் திறந்து அதன் தற்போதைய படிவத்தைப் பயன்படுத்தவும்.'
+'Tree Creation Criteria': 'மரம் உருவாக்க நிபந்தனைகள்'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: தெரியாதது
+'Unknown: %field%': 'Unknown: %field%'
+Up: இயங்குகிறது
+'Yes': ஆம்
+'begins with': 'இதனுடன் தொடங்குகிறது'
+contains: உள்ளடக்கியது
+'does not begin with': 'இதனுடன் தொடங்கவில்லை'
+'does not contain': உள்ளடக்கவில்லை
+'does not end with': 'இதனுடன் முடியவில்லை'
+'does not match regular expression': 'வழக்கமான வெளிப்பாட்டுடன் பொருந்தவில்லை'
+'ends with': 'இதனுடன் முடிகிறது'
+'is empty': 'காலியாக உள்ளது'
+'is greater than': 'இதைவிட அதிகம்'
+'is greater than or equal': 'இதைவிட அதிகம் அல்லது சமம்'
+'is less than': 'இதைவிடக் குறைவு'
+'is less than or equal': 'இதைவிடக் குறைவு அல்லது சமம்'
+'is not empty': 'காலியாக இல்லை'
+'is not equal to': 'இதற்குச் சமமில்லை'
+'is not unknown': 'தெரியாதது அல்ல'
+'is unknown': தெரியாதது
+matches: பொருந்துகிறது
+'matches regular expression': 'வழக்கமான வெளிப்பாட்டுடன் பொருந்துகிறது'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

@@ -41,26 +41,11 @@ test("Font Awesome legacy circle alias renders with the bundled font", async ({ 
   expect(icons.every(icon => icon.fontLoaded)).toBe(true);
 });
 
-// graph_templates.php now forwards to the Symfony editor, whose delete link is a plain GET to a confirmation page
-// (GraphTemplateInputRoutesTest); graphs.php still carries this handler.
-test("graph delete marker opens the confirmation by GET without the legacy token", async ({ page }) => {
+// graph_templates.php and graphs.php now forward to the Symfony editors, whose delete actions use POST forms with Symfony CSRF tokens.
+test("graph editors forward to Symfony without legacy inline delete handlers", async () => {
   const controller = fs.readFileSync(path.resolve(__dirname, "../../graphs.php"), "utf8");
   expect(controller).not.toContain("loadPageUsingPost");
-  const handler = controller.match(/\$\('\.deleteMarker, \.moveArrow'\)\.not\('\.cactiPostAction'\)\.on\('click', function\(event\) \{[\s\S]*?\n\t\t\}\);/);
-  expect(handler).not.toBeNull();
-  await page.setContent('<a class="deleteMarker inputDeleteMarker" href="graph_templates_inputs.php?action=input_remove&id=7&graph_template_id=2&nostate=true">Delete input</a>');
-  await load(page, "jquery.js");
-  await page.evaluate(() => {
-    window.csrfMagicToken = "test-body-token";
-    window.requests = [];
-    window.loadPageNoHeader = url => window.requests.push(["get", url]);
-    window.loadPageUsingPost = (url, data) => window.requests.push(["post", url, data]);
-  });
-  await page.addScriptTag({ content: handler[0] });
-  await page.getByText("Delete input", { exact: true }).click();
-  expect(await page.evaluate(() => window.requests)).toEqual([
-    ["get", "graph_templates_inputs.php?action=input_remove&id=7&graph_template_id=2&nostate=true"],
-  ]);
+  expect(controller).toContain("LegacyPageForwarder::run(");
 });
 
 test("spike removal and dry-run requests are POSTs whose token travels in the header, not the body", async ({ page }) => {

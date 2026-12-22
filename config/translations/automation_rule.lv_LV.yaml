@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "Darbības"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "Atcelt"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "Turpināt"
-"Create Graph Rule": "Izveidot grafikas kārtulu"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "Dzēst"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "Ierīces atbilstības kārtula"
-"Device Selection Criteria": "Ierīces izvēles kritēriji"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "Lauks"
-"Field Name": "Lauka nosaukums"
-"Graph Creation Criteria": "Grafika izveides kritēriji"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "Elements"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "Loģiska darbība noteikumu apvienošanai."
-"Matching Pattern": "Atbilstošs raksts"
-"Move Down": "Pārvietot lejup"
-"Move Up": "Pārvietot augšup"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "Nav ierīces izvēles kritēriju"
-"No Graph Creation Criteria": "Nav grafikas izveides kritēriju"
-"None": "Neviena"
-"Operation": "Darbība"
-"Operator": "Operators"
-"Operator.": "Operators."
-"Order": "Pasūtījums"
-"Pattern": "Raksts"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "Kārtula nav atrasta."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "Saglabāt"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "Secība"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "Lauka nosaukums, kas jāizmanto šim kārtulas elementam."
-"The Pattern to be matched against.": "Modelis, kas jāsaskaņo."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "sākas ar"
-"contains": "satur"
-"does not begin with": "nesākas ar"
-"does not contain": "nesatur"
-"does not end with": "nebeidzas ar"
-"does not match regular expression": "neatbilst regulārai izteiksmei"
-"ends with": "beidzas ar"
-"is empty": "ir tukšs"
-"is greater than": "ir labāks par"
-"is greater than or equal": "ir lielāks vai vienāds ar"
-"is less than": "ir mazāks par"
-"is less than or equal": "ir mazāks par vai vienāds"
-"is not empty": "nav tukšs"
-"is not equal to": "nav vienāds ar"
-"is not unknown": "nav nezināms"
-"is unknown": "nav zināms"
-"matches": "atbilst"
-"matches regular expression": "atbilst regulārai izteiksmei"
+'Access denied.': 'Access denied.'
+Actions: Darbības
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'Alfabētiskā secība'
+Any: Jebkuru
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: Atcelt
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: Turpināt
+'Create Graph Rule': 'Izveidot grafikas kārtulu'
+'Create Tree Rule (Device)': 'Izveidot koka kārtulu (ierīce)'
+'Create Tree Rule (Graph)': 'Izveidot koka kārtulu (grafiks)'
+'Created Trees': 'Izveidotie koki'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'Datu avoti'
+Default: Noklusējuma
+Delete: Dzēst
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: Apraksts
+Device: Ierīce
+'Device Description': 'Ierīces apraksts'
+'Device Match Rule': 'Ierīces atbilstības kārtula'
+'Device Selection Criteria': 'Ierīces izvēles kritēriji'
+'Device Status': 'Ierīces statuss'
+'Device Template': 'Ierīces veidne'
+'Device Template Name': 'Ierīces veidnes nosaukums'
+Disabled: Atspējots
+Down: Down
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'Piemēroti objekti'
+Enabled: Iespējots
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: Pastāv
+Field: Lauks
+'Field Name': 'Lauka nosaukums'
+'Fixed String': 'Fiksēta virkne'
+Go: Doties
+'Graph Creation Criteria': 'Grafika izveides kritēriji'
+'Graph ID': "Grafika\_ID"
+'Graph Match Rule': 'Grafika atbilstības kārtula'
+'Graph Template': 'Grafika veidne'
+'Graph Template Name': 'Grafika veidnes nosaukums'
+'Graph Title': 'Grafika nosaukums'
+Graphs: Grafiki
+'Header Type': 'Virsraksta veids'
+Hostname: 'Resursdatora nosaukums'
+ID: ID
+'Inherit Parent Sorting': 'Pārmantot vecāku šķirošanu'
+'Invalid Graph Rule selection.': 'Invalid Graph Rule selection.'
+'Invalid Tree Rule selection.': 'Invalid Tree Rule selection.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'Nederīgi saraksta filtri.'
+Item: Elements
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'Loģiska darbība noteikumu apvienošanai.'
+'Manual Ordering (No Sorting)': 'Manuāla pasūtīšana (bez šķirošanas)'
+'Matching Devices': 'Atbilstošās ierīces'
+'Matching Objects': 'Atbilstoši objekti'
+'Matching Pattern': 'Atbilstošs raksts'
+'Move Down': 'Pārvietot lejup'
+'Move Up': 'Pārvietot augšup'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'Dabiskā sakārtošana'
+Next: Nākamie
+'No': Nē
+'No Device Selection Criteria': 'Nav ierīces izvēles kritēriju'
+'No Graph Creation Criteria': 'Nav grafikas izveides kritēriju'
+'No Items Found': 'Nav atrasti vienumi'
+'No Tree Creation Criteria': 'Nav koku izveides kritēriju'
+None: Neviena
+'Not Up': Nedarbojas
+'Numeric Ordering': 'Ciparu secība'
+'Object Selection Criteria': 'Objekta atlases kritērijs'
+Operation: Darbība
+Operator: Operators
+Operator.: Operators.
+Order: Pasūtījums
+Pattern: Raksts
+Previous: Iepriekšējais
+'Propagate Changes': 'Izmaiņu izplatīšana'
+Recovering: Atgūstas
+'Replacement Pattern': 'Aizstāšanas modelis'
+'Resulting Branch': 'Iegūtā filiāle'
+Rows: Rindas
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'Kārtula nav atrasta.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: Saglabāt
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: Meklēt
+Sequence: Secība
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'Šķirošanas veids'
+Status: Statuss
+'The Field Name that shall be used for this Rule Item.': 'Lauka nosaukums, kas jāizmanto šim kārtulas elementam.'
+'The Pattern to be matched against.': 'Modelis, kas jāsaskaņo.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Šīs grafika kārtulas veidlapas derīgums ir beidzies. Atveriet kārtulu vēlreiz un izmantojiet tās pašreizējo veidlapu.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'Šīs koka kārtulas veidlapas derīgums ir beidzies. Atveriet kārtulu vēlreiz un izmantojiet tās pašreizējo veidlapu.'
+'Tree Creation Criteria': 'Koka izveides kritērijs'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: Nezināms
+'Unknown: %field%': 'Unknown: %field%'
+Up: Up
+'Yes': Jā
+'begins with': 'sākas ar'
+contains: satur
+'does not begin with': 'nesākas ar'
+'does not contain': nesatur
+'does not end with': 'nebeidzas ar'
+'does not match regular expression': 'neatbilst regulārai izteiksmei'
+'ends with': 'beidzas ar'
+'is empty': 'ir tukšs'
+'is greater than': 'ir labāks par'
+'is greater than or equal': 'ir lielāks vai vienāds ar'
+'is less than': 'ir mazāks par'
+'is less than or equal': 'ir mazāks par vai vienāds'
+'is not empty': 'nav tukšs'
+'is not equal to': 'nav vienāds ar'
+'is not unknown': 'nav nezināms'
+'is unknown': 'nav zināms'
+matches: atbilst
+'matches regular expression': 'atbilst regulārai izteiksmei'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

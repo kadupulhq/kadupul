@@ -380,8 +380,9 @@ mise exec -- php -S 127.0.0.1:8080 -t public public/index.php
 The bootstrap defaults to `APP_ENV=prod` and `APP_DEBUG=0`. Supply configuration
 through the process environment; it does not read `.env` files. Configure a
 deployment-specific `APP_SECRET` before enabling features that use it. There is
-no committed application secret. Only `public/` may be exposed by a Symfony
-web-server configuration; the existing legacy deployment is not reconfigured.
+no committed application secret. The repository root is still the web root, so
+apply the deny rules described above; a web server that serves only Symfony
+routes should expose only `public/`.
 
 ## Compiled browser assets
 
@@ -944,7 +945,7 @@ the device list adapter already used. Legacy pages and plugins keep gettext
 
 | Module | Gettext calls in `src/` | Literal template text | Literal PHP text (Presentation/Infrastructure) | en/fr gaps | Catalog keys not referenced |
 | --- | --- | --- | --- | --- | --- |
-| IdentityAccess | 7 (`PermissionFilter`, rendered inside legacy `user_admin.php` and `user_group_admin.php`) | 0 | 0 | 0 | 0 |
+| IdentityAccess | 7 (sign-in and password rule messages in the `Native*` classes) | 0 | 0 | 0 | 0 |
 | Platform | 0 (one comment mentions `__()`) | 0 | 0 | 0 | 0 |
 | Inventory | 0 | 0 | 0 | 1 (en) | 10 |
 | DataInput | 0 | 0 | 0 | 0 | 8 |
@@ -961,9 +962,7 @@ and en/fr key sets per domain. Unreferenced keys are a substring search of `temp
 
 Remaining gaps, not changed here: the `console` domain (home page, permission denied
 page) has no catalog under `config/translations` and depends on the gettext catalogs
-being loaded by Symfony; JSON list errors and console output keep their data contracts;
-`PermissionFilter` needs the legacy page runtime and stays on gettext until the user and
-group permission screens migrate.
+being loaded by Symfony; JSON list errors and console output keep their data contracts.
 
 `tests/Symfony/TranslationCatalogTest.php` keeps this state: every domain has identical
 en and fr keys, French placeholders are a subset of the ID's placeholders, `src/`
@@ -3204,7 +3203,8 @@ console access and the Graph Templates realm (10) before any template is read.
 A save locks the template and input, checks the form revision, confirms that
 every item is a template item of the same template, pushes values out to
 existing graphs, and rewrites the item set in one audited transaction on the
-primary collector. Graph template and graph item editing stay in PHP. Scope,
+primary collector. Graph template and graph item editing moved separately and
+have their own sections. Scope,
 outcome codes, behaviour differences and rollback are in
 [graph item inputs](migrations/graph-template-inputs.md).
 
@@ -3672,7 +3672,7 @@ only for `ok`; a secondary collector refuses it.
   `graph_template_validate_graph_params()` in `lib/template.php`, which the old
   page and the worker both call, so the rules of the 30 fields have one
   implementation and the characterization suite
-  (`GraphTemplateWriterDatabaseTest`) still passes unchanged. The push-out is the
+  (`GraphTemplateWriterDatabaseTest`, since removed with the page) passed unchanged. The push-out is the
   library function, run in the same transaction: a failure rolls the save back. An
   unchanged title is pushed out without rebuilding the title caches, and a save
   that changes nothing still pushes the template out, as the page did.
@@ -3801,16 +3801,10 @@ Intentional differences from the old page, each pinned by a test:
 - A form opened before another save changed the template or its graph row is a
   409 (the revision covers both); the old page saved over it.
 
-Items are added and edited on the PHP item editor, which this page links to; moving
-and removing an item are POST actions of `graph_templates_items.php` that the old
-editor drew on its item list and that this page does not draw; they stay unreachable
-from the interface once the shim forwards the old editor, until a slice moves them.
-
-The old `graph_templates.php?action=template_edit` page still draws its editor and
-is still the target of redirects in the item editor, the graph item input pages and
-other legacy code; its save is refused (409). The shim slice that follows forwards
-that action to the new editor, so this change and the shim should merge together,
-back to back, as the aggregate template editor and its shim do.
+Items are added, edited, moved and removed on Symfony routes under
+`/templates/graphs/{id}/items`. `graph_templates.php` and
+`graph_templates_items.php` only forward: old editor links open the new pages, and
+an old item move, removal or template save answers 409 and writes nothing.
 
 Rollback: revert restores the PHP editor; rows written by either path stay valid.
 
@@ -4182,7 +4176,8 @@ preparation keep their ordering around the existing executable check.
 The [permission filter row-context slice](migrations/permission-filter-row-context.md)
 passes the existing bootstrap catalog through retained legacy edit pages and
 filters. It removes the shared renderer's row-choice global without replacing
-the catalog, its input limit or tab-hook customization.
+the catalog, its input limit or tab-hook customization. The filters and the pages that
+used them were later removed with the move of the user and group pages to Symfony.
 
 ## Report administration
 
@@ -4214,3 +4209,45 @@ rate limiter under `var/`. It reads no session, setting or database row. See
 [the graph viewing batch record](migrations/graph-viewing-batch.md) for the
 behaviour table, the measured kernel cost and why the graph pages of the same
 batch wait for the Symfony guest authenticator.
+
+## Automation, template, graph, tree and identity console workflows
+
+All remaining console management, template, tree and identity administration
+pages now execute through Symfony controllers and Twig templates, reducing
+non-shim root web pages in the entry-point inventory from 27 to 13:
+
+- **Automation rules**: `automation_graph_rules.php` and
+  `automation_tree_rules.php` forward to `/automation/graph-rules/legacy` and
+  `/automation/tree-rules/legacy`, with Symfony criterion editors, live rule
+  previews and bulk confirmations gated by realm 23.
+- **Templates and trees**: `data_templates.php`,
+  `graph_templates_items.php` and `tree.php` forward to
+  `/templates/data-sources/legacy`, `/templates/graphs/items/legacy` and
+  `/graphing/trees/legacy`, serving data source template items, graph template
+  items, tree branch editors and branch ordering under realms 11, 10 and 4.
+- **Graphs, data sources and aggregates**: `aggregate_graphs.php`,
+  `data_sources.php`, `graphs.php`, `graphs_items.php` and `graphs_new.php`
+  forward to `/management/aggregate-graphs/legacy`,
+  `/management/data-sources/legacy`, `/management/graphs/legacy`,
+  `/management/graphs/items/legacy` and `/graphing/create/legacy`, serving
+  lists, editors, item editors, device graph creation and revision-checked bulk
+  actions under realms 5 and 3.
+- **Identity administration and account profile**: `user_domains.php`,
+  `user_admin.php` and `user_group_admin.php` forward to
+  `/administration/domains/legacy`, `/administration/users/legacy` and
+  `/administration/user-groups/legacy` behind the native session firewall with
+  direct-only `RealmVoter` realm 1 enforcement, masked LDAP bind secrets and
+  isolated worker persistence via `bin/legacy-user-admin.php` and
+  `bin/legacy-user-group-admin.php`. `auth_profile.php` forwards to
+  `/account/profile/legacy` behind non-guest `RealmVoter` realm 20 checks,
+  serving profile tabs, per-setting resets and Logout Everywhere while
+  preserving `kadupul_page` CSRF-validated `action=update_data` client setting
+  writes.
+
+The 13 remaining non-shim root PHP entry points are the ADR 0015 sign-in
+bootstrap scripts (`login.php`, `auth_login.php`, `logout.php`,
+`auth_changepassword.php`), the guest-capable graph viewing and media entry
+points (`graph_view.php`, `graph.php`, `graph_realtime.php`, `graph_image.php`,
+`graph_json.php`, `graph_xport.php`), external link content rendering
+(`link.php`), collector RPC (`remote_agent.php`) and the schema probe
+(`service_check.php`).

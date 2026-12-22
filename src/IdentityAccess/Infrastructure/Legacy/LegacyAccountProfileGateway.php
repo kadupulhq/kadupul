@@ -1,0 +1,183 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+namespace Kadupul\IdentityAccess\Infrastructure\Legacy;
+
+use Kadupul\IdentityAccess\Application\Port\AccountProfileGateway;
+use Kadupul\IdentityAccess\Contract\AuditEvent;
+use Kadupul\IdentityAccess\Domain\AccountProfileRejected;
+use Kadupul\IdentityAccess\Domain\AccountProfileState;
+use Symfony\Component\DependencyInjection\Attribute\AsAlias;
+
+#[AsAlias(AccountProfileGateway::class)]
+final readonly class LegacyAccountProfileGateway implements AccountProfileGateway
+{
+    private const string SCRIPT = 'legacy-account-profile.php';
+    private const string MARKER = 'KADUPUL_ACCOUNT_PROFILE_RESULT';
+    private const string TARGET_TYPE = 'identity_access.account_profile';
+
+    public function __construct(
+        private LegacyIdentityWorker $worker,
+        private SharedSession $session,
+    ) {}
+
+    #[\Override]
+    public function find(int $actorId, string $tab = 'general', bool $https = false): AccountProfileState
+    {
+        $payload = $this->runWorker($actorId, 'find', ['tab' => $tab, 'https' => $https], $tab !== 'general');
+
+        return AccountProfileState::fromArray($payload);
+    }
+
+    #[\Override]
+    public function verifyPageToken(string $token, bool $https = false): bool
+    {
+        return new SharedSessionPageTokens($this->session)->isValid($token, $https);
+    }
+
+    #[\Override]
+    public function save(int $actorId, string $tab, string $fullName, string $emailAddress, array $settings): void
+    {
+        if (mb_strlen($fullName, 'UTF-8') > AccountProfileState::FULL_NAME_MAX_LENGTH) {
+            throw new AccountProfileRejected(
+                'Full Name must not exceed %max% characters.',
+                'full_name',
+                ['%max%' => AccountProfileState::FULL_NAME_MAX_LENGTH],
+            );
+        }
+        if (mb_strlen($emailAddress, 'UTF-8') > AccountProfileState::EMAIL_MAX_LENGTH) {
+            throw new AccountProfileRejected(
+                'Email Address must not exceed %max% characters.',
+                'email_address',
+                ['%max%' => AccountProfileState::EMAIL_MAX_LENGTH],
+            );
+        }
+        if ($emailAddress !== '' && filter_var($emailAddress, FILTER_VALIDATE_EMAIL) === false) {
+            throw new AccountProfileRejected('Enter a valid Email Address.', 'email_address');
+        }
+
+        $this->audited($actorId, 'save', [
+            'tab' => $tab,
+            'full_name' => $fullName,
+            'email_address' => $emailAddress,
+            'settings' => $settings,
+        ]);
+    }
+
+    #[\Override]
+    public function resetAll(int $actorId, string $tab): void
+    {
+        $this->audited($actorId, 'reset_all', ['tab' => $tab]);
+    }
+
+    #[\Override]
+    public function resetSetting(int $actorId, string $tab, string $settingName): void
+    {
+        if ($settingName === '' || $settingName === 'auth_credential_generation' || preg_match('/\A[a-zA-Z0-9_]{1,64}\z/', $settingName) !== 1) {
+            throw new AccountProfileRejected('Invalid user setting.');
+        }
+
+        $this->audited($actorId, 'reset_setting', [
+            'tab' => $tab,
+            'name' => $settingName,
+        ]);
+    }
+
+    #[\Override]
+    public function updateSetting(int $actorId, string $tab, string $name, string $value): void
+    {
+        if ($name === '' || $name === 'auth_credential_generation' || preg_match('/\A[a-zA-Z0-9_]{1,64}\z/', $name) !== 1) {
+            throw new AccountProfileRejected('Invalid user setting.');
+        }
+
+        $this->audited($actorId, 'update_setting', [
+            'tab' => $tab,
+            'name' => $name,
+            'value' => $value,
+        ]);
+    }
+
+    #[\Override]
+    public function logoutEverywhere(int $actorId): bool
+    {
+        $snapshot = $this->session->read();
+        $credential = is_string($snapshot['sess_user_credential'] ?? null) ? $snapshot['sess_user_credential'] : null;
+
+        $correlationId = bin2hex(random_bytes(16));
+        try {
+            $result = $this->runWorker($actorId, 'logout_everywhere', ['credential' => $credential], true);
+            $revoked = ($result['revoked'] ?? false) === true;
+            $this->auditLogout($correlationId, $actorId, $revoked ? AuditEvent::SUCCEEDED : AuditEvent::FAILED);
+            if ($revoked) {
+                try {
+                    $this->session->revoke();
+                } catch (\Throwable) {
+                }
+            }
+
+            return $revoked;
+        } catch (\Throwable) {
+            $this->auditLogout($correlationId, $actorId, AuditEvent::FAILED);
+
+            return false;
+        }
+    }
+
+    /** An account may always end its own sessions, so only the outcome differs. */
+    private function auditLogout(string $correlationId, int $actorId, string $outcome): void
+    {
+        $this->worker->record($correlationId, $actorId, 'account_profile.logout_everywhere', self::TARGET_TYPE, (string) $actorId, AuditEvent::ALLOWED, $outcome);
+    }
+
+    /** @param array<string, mixed> $payload */
+    private function audited(int $actorId, string $action, array $payload): void
+    {
+        $this->worker->audited(
+            $actorId,
+            'account_profile.' . $action,
+            self::TARGET_TYPE,
+            (string) $actorId,
+            function () use ($actorId, $action, $payload): array {
+                $this->runWorker($actorId, $action, $payload, true);
+
+                // A profile write saves no other record: the account stays the audited target.
+                return [];
+            },
+        );
+    }
+
+    /**
+     * Every write except Logout Everywhere, and a plugin's profile tab, runs in the
+     * account's own session.
+     *
+     * @param array<string, mixed> $payload
+     * @return array<string, mixed>
+     */
+    private function runWorker(int $actorId, string $action, array $payload, bool $write): array
+    {
+        $server = $this->worker->browserServer();
+        if (array_key_exists('https', $payload)) {
+            $server['HTTPS'] = $payload['https'] === true ? 'on' : 'off';
+        }
+        $session = $write && $action !== 'logout_everywhere'
+            ? $this->worker->actorSession($actorId, 'Account session is unavailable.')
+            : ['session_id' => '', 'session_path' => ''];
+
+        return $this->worker->run(self::SCRIPT, self::MARKER, [
+            'actor' => $actorId,
+            'action' => $action,
+            'database' => $write ? 'main' : 'web',
+            ...$session,
+            'server' => $server,
+            'payload' => $payload,
+        ], static fn(string $status, array $result): ?AccountProfileRejected => $status === 'rejected'
+            ? new AccountProfileRejected(LegacyIdentityWorker::message($result, 'Invalid profile settings.'), LegacyIdentityWorker::field($result), LegacyIdentityWorker::parameters($result))
+            : null, 'Account profile worker failed.');
+    }
+}

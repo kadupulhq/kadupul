@@ -1,0 +1,297 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+'New Graphs': 'Nuovi grafici'
+'Created %count% Graph(s).': 'Created %count% Graph(s).'
+'Data Query reloaded.': 'Data Query reloaded.'
+'Default Settings Saved': 'Default Settings Saved'
+'Supplemental Graph Template Data': 'Supplemental Graph Template Data'
+Create: Crea
+Cancel: Annulla
+'Device Links': 'Device Links'
+'Edit this Device': 'Edit this Device'
+'Create New Device': 'Create New Device'
+Device: Dispositivo
+'Graph Types': 'Graph Types'
+Search: Cerca
+Rows: Righe
+Default: Predefinito
+Go: Vai
+Clear: Cancella
+'Save Filters': 'Save Filters'
+'New Graph Template': 'New Graph Template'
+'Select a graph type to create': 'Select a graph type to create'
+'(Select a graph type to create)': '(Select a graph type to create)'
+'Graph Templates': 'Modelli grafici'
+'Graph Template Name': 'Nome del modello grafico'
+Select: Select
+'Select %name%': 'Select %name%'
+'Data Query [%name%]': 'Data Query [%name%]'
+'Reload Data Query': 'Reload Data Query'
+'Error in Data Query. Check file permissions and the Data Query XML definition.': 'Error in Data Query. Check file permissions and the Data Query XML definition.'
+'This Data Query returned 0 rows.': 'This Data Query returned 0 rows.'
+'Select a Graph Type to Create': 'Select a Graph Type to Create'
+'Set Default': 'Set Default'
+'Back to Graphs': 'Back to Graphs'
+'Graph [edit: %name%]': 'Graph [edit: %name%]'
+'Graph [new]': 'Graph [new]'
+'Record Updated': 'Record Updated'
+'No changes were necessary.': 'No changes were necessary.'
+'Graph Links': 'Graph Links'
+'Edit Graph Template.': 'Edit Graph Template.'
+'Edit Device.': 'Edit Device.'
+"Edit Data Source: '%name%'.": "Edit Data Source: '%name%'."
+'Graph Items': 'Elementi del grafico'
+'Add Graph Item': 'Add Graph Item'
+'No Graph Items': 'No Graph Items'
+Item: Elemento
+'Data Source': 'Origine Dati'
+'Graph Item Type': 'Grafico Tipo di elemento'
+'CF Type': 'Tipo CF'
+'Item Color': "Colore dell'Elemento"
+Actions: Azioni
+'Item # %seq%': 'Item # %seq%'
+'Move Up': 'Sposta Su'
+'Move Down': 'Spostare verso il basso'
+'Delete Item': 'Delete Item'
+'Graph Template Selection': 'Graph Template Selection'
+'Selected Graph Template': 'Selected Graph Template'
+None: Nessuno
+'Multiple Devices': 'Multiple Devices'
+'Graph Item Fields': 'Graph Item Fields'
+Preview: Preview
+'RRDtool Command:': 'RRDtool Command:'
+'RRDtool Says:': 'RRDtool Says:'
+'Confirm Graph Action': 'Confirm Graph Action'
+'Referenced Data Sources': 'Referenced Data Sources'
+Continue: Continua
+'Back to Graph': 'Back to Graph'
+'Graph Items [edit: %name%]': 'Graph Items [edit: %name%]'
+Save: Salva
+Graphs: Grafici
+'Add Graph': 'Add Graph'
+Site: Sito
+Any: Qualsiasi
+Template: Modello
+Orphaned: Orphaned
+'Graph Source': 'Graph Source'
+All: Tutti
+'Non Templated': 'Non Templated'
+'Graph Template': 'Modello grafico'
+'Data Query': 'Query dati'
+'No Graphs Found': 'No Graphs Found'
+'Graph Name': 'Nome del grafo'
+ID: ID
+'Source Type': 'Source Type'
+'Source Name': 'Source Name'
+Size: Dimensione
+Delete: Elimina
+'Change Graph Template': 'Change Graph Template'
+'Change Device': 'Change Device'
+'Reapply Suggested Names': 'Reapply Suggested Names'
+Duplicate: Duplica
+'Convert to Graph Template': 'Convert to Graph Template'
+'Create Aggregate Graph': 'Create Aggregate Graph'
+'Create Aggregate from Template': 'Create Aggregate from Template'
+'Apply Automation Rules': 'Apply Automation Rules'
+'Place Graphs on Report': 'Place Graphs on Report'
+'Place on a Tree': 'Place on a Tree'
+Previous: Precedente
+Next: Successivo
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'
+'Unsupported query graph catalog.': 'Unsupported query graph catalog.'
+'Invalid graph presentation sort.': 'Invalid graph presentation sort.'
+'Access denied.': 'Accesso negato.'
+'Unsupported graph authorization mode.': 'Unsupported graph authorization mode.'
+'Invalid realtime graph image identity.': 'Invalid realtime graph image identity.'
+'Unsupported graphing catalog.': 'Unsupported graphing catalog.'
+'Invalid catalog sort.': 'Invalid catalog sort.'
+'Invalid table alias.': 'Invalid table alias.'
+'Unsupported administration list.': 'Unsupported administration list.'
+'Invalid list sort.': 'Invalid list sort.'
+'Enter a value.': 'Enter a value.'
+'Invalid list filters.': 'Filtri elenco non validi.'
+'Invalid Graph request.': 'Invalid Graph request.'
+'Unlock the Graph before editing.': 'Unlock the Graph before editing.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+'Unable to load Graphs. Reload before retrying.': 'Unable to load Graphs. Reload before retrying.'
+'Graph not found.': 'Graph not found.'
+'The Graph changed since you opened this page. Reload before retrying.': 'The Graph changed since you opened this page. Reload before retrying.'
+'Invalid Graph selection.': 'Invalid Graph selection.'
+'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'One or more selected Graphs no longer exist.': 'One or more selected Graphs no longer exist.'
+'One or more selected Graphs changed since you opened this page. Reload before retrying.': 'One or more selected Graphs changed since you opened this page. Reload before retrying.'
+'Unable to load New Graphs. Reload before retrying.': 'Unable to load New Graphs. Reload before retrying.'
+'This New Graphs form has expired. Open New Graphs again and use the form.': 'This New Graphs form has expired. Open New Graphs again and use the form.'
+'Invalid New Graphs link.': 'Invalid New Graphs link.'
+'Open New Graphs and use its current form.': 'Open New Graphs and use its current form.'
+'Invalid Graph item request.': 'Invalid Graph item request.'
+'Graph item not found.': 'Graph item not found.'
+'Data query not found.': 'Query dati non trovata.'
+'Unable to load the data query. Reload before retrying.': 'Impossibile caricare la query dati. Ricarica prima di riprovare.'
+'Delete outcome is uncertain. Reload before retrying.': "L'esito dell'eliminazione è incerto. Ricarica prima di riprovare."
+'This form has expired. Reload the page and try again.': 'Questo modulo è scaduto. Ricarica la pagina e riprova.'
+'This Graph form has expired. Open Graphs again and use the editor.': 'This Graph form has expired. Open Graphs again and use the editor.'
+'Invalid Graph item link.': 'Invalid Graph item link.'
+'Open Graphs and use their current forms.': 'Open Graphs and use their current forms.'
+'Invalid Graph link.': 'Invalid Graph link.'
+'Invalid New Graphs request.': 'Invalid New Graphs request.'
+'Graph creation outcome is uncertain. Reload before retrying.': 'Graph creation outcome is uncertain. Reload before retrying.'
+'Enter a name for the tree.': "Inserisci un nome per l'albero."
+'The tree name must be at most 255 characters of valid text.': "Il nome dell'albero deve contenere al massimo 255 caratteri di testo valido."
+'Enter a name of 1 to 100 characters.': 'Inserisci un nome da 1 a 100 caratteri.'
+'Choose a Graph Template.': 'Scegli un modello grafico.'
+'Graph, RRA and timespan ids must not be negative.': 'Graph, RRA and timespan ids must not be negative.'
+'Missing viewer input: ': 'Missing viewer input: '
+'The cache directory must be a non-empty path.': 'The cache directory must be a non-empty path.'
+'The theme name cannot be used in a cache file name.': 'The theme name cannot be used in a cache file name.'
+'Aggregate Graph not found.': 'Aggregate Graph not found.'
+'Invalid graph selection.': 'Invalid graph selection.'
+'One or more selected graphs no longer exist.': 'One or more selected graphs no longer exist.'
+'Invalid command.': 'Invalid command.'
+'Choose one of the offered values.': 'Choose one of the offered values.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter a valid value.': 'Enter a valid value.'
+'Invalid operation.': 'Invalid operation.'
+'Missing target aggregate graph.': 'Missing target aggregate graph.'
+'Invalid selection.': 'Selezione non valida.'
+'Choose an Aggregate Template.': 'Choose an Aggregate Template.'
+'Select Aggregate Graphs that share one Graph Template.': 'Select Aggregate Graphs that share one Graph Template.'
+'Choose one of the offered Aggregate Templates.': 'Choose one of the offered Aggregate Templates.'
+'Enter an Aggregate Name.': 'Enter an Aggregate Name.'
+'Choose a valid report, timespan and alignment.': 'Choose a valid report, timespan and alignment.'
+'Select a valid Graph Template.': 'Select a valid Graph Template.'
+'Graph Template contains an unsupported input definition.': 'Graph Template contains an unsupported input definition.'
+'Enter a Graph title.': 'Enter a Graph title.'
+'Enter a positive integer.': 'Enter a positive integer.'
+'Enter a valid numeric limit or U.': 'Enter a valid numeric limit or U.'
+'Enter a valid integer exponent.': 'Enter a valid integer exponent.'
+'Enter right axis scale:shift numbers.': 'Enter right axis scale:shift numbers.'
+'Enter a non-negative integer.': 'Enter a non-negative integer.'
+'Unable to create Graph from the selected Graph Template.': 'Unable to create Graph from the selected Graph Template.'
+'Graph changed.': 'Graph changed.'
+'A Graph Item Input contains an invalid value.': 'A Graph Item Input contains an invalid value.'
+'Enter valid Graph item parameters.': 'Enter valid Graph item parameters.'
+'Invalid move direction.': 'Invalid move direction.'
+'Selected Graphs do not share compatible Data Sources for aggregation.': 'Selected Graphs do not share compatible Data Sources for aggregation.'
+'No Aggregate Templates exist for the selected Graph Template.': 'No Aggregate Templates exist for the selected Graph Template.'
+'Create a Report before adding Graphs to a Report.': 'Create a Report before adding Graphs to a Report.'
+'No accessible Graph Trees exist.': 'No accessible Graph Trees exist.'
+'One or more selected Graphs changed.': 'One or more selected Graphs changed.'
+'Invalid deletion mode.': 'Invalid deletion mode.'
+'Manual Graph duplication and template conversion are disabled.': 'Manual Graph duplication and template conversion are disabled.'
+'Enter a title format.': 'Enter a title format.'
+'Unable to add Graphs to the selected Report.': 'Unable to add Graphs to the selected Report.'
+'The selected destination branch does not belong to the chosen Tree.': 'The selected destination branch does not belong to the chosen Tree.'
+'Select an Aggregate Template.': 'Select an Aggregate Template.'
+'Unsupported Graph action.': 'Unsupported Graph action.'
+'Select at least one Graph Template or Data Query row.': 'Select at least one Graph Template or Data Query row.'
+'Select a valid Data Query Graph Type.': 'Select a valid Data Query Graph Type.'
+'Unable to create Graphs with the submitted values.': 'Unable to create Graphs with the submitted values.'
+'Data Query is not associated with the selected Device.': 'Data Query is not associated with the selected Device.'
+'Selected Data Query option does not exist.': 'Selected Data Query option does not exist.'
+'<HR>': '<HR>'
+'Data Template': 'Modello dati'
+Color: Colore
+'Opacity/Alpha Channel': 'Opacità/canale alfa'
+'Consolidation Function': 'Funzione di consolidamento'
+'CDEF Function': 'Funzione CDEF'
+'VDEF Function': 'Funzione VDEF'
+'Shift Data': 'Dati dello Shift'
+Value: Valore
+'GPRINT Type': 'Tipo GPRINT'
+'Text Alignment': 'Text Alignment'
+'Text Format': 'Formato testo'
+'Insert Hard Return': 'Inserisci ritorno duro'
+'Line Width': 'Line Width'
+Dashes: Dashes
+'Dash Offset': 'Dash Offset'
+'Choose the Graph Template to use for this Data Query Graph Template item.': 'Scegliere il modello di grafico da utilizzare per questa voce del modello di grafico di interrogazione dati.'
+'Choose a Graph Template': 'Scegli un modello grafico'
+Name: Nome
+'A name for this associated graph.': 'Un nome per questo grafico associato.'
+'XML output column': 'Colonna di output XML'
+'Map this data source': 'Mappa questa origine dati'
+'If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here.': 'Se questo Template Graph Template richiede la Data Template Data Template Data Source a sinistra, selezionare la colonna di output XML corretta e quindi per abilitare la mappatura controllare o alternare qui.'
+Title: Titolo
+vertical_label: vertical_label
+'Vertical Label': 'Etichetta verticale'
+image_format_id: image_format_id
+'Image Format': "Formato dell'immagine"
+height: height
+Height: Altezza
+width: width
+Width: Larghezza
+slope_mode: slope_mode
+'Slope Mode': 'Slope Mode'
+auto_scale: auto_scale
+'Auto Scale': 'Scala automatica'
+auto_scale_opts: auto_scale_opts
+'Auto Scale Options': 'Opzioni di scala automatica'
+auto_scale_log: auto_scale_log
+'Logarithmic Scaling': 'Scala logaritmica'
+scale_log_units: scale_log_units
+'Logarithmic SI Units': 'Logarithmic SI Units'
+auto_scale_rigid: auto_scale_rigid
+'Rigid Boundaries Mode': 'Rigid Boundaries Mode'
+auto_padding: auto_padding
+'Auto Padding': 'Imbottitura automatica'
+base_value: base_value
+'Base Value': 'Valore base'
+unit_value: unit_value
+'Unit Grid Value': 'Valore griglia unità'
+unit_exponent_value: unit_exponent_value
+'Unit Exponent Value': 'Unit Exponent Value'
+upper_limit: upper_limit
+'Upper Limit': 'Limite superiore'
+lower_limit: lower_limit
+'Lower Limit': 'Limite inferiore'
+alt_y_grid: alt_y_grid
+'Alternative Y Grid': 'Griglia Y alternativa'
+right_axis: right_axis
+'Right Axis': 'Right Axis'
+right_axis_label: right_axis_label
+'Right Axis Label': 'Etichetta asse destro'
+right_axis_format: right_axis_format
+'Right Axis Format': 'Right Axis Format'
+right_axis_formatter: right_axis_formatter
+'Right Axis Formatter': 'Formattatore asse destro'
+left_axis_formatter: left_axis_formatter
+'Left Axis Formatter': 'Formattatore asse sinistro'
+no_gridfit: no_gridfit
+'Disable Grid Fit': 'Disable Grid Fit'
+unit_length: unit_length
+'Unit Length': 'Lunghezza unità'
+tab_width: tab_width
+'Tab Width': 'Tab Width'
+dynamic_labels: dynamic_labels
+'Dynamic Labels': 'Etichette dinamiche'
+force_rules_legend: force_rules_legend
+'Force Rules Legend': 'Forza legenda regole'
+legend_position: legend_position
+'Legend Position': 'Posizione legenda'
+legend_direction: legend_direction
+'Legend Direction': 'Direzione legenda'
+'New Device': 'Nuovo dispositivo'
+'Title Format': 'Formato del titolo'
+'Graph Title': 'Titolo del grafico'
+Prefix: Prefisso
+'Include Prefix Text': 'Includi indice'
+'Graph Type': 'Tipo di grafico'
+Totaling: Totale
+'Total Type': 'Totale Tipo'
+'Prefix for GPRINT Totals': 'Prefisso per i totali GPRINT'
+'Reorder Type': 'Tipo di riordino'
+'Aggregate Template': 'Modello Aggregato'
+'Report Name': 'Nome report'
+Timespan: 'Intervallo di tempo'
+Align: Align
+'Destination Tree': 'Destination Tree'
+'Destination Branch': 'Destination Branch'
+'Enter a Graph Title.': 'Enter a Graph Title.'
+'Enter a valid positive integer.': 'Enter a valid positive integer.'
+'Enter a valid integer.': 'Enter a valid integer.'
+'Enter single-line text.': 'Enter single-line text.'
+"List pages": "Pagine dell'elenco"
+"Page %page%": "Pagina %page%"
+"Leave blank to keep the stored value.": "Lascia vuoto per mantenere il valore memorizzato."

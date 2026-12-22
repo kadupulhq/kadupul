@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Accès refusé."
-"Actions": "Actions"
-"Add criterion": "Ajouter un critère"
-"Back to the rule criteria": "Retour aux critères de la règle"
-"Back to the rule settings": "Retour aux paramètres de la règle"
-"Cancel": "Annuler"
-"Choose a Sorting Type.": "Choisissez un type de tri."
-"Click Continue to delete the following criterion of the rule.": "Cliquez sur Continuer pour supprimer le critère suivant de la règle."
-"Continue": "Continuer"
-"Create Graph Rule": "Créer une règle de graphique"
-"Criterion deleted.": "Critère supprimé."
-"Criterion moved.": "Critère déplacé."
-"Criterion not found.": "Critère introuvable."
-"Criterion saved.": "Critère enregistré."
-"Delete": "Supprimer"
-"Delete criterion": "Supprimer le critère"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Le résultat de la suppression est incertain. Rechargez la règle avant de réessayer."
-"Device Match Rule": "Règle de correspondance des équipements"
-"Device Selection Criteria": "Critères de sélection des équipements"
-"Edit criterion": "Modifier le critère"
-"Enter a value.": "Saisissez une valeur."
-"Enter at most %count% characters.": "Saisissez au plus %count% caractères."
-"Enter single-line text.": "Saisissez un texte sur une seule ligne."
-"Field": "Champ"
-"Field Name": "Nom du champ"
-"Graph Creation Criteria": "Critères de création de graphiques"
-"Invalid criteria order.": "Ordre des critères non valide."
-"Item": "Élément"
-"Item#%number%": "Élément n° %number%"
-"Logical operation to combine rules.": "Opération logique pour combiner les règles."
-"Matching Pattern": "Motif de correspondance"
-"Move Down": "Déplacer vers le bas"
-"Move Up": "Déplacer vers le haut"
-"Move outcome is uncertain. Reload before retrying.": "Le résultat du déplacement est incertain. Rechargez la page avant de réessayer."
-"No Device Selection Criteria": "Aucun critère de sélection des équipements"
-"No Graph Creation Criteria": "Aucun critère de création de graphique"
-"None": "Aucun"
-"Operation": "Opération"
-"Operator": "Opérateur"
-"Operator.": "Opérateur."
-"Order": "Ordre"
-"Pattern": "Motif"
-"Rule Item [edit rule item for %title%: %name%]": "Élément de règle [modifier un élément de règle pour %title% : %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Élément de règle [nouvel élément de règle pour %title% : %name%]"
-"Rule criteria": "Critères de la règle"
-"Rule criteria [edit: %name%]": "Critères de la règle [modifier : %name%]"
-"Rule not found.": "Règle introuvable."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Règle : %name%, séquence %sequence%, champ %field%, motif %pattern%"
-"Save": "Enregistrer"
-"Save outcome is uncertain. Reload before retrying.": "Le résultat de l’enregistrement est incertain. Rechargez la page avant de réessayer."
-"Sequence": "Séquence"
-"Show matching devices and graphs": "Afficher les équipements et les graphiques correspondants"
-"The Field Name that shall be used for this Rule Item.": "Le nom du champ qui doit être utilisé pour cet élément de règle."
-"The Pattern to be matched against.": "Le motif à faire correspondre."
-"The criterion changed since you opened this form. Reload before saving.": "Le critère a changé depuis l’ouverture de ce formulaire. Rechargez la page avant d’enregistrer."
-"The list has no room for another criterion.": "La liste ne peut pas contenir d’autre critère."
-"The order of the criteria changed since you opened this page. Reload before moving.": "L’ordre des critères a changé depuis l’ouverture de cette page. Rechargez la page avant de déplacer."
-"Unable to load the rule. Reload before retrying.": "Impossible de charger la règle. Rechargez la page avant de réessayer."
-"Unexpected fields were submitted.": "Des champs inattendus ont été envoyés."
-"Unknown: %field%": "Inconnu : %field%"
-"begins with": "commence par"
-"contains": "contient"
-"does not begin with": "ne commence pas par"
-"does not contain": "ne contient pas"
-"does not end with": "ne se termine pas par"
-"does not match regular expression": "ne correspond pas à l'expression régulière"
-"ends with": "se termine par"
-"is empty": "est vide"
-"is greater than": "est supérieur à"
-"is greater than or equal": "est supérieur ou égal à"
-"is less than": "est inférieur à"
-"is less than or equal": "est inférieur ou égal à"
-"is not empty": "n'est pas vide"
-"is not equal to": "n'est pas égal à"
-"is not unknown": "n'est pas inconnu"
-"is unknown": "est inconnu"
-"matches": "correspond"
-"matches regular expression": "correspond à l'expression régulière"
+'Access denied.': 'Accès refusé.'
+Actions: Actions
+'Add criterion': 'Ajouter un critère'
+'Alphabetic Ordering': 'Tri alphabétique'
+Any: Tous
+'Back to the rule criteria': 'Retour aux critères de la règle'
+'Back to the rule settings': 'Retour aux paramètres de la règle'
+Cancel: Annuler
+'Choose a Sorting Type.': 'Choisissez un type de tri.'
+'Click Continue to delete the following criterion of the rule.': 'Cliquez sur Continuer pour supprimer le critère suivant de la règle.'
+Continue: Continuer
+'Create Graph Rule': 'Créer une règle de graphique'
+'Create Tree Rule (Device)': "Créer une règle d'arborescence (équipement)"
+'Create Tree Rule (Graph)': "Créer une règle d'arborescence (graphique)"
+'Created Trees': 'Arborescences créées'
+'Criterion deleted.': 'Critère supprimé.'
+'Criterion moved.': 'Critère déplacé.'
+'Criterion not found.': 'Critère introuvable.'
+'Criterion saved.': 'Critère enregistré.'
+'Data Sources': 'Sources de données'
+Default: 'Par défaut'
+Delete: Supprimer
+'Delete criterion': 'Supprimer le critère'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Le résultat de la suppression est incertain. Rechargez la règle avant de réessayer.'
+Description: Description
+Device: Équipement
+'Device Description': "Description de l'équipement"
+'Device Match Rule': 'Règle de correspondance des équipements'
+'Device Selection Criteria': 'Critères de sélection des équipements'
+'Device Status': "État de l'équipement"
+'Device Template': "Modèle d'équipement"
+'Device Template Name': "Nom du modèle d'équipement"
+Disabled: Désactivé
+Down: Down
+'Edit criterion': 'Modifier le critère'
+'Eligible Objects': 'Objets éligibles'
+Enabled: Activé
+'Enter a value.': 'Saisissez une valeur.'
+'Enter at most %count% characters.': 'Saisissez au plus %count% caractères.'
+'Enter single-line text.': 'Saisissez un texte sur une seule ligne.'
+Exists: Existe
+Field: Champ
+'Field Name': 'Nom du champ'
+'Fixed String': 'Chaîne fixe'
+Go: Valider
+'Graph Creation Criteria': 'Critères de création de graphiques'
+'Graph ID': 'ID du graphique'
+'Graph Match Rule': 'Règle de correspondance des graphiques'
+'Graph Template': 'Modèle de graphique'
+'Graph Template Name': 'Nom du modèle de graphique'
+'Graph Title': 'Titre du graphique'
+Graphs: Graphiques
+'Header Type': "Type d'en-tête"
+Hostname: "Nom d'hôte"
+ID: ID
+'Inherit Parent Sorting': 'Hériter du tri parent'
+'Invalid Graph Rule selection.': 'Sélection de règles de graphique non valide.'
+'Invalid Tree Rule selection.': 'Sélection de règles d’arbre non valide.'
+'Invalid criteria order.': 'Ordre des critères non valide.'
+'Invalid list filters.': 'Filtres de liste invalides.'
+Item: Élément
+'Item#%number%': 'Élément n° %number%'
+'Logical operation to combine rules.': 'Opération logique pour combiner les règles.'
+'Manual Ordering (No Sorting)': 'Ordre manuel (sans tri)'
+'Matching Devices': 'Équipements correspondants'
+'Matching Objects': 'Objets correspondants'
+'Matching Pattern': 'Motif de correspondance'
+'Move Down': 'Déplacer vers le bas'
+'Move Up': 'Déplacer vers le haut'
+'Move outcome is uncertain. Reload before retrying.': 'Le résultat du déplacement est incertain. Rechargez la page avant de réessayer.'
+'Natural Ordering': 'Tri naturel'
+Next: Suivant
+'No': Non
+'No Device Selection Criteria': 'Aucun critère de sélection des équipements'
+'No Graph Creation Criteria': 'Aucun critère de création de graphique'
+'No Items Found': 'Aucun élément trouvé'
+'No Tree Creation Criteria': "Aucun critère de création d'arborescence"
+None: Aucun
+'Not Up': 'Non Up'
+'Numeric Ordering': 'Tri numérique'
+'Object Selection Criteria': "Critères de sélection d'objet"
+Operation: Opération
+Operator: Opérateur
+Operator.: Opérateur.
+Order: Ordre
+Pattern: Motif
+Previous: Précédent
+'Propagate Changes': 'Propager les modifications'
+Recovering: 'En cours de récupération'
+'Replacement Pattern': 'Modèle de remplacement'
+'Resulting Branch': 'Branche résultante'
+Rows: Lignes
+'Rule Item [edit rule item for %title%: %name%]': 'Élément de règle [modifier un élément de règle pour %title% : %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Élément de règle [nouvel élément de règle pour %title% : %name%]'
+'Rule criteria': 'Critères de la règle'
+'Rule criteria [edit: %name%]': 'Critères de la règle [modifier : %name%]'
+'Rule not found.': 'Règle introuvable.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Règle : %name%, séquence %sequence%, champ %field%, motif %pattern%'
+Save: Enregistrer
+'Save outcome is uncertain. Reload before retrying.': 'Le résultat de l’enregistrement est incertain. Rechargez la page avant de réessayer.'
+Search: Rechercher
+Sequence: Séquence
+'Show matching devices and graphs': 'Afficher les équipements et les graphiques correspondants'
+'Sorting Type': 'Type de tri'
+Status: État
+'The Field Name that shall be used for this Rule Item.': 'Le nom du champ qui doit être utilisé pour cet élément de règle.'
+'The Pattern to be matched against.': 'Le motif à faire correspondre.'
+'The criterion changed since you opened this form. Reload before saving.': 'Le critère a changé depuis l’ouverture de ce formulaire. Rechargez la page avant d’enregistrer.'
+'The list has no room for another criterion.': 'La liste ne peut pas contenir d’autre critère.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'L’ordre des critères a changé depuis l’ouverture de cette page. Rechargez la page avant de déplacer.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'Ce formulaire de règle de graphique a expiré. Ouvrez à nouveau la règle et utilisez son formulaire actuel.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': "Ce formulaire de règle d'arborescence a expiré. Ouvrez à nouveau la règle et utilisez son formulaire actuel."
+'Tree Creation Criteria': "Critères de création de l'arborescence"
+'Unable to load the rule. Reload before retrying.': 'Impossible de charger la règle. Rechargez la page avant de réessayer.'
+'Unexpected fields were submitted.': 'Des champs inattendus ont été envoyés.'
+Unknown: Inconnu
+'Unknown: %field%': 'Inconnu : %field%'
+Up: Up
+'Yes': Oui
+'begins with': 'commence par'
+contains: contient
+'does not begin with': 'ne commence pas par'
+'does not contain': 'ne contient pas'
+'does not end with': 'ne se termine pas par'
+'does not match regular expression': "ne correspond pas à l'expression régulière"
+'ends with': 'se termine par'
+'is empty': 'est vide'
+'is greater than': 'est supérieur à'
+'is greater than or equal': 'est supérieur ou égal à'
+'is less than': 'est inférieur à'
+'is less than or equal': 'est inférieur ou égal à'
+'is not empty': "n'est pas vide"
+'is not equal to': "n'est pas égal à"
+'is not unknown': "n'est pas inconnu"
+'is unknown': 'est inconnu'
+matches: correspond
+'matches regular expression': "correspond à l'expression régulière"
+'Select %name%': 'Sélectionner %name%'
+Select: Sélectionner
+'Select up to %count% rows at a time.': 'Sélectionnez jusqu’à %count% lignes à la fois.'

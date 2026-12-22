@@ -64,6 +64,18 @@ final readonly class RuleCriterionChange
         return $this->columns;
     }
 
+    /** An empty field only has meaning as a standalone grouping token. */
+    public function requireField(): void
+    {
+        if (!$this->kind->permitsField($this->field()) || ($this->field() === '' && !in_array(
+            $this->columns['operation'] ?? null,
+            [RuleOperation::LeftBracket->value, RuleOperation::RightBracket->value],
+            true,
+        ))) {
+            throw new RuleCriterionRejected('Enter a value.', [], 'field');
+        }
+    }
+
     public function field(): string
     {
         return (string) $this->columns['field'];

@@ -1,0 +1,225 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'tree' %}
+{% set token = csrf_token('graph_tree_node') %}
+{% block title %}{{ 'Tree Items'|trans }} - {{ tree.name }} · Kadupul{% endblock %}
+{% block body %}
+<main id="tree-items-editor"
+      data-tree-id="{{ tree.id }}"
+      data-editable="{{ editable ? '1' : '0' }}"
+      data-csrf-token="{{ token }}"
+      data-node-url="{{ path('graph_tree_node', {action: 'get_node'}) }}"
+      data-available-url="{{ path('graph_tree_available', {kind: 'sites'}) }}">
+    <nav aria-label="{{ 'Tree navigation'|trans }}">
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony routes. #}
+        <p><a href="{{ path('admin_trees') }}">{{ 'Back to Trees'|trans }}</a> · <a href="{{ path('graph_tree_edit', {id: tree.id}) }}">{{ 'Edit Tree'|trans }}</a></p>
+    </nav>
+    <h1>{{ 'Trees [edit: %name%]'|trans({'%name%': tree.name}) }}</h1>
+    {% if saved %}<output>{{ 'Save Successful.'|trans }}</output>{% endif %}
+    {% if error is not null %}<p role="alert" class="textError">{{ error }}</p>{% endif %}
+
+    <section aria-label="{{ 'Editing lock'|trans }}">
+        {% if not tree.locked %}
+            <p><strong>{{ 'To Edit this tree, you must first lock it by pressing the Edit Tree button.'|trans }}</strong></p>
+        {% else %}
+            <p><strong>{{ 'This tree has been locked for Editing on %date% by %user%.'|trans({'%date%': tree.lockedDate, '%user%': tree.modifiedByName ?? 'Unknown'|trans}) }}</strong></p>
+            {% if lockedByOther %}
+                <p role="alert">{{ 'To edit the tree, you must first unlock it and then lock it as yourself'|trans }}</p>
+            {% endif %}
+        {% endif %}
+        {% if not manages %}
+            <p role="note">{{ 'Only the owner of this tree or a user administrator can change it.'|trans }}</p>
+        {% endif %}
+    </section>
+
+    {% if editable %}
+    <section aria-labelledby="tree-add-branch-heading">
+        <h2 id="tree-add-branch-heading">{{ 'Add Branch'|trans }}</h2>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric tree ID. #}
+        <form method="post" action="{{ path('graph_tree_items', {id: tree.id}) }}">
+            <input type="hidden" name="_token" value="{{ token }}">
+            <input type="hidden" name="operation" value="create_node">
+            <input type="hidden" name="position" value="0">
+            <label for="new-branch-parent">{{ 'Parent Branch'|trans }}</label>
+            <select id="new-branch-parent" name="id">
+                <option value="#">{{ 'Root'|trans }}</option>
+                {% for branch in branches %}
+                    <option value="{{ branch.node_id }}">{{ branch.label }}</option>
+                {% endfor %}
+            </select>
+            <label for="new-branch-title">{{ 'Branch Title'|trans }}</label>
+            <input id="new-branch-title" name="text" value="{{ 'New Branch'|trans }}" maxlength="255" required>
+            <button type="submit">{{ 'Add Branch'|trans }}</button>
+        </form>
+    </section>
+    {% endif %}
+
+    <section aria-labelledby="tree-structure-heading">
+        <h2 id="tree-structure-heading">{{ 'Tree Items'|trans }}</h2>
+        {% if items is empty %}
+            <p>{{ 'No tree items found.'|trans }}</p>
+        {% else %}
+            <table class="cactiTable">
+                <thead>
+                <tr>
+                    <th scope="col">{{ 'Item'|trans }}</th>
+                    <th scope="col">{{ 'Type'|trans }}</th>
+                    <th scope="col">{{ 'Ordering / Grouping'|trans }}</th>
+                    {% if editable %}<th scope="col">{{ 'Actions'|trans }}</th>{% endif %}
+                </tr>
+                </thead>
+                <tbody>
+                {% set sortChoices = {'inherit': 'Inherit', 'manual': 'Manual', 'alpha': 'Alphabetic', 'natural': 'Natural', 'numeric': 'Numeric'} %}
+                {% set hostChoices = {'hsgt': 'Graph Template', 'hsdq': 'Data Query Index'} %}
+                {% for item in items %}
+                    <tr class="{{ loop.index is odd ? 'odd' : 'even' }}" data-node-id="{{ item.node_id }}">
+                        <td>{{ item.depth > 0 ? (item.depth == 1 ? '- ' : '-- ') : '' }}{{ item.label is same as('') ? 'Unnamed'|trans : item.label }}</td>
+                        <td>{{ ({'branch': 'Branch', 'site': 'Site', 'device': 'Device', 'graph': 'Graph'}[item.kind] ?? item.kind)|trans }}</td>
+                        <td>
+                            {% if item.kind == 'branch' %}
+                                {% if editable %}
+                                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric tree ID. #}
+                                    <form method="post" action="{{ path('graph_tree_items', {id: tree.id}) }}" class="inline-form">
+                                        <input type="hidden" name="_token" value="{{ token }}">
+                                        <input type="hidden" name="operation" value="set_branch_sort">
+                                        <input type="hidden" name="nodeid" value="{{ item.node_id }}">
+                                        <label for="branch-sort-{{ item.id }}" class="visually-hidden">{{ 'Branch Sorting'|trans }}</label>
+                                        <select id="branch-sort-{{ item.id }}" name="type">
+                                            {% for code, label in sortChoices %}
+                                                <option value="{{ code }}"{% if item.sort_type == code %} selected{% endif %}>{{ label|trans }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <button type="submit">{{ 'Set Sorting'|trans }}</button>
+                                    </form>
+                                {% else %}
+                                    {{ (sortChoices[item.sort_type] ?? item.sort_type)|trans }}
+                                {% endif %}
+                            {% elseif item.kind == 'device' %}
+                                {% if editable %}
+                                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric tree ID. #}
+                                    <form method="post" action="{{ path('graph_tree_items', {id: tree.id}) }}" class="inline-form">
+                                        <input type="hidden" name="_token" value="{{ token }}">
+                                        <input type="hidden" name="operation" value="set_host_sort">
+                                        <input type="hidden" name="nodeid" value="{{ item.node_id }}">
+                                        <label for="host-sort-{{ item.id }}" class="visually-hidden">{{ 'Sorting Type'|trans }}</label>
+                                        <select id="host-sort-{{ item.id }}" name="type">
+                                            {% for code, label in hostChoices %}
+                                                <option value="{{ code }}"{% if item.host_grouping == code %} selected{% endif %}>{{ label|trans }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <button type="submit">{{ 'Set Grouping'|trans }}</button>
+                                    </form>
+                                {% else %}
+                                    {{ (hostChoices[item.host_grouping] ?? item.host_grouping)|trans }}
+                                {% endif %}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        {% if editable %}
+                        <td>
+                            {% if item.kind == 'branch' %}
+                                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric tree ID. #}
+                                <form method="post" action="{{ path('graph_tree_items', {id: tree.id}) }}" class="inline-form">
+                                    <input type="hidden" name="_token" value="{{ token }}">
+                                    <input type="hidden" name="operation" value="rename_node">
+                                    <input type="hidden" name="id" value="{{ item.node_id }}">
+                                    <label for="rename-{{ item.id }}" class="visually-hidden">{{ 'Rename'|trans }}</label>
+                                    <input id="rename-{{ item.id }}" name="text" value="{{ item.label }}" maxlength="255" required>
+                                    <button type="submit">{{ 'Rename'|trans }}</button>
+                                </form>
+                            {% endif %}
+                            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric tree ID. #}
+                            <form method="post" action="{{ path('graph_tree_items', {id: tree.id}) }}" class="inline-form">
+                                <input type="hidden" name="_token" value="{{ token }}">
+                                <input type="hidden" name="operation" value="move_node">
+                                <input type="hidden" name="id" value="{{ item.node_id }}">
+                                <label for="move-parent-{{ item.id }}" class="visually-hidden">{{ 'Destination Branch'|trans }}</label>
+                                <select id="move-parent-{{ item.id }}" name="parent">
+                                    <option value="#" {% if item.parent == '#' %}selected{% endif %}>{{ 'Root'|trans }}</option>
+                                    {% for branch in branches %}
+                                        {% if branch.node_id != item.node_id %}
+                                            <option value="{{ branch.node_id }}"{% if item.parent == branch.node_id %} selected{% endif %}>{{ branch.label }}</option>
+                                        {% endif %}
+                                    {% endfor %}
+                                </select>
+                                <label for="move-pos-{{ item.id }}" class="visually-hidden">{{ 'Position'|trans }}</label>
+                                <input id="move-pos-{{ item.id }}" type="number" name="position" value="{{ item.position > 0 ? item.position - 1 : 0 }}" min="0" max="65535">
+                                <button type="submit">{{ 'Move'|trans }}</button>
+                            </form>
+                            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric tree ID. #}
+                            <form method="post" action="{{ path('graph_tree_items', {id: tree.id}) }}" class="inline-form">
+                                <input type="hidden" name="_token" value="{{ token }}">
+                                <input type="hidden" name="operation" value="delete_node">
+                                <input type="hidden" name="id" value="{{ item.node_id }}">
+                                <button type="submit">{{ 'Delete'|trans }}</button>
+                            </form>
+                        </td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </section>
+
+    <section aria-labelledby="tree-available-heading">
+        <h2 id="tree-available-heading">{{ 'Available Resources'|trans }}</h2>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric tree ID. #}
+        <form method="get" action="{{ path('graph_tree_items', {id: tree.id}) }}" class="filterTable" aria-label="{{ 'Available resource filters'|trans }}">
+            <label for="sfilter">{{ 'Available Sites'|trans }}</label>
+            <input id="sfilter" name="sfilter" value="{{ filters.sfilter }}" maxlength="255">
+            <label for="hfilter">{{ 'Available Devices'|trans }}</label>
+            <input id="hfilter" name="hfilter" value="{{ filters.hfilter }}" maxlength="255">
+            <label for="gfilter">{{ 'Available Graphs'|trans }}</label>
+            <input id="gfilter" name="gfilter" value="{{ filters.gfilter }}" maxlength="255">
+            <button type="submit">{{ 'Search'|trans }}</button>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric tree ID. #}
+            <a href="{{ path('graph_tree_items', {id: tree.id}) }}">{{ 'Clear'|trans }}</a>
+        </form>
+
+        {% for panel in [
+            {key: 'sites', title: 'Available Sites', empty: 'No sites found.', rows: sites},
+            {key: 'hosts', title: 'Available Devices', empty: 'No devices found.', rows: hosts},
+            {key: 'graphs', title: 'Available Graphs', empty: 'No graphs found.', rows: graphs}
+        ] %}
+        <div class="tree-available-panel" data-available-panel="{{ panel.key }}">
+            <h3>{{ panel.title|trans }}</h3>
+            {% if panel.rows is empty %}
+                <p>{{ panel.empty|trans }}</p>
+            {% else %}
+                <ul>
+                {% for resource in panel.rows %}
+                    <li>
+                        <span>{{ resource.label }}</span>
+                        {% if editable %}
+                            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route with numeric tree ID. #}
+                            <form method="post" action="{{ path('graph_tree_items', {id: tree.id}) }}" class="inline-form">
+                                <input type="hidden" name="_token" value="{{ token }}">
+                                <input type="hidden" name="operation" value="copy_node">
+                                <input type="hidden" name="id" value="{{ resource.node_id }}">
+                                <input type="hidden" name="position" value="0">
+                                <label for="add-{{ panel.key }}-{{ resource.id }}" class="visually-hidden">{{ 'Destination Branch'|trans }}</label>
+                                <select id="add-{{ panel.key }}-{{ resource.id }}" name="parent">
+                                    <option value="#">{{ 'Root'|trans }}</option>
+                                    {% for branch in branches %}
+                                        <option value="{{ branch.node_id }}">{{ branch.label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button type="submit">{{ 'Add to Tree'|trans }}</button>
+                            </form>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed script path below the installation root. #}
+    <script src="{{ installation_path('include/js/tree-items.js') }}" defer></script>
+</main>
+{% endblock %}

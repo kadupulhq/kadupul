@@ -1,0 +1,12 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends '_item_delete.html.twig' %}
+{% set domain = 'data_template' %}
+{% set heading = t('Remove Data Source Item', {}, 'data_template') %}
+{% set intro = t("Click 'Continue' to remove the following Data Source Item from the Data Template.", {}, 'data_template') %}
+{% set blocked_message = in_use ? t('Data Templates in use cannot remove Data Source Items.', {}, 'data_template') : t('A Data Template must retain at least one Data Source Item.', {}, 'data_template') %}
+{% block details %}
+    <p>{{ 'Data Template: %name%'|trans({'%name%': template.name}, 'data_template') }}<br>{{ 'Data Source Item: %name%'|trans({'%name%': item_name}, 'data_template') }}</p>
+{% endblock %}

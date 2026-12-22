@@ -1,0 +1,169 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% import '_list.html.twig' as lists %}
+{% trans_default_domain 'data_source' %}
+{% block title %}{{ 'Data Sources'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ header }}</h1>
+    {% if canCreate %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer query parameter. #}
+        <p><a href="{{ path('data_source_create', filters.host_id > 0 ? {host_id: filters.host_id} : {}) }}">{{ 'Add Data Source'|trans }}</a></p>
+    {% endif %}
+
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+    <form method="get" action="{{ path('data_source_list') }}">
+        <p>
+            <label for="site_id">{{ 'Site'|trans }}</label>
+            <select id="site_id" name="site_id">
+                <option value="-1"{% if filters.site_id == -1 %} selected{% endif %}>{{ 'Any'|trans }}</option>
+                <option value="0"{% if filters.site_id == 0 %} selected{% endif %}>{{ 'None'|trans }}</option>
+                {% for site in sites %}
+                    <option value="{{ site.id }}"{% if filters.site_id == site.id %} selected{% endif %}>{{ site.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="host_id">{{ 'Device'|trans }}</label>
+            <select id="host_id" name="host_id">
+                <option value="-1"{% if filters.host_id == -1 %} selected{% endif %}>{{ 'Any'|trans }}</option>
+                <option value="0"{% if filters.host_id == 0 %} selected{% endif %}>{{ 'None'|trans }}</option>
+                {% for device in devices %}
+                    <option value="{{ device.id }}"{% if filters.host_id == device.id %} selected{% endif %}>{{ device.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="template_id">{{ 'Template'|trans }}</label>
+            <select id="template_id" name="template_id">
+                <option value="-1"{% if filters.template_id == -1 %} selected{% endif %}>{{ 'Any'|trans }}</option>
+                <option value="0"{% if filters.template_id == 0 %} selected{% endif %}>{{ 'None'|trans }}</option>
+                {% for template in templates %}
+                    <option value="{{ template.id }}"{% if filters.template_id == template.id %} selected{% endif %}>{{ template.name }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>
+            <label for="profile">{{ 'Profile'|trans }}</label>
+            <select id="profile" name="profile">
+                <option value="-1"{% if filters.profile == -1 %} selected{% endif %}>{{ 'All'|trans }}</option>
+                {% for p in profiles %}
+                    <option value="{{ p.id }}"{% if filters.profile == p.id %} selected{% endif %}>{{ p.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="status">{{ 'Status'|trans }}</label>
+            <select id="status" name="status">
+                <option value="-1"{% if filters.status == -1 %} selected{% endif %}>{{ 'All'|trans }}</option>
+                <option value="1"{% if filters.status == 1 %} selected{% endif %}>{{ 'Enabled'|trans }}</option>
+                <option value="2"{% if filters.status == 2 %} selected{% endif %}>{{ 'Disabled'|trans }}</option>
+                <option value="3"{% if filters.status == 3 %} selected{% endif %}>{{ 'Bad Indexes'|trans }}</option>
+            </select>
+
+            <label for="orphans">
+                <input type="checkbox" id="orphans" name="orphans" value="1"{% if filters.orphans %} checked{% endif %}>
+                {{ 'Orphaned'|trans }}
+            </label>
+        </p>
+        <p>
+            <label for="rfilter">{{ 'Search'|trans }}</label>
+            <input type="search" id="rfilter" name="rfilter" value="{{ filters.rfilter }}" maxlength="50">
+
+            <label for="rows">{{ 'Rows'|trans }}</label>
+            <select id="rows" name="rows">
+                {% for choice in [10, 25, 50, 100] %}
+                    <option value="{{ choice }}"{% if filters.rows == choice %} selected{% endif %}>{{ choice }}</option>
+                {% endfor %}
+            </select>
+
+            <input type="hidden" name="sort_column" value="{{ filters.sort_column }}">
+            <input type="hidden" name="sort_direction" value="{{ filters.sort_direction }}">
+            <button type="submit">{{ 'Go'|trans }}</button>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+            <a href="{{ path('data_source_list') }}">{{ 'Clear'|trans }}</a>
+        </p>
+    </form>
+
+    {% if records is empty %}
+        <p>{{ 'No Data Sources Found'|trans }}</p>
+    {% else %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+        <form method="get" action="{{ path('data_source_action', {operation: 'delete'}) }}">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">{{ 'Data Source Name'|trans }}</th>
+                        <th scope="col">{{ 'ID'|trans }}</th>
+                        <th scope="col">{{ 'Graphs'|trans }}</th>
+                        <th scope="col">{{ 'Poller Interval'|trans }}</th>
+                        <th scope="col">{{ 'Deletable'|trans }}</th>
+                        <th scope="col">{{ 'Active'|trans }}</th>
+                        <th scope="col">{{ 'Template Name'|trans }}</th>
+                        <th scope="col">{{ 'Select'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                        <tr>
+                            <td>
+                                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+                                <a href="{{ path('data_source_edit', {id: record.id}) }}">{{ record.name }}</a>
+                            </td>
+                            <td>{{ record.id }}</td>
+                            <td>
+                                {% if record.graphs > 0 %}
+                                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+                                    <a href="{{ path('graph_list', {local_graph_ids: record.graph_ids}) }}">{{ record.graphs }}</a>
+                                {% else %}
+                                    0
+                                {% endif %}
+                                /
+                                {% if record.aggregates > 0 %}
+                                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route. #}
+                                    <a href="{{ path('aggregate_graph_list') }}">{{ record.aggregates }}</a>
+                                {% else %}
+                                    0
+                                {% endif %}
+                            </td>
+                            <td>{{ record.poller_interval }}</td>
+                            <td>{{ (record.deletable ? 'Yes' : 'No')|trans }}</td>
+                            <td>{{ (record.active ? 'Yes' : 'No')|trans }}</td>
+                            <td>{{ record.template_name ?: ('None'|trans) }}</td>
+                            <td>
+                                <input type="checkbox" name="id[]" value="{{ record.id }}" aria-label="{{ 'Select %name%'|trans({'%name%': record.name}) }}">
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                <button type="submit" formaction="{{ path('data_source_action', {operation: 'delete'}) }}">{{ 'Delete'|trans }}</button>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                <button type="submit" formaction="{{ path('data_source_action', {operation: 'change-device'}) }}">{{ 'Change Device'|trans }}</button>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                <button type="submit" formaction="{{ path('data_source_action', {operation: 'reapply-names'}) }}">{{ 'Reapply Suggested Names'|trans }}</button>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                <button type="submit" formaction="{{ path('data_source_action', {operation: 'enable'}) }}">{{ 'Enable'|trans }}</button>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes. #}
+                <button type="submit" formaction="{{ path('data_source_action', {operation: 'disable'}) }}">{{ 'Disable'|trans }}</button>
+            </p>
+        </form>
+        {% set query = {
+            site_id: filters.site_id,
+            host_id: filters.host_id,
+            template_id: filters.template_id,
+            profile: filters.profile,
+            status: filters.status,
+            orphans: filters.orphans ? 1 : '',
+            rfilter: filters.rfilter,
+            rows: filters.rows,
+            sort_column: filters.sort_column,
+            sort_direction: filters.sort_direction,
+            page: filters.page
+        } %}
+        {{ lists.pagination('data_source_list', query, filters.page, filters.page > 1, hasNext, 'List pages', 'Page %page%', {'%page%': filters.page}, 'data_source') }}
+    {% endif %}
+</main>
+{% endblock %}

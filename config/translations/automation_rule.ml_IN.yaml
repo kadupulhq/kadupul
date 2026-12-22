@@ -1,81 +1,142 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-
-"Access denied.": "Access denied."
-"Actions": "പ്രവർത്തനങ്ങൾ"
-"Add criterion": "Add criterion"
-"Back to the rule criteria": "Back to the rule criteria"
-"Back to the rule settings": "Back to the rule settings"
-"Cancel": "റദ്ദാക്കുക"
-"Choose a Sorting Type.": "Choose a Sorting Type."
-"Click Continue to delete the following criterion of the rule.": "Click Continue to delete the following criterion of the rule."
-"Continue": "തുടരുക"
-"Create Graph Rule": "ഗ്രാഫ് സൃഷ്ടിക്കൽ നിയമം"
-"Criterion deleted.": "Criterion deleted."
-"Criterion moved.": "Criterion moved."
-"Criterion not found.": "Criterion not found."
-"Criterion saved.": "Criterion saved."
-"Delete": "ഇല്ലാതാക്കുക"
-"Delete criterion": "Delete criterion"
-"Delete outcome is uncertain. Reload the rule before retrying.": "Delete outcome is uncertain. Reload the rule before retrying."
-"Device Match Rule": "ഉപകരണ പൊരുത്ത നിയമം"
-"Device Selection Criteria": "ഉപകരണം തിരഞ്ഞെടുക്കാനുള്ള മാനദണ്ഡം"
-"Edit criterion": "Edit criterion"
-"Enter a value.": "Enter a value."
-"Enter at most %count% characters.": "Enter at most %count% characters."
-"Enter single-line text.": "Enter single-line text."
-"Field": "ഫീൽഡ്"
-"Field Name": "ഫീൽഡ് നാമം"
-"Graph Creation Criteria": "ഗ്രാഫ് സൃഷ്ടിക്കാനുള്ള മാനദണ്ഡം"
-"Invalid criteria order.": "Invalid criteria order."
-"Item": "ഇനം"
-"Item#%number%": "Item#%number%"
-"Logical operation to combine rules.": "നിയമങ്ങളെ സംയോജിപ്പിക്കാനുള്ള ലോജിക്കൽ ഓപ്പറേഷൻ."
-"Matching Pattern": "പൊരുത്തപ്പെടുത്തൽ പാറ്റേൺ"
-"Move Down": "താഴേക്ക് നീക്കുക"
-"Move Up": "മുകളിലേക്ക് നീക്കുക"
-"Move outcome is uncertain. Reload before retrying.": "Move outcome is uncertain. Reload before retrying."
-"No Device Selection Criteria": "ഉപകരണ തിരഞ്ഞെടുപ്പ് മാനദണ്ഡങ്ങളില്ല"
-"No Graph Creation Criteria": "ഗ്രാഫ് സൃഷ്ടിക്കൽ മാനദണ്ഡങ്ങളില്ല"
-"None": "ഒന്നുമില്ല"
-"Operation": "ഓപ്പറേഷൻ"
-"Operator": "ഓപ്പറേറ്റർ"
-"Operator.": "ഓപ്പറേറ്റർ."
-"Order": "ക്രമം"
-"Pattern": "പാറ്റേൺ"
-"Rule Item [edit rule item for %title%: %name%]": "Rule Item [edit rule item for %title%: %name%]"
-"Rule Item [new rule item for %title%: %name%]": "Rule Item [new rule item for %title%: %name%]"
-"Rule criteria": "Rule criteria"
-"Rule criteria [edit: %name%]": "Rule criteria [edit: %name%]"
-"Rule not found.": "നിയമം കണ്ടെത്തിയില്ല."
-"Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%": "Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%"
-"Save": "സേവ് ചെയ്യുക"
-"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
-"Sequence": "ക്രമം"
-"Show matching devices and graphs": "Show matching devices and graphs"
-"The Field Name that shall be used for this Rule Item.": "ഈ നിയമ ഇനത്തിന് ഉപയോഗിക്കേണ്ട ഫീൽഡ് നാമം."
-"The Pattern to be matched against.": "പൊരുത്തപ്പെടുത്തേണ്ട പാറ്റേൺ."
-"The criterion changed since you opened this form. Reload before saving.": "The criterion changed since you opened this form. Reload before saving."
-"The list has no room for another criterion.": "The list has no room for another criterion."
-"The order of the criteria changed since you opened this page. Reload before moving.": "The order of the criteria changed since you opened this page. Reload before moving."
-"Unable to load the rule. Reload before retrying.": "Unable to load the rule. Reload before retrying."
-"Unexpected fields were submitted.": "Unexpected fields were submitted."
-"Unknown: %field%": "Unknown: %field%"
-"begins with": "ഇതിൽ തുടങ്ങുന്നു"
-"contains": "അടങ്ങിയിരിക്കുന്നു"
-"does not begin with": "ഇതിൽ തുടങ്ങുന്നില്ല"
-"does not contain": "അടങ്ങിയിരിക്കുന്നില്ല"
-"does not end with": "ഇതിൽ അവസാനിക്കുന്നില്ല"
-"does not match regular expression": "റെഗുലർ എക്സ്പ്രഷനുമായി യോജിക്കുന്നില്ല"
-"ends with": "ഇതിൽ അവസാനിക്കുന്നു"
-"is empty": "ശൂന്യമാണ്"
-"is greater than": "കൂടുതലാണ്"
-"is greater than or equal": "കൂടുതലോ തുല്യമോ ആണ്"
-"is less than": "കുറവാണ്"
-"is less than or equal": "കുറവോ തുല്യമോ ആണ്"
-"is not empty": "ശൂന്യമല്ല"
-"is not equal to": "തുല്യമല്ല"
-"is not unknown": "അജ്ഞാതമല്ല"
-"is unknown": "അജ്ഞാതമാണ്"
-"matches": "യോജിക്കുന്നു"
-"matches regular expression": "റെഗുലർ എക്സ്പ്രഷനുമായി യോജിക്കുന്നു"
+'Access denied.': 'Access denied.'
+Actions: പ്രവർത്തനങ്ങൾ
+'Add criterion': 'Add criterion'
+'Alphabetic Ordering': 'അക്ഷരമാലാ ക്രമം'
+Any: ഏതെങ്കിലും
+'Back to the rule criteria': 'Back to the rule criteria'
+'Back to the rule settings': 'Back to the rule settings'
+Cancel: റദ്ദാക്കുക
+'Choose a Sorting Type.': 'Choose a Sorting Type.'
+'Click Continue to delete the following criterion of the rule.': 'Click Continue to delete the following criterion of the rule.'
+Continue: തുടരുക
+'Create Graph Rule': 'ഗ്രാഫ് സൃഷ്ടിക്കൽ നിയമം'
+'Create Tree Rule (Device)': 'ട്രീ സൃഷ്ടിക്കൽ നിയമം (ഉപകരണം)'
+'Create Tree Rule (Graph)': 'ട്രീ സൃഷ്ടിക്കൽ നിയമം (ഗ്രാഫ്)'
+'Created Trees': 'സൃഷ്ടിച്ച ട്രീകൾ'
+'Criterion deleted.': 'Criterion deleted.'
+'Criterion moved.': 'Criterion moved.'
+'Criterion not found.': 'Criterion not found.'
+'Criterion saved.': 'Criterion saved.'
+'Data Sources': 'ഡാറ്റ സോഴ്സുകൾ'
+Default: സ്ഥിരസ്ഥിതി
+Delete: ഇല്ലാതാക്കുക
+'Delete criterion': 'Delete criterion'
+'Delete outcome is uncertain. Reload the rule before retrying.': 'Delete outcome is uncertain. Reload the rule before retrying.'
+Description: വിവരണം
+Device: ഉപകരണം
+'Device Description': 'ഉപകരണ വിവരണം'
+'Device Match Rule': 'ഉപകരണ പൊരുത്ത നിയമം'
+'Device Selection Criteria': 'ഉപകരണം തിരഞ്ഞെടുക്കാനുള്ള മാനദണ്ഡം'
+'Device Status': 'ഉപകരണ നില'
+'Device Template': 'ഉപകരണ ടെംപ്ലേറ്റ്'
+'Device Template Name': 'ഉപകരണ ടെംപ്ലേറ്റ് പേര്'
+Disabled: പ്രവർത്തനരഹിതം
+Down: ഡൗൺ
+'Edit criterion': 'Edit criterion'
+'Eligible Objects': 'അർഹമായ ഒബ്ജക്റ്റുകൾ'
+Enabled: പ്രവർത്തനക്ഷമം
+'Enter a value.': 'Enter a value.'
+'Enter at most %count% characters.': 'Enter at most %count% characters.'
+'Enter single-line text.': 'Enter single-line text.'
+Exists: നിലവിലുണ്ട്
+Field: ഫീൽഡ്
+'Field Name': 'ഫീൽഡ് നാമം'
+'Fixed String': 'നിശ്ചിത സ്ട്രിംഗ്'
+Go: പോകൂ
+'Graph Creation Criteria': 'ഗ്രാഫ് സൃഷ്ടിക്കാനുള്ള മാനദണ്ഡം'
+'Graph ID': 'ഗ്രാഫ് ID'
+'Graph Match Rule': 'ഗ്രാഫ് പൊരുത്ത നിയമം'
+'Graph Template': 'ഗ്രാഫ് ടെംപ്ലേറ്റ്'
+'Graph Template Name': 'ഗ്രാഫ് ടെംപ്ലേറ്റ് പേര്'
+'Graph Title': 'ഗ്രാഫ് ശീർഷകം'
+Graphs: ഗ്രാഫുകൾ
+'Header Type': 'ഹെഡർ തരം'
+Hostname: ഹോസ്റ്റ്നാമം
+ID: ID
+'Inherit Parent Sorting': 'പാരന്റ് ക്രമീകരണം അനുകരിക്കുക'
+'Invalid Graph Rule selection.': 'അസാധുവായ ഗ്രാഫ് നിയമ തിരഞ്ഞെടുപ്പ്.'
+'Invalid Tree Rule selection.': 'അസാധുവായ ട്രീ നിയമ തിരഞ്ഞെടുപ്പ്.'
+'Invalid criteria order.': 'Invalid criteria order.'
+'Invalid list filters.': 'അസാധുവായ ലിസ്റ്റ് ഫിൽട്ടറുകൾ.'
+Item: ഇനം
+'Item#%number%': 'Item#%number%'
+'Logical operation to combine rules.': 'നിയമങ്ങളെ സംയോജിപ്പിക്കാനുള്ള ലോജിക്കൽ ഓപ്പറേഷൻ.'
+'Manual Ordering (No Sorting)': 'മാനുവൽ ക്രമീകരണം (ക്രമപ്പെടുത്തലില്ല)'
+'Matching Devices': 'പൊരുത്തപ്പെടുന്ന ഉപകരണങ്ങൾ'
+'Matching Objects': 'പൊരുത്തപ്പെടുന്ന ഒബ്ജക്റ്റുകൾ'
+'Matching Pattern': 'പൊരുത്തപ്പെടുത്തൽ പാറ്റേൺ'
+'Move Down': 'താഴേക്ക് നീക്കുക'
+'Move Up': 'മുകളിലേക്ക് നീക്കുക'
+'Move outcome is uncertain. Reload before retrying.': 'Move outcome is uncertain. Reload before retrying.'
+'Natural Ordering': 'സ്വാഭാവിക ക്രമം'
+Next: അടുത്തത്
+'No': ഇല്ല
+'No Device Selection Criteria': 'ഉപകരണ തിരഞ്ഞെടുപ്പ് മാനദണ്ഡങ്ങളില്ല'
+'No Graph Creation Criteria': 'ഗ്രാഫ് സൃഷ്ടിക്കൽ മാനദണ്ഡങ്ങളില്ല'
+'No Items Found': 'ഇനങ്ങളൊന്നും കണ്ടെത്തിയില്ല'
+'No Tree Creation Criteria': 'ട്രീ സൃഷ്ടിക്കൽ മാനദണ്ഡങ്ങളില്ല'
+None: ഒന്നുമില്ല
+'Not Up': 'അപ്പ് അല്ല'
+'Numeric Ordering': 'സംഖ്യാ ക്രമം'
+'Object Selection Criteria': 'ഒബ്ജക്റ്റ് തിരഞ്ഞെടുക്കാനുള്ള മാനദണ്ഡം'
+Operation: ഓപ്പറേഷൻ
+Operator: ഓപ്പറേറ്റർ
+Operator.: ഓപ്പറേറ്റർ.
+Order: ക്രമം
+Pattern: പാറ്റേൺ
+Previous: മുമ്പത്തെ
+'Propagate Changes': 'മാറ്റങ്ങൾ പ്രൊപ്പഗേറ്റ് ചെയ്യുക'
+Recovering: വീണ്ടെടുക്കുന്നു
+'Replacement Pattern': 'റീപ്ലേസ്മെന്റ് പാറ്റേൺ'
+'Resulting Branch': 'ഫലമായ ബ്രാഞ്ച്'
+Rows: വരികൾ
+'Rule Item [edit rule item for %title%: %name%]': 'Rule Item [edit rule item for %title%: %name%]'
+'Rule Item [new rule item for %title%: %name%]': 'Rule Item [new rule item for %title%: %name%]'
+'Rule criteria': 'Rule criteria'
+'Rule criteria [edit: %name%]': 'Rule criteria [edit: %name%]'
+'Rule not found.': 'നിയമം കണ്ടെത്തിയില്ല.'
+'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%': 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'
+Save: 'സേവ് ചെയ്യുക'
+'Save outcome is uncertain. Reload before retrying.': 'Save outcome is uncertain. Reload before retrying.'
+Search: തിരയുക
+Sequence: ക്രമം
+'Show matching devices and graphs': 'Show matching devices and graphs'
+'Sorting Type': 'സോർട്ടിങ് തരം'
+Status: സ്ഥിതി
+'The Field Name that shall be used for this Rule Item.': 'ഈ നിയമ ഇനത്തിന് ഉപയോഗിക്കേണ്ട ഫീൽഡ് നാമം.'
+'The Pattern to be matched against.': 'പൊരുത്തപ്പെടുത്തേണ്ട പാറ്റേൺ.'
+'The criterion changed since you opened this form. Reload before saving.': 'The criterion changed since you opened this form. Reload before saving.'
+'The list has no room for another criterion.': 'The list has no room for another criterion.'
+'The order of the criteria changed since you opened this page. Reload before moving.': 'The order of the criteria changed since you opened this page. Reload before moving.'
+'This Graph Rule form has expired. Open the rule again and use its current form.': 'ഈ ഗ്രാഫ് നിയമ ഫോമിന്റെ കാലാവധി കഴിഞ്ഞു. നിയമം വീണ്ടും തുറന്ന് അതിന്റെ നിലവിലെ ഫോം ഉപയോഗിക്കുക.'
+'This Tree Rule form has expired. Open the rule again and use its current form.': 'ഈ ട്രീ നിയമ ഫോമിന്റെ കാലാവധി കഴിഞ്ഞു. നിയമം വീണ്ടും തുറന്ന് അതിന്റെ നിലവിലെ ഫോം ഉപയോഗിക്കുക.'
+'Tree Creation Criteria': 'ട്രീ സൃഷ്ടിക്കാനുള്ള മാനദണ്ഡം'
+'Unable to load the rule. Reload before retrying.': 'Unable to load the rule. Reload before retrying.'
+'Unexpected fields were submitted.': 'Unexpected fields were submitted.'
+Unknown: അജ്ഞാതം
+'Unknown: %field%': 'Unknown: %field%'
+Up: അപ്
+'Yes': അതെ
+'begins with': 'ഇതിൽ തുടങ്ങുന്നു'
+contains: അടങ്ങിയിരിക്കുന്നു
+'does not begin with': 'ഇതിൽ തുടങ്ങുന്നില്ല'
+'does not contain': അടങ്ങിയിരിക്കുന്നില്ല
+'does not end with': 'ഇതിൽ അവസാനിക്കുന്നില്ല'
+'does not match regular expression': 'റെഗുലർ എക്സ്പ്രഷനുമായി യോജിക്കുന്നില്ല'
+'ends with': 'ഇതിൽ അവസാനിക്കുന്നു'
+'is empty': ശൂന്യമാണ്
+'is greater than': കൂടുതലാണ്
+'is greater than or equal': 'കൂടുതലോ തുല്യമോ ആണ്'
+'is less than': കുറവാണ്
+'is less than or equal': 'കുറവോ തുല്യമോ ആണ്'
+'is not empty': ശൂന്യമല്ല
+'is not equal to': തുല്യമല്ല
+'is not unknown': അജ്ഞാതമല്ല
+'is unknown': അജ്ഞാതമാണ്
+matches: യോജിക്കുന്നു
+'matches regular expression': 'റെഗുലർ എക്സ്പ്രഷനുമായി യോജിക്കുന്നു'
+'Select %name%': 'Select %name%'
+Select: Select
+'Select up to %count% rows at a time.': 'Select up to %count% rows at a time.'

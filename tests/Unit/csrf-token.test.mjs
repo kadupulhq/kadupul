@@ -24,7 +24,7 @@ const sameOrigin = ['graphs.php', '/kadupul/graphs.php', '?action=save', '//kadu
 const crossOrigin = ['https://other.example/', '//other.example/collect', 'https://kadupul.example:8443/kadupul/graphs.php',
   'http://kadupul.example/kadupul/graphs.php', 'https://kadupul.example.other.example/', 'javascript:alert(1)'];
 
-function environment({ base = page, submitter = true, csrfToken = undefined, meta = token, fetch = true } = {}) {
+function environment({ base = page, submitter = true, csrfToken = undefined, meta = token, fetch = true, frameOrigin = undefined } = {}) {
   const nodes = [];
   const listeners = [];
   const sent = [];
@@ -78,6 +78,10 @@ function environment({ base = page, submitter = true, csrfToken = undefined, met
     location: new URL(page), document, Node, Element, Document, HTMLFormElement, XMLHttpRequest, URL,
     Headers, Request, Object,
   };
+  if (frameOrigin !== undefined) {
+    window.location = new URL('about:srcdoc');
+    window.origin = frameOrigin;
+  }
   if (csrfToken !== undefined) window.csrfToken = csrfToken;
   if (submitter) window.SubmitEvent = class { get submitter() { return null; } };
   if (fetch) window.fetch = (input, init) => { fetched.push({ input, init }); return Promise.resolve(); };
@@ -159,6 +163,16 @@ test('relative targets resolve against the document base', () => {
   assert.equal(dom.xhr('POST', 'graphs.php'), undefined);
   assert.equal(dom.xhr('POST', '/kadupul/graphs.php'), undefined);
   assert.equal(dom.xhr('POST', page), token);
+});
+
+test('a srcdoc frame uses the origin it inherits; an opaque origin never matches', () => {
+  const frame = environment({ frameOrigin: 'https://kadupul.example' });
+  assert.deepEqual(frame.submit(frame.form({ action: 'graphs.php' })), [token]);
+  assert.deepEqual(frame.submit(frame.form({ action: 'https://evil.example/collect' })), []);
+  assert.equal(frame.xhr('POST', 'graphs.php'), token);
+  const opaque = environment({ frameOrigin: 'null' });
+  assert.deepEqual(opaque.submit(opaque.form({ action: 'graphs.php' })), []);
+  assert.deepEqual(opaque.submit(opaque.form({ action: 'data:text/html,x' })), []);
 });
 
 test('controls named action, method or getAttribute do not hide the real target', () => {

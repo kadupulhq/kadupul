@@ -264,6 +264,7 @@ final class ArchitectureTest extends TestCase
                 'src/Graphing/Infrastructure/Legacy/LegacySpikeRemover.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyTreeWriter.php',
                 'src/Graphing/Infrastructure/Symfony/BoostRunHandler.php',
+                'src/IdentityAccess/Infrastructure/Legacy/LegacyIdentityWorker.php',
                 'src/IdentityAccess/Infrastructure/Legacy/LegacyItemPermissions.php',
                 'src/IdentityAccess/Infrastructure/Legacy/LegacyUserCopier.php',
                 'config/services.yaml',
@@ -391,21 +392,6 @@ final class ArchitectureTest extends TestCase
             self::assertNotSame(T_GLOBAL, $token[0]);
             if ($token[0] === T_VARIABLE) {
                 self::assertNotContains($token[1], ['$GLOBALS', '$_GET', '$_POST', '$_REQUEST', '$_COOKIE', '$_SESSION', '$_SERVER', '$_FILES', '$_ENV']);
-            }
-        }
-    }
-
-    public function testPermissionFilterReceivesItsRowCatalogExplicitly(): void
-    {
-        $source = file_get_contents(dirname(__DIR__, 2) . '/src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php');
-        self::assertIsString($source);
-        foreach (token_get_all($source) as $token) {
-            if (!is_array($token)) {
-                continue;
-            }
-            self::assertNotSame(T_GLOBAL, $token[0]);
-            if ($token[0] === T_VARIABLE) {
-                self::assertNotContains($token[1], ['$GLOBALS', '$_GET', '$_POST', '$_REQUEST', '$_SESSION', '$_COOKIE', '$_SERVER', '$_FILES', '$_ENV']);
             }
         }
     }

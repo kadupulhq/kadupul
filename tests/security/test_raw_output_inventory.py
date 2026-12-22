@@ -72,6 +72,14 @@ class RawOutputInventoryTest(unittest.TestCase):
         self.assertFails(result, 'templates/page.html.twig raw-filter: 3 uses, baseline allows 2',
                          'templates/page.html.twig:2, templates/page.html.twig:3, templates/page.html.twig:4')
 
+    def test_a_frame_document_is_refused_outside_the_plugin_tab(self):
+        frame = '<iframe srcdoc="{{ html }}"></iframe>\n'
+        profile = 'templates/identity_access/account_profile.html.twig'
+        self.assertEqual(0, run({profile: frame}).returncode)
+        self.assertFails(run({profile: frame * 2}), profile + ' srcdoc: 2 uses, PLUGIN_FRAMES allows 1')
+        self.assertFails(run({'templates/device.html.twig': frame}), 'templates/device.html.twig srcdoc: 1 uses, PLUGIN_FRAMES allows 0')
+        self.assertFails(run({'src/Frame.php': "<?php\n$attributes = ['srcdoc' => $html];\n"}), 'src/Frame.php srcdoc')
+
     def test_new_file_and_each_kind_fail(self):
         cases = {
             'templates/new.html.twig': ('{% autoescape false %}{{ x }}{% endautoescape %}', 'autoescape-false'),
