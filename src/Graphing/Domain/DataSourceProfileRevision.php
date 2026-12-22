@@ -20,26 +20,11 @@ final class DataSourceProfileRevision
     public static function of(array $parent, array $functions, array $archives): string
     {
         return hash('sha256', json_encode([
-            self::int($parent['id'] ?? 0), self::string($parent['hash'] ?? ''), self::string($parent['name'] ?? ''), self::int($parent['step'] ?? 0), self::int($parent['heartbeat'] ?? 0),
+            StoredScalar::int($parent['id'] ?? 0), StoredScalar::string($parent['hash'] ?? ''), StoredScalar::string($parent['name'] ?? ''), StoredScalar::int($parent['step'] ?? 0), StoredScalar::int($parent['heartbeat'] ?? 0),
             // The column is a double; compare the value, not the driver's text.
-            self::float($parent['x_files_factor'] ?? 0.0), self::string($parent['default'] ?? ''),
+            StoredScalar::float($parent['x_files_factor'] ?? 0.0), StoredScalar::string($parent['default'] ?? ''),
             $functions,
             array_map(static fn(DataSourceProfileRra $archive): string => $archive->revision, $archives),
         ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION));
-    }
-
-    private static function int(mixed $value): int
-    {
-        return is_int($value) || is_float($value) || is_string($value) || is_bool($value) ? (int) $value : 0;
-    }
-
-    private static function float(mixed $value): float
-    {
-        return is_float($value) || is_int($value) || is_string($value) || is_bool($value) ? (float) $value : 0.0;
-    }
-
-    private static function string(mixed $value): string
-    {
-        return is_string($value) || is_int($value) || is_float($value) || is_bool($value) ? (string) $value : '';
     }
 }

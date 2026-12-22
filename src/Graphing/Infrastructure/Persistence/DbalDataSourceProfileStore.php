@@ -19,6 +19,7 @@ use Kadupul\Graphing\Domain\DataSourceProfileFilters;
 use Kadupul\Graphing\Domain\DataSourceProfilePage;
 use Kadupul\Graphing\Domain\DataSourceProfileRevision;
 use Kadupul\Graphing\Domain\DataSourceProfileRra;
+use Kadupul\Graphing\Domain\StoredScalar;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Infrastructure\Persistence\AuditedPrimaryWrite;
@@ -86,14 +87,14 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
         }
         $from .= $where === [] ? '' : ' WHERE ' . implode(' AND ', $where);
         $sort = ['name' => 'p.name', 'step' => 'p.step', 'heartbeat' => 'p.heartbeat', 'data_sources' => 'data_sources', 'templates' => 'templates'][$filters->sortColumn];
-        $total = self::int($this->database->fetchOne('SELECT COUNT(*)' . $from, $params));
+        $total = StoredScalar::int($this->database->fetchOne('SELECT COUNT(*)' . $from, $params));
         $rows = $this->database->fetchAllAssociative(
             'SELECT ' . self::COLUMNS . ', COALESCE(u.data_sources, 0) AS data_sources, COALESCE(u.templates, 0) AS templates'
                 . $from . ' ORDER BY ' . $sort . ' ' . $filters->sortDirection . ', p.id ASC LIMIT ? OFFSET ?',
             [...$params, $filters->rows, ($filters->page - 1) * $filters->rows],
             [...array_fill(0, count($params), ParameterType::STRING), ParameterType::INTEGER, ParameterType::INTEGER],
         );
-        return new DataSourceProfilePage(array_map(fn(array $row): DataSourceProfile => $this->hydrate($row, self::int($row['data_sources'] ?? 0), self::int($row['templates'] ?? 0)), $rows), $total, $filters);
+        return new DataSourceProfilePage(array_map(fn(array $row): DataSourceProfile => $this->hydrate($row, StoredScalar::int($row['data_sources'] ?? 0), StoredScalar::int($row['templates'] ?? 0)), $rows), $total, $filters);
     }
 
     public function find(int $id): ?DataSourceProfile
@@ -109,11 +110,11 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
         $marks = implode(',', array_fill(0, count($ids), '?'));
         $usage = [];
         foreach ($this->database->fetchAllAssociative(sprintf(self::USAGE, " WHERE data_source_profile_id IN ($marks)"), $ids) as $row) {
-            $usage[self::int($row['data_source_profile_id'] ?? 0)] = [self::int($row['data_sources'] ?? 0), self::int($row['templates'] ?? 0)];
+            $usage[StoredScalar::int($row['data_source_profile_id'] ?? 0)] = [StoredScalar::int($row['data_sources'] ?? 0), StoredScalar::int($row['templates'] ?? 0)];
         }
         $profiles = [];
         foreach ($this->database->fetchAllAssociative('SELECT ' . self::COLUMNS . " FROM data_source_profiles p WHERE p.id IN ($marks) ORDER BY p.id", $ids) as $parent) {
-            $id = self::int($parent['id'] ?? 0);
+            $id = StoredScalar::int($parent['id'] ?? 0);
             $profiles[$id] = $this->hydrate($parent, $usage[$id][0] ?? 0, $usage[$id][1] ?? 0, $this->functions($id, ''), $this->archives($id, ''));
         }
         return $profiles;
@@ -147,9 +148,9 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
                 return ['id' => $created, 'retune' => false];
             }
             [$parent, $stored] = $this->lockProfile($id, $revision);
-            $parentStep = self::int($parent['step'] ?? 0);
-            $parentHeartbeat = self::int($parent['heartbeat'] ?? 0);
-            $parentFactor = self::float($parent['x_files_factor'] ?? 0.0);
+            $parentStep = StoredScalar::int($parent['step'] ?? 0);
+            $parentHeartbeat = StoredScalar::int($parent['heartbeat'] ?? 0);
+            $parentFactor = StoredScalar::float($parent['x_files_factor'] ?? 0.0);
             // Stored values that are not on the legacy lists stay valid; only new choices are limited to them.
             if ($step !== null && $step !== $parentStep && !in_array($step, DataSourceProfile::SAMPLING_INTERVALS, true)) {
                 throw new \InvalidArgumentException('Choose a listed polling interval and heartbeat.');
@@ -167,7 +168,7 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
             if ($makeDefault) {
                 $this->database->executeStatement("UPDATE data_source_profiles SET `default` = '' WHERE id <> ?", [$id]);
             }
-            $hash = self::string($parent['hash'] ?? '');
+            $hash = StoredScalar::string($parent['hash'] ?? '');
             $changes = [
                 // Keep a valid hash so templates and exports still match; replace a damaged one, as get_hash_data_source_profile() does.
                 'hash' => strlen($hash) === 32 && ctype_xdigit($hash) ? $hash : bin2hex(random_bytes(16)),
@@ -217,7 +218,7 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
         return $this->writes->run($actorId, $archiveId === null ? 'rra.create' : 'rra.edit', (string) $profileId, function () use ($profileId, $archiveId, $name, $levelSeconds, $rows, $timespan, $revision): int {
             $parent = $this->lockParent($profileId);
             $readOnly = $this->localSources($profileId) > 0;
-            $steps = $levelSeconds === null ? null : DataSourceProfileRra::stepsFor($levelSeconds, self::int($parent['step'] ?? 0));
+            $steps = $levelSeconds === null ? null : DataSourceProfileRra::stepsFor($levelSeconds, StoredScalar::int($parent['step'] ?? 0));
             if ($archiveId === null) {
                 if ($readOnly) {
                     throw new \InvalidArgumentException(DataSourceProfileStore::READ_ONLY);
@@ -265,10 +266,10 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
                 // The copy is never the default; its hash is new, as get_hash_data_source_profile(0) made it.
                 $this->database->insert('data_source_profiles', [
                     'hash' => bin2hex(random_bytes(16)),
-                    'name' => DataSourceProfile::duplicateName($titleFormat, self::string($parent['name'] ?? '')),
-                    'step' => self::int($parent['step'] ?? 0),
-                    'heartbeat' => self::int($parent['heartbeat'] ?? 0),
-                    'x_files_factor' => self::float($parent['x_files_factor'] ?? 0.0),
+                    'name' => DataSourceProfile::duplicateName($titleFormat, StoredScalar::string($parent['name'] ?? '')),
+                    'step' => StoredScalar::int($parent['step'] ?? 0),
+                    'heartbeat' => StoredScalar::int($parent['heartbeat'] ?? 0),
+                    'x_files_factor' => StoredScalar::float($parent['x_files_factor'] ?? 0.0),
                     '`default`' => '',
                 ]);
                 $copy = (int) $this->database->lastInsertId();
@@ -355,13 +356,13 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
      */
     private function localSources(int $id): int
     {
-        return self::int($this->database->fetchOne('SELECT COUNT(*) FROM data_template_data WHERE data_source_profile_id = ? AND local_data_id > 0', [$id]));
+        return StoredScalar::int($this->database->fetchOne('SELECT COUNT(*) FROM data_template_data WHERE data_source_profile_id = ? AND local_data_id > 0', [$id]));
     }
 
     /** @return list<int> */
     private function functions(int $id, string $lock): array
     {
-        return array_map(self::int(...), $this->database->fetchFirstColumn('SELECT consolidation_function_id FROM data_source_profiles_cf WHERE data_source_profile_id = ? ORDER BY consolidation_function_id' . $lock, [$id]));
+        return array_map(StoredScalar::int(...), $this->database->fetchFirstColumn('SELECT consolidation_function_id FROM data_source_profiles_cf WHERE data_source_profile_id = ? ORDER BY consolidation_function_id' . $lock, [$id]));
     }
 
     /** @return list<DataSourceProfileRra> in the legacy steps order */
@@ -373,7 +374,7 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
     /** @param array<string, mixed> $row */
     private static function archive(array $row): DataSourceProfileRra
     {
-        return new DataSourceProfileRra(self::int($row['id'] ?? 0), self::int($row['data_source_profile_id'] ?? 0), self::string($row['name'] ?? ''), self::int($row['steps'] ?? 0), self::int($row['rows'] ?? 0), self::int($row['timespan'] ?? 0));
+        return new DataSourceProfileRra(StoredScalar::int($row['id'] ?? 0), StoredScalar::int($row['data_source_profile_id'] ?? 0), StoredScalar::string($row['name'] ?? ''), StoredScalar::int($row['steps'] ?? 0), StoredScalar::int($row['rows'] ?? 0), StoredScalar::int($row['timespan'] ?? 0));
     }
 
     /**
@@ -384,11 +385,11 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
     private function hydrate(array $row, int $dataSources, int $templates, array $functions = [], ?array $archives = null): DataSourceProfile
     {
         return new DataSourceProfile(
-            self::int($row['id'] ?? 0),
-            self::string($row['name'] ?? ''),
-            self::int($row['step'] ?? 0),
-            self::int($row['heartbeat'] ?? 0),
-            self::float($row['x_files_factor'] ?? 0.0),
+            StoredScalar::int($row['id'] ?? 0),
+            StoredScalar::string($row['name'] ?? ''),
+            StoredScalar::int($row['step'] ?? 0),
+            StoredScalar::int($row['heartbeat'] ?? 0),
+            StoredScalar::float($row['x_files_factor'] ?? 0.0),
             ($row['default'] ?? '') === 'on',
             $dataSources,
             $templates,
@@ -445,7 +446,7 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
             $triggerName = is_string($row['TRIGGER_NAME'] ?? null) ? $row['TRIGGER_NAME'] : '';
             $definition = $definitions[$triggerName] ?? null;
             if ($definition === null || ($row['EVENT_OBJECT_TABLE'] ?? '') !== $definition['table'] || ($row['ACTION_TIMING'] ?? '') !== $definition['timing']
-                || ($row['EVENT_MANIPULATION'] ?? '') !== $definition['event'] || $normalize(self::string($row['ACTION_STATEMENT'] ?? '')) !== $normalize($definition['body'])) {
+                || ($row['EVENT_MANIPULATION'] ?? '') !== $definition['event'] || $normalize(StoredScalar::string($row['ACTION_STATEMENT'] ?? '')) !== $normalize($definition['body'])) {
                 throw new \RuntimeException('Data Source Profile reference guards are modified. Run the database upgrade before changing profiles.');
             }
             $found[$triggerName] = true;
@@ -458,20 +459,5 @@ final readonly class DbalDataSourceProfileStore implements DataSourceProfileStor
     private function forUpdate(): string
     {
         return $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' FOR UPDATE' : '';
-    }
-
-    private static function int(mixed $value): int
-    {
-        return is_int($value) || is_float($value) || is_string($value) || is_bool($value) ? (int) $value : 0;
-    }
-
-    private static function float(mixed $value): float
-    {
-        return is_float($value) || is_int($value) || is_string($value) || is_bool($value) ? (float) $value : 0.0;
-    }
-
-    private static function string(mixed $value): string
-    {
-        return is_string($value) || is_int($value) || is_float($value) || is_bool($value) ? (string) $value : '';
     }
 }
