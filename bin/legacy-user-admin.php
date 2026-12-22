@@ -25,7 +25,6 @@ require_once __DIR__ . '/worker-identity.php';
 
 $command = \Kadupul\LegacyWorker\read_identity_command(USER_ADMIN_MARKER, ['find', 'save_general', 'save_realms', 'save_settings', 'update_policy', 'change_permissions', 'select', 'apply']);
 $useMain = \Kadupul\LegacyWorker\uses_main_database($command);
-define('KADUPUL_USER_ADMIN_LIBRARY_ONLY', true);
 
 \Kadupul\LegacyWorker\forward_browser_request($command);
 
@@ -233,7 +232,7 @@ try {
         }
 
         $authRealms = kadupul_user_admin_auth_realms();
-        $submittedRealm = is_numeric($data['realm'] ?? null) ? (int) $data['realm'] : 0;
+        $submittedRealm = is_numeric($data['realm'] ?? null) ? (int) $data['realm'] : $oldRealm;
         if (!isset($authRealms[$submittedRealm])) {
             throw new UserAdminRejected('Select a valid Authentication Realm.', 'realm');
         }
@@ -330,7 +329,7 @@ try {
             $save['failed_attempts'] = 0;
         }
 
-        $save = api_plugin_hook_function('user_admin_setup_sql_save', $save);
+        $save = \Kadupul\LegacyWorker\plugin_changed_row('user_admin_setup_sql_save', $save) ?? throw new UserAdminRejected('Invalid User submission.');
         $savedId = (int) sql_save($save, 'user_auth');
         if ($savedId < 1) {
             throw new RuntimeException('Failed to persist user account.');

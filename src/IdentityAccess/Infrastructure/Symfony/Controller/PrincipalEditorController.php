@@ -42,9 +42,10 @@ abstract readonly class PrincipalEditorController
 
     /**
      * @param array<mixed> $post
+     * @param array<string, bool|int|string> $stored the General form as stored, for a field that the browser does not submit
      * @return array<string, bool|int|string> the General form as submitted, which a refused save shows again
      */
-    abstract protected function submittedValues(array $post): array;
+    abstract protected function submittedValues(array $post, array $stored): array;
 
     /**
      * Submitted values that are saved but never sent back to the browser.
@@ -100,7 +101,7 @@ abstract readonly class PrincipalEditorController
             if (!SubmittedValue::areScalar($post, $this->scalarFields())) {
                 return $this->responses->text($kind, $kind->message('invalid_submission'), 400);
             }
-            $formValues = $this->submittedValues($post);
+            $formValues = $this->submittedValues($post, $formValues);
 
             if (!$this->responses->hasValidToken($kind->id($id === 0 ? 'create' : 'edit'), $post['_token'] ?? null)) {
                 $errorMessage = $this->responses->translate($kind, 'The form token is invalid. Reload the page and try again.');

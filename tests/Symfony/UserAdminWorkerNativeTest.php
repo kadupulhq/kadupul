@@ -421,4 +421,44 @@ final class UserAdminWorkerNativeTest extends TestCase
         self::assertSame('ok', $this->ask('find', ['id' => 42])['status']);
         self::assertSame($before, $this->state());
     }
+
+    /** A plugin refuses a save by raising an error field, as the old page allowed. */
+    public function testAPluginCanRefuseASave(): void
+    {
+        $this->setting('identityprobe_refuses', 'on');
+        $before = $this->state();
+        self::assertSame('rejected', $this->save(42, ['full_name' => 'Alice Renamed'])['status']);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testARefusedMembershipChangeIsNotReportedAsDone(): void
+    {
+        $before = $this->state();
+        self::assertSame('failed', $this->change('change_permissions', 42, ['perm_kind' => 'groups', 'operation' => 'add', 'item_ids' => [6, 999]])['status']);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testAnAccountSavedWithoutARealmKeepsTheStoredOne(): void
+    {
+        $this->db->exec('UPDATE user_auth SET realm = 3 WHERE id IN (42, 43)');
+        $data = ['username' => 'alice', 'password' => self::STRONG, 'password_confirm' => self::STRONG, 'enabled' => true, 'password_change' => true, 'login_opts' => 1];
+        self::assertSame('ok', $this->change('save_general', 42, ['data' => $data])['status']);
+        self::assertSame('3', $this->record(42)['realm']);
+        $answer = $this->change('save_general', 42, ['data' => ['username' => 'bob'] + $data]);
+        self::assertSame(['rejected', 'username'], [$answer['status'], $answer['field']]);
+    }
+
+    /** The fonts of a user or group stay editable; the old form drew them with the font method. */
+    public function testFontNamesAreOffered(): void
+    {
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('font_method', '0')");
+        $names = [];
+        foreach ($this->ask('find', ['id' => 42, 'tab' => 'settings'])['setting_sections'] as $section) {
+            $names = [...$names, ...array_column($section['fields'], 'name')];
+        }
+        self::assertSame(['title_font', 'legend_font', 'axis_font', 'unit_font'], array_values(array_intersect($names, ['title_font', 'legend_font', 'axis_font', 'unit_font'])));
+        self::assertSame('ok', $this->change('save_settings', 42, ['settings' => ['title_font' => '', 'title_size' => '10']])['status']);
+        $refused = $this->change('save_settings', 42, ['settings' => ['title_font' => "bad\\font'name"]]);
+        self::assertSame('rejected', $refused['status']);
+    }
 }

@@ -25,7 +25,6 @@ require_once __DIR__ . '/worker-identity.php';
 
 $command = \Kadupul\LegacyWorker\read_identity_command(USER_GROUP_MARKER, ['find', 'save_general', 'save_realms', 'save_settings', 'update_policy', 'change_permissions', 'select', 'apply']);
 $useMain = \Kadupul\LegacyWorker\uses_main_database($command);
-define('KADUPUL_USER_GROUP_ADMIN_LIBRARY_ONLY', true);
 
 $no_http_headers = true;
 ob_start();
@@ -209,7 +208,7 @@ try {
             'show_preview' => $showPreview,
             'login_opts' => $loginOpts,
         ];
-        $save = api_plugin_hook_function('user_group_admin_setup_sql_save', $save);
+        $save = \Kadupul\LegacyWorker\plugin_changed_row('user_group_admin_setup_sql_save', $save) ?? throw new UserGroupRejected('Invalid User Group submission.');
         $savedId = (int) sql_save($save, 'user_auth_group');
         if ($savedId < 1) {
             throw new RuntimeException('Failed to persist User Group.');
@@ -245,6 +244,8 @@ try {
 
         $settings_user = $GLOBALS['settings_user'] ?? null;
         $submitted = is_array($payload['settings'] ?? null) ? $payload['settings'] : [];
+        // Every value is checked before the first is stored.
+        $writes = [];
         if (is_array($settings_user ?? null)) {
             foreach ($settings_user as $tabFields) {
                 if (!is_array($tabFields)) {
@@ -263,12 +264,7 @@ try {
                             if (!is_string($subName) || $subName === 'auth_credential_generation' || !is_array($subDef)) {
                                 continue;
                             }
-                            $subVal = ($submitted[$subName] ?? '') === 'on' ? 'on' : '';
-                            user_group_execute_child(
-                                $id,
-                                'REPLACE INTO settings_user_group (group_id, name, value) VALUES (?, ?, ?)',
-                                [$id, $subName, $subVal],
-                            );
+                            $writes[$subName] = ($submitted[$subName] ?? '') === 'on' ? 'on' : '';
                         }
                         continue;
                     }
@@ -282,13 +278,16 @@ try {
                     } else {
                         continue;
                     }
-                    user_group_execute_child(
-                        $id,
-                        'REPLACE INTO settings_user_group (group_id, name, value) VALUES (?, ?, ?)',
-                        [$id, $fName, $val],
-                    );
+                    $writes[$fName] = $val;
                 }
             }
+        }
+        foreach ($writes as $name => $value) {
+            user_group_execute_child(
+                $id,
+                'REPLACE INTO settings_user_group (group_id, name, value) VALUES (?, ?, ?)',
+                [$id, $name, $value],
+            );
         }
         reset_group_perms($id);
         $status = 'ok';

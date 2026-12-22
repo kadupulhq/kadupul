@@ -251,8 +251,37 @@ function realm_sections(bool $group, int $id): array
     if ($others !== []) {
         $sections[] = ['title' => __('Other Realms'), 'items' => $others];
     }
+    $links = external_link_realms($selected);
+    if ($links !== []) {
+        $sections[] = ['title' => __('External Link Permissions'), 'items' => $links];
+    }
 
     return $sections;
+}
+
+/**
+ * Every external link has a realm of its own, 10000 above its id. Saving the
+ * realms of a user or group replaces all of them, so each link has to be offered.
+ *
+ * @param array<int|string, mixed> $selected by realm that the user or group holds
+ * @return list<array{id: int, label: string, checked: bool}>
+ */
+function external_link_realms(array $selected): array
+{
+    $places = ['CONSOLE' => __('Console'), 'TAB' => __('Top Tab'), 'FRONT' => __('Bottom Console'), 'FRONTTOP' => __('Top Console')];
+    $items = [];
+    foreach (db_fetch_assoc('SELECT id, title, style, extendedstyle FROM external_links ORDER BY sortorder') as $link) {
+        $realm = (int) $link['id'] + 10000;
+        $title = (string) $link['title'];
+        if ($link['style'] === 'CONSOLE') {
+            $title = ((string) $link['extendedstyle'] === '' ? __('External Links') : $link['extendedstyle']) . '/' . $title;
+        } else {
+            $title = ucfirst($title);
+        }
+        $items[] = ['id' => $realm, 'label' => ($places[$link['style']] ?? $link['style']) . ': ' . $title, 'checked' => isset($selected[$realm])];
+    }
+
+    return $items;
 }
 
 /**
@@ -413,7 +442,26 @@ function change_associations(bool $group, int $id, string $flag, string $operati
         }
     }
     $_REQUEST = $_POST;
+    // It undoes a refused change and reports it only as message 2.
+    unset($_SESSION['sess_messages'][2]);
     PermissionAssociations::apply($group, array_keys($_POST));
+    if (isset($_SESSION['sess_messages'][2])) {
+        throw new \RuntimeException('Permission change could not be persisted.');
+    }
+}
+
+/**
+ * Lets plugins change the row about to be saved, or refuse it by raising an error field.
+ *
+ * @param array<string, mixed> $save
+ * @return array<string, mixed>|null null when a plugin refused
+ */
+function plugin_changed_row(string $hook, array $save): ?array
+{
+    unset($_SESSION['sess_error_fields']);
+    $save = api_plugin_hook_function($hook, $save);
+
+    return is_error_message() ? null : $save;
 }
 
 /** @return array<string, string> an account's own settings, without its session binding */
@@ -439,7 +487,7 @@ function principal_setting_sections(array $stored): array
 {
     return setting_sections($GLOBALS['settings_user'] ?? null, static function (string $name, string $method, array $field) use ($stored): ?array {
         $control = setting_control($method, $field, $stored);
-        if ($method === 'textbox_password' || ($control === null && $method !== 'textbox')) {
+        if ($method === 'textbox_password' || ($control === null && !in_array($method, ['textbox', 'font'], true))) {
             return null;
         }
         $control ??= ['kind' => 'text', 'choices' => [], 'items' => []];

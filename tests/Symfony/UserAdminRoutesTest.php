@@ -34,6 +34,7 @@ final class UserAdminRoutesTest extends TestCase
     private bool $directRealm1 = true;
     private bool $groupOnlyRealm1 = false;
     private bool $conflict = false;
+    private int $storedRealm = 0;
     private ?string $preferredLocale = null;
     /** @var list<array{int, int, array<string, mixed>, ?string}> */
     private array $savedGeneral = [];
@@ -97,7 +98,7 @@ final class UserAdminRoutesTest extends TestCase
                 'username' => $id === 0 ? '' : 'operator_<bob>',
                 'full_name' => $id === 0 ? '' : 'Bob <Ops>',
                 'email_address' => 'bob@example.test',
-                'realm' => 0,
+                'realm' => $this->storedRealm,
                 'enabled' => true,
                 'locked' => false,
                 'has_password' => $id > 0,
@@ -248,6 +249,17 @@ final class UserAdminRoutesTest extends TestCase
         ]);
         self::assertSame(303, $saved->getStatusCode());
         self::assertSame('/administration/users/7/edit?tab=general&saved=1', $saved->headers->get('Location'));
+
+        // A save without the realm field keeps the stored realm.
+        $this->storedRealm = 3;
+        self::assertSame(303, $this->request('POST', '/administration/users/7/edit', [
+            '_token' => $token,
+            'revision' => self::REVISION,
+            'username' => 'operator_bob',
+            'login_opts' => '1',
+        ])->getStatusCode());
+        self::assertSame([0, 3], array_column(array_column($this->savedGeneral, 2), 'realm'));
+        $this->storedRealm = 0;
 
         // Stale revision returns 409.
         $this->conflict = true;

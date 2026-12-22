@@ -211,6 +211,20 @@ trait IdentityWorkerCandidate
         }
     }
 
+    /** A link the page does not offer would lose its grant with the next save of the realms. */
+    public function testExternalLinksAreOfferedAndKeepTheirGrants(): void
+    {
+        [$id, $table, $owner] = self::TABLE === 'user_auth' ? [42, 'user_auth_realm', 'user_id'] : [5, 'user_auth_group_realm', 'group_id'];
+        $this->db->exec("INSERT INTO external_links (id, sortorder, contentfile, title, style, extendedstyle) VALUES (1, 2, 'a', 'one & link', 'CONSOLE', ''), (2, 1, 'b', 'two', 'TAB', '');
+            INSERT INTO $table ($owner, realm_id) VALUES ($id, 10002)");
+        $items = array_merge(...array_column($this->permissionTab($id, 'realms')['realm_sections'], 'items'));
+        $links = array_values(array_filter($items, static fn(array $item): bool => $item['id'] > 10000));
+        self::assertSame([['id' => 10002, 'label' => 'Top Tab: Two', 'checked' => true], ['id' => 10001, 'label' => 'Console: External Links/one & link', 'checked' => false]], $links);
+        $checked = array_values(array_unique(array_column(array_filter($items, static fn(array $item): bool => $item['checked']), 'id')));
+        self::assertSame('ok', $this->change('save_realms', $id, ['realm_ids' => $checked])['status']);
+        self::assertContains('10002', $this->column("SELECT realm_id FROM $table WHERE $owner = $id"));
+    }
+
     public function testAnUnknownPermissionTypeOrPolicyIsRefused(): void
     {
         $id = self::TABLE === 'user_auth' ? 42 : 5;
