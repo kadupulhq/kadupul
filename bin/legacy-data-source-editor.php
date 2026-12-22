@@ -1101,6 +1101,20 @@ try {
             $status = 'ok';
             $result = ['applied' => count($ids)];
         }
+        // The old bulk action told the SNMP agent and plugins what it had done, under its
+        // action codes. The change is committed: a listener that fails must not report it
+        // as failed, because a retry would find other revisions or no data source at all.
+        $actionCode = ['delete' => '1', 'change-device' => '3', 'enable' => '6', 'disable' => '7', 'reapply-names' => '8'][$operation];
+        foreach ([
+            'SNMP agent' => static fn() => snmpagent_data_source_action_bottom([$actionCode, $ids]),
+            'plugin' => static fn() => api_plugin_hook_function('data_source_action_bottom', [$actionCode, $ids]),
+        ] as $listener => $notify) {
+            try {
+                $notify();
+            } catch (Throwable $error) {
+                cacti_log('WARNING: The ' . $listener . ' listener failed after a Data Source action was saved (' . $error::class . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'DATASOURCE');
+            }
+        }
     }
 } catch (Throwable $error) {
     \Kadupul\LegacyWorker\roll_back($db);

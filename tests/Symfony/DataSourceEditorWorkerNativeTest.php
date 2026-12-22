@@ -545,6 +545,31 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
         self::assertSame($before, $this->state());
     }
 
+    public function testPluginsAndTheSnmpAgentLearnOfEachBulkActionOnceItIsSaved(): void
+    {
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('enable_snmp_agent', 'on');
+            INSERT INTO snmpagent_cache (oid, name, mib, value) VALUES ('.1', 'cactiStatsTotalsDataSources', 'CACTI-MIB', '6')");
+        $expected = [];
+        // The codes are those of the old page's action menu.
+        foreach (['disable' => '7', 'enable' => '6', 'change-device' => '3', 'reapply-names' => '8', 'delete' => '1'] as $operation => $code) {
+            $this->apply($operation, $this->revisions([41, 40]), ['host_id' => 12, 'delete_type' => 1]);
+            $expected[] = ['code' => $code, 'sources' => '41,40'];
+            self::assertEqualsCanonicalizing($expected, $this->state()['probe_hooks'], $operation);
+        }
+        self::assertSame('4', $this->row('SELECT value FROM snmpagent_cache')['value']);
+    }
+
+    public function testAFailingPluginDoesNotReportASavedActionAsFailed(): void
+    {
+        // The probe plugin's own statement now fails, after the change is committed.
+        $this->db->exec('DROP TABLE probe_hooks');
+        self::assertSame(['applied' => 1], $this->apply('disable', $this->revisions([41])));
+        self::assertSame('', $this->row('SELECT active FROM data_template_data WHERE local_data_id = 41')['active']);
+        self::assertSame(['applied' => 1], $this->apply('delete', $this->revisions([41]), ['delete_type' => 1]));
+        self::assertSame([], $this->column('SELECT id FROM data_local WHERE id = 41'));
+        self::assertSame(2, substr_count((string) file_get_contents(self::$candidate . '/log/cacti.log'), 'The plugin listener failed after a Data Source action was saved'));
+    }
+
     public function testTheWorkerServesOnlyItsOwnActorsAndCommands(): void
     {
         $before = $this->state();
