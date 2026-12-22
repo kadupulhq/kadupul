@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+require_once __DIR__ . '/IdentityWorkerCandidate.php';
+
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;
