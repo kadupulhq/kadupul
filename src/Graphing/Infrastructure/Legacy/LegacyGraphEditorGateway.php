@@ -69,13 +69,37 @@ final readonly class LegacyGraphEditorGateway implements GraphEditorGateway
     #[\Override]
     public function saveItem(int $actorId, int $graphId, int $itemId, array $itemPayload, string $revision): int
     {
-        return $this->worker->change($itemId === 0 ? 'graph.item_create' : 'graph.item_save', [$graphId . ':' . $itemId], $actorId, 'save_item', $graphId, ['item_id' => $itemId, 'item' => $itemPayload, 'revision' => $revision], 30.0, static function (array $result): int {
-            if (!is_int($result['item_id'] ?? null) || $result['item_id'] < 1) {
+        $saved = $this->worker->change($itemId === 0 ? 'graph.item_create' : 'graph.item_save', [$graphId . ':' . $itemId], $actorId, 'save_item', $graphId, ['item_id' => $itemId, 'item' => $itemPayload, 'revision' => $revision], 30.0, static function (array $result) use ($graphId): array {
+            $ids = $result['item_ids'] ?? null;
+            if (!is_array($ids) || $ids === [] || !array_is_list($ids)) {
                 throw new \RuntimeException('Graph item save outcome could not be verified.');
             }
+            foreach ($ids as $id) {
+                if (!is_int($id) || $id < 1) {
+                    throw new \RuntimeException('Graph item save outcome could not be verified.');
+                }
+            }
 
-            return $result['item_id'];
-        }, $itemId === 0 ? static fn(int $made): array => [$graphId . ':' . $made] : null);
+            return ['graph_id' => $graphId, 'item_ids' => $ids];
+        }, $itemId === 0 ? self::createdItems(...) : null);
+
+        return $saved['item_ids'][count($saved['item_ids']) - 1];
+    }
+
+    /**
+     * The items a create made, of which a legend has several, as audit targets.
+     *
+     * @param array{graph_id: int, item_ids: list<int>} $saved
+     * @return list<string>
+     */
+    private static function createdItems(array $saved): array
+    {
+        $targets = [];
+        foreach ($saved['item_ids'] as $id) {
+            $targets[] = $saved['graph_id'] . ':' . $id;
+        }
+
+        return $targets;
     }
 
     #[\Override]

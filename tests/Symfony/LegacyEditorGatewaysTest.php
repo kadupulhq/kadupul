@@ -41,6 +41,7 @@ use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -94,7 +95,7 @@ final class LegacyEditorGatewaysTest extends TestCase
         yield 'data source enable' => [LegacyDataSourceEditorGateway::class, 'toggleActive', [1, 7, true, $revision], [], 'toggle', 7, 'data_source.enable', 'graphing.data_source', '7'];
         yield 'data source disable' => [LegacyDataSourceEditorGateway::class, 'toggleActive', [1, 7, false, $revision], [], 'toggle', 7, 'data_source.disable', 'graphing.data_source', '7'];
         yield 'data source action' => [LegacyDataSourceEditorGateway::class, 'apply', [1, 'delete', [7 => $revision]], [], 'apply', 0, 'data_source.delete', 'graphing.data_source', '7'];
-        yield 'graph item save' => [LegacyGraphEditorGateway::class, 'saveItem', [1, 7, 3, [], $revision], ['item_id' => 3], 'save_item', 7, 'graph.item_save', 'graphing.graph', '7:3'];
+        yield 'graph item save' => [LegacyGraphEditorGateway::class, 'saveItem', [1, 7, 3, [], $revision], ['item_ids' => [3]], 'save_item', 7, 'graph.item_save', 'graphing.graph', '7:3'];
         yield 'graph item move' => [LegacyGraphEditorGateway::class, 'moveItem', [1, 7, 3, 'up', $revision], [], 'move_item', 7, 'graph.item_move', 'graphing.graph', '7:3'];
         yield 'graph item remove' => [LegacyGraphEditorGateway::class, 'removeItem', [1, 7, 3, $revision], [], 'remove_item', 7, 'graph.item_remove', 'graphing.graph', '7:3'];
         yield 'graph action' => [LegacyGraphEditorGateway::class, 'apply', [1, 'duplicate', [7 => $revision]], [], 'apply', 0, 'graph.duplicate', 'graphing.graph', '7'];
@@ -136,7 +137,7 @@ final class LegacyEditorGatewaysTest extends TestCase
         $saved = ['changed' => true, 'untemplated_step' => false, 'host_id' => 7];
         yield 'data source' => [LegacyDataSourceEditorGateway::class, 'save', [1, 0, new DataSourceEdit(4, 7, 0, false, [], [], []), $revision], ['id' => 55] + $saved, 'data_source.create', 'graphing.data_source', '55', '0'];
         yield 'graph' => [LegacyGraphEditorGateway::class, 'save', [1, 0, new GraphEdit('4', 7, false, [], []), $revision], ['id' => 102] + $saved, 'graph.create', 'graphing.graph', '102', '0'];
-        yield 'graph item' => [LegacyGraphEditorGateway::class, 'saveItem', [1, 7, 0, [], $revision], ['item_id' => 3], 'graph.item_create', 'graphing.graph', '7:3', '7:0'];
+        yield 'graph item' => [LegacyGraphEditorGateway::class, 'saveItem', [1, 7, 0, [], $revision], ['item_ids' => [3]], 'graph.item_create', 'graphing.graph', '7:3', '7:0'];
         // The worker counts the graphs it made and names none, so the Device stays the target.
         yield 'graphs for a device' => [LegacyGraphCreationGateway::class, 'create', [1, 7, [4], []], ['created' => 2, 'prompts' => []], 'graph_creation.create', 'graphing.graph_creation', '7', '7'];
     }
@@ -165,6 +166,33 @@ final class LegacyEditorGatewaysTest extends TestCase
             } catch (\RuntimeException) {
                 self::assertSame([[$event, $type, $asked, ...$expected]], $this->audited, $status);
             }
+        }
+    }
+
+    public function testEveryItemOfALegendIsAudited(): void
+    {
+        $this->answer('ok', ['item_ids' => [101, 102, 103]]);
+
+        self::assertSame(103, $this->gateway(LegacyGraphEditorGateway::class)->saveItem(1, 7, 0, [], str_repeat('a', 64)));
+        self::assertSame(
+            array_map(static fn(string $item): array => ['graph.item_create', 'graphing.graph', $item, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED], ['7:101', '7:102', '7:103']),
+            $this->audited,
+        );
+    }
+
+    /** @param array<string, mixed> $answer */
+    #[TestWith([[]])]
+    #[TestWith([['item_ids' => []]])]
+    #[TestWith([['item_ids' => [101, 0]]])]
+    #[TestWith([['item_ids' => ['101']]])]
+    public function testAnItemSaveThatDoesNotNameItsItemsIsNotASuccess(array $answer): void
+    {
+        $this->answer('ok', $answer);
+        try {
+            $this->gateway(LegacyGraphEditorGateway::class)->saveItem(1, 7, 0, [], str_repeat('a', 64));
+            self::fail('The answer was accepted.');
+        } catch (\RuntimeException) {
+            self::assertSame([['graph.item_create', 'graphing.graph', '7:0', AuditEvent::ALLOWED, AuditEvent::FAILED]], $this->audited);
         }
     }
 

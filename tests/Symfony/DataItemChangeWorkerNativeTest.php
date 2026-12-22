@@ -143,4 +143,30 @@ final class DataItemChangeWorkerNativeTest extends TestCase
         $row = $this->db->query('SELECT title, height, width, slope_mode, auto_scale, auto_padding, auto_scale_opts, base_value, upper_limit, tab_width FROM graph_templates_graph WHERE local_graph_id = ' . (int) $saved['result']['id'])->fetch(\PDO::FETCH_ASSOC);
         self::assertSame(['Plain graph', '120', '500', '', '', '', '2', '1000', '100', '30'], array_map(strval(...), array_values($row)));
     }
+
+    /** @return iterable<string, array{string, list<string>}> graph item type, consolidation functions */
+    public static function legends(): iterable
+    {
+        yield 'three items' => ['LEGEND', ['4', '1', '3']];
+        yield 'with a minimum' => ['LEGEND_CAMM', ['4', '1', '2', '3']];
+    }
+
+    /** @param list<string> $functions */
+    #[DataProvider('legends')]
+    public function testALegendNamesEveryItemItAdds(string $type, array $functions): void
+    {
+        $this->db->exec("INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, 5);
+            INSERT INTO graph_local (id, graph_template_id, host_id) VALUES (70, 0, 0);
+            INSERT INTO graph_templates_graph (id, local_graph_id, graph_template_id, title, title_cache) VALUES (70, 70, 0, 'Plain', 'Plain')");
+        $run = fn(string $action, array $payload): array => $this->runWorker('bin/legacy-graph-editor.php', 'KADUPUL_GRAPH_EDITOR_RESULT', 9, $action, $payload, 70)[1];
+        $found = $run('find', []);
+        self::assertSame('ok', $found['status'], json_encode($found, JSON_THROW_ON_ERROR));
+
+        $saved = $run('save_item', ['item_id' => 0, 'item' => ['graph_type_id' => ['LEGEND' => 10, 'LEGEND_CAMM' => 15][$type]], 'revision' => $found['result']['revision']]);
+        self::assertSame('ok', $saved['status'], json_encode($saved, JSON_THROW_ON_ERROR));
+
+        $rows = $this->db->query('SELECT id, consolidation_function_id FROM graph_templates_item WHERE local_graph_id = 70 ORDER BY id')->fetchAll(\PDO::FETCH_KEY_PAIR);
+        self::assertSame($functions, array_map(strval(...), array_values($rows)));
+        self::assertSame(array_keys($rows), $saved['result']['item_ids']);
+    }
 }
