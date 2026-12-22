@@ -386,6 +386,30 @@ final class IdentityAdminPagesTest extends TestCase
         yield 'user groups' => ['/administration/user-groups', 'save_component_group'];
     }
 
+    /** An old link leads to its new page, or is refused with the reason; it changes nothing. */
+    #[DataProvider('legacyPages')]
+    public function testAMalformedOldLinkIsRefused(string $page): void
+    {
+        [$edit, $name] = $page === '/administration/users' ? ['user_edit', 'User'] : ['edit', 'User Group'];
+        $link = 'Invalid ' . $name . ' link.';
+        foreach ([
+            'action[]=list' => $link, 'action=list&sort_column=password' => $link, 'action=' . $edit . '&id=7x' => $link, 'action=' . $edit . '&id[]=7' => $link,
+            'action=' . $edit . '&id=7&tab=other' => 'Invalid ' . $name . ' editor tab.', 'action=' . $edit . '&id=7&tab[]=realms' => 'Invalid ' . $name . ' editor tab.',
+        ] as $query => $message) {
+            $answer = $this->request('GET', $page . '/legacy?' . $query);
+            self::assertSame([400, $message], [$answer->getStatusCode(), $answer->getContent()], $query);
+        }
+
+        // The session ends after the request was admitted: neither a link nor a plugin's form goes on.
+        $form = ['action' => 'save', 'id' => '7', '__csrf_magic' => 'page-token'];
+        foreach (['GET' => [], 'POST' => $form] as $method => $fields) {
+            $this->actorReads = 1;
+            $answer = $this->request($method, $page . '/legacy', $fields);
+            self::assertSame([401, 'Access denied.'], [$answer->getStatusCode(), $answer->getContent()], $method);
+        }
+        self::assertSame([], $this->writes);
+    }
+
     /** Only a plugin's own form goes on to the save hook, with the page token of the session. */
     #[DataProvider('legacyPages')]
     public function testAPluginsOwnFormIsForwardedWithThePageToken(string $page, string $builtIn): void

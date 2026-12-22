@@ -41,6 +41,7 @@ trait RecordedIdentityWorker
     /** @var list<array{int, string}> actor, decision */
     private array $decisions = [];
     private ?RequestStack $requests = null;
+    private ?\PDO $sessionDatabase = null;
     private ?string $sessionDirectory = null;
 
     private function worker(): LegacyIdentityWorker
@@ -65,17 +66,26 @@ trait RecordedIdentityWorker
 
     private function session(): SharedSession
     {
-        $pdo = new \PDO('sqlite::memory:');
-        $pdo->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
-        $pdo->exec("INSERT INTO settings VALUES ('force_https', 'on')");
         $database = $this->createStub(DatabaseConnection::class);
-        $database->method('get')->willReturn($pdo);
+        $database->method('get')->willReturn($this->sessionDatabase());
         $configuration = $this->createStub(LegacyConfiguration::class);
         $configuration->method('values')->willReturn([
             'session_name' => 'Cacti', 'database_sessions' => false, 'url_path' => '/', 'cookie_domain' => '', 'root' => '/srv/kadupul',
         ]);
 
         return new SharedSession($this->requests(), $configuration, new ReadOnlyDatabaseSessionHandler($database), $database);
+    }
+
+    /** The database that the browser session is checked and revoked in. */
+    private function sessionDatabase(): \PDO
+    {
+        if ($this->sessionDatabase === null) {
+            $this->sessionDatabase = new \PDO('sqlite::memory:');
+            $this->sessionDatabase->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
+            $this->sessionDatabase->exec("INSERT INTO settings VALUES ('force_https', 'on')");
+        }
+
+        return $this->sessionDatabase;
     }
 
     private function requests(): RequestStack

@@ -45,6 +45,43 @@ final class LegacyAccountProfileGatewayTest extends TestCase
         self::assertSame([[19, AuditEvent::ALLOWED]], $this->decisions);
     }
 
+    /** @return iterable<string, array{bool, int, string}> whether the database refuses to forget the browser, remembered logins left, the session's account */
+    public static function endedSessions(): iterable
+    {
+        yield 'browser forgotten' => [false, 0, ''];
+        yield 'refused by the database' => [true, 1, '19'];
+    }
+
+    /**
+     * The worker has ended every session by the time the browser's own is
+     * discarded, so a failure there does not make the logout a failed one.
+     */
+    #[DataProvider('endedSessions')]
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testALogoutEverywhereAlsoEndsTheSessionOfThisBrowser(bool $refused, int $left, string $account): void
+    {
+        $database = $this->sessionDatabase();
+        $database->exec('CREATE TABLE user_auth_cache (user_id INTEGER, token TEXT)');
+        $database->exec("INSERT INTO user_auth_cache VALUES (19, 'remembered-example')");
+        if ($refused) {
+            $database->exec("CREATE TRIGGER refusal BEFORE DELETE ON user_auth_cache BEGIN SELECT RAISE(ABORT, 'refused'); END");
+        }
+        $this->browserSession(static function (): void {
+            $_SESSION['sess_user_id'] = 19;
+            $_SESSION['sess_user_credential'] = 'credential-example';
+            $_SESSION['sess_remember_token'] = ['user_id' => 19, 'hash' => 'remembered-example'];
+        });
+        $this->answer['revoked'] = true;
+
+        self::assertTrue($this->gateway()->logoutEverywhere(19));
+        // The worker does not resume the session it is ending; it is given the credential to compare.
+        self::assertSame(['', ['credential' => 'credential-example']], [$this->commands[0]['session_id'], $this->commands[0]['payload']]);
+        self::assertSame([['account_profile.logout_everywhere', '19', AuditEvent::SUCCEEDED]], $this->events);
+        self::assertSame($left, (int) $database->query('SELECT COUNT(*) FROM user_auth_cache')->fetchColumn());
+        self::assertSame($account, (string) ($_SESSION['sess_user_id'] ?? ''));
+    }
+
     /** @return iterable<string, array{\Closure(LegacyAccountProfileGateway): void, string, array<string, mixed>}> write, action, payload */
     public static function writes(): iterable
     {
