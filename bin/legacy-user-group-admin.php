@@ -218,13 +218,7 @@ try {
                 }
             }
         }
-        db_execute_prepared('DELETE FROM user_auth_group_realm WHERE group_id = ?', [$id]);
-        foreach ($realmIds as $rid) {
-            db_execute_prepared(
-                'REPLACE INTO user_auth_group_realm (group_id, realm_id) SELECT id, ? FROM user_auth_group WHERE id = ?',
-                [$rid, $id],
-            );
-        }
+        \Kadupul\LegacyWorker\replace_realms(true, $id, $realmIds);
         reset_group_perms($id);
         $status = 'ok';
     } elseif ($command['action'] === 'save_settings') {

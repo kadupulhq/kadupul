@@ -268,6 +268,18 @@ trait IdentityWorkerCandidate
         self::assertSame(array_map(strval(...), $ids), $this->column("SELECT value FROM probe_hooks WHERE hook = 'removed'"));
     }
 
+    /** Realms are replaced together: a refused one must not leave the record with fewer than before, or be reported as saved. */
+    public function testARefusedRealmKeepsTheStoredOnes(): void
+    {
+        [$id, $table] = self::TABLE === 'user_auth' ? [42, 'user_auth_realm'] : [5, 'user_auth_group_realm'];
+        $before = $this->state();
+        $this->db->exec("CREATE TRIGGER refuse_realm BEFORE INSERT ON $table FOR EACH ROW
+            IF NEW.realm_id = 12 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
+        self::assertSame(['status' => 'failed'], $this->change('save_realms', $id, ['realm_ids' => [8, 12]]));
+        self::assertSame($before, $this->state());
+        self::assertSame('ok', $this->change('save_realms', $id, ['realm_ids' => [8]])['status']);
+    }
+
     /** Each form is written only over the record it was opened for; a missing revision counts as an old one. */
     public function testAChangeNeedsTheCurrentRevision(): void
     {

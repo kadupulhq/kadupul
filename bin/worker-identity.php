@@ -505,6 +505,34 @@ function submit_plugin_form(string $hook, array $payload): bool
 }
 
 /**
+ * Replaces the realms of a user or user group, all or none, while the record is locked against its removal.
+ *
+ * @param array<int, int> $realmIds
+ */
+function replace_realms(bool $group, int $id, array $realmIds): void
+{
+    [$parent, $table, $owner] = $group
+        ? ['user_auth_group', 'user_auth_group_realm', 'group_id']
+        : ['user_auth', 'user_auth_realm', 'user_id'];
+    $unit = auth_membership_begin([$parent, $table]);
+    try {
+        if ($group) {
+            isset(auth_membership_lock_groups([$id], $unit['db'])[$id]) || throw new \RuntimeException('The User Group was removed.');
+        } else {
+            auth_membership_lock_users([$id], true, $unit['db']);
+        }
+        auth_membership_execute($unit['db'], "DELETE FROM $table WHERE $owner = ?", [$id]);
+        foreach ($realmIds as $realmId) {
+            auth_membership_execute($unit['db'], "REPLACE INTO $table ($owner, realm_id) VALUES (?, ?)", [$id, $realmId]);
+        }
+        auth_membership_finish($unit, true);
+    } catch (\Throwable $error) {
+        auth_membership_finish($unit, false);
+        throw $error;
+    }
+}
+
+/**
  * Removes a user or user group. Plugins hear of it once the removal is
  * committed, so a listener that fails must not report the removal as failed.
  *

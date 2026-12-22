@@ -392,10 +392,7 @@ try {
             throw new UserAdminRejected('You cannot remove User Management permission from your own active account.');
         }
 
-        db_execute_prepared('DELETE FROM user_auth_realm WHERE user_id = ?', [$id]);
-        foreach ($realmIds as $rid) {
-            db_execute_prepared('REPLACE INTO user_auth_realm (user_id, realm_id) VALUES (?, ?)', [$id, $rid]);
-        }
+        \Kadupul\LegacyWorker\replace_realms(false, $id, $realmIds);
         reset_user_perms($id);
         $status = 'ok';
     } elseif ($command['action'] === 'save_settings') {
