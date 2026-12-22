@@ -140,6 +140,27 @@ function dataSourceWorkerAllowedDevices(PDO $db): array
     return $devices;
 }
 
+/**
+ * Locks the data source whose items are about to change, and refuses a change
+ * the page would not offer or one made against an older revision.
+ */
+function dataSourceWorkerLockForItemChange(PDO $db, int $id, string $expectedRevision): void
+{
+    $local = dataSourceWorkerLocalRow($db, $id, true);
+    if ($local === null) {
+        throw new DataSourceNotFound('Data Source not found.');
+    }
+    if (!data_source_device_id_is_allowed((int) ($local['host_id'] ?? 0))) {
+        throw new DataInputWorkerDenied('Access denied.');
+    }
+    if ((int) ($local['data_template_id'] ?? 0) !== 0) {
+        throw new DataSourceRejected('Templated Data Sources inherit items from their Data Template.');
+    }
+    if (!hash_equals(dataSourceWorkerRevision($db, $id, true), $expectedRevision)) {
+        throw new DataSourceConflict('Data Source changed.');
+    }
+}
+
 $status = 'failed';
 $result = [];
 $command = [];
@@ -886,19 +907,7 @@ try {
         }
     } elseif ($command['action'] === 'rrd_add') {
         $expectedRevision = is_string($payload['revision'] ?? null) ? $payload['revision'] : '';
-        $local = dataSourceWorkerLocalRow($db, $id, true);
-        if ($local === null) {
-            throw new DataSourceNotFound('Data Source not found.');
-        }
-        if (!data_source_device_id_is_allowed((int) ($local['host_id'] ?? 0))) {
-            throw new DataInputWorkerDenied('Access denied.');
-        }
-        if ((int) ($local['data_template_id'] ?? 0) !== 0) {
-            throw new DataSourceRejected('Templated Data Sources inherit items from their Data Template.');
-        }
-        if (!hash_equals(dataSourceWorkerRevision($db, $id, true), $expectedRevision)) {
-            throw new DataSourceConflict('Data Source changed.');
-        }
+        dataSourceWorkerLockForItemChange($db, $id, $expectedRevision);
         db_execute_prepared(
             "INSERT INTO data_template_rrd (local_data_id, rrd_maximum, rrd_minimum, rrd_heartbeat, data_source_type_id, data_source_name) VALUES (?, 100, 0, 600, 1, 'ds')",
             [$id],
@@ -910,19 +919,7 @@ try {
     } elseif ($command['action'] === 'rrd_remove') {
         $rrdId = (int) ($payload['rrd_id'] ?? 0);
         $expectedRevision = is_string($payload['revision'] ?? null) ? $payload['revision'] : '';
-        $local = dataSourceWorkerLocalRow($db, $id, true);
-        if ($local === null) {
-            throw new DataSourceNotFound('Data Source not found.');
-        }
-        if (!data_source_device_id_is_allowed((int) ($local['host_id'] ?? 0))) {
-            throw new DataInputWorkerDenied('Access denied.');
-        }
-        if ((int) ($local['data_template_id'] ?? 0) !== 0) {
-            throw new DataSourceRejected('Templated Data Sources inherit items from their Data Template.');
-        }
-        if (!hash_equals(dataSourceWorkerRevision($db, $id, true), $expectedRevision)) {
-            throw new DataSourceConflict('Data Source changed.');
-        }
+        dataSourceWorkerLockForItemChange($db, $id, $expectedRevision);
         $owner = db_fetch_cell_prepared('SELECT local_data_id FROM data_template_rrd WHERE id = ?', [$rrdId]);
         if ($owner === false || (int) $owner !== $id) {
             throw new DataSourceNotFound('Data Source item not found.');

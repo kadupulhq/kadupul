@@ -170,6 +170,29 @@ function dataTemplateWorkerSelectionRows(PDO $db, array $ids, bool $lock): array
     return $rows;
 }
 
+/**
+ * Locks the template whose items are about to change, in the order a save locks
+ * it, and refuses a change made against an older revision.
+ *
+ * @return array{data: array<string, string|null>, rrds: list<array<string, string|null>>, instances: int}
+ */
+function dataTemplateWorkerLockForItemChange(PDO $db, int $id, string $revision): array
+{
+    $row = dataTemplateWorkerRow($db, $id, true);
+    if ($row === null) {
+        throw new DataTemplateNotFound('Data Template not found.');
+    }
+    $dataRow = dataTemplateWorkerDataRow($db, $id, true);
+    $rrdRows = dataTemplateWorkerRrdRows($db, $id, true);
+    $instances = dataTemplateWorkerInstanceCount($db, $id, true);
+    $customValues = dataTemplateWorkerCustomValues($db, (int) ($dataRow['id'] ?? 0), true);
+    if (!hash_equals(dataTemplateWorkerRevision($row, $dataRow, $rrdRows, $customValues, $instances), $revision)) {
+        throw new DataTemplateConflict();
+    }
+
+    return ['data' => $dataRow, 'rrds' => $rrdRows, 'instances' => $instances];
+}
+
 $status = 'failed';
 $result = [];
 $command = [];
@@ -611,17 +634,7 @@ try {
         if (!is_string($revision) || preg_match('/\A[a-f0-9]{64}\z/', $revision) !== 1) {
             throw new DataTemplateRejected('Invalid command.');
         }
-        $row = dataTemplateWorkerRow($db, $id, true);
-        if ($row === null) {
-            throw new DataTemplateNotFound('Data Template not found.');
-        }
-        $dataRow = dataTemplateWorkerDataRow($db, $id, true);
-        $rrdRows = dataTemplateWorkerRrdRows($db, $id, true);
-        $instances = dataTemplateWorkerInstanceCount($db, $id, true);
-        $customValues = dataTemplateWorkerCustomValues($db, (int) ($dataRow['id'] ?? 0), true);
-        if (!hash_equals(dataTemplateWorkerRevision($row, $dataRow, $rrdRows, $customValues, $instances), $revision)) {
-            throw new DataTemplateConflict();
-        }
+        ['data' => $dataRow, 'rrds' => $rrdRows, 'instances' => $instances] = dataTemplateWorkerLockForItemChange($db, $id, $revision);
         if ($instances > 0) {
             throw new DataTemplateRejected('Data Templates in use cannot add Data Source Items.');
         }
@@ -667,17 +680,7 @@ try {
             || !is_string($revision) || preg_match('/\A[a-f0-9]{64}\z/', $revision) !== 1) {
             throw new DataTemplateRejected('Invalid command.');
         }
-        $row = dataTemplateWorkerRow($db, $id, true);
-        if ($row === null) {
-            throw new DataTemplateNotFound('Data Template not found.');
-        }
-        $dataRow = dataTemplateWorkerDataRow($db, $id, true);
-        $rrdRows = dataTemplateWorkerRrdRows($db, $id, true);
-        $instances = dataTemplateWorkerInstanceCount($db, $id, true);
-        $customValues = dataTemplateWorkerCustomValues($db, (int) ($dataRow['id'] ?? 0), true);
-        if (!hash_equals(dataTemplateWorkerRevision($row, $dataRow, $rrdRows, $customValues, $instances), $revision)) {
-            throw new DataTemplateConflict();
-        }
+        ['rrds' => $rrdRows, 'instances' => $instances] = dataTemplateWorkerLockForItemChange($db, $id, $revision);
         $rrdIds = array_map(static fn(array $r): int => (int) $r['id'], $rrdRows);
         if (!in_array($item, $rrdIds, true)) {
             throw new DataTemplateNotFound('Data Template item not found.');
