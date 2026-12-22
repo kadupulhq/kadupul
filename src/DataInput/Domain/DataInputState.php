@@ -13,7 +13,7 @@ final class DataInputState
 
     /**
      * @param array<string, mixed> $method
-     * @param array<int|string, mixed> $fields
+     * @param array<int|string, array<int|string, mixed>> $fields
      */
     public static function revision(array $method, array $fields): string
     {
@@ -24,9 +24,6 @@ final class DataInputState
         ksort($normalizedMethod);
         $normalizedFields = [];
         foreach ($fields as $index => $field) {
-            if (!is_array($field)) {
-                continue;
-            }
             $normalizedField = [];
             foreach ($field as $fKey => $value) {
                 $normalizedField[(string) $fKey] = self::scalarText($value);

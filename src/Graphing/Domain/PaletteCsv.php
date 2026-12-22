@@ -22,60 +22,53 @@ final class PaletteCsv
             throw new \InvalidArgumentException('CSV must be valid UTF-8 and no larger than 1 MiB.');
         }
         self::assertSyntax($csv);
-        $stream = fopen('php://temp', 'w+');
-        if ($stream === false) {
-            throw new \RuntimeException('Unable to open temporary CSV stream.');
+        $stream = new \SplTempFileObject();
+        $stream->fwrite($csv);
+        $stream->rewind();
+        $rawHeaders = $stream->fgetcsv(',', '"', '');
+        $headers = is_array($rawHeaders) ? self::strings($rawHeaders) : null;
+        $literal = $headers !== null && count($headers) === 3 && in_array(self::LITERAL_MARKER, $headers, true);
+        $expected = $literal ? ['name', 'hex', self::LITERAL_MARKER] : ['name', 'hex'];
+        if ($headers === null || count($headers) !== count($expected) || count(array_unique($headers)) !== count($expected) || array_diff($headers, $expected) !== []) {
+            throw new \InvalidArgumentException('CSV requires name and hex columns, with only the supported literal-text marker.');
         }
-        try {
-            fwrite($stream, $csv);
-            rewind($stream);
-            $rawHeaders = fgetcsv($stream, null, ',', '"', '');
-            $headers = is_array($rawHeaders) ? self::strings($rawHeaders) : null;
-            $literal = $headers !== null && count($headers) === 3 && in_array(self::LITERAL_MARKER, $headers, true);
-            $expected = $literal ? ['name', 'hex', self::LITERAL_MARKER] : ['name', 'hex'];
-            if ($headers === null || count($headers) !== count($expected) || count(array_unique($headers)) !== count($expected) || array_diff($headers, $expected) !== []) {
-                throw new \InvalidArgumentException('CSV requires name and hex columns, with only the supported literal-text marker.');
+        $rows = [];
+        $hexes = [];
+        while (is_array($rawValues = $stream->fgetcsv(',', '"', ''))) {
+            $values = self::strings($rawValues);
+            if ($values === null || count($values) !== count($expected)) {
+                throw new \InvalidArgumentException('CSV contains an invalid row.');
             }
-            $rows = [];
-            $hexes = [];
-            while (($rawValues = fgetcsv($stream, null, ',', '"', '')) !== false) {
-                $values = self::strings($rawValues);
-                if ($values === null || count($values) !== count($expected)) {
-                    throw new \InvalidArgumentException('CSV contains an invalid row.');
+            $row = array_combine($headers, $values);
+            $name = $row['name'] ?? '';
+            $hex = $row['hex'] ?? '';
+            if ($literal) {
+                if (($row[self::LITERAL_MARKER] ?? '') !== '1' || !str_starts_with($name, "'") || !str_starts_with($hex, "'")) {
+                    throw new \InvalidArgumentException('CSV contains an invalid literal-text marker.');
                 }
-                $row = array_combine($headers, $values);
-                $name = $row['name'] ?? '';
-                $hex = $row['hex'] ?? '';
-                if ($literal) {
-                    if (($row[self::LITERAL_MARKER] ?? '') !== '1' || !str_starts_with($name, "'") || !str_starts_with($hex, "'")) {
-                        throw new \InvalidArgumentException('CSV contains an invalid literal-text marker.');
-                    }
-                    $name = substr($name, 1);
-                    $hex = substr($hex, 1);
-                    unset($row[self::LITERAL_MARKER]);
-                }
-                $row['name'] = $name;
-                $row['hex'] = $hex;
-                PaletteColor::validate($name, $hex);
-                $key = strtolower($hex);
-                if (isset($hexes[$key])) {
-                    throw new \InvalidArgumentException('CSV contains a duplicate hex value.');
-                }
-                $hexes[$key] = true;
-                /** @var array{name: string, hex: string} $entry */
-                $entry = $row;
-                $rows[] = $entry;
-                if (count($rows) > self::MAX_ROWS) {
-                    throw new \InvalidArgumentException('CSV may contain at most 5000 colors.');
-                }
+                $name = substr($name, 1);
+                $hex = substr($hex, 1);
+                unset($row[self::LITERAL_MARKER]);
             }
-            if ($rows === []) {
-                throw new \InvalidArgumentException('CSV contains no colors.');
+            $row['name'] = $name;
+            $row['hex'] = $hex;
+            PaletteColor::validate($name, $hex);
+            $key = strtolower($hex);
+            if (isset($hexes[$key])) {
+                throw new \InvalidArgumentException('CSV contains a duplicate hex value.');
             }
-            return $rows;
-        } finally {
-            fclose($stream);
+            $hexes[$key] = true;
+            /** @var array{name: string, hex: string} $entry */
+            $entry = $row;
+            $rows[] = $entry;
+            if (count($rows) > self::MAX_ROWS) {
+                throw new \InvalidArgumentException('CSV may contain at most 5000 colors.');
+            }
         }
+        if ($rows === []) {
+            throw new \InvalidArgumentException('CSV contains no colors.');
+        }
+        return $rows;
     }
     /**
      * @param list<string|null> $values
@@ -124,26 +117,19 @@ final class PaletteCsv
     /** @param list<PaletteColor> $colors */
     public static function export(array $colors): string
     {
-        $stream = fopen('php://temp', 'w+');
-        if ($stream === false) {
-            throw new \RuntimeException('Unable to open temporary CSV stream.');
+        $stream = new \SplTempFileObject();
+        $stream->fputcsv(['name', 'hex', self::LITERAL_MARKER], ',', '"', '', "\r\n");
+        foreach ($colors as $color) {
+            // Match the existing device exporter: all operator-controlled
+            // cells are spreadsheet text, even after whitespace/control prefixes.
+            // Only the explicit versioned marker permits reversing this encoding.
+            $stream->fputcsv(["'" . $color->name, "'" . $color->hex, '1'], ',', '"', '', "\r\n");
         }
-        try {
-            fputcsv($stream, ['name', 'hex', self::LITERAL_MARKER], ',', '"', '', "\r\n");
-            foreach ($colors as $color) {
-                // Match the existing device exporter: all operator-controlled
-                // cells are spreadsheet text, even after whitespace/control prefixes.
-                // Only the explicit versioned marker permits reversing this encoding.
-                fputcsv($stream, ["'" . $color->name, "'" . $color->hex, '1'], ',', '"', '', "\r\n");
-            }
-            rewind($stream);
-            $contents = stream_get_contents($stream);
-            if ($contents === false) {
-                throw new \RuntimeException('Unable to read temporary CSV stream.');
-            }
-            return $contents;
-        } finally {
-            fclose($stream);
+        $stream->rewind();
+        $contents = '';
+        while (!$stream->eof()) {
+            $contents .= $stream->fgets();
         }
+        return $contents;
     }
 }
