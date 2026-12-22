@@ -23,8 +23,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
         </ul>
     </nav>
 
-    {% if saved == '1' %}<output role="status">{{ 'Aggregate Graph saved.'|trans }}</output>{% endif %}
-    {% if saved == 'unchanged' %}<output role="status">{{ 'Nothing changed, so nothing was saved.'|trans }}</output>{% endif %}
+    {% if saved == '1' %}<output>{{ 'Aggregate Graph saved.'|trans }}</output>{% endif %}
+    {% if saved == 'unchanged' %}<output>{{ 'Nothing changed, so nothing was saved.'|trans }}</output>{% endif %}
 
     {% if tab == 'details' %}
         {{ form_start(form) }}

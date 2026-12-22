@@ -12,7 +12,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 <p><a href="{{ path('admin_user_domains') }}">{{ 'Back to User Domains'|trans }}</a></p>
 
 {% if saved %}
-<div class="messageBox" role="status">{{ 'User Domain saved.'|trans }}</div>
+{{ include('identity_access/_status.html.twig', {message: 'User Domain saved.'|trans}, with_context = false) }}
 {% endif %}
 
 {{ form_start(form, {attr: {novalidate: 'novalidate', autocomplete: 'off'}}) }}

@@ -87,7 +87,7 @@ final readonly class LegacyDataSourcesController
         return LegacyListParams::ids($query, ['site_id', 'host_id', 'template_id', 'profile'], DataSourceEdit::ID_MAX)
             + LegacyListParams::oneOf($query, 'status', ['1', '2', '3'])
             + LegacyListParams::orphans($query)
-            + LegacyListParams::search($query, 'rfilter')
+            + LegacyListParams::pattern($query, 'rfilter')
             + LegacyListParams::view($query, self::SORTS);
     }
 }

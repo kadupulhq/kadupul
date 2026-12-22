@@ -15,18 +15,25 @@ namespace Kadupul\Graphing\Infrastructure\Symfony;
  */
 final class ListQuery
 {
+    /** The longest regular expression validate_is_regex() accepts. */
+    private const int MAX_PATTERN_BYTES = 50;
+
     /** A search string the list columns can hold. */
     public static function search(mixed $raw): ?string
     {
         return is_string($raw) && !str_contains($raw, "\0") && mb_check_encoding($raw, 'UTF-8') && mb_strlen($raw, 'UTF-8') <= 255 ? $raw : null;
     }
 
-    /** A search string that is also a regular expression, or empty. */
+    /**
+     * A search string that the database reads as a regular expression, or empty. It is not
+     * compiled here: the list's worker does that, under the match limits of
+     * validate_is_regex(), and refuses the list when it is not an expression.
+     */
     public static function pattern(mixed $raw): ?string
     {
         $search = self::search($raw);
 
-        return $search !== null && $search !== '' && @preg_match('/' . str_replace('/', '\/', $search) . '/', '') === false ? null : $search;
+        return $search !== null && strlen($search) <= self::MAX_PATTERN_BYTES && !str_contains($search, ';') ? $search : null;
     }
 
     /** -1 (any), 0 (none) or an id. */

@@ -181,8 +181,8 @@ final class IdentityAdminPagesTest extends TestCase
                 self::assertStringContainsString($message, $html);
                 self::assertStringNotContainsString('private detail', $html);
                 self::assertStringNotContainsString('name="revisions[', $html);
-                $text = trim((string) preg_replace('/\s+/', ' ', strip_tags(substr($html, (int) strpos($html, '<p>Done:')))));
-                self::assertStringStartsWith('Done: Name &lt;8&gt; (#8) Not done: Name &lt;7&gt; (#7): Kept &lt;b&gt;. Name &lt;9&gt; (#9) Back to', $text);
+                $text = trim((string) preg_replace('/\s+/', ' ', strip_tags(substr($html, (int) strpos($html, '<p><output>Done: 1</output></p>')))));
+                self::assertStringStartsWith('Done: 1 Name &lt;8&gt; (#8) Not done: 2 Name &lt;7&gt; (#7): Kept &lt;b&gt;. Name &lt;9&gt; (#9) Back to', $text);
             }
 
             // Without a report of what it did, the outcome stays open and the page as it was.

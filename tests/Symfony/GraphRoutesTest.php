@@ -15,6 +15,7 @@ use Kadupul\Graphing\Application\Query\AggregateTemplateAccessDenied;
 use Kadupul\Graphing\Domain\GraphConflict;
 use Kadupul\Graphing\Domain\GraphEdit;
 use Kadupul\Graphing\Domain\GraphNotFound;
+use Kadupul\Graphing\Domain\GraphRejected;
 use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
 use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
@@ -95,6 +96,9 @@ final class GraphRoutesTest extends TestCase
         $gateway = $this->createMock(GraphEditorGateway::class);
         $gateway->method('list')->willReturnCallback(function (int $actorId, array $filters): array {
             $this->listFilters[] = $filters;
+            if ($filters['rfilter'] === '[unterminated') {
+                throw new GraphRejected('Invalid list filters.');
+            }
 
             return $this->readFailure !== null ? throw $this->readFailure : [
                 'header' => 'Graph Management [ All Devices ]',
@@ -231,7 +235,15 @@ final class GraphRoutesTest extends TestCase
         $list = $this->request('GET', '/graphing/graphs?template_id=cg_4');
         self::assertSame(200, $list->getStatusCode());
         self::assertStringContainsString('Traffic &lt;script&gt;', (string) $list->getContent());
+        // The worker refuses the first; the page refuses the others without asking it.
+        foreach (['[unterminated', str_repeat('a', 51), 'a;b'] as $filter) {
+            $refused = $this->request('GET', '/graphing/graphs?rfilter=' . rawurlencode($filter));
+            self::assertSame([400, 'Invalid list filters.'], [$refused->getStatusCode(), $refused->getContent()], $filter);
+        }
 
+        foreach (['1' => 'Record Updated', 'unchanged' => 'No changes were necessary.'] as $saved => $message) {
+            self::assertStringContainsString('<p><output>' . $message . '</output></p>', (string) $this->request('GET', '/graphing/graphs/101/edit?saved=' . $saved)->getContent());
+        }
         $edit = $this->request('GET', '/graphing/graphs/101/edit?debug=1');
         self::assertSame(200, $edit->getStatusCode());
         $editHtml = (string) $edit->getContent();
@@ -388,6 +400,8 @@ final class GraphRoutesTest extends TestCase
         $list = $this->request('GET', '/management/graphs/legacy?local_graph_ids=11,12');
         self::assertSame(302, $list->getStatusCode());
         self::assertSame('/graphing/graphs?local_graph_ids=11,12', $list->headers->get('Location'));
+        $searched = $this->request('GET', '/management/graphs/legacy?local_graph_ids=11,12&rfilter=' . str_repeat('a', 51));
+        self::assertSame('/graphing/graphs?local_graph_ids=11,12', $searched->headers->get('Location'));
 
         $edit = $this->request('GET', '/management/graphs/legacy?action=graph_edit&id=101');
         self::assertSame(302, $edit->getStatusCode());
