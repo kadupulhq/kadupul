@@ -1,0 +1,44 @@
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Pages rendered from templates/base.html.twig load a theme's main.css but not
+ * its main.js. Themes hide the page (Midwinter) or stop it scrolling until
+ * that script has sized their panes, so here the page itself scrolls.
+ */
+body {
+    opacity: 1;
+    overflow: auto;
+    height: 100% !important;
+    width: auto !important;
+}
+
+.cactiConsoleContentArea {
+    height: auto;
+    overflow-x: auto !important;
+}
+
+/* Midwinter lays its menu over the page here, and only its script can close it. */
+@media (max-width: 600px) {
+    .cactiConsoleNavigationArea {
+        position: static;
+        height: auto;
+        min-height: 100%;
+    }
+}
+
+/* A scrolling pane prints as one page, and the menu would push the content down. */
+@media print {
+    .cactiPageHead,
+    .cactiConsoleNavigationArea {
+        display: none !important;
+    }
+
+    html,
+    body,
+    .cactiContent,
+    .cactiConsoleContentArea {
+        height: auto !important;
+        overflow: visible !important;
+    }
+}
