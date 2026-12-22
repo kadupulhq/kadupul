@@ -93,6 +93,17 @@ final class PaletteColorTest extends TestCase
         }
     }
 
+    public function testMoreColorsThanOneImportMayHoldAreRefused(): void
+    {
+        $csv = "name,hex\n";
+        for ($color = 0; $color <= 5000; ++$color) {
+            $csv .= sprintf("c,%06X\n", $color);
+        }
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('CSV may contain at most 5000 colors.');
+        PaletteCsv::parse($csv);
+    }
+
     /** @dataProvider invalidCsv */
     public function testInvalidCsvFailsBeforeWriting(string $csv): void
     {

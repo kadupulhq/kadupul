@@ -407,6 +407,7 @@ final class VdefAdministrationTest extends TestCase
             'an action on no VDEF' => ['delete', [], 'Invalid VDEF action.'],
             'an action with a text id' => ['delete', ['2'], 'Invalid VDEF action.'],
             'an action with an id past the column' => ['delete', [2, 100000000], 'Invalid VDEF action.'],
+            'an action repeating an id' => ['delete', [2, 2], 'Invalid VDEF action.'],
             'a confirmation with a text id' => ['selected', ['2'], 'Invalid VDEF selection.'],
             'a confirmation repeating an id' => ['selected', [2, 2], 'Invalid VDEF selection.'],
         ];
