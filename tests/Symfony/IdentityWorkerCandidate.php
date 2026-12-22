@@ -41,7 +41,8 @@ trait IdentityWorkerCandidate
                         $_SESSION['sess_error_fields']['identityprobe'] = 'identityprobe';
                     }
 
-                    return $save;
+                    // What the plugin returns is what gets stored.
+                    return array_merge($save, json_decode((string) db_fetch_cell("SELECT value FROM settings WHERE name = 'identityprobe_changes'"), true) ?: []);
                 }
                 function identityprobe_removed($id)
                 {
@@ -171,5 +172,73 @@ trait IdentityWorkerCandidate
         }
 
         return $state;
+    }
+
+    /** @param array<string, mixed> $filters
+     *  @return array<string, mixed> */
+    private function permissionTab(int $id, string $tab, array $filters = []): array
+    {
+        $answer = $this->ask('find', ['id' => $id, 'tab' => $tab, 'filters' => $filters]);
+        self::assertSame('ok', $answer['status']);
+
+        return $answer;
+    }
+
+    /** An exception of another account or group, or of another type, never counts. */
+    public function testPermissionListsFollowThePolicyItsExceptionsAndTheFilter(): void
+    {
+        [$id, $foreign, $grants, $owner] = self::TABLE === 'user_auth' ? [42, 43, 'user_auth_perms', 'user_id'] : [5, 6, 'user_auth_group_perms', 'group_id'];
+        $this->db->exec("DELETE FROM graph_templates; DELETE FROM graph_tree; DELETE FROM host;
+            INSERT INTO graph_templates (id, name) VALUES (9, 'Alpha & <b>'), (10, 'Beta');
+            INSERT INTO graph_tree (id, name) VALUES (9, 'Alpha & <b>'), (10, 'Beta');
+            INSERT INTO host (id, description, hostname) VALUES (9, 'Alpha & <b>', 'a.example'), (10, 'Beta', 'b.example');
+            INSERT INTO $grants ($owner, item_id, type) VALUES ($foreign, 10, 2), ($foreign, 10, 3), ($foreign, 10, 4), ($id, 10, 1)");
+        foreach (['permstr' => 'policy_trees', 'permsd' => 'policy_hosts', 'permste' => 'policy_graph_templates'] as $tab => $column) {
+            foreach ([1 => ['Restricted', 'Granted'], 2 => ['Granted', 'Restricted']] as $policy => $effective) {
+                $this->db->exec('UPDATE ' . self::TABLE . " SET $column = $policy WHERE id = $id");
+                $before = $this->state();
+                $shown = $this->permissionTab($id, $tab);
+                self::assertSame([$column, $policy], [$shown['policy_column'], $shown['policy_value']]);
+                self::assertSame(['Alpha & <b>', 'Beta'], array_column($shown['permission_items'], 'name'), $tab);
+                self::assertSame([true, false], array_column($shown['permission_items'], 'associated'), $tab);
+                self::assertSame($effective, array_column($shown['permission_items'], 'effective'), $tab);
+                self::assertSame($before, $this->state());
+            }
+            foreach ([[9], [10], []] as $index => $expected) {
+                $filters = [['associated' => 'true'], ['filter' => 'Beta'], ['filter' => 'missing']][$index];
+                self::assertSame($expected, array_column($this->permissionTab($id, $tab, $filters)['permission_items'], 'id'), $tab);
+            }
+        }
+    }
+
+    public function testAnUnknownPermissionTypeOrPolicyIsRefused(): void
+    {
+        $id = self::TABLE === 'user_auth' ? 42 : 5;
+        $before = $this->state();
+        self::assertSame('rejected', $this->change('change_permissions', $id, ['perm_kind' => 'unknown', 'operation' => 'remove', 'item_ids' => [9]])['status']);
+        self::assertSame('rejected', $this->change('update_policy', $id, ['policy_column' => 'enabled', 'policy_value' => 1])['status']);
+        self::assertSame('rejected', $this->change('update_policy', $id, ['policy_column' => 'policy_graphs', 'policy_value' => 3])['status']);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testMembershipListsShowMembersAndTheFilter(): void
+    {
+        [$id, $tab, $member, $other] = self::TABLE === 'user_auth' ? [42, 'permsgr', 'Operators', 'Viewers'] : [5, 'members', 'alice', 'operator'];
+        $effective = array_column($this->permissionTab($id, $tab)['permission_items'], 'effective', 'name');
+        self::assertSame(['Member', 'Non-Member'], [$effective[$member], $effective[$other]]);
+        self::assertNotContains($other, array_column($this->permissionTab($id, $tab, ['associated' => 'true'])['permission_items'], 'name'));
+        self::assertSame([$other], array_column($this->permissionTab($id, $tab, ['filter' => $other])['permission_items'], 'name'));
+    }
+
+    public function testAPermissionListIsReadInPages(): void
+    {
+        $id = self::TABLE === 'user_auth' ? 42 : 5;
+        for ($tree = 101; $tree <= 131; $tree++) {
+            $this->db->exec("INSERT INTO graph_tree (id, name) VALUES ($tree, 'Paged $tree')");
+        }
+        $first = $this->permissionTab($id, 'permstr', ['filter' => 'Paged']);
+        self::assertSame([range(101, 130), true], [array_column($first['permission_items'], 'id'), $first['has_next_items']]);
+        $second = $this->permissionTab($id, 'permstr', ['filter' => 'Paged', 'page' => 2]);
+        self::assertSame([[131], false], [array_column($second['permission_items'], 'id'), $second['has_next_items']]);
     }
 }

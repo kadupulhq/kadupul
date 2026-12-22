@@ -178,6 +178,19 @@ final class UserGroupAdminWorkerNativeTest extends TestCase
         self::assertSame([], $this->column('SELECT user_id FROM user_auth_group_members WHERE group_id = ' . $copy));
     }
 
+    /** The groups copied before the failure stay; the failed one leaves no part of itself. */
+    public function testAFailedCopyLeavesNoPartialGroupAndIsReported(): void
+    {
+        $this->db->exec("INSERT INTO user_auth_group_perms (group_id, item_id, type) VALUES (5, 10, 1);
+            CREATE TRIGGER refuse_copy BEFORE INSERT ON user_auth_group_perms FOR EACH ROW
+                IF NEW.group_id > 6 AND NEW.item_id = 10 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
+        self::assertSame('failed', $this->applyTo('copy', [6, 5], ['group_prefix' => 'Copy'])['status']);
+        self::assertSame(['Copy 1:Second'], $this->column("SELECT CONCAT(name, ':', description) FROM user_auth_group WHERE id > 6"));
+        $copy = $this->column('SELECT id FROM user_auth_group WHERE id > 6');
+        self::assertSame($copy, $this->column('SELECT DISTINCT group_id FROM user_auth_group_perms WHERE group_id > 6'));
+        self::assertSame([], $this->column('SELECT group_id FROM user_auth_group_realm WHERE group_id > 6'));
+    }
+
     public function testARefusedPrefixCopiesNothing(): void
     {
         $before = $this->state();
@@ -186,6 +199,19 @@ final class UserGroupAdminWorkerNativeTest extends TestCase
         self::assertSame(['rejected', 'group_prefix'], [$long['status'], $long['field']]);
         self::assertNotSame('ok', $this->applyTo('copy', [5], ['group_prefix' => 'Copy<b>'])['status']);
         self::assertSame($before, $this->state());
+    }
+
+    public function testAnInvalidSettingIsReportedAndNotStored(): void
+    {
+        foreach (['large', '', '4', '72.5', '1e400'] as $size) {
+            $answer = $this->change('save_settings', 5, ['settings' => ['title_size' => $size]]);
+            self::assertSame(['rejected', 'title_size'], [$answer['status'], $answer['field']], $size);
+        }
+        self::assertSame([], $this->column("SELECT name FROM settings_user_group WHERE name = 'title_size'"));
+        foreach (['4.5', '72'] as $size) {
+            self::assertSame('ok', $this->change('save_settings', 5, ['settings' => ['title_size' => $size]])['status']);
+            self::assertSame([$size], $this->column("SELECT value FROM settings_user_group WHERE group_id = 5 AND name = 'title_size'"));
+        }
     }
 
     public function testStoredEmptyAndZeroSettingsAreShownInsteadOfDefaults(): void

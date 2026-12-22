@@ -146,6 +146,77 @@ final class UserAdminWorkerNativeTest extends TestCase
         self::assertSame(['42'], $this->column("SELECT value FROM probe_hooks WHERE hook = 'save'"));
     }
 
+    /** @return array<string, list<string>> accounts that still hold a login of each kind */
+    private function logins(): array
+    {
+        $logins = [];
+        foreach (['user_auth_cache', 'user_auth_row_cache', 'sessions'] as $table) {
+            $logins[$table] = $this->column("SELECT user_id FROM $table WHERE user_id IN (42, 43) ORDER BY user_id");
+        }
+
+        return $logins;
+    }
+
+    private function openLogins(): void
+    {
+        $this->db->exec("INSERT INTO user_auth_row_cache (user_id, class, hash, total_rows) VALUES (42, 'c', 'h', 1), (43, 'c', 'h', 1);
+            INSERT INTO sessions (id, remote_addr, access, data, user_id, user_agent, start_time) VALUES ('s42', '', 1, '', 42, '', NOW()), ('s43', '', 1, '', 43, '', NOW())");
+    }
+
+    /** @return iterable<string, array{array<string, mixed>, array<string, string>, list<string>}> submitted, set by a plugin, login kinds that end */
+    public static function endedLogins(): iterable
+    {
+        $all = ['user_auth_cache', 'user_auth_row_cache', 'sessions'];
+        yield 'an ordinary save' => [[], [], []];
+        yield 'disabled' => [['enabled' => false], [], $all];
+        yield 'locked' => [['locked' => true], [], $all];
+        yield 'must change the password' => [['must_change_password' => true], [], $all];
+        yield 'disabled by a plugin' => [[], ['enabled' => ''], $all];
+        yield 'reset by a plugin' => [[], ['must_change_password' => 'on'], $all];
+        yield 'new password' => [['password' => self::STRONG, 'password_confirm' => self::STRONG], [], ['user_auth_cache']];
+        yield 'refused password' => [['enabled' => false, 'password' => 'weak', 'password_confirm' => 'weak'], [], []];
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     * @param array<string, string> $plugin
+     * @param list<string> $ended
+     */
+    #[DataProvider('endedLogins')]
+    public function testASaveEndsTheLoginsOfAnAccountThatMayNoLongerUseThem(array $data, array $plugin, array $ended): void
+    {
+        $this->openLogins();
+        $this->setting('identityprobe_changes', json_encode($plugin, JSON_THROW_ON_ERROR));
+        self::assertSame(($data['password'] ?? '') === 'weak' ? 'rejected' : 'ok', $this->save(42, $data)['status']);
+        $expected = array_fill_keys(['user_auth_cache', 'user_auth_row_cache', 'sessions'], ['42', '43']);
+        foreach ($ended as $table) {
+            $expected[$table] = ['43'];
+        }
+        self::assertSame($expected, $this->logins());
+    }
+
+    public function testASaveTheDatabaseRefusesEndsNoLogin(): void
+    {
+        $this->openLogins();
+        $before = $this->logins();
+        $revision = $this->revision(42);
+        $this->db->exec("CREATE TRIGGER refuse_save BEFORE UPDATE ON user_auth FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'");
+        foreach ([['enabled' => false], ['password' => self::STRONG, 'password_confirm' => self::STRONG], ['must_change_password' => true]] as $data) {
+            $answer = $this->ask('save_general', ['id' => 42, 'expected_revision' => $revision, 'data' => $data + [
+                'username' => 'alice', 'realm' => 0, 'password' => '', 'password_confirm' => '', 'enabled' => true, 'password_change' => true, 'login_opts' => 1,
+            ]]);
+            self::assertSame('failed', $answer['status']);
+            self::assertSame($before, $this->logins());
+        }
+    }
+
+    public function testDisablingASelectionEndsItsLogins(): void
+    {
+        $this->openLogins();
+        self::assertSame('ok', $this->applyTo('disable', [42])['status']);
+        self::assertSame(array_fill_keys(['user_auth_cache', 'user_auth_row_cache', 'sessions'], ['43']), $this->logins());
+    }
+
     /** @return iterable<string, array{int, bool}> */
     public static function passwordTargets(): iterable
     {
