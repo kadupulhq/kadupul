@@ -160,6 +160,8 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
 
         $this->db->exec("REPLACE INTO settings (name, value) VALUES ('grds_creation_method', '1')");
         self::assertTrue($this->listing(['host_id' => 0])['can_create']);
+        $this->db->exec('DELETE FROM user_auth_perms WHERE type = 2');
+        self::assertSame([], $this->listing()['trees'], 'no permitted tree');
     }
 
     public function testEachFilterAndSortSelectsWhatTheOldListDid(): void
@@ -275,6 +277,22 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         // A Graph without its own row is in no list and opens nowhere.
         $this->db->exec('DELETE FROM graph_templates_graph WHERE local_graph_id = 101');
         self::assertSame(['denied', []], $this->refusal('find', [], 101));
+    }
+
+    public function testAChangeMadeMeanwhileRefusesTheSaveAndTheWholeSelection(): void
+    {
+        $this->catalog();
+        $revisions = [102 => $this->revision(102), 101 => $this->revision(101)];
+        $this->db->exec("UPDATE graph_templates_graph SET title = 'Renamed meanwhile' WHERE local_graph_id = 101");
+        $before = $this->state();
+        $settings = ['template_spec' => '0', 'host_id' => 12, 'graph_fields' => ['title' => 'After']];
+        self::assertSame(['conflict', ['message' => 'Graph changed.']], $this->refusal('save', ['settings' => $settings, 'revision' => $revisions[101]], 101));
+        // Graph 102 did not change and comes first, but the selection is changed as a whole or not at all.
+        [$status, $answer] = $this->changeDevice($revisions, 0);
+        self::assertSame([1, 'conflict', ['message' => 'One or more selected Graphs changed.']], [$status, $answer['status'], $answer['result']]);
+        self::assertSame($before, $this->state());
+        [$status, $answer] = $this->changeDevice([102 => $revisions[102]], 0);
+        self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
     }
 
     /**
@@ -676,6 +694,7 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         yield 'unchanged SNMP device' => ['SNMP Graph', 12, null, true];
         yield 'unchanged SNMP device, forged previous' => ['SNMP Graph', 12, 0, true];
         yield 'denied destination' => ['plain', 13, null, false];
+        yield 'SNMP association preserved' => ['SNMP Graph', 0, null, false];
         // Passes the review before the save and fails the one repeated after it.
         yield 'refused on the second review' => ['visible only through its device', 0, null, false];
     }
@@ -700,6 +719,19 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
         self::assertSame([101, true, $destination], [$answer['result']['id'], $answer['result']['changed'], $answer['result']['host_id']]);
         $this->assertOwners(101, $destination, $destination, 'After');
+    }
+
+    public function testAForeignSourceRefusesADeviceChangeBeforeItsValuesAreRead(): void
+    {
+        // The review is repeated when the device is stored. The first one answers ahead of the
+        // values, as the old page did, so nothing is said about them to a user who may not move the Graph.
+        $revision = $this->arrange('foreign linked source');
+        $before = $this->state();
+        $save = static fn(int $device): array => ['settings' => ['template_spec' => '0', 'host_id' => $device, 'graph_fields' => ['title' => ' ']], 'revision' => $revision];
+        self::assertSame(['denied', []], $this->refusal('save', $save(0), 101));
+        [$status, $result] = $this->refusal('save', $save(12), 101);
+        self::assertSame(['rejected', 'g_title'], [$status, $result['field']], 'the device it has');
+        self::assertSame($before, $this->state());
     }
 
     /** @return iterable<string, array{string, ?int, bool}> case, destination, allowed */
