@@ -50,11 +50,9 @@ final readonly class LegacyDeviceCreator implements DeviceCreator
             throw new \RuntimeException('Device creation outcome is uncertain. Check the device list before retrying.');
         }
         try {
-            $result = json_decode($match[1], true, 16, JSON_THROW_ON_ERROR);
+            // The pattern admits only braces, so what decodes is an object.
+            $result = (array) json_decode($match[1], true, 16, JSON_THROW_ON_ERROR);
         } catch (\JsonException) {
-            throw new \RuntimeException('Device creation outcome is uncertain. Check the device list before retrying.');
-        }
-        if (!is_array($result)) {
             throw new \RuntimeException('Device creation outcome is uncertain. Check the device list before retrying.');
         }
         if (($result['status'] ?? '') === 'denied') {

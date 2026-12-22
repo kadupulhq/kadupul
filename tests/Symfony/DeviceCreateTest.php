@@ -215,10 +215,12 @@ final class DeviceCreateTest extends TestCase
     public function testCatalogNeverLoadsSecretsAndFallsBackFromMissingReferences(): void
     {
         $db = \Doctrine\DBAL\DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        foreach (['CREATE TABLE settings (name TEXT,value TEXT)', 'CREATE TABLE host_template (id INTEGER,name TEXT)', 'CREATE TABLE sites (id INTEGER,name TEXT)', 'CREATE TABLE poller (id INTEGER,name TEXT,disabled TEXT)'] as $table) {
+        foreach (['CREATE TABLE settings (name TEXT COLLATE NOCASE,value TEXT)', 'CREATE TABLE host_template (id INTEGER,name TEXT)', 'CREATE TABLE sites (id INTEGER,name TEXT)', 'CREATE TABLE poller (id INTEGER,name TEXT,disabled TEXT)'] as $table) {
             $db->executeStatement($table);
         }
         $db->executeStatement("INSERT INTO settings VALUES ('snmp_username','private-fixture'),('snmp_community','private-fixture'),('snmp_password','private-fixture'),('snmp_priv_passphrase','private-fixture'),('default_template','99'),('default_site','3'),('default_poller','9'),('snmp_version','1')");
+        // The server collation matches this name too, but it is not the setting.
+        $db->executeStatement("INSERT INTO settings VALUES ('PING_TIMEOUT','9999')");
         $db->executeStatement("INSERT INTO sites VALUES (3,'Tokyo')");
         $db->executeStatement("INSERT INTO poller VALUES (1,'Main',''),(9,'Disabled','on')");
         $db->executeStatement("INSERT INTO host_template VALUES (2,'Template')");
