@@ -118,7 +118,7 @@ Next: Suivant
 'Graph not found.': 'Graph not found.'
 'The Graph changed since you opened this page. Reload before retrying.': 'The Graph changed since you opened this page. Reload before retrying.'
 'Invalid Graph selection.': 'Invalid Graph selection.'
-'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'Action outcome is uncertain. Reload before retrying.': 'Le résultat de l’action est incertain. Rechargez avant de réessayer.'
 'One or more selected Graphs no longer exist.': 'One or more selected Graphs no longer exist.'
 'One or more selected Graphs changed since you opened this page. Reload before retrying.': 'One or more selected Graphs changed since you opened this page. Reload before retrying.'
 'Unable to load New Graphs. Reload before retrying.': 'Unable to load New Graphs. Reload before retrying.'

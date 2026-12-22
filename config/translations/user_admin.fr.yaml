@@ -93,7 +93,7 @@ Next: Suivant
 'Invalid User action request.': 'Invalid User action request.'
 'The form token is invalid. Reload the page and try again.': 'The form token is invalid. Reload the page and try again.'
 'Invalid User revision map.': 'Invalid User revision map.'
-'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'Action outcome is uncertain. Reload before retrying.': 'Le résultat de l’action est incertain. Rechargez avant de réessayer.'
 'Unable to load Users. Reload before retrying.': 'Unable to load Users. Reload before retrying.'
 'One or more selected Users no longer exist.': 'One or more selected Users no longer exist.'
 'One or more selected Users changed since you opened this page. Reload before retrying.': 'One or more selected Users changed since you opened this page. Reload before retrying.'

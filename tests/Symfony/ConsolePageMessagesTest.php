@@ -67,4 +67,13 @@ final class ConsolePageMessagesTest extends TestCase
 
         self::assertSame([], array_values(array_diff($messages, array_map(strval(...), array_keys($catalog)))), $domain . '.en.yaml');
     }
+
+    public function testAnUncertainActionIsReportedInFrench(): void
+    {
+        foreach (['data_source', 'graph', 'user_admin', 'user_domain', 'user_group'] as $domain) {
+            $catalog = Yaml::parseFile(__DIR__ . '/../../config/translations/' . $domain . '.fr.yaml');
+            self::assertIsArray($catalog);
+            self::assertSame('Le résultat de l’action est incertain. Rechargez avant de réessayer.', $catalog[self::ACTION_UNCERTAIN] ?? null, $domain);
+        }
+    }
 }
