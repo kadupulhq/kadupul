@@ -81,14 +81,20 @@ function runPreferences(string $mode): array
             $log = tempnam(sys_get_temp_dir(), 'form-validation-');
             $config = array('is_web' => false, 'poller_id' => 1, 'base_path' => $argv[1], 'cacti_server_os' => 'unix', 'config_options_array' => array(
                 'log_validation' => 'on', 'log_destination' => '1', 'log_verbosity' => '2', 'path_cactilog' => $log, 'syslog_destination' => '1'));
-            $values = array('port' => bin2hex(random_bytes(6)) . 'x', 'community' => bin2hex(random_bytes(6)) . 'x');
+            $values = $inputs = array('port' => bin2hex(random_bytes(6)) . 'x', 'community' => bin2hex(random_bytes(6)) . 'x');
             $returned = array(form_input_validate($values['port'], 'port', '^[0-9]+$', false),
                 form_input_validate($values['community'], 'community', '^[0-9]+$', false, 3, true));
+            // A worker that handles credentials also withholds the statements and traces that can hold them.
+            define('KADUPUL_REDACT_DATABASE_LOGS', true);
+            $values['statement'] = bin2hex(random_bytes(6)) . 'x';
+            cacti_log($values['statement'], false, 'DBCALL');
+            cacti_log($values['statement'], false, 'DSTRACE');
             $written = (string) file_get_contents($log);
             unlink($log);
-            $result = array('returned' => $returned === array_values($values), 'errors' => array_keys($_SESSION['sess_error_fields']),
+            $result = array('returned' => $returned === array_values($inputs), 'errors' => array_keys($_SESSION['sess_error_fields']),
                 'kept' => array_map(static fn($name) => $_SESSION['sess_field_values'][$name] === $values[$name], array('port' => 'port', 'community' => 'community')),
-                'logged' => array_map(static fn($value) => str_contains($written, $value), $values), 'lines' => substr_count($written, 'Form Validation Failed'));
+                'logged' => array_map(static fn($value) => str_contains($written, $value), $values), 'lines' => substr_count($written, 'Form Validation Failed'),
+                'omitted' => array(substr_count($written, 'Database diagnostic omitted'), substr_count($written, 'Data source trace omitted')));
             session_destroy();
             $GLOBALS['nativeChildCoverageMarkers'] = array('native-form-credential-withheld');
         } else {
@@ -159,7 +165,7 @@ test('native setting validation admits field choices and rejects malformed value
 
 test('a refused credential is neither logged nor kept for the form', function () {
     expect(runPreferences('form'))->toBe(array('returned' => true, 'errors' => array('port', 'community'),
-        'kept' => array('port' => true, 'community' => false), 'logged' => array('port' => true, 'community' => false), 'lines' => 2));
+        'kept' => array('port' => true, 'community' => false), 'logged' => array('port' => true, 'community' => false, 'statement' => false), 'lines' => 2, 'omitted' => array(1, 1)));
 });
 
 test('native debounce claims persist one row and recover expired or malformed timestamps', function () {
