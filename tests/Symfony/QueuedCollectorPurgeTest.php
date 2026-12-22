@@ -172,6 +172,43 @@ final class QueuedCollectorPurgeTest extends TestCase
         $this->assertRestored();
     }
 
+    public function testAPrimaryDeviceWithoutACollectorStopsThePurge(): void
+    {
+        $this->primary->exec('UPDATE host SET poller_id = 0');
+        try {
+            $this->execute();
+            self::fail('A device with no collector was treated as moved.');
+        } catch (RuntimeException $error) {
+            self::assertSame('Primary collector identity unavailable', $error->getMessage());
+        }
+        self::assertSame(1, $this->rowCount($this->remote, 'host'));
+        self::assertSame(1, $this->rowCount($this->primary, 'poller_command'));
+    }
+
+    /**
+     * @param int $read Which read of the session variables comes back untyped.
+     * @param int $remaining Rows left on the collector.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('untypedSessionReads')]
+    public function testSessionVariablesThatAreNotTextAreNeverTrusted(int $read, string $message, int $remaining): void
+    {
+        $this->primary->setAttribute(PDO::ATTR_STATEMENT_CLASS, [QueuedPurgeUntypedVariables::class, [new \ArrayObject(['reads' => 0, 'untyped' => $read])]]);
+        try {
+            $this->execute();
+            self::fail('An untyped session variable was accepted.');
+        } catch (RuntimeException $error) {
+            self::assertSame($message, $error->getMessage());
+        }
+        self::assertSame($remaining, $this->rowCount($this->remote, 'host'));
+    }
+
+    /** @return iterable<string, array{int, string, int}> */
+    public static function untypedSessionReads(): iterable
+    {
+        yield 'before the purge' => [1, 'Collector session options unavailable', 1];
+        yield 'after restoring them' => [3, 'Collector session restoration failed', 0];
+    }
+
     public function testDeletedPrimaryDeviceStillAllowsItsLegitimateCleanup(): void
     {
         $this->primary->exec("UPDATE host SET poller_id=3,deleted='on'");
@@ -587,5 +624,23 @@ final class QueuedPurgeFaultPdo extends PDO
             return parent::prepare('SET SESSION queued_purge_nonexistent_option = 1', $options);
         }
         return parent::prepare($query, $options);
+    }
+}
+
+final class QueuedPurgeUntypedVariables extends \PDOStatement
+{
+    /** @param \ArrayObject<string, int> $state */
+    protected function __construct(private \ArrayObject $state) {}
+
+    public function fetchAll(int $mode = PDO::FETCH_DEFAULT, mixed ...$args): array
+    {
+        $rows = parent::fetchAll($mode, ...$args);
+        if (str_starts_with($this->queryString, 'SHOW SESSION VARIABLES')) {
+            $this->state['reads'] = $this->state['reads'] + 1;
+            if ($this->state['reads'] === $this->state['untyped']) {
+                return array_map(static fn(array $row): array => ['Value' => null] + $row, $rows);
+            }
+        }
+        return $rows;
     }
 }
