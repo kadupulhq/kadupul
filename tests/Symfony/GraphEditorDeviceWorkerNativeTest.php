@@ -221,6 +221,49 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertNotContains(102, array_column($this->listing(['orphans' => true])['records'], 'id'));
     }
 
+    public function testEveryActionRefusesAMissingADeniedAndAChangedGraph(): void
+    {
+        $this->catalog();
+        $stale = str_repeat('0', 64);
+        $settings = ['template_spec' => '0', 'host_id' => 0, 'graph_fields' => ['title' => 'After']];
+        $before = $this->state();
+        foreach ([
+            'open' => ['find', [], false],
+            'save' => ['save', ['settings' => $settings, 'revision' => $stale], true],
+            'open an item' => ['find_item', ['item_id' => 501], false],
+            'save an item' => ['save_item', ['item_id' => 501, 'item' => ['text_format' => 'After'], 'revision' => $stale], true],
+            'move an item' => ['move_item', ['item_id' => 501, 'direction' => 'up', 'revision' => $stale], true],
+            'remove an item' => ['remove_item', ['item_id' => 501, 'revision' => $stale], true],
+        ] as $case => [$action, $payload, $revised]) {
+            self::assertSame(['not_found', ['message' => 'Graph not found.']], $this->refusal($action, $payload, 999), $case);
+            self::assertSame(['denied', []], $this->refusal($action, $payload, 105), $case);
+            if ($revised) {
+                self::assertSame(['conflict', ['message' => 'Graph changed.']], $this->refusal($action, $payload, 101), $case);
+            }
+        }
+        $apply = static fn(int $graph): array => ['operation' => 'reapply-names', 'revisions' => [$graph => $stale]];
+        self::assertSame(['not_found', ['message' => 'One or more selected Graphs no longer exist.']], $this->refusal('apply', $apply(999)));
+        self::assertSame(['denied', []], $this->refusal('apply', $apply(105)));
+        self::assertSame(['conflict', ['message' => 'One or more selected Graphs changed.']], $this->refusal('apply', $apply(101)));
+        self::assertSame($before, $this->state());
+
+        // A Graph without its own row is in no list and opens nowhere.
+        $this->db->exec('DELETE FROM graph_templates_graph WHERE local_graph_id = 101');
+        self::assertSame(['denied', []], $this->refusal('find', [], 101));
+    }
+
+    /**
+     * @param array<string, mixed> $payload
+     * @return array{string, array<string, mixed>} the status and result of a command that the worker refuses
+     */
+    private function refusal(string $action, array $payload, int $id = 0): array
+    {
+        [$status, $answer] = $this->worker($action, $payload, $id);
+        self::assertSame(1, $status, json_encode([$action, $payload, $answer], JSON_THROW_ON_ERROR));
+
+        return [$answer['status'], $answer['result']];
+    }
+
     /** The Graph's revision, with the case applied around the read that the editor made. */
     private function arrange(string $case): string
     {

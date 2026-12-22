@@ -34,17 +34,26 @@ foreach ([
 
 const GRAPH_EDITOR_MARKER = 'KADUPUL_GRAPH_EDITOR_RESULT';
 
-/** @return ?array<string, string> */
-function graphWorkerLocalRow(PDO $db, int $id, bool $lock): ?array
+/** @return array<string, string> */
+function graphWorkerLocalRow(PDO $db, int $id, bool $lock, string $missing = 'Graph not found.'): array
 {
     $stmt = $db->prepare('SELECT id, graph_template_id, host_id, snmp_query_id, snmp_query_graph_id, snmp_index FROM graph_local WHERE id = ?' . ($lock ? ' FOR UPDATE' : ''));
     $stmt->execute([$id]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
     if (!is_array($row)) {
-        return null;
+        throw new GraphNotFound($missing);
     }
 
     return array_map(static fn(mixed $v): string => $v === null ? '' : (string) $v, $row);
+}
+
+/** Refuse a Graph the user may not edit, and say so when it no longer exists. */
+function graphWorkerRequireGraph(PDO $db, int $id, string $missing = 'Graph not found.'): void
+{
+    if (!graph_edit_graph_is_allowed($id)) {
+        graphWorkerLocalRow($db, $id, false, $missing);
+        throw new DataInputWorkerDenied('Access denied.');
+    }
 }
 
 /** @return array<string, string> */
@@ -53,11 +62,9 @@ function graphWorkerGraphRow(PDO $db, int $localGraphId, bool $lock): array
     $stmt = $db->prepare('SELECT * FROM graph_templates_graph WHERE local_graph_id = ? ORDER BY id LIMIT 1' . ($lock ? ' FOR UPDATE' : ''));
     $stmt->execute([$localGraphId]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
-    if (!is_array($row)) {
-        return [];
-    }
 
-    return array_map(static fn(mixed $v): string => $v === null ? '' : (string) $v, $row);
+    // The permission check joins this row, so a Graph without one is refused before.
+    return array_map(static fn(mixed $v): string => $v === null ? '' : (string) $v, is_array($row) ? $row : []);
 }
 
 /** @return list<array<string, string>> */
@@ -78,9 +85,6 @@ function graphWorkerItemRows(PDO $db, int $localGraphId, bool $lock): array
 function graphWorkerRevision(PDO $db, int $id, bool $lock): string
 {
     $local = graphWorkerLocalRow($db, $id, $lock);
-    if ($local === null) {
-        throw new GraphNotFound('Graph not found.');
-    }
     $graph = graphWorkerGraphRow($db, $id, $lock);
     $items = graphWorkerItemRows($db, $id, $lock);
 
@@ -476,21 +480,9 @@ try {
                 'revision' => '',
             ];
         } else {
-            if (!graph_edit_graph_is_allowed($id)) {
-                $exists = db_fetch_cell_prepared('SELECT id FROM graph_local WHERE id = ?', [$id]);
-                if ($exists === false || $exists === null) {
-                    throw new GraphNotFound('Graph not found.');
-                }
-                throw new DataInputWorkerDenied('Access denied.');
-            }
+            graphWorkerRequireGraph($db, $id);
             $local = graphWorkerLocalRow($db, $id, false);
-            if ($local === null) {
-                throw new GraphNotFound('Graph not found.');
-            }
             $graphRow = graphWorkerGraphRow($db, $id, false);
-            if ($graphRow === []) {
-                throw new GraphNotFound('Graph not found.');
-            }
             $hostId = (int) ($local['host_id'] ?? 0);
             $templateId = (int) ($local['graph_template_id'] ?? 0);
             $templateSpec = (string) get_current_graph_template($id);
@@ -794,18 +786,9 @@ try {
                 $result = ['id' => $newGraphId, 'changed' => true, 'untemplated_step' => false, 'host_id' => $targetHostId];
             }
         } else {
-            if (!graph_edit_graph_is_allowed($id)) {
-                $exists = db_fetch_cell_prepared('SELECT id FROM graph_local WHERE id = ?', [$id]);
-                if ($exists === false || $exists === null) {
-                    throw new GraphNotFound('Graph not found.');
-                }
-                throw new DataInputWorkerDenied('Access denied.');
-            }
+            graphWorkerRequireGraph($db, $id);
             $local = graphWorkerLocalRow($db, $id, true);
             $graphRow = graphWorkerGraphRow($db, $id, true);
-            if ($local === null || $graphRow === []) {
-                throw new GraphNotFound('Graph not found.');
-            }
             $beforeRev = graphWorkerRevision($db, $id, true);
             if (!hash_equals($beforeRev, $expectedRevision)) {
                 throw new GraphConflict('Graph changed.');
@@ -888,17 +871,8 @@ try {
         $hostFilter = (int) ($payload['host_filter'] ?? -1);
         $dtFilter = (int) ($payload['data_template_filter'] ?? -1);
 
-        if (!graph_edit_graph_is_allowed($id)) {
-            $exists = db_fetch_cell_prepared('SELECT id FROM graph_local WHERE id = ?', [$id]);
-            if ($exists === false || $exists === null) {
-                throw new GraphNotFound('Graph not found.');
-            }
-            throw new DataInputWorkerDenied('Access denied.');
-        }
+        graphWorkerRequireGraph($db, $id);
         $local = graphWorkerLocalRow($db, $id, false);
-        if ($local === null) {
-            throw new GraphNotFound('Graph not found.');
-        }
         $itemRow = [];
         if ($itemId > 0) {
             $fetchedItem = db_fetch_row_prepared('SELECT * FROM graph_templates_item WHERE id = ? AND local_graph_id = ?', [$itemId, $id]);
@@ -976,17 +950,7 @@ try {
         $itemData = is_array($payload['item'] ?? null) ? $payload['item'] : [];
         $expectedRevision = is_string($payload['revision'] ?? null) ? $payload['revision'] : '';
 
-        if (!graph_edit_graph_is_allowed($id)) {
-            $exists = db_fetch_cell_prepared('SELECT id FROM graph_local WHERE id = ?', [$id]);
-            if ($exists === false || $exists === null) {
-                throw new GraphNotFound('Graph not found.');
-            }
-            throw new DataInputWorkerDenied('Access denied.');
-        }
-        $local = graphWorkerLocalRow($db, $id, true);
-        if ($local === null) {
-            throw new GraphNotFound('Graph not found.');
-        }
+        graphWorkerRequireGraph($db, $id);
         if (!hash_equals(graphWorkerRevision($db, $id, true), $expectedRevision)) {
             throw new GraphConflict('Graph changed.');
         }
@@ -1042,9 +1006,7 @@ try {
         if (!in_array($direction, ['up', 'down'], true)) {
             throw new GraphRejected('Invalid move direction.');
         }
-        if (!graph_edit_graph_is_allowed($id)) {
-            throw new DataInputWorkerDenied('Access denied.');
-        }
+        graphWorkerRequireGraph($db, $id);
         if (!hash_equals(graphWorkerRevision($db, $id, true), $expectedRevision)) {
             throw new GraphConflict('Graph changed.');
         }
@@ -1060,9 +1022,7 @@ try {
     } elseif ($command['action'] === 'remove_item') {
         $itemId = (int) ($payload['item_id'] ?? 0);
         $expectedRevision = is_string($payload['revision'] ?? null) ? $payload['revision'] : '';
-        if (!graph_edit_graph_is_allowed($id)) {
-            throw new DataInputWorkerDenied('Access denied.');
-        }
+        graphWorkerRequireGraph($db, $id);
         if (!hash_equals(graphWorkerRevision($db, $id, true), $expectedRevision)) {
             throw new GraphConflict('Graph changed.');
         }
@@ -1240,13 +1200,7 @@ try {
         $ids = array_map('intval', array_keys($revisions));
         foreach ($revisions as $rawId => $expectedRev) {
             $gid = (int) $rawId;
-            if (!graph_edit_graph_is_allowed($gid)) {
-                $exists = db_fetch_cell_prepared('SELECT id FROM graph_local WHERE id = ?', [$gid]);
-                if ($exists === false || $exists === null) {
-                    throw new GraphNotFound('One or more selected Graphs no longer exist.');
-                }
-                throw new DataInputWorkerDenied('Access denied.');
-            }
+            graphWorkerRequireGraph($db, $gid, 'One or more selected Graphs no longer exist.');
             if (!is_string($expectedRev) || !hash_equals(graphWorkerRevision($db, $gid, true), $expectedRev)) {
                 throw new GraphConflict('One or more selected Graphs changed.');
             }
