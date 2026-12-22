@@ -23,7 +23,7 @@ final class ConfirmedRows
     public static function of(PDOStatement $query, string $failure): array
     {
         $fetched = $query->fetchAll(PDO::FETCH_ASSOC);
-        if ($query->errorCode() !== '00000' || !$query->closeCursor() || $query->errorCode() !== '00000') {
+        if ($query->errorCode() !== '00000' || !self::closed($query)) {
             throw new RuntimeException($failure);
         }
         $rows = [];
@@ -35,5 +35,10 @@ final class ConfirmedRows
             $rows[] = $row;
         }
         return $rows;
+    }
+
+    private static function closed(PDOStatement $query): bool
+    {
+        return $query->closeCursor() && $query->errorCode() === '00000';
     }
 }
