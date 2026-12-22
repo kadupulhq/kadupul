@@ -190,6 +190,7 @@ final class DeviceRouteCoverageRegistration
         'src/Inventory/Infrastructure/Legacy/LegacyDeviceProjection.php',
         'src/Inventory/Infrastructure/Legacy/LegacyDeviceRemovals.php',
         'src/Inventory/Infrastructure/Legacy/LegacyDeviceSiteWriter.php',
+        'src/Inventory/Infrastructure/Legacy/DeviceSelectionWorker.php',
         'src/Inventory/Infrastructure/Legacy/LegacyDeviceStates.php',
         'src/Inventory/Infrastructure/Legacy/LegacyDeviceTemplateAssignments.php',
         'src/Inventory/Infrastructure/Legacy/LegacyDeviceVisibility.php',

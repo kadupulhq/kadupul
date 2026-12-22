@@ -16,7 +16,6 @@ use Kadupul\Inventory\Domain\DeviceSelection;
 use Kadupul\Inventory\Application\Command\DevicesNotFound;
 use Kadupul\Inventory\Domain\DeviceEditConflict;
 use Kadupul\Platform\Contract\DatabaseConnection;
-use Symfony\Component\Process\Process;
 
 /**
  * Reads device state from the legacy tables and applies bulk device operations by running the state worker script in a separate PHP process.
@@ -136,22 +135,15 @@ final readonly class LegacyDeviceStates implements DeviceStates, \Kadupul\Invent
      */
     private function run(int $actorId, DeviceSelection $selection, array $operation): void
     {
-        $setting = $this->database->get()->query("SELECT value FROM settings WHERE name = 'path_php_binary'");
-        $configured = $setting === false ? false : $setting->fetchColumn();
-        $binary = is_string($configured) && trim($configured) !== '' ? trim($configured) : PHP_BINDIR . (PHP_OS_FAMILY === 'Windows' ? '/php.exe' : '/php');
-        $process = new Process([$binary, $this->projectDir . '/bin/legacy-device-state.php'], $this->projectDir);
-        $process->setTimeout(120);
-        $process->setInput(json_encode(['actor' => $actorId, 'selection' => $selection->revisions] + $operation, JSON_THROW_ON_ERROR));
-        $process->run();
-        if (preg_match('/KADUPUL_STATE_RESULT=(\{[^\r\n]+\})/', $process->getOutput(), $match) !== 1) {
-            throw new \RuntimeException('Device state change outcome is unknown.');
-        }
-        try {
-            $decoded = json_decode($match[1], true, 16, JSON_THROW_ON_ERROR);
-        } catch (\JsonException $error) {
-            throw new \RuntimeException('Device state change outcome is unknown.', 0, $error);
-        }
-        $status = is_array($decoded) && is_string($decoded['status'] ?? null) ? $decoded['status'] : '';
+        [$status, $successful] = DeviceSelectionWorker::run(
+            $this->database->get(),
+            $this->projectDir,
+            'legacy-device-state.php',
+            ['actor' => $actorId, 'selection' => $selection->revisions] + $operation,
+            'KADUPUL_STATE_RESULT',
+            16,
+            'Device state change outcome is unknown.',
+        );
         if ($status === 'snmp_invalid') {
             throw new \InvalidArgumentException('SNMP settings and stored credentials are incompatible. Replace credentials or review the selected settings.');
         }
@@ -164,7 +156,7 @@ final readonly class LegacyDeviceStates implements DeviceStates, \Kadupul\Invent
         if ($status === 'missing') {
             throw new DevicesNotFound();
         }
-        if (!$process->isSuccessful() || $status !== 'ok') {
+        if (!$successful || $status !== 'ok') {
             throw new \RuntimeException('Device state change could not be confirmed.');
         }
     }

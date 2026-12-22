@@ -137,6 +137,7 @@ function symfony_integration_required_paths(string $handler, array $legacyCaller
         'src/Inventory/Domain/SelectionIds.php',
         'src/Inventory/Application/Command/SetDevicesEnabled.php',
         'src/Inventory/Application/Query/PrepareDeviceStateChange.php',
+        'src/Inventory/Infrastructure/Legacy/DeviceSelectionWorker.php',
         'src/Inventory/Infrastructure/Legacy/LegacyDeviceStates.php',
         'src/Inventory/Domain/DeviceBulkAssignment.php',
         'src/Inventory/Application/Command/AssignDevices.php',
