@@ -611,18 +611,7 @@ try {
             $debugCommand = null;
             $debugOutput = null;
             if ($debug) {
-                $graphData = [
-                    'output_flag' => RRDTOOL_OUTPUT_STDERR,
-                    'print_source' => 1,
-                    'graph_start' => -86400,
-                    'graph_end' => '-' . (int) read_config_option('poller_interval'),
-                ];
-                $nullParam = [];
-                $cmdOut = @rrdtool_function_graph($id, 1, $graphData, '', $nullParam, $command['actor']);
-                $debugCommand = is_string($cmdOut) ? $cmdOut : '';
-                unset($graphData['print_source']);
-                $saysOut = @rrdtool_function_graph($id, 1, $graphData, '', $nullParam, $command['actor']);
-                $debugOutput = is_string($saysOut) ? $saysOut : '';
+                [$debugCommand, $debugOutput] = \Kadupul\LegacyWorker\rrdtool_debug($id, ['graph_start' => -86400, 'graph_end' => '-' . (int) read_config_option('poller_interval')], $command['actor']);
             }
 
             $revision = graphWorkerRevision($db, $id, false);

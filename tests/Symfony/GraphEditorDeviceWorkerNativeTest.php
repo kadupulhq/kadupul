@@ -394,6 +394,35 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertFalse($this->editor(101, ['locked' => true])['locked']);
     }
 
+    public function testTheDebugViewShowsTheCommandAndWhatRrdtoolSaysToIt(): void
+    {
+        // Stands in for RRDtool: it refuses a graph with this title and draws every other one.
+        $rrdtool = self::$candidate . '/plugins/graphprobe/rrdtool';
+        file_put_contents($rrdtool, "#!/bin/sh\ncase \"$(cat)\" in *Refused*) echo 'ERROR: Fixture <refusal>';; *) printf '\\211PNG fixture';; esac\n");
+        chmod($rrdtool, 0700);
+        $source = realpath(self::$candidate) . '/rra/debug_301.rrd';
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('path_rrdtool', '$rrdtool'); UPDATE data_template_data SET data_source_path = '<path_rra>/debug_301.rrd' WHERE local_data_id = 301");
+
+        self::assertSame([null, null], [($plain = $this->editor(101))['debug_command'], $plain['debug_output']]);
+        // Without a file of its data source the graph is not drawn, and both answers say why.
+        $missing = $this->editor(101, ['debug' => true]);
+        self::assertSame([$missing['debug_command'], 'ERROR: RRD file does not exist: ' . $source], [$missing['debug_output'], $missing['debug_output']]);
+
+        file_put_contents($source, 'fixture');
+        try {
+            $drawn = $this->editor(101, ['debug' => true]);
+            self::assertStringStartsWith($rrdtool . ' graph ', $drawn['debug_command']);
+            self::assertMatchesRegularExpression('~\nRRDtool Command lengths = [0-9]+ characters\.\z~', $drawn['debug_command']);
+            self::assertStringNotContainsString('<', str_replace('<path_rra>', '', $drawn['debug_command']));
+            self::assertSame('OK', $drawn['debug_output']);
+
+            $this->db->exec("UPDATE graph_templates_graph SET title = 'Refused', title_cache = 'Refused' WHERE local_graph_id = 101");
+            self::assertSame('ERROR: Fixture <refusal>', $this->editor(101, ['debug' => true])['debug_output']);
+        } finally {
+            unlink($source);
+        }
+    }
+
     public function testAnAnswerThatCannotBeSeparatedFromOtherOutputIsNoSuccess(): void
     {
         $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('graphprobe', 'config_arrays', 'setup.php', 'graphprobe_buffer', 1)");
