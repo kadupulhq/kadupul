@@ -10,6 +10,13 @@ production image digest already contains PHP 8.4.25.
 
 ## Required compatibility work, still open
 
+Implementation note, checked at `44e2f7071d` (the findings below are the
+2026-09-21 record): `include/session.php` now registers a
+`SessionHandlerInterface` object; the `E_STRICT` references in the six listed
+`lib/` files are gone or replaced by a literal; `lib/import.php` no longer calls
+`libxml_disable_entity_loader()`. `include/global_arrays.php` still has its
+guarded `E_STRICT` branch, and CI still sets `error_reporting=24575`.
+
 PHP 8.4 deprecates `E_STRICT`, callback-style session-handler registration and
 changes to certain session INI values. See the
 [official migration guide](https://www.php.net/manual/en/migration84.deprecated.php).

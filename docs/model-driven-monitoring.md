@@ -435,8 +435,9 @@ to `Verified`, `Stale` or `Rejected`; `Verified` to `Stale`; `Stale` to
 storage. Registration always starts at `Proposed`; approval is a separate step
 (`ApproveBinding`) that checks authorization before it reads the store and
 returns the transition. With no `BindingApprovalAuthorizer` configured, every
-approval is denied, and no IdentityAccess adapter exists, so approval is denied
-outside tests.
+approval is denied. The container wires `WorkflowBindingApprovalAuthorizer`,
+which asks IdentityAccess for the signed-in actor and the binding-approval
+permission, but no controller or command calls `ApproveBinding` yet.
 
 Each binding records provenance: an origin (`model_driven`, `legacy_discovered`
 or `operator`), a source detail that must not be empty, and a UTC time.
@@ -857,8 +858,9 @@ validator needs the running product version and no non-legacy source exists yet.
   the field because a rejected binding may share it.
 - The database store tests and the upgrade test skip without
   `KADUPUL_TEST_MYSQL_DSN`. CI runs them on MariaDB 10.11 and MySQL 8.4.
-- There is no IdentityAccess authorizer, so binding approval and plan
-  activation are denied outside tests. Without approval no binding resolves.
+- Binding approval has an IdentityAccess-backed authorizer but no controller or
+  command calls it, and plan activation has no authorizer, so it is denied
+  outside tests. Without approval no binding resolves.
 - Legacy discovery is tested on SQLite only, not MariaDB or MySQL, covers
   interface identity fields and six reviewed field names, and is wired to the
   web connection but has no caller. The wiring test does not open a connection.

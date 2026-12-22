@@ -35,6 +35,7 @@ Priorities: **P0** blocks Kadupul compatibility, **P1** is important behavior,
 | Plugins | Hook dispatch, disabled | yes | n/a | yes | zero callbacks, hooks still registered | `plugins/hook-disabled` | P0 |
 | Plugins | Disable | yes | yes | no | status transition | `plugins/disable` | P0 |
 | Plugins | Uninstall | yes | yes | no | rows removed | `plugins/uninstall` | P0 |
+| Plugins | Poller lifecycle hooks | yes | yes | no | `poller_top` and `poller_bottom` order during a poller pass | `plugins/poller-hooks` | P0 |
 | Plugins | Callback order and arguments | yes | yes | no | full ordered lifecycle log | `plugins/callbacks` | P0 |
 | PHP types | Coercion through helpers | yes | yes | yes | null, false, true, `''`, `'0'`, 0, `'1'`, 1, numeric, malformed, array, unexpected key | `api/type-coercion` | P0 |
 | PHP types | `get_request_var` memoization | yes | n/a | n/a | stale read after superglobal change | `api/type-coercion` | P0 |
@@ -88,8 +89,9 @@ Boost remains uncharacterized, as do templates, automation, and the remaining
 39 CLI scripts. Authorization is characterized only for login and CSRF, not for
 the per-page and per-endpoint permission matrix.
 
-The PHP matrix has run on 8.2 only. Goldens are stored per version, so adding
-8.1, 8.3, 8.4 and 8.5 is a capture per version rather than new scenarios, and
+The 1.2.31 baseline has run on PHP 8.2 only, and main's `kadupul` goldens on
+PHP 8.4 only. Goldens are stored per version, so adding another version is a
+capture rather than new scenarios, and
 the deprecation counts in `api/php-errors` are expected to differ between them.
 That difference is the point and must not be normalized away.
 

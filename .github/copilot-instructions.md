@@ -21,17 +21,17 @@ findings, request re-review, and verify latest-head CI before an authorized merg
 ## Data access and patterns
 - Always use DB helpers from `lib/database.php`. Prefer prepared variants: `db_fetch_cell_prepared`, `db_fetch_assoc_prepared`, `db_execute_prepared`. For inserts/updates, use `sql_save($array, $table)` when possible.
 - Under the hood uses PDO; `global.php` decides between local/remote DB for remote pollers.
-- Logging: `cacti_log($msg, $echo=false, $subsystem='SYSTEM', $verbosity=POLLER_VERBOSITY_MEDIUM)`; log path via `cacti_log_file()`.
+- Logging: `cacti_log($string, $output = false, $environ = 'CMDPHP', $level = '')`; log path via `cacti_log_file()`.
 
 ## Web page conventions
-- Start with `include('./include/auth.php');` to enforce auth/session/CSRF.
-- Flow pattern: `set_default_action(); switch (get_request_var('action')) { ... }` with helpers like `top_header()` and `bottom_footer()` for layout (see `host_templates.php`).
+- Legacy pages start with `include('./include/auth.php');` to enforce auth/session/CSRF. Migrated entry points such as `host_templates.php` only forward to a Symfony route.
+- Flow pattern: `set_default_action(); switch (get_request_var('action')) { ... }` with helpers like `top_header()` and `bottom_footer()` for layout (see `data_sources.php`).
 - Request/validation: use `get_request_var/get_filter_request_var/get_nfilter_request_var`, `form_input_validate(...)`, and utilities like `sanitize_unserialize_selected_items(...)`. Don’t read `$_REQUEST` directly.
 - CSRF: `include/csrf.js` adds the page token (`csrfToken`) to same-origin POST forms and as the `X-CSRF-Token` header on same-origin unsafe AJAX; see `docs/migrations/csrf-symfony.md`.
 - i18n: wrap UI strings with `__('...')`.
 
 ## CLI and daemon workflows
-- Installer: provide the shared `APP_SECRET` and an eligible operator as described in `docs/installer-1.3.md`, then use `php bin/console kadupul:install --accept-eula --install --automationmode=0`. The legacy `cli/install_cacti.php` entry translates flags to this workflow. DB upgrade utility when needed: `php -q cli/upgrade_database.php --forcever=$(cat include/cacti_version)`.
+- Installer: provide the shared `APP_SECRET` and an eligible operator as described in `docs/installer-1.3.md`, then use `php bin/console kadupul:install --accept-eula --install --automationmode=0`. The legacy `cli/install_cacti.php` entry translates flags to this workflow. DB upgrade utility when needed: `php -q cli/upgrade_database.php --forcever=<version upgrading from>`.
 - Polling:
   - One-shot: `php poller.php --poller=1 --force --debug`.
   - Daemon loop: `./cactid.php --foreground --debug` or systemd via `tests/tools/cactid.service` and `service/README.md`.
@@ -43,7 +43,7 @@ findings, request re-review, and verify latest-head CI before an authorized merg
 - Use hooks like `page_head`, `poller_top`, `device_remove`, `create_complete_graph_from_template` to integrate (grep for `api_plugin_hook_function` in `lib/`).
 
 ## Testing, CI, and local checks
-- Install the isolated PHP test runner with `composer install --working-dir=tests`. `tests/phpunit.xml` defines the available suites; inspect their bootstrap requirements before running them. Use only test scripts declared in the checked-out root `composer.json`; a `composer test` CI step alone does not establish that a runnable suite exists.
+- Install the isolated PHP test runner with `composer install --working-dir=tests`. `tests/README.md` lists the suites and their PHPUnit configurations; inspect their bootstrap requirements before running them. Use only test scripts declared in the checked-out root `composer.json`; a `composer test` CI step alone does not establish that a runnable suite exists.
 - Run the focused CSP unit and integration checks with the commands and PHP runtime in `.github/workflows/csp-e2e.yml`.
 - Run theme tests from `tests/e2e`: `npm ci`, `npx playwright install chromium`, then `npm run test:themes -- --config=playwright.config.js`. The TypeScript configuration in the same directory is for the separate Docker CSP suite.
 - New tests should execute production behavior rather than assert on source-file substrings. Existing source-scan tests are not evidence that runtime behavior works.
@@ -52,7 +52,7 @@ findings, request re-review, and verify latest-head CI before an authorized merg
   - Minimal smoke: create `include/config.php` from `.dist`, import `cacti.sql`, then run install + `poller.php` as above; tail `log/cacti.log` for `SYSTEM STATS`.
 
 ## Coding do’s in this repo
-- Use prepared DB helpers and input validators; follow patterns in `host_templates.php`.
+- Use prepared DB helpers and input validators; follow patterns in `data_sources.php`.
 - Reuse HTML helpers (`lib/html_*.php`) for forms, filters, pagination.
 - Raise UI messages via `raise_message(...)` and redirect with `header('Location: ...')`.
 - Respect remote poller modes and `$config['is_web']`/CLI guards (`$no_http_header_files` in `include/global.php`).
@@ -71,7 +71,7 @@ findings, request re-review, and verify latest-head CI before an authorized merg
 ## Useful references
 - Bootstrap/config: `include/global.php`, `include/config.php.dist`.
 - Core libs: `lib/database.php`, `lib/functions.php`, `lib/poller.php`, `lib/template.php`, `lib/plugins.php`.
-- Exemplars: `host_templates.php` (full CRUD page with AJAX, CSRF and validation), `cactid.php` (daemon loop), `src/Platform/Application/Installer/InstallerWorkflow.php` (shared installer use cases), with `cli/install_cacti.php` as a compatibility shim.
+- Exemplars: `data_sources.php` (legacy CRUD page with validation), `cactid.php` (daemon loop), `src/Platform/Application/Installer/InstallerWorkflow.php` (shared installer use cases), with `cli/install_cacti.php` as a compatibility shim.
 
 ## Main migration review
 

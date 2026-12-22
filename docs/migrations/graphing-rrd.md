@@ -6,12 +6,20 @@ and colour helpers. [Architecture](../architecture.md) assigns RRD integration t
 the Graphing module. This queue moves that code there one slice at a time. LTS
 is unchanged.
 
+Line numbers in this file refer to origin/main at `3d436ccd9`, as in the
+[detailed plan](graphing-render-pipeline.md).
+
 The file is not rewritten in one change. Other files in the repository and
 third-party plugins call its functions, so every public function keeps its name
 and signature for the 1.3 series. Once its code has moved, each one delegates to
 a Graphing service.
 
 ## Target layout
+
+The tree below is the target, not the current contents of `src/Graphing`. Of its
+RRD and rendering classes, `RrdCommand`, `Domain/Font`, `PipeEncoder`,
+`LocalRrdtool` and `LegacyRrdWebContext` exist at `44e2f7071d`; most of the rest
+are not written yet.
 
 ```text
 src/Graphing/
@@ -80,15 +88,15 @@ second implementation or a module boundary needs one.
 | Callers moved to Graphing services; wrappers marked `#[\Deprecated]` | Pending |
 | P0: explicit SVG override and render-triggered Boost zone corrections with recorded before/after goldens | Planned; before R0/R1 |
 | R0: render characterization per context field and mode, input census, hook string contract, timing script | Planned |
-| R1: `RenderContext` and `GraphRequest` built once per render; Boost key from the context | Planned; after PRs #705 and #710 |
+| R1: `RenderContext` and `GraphRequest` built once per render; Boost key from the context | Planned; PRs #705 and #710 are on main |
 | R2: escape, `DEF` names, magic CDEF, gradient, date legend, theme and font arguments, business hours to `Domain/Command` | Planned |
 | R3: `GraphDefinition` read through a port, first on `db_*` | Planned |
 | R4: DBAL reader for Symfony routes | Planned; legacy pages only if the timing gate allows |
 | R5: window, archive choice and graph options from the definition, request and context | Planned |
 | R6: `GraphCommandBuilder` for `DEF`, `CDEF`, `VDEF`, legend, items and export columns, preserving options/definitions/items in `GraphCommandSections` until after the hook | Planned |
-| R7: `RenderGraph`, explicit user/trusted-legacy authorization subject, IdentityAccess `GraphAccess` and its legacy adapter, `RrdTransport`, the mode-guarded plugin hook adapter, and initial image-cache/pending-samples ports and legacy Boost adapters | Planned; after PR #661 |
+| R7: `RenderGraph`, explicit user/trusted-legacy authorization subject, IdentityAccess `GraphAccess` and its legacy adapter, `RrdTransport`, the mode-guarded plugin hook adapter, and initial image-cache/pending-samples ports and legacy Boost adapters | Planned; PR #661 is on main |
 | R8: unify cache naming, eligibility, reading and writing in R7's adapters, keeping PR #705; refine failure handling and performance | Planned |
-| R9: `graph_image.php` and `graph_json.php` as thin adapters | Planned; after PR #661 |
+| R9: `graph_image.php` and `graph_json.php` as thin adapters | Partly done in #1708 through `lib/graph_media.php` and `GraphMediaController`; R7 adapters are not written |
 | R10a: isolated CLI legacy bridge wiring the same R7 use case and R4 reader; R10b: Symfony graph routes/voter after real bridge gates | Planned; bridge before route enablement |
 | R11: template propagation services | Planned; after characterization |
 | R12: aggregate services | Planned; after characterization |
@@ -170,7 +178,8 @@ Remaining proxy work:
 
 - Graph images need an rrdproxy that recognizes `-` as the output and accepts
   the date `COMMENT`.
-- Reads after the key exchange have no time limit, as before.
+- Reads after the key exchange are now limited by the command deadline
+  (`rrd_command_timeout`, #939).
 - The protocol needs a version and a matching proxy release before any of
   these can change: frames carry no MAC, so CBC ciphertext can be altered
   undetected; the IV is always zero; nothing binds a reply to its request or

@@ -276,6 +276,6 @@ get both notifications. Importing THold rules is not part of Phase 1.
 - Counter rates after a missed poll cycle are inflated.
 - Evaluation competes with the poller for the database while both run.
 - Orphaning lags by up to one run.
-- Not measured: the effect of 5,000 rules on poll cycle time. Not yet run in CI:
-  the browser theme and content security policy suites, and database engines
-  other than MariaDB 10.11.
+- Not measured: the effect of 5,000 rules on poll cycle time.
+- The browser theme and content security policy suites do not cover the
+  alerting pages.

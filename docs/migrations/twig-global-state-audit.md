@@ -4,6 +4,11 @@ Audit snapshot: main `df629bf1d` (2026-10-27), plus the three PR heads listed be
 Status: unused bindings removed; native layer guard implemented. The remaining
 legacy boundaries have been assessed, not retired. LTS is unchanged.
 
+The counts and tables below describe that snapshot. Since then,
+`GraphOptionsGenerator` stopped reading `$config` and `global_arrays.php`
+(#1548), and several of the PHP editors named here, including the SNMP option
+and discovery editors, now forward to Symfony.
+
 ## Findings
 
 Twig rendering has already removed direct global access from the native page

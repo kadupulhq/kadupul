@@ -8,6 +8,10 @@ browsing views expose stored instance relationships and topology through injecte
 read/access ports and explicit request inputs. Existing PHP pages retain all
 edits, bulk operations, plugin hooks and operational actions. LTS is unchanged.
 
+Current state at `44e2f7071d`: several of these parent pages have since moved to
+Symfony. `data_templates.php` is still PHP, and `tree.php` and
+`automation_tree_rules.php` are only partly moved.
+
 | Path under `app.php/usage/` | Existing parent page | Required feature realms |
 | --- | --- | --- |
 | `device-template-devices/{id}` | `host_templates.php` | 12 and 3 |

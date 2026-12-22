@@ -20,6 +20,12 @@ replacement remains migration work.
 | SNMP notification history | `/utilities/snmp-notifications` | 15 | `utilities.php?action=view_snmpagent_events` |
 | Login history | `/utilities/login-history` | 15 | `utilities.php?action=view_user_log` |
 
+Current state at `44e2f7071d`: `automation_devices.php`, `pollers.php`,
+`rrdcleaner.php` and `utilities.php` are now forwarding shims to Symfony.
+`user_admin.php`, `user_group_admin.php` and `user_domains.php` still serve their
+forms. `tree.php` forwards the tree list and settings but still serves the item
+editor.
+
 Every route also requires console realm 8 and the existing current-account and
 group checks. The Symfony console menu opens the six new management lists.
 System Utilities opens the four diagnostic lists. The shared `utilities.php`

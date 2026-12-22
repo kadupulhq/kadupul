@@ -13,8 +13,8 @@ measurements in RRD files and rendering graphs with RRDtool all come from Cacti
 and the people who maintain it. Kadupul is not affiliated with or endorsed by
 the Cacti project.
 
-**This is an experiment, not a product.** There is no release, no support and no
-migration path. If you need network monitoring, use
+**This is an experiment, not a product.** There is no stable release, no support
+and no migration path. If you need network monitoring, use
 [Cacti](https://www.cacti.net/).
 
 [Issue tracker](https://github.com/kadupulhq/kadupul/issues) · [Discussions](https://github.com/kadupulhq/kadupul/discussions)
@@ -35,7 +35,9 @@ screenshot and do not come from real equipment.
 | `lts/1.2` | 8.1 or later | 4.x | Experiments on the 1.2 code base |
 
 [VERSIONING.md](VERSIONING.md) and [SECURITY.md](SECURITY.md) describe how
-versions would be numbered and handled. No version has been released.
+versions are numbered and handled. No stable version has been released. The one
+published pre-release, `v1.3.0-alpha.1`, predates the restart of numbering at
+0.1.0.
 
 ## Running from source
 
@@ -53,7 +55,9 @@ mise exec -- php bin/console about
 ```
 
 Composer generates `include/vendor/`; npm supplies the browser packages.
-See the [Symfony migration notes](docs/symfony-migration.md).
+See the [Symfony migration notes](docs/symfony-migration.md), the
+[documentation index](docs/README.md) and [UPGRADING.md](UPGRADING.md) before
+updating an existing installation.
 
 ## Running the tests
 
