@@ -55,7 +55,7 @@ test('tests load the application\'s packages and only the runner from its own tr
     'Symfony Console' => [Symfony\Component\Console\Application::class, '/include/vendor/symfony/console/'],
     'Symfony HTTP kernel' => [Symfony\Component\HttpKernel\Kernel::class, '/include/vendor/symfony/http-kernel/'],
     'Symfony Process' => [Symfony\Component\Process\Process::class, '/include/vendor/symfony/process/'],
-    'class no test loads earlier' => [Symfony\Component\Process\ExecutableFinder::class, '/include/vendor/symfony/process/'],
+    'class no test file loads' => [Symfony\Component\Process\ExecutableFinder::class, '/include/vendor/symfony/process/'],
     'service contracts' => [Symfony\Contracts\Service\ResetInterface::class, '/include/vendor/symfony/service-contracts/'],
     'PHPUnit' => [PHPUnit\Framework\TestCase::class, '/tests/vendor/phpunit/phpunit/'],
     'coverage' => [SebastianBergmann\CodeCoverage\CodeCoverage::class, '/tests/vendor/phpunit/php-code-coverage/'],
@@ -67,11 +67,14 @@ test('tests load the application\'s packages and only the runner from its own tr
 test('no test file puts the application\'s loader behind the runner\'s', function (): void {
     $tests = dirname(__DIR__);
     $moved = [];
-    foreach (['Unit', 'integration', 'Symfony', 'handoff', 'mutation'] as $directory) {
-        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$tests/$directory", FilesystemIterator::SKIP_DOTS)) as $file) {
-            if (str_ends_with($file->getFilename(), 'Test.php') && $file->getPathname() !== __FILE__ && str_contains(file_get_contents($file->getPathname()), 'Loader->register(false)')) {
-                $moved[] = substr($file->getPathname(), strlen($tests) + 1);
-            }
+    $files = new RecursiveIteratorIterator(new RecursiveCallbackFilterIterator(
+        new RecursiveDirectoryIterator($tests, FilesystemIterator::SKIP_DOTS),
+        static fn(SplFileInfo $file): bool => !in_array($file->getFilename(), ['vendor', 'node_modules'], true),
+    ));
+    foreach ($files as $file) {
+        // Composer's register() puts a loader last unless its argument is true. Only code at file level runs that early.
+        if (str_ends_with($file->getFilename(), 'Test.php') && preg_match('/^\S.*->register\(\s*(?:prepend:\s*)?(?:false\s*)?\)/mi', file_get_contents($file->getPathname())) === 1) {
+            $moved[] = substr($file->getPathname(), strlen($tests) + 1);
         }
     }
     sort($moved);
