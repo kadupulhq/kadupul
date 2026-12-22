@@ -93,13 +93,9 @@ bindings. This cleanup reduces that combined baseline to 890/1627; `src/`
 remains at ten declarations/eighteen bindings. The 71-binding reduction above
 excludes #1018's three removed bindings.
 
-Three further candidates remain unresolved because their functions include PHP
-into their local scope: `user_admin.php::form_save()` (`$settings_user`),
-`user_group_admin.php::form_actions()` (`$user_auth_realms`), and
-`user_group_admin.php::user_group_graph_perms_edit()` (`$config`). The immediate
-includes are `PermissionAssociations.php` or `PermissionTemplateGrid.php`.
-Review the full include chain and supported extension scope before removal.
-A syntactic absence in the outer function alone is insufficient evidence.
+Three further candidates, in `user_admin.php` and `user_group_admin.php`, were left
+unresolved because their functions included PHP into their local scope. They were
+removed with those legacy pages when the pages moved to Symfony.
 
 Gettext source references are regenerated because removing complete declarations
 moves subsequent lines. All message identities, translations and flags are
@@ -110,7 +106,6 @@ unchanged. The compiled MO outputs are rebuilt and remain byte-identical.
 | State owner | Concrete dependency | Safe direction and prerequisite |
 | --- | --- | --- |
 | `GraphOptionsGenerator` | `$config` selects `global_arrays.php`; `$image_types` is populated/used when generating RRDtool arguments | Pass an explicit render context and vocabulary through all graph/image/export callers. Characterize command bytes, hooks, timezone and sequential viewers before removing the include or global writes |
-| `PermissionFilter` | `$item_rows` supplies the legacy filter choices; request/session helpers preserve each page's filter contract | Hand filter models and choices to Twig as data when these remaining permission forms move. Keep route-specific remembered-filter and associated-selection semantics |
 | `PermissionMutation`, `LegacyDatabaseConnection`, `LegacyDatabaseCall` | The current legacy PDO can switch with collector routing; affected rows/errors are published to legacy callers | Complete the writer use case on one explicitly owned connection. Do not substitute the Symfony web/read-only connection or cache a handle across a legacy connection switch |
 | `LegacyConnectionRegistry` and `LegacySettingsStorage` | `$GLOBALS` is the named connection/metrics compatibility contract used by db_* helpers and plugins | Keep one adapter until those callers migrate. Replacing `global` with `$GLOBALS` does not remove the dependency; require same-PDO, transaction, reconnect and counter evidence before changing ownership |
 | `ConsoleExtensionRuntime` and `PermissionDeniedRuntime` | Plugin hooks/includes observe live `$config`; plugin markup that `include/csrf.js` cannot reach must print the page CSRF token itself | Move only after an explicit chrome/content/CSRF protocol preserves include scope, hook order and actual submission origins. In-process plugins remain trusted code, not a sandbox |

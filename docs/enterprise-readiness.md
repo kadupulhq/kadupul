@@ -263,8 +263,9 @@ compatibility boundaries and release checks.
 
 ### Explicit permission-filter row choices
 
-Status: implemented. The retained user/group edit paths pass bootstrap row choices
-to the shared filter renderer, which no longer declares a global. Native cases
+Status: superseded. The user and group pages now run on Symfony, and the shared
+filter renderer was removed with the legacy edit paths. Before that, those paths
+passed bootstrap row choices to the renderer, which declared no global. Native cases
 cover custom/empty catalogs and catalog changes in tab hooks. See
 [scope and verification](migrations/permission-filter-row-context.md). Indirect
 request/database dependencies and installed collector/session acceptance remain.

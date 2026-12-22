@@ -945,7 +945,7 @@ the device list adapter already used. Legacy pages and plugins keep gettext
 
 | Module | Gettext calls in `src/` | Literal template text | Literal PHP text (Presentation/Infrastructure) | en/fr gaps | Catalog keys not referenced |
 | --- | --- | --- | --- | --- | --- |
-| IdentityAccess | 7 (`PermissionFilter`, rendered inside legacy `user_admin.php` and `user_group_admin.php`) | 0 | 0 | 0 | 0 |
+| IdentityAccess | 7 (sign-in and password rule messages in the `Native*` classes) | 0 | 0 | 0 | 0 |
 | Platform | 0 (one comment mentions `__()`) | 0 | 0 | 0 | 0 |
 | Inventory | 0 | 0 | 0 | 1 (en) | 10 |
 | DataInput | 0 | 0 | 0 | 0 | 8 |
@@ -962,9 +962,7 @@ and en/fr key sets per domain. Unreferenced keys are a substring search of `temp
 
 Remaining gaps, not changed here: the `console` domain (home page, permission denied
 page) has no catalog under `config/translations` and depends on the gettext catalogs
-being loaded by Symfony; JSON list errors and console output keep their data contracts;
-`PermissionFilter` needs the legacy page runtime and stays on gettext until the user and
-group permission screens migrate.
+being loaded by Symfony; JSON list errors and console output keep their data contracts.
 
 `tests/Symfony/TranslationCatalogTest.php` keeps this state: every domain has identical
 en and fr keys, French placeholders are a subset of the ID's placeholders, `src/`
@@ -4178,7 +4176,8 @@ preparation keep their ordering around the existing executable check.
 The [permission filter row-context slice](migrations/permission-filter-row-context.md)
 passes the existing bootstrap catalog through retained legacy edit pages and
 filters. It removes the shared renderer's row-choice global without replacing
-the catalog, its input limit or tab-hook customization.
+the catalog, its input limit or tab-hook customization. The filters and the pages that
+used them were later removed with the move of the user and group pages to Symfony.
 
 ## Report administration
 
