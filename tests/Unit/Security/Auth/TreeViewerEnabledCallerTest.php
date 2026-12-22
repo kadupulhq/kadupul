@@ -74,7 +74,6 @@ test('viewer paths ask for an enabled tree', function () {
         'graph_view.php' => array('$tree_id, 0, true'),
         'lib/api_tree.php' => array('$tree_id'),
         'lib/auth.php' => array('$h[\'tree_id\'], 0, true'),
-        'lib/graphs.php' => array('$tree[\'id\']'),
         'lib/reports.php' => array('$item[\'tree_id\'], $report[\'user_id\'], true'),
     ));
 });

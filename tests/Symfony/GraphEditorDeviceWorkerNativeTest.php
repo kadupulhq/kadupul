@@ -400,6 +400,11 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertGreaterThan(0, (int) $this->db->query("SELECT value FROM settings WHERE name = 'time_last_change_graph'")->fetchColumn());
         // The same form again stores the same values.
         self::assertSame(['ok', ['id' => 102, 'changed' => false, 'untemplated_step' => false, 'host_id' => 12]], $this->save(102, $settings));
+        // A field that is not sent keeps its value.
+        $label = str_repeat('界', 100);
+        self::assertSame('ok', $this->save(102, ['input_values' => [$this->input('line_width') => '1,25', $this->input('text_format') => $label]] + $settings)[0]);
+        $item = $this->row('graph_templates_item', 502);
+        self::assertSame(['1.25', $label, '7F', '401'], [$item['line_width'], $item['text_format'], $item['alpha'], $item['task_item_id']]);
     }
 
     public function testAGraphWithATemplateOpensLockedUnlessTheUserOrTheInstallationUnlocksIt(): void
@@ -467,6 +472,7 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
             'a template that does not exist' => [['template_spec' => '99'], 'template_spec'],
             'a malformed template' => [['template_spec' => '5_'], 'template_spec'],
             'an invalid input value' => [['input_values' => [$this->input('color_id') => 'red']], 'inp_' . $this->input('color_id')],
+            'an invalid input value after a valid one' => [['input_values' => [$this->input('alpha') => '7F', $this->input('line_width') => '999.9']], 'inp_' . $this->input('line_width')],
             'an input value that is no text' => [['input_values' => [$this->input('alpha') => ['FF']]], 'inp_' . $this->input('alpha')],
         ] as $case => [$change, $field]) {
             [$status, $result] = $this->save(102, $change + $settings);
