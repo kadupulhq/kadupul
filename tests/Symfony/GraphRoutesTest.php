@@ -653,6 +653,7 @@ final class GraphRoutesTest extends TestCase
         yield 'delete' => ['delete', ['delete_type' => '2'], ['delete_type' => 2]];
         yield 'change template' => ['change-template', ['template_spec' => '4'], ['template_spec' => '4']];
         yield 'place on tree' => ['place-on-tree', ['tree_id' => '2', 'tree_item_id' => '21'], ['tree_id' => 2, 'tree_item_id' => 21]];
+        yield 'aggregate from template' => ['create-aggregate-from-template', ['title_format' => 'All uplinks', 'aggregate_template_id' => '3'], ['title_format' => 'All uplinks', 'aggregate_template_id' => 3]];
         yield 'place on report' => ['place-on-report', ['report_id' => '1', 'timespan' => '7', 'align' => '2'], ['report_id' => 1, 'timespan' => 7, 'align' => 2]];
     }
 
