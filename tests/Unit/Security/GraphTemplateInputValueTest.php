@@ -8,9 +8,9 @@ declare(strict_types=1);
 /*
  * A graph template input copies one graph item field between graphs. The
  * column is already allowlisted; these tests cover the values that cross the
- * handoffs: a graph save, the push-out to existing graphs, and the item
+ * handoffs: the stored form, the push-out to existing graphs, and the item
  * references in an imported template. Production code runs in this namespace
- * with database and request doubles.
+ * with database doubles. GraphEditorDeviceWorkerNativeTest saves a graph.
  */
 
 namespace GraphTemplateInputValueTest;
@@ -47,8 +47,6 @@ final class Fixture
     public static array $writes = array();
     /** @var list<array<string, mixed>> */
     public static array $rows = array();
-    /** @var array<string, mixed> */
-    public static array $request = array();
     /** @var list<string> */
     public static array $log = array();
     public static string $column = 'alpha';
@@ -100,18 +98,6 @@ function __($text, ...$arguments): string
 {
     return $text;
 }
-function isset_request_var($name): bool
-{
-    return array_key_exists($name, Fixture::$request);
-}
-function get_nfilter_request_var($name): mixed
-{
-    return Fixture::$request[$name] ?? '';
-}
-function get_filter_request_var($name): mixed
-{
-    return Fixture::$request[$name] ?? '';
-}
 
 $savedGraphInputGlobals = array();
 
@@ -121,7 +107,6 @@ beforeEach(function () use (&$savedGraphInputGlobals) {
     }
     Fixture::$writes = array();
     Fixture::$rows = array();
-    Fixture::$request = array();
     Fixture::$log = array();
     Fixture::$column = 'alpha';
     $GLOBALS['hash_type_codes'] = array('graph_template' => '00', 'graph_template_item' => '10', 'graph_template_input' => '09');
@@ -137,19 +122,6 @@ afterEach(function () use (&$savedGraphInputGlobals) {
         }
     }
 });
-
-/** Run the graphs.php block that applies submitted graph input values to a graph's items. */
-function save_graph_inputs(array $request, ?array $inputs = null): array
-{
-    Fixture::$request = $request + array('local_graph_id' => '9', 'save_component_input' => '1');
-    Fixture::$rows = array(array('id' => 101), array('id' => 102));
-    $input_template_id = 2;
-    $input_list = $inputs ?? array(array('id' => 7, 'column_name' => 'alpha'), array('id' => 8, 'column_name' => 'line_width'));
-    $source = file_get_contents(dirname(__DIR__, 3) . '/lib/graphs.php');
-    eval('namespace ' . __NAMESPACE__ . '; if (' . test_php_block_source($source, "isset_request_var('save_component_input'))", '$input_template_id = 0;') . ';'); // nosemgrep: php.lang.security.eval-use.eval-use
-
-    return Fixture::$writes;
-}
 
 function template_xml(string $item_reference): array
 {
@@ -218,30 +190,18 @@ test('graph input values must have the shape of their graph item field', functio
     'invalid UTF-8' => array('value', "\xff", false),
 ));
 
-test('a later out-of-range graph input prevents every input write', function () {
-    expect(save_graph_inputs(array('alpha_7' => 'FF', 'line_width_8' => '999.9')))->toBe(array());
-});
-
-test('graph saves preserve localized widths as decimal storage values', function () {
-    $writes = save_graph_inputs(array('alpha_7' => 'FF', 'line_width_8' => '1,25'));
-    expect(array_column($writes, 1))->toBe(array(array('FF', 101), array('FF', 102), array('1.25', 101), array('1.25', 102)));
-});
-
-test('an empty optional numeric graph input retains zero storage semantics', function (string $column) {
-    $writes = save_graph_inputs(array($column . '_7' => ''), array(array('id' => 7, 'column_name' => $column)));
-    expect(array_column($writes, 1))->toBe(array(array('0', 101), array('0', 102)));
-})->with(array('color_id', 'line_width', 'dash_offset', 'sequence'));
-
-test('an omitted graph input retains its existing value', function () {
-    $writes = save_graph_inputs(array('alpha_7' => 'FF'));
-    expect(array_column($writes, 1))->toBe(array(array('FF', 101), array('FF', 102)));
-});
-
-test('a valid multibyte graph label is preserved at the input handoff', function () {
-    $label = str_repeat('界', 100);
-    $writes = save_graph_inputs(array('text_format_7' => $label), array(array('id' => 7, 'column_name' => 'text_format')));
-    expect(array_column($writes, 1))->toBe(array(array($label, 101), array($label, 102)));
-});
+test('a graph input is stored in the form its column expects', function (string $column, string $value, string $stored) {
+    expect(graph_template_input_storage_value($column, $value))->toBe($stored);
+})->with(array(
+    'a localized width' => array('line_width', '1,25', '1.25'),
+    'a decimal width' => array('line_width', '2', '2'),
+    'no color' => array('color_id', '', '0'),
+    'no width' => array('line_width', '', '0'),
+    'no offset' => array('dash_offset', '', '0'),
+    'no sequence' => array('sequence', '', '0'),
+    'no label' => array('text_format', '', ''),
+    'a multibyte label with a comma' => array('text_format', '界,界', '界,界'),
+));
 
 test('push-out preserves valid multibyte labels and NULL values', function () {
     $label = str_repeat('界', 100);
@@ -249,17 +209,6 @@ test('push-out preserves valid multibyte labels and NULL values', function () {
     Fixture::$rows = array(array('local_graph_id' => 9, 'text_format' => $label), array('local_graph_id' => 10, 'text_format' => null));
     push_out_graph_input(5, 30, array());
     expect(array_column(Fixture::$writes, 1))->toBe(array(array($label, 9, 30), array(null, 10, 30)));
-});
-
-test('a graph save writes no graph input value when one is malformed', function () {
-    expect(save_graph_inputs(array('alpha_7' => "FF' OR 1=1", 'line_width_8' => '2')))->toBe(array())
-        ->and(implode("\n", Fixture::$log))->toContain('invalid value');
-});
-
-test('a graph save still applies valid graph input values', function () {
-    $writes = save_graph_inputs(array('alpha_7' => 'FF', 'line_width_8' => '2'));
-
-    expect(array_column($writes, 1))->toBe(array(array('FF', 101), array('FF', 102), array('2', 101), array('2', 102)));
 });
 
 test('push-out refuses malformed stored values before updating any graph', function () {
