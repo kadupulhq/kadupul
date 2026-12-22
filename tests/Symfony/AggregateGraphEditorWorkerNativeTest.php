@@ -10,23 +10,26 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 require_once __DIR__ . '/NativeWorkerCandidate.php';
+require_once __DIR__ . '/UnremovableWorkerBuffer.php';
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Runs the unchanged bin/legacy-aggregate-graph-editor.php and refuses one of its
- * writes in the database. The old aggregate_graphs.php reported a refused item
- * save and left whatever it had written; the worker must report the refusal and
- * keep every row.
+ * Runs the unchanged bin/legacy-aggregate-graph-editor.php against cacti.sql: the
+ * list, the editor, a save and each action, as aggregate_graphs.php did them. The
+ * old page reported a refused item save and left whatever it had written; the
+ * worker must report a refusal and keep every row.
  */
 final class AggregateGraphEditorWorkerNativeTest extends TestCase
 {
     use NativeWorkerCandidate;
+    use UnremovableWorkerBuffer;
 
     private const array TABLES = [
         'graph_local' => 'id', 'graph_templates_graph' => 'id', 'graph_templates_item' => 'id', 'aggregate_graphs' => 'id',
         'aggregate_graphs_items' => 'aggregate_graph_id, local_graph_id', 'aggregate_graphs_graph_item' => 'aggregate_graph_id, graph_templates_item_id',
+        'graph_tree_items' => 'id', 'reports_items' => 'id',
     ];
 
     public static function setUpBeforeClass(): void
@@ -34,21 +37,35 @@ final class AggregateGraphEditorWorkerNativeTest extends TestCase
         self::prepareCandidate('aggregate-graph', 'bin/legacy-aggregate-graph-editor.php');
     }
 
+    /**
+     * Aggregate Graph 20 of Graph Template 1 has member 21; its template item 5 has no stored settings yet. 26 has
+     * member 22, 27 follows Aggregate Template 40, 29 has neither a template nor a cached title, and 28 is hidden
+     * from the account. 23 and 24 are graphs of Graph Template 1 without an aggregate; the account sees 23.
+     */
     protected function setUp(): void
     {
         $this->createSchema('kadupul_aggregate_graph_');
-        // Aggregate Graph 20 of Graph Template 1 over member Graph 21; template item 5 has no stored settings yet.
-        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('auth_method', '1');
-            INSERT INTO user_auth (id, username, password, realm, full_name, enabled, policy_graphs, policy_hosts, policy_graph_templates) VALUES (9, 'operator', '', 0, 'Operator', 'on', 1, 1, 1);
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('auth_method', '1'), ('graph_auth_method', '1');
+            INSERT INTO user_auth (id, username, password, realm, full_name, enabled, policy_graphs, policy_trees, policy_hosts, policy_graph_templates) VALUES (9, 'operator', '', 0, 'Operator', 'on', 2, 1, 2, 2);
             INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, 8), (9, 5);
-            INSERT INTO graph_templates (id, hash, name, multiple, test_source) VALUES (1, '11111111111111111111111111111111', 'Traffic', '', '');
-            INSERT INTO graph_local (id, graph_template_id, host_id, snmp_query_id, snmp_index) VALUES (20, 0, 0, 0, ''), (21, 1, 0, 0, '');
+            INSERT INTO user_auth_perms (user_id, item_id, type) VALUES (9, 20, 1), (9, 21, 1), (9, 22, 1), (9, 23, 1), (9, 26, 1), (9, 27, 1), (9, 29, 1), (9, 2, 2);
+            INSERT INTO graph_templates (id, hash, name, multiple, test_source) VALUES (1, '11111111111111111111111111111111', 'Traffic', '', ''), (2, '22222222222222222222222222222222', 'Errors', '', '');
+            INSERT INTO graph_local (id, graph_template_id, host_id, snmp_query_id, snmp_index) VALUES (20, 0, 0, 0, ''), (21, 1, 0, 0, ''), (22, 1, 0, 0, ''), (23, 1, 0, 0, ''), (24, 1, 0, 0, ''),
+                (26, 0, 0, 0, ''), (27, 0, 0, 0, ''), (28, 0, 0, 0, ''), (29, 0, 0, 0, '');
             INSERT INTO graph_templates_graph (id, local_graph_id, graph_template_id, title, title_cache, height, width, base_value, image_format_id) VALUES
-                (1, 0, 1, 'Traffic', '', 120, 500, 1000, 1), (20, 20, 0, 'Combined', 'Combined', 120, 500, 1000, 1), (21, 21, 1, 'Member', 'Member', 120, 500, 1000, 1);
+                (1, 0, 1, 'Traffic', '', 120, 500, 1000, 1), (20, 20, 0, 'Combined', 'Combined', 120, 500, 1000, 1), (21, 21, 1, 'Member', 'Member', 120, 500, 1000, 1),
+                (22, 22, 1, 'Member', 'Other <b>', 200, 500, 1000, 1), (23, 23, 1, 'Candidate', 'Candidate', 90, 500, 1000, 1), (24, 24, 1, 'Secret', 'Secret', 90, 500, 1000, 1),
+                (26, 26, 0, 'Second', 'Second', 90, 500, 1000, 1), (27, 27, 0, 'Templated', 'Templated', 150, 600, 1000, 1), (28, 28, 0, 'Hidden', 'Hidden', 120, 500, 1000, 1), (29, 29, 0, '', '', 120, 500, 1000, 1);
+            INSERT INTO data_template_rrd (id, hash, local_data_id) VALUES (101, 'a', 201), (102, 'b', 202);
             INSERT INTO graph_templates_item (id, hash, local_graph_id, graph_template_id, local_graph_template_item_id, task_item_id, graph_type_id, consolidation_function_id, text_format, sequence) VALUES
-                (5, '', 0, 1, 0, 0, 4, 1, 'In', 1), (15, '', 21, 1, 5, 0, 4, 1, 'In', 1), (25, '', 20, 0, 0, 0, 4, 1, 'In', 1);
-            INSERT INTO aggregate_graphs (id, aggregate_template_id, local_graph_id, title_format, graph_template_id, gprint_prefix, graph_type, total, total_type, total_prefix, order_type, user_id) VALUES (30, 0, 20, 'Combined', 1, '', 0, 1, 0, '', 1, 9);
-            INSERT INTO aggregate_graphs_items (aggregate_graph_id, local_graph_id, sequence) VALUES (30, 21, 1)");
+                (5, '', 0, 1, 0, 0, 4, 1, 'In', 1), (15, '', 21, 1, 5, 101, 4, 1, 'In', 1), (16, '', 22, 1, 5, 102, 4, 1, 'In', 1), (25, '', 20, 0, 0, 101, 4, 1, 'In', 1), (26, '', 26, 0, 0, 102, 4, 1, 'In', 1);
+            INSERT INTO aggregate_graph_templates (id, name, graph_template_id, gprint_prefix, gprint_format, graph_type, total, total_type, total_prefix, order_type, user_id) VALUES (40, 'Sum <t>', 1, 'All', 'on', 8, 2, 2, 'Total', 4, 9), (41, 'Unused', 2, '', '', 0, 1, 1, '', 1, 9);
+            INSERT INTO aggregate_graph_templates_graph (aggregate_template_id, t_height, height) VALUES (40, 'on', 333);
+            INSERT INTO aggregate_graph_templates_item (aggregate_template_id, graph_templates_item_id, sequence, color_template, item_skip, item_total) VALUES (40, 5, 1, 0, '', 'on');
+            INSERT INTO aggregate_graphs (id, aggregate_template_id, template_propogation, local_graph_id, title_format, graph_template_id, gprint_prefix, graph_type, total, total_type, total_prefix, order_type, user_id) VALUES
+                (30, 0, '', 20, 'Combined', 1, '', 0, 1, 0, '', 1, 9), (31, 0, '', 26, 'Second', 1, '', 0, 1, 1, '', 1, 9), (32, 40, 'on', 27, 'Templated', 1, '', 0, 1, 1, '', 1, 9),
+                (33, 40, '', 28, 'Hidden', 1, '', 0, 1, 1, '', 1, 9), (34, 0, '', 29, 'Legacy 100%', 0, '', 0, 1, 1, '', 1, 9);
+            INSERT INTO aggregate_graphs_items (aggregate_graph_id, local_graph_id, sequence) VALUES (30, 21, 1), (31, 22, 1), (32, 21, 1), (32, 22, 2), (32, 24, 3)");
     }
 
     /** @return iterable<string, array{string, string}> the refusing trigger and the worker's answer */
@@ -57,6 +74,7 @@ final class AggregateGraphEditorWorkerNativeTest extends TestCase
         // The old page's aggregate_items_save_failed case.
         yield 'the item replacement' => ['BEFORE INSERT ON aggregate_graphs_graph_item', 'regeneration_failed'];
         yield 'the graph header' => ['BEFORE UPDATE ON graph_templates_graph', 'failed'];
+        yield 'the items of the graph' => ['BEFORE DELETE ON graph_templates_item', 'regeneration_failed'];
     }
 
     #[DataProvider('refusedWrites')]
@@ -82,6 +100,109 @@ final class AggregateGraphEditorWorkerNativeTest extends TestCase
         self::assertSame('Renamed', $state['aggregate_graphs'][0]['title_format']);
     }
 
+    public function testTheListShowsTheAggregatesTheAccountMaySee(): void
+    {
+        $page = $this->accepted('list', []);
+        self::assertSame([
+            ['id' => 20, 'title' => 'Combined', 'template' => '', 'size' => '120x500', 'members' => 1],
+            ['id' => 26, 'title' => 'Second', 'template' => '', 'size' => '90x500', 'members' => 1],
+            ['id' => 27, 'title' => 'Templated', 'template' => 'Sum <t>', 'size' => '150x600', 'members' => 3],
+        ], array_values(array_filter($page['records'], static fn(array $row): bool => $row['id'] !== 29)));
+        self::assertContains(['id' => 29, 'title' => 'Legacy 100%', 'template' => '', 'size' => '120x500', 'members' => 0], $page['records'], 'a graph without a cached title');
+        self::assertSame([false, [['id' => 40, 'name' => 'Sum <t>']]], [$page['has_next'], $page['templates']], 'only templates in use');
+
+        $ids = fn(array $filters): array => array_column($this->accepted('list', $filters)['records'], 'id');
+        foreach ([
+            'a title' => [['filter' => 'com'], [20]],
+            'a title format' => [['filter' => 'legacy'], [29]],
+            'a percent sign' => [['filter' => '0%'], [29]],
+            'no template' => [['template_id' => 0, 'sort_column' => 'id'], [20, 26, 29]],
+            'a template' => [['template_id' => 40], [27]],
+            'by size' => [['sort_column' => 'height', 'sort_direction' => 'DESC'], [27, 20, 29, 26]],
+            'by template' => [['sort_column' => 'name', 'sort_direction' => 'DESC'], [27, 20, 26, 29]],
+            'the second page' => [['sort_column' => 'local_graph_id', 'rows' => 2, 'page' => 2], [27, 29]],
+        ] as $case => [$filters, $expected]) {
+            self::assertSame($expected, $ids($filters), $case);
+        }
+        self::assertTrue($this->accepted('list', ['rows' => 1, 'page' => 2])['has_next']);
+    }
+
+    public function testAnAggregateOpensWithItsSettingsAndTheItemsOfItsTemplate(): void
+    {
+        $this->db->exec("INSERT INTO graph_templates_item (id, hash, local_graph_id, graph_template_id, graph_type_id, consolidation_function_id, text_format, value, hard_return, color_id, sequence) VALUES
+                (51, '', 0, 1, 2, 1, '', '95:bits:', '', 0, 2), (52, '', 0, 1, 2, 1, '', '95', '', 0, 3), (53, '', 0, 1, 3, 1, '', '12:00', '', 0, 4), (54, '', 0, 1, 1, 1, '', '', '', 0, 5),
+                (55, '', 0, 1, 1, 1, 'Note', '', 'on', 0, 6), (56, '', 0, 1, 30, 3, 'Fail', '0.1', '', 1, 7), (57, '', 0, 1, 40, 1, 'left', '', '', 0, 8), (58, '', 0, 1, 10, 1, 'x', '', '', 0, 9);
+            INSERT INTO aggregate_graphs_graph_item (aggregate_graph_id, graph_templates_item_id, sequence, color_template, t_graph_type_id, graph_type_id, item_skip, item_total) VALUES (30, 5, 1, 7, 'on', 7, '', 'on'), (30, 52, 3, 0, '', 0, '', 'on');
+            INSERT INTO color_templates (color_template_id, name) VALUES (7, 'Blues');
+            INSERT INTO snmp_query (id, hash, xml_path, name, description, graph_template_id, data_input_id) VALUES (50, 'a', '<path_cacti>/resource/snmp_queries/interface.xml', 'Interfaces', '', 0, 2);
+            INSERT INTO snmp_query_graph (id, hash, snmp_query_id, name, graph_template_id) VALUES (50, 'a', 50, 'In', 1)");
+        $color = $this->column('SELECT hex FROM colors WHERE id = 1')[0];
+        $found = $this->accepted('find', ['tab' => 'details'], 20);
+        self::assertSame([20, 30, 'Combined', 'Combined', 0, '', false, ['id' => 1, 'name' => 'Traffic'], 1, 1], [
+            $found['local_graph_id'], $found['aggregate_graph_id'], $found['title'], $found['title_format'], $found['aggregate_template_id'], $found['aggregate_template_name'],
+            $found['template_propagation'], $found['graph_template'], $found['total_members'], $found['default_rra_id'],
+        ]);
+        self::assertStringStartsWith('|host_description|, |query_ifIndex|', $found['helpers']);
+        self::assertStringNotContainsString('ifInOctets', $found['helpers'], 'an output column has no value to insert');
+        // The titles, and which items aggregation always skips, as draw_aggregate_graph_items_list() showed them.
+        self::assertSame([
+            [5, 'In', 'AREA', false, false, true, 7], [51, 'HRULE: 95:bits:', 'HRULE', false, true, false, 0], [52, 'HRULE: 95', 'HRULE', true, true, false, 0],
+            [53, 'VRULE: 12:00', 'VRULE', true, true, false, 0], [54, 'COMMENT: ', 'COMMENT', true, true, false, 0], [55, 'COMMENT: Note', 'COMMENT', false, true, false, 0],
+            [56, '(): Fail', 'TICK', false, true, false, 0], [57, 'TEXTALIGN: ', 'TEXTALIGN', false, true, false, 0], [58, '', 'LEGEND', false, true, false, 0],
+        ], array_map(static fn(array $item): array => [$item['id'], $item['title'], $item['type'], $item['forced'], $item['skip'], $item['total'], $item['color_template']], $found['items']));
+        self::assertSame([['', false, 'AVERAGE'], ['', true, 'AVERAGE'], [$color, false, 'MAX']], array_map(static fn(int $at): array => [$found['items'][$at]['color'], $found['items'][$at]['hard_return'], $found['items'][$at]['consolidation']], [0, 5, 6]));
+        self::assertContains(['id' => 7, 'name' => 'Blues'], $found['color_templates']);
+        $fields = array_column($found['fields'], 'value', 'name');
+        self::assertSame(['120', '500', true], [$fields['height'], $fields['width'], $fields['slope_mode']]);
+        self::assertArrayNotHasKey('title', $fields);
+
+        // A templated aggregate shows the settings and items of its template.
+        $found = $this->accepted('find', [], 27);
+        self::assertSame(['Sum <t>', true, 'All', true, 'Total', ['graph_type' => 8, 'total' => 2, 'total_type' => 2, 'order_type' => 4], true], [
+            $found['aggregate_template_name'], $found['template_propagation'], $found['gprint_prefix'], $found['gprint_format'], $found['total_prefix'], $found['settings'], $found['items'][0]['total'],
+        ]);
+        // One without any template has no items, and its title comes from the format.
+        $this->db->exec("INSERT INTO settings_user (user_id, name, value) VALUES (9, 'default_rra_id', '0')");
+        $found = $this->accepted('find', [], 29);
+        self::assertSame(['Legacy 100%', null, [], '|host_description|', 1], [$found['title_format'], $found['graph_template'], $found['items'], $found['helpers'], $found['default_rra_id']]);
+
+        $missing = ['message' => 'Aggregate Graph not found.'];
+        foreach (['no id' => 0, 'an unknown graph' => 999, 'a graph that is not an aggregate' => 21] as $case => $id) {
+            $this->refused('not_found', 'find', [], $case, $id, $missing);
+        }
+        $this->db->exec('DELETE FROM graph_local WHERE id = 20');
+        $this->refused('not_found', 'find', [], 'a graph that was removed', 20, $missing);
+        $this->refused('denied', 'find', [], 'a graph the account may not see', 28, ['unauthenticated' => false]);
+    }
+
+    public function testThePreviewShowsTheCommandAndWhatRrdtoolSays(): void
+    {
+        $this->db->exec('UPDATE graph_templates_item SET graph_type_id = 1, task_item_id = 0, text_format = "In & <out>" WHERE id = 25');
+        $tool = self::$candidate . '/rrdtool-fixture';
+        file_put_contents($tool, "#!/bin/sh\ncat > /dev/null\necho 'ERROR: fixture refuses this graph'\n");
+        chmod($tool, 0700);
+        $this->db->prepare("REPLACE INTO settings (name, value) VALUES ('path_rrdtool', ?)")->execute([$tool]);
+
+        $debug = ['tab' => 'preview', 'debug' => true];
+        $found = $this->accepted('find', $debug, 20);
+        self::assertStringStartsWith($tool . ' graph ', $found['debug_command']);
+        self::assertStringContainsString('COMMENT', $found['debug_command']);
+        self::assertStringContainsString('In & <out>', $found['debug_command'], 'text, which the page escapes');
+        self::assertMatchesRegularExpression('/\nRRDtool Command lengths = [0-9]+ characters\.\z/', $found['debug_command']);
+        self::assertStringNotContainsString('<pre>', $found['debug_command']);
+        self::assertSame('ERROR: fixture refuses this graph', $found['debug_output']);
+        // A collector has no RRD files to draw, so it only shows the command.
+        self::assertSame('Not Checked', $this->accepted('find', $debug, 20, '2')['debug_output']);
+        // The member graph is a line of a data source that was never polled.
+        $this->db->exec("INSERT INTO data_local (id, data_template_id, host_id) VALUES (202, 0, 0);
+            INSERT INTO data_template_data (local_data_id, name, name_cache, data_source_path, active) VALUES (202, 'Data', 'Data', '<path_rra>/missing.rrd', 'on')");
+        $found = $this->accepted('find', $debug, 26);
+        self::assertStringEndsWith('/missing.rrd', $found['debug_command']);
+        self::assertSame([$found['debug_command'], 'ERROR: RRD file does not exist: '], [$found['debug_output'], substr($found['debug_output'], 0, 32)]);
+        $found = $this->accepted('find', ['tab' => 'preview'], 20);
+        self::assertSame([null, null], [$found['debug_command'], $found['debug_output']]);
+    }
+
     /** @return array<string, mixed> a new title and new settings for template item 5 */
     private function payload(): array
     {
@@ -99,9 +220,53 @@ final class AggregateGraphEditorWorkerNativeTest extends TestCase
      * @param array<string, mixed> $payload
      * @return array{int, array<string, mixed>}
      */
-    private function worker(string $action, array $payload): array
+    private function worker(string $action, array $payload, int $id = 20, string $poller = '1'): array
     {
-        return $this->runWorker('bin/legacy-aggregate-graph-editor.php', 'KADUPUL_AGGREGATE_GRAPH_RESULT', 9, $action, $payload, 20);
+        return $this->runWorker('bin/legacy-aggregate-graph-editor.php', 'KADUPUL_AGGREGATE_GRAPH_RESULT', 9, $action, $payload, $id, $poller);
+    }
+
+    /**
+     * @param array<string, mixed> $payload
+     * @return array<string, mixed> what an accepted command answers
+     */
+    private function accepted(string $action, array $payload, int $id = 0, string $poller = '1'): array
+    {
+        [$status, $answer] = $this->worker($action, $payload, $id, $poller);
+        self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode([$action, $payload, $answer], JSON_THROW_ON_ERROR));
+
+        return $answer['result'];
+    }
+
+    /**
+     * @param array<string, mixed> $payload
+     * @param array<string, mixed>|null $result
+     */
+    private function refused(string $expected, string $action, array $payload, string $case, int $id = 0, ?array $result = null): void
+    {
+        $before = $this->state();
+        [$status, $answer] = $this->worker($action, $payload, $id);
+        self::assertSame([1, $expected], [$status, $answer['status']], $case . ': ' . json_encode($answer, JSON_THROW_ON_ERROR));
+        if ($result !== null) {
+            self::assertSame($result, $answer['result'], $case);
+        }
+        self::assertSame($before, $this->state(), $case);
+    }
+
+    /**
+     * Confirms an action as the page does, with the revisions its confirmation showed.
+     *
+     * @param list<int> $ids
+     * @param array<string, mixed> $options
+     * @return array<string, mixed> the payload to apply
+     */
+    private function confirmed(string $operation, array $ids, array $options = [], int $id = 0): array
+    {
+        return ['operation' => $operation, 'options' => $options, 'revisions' => array_column($this->accepted('select', ['operation' => $operation, 'ids' => $ids], $id)['graphs'], 'revision', 'id')];
+    }
+
+    private function column(string $sql): array
+    {
+        return $this->db->query($sql)->fetchAll(\PDO::FETCH_COLUMN);
     }
 
     /** @return array<string, list<array<string, ?string>>> */

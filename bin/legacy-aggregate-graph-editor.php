@@ -564,13 +564,9 @@ try {
         $debugCommand = null;
         $debugOutput = null;
         if ($tab === 'preview' && ($payload['debug'] ?? false) === true) {
-            $cmdParams = ['output_flag' => RRDTOOL_OUTPUT_STDERR, 'print_source' => 1];
-            $nullParam = [];
-            $debugCommand = (string) @rrdtool_function_graph($id, 1, $cmdParams, '', $nullParam, $actor);
+            $debugCommand = \Kadupul\LegacyWorker\rrdtool_graph_text($id, $actor, ['print_source' => 1]);
             if ((int) ($config['poller_id'] ?? 1) === 1) {
-                $outParams = ['output_flag' => RRDTOOL_OUTPUT_STDERR];
-                $nullOut = [];
-                $debugOutput = (string) @rrdtool_function_graph($id, 1, $outParams, '', $nullOut, $actor);
+                $debugOutput = \Kadupul\LegacyWorker\rrdtool_graph_text($id, $actor, ['get_error' => 1]);
             } else {
                 $debugOutput = 'Not Checked';
             }
