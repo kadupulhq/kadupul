@@ -70,6 +70,19 @@ final readonly class ListFilters
         return new self($filter, $rows, $rowsParam, (int) $page, $column, $direction, $extra);
     }
 
+    /**
+     * A substring match of the filter text against a catalog's own result aliases, never request text.
+     *
+     * @param non-empty-list<string> $columns
+     * @return array{string, list<string>} the condition over "listing" and one parameter per column
+     */
+    public function search(array $columns): array
+    {
+        $where = implode(' OR ', array_map(static fn(string $column): string => 'listing.' . $column . ' LIKE ?', $columns));
+
+        return [$where, array_fill(0, count($columns), '%' . $this->filter . '%')];
+    }
+
     /** @return array<string, string> */
     public function query(): array
     {
