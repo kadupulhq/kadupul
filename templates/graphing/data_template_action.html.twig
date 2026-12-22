@@ -23,4 +23,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
         <p>{{ 'Note: This change affects future Data Sources and does not alter existing Data Sources.'|trans({}, 'data_template') }}</p>
     {% endif %}
 {% endblock %}
-{% block items %}{% for template in templates %}<li>{{ template.name }}{% if operation == 'delete' %} ({{ 'References: %count%'|trans({'%count%': template.usage}, 'data_template') }}){% endif %}</li>{% endfor %}{% endblock %}
+{# The count is filled in afterwards: with a %count% parameter the translator reads "References:" as a plural rule's label and drops it. #}
+{% set references = 'References: %count%'|trans({}, 'data_template') %}
+{% set item_names = templates|map(template => operation == 'delete' ? template.name ~ ' (' ~ references|replace({'%count%': template.usage}) ~ ')' : template.name) %}

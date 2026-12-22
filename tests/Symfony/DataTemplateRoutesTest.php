@@ -243,6 +243,11 @@ final class DataTemplateRoutesTest extends TestCase
         $addToken = (string) $xpath->query('//input[@name="data_template_rrd_action[_token]"]')->item(0)?->attributes?->getNamedItem('value')?->nodeValue;
         self::assertNotSame('', $token);
         self::assertNotSame('', $addToken);
+        // The name of a removal link is its visible text followed by the item's.
+        foreach (['70' => '1: traffic_in', '71' => '2: traffic_out'] as $item => $name) {
+            $labels = explode(' ', $xpath->evaluate('string(//a[@href="/templates/data-sources/4/items/' . $item . '/remove"]/@aria-labelledby)'));
+            self::assertSame(['Remove', $name], array_map(static fn(string $id): string => trim((string) $dom->getElementById($id)?->textContent), $labels));
+        }
 
         $saveResponse = $this->post('/templates/data-sources/4/edit', [
             'data_template_edit' => [
@@ -300,6 +305,8 @@ final class DataTemplateRoutesTest extends TestCase
         $dom = new \DOMDocument();
         self::assertTrue(@$dom->loadHTML((string) $confirm->getContent()));
         $xpath = new \DOMXPath($dom);
+        self::assertSame('Template 4 <tag> (References: 0)', $xpath->evaluate('string(//main//ul/li)'));
+        self::assertStringContainsString('<li>Template 4 &lt;tag&gt;</li>', (string) $this->get('/templates/data-sources/actions/duplicate?ids[]=4')->getContent());
         $token = (string) $xpath->query('//input[@name="data_template_action[_token]"]')->item(0)?->attributes?->getNamedItem('value')?->nodeValue;
         $selection = (string) $xpath->query('//input[@name="data_template_action[selection]"]')->item(0)?->attributes?->getNamedItem('value')?->nodeValue;
         $revisions = (string) $xpath->query('//input[@name="data_template_action[revisions]"]')->item(0)?->attributes?->getNamedItem('value')?->nodeValue;
