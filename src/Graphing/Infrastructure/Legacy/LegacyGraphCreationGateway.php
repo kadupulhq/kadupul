@@ -25,20 +25,18 @@ final readonly class LegacyGraphCreationGateway implements GraphCreationGateway
     private const string MARKER = 'KADUPUL_GRAPH_CREATE_RESULT';
     private const string TARGET_TYPE = 'graphing.graph_creation';
 
-    private LegacyTemplateWorker $worker;
+    private LegacyAuditedWorker $worker;
 
-    public function __construct(DatabaseConnection $database, string $projectDir, private AuditTrail $audit)
+    public function __construct(DatabaseConnection $database, string $projectDir, AuditTrail $audit)
     {
-        $this->worker = new LegacyTemplateWorker($database, $projectDir);
+        $this->worker = new LegacyAuditedWorker(new LegacyTemplateWorker($database, $projectDir), $audit, self::SCRIPT, self::MARKER, self::TARGET_TYPE, self::refusals());
     }
 
     #[\Override]
     public function catalog(int $actorId, ?int $hostId, ?int $graphType, string $filter, int $rows, array $queryPages = []): array
     {
         /** @var array<string, mixed> $result */
-        $result = $this->worker->run(
-            self::SCRIPT,
-            self::MARKER,
+        $result = $this->worker->read(
             $actorId,
             'catalog',
             $hostId ?? 0,
@@ -49,9 +47,7 @@ final readonly class LegacyGraphCreationGateway implements GraphCreationGateway
                 'rows' => $rows,
                 'query_pages' => $queryPages,
             ],
-            bin2hex(random_bytes(16)),
             20.0,
-            $this->refusals(),
         );
 
         return $result;
@@ -60,142 +56,55 @@ final readonly class LegacyGraphCreationGateway implements GraphCreationGateway
     #[\Override]
     public function create(int $actorId, int $hostId, array $templateIds, array $queries, array $overrides = [], bool $overridesSubmitted = false): array
     {
-        $nonce = bin2hex(random_bytes(16));
-        $result = $this->audited(
-            $actorId,
-            'graph_creation.create',
-            (string) $hostId,
-            $nonce,
-            fn(): array => $this->worker->run(
-                self::SCRIPT,
-                self::MARKER,
-                $actorId,
-                'create',
-                $hostId,
-                [
-                    'template_ids' => $templateIds,
-                    'queries' => $queries,
-                    'overrides' => $overrides,
-                    'overrides_submitted' => $overridesSubmitted,
-                ],
-                $nonce,
-                120.0,
-                $this->refusals(),
-            ),
-        );
-        if (!is_int($result['created'] ?? null) || !is_array($result['prompts'] ?? null)) {
-            throw new \RuntimeException('Graph creation outcome could not be verified.');
-        }
-        $prompts = [];
-        foreach ($result['prompts'] as $p) {
-            if (is_array($p) && is_string($p['key'] ?? null) && is_string($p['label'] ?? null)) {
-                $prompts[] = [
-                    'key' => $p['key'],
-                    'label' => $p['label'],
-                    'value' => is_scalar($p['value'] ?? null) ? (string) $p['value'] : '',
-                ];
-            }
-        }
+        $payload = [
+            'template_ids' => $templateIds,
+            'queries' => $queries,
+            'overrides' => $overrides,
+            'overrides_submitted' => $overridesSubmitted,
+        ];
 
-        return ['created' => $result['created'], 'prompts' => $prompts];
+        return $this->worker->change('graph_creation.create', [(string) $hostId], $actorId, 'create', $hostId, $payload, 120.0, static function (array $result): array {
+            if (!is_int($result['created'] ?? null) || !is_array($result['prompts'] ?? null)) {
+                throw new \RuntimeException('Graph creation outcome could not be verified.');
+            }
+            $prompts = [];
+            foreach ($result['prompts'] as $p) {
+                if (is_array($p) && is_string($p['key'] ?? null) && is_string($p['label'] ?? null)) {
+                    $prompts[] = [
+                        'key' => $p['key'],
+                        'label' => $p['label'],
+                        'value' => is_scalar($p['value'] ?? null) ? (string) $p['value'] : '',
+                    ];
+                }
+            }
+
+            return ['created' => $result['created'], 'prompts' => $prompts];
+        });
     }
 
     #[\Override]
     public function reloadQuery(int $actorId, int $hostId, int $queryId): void
     {
-        $nonce = bin2hex(random_bytes(16));
-        $this->audited(
-            $actorId,
-            'graph_creation.reload_query',
-            $hostId . ':' . $queryId,
-            $nonce,
-            fn(): array => $this->worker->run(
-                self::SCRIPT,
-                self::MARKER,
-                $actorId,
-                'reload_query',
-                $hostId,
-                ['query_id' => $queryId],
-                $nonce,
-                120.0,
-                $this->refusals(),
-            ),
-        );
+        $this->worker->change('graph_creation.reload_query', [$hostId . ':' . $queryId], $actorId, 'reload_query', $hostId, ['query_id' => $queryId], 120.0, static fn(array $result): array => $result);
     }
 
     #[\Override]
     public function savePreference(int $actorId, GraphCreationPreference $preference): void
     {
-        $nonce = bin2hex(random_bytes(16));
-        $this->audited(
-            $actorId,
-            'graph_creation.preference',
-            (string) $actorId,
-            $nonce,
-            fn(): array => $this->worker->run(
-                self::SCRIPT,
-                self::MARKER,
-                $actorId,
-                'preference',
-                0,
-                [
-                    'settings' => $preference->settings,
-                    'query' => $preference->query,
-                    'item' => $preference->item,
-                ],
-                $nonce,
-                15.0,
-                $this->refusals(),
-            ),
-        );
-    }
-
-    /**
-     * @template T
-     * @param callable(): T $call
-     * @return T
-     */
-    private function audited(int $actorId, string $action, string $target, string $nonce, callable $call): mixed
-    {
-        try {
-            $answer = $call();
-        } catch (AggregateTemplateAccessDenied $error) {
-            LegacyTemplateWorker::audit($this->audit, $nonce, $actorId, $action, self::TARGET_TYPE, $target, 'denied', 'refused');
-            throw $error;
-        } catch (GraphRejected|GraphNotFound $error) {
-            LegacyTemplateWorker::audit($this->audit, $nonce, $actorId, $action, self::TARGET_TYPE, $target, 'rejected', 'refused');
-            throw $error;
-        } catch (\Throwable $error) {
-            LegacyTemplateWorker::audit($this->audit, $nonce, $actorId, $action, self::TARGET_TYPE, $target, 'allowed', 'failed');
-            throw $error;
-        }
-        LegacyTemplateWorker::audit($this->audit, $nonce, $actorId, $action, self::TARGET_TYPE, $target, 'allowed', 'applied');
-
-        return $answer;
+        $this->worker->change('graph_creation.preference', [(string) $actorId], $actorId, 'preference', 0, [
+            'settings' => $preference->settings,
+            'query' => $preference->query,
+            'item' => $preference->item,
+        ], 15.0, static fn(array $result): array => $result);
     }
 
     /** @return array<string, callable(array<mixed>): \Throwable> */
-    private function refusals(): array
+    private static function refusals(): array
     {
         return [
             'denied' => static fn(): AggregateTemplateAccessDenied => new AggregateTemplateAccessDenied(false),
-            'not_found' => static fn(array $r): GraphNotFound => new GraphNotFound(is_string($r['message'] ?? null) ? $r['message'] : 'Device or Data Query not found.'),
-            'rejected' => static function (array $r): GraphRejected {
-                $params = [];
-                if (is_array($r['parameters'] ?? null)) {
-                    foreach ($r['parameters'] as $k => $v) {
-                        if (is_string($k) && (is_string($v) || is_int($v))) {
-                            $params[$k] = $v;
-                        }
-                    }
-                }
-
-                return new GraphRejected(
-                    is_string($r['message'] ?? null) ? $r['message'] : 'Invalid New Graphs request.',
-                    is_string($r['field'] ?? null) ? $r['field'] : null,
-                    $params,
-                );
-            },
+            'not_found' => static fn(array $r): GraphNotFound => new GraphNotFound(LegacyTemplateWorker::stated($r, 'Device or Data Query not found.')),
+            'rejected' => static fn(array $r): GraphRejected => new GraphRejected(LegacyTemplateWorker::stated($r, 'Invalid New Graphs request.'), LegacyTemplateWorker::field($r), LegacyTemplateWorker::scalarParameters($r)),
         ];
     }
 }
