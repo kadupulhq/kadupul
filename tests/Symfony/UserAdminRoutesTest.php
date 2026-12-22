@@ -366,7 +366,7 @@ final class UserAdminRoutesTest extends TestCase
         self::assertSame('/administration/users/7/edit?tab=realms', $this->request('GET', '/administration/users/legacy?action=user_edit&id=7&tab=realms')->headers->get('Location'));
         self::assertSame(405, $this->request('GET', '/administration/users/legacy?update_policy=1&id=7')->getStatusCode());
         self::assertSame(405, $this->request('GET', '/administration/users/legacy?action=perm_remove')->getStatusCode());
-        self::assertSame(409, $this->request('POST', '/administration/users/legacy', ['action' => 'save'])->getStatusCode());
+        self::assertSame(409, $this->request('POST', '/administration/users/legacy', ['action' => 'save', 'save_component_user' => '1'])->getStatusCode());
 
         $this->preferredLocale = 'fr-FR';
         $fr = $this->request('GET', '/administration/users/new', [], ['Cacti' => 'test-session-cookie-value-123456']);

@@ -465,6 +465,24 @@ function plugin_changed_row(string $hook, array $save): ?array
 }
 
 /**
+ * Gives a plugin the form that it posted to the old page, as the request it was.
+ *
+ * @param array<mixed> $payload
+ * @return bool false when the plugin raised an error field
+ */
+function submit_plugin_form(string $hook, array $payload): bool
+{
+    $_GET = is_array($payload['query'] ?? null) ? $payload['query'] : [];
+    $_POST = is_array($payload['post'] ?? null) ? $payload['post'] : [];
+    $_REQUEST = array_replace($_GET, $_POST);
+    $_SERVER['REQUEST_METHOD'] = 'POST';
+    unset($_SESSION['sess_error_fields']);
+    api_plugin_hook($hook);
+
+    return !is_error_message();
+}
+
+/**
  * Removes a user or user group. Plugins hear of it once the removal is
  * committed, so a listener that fails must not report the removal as failed.
  *

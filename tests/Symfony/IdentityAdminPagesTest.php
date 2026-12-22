@@ -10,12 +10,14 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
+use Kadupul\IdentityAccess\Application\Port\PageTokenVerifier;
 use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Application\Port\UserAdminGateway;
 use Kadupul\IdentityAccess\Application\Port\UserGroupGateway;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Contract\LocalePreference;
+use Kadupul\IdentityAccess\Domain\UserAdminRejected;
 use Kadupul\Kernel;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
@@ -34,6 +36,7 @@ final class IdentityAdminPagesTest extends TestCase
     private Kernel $kernel;
     /** @var list<string> the gateway writes that a request reached */
     private array $writes = [];
+    private ?\Throwable $refusal = null;
 
     protected function setUp(): void
     {
@@ -78,6 +81,12 @@ final class IdentityAdminPagesTest extends TestCase
 
                 return 7;
             });
+            $gateway->method('submitPluginForm')->willReturnCallback(function (int $actor, int $id, array $query, array $post): void {
+                $this->writes[] = [$actor, $id, $query, $post];
+                if ($this->refusal !== null) {
+                    throw $this->refusal;
+                }
+            });
             foreach (['saveRealms', 'saveSettings', 'updatePolicy', 'changePermissions', 'apply'] as $write) {
                 $gateway->method($write)->willReturnCallback(function () use ($write): ?array {
                     $this->writes[] = $write;
@@ -88,6 +97,9 @@ final class IdentityAdminPagesTest extends TestCase
         }
         $container->set(UserAdminGateway::class, $user);
         $container->set(UserGroupGateway::class, $group);
+        $tokens = $this->createStub(PageTokenVerifier::class);
+        $tokens->method('isValid')->willReturnCallback(static fn(string $token, bool $https): bool => $https && $token === 'page-token');
+        $container->set(PageTokenVerifier::class, $tokens);
 
         $pdo = new \PDO('sqlite::memory:');
         $pdo->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
@@ -147,6 +159,41 @@ final class IdentityAdminPagesTest extends TestCase
 
         self::assertSame(303, $this->request('POST', $target, ['_token' => $token] + $fields)->getStatusCode());
         self::assertSame([$write], $this->writes);
+    }
+
+    /** @return iterable<string, array{string, string}> page, one of its built-in forms */
+    public static function legacyPages(): iterable
+    {
+        yield 'users' => ['/administration/users', 'save_component_user'];
+        yield 'user groups' => ['/administration/user-groups', 'save_component_group'];
+    }
+
+    /** Only a plugin's own form goes on to the save hook, with the page token of the session. */
+    #[DataProvider('legacyPages')]
+    public function testAPluginsOwnFormIsForwardedWithThePageToken(string $page, string $builtIn): void
+    {
+        $target = $page . '/legacy?tab=probe';
+        $form = ['action' => 'save', 'id' => '7', 'probe' => ['a' => 'on']];
+        $token = ['__csrf_magic' => 'page-token'];
+        foreach ([$builtIn, 'save_component_realm_perms', 'save_component_graph_settings', 'update_policy'] as $own) {
+            self::assertSame(409, $this->request('POST', $target, [$own => '1'] + $form + $token)->getStatusCode(), $own);
+        }
+        self::assertSame(409, $this->request('POST', $target, ['action' => 'actions'] + $form + $token)->getStatusCode());
+        foreach (['missing' => [], 'array' => ['__csrf_magic' => ['page-token']], 'forged' => ['__csrf_magic' => 'forged'], 'other field' => ['_token' => 'page-token']] as $case => $submitted) {
+            self::assertSame(403, $this->request('POST', $target, $submitted + $form)->getStatusCode(), $case);
+        }
+        self::assertSame(403, $this->request('POST', $target . '&__csrf_magic=page-token', $form)->getStatusCode(), 'query string');
+        foreach (['id' => '7 OR 1', 'probe' => "\xff", 'action' => 'save', 'large' => str_repeat('a', 100_000)] as $field => $value) {
+            self::assertSame($field === 'action' ? 303 : 400, $this->request('POST', $target, [$field => $value] + $form + $token)->getStatusCode(), $field);
+        }
+        self::assertSame([[1, 7, ['tab' => 'probe'], $form]], $this->writes);
+
+        self::assertSame($page . '/7/edit', $this->request('POST', $target, $form + ['_csrf_token' => 'page-token'])->headers->get('Location'));
+        self::assertSame($page . '/new', $this->request('POST', $target, ['id' => ''] + $form + $token)->headers->get('Location'));
+        self::assertSame($form, $this->writes[1][3]);
+        foreach ([422 => new UserAdminRejected('Invalid User submission.'), 502 => new \RuntimeException('failed')] as $status => $this->refusal) {
+            self::assertSame($status, $this->request('POST', $target, $form + $token)->getStatusCode());
+        }
     }
 
     /** Device, template and group names reach the page inside the reason. */

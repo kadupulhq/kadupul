@@ -44,6 +44,14 @@ trait IdentityWorkerCandidate
                     // What the plugin returns is what gets stored.
                     return array_merge($save, json_decode((string) db_fetch_cell("SELECT value FROM settings WHERE name = 'identityprobe_changes'"), true) ?: []);
                 }
+                function identityprobe_form(array $arguments): void
+                {
+                    db_execute_prepared('INSERT INTO probe_hooks (hook, value) VALUES (?, ?)', [$arguments[0], get_filter_request_var('id') . ' ' . get_nfilter_request_var('probe') . ' ' . $_GET['tab'] . ' ' . count($arguments)]);
+                    print 'Anything a plugin prints is not part of the answer.';
+                    if (db_fetch_cell("SELECT value FROM settings WHERE name = 'identityprobe_refuses'") === 'on') {
+                        $_SESSION['sess_error_fields']['identityprobe'] = 'identityprobe';
+                    }
+                }
                 function identityprobe_removed($id)
                 {
                     db_execute_prepared('INSERT INTO probe_hooks (hook, value) VALUES (?, ?)', ['removed', (string) $id]);
@@ -66,6 +74,8 @@ trait IdentityWorkerCandidate
             INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES
                 ('identityprobe', 'user_admin_setup_sql_save', 'setup.php', 'identityprobe_save', 1),
                 ('identityprobe', 'user_group_admin_setup_sql_save', 'setup.php', 'identityprobe_save', 1),
+                ('identityprobe', 'user_admin_user_save', 'setup.php', 'identityprobe_form', 1),
+                ('identityprobe', 'user_group_admin_save', 'setup.php', 'identityprobe_form', 1),
                 ('identityprobe', 'user_remove', 'setup.php', 'identityprobe_removed', 1),
                 ('identityprobe', 'user_group_remove', 'setup.php', 'identityprobe_removed', 1);
             REPLACE INTO settings (name, value) VALUES ('auth_method', '1'), ('admin_user', '1'), ('guest_user', '3'),
@@ -226,6 +236,26 @@ trait IdentityWorkerCandidate
         $checked = array_values(array_unique(array_column(array_filter($items, static fn(array $item): bool => $item['checked']), 'id')));
         self::assertSame('ok', $this->change('save_realms', $id, ['realm_ids' => $checked])['status']);
         self::assertContains('10002', $this->column("SELECT realm_id FROM $table WHERE $owner = $id"));
+    }
+
+    /** As on the old page, the save hook runs for a form that is none of the page's own, without arguments but its name, and nothing it returns counts. */
+    public function testAPluginsOwnFormReachesItsSaveHook(): void
+    {
+        [$id, $hook, $reset] = self::TABLE === 'user_auth' ? [42, 'user_admin_user_save', [42]] : [5, 'user_group_admin_save', []];
+        $form = ['id' => $id, 'query' => ['tab' => 'probe'], 'post' => ['action' => 'save', 'id' => (string) $id, 'probe' => 'on & off']];
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('identityprobe_refuses', 'on')");
+        self::assertSame('rejected', $this->ask('plugin_save', $form)['status']);
+        $this->assertReset([]);
+
+        $this->db->exec("DELETE FROM settings WHERE name = 'identityprobe_refuses'");
+        self::assertSame(['status' => 'ok'], $this->ask('plugin_save', $form));
+        $this->assertReset($reset);
+        self::assertSame(array_fill(0, 2, $id . ' on & off probe 1'), $this->column("SELECT value FROM probe_hooks WHERE hook = '$hook'"));
+        self::assertSame('failed', $this->ask('plugin_save', $form, 42)['status']);
+
+        // The page's own forms never reached it.
+        self::assertSame('ok', $this->change('update_policy', $id, ['policy_column' => 'policy_graphs', 'policy_value' => 2])['status']);
+        self::assertCount(2, $this->column("SELECT value FROM probe_hooks WHERE hook = '$hook'"));
     }
 
     /** Plugins hear of a removal once it is committed, so their failure neither reports it as failed nor spares the rest. */

@@ -23,7 +23,7 @@ const USER_GROUP_MARKER = 'KADUPUL_USER_GROUP_RESULT';
 
 require_once __DIR__ . '/worker-identity.php';
 
-$command = \Kadupul\LegacyWorker\read_identity_command(USER_GROUP_MARKER, ['find', 'save_general', 'save_realms', 'save_settings', 'update_policy', 'change_permissions', 'select', 'apply']);
+$command = \Kadupul\LegacyWorker\read_identity_command(USER_GROUP_MARKER, ['find', 'save_general', 'save_realms', 'save_settings', 'update_policy', 'change_permissions', 'select', 'apply', 'plugin_save']);
 $useMain = \Kadupul\LegacyWorker\uses_main_database($command);
 
 $no_http_headers = true;
@@ -320,6 +320,11 @@ try {
             default => throw new UserGroupRejected('Invalid permission type.'),
         };
         \Kadupul\LegacyWorker\change_associations(true, $id, $flag, $op, $itemIds);
+        $status = 'ok';
+    } elseif ($command['action'] === 'plugin_save') {
+        if (!\Kadupul\LegacyWorker\submit_plugin_form('user_group_admin_save', $payload)) {
+            throw new UserGroupRejected('Invalid User Group submission.');
+        }
         $status = 'ok';
     } elseif ($command['action'] === 'select') {
         $ids = is_array($payload['ids'] ?? null) ? $payload['ids'] : [];

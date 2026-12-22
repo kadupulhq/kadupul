@@ -34,4 +34,13 @@ interface PrincipalEditorGateway
 
     /** @param list<int> $itemIds */
     public function changePermissions(int $actorId, int $id, string $permKind, string $operation, array $itemIds, string $expectedRevision): void;
+
+    /**
+     * Gives a plugin the form that it posted to the old page.
+     *
+     * @param int $id the user or user group the form names, or 0
+     * @param array<mixed> $query
+     * @param array<mixed> $post
+     */
+    public function submitPluginForm(int $actorId, int $id, array $query, array $post): void;
 }

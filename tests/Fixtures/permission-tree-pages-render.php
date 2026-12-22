@@ -91,6 +91,7 @@ if ($page === 'user') {
         public function saveSettings(int $actorId, int $id, array $settings, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
         public function updatePolicy(int $actorId, int $id, string $policyColumn, int $policyValue, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
         public function changePermissions(int $actorId, int $id, string $permKind, string $operation, array $itemIds, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
+        public function submitPluginForm(int $actorId, int $id, array $query, array $post): void { throw new LogicException('Rendering never saves.'); }
         public function select(int $actorId, string $operation, array $ids): array { throw new LogicException('Not read by the edit page.'); }
         public function apply(int $actorId, string $operation, array $revisions, array $options = []): array { throw new LogicException('Rendering never applies.'); }
     });
@@ -106,6 +107,7 @@ if ($page === 'user') {
         public function saveSettings(int $actorId, int $id, array $settings, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
         public function updatePolicy(int $actorId, int $id, string $policyColumn, int $policyValue, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
         public function changePermissions(int $actorId, int $id, string $permKind, string $operation, array $itemIds, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
+        public function submitPluginForm(int $actorId, int $id, array $query, array $post): void { throw new LogicException('Rendering never saves.'); }
         public function select(int $actorId, string $operation, array $ids): array { throw new LogicException('Not read by the edit page.'); }
         public function apply(int $actorId, string $operation, array $revisions, string $groupPrefix = 'New Group'): void { throw new LogicException('Rendering never applies.'); }
     });

@@ -100,6 +100,12 @@ abstract readonly class LegacyPrincipalGateway implements PrincipalEditorGateway
         ]);
     }
 
+    #[\Override]
+    public function submitPluginForm(int $actorId, int $id, array $query, array $post): void
+    {
+        $this->audited($actorId, 'plugin_save', $id === 0 ? 'new' : (string) $id, 'plugin_save', ['id' => $id, 'query' => $query, 'post' => $post]);
+    }
+
     /**
      * Saves the General tab, after the caller has checked its fields.
      *
