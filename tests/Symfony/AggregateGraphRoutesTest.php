@@ -16,6 +16,7 @@ use Kadupul\Graphing\Domain\AggregateGraphEdit;
 use Kadupul\Graphing\Domain\AggregateTemplateConflict;
 use Kadupul\Graphing\Domain\AggregateTemplateNotFound;
 use Kadupul\Graphing\Domain\AggregateTemplateRegenerationFailed;
+use Kadupul\Graphing\Domain\AggregateTemplateRejected;
 use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
 use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
@@ -100,6 +101,9 @@ final class AggregateGraphRoutesTest extends TestCase
         $gateway->method('find')->willReturnCallback(function (int $actorId, int $id, string $tab, array $itemFilters, bool $debug): array {
             if ($id === 999) {
                 throw new AggregateTemplateNotFound('Aggregate Graph not found.');
+            }
+            if ($itemFilters['rfilter'] === 'a*{*') {
+                throw new AggregateTemplateRejected('Invalid list filters.');
             }
             if ($id === 403) {
                 throw new AggregateTemplateAccessDenied(false);
@@ -243,6 +247,14 @@ final class AggregateGraphRoutesTest extends TestCase
         $xpath = new \DOMXPath($dom);
         self::assertSame($hostileFilter, $xpath->query('//input[@id="rfilter"]')->item(0)?->attributes?->getNamedItem('value')?->nodeValue);
         self::assertSame(0, $xpath->query('//script[not(@src)] | //@*[starts-with(name(), "on")]')->length);
+
+        // The worker decides which expression it can search for, so an escaped slash gets there.
+        self::assertSame(200, $this->get('/graphing/aggregates/42/edit?tab=items&rfilter=' . rawurlencode('a\/b'))->getStatusCode());
+        // The worker refuses the first; the page refuses the second without asking it.
+        foreach (['a*{*', "a\0"] as $search) {
+            $refused = $this->get('/graphing/aggregates/42/edit?tab=items&rfilter=' . rawurlencode($search));
+            self::assertSame([400, 'Invalid list filters.'], [$refused->getStatusCode(), $refused->getContent()], $search);
+        }
 
         // Preview tab with debug output
         $preview = $this->get('/graphing/aggregates/42/edit?tab=preview&debug=1');

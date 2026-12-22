@@ -60,9 +60,6 @@ const AGGREGATE_GRAPH_OPERATIONS = [
  */
 function aggregateGraphWorkerItems(PDO $db, int $aggregateGraphId, bool $lock): array
 {
-    if ($aggregateGraphId < 1) {
-        return [];
-    }
     $query = $db->prepare('SELECT * FROM aggregate_graphs_graph_item WHERE aggregate_graph_id = ? ORDER BY graph_templates_item_id' . ($lock ? ' FOR UPDATE' : ''));
     $query->execute([$aggregateGraphId]);
     $items = [];
@@ -207,14 +204,9 @@ function aggregateGraphWorkerTreeBranches(PDO $db, int $treeId): array
         $byParent[(int) $row['parent']][] = $row;
     }
     $branches = [['id' => 0, 'label' => '[Root]']];
-    $visited = [];
-    $walk = static function (int $parent, int $depth) use (&$walk, &$branches, &$visited, $byParent): void {
+    $walk = static function (int $parent, int $depth) use (&$walk, &$branches, $byParent): void {
         foreach ($byParent[$parent] ?? [] as $row) {
             $id = (int) $row['id'];
-            if (isset($visited[$id])) {
-                continue;
-            }
-            $visited[$id] = true;
             $branches[] = ['id' => $id, 'label' => str_repeat('- ', $depth) . (string) $row['title']];
             $walk($id, $depth + 1);
         }
@@ -314,11 +306,6 @@ function aggregateGraphWorkerSave(PDO $db, int $id, array $payload, array $struc
         }
     }
 
-    $validatedTitle = form_input_validate($edit->titleFormat, 'title_format', '', false, 3);
-    if (is_error_message()) {
-        throw new AggregateTemplateRejected('Enter a valid value.', [], 'title_format');
-    }
-
     $templateItems = [];
     if (!$propagate && $sourceGraphTemplateId > 0) {
         $templateItems = aggregate_graph_validate_request_items($sourceGraphTemplateId);
@@ -327,20 +314,17 @@ function aggregateGraphWorkerSave(PDO $db, int $id, array $payload, array $struc
         }
     }
 
-    $savedGraphRow = aggregate_graph_templates_graph_save(
+    aggregate_graph_templates_graph_save(
         $id,
         $sourceGraphTemplateId,
-        $validatedTitle,
+        $edit->titleFormat,
         $effectiveAggTemplateId,
         $newData,
     );
-    if (empty($savedGraphRow)) {
-        throw new AggregateTemplateRegenerationFailed();
-    }
 
-    $titleChanged = (string) $aginfo['title_format'] !== $validatedTitle;
+    $titleChanged = (string) $aginfo['title_format'] !== $edit->titleFormat;
     $updateTitle = $db->prepare('UPDATE aggregate_graphs SET title_format = ? WHERE id = ?');
-    $updateTitle->execute([$validatedTitle, $aggregateGraphId]);
+    $updateTitle->execute([$edit->titleFormat, $aggregateGraphId]);
     update_graph_title_cache($id);
 
     $settingsChanged = false;
@@ -564,13 +548,9 @@ try {
         $debugCommand = null;
         $debugOutput = null;
         if ($tab === 'preview' && ($payload['debug'] ?? false) === true) {
-            $cmdParams = ['output_flag' => RRDTOOL_OUTPUT_STDERR, 'print_source' => 1];
-            $nullParam = [];
-            $debugCommand = (string) @rrdtool_function_graph($id, 1, $cmdParams, '', $nullParam, $actor);
+            $debugCommand = \Kadupul\LegacyWorker\rrdtool_graph_text($id, $actor, ['print_source' => 1]);
             if ((int) ($config['poller_id'] ?? 1) === 1) {
-                $outParams = ['output_flag' => RRDTOOL_OUTPUT_STDERR];
-                $nullOut = [];
-                $debugOutput = (string) @rrdtool_function_graph($id, 1, $outParams, '', $nullOut, $actor);
+                $debugOutput = \Kadupul\LegacyWorker\rrdtool_graph_text($id, $actor, ['get_error' => 1]);
             } else {
                 $debugOutput = 'Not Checked';
             }
@@ -585,6 +565,9 @@ try {
         if ($tab === 'items') {
             $itemFilters = is_array($payload['item_filters'] ?? null) ? $payload['item_filters'] : [];
             $rfilter = is_string($itemFilters['rfilter'] ?? null) ? $itemFilters['rfilter'] : '';
+            if (!\Kadupul\LegacyWorker\is_list_search($rfilter)) {
+                throw new AggregateTemplateRejected('Invalid list filters.');
+            }
             $matching = ($itemFilters['matching'] ?? true) === true;
             $mRows = is_int($itemFilters['rows'] ?? null) && $itemFilters['rows'] >= 1 && $itemFilters['rows'] <= 100 ? $itemFilters['rows'] : 25;
             $mPage = is_int($itemFilters['page'] ?? null) && $itemFilters['page'] >= 1 && $itemFilters['page'] <= 100000 ? $itemFilters['page'] : 1;
@@ -596,7 +579,7 @@ try {
             };
             $mSortDir = ($itemFilters['sort_direction'] ?? 'ASC') === 'DESC' ? 'DESC' : 'ASC';
 
-            $sqlWhere = aggregate_items_filter_sql('', $rfilter, 'gtg.title_cache');
+            $sqlWhere = $rfilter === '' ? '' : 'WHERE gtg.title_cache ' . db_qstr_rlike($rfilter);
             if ($matching) {
                 $sqlWhere .= ($sqlWhere !== '' ? ' AND ' : 'WHERE ') . '(agi.local_graph_id IS NOT NULL)';
             } elseif ($sourceGraphTemplateId > 0) {
@@ -684,9 +667,7 @@ try {
             'total_type' => $agg_totals_type,
             'order_type' => $agg_order_types,
         ]);
-        if (!$db->commit()) {
-            throw new RuntimeException('Commit was not confirmed.');
-        }
+        $db->commit();
         $status = 'ok';
     } elseif ($command['action'] === 'select') {
         $operation = is_string($payload['operation'] ?? null) ? $payload['operation'] : '';
@@ -830,9 +811,16 @@ try {
             if ($treeId < 1 || $branchId < 0 || !is_tree_allowed($treeId) || !api_tree_branch_in_tree($treeId, $branchId)) {
                 throw new DataInputWorkerDenied();
             }
+            // The tree before its items, as api_tree_item_save() and the tree editor lock them.
+            $db->prepare('SELECT id FROM graph_tree WHERE id = ? FOR UPDATE')->execute([$treeId]);
+            $dupCheck = $db->prepare('SELECT id FROM graph_tree_items WHERE graph_tree_id = ? AND parent = ? AND local_graph_id = ? FOR UPDATE');
             foreach ($ids as $gid) {
-                if (api_tree_item_save(0, $treeId, TREE_ITEM_TYPE_GRAPH, $branchId, '', $gid, 0, 0, 0, 0, false) === false) {
-                    throw new RuntimeException('Unable to place graph on tree.');
+                $dupCheck->execute([$treeId, $branchId, $gid]);
+                if ($dupCheck->fetchColumn() === false) {
+                    $savedId = api_tree_item_save(0, $treeId, TREE_ITEM_TYPE_GRAPH, $branchId, '', $gid, 0, 0, 0, 0, false);
+                    if ($savedId === false || (int) $savedId < 1) {
+                        throw new RuntimeException('Unable to place graph on tree.');
+                    }
                 }
             }
         } elseif ($operation === 'associate') {
@@ -853,9 +841,7 @@ try {
             }
         }
 
-        if (!$db->commit()) {
-            throw new RuntimeException('Commit was not confirmed.');
-        }
+        $db->commit();
         $status = 'ok';
     }
 } catch (DataInputWorkerDenied) {

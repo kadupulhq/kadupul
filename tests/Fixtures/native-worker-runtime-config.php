@@ -12,7 +12,7 @@ declare(strict_types=1);
 $proofDsn = getenv('KADUPUL_TEST_MYSQL_DSN');
 $proofSchema = getenv('KADUPUL_NATIVE_WORKER_TEST_SCHEMA');
 if (!is_string($proofDsn) || !str_starts_with($proofDsn, 'mysql:') || !is_string($proofSchema)
-    || preg_match('/^kadupul_(?:graph_template|graph_editor|aggregate_graph|graph_create|user_admin|user_group)_[a-f0-9]{16}$/D', $proofSchema) !== 1) {
+    || preg_match('/^kadupul_(?:graph_template|graph_editor|aggregate_graph|graph_create|user_admin|user_group|tree_node|rule_preview)_[a-f0-9]{16}$/D', $proofSchema) !== 1) {
     throw new RuntimeException('An exclusively task-owned native worker fixture is required.');
 }
 $proofOptions = [];
