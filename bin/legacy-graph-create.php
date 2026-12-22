@@ -438,15 +438,17 @@ try {
                 $result = ['created' => max(0, $afterCount - $beforeCount), 'prompts' => []];
             } else {
                 // As the old page did, ask for the same values again with the answers, and say which were refused. A
-                // credential is not sent back, so one that was answered has to be typed again.
-                $again = array_filter(array_keys($prompts), static fn(string $key): bool => isset($_SESSION['sess_error_fields'][$key])
-                    || ($prompts[$key]['kind'] === 'credential' && ($overrides[$key] ?? '') !== ''));
+                // credential is not sent back, so one that was answered or refused has to be typed again.
+                $refused = array_values(array_intersect(array_keys($prompts), $_SESSION['sess_error_fields'] ?? []));
+                $retype = array_filter(array_keys($prompts), static fn(string $key): bool => $prompts[$key]['kind'] === 'credential'
+                    && (in_array($key, $refused, true) || ($overrides[$key] ?? '') !== ''));
                 \Kadupul\LegacyWorker\roll_back($db);
                 $status = 'rejected';
                 $result = [
                     'message' => 'Unable to create Graphs with the submitted values.',
                     'prompts' => array_values($prompts),
-                    'refused' => array_values($again),
+                    'refused' => $refused,
+                    'retype' => array_values($retype),
                 ];
             }
         }
