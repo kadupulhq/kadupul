@@ -315,12 +315,12 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
     'src/IdentityAccess/Infrastructure/Legacy/NativeSessionRevocation.php' => 'f2fdce34944fc5cd44f4f181b6fefdf2140d71d73a0d45306c2c9646e4375348',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAboutAccess.php' => 'b405b4eabee2e7caf495e64710711eb152a2b6b4cffb60821f1fdd7fe17096c8', // gitleaks:allow
-    'src/IdentityAccess/Infrastructure/Legacy/LegacyBrowserAuthentication.php' => '804ef24bd34bffa81e6386ad7857bd110346c7b268242cca8c8cb05172fe6e92', // gitleaks:allow
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyBrowserAuthentication.php' => '8f08a8872756f25a5664bec778c9e82cb0b8e55b2b0b5992c0e28da8ea13b46e', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Legacy/BrowserAuthenticationSql.php' => '4ea5051e7f3c5a3811fc5a451cf29caa5cb448c74bdfcfbd3fb7544076d89146', // gitleaks:allow
-    'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php' => 'f1bf04516ddd66c0918555bfc640c97613a99514027d72633005371d81581c57',
+    'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php' => '9905a9a03b6a7cd22f88e9d364f8c582f228d4ec2d5556b2d75eb9257c3b3e4c',
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationFileSessionHandler.php' => '941e8b6a6673a9a6956a1c6bf15397428f66a515c6b12fe812a31b1419b33a2a',
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
-    'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => 'e1e66504c4b48afeea4ce6895b5c0915eaa62fe5d962cfa44f8214955d01239a',
+    'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '68d087bfe3d29423b4c9bfb529d545fe3375d21fdc986d4b7e35f8ab762a1aa9',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
     'config/services.yaml' => 'c5c378dc0e75c7b690c2a06200a0a965e2ec0d329be1d2d5717955d615df595c',
 ];
