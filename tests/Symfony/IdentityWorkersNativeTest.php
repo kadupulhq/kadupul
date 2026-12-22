@@ -537,6 +537,26 @@ final class IdentityWorkersNativeTest extends TestCase
         }
     }
 
+    /** Realms that belong to no role are offered on their own, and a form that could offer none would remove every realm that is granted. */
+    public function testTheRealmFormOffersEveryRealmOrFails(): void
+    {
+        $arrays = (string) file_get_contents($this->directory . '/include/global_arrays.php');
+        $append = fn(string $code): int|false => file_put_contents($this->directory . '/include/global_arrays.php', $arrays . "\n" . $code);
+        $this->database->exec('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (1, 990); INSERT INTO user_auth_group_realm (group_id, realm_id) VALUES (1, 990)');
+        $workers = ['legacy-user-admin.php', 'legacy-user-group-admin.php'];
+
+        self::assertNotFalse($append("\$user_auth_realms[990] = 'Probe realm'; \$user_auth_roles['No list'] = 'realm 990'; \$user_auth_roles['No realm'] = [991];"));
+        foreach ($workers as $worker) {
+            $sections = array_column($this->command($worker, 1, 'find', ['id' => 1, 'tab' => 'realms'], 'web')['realm_sections'], 'items', 'title');
+            self::assertContains(['id' => 990, 'label' => 'Probe realm', 'checked' => true], $sections['Other Realms'], $worker);
+            self::assertSame([], array_intersect(['No list', 'No realm'], array_keys($sections)), $worker);
+        }
+        self::assertNotFalse($append('$user_auth_roles = null;'));
+        foreach ($workers as $worker) {
+            self::assertSame(['status' => 'failed'], $this->command($worker, 1, 'find', ['id' => 1, 'tab' => 'realms'], 'web'), $worker);
+        }
+    }
+
     /**
      * A plugin with a profile tab of its own that notes every call for it. Its settings say
      * which tabs it returns (nothing after 'lost', none of its own once 'gone') and whether it refuses a save.

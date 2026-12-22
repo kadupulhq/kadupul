@@ -229,7 +229,8 @@ function realm_sections(bool $group, int $id): array
     $roles = $GLOBALS['user_auth_roles'] ?? null;
     $selected = PermissionRealms::selected($group, $id);
     if (!is_array($roles) || !is_array($realms)) {
-        return [];
+        // Saving a form without realms would remove every one that is granted.
+        throw new \RuntimeException('The realm definitions are unavailable.');
     }
     if ($group) {
         unset($realms[1]);
