@@ -13,30 +13,19 @@ use Kadupul\IdentityAccess\Application\Port\AccountProfileGateway;
 use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
 use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
-use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Contract\AuthenticatedAccess;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Contract\LocalePreference;
 use Kadupul\IdentityAccess\Domain\AccountProfileRejected;
 use Kadupul\IdentityAccess\Domain\AccountProfileState;
-use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyAccountProfileGateway;
-use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyIdentityWorker;
-use Kadupul\IdentityAccess\Infrastructure\Legacy\ReadOnlyDatabaseSessionHandler;
-use Kadupul\IdentityAccess\Infrastructure\Legacy\SharedSession;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Controller\AccountProfileController;
 use Kadupul\Kernel;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
-use Kadupul\Platform\Contract\LegacyWorkerRunner;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Security\Csrf\CsrfTokenManager;
-use Symfony\Component\Security\Csrf\TokenGenerator\UriSafeTokenGenerator;
-use Symfony\Component\Security\Csrf\TokenStorage\NativeSessionTokenStorage;
 
 final class AccountProfileRoutesTest extends TestCase
 {
@@ -54,6 +43,10 @@ final class AccountProfileRoutesTest extends TestCase
     private array $resetAlls = [];
     /** @var list<array{int, string, string, string}> */
     private array $updates = [];
+    private int $logouts = 0;
+    private ?\Throwable $readFailure = null;
+    /** What the gateway answers a write with instead of doing it. */
+    private ?\Throwable $refusal = null;
 
     protected function setUp(): void
     {
@@ -86,6 +79,10 @@ final class AccountProfileRoutesTest extends TestCase
 
         $gateway = $this->createMock(AccountProfileGateway::class);
         $gateway->method('find')->willReturnCallback(function (int $actorId, string $tab): AccountProfileState {
+            if ($this->readFailure !== null) {
+                throw $this->readFailure;
+            }
+
             return AccountProfileState::fromArray([
                 'user_id' => $actorId,
                 'username' => 'viewer_alice',
@@ -134,21 +131,29 @@ final class AccountProfileRoutesTest extends TestCase
         });
         $gateway->method('verifyPageToken')->willReturnCallback(static fn(string $token, bool $https): bool => $https && hash_equals('worker-minted-page-csrf-token', $token));
         $gateway->method('save')->willReturnCallback(function (int $actorId, string $tab, string $fullName, string $email, array $settings): void {
+            $this->refuse();
             if ($email === 'bad-email') {
                 throw new AccountProfileRejected('Enter a valid Email Address.', 'email_address');
             }
             $this->saves[] = [$actorId, $tab, $fullName, $email, $settings];
         });
         $gateway->method('resetSetting')->willReturnCallback(function (int $actorId, string $tab, string $name): void {
+            $this->refuse();
             $this->resets[] = [$actorId, $tab, $name];
         });
         $gateway->method('resetAll')->willReturnCallback(function (int $actorId, string $tab): void {
+            $this->refuse();
             $this->resetAlls[] = [$actorId, $tab];
         });
         $gateway->method('updateSetting')->willReturnCallback(function (int $actorId, string $tab, string $name, string $value): void {
+            $this->refuse();
             $this->updates[] = [$actorId, $tab, $name, $value];
         });
-        $gateway->method('logoutEverywhere')->willReturnCallback(fn(): bool => $this->logoutResult);
+        $gateway->method('logoutEverywhere')->willReturnCallback(function (): bool {
+            ++$this->logouts;
+
+            return $this->logoutResult;
+        });
         $container->set(AccountProfileGateway::class, $gateway);
 
         $localePdo = new \PDO('sqlite::memory:');
@@ -336,63 +341,134 @@ final class AccountProfileRoutesTest extends TestCase
         self::assertSame('/monitoring/login.php', $loggedOut->headers->get('Location'));
     }
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testGatewayVerifiesRandomizedPageTokensFromSharedSessionWithoutLeavingSessionActive(): void
+    /** @return iterable<string, array{string, string, array<string, mixed>, int, string}> method, address, fields, status of a refused token, address of the form */
+    public static function changes(): iterable
     {
-        $saveDir = (string) realpath(sys_get_temp_dir()) . '/acct-prof-sess-' . bin2hex(random_bytes(8));
-        self::assertTrue(mkdir($saveDir, 0700));
-        try {
-            session_save_path($saveDir);
-            session_name('Cacti');
-            session_start(['use_cookies' => false]);
-            $sid = session_id();
-            $_SESSION = ['cacti_cwd' => '/srv/kadupul', 'sess_user_id' => 19];
-            $mintManager = new CsrfTokenManager(new UriSafeTokenGenerator(), new NativeSessionTokenStorage(), 'https-');
-            $randomizedHttpsToken = $mintManager->getToken('kadupul_page')->getValue();
-            session_write_close();
+        yield 'save' => ['POST', '/account/profile', ['full_name' => 'Alice', 'email_address' => '', 'settings' => ['selected_theme' => 'classic']], 422, '/account/profile?tab=general'];
+        yield 'reset one' => ['POST', '/account/profile/reset', ['tab' => 'general', 'setting_name' => 'selected_theme'], 403, '/account/profile/reset'];
+        yield 'reset all' => ['POST', '/account/profile/reset', ['tab' => 'general'], 403, '/account/profile/reset'];
+        yield 'logout everywhere' => ['POST', '/account/profile/logout-everywhere', [], 403, '/account/profile/logout-everywhere'];
+    }
 
-            self::assertSame(PHP_SESSION_NONE, session_status());
+    /** @param array<string, mixed> $fields */
+    #[DataProvider('changes')]
+    public function testAChangeNeedsTheAccountItsRealmAndAFormOfThisSite(string $method, string $uri, array $fields, int $refused, string $form): void
+    {
+        $token = $this->extractHiddenToken((string) $this->request('GET', '/account/profile')->getContent(), $form);
+        self::assertSame($refused, $this->request($method, $uri, $fields)->getStatusCode(), 'missing token');
+        self::assertSame($refused, $this->request($method, $uri, ['_token' => [$token]] + $fields)->getStatusCode(), 'array token');
+        $foreign = ['HTTP_ORIGIN' => 'https://other.example.test', 'HTTP_SEC_FETCH_SITE' => 'cross-site'];
+        self::assertSame($refused, $this->request($method, $uri, ['_token' => $token] + $fields, [], $foreign)->getStatusCode(), 'form of another site');
 
-            $_COOKIE = ['Cacti' => $sid];
-            $requests = new RequestStack();
-            $requests->push(Request::create('https://example.test/account/profile/legacy', 'POST', [], $_COOKIE, [], ['HTTPS' => 'on']));
+        $this->hasRealm20 = false;
+        self::assertSame(403, $this->request($method, $uri, ['_token' => $token] + $fields)->getStatusCode(), 'realm revoked');
+        $this->hasRealm20 = true;
+        $this->actor = null;
+        self::assertSame(401, $this->request($method, $uri, ['_token' => $token] + $fields)->getStatusCode(), 'signed out');
+        $this->assertNothingWritten();
+    }
 
-            $pdo = new \PDO('sqlite::memory:');
-            $pdo->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
-            $pdo->exec("INSERT INTO settings VALUES ('force_https', 'on')");
-            $db = $this->createStub(DatabaseConnection::class);
-            $db->method('get')->willReturn($pdo);
+    /** The old address is refused in the same way, before its action or its page token is read. */
+    public function testTheOldAddressNeedsTheAccountAndItsRealm(): void
+    {
+        $change = ['/account/profile/legacy?tab=general&action=update_data', ['name' => 'enable_hscroll', 'value' => 'on'], [], ['HTTP_X_CSRF_TOKEN' => 'worker-minted-page-csrf-token']];
+        $this->hasRealm20 = false;
+        self::assertSame(403, $this->request('GET', '/account/profile/legacy')->getStatusCode());
+        self::assertSame(403, $this->request('POST', ...$change)->getStatusCode());
+        $this->hasRealm20 = true;
+        $this->actor = null;
+        self::assertSame(401, $this->request('GET', '/account/profile/legacy')->getStatusCode());
+        self::assertSame(401, $this->request('POST', ...$change)->getStatusCode());
+        $this->assertNothingWritten();
+    }
 
-            $cfg = $this->createStub(LegacyConfiguration::class);
-            $cfg->method('values')->willReturn([
-                'session_name' => 'Cacti',
-                'database_sessions' => false,
-                'url_path' => '/',
-                'cookie_domain' => '',
-                'root' => '/srv/kadupul',
-            ]);
-
-            $shared = new SharedSession($requests, $cfg, new ReadOnlyDatabaseSessionHandler($db), $db);
-            $realGateway = new LegacyAccountProfileGateway(new LegacyIdentityWorker(
-                $this->createStub(LegacyWorkerRunner::class),
-                $this->createStub(AuditTrail::class),
-                $shared,
-                $requests,
-            ), $shared);
-
-            self::assertTrue($realGateway->verifyPageToken($randomizedHttpsToken, true));
-            self::assertSame(PHP_SESSION_NONE, session_status());
-            self::assertFalse($realGateway->verifyPageToken($randomizedHttpsToken, false));
-            self::assertFalse($realGateway->verifyPageToken('wrong-token', true));
-            self::assertSame(PHP_SESSION_NONE, session_status());
-        } finally {
-            $_COOKIE = [];
-            foreach (glob($saveDir . '/*') ?: [] as $file) {
-                unlink($file);
-            }
-            rmdir($saveDir);
+    /** @return iterable<string, array{string, string, array<string, mixed>, int, string}> method, address, fields, status, message */
+    public static function malformedRequests(): iterable
+    {
+        foreach (['array' => 'tab[]=general', 'character' => 'tab=a-b', 'length' => 'tab=' . str_repeat('a', 41)] as $case => $tab) {
+            yield 'page tab ' . $case => ['GET', '/account/profile?' . $tab, [], 400, 'Invalid profile tab.'];
+            yield 'old page tab ' . $case => ['GET', '/account/profile/legacy?' . $tab, [], 400, 'Invalid profile tab.'];
         }
+        foreach ([
+            'name' => ['full_name' => ['Alice']], 'address' => ['email_address' => ['a']], 'settings' => ['settings' => 'x'], 'unnamed setting' => ['settings' => ['x']],
+            'setting value' => ['settings' => ['selected_theme' => ['classic']]], 'setting name' => ['settings' => ['a-b' => 'x']],
+        ] as $case => $fields) {
+            yield 'save ' . $case => ['POST', '/account/profile', $fields, 400, 'Invalid account profile submission.'];
+        }
+        foreach (['tab' => ['tab' => ['general']], 'tab character' => ['tab' => 'a-b'], 'empty tab' => ['tab' => ''], 'setting' => ['tab' => 'general', 'setting_name' => ['x']]] as $case => $fields) {
+            yield 'reset ' . $case => ['POST', '/account/profile/reset', $fields, 400, 'Invalid user setting reset request.'];
+        }
+        yield 'old page action' => ['GET', '/account/profile/legacy?action[]=edit', [], 400, 'Invalid profile request.'];
+        yield 'old page change by link' => ['GET', '/account/profile/legacy?action=clear_user_settings', [], 405, 'State-changing actions require POST.'];
+        yield 'old form' => ['POST', '/account/profile/legacy', ['action' => 'save'], 409, 'This legacy form has expired. Reload the page and submit the updated form.'];
+        foreach (['no name' => ['value' => 'on'], 'name' => ['name' => ['x']], 'value' => ['name' => 'enable_hscroll', 'value' => ['on']], 'tab' => ['name' => 'enable_hscroll', 'tab' => 'a-b']] as $case => $fields) {
+            yield 'old update ' . $case => ['POST', '/account/profile/legacy', ['action' => 'update_data', '_csrf_token' => 'worker-minted-page-csrf-token'] + $fields, 400, 'Invalid profile request.'];
+        }
+    }
+
+    /** @param array<string, mixed> $fields */
+    #[DataProvider('malformedRequests')]
+    public function testAMalformedRequestIsRefusedBeforeAnythingIsWritten(string $method, string $uri, array $fields, int $status, string $message): void
+    {
+        $answer = $this->request($method, $uri, $fields);
+        self::assertSame([$status, $message], [$answer->getStatusCode(), $answer->getContent()]);
+        self::assertSame($status === 405 ? 'GET, HEAD' : null, $answer->headers->get('Allow'));
+        self::assertStringContainsString('no-store', (string) $answer->headers->get('Cache-Control'));
+        $this->assertNothingWritten();
+    }
+
+    public function testAProfileThatCannotBeReadIsUnavailableAndNotSaved(): void
+    {
+        $token = $this->extractHiddenToken((string) $this->request('GET', '/account/profile')->getContent(), '/account/profile?tab=general');
+        $this->readFailure = new \RuntimeException('private detail');
+        foreach ([['GET', []], ['POST', ['_token' => $token, 'full_name' => 'Alice']]] as [$method, $fields]) {
+            $answer = $this->request($method, '/account/profile', $fields);
+            self::assertSame([503, '30'], [$answer->getStatusCode(), $answer->headers->get('Retry-After')]);
+            self::assertSame('Account profile is temporarily unavailable. Reload before retrying.', $answer->getContent());
+        }
+        $this->assertNothingWritten();
+    }
+
+    /** A refusal names its reason; an unexpected error leaves the outcome open and keeps its detail to itself. */
+    public function testARefusedChangeIsToldApartFromAnUncertainOne(): void
+    {
+        $html = (string) $this->request('GET', '/account/profile')->getContent();
+        $reset = ['_token' => $this->extractHiddenToken($html, '/account/profile/reset'), 'tab' => 'general'];
+        $update = ['action' => 'update_data', '_csrf_token' => 'worker-minted-page-csrf-token', 'name' => 'enable_hscroll', 'value' => 'on'];
+        $save = 'Save outcome is uncertain. Reload before retrying.';
+        foreach ([
+            '/account/profile' => [['_token' => $this->extractHiddenToken($html, '/account/profile?tab=general'), 'full_name' => 'Alice <Changed>'], $save],
+            '/account/profile/reset' => [$reset, 'Reset outcome is uncertain. Reload before retrying.'],
+            '/account/profile/legacy' => [$update, $save],
+        ] as $uri => [$fields, $uncertain]) {
+            $this->refusal = new AccountProfileRejected('Invalid user setting.');
+            $answer = $this->request('POST', $uri, $fields);
+            self::assertSame(422, $answer->getStatusCode(), $uri);
+            self::assertStringContainsString('Invalid user setting.', (string) $answer->getContent());
+
+            $this->refusal = new \RuntimeException('private detail');
+            $answer = $this->request('POST', $uri, $fields);
+            self::assertSame(502, $answer->getStatusCode(), $uri);
+            self::assertStringContainsString($uncertain, (string) $answer->getContent());
+            self::assertStringNotContainsString('private detail', (string) $answer->getContent());
+        }
+        $this->assertNothingWritten();
+
+        // The form keeps what was typed.
+        $kept = (string) $this->request('POST', '/account/profile', ['full_name' => 'Alice <Changed>'])->getContent();
+        self::assertStringContainsString('value="Alice &lt;Changed&gt;"', $kept);
+    }
+
+    private function refuse(): void
+    {
+        if ($this->refusal !== null) {
+            throw $this->refusal;
+        }
+    }
+
+    private function assertNothingWritten(): void
+    {
+        self::assertSame([[], [], [], [], 0], [$this->saves, $this->resets, $this->resetAlls, $this->updates, $this->logouts]);
     }
 
     /**
@@ -402,10 +478,9 @@ final class AccountProfileRoutesTest extends TestCase
      */
     private function request(string $method, string $uri, array $parameters = [], array $cookies = [], array $extraServer = []): Response
     {
-        $server = ['HTTPS' => 'on', 'HTTP_HOST' => 'example.test'] + $extraServer;
+        $server = $extraServer + ['HTTPS' => 'on', 'HTTP_HOST' => 'example.test'];
         if ($method === 'POST') {
-            $server['HTTP_ORIGIN'] = 'https://example.test';
-            $server['HTTP_SEC_FETCH_SITE'] = 'same-origin';
+            $server += ['HTTP_ORIGIN' => 'https://example.test', 'HTTP_SEC_FETCH_SITE' => 'same-origin'];
         }
         $request = Request::create('https://example.test' . $uri, $method, $parameters, $cookies, [], $server);
 

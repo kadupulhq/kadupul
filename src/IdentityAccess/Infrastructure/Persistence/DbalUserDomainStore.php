@@ -176,14 +176,14 @@ final readonly class DbalUserDomainStore implements UserDomainStore
                 return $domainId;
             });
 
-            $this->recordAudit($correlationId, $actorId, $action, (string) $savedId, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED);
+            $this->recordAudit($correlationId, $actorId, $action, [$savedId], AuditEvent::ALLOWED, AuditEvent::SUCCEEDED);
 
             return $savedId;
         } catch (UserDomainAccessDenied|UserDomainNotFound|UserDomainConflict|UserDomainRejected $error) {
-            $this->recordAudit($correlationId, $actorId, $action, (string) $id, AuditEvent::DENIED, AuditEvent::DENIED);
+            $this->recordAudit($correlationId, $actorId, $action, [$id], AuditEvent::DENIED, AuditEvent::DENIED);
             throw $error;
         } catch (\Throwable $error) {
-            $this->recordAudit($correlationId, $actorId, $action, (string) $id, AuditEvent::ALLOWED, AuditEvent::FAILED);
+            $this->recordAudit($correlationId, $actorId, $action, [$id], AuditEvent::ALLOWED, AuditEvent::FAILED);
             throw $error;
         }
     }
@@ -233,7 +233,6 @@ final readonly class DbalUserDomainStore implements UserDomainStore
         $ids = array_map('intval', array_keys($revisions));
         $correlationId = bin2hex(random_bytes(16));
         $auditAction = 'user_domain.' . str_replace('-', '_', $operation);
-        $targetId = implode(',', array_map('strval', $ids));
 
         try {
             $this->database->transactional(function () use ($actorId, $operation, $ids, $revisions, $trimmedFormat): void {
@@ -326,12 +325,12 @@ final readonly class DbalUserDomainStore implements UserDomainStore
                 }
             });
 
-            $this->recordAudit($correlationId, $actorId, $auditAction, $targetId, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED);
+            $this->recordAudit($correlationId, $actorId, $auditAction, $ids, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED);
         } catch (UserDomainAccessDenied|UserDomainNotFound|UserDomainConflict|UserDomainRejected $error) {
-            $this->recordAudit($correlationId, $actorId, $auditAction, $targetId, AuditEvent::DENIED, AuditEvent::DENIED);
+            $this->recordAudit($correlationId, $actorId, $auditAction, $ids, AuditEvent::DENIED, AuditEvent::DENIED);
             throw $error;
         } catch (\Throwable $error) {
-            $this->recordAudit($correlationId, $actorId, $auditAction, $targetId, AuditEvent::ALLOWED, AuditEvent::FAILED);
+            $this->recordAudit($correlationId, $actorId, $auditAction, $ids, AuditEvent::ALLOWED, AuditEvent::FAILED);
             throw $error;
         }
     }
@@ -593,11 +592,19 @@ final readonly class DbalUserDomainStore implements UserDomainStore
         }
     }
 
-    private function recordAudit(string $correlationId, int $actorId, string $action, string $targetId, string $decision, string $outcome): void
+    /**
+     * One event for each record: a list of ids is not a valid audit target.
+     *
+     * @param list<int> $targetIds
+     */
+    private function recordAudit(string $correlationId, int $actorId, string $action, array $targetIds, string $decision, string $outcome): void
     {
-        try {
-            $this->audit->record(new AuditEvent($correlationId, $actorId, $action, self::TARGET_TYPE, $targetId, $decision, $outcome));
-        } catch (\Throwable) {
+        foreach ($targetIds as $targetId) {
+            try {
+                $this->audit->record(new AuditEvent($correlationId, $actorId, $action, self::TARGET_TYPE, (string) $targetId, $decision, $outcome));
+            } catch (\Throwable) {
+                // An audit failure changes neither what was written nor the events after it.
+            }
         }
     }
 }
