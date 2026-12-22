@@ -22,11 +22,11 @@ final readonly class AggregateTemplateEdit
     /** aggregate_graph_templates.name and the two prefixes are varchar(64) in cacti.sql. */
     public const int TEXT_LENGTH = 64;
     /** The longest override value the editor accepts before the worker checks the column. */
-    public const int VALUE_LENGTH = 255;
+    public const int VALUE_LENGTH = AggregateInput::VALUE_LENGTH;
     /** graph_templates.id, the item ids and color_template are unsigned ints. */
-    public const int ID_MAX = 4294967295;
-    public const int MAX_PARAMETERS = 64;
-    public const int MAX_ITEMS = 500;
+    public const int ID_MAX = AggregateInput::ID_MAX;
+    public const int MAX_PARAMETERS = AggregateInput::MAX_PARAMETERS;
+    public const int MAX_ITEMS = AggregateInput::MAX_ITEMS;
     /** The columns of the template, and of its graph parameters and items, that a revision covers. */
     public const array REVISION_COLUMNS = ['id', 'name', 'graph_template_id', 'gprint_prefix', 'gprint_format', 'graph_type', 'total', 'total_type', 'total_prefix', 'order_type', 'user_id'];
 
@@ -50,34 +50,14 @@ final readonly class AggregateTemplateEdit
         if ($graphTemplateId < 1 || $graphTemplateId > self::ID_MAX) {
             throw new AggregateTemplateRejected('Choose a graph template.', [], 'graph_template_id');
         }
-        foreach (['graph_type' => $graphType, 'total' => $total, 'total_type' => $totalType, 'order_type' => $orderType] as $field => $value) {
-            if ($value < 0 || $value > self::ID_MAX) {
-                throw new AggregateTemplateRejected('Choose one of the offered values.', [], $field);
-            }
-        }
-        self::text($name, 'name');
+        AggregateInput::offered(['graph_type' => $graphType, 'total' => $total, 'total_type' => $totalType, 'order_type' => $orderType]);
+        AggregateInput::text($name, 'name', self::TEXT_LENGTH);
         if (trim($name) === '') {
             throw new AggregateTemplateRejected('Enter a value.', [], 'name');
         }
-        self::text($gprintPrefix, 'gprint_prefix');
-        self::text($totalPrefix, 'total_prefix');
-        if (count($parameters) > self::MAX_PARAMETERS || count($items) > self::MAX_ITEMS) {
-            throw new AggregateTemplateRejected('Invalid command.');
-        }
-        foreach ($parameters as $field => $parameter) {
-            $value = $parameter['value'] ?? '';
-            if (preg_match('/\A[a-z][a-z_]{0,39}\z/D', $field) !== 1) {
-                throw new AggregateTemplateRejected('Invalid command.');
-            }
-            if (is_string($value)) {
-                self::text($value, $field, self::VALUE_LENGTH);
-            }
-        }
-        foreach ($items as $id => $item) {
-            if ($id < 1 || $id > self::ID_MAX || $item['color_template'] < 0 || $item['color_template'] > self::ID_MAX) {
-                throw new AggregateTemplateRejected('Invalid command.');
-            }
-        }
+        AggregateInput::text($gprintPrefix, 'gprint_prefix', self::TEXT_LENGTH);
+        AggregateInput::text($totalPrefix, 'total_prefix', self::TEXT_LENGTH);
+        AggregateInput::check($parameters, $items);
     }
 
     /**
@@ -101,24 +81,8 @@ final readonly class AggregateTemplateEdit
         if (!is_bool($data['gprint_format'] ?? null) || !is_array($data['parameters'] ?? null) || !is_array($data['items'] ?? null)) {
             throw new AggregateTemplateRejected('Invalid command.');
         }
-        $parameters = [];
-        foreach ($data['parameters'] as $field => $parameter) {
-            $keys = is_array($parameter) ? array_keys($parameter) : [];
-            $value = is_array($parameter) ? $parameter['value'] ?? '' : '';
-            if (!is_string($field) || !is_array($parameter) || !is_bool($parameter['override'] ?? null)
-                || array_diff($keys, ['override', 'value']) !== [] || (!is_string($value) && !is_bool($value))) {
-                throw new AggregateTemplateRejected('Invalid command.');
-            }
-            $parameters[$field] = $parameter['override'] ? ['override' => true, 'value' => $value] : ['override' => false];
-        }
-        $items = [];
-        foreach ($data['items'] as $id => $item) {
-            if (!is_array($item) || array_diff(array_keys($item), ['color_template', 'skip', 'total']) !== [] || !is_int($item['color_template'] ?? null)
-                || !is_bool($item['skip'] ?? null) || !is_bool($item['total'] ?? null) || preg_match('/\A[1-9][0-9]{0,9}\z/D', (string) $id) !== 1) {
-                throw new AggregateTemplateRejected('Invalid command.');
-            }
-            $items[(int) $id] = ['color_template' => $item['color_template'], 'skip' => $item['skip'], 'total' => $item['total']];
-        }
+        $parameters = AggregateInput::parameters($data['parameters']);
+        $items = AggregateInput::items($data['items']);
 
         return new self(
             trim($data['name']),
@@ -164,15 +128,5 @@ final readonly class AggregateTemplateEdit
 
         return hash('sha256', json_encode(['template' => $values, 'parameters' => array_map('strval', array_filter($parameters, 'is_scalar')),
             'items' => array_map(static fn(array $item): array => array_map('strval', array_filter($item, 'is_scalar')), $items)], JSON_THROW_ON_ERROR));
-    }
-
-    private static function text(string $value, string $field, int $length = self::TEXT_LENGTH): void
-    {
-        if (preg_match('//u', $value) !== 1 || preg_match('/[\x00-\x1f\x7f]/', $value) === 1) {
-            throw new AggregateTemplateRejected('Enter single-line text.', [], $field);
-        }
-        if (mb_strlen($value) > $length) {
-            throw new AggregateTemplateRejected('Enter at most %count% characters.', ['%count%' => (string) $length], $field);
-        }
     }
 }

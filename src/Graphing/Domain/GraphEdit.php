@@ -43,22 +43,6 @@ final readonly class GraphEdit
     /** @param array<string, mixed> $snapshot */
     public static function revision(array $snapshot): string
     {
-        return hash('sha256', json_encode(self::canonical($snapshot), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
-    }
-
-    private static function canonical(mixed $value): mixed
-    {
-        if (!is_array($value)) {
-            return $value === null ? '' : (is_scalar($value) ? (string) $value : '');
-        }
-        if (!array_is_list($value)) {
-            ksort($value);
-        }
-        $normalized = [];
-        foreach ($value as $key => $item) {
-            $normalized[$key] = self::canonical($item);
-        }
-
-        return $normalized;
+        return EditRevision::of($snapshot);
     }
 }

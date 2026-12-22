@@ -138,23 +138,7 @@ final readonly class AggregateTemplateEditorState
         if ($this->graphTemplate === null) {
             throw new AggregateTemplateRejected('Choose a graph template.', [], 'graph_template_id');
         }
-        $parameters = [];
-        $submitted = is_array($data['parameters'] ?? null) ? $data['parameters'] : [];
-        foreach ($this->fields as $field) {
-            $row = is_array($submitted[$field->name] ?? null) ? $submitted[$field->name] : [];
-            if (($row['override'] ?? false) !== true) {
-                $parameters[$field->name] = ['override' => false];
-                continue;
-            }
-            $value = $row['value'] ?? null;
-            $value = $field->method === 'checkbox' ? $value === true : (is_string($value) ? $value : '');
-            // A whole number the column cannot hold is refused here, before the worker is started.
-            if (is_string($value) && $field->range !== null && GraphParameterField::outOfRange($value, $field->range)) {
-                [$message, $messageParameters] = GraphParameterField::rangeMessage($field->range);
-                throw new AggregateTemplateRejected($message, $messageParameters, $field->name);
-            }
-            $parameters[$field->name] = ['override' => true, 'value' => $value];
-        }
+        $parameters = GraphParameterField::overrides($this->fields, $data['parameters'] ?? null);
         $items = [];
         $rows = is_array($data['items'] ?? null) ? $data['items'] : [];
         foreach ($this->items as $item) {

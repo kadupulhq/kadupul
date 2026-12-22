@@ -201,22 +201,7 @@ final readonly class AggregateGraphEditorState
     public function edit(array $data): AggregateGraphEdit
     {
         $propagate = $this->aggregateTemplateId > 0 && ($data['template_propagation'] ?? false) === true;
-        $parameters = [];
-        $submitted = is_array($data['parameters'] ?? null) ? $data['parameters'] : [];
-        foreach ($this->fields as $field) {
-            $row = is_array($submitted[$field->name] ?? null) ? $submitted[$field->name] : [];
-            if ($propagate || ($row['override'] ?? false) !== true) {
-                $parameters[$field->name] = ['override' => false];
-                continue;
-            }
-            $value = $row['value'] ?? null;
-            $value = $field->method === 'checkbox' ? $value === true : (is_string($value) ? $value : '');
-            if (is_string($value) && $field->range !== null && GraphParameterField::outOfRange($value, $field->range)) {
-                [$message, $messageParameters] = GraphParameterField::rangeMessage($field->range);
-                throw new AggregateTemplateRejected($message, $messageParameters, $field->name);
-            }
-            $parameters[$field->name] = ['override' => true, 'value' => $value];
-        }
+        $parameters = GraphParameterField::overrides($this->fields, $propagate ? null : ($data['parameters'] ?? null));
 
         $items = [];
         $rows = is_array($data['items'] ?? null) ? $data['items'] : [];

@@ -105,4 +105,33 @@ final readonly class GraphParameterField
     {
         return ['Enter a whole number from %min% to %max%.', ['%min%' => (string) $range[0], '%max%' => (string) $range[1]]];
     }
+
+    /**
+     * The overrides an aggregate form submitted, one entry for every offered field.
+     *
+     * @param list<GraphParameterField> $fields
+     * @return array<string, array{override: bool, value?: string|bool}>
+     * @throws AggregateTemplateRejected when a whole number is one the column cannot hold
+     */
+    public static function overrides(array $fields, mixed $submitted): array
+    {
+        $parameters = [];
+        foreach ($fields as $field) {
+            $row = is_array($submitted) && is_array($submitted[$field->name] ?? null) ? $submitted[$field->name] : [];
+            if (($row['override'] ?? false) !== true) {
+                $parameters[$field->name] = ['override' => false];
+                continue;
+            }
+            $value = $row['value'] ?? null;
+            $value = $field->method === 'checkbox' ? $value === true : (is_string($value) ? $value : '');
+            // Refused here, before the worker is started.
+            if (is_string($value) && $field->range !== null && self::outOfRange($value, $field->range)) {
+                [$message, $messageParameters] = self::rangeMessage($field->range);
+                throw new AggregateTemplateRejected($message, $messageParameters, $field->name);
+            }
+            $parameters[$field->name] = ['override' => true, 'value' => $value];
+        }
+
+        return $parameters;
+    }
 }
