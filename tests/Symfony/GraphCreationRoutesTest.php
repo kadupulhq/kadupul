@@ -110,7 +110,12 @@ final class GraphCreationRoutesTest extends TestCase
             if ($this->requirePrompt && !$overridesSubmitted) {
                 return [
                     'created' => 0,
-                    'prompts' => [['key' => 'g_0_5_title', 'label' => 'Graph Title', 'value' => 'Custom Ping']],
+                    'prompts' => [
+                        ['key' => 'g_0_5_title', 'label' => 'Graph Title', 'kind' => 'text', 'value' => 'Custom "Ping"', 'choices' => [], 'max_length' => 255],
+                        ['key' => 'gi_0_5_8_color_id', 'label' => 'Color', 'kind' => 'choice', 'value' => '9', 'choices' => ['0' => 'None', '9' => 'Red <b>'], 'max_length' => null],
+                        ['key' => 'g_0_5_auto_scale', 'label' => 'Auto Scale', 'kind' => 'checkbox', 'value' => 'on', 'choices' => [], 'max_length' => null],
+                        ['key' => 'd_0_5_3_active', 'label' => 'Active', 'kind' => 'checkbox', 'value' => '', 'choices' => [], 'max_length' => null],
+                    ],
                 ];
             }
 
@@ -161,7 +166,19 @@ final class GraphCreationRoutesTest extends TestCase
             'sgg' => ['1' => '13'],
         ]);
         self::assertSame(200, $step1->getStatusCode());
-        self::assertStringContainsString('override_g_0_5_title', (string) $step1->getContent());
+        $form = \Dom\HTMLDocument::createFromString((string) $step1->getContent(), LIBXML_NOERROR)->querySelector('form');
+        $sent = [];
+        foreach ($form->querySelectorAll('[name^="overrides["]') as $control) {
+            $sent[] = [$control->getAttribute('name'), $control->getAttribute('type') ?? 'select', $control->getAttribute('type') === null ? $control->querySelector('option[selected]')->textContent : $control->getAttribute('value'), $control->hasAttribute('checked')];
+        }
+        // A cleared box sends the empty value ahead of it, so the user can clear what the template has.
+        self::assertSame([
+            ['overrides[g_0_5_title]', 'text', 'Custom "Ping"', false],
+            ['overrides[gi_0_5_8_color_id]', 'select', 'Red <b>', false],
+            ['overrides[g_0_5_auto_scale]', 'hidden', '', false], ['overrides[g_0_5_auto_scale]', 'checkbox', 'on', true],
+            ['overrides[d_0_5_3_active]', 'hidden', '', false], ['overrides[d_0_5_3_active]', 'checkbox', 'on', false],
+        ], $sent);
+        self::assertSame('255', $form->querySelector('#override_g_0_5_title')->getAttribute('maxlength'));
 
         $step2 = $this->request('POST', '/graphing/create', [
             '_token' => $createToken[1],

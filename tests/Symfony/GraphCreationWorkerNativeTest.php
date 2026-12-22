@@ -177,6 +177,124 @@ final class GraphCreationWorkerNativeTest extends TestCase
         self::assertSame('Chosen', $this->db->query('SELECT title FROM graph_templates_graph WHERE local_graph_id > 0')->fetchColumn());
     }
 
+    /**
+     * Graph template 5 leaves two fields and three inputs of its item to each graph, and data template 3 its name, its
+     * state, the upper limit and the output of its item, and four values of data input 90. Graph type 71 of data query 7
+     * makes graphs of the same template and has suggested values for the title, the name and the upper limit.
+     */
+    private function open(): void
+    {
+        $this->db->exec("UPDATE graph_templates_graph SET t_title = 'on', t_auto_scale = 'on', auto_scale = 'on' WHERE id = 5;
+            UPDATE graph_templates_item SET hash = 'a501', color_id = 9, text_format = 'Used', alpha = '80' WHERE id = 501;
+            INSERT INTO graph_template_input (id, hash, graph_template_id, name, column_name) VALUES (81, 'b81', 5, 'Text', 'text_format'), (82, 'b82', 5, 'Line color', 'color_id'), (83, 'b83', 5, 'Source', 'task_item_id'), (84, 'b84', 5, 'Opacity', 'alpha'), (85, 'b85', 5, 'Of no item', 'value');
+            INSERT INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES (81, 501), (82, 501), (83, 501), (84, 501);
+            UPDATE data_template_data SET data_input_id = 90, t_name = 'on', name = 'Disk', t_active = 'on', active = 'on', t_rrd_step = 'on' WHERE id = 3;
+            UPDATE data_template_rrd SET t_rrd_maximum = 'on', rrd_maximum = '100', t_data_input_field_id = 'on', data_input_field_id = 904, t_rrd_heartbeat = 'on' WHERE id = 601;
+            INSERT INTO data_input_fields (id, hash, data_input_id, name, data_name, input_output, update_rra, sequence, type_code, regexp_match, allow_nulls) VALUES
+                (901, 'c1', 90, 'Path', 'path', 'in', '', 2, '', '^[^ ]+$', ''), (902, 'c2', 90, 'Community', 'community', 'in', '', 1, 'snmp_community', '', 'on'), (903, 'c3', 90, 'Index value', 'index', 'in', '', 1, 'index_value', '', 'on'),
+                (904, 'c4', 90, 'Used', 'used', 'out', 'on', 3, '', '', ''), (905, 'c5', 90, 'Fixed', 'fixed', 'in', '', 4, '', '', 'on'), (906, 'c6', 90, 'Output type', 'output', 'in', '', 5, 'output_type', '', 'on');
+            INSERT INTO data_input_data (data_input_field_id, data_template_data_id, t_value, value) VALUES (901, 3, 'on', '/var'), (902, 3, 'on', 'hidden'), (903, 3, 'on', ''), (905, 3, '', 'of the template'), (906, 3, 'on', '');
+            INSERT INTO snmp_query_graph (id, hash, snmp_query_id, name, graph_template_id) VALUES (71, 'd71', 7, 'In/Out Bits', 5);
+            INSERT INTO snmp_query_graph_rrd (snmp_query_graph_id, data_template_id, data_template_rrd_id, snmp_field_name) VALUES (71, 3, 601, 'ifDescr');
+            INSERT INTO snmp_query_graph_sv (hash, snmp_query_graph_id, sequence, field_name, text) VALUES ('e1', 71, 1, 'title', 'Suggested title');
+            INSERT INTO snmp_query_graph_rrd_sv (hash, snmp_query_graph_id, data_template_id, sequence, field_name, text) VALUES ('f1', 71, 3, 1, 'name', 'Suggested name'), ('f2', 71, 3, 1, 'rrd_maximum', '1000')");
+    }
+
+    /**
+     * What New Graphs asks for before it creates the selection.
+     *
+     * @param array<string, mixed> $selection
+     * @return array<string, array<string, mixed>> the prompts, by the key their value is sent back under
+     */
+    private function prompts(array $selection): array
+    {
+        $before = $this->state();
+        [$status, $answer] = $this->creator('create', $selection, 12);
+        self::assertSame([0, 'ok', 0], [$status, $answer['status'], $answer['result']['created'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
+        self::assertSame($before, $this->state());
+
+        return array_column($answer['result']['prompts'], null, 'key');
+    }
+
+    public function testEachValueTheTemplatesLeaveOpenIsOfferedAsTheyHaveIt(): void
+    {
+        $this->open();
+        $prompts = $this->prompts(['template_ids' => [5]]);
+        self::assertSame([
+            'g_0_5_title' => ['Title (--title) (Native template)', 'text', 'Template'],
+            'g_0_5_auto_scale' => ['Auto Scale (Native template)', 'checkbox', 'on'],
+            'gi_0_5_84_alpha' => ['Opacity (Native template)', 'choice', '80'],
+            'gi_0_5_82_color_id' => ['Line color (Native template)', 'choice', '9'],
+            'gi_0_5_81_text_format' => ['Text (Native template)', 'text', 'Used'],
+            'd_0_5_3_name' => ['Name (Source)', 'text', 'Disk'],
+            'd_0_5_3_active' => ['Data Source Active (Source)', 'checkbox', 'on'],
+            'di_0_5_3_601_rrd_maximum' => ['Maximum Value ("U" for No Maximum) (value)', 'text', '100'],
+            'di_0_5_3_601_data_input_field_id' => ['Output Field (value)', 'choice', '904'],
+            'c_0_5_3_903' => ['Index value (Source)', 'text', ''],
+            'c_0_5_3_901' => ['Path (Source)', 'text', '/var'],
+            'c_0_5_3_906' => ['Output type (Source)', 'text', ''],
+        ], array_map(static fn(array $prompt): array => [$prompt['label'], $prompt['kind'], $prompt['value']], $prompts));
+        self::assertSame(['0' => 'Not Selected', '904' => 'used - Used'], $prompts['di_0_5_3_601_data_input_field_id']['choices']);
+        // A stored value that no list offers stays the selected one.
+        self::assertSame(['#80', 'None'], [$prompts['gi_0_5_84_alpha']['choices']['80'], $prompts['gi_0_5_82_color_id']['choices']['0']]);
+        self::assertSame([[], 255], [$prompts['g_0_5_title']['choices'], $prompts['g_0_5_title']['max_length']]);
+        self::assertStringNotContainsString('hidden', json_encode($prompts, JSON_THROW_ON_ERROR), 'the community of the device');
+    }
+
+    public function testADataQueryFillsTheValuesItSuggestsItself(): void
+    {
+        $this->open();
+        $selection = ['queries' => [7 => ['graph_type_id' => 71, 'indexes' => [md5('1')]]]];
+        self::assertSame(['g_7_5_auto_scale', 'gi_7_5_84_alpha', 'gi_7_5_82_color_id', 'gi_7_5_81_text_format', 'd_7_5_3_active', 'di_7_5_3_601_data_input_field_id', 'c_7_5_3_901'], array_keys($this->prompts($selection)));
+    }
+
+    /** @return iterable<string, array{string, array<string, mixed>, array{string, string, string}}> key prefix, selection, the title, name and upper limit of the new graph */
+    public static function untouchedForms(): iterable
+    {
+        yield 'a template' => ['0', ['template_ids' => [5]], ['Template', 'Disk', '100']];
+        yield 'a data query' => ['7', ['queries' => [7 => ['graph_type_id' => 71, 'indexes' => [md5('1')]]]], ['Suggested title', 'Suggested name', '1000']];
+    }
+
+    /**
+     * @param array<string, mixed> $selection
+     * @param array{string, string, string} $names
+     */
+    #[DataProvider('untouchedForms')]
+    public function testAnUntouchedFormKeepsTheValuesOfTheTemplates(string $prefix, array $selection, array $names): void
+    {
+        $this->open();
+        $values = array_column($this->prompts($selection), 'value', 'key');
+        [$status, $answer] = $this->creator('create', $selection + ['overrides' => $values, 'overrides_submitted' => true], 12);
+        self::assertSame([0, ['created' => 1, 'prompts' => []]], [$status, $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
+        self::assertSame([$names[0], 'on', '9', 'Used', '80', $names[1], 'on', $names[2], '904', '/var', 'of the template'], array_values($this->created()));
+
+        // What the user enters is stored instead, and an unchecked box clears its field.
+        $values = ["g_{$prefix}_5_auto_scale" => '', "gi_{$prefix}_5_82_color_id" => '7', "gi_{$prefix}_5_81_text_format" => 'Mine', "d_{$prefix}_5_3_active" => '', "c_{$prefix}_5_3_901" => '/srv'] + $values;
+        $this->db->exec('DELETE FROM graph_local; DELETE FROM data_local; DELETE FROM data_template_data WHERE local_data_id > 0; DELETE FROM data_template_rrd WHERE local_data_id > 0');
+        [, $answer] = $this->creator('create', $selection + ['overrides' => $values, 'overrides_submitted' => true], 12);
+        self::assertSame(['created' => 1, 'prompts' => []], $answer['result'], json_encode($answer, JSON_THROW_ON_ERROR));
+        self::assertSame([$names[0], '', '7', 'Mine', '80', $names[1], '', $names[2], '904', '/srv', 'of the template'], array_values($this->created()));
+    }
+
+    /** @return array<string, ?string> the values of the graph created last that the templates leave open */
+    private function created(): array
+    {
+        return $this->db->query('SELECT gtg.title, gtg.auto_scale, gti.color_id, gti.text_format, gti.alpha, dtd.name, dtd.active, dtr.rrd_maximum, dtr.data_input_field_id, path.value AS path, fixed.value AS fixed
+            FROM graph_local gl INNER JOIN graph_templates_graph gtg ON gtg.local_graph_id = gl.id INNER JOIN graph_templates_item gti ON gti.local_graph_id = gl.id
+            INNER JOIN data_template_rrd dtr ON dtr.id = gti.task_item_id INNER JOIN data_template_data dtd ON dtd.local_data_id = dtr.local_data_id
+            INNER JOIN data_input_data path ON path.data_template_data_id = dtd.id AND path.data_input_field_id = 901 INNER JOIN data_input_data fixed ON fixed.data_template_data_id = dtd.id AND fixed.data_input_field_id = 905
+            ORDER BY gl.id DESC LIMIT 1')->fetch(\PDO::FETCH_ASSOC);
+    }
+
+    public function testAValueTheDataInputRefusesCreatesNothing(): void
+    {
+        $this->open();
+        $before = $this->state();
+        [$status, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_901' => 'no path'], 'overrides_submitted' => true], 12);
+        self::assertSame([1, 'rejected', 'Unable to create Graphs with the submitted values.'], [$status, $answer['status'], $answer['result']['message'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
+        self::assertSame($before, $this->state());
+    }
+
     /** @return iterable<string, array{int, string}> */
     public static function queryReloads(): iterable
     {

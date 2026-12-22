@@ -43,7 +43,19 @@ SPDX-License-Identifier: GPL-3.0-or-later
                 {% for prompt in prompts %}
                     <p>
                         <label for="override_{{ prompt.key }}">{{ prompt.label }}</label>
-                        <input type="text" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" value="{{ prompt.value }}">
+                        {% if prompt.kind == 'choice' %}
+                            <select id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]">
+                                {% for value, label in prompt.choices %}
+                                    <option value="{{ value }}"{% if (value ~ '') is same as(prompt.value) %} selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        {% elseif prompt.kind == 'checkbox' %}
+                            {# A browser sends nothing for a cleared box, so the empty value goes ahead of it. #}
+                            <input type="hidden" name="overrides[{{ prompt.key }}]" value="">
+                            <input type="checkbox" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" value="on"{% if prompt.value == 'on' %} checked{% endif %}>
+                        {% else %}
+                            <input type="text" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" value="{{ prompt.value }}"{% if prompt.max_length %} maxlength="{{ prompt.max_length }}"{% endif %}>
+                        {% endif %}
                     </p>
                 {% endfor %}
                 <p>
