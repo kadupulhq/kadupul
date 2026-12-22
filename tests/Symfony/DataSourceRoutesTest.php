@@ -257,6 +257,10 @@ final class DataSourceRoutesTest extends TestCase
 
     public function testEditMasksStoredSecretsAndPreservesThemWhenBlank(): void
     {
+        foreach (['1' => 'Record Updated', 'unchanged' => 'No changes were necessary.'] as $saved => $message) {
+            self::assertStringContainsString('<p><output>' . $message . '</output></p>', (string) $this->request('GET', '/graphing/data-sources/21/edit?saved=' . $saved)->getContent());
+        }
+
         $get = $this->request('GET', '/graphing/data-sources/21/edit?debug=1');
         self::assertSame(200, $get->getStatusCode());
         $html = (string) $get->getContent();

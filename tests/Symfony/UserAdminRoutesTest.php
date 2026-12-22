@@ -251,6 +251,7 @@ final class UserAdminRoutesTest extends TestCase
         ]);
         self::assertSame(303, $saved->getStatusCode());
         self::assertSame('/administration/users/7/edit?tab=general&saved=1', $saved->headers->get('Location'));
+        self::assertStringContainsString('<div class="messageBox"><output>User saved.</output></div>', (string) $this->request('GET', '/administration/users/7/edit?tab=general&saved=1')->getContent());
 
         // A save without the realm field keeps the stored realm.
         $this->storedRealm = 3;
@@ -355,6 +356,7 @@ final class UserAdminRoutesTest extends TestCase
         ]);
         self::assertSame(200, $partial->getStatusCode());
         $html = (string) $partial->getContent();
+        self::assertStringContainsString('<p><output>The other selected Users were changed. These Users were skipped:</output></p>', $html);
         self::assertStringContainsString('operator_&lt;bob&gt; (#7): You are not allowed to disable the current login account.', $html);
         self::assertStringNotContainsString('name="revisions[', $html);
         self::assertSame(['copy', 'disable'], array_column($this->applied, 1));

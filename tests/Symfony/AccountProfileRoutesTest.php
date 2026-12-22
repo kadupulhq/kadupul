@@ -92,7 +92,7 @@ final class AccountProfileRoutesTest extends TestCase
                 'full_name' => 'Alice <Operator>',
                 'email_address' => 'alice@example.test',
                 'current_tab' => $tab,
-                'tabs' => ['general' => 'General', 'notify' => 'Notifications'],
+                'tabs' => ['general' => 'General', 'notify' => 'Notifications <b> &amp;'],
                 'can_edit_graph_settings' => true,
                 'can_logout_everywhere' => true,
                 'is_local_account' => true,
@@ -198,6 +198,10 @@ final class AccountProfileRoutesTest extends TestCase
         self::assertSame(200, $get->getStatusCode());
         $html = (string) $get->getContent();
         $editToken = $this->extractHiddenToken($html, '/account/profile?tab=general');
+        self::assertStringContainsString('<p id="private-data-cleared" class="messageBox" hidden><output>Your Private Data has been cleared.</output></p>', $html);
+        foreach (['saved=1' => 'Profile settings saved.', 'reset=1' => 'User settings reset to default values.'] as $done => $message) {
+            self::assertStringContainsString('<div class="messageBox"><output>' . $message . '</output></div>', (string) $this->request('GET', '/account/profile?' . $done)->getContent());
+        }
 
         // Missing/invalid CSRF token is rejected with 422.
         $badCsrf = $this->request('POST', '/account/profile', [
@@ -279,12 +283,13 @@ final class AccountProfileRoutesTest extends TestCase
         @$page->loadHTML($pluginHtml);
         $frame = $page->getElementById('profile-plugin-tab');
         self::assertInstanceOf(\DOMElement::class, $frame);
-        self::assertSame('Notifications', $frame->getAttribute('title'));
+        self::assertSame('Notifications <b> &amp;', $frame->getAttribute('title'));
         self::assertSame(0, (new \DOMXPath($page))->query('//div[@class="plugin-tab"]')->length, 'The markup belongs to the frame only.');
         self::assertStringContainsString('<body><div class="plugin-tab">Plugin Settings</div></body>', $frame->getAttribute('srcdoc'));
         $tab = new \DOMDocument();
         @$tab->loadHTML($frame->getAttribute('srcdoc'));
         $inTab = new \DOMXPath($tab);
+        self::assertSame('Notifications <b> &amp;', $inTab->evaluate('string(//head/title)'));
         self::assertSame('/', $inTab->evaluate('string(//head/base/@href)'));
         self::assertSame('_top', $inTab->evaluate('string(//head/base/@target)'));
         // Compiled assets carry a digest in the file name.

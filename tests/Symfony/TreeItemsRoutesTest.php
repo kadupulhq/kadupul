@@ -246,7 +246,7 @@ final class TreeItemsRoutesTest extends TestCase
         self::assertSame(200, $locked->getStatusCode());
         $html = (string) $locked->getContent();
         self::assertStringContainsString('Trees [edit: Locked By Actor &lt;b&gt;]', $html);
-        self::assertStringContainsString('Save Successful.', $html);
+        self::assertStringContainsString('<output>Save Successful.</output>', $html);
         self::assertStringContainsString('Branch &lt;img src=x&gt;', $html);
         self::assertStringNotContainsString('<img src=x>', $html);
         self::assertStringContainsString('Add Branch', $html);

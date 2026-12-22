@@ -25,8 +25,8 @@ SPDX-License-Identifier: GPL-2.0-or-later
 {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
 <p><a href="{{ path('admin_users') }}">{{ 'Back to Users'|trans }}</a></p>
 {% elseif skipped is not empty %}
-<div class="messageBox" role="status">
-    <p>{{ 'The other selected Users were changed. These Users were skipped:'|trans }}</p>
+<div class="messageBox">
+    <p><output>{{ 'The other selected Users were changed. These Users were skipped:'|trans }}</output></p>
     <ul>
         {% for item in skipped %}
             <li>{{ item.name }} (#{{ item.id }}): {{ item.message|trans }}</li>

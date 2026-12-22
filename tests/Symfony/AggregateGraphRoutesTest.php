@@ -210,7 +210,8 @@ final class AggregateGraphRoutesTest extends TestCase
         $details = $this->get('/graphing/aggregates/42/edit?saved=1');
         self::assertSame(200, $details->getStatusCode());
         $detailsHtml = (string) $details->getContent();
-        self::assertStringContainsString('Aggregate Graph saved.', $detailsHtml);
+        self::assertStringContainsString('<output>Aggregate Graph saved.</output>', $detailsHtml);
+        self::assertStringContainsString('<output>Nothing changed, so nothing was saved.</output>', (string) $this->get('/graphing/aggregates/42/edit?saved=unchanged')->getContent());
         self::assertStringContainsString('Inbound &lt;in&gt;', $detailsHtml);
 
         // Items tab escapes hostile rfilter attribute and member titles (GHSA-cfhh / GHSA-fwh3)

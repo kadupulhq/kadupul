@@ -33,7 +33,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 {% endif %}
 
 {% if saved %}
-<div class="messageBox" role="status">{{ 'User saved.'|trans }}</div>
+{{ include('identity_access/_status.html.twig', {message: 'User saved.'|trans}, with_context = false) }}
 {% endif %}
 {% if error_message is not null %}
 <div class="messageBox error" role="alert">{{ error_message }}</div>

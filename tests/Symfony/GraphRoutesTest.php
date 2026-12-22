@@ -219,6 +219,9 @@ final class GraphRoutesTest extends TestCase
             self::assertSame([400, 'Invalid list filters.'], [$refused->getStatusCode(), $refused->getContent()], $filter);
         }
 
+        foreach (['1' => 'Record Updated', 'unchanged' => 'No changes were necessary.'] as $saved => $message) {
+            self::assertStringContainsString('<p><output>' . $message . '</output></p>', (string) $this->request('GET', '/graphing/graphs/101/edit?saved=' . $saved)->getContent());
+        }
         $edit = $this->request('GET', '/graphing/graphs/101/edit?debug=1');
         self::assertSame(200, $edit->getStatusCode());
         $editHtml = (string) $edit->getContent();

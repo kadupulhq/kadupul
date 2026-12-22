@@ -149,7 +149,7 @@ final class UserDomainRoutesTest extends TestCase
         // Reload and explicitly clear the stored search password.
         $reloaded = $this->request('GET', '/administration/domains/3/edit?saved=1');
         self::assertSame(200, $reloaded->getStatusCode());
-        self::assertStringContainsString('User Domain saved.', (string) $reloaded->getContent());
+        self::assertStringContainsString('<div class="messageBox"><output>User Domain saved.</output></div>', (string) $reloaded->getContent());
         $clearFields = $this->extractFormFields((string) $reloaded->getContent());
         $clearFields['user_domain_edit']['specific_password'] = '';
         $clearFields['user_domain_edit']['specific_password_clear'] = '1';

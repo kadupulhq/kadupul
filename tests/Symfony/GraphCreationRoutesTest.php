@@ -148,6 +148,9 @@ final class GraphCreationRoutesTest extends TestCase
         $html = (string) $get->getContent();
         self::assertStringContainsString('Core &lt;script&gt;', $html);
         self::assertStringContainsString('eth0 &lt;b&gt;', $html);
+        foreach (['created=2' => 'Created 2 Graph(s).', 'reloaded=1' => 'Data Query reloaded.', 'saved=1' => 'Default Settings Saved'] as $done => $message) {
+            self::assertStringContainsString('<p><output>' . $message . '</output></p>', (string) $this->request('GET', '/graphing/create?host_id=12&' . $done)->getContent());
+        }
 
         preg_match('/action="\/graphing\/create\?host_id=12">\s*<input type="hidden" name="_token" value="([^"]+)"/', $html, $createToken);
         self::assertNotEmpty($createToken[1] ?? '');
