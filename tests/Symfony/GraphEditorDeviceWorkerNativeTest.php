@@ -62,6 +62,12 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
                     return ['name' => 'Described by a plugin'] + $details;
                 }
 
+                function graphprobe_buffer(): void
+                {
+                    set_error_handler(static fn(): bool => true, E_NOTICE);
+                    ob_start(null, 0, PHP_OUTPUT_HANDLER_STDFLAGS & ~PHP_OUTPUT_HANDLER_REMOVABLE);
+                }
+
                 function graphprobe_graph(array $graph): array
                 {
                     return ['title_cache' => 'Plugin title of ' . $graph['local_graph_id']] + $graph;
@@ -388,6 +394,12 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertFalse($this->editor(101, ['locked' => true])['locked']);
     }
 
+    public function testAnAnswerThatCannotBeSeparatedFromOtherOutputIsNoSuccess(): void
+    {
+        $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('graphprobe', 'config_arrays', 'setup.php', 'graphprobe_buffer', 1)");
+        self::assertSame(['failed', []], $this->refusal('find', [], 101));
+    }
+
     public function testARefusedSaveStoresNothing(): void
     {
         $this->templated();
@@ -453,6 +465,137 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertSame('ok', $this->save(102, ['template_spec' => '6_72', 'host_id' => 0])[0]);
         self::assertSame('6_72', $this->editor(102)['template_spec']);
         self::assertSame(['7', '72', '4'], array_values(array_intersect_key($this->row('graph_local', 102), ['snmp_query_id' => 1, 'snmp_query_graph_id' => 1, 'snmp_index' => 1])));
+    }
+
+    public function testANewGraphComesFromATemplateOrIsDescribedInASecondStep(): void
+    {
+        $this->templated();
+        // Template 6 belongs to a data query, whose graphs are made on the New Graphs page.
+        $this->db->exec("INSERT INTO snmp_query_graph (id, hash, snmp_query_id, name, graph_template_id) VALUES (71, 'c1', 7, 'In/Out Bits', 6);
+            INSERT INTO data_template_data (id, local_data_id, data_template_id, name, active, rrd_step) VALUES (800, 0, 8, '|host_description| - Memory', 'on', 300)");
+        $first = $this->editor(0, ['host_id' => 12]);
+        self::assertSame([['0' => 'None', '5' => 'Memory template'], 12, 'Allowed device (allowed.invalid)', false, []], [$first['templates'], $first['host_id'], $first['host_label'], $first['untemplated'], $first['graph_values']]);
+        $second = $this->editor(0, ['host_id' => 0, 'untemplated' => true]);
+        self::assertSame([true, 'None', '120', '500', '1000', 'on', ''], [$second['untemplated'], $second['host_label'], $second['graph_values']['height'], $second['graph_values']['width'], $second['graph_values']['base_value'], $second['graph_values']['slope_mode'], $second['graph_values']['title']]);
+        self::assertSame(array_keys($second['graph_values']), array_keys(array_filter($second['editable_graph_fields'])));
+        self::assertSame(['denied', []], $this->refusal('find', ['host_id' => 13]));
+
+        $before = $this->state();
+        self::assertSame(['ok', ['id' => 0, 'changed' => false, 'untemplated_step' => true, 'host_id' => 12]], $this->save(0, ['template_spec' => '0', 'host_id' => 12]));
+        self::assertSame(['denied', []], $this->save(0, ['template_spec' => '5', 'host_id' => 13]));
+        $own = ['template_spec' => '0', 'host_id' => 12, 'untemplated' => true, 'graph_fields' => ['title' => 'Own |host_description|', 'height' => '200', 'auto_scale' => 'on']];
+        self::assertSame(['rejected', 'g_title'], [($refused = $this->save(0, ['graph_fields' => []] + $own))[0], $refused[1]['field']]);
+        // A Graph that is stored without an id of its own is no Graph.
+        $this->db->exec('ALTER TABLE graph_local MODIFY id mediumint(8) unsigned NOT NULL DEFAULT 0');
+        self::assertSame('failed', $this->save(0, $own)[0]);
+        $this->db->exec('ALTER TABLE graph_local MODIFY id mediumint(8) unsigned NOT NULL AUTO_INCREMENT');
+        self::assertSame($before, $this->state());
+
+        [$status, $result] = $this->save(0, $own);
+        self::assertSame('ok', $status);
+        $graph = $this->db->query("SELECT * FROM graph_templates_graph WHERE local_graph_id = {$result['id']}")->fetch(\PDO::FETCH_ASSOC);
+        // An unticked box is not posted, so only the ticked one is stored.
+        self::assertSame(['Own |host_description|', 'Own Allowed device', '200', '500', 'on', '', '0'], [$graph['title'], $graph['title_cache'], $graph['height'], $graph['width'], $graph['auto_scale'], $graph['slope_mode'], $graph['graph_template_id']]);
+        self::assertSame(['12', '0'], [$this->row('graph_local', $result['id'])['host_id'], $this->row('graph_local', $result['id'])['graph_template_id']]);
+
+        [$status, $result] = $this->save(0, ['template_spec' => '5', 'host_id' => 12]);
+        self::assertSame(['ok', true, 12], [$status, $result['changed'] ?? null, $result['host_id'] ?? null], json_encode($result, JSON_THROW_ON_ERROR));
+        self::assertSame(['12', '5'], [$this->row('graph_local', $result['id'])['host_id'], $this->row('graph_local', $result['id'])['graph_template_id']]);
+        // Its items draw the data source that was made with it.
+        $source = $this->db->query('SELECT dtr.id, dtd.name_cache, dl.host_id FROM data_template_rrd AS dtr INNER JOIN data_local AS dl ON dl.id = dtr.local_data_id INNER JOIN data_template_data AS dtd ON dtd.local_data_id = dl.id WHERE dl.id > 302')->fetchAll(\PDO::FETCH_NUM);
+        self::assertCount(1, $source);
+        self::assertSame(['Allowed device - Memory', '12'], [$source[0][1], $source[0][2]]);
+        self::assertSame([['51', $source[0][0]], ['52', $source[0][0]]], $this->db->query("SELECT local_graph_template_item_id, task_item_id FROM graph_templates_item WHERE local_graph_id = {$result['id']} ORDER BY sequence")->fetchAll(\PDO::FETCH_NUM));
+    }
+
+    public function testAnItemIsAddedChangedMovedAndRemoved(): void
+    {
+        $item = fn(string $action, array $payload, int $graph = 101): array => $this->worker($action, $payload + ['revision' => $this->revision($graph)], $graph)[1];
+        $items = fn(): array => $this->db->query('SELECT id, sequence, graph_type_id, consolidation_function_id, text_format, hard_return, task_item_id, color_id, alpha, line_width FROM graph_templates_item WHERE local_graph_id = 101 ORDER BY sequence')->fetchAll(\PDO::FETCH_NUM);
+        $order = fn(): array => $this->db->query('SELECT text_format FROM graph_templates_item WHERE local_graph_id = 101 ORDER BY sequence')->fetchAll(\PDO::FETCH_COLUMN);
+
+        $line = $item('save_item', ['item_id' => 0, 'item' => ['task_item_id' => 401, 'graph_type_id' => 5, 'color_id' => 9, 'alpha' => '7F', 'text_format' => 'Used', 'shift' => 'on', 'value' => '-3600']]);
+        self::assertSame('ok', $line['status'], json_encode($line, JSON_THROW_ON_ERROR));
+        $id = $line['result']['item_ids'][0];
+        self::assertSame([['501', '1', '4', '0', '', '', '401', '0', 'FF', '0.00'], [(string) $id, '2', '5', '1', 'Used', '', '401', '9', '7F', '1.00']], array_map(static fn(array $row): array => array_map(strval(...), $row), $items()));
+        self::assertSame(['on', '-3600'], array_values(array_intersect_key($this->row('graph_templates_item', $id), ['shift' => 1, 'value' => 1])));
+
+        // A legend is four lines, of which the last ends the line of the legend.
+        $legend = $item('save_item', ['item_id' => 0, 'item' => ['task_item_id' => 401, 'graph_type_id' => 15, 'gprint_id' => 2]])['result']['item_ids'];
+        self::assertSame([['3', '9', '4', 'Cur:', ''], ['4', '9', '1', 'Avg:', ''], ['5', '9', '2', 'Min:', ''], ['6', '9', '3', 'Max:', 'on']], array_map(static fn(array $row): array => array_slice($row, 1, 5), array_slice($items(), 2)));
+
+        self::assertSame(['item_ids' => [$id]], $item('save_item', ['item_id' => $id, 'item' => ['task_item_id' => 0, 'graph_type_id' => 4, 'text_format' => 'Changed', 'hard_return' => 'on']])['result']);
+        $changed = $this->row('graph_templates_item', $id);
+        self::assertSame(['2', '4', 'Changed', 'on', '0', '', '0'], [$changed['sequence'], $changed['graph_type_id'], $changed['text_format'], $changed['hard_return'], $changed['task_item_id'], $changed['shift'], $changed['color_id']]);
+
+        // A line moves with its legend, a legend line alone.
+        $this->db->exec("UPDATE graph_templates_item SET text_format = 'First' WHERE id = 501");
+        self::assertSame(['moved' => $id], $item('move_item', ['item_id' => $id, 'direction' => 'up'])['result']);
+        self::assertSame(['Changed', 'Cur:', 'Avg:', 'Min:', 'Max:', 'First'], $order());
+        self::assertSame('ok', $item('move_item', ['item_id' => $id, 'direction' => 'down'])['status']);
+        self::assertSame(['First', 'Changed', 'Cur:', 'Avg:', 'Min:', 'Max:'], $order());
+        self::assertSame('ok', $item('move_item', ['item_id' => $legend[0], 'direction' => 'down'])['status']);
+        self::assertSame('ok', $item('move_item', ['item_id' => $legend[3], 'direction' => 'up'])['status']);
+        self::assertSame(['First', 'Changed', 'Avg:', 'Cur:', 'Max:', 'Min:'], $order());
+
+        self::assertSame(['removed' => $legend[2]], $item('remove_item', ['item_id' => $legend[2]])['result']);
+        self::assertSame(['First', 'Changed', 'Avg:', 'Cur:', 'Max:'], $order());
+
+        $this->graph(102, 302, 402, 592);
+        $this->db->exec("INSERT INTO data_local (id, host_id) VALUES (313, 13); INSERT INTO data_template_rrd (id, hash, local_data_id, data_source_name) VALUES (413, '', 313, 'value')");
+        $before = $this->state();
+        foreach (['save_item' => ['item' => []], 'move_item' => ['direction' => 'up'], 'remove_item' => [], 'find_item' => []] as $action => $payload) {
+            self::assertSame(['not_found', 'Graph item not found.'], [($answer = $item($action, ['item_id' => 592] + $payload))['status'], $answer['result']['message']], $action);
+        }
+        self::assertSame(['rejected', 'Invalid move direction.'], [($answer = $item('move_item', ['item_id' => $id, 'direction' => 'left']))['status'], $answer['result']['message']]);
+        foreach (['of a denied device' => 413, 'that is gone' => 999] as $case => $source) {
+            self::assertSame('denied', $item('save_item', ['item_id' => $id, 'item' => ['task_item_id' => $source]])['status'], 'a data source ' . $case);
+        }
+        foreach (['alpha' => 'red', 'dashes' => 'a', 'dash_offset' => '-', 'color_id' => 'red', 'line_width' => 'x'] as $field => $value) {
+            self::assertSame(['rejected', $field], [($answer = $item('save_item', ['item_id' => $id, 'item' => [$field => $value]]))['status'], $answer['result']['field']]);
+        }
+        // Shifted data needs a number of seconds.
+        self::assertSame(['rejected', 'value'], [($answer = $item('save_item', ['item_id' => $id, 'item' => ['shift' => 'on', 'value' => 'soon']]))['status'], $answer['result']['field']]);
+        $this->db->exec('ALTER TABLE graph_templates_item MODIFY id int(12) unsigned NOT NULL DEFAULT 0');
+        self::assertSame('rejected', $item('save_item', ['item_id' => 0, 'item' => ['text_format' => 'Without an id']])['status']);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testAnItemOffersThePermittedDataSourcesOfTheChosenDeviceAndTemplate(): void
+    {
+        $this->templated();
+        $this->graph(103, 303, 403, 503);
+        $this->graph(104, 304, 404, 504);
+        $this->db->exec("UPDATE data_template_data SET name_cache = CONCAT('Source ', local_data_id) WHERE local_data_id > 0; UPDATE data_template_data SET data_template_id = 8 WHERE local_data_id = 302;
+            UPDATE data_local SET host_id = 0 WHERE id = 303; UPDATE data_local SET host_id = 13 WHERE id = 304");
+        $page = fn(array $payload, int $graph = 101): array => (function (array $run): array {
+            self::assertSame([0, 'ok'], [$run[0], $run[1]['status']], json_encode($run[1], JSON_THROW_ON_ERROR));
+
+            return $run[1]['result'];
+        })($this->worker('find_item', $payload, $graph));
+
+        // The device of the graph is preselected; the current data source is offered whatever the filter says.
+        $new = $page([]);
+        self::assertSame([12, -1, ['0' => 'None', '401' => 'Source 301 (value)', '402' => 'Source 302 (value)'], []], [$new['host_filter'], $new['data_template_filter'], $new['task_items'], $new['values']]);
+        self::assertSame(['-1' => 'Any', '0' => 'None', '12' => 'Allowed device (allowed.invalid)'], $new['devices']);
+        self::assertSame(['-1' => 'Any', '0' => 'None', '8' => 'Memory source'], $new['data_templates']);
+        self::assertSame(['LINE1', 'LEGEND_CAMM', 'AVERAGE', 'None'], [$new['graph_types'][4], $new['graph_types'][15], $new['consolidation_functions'][1], $new['cdefs'][0]]);
+        self::assertSame(['None', 'None'], [$new['colors'][0], $new['vdefs'][0]]);
+        self::assertContains('Normal', $new['gprints']);
+        $edited = $page(['item_id' => 501, 'host_filter' => 0]);
+        self::assertSame([['0' => 'None', '403' => 'Source 303 (value)', '401' => 'Source 301 (value)'], '401', '4'], [$edited['task_items'], $edited['values']['task_item_id'], $edited['values']['graph_type_id']]);
+        self::assertSame($this->revision(101), $edited['revision']);
+        // A filter on a denied device shows every permitted one instead.
+        self::assertSame([-1, ['0', '401', '402', '403']], [($any = $page(['host_filter' => 13]))['host_filter'], array_map(strval(...), array_keys($any['task_items']))]);
+
+        $offered = fn(array $filter): array => array_column($this->worker('item_data_sources', $filter)[1]['result']['options'], 'id');
+        self::assertSame([[0, 401, 402, 403], [0, 403], [0, 402], [0, 401, 403], [0, 402, 401]], [
+            $offered([]), $offered(['host_filter' => 0]), $offered(['data_template_filter' => 8]), $offered(['data_template_filter' => 0]),
+            $offered(['data_template_filter' => 8, 'current_task_item_id' => 401]),
+        ]);
+        // The current data source is not named when its device is denied.
+        self::assertSame([0, 402], $offered(['data_template_filter' => 8, 'current_task_item_id' => 404]));
+        self::assertSame(['denied', []], $this->refusal('item_data_sources', ['host_filter' => 13]));
     }
 
     /**

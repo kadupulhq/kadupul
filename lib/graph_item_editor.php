@@ -183,10 +183,6 @@ function graph_item_editor_save_local(): array
         $save['task_item_id']                 = form_input_validate(get_nfilter_request_var('task_item_id'), 'task_item_id', '^[0-9]+$', true, 3);
         $save['color_id']                     = form_input_validate((isset($item['color_id']) ? $item['color_id'] : get_nfilter_request_var('color_id')), 'color_id', '^[0-9]+$', true, 3);
 
-        if (!isset_request_var('alpha')) {
-            set_request_var('alpha', get_nfilter_request_var('invisible_alpha'));
-        }
-
         $save = array_merge($save, graph_item_editor_rrd_fields(isset($item['alpha']) ? $item['alpha'] : get_nfilter_request_var('alpha')));
         $save['graph_type_id'] = form_input_validate((isset($item['graph_type_id']) ? $item['graph_type_id'] : get_nfilter_request_var('graph_type_id')), 'graph_type_id', '^[0-9]+$', true, 3);
 
