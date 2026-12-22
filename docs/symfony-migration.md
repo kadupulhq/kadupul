@@ -4238,8 +4238,8 @@ non-shim root web pages in the entry-point inventory from 27 to 13:
   `/administration/domains/legacy`, `/administration/users/legacy` and
   `/administration/user-groups/legacy` behind the native session firewall with
   direct-only `RealmVoter` realm 1 enforcement, masked LDAP bind secrets and
-  isolated worker persistence via `lib/user_admin.php` and
-  `lib/user_group_admin.php`. `auth_profile.php` forwards to
+  isolated worker persistence via `bin/legacy-user-admin.php` and
+  `bin/legacy-user-group-admin.php`. `auth_profile.php` forwards to
   `/account/profile/legacy` behind non-guest `RealmVoter` realm 20 checks,
   serving profile tabs, per-setting resets and Logout Everywhere while
   preserving `kadupul_page` CSRF-validated `action=update_data` client setting
