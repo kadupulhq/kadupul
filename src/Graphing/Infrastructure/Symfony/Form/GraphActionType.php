@@ -71,14 +71,14 @@ final class GraphActionType extends AbstractType
         } elseif ($operation === 'change-template') {
             $builder->add('template_spec', ChoiceType::class, [
                 'label' => 'New Graph Template',
-                'choices' => self::strChoices($templates),
+                'choices' => RecordChoices::labelled($templates),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
             ]);
         } elseif ($operation === 'change-device') {
             $builder->add('host_id', ChoiceType::class, [
                 'label' => 'New Device',
-                'choices' => self::intChoices($devices),
+                'choices' => RecordChoices::labelled($devices),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
             ]);
@@ -173,7 +173,7 @@ final class GraphActionType extends AbstractType
                 ])
                 ->add('aggregate_template_id', ChoiceType::class, [
                     'label' => 'Aggregate Template',
-                    'choices' => self::intChoices($aggregateTemplates),
+                    'choices' => RecordChoices::labelled($aggregateTemplates),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                 ]);
@@ -181,19 +181,19 @@ final class GraphActionType extends AbstractType
             $builder
                 ->add('report_id', ChoiceType::class, [
                     'label' => 'Report Name',
-                    'choices' => self::intChoices($reports),
+                    'choices' => RecordChoices::labelled($reports),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                 ])
                 ->add('timespan', ChoiceType::class, [
                     'label' => 'Timespan',
-                    'choices' => self::intChoices($timespans),
+                    'choices' => RecordChoices::labelled($timespans),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                 ])
                 ->add('align', ChoiceType::class, [
                     'label' => 'Align',
-                    'choices' => self::intChoices($alignments),
+                    'choices' => RecordChoices::labelled($alignments),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                 ]);
@@ -201,13 +201,13 @@ final class GraphActionType extends AbstractType
             $builder
                 ->add('tree_id', ChoiceType::class, [
                     'label' => 'Destination Tree',
-                    'choices' => self::intChoices($trees),
+                    'choices' => RecordChoices::labelled($trees),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                 ])
                 ->add('tree_item_id', ChoiceType::class, [
                     'label' => 'Destination Branch',
-                    'choices' => self::intChoices($branches),
+                    'choices' => RecordChoices::labelled($branches),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                 ]);
@@ -242,39 +242,5 @@ final class GraphActionType extends AbstractType
     public function getBlockPrefix(): string
     {
         return 'graph_action';
-    }
-
-    /**
-     * @param array<string, string> $items
-     * @return array<string, string>
-     */
-    private static function strChoices(array $items): array
-    {
-        $counts = array_count_values($items);
-        $choices = [];
-        foreach ($items as $id => $name) {
-            $label = $name === '' ? sprintf('#%s', $id) : $name;
-            $key = ($counts[$name] ?? 0) > 1 ? sprintf('%s (#%s)', $label, $id) : $label;
-            $choices[$key] = $id;
-        }
-
-        return $choices;
-    }
-
-    /**
-     * @param array<int, string> $items
-     * @return array<string, int>
-     */
-    private static function intChoices(array $items): array
-    {
-        $counts = array_count_values($items);
-        $choices = [];
-        foreach ($items as $id => $name) {
-            $label = $name === '' ? sprintf('#%d', $id) : $name;
-            $key = ($counts[$name] ?? 0) > 1 ? sprintf('%s (#%d)', $label, $id) : $label;
-            $choices[$key] = $id;
-        }
-
-        return $choices;
     }
 }

@@ -48,16 +48,9 @@ final class DataSourceActionType extends AbstractType
                 'placeholder' => false,
             ]);
         } elseif ($operation === 'change-device') {
-            $counts = array_count_values($devices);
-            $choices = [];
-            foreach ($devices as $id => $name) {
-                $label = $name === '' ? sprintf('#%d', $id) : $name;
-                $key = ($counts[$name] ?? 0) > 1 ? sprintf('%s (#%d)', $label, $id) : $label;
-                $choices[$key] = $id;
-            }
             $builder->add('host_id', ChoiceType::class, [
                 'label' => 'New Device',
-                'choices' => $choices,
+                'choices' => RecordChoices::labelled($devices),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
             ]);
