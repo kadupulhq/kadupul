@@ -196,7 +196,7 @@ final class InstallationConnectionDriverTest extends TestCase
             self::fail('Connecting to an unused port must fail.');
         } catch (DriverFailure $e) {
             for ($failure = $e; $failure !== null; $failure = $failure->getPrevious()) {
-                self::assertStringNotContainsString($secret, print_r(FailureTrace::belowTheRunner($failure), true));
+                self::assertStringNotContainsString($secret, FailureTrace::printed($failure));
             }
         } finally {
             ini_set('zend.exception_ignore_args', (string) $previous);
