@@ -6,6 +6,6 @@
   open is taken from the form. A page past the end of a Data Query shows its
   first page, and a numeric parameter name in the address no longer causes an
   error.
-- Leave the data source trace out of the log when a page creates or changes data
-  sources, because it can hold credentials. The poller and the command line
-  tools still write it.
+- Leave the data source trace out of the log in the background processes of the
+  pages and console commands, because it can hold credentials. The poller still
+  writes it.

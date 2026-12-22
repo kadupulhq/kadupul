@@ -330,9 +330,9 @@ final class GraphCreationWorkerNativeTest extends TestCase
         $this->db->prepare("REPLACE INTO settings (name, value) VALUES ('log_validation', 'on'), ('log_destination', '1'), ('path_cactilog', ?)")->execute([$log]);
         $asked = $this->prompts(['template_ids' => [5]]);
         $before = $this->state();
-        foreach (['901' => ['no path', 'no path'], '902' => ['SECRET 1', '']] as $field => [$value, $shown]) {
+        foreach (['901' => ['no path', 'no path', []], '902' => ['SECRET 1', '', ['c_0_5_3_902']]] as $field => [$value, $shown, $retype]) {
             [$status, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['g_0_5_title' => 'Chosen', "c_0_5_3_$field" => $value], 'overrides_submitted' => true], 12);
-            self::assertSame([1, 'rejected', 'Unable to create Graphs with the submitted values.', ["c_0_5_3_$field"]], [$status, $answer['status'], $answer['result']['message'], $answer['result']['refused']], json_encode($answer, JSON_THROW_ON_ERROR));
+            self::assertSame([1, 'rejected', 'Unable to create Graphs with the submitted values.', ["c_0_5_3_$field"], $retype], [$status, $answer['status'], $answer['result']['message'], $answer['result']['refused'], $answer['result']['retype']], json_encode($answer, JSON_THROW_ON_ERROR));
             // The same values are asked for again, with the answers.
             $again = $asked;
             $again['g_0_5_title']['value'] = 'Chosen';
@@ -342,7 +342,7 @@ final class GraphCreationWorkerNativeTest extends TestCase
         }
         // A credential is not sent back, so one that was answered has to be typed again; one left blank does not.
         [, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_901' => 'no path', 'c_0_5_3_902' => 'typed', 'c_0_5_3_908' => ''], 'overrides_submitted' => true], 12);
-        self::assertSame(['c_0_5_3_902', 'c_0_5_3_901'], $answer['result']['refused'], json_encode($answer, JSON_THROW_ON_ERROR));
+        self::assertSame([['c_0_5_3_901'], ['c_0_5_3_902']], [$answer['result']['refused'], $answer['result']['retype']], json_encode($answer, JSON_THROW_ON_ERROR));
         self::assertStringNotContainsString('typed', json_encode($answer, JSON_THROW_ON_ERROR));
         self::assertSame($before, $this->state());
         $logged = (string) file_get_contents($log);

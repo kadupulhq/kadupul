@@ -268,12 +268,12 @@ final class LegacyEditorGatewaysTest extends TestCase
     public function testRefusedValuesComeWithWhatToAskAgainAndAreAuditedAsAFailure(): void
     {
         $prompt = ['key' => 'c_0_4_3_9', 'label' => 'Community', 'kind' => 'credential', 'value' => '', 'choices' => [], 'max_length' => null, 'stored' => true];
-        $this->answer('rejected', ['message' => 'Unable to create Graphs with the submitted values.', 'prompts' => [['value' => 'never shown'] + $prompt, 'no prompt'], 'refused' => ['c_0_4_3_9', 7]]);
+        $this->answer('rejected', ['message' => 'Unable to create Graphs with the submitted values.', 'prompts' => [['value' => 'never shown'] + $prompt, 'no prompt'], 'refused' => ['g_0_4_title', 7], 'retype' => ['c_0_4_3_9', null]]);
         try {
             $this->gateway(LegacyGraphCreationGateway::class)->create(1, 7, [4], [], ['c_0_4_3_9' => '?'], true);
             self::fail('The refusal was accepted');
         } catch (GraphValuesRejected $error) {
-            self::assertSame(['Unable to create Graphs with the submitted values.', [$prompt], ['c_0_4_3_9']], [$error->getMessage(), $error->prompts, $error->refused]);
+            self::assertSame(['Unable to create Graphs with the submitted values.', [$prompt], ['g_0_4_title'], ['c_0_4_3_9']], [$error->getMessage(), $error->prompts, $error->refused, $error->retype]);
         }
         self::assertSame([['graph_creation.create', 'graphing.graph_creation', '7', AuditEvent::ALLOWED, AuditEvent::FAILED]], $this->audited);
     }

@@ -423,15 +423,15 @@ final class GraphCreationRoutesTest extends TestCase
             ['key' => 'c_0_5_3_4', 'label' => 'Path <b>', 'kind' => 'text', 'value' => 'no path'],
             ['key' => 'c_0_5_3_6', 'label' => 'Community', 'kind' => 'credential', 'value' => '', 'stored' => true],
             ['key' => 'c_0_5_3_7', 'label' => 'Password', 'kind' => 'credential', 'value' => '', 'stored' => true],
-        ]), ['c_0_5_3_4', 'c_0_5_3_6']);
+        ]), ['c_0_5_3_4'], ['c_0_5_3_6']);
 
         $response = $this->submit('create', ['overrides_submitted' => '1', 'templates' => ['5'], 'overrides' => ['c_0_5_3_4' => 'no path', 'c_0_5_3_6' => 'SECRET 1']]);
 
         self::assertSame(422, $response->getStatusCode());
         self::assertStringNotContainsString('SECRET', (string) $response->getContent());
         $page = \Dom\HTMLDocument::createFromString((string) $response->getContent(), LIBXML_NOERROR);
-        self::assertSame('Unable to create Graphs with the submitted values.Path <b>Community', $page->querySelector('[role="alert"]')->textContent);
-        self::assertSame([['override_g_0_5_title', 'Chosen', null], ['override_c_0_5_3_4', 'no path', 'true'], ['override_c_0_5_3_6', null, 'true'], ['override_c_0_5_3_7', null, null]], array_map(
+        self::assertSame('Unable to create Graphs with the submitted values.Path <b>', $page->querySelector('[role="alert"]')->textContent);
+        self::assertSame([['override_g_0_5_title', 'Chosen', null], ['override_c_0_5_3_4', 'no path', 'true'], ['override_c_0_5_3_6', null, null], ['override_c_0_5_3_7', null, null]], array_map(
             static fn(\Dom\Element $field): array => [$field->id, $field->getAttribute('value'), $field->getAttribute('aria-invalid')],
             iterator_to_array($page->querySelectorAll('[id^="override_"]')),
         ));
