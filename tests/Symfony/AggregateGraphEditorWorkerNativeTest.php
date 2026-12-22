@@ -58,7 +58,7 @@ final class AggregateGraphEditorWorkerNativeTest extends TestCase
                 (26, 26, 0, 'Second', 'Second', 90, 500, 1000, 1), (27, 27, 0, 'Templated', 'Templated', 150, 600, 1000, 1), (28, 28, 0, 'Hidden', 'Hidden', 120, 500, 1000, 1), (29, 29, 0, '', '', 120, 500, 1000, 1);
             INSERT INTO data_template_rrd (id, hash, local_data_id) VALUES (101, 'a', 201), (102, 'b', 202);
             INSERT INTO graph_templates_item (id, hash, local_graph_id, graph_template_id, local_graph_template_item_id, task_item_id, graph_type_id, consolidation_function_id, text_format, sequence) VALUES
-                (5, '', 0, 1, 0, 0, 4, 1, 'In', 1), (15, '', 21, 1, 5, 101, 4, 1, 'In', 1), (16, '', 22, 1, 5, 102, 4, 1, 'In', 1), (25, '', 20, 0, 0, 101, 4, 1, 'In', 1), (26, '', 26, 0, 0, 102, 4, 1, 'In', 1);
+                (5, '', 0, 1, 0, 0, 4, 1, 'In', 1), (15, '', 21, 1, 5, 101, 4, 1, 'In', 1), (16, '', 22, 1, 5, 102, 4, 1, 'In', 1), (17, '', 24, 1, 5, 102, 4, 1, 'In', 1), (25, '', 20, 0, 0, 101, 4, 1, 'In', 1), (26, '', 26, 0, 0, 102, 4, 1, 'In', 1);
             INSERT INTO aggregate_graph_templates (id, name, graph_template_id, gprint_prefix, gprint_format, graph_type, total, total_type, total_prefix, order_type, user_id) VALUES (40, 'Sum <t>', 1, 'All', 'on', 8, 2, 2, 'Total', 4, 9), (41, 'Unused', 2, '', '', 0, 1, 1, '', 1, 9);
             INSERT INTO aggregate_graph_templates_graph (aggregate_template_id, t_height, height) VALUES (40, 'on', 333);
             INSERT INTO aggregate_graph_templates_item (aggregate_template_id, graph_templates_item_id, sequence, color_template, item_skip, item_total) VALUES (40, 5, 1, 0, '', 'on');
@@ -252,6 +252,216 @@ final class AggregateGraphEditorWorkerNativeTest extends TestCase
         // Graph 20 is at the root already; the old page placed the others and left it alone.
         $this->accepted('apply', $this->confirmed('place-on-tree', [20, 26, 27], ['tree_id' => 3, 'tree_item_id' => 0]));
         self::assertSame(['0:20', '0:26', '0:27', '11:20', '11:26'], $placed());
+    }
+
+    public function testASaveStoresTheTitleTheSettingsAndTheGraphParameters(): void
+    {
+        $payload = $this->payload();
+        $payload['settings'] = array_replace($payload['settings'], [
+            'gprint_prefix' => '|host_description|', 'gprint_format' => true, 'graph_type' => 8, 'total' => 2, 'total_type' => 1, 'total_prefix' => 'Total', 'items' => [5 => ['color_template' => 0, 'skip' => false, 'total' => true]],
+            'parameters' => ['height' => ['override' => true, 'value' => '240'], 'width' => ['override' => true, 'value' => '640'], 'vertical_label' => ['override' => true, 'value' => 'a & <b>'],
+                'slope_mode' => ['override' => true, 'value' => true], 'auto_scale' => ['override' => true, 'value' => false], 'right_axis_label' => ['override' => false]],
+        ]);
+        self::assertSame(['id' => 20, 'changed' => true], $this->accepted('save', $payload, 20));
+        self::assertSame(['Renamed', '240', '640', 'a &amp; &lt;b&gt;', 'on', ''], $this->db->query('SELECT title_cache, height, width, vertical_label, slope_mode, auto_scale FROM graph_templates_graph WHERE local_graph_id = 20')->fetch(\PDO::FETCH_NUM));
+        self::assertSame(['Renamed', '|host_description|', 'on', '8', '2', 'Total'], $this->db->query('SELECT title_format, gprint_prefix, gprint_format, graph_type, total, total_prefix FROM aggregate_graphs WHERE id = 30')->fetch(\PDO::FETCH_NUM));
+        self::assertGreaterThan(1, count($this->column('SELECT id FROM graph_templates_item WHERE local_graph_id = 20')), 'the member item and its total');
+        // The same settings again do not regenerate the graph.
+        $payload['revision'] = $this->accepted('find', [], 20)['revision'];
+        $before = $this->state();
+        $this->db->exec("CREATE TRIGGER unchanged BEFORE DELETE ON graph_templates_item FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'regenerated'");
+        $this->accepted('save', $payload, 20);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testATemplatedAggregateFollowsItsTemplateUntilItIsDetached(): void
+    {
+        $payload = $this->payload();
+        $payload['revision'] = $this->accepted('find', [], 27)['revision'];
+        $payload['settings']['template_propagation'] = true;
+        $payload['settings']['total_type'] = 1;
+        $this->accepted('save', $payload, 27);
+        $stored = 'SELECT aggregate_template_id, template_propogation, title_format, (SELECT height FROM graph_templates_graph WHERE local_graph_id = 27) FROM aggregate_graphs WHERE id = 32';
+        self::assertSame(['40', 'on', 'Renamed', '333'], $this->db->query($stored)->fetch(\PDO::FETCH_NUM), 'the height is the one of the template');
+        self::assertSame([], $this->column('SELECT sequence FROM aggregate_graphs_graph_item WHERE aggregate_graph_id = 32'), 'the items of the form are ignored');
+
+        // An older aggregate names only its Aggregate Template, which gives the Graph Template.
+        $this->db->exec('UPDATE aggregate_graphs SET graph_template_id = 0 WHERE id = 32');
+        $payload['revision'] = $this->accepted('find', [], 27)['revision'];
+        $payload['settings']['template_propagation'] = false;
+        $this->accepted('save', $payload, 27);
+        self::assertSame(['0', ''], array_slice($this->db->query($stored)->fetch(\PDO::FETCH_NUM), 0, 2));
+        self::assertSame(['5'], $this->column('SELECT graph_templates_item_id FROM aggregate_graphs_graph_item WHERE aggregate_graph_id = 32'));
+    }
+
+    public function testARefusedSaveNamesTheFieldAndStoresNothing(): void
+    {
+        $payload = $this->payload();
+        $settings = static fn(array $change): array => ['settings' => array_replace($payload['settings'], $change)] + $payload;
+        $parameter = static fn(string $name, string|bool $value): array => $settings(['parameters' => [$name => ['override' => true, 'value' => $value]]]);
+        $choose = 'Choose one of the offered values.';
+        foreach ([
+            'no settings' => [['revision' => $payload['revision']], 'Enter single-line text.', 'title_format'],
+            'an empty title' => [$settings(['title_format' => ' ']), 'Enter a value.', 'title_format'],
+            'a graph type that is not offered' => [$settings(['graph_type' => 99]), $choose, 'graph_type'],
+            'an unknown parameter' => [$parameter('nonsense', 'x'), 'Invalid command.', 'nonsense'],
+            'text for a checkbox' => [$parameter('slope_mode', 'on'), 'Invalid command.', 'slope_mode'],
+            'a value too long once escaped' => [$parameter('vertical_label', str_repeat('<', 51)), 'Enter at most %count% characters.', 'vertical_label'],
+            'a number out of range' => [$parameter('height', '8388608'), 'Enter a whole number from %min% to %max%.', 'height'],
+            'an image format that is not offered' => [$parameter('image_format_id', '99'), $choose, 'image_format_id'],
+            'a value outside its grammar' => [$parameter('tab_width', 'wide'), 'Enter a valid value.', 'tab_width'],
+            'an item of another template' => [$settings(['items' => [999 => ['color_template' => 0, 'skip' => true, 'total' => false]]]), 'Invalid command.', 'items'],
+        ] as $case => [$command, $message, $field]) {
+            $before = $this->state();
+            [$status, $answer] = $this->worker('save', $command);
+            self::assertSame([1, 'invalid', $message, $field], [$status, $answer['status'], $answer['result']['message'], $answer['result']['field']], $case);
+            self::assertSame($before, $this->state(), $case);
+        }
+        $this->refused('conflict', 'save', ['revision' => str_repeat('0', 64)] + $payload, 'a stale revision', 20);
+        $this->refused('conflict', 'save', ['revision' => null] + $payload, 'no revision', 20);
+        $this->refused('not_found', 'save', $payload, 'no id');
+        // sql_save() returns false, rather than throwing, for a table without the column.
+        $this->db->exec('ALTER TABLE aggregate_graphs DROP COLUMN gprint_format');
+        $payload = $this->payload();
+        $payload['settings']['graph_type'] = 8;
+        $this->refused('regeneration_failed', 'save', $payload, 'settings that cannot be stored', 20);
+    }
+
+    public function testAggregatesAreCombinedConvertedAndDeleted(): void
+    {
+        $this->accepted('apply', $this->confirmed('combine', [26, 20], ['aggregate_name' => ' Both ']));
+        [$id, $graph] = $this->db->query("SELECT id, local_graph_id FROM aggregate_graphs WHERE title_format = 'Both'")->fetch(\PDO::FETCH_NUM);
+        self::assertSame(['21', '22'], $this->column("SELECT local_graph_id FROM aggregate_graphs_items WHERE aggregate_graph_id = $id ORDER BY local_graph_id"));
+        self::assertSame(['Both'], $this->column("SELECT title_cache FROM graph_templates_graph WHERE local_graph_id = $graph"));
+
+        $this->accepted('apply', $this->confirmed('convert-to-normal', [20]));
+        self::assertSame(['1'], $this->column('SELECT graph_template_id FROM graph_local WHERE id = 20'), 'the graph stays, with the Graph Template of its members');
+        self::assertSame([], $this->column('SELECT id FROM aggregate_graphs WHERE local_graph_id = 20 UNION SELECT aggregate_graph_id FROM aggregate_graphs_items WHERE aggregate_graph_id = 30'));
+
+        $this->accepted('apply', $this->confirmed('delete', [26, 27]));
+        self::assertSame([], $this->column('SELECT id FROM graph_local WHERE id IN (26, 27) UNION SELECT local_graph_id FROM aggregate_graphs WHERE local_graph_id IN (26, 27) UNION SELECT local_graph_id FROM aggregate_graphs_items WHERE aggregate_graph_id IN (31, 32)'));
+        self::assertSame(['20', '21', '22', '28', '29', $graph], $this->column('SELECT id FROM graph_local WHERE id NOT IN (23, 24) ORDER BY id'));
+    }
+
+    public function testAnAggregateIsMigratedToATemplateOfItsGraphTemplate(): void
+    {
+        $offer = function (array $ids): array {
+            $selection = $this->accepted('select', ['operation' => 'migrate-template', 'ids' => $ids]);
+
+            return [$selection['migration_notice'], $selection['aggregate_templates']];
+        };
+        self::assertSame([null, [['id' => 40, 'name' => 'Sum <t>']]], $offer([20]));
+        self::assertSame(['The selected Aggregate Graphs do not appear to have any matching Aggregate Templates.', []], $offer([29]));
+        $this->accepted('apply', $this->confirmed('migrate-template', [20], ['aggregate_template_id' => 40]));
+        self::assertContains('on', $this->column('SELECT template_propogation FROM aggregate_graphs WHERE local_graph_id = 20 AND aggregate_template_id = 40'));
+
+        $this->db->exec('UPDATE graph_templates_item SET graph_template_id = 2 WHERE id = 16');
+        self::assertSame(['The selected Aggregate Graphs represent elements from more than one Graph Template.', []], $offer([20, 26]));
+        $share = 'Select Aggregate Graphs that share one Graph Template.';
+        foreach ([[[20], [], 'Choose an Aggregate Template.', 'aggregate_template_id'], [[20], ['aggregate_template_id' => 41], 'Choose one of the offered Aggregate Templates.', 'aggregate_template_id'], [[20, 26], ['aggregate_template_id' => 40], $share, null]] as [$ids, $options, $message, $field]) {
+            $this->refused('invalid', 'apply', $this->confirmed('migrate-template', $ids, $options), $message, 0, ['message' => $message, 'parameters' => [], 'field' => $field]);
+        }
+        $this->db->exec('DELETE FROM aggregate_graph_templates');
+        self::assertSame(['There are currently no Aggregate Templates defined for the selected Legacy Aggregates.', []], $offer([20]));
+    }
+
+    public function testMembersJoinAndLeaveAnAggregate(): void
+    {
+        $members = fn(): array => $this->column('SELECT local_graph_id FROM aggregate_graphs_items WHERE aggregate_graph_id = 30 ORDER BY sequence');
+        $items = fn(): array => $this->column('SELECT task_item_id FROM graph_templates_item WHERE local_graph_id = 20 ORDER BY sequence');
+        $this->accepted('apply', $this->confirmed('associate', [22], [], 20), 20);
+        self::assertSame([['21', '22'], ['101', '102']], [$members(), $items()]);
+        $this->accepted('apply', $this->confirmed('disassociate', [21], [], 20), 20);
+        self::assertSame([['22'], ['102']], [$members(), $items()]);
+        // An aggregate without members cannot be drawn, so the last one stays.
+        $this->refused('regeneration_failed', 'apply', $this->confirmed('disassociate', [22], [], 20), 'the last member', 20);
+    }
+
+    public function testGraphsAreAddedOnceToAReportOfTheAccount(): void
+    {
+        $this->db->exec("INSERT INTO reports (id, user_id, name, from_name, from_email, email, bcc) VALUES (7, 9, 'Weekly', '', '', '', ''), (8, 1, 'Foreign', '', '', '', '')");
+        self::assertSame([['id' => 7, 'name' => 'Weekly']], $this->accepted('select', ['operation' => 'add-to-report', 'ids' => [20]])['reports']);
+        $options = ['report_id' => 7, 'timespan' => 7, 'align' => 2];
+        foreach (['a report of another account' => ['report_id' => 8], 'a timespan that is not offered' => ['timespan' => 99], 'an alignment that is not offered' => ['align' => 9], 'no report' => ['report_id' => null]] as $case => $change) {
+            $this->refused('invalid', 'apply', $this->confirmed('add-to-report', [20], array_replace($options, $change)), $case, 0, ['message' => 'Choose a valid report, timespan and alignment.', 'parameters' => [], 'field' => null]);
+        }
+        // The report goes to another account after the first graph is added.
+        $this->db->exec('CREATE TRIGGER hand_over AFTER INSERT ON reports_items FOR EACH ROW UPDATE reports SET user_id = 1 WHERE id = NEW.report_id');
+        $this->refused('failed', 'apply', $this->confirmed('add-to-report', [20, 26], $options), 'a report that was handed over');
+        $this->db->exec('DROP TRIGGER hand_over');
+        for ($i = 0; $i < 2; $i++) {
+            $this->accepted('apply', $this->confirmed('add-to-report', [20, 26], $options));
+            self::assertSame(['20:7:2:1', '26:7:2:2'], $this->column('SELECT CONCAT(local_graph_id, ":", timespan, ":", align, ":", sequence) FROM reports_items WHERE report_id = 7 ORDER BY sequence'));
+        }
+    }
+
+    public function testASelectionThatIsNotAllowedOrNotCurrentChangesNothing(): void
+    {
+        $revision = str_repeat('a', 64);
+        foreach ([
+            'an unknown command' => ['invalid', 'unknown', []],
+            'an unknown operation' => ['invalid', 'select', ['operation' => 'truncate', 'ids' => [20]]],
+            'no graphs' => ['invalid', 'select', ['operation' => 'delete', 'ids' => []]],
+            'an id below 1' => ['invalid', 'select', ['operation' => 'delete', 'ids' => [0]]],
+            'more than 100 graphs' => ['invalid', 'select', ['operation' => 'delete', 'ids' => range(1, 101)]],
+            'a graph that is gone' => ['not_found', 'select', ['operation' => 'delete', 'ids' => [20, 999]]],
+            'a graph that is not an aggregate' => ['not_found', 'select', ['operation' => 'delete', 'ids' => [21]]],
+            'a graph the account may not see' => ['denied', 'select', ['operation' => 'delete', 'ids' => [20, 28]]],
+            'members without an aggregate' => ['invalid', 'select', ['operation' => 'associate', 'ids' => [22]]],
+            'an unknown action' => ['invalid', 'apply', ['operation' => 'truncate', 'revisions' => [20 => $revision]]],
+            'a malformed graph id' => ['invalid', 'apply', ['operation' => 'delete', 'revisions' => ['20x' => $revision]]],
+            'a malformed revision' => ['invalid', 'apply', ['operation' => 'delete', 'revisions' => [20 => 'x']]],
+            'a stale revision' => ['conflict', 'apply', ['operation' => 'delete', 'revisions' => [20 => $revision]]],
+            'graphs to join no aggregate' => ['invalid', 'apply', $this->confirmed('associate', [22], [], 20)],
+            'members to leave no aggregate' => ['invalid', 'apply', $this->confirmed('disassociate', [21], [], 20)],
+            'a combination without a name' => ['invalid', 'apply', $this->confirmed('combine', [20], ['aggregate_name' => ' '])],
+            'a name that is too long' => ['invalid', 'apply', $this->confirmed('combine', [20], ['aggregate_name' => str_repeat('n', 129)])],
+            'a tree the account may not see' => ['denied', 'apply', $this->confirmed('place-on-tree', [20], ['tree_id' => 2, 'tree_item_id' => 0])],
+        ] as $case => [$expected, $action, $payload]) {
+            $this->refused($expected, $action, $payload, $case);
+        }
+        $this->refused('denied', 'select', ['operation' => 'associate', 'ids' => [24]], 'a member the account may not see', 20);
+        $this->refused('denied', 'select', ['operation' => 'associate', 'ids' => [22]], 'an aggregate the account may not see', 28);
+        $delete = $this->confirmed('delete', [20]);
+        [$status, $answer] = $this->worker('apply', $delete, 0, '2');
+        self::assertSame([1, 'failed'], [$status, $answer['status']], 'a collector does not write');
+        [$status, $answer] = $this->withUnremovableBuffer(fn(): array => $this->worker('find', []));
+        self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']]);
+        $this->db->exec('DELETE FROM user_auth_realm WHERE user_id = 9 AND realm_id = 5');
+        $this->refused('denied', 'apply', $delete, 'an account without the realm');
+    }
+
+    /** @return iterable<string, array{string, string, string, list<int>, array<string, mixed>, int}> what is refused, the answer and the action */
+    public static function refusedActions(): iterable
+    {
+        yield 'deleted graphs' => ['BEFORE DELETE ON graph_local', 'failed', 'delete', [20], [], 0];
+        yield 'a converted graph' => ['BEFORE UPDATE ON graph_local', 'failed', 'convert-to-normal', [20], [], 0];
+        yield 'a migrated graph' => ['BEFORE INSERT ON aggregate_graphs', 'regeneration_failed', 'migrate-template', [20], ['aggregate_template_id' => 40], 0];
+        yield 'a combined graph' => ['BEFORE INSERT ON aggregate_graphs', 'regeneration_failed', 'combine', [20, 26], ['aggregate_name' => 'Both'], 0];
+        yield 'a member that joins' => ['BEFORE INSERT ON graph_templates_item', 'regeneration_failed', 'associate', [22], [], 20];
+        yield 'a placed graph' => ['BEFORE INSERT ON graph_tree_items', 'failed', 'place-on-tree', [20], ['tree_id' => 1, 'tree_item_id' => 0], 0];
+    }
+
+    /**
+     * @param list<int> $ids
+     * @param array<string, mixed> $options
+     */
+    #[DataProvider('refusedActions')]
+    public function testARefusedWriteUndoesTheWholeAction(string $refused, string $expected, string $operation, array $ids, array $options, int $id): void
+    {
+        $payload = $this->confirmed($operation, $ids, $options, $id);
+        $this->db->exec("CREATE TRIGGER refuse_write $refused FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused'");
+        $this->refused($expected, 'apply', $payload, $refused, $id);
+        $this->db->exec('DROP TRIGGER refuse_write');
+        $this->accepted('apply', $payload, $id);
+    }
+
+    public function testAGraphThatCannotBeStoredOnATreeIsReported(): void
+    {
+        $payload = $this->confirmed('place-on-tree', [20, 26], ['tree_id' => 1, 'tree_item_id' => 0]);
+        // sql_save() returns false, rather than throwing, for a table without the column.
+        $this->db->exec('ALTER TABLE graph_tree_items DROP COLUMN host_grouping_type');
+        $this->refused('failed', 'apply', $payload, 'a graph that cannot be stored');
     }
 
     /** @return array<string, mixed> a new title and new settings for template item 5 */
