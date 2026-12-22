@@ -71,7 +71,10 @@ final class DevicePlacementController
                 $validation->validate($form, 'timespan', 'Select valid report display settings.');
                 $validation->validate($form, 'alignment', 'Select valid report display settings.');
             }
-            if ($form->isValid()) {
+            $target = $form->get('target')->getData();
+            $timespan = $kind === 'report' ? $form->get('timespan')->getData() : 0;
+            $alignment = $kind === 'report' ? $form->get('alignment')->getData() : 0;
+            if ($form->isValid() && is_string($target) && is_int($timespan) && is_int($alignment)) {
                 try {
                     $data = $form->getData();
                     $encoded = is_scalar($data['selection'] ?? null) ? (string) $data['selection'] : '';
@@ -83,15 +86,7 @@ final class DevicePlacementController
                     if (array_keys($selection->revisions) !== $ids) {
                         throw new \InvalidArgumentException('Invalid device selection.');
                     }
-                    if (!is_string($data['target'] ?? null)) {
-                        throw new \InvalidArgumentException('Select a valid placement destination.');
-                    }
-                    $timespan = $data['timespan'] ?? 0;
-                    $alignment = $data['alignment'] ?? 0;
-                    if (!is_int($timespan) || !is_int($alignment)) {
-                        throw new \InvalidArgumentException('Select valid report display settings.');
-                    }
-                    $assign($selection, new \Kadupul\Inventory\Domain\DevicePlacement($kind, $data['target'], $timespan, $alignment));
+                    $assign($selection, new \Kadupul\Inventory\Domain\DevicePlacement($kind, $target, $timespan, $alignment));
                     return new RedirectResponse($urls->generate('inventory_devices', $filters + ['completed' => 'place-' . $kind]), 303, $headers);
                 } catch (InventoryAccessDenied $error) {
                     return new Response($translator->trans('Access denied.', [], 'inventory'), $error->unauthenticated ? 401 : 403, $headers);

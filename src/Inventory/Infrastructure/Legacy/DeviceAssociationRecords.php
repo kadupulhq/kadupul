@@ -33,10 +33,7 @@ final class DeviceAssociationRecords
             $sql = ("SELECT hq.snmp_query_id, COALESCE(sq.name, '') AS name, hq.reindex_method FROM host_snmp_query hq LEFT JOIN snmp_query sq ON sq.id = hq.snmp_query_id WHERE hq.host_id = ? ORDER BY hq.snmp_query_id" . ($lock ? ' FOR UPDATE' : ''));
             $rows = $this->read($db, $sql, [$deviceId], PDO::FETCH_ASSOC);
             $items = $methods = [];
-            foreach ($rows as $item) {
-                if (!is_array($item)) {
-                    throw new \RuntimeException('Association snapshot unavailable');
-                }
+            foreach (ConfirmedRows::confirm($rows, 'Association snapshot unavailable') as $item) {
                 $queryId = self::int($item['snmp_query_id'] ?? 0);
                 $items[$queryId] = self::string($item['name'] ?? '');
                 $methods[$queryId] = self::int($item['reindex_method'] ?? 0);

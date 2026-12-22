@@ -64,7 +64,8 @@ final class DeviceBulkAssignmentController
         $status = $request->isMethod('POST') ? 422 : 200;
         if ($form->isSubmitted()) {
             $validation->validate($form, 'target', 'Select a valid assignment target.');
-            if ($form->isValid()) {
+            $target = $form->get('target')->getData();
+            if ($form->isValid() && is_int($target)) {
                 try {
                     $data = $form->getData();
                     $encoded = is_scalar($data['selection'] ?? null) ? (string) $data['selection'] : '';
@@ -76,10 +77,7 @@ final class DeviceBulkAssignmentController
                     if (array_keys($selection->revisions) !== $ids) {
                         throw new \InvalidArgumentException('Invalid device selection.');
                     }
-                    if (!is_int($data['target'] ?? null)) {
-                        throw new \InvalidArgumentException('Select a valid assignment target.');
-                    }
-                    $assign($selection, new \Kadupul\Inventory\Domain\DeviceBulkAssignment($kind, $data['target']));
+                    $assign($selection, new \Kadupul\Inventory\Domain\DeviceBulkAssignment($kind, $target));
                     return new RedirectResponse($urls->generate('inventory_devices', $filters + ['completed' => 'assign-' . $kind]), 303, $headers);
                 } catch (InventoryAccessDenied $error) {
                     return new Response($translator->trans('Access denied.', [], 'inventory'), $error->unauthenticated ? 401 : 403, $headers);
