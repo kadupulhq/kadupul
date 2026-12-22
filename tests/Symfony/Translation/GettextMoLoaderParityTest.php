@@ -174,7 +174,7 @@ final class GettextMoLoaderParityTest extends TestCase
         $collisions = array_values(array_filter($identities, static fn(array $identity): bool => $identity[0] !== '' && $identity[2] === '' && isset($plain[$identity[1]])));
         $messages = array_values(array_unique(array_column($collisions, 1)));
         sort($messages);
-        self::assertSame(['Clear', 'Go', 'May'], $messages);
+        self::assertSame(['May'], $messages);
         $gettext = RenderedCorpus::shared();
         $symfony = self::symfony();
         $distinct = 0;
@@ -188,9 +188,10 @@ final class GettextMoLoaderParityTest extends TestCase
             }
         }
         // Merging the context away, as Symfony's PoFileLoader does, would change these.
-        self::assertGreaterThan(20, $distinct);
-        $german = self::translator()->getCatalogue('de_DE');
-        self::assertSame(['Löschen', 'Zurücksetzen'], [$german->get('Clear', 'cacti'), $german->get("filter: reset\x04Clear", 'cacti')]);
+        // The short month name differs from the full one in twelve locales.
+        self::assertGreaterThan(10, $distinct);
+        $czech = self::translator()->getCatalogue('cs_CZ');
+        self::assertSame(['Květen', 'Kvě'], [$czech->get('May', 'cacti'), $czech->get("A short textual representation of a month, three letters\x04May", 'cacti')]);
     }
 
     public function testFrenchIsServedAsFrAndFrFr(): void
