@@ -27,6 +27,7 @@ $functions = array(
         'api_tree_compact_siblings',
         'api_tree_copy_node',
         'api_tree_create_node',
+        'api_tree_insert_node',
         'api_tree_branch_exists',
         'api_tree_delete_node',
         'api_tree_delete_node_content',

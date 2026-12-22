@@ -628,6 +628,7 @@ install/background.php	cli-only	native CLI guard; reserved installer token and c
 install/cli_check.php	cli-only	guard: include/cli_check.php
 install/cli_test.php	cli-only	guard: php_sapi_name() check
 install/functions.php	anonymous-allowed	inert: declarations and literal assignments only
+install/id_columns.php	anonymous-allowed	inert: declarations and literal assignments only
 install/index.php	anonymous-allowed	redirect-only
 install/install.php	realm:26	native login/account policy and uncached realm 26 before workflow; CSRF before mutations; reviewed at af2db36c79ae970e6a87c6c25f5e36d358a7866cb4d680749f68b6deb8f3b1f0
 install/installer-bootstrap.php	guarded-fragment	direct requests return 404 before includes; only authenticated installer or trusted CLI bootstrap defines the capability; reviewed at af2db36c79ae970e6a87c6c25f5e36d358a7866cb4d680749f68b6deb8f3b1f0
