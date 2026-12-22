@@ -31,7 +31,7 @@ final class TemplateEditorForm
             return $form->get($field);
         }
 
-        return $field !== null && $form->get('parameters')->has($field) ? $form->get('parameters')->get($field)->get('value') : $form;
+        return $field !== null && $form->has('parameters') && $form->get('parameters')->has($field) ? $form->get('parameters')->get($field)->get('value') : $form;
     }
 
     /**

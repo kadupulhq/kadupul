@@ -15,6 +15,7 @@ use Kadupul\Graphing\Application\Query\DataSourceAccessDenied;
 use Kadupul\Graphing\Domain\DataSourceConflict;
 use Kadupul\Graphing\Domain\DataSourceEdit;
 use Kadupul\Graphing\Domain\DataSourceNotFound;
+use Kadupul\Graphing\Domain\DataSourceRejected;
 use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
 use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
@@ -34,6 +35,7 @@ final class DataSourceRoutesTest extends TestCase
     private ?Actor $actor;
     private bool $denied = false;
     private bool $conflict = false;
+    private ?DataSourceRejected $refusal = null;
     /** @var list<array{int, DataSourceEdit, string}> */
     private array $saves = [];
     /** @var list<array{string, array<int, string>, array<string, mixed>}> */
@@ -180,6 +182,9 @@ final class DataSourceRoutesTest extends TestCase
             if ($this->conflict) {
                 throw new DataSourceConflict('Stale.');
             }
+            if ($this->refusal !== null) {
+                throw $this->refusal;
+            }
             $this->saves[] = [$id, $edit, $revision];
 
             return ['id' => $id === 0 ? 55 : $id, 'changed' => true, 'untemplated_step' => false, 'host_id' => $edit->hostId];
@@ -282,6 +287,33 @@ final class DataSourceRoutesTest extends TestCase
         ]);
         self::assertSame(422, $oversized->getStatusCode());
         self::assertCount(1, $this->saves);
+    }
+
+    public function testRefusalAboutAFieldTheFormDoesNotOfferIsDrawnOnTheForm(): void
+    {
+        $token = $this->extractToken((string) $this->request('GET', '/graphing/data-sources/21/edit')->getContent(), 'data_source_edit[_token]');
+        $this->refusal = new DataSourceRejected('Enter a Data Source name.', 'not_offered');
+        $response = $this->request('POST', '/graphing/data-sources/21/edit', ['data_source_edit' => [
+            '_token' => $token,
+            'data_template_id' => '0',
+            'host_id' => '12',
+            'ds_name' => 'Core Traffic',
+            'ds_data_source_path' => '<path_rra>/core_21.rrd',
+            'ds_data_input_id' => '1',
+            'ds_data_source_profile_id' => '1',
+            'ds_rrd_step' => '300',
+            'ds_active' => '1',
+            'rrd_31_data_source_name' => 'traffic_in',
+            'rrd_31_rrd_minimum' => '0',
+            'rrd_31_rrd_maximum' => '1000',
+            'rrd_31_data_source_type_id' => '2',
+            'rrd_31_rrd_heartbeat' => '600',
+            'custom_9' => '',
+            'revision' => self::REVISION,
+        ]]);
+
+        self::assertSame(422, $response->getStatusCode());
+        self::assertStringContainsString('Enter a Data Source name.', (string) $response->getContent());
     }
 
     public function testBulkDeleteRendersDependentGraphsAndAppliesCsrfProtectedSubmission(): void
