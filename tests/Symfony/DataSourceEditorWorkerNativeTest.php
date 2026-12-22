@@ -644,6 +644,13 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
             $this->db->exec("ALTER TABLE $table RENAME COLUMN other TO $column");
             self::assertSame($before, $this->state(), $table);
         }
+
+        // A trigger of the installation removes a data source once it has its new title; the save has nothing to confirm then.
+        $this->db->exec("CREATE TRIGGER own_cleaning AFTER UPDATE ON data_template_data FOR EACH ROW
+            IF NEW.name_cache <> OLD.name_cache THEN DELETE FROM data_local WHERE id = OLD.local_data_id; END IF");
+        $this->refused('not_found', 'save', $this->post(40, ['ds_name' => 'Changed']), 40, 'removed by a trigger');
+        $this->db->exec('DROP TRIGGER own_cleaning');
+        self::assertSame($before, $this->state());
     }
 
     public function testTheWorkerServesOnlyItsOwnActorsAndCommands(): void
@@ -659,7 +666,7 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
             }
             $this->db->exec("INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, $realm)");
         }
-        $this->refuseAnAnswerInsideAPluginsBuffer('find', 40);
+        self::assertSame([], self::withUnremovableBuffer(fn(): array => $this->refused('failed', 'find', [], 40)));
         self::assertSame($before, $this->state());
     }
 

@@ -97,6 +97,9 @@ function dataSourceWorkerCustomValues(PDO $db, int $dataRowId, bool $lock): arra
 function dataSourceWorkerRevision(PDO $db, int $id, bool $lock): string
 {
     $local = dataSourceWorkerLocalRow($db, $id, $lock);
+    if ($local === null) {
+        throw new DataSourceNotFound('Data Source not found.');
+    }
     $data = dataSourceWorkerDataRow($db, $id, $lock);
     $rrds = dataSourceWorkerRrdRows($db, $id, $lock);
     $custom = dataSourceWorkerCustomValues($db, (int) ($data['id'] ?? 0), $lock);
