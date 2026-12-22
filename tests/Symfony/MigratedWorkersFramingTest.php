@@ -14,6 +14,7 @@ use Kadupul\Graphing\Domain\GraphRejected;
 use Kadupul\Graphing\Infrastructure\Legacy\LegacyTemplateWorker;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyAccountProfileGateway;
+use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyIdentityWorker;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyUserAdminGateway;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\ReadOnlyDatabaseSessionHandler;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\SharedSession;
@@ -90,7 +91,9 @@ final class MigratedWorkersFramingTest extends TestCase
         ] as $folder) {
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
-        self::assertTrue(copy($this->root . '/bin/worker-io.php', $this->directory . '/bin/worker-io.php'));
+        foreach (['worker-io.php', 'worker-identity.php', 'worker-main-database.php'] as $shared) {
+            self::assertTrue(copy($this->root . '/bin/' . $shared, $this->directory . '/bin/' . $shared));
+        }
         self::assertNotFalse(file_put_contents(
             $this->directory . '/src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php',
             '<?php require_once ' . var_export($this->root . '/src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php', true) . ';',
@@ -597,8 +600,9 @@ PHP,
             $shared = new SharedSession($requests, $cfg, new ReadOnlyDatabaseSessionHandler($db), $db);
             $workerProcess = new LegacyWorkerProcess($this->directory, PHP_BINARY);
             $audit = $this->createStub(AuditTrail::class);
-            $profileGateway = new LegacyAccountProfileGateway($workerProcess, $audit, $shared, $requests);
-            $userAdminGateway = new LegacyUserAdminGateway($workerProcess, $audit, $shared, $requests);
+            $identityWorker = new LegacyIdentityWorker($workerProcess, $audit, $shared, $requests);
+            $profileGateway = new LegacyAccountProfileGateway($identityWorker, $shared);
+            $userAdminGateway = new LegacyUserAdminGateway($identityWorker);
 
             $state = $profileGateway->find(1, 'notify', true);
             self::assertSame(PHP_SESSION_NONE, session_status());

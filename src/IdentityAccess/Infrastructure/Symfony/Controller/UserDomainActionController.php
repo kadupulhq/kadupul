@@ -12,14 +12,13 @@ namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Controller;
 use Kadupul\IdentityAccess\Application\Port\UserDomainStore;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Domain\UserDomainAccessDenied;
-use Kadupul\IdentityAccess\Domain\UserDomainConflict;
 use Kadupul\IdentityAccess\Domain\UserDomainEdit;
 use Kadupul\IdentityAccess\Domain\UserDomainNotFound;
 use Kadupul\IdentityAccess\Domain\UserDomainRejected;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Form\UserDomainActionType;
-use Symfony\Component\Form\FormError;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Form\UserDomainSubmission;
+use Kadupul\Navigation\Contract\Administration\ListSelection;
 use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -54,6 +53,7 @@ final readonly class UserDomainActionController
         Environment $twig,
         UrlGeneratorInterface $urls,
         TranslatorInterface $translator,
+        UserDomainSubmission $submission,
     ): Response {
         $actor = $console->consoleActor();
         if ($actor === null) {
@@ -64,7 +64,7 @@ final readonly class UserDomainActionController
             ? ($request->request->all()['user_domain_action']['selection'] ?? null)
             : ($request->query->all()['ids'] ?? ($request->query->all()['id'] ?? null));
 
-        $ids = self::parseSelectionIds($rawIds, UserDomainEdit::ID_MAX);
+        $ids = ListSelection::idsFromText($rawIds, UserDomainEdit::ID_MAX);
         if ($ids === null) {
             return $this->text('Invalid User Domain selection.', 400, $translator);
         }
@@ -107,35 +107,30 @@ final readonly class UserDomainActionController
         $status = $request->isMethod('POST') ? 422 : 200;
 
         if ($form->isSubmitted()) {
-            if (self::hasExtraData($form)) {
-                $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], self::DOMAIN)));
-            }
-            $submittedRevisions = self::parseRevisions($form->get('revisions')->getData(), $ids);
+            $submission->refuseExtraFields($form);
+            $submittedRevisions = ListSelection::revisionsFromJson($form->get('revisions')->getData(), $ids);
             if ($submittedRevisions === null) {
-                $form->addError(new FormError($translator->trans('Invalid User Domain selection.', [], self::DOMAIN)));
+                $submission->addError($form, 'Invalid User Domain selection.');
             }
             if ($form->isValid() && $submittedRevisions !== null) {
-                /** @var array<string, mixed> $data */
-                $data = $form->getData();
-                $titleFormat = is_string($data['title_format'] ?? null) ? $data['title_format'] : '';
                 try {
-                    $store->apply($actor->id, $operation, $submittedRevisions, $titleFormat);
+                    $outcome = $submission->save($form, function () use ($form, $store, $urls, $actor, $operation, $submittedRevisions): Response {
+                        /** @var array<string, mixed> $data */
+                        $data = $form->getData();
+                        $titleFormat = is_string($data['title_format'] ?? null) ? $data['title_format'] : '';
+                        $store->apply($actor->id, $operation, $submittedRevisions, $titleFormat);
 
-                    return new RedirectResponse($urls->generate('admin_user_domains'), 303, self::HEADERS);
-                } catch (UserDomainRejected $error) {
-                    $target = $error->field !== null && $form->has($error->field) ? $form->get($error->field) : $form;
-                    $target->addError(new FormError($translator->trans($error->getMessage(), $error->parameters, self::DOMAIN)));
-                } catch (UserDomainConflict) {
-                    $status = 409;
-                    $form->addError(new FormError($translator->trans(self::STALE, [], self::DOMAIN)));
+                        return new RedirectResponse($urls->generate('admin_user_domains'), 303, self::HEADERS);
+                    }, self::STALE, 'Action outcome is uncertain. Reload before retrying.');
                 } catch (UserDomainAccessDenied) {
                     return $this->text('Access denied.', 403, $translator);
                 } catch (UserDomainNotFound) {
                     return $this->text(self::NOT_FOUND, 404, $translator);
-                } catch (\Throwable) {
-                    $status = 502;
-                    $form->addError(new FormError($translator->trans('Action outcome is uncertain. Reload before retrying.', [], self::DOMAIN)));
                 }
+                if ($outcome instanceof Response) {
+                    return $outcome;
+                }
+                $status = $outcome;
             }
         }
 
@@ -144,77 +139,6 @@ final readonly class UserDomainActionController
             'items' => $items,
             'form' => $form->createView(),
         ]), $status, self::HEADERS);
-    }
-
-    /** @return list<int>|null */
-    private static function parseSelectionIds(mixed $raw, int $max): ?array
-    {
-        if ($raw === null || $raw === '' || $raw === []) {
-            return [];
-        }
-        $parts = is_string($raw) ? explode(',', $raw) : (is_array($raw) && array_is_list($raw) ? $raw : null);
-        if ($parts === null) {
-            return null;
-        }
-        $ids = [];
-        foreach ($parts as $part) {
-            if (is_int($part)) {
-                $part = (string) $part;
-            }
-            if (!is_string($part) || preg_match('/\A[1-9][0-9]{0,9}\z/', $part) !== 1 || (int) $part > $max) {
-                return null;
-            }
-            $ids[(int) $part] = (int) $part;
-        }
-
-        return array_values($ids);
-    }
-
-    /**
-     * @param list<int> $expectedIds
-     * @return array<int, string>|null
-     */
-    private static function parseRevisions(mixed $raw, array $expectedIds): ?array
-    {
-        if (!is_string($raw) || $raw === '') {
-            return null;
-        }
-        try {
-            $decoded = json_decode($raw, true, 4, JSON_THROW_ON_ERROR);
-        } catch (\JsonException) {
-            return null;
-        }
-        if (!is_array($decoded) || count($decoded) !== count($expectedIds)) {
-            return null;
-        }
-        $revisions = [];
-        foreach ($expectedIds as $id) {
-            $rev = $decoded[$id] ?? $decoded[(string) $id] ?? null;
-            if (!is_string($rev) || preg_match('/\A[a-f0-9]{64}\z/D', $rev) !== 1) {
-                return null;
-            }
-            $revisions[$id] = $rev;
-        }
-
-        return $revisions;
-    }
-
-    /**
-     * @template T
-     * @param FormInterface<T> $form
-     */
-    private static function hasExtraData(FormInterface $form): bool
-    {
-        if ($form->getExtraData() !== []) {
-            return true;
-        }
-        foreach ($form as $child) {
-            if (self::hasExtraData($child)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     /** @param array<string, string|int> $params */

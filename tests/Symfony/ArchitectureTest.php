@@ -264,11 +264,9 @@ final class ArchitectureTest extends TestCase
                 'src/Graphing/Infrastructure/Legacy/LegacySpikeRemover.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyTreeWriter.php',
                 'src/Graphing/Infrastructure/Symfony/BoostRunHandler.php',
-                'src/IdentityAccess/Infrastructure/Legacy/LegacyAccountProfileGateway.php',
+                'src/IdentityAccess/Infrastructure/Legacy/LegacyIdentityWorker.php',
                 'src/IdentityAccess/Infrastructure/Legacy/LegacyItemPermissions.php',
-                'src/IdentityAccess/Infrastructure/Legacy/LegacyUserAdminGateway.php',
                 'src/IdentityAccess/Infrastructure/Legacy/LegacyUserCopier.php',
-                'src/IdentityAccess/Infrastructure/Legacy/LegacyUserGroupGateway.php',
                 'config/services.yaml',
             ],
             'LegacyInstallationUpgrade' => [
