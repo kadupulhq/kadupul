@@ -54,6 +54,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
                             {# A browser sends nothing for a cleared box, so the empty value goes ahead of it. #}
                             <input type="hidden" name="overrides[{{ prompt.key }}]" value="">
                             <input type="checkbox" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" value="on"{% if prompt.value == 'on' %} checked{% endif %}>
+                        {% elseif prompt.kind == 'credential' %}
+                            <input type="password" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" autocomplete="new-password"{% if prompt.stored %} aria-describedby="stored_{{ prompt.key }}"{% endif %}>
+                            {% if prompt.stored %}<small id="stored_{{ prompt.key }}">{{ 'Leave blank to keep the stored value.'|trans }}</small>{% endif %}
                         {% else %}
                             <input type="text" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" value="{{ prompt.value }}"{% if prompt.max_length %} maxlength="{{ prompt.max_length }}"{% endif %}>
                         {% endif %}

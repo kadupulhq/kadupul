@@ -82,7 +82,8 @@ final readonly class GraphCreationController
 
         $queryPages = [];
         foreach ($query as $qk => $qv) {
-            if (preg_match('/\Apage([1-9][0-9]{0,9})\z/', $qk, $m) === 1) {
+            // PHP makes a numeric parameter name an integer.
+            if (preg_match('/\Apage([1-9][0-9]{0,9})\z/', (string) $qk, $m) === 1) {
                 $pStr = is_int($qv) ? (string) $qv : $qv;
                 if (!is_string($pStr) || preg_match('/\A[1-9][0-9]{0,4}\z/', $pStr) !== 1) {
                     return $this->text('Invalid New Graphs request.', 400, $translator);
