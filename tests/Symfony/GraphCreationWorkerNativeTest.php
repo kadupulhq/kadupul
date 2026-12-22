@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 require_once __DIR__ . '/NativeWorkerCandidate.php';
+require_once __DIR__ . '/UnremovableWorkerBuffer.php';
 
 use Kadupul\Graphing\Domain\GraphCreationPreference;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -24,6 +25,7 @@ use PHPUnit\Framework\TestCase;
 final class GraphCreationWorkerNativeTest extends TestCase
 {
     use NativeWorkerCandidate;
+    use UnremovableWorkerBuffer;
 
     private const array TABLES = [
         'graph_local' => 'id', 'graph_templates_graph' => 'id', 'graph_templates_item' => 'id', 'data_local' => 'id', 'data_template_data' => 'id',
@@ -51,10 +53,16 @@ final class GraphCreationWorkerNativeTest extends TestCase
                     return $arguments;
                 }
 
-                function queryprobe_buffer(): void
+                function queryprobe_save(): void
                 {
-                    set_error_handler(static fn(): bool => true, E_NOTICE);
-                    ob_start(null, 0, PHP_OUTPUT_HANDLER_STDFLAGS & ~PHP_OUTPUT_HANDLER_REMOVABLE);
+                    foreach (['api_data_source', 'api_graph', 'data_query', 'html_graph', 'sort', 'template', 'utility'] as $library) {
+                        require_once $GLOBALS['config']['library_path'] . "/$library.php";
+                    }
+                    $_SESSION['sess_user_id'] = 9;
+                    set_request_var('selected_graphs_array', serialize(['cg' => [5 => [5 => true]]]));
+                    $saved = host_new_graphs_save(13);
+                    unset_request_var('selected_graphs_array');
+                    db_execute_prepared('INSERT INTO probe_queries (host_id, snmp_query_id) VALUES (13, ?)', [$saved === false ? 0 : 1]);
                 }
                 PHP);
         }
@@ -160,6 +168,19 @@ final class GraphCreationWorkerNativeTest extends TestCase
         }
         self::assertSame([0, 'ok', ['created' => 1, 'prompts' => []]], [$status, $answer['status'], $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
         $this->assertCreatedOn($device);
+    }
+
+    public function testNothingIsSavedForADeniedDeviceWhoeverAsks(): void
+    {
+        $before = $this->state();
+        // A caller that did not check the device, which the worker does before it saves.
+        $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('queryprobe', 'config_form', 'setup.php', 'queryprobe_save', 1)");
+        self::assertSame('ok', $this->creator('catalog', ['host_explicit' => true], 12)[1]['status']);
+
+        $state = $this->state();
+        self::assertSame([['host_id' => '13', 'snmp_query_id' => '0']], $state['probe_queries']);
+        self::assertSame($before, array_replace($state, ['probe_queries' => []]));
+        self::assertStringContainsString('Graph creation rejected for a device the current user cannot access.', (string) file_get_contents(self::$candidate . '/log/cacti.log'));
     }
 
     public function testADeviceBelowZeroIsNoCommand(): void
@@ -509,8 +530,7 @@ final class GraphCreationWorkerNativeTest extends TestCase
 
     public function testAnAnswerThatCannotBeSeparatedFromOtherOutputIsNoSuccess(): void
     {
-        $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('queryprobe', 'config_arrays', 'setup.php', 'queryprobe_buffer', 1)");
-        [$status, $answer] = $this->creator('catalog', ['host_explicit' => true], 12);
+        [$status, $answer] = self::withUnremovableBuffer(fn(): array => $this->creator('catalog', ['host_explicit' => true], 12));
         self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']]);
     }
 
