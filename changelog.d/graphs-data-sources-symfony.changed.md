@@ -2,3 +2,8 @@
   Symfony controllers and Twig templates, with revision-checked confirmation
   forms and Symfony CSRF tokens. `data_sources.php`, `graphs.php`,
   `graphs_items.php` and `graphs_new.php` are now compatibility forwarders.
+- The data source pages no longer run the plugin hooks that print legacy HTML or
+  add actions: `data_source_action_array`, `data_source_action_prepare`,
+  `data_source_action_execute`, `data_sources_table`, `data_source_edit_top` and
+  `data_source_edit_bottom`. `data_source_action_bottom` still runs after each
+  bulk action.
