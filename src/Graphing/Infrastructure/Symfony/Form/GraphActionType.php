@@ -12,7 +12,6 @@ namespace Kadupul\Graphing\Infrastructure\Symfony\Form;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -51,23 +50,10 @@ final class GraphActionType extends AbstractType
         /** @var array<int, string> $branches */
         $branches = $options['branches'];
 
-        $builder
-            ->add('selection', HiddenType::class, ['required' => false])
-            ->add('revisions', HiddenType::class, ['required' => false]);
+        BulkActionFields::selection($builder);
 
         if ($operation === 'delete' && count($deleteModes) > 1) {
-            $choices = [];
-            foreach ($deleteModes as $mode => $label) {
-                $choices[$label] = $mode;
-            }
-            $builder->add('delete_type', ChoiceType::class, [
-                'label' => 'Referenced Data Sources',
-                'choices' => $choices,
-                'choice_translation_domain' => false,
-                'expanded' => true,
-                'multiple' => false,
-                'placeholder' => false,
-            ]);
+            BulkActionFields::deleteMode($builder, 'Referenced Data Sources', $deleteModes);
         } elseif ($operation === 'change-template') {
             $builder->add('template_spec', ChoiceType::class, [
                 'label' => 'New Graph Template',
