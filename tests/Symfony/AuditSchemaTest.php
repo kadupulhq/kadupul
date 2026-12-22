@@ -400,6 +400,8 @@ final class AuditSchemaTest extends TestCase
         yield 'an extended insert' => ["INSERT INTO `table_columns` VALUES ('a',1,'b','int','NO','',NULL,''),('a',2,'c','int','NO','',NULL,'');"];
         yield 'a missing value' => ["INSERT INTO `table_columns` VALUES ('a',1,'b','int','NO','',NULL);"];
         yield 'a sequence that is text' => ["INSERT INTO `table_columns` VALUES ('a','1','b','int','NO','',NULL,'');"];
+        yield 'a default that is a number' => ["INSERT INTO `table_columns` VALUES ('a',1,'b','int','NO','',0,'');"];
+        yield 'an index row one value short' => ["INSERT INTO `table_indexes` VALUES ('a',0,'PRIMARY',1,'id','A',NULL,NULL,'','BTREE','');"];
         yield 'a function call' => ["INSERT INTO `table_indexes` VALUES ('a',0,'PRIMARY',1,'id','A',SLEEP(1),NULL,NULL,'','BTREE','');"];
     }
 
