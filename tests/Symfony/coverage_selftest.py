@@ -359,6 +359,7 @@ def main():
         'src/Inventory/Infrastructure/Legacy/DeviceBulkAssignmentWriter.php',
         'src/Inventory/Infrastructure/Legacy/DeviceCollectorTransfer.php',
         'src/Inventory/Infrastructure/Legacy/DeviceCollectorCleanup.php',
+        'src/Inventory/Infrastructure/Legacy/ConfirmedRows.php',
         'src/Inventory/Infrastructure/Legacy/PollerCacheBufferWrite.php',
         'src/Platform/Infrastructure/Legacy/NativeReferenceWriteTransactionRunner.php',
         'src/Inventory/Infrastructure/Symfony/Form/DeviceBulkAssignmentType.php',

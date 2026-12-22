@@ -273,24 +273,6 @@ final class QueuedCollectorPurge
      */
     private function rows(PDO $connection, string $sql, array $parameters): array
     {
-        $query = $this->execute($connection, $sql, $parameters);
-        $fetched = $query->fetchAll(PDO::FETCH_ASSOC);
-        if ($query->errorCode() !== '00000' || !$this->closeConfirmed($query)) {
-            throw new RuntimeException('Collector command read unavailable');
-        }
-        $rows = [];
-        foreach ($fetched as $row) {
-            if (!is_array($row)) {
-                throw new RuntimeException('Collector command read unavailable');
-            }
-            /** @var array<string, mixed> $row */
-            $rows[] = $row;
-        }
-        return $rows;
-    }
-
-    private function closeConfirmed(PDOStatement $query): bool
-    {
-        return $query->closeCursor() && $query->errorCode() === '00000';
+        return ConfirmedRows::of($this->execute($connection, $sql, $parameters), 'Collector command read unavailable');
     }
 }

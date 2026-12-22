@@ -196,6 +196,7 @@ final class DeviceRouteCoverageRegistration
         'src/Inventory/Infrastructure/Legacy/LegacySiteCreator.php',
         'src/Inventory/Infrastructure/Legacy/LegacySiteEditor.php',
         'src/Inventory/Infrastructure/Legacy/LegacySiteLifecycle.php',
+        'src/Inventory/Infrastructure/Legacy/ConfirmedRows.php',
         'src/Inventory/Infrastructure/Legacy/PollerCacheBufferWrite.php',
         'src/Inventory/Infrastructure/Legacy/QueuedCollectorPurge.php',
         'src/Inventory/Infrastructure/Legacy/SiteRecord.php',

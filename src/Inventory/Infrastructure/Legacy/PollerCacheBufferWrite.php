@@ -256,24 +256,6 @@ final class PollerCacheBufferWrite
      */
     private function rows(PDO $database, string $sql, array $parameters): array
     {
-        $query = $this->execute($database, $sql, $parameters);
-        $fetched = $query->fetchAll(PDO::FETCH_ASSOC);
-        if ($query->errorCode() !== '00000' || !$this->closeConfirmed($query)) {
-            throw new RuntimeException('Polling cache database read could not be confirmed.');
-        }
-        $rows = [];
-        foreach ($fetched as $row) {
-            if (!is_array($row)) {
-                throw new RuntimeException('Polling cache database read could not be confirmed.');
-            }
-            /** @var array<string, mixed> $row */
-            $rows[] = $row;
-        }
-        return $rows;
-    }
-
-    private function closeConfirmed(PDOStatement $query): bool
-    {
-        return $query->closeCursor() && $query->errorCode() === '00000';
+        return ConfirmedRows::of($this->execute($database, $sql, $parameters), 'Polling cache database read could not be confirmed.');
     }
 }
