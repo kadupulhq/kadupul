@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "已配置的工作进程运行时未能确认有界比较。"
 "The inherited worker secret could not be confirmed against the web secret.": "继承的工作进程密钥无法与 Web 密钥核对确认。"
 "PHP runtime comparison": "PHP 运行时比较"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "两个运行时都必须支持 PHP 8.4；补丁版本不同时需要审核。"
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "两个运行时都必须支持 PHP 8.4.1；补丁版本不同时需要审核。"
 "Required extension comparison": "所需扩展比较"
 "Required extension availability is checked; differing versions require review.": "已检查所需扩展的可用性；版本不同时需要审核。"
 "Process identity comparison": "进程身份比较"

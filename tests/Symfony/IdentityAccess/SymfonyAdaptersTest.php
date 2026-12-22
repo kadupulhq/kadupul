@@ -217,9 +217,9 @@ final class SymfonyAdaptersTest extends TestCase
         $this->assertSame(VoterInterface::ACCESS_GRANTED, $realmVoter->vote($token, null, [AuthRealm::Graphs->securityAttribute()]));
         $this->assertSame(VoterInterface::ACCESS_ABSTAIN, $realmVoter->vote($token, null, ['UNRELATED_ATTRIBUTE']));
 
-        $resourceAccess = $this->createStub(ResourceAccess::class);
-        $resourceAccess->method('canManageTree')->with(7, 7)->willReturn(true);
-        $resourceAccess->method('canManageReport')->with(7, 99)->willReturn(false);
+        $resourceAccess = $this->createMock(ResourceAccess::class);
+        $resourceAccess->expects($this->atLeastOnce())->method('canManageTree')->with(7, 7)->willReturn(true);
+        $resourceAccess->expects($this->atLeastOnce())->method('canManageReport')->with(7, 99)->willReturn(false);
         $resourceAccess->method('canViewGraph')->willReturnCallback(static fn(int $actor, int $graph): bool => $actor === 7 && $graph === 5);
 
         $resourceVoter = new ResourceAccessVoter($resourceAccess);

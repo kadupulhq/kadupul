@@ -94,7 +94,7 @@ local files and unrelated user changes.
 - `1.2.x` is a point-release branch.  Prefer the construct already used around
   the code you are editing over a newer equivalent, and keep a syntax change
   out of a bug fix.  That is a review-noise argument, not a compatibility one.
-- `main` targets PHP 8.4+; use the development runtimes pinned in `mise.toml`.
+- `main` targets PHP 8.4.1+; use the development runtimes pinned in `mise.toml`.
 - Symfony code uses framework services; the wrappers below apply to legacy code.
 
 ## Application idioms

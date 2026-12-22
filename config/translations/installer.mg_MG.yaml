@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Tsy nanamafy fampitahana voafetra ny tontolo fampandehanana ny mpanatanteraka namboarina."
 "The inherited worker secret could not be confirmed against the web secret.": "Tsy voamarina tamin'ny tsiambaratelon'ny tranonkala ny tsiambaratelon'ny mpanatanteraka nolovaina."
 "PHP runtime comparison": "Fampitahana ny tontolo fampandehanana PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Tsy maintsy manohana PHP 8.4 ny tontolo fampandehanana roa; mila jerena ny kinova fanamboarana samy hafa."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Tsy maintsy manohana PHP 8.4.1 ny tontolo fampandehanana roa; mila jerena ny kinova fanamboarana samy hafa."
 "Required extension comparison": "Fampitahana ny fanitarana ilaina"
 "Required extension availability is checked; differing versions require review.": "Voazaha ny fisian'ny fanitarana ilaina; mila jerena ny kinova samy hafa."
 "Process identity comparison": "Fampitahana ny famantarana ny dingana"

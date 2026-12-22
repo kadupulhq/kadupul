@@ -165,7 +165,7 @@ final class InstallerRuntimeComparison
         if (!$consistent) {
             return [$this->check('Shared application secret', false, 'action_required', 'The inherited worker secret could not be confirmed against the web secret.')];
         }
-        $supported = $web['version_id'] >= 80400 && $worker['version_id'] >= 80400;
+        $supported = $web['version_id'] >= 80401 && $worker['version_id'] >= 80401;
         $extensions = !in_array(null, $web['extensions'], true) && !in_array(null, $worker['extensions'], true);
         $sameExtensions = $web['extensions'] === $worker['extensions'];
         $identityKnown = $web['uid'] !== null && $web['gid'] !== null && $worker['uid'] !== null && $worker['gid'] !== null;
@@ -190,7 +190,7 @@ final class InstallerRuntimeComparison
                 'PHP runtime comparison',
                 $supported,
                 !$supported ? 'action_required' : ($web['php'] === $worker['php'] ? 'verified' : 'advisory'),
-                'Both runtimes must support PHP 8.4; differing patch versions require review.',
+                'Both runtimes must support PHP 8.4.1; differing patch versions require review.',
                 $web['php'] . ' / ' . $worker['php']
             ),
             $this->check(

@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Die gekonfigureerde werker-looptyd het nie 'n begrensde vergelyking bevestig nie."
 "The inherited worker secret could not be confirmed against the web secret.": "Die oorgeërfde werkergeheim kon nie teen die webgeheim bevestig word nie."
 "PHP runtime comparison": "PHP-looptydvergelyking"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Beide looptye moet PHP 8.4 ondersteun; verskillende lapweergawes vereis hersiening."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Beide looptye moet PHP 8.4.1 ondersteun; verskillende lapweergawes vereis hersiening."
 "Required extension comparison": "Vereiste uitbreiding-vergelyking"
 "Required extension availability is checked; differing versions require review.": "Vereiste uitbreiding-beskikbaarheid word gekontroleer; verskillende weergawes vereis hersiening."
 "Process identity comparison": "Prosesidentiteit-vergelyking"

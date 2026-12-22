@@ -154,6 +154,28 @@ final class InstallerRuntimeComparisonTest extends TestCase
         $this->assertRedacted($checks);
     }
 
+    /** The oldest supported release is 8.4.1; 8.4.0 is refused on either side. */
+    public function testAPhpReleaseBelowTheFloorIsRefusedForTheWebServiceAndTheWorker(): void
+    {
+        $supported = InstallerRuntimeSnapshot::capture($this->directory);
+        $supported['php'] = '8.4.1';
+        $supported['version_id'] = 80401;
+        $tooOld = array_replace($supported, ['php' => '8.4.0', 'version_id' => 80400]);
+        $nonce = bin2hex(random_bytes(32));
+        $method = new \ReflectionMethod(InstallerRuntimeComparison::class, 'assess');
+        $admitted = fn(array $web, array $worker): bool => $method->invoke(
+            new InstallerRuntimeComparison($this->directory, $this->secret),
+            $web,
+            $worker,
+            InstallerRuntimeSnapshot::proof($worker, $nonce, $this->secret),
+            $nonce,
+        )[0]['ok'];
+
+        self::assertTrue($admitted($supported, $supported));
+        self::assertFalse($admitted($tooOld, $supported));
+        self::assertFalse($admitted($supported, $tooOld));
+    }
+
     public function testIdenticalMissingDirectoriesCannotBecomeVerifiedAccess(): void
     {
         foreach (['log', 'cache/boost'] as $relative) {

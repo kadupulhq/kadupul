@@ -4,12 +4,20 @@
     "description": "Test-runner deps for the CSP nonce migration suite.",
     "type": "project",
     "require-dev": {
-        "pestphp/pest": "^4.7",
-        "nikic/php-parser": "^5.0"
+        "pestphp/pest": "^5.5",
+        "nikic/php-parser": "^5.0",
+        "symfony/console": "7.4.*",
+        "symfony/finder": "7.4.*",
+        "symfony/string": "7.4.*"
+    },
+    "autoload": {
+        "files": [
+            "autoload-application.php"
+        ]
     },
     "config": {
         "platform": {
-            "php": "8.4.0"
+            "php": "8.4.1"
         },
         "allow-plugins": {
             "pestphp/pest-plugin": true

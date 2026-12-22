@@ -16,7 +16,7 @@ require $root . '/tests/Helpers/InstallerStateEvidence.php';
 require $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
 $coverage = null;
 if (($argv[3] ?? '') === 'coverage') {
-    require $root . '/tests/vendor/autoload.php';
+    NativeChildCoverageEvidence::loadLibrary($root);
     $filter = new SebastianBergmann\CodeCoverage\Filter();
     foreach (InstallerStateEvidence::sources() as $source) {
         if (str_starts_with($source, 'lib/') || str_starts_with($source, 'src/Platform/')) {

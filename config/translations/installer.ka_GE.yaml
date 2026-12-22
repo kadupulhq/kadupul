@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "კონფიგურირებულმა შემსრულებლის გარემომ შეზღუდული შედარება ვერ დაადასტურა."
 "The inherited worker secret could not be confirmed against the web secret.": "მემკვიდრეობით მიღებული შემსრულებლის საიდუმლოს ვებ საიდუმლოსთან დადასტურება ვერ მოხერხდა."
 "PHP runtime comparison": "PHP გარემოების შედარება"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "ორივე გარემომ უნდა უჭერდეს მხარს PHP 8.4-ს; განსხვავებული patch ვერსიები გადახედვას საჭიროებს."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "ორივე გარემომ უნდა უჭერდეს მხარს PHP 8.4.1-ს; განსხვავებული patch ვერსიები გადახედვას საჭიროებს."
 "Required extension comparison": "საჭირო გაფართოებების შედარება"
 "Required extension availability is checked; differing versions require review.": "მოწმდება საჭირო გაფართოებების ხელმისაწვდომობა; განსხვავებული ვერსიები გადახედვას საჭიროებს."
 "Process identity comparison": "პროცესის იდენტობის შედარება"

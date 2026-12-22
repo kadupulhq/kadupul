@@ -19,10 +19,6 @@ declare(strict_types=1);
 
 namespace AlertRateSourceDatabaseTest;
 
-$applicationLoader = require dirname(__DIR__, 2) . '/include/vendor/autoload.php';
-$applicationLoader->unregister();
-$applicationLoader->register(false);
-
 require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
 
 use Doctrine\DBAL\Connection;

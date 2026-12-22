@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "கட்டமைக்கப்பட்ட பணியாளர் இயக்க நேரம் வரம்புக்குட்பட்ட ஒப்பீட்டை உறுதிப்படுத்தவில்லை."
 "The inherited worker secret could not be confirmed against the web secret.": "வலை ரகசியத்திற்கு எதிராக மரபுரிமை பணியாளர் ரகசியத்தை உறுதிப்படுத்த முடியவில்லை."
 "PHP runtime comparison": "PHP இயக்க நேர ஒப்பீடு"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "இரு இயக்க நேரங்களும் PHP 8.4-ஐ ஆதரிக்க வேண்டும்; மாறுபடும் திருத்தப் பதிப்புகளுக்கு மதிப்பாய்வு தேவை."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "இரு இயக்க நேரங்களும் PHP 8.4.1-ஐ ஆதரிக்க வேண்டும்; மாறுபடும் திருத்தப் பதிப்புகளுக்கு மதிப்பாய்வு தேவை."
 "Required extension comparison": "தேவையான நீட்டிப்பு ஒப்பீடு"
 "Required extension availability is checked; differing versions require review.": "தேவையான நீட்டிப்பு கிடைக்கும் தன்மை சரிபார்க்கப்பட்டது; மாறுபடும் பதிப்புகளுக்கு மதிப்பாய்வு தேவை."
 "Process identity comparison": "செயல்முறை அடையாள ஒப்பீடு"

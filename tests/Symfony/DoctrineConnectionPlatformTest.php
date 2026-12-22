@@ -15,6 +15,8 @@ use PHPUnit\Framework\TestCase;
 
 final class DoctrineConnectionPlatformTest extends TestCase
 {
+    use RestoresErrorHandlers;
+
     /**
      * Without a configured charset, DoctrineBundle's ConnectionFactory asks
      * the driver for a platform using an empty server version, which DBAL
@@ -23,7 +25,7 @@ final class DoctrineConnectionPlatformTest extends TestCase
     public function testBuildingTheConnectionsDoesNotProbeAnUnknownPlatformVersion(): void
     {
         $messages = [];
-        $previous = set_error_handler(static function (int $level, string $message) use (&$messages): bool {
+        set_error_handler(static function (int $level, string $message) use (&$messages): bool {
             if ($level === E_USER_DEPRECATED) {
                 $messages[] = $message;
 
@@ -43,7 +45,7 @@ final class DoctrineConnectionPlatformTest extends TestCase
             }
         } finally {
             $kernel->shutdown();
-            set_error_handler($previous);
+            restore_error_handler();
         }
         self::assertSame([], array_values(array_filter($messages, static fn(string $m): bool => str_contains($m, 'MySQL < 8'))));
     }

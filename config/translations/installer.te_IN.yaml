@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "కాన్ఫిగర్ చేసిన వర్కర్ రన్‌టైమ్ పరిమిత పోలికను నిర్ధారించలేదు."
 "The inherited worker secret could not be confirmed against the web secret.": "ఈ ప్రైవేట్ సవాలు కోసం వారసత్వ వర్కర్ రహస్యాన్ని వెబ్ రహస్యంతో నిర్ధారించలేకపోయింది."
 "PHP runtime comparison": "PHP రన్‌టైమ్ పోలిక"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "రెండు రన్‌టైమ్‌లు PHP 8.4కు మద్దతు ఇవ్వాలి; వేర్వేరు ప్యాచ్ వెర్షన్‌లకు సమీక్ష అవసరం."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "రెండు రన్\u200Cటైమ్\u200Cలు PHP 8.4.1కు మద్దతు ఇవ్వాలి; వేర్వేరు ప్యాచ్ వెర్షన్\u200Cలకు సమీక్ష అవసరం."
 "Required extension comparison": "అవసరమైన ఎక్స్‌టెన్షన్ పోలిక"
 "Required extension availability is checked; differing versions require review.": "అవసరమైన ఎక్స్‌టెన్షన్ లభ్యత తనిఖీ చేయబడింది; వేర్వేరు వెర్షన్‌లకు సమీక్ష అవసరం."
 "Process identity comparison": "ప్రక్రియ గుర్తింపు పోలిక"

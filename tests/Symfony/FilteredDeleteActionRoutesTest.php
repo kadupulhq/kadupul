@@ -87,7 +87,19 @@ final class FilteredDeleteActionRoutesTest extends TestCase
         yield 'colors' => ['/graphing/colors/actions/delete', 'palette_color_delete', '/graphing/colors', 'One or more selected Colors no longer exist.', 'Colors in use by a graph or graph template cannot be deleted.'];
     }
 
-    #[DataProvider('features')]
+    /** @return array<string, list<mixed>> The path and form of each feature. */
+    public static function featureForms(): array
+    {
+        return array_map(static fn(array $case): array => array_slice($case, 0, 2), iterator_to_array(self::features()));
+    }
+
+    /** @return array<string, list<mixed>> The path, form and list page of each feature. */
+    public static function featureLists(): array
+    {
+        return array_map(static fn(array $case): array => array_slice($case, 0, 3), iterator_to_array(self::features()));
+    }
+
+    #[DataProvider('featureForms')]
     public function testAnonymousAndUnauthorizedRequestsStopBeforeTheStore(string $path, string $form): void
     {
         $this->actor = null;
@@ -134,7 +146,7 @@ final class FilteredDeleteActionRoutesTest extends TestCase
         self::assertSame([], $this->deletes);
     }
 
-    #[DataProvider('features')]
+    #[DataProvider('featureForms')]
     public function testAccessRevokedWhileTheSelectionIsReadIsADenial(string $path, string $form): void
     {
         $gprint = $form === 'gprint_preset_delete';
@@ -147,7 +159,7 @@ final class FilteredDeleteActionRoutesTest extends TestCase
         self::assertSame([], $this->deletes);
     }
 
-    #[DataProvider('features')]
+    #[DataProvider('featureLists')]
     public function testDeletesOnlyFromAPostWithTheTokenSelectionAndRevisions(string $path, string $form, string $list): void
     {
         $uri = $path . '?ids[]=3&rows=10';

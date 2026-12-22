@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "סביבת הריצה המוגדרת של תהליך העבודה לא אישרה השוואה תחומה."
 "The inherited worker secret could not be confirmed against the web secret.": "לא ניתן היה לאמת את הסוד המורש של תהליך העבודה מול סוד האינטרנט."
 "PHP runtime comparison": "השוואת סביבות ריצה של PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "שתי סביבות הריצה חייבות לתמוך ב-PHP 8.4; הבדלים בגרסאות תיקון דורשים בדיקה."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "שתי סביבות הריצה חייבות לתמוך ב-PHP 8.4.1; הבדלים בגרסאות תיקון דורשים בדיקה."
 "Required extension comparison": "השוואת הרחבות נדרשות"
 "Required extension availability is checked; differing versions require review.": "זמינות הרחבות נדרשות נבדקת; גרסאות שונות דורשות בדיקה."
 "Process identity comparison": "השוואת זהות תהליך"

@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "کنفیگر کردہ ورکر رن ٹائم نے محدود موازنے کی تصدیق نہیں کی۔"
 "The inherited worker secret could not be confirmed against the web secret.": "وراثتی ورکر خفیہ کلید کی ویب خفیہ کلید کے مقابلے میں تصدیق نہیں ہو سکی۔"
 "PHP runtime comparison": "PHP رن ٹائم موازنہ"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "دونوں رن ٹائمز کو PHP 8.4 کی معاونت کرنی چاہیے؛ مختلف پیچ ورژنز کا جائزہ درکار ہے۔"
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "دونوں رن ٹائمز کو PHP 8.4.1 کی معاونت کرنی چاہیے؛ مختلف پیچ ورژنز کا جائزہ درکار ہے۔"
 "Required extension comparison": "مطلوبہ ایکسٹینشن کا موازنہ"
 "Required extension availability is checked; differing versions require review.": "مطلوبہ ایکسٹینشن کی دستیابی چیک کی گئی ہے؛ مختلف ورژنز کا جائزہ درکار ہے۔"
 "Process identity comparison": "عمل کی شناخت کا موازنہ"

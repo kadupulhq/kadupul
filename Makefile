@@ -23,9 +23,9 @@ test: test-characterization ## Run the behavioral suite
 # from tests/composer.json; see tests/README.md for all runner boundaries.
 
 .PHONY: test-symfony test-legacy test-database test-unit-coverage test-javascript test-themes test-runner-contracts
-test-symfony: ## Run the Symfony suite with application PHPUnit 10
+test-symfony: ## Run the Symfony suite with application PHPUnit 13
 	./tests/bin/run symfony
-test-legacy: ## Run the explicit legacy regression suites with Pest 4
+test-legacy: ## Run the explicit legacy regression suites with Pest 5
 	./tests/bin/run legacy
 test-database: ## Run database contracts against a prepared disposable database
 	./tests/bin/run database

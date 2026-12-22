@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "已設定的背景工作執行環境未確認有限範圍的比較結果。"
 "The inherited worker secret could not be confirmed against the web secret.": "無法針對網頁密鑰確認繼承的背景工作程序密鑰。"
 "PHP runtime comparison": "PHP 執行環境比較"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "兩個執行環境都必須支援 PHP 8.4；不同的修訂版本需要進行檢視確認。"
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "兩個執行環境都必須支援 PHP 8.4.1；不同的修訂版本需要進行檢視確認。"
 "Required extension comparison": "必要擴充套件比較"
 "Required extension availability is checked; differing versions require review.": "已檢查必要擴充套件的可用性；不同的版本需要進行檢視確認。"
 "Process identity comparison": "程序身分比較"

@@ -26,8 +26,11 @@ test('native admission preserves complete final coverage and strict evidence', f
     $exit = proc_close($process);
     expect($stderr)->toBe('')->and($exit)->toBe(0)->and($stdout)->toBeString();
     $result = json_decode($stdout, true, 512, JSON_THROW_ON_ERROR);
+    $lock = json_decode((string) file_get_contents($root . ($vendor === 'tests' ? '/tests' : '') . '/composer.lock'), true, 512, JSON_THROW_ON_ERROR);
+    $locked = array_column([...$lock['packages'], ...$lock['packages-dev']], 'version', 'name')['phpunit/php-code-coverage'];
     expect($result['driver'])->toBe(extension_loaded('pcov') || extension_loaded('xdebug') ? 'native' : 'recorded-library-data')
-        ->and($result['version'])->toStartWith($vendor === 'tests' ? '12.' : '10.')
+        ->and($result['stack']['stack'])->toBe($vendor === 'tests' ? 'tests' : 'application')
+        ->and($result['stack']['version'])->toBe($locked . '.0')->toStartWith('14.')
         ->and($result['parity'])->toBeTrue()
         ->and($result['rawFiles'])->toBe(1)
         ->and($result['finalFiles'])->toBe(3)
@@ -37,8 +40,8 @@ test('native admission preserves complete final coverage and strict evidence', f
         ->and($result['restored'])->toBeTrue()
         ->and($result['filteredRejected'])->toBeTrue();
 })->with([
-    'Pest coverage 12 with uncovered sources' => ['tests', 'included'],
-    'Pest coverage 12 without child expansion' => ['tests', 'excluded'],
-    'application coverage 10 with uncovered sources' => ['include', 'included'],
-    'application coverage 10 without child expansion' => ['include', 'excluded'],
+    'tests library with uncovered sources' => ['tests', 'included'],
+    'tests library without child expansion' => ['tests', 'excluded'],
+    'application library with uncovered sources' => ['include', 'included'],
+    'application library without child expansion' => ['include', 'excluded'],
 ]);

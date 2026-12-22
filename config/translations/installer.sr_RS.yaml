@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Подешено радно окружење радника није потврдило ограничено поређење."
 "The inherited worker secret could not be confirmed against the web secret.": "Наслеђена тајна радника није могла бити потврђена у односу на веб тајну."
 "PHP runtime comparison": "Поређење PHP окружења"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Оба окружења морају подржавати PHP 8.4; различите верзије закрпа захтевају преглед."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Оба окружења морају подржавати PHP 8.4.1; различите верзије закрпа захтевају преглед."
 "Required extension comparison": "Поређење потребних проширења"
 "Required extension availability is checked; differing versions require review.": "Проверава се доступност потребних проширења; различите верзије захтевају преглед."
 "Process identity comparison": "Поређење идентитета процеса"

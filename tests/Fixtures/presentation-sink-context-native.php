@@ -11,7 +11,7 @@ $case = json_decode($input, true, 512, JSON_THROW_ON_ERROR);
 require_once $root . '/tests/Helpers/PresentationSinkContextEvidence.php';
 require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
 if (getenv('PRESENTATION_SINK_CONTEXT_COVERAGE') === '1') {
-    $testLoader = require $root . '/tests/vendor/autoload.php';
+    $testLoader = NativeChildCoverageEvidence::loadLibrary($root);
     $filter = new SebastianBergmann\CodeCoverage\Filter();
     foreach (['lib/html.php','lib/html_utility.php','lib/html_validate.php','lib/database.php','lib/auth.php','lib/html_form.php'] as $source) $filter->includeFile($root . '/' . $source);
     $coverage = new SebastianBergmann\CodeCoverage\CodeCoverage((new SebastianBergmann\CodeCoverage\Driver\Selector())->forLineCoverage($filter), $filter);

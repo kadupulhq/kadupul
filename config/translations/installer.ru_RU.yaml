@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Настроенная среда выполнения обработчика не подтвердила ограниченное сравнение."
 "The inherited worker secret could not be confirmed against the web secret.": "Не удалось подтвердить соответствие унаследованного секрета обработчика веб-секрету."
 "PHP runtime comparison": "Сравнение сред выполнения PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Обе среды выполнения должны поддерживать PHP 8.4; различия в номерах патчей требуют проверки."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Обе среды выполнения должны поддерживать PHP 8.4.1; различия в номерах патчей требуют проверки."
 "Required extension comparison": "Сравнение обязательных расширений"
 "Required extension availability is checked; differing versions require review.": "Проверяется наличие обязательных расширений; различия в версиях требуют проверки."
 "Process identity comparison": "Сравнение идентификаторов процессов"

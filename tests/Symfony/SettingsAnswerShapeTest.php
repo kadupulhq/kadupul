@@ -12,6 +12,7 @@ namespace Kadupul\Tests;
 use Kadupul\Platform\Domain\Settings\SettingsField;
 use Kadupul\Platform\Domain\Settings\SettingsPage;
 use Kadupul\Platform\Domain\Settings\SettingsSaveResult;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -56,10 +57,8 @@ final class SettingsAnswerShapeTest extends TestCase
         yield 'secret carrying a value' => [array_replace($row, ['secret' => true, 'value' => 'typed', 'stored' => ''])];
     }
 
-    /**
-     * @dataProvider malformedFields
-     * @param array<string, mixed> $row
-     */
+    /** @param array<string, mixed> $row */
+    #[DataProvider('malformedFields')]
     public function testAMalformedFieldIsRefused(array $row): void
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -77,10 +76,8 @@ final class SettingsAnswerShapeTest extends TestCase
         yield 'tab label that is not text' => [array_replace($page, ['tabs' => ['general' => 5]])];
     }
 
-    /**
-     * @dataProvider malformedPages
-     * @param array<string, mixed> $page
-     */
+    /** @param array<string, mixed> $page */
+    #[DataProvider('malformedPages')]
     public function testAMalformedPageIsRefused(array $page): void
     {
         self::assertNotNull(SettingsPage::fromArray(self::page()));
@@ -99,7 +96,7 @@ final class SettingsAnswerShapeTest extends TestCase
         yield 'invalid name outside the grammar' => [array_replace($result, ['invalid' => ['a b']])];
     }
 
-    /** @dataProvider malformedResults */
+    #[DataProvider('malformedResults')]
     public function testAMalformedSaveResultIsRefused(mixed $result): void
     {
         $this->expectException(\InvalidArgumentException::class);
