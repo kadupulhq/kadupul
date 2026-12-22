@@ -49,7 +49,7 @@ final class ConsoleHomeContentTest extends TestCase
 
         return [
             'no navigation parts' => [['chrome' => []], 'Invalid console navigation output.'],
-            'a navigation part that is not markup' => [['chrome' => ['menu' => null] + $chrome], 'Invalid console navigation output.'],
+            'a navigation part that is not markup' => [['chrome' => array_replace($chrome, ['menu' => null])], 'Invalid console navigation output.'],
             'an extension fragment that is missing' => [['chrome' => $chrome, 'head' => '', 'before' => '', 'after' => ''], 'Invalid console extension output.'],
         ];
     }
