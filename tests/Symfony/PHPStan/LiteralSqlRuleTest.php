@@ -16,8 +16,9 @@ use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * PHPStan's archive declares its own copy of PhpParser. In one process,
- * TranslationExtractionTest after this test declared an interface twice.
+ * PHPStan's archive declares its own copy of PhpParser. When Pest runs
+ * TranslationExtractionTest after this test in one process, PHP stops because
+ * an interface is declared twice.
  *
  * @extends RuleTestCase<LiteralSqlRule>
  */
