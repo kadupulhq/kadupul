@@ -77,10 +77,7 @@ final class DeviceRemovalDependencies
             if ($query === false) {
                 throw new \RuntimeException('Dependency scope unavailable');
             }
-            foreach ($query->fetchAll(\PDO::FETCH_ASSOC) as $row) {
-                if (!is_array($row)) {
-                    throw new \RuntimeException('Dependency scope unavailable');
-                }
+            foreach (ConfirmedRows::confirm($query->fetchAll(\PDO::FETCH_ASSOC), 'Dependency scope unavailable') as $row) {
                 $localGraphId = is_scalar($row['local_graph_id'] ?? null) ? (int) $row['local_graph_id'] : 0;
                 $localDataId = is_scalar($row['local_data_id'] ?? null) ? (int) $row['local_data_id'] : 0;
                 if (!in_array($localGraphId, $graphIds, true)

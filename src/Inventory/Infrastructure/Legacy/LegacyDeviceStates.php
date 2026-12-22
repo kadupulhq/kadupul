@@ -65,11 +65,7 @@ final readonly class LegacyDeviceStates implements DeviceStates, \Kadupul\Invent
             throw new DevicesNotFound();
         }
         $states = [];
-        foreach ($rows as $row) {
-            if (!is_array($row)) {
-                throw new DevicesNotFound();
-            }
-            /** @var array<string, mixed> $row */
+        foreach (ConfirmedRows::confirm($rows, 'Device read could not be confirmed.') as $row) {
             $states[] = self::state($row);
         }
         return $states;

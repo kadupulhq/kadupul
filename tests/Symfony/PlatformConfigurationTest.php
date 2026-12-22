@@ -107,7 +107,7 @@ final class PlatformConfigurationTest extends TestCase
 
     public function testValuesTheObjectCannotHoldAreRefused(): void
     {
-        foreach ([[0, '/'], [1, ['/']]] as [$pollerId, $urlPath]) {
+        foreach ([[0, '/'], [['1'], '/'], [new \stdClass(), '/'], [1, ['/']]] as [$pollerId, $urlPath]) {
             try {
                 PlatformConfiguration::fromBootstrap('/srv/kadupul/include', $pollerId, $urlPath, 'Linux');
                 self::fail('Accepted poller ' . var_export($pollerId, true) . ' and url path ' . var_export($urlPath, true));

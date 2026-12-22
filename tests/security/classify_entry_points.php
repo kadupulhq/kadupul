@@ -119,7 +119,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'install/background.php' => 'e5f6566d90a88eae13d0fa05c7d818a876f968bb75a37083f570d86642bbf237',
     'install/installer-bootstrap.php' => '1dc2ba4f219239ebf06e6f1da1d0423ef1203314244cec3a27b21a013b596793',
     'include/auth.php' => 'f741e672a88463b8869e07c0638ef81ecf7d87b25172568ceeeb06e7b76e9697', // gitleaks:allow
-    'lib/auth.php' => '579b7e0b5a8114cb11d49ba508d667d9f91cdb79c8f58530937d9400ce0e0044', // gitleaks:allow
+    'lib/auth.php' => 'e63b738542ecbffafd5e1997edbc8bc04a65483adf1107f01bc3486042fb97c1', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => '86ca5ffef79deb6c0e9c5fb46c917f77e6b90f2bddbe4440238e158b60ec6d61', // gitleaks:allow
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd', // gitleaks:allow
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f', // gitleaks:allow
@@ -300,7 +300,7 @@ const ABOUT_ACCESS_ADAPTER = 'Kadupul\IdentityAccess\Infrastructure\Legacy\Legac
 // service binding. A changed helper or binding must be reviewed again.
 const ABOUT_AUTHENTICATION_SOURCES = [
     'lib/session_metadata.php' => '5f6dbc41496610da1404620d84494c3833485be60ab4ec90091540d29230c5e3',
-    'lib/auth.php' => '579b7e0b5a8114cb11d49ba508d667d9f91cdb79c8f58530937d9400ce0e0044', // gitleaks:allow
+    'lib/auth.php' => 'e63b738542ecbffafd5e1997edbc8bc04a65483adf1107f01bc3486042fb97c1', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => '86ca5ffef79deb6c0e9c5fb46c917f77e6b90f2bddbe4440238e158b60ec6d61', // gitleaks:allow
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd', // gitleaks:allow
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f', // gitleaks:allow
@@ -315,12 +315,12 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
     'src/IdentityAccess/Infrastructure/Legacy/NativeSessionRevocation.php' => 'f2fdce34944fc5cd44f4f181b6fefdf2140d71d73a0d45306c2c9646e4375348',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAboutAccess.php' => 'b405b4eabee2e7caf495e64710711eb152a2b6b4cffb60821f1fdd7fe17096c8', // gitleaks:allow
-    'src/IdentityAccess/Infrastructure/Legacy/LegacyBrowserAuthentication.php' => '804ef24bd34bffa81e6386ad7857bd110346c7b268242cca8c8cb05172fe6e92', // gitleaks:allow
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyBrowserAuthentication.php' => '8f08a8872756f25a5664bec778c9e82cb0b8e55b2b0b5992c0e28da8ea13b46e', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Legacy/BrowserAuthenticationSql.php' => '4ea5051e7f3c5a3811fc5a451cf29caa5cb448c74bdfcfbd3fb7544076d89146', // gitleaks:allow
-    'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php' => 'f1bf04516ddd66c0918555bfc640c97613a99514027d72633005371d81581c57',
+    'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php' => '9905a9a03b6a7cd22f88e9d364f8c582f228d4ec2d5556b2d75eb9257c3b3e4c',
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationFileSessionHandler.php' => '941e8b6a6673a9a6956a1c6bf15397428f66a515c6b12fe812a31b1419b33a2a',
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
-    'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => 'e1e66504c4b48afeea4ce6895b5c0915eaa62fe5d962cfa44f8214955d01239a',
+    'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '68d087bfe3d29423b4c9bfb529d545fe3375d21fdc986d4b7e35f8ab762a1aa9',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
     'config/services.yaml' => 'c5c378dc0e75c7b690c2a06200a0a965e2ec0d329be1d2d5717955d615df595c',
 ];
@@ -2466,7 +2466,7 @@ const LOGOUT_PRESENTATION_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php' => '0d7782b359b446f8c03ec2b7c02d07d482c3fdccf49428c10b460380815bb60d',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php' => '682f08fe072fb22a422919a8805f54618574506d7e18e3dff396b44562e2e91f',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenManagerConfiguration.php' => '494cc5926eff7d2a0ce2da8af7e1f3082be1f58bfe1e4e65108e9ce8490f4cac',
-    'lib/auth.php' => '579b7e0b5a8114cb11d49ba508d667d9f91cdb79c8f58530937d9400ce0e0044', // gitleaks:allow
+    'lib/auth.php' => 'e63b738542ecbffafd5e1997edbc8bc04a65483adf1107f01bc3486042fb97c1', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => '86ca5ffef79deb6c0e9c5fb46c917f77e6b90f2bddbe4440238e158b60ec6d61', // gitleaks:allow
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd', // gitleaks:allow
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f', // gitleaks:allow
@@ -2657,8 +2657,8 @@ const VOTER_ROUTE_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Controller/TemplateExportController.php' => '51a06000fbfd7677e50e9cefff0e9ea5fc34f6bb5c930cd04f76f71c4e71837f',
     'src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php' => '2ac1e93ccdd3f738718bf4342985ce720060c24bb23282838a1958f49b4d3275',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyTemplateExchangeController.php' => '664cdfd91e50ae6cbdbd700bb910a51fc5c0dc8396cd64ecd7ad0568db3bcc86',
-    'src/IdentityAccess/Infrastructure/Symfony/Controller/AccountProfileController.php' => '2fec5981b48c5db6dafd462083bf7e4e29b32b987959e7e32e79c0e20ac1c2ea',
-    'src/IdentityAccess/Infrastructure/Symfony/Controller/LegacyAccountProfileController.php' => 'c048b07563494cd0e51366dcbb1f6f5f8cce42d896155febd7032de203b130af',
+    'src/IdentityAccess/Infrastructure/Symfony/Controller/AccountProfileController.php' => 'e0831ad0525feaaf92f1ec0febdecadba68ef3a7d0de56164939f46c344af28c',
+    'src/IdentityAccess/Infrastructure/Symfony/Controller/LegacyAccountProfileController.php' => '18b9c5cdfe51e799bc84bd12b31d13a03c4ae1dd523d8c10055e3b2a5a097722',
 ];
 
 function voter_routes_reviewed(string $root): bool

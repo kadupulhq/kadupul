@@ -83,10 +83,7 @@ final class DeviceCollectorReplication
                     throw new \RuntimeException('Collector replication verification failed');
                 }
                 $rows = [];
-                foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
-                    if (!is_array($row)) {
-                        throw new \RuntimeException('Collector replication verification failed');
-                    }
+                foreach (ConfirmedRows::confirm($query->fetchAll(PDO::FETCH_ASSOC), 'Collector replication verification failed') as $row) {
                     // Pollers own these observations; they can change immediately
                     // after replication without changing device configuration.
                     $volatile = match ($table) {
@@ -199,14 +196,7 @@ final class DeviceCollectorReplication
             if ($query === false || !$query->execute([$snapshot->device->id])) {
                 throw new \RuntimeException('Collector placement scope unavailable');
             }
-            $placementRows = [];
-            foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $placementRow) {
-                if (!is_array($placementRow)) {
-                    throw new \RuntimeException('Collector placement scope unavailable');
-                }
-                $placementRows[] = $placementRow;
-            }
-            $placements[$key] = $placementRows;
+            $placements[$key] = ConfirmedRows::confirm($query->fetchAll(PDO::FETCH_ASSOC), 'Collector placement scope unavailable');
             if ($query->errorCode() !== '00000') {
                 throw new \RuntimeException('Collector placement scope unavailable');
             }
@@ -413,10 +403,7 @@ final class DeviceCollectorReplication
     private static function inputFieldPairs(array $rows): array
     {
         $pairs = [];
-        foreach ($rows as $row) {
-            if (!is_array($row)) {
-                throw new \RuntimeException('Collector input field scope unavailable');
-            }
+        foreach (ConfirmedRows::confirm($rows, 'Collector input field scope unavailable') as $row) {
             $pairs[] = [
                 'data_template_data_id' => is_scalar($row['data_template_data_id'] ?? null) ? (int) $row['data_template_data_id'] : 0,
                 'data_input_field_id' => is_scalar($row['data_input_field_id'] ?? null) ? (int) $row['data_input_field_id'] : 0,

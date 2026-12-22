@@ -62,11 +62,9 @@ final readonly class LegacyDeviceMaintenance implements DeviceMaintenance
             throw new \RuntimeException('Device maintenance outcome is unknown.');
         }
         try {
-            $result = json_decode($match[1], true, 16, JSON_THROW_ON_ERROR);
+            // The pattern admits only braces, so what decodes is an object.
+            $result = (array) json_decode($match[1], true, 16, JSON_THROW_ON_ERROR);
         } catch (\JsonException) {
-            throw new \RuntimeException('Device maintenance outcome is unknown.');
-        }
-        if (!is_array($result)) {
             throw new \RuntimeException('Device maintenance outcome is unknown.');
         }
         $status = $result['status'] ?? '';

@@ -94,6 +94,17 @@ final class PaletteColorTest extends TestCase
         }
     }
 
+    public function testMoreColorsThanOneImportMayHoldAreRefused(): void
+    {
+        $csv = "name,hex\n";
+        for ($color = 0; $color <= 5000; ++$color) {
+            $csv .= sprintf("c,%06X\n", $color);
+        }
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('CSV may contain at most 5000 colors.');
+        PaletteCsv::parse($csv);
+    }
+
     #[DataProvider('invalidCsv')]
     public function testInvalidCsvFailsBeforeWriting(string $csv): void
     {
@@ -291,5 +302,37 @@ final class PaletteColorTest extends TestCase
         self::assertSame(1, $page->presets[0]->graphs);
         self::assertSame(1, $page->presets[0]->templates);
         self::assertCount(2, $this->store->export(PaletteColorFilters::fromQuery(['named' => 'false', 'rows' => '1'], 25)));
+    }
+
+
+    public function testImportRefusesABlankLineRatherThanSkippingIt(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('CSV contains an invalid row.');
+        PaletteCsv::parse("name,hex\n\nred,FF0000\n");
+    }
+
+
+    /** @return array<string, array{string}> */
+    public static function unusablePreferences(): array
+    {
+        return ['a flag stored as a boolean' => ['{"named":true}'], 'a list where text belongs' => ['{"rows":["25"]}']];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('unusablePreferences')]
+    public function testStoredFiltersHoldingAnythingButTextAndNumbersAreIgnored(string $json): void
+    {
+        $this->db->exec('CREATE TABLE settings_user(user_id INT, name TEXT, value TEXT)');
+        $this->db->prepare("INSERT INTO settings_user VALUES (0, 'palette_colors_filters', ?)")->execute(['{"rows":25,"named":"true"}']);
+        $connection = $this->createMock(DatabaseConnection::class);
+        $connection->method('get')->willReturn($this->db);
+        $access = $this->createMock(PaletteColorAccess::class);
+        $access->method('authorize')->willReturn(new \Kadupul\IdentityAccess\Contract\Actor(0, 'operator'));
+        $preferences = new \Kadupul\Graphing\Infrastructure\Legacy\LegacyPaletteColorPreferences($access, $connection, $this->createMock(LegacyConfiguration::class));
+        self::assertSame(['rows' => '25', 'named' => 'true'], $preferences->load());
+
+        $this->db->prepare('UPDATE settings_user SET value = ?')->execute([$json]);
+
+        self::assertNull($preferences->load());
     }
 }

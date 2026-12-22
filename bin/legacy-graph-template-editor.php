@@ -506,12 +506,8 @@ function graphTemplateWorkerSaveItem(PDO $db, int $templateId, int $itemId, Grap
     if ($itemId > 0) {
         $prevStmt = $db->prepare('SELECT sequence, task_item_id FROM graph_templates_item WHERE id = ? AND graph_template_id = ? AND local_graph_id = 0 FOR UPDATE');
         $prevStmt->execute([$itemId, $templateId]);
-        $prev = $prevStmt->fetch(PDO::FETCH_ASSOC);
-        if (!is_array($prev)) {
-            throw new GraphTemplateNotFound('Graph Template item not found.');
-        }
-        $sequence = (int) $prev['sequence'];
-        $origTaskItemId = (int) $prev['task_item_id'];
+        // The caller found the item among those it locked.
+        [$sequence, $origTaskItemId] = array_map('intval', $prevStmt->fetch(PDO::FETCH_NUM));
     }
 
     $legendItems = graph_item_editor_legend_items((string) $types[$edit->graphTypeId], true);
@@ -525,7 +521,7 @@ function graphTemplateWorkerSaveItem(PDO $db, int $templateId, int $itemId, Grap
         $taskItemChanged = $currentRowId === 0 || $origTaskItemId !== $edit->taskItemId;
         $resolvedType = isset($legendOverride['graph_type_id']) ? (int) $legendOverride['graph_type_id'] : $edit->graphTypeId;
         $resolvedColor = isset($legendOverride['color_id']) ? (int) $legendOverride['color_id'] : $edit->colorId;
-        $resolvedAlpha = isset($legendOverride['alpha']) ? (string) $legendOverride['alpha'] : ($edit->alpha !== '' ? $edit->alpha : 'FF');
+        $resolvedAlpha = $edit->alpha !== '' ? $edit->alpha : 'FF';
         $resolvedCf = isset($legendOverride['consolidation_function_id']) ? (int) $legendOverride['consolidation_function_id'] : $edit->consolidationFunctionId;
         $resolvedTextFormat = isset($legendOverride['text_format']) ? (string) $legendOverride['text_format'] : $edit->textFormat;
         $resolvedHardReturn = isset($legendOverride['hard_return']) ? $legendOverride['hard_return'] === 'on' : $edit->hardReturn;
@@ -610,7 +606,8 @@ function graphTemplateWorkerSaveItem(PDO $db, int $templateId, int $itemId, Grap
                 }
             }
         } elseif ($taskItemChanged && $currentRowId > 0) {
-            $delDefs = $db->prepare('DELETE FROM graph_template_input_defs WHERE graph_template_item_id = ?');
+            // Without a data source the item leaves the input that chose it, and stays in every other input.
+            $delDefs = $db->prepare("DELETE gtid FROM graph_template_input_defs AS gtid INNER JOIN graph_template_input AS gtin ON gtin.id = gtid.graph_template_input_id WHERE gtid.graph_template_item_id = ? AND gtin.column_name = 'task_item_id'");
             $delDefs->execute([$savedId]);
         }
 

@@ -79,13 +79,10 @@ final class DeviceMaintenanceExecutor
                     $query = $db->prepare('SELECT local_data_id, poller_id, action, hostname, snmp_version, snmp_community, snmp_port, snmp_timeout, snmp_username, snmp_password, snmp_auth_protocol, snmp_priv_passphrase, snmp_priv_protocol, snmp_context, snmp_engine_id, rrd_name FROM poller_item WHERE host_id = ? ORDER BY local_data_id, rrd_name');
                     $query->execute([$id]);
                     $rows = [];
-                    foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
-                        if (!is_array($row)) {
-                            throw new \RuntimeException('Collector polling cache could not be confirmed');
-                        }
+                    foreach (ConfirmedRows::confirm($query->fetchAll(PDO::FETCH_ASSOC), 'Collector polling cache could not be confirmed') as $row) {
                         $normalized = [];
                         foreach ($row as $column => $value) {
-                            $normalized[(string) $column] = $value === null ? null : (is_scalar($value) ? (string) $value : throw new \RuntimeException('Collector polling cache could not be confirmed'));
+                            $normalized[$column] = $value === null ? null : (is_scalar($value) ? (string) $value : throw new \RuntimeException('Collector polling cache could not be confirmed'));
                         }
                         $rows[] = $normalized;
                     }

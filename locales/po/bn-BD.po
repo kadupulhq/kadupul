@@ -242,19 +242,19 @@ msgid "Tree View"
 msgstr "ট্রি ভিউ"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d মিনিট"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d সেকেন্ড"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 msgid "1 Minute"
 msgstr "1 মিনিট"
 
@@ -284,7 +284,6 @@ msgid "Delete all Graphs referencing the selected Data Sources."
 msgstr ""
 
 #: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/api_data_source.php
 msgid "External"
 msgstr "বাহ্যিক"
 
@@ -294,15 +293,15 @@ msgstr ""
 
 #: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
 #: bin/legacy-graph-create.php bin/legacy-graph-editor.php
-#: bin/legacy-graph-template-editor.php bin/worker-identity.php
-#: include/global_arrays.php include/global_form.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php
 msgid "None"
 msgstr "কোনোটিই নয়"
 
-#: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/html_utility.php
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
 msgid "Not Selected"
 msgstr "নির্বাচিত নয়"
 
@@ -361,6 +360,10 @@ msgstr ""
 msgid "Any"
 msgstr "যেকোনো"
 
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "ক্ষতিগ্রস্ত গ্রাফ"
+
 #: bin/legacy-graph-editor.php include/global_arrays.php
 #: include/global_form.php
 msgid "Data Query"
@@ -395,6 +398,10 @@ msgstr "গ্রাফ টেমপ্লেট"
 #: bin/legacy-graph-editor.php
 msgid "Leave referenced Data Sources untouched."
 msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "পাওয়া যায়নি"
 
 #: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
 #: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
@@ -8158,10 +8165,6 @@ msgstr "কোনো মিলে যাওয়া ডিভাইস নে�
 msgid "No Tree Creation Criteria"
 msgstr "কোনো ট্রি তৈরির মানদণ্ড নেই"
 
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "পাওয়া যায়নি"
-
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "সচল নয়"
@@ -9266,46 +9269,12 @@ msgid "Line Width"
 msgstr "লাইনের প্রস্থ"
 
 #: lib/graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "একটি গ্রাফ আইটেম ইনপুটে অবৈধ মান রয়েছে।"
-
-#: lib/graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "অ্যাগ্রিগেট গ্রাফ তৈরি নিশ্চিত করা যায়নি। পুনরায় চেষ্টা করার আগে গ্রাফ সেটিংস পর্যালোচনা করুন।"
-
-#: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "অ্যাগ্রিগেটকৃত ডিভাইস"
 
 #: lib/graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "তৈরিকৃত গ্রাফ: %s"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "ক্ষতিগ্রস্ত গ্রাফ"
-
-#: lib/graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "ত্রুটি: কোনো ডেটা সোর্স যুক্ত নেই। টেমপ্লেট পরীক্ষা করুন"
-
-#: lib/graphs.php
-msgid "Graph access denied"
-msgstr "গ্রাফ অ্যাক্সেস প্রত্যাখ্যাত"
-
-#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "প্রযোজ্য নয়"
-
-#: lib/graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "ট্রি-তে রাখুন (%s)"
-
-#: lib/graphs.php
-msgid "The selected Tree is not available."
-msgstr "নির্বাচিত ট্রি-টি উপলব্ধ নয়।"
 
 #: lib/html.php
 msgid "#"
@@ -9960,10 +9929,6 @@ msgstr "শুরুর তারিখ নির্বাচক"
 #: lib/html_graph.php lib/html_tree.php
 msgid "Stop"
 msgstr "থামান"
-
-#: lib/html_graph.php
-msgid "The requested device is not available."
-msgstr "অনুরোধকৃত ডিভাইসটি উপলব্ধ নয়।"
 
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "To"
@@ -12638,6 +12603,10 @@ msgstr "অপসারিত গ্রাফ টেমপ্লেট থেক
 #, php-format
 msgid "Created: %s"
 msgstr "তৈরিকৃত: %s"
+
+#: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "ত্রুটি: কোনো ডেটা সোর্স যুক্ত নেই। টেমপ্লেট পরীক্ষা করুন"
 
 #: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"

@@ -63,7 +63,6 @@ final readonly class LegacyDeviceCatalog implements DeviceCatalog
                     'recovering' => 2,
                     'up' => 3,
                     'error' => 4,
-                    default => throw new \InvalidArgumentException('Invalid device list filters.'),
                 };
             }
         }
@@ -85,7 +84,6 @@ final readonly class LegacyDeviceCatalog implements DeviceCatalog
         $column = match ($criteria->order->field) {
             'name' => 'h.description',
             'hostname' => 'h.hostname',
-            default => throw new \InvalidArgumentException('Invalid device list order.'),
         };
         $direction = $criteria->order->direction === 'desc' ? 'DESC' : 'ASC';
         $query = $db->prepare("SELECT DISTINCT h.id, h.description, h.hostname, h.disabled, h.status, h.location, h.external_id

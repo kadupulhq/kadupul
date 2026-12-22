@@ -58,7 +58,7 @@ final readonly class LegacyGraphsController
 
                         return $page->redirect($urls->generate('graph_create', $params), 302);
                     }
-                    $params = ['id' => $id] + ($action === 'lock' ? ['locked' => '1'] : []) + LegacyListParams::oneOf($query, 'debug', ['0', '1']);
+                    $params = ['id' => $id] + (['lock' => ['locked' => '1'], 'unlock' => ['locked' => '0']][$action] ?? []) + LegacyListParams::oneOf($query, 'debug', ['0', '1']);
 
                     return $page->redirect($urls->generate('graph_edit', $params), 302);
                 }
@@ -98,7 +98,7 @@ final readonly class LegacyGraphsController
         }
         $params += LegacyListParams::oneOf($query, 'source', ['0', '1', '2'])
             + LegacyListParams::orphans($query)
-            + LegacyListParams::search($query, 'rfilter');
+            + LegacyListParams::pattern($query, 'rfilter');
         if (is_string($query['local_graph_ids'] ?? null) && preg_match('/\A[1-9][0-9]{0,9}(?:,[1-9][0-9]{0,9})*\z/', $query['local_graph_ids']) === 1) {
             $params['local_graph_ids'] = $query['local_graph_ids'];
         }

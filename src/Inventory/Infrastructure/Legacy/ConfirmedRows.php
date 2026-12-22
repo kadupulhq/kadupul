@@ -26,6 +26,18 @@ final class ConfirmedRows
         if ($query->errorCode() !== '00000' || !self::closed($query)) {
             throw new RuntimeException($failure);
         }
+        return self::confirm($fetched, $failure);
+    }
+
+    /**
+     * Accepts fetched values only when each one is a row.
+     *
+     * @param array<mixed> $fetched
+     * @return list<array<string, mixed>>
+     * @throws RuntimeException With $failure when a value is not a row.
+     */
+    public static function confirm(array $fetched, string $failure): array
+    {
         $rows = [];
         foreach ($fetched as $row) {
             if (!is_array($row)) {

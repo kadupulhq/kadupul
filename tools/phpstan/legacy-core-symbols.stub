@@ -223,6 +223,12 @@ function clog_get_regex_array(): mixed
     throw new LogicException('Static analysis symbols must not be executed.');
 }
 
+/** @param array<mixed> $matches */
+function clog_regex_parser(array $matches): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
 function clog_purge_logfile(): void
 {
     throw new LogicException('Static analysis symbols must not be executed.');

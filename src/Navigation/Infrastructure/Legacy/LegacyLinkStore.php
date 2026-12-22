@@ -170,17 +170,19 @@ final readonly class LegacyLinkStore implements LinkStore
             if (in_array($operation, ['up', 'down'], true)) {
                 $ordered = $rows;
                 usort($ordered, static fn(array $a, array $b): int => [$a['sortorder'], $a['id']] <=> [$b['sortorder'], $b['id']]);
-                $index = array_search($validatedIds[0], array_column($ordered, 'id'), true);
-                if ($index === false) {
-                    throw new LinkConflict('Link no longer exists.');
-                }
-                $next = $index + ($operation === 'up' ? -1 : 1);
-                if (isset($ordered[$next])) {
+                $step = $operation === 'up' ? -1 : 1;
+                // The check above already established that the selected link is one of these rows.
+                foreach ($ordered as $index => $selected) {
+                    $next = $index + $step;
+                    if ($selected['id'] !== $validatedIds[0] || !isset($ordered[$next])) {
+                        continue;
+                    }
                     [$ordered[$index], $ordered[$next]] = [$ordered[$next], $ordered[$index]];
                     // Consecutive positions repair historical gaps/duplicates while preserving every other row's relative order.
                     foreach ($ordered as $i => $row) {
                         $db->prepare('UPDATE external_links SET sortorder = ? WHERE id = ?')->execute([$i + 1, $row['id']]);
                     }
+                    break;
                 }
                 return;
             }

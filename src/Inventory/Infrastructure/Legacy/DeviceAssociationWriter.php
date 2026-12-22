@@ -51,9 +51,8 @@ final class DeviceAssociationWriter
             }
             match ($change->operation) {
                 'add' => api_device_dq_add($device->id, $change->targetId, $change->reindexMethod),
-                'change' => api_device_dq_change($device->id, $change->targetId, $change->reindexMethod),
                 'remove' => api_device_dq_remove($device->id, $change->targetId),
-                default => throw new \InvalidArgumentException('Select a valid association change.'),
+                'change' => api_device_dq_change($device->id, $change->targetId, $change->reindexMethod),
             };
             return;
         }

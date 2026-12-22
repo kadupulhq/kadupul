@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Inventory\Infrastructure\Persistence;
 
+use Kadupul\Inventory\Infrastructure\Legacy\ConfirmedRows;
 use Kadupul\IdentityAccess\Contract\VisibilitySql;
 
 /** Compatibility entry for Inventory's existing readers and locked writers. */
@@ -38,19 +39,6 @@ final class DeviceVisibilityRules
      */
     public static function predicate(int $mode, array $policies, ?\Closure $exceptions = null): string
     {
-        $rows = [];
-        foreach ($policies as $policy) {
-            if (!is_array($policy)) {
-                throw new \RuntimeException('Unsupported visibility policy.');
-            }
-            $row = [];
-            foreach ($policy as $key => $value) {
-                if (is_string($key)) {
-                    $row[$key] = $value;
-                }
-            }
-            $rows[] = $row;
-        }
-        return VisibilitySql::predicate($mode, $rows, $exceptions);
+        return VisibilitySql::predicate($mode, ConfirmedRows::confirm($policies, 'Unsupported visibility policy.'), $exceptions);
     }
 }

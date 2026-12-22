@@ -259,4 +259,39 @@ final class ColorTemplateTest extends TestCase
         $this->expectException(\LogicException::class);
         LegacyColorTemplateAccess::assertGranted($this->db, 9);
     }
+
+
+    /** @return array<string, array{string, array<array-key, mixed>, string}> */
+    public static function malformedSelections(): array
+    {
+        return [
+            'an order with a text id' => ['reorder', ['1', 2], 'Invalid color item order.'],
+            'an order with an id below one' => ['reorder', [0, 2], 'Invalid color item order.'],
+            'an order naming an item twice' => ['reorder', [1, 1], 'Invalid color item order.'],
+            'a deletion with a text id' => ['delete', ['1'], 'Invalid color template selection.'],
+        ];
+    }
+
+    /** @param array<array-key, mixed> $ids */
+    #[\PHPUnit\Framework\Attributes\DataProvider('malformedSelections')]
+    public function testAMalformedSelectionIsRefusedAndNothingChanges(string $operation, array $ids, string $message): void
+    {
+        $id = $this->store->save(1, null, 'Kept', null);
+        $this->store->saveItem(1, $id, null, 1, null);
+        $this->store->saveItem(1, $id, null, 2, null);
+        $stored = fn(): array => [
+            $this->db->query('SELECT * FROM color_templates')->fetchAll(\PDO::FETCH_ASSOC),
+            $this->db->query('SELECT * FROM color_template_items ORDER BY color_template_item_id')->fetchAll(\PDO::FETCH_ASSOC),
+        ];
+        $before = $stored();
+        try {
+            $operation === 'reorder'
+                ? $this->store->reorder(1, $id, $ids, $this->store->find($id)->revision)
+                : $this->store->delete(1, $ids, []);
+            self::fail('A malformed selection was accepted.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertSame($message, $error->getMessage());
+        }
+        self::assertSame($before, $stored());
+    }
 }

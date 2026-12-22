@@ -54,11 +54,9 @@ final readonly class NativeAuthenticationSession
             $previous = session_id();
             // Drop anonymous credential/permission/CSRF caches at the boundary.
             $_SESSION = [];
-            if (!session_regenerate_id(true) || session_id() === $previous) {
-                throw new \RuntimeException('Authentication session could not be rotated.');
-            }
+            $regenerated = session_regenerate_id(true);
             $rotated = session_id();
-            if ($rotated === false || $rotated === '') {
+            if (!$regenerated || $rotated === false || $rotated === '' || $rotated === $previous) {
                 throw new \RuntimeException('Authentication session could not be rotated.');
             }
             $created = $rotated;

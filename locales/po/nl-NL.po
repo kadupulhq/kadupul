@@ -243,19 +243,19 @@ msgid "Tree View"
 msgstr "Boomstructuur"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d Minuten"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d Seconden"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 msgid "1 Minute"
 msgstr "1 Minuut"
 
@@ -285,7 +285,6 @@ msgid "Delete all Graphs referencing the selected Data Sources."
 msgstr ""
 
 #: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/api_data_source.php
 msgid "External"
 msgstr "Extern"
 
@@ -295,15 +294,15 @@ msgstr ""
 
 #: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
 #: bin/legacy-graph-create.php bin/legacy-graph-editor.php
-#: bin/legacy-graph-template-editor.php bin/worker-identity.php
-#: include/global_arrays.php include/global_form.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php
 msgid "None"
 msgstr "Geen"
 
-#: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/html_utility.php
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
 msgid "Not Selected"
 msgstr "Niet geselecteerd"
 
@@ -362,6 +361,10 @@ msgstr ""
 msgid "Any"
 msgstr "Alle"
 
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "Beschadigde grafiek"
+
 #: bin/legacy-graph-editor.php include/global_arrays.php
 #: include/global_form.php
 msgid "Data Query"
@@ -396,6 +399,10 @@ msgstr "Grafiektemplate"
 #: bin/legacy-graph-editor.php
 msgid "Leave referenced Data Sources untouched."
 msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "Niet gevonden"
 
 #: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
 #: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
@@ -8159,10 +8166,6 @@ msgstr "Geen overeenkomende apparaten"
 msgid "No Tree Creation Criteria"
 msgstr "Geen criteria voor het maken van boomstructuren"
 
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "Niet gevonden"
-
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Niet online"
@@ -9267,46 +9270,12 @@ msgid "Line Width"
 msgstr "Lijnbreedte"
 
 #: lib/graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "Een invoer van een grafiekitem bevat een ongeldige waarde."
-
-#: lib/graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "Het aanmaken van de samengestelde grafiek kon niet worden bevestigd. Controleer de grafiekinstellingen voordat u het opnieuw probeert."
-
-#: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Geaggregeerd apparaat"
 
 #: lib/graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "Grafiek: %s gemaakt"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "Beschadigde grafiek"
-
-#: lib/graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "ERROR: Geen gegevensbron geassocieerd. Sjabloon controleren"
-
-#: lib/graphs.php
-msgid "Graph access denied"
-msgstr "Grafiektoegang geweigerd"
-
-#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Niet van toepassing"
-
-#: lib/graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Plaats in een menu (%s)"
-
-#: lib/graphs.php
-msgid "The selected Tree is not available."
-msgstr "De geselecteerde boom is niet beschikbaar."
 
 #: lib/html.php
 msgid "#"
@@ -9961,10 +9930,6 @@ msgstr "Startdatum selector"
 #: lib/html_graph.php lib/html_tree.php
 msgid "Stop"
 msgstr "Stop"
-
-#: lib/html_graph.php
-msgid "The requested device is not available."
-msgstr "Het aangevraagde apparaat is niet beschikbaar."
 
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "To"
@@ -12639,6 +12604,10 @@ msgstr "Poging om een grafiek te maken van een verwijderd grafieksjabloon"
 #, php-format
 msgid "Created: %s"
 msgstr "Gemaakt: %s"
+
+#: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "ERROR: Geen gegevensbron geassocieerd. Sjabloon controleren"
 
 #: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"

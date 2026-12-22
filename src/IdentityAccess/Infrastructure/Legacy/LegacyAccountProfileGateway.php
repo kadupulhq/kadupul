@@ -62,7 +62,7 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
             throw new AccountProfileRejected('Enter a valid Email Address.', 'email_address');
         }
 
-        $this->audited($actorId, 'account_profile.save', [
+        $this->audited($actorId, 'save', [
             'tab' => $tab,
             'full_name' => $fullName,
             'email_address' => $emailAddress,
@@ -73,7 +73,7 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
     #[\Override]
     public function resetAll(int $actorId, string $tab): void
     {
-        $this->audited($actorId, 'account_profile.reset_all', ['tab' => $tab]);
+        $this->audited($actorId, 'reset_all', ['tab' => $tab]);
     }
 
     #[\Override]
@@ -83,7 +83,7 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
             throw new AccountProfileRejected('Invalid user setting.');
         }
 
-        $this->audited($actorId, 'account_profile.reset_setting', [
+        $this->audited($actorId, 'reset_setting', [
             'tab' => $tab,
             'name' => $settingName,
         ]);
@@ -96,7 +96,7 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
             throw new AccountProfileRejected('Invalid user setting.');
         }
 
-        $this->audited($actorId, 'account_profile.update_setting', [
+        $this->audited($actorId, 'update_setting', [
             'tab' => $tab,
             'name' => $name,
             'value' => $value,
@@ -136,23 +136,15 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
     }
 
     /** @param array<string, mixed> $payload */
-    private function audited(int $actorId, string $auditAction, array $payload): void
+    private function audited(int $actorId, string $action, array $payload): void
     {
-        $workerAction = match ($auditAction) {
-            'account_profile.save' => 'save',
-            'account_profile.reset_all' => 'reset_all',
-            'account_profile.reset_setting' => 'reset_setting',
-            'account_profile.update_setting' => 'update_setting',
-            default => throw new \InvalidArgumentException('Unsupported profile operation.'),
-        };
-
         $this->worker->audited(
             $actorId,
-            $auditAction,
+            'account_profile.' . $action,
             self::TARGET_TYPE,
             (string) $actorId,
-            function () use ($actorId, $workerAction, $payload): array {
-                $this->runWorker($actorId, $workerAction, $payload, true);
+            function () use ($actorId, $action, $payload): array {
+                $this->runWorker($actorId, $action, $payload, true);
 
                 // A profile write saves no other record: the account stays the audited target.
                 return [];

@@ -163,10 +163,7 @@ final readonly class DeviceRemovalDependencyReceipt
             throw new RuntimeException('Dependency receipt unavailable');
         }
         $rows = [];
-        foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
-            if (!is_array($row)) {
-                throw new RuntimeException('Dependency receipt unavailable');
-            }
+        foreach (ConfirmedRows::confirm($query->fetchAll(PDO::FETCH_ASSOC), 'Dependency receipt unavailable') as $row) {
             $rows[] = [
                 'data_template_data_id' => is_scalar($row['data_template_data_id'] ?? null) ? (int) $row['data_template_data_id'] : 0,
                 'data_input_field_id' => is_scalar($row['data_input_field_id'] ?? null) ? (int) $row['data_input_field_id'] : 0,
@@ -202,13 +199,10 @@ final readonly class DeviceRemovalDependencyReceipt
             throw new RuntimeException('Dependency receipt unavailable');
         }
         $rows = [];
-        foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
-            if (!is_array($row)) {
-                throw new RuntimeException('Dependency receipt unavailable');
-            }
+        foreach (ConfirmedRows::confirm($query->fetchAll(PDO::FETCH_ASSOC), 'Dependency receipt unavailable') as $row) {
             $normalized = [];
             foreach ($row as $column => $value) {
-                $normalized[(string) $column] = is_scalar($value) ? (int) $value : 0;
+                $normalized[$column] = is_scalar($value) ? (int) $value : 0;
             }
             $rows[] = $normalized;
         }

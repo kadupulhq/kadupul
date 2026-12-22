@@ -94,31 +94,23 @@ final readonly class LegacyTreeNodeEditor implements TreeNodeEditor
     #[\Override]
     public function isDescendantInTree(int $actorId, int $tree, string $branch, string $candidate): bool
     {
-        if ($branch === '0' || $candidate === '0') {
+        if ($branch === '0') {
             return false;
         }
-        if ($branch === $candidate) {
-            return true;
-        }
-        $visited = [$candidate => true];
-        $current = $candidate;
-        while ($current !== '0') {
+        $visited = [$branch => true];
+        for ($current = $candidate; $current !== '0'; $current = is_int($parent) || is_string($parent) ? (string) $parent : '0') {
+            if (isset($visited[$current])) {
+                return true;
+            }
+            $visited[$current] = true;
             $parent = $this->database->fetchOne(
                 'SELECT parent FROM graph_tree_items WHERE id = ? AND graph_tree_id = ?',
                 [$current, $tree],
             );
+            // A branch that is gone, or of another tree, has no way to the root either. No parent at all is the root.
             if ($parent === false) {
                 return true;
             }
-            $next = is_int($parent) || is_string($parent) ? (string) $parent : '0';
-            if ($next === '' || $next === '0') {
-                return false;
-            }
-            if ($next === $branch || isset($visited[$next])) {
-                return true;
-            }
-            $visited[$next] = true;
-            $current = $next;
         }
 
         return false;

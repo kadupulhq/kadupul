@@ -356,10 +356,7 @@ final class LegacyConsoleMenu
             return [];
         }
         $links = [];
-        foreach ($query->fetchAll(\PDO::FETCH_ASSOC) as $row) {
-            if (!is_array($row)) {
-                continue;
-            }
+        while (is_array($row = $query->fetch(\PDO::FETCH_ASSOC))) {
             $id = $row['id'] ?? 0;
             $title = $row['title'] ?? '';
             $section = $row['extendedstyle'] ?? '';

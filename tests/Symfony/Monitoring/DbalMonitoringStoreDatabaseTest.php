@@ -154,6 +154,18 @@ final class DbalMonitoringStoreDatabaseTest extends TestCase
         $this->repository()->matching(BindingFixture::key());
     }
 
+    public function testARowWithATimeTheStoreDidNotWriteIsReported(): void
+    {
+        $this->repository()->save(BindingFixture::binding());
+        // A DATETIME column always reads back in the stored form, so only a changed column can hold this.
+        $this->database->executeStatement("ALTER TABLE kadupul_metric_binding MODIFY recorded_at VARCHAR(40) NOT NULL");
+        $this->database->executeStatement("UPDATE kadupul_metric_binding SET recorded_at = 'yesterday'");
+
+        $this->expectException(StoredBindingUnreadable::class);
+        $this->expectExceptionMessage("\"yesterday\" is not a stored time.");
+        $this->repository()->matching(BindingFixture::key());
+    }
+
     public function testWithoutAClaimRowTheLegacyPollerKeepsTheField(): void
     {
         $legacy = new FixedWriterOwnershipProbe([BindingFixture::field()->toString() => WriterOwnership::LegacyPoller]);

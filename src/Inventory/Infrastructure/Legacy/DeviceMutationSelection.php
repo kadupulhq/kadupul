@@ -50,15 +50,7 @@ final class DeviceMutationSelection
             if ($query === false || !$query->execute($parameters)) {
                 throw new RuntimeException('Device query failed');
             }
-            $rows = [];
-            foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
-                if (!is_array($row)) {
-                    throw new RuntimeException('Device query failed');
-                }
-                /** @var array<string, mixed> $row */
-                $rows[] = $row;
-            }
-            return $rows;
+            return ConfirmedRows::confirm($query->fetchAll(PDO::FETCH_ASSOC), 'Device query failed');
         };
         $placeholders = implode(',', array_fill(0, count($ids), '?'));
         $associations = $read($connection, "SELECT id, site_id FROM host WHERE id IN ($placeholders) AND deleted = '' ORDER BY id", $ids);

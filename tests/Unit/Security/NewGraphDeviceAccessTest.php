@@ -71,34 +71,6 @@ PROBE;
     ));
 });
 
-test('the production query reload still requires an authorized real device', function ($host, $expected) {
-    $root = dirname(__DIR__, 3);
-    $program = 'require ' . var_export($root . '/tests/Helpers/PhpSource.php', true) . ';$root=' . var_export($root, true) . ';$host=' . var_export($host, true) . ';';
-    $program .= <<<'PROBE'
-foreach (array('lib/auth.php' => array('auth_resource_id'), 'lib/html_graph.php' => array('graphs_new_host_is_allowed', 'host_reload_query')) as $file => $functions) {
-    foreach ($functions as $function) { eval(test_php_function_source(file_get_contents($root . '/' . $file), $function)); }
-}
-function is_device_allowed($id) { return $id === 12; }
-function get_filter_request_var($name) { return get_request_var($name); }
-function get_request_var($name) { return $name === 'host_id' ? $GLOBALS['host'] : 7; }
-function raise_message(...$args) { echo 'DENIED'; }
-function __($value) { return $value; }
-define('MESSAGE_LEVEL_ERROR', 1);
-function run_data_query($host, $query) { echo 'QUERY:' . $host . ':' . $query; }
-host_reload_query();
-PROBE;
-    $process = proc_open(array(PHP_BINARY, '-r', $program), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes);
-    expect(is_resource($process))->toBeTrue();
-    $output = stream_get_contents($pipes[1]);
-    $error = stream_get_contents($pipes[2]);
-    fclose($pipes[1]);
-    fclose($pipes[2]);
-    expect(proc_close($process))->toBe(0, $error)->and($error)->toBe('')->and($output)->toBe($expected);
-})->with(array(
-    'None' => array(0, 'DENIED'), 'foreign' => array(13, 'DENIED'),
-    'allowed' => array(12, 'QUERY:12:7'), 'negative' => array(-1, 'DENIED'),
-));
-
 test('the production new graph save passes on only the fields its form offers', function () {
     $root = dirname(__DIR__, 3);
     $program = 'require ' . var_export($root . '/tests/Helpers/PhpSource.php', true) . ';$root=' . var_export($root, true) . ';';

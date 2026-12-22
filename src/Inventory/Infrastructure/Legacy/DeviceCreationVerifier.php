@@ -60,13 +60,10 @@ final class DeviceCreationVerifier
             throw new \RuntimeException('Device association verification unavailable');
         }
         $rows = [];
-        foreach ($statement->fetchAll(\PDO::FETCH_ASSOC) as $row) {
-            if (!is_array($row)) {
-                throw new \RuntimeException('Device association verification unavailable');
-            }
+        foreach (ConfirmedRows::confirm($statement->fetchAll(\PDO::FETCH_ASSOC), 'Device association verification unavailable') as $row) {
             $normalized = [];
             foreach ($row as $column => $value) {
-                $normalized[(string) $column] = $value === null ? null : (is_scalar($value) ? (string) $value : throw new \RuntimeException('Device association verification unavailable'));
+                $normalized[$column] = $value === null ? null : (is_scalar($value) ? (string) $value : throw new \RuntimeException('Device association verification unavailable'));
             }
             $rows[] = $normalized;
         }

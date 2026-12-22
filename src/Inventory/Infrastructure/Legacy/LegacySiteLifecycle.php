@@ -59,10 +59,7 @@ final readonly class LegacySiteLifecycle implements SiteLifecycle
             throw new SiteNotFound();
         }
         $sites = [];
-        foreach ($rows as $row) {
-            if (!is_array($row)) {
-                throw new SiteNotFound();
-            }
+        foreach (ConfirmedRows::confirm($rows, 'Site read could not be confirmed.') as $row) {
             $sites[] = SiteRecord::hydrate($row);
         }
         return $sites;

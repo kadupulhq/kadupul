@@ -260,19 +260,20 @@ try {
             return $map;
         };
 
-        $dataInputs = $pairMap($db->query('SELECT id, name FROM data_input ORDER BY name, id'));
+        $dataInputs = $pairMap($db->query('SELECT id, name FROM data_input ORDER BY name, id'), ['0' => __('None')]);
+        $defaultProfile = (int) $db->query('SELECT id FROM data_source_profiles ORDER BY `default` DESC, id LIMIT 1')->fetchColumn();
         $profiles = $pairMap($db->query('SELECT id, name FROM data_source_profiles ORDER BY name, id'));
         $sourceTypes = [];
         foreach ($data_source_types as $typeId => $label) {
             $sourceTypes[(string) $typeId] = (string) $label;
         }
 
-        $dataInputId = (int) ($dataRow['data_input_id'] ?? (array_key_first($dataInputs) ?? 0));
+        $dataInputId = (int) ($dataRow['data_input_id'] ?? 0);
         $isSnmpGet = false;
         $hasOutputFieldSelector = false;
         $dataInputName = '';
         $nonSystemInputId = 0;
-        $outputFields = [];
+        $outputFields = ['0' => __('Not Selected')];
 
         if ($dataInputId > 0) {
             $diStmt = $db->prepare('SELECT id, hash, name, type_id FROM data_input WHERE id = ?');
@@ -286,16 +287,13 @@ try {
                     $hasOutputFieldSelector = true;
                     $outStmt = $db->prepare("SELECT id, CONCAT(data_name, ' - ', name) AS label FROM data_input_fields WHERE data_input_id = ? AND input_output = 'out' AND update_rra = 'on' ORDER BY data_name, name, id");
                     $outStmt->execute([$dataInputId]);
-                    $outputFields = $pairMap($outStmt);
+                    $outputFields = $pairMap($outStmt, $outputFields);
                 }
             }
             if ($row !== null) {
                 $nonSys = get_nonsystem_data_input($dataInputId);
                 $nonSystemInputId = is_numeric($nonSys) && (int) $nonSys > 0 ? (int) $nonSys : 0;
             }
-        }
-        if ($outputFields === []) {
-            $outputFields = ['0' => __('None')];
         }
 
         $customFields = [];
@@ -359,7 +357,7 @@ try {
                 't_active' => ($dataRow['t_active'] ?? '') === 'on',
                 'active' => $row === null ? true : (($dataRow['active'] ?? '') === 'on'),
                 't_data_source_profile_id' => ($dataRow['t_data_source_profile_id'] ?? '') === 'on',
-                'data_source_profile_id' => (int) ($dataRow['data_source_profile_id'] ?? 0),
+                'data_source_profile_id' => (int) ($dataRow['data_source_profile_id'] ?? $defaultProfile),
                 't_rrd_maximum' => ($selectedRrd['t_rrd_maximum'] ?? '') === 'on',
                 'rrd_maximum' => (string) ($selectedRrd['rrd_maximum'] ?? 'U'),
                 't_rrd_minimum' => ($selectedRrd['t_rrd_minimum'] ?? '') === 'on',
@@ -465,14 +463,17 @@ try {
         }
         $resolvedFieldId = 0;
         $resolvedTFieldId = false;
-        if (in_array($inputType, [1, 5], true) && $edit->dataInputFieldId > 0) {
+        if (in_array($inputType, [1, 5], true)) {
+            // Kept without an output field, too: else the push-out below would clear the field of every data source.
+            $resolvedTFieldId = $edit->tDataInputFieldId;
             $ofStmt = $db->prepare("SELECT id FROM data_input_fields WHERE id = ? AND data_input_id = ? AND input_output = 'out' AND update_rra = 'on'");
             $ofStmt->execute([$edit->dataInputFieldId, $edit->dataInputId]);
-            if ($ofStmt->fetchColumn() === false) {
+            if ($ofStmt->fetchColumn() !== false) {
+                $resolvedFieldId = $edit->dataInputFieldId;
+            } elseif ($edit->dataInputFieldId > 0 && ($id === 0 || $edit->dataInputId === (int) ($dataRow['data_input_id'] ?? 0))) {
                 throw new DataTemplateRejected('Choose one of the offered values.', [], 'data_input_field_id');
             }
-            $resolvedFieldId = $edit->dataInputFieldId;
-            $resolvedTFieldId = $edit->tDataInputFieldId;
+            // Otherwise none was chosen, or the method was just changed and the form still sent a field of the one before.
         }
 
         // Check duplicate RRD data_source_name within the same template.
@@ -509,6 +510,10 @@ try {
                 }
 
                 $posted = $edit->customData[$dataName] ?? null;
+                if ($posted === null && !isset($customValues[$fid])) {
+                    // A method that was just chosen: the form shows its fields after this save.
+                    continue;
+                }
                 $override = $posted !== null ? $posted['override'] : ($stored['t_value'] === 'on');
                 if ($secret) {
                     if ($posted !== null && $posted['clear']) {
@@ -609,8 +614,9 @@ try {
 
             push_out_data_source_custom_data($savedTemplateId);
 
-            $hostStmt = $db->prepare('SELECT DISTINCT host_id FROM data_local WHERE data_template_id = ? AND host_id > 0');
+            $hostStmt = $db->prepare('SELECT DISTINCT host_id FROM data_local WHERE data_template_id = ?');
             $hostStmt->execute([$savedTemplateId]);
+            // Host 0 stands for the data sources without a device; the poller runs their scripts, too.
             foreach ($hostStmt->fetchAll(PDO::FETCH_COLUMN) as $hostId) {
                 push_out_host((int) $hostId, 0, $savedTemplateId);
             }
@@ -644,16 +650,9 @@ try {
             throw new DataTemplateRejected('SNMP Get Data Templates support only one Data Source Item.');
         }
         $existingNames = array_map(static fn(array $r): string => strtolower((string) ($r['data_source_name'] ?? '')), $rrdRows);
-        $newName = '';
-        for ($n = 0; $n <= count($existingNames) + 1; $n++) {
-            $candidate = $n === 0 ? 'ds' : 'ds_' . $n;
-            if (!in_array($candidate, $existingNames, true)) {
-                $newName = $candidate;
-                break;
-            }
-        }
-        if ($newName === '') {
-            throw new DataTemplateRejected('Unable to allocate a new Data Source Item name.');
+        $newName = 'ds';
+        for ($n = 1; in_array($newName, $existingNames, true); $n++) {
+            $newName = 'ds_' . $n;
         }
         $profileHb = 600;
         if ((int) ($dataRow['data_source_profile_id'] ?? 0) > 0) {
@@ -698,9 +697,6 @@ try {
         }
         $del = $db->prepare('DELETE FROM data_template_rrd WHERE id = ? AND data_template_id = ? AND local_data_id = 0');
         $del->execute([$item, $id]);
-        if ($del->rowCount() !== 1) {
-            throw new RuntimeException('Data Source Item removal was not confirmed.');
-        }
         $delQuery = $db->prepare('DELETE FROM snmp_query_graph_rrd WHERE data_template_rrd_id = ?');
         $delQuery->execute([$item]);
         $updGraph = $db->prepare('UPDATE graph_templates_item SET task_item_id = 0 WHERE task_item_id = ?');

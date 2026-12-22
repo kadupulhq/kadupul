@@ -148,4 +148,21 @@ final class DataSourceProfileSizingTest extends TestCase
         $requests->push($request);
         return new DataSourceProfileText($translator, $requests);
     }
+
+
+    /** @return array<string, array{int, int, int}> */
+    public static function unrepresentableArchives(): array
+    {
+        return [
+            'negative step' => [-300, 1, 600],
+            'negative rows' => [300, 1, -600],
+            'smallest integer, signs agreeing' => [PHP_INT_MIN, -1, 1],
+        ];
+    }
+
+    #[DataProvider('unrepresentableArchives')]
+    public function testRetentionOfAnArchiveWithoutANonNegativeProductIsUnknown(int $step, int $steps, int $rows): void
+    {
+        self::assertNull(DataSourceProfileSizing::retention($step, $steps, $rows));
+    }
 }

@@ -9,6 +9,9 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+require_once __DIR__ . '/ApplicationWorker.php';
+require_once __DIR__ . '/UnremovableWorkerBuffer.php';
+
 use Kadupul\Graphing\Domain\AggregateTemplateEdit;
 use Kadupul\Graphing\Domain\AggregateTemplateEditorState;
 use Kadupul\Graphing\Domain\AggregateTemplateSelection;
@@ -23,6 +26,8 @@ use Symfony\Component\Yaml\Yaml;
  */
 final class AggregateTemplateEditorWorkerNativeTest extends TestCase
 {
+    use UnremovableWorkerBuffer;
+
     private const array TABLES = ['aggregate_graph_templates', 'aggregate_graph_templates_item', 'aggregate_graph_templates_graph', 'aggregate_graphs', 'aggregate_graphs_items', 'graph_templates_item'];
     private static ?\PDO $administrator = null;
     private static string $candidate = '';
@@ -523,13 +528,18 @@ final class AggregateTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame($before, $this->state());
     }
 
+    public function testOutputThatCannotBeDroppedFailsTheCommand(): void
+    {
+        [$status, $answer] = self::withUnremovableBuffer(fn(): array => $this->worker(9, 'find', [], '1', 1));
+        self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']]);
+    }
+
     public function testAMalformedCommandIsRefusedBeforeTheDatabaseIsTouched(): void
     {
         $nonce = str_repeat('a', 32);
         foreach (['not json', '[]', '{"actor":1,"action":"select","id":0,"nonce":"x","payload":[]}', '{"actor":1,"action":"frobnicate","id":0,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"find","id":4294967296,"nonce":"' . $nonce . '","payload":[]}',
             '{"actor":1,"action":"select","id":5,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"select","id":0,"nonce":"' . $nonce . '","payload":[],"extra":1}', str_repeat('x', 70000)] as $input) {
-            $process = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'log_errors=1', self::$candidate . '/bin/legacy-aggregate-template-editor.php'], self::$candidate, ['KADUPUL_AGGREGATE_TEMPLATE_TEST_SCHEMA' => $this->schema], $input, 120);
-            $process->run();
+            $process = (new ApplicationWorker(self::$candidate, 'bin/legacy-aggregate-template-editor.php'))->run($input, ['KADUPUL_AGGREGATE_TEMPLATE_TEST_SCHEMA' => $this->schema]);
             self::assertSame(1, $process->getExitCode(), $input);
             self::assertSame(1, preg_match('/^KADUPUL_AGGREGATE_TEMPLATE_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
             self::assertSame('invalid', json_decode($match[1], true)['status'], $input);
@@ -660,14 +670,10 @@ final class AggregateTemplateEditorWorkerNativeTest extends TestCase
     private function worker(int $actor, string $action, array $payload, string $poller = '1', int $id = 0): array
     {
         $nonce = bin2hex(random_bytes(16));
-        $process = new Process(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'log_errors=1', self::$candidate . '/bin/legacy-aggregate-template-editor.php'],
-            self::$candidate,
-            ['KADUPUL_AGGREGATE_TEMPLATE_TEST_SCHEMA' => $this->schema, 'KADUPUL_AGGREGATE_TEMPLATE_TEST_POLLER' => $poller],
+        $process = (new ApplicationWorker(self::$candidate, 'bin/legacy-aggregate-template-editor.php'))->run(
             json_encode(['actor' => $actor, 'action' => $action, 'id' => $id, 'nonce' => $nonce, 'payload' => $payload], JSON_THROW_ON_ERROR),
-            120
+            ['KADUPUL_AGGREGATE_TEMPLATE_TEST_SCHEMA' => $this->schema, 'KADUPUL_AGGREGATE_TEMPLATE_TEST_POLLER' => $poller]
         );
-        $process->run();
         self::assertSame('', $process->getErrorOutput());
         self::assertSame(1, preg_match('/^KADUPUL_AGGREGATE_TEMPLATE_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
         $answer = json_decode($match[1], true, 32, JSON_THROW_ON_ERROR);

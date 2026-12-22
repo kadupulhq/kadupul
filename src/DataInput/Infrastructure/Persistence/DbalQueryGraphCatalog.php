@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Kadupul\DataInput\Infrastructure\Persistence;
 
+use Kadupul\Navigation\Contract\Administration\ListRow;
 use Doctrine\DBAL\Connection;
 use Kadupul\Navigation\Contract\ManagementCatalog;
 use Kadupul\Navigation\Contract\Management\CatalogFilters;
@@ -44,21 +45,6 @@ final readonly class DbalQueryGraphCatalog implements ManagementCatalog
             WHERE qg.snmp_query_id = ? AND qg.name LIKE ? ORDER BY `' . $filters->sortColumn . '` ' . $filters->sortDirection . ', qg.id ASC LIMIT '
             . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), [$parentId, '%' . $filters->filter . '%']);
         $parentName = $parent === null ? null : (is_string($parent) ? $parent : (is_scalar($parent) ? (string) $parent : ''));
-        return new CatalogPage(array_map(self::scalars(...), $records), $parentName);
-    }
-
-    /**
-     * @param array<string, mixed> $row
-     * @return array<string, float|int|string|null>
-     */
-    private static function scalars(array $row): array
-    {
-        $out = [];
-        foreach ($row as $key => $value) {
-            $out[$key] = is_int($value) || is_float($value) || is_string($value) || $value === null
-                ? $value
-                : (is_bool($value) ? (int) $value : '');
-        }
-        return $out;
+        return new CatalogPage(array_map(ListRow::scalars(...), $records), $parentName);
     }
 }

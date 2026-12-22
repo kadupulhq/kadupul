@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Infrastructure\Persistence;
 
+use Kadupul\Navigation\Contract\Administration\ListRow;
 use Doctrine\DBAL\Connection;
 use Kadupul\Navigation\Contract\ManagementCatalog;
 use Kadupul\Navigation\Contract\Management\CatalogFilters;
@@ -75,24 +76,7 @@ final readonly class DbalMappingCatalog implements ManagementCatalog
         if (in_array($screen, [CatalogScreen::QuerySources, CatalogScreen::QueryGraphSuggestions, CatalogScreen::QueryDataSuggestions], true)) {
             $operation['snmp_query_id'] = $ownerId;
         }
-        $parentName = is_string($parent['name'] ?? null) || is_int($parent['name'] ?? null) || is_float($parent['name'] ?? null)
-            ? (string) $parent['name']
-            : null;
-        return new CatalogPage(array_map(self::scalars(...), $records), $parentName, $operation);
-    }
-
-    /**
-     * @param array<string, mixed> $row
-     * @return array<string, float|int|string|null>
-     */
-    private static function scalars(array $row): array
-    {
-        $out = [];
-        foreach ($row as $key => $value) {
-            $out[$key] = is_int($value) || is_float($value) || is_string($value) || $value === null
-                ? $value
-                : (is_bool($value) ? (int) $value : '');
-        }
-        return $out;
+        $parentName = is_string($parent['name']) ? $parent['name'] : null;
+        return new CatalogPage(array_map(ListRow::scalars(...), $records), $parentName, $operation);
     }
 }

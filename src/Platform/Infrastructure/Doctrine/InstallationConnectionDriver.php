@@ -58,10 +58,7 @@ final class InstallationConnectionDriver extends AbstractDriverMiddleware
 
     private static function stringValue(mixed $value): string
     {
-        if ($value === null) {
-            return '';
-        }
-        if (!is_scalar($value)) {
+        if ($value !== null && !is_scalar($value)) {
             throw new \RuntimeException('Invalid database configuration.');
         }
 
@@ -70,10 +67,7 @@ final class InstallationConnectionDriver extends AbstractDriverMiddleware
 
     private static function intValue(mixed $value): int
     {
-        if ($value === null) {
-            return 0;
-        }
-        if (!is_scalar($value)) {
+        if ($value !== null && !is_scalar($value)) {
             throw new \RuntimeException('Invalid database configuration.');
         }
 

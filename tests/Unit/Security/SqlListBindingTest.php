@@ -11,7 +11,8 @@ use RuntimeException;
  * Id lists and LIKE patterns reach SQL through the shipped functions below.
  * Each case runs the function with a recording database and checks the
  * statements it issued. Upstream Cacti #7261, #7262, #7264, #7265, #8149 and
- * #8152 (GHSA-vx2m-xj58-6qv5 and the aggregate filter).
+ * #8152 (GHSA-vx2m-xj58-6qv5; AggregateGraphEditorWorkerNativeTest covers its
+ * aggregate filter).
  */
 
 $root = dirname(__DIR__, 3);
@@ -30,9 +31,9 @@ function loadProduction(string $root, string $file, array $functions): void
     }
 }
 
-loadProduction($root, 'lib/database.php', array('array_to_sql_or', 'db_like_escape'));
+loadProduction($root, 'lib/database.php', array('array_to_sql_or'));
 loadProduction($root, 'lib/functions.php', array('array_rekey'));
-loadProduction($root, 'lib/aggregate.php', array('aggregate_migration_graph_templates', 'aggregate_make_sql_where'));
+loadProduction($root, 'lib/aggregate.php', array('aggregate_migration_graph_templates'));
 loadProduction($root, 'lib/api_data_source.php', array('api_data_source_remove_multi'));
 loadProduction($root, 'lib/api_graph.php', array('api_delete_graphs', 'api_graph_remove_multi', 'api_graph_remove_bad_graphs'));
 loadProduction($root, 'lib/reports.php', array('reports_tree_has_graphs'));
@@ -156,8 +157,6 @@ function get_graph_title($id)
     return 'Graph ' . $id;
 }
 
-function add_tree_names_to_actions_array() {}
-
 function top_header() {}
 
 function bottom_footer() {}
@@ -218,24 +217,6 @@ test('the aggregate migration lists graphs and task items through bound placehol
         ->and($templates[0]['sql'])->not->toContain('8123')
         ->and(substr_count($templates[0]['sql'], '?'))->toBe(2)
         ->and($templates[0]['params'])->toBe(array(8123, 8124));
-});
-
-test('the aggregate title filter quotes its value and matches LIKE wildcards literally', function (string $term, string $expected) {
-    $where = aggregate_make_sql_where('', array($term), 'gtg.title_cache');
-
-    expect($where)->toBe("WHERE (gtg.title_cache LIKE '" . $expected . "')");
-})->with(array(
-    'plain' => array('router', '%router%'),
-    'quote' => array("a'b", "%a\\'b%"),
-    'percent' => array('100%', '%100\\\\%%'),
-    'underscore' => array('if_name', '%if\\\\_name%'),
-    'backslash' => array('a\\b', '%a\\\\\\\\b%'),
-));
-
-test('the aggregate title filter keeps its AND, OR and grouping', function () {
-    $where = aggregate_make_sql_where('WHERE x = 1', array('(a', 'b)', 'and', 'c'), 'f');
-
-    expect($where)->toBe("WHERE x = 1 AND ((f LIKE '%a%' OR f LIKE '%b%') AND f LIKE '%c%')");
 });
 
 test('data source removal casts the data template data ids it deletes by', function (array $pollerIds) {

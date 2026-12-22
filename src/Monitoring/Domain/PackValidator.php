@@ -379,11 +379,10 @@ final class PackValidator
         $metrics = [];
         foreach (self::objectListField($pack, 'metrics') as $metric) {
             $mappings = [];
-            foreach (get_object_vars(self::objectField($metric, 'mappings')) as $protocol => $mapping) {
-                if (!is_string($protocol) || !in_array($protocol, self::PROTOCOLS, true) || !$mapping instanceof \stdClass) {
-                    continue;
-                }
-                $mappings[$protocol] = new PackMapping(
+            // validate() admits nothing but protocol objects under mappings.
+            $declared = array_filter(get_object_vars(self::objectField($metric, 'mappings')), static fn(mixed $mapping): bool => $mapping instanceof \stdClass);
+            foreach ($declared as $protocol => $mapping) {
+                $mappings[(string) $protocol] = new PackMapping(
                     $protocol,
                     self::mappingPath($mapping),
                     isset($mapping->property) && is_string($mapping->property) ? $mapping->property : null,
@@ -462,12 +461,9 @@ final class PackValidator
     /** @return list<string> */
     private static function stringListField(\stdClass $object, string $field): array
     {
-        $items = $object->{$field} ?? [];
-        if (!is_array($items)) {
-            return [];
-        }
         $strings = [];
-        foreach ($items as $item) {
+        // Absent, or the array validate() required.
+        foreach ((array) ($object->{$field} ?? []) as $item) {
             if (is_string($item)) {
                 $strings[] = $item;
             }
@@ -479,12 +475,8 @@ final class PackValidator
     /** @return list<\stdClass> */
     private static function objectListField(\stdClass $object, string $field): array
     {
-        $items = $object->{$field} ?? [];
-        if (!is_array($items)) {
-            return [];
-        }
         $objects = [];
-        foreach ($items as $item) {
+        foreach ((array) ($object->{$field} ?? []) as $item) {
             if ($item instanceof \stdClass) {
                 $objects[] = $item;
             }
@@ -495,13 +487,14 @@ final class PackValidator
 
     private static function mappingPath(\stdClass $mapping): string
     {
-        foreach (['oid', 'path', 'resource_path', 'xpath'] as $key) {
+        foreach (['oid', 'path', 'resource_path'] as $key) {
             if (isset($mapping->{$key}) && is_string($mapping->{$key})) {
                 return $mapping->{$key};
             }
         }
 
-        return '';
+        // A validated mapping without any of those is a NETCONF one.
+        return self::stringField($mapping, 'xpath');
     }
 
     /** @return array<int|string, int>|null */

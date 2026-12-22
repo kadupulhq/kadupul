@@ -89,7 +89,7 @@ final class GraphVisibilityParityNativeTest extends TestCase
                 $pairs[] = [$user, $graph];
             }
         }
-        $probe = $this->runLegacyScript('graph-parity-probe.php', json_encode($pairs, JSON_THROW_ON_ERROR));
+        $probe = $this->runProbe('graph-parity-probe.php', json_encode($pairs, JSON_THROW_ON_ERROR));
         $lines = preg_grep('/^PARITY=/', explode("\n", $probe->getOutput()));
         self::assertCount(1, $lines, $probe->getOutput() . $probe->getErrorOutput());
         $legacy = json_decode(substr((string) reset($lines), 7), true, 4, JSON_THROW_ON_ERROR);

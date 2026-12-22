@@ -12,9 +12,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <h1>{{ state.id > 0 ? 'Graph [edit: %name%]'|trans({'%name%': state.title}) : 'Graph [new]'|trans }}</h1>
 
     {% if saved == '1' or saved == 'item' %}
-        <p role="status">{{ 'Record Updated'|trans }}</p>
+        <p><output>{{ 'Record Updated'|trans }}</output></p>
     {% elseif saved == 'unchanged' %}
-        <p role="status">{{ 'No changes were necessary.'|trans }}</p>
+        <p><output>{{ 'No changes were necessary.'|trans }}</output></p>
     {% endif %}
 
     {% if state.id > 0 %}
@@ -22,7 +22,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
             <ul>
                 <li>
                     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer parameters. #}
-                    <a href="{{ path('graph_edit', {id: state.id, debug: debug ? '0' : '1'}) }}">
+                    <a href="{{ path('graph_edit', {id: state.id, debug: debug ? '0' : '1'}|merge(lock)) }}">
                         {{ (debug ? 'Turn Off Graph Debug Mode.' : 'Turn On Graph Debug Mode.')|trans }}
                     </a>
                 </li>

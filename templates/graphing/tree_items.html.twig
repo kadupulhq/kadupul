@@ -18,7 +18,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
         <p><a href="{{ path('admin_trees') }}">{{ 'Back to Trees'|trans }}</a> · <a href="{{ path('graph_tree_edit', {id: tree.id}) }}">{{ 'Edit Tree'|trans }}</a></p>
     </nav>
     <h1>{{ 'Trees [edit: %name%]'|trans({'%name%': tree.name}) }}</h1>
-    {% if saved %}<output role="status">{{ 'Save Successful.'|trans }}</output>{% endif %}
+    {% if saved %}<output>{{ 'Save Successful.'|trans }}</output>{% endif %}
     {% if error is not null %}<p role="alert" class="textError">{{ error }}</p>{% endif %}
 
     <section aria-label="{{ 'Editing lock'|trans }}">

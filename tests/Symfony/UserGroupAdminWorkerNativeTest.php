@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+require_once __DIR__ . '/ConcurrentWorker.php';
 require_once __DIR__ . '/IdentityWorkerCandidate.php';
 
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -18,6 +19,7 @@ use PHPUnit\Framework\TestCase;
 final class UserGroupAdminWorkerNativeTest extends TestCase
 {
     use IdentityWorkerCandidate;
+    use ConcurrentWorker;
 
     private const string WORKER = 'bin/legacy-user-group-admin.php';
     private const string MARKER = 'KADUPUL_USER_GROUP_RESULT';
@@ -287,6 +289,82 @@ final class UserGroupAdminWorkerNativeTest extends TestCase
         $answer = $this->change('save_settings', 5, ['settings' => $settings]);
         self::assertSame(['rejected', 'title_size'], [$answer['status'], $answer['field']]);
         self::assertSame($before, $this->state());
+    }
+
+    public function testTheFormOfANewGroupOffersTheDefaultsOfAGroup(): void
+    {
+        $before = $this->state();
+        $new = $this->ask('find', ['id' => 0, 'tab' => 'realms']);
+        self::assertSame(array_keys($this->ask('find', ['id' => 5])), array_keys($new), 'the page reads the same answer for both');
+        self::assertSame(['general', '', '', true, true, 1], [$new['current_tab'], $new['name'], $new['revision'], $new['enabled'], $new['graph_settings'], $new['login_opts']]);
+        self::assertSame(['1', '1', '1', [], []], [$new['show_tree'], $new['show_list'], $new['show_preview'], $new['realm_sections'], $new['setting_sections']]);
+        self::assertSame('not_found', $this->ask('find', ['id' => 99])['status']);
+        self::assertSame($before, $this->state());
+
+        $saved = $this->ask('save_general', ['id' => 0, 'data' => ['name' => 'Created'] + $new])['saved_id'];
+        self::assertSame(['Created', 'on', '1', '1'], array_map(fn(string $column): ?string => $this->record($saved)[$column], ['name', 'enabled', 'show_tree', 'login_opts']));
+    }
+
+    public function testDisplayAndLoginOptionsAreTheOfferedOnes(): void
+    {
+        $before = $this->state();
+        $data = self::changes()['save_general']['data'];
+        foreach ([['show_tree' => '4'], ['show_list' => ''], ['show_preview' => 'on'], ['login_opts' => 5]] as $option) {
+            $answer = $this->change('save_general', 5, ['data' => $option + $data]);
+            self::assertSame(['rejected', 'Select valid User Group display and login options.'], [$answer['status'], $answer['message']]);
+        }
+        self::assertSame($before, $this->state());
+    }
+
+    public function testASelectionOrOperationThatIsNoneIsRefused(): void
+    {
+        $revision = $this->revision(5);
+        $before = $this->state();
+        foreach ([['5'], [5, 0], [[5]]] as $ids) {
+            self::assertSame(['rejected', 'Invalid User Group selection.'], array_slice(array_values($this->ask('select', ['operation' => 'delete', 'ids' => $ids])), 0, 2));
+        }
+        self::assertSame('not_found', $this->ask('select', ['operation' => 'delete', 'ids' => [5, 99]])['status']);
+        foreach ([['x' => $revision], [5 => $revision, 0 => $revision], [5 => null]] as $revisions) {
+            self::assertSame(['rejected', 'Invalid User Group selection.'], array_slice(array_values($this->ask('apply', ['operation' => 'delete', 'revisions' => $revisions])), 0, 2));
+        }
+        self::assertSame('Unsupported User Group operation.', $this->ask('apply', ['operation' => 'remove', 'revisions' => [5 => $revision]])['message']);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testAGroupThatTheDatabaseRefusesIsNotReportedAsSaved(): void
+    {
+        $before = $this->state();
+        $this->db->exec("CREATE TRIGGER refuse_group BEFORE UPDATE ON user_auth_group FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'");
+        foreach (['save_general', 'update_policy'] as $action) {
+            self::assertSame(['status' => 'failed'], $this->change($action, 5, self::changes()[$action]), $action);
+            self::assertSame($before, $this->state(), $action);
+        }
+    }
+
+    /** The members of a removed group lose its rights at once. That holds for one who joins while the removal waits, too. */
+    public function testAMemberWhoJoinsDuringTheRemovalIsResetAsWell(): void
+    {
+        self::assertInstanceOf(\PDO::class, self::$administrator);
+        $command = ['actor' => 7, 'action' => 'apply', 'database' => 'main', 'payload' => ['operation' => 'delete', 'revisions' => [5 => $this->revision(5)]]];
+        $epoch = fn(): int => (int) $this->column('SELECT reset_perms FROM user_auth WHERE id = 3')[0];
+        $before = $epoch();
+
+        $this->db->beginTransaction();
+        self::assertSame(['42'], $this->column('SELECT id FROM user_auth WHERE id = 42 FOR UPDATE'));
+        $this->db->exec('INSERT INTO user_auth_group_members (group_id, user_id) VALUES (5, 3)');
+        $output = self::runIntoLock(
+            new ApplicationWorker(self::$candidate, self::WORKER),
+            $command,
+            ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema],
+            self::$administrator,
+            $this->schema,
+            'SELECT id FROM user_auth WHERE%FOR UPDATE',
+            $this->db->commit(...),
+        );
+
+        self::assertStringContainsString('"status":"ok"', $output);
+        self::assertSame([[], []], [$this->column('SELECT id FROM user_auth_group WHERE id = 5'), $this->column('SELECT user_id FROM user_auth_group_members WHERE group_id = 5')]);
+        self::assertSame($before + 1, $epoch());
     }
 
     /** The fonts of a user or group stay editable; the old form drew them with the font method. */

@@ -899,12 +899,29 @@ function auth_membership_lock_groups($ids, $db = false)
     return $existing;
 }
 
+/**
+ * The shared connection raises no exception of its own, and a caller can only
+ * retry a conflict that it recognizes. An error of the server therefore comes
+ * as a PDOException with its number; without one the outcome is unconfirmed.
+ */
+function auth_membership_failure($db, $query, $message)
+{
+    $info = $query === false ? $db->errorInfo() : $query->errorInfo();
+    if (!isset($info[1])) {
+        return new RuntimeException($message);
+    }
+    $error = new PDOException($message);
+    $error->errorInfo = $info;
+
+    return $error;
+}
+
 /** Distinguish a successful empty read from an unavailable membership snapshot. */
 function auth_membership_rows($db, $sql, $parameters)
 {
     $query = $db->prepare($sql);
     if ($query === false || !$query->execute($parameters) || $query->errorCode() !== '00000') {
-        throw new RuntimeException('Membership snapshot could not be confirmed');
+        throw auth_membership_failure($db, $query, 'Membership snapshot could not be confirmed');
     }
     $rows = $query->fetchAll(PDO::FETCH_ASSOC);
     if (!is_array($rows) || $query->errorCode() !== '00000') {
@@ -918,7 +935,7 @@ function auth_membership_execute($db, $sql, $parameters)
 {
     $query = $db->prepare($sql);
     if ($query === false || !$query->execute($parameters) || $query->errorCode() !== '00000') {
-        throw new RuntimeException('Membership write could not be confirmed');
+        throw auth_membership_failure($db, $query, 'Membership write could not be confirmed');
     }
 }
 

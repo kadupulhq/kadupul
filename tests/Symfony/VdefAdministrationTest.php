@@ -396,4 +396,41 @@ final class VdefAdministrationTest extends TestCase
     {
         return (string) $this->catalog->find($id)['revision'];
     }
+
+
+    /** @return array<string, array{string, array<array-key, mixed>, string}> */
+    public static function malformedSelections(): array
+    {
+        return [
+            'an order with a text id' => ['reorder', ['11', 12], 'The VDEF item order is invalid.'],
+            'an order with an id below one' => ['reorder', [0, 12], 'The VDEF item order is invalid.'],
+            'an unknown action' => ['rename', [1], 'Invalid VDEF action.'],
+            'an action on no VDEF' => ['delete', [], 'Invalid VDEF action.'],
+            'an action with a text id' => ['delete', ['2'], 'Invalid VDEF action.'],
+            'an action with an id past the column' => ['delete', [2, 100000000], 'Invalid VDEF action.'],
+            'an action repeating an id' => ['delete', [2, 2], 'Invalid VDEF action.'],
+            'a confirmation with a text id' => ['selected', ['2'], 'Invalid VDEF selection.'],
+            'a confirmation repeating an id' => ['selected', [2, 2], 'Invalid VDEF selection.'],
+        ];
+    }
+
+    /** @param array<array-key, mixed> $ids */
+    #[\PHPUnit\Framework\Attributes\DataProvider('malformedSelections')]
+    public function testAMalformedSelectionIsRefusedAndNothingChanges(string $operation, array $ids, string $message): void
+    {
+        $stored = fn(): array => [$this->database->fetchAllAssociative('SELECT * FROM vdef ORDER BY id'), $this->database->fetchAllAssociative('SELECT * FROM vdef_items ORDER BY id')];
+        $before = $stored();
+        $revision = $this->revision(1);
+        try {
+            match ($operation) {
+                'reorder' => $this->editor->reorder(42, 1, $ids, $revision),
+                'selected' => $this->catalog->selected($ids),
+                default => $this->editor->act(42, $operation, $ids),
+            };
+            self::fail('A malformed selection was accepted.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertSame($message, $error->getMessage());
+        }
+        self::assertSame($before, $stored());
+    }
 }

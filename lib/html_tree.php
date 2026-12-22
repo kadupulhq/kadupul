@@ -115,55 +115,6 @@ function grow_dhtml_trees()
 
     html_validate_tree_vars();
 
-    $default_tree_id = (int) read_user_setting('default_tree_id');
-    if ($default_tree_id > 0) {
-        $valid_default = db_fetch_cell_prepared(
-            "SELECT id FROM graph_tree WHERE id = ? AND enabled = 'on'",
-            array($default_tree_id)
-        );
-        if (!$valid_default || !is_tree_allowed($default_tree_id, 0, true)) {
-            $default_tree_id = 0;
-        }
-    }
-
-    if (empty($default_tree_id)) {
-        $user = db_fetch_row_prepared(
-            'SELECT policy_trees
-			FROM user_auth
-			WHERE id = ?',
-            array($_SESSION['sess_user_id'])
-        );
-
-        if (($user['policy_trees'] ?? 1) == 1) {
-            $default_tree_id = db_fetch_cell_prepared(
-                'SELECT graph_tree.id
-				FROM graph_tree
-				LEFT JOIN user_auth_perms
-				ON user_auth_perms.item_id = graph_tree.id
-				AND user_auth_perms.type = 2
-				AND user_auth_perms.user_id = ?
-				WHERE user_auth_perms.item_id IS NULL
-				AND graph_tree.enabled = "on"
-				ORDER BY graph_tree.sequence, graph_tree.id
-				LIMIT 1',
-                array($_SESSION['sess_user_id'])
-            );
-        } else {
-            $default_tree_id = db_fetch_cell_prepared(
-                'SELECT graph_tree.id
-				FROM graph_tree
-				INNER JOIN user_auth_perms
-				ON user_auth_perms.item_id = graph_tree.id
-				AND user_auth_perms.type = 2
-				AND user_auth_perms.user_id = ?
-				WHERE graph_tree.enabled = "on"
-				ORDER BY graph_tree.sequence, graph_tree.id
-				LIMIT 1',
-                array($_SESSION['sess_user_id'])
-            );
-        }
-    }
-
     print "<div class='cactiTreeSearch' style='white-space:nowrap'><span style='padding-right:4px;'>" . __('Search') . "</span><input type='text' class='ui-state-default ui-corner-all' id='searcher' style='padding:2px;font-size:12px;max-width:200px;' size='35'><hr></div>\n";
 
     $dhtml_tree = create_dhtml_tree();

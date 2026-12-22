@@ -32,15 +32,11 @@ final readonly class LegacyAccountProfileController
     public function __invoke(
         Request $request,
         #[CurrentUser]
-        ?SessionIdentity $user,
+        SessionIdentity $user,
         AccountProfileGateway $gateway,
         UrlGeneratorInterface $urls,
         TranslatorInterface $translator,
     ): Response {
-        if ($user === null) {
-            return new Response($translator->trans('Access denied.', [], self::DOMAIN), 401, self::HEADERS);
-        }
-
         $query = $request->query->all();
         $action = $query['action'] ?? '';
         if (!is_string($action)) {

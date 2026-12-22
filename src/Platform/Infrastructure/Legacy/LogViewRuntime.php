@@ -83,17 +83,13 @@ final class LogViewRuntime
                 self::reportInvalidExclusion($exclude);
             }
             $regex = \clog_get_regex_array();
-            $completePattern = is_array($regex) && (is_string($regex['complete'] ?? null) || is_array($regex['complete'] ?? null)) ? $regex['complete'] : null;
-            if (is_array($completePattern)) {
-                $completePattern = array_values(array_map(self::str(...), $completePattern));
-            }
+            // clog_get_regex_array() always joins its patterns into this one string.
+            $completePattern = self::str(is_array($regex) ? $regex['complete'] ?? null : null);
             $even = false;
             foreach ($contents as $item) {
                 $escaped = \html_escape(self::str($item));
                 // A line too long for the link patterns' budget stays unlinked.
-                $html = $completePattern === null || !function_exists('clog_regex_parser')
-                    ? $escaped
-                    : (preg_replace_callback($completePattern, static fn(array $matches): string => self::str(\clog_regex_parser($matches)), $escaped) ?? $escaped);
+                $html = preg_replace_callback($completePattern, static fn(array $matches): string => self::str(\clog_regex_parser($matches)), $escaped) ?? $escaped;
                 if ($exclude !== '') {
                     $excluded = LogPatternBudget::excluded($exclude, $html);
                     if ($excluded === null) {

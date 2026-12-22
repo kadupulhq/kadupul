@@ -61,15 +61,11 @@ final class DeviceEditController
             if ($form->get('site_id')->isSynchronized() && !is_int($form->get('site_id')->getData())) {
                 $form->get('site_id')->addError(new FormError($translator->trans('Select a valid site.', [], 'inventory')));
             }
-            if ($form->isValid()) {
+            $enabled = $form->get('enabled')->getData();
+            $siteId = $form->get('site_id')->getData();
+            if ($form->isValid() && is_bool($enabled) && is_int($siteId)) {
                 $data = $form->getData();
                 try {
-                    if (!is_bool($data['enabled'] ?? null)) {
-                        throw new \InvalidArgumentException('Choose whether polling is enabled or disabled.');
-                    }
-                    if (!is_int($data['site_id'] ?? null)) {
-                        throw new \InvalidArgumentException('Select a valid site.');
-                    }
                     $polling = null;
                     if (is_array($data['polling'] ?? null)) {
                         $polling = [];
@@ -93,11 +89,11 @@ final class DeviceEditController
                         is_scalar($data['description'] ?? null) ? (string) $data['description'] : '',
                         is_scalar($data['hostname'] ?? null) ? (string) $data['hostname'] : '',
                         is_scalar($data['notes'] ?? null) ? (string) $data['notes'] : '',
-                        $data['enabled'],
+                        $enabled,
                         is_scalar($data['location'] ?? null) ? (string) $data['location'] : '',
                         is_scalar($data['external_id'] ?? null) ? (string) $data['external_id'] : '',
                         is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '',
-                        $data['site_id'],
+                        $siteId,
                         $polling,
                         $snmp,
                     );
