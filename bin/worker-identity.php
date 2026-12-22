@@ -617,15 +617,22 @@ function account_epoch(string $username, int $realm): string
 function copy_account(string $source, int $sourceRealm, string $target, int $targetRealm, bool $overwrite, array $overrides = []): void
 {
     $before = account_epoch($target, $targetRealm);
+    $copied = null;
     survive_listeners(
         'User was copied',
-        static function () use ($source, $sourceRealm, $target, $targetRealm, $overwrite, $overrides): void {
-            if (user_copy($source, $target, $sourceRealm, $targetRealm, $overwrite, $overrides) === false) {
-                throw new \RuntimeException('User copy failed.');
-            }
+        static function () use ($source, $sourceRealm, $target, $targetRealm, $overwrite, $overrides, &$copied): void {
+            $copied = user_copy($source, $target, $sourceRealm, $targetRealm, $overwrite, $overrides);
         },
-        static fn(): bool => account_epoch($target, $targetRealm) !== $before,
+        static function () use ($target, $targetRealm, $before): bool {
+            // An account that cannot be read is not known to be copied.
+            $after = account_epoch($target, $targetRealm);
+
+            return $after !== '' && $after !== $before;
+        },
     );
+    if ($copied === false) {
+        throw new \RuntimeException('User copy failed.');
+    }
 }
 
 /** @return array<string, string> an account's own settings, without its session binding */
