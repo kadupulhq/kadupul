@@ -2734,7 +2734,8 @@ const AGGREGATE_TEMPLATE_EDITOR_ACCESS = [
     'contract' => 'Kadupul\\Graphing\\Application\\Port\\AggregateTemplateEditorAccess',
     'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyAggregateTemplateEditorAccess',
     'sources' => [
-        'src/Graphing/Infrastructure/Legacy/LegacyAggregateTemplateEditorAccess.php' => '50c43c752b03e5d5b00708f3b24e1561a62a24a30a7f618aa0b1727b186b01f0',
+        'src/Graphing/Infrastructure/Legacy/LegacyAggregateTemplateEditorAccess.php' => 'b3adb387fa4375b5e2f5992efc4bb04601b8e035b311fca22fcfc24c57cf9e93',
+        'src/Graphing/Infrastructure/Legacy/LegacyRealmPolicy.php' => 'bd74bee5218d6ada48b3bf8c06149eb834081d57a741e77cadaf51334fb4ee80',
     ],
 ];
 
