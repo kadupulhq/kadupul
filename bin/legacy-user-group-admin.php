@@ -226,7 +226,7 @@ try {
         $id = is_int($payload['id'] ?? null) ? $payload['id'] : 0;
         kadupul_user_group_unchanged($id, $payload);
 
-        $settings_user = \Kadupul\LegacyWorker\offered_settings($GLOBALS['settings_user'] ?? null);
+        $settings_user = \Kadupul\LegacyWorker\saved_settings($GLOBALS['settings_user'] ?? null, $payload['settings'] ?? null);
         $submitted = is_array($payload['settings'] ?? null) ? $payload['settings'] : [];
         // Every value is checked before the first is stored.
         $writes = [];

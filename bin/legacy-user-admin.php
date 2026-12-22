@@ -402,7 +402,7 @@ try {
         kadupul_user_admin_unchanged($id, $payload);
 
         // save_user_settings() writes every setting that this global defines.
-        $GLOBALS['settings_user'] = \Kadupul\LegacyWorker\offered_settings($GLOBALS['settings_user'] ?? null);
+        $GLOBALS['settings_user'] = \Kadupul\LegacyWorker\saved_settings($GLOBALS['settings_user'] ?? null, $payload['settings'] ?? null);
         $_POST = array_replace(
             ['id' => (string) $id],
             \Kadupul\LegacyWorker\posted_settings($GLOBALS['settings_user'], $payload['settings'] ?? null),

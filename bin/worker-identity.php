@@ -633,8 +633,7 @@ function principal_setting_sections(array $stored): array
 }
 
 /**
- * The user settings that a form offers. The fonts are left out while the system
- * sets them, so a save must not take their absence for a cleared checkbox.
+ * The user settings that a form offers: the fonts only while the system does not set them.
  *
  * @param mixed $settings the settings_user definitions
  * @return array<mixed>
@@ -644,6 +643,24 @@ function offered_settings(mixed $settings): array
     $settings = is_array($settings) ? $settings : [];
     if ((int) read_config_option('font_method') === 1) {
         unset($settings['fonts']);
+    }
+
+    return $settings;
+}
+
+/**
+ * The user settings that a save writes. Of a section that the form leaves out
+ * it takes only what was submitted: the rest was not cleared, but never shown.
+ *
+ * @param mixed $settings the settings_user definitions
+ * @param mixed $submitted
+ * @return array<mixed>
+ */
+function saved_settings(mixed $settings, mixed $submitted): array
+{
+    $settings = is_array($settings) ? $settings : [];
+    foreach (array_diff_key($settings, offered_settings($settings)) as $section => $definitions) {
+        $settings[$section] = array_intersect_key(is_array($definitions) ? $definitions : [], is_array($submitted) ? $submitted : []);
     }
 
     return $settings;
