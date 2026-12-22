@@ -61,22 +61,11 @@ $command = [];
 $db = null;
 try {
     $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 16384, 4, InvalidArgumentException::class, 'Invalid command.');
-    if (!is_array($command) || array_diff(array_keys($command), ['actor', 'action', 'id', 'nonce', 'payload']) !== []
-        || !is_int($command['actor'] ?? null) || $command['actor'] < 1
-        || !is_int($command['id'] ?? null) || $command['id'] < 0 || $command['id'] > DataQuerySettings::ID_MAX
-        || !is_string($command['nonce'] ?? null) || preg_match('/\A[a-f0-9]{32}\z/', $command['nonce']) !== 1
-        || !in_array($command['action'] ?? null, ['find', 'save'], true) || !is_array($command['payload'] ?? null)) {
+    if (!\Kadupul\LegacyWorker\is_command_envelope($command, ['find', 'save'], DataQuerySettings::ID_MAX)) {
         throw new InvalidArgumentException('Invalid command.');
     }
-    $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
-    if (!$db instanceof PDO || (int) ($config['poller_id'] ?? 0) !== 1) {
-        throw new RuntimeException('Primary database required.');
-    }
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-    if (!$db->beginTransaction()) {
-        throw new RuntimeException('Transaction unavailable.');
-    }
+    $db = \Kadupul\LegacyWorker\database_connection();
+    \Kadupul\LegacyWorker\begin_repeatable_read($db);
     // The grant is read with shared locks inside the transaction that writes.
     dataInputWorkerAuthorize($db, $command['actor'], [8, 13]);
     $_SESSION = ['sess_user_id' => $command['actor']];
@@ -142,30 +131,13 @@ try {
         $result = ['id' => $saved, 'partial' => $down !== []];
         $status = 'ok';
     }
-} catch (DataInputWorkerDenied) {
-    $status = 'denied';
-} catch (DataInputWorkerConflict) {
-    $status = 'conflict';
-} catch (DataInputNotFound $error) {
-    $status = 'not_found';
-    $result = ['message' => $error->getMessage()];
-} catch (DataQueryRejected $error) {
-    $status = 'invalid';
-    $result = ['message' => $error->getMessage(), 'parameters' => $error->parameters, 'field' => $error->field];
-} catch (InvalidArgumentException|JsonException) {
-    $status = 'invalid';
-    $result = ['message' => 'Invalid command.', 'parameters' => [], 'field' => null];
 } catch (Throwable $error) {
-    $status = 'failed';
-    cacti_log('Data query operation failed (' . get_class($error) . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'DATAQUERY');
+    [$status, $result] = \Kadupul\LegacyWorker\form_failure($error, $result, DataInputNotFound::class, DataQueryRejected::class, DataInputWorkerConflict::class, 'Data query operation', 'DATAQUERY');
 } finally {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
+    \Kadupul\LegacyWorker\roll_back($db);
 }
 if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
     $status = 'failed';
 }
-echo DATA_QUERY_MARKER . '=' . json_encode(['actor' => $command['actor'] ?? 0, 'action' => $command['action'] ?? '', 'request_id' => $command['id'] ?? 0,
-    'nonce' => $command['nonce'] ?? '', 'status' => $status, 'result' => $result], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+echo \Kadupul\LegacyWorker\command_result(DATA_QUERY_MARKER, $command, $status, $result);
 exit($status === 'ok' ? 0 : 1);

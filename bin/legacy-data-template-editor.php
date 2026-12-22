@@ -170,6 +170,29 @@ function dataTemplateWorkerSelectionRows(PDO $db, array $ids, bool $lock): array
     return $rows;
 }
 
+/**
+ * Locks the template whose items are about to change, in the order a save locks
+ * it, and refuses a change made against an older revision.
+ *
+ * @return array{data: array<string, string|null>, rrds: list<array<string, string|null>>, instances: int}
+ */
+function dataTemplateWorkerLockForItemChange(PDO $db, int $id, string $revision): array
+{
+    $row = dataTemplateWorkerRow($db, $id, true);
+    if ($row === null) {
+        throw new DataTemplateNotFound('Data Template not found.');
+    }
+    $dataRow = dataTemplateWorkerDataRow($db, $id, true);
+    $rrdRows = dataTemplateWorkerRrdRows($db, $id, true);
+    $instances = dataTemplateWorkerInstanceCount($db, $id, true);
+    $customValues = dataTemplateWorkerCustomValues($db, (int) ($dataRow['id'] ?? 0), true);
+    if (!hash_equals(dataTemplateWorkerRevision($row, $dataRow, $rrdRows, $customValues, $instances), $revision)) {
+        throw new DataTemplateConflict();
+    }
+
+    return ['data' => $dataRow, 'rrds' => $rrdRows, 'instances' => $instances];
+}
+
 $status = 'failed';
 $result = [];
 $command = [];
@@ -179,30 +202,18 @@ try {
     $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 65536, 8, InvalidArgumentException::class, 'Invalid command.');
     $singleActions = ['find', 'save', 'rrd_add', 'rrd_remove'];
     $bulkActions = ['select', 'delete', 'duplicate', 'change_profile'];
-    if (!is_array($command) || array_diff(array_keys($command), ['actor', 'action', 'id', 'nonce', 'payload']) !== []
-        || !is_int($command['actor'] ?? null) || $command['actor'] < 1
-        || !is_int($command['id'] ?? null) || $command['id'] < 0 || $command['id'] > DataTemplateSelection::ID_MAX
-        || !is_string($command['nonce'] ?? null) || preg_match('/\A[a-f0-9]{32}\z/', $command['nonce']) !== 1
-        || !in_array($command['action'] ?? null, [...$singleActions, ...$bulkActions], true)
-        || !is_array($command['payload'] ?? null)
+    if (!\Kadupul\LegacyWorker\is_command_envelope($command, [...$singleActions, ...$bulkActions], DataTemplateSelection::ID_MAX)
         || ($command['id'] !== 0 && !in_array($command['action'], $singleActions, true))
         || ($command['id'] === 0 && in_array($command['action'], ['rrd_add', 'rrd_remove'], true))) {
         throw new InvalidArgumentException('Invalid command.');
     }
 
-    $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
-    if (!$db instanceof PDO || (int) ($config['poller_id'] ?? 0) !== 1) {
-        throw new RuntimeException('Primary database required.');
-    }
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-    if (!$db->beginTransaction()) {
-        throw new RuntimeException('Transaction unavailable.');
-    }
+    $db = \Kadupul\LegacyWorker\database_connection();
+    \Kadupul\LegacyWorker\begin_repeatable_read($db);
     dataInputWorkerAuthorize($db, $command['actor'], [8, 11]);
     $payload = $command['payload'];
     $id = $command['id'];
-    $_SESSION = ['sess_user_id' => $command['actor'], 'sess_error_fields' => [], 'sess_field_values' => [], 'sess_messages' => []];
+    $_SESSION = \Kadupul\LegacyWorker\editor_session($command['actor']);
 
     if ($command['action'] === 'find') {
         $viewRrd = $payload['view_rrd'] ?? 0;
@@ -623,17 +634,7 @@ try {
         if (!is_string($revision) || preg_match('/\A[a-f0-9]{64}\z/', $revision) !== 1) {
             throw new DataTemplateRejected('Invalid command.');
         }
-        $row = dataTemplateWorkerRow($db, $id, true);
-        if ($row === null) {
-            throw new DataTemplateNotFound('Data Template not found.');
-        }
-        $dataRow = dataTemplateWorkerDataRow($db, $id, true);
-        $rrdRows = dataTemplateWorkerRrdRows($db, $id, true);
-        $instances = dataTemplateWorkerInstanceCount($db, $id, true);
-        $customValues = dataTemplateWorkerCustomValues($db, (int) ($dataRow['id'] ?? 0), true);
-        if (!hash_equals(dataTemplateWorkerRevision($row, $dataRow, $rrdRows, $customValues, $instances), $revision)) {
-            throw new DataTemplateConflict();
-        }
+        ['data' => $dataRow, 'rrds' => $rrdRows, 'instances' => $instances] = dataTemplateWorkerLockForItemChange($db, $id, $revision);
         if ($instances > 0) {
             throw new DataTemplateRejected('Data Templates in use cannot add Data Source Items.');
         }
@@ -679,17 +680,7 @@ try {
             || !is_string($revision) || preg_match('/\A[a-f0-9]{64}\z/', $revision) !== 1) {
             throw new DataTemplateRejected('Invalid command.');
         }
-        $row = dataTemplateWorkerRow($db, $id, true);
-        if ($row === null) {
-            throw new DataTemplateNotFound('Data Template not found.');
-        }
-        $dataRow = dataTemplateWorkerDataRow($db, $id, true);
-        $rrdRows = dataTemplateWorkerRrdRows($db, $id, true);
-        $instances = dataTemplateWorkerInstanceCount($db, $id, true);
-        $customValues = dataTemplateWorkerCustomValues($db, (int) ($dataRow['id'] ?? 0), true);
-        if (!hash_equals(dataTemplateWorkerRevision($row, $dataRow, $rrdRows, $customValues, $instances), $revision)) {
-            throw new DataTemplateConflict();
-        }
+        ['rrds' => $rrdRows, 'instances' => $instances] = dataTemplateWorkerLockForItemChange($db, $id, $revision);
         $rrdIds = array_map(static fn(array $r): int => (int) $r['id'], $rrdRows);
         if (!in_array($item, $rrdIds, true)) {
             throw new DataTemplateNotFound('Data Template item not found.');
@@ -822,39 +813,15 @@ try {
         $db->commit() || throw new RuntimeException('Commit was not confirmed.');
         $status = 'ok';
     }
-} catch (DataInputWorkerDenied) {
-    $status = 'denied';
-} catch (DataTemplateConflict) {
-    $status = 'conflict';
-} catch (DataTemplateNotFound $error) {
-    $status = 'not_found';
-    $result = ['message' => $error->getMessage()];
-} catch (DataTemplateRejected $error) {
-    $status = 'invalid';
-    $result = ['message' => $error->getMessage(), 'parameters' => $error->parameters, 'field' => $error->field];
-} catch (InvalidArgumentException|JsonException) {
-    $status = 'invalid';
-    $result = ['message' => 'Invalid command.', 'parameters' => [], 'field' => null];
 } catch (Throwable $error) {
-    $status = 'failed';
-    cacti_log('Data template operation failed (' . get_class($error) . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'DATATEMPLATE');
+    [$status, $result] = \Kadupul\LegacyWorker\form_failure($error, $result, DataTemplateNotFound::class, DataTemplateRejected::class, DataTemplateConflict::class, 'Data template operation', 'DATATEMPLATE');
 } finally {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
+    \Kadupul\LegacyWorker\roll_back($db);
 }
 
 if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
     $status = 'failed';
     $result = [];
 }
-$envelope = is_array($command) ? $command : [];
-echo DATA_TEMPLATE_MARKER . '=' . json_encode([
-    'actor' => $envelope['actor'] ?? 0,
-    'action' => $envelope['action'] ?? '',
-    'request_id' => $envelope['id'] ?? 0,
-    'nonce' => $envelope['nonce'] ?? '',
-    'status' => $status,
-    'result' => $result,
-], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+echo \Kadupul\LegacyWorker\command_result(DATA_TEMPLATE_MARKER, $command, $status, $result);
 exit($status === 'ok' ? 0 : 1);
