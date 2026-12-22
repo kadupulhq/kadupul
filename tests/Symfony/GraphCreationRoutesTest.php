@@ -91,8 +91,8 @@ final class GraphCreationRoutesTest extends TestCase
                     'xml_error' => false,
                     'columns' => [['key' => 'ifDescr', 'label' => 'Description']],
                     'rows' => [['encoded_index' => '0123456789abcdef0123456789abcdef', 'cells' => ['eth0 <b>'], 'created' => false]],
-                    'page' => 1,
-                    'has_next' => false,
+                    'page' => 2,
+                    'has_next' => true,
                     'graph_types' => [['id' => 13, 'name' => 'In/Out Bits'], ['id' => 14, 'name' => 'In/Out Bytes']],
                     'selected_graph_type' => 13,
                 ],
@@ -202,13 +202,54 @@ final class GraphCreationRoutesTest extends TestCase
         preg_match('/action="\/graphing\/create\/preferences"[^>]*>\s*<input type="hidden" name="_token" value="([^"]+)"/', $html, $prefToken);
         $pref = $this->request('POST', '/graphing/create/preferences', [
             '_token' => $prefToken[1],
-            'kind' => 'filters',
             'host_id' => '12',
             'rows' => '25',
             'graph_type' => '-1',
         ]);
         self::assertSame(303, $pref->getStatusCode());
+        self::assertSame([['num_rows_table' => 25, 'graph_type' => -1]], array_column($this->preferences, 'settings'));
+        // The page size of the installation is chosen by the worker, which knows it.
+        self::assertSame(303, $this->request('POST', '/graphing/create/preferences', ['_token' => $prefToken[1], 'host_id' => '12', 'rows' => '-1', 'graph_type' => '1'])->getStatusCode());
+        self::assertSame([['num_rows_table' => -1, 'graph_type' => 1], 1, null], [$this->preferences[1]->settings, $this->preferences[1]->query, $this->preferences[1]->item]);
+        foreach ([['rows' => '24', 'graph_type' => '-1'], ['rows' => '25', 'graph_type' => '0'], ['rows' => ['25'], 'graph_type' => '-1']] as $invalid) {
+            self::assertSame(422, $this->request('POST', '/graphing/create/preferences', $invalid + ['_token' => $prefToken[1], 'host_id' => '12'])->getStatusCode());
+        }
+        self::assertCount(2, $this->preferences);
+    }
+
+    public function testEachPageOfADataQueryIsReachedAndKeepsTheFilters(): void
+    {
+        $page = \Dom\HTMLDocument::createFromString((string) $this->request('GET', '/graphing/create?host_id=12&page1=2')->getContent(), LIBXML_NOERROR);
+        $links = [];
+        foreach ($page->querySelectorAll('nav a[rel]') as $link) {
+            parse_str((string) parse_url($link->getAttribute('href'), PHP_URL_QUERY), $links[$link->getAttribute('rel')]);
+        }
+        $filters = ['host_id' => '12', 'graph_type' => '-2', 'filter' => '', 'rows' => '-1'];
+        self::assertSame(['prev' => $filters + ['page1' => '1'], 'next' => $filters + ['page1' => '3']], $links);
+        self::assertSame(200, $this->request('GET', '/graphing/create?' . http_build_query($links['next']))->getStatusCode());
+    }
+
+    public function testTheGraphTypeSelectedForADataQueryBecomesItsDefault(): void
+    {
+        $page = \Dom\HTMLDocument::createFromString((string) $this->request('GET', '/graphing/create?host_id=12')->getContent(), LIBXML_NOERROR);
+        $button = $page->querySelector('button[name=default_query]');
+        $form = $button->closest('form');
+        $select = $form->querySelector('select[name="sgg[1]"]');
+        self::assertSame(['1', 'post', '13'], [$button->getAttribute('value'), $form->getAttribute('method'), $select->querySelector('option[selected]')->getAttribute('value')]);
+
+        // The Enter key uses the first button of a form.
+        self::assertFalse($form->querySelector('button')->hasAttribute('name'));
+
+        $send = fn(array $post): Response => $this->request('POST', $form->getAttribute('action'), $post + ['_token' => $form->querySelector('[name=_token]')->getAttribute('value'), 'host_id' => '12', 'queries' => ['1' => ['0123456789abcdef0123456789abcdef']]]);
+        $saved = $send(['default_query' => '1', 'sgg' => ['1' => '14']]);
+        self::assertSame([303, '/graphing/create?host_id=12&saved=1'], [$saved->getStatusCode(), $saved->headers->get('Location')]);
+        self::assertSame([['default_sgg_1' => 14], 1, 14], [$this->preferences[0]->settings, $this->preferences[0]->query, $this->preferences[0]->item]);
+        foreach ([['default_query' => '1'], ['default_query' => ['1'], 'sgg' => ['1' => '14']], ['default_query' => '2', 'sgg' => ['1' => '14']], ['default_query' => '1', 'sgg' => '14']] as $invalid) {
+            self::assertSame(422, $send($invalid)->getStatusCode());
+        }
         self::assertCount(1, $this->preferences);
+        // The button creates nothing, whatever is ticked.
+        self::assertSame([], $this->creations);
     }
 
     public function testARefusedDeviceFallsBackToTheDefaultAndAMissingOneCreatesNothing(): void

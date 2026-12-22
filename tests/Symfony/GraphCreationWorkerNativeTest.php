@@ -11,6 +11,7 @@ namespace Kadupul\Tests;
 
 require_once __DIR__ . '/NativeWorkerCandidate.php';
 
+use Kadupul\Graphing\Domain\GraphCreationPreference;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -48,6 +49,12 @@ final class GraphCreationWorkerNativeTest extends TestCase
                     }
 
                     return $arguments;
+                }
+
+                function queryprobe_buffer(): void
+                {
+                    set_error_handler(static fn(): bool => true, E_NOTICE);
+                    ob_start(null, 0, PHP_OUTPUT_HANDLER_STDFLAGS & ~PHP_OUTPUT_HANDLER_REMOVABLE);
                 }
                 PHP);
         }
@@ -293,6 +300,194 @@ final class GraphCreationWorkerNativeTest extends TestCase
         [$status, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_901' => 'no path'], 'overrides_submitted' => true], 12);
         self::assertSame([1, 'rejected', 'Unable to create Graphs with the submitted values.'], [$status, $answer['status'], $answer['result']['message'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
         self::assertSame($before, $this->state());
+    }
+
+    /**
+     * The page of device 12 with data query 7, whose definition is a copy of the interface one with another order.
+     *
+     * @param list<string> $indexes
+     * @param array<string, mixed> $filters
+     * @return array<string, mixed>
+     */
+    private function page(array $filters = [], array $indexes = [], string $order = 'numeric'): array
+    {
+        if ($indexes !== []) {
+            $xml = file_get_contents(self::$candidate . '/resource/snmp_queries/interface.xml');
+            file_put_contents(self::$candidate . "/resource/snmp_queries/probe_$order.xml", str_replace('<index_order_type>numeric<', "<index_order_type>$order<", $xml, $replaced));
+            self::assertSame(1, $replaced);
+            $this->db->exec("UPDATE snmp_query SET xml_path = '<path_cacti>/resource/snmp_queries/probe_$order.xml' WHERE id = 7; DELETE FROM host_snmp_cache WHERE host_id = 12");
+            $row = $this->db->prepare("INSERT INTO host_snmp_cache (host_id, snmp_query_id, field_name, field_value, snmp_index, oid) VALUES (12, 7, 'ifIndex', ?, ?, ''), (12, 7, 'ifDescr', ?, ?, '')");
+            foreach ($indexes as $index) {
+                $row->execute([$index, $index, "port $index", $index]);
+            }
+        }
+        [$status, $answer] = $this->creator('catalog', ['host_explicit' => true] + $filters, 12);
+        self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode([$filters, $answer], JSON_THROW_ON_ERROR));
+
+        return $answer['result'];
+    }
+
+    /** @return iterable<string, array{string, list<string>, list<string>}> */
+    public static function indexOrders(): iterable
+    {
+        yield 'numeric' => ['numeric', ['10', '9', '100'], ['9', '10', '100']];
+        yield 'alphabetic' => ['alphabetic', ['10', '9', '100'], ['10', '100', '9']];
+        // By address, not by its text.
+        yield 'natural' => ['natural', ['10.0.0.10', '10.0.0.9', '9.0.0.1'], ['9.0.0.1', '10.0.0.9', '10.0.0.10']];
+        yield 'any other' => ['alphanumeric', ['b', 'a'], ['a', 'b']];
+    }
+
+    /**
+     * @param list<string> $indexes
+     * @param list<string> $expected
+     */
+    #[DataProvider('indexOrders')]
+    public function testTheRowsOfADataQueryFollowItsOrder(string $order, array $indexes, array $expected): void
+    {
+        $query = $this->page([], $indexes, $order)['data_queries'][0];
+        self::assertSame($expected, self::shown($query));
+        self::assertSame(array_map(md5(...), $expected), array_column($query['rows'], 'encoded_index'));
+    }
+
+    /**
+     * @param array<string, mixed> $query
+     * @return list<string> the index in each row
+     */
+    private static function shown(array $query): array
+    {
+        return array_map(static fn(array $row): string => $row['cells'][0], $query['rows']);
+    }
+
+    public function testADataQueryIsListedByPageAndFilter(): void
+    {
+        $indexes = array_map(strval(...), range(1, 12));
+        $seen = [];
+        foreach ([[1, true], [2, true], [3, false], [4, false]] as [$page, $next]) {
+            $query = $this->page(['rows' => 5, 'query_pages' => [7 => $page]], $page === 1 ? $indexes : [])['data_queries'][0];
+            self::assertSame([$page, $next], [$query['page'], $query['has_next']]);
+            $seen = [...$seen, ...self::shown($query)];
+        }
+        self::assertSame($indexes, $seen);
+
+        foreach ([['port 1', ['1', '10', '11', '12']], ['port 12', ['12']], ["' OR 1", []]] as [$filter, $expected]) {
+            $page = $this->page(['filter' => $filter]);
+            self::assertSame([$filter, $expected, false], [$page['filter'], self::shown($page['data_queries'][0]), $page['data_queries'][0]['xml_error']]);
+        }
+        // Without a number of rows the user's own page size counts, and without that the one of the installation.
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('num_rows_table', '11')");
+        self::assertSame([11, true], [$this->page()['effective_rows'], $this->page()['data_queries'][0]['has_next']]);
+        $this->db->exec("REPLACE INTO settings_user (user_id, name, value) VALUES (9, 'num_rows_table', '20')");
+        self::assertSame([20, false], [$this->page()['effective_rows'], $this->page()['data_queries'][0]['has_next']]);
+    }
+
+    public function testTheListShowsWhatTheDeviceHasAndWhatIsCreated(): void
+    {
+        $this->open();
+        $this->db->exec("INSERT INTO graph_templates (id, hash, name, multiple, test_source) VALUES (6, 'a6', 'Memory', '', ''), (8, 'a8', 'Many times', 'on', ''), (10, 'a10', 'Not on the device', '', '');
+            INSERT INTO host_graph (host_id, graph_template_id) VALUES (12, 6), (12, 8);
+            INSERT INTO host_template (id, hash, name) VALUES (4, 'h4', 'Router'); UPDATE host SET host_template_id = 4 WHERE id = 12;
+            INSERT INTO snmp_query_graph (id, hash, snmp_query_id, name, graph_template_id) VALUES (72, 'd72', 7, 'Errors', 5);
+            INSERT INTO graph_local (id, graph_template_id, host_id, snmp_query_id, snmp_query_graph_id, snmp_index) VALUES (301, 6, 12, 0, 0, ''), (302, 8, 12, 0, 0, ''), (303, 5, 12, 7, 71, '1'), (304, 5, 13, 7, 72, '1')");
+        $page = $this->page([], ['1', '2']);
+        self::assertSame(['New Graphs for [ B allowed device ] (b.invalid Router)', -2], [$page['header'], $page['graph_type']]);
+        self::assertSame([0, 12], array_column($page['devices'], 'id'));
+        self::assertSame([-2 => 'All', -1 => 'Graph Template Based', 7 => 'Probe query'], array_column($page['graph_types'], 'name', 'id'));
+        // A template that a data query uses or that the device has already is not offered again, unless it may be used many times.
+        self::assertSame(['Many times', 'Not on the device'], array_column($page['available_templates'], 'name'));
+        self::assertSame([['id' => 8, 'name' => 'Many times', 'created' => false], ['id' => 6, 'name' => 'Memory', 'created' => true]], $page['host_templates']);
+        $query = $page['data_queries'][0];
+        self::assertSame([[['id' => 72, 'name' => 'Errors'], ['id' => 71, 'name' => 'In/Out Bits']], 72], [$query['graph_types'], $query['selected_graph_type']]);
+        self::assertSame([false, false], array_column($query['rows'], 'created'), 'the other device has the graph of this type');
+
+        // The type that the user made the default, and the rows that have a graph of it.
+        foreach ([['71', 71, [true, false]], ['99', 72, [false, false]]] as [$stored, $selected, $created]) {
+            $this->db->exec("REPLACE INTO settings_user (user_id, name, value) VALUES (9, 'default_sgg_7', '$stored')");
+            $query = $this->page()['data_queries'][0];
+            self::assertSame([$selected, $created], [$query['selected_graph_type'], array_column($query['rows'], 'created')], "default type $stored");
+        }
+        self::assertSame(['Memory'], array_column($this->page(['filter' => 'emo'])['host_templates'], 'name'));
+    }
+
+    public function testTheGraphTypeLimitsTheListAndIsRemembered(): void
+    {
+        $lists = fn(array $filters = []): array => array_map(static fn(mixed $value): mixed => is_array($value) ? $value !== [] : $value, array_intersect_key($this->page($filters), ['graph_type' => 0, 'available_templates' => 0, 'data_queries' => 0]));
+        $all = ['graph_type' => -2, 'available_templates' => true, 'data_queries' => true];
+        self::assertSame($all, $lists());
+        self::assertSame(['graph_type' => -1, 'available_templates' => true, 'data_queries' => false], $lists(['graph_type' => -1]));
+        self::assertSame(['graph_type' => 7, 'available_templates' => false, 'data_queries' => true], $lists(['graph_type' => 7]));
+        self::assertSame($all, $lists(['graph_type' => 8]), 'a data query the device does not have');
+        foreach (['7' => 7, '-1' => -1, '0' => -2, '-3' => -2] as $stored => $expected) {
+            $this->db->exec("REPLACE INTO settings_user (user_id, name, value) VALUES (9, 'graph_type', '$stored')");
+            self::assertSame($expected, $lists()['graph_type'], "stored graph type $stored");
+        }
+        // One query of two.
+        $this->db->exec("INSERT INTO snmp_query (id, hash, xml_path, name, description, graph_template_id, data_input_id) VALUES (8, '8', '<path_cacti>/resource/snmp_queries/missing.xml', 'Broken query', '', 0, 90); INSERT INTO host_snmp_query (host_id, snmp_query_id) VALUES (12, 8)");
+        self::assertSame([['Broken query', true, []], ['Probe query', false, ['unchanged']]], array_map(static fn(array $query): array => [$query['name'], $query['xml_error'], array_map(static fn(array $row): string => $row['cells'][1], $query['rows'])], $this->page(['graph_type' => -2])['data_queries']));
+        self::assertSame(['Probe query'], array_column($this->page(['graph_type' => 7])['data_queries'], 'name'));
+    }
+
+    public function testEachSelectedRowOfADataQueryGetsItsGraph(): void
+    {
+        $this->open();
+        $this->page([], ['1', '2', '3']);
+        $selection = ['queries' => [7 => ['graph_type_id' => 71, 'indexes' => [md5('3'), md5('1')]]]];
+        [, $answer] = $this->creator('create', $selection + ['overrides' => array_column($this->prompts($selection), 'value', 'key'), 'overrides_submitted' => true], 12);
+        self::assertSame(['created' => 2, 'prompts' => []], $answer['result'], json_encode($answer, JSON_THROW_ON_ERROR));
+        self::assertSame([['5', '12', '7', '71', '1'], ['5', '12', '7', '71', '3']], $this->db->query('SELECT graph_template_id, host_id, snmp_query_id, snmp_query_graph_id, snmp_index FROM graph_local ORDER BY snmp_index')->fetchAll(\PDO::FETCH_NUM));
+        self::assertSame([true, false, true], array_column($this->page()['data_queries'][0]['rows'], 'created'));
+    }
+
+    /** @return iterable<string, array{array<string, mixed>, string}> */
+    public static function refusedSelections(): iterable
+    {
+        $nothing = 'Select at least one Graph Template or Data Query row.';
+        yield 'nothing' => [[], $nothing];
+        yield 'template IDs that are none' => [['template_ids' => ['x', 0, -5]], $nothing];
+        yield 'rows without a graph type, without an index and of no shape' => [['queries' => [7 => ['graph_type_id' => 0, 'indexes' => [md5('1')]], 8 => ['graph_type_id' => 71, 'indexes' => []], 9 => 'all']], $nothing];
+        yield 'an index that is none' => [['queries' => [7 => ['graph_type_id' => 71, 'indexes' => ['1', ['1']]]]], $nothing];
+        yield 'a missing template after a valid one' => [['template_ids' => [5, 99], 'overrides_submitted' => true], 'Select a valid Graph Template.'];
+        yield 'a graph type of another data query' => [['template_ids' => [5], 'queries' => [8 => ['graph_type_id' => 71, 'indexes' => [md5('1')]]], 'overrides_submitted' => true], 'Select a valid Data Query Graph Type.'];
+    }
+
+    /** @param array<string, mixed> $selection */
+    #[DataProvider('refusedSelections')]
+    public function testARefusedSelectionCreatesNothing(array $selection, string $message): void
+    {
+        $this->open();
+        $before = $this->state();
+        [$status, $answer] = $this->creator('create', $selection, 12);
+        self::assertSame([1, 'rejected', $message], [$status, $answer['status'], $answer['result']['message'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
+        self::assertSame($before, $this->state());
+    }
+
+    public function testTheChoicesOfThePageAreStoredForTheUserAlone(): void
+    {
+        $this->open();
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('num_rows_table', '40')");
+        $stored = fn(): array => $this->db->query("SELECT CONCAT(user_id, ' ', name), value FROM settings_user ORDER BY name")->fetchAll(\PDO::FETCH_KEY_PAIR);
+        $save = function (?GraphCreationPreference $choice): array {
+            [$status, $answer] = $this->creator('preference', ['settings' => $choice->settings, 'query' => $choice->query, 'item' => $choice->item], 0);
+
+            return [$status, $answer['status'], $answer['result']['message'] ?? null];
+        };
+        self::assertSame([0, 'ok', null], $save(GraphCreationPreference::filters(100, -1, [100])));
+        self::assertSame(['9 graph_type' => '-1', '9 num_rows_table' => '100'], $stored());
+        self::assertSame([0, 'ok', null], $save(GraphCreationPreference::filters(-1, 7, [100])));
+        self::assertSame([0, 'ok', null], $save(GraphCreationPreference::query(7, 71)));
+        $expected = ['9 default_sgg_7' => '71', '9 graph_type' => '7', '9 num_rows_table' => '40'];
+        self::assertSame($expected, $stored());
+
+        foreach ([GraphCreationPreference::filters(100, 8, [100]), GraphCreationPreference::query(7, 72), GraphCreationPreference::query(8, 71)] as $missing) {
+            self::assertSame([1, 'rejected', 'Selected Data Query option does not exist.'], $save($missing));
+        }
+        self::assertSame($expected, $stored());
+    }
+
+    public function testAnAnswerThatCannotBeSeparatedFromOtherOutputIsNoSuccess(): void
+    {
+        $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('queryprobe', 'config_arrays', 'setup.php', 'queryprobe_buffer', 1)");
+        [$status, $answer] = $this->creator('catalog', ['host_explicit' => true], 12);
+        self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']]);
     }
 
     /** @return iterable<string, array{int, string}> */

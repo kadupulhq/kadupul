@@ -253,7 +253,11 @@ try {
                     }
                     $createdIndexesByGraph[$sqgId] = $encodedList;
                 }
-                $defaultGraphId = (int) (read_user_setting('default_sgg_' . $qid, '0', true, $command['actor']) ?: ($queryGraphs[0]['id'] ?? 0));
+                $defaultGraphId = (int) read_user_setting('default_sgg_' . $qid, '0', true, $command['actor']);
+                if (!isset($createdIndexesByGraph[$defaultGraphId])) {
+                    // None chosen yet, or the chosen one is gone.
+                    $defaultGraphId = $queryGraphs[0]['id'] ?? 0;
+                }
 
                 $columns = [];
                 $rowsOut = [];
@@ -287,7 +291,7 @@ try {
                         $orderType = (string) ($xml['index_order_type'] ?? '');
                         $orderSql = match ($orderType) {
                             'numeric' => 'ORDER BY CAST(snmp_index AS UNSIGNED)',
-                            'alphabetic' => 'ORDER BY snmp_index',
+                            'natural' => 'ORDER BY INET_ATON(snmp_index)',
                             default => 'ORDER BY snmp_index',
                         };
                         $offset = ($qPage - 1) * $effectiveRows;
@@ -452,7 +456,8 @@ try {
         }
         foreach ($submittedSettings as $name => $val) {
             if (is_string($name) && is_int($val)) {
-                set_user_setting($name, (string) $val, $command['actor']);
+                // The default page size is stored as the number of rows the installation shows.
+                set_user_setting($name, $name === 'num_rows_table' && $val === -1 ? (string) read_config_option('num_rows_table') : (string) $val, $command['actor']);
             }
         }
         $db->commit();

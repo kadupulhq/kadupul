@@ -292,3 +292,5 @@ Align: Align
 'Enter a valid positive integer.': 'Enter a valid positive integer.'
 'Enter a valid integer.': 'Enter a valid integer.'
 'Enter single-line text.': 'Enter single-line text.'
+"List pages": "Сторінки списку"
+"Page %page%": "Сторінка %page%"
