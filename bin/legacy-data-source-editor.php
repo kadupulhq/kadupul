@@ -97,9 +97,6 @@ function dataSourceWorkerCustomValues(PDO $db, int $dataRowId, bool $lock): arra
 function dataSourceWorkerRevision(PDO $db, int $id, bool $lock): string
 {
     $local = dataSourceWorkerLocalRow($db, $id, $lock);
-    if ($local === null) {
-        throw new DataSourceNotFound('Data Source not found.');
-    }
     $data = dataSourceWorkerDataRow($db, $id, $lock);
     $rrds = dataSourceWorkerRrdRows($db, $id, $lock);
     $custom = dataSourceWorkerCustomValues($db, (int) ($data['id'] ?? 0), $lock);
@@ -354,7 +351,7 @@ try {
             $profiles[(int) $p['id']] = (string) $p['name'];
         }
         $types = [];
-        foreach ($data_source_types ?? [1 => 'GAUGE', 2 => 'COUNTER', 3 => 'DERIVE', 4 => 'ABSOLUTE'] as $tk => $tv) {
+        foreach ($data_source_types as $tk => $tv) {
             $types[(int) $tk] = (string) $tv;
         }
 
@@ -964,8 +961,6 @@ try {
                 $scope1 = GraphDataRemovalScope::review('data', $ids, 1);
             } catch (GraphDataRemovalAccessDenied) {
                 throw new DataInputWorkerDenied('Access denied.');
-            } catch (GraphDataRemovalBatchTooLarge) {
-                throw new DataSourceRejected('Select up to %count% rows at a time.', null, ['%count%' => DataSourceEdit::MAX_BATCH]);
             }
             $verifiedIds = $scope1->selectedIds();
             if (count($verifiedIds) !== count($ids)) {

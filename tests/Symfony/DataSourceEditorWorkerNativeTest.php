@@ -479,6 +479,10 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
             $this->refused('rejected', 'select', ['operation' => $operation, 'ids' => range(1, 101)]);
         }
         $this->refused('not_found', 'select', ['operation' => 'enable', 'ids' => [40, 999]]);
+        // Permissions that cannot be read permit nothing.
+        $this->db->exec('RENAME TABLE user_auth_perms TO unreadable');
+        $this->refused('denied', 'select', ['operation' => 'enable', 'ids' => [40]]);
+        $this->db->exec('RENAME TABLE unreadable TO user_auth_perms');
         $this->refused('not_found', 'select', ['operation' => 'delete', 'ids' => [40, 40]]);
     }
 
@@ -640,6 +644,7 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
             }
             $this->db->exec("INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, $realm)");
         }
+        $this->refuseAnAnswerInsideAPluginsBuffer('find', 40);
         self::assertSame($before, $this->state());
     }
 

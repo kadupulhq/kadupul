@@ -383,6 +383,7 @@ final class DataTemplateEditorWorkerNativeTest extends TestCase
             }
             $this->db->exec("INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, $realm)");
         }
+        $this->refuseAnAnswerInsideAPluginsBuffer('find', 3);
         self::assertSame($before, $this->state());
     }
 
