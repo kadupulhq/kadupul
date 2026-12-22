@@ -600,6 +600,7 @@ final class GraphRoutesTest extends TestCase
             'graph_values' => ['title' => 'Traffic Graph', 'slope_mode' => 'on', 'auto_scale_opts' => '2', 'legend_position' => 'north', 'legend_direction' => ''],
             'input_fields' => [
                 ['id' => 3, 'name' => 'Stacked', 'column_name' => 'hard_return', 'kind' => 'checkbox', 'choices' => [], 'value' => 'on'],
+                ['id' => 5, 'name' => 'Color', 'column_name' => 'color_id', 'kind' => 'choice', 'choices' => ['0' => 'None', '9' => 'Green'], 'value' => '9'],
                 ['id' => 4, 'name' => 'Legend', 'column_name' => 'text_format', 'kind' => 'text', 'choices' => [], 'value' => 'Inbound'],
             ],
         ];
@@ -608,6 +609,7 @@ final class GraphRoutesTest extends TestCase
         self::assertSame(0, $editor->query('//*[@name="graph_edit[g_vertical_label]"]')->length);
         self::assertSame(1, $editor->query('//input[@type="checkbox" and @name="graph_edit[g_slope_mode]" and @checked]')->length);
         self::assertSame(1, $editor->query('//input[@type="checkbox" and @name="graph_edit[inp_3]" and @checked]')->length);
+        self::assertSame('9', $editor->evaluate('string(//select[@name="graph_edit[inp_5]"]/option[@selected]/@value)'));
         self::assertSame('Inbound', $editor->evaluate('string(//input[@name="graph_edit[inp_4]"]/@value)'));
         foreach (['g_auto_scale_opts' => '2', 'g_legend_position' => 'north', 'g_legend_direction' => ''] as $select => $selected) {
             self::assertSame($selected, $editor->evaluate('string(//select[@name="graph_edit[' . $select . ']"]/option[@selected]/@value)'), $select);
@@ -621,6 +623,7 @@ final class GraphRoutesTest extends TestCase
             'g_legend_position' => 'east',
             'g_legend_direction' => 'topdown',
             'inp_4' => 'Outbound',
+            'inp_5' => '0',
             'revision' => self::REVISION,
             '_token' => 'csrf-token',
         ]]);
@@ -631,7 +634,7 @@ final class GraphRoutesTest extends TestCase
             ['title' => 'Updated Graph', 'slope_mode' => '', 'auto_scale_opts' => '4', 'legend_position' => 'east', 'legend_direction' => 'topdown'],
             $edit->graphFields,
         );
-        self::assertSame([3 => '', 4 => 'Outbound'], $edit->inputValues);
+        self::assertSame([3 => '', 5 => '0', 4 => 'Outbound'], $edit->inputValues);
     }
 
     public function testChoosingAnotherTemplateInTheEditorSavesThatTemplate(): void
@@ -649,6 +652,7 @@ final class GraphRoutesTest extends TestCase
     {
         yield 'delete' => ['delete', ['delete_type' => '2'], ['delete_type' => 2]];
         yield 'change template' => ['change-template', ['template_spec' => '4'], ['template_spec' => '4']];
+        yield 'place on tree' => ['place-on-tree', ['tree_id' => '2', 'tree_item_id' => '21'], ['tree_id' => 2, 'tree_item_id' => 21]];
         yield 'place on report' => ['place-on-report', ['report_id' => '1', 'timespan' => '7', 'align' => '2'], ['report_id' => 1, 'timespan' => 7, 'align' => 2]];
     }
 
