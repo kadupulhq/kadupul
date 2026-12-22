@@ -84,56 +84,12 @@ function aggregateGraphWorkerItemList(PDO $db, int $graphTemplateId, array $stor
     if ($graphTemplateId < 1) {
         return [];
     }
-    $query = $db->prepare('SELECT gti.id, gti.text_format, gti.value, gti.hard_return, gti.graph_type_id, gti.consolidation_function_id, colors.hex
-        FROM graph_templates_item AS gti
-        LEFT JOIN colors ON gti.color_id = colors.id
-        WHERE gti.local_graph_id = 0 AND gti.graph_template_id = ?
-        ORDER BY gti.sequence');
-    $query->execute([$graphTemplateId]);
     $items = [];
-    foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $item) {
-        $id = (int) $item['id'];
-        $type = (string) ($graph_item_types[$item['graph_type_id']] ?? '');
-        $forced = false;
-        $title = '';
-        switch (true) {
-            case preg_match('/(TEXTALIGN)/', $type) === 1:
-                $title = 'TEXTALIGN: ';
-                break;
-            case preg_match('/(TICK)/', $type) === 1:
-                $title = '(): ' . $item['text_format'];
-                break;
-            case preg_match('/(AREA|STACK|GPRINT|LINE[123])/', $type) === 1:
-                $title = (string) $item['text_format'];
-                break;
-            case preg_match('/(HRULE)/', $type) === 1:
-                $title = 'HRULE: ' . $item['value'];
-                $forced = preg_match('/(:bits:|:bytes:|\|sum:)/', (string) $item['value']) !== 1;
-                break;
-            case preg_match('/(VRULE)/', $type) === 1:
-                $title = 'VRULE: ' . $item['value'];
-                $forced = true;
-                break;
-            case preg_match('/(COMMENT)/', $type) === 1:
-                $title = 'COMMENT: ' . $item['text_format'];
-                $forced = (string) $item['text_format'] === '';
-                break;
-        }
-        $saved = $stored[$id] ?? null;
-        if ($saved !== null && ($saved['t_graph_type_id'] ?? '') === 'on') {
-            $type = (string) ($graph_item_types[$saved['graph_type_id']] ?? $type);
-        }
-        $items[] = [
-            'id' => $id,
-            'title' => $title,
-            'type' => $type,
-            'consolidation' => (string) ($consolidation_functions[$item['consolidation_function_id']] ?? ''),
-            'color' => (string) ($item['hex'] ?? ''),
-            'hard_return' => $item['hard_return'] === 'on',
-            'forced' => $forced,
-            'color_template' => $saved === null ? 0 : (int) $saved['color_template'],
-            'skip' => $forced || $saved === null || $saved['item_skip'] === 'on',
-            'total' => !$forced && $saved !== null && $saved['item_total'] === 'on',
+    foreach (\Kadupul\LegacyWorker\aggregate_source_items($db, $graphTemplateId, $stored, $graph_item_types, $consolidation_functions) as $item) {
+        $saved = $stored[$item['id']] ?? null;
+        $items[] = $item + [
+            'skip' => $item['forced'] || $saved === null || $saved['item_skip'] === 'on',
+            'total' => !$item['forced'] && $saved !== null && $saved['item_total'] === 'on',
         ];
     }
 
