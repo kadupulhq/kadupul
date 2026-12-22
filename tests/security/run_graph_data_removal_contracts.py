@@ -29,8 +29,8 @@ def validate_output(text):
         ('PASS aggregate_success regenerates aggregate parent through production code', 2),
         ('PASS shared_selected_sources removes source shared only by selected set', 2),
         ('PASS shared_external_source retains source used by surviving graph', 2),
-        ('PASS source_cache_failure reports cache invalidation separately from persistent cleanup', 2),
-        ('PASS source_commit_failure reports cache invalidation separately from persistent cleanup', 1),
+        ('PASS source_cache_failure checks persistent source outcome', 2),
+        ('PASS source_commit_failure clears the MEMORY cache only of a removed source', 1),
         ('PASS source_cache_success caller rollback cannot restore MEMORY cache', 1),
         ('PASS schema_case_equivalent expected admission/failure owned=0', 1),
         ('PASS schema_case_equivalent expected admission/failure owned=1', 1),
@@ -82,8 +82,8 @@ def run(output, php_version='8.4.25'):
             result.stdout + '\nWarning: omitted runtime failure\n',
         ]
         for prefix in ('PASS aggregate_success regenerates', 'PASS shared_selected_sources removes',
-                       'PASS shared_external_source retains', 'PASS source_cache_failure reports',
-                       'PASS source_commit_failure reports', 'PASS source_cache_success caller rollback cannot',
+                       'PASS shared_external_source retains', 'PASS source_cache_failure checks persistent',
+                       'PASS source_commit_failure clears', 'PASS source_cache_success caller rollback cannot',
                        'PASS schema_case_equivalent expected admission/failure owned=0',
                        'PASS schema_case_equivalent expected admission/failure owned=1',
                        'PASS schema_different preserves exact persisted rows'):

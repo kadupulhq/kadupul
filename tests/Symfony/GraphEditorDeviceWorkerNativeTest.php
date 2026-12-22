@@ -956,6 +956,25 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertSame([[], []], [($page = $this->confirmation('delete', [107]))['delete_modes'], $page['referenced_data_sources']]);
     }
 
+    /** The caches are MEMORY tables, which a server may refuse to change together with the removal itself. */
+    public function testAStatisticsCacheThatCannotBeClearedDoesNotFailASavedRemoval(): void
+    {
+        $this->templated();
+        $this->db->exec("INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, 3);
+            INSERT INTO data_source_stats_hourly_cache (local_data_id, rrd_name, time, value) VALUES (301, 'traffic', NOW(), 1), (302, 'traffic', NOW(), 1);
+            INSERT INTO data_source_stats_hourly_last (local_data_id, rrd_name, value, calculated) VALUES (301, 'traffic', 1, 1), (302, 'traffic', 1, 1)");
+        $this->db->exec("CREATE TRIGGER probe_cache BEFORE DELETE ON data_source_stats_hourly_cache FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'private cache detail'");
+        $cached = fn(string $table): array => array_map(intval(...), $this->db->query("SELECT local_data_id FROM data_source_stats_hourly_$table ORDER BY 1")->fetchAll(\PDO::FETCH_COLUMN));
+
+        self::assertSame(['ok', ['applied' => 1]], $this->apply('delete', [101], ['delete_type' => 2]));
+
+        self::assertNotContains('301', array_column($this->state()['data_local'], 'id'));
+        self::assertSame(['1:101'], $this->told());
+        // The other cache is still cleared.
+        self::assertSame([[301, 302], [302]], [$cached('cache'), $cached('last')]);
+        self::assertStringContainsString('Data sources were removed, but their rows in data_source_stats_hourly_cache could not be cleared', (string) file_get_contents(self::$candidate . '/log/cacti.log'));
+    }
+
     public function testADataSourceOfAnotherOwnerOrTooManyGraphsAreNotDeleted(): void
     {
         $this->catalog();

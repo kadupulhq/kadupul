@@ -24,7 +24,6 @@ final class GraphDataRemovalScope
     private array $remoteConnections = array();
     private array $attemptedCollectors = array();
     private array $volatileDeletes = array();
-    private bool $volatileAttempted = false;
     private ?PDO $database = null;
     private bool $locking = false;
 
@@ -313,19 +312,22 @@ final class GraphDataRemovalScope
                 $this->verify();
                 self::checked($operation);
                 $this->verify();
-                // Hourly caches use MEMORY in the shipped schema. Invalidation
-                // is deliberately deferred, but is not undone by local rollback.
-                foreach ($this->volatileDeletes as $sql) {
-                    $this->volatileAttempted = true;
-                    self::execute($sql);
-                }
                 return true;
             }, $this->participants());
+            // Hourly caches use MEMORY in the shipped schema and take no part in
+            // the transaction. A server that enforces GTID consistency, as MySQL
+            // 9.7 does by default, refuses to change them inside one. The removal
+            // is saved by now, so a cache that stays must not report it as failed.
+            foreach ($this->volatileDeletes as [$table, $sql]) {
+                try {
+                    self::execute($sql);
+                } catch (Throwable $error) {
+                    cacti_log('WARNING: Data sources were removed, but their rows in ' . $table . ' could not be cleared (' . $error::class . ')', false, 'SYSTEM');
+                }
+            }
         } catch (Throwable $error) {
-            if ($this->attemptedCollectors || $this->volatileAttempted) {
-                $details = $this->attemptedCollectors ? ' Collector changes may be partial; reconcile collectors before retrying.' : '';
-                $details .= $this->volatileAttempted ? ' Volatile statistics caches may have been invalidated; persistent transaction cleanup was attempted separately.' : '';
-                throw new RuntimeException('Removal failed.' . $details, 0, $error);
+            if ($this->attemptedCollectors) {
+                throw new RuntimeException('Removal failed. Collector changes may be partial; reconcile collectors before retrying.', 0, $error);
             }
             throw $error;
         } finally {
@@ -372,7 +374,7 @@ final class GraphDataRemovalScope
             throw new RuntimeException('Unsupported volatile cache storage.');
         }
         foreach (array_chunk($selected, 1000) as $chunk)
-            $this->volatileDeletes[] = 'DELETE FROM ' . $table . ' WHERE local_data_id IN (' . implode(',', $chunk) . ')';
+            $this->volatileDeletes[] = array($table, 'DELETE FROM ' . $table . ' WHERE local_data_id IN (' . implode(',', $chunk) . ')');
     }
 
     private function assertConnection(): void
