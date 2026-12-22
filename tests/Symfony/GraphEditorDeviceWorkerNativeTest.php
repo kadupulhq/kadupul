@@ -1101,6 +1101,7 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
             self::assertSame(['rejected', 'Selected Graphs do not share compatible Data Sources for aggregation.'], [($refused = $this->refusal('select', ['operation' => 'create-aggregate', 'ids' => $graphs]))[0], $refused[1]['message']], $case);
             self::assertSame('rejected', $this->apply('create-aggregate', $graphs, ['title_format' => 'Sum'])[0], $case);
         }
+        $this->db->exec("INSERT INTO graph_templates_item (id, hash, local_graph_id, graph_template_id, local_graph_template_item_id, task_item_id, graph_type_id, consolidation_function_id, gprint_id, text_format, value, sequence) VALUES (53, '', 0, 5, 0, 0, 3, 1, 2, 'Noon', '12:00', 3), (513, '', 102, 5, 53, 0, 3, 1, 2, 'Noon', '12:00', 3)");
         $page = $this->confirmation('create-aggregate', [102]);
         self::assertSame('Aggregate - Memory', $page['default_title_format']);
         self::assertSame([
@@ -1117,8 +1118,8 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertSame(['ok', 1], [$status, $result['applied']], json_encode($result, JSON_THROW_ON_ERROR));
         $aggregate = $this->db->query('SELECT * FROM aggregate_graphs WHERE local_graph_id = ' . $result['aggregate_graph_id'])->fetch(\PDO::FETCH_ASSOC);
         self::assertSame(['Sum', '5', 'P', '8', '2', '1', 'All', '3', '9'], [$aggregate['title_format'], $aggregate['graph_template_id'], $aggregate['gprint_prefix'], $aggregate['graph_type'], $aggregate['total'], $aggregate['total_type'], $aggregate['total_prefix'], $aggregate['order_type'], $aggregate['user_id']]);
-        // Every item of the template counts towards the total.
-        self::assertSame([['51', 'on', ''], ['52', 'on', '']], $this->db->query('SELECT graph_templates_item_id, item_total, item_skip FROM aggregate_graphs_graph_item ORDER BY sequence')->fetchAll(\PDO::FETCH_NUM));
+        // Every item of the template counts towards the total, except the vertical rule, which an aggregate always skips.
+        self::assertSame([['51', 'on', ''], ['52', 'on', ''], ['53', '', 'on']], $this->db->query('SELECT graph_templates_item_id, item_total, item_skip FROM aggregate_graphs_graph_item ORDER BY sequence')->fetchAll(\PDO::FETCH_NUM));
         // The lines of the member, an empty line, and the same lines once more as the total.
         self::assertSame([['402', 'P'], ['402', 'Current:'], ['0', ''], ['80', ''], ['80', 'Current:']], $this->db->query("SELECT task_item_id, text_format FROM graph_templates_item WHERE local_graph_id = {$result['aggregate_graph_id']} ORDER BY sequence")->fetchAll(\PDO::FETCH_NUM));
         self::assertSame([], $this->told());

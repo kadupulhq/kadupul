@@ -1109,8 +1109,7 @@ function get_selected_theme()
  * @param string $field_name     name of the $_POST field as specified in the HTML
  * @param string $regexp_match   (optionally) enter a regular expression to match the value against
  * @param bool $allow_nulls      whether to allow an empty string as a value or not
- * @param int $custom_message    the ID of the message to raise upon an error which is defined in the
- *   $messages array in 'include/global_arrays.php'
+ * @param int $custom_message    the ID in $messages (include/global_arrays.php) of the message to raise upon an error
  * @param bool $credential       whether the value is a credential, which is neither logged nor kept for redisplay
  *
  * @return string                the original $field_value
@@ -1574,8 +1573,8 @@ function get_selective_log_level()
  */
 function cacti_log($string, $output = false, $environ = 'CMDPHP', $level = '')
 {
-    if (defined('KADUPUL_REDACT_DATABASE_LOGS') && KADUPUL_REDACT_DATABASE_LOGS && $environ === 'DBCALL') {
-        $string = 'Database diagnostic omitted during sensitive device creation';
+    if (defined('KADUPUL_REDACT_DATABASE_LOGS') && KADUPUL_REDACT_DATABASE_LOGS && in_array($environ, array('DBCALL', 'DSTRACE'), true)) {
+        $string = $environ === 'DBCALL' ? 'Database diagnostic omitted during sensitive device creation' : 'Data source trace omitted, as it can hold credentials';
     }
 
     global $config, $database_log;

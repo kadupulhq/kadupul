@@ -1353,9 +1353,9 @@ try {
                 $_POST['aggregate_total_type'] = (string) ((int) ($options['aggregate_total_type'] ?? 1));
                 $_POST['aggregate_total_prefix'] = (string) ($options['aggregate_total_prefix'] ?? 'Total');
                 $_POST['aggregate_order_type'] = (string) ((int) ($options['aggregate_order_type'] ?? 1));
-                foreach (db_fetch_assoc_prepared('SELECT id FROM graph_templates_item WHERE local_graph_id = 0 AND graph_template_id = ? ORDER BY sequence', [(int) $gtOut]) as $tmplItem) {
+                foreach (\Kadupul\LegacyWorker\aggregate_source_items($db, (int) $gtOut, [], $graph_item_types, $consolidation_functions) as $tmplItem) {
                     $_POST['agg_color_' . $tmplItem['id']] = '0';
-                    $_POST['agg_total_' . $tmplItem['id']] = 'on';
+                    $_POST[($tmplItem['forced'] ? 'agg_skip_' : 'agg_total_') . $tmplItem['id']] = 'on';
                 }
             }
             $_REQUEST = $_POST;
