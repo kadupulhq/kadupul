@@ -829,9 +829,14 @@ try {
             if ($treeId < 1 || $branchId < 0 || !is_tree_allowed($treeId) || !api_tree_branch_in_tree($treeId, $branchId)) {
                 throw new DataInputWorkerDenied();
             }
+            $dupCheck = $db->prepare('SELECT id FROM graph_tree_items WHERE graph_tree_id = ? AND parent = ? AND local_graph_id = ? FOR UPDATE');
             foreach ($ids as $gid) {
-                if (api_tree_item_save(0, $treeId, TREE_ITEM_TYPE_GRAPH, $branchId, '', $gid, 0, 0, 0, 0, false) === false) {
-                    throw new RuntimeException('Unable to place graph on tree.');
+                $dupCheck->execute([$treeId, $branchId, $gid]);
+                if ($dupCheck->fetchColumn() === false) {
+                    $savedId = api_tree_item_save(0, $treeId, TREE_ITEM_TYPE_GRAPH, $branchId, '', $gid, 0, 0, 0, 0, false);
+                    if ($savedId === false || (int) $savedId < 1) {
+                        throw new RuntimeException('Unable to place graph on tree.');
+                    }
                 }
             }
         } elseif ($operation === 'associate') {

@@ -236,6 +236,24 @@ final class AggregateGraphEditorWorkerNativeTest extends TestCase
         self::assertSame([null, null], [$found['debug_command'], $found['debug_output']]);
     }
 
+    public function testGraphsArePlacedOnABranchOfAnAllowedTree(): void
+    {
+        $this->db->exec("INSERT INTO graph_tree (id, name, sort_type, user_id) VALUES (2, 'Denied', 1, 1), (3, 'Main', 1, 9);
+            INSERT INTO graph_tree_items (id, parent, position, graph_tree_id, title, host_id, site_id, local_graph_id) VALUES (10, 0, 1, 3, 'Core', 0, 0, 0), (11, 10, 1, 3, 'Links', 0, 0, 0), (12, 0, 2, 3, '', 0, 0, 20), (13, 0, 1, 2, 'Other', 0, 0, 0)");
+        $selection = $this->accepted('select', ['operation' => 'place-on-tree', 'ids' => [26, 20, 26]]);
+        self::assertSame([[20, 'Combined'], [26, 'Second']], array_map(static fn(array $graph): array => [$graph['id'], $graph['title']], $selection['graphs']));
+        $trees = array_column($selection['trees'], 'branches', 'id');
+        self::assertArrayNotHasKey(2, $trees);
+        self::assertSame([['id' => 0, 'label' => '[Root]'], ['id' => 10, 'label' => '- Core'], ['id' => 11, 'label' => '- - Links']], $trees[3]);
+
+        $placed = fn(): array => $this->column('SELECT CONCAT(parent, ":", local_graph_id) FROM graph_tree_items WHERE local_graph_id > 0 ORDER BY parent, id');
+        $this->accepted('apply', $this->confirmed('place-on-tree', [20, 26], ['tree_id' => 3, 'tree_item_id' => 11]));
+        self::assertSame(['0:20', '11:20', '11:26'], $placed());
+        // Graph 20 is at the root already; the old page placed the others and left it alone.
+        $this->accepted('apply', $this->confirmed('place-on-tree', [20, 26, 27], ['tree_id' => 3, 'tree_item_id' => 0]));
+        self::assertSame(['0:20', '0:26', '0:27', '11:20', '11:26'], $placed());
+    }
+
     /** @return array<string, mixed> a new title and new settings for template item 5 */
     private function payload(): array
     {
