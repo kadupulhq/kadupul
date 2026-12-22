@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+use Kadupul\Automation\Application\Port\AutomationRulePreview;
 use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\RuleCriteriaStore;
 use Kadupul\Automation\Application\Port\RuleFieldChoices;
@@ -40,6 +41,8 @@ final class RuleCriteriaRoutesTest extends TestCase
 
     private Kernel $kernel;
     private ?Actor $actor;
+    /** How many more times the session answers with its account; after that it has ended. */
+    private int $sessionReads = PHP_INT_MAX;
     private bool $denied = false;
     private bool $authorizationFails = false;
     private bool $readFails = false;
@@ -59,7 +62,7 @@ final class RuleCriteriaRoutesTest extends TestCase
         $this->kernel->boot();
         $container = $this->kernel->getContainer()->get('test.service_container');
         $this->actor = new Actor(42, 'operator');
-        $console = new class (fn(): ?Actor => $this->actor) implements AuthenticatedSession, ConsoleAccess {
+        $console = new class (fn(): ?Actor => $this->sessionReads-- > 0 ? $this->actor : null) implements AuthenticatedSession, ConsoleAccess {
             /** @param \Closure(): ?Actor $actor */
             public function __construct(private readonly \Closure $actor) {}
 
@@ -654,6 +657,67 @@ final class RuleCriteriaRoutesTest extends TestCase
             $this->denied = false;
         }
         self::assertSame([], $this->writes);
+    }
+
+    public function testAPreviewOrBookmarkIsRefusedBeforeTheWorkerAndNeverShownWithoutAPage(): void
+    {
+        $page = null;
+        $asked = 0;
+        $port = $this->createStub(AutomationRulePreview::class);
+        $port->method('read')->willReturnCallback(static function () use (&$page, &$asked): ?array {
+            $asked++;
+
+            return $page instanceof \Throwable ? throw $page : $page;
+        });
+        $this->kernel->getContainer()->get('test.service_container')->set(AutomationRulePreview::class, $port);
+        $paths = ['/automation/graph-rules/3/preview/devices', '/automation/tree-rules/3/preview/trees?item=9', '/automation/graph-rules/legacy', '/automation/tree-rules/legacy'];
+        foreach ($paths as $path) {
+            // Signed out before the request, and between the firewall and the page.
+            foreach ([0, 1] as $reads) {
+                $this->sessionReads = $reads;
+                self::assertSame(401, $this->get($path)->getStatusCode(), "$path, $reads");
+            }
+            $this->sessionReads = PHP_INT_MAX;
+            $this->authorizationFails = true;
+            $failed = $this->get($path);
+            self::assertSame([502, 'Unable to load the rule. Reload before retrying.'], [$failed->getStatusCode(), $failed->getContent()], $path);
+            $this->authorizationFails = false;
+        }
+        self::assertSame(0, $asked);
+        foreach (array_slice($paths, 0, 2) as $path) {
+            $page = null;
+            self::assertSame(404, $this->get($path)->getStatusCode(), $path);
+            $page = new \RuntimeException('SQLSTATE[HY000] at 10.0.0.5');
+            $failed = $this->get($path);
+            self::assertSame(502, $failed->getStatusCode(), $path);
+            self::assertStringNotContainsString('SQLSTATE', (string) $failed->getContent());
+        }
+    }
+
+    public function testABookmarkOfATreeCriterionOpensItsPreviewOnlyWhereOneWasShown(): void
+    {
+        $url = '/automation/tree-rules/legacy?action=item_edit&id=3&rule_type=4';
+        foreach ([
+            '&item_id=9&show_trees=1' => '/automation/tree-rules/3/preview/trees?item=9',
+            '&item_id=9&page=2&filter=core' => '/automation/tree-rules/3/preview/trees?item=9&page=2&filter=core',
+            '&item_id=9&show_trees=0&page=2' => '/automation/tree-rules/3/criteria/tree/9/edit',
+            // A criterion that is not stored yet has nothing to preview.
+            '&show_trees=1' => '/automation/tree-rules/3/criteria/tree/new',
+        ] as $query => $destination) {
+            $response = $this->get($url . $query);
+            self::assertSame(302, $response->getStatusCode(), $query);
+            [$path, $parameters] = explode('?', (string) $response->headers->get('Location')) + [1 => ''];
+            [$expectedPath, $expected] = explode('?', $destination) + [1 => ''];
+            parse_str($parameters, $parameters);
+            parse_str($expected, $expected);
+            self::assertSame($expectedPath, $path, $query);
+            self::assertEquals($expected, $parameters, $query);
+        }
+        foreach (['graph' => ['', '3', '4'], 'tree' => ['', '1', '2']] as $family => $types) {
+            foreach ($types as $type) {
+                self::assertSame(400, $this->get('/automation/' . $family . '-rules/legacy?action=item_edit&id=3&rule_type=' . $type)->getStatusCode(), $family . $type);
+            }
+        }
     }
 
     private function deniedFrench(): string
