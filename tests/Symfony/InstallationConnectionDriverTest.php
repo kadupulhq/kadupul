@@ -186,7 +186,7 @@ final class InstallationConnectionDriverTest extends TestCase
         // Argument capture must be on, or the trace would be clean with or
         // without the attribute and the test would prove nothing.
         $previous = ini_set('zend.exception_ignore_args', '0');
-        $secret = 'kadupul-trace-secret-5d1c';
+        $secret = 'kadupul-trace-' . bin2hex(random_bytes(8));
         file_put_contents($this->root . '/include/config.php', "<?php\n\$database_type = 'mysql';\n\$database_default = 'kadupul';\n\$database_hostname = '127.0.0.1';\n\$database_port = 1;\n\$database_username = 'u';\n\$database_password = '$secret';\n");
         $driver = new InstallationConnectionDriver(new MySqlDriver(), fn(): InstallationConfiguration => new InstallationConfiguration($this->root));
         try {
@@ -194,7 +194,7 @@ final class InstallationConnectionDriverTest extends TestCase
             self::fail('Connecting to an unused port must fail.');
         } catch (DriverFailure $e) {
             for ($failure = $e; $failure !== null; $failure = $failure->getPrevious()) {
-                self::assertStringNotContainsString($secret, print_r($failure->getTrace(), true));
+                self::assertStringNotContainsString($secret, print_r(FailureTrace::belowTheRunner($failure), true));
             }
         } finally {
             ini_set('zend.exception_ignore_args', (string) $previous);

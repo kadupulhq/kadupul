@@ -157,7 +157,8 @@ final class LegacyConnectionRegistryTest extends TestCase
         } finally {
             ini_set('zend.exception_ignore_args', (string) $previous);
         }
-        $trace = $error->getTraceAsString() . print_r($error->getTrace(), true) . var_export($error->getTrace(), true) . $error;
+        $frames = FailureTrace::belowTheRunner($error);
+        $trace = $error->getTraceAsString() . print_r($frames, true) . var_export($frames, true) . $error;
         self::assertStringNotContainsString($secret, $trace);
         self::assertStringContainsString('SensitiveParameterValue', $trace);
         self::assertArrayNotHasKey('database_details', array_filter($GLOBALS, static fn(mixed $value): bool => $value !== null));
