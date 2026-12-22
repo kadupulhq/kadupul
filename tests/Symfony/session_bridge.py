@@ -288,6 +288,11 @@ def log_link_help(fixture):
     verify_log_link_help(fixture.harness, fixture.session, fixture.user_id, check)
 
 
+def old_addresses(fixture):
+    from old_address_scenarios import verify_old_addresses
+    verify_old_addresses(fixture.harness, fixture.session, fixture.user_id, check)
+
+
 def rrdcheck(fixture):
     from rrdcheck_scenarios import verify_rrdcheck
     verify_rrdcheck(fixture.harness, fixture.session, fixture.user_id, check)
@@ -490,7 +495,7 @@ STEPS = (
     basic_authentication, local_authentication, login_policy, cdef_legacy_pages, data_inputs, about_authentication, about, inventory,
     data_source_profile_deletion, data_source_profile_heartbeat, site_edit, links,
     site_create, site_lifecycle, device_create, palette_colors, gprint_presets,
-    color_templates, vdefs, reports, rrdcheck, log_link_help, settings, utilities, rrd_cleaner, cdefs, automation_templates, data_query_templates, trees, data_source_debug,
+    color_templates, vdefs, reports, rrdcheck, log_link_help, old_addresses, settings, utilities, rrd_cleaner, cdefs, automation_templates, data_query_templates, trees, data_source_debug,
     template_exchange, plugins,
     # Revokes realms and finally deletes the admin account, so it runs last.
     account_lifecycle,
@@ -571,7 +576,7 @@ SHARDS = (
      'script_server', 'tree_cli', 'forged_session', 'legacy_strict_session', 'basic_authentication', 'local_authentication', 'login_policy', 'data_inputs',
      'about_authentication', 'about', 'data_source_profile_deletion', 'data_source_profile_heartbeat',
      'site_edit', 'links', 'site_create', 'site_lifecycle', 'palette_colors', 'gprint_presets',
-     'color_templates', 'vdefs', 'reports', 'rrdcheck', 'log_link_help', 'settings', 'utilities', 'rrd_cleaner', 'cdefs', 'automation_templates', 'data_query_templates', 'trees', 'data_source_debug', 'template_exchange',
+     'color_templates', 'vdefs', 'reports', 'rrdcheck', 'log_link_help', 'old_addresses', 'settings', 'utilities', 'rrd_cleaner', 'cdefs', 'automation_templates', 'data_query_templates', 'trees', 'data_source_debug', 'template_exchange',
      'plugins', 'account_lifecycle'),
     ('cli_parity',),
     ('user_parity', 'graph_parity'),
