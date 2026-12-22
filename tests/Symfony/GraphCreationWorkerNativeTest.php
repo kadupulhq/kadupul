@@ -35,13 +35,17 @@ final class GraphCreationWorkerNativeTest extends TestCase
         self::prepareCandidate('graph-create', 'bin/legacy-graph-create.php');
         if (self::$candidate !== '') {
             // A plugin of the copy alone. A data input of no built-in type hands its
-            // re-index to this hook, which records that the query ran.
+            // re-index to this hook, which records that the query ran. The hook is
+            // called once more after a complete run, then without a result to give.
             mkdir(self::$candidate . '/plugins/queryprobe', 0700, true);
             file_put_contents(self::$candidate . '/plugins/queryprobe/setup.php', <<<'PHP'
                 <?php
                 function queryprobe_run(array $arguments): array
                 {
-                    db_execute_prepared('INSERT INTO probe_queries (host_id, snmp_query_id) VALUES (?, ?)', [$arguments['host_id'], $arguments['snmp_query_id']]);
+                    if (array_key_exists('result', $arguments)) {
+                        db_execute_prepared('INSERT INTO probe_queries (host_id, snmp_query_id) VALUES (?, ?)', [$arguments['host_id'], $arguments['snmp_query_id']]);
+                        $arguments['result'] = true;
+                    }
 
                     return $arguments;
                 }
@@ -64,7 +68,7 @@ final class GraphCreationWorkerNativeTest extends TestCase
             INSERT INTO data_input (id, hash, name, input_string, type_id) VALUES (90, '90909090909090909090909090909090', 'Probe input', '', 99);
             INSERT INTO snmp_query (id, hash, xml_path, name, description, graph_template_id, data_input_id) VALUES (7, '77777777777777777777777777777777', '<path_cacti>/resource/snmp_queries/interface.xml', 'Probe query', '', 0, 90);
             INSERT INTO host_snmp_query (host_id, snmp_query_id, reindex_method) VALUES (12, 7, 0), (13, 7, 0);
-            INSERT INTO host_snmp_cache (host_id, snmp_query_id, field_name, field_value, snmp_index, oid) VALUES (12, 7, 'ifDescr', 'unchanged', '1', ''), (13, 7, 'ifDescr', 'unchanged', '1', '');
+            INSERT INTO host_snmp_cache (host_id, snmp_query_id, field_name, field_value, snmp_index, oid) VALUES (12, 7, 'ifDescr', 'unchanged', '1', ''), (12, 7, 'ifIndex', '1', '1', ''), (13, 7, 'ifDescr', 'unchanged', '1', ''), (13, 7, 'ifIndex', '1', '1', '');
             INSERT INTO graph_templates (id, hash, name, multiple, test_source) VALUES (5, '55555555555555555555555555555555', 'Native template', '', '');
             INSERT INTO graph_templates_graph (id, local_graph_id, graph_template_id, title, title_cache, height, width, base_value, image_format_id) VALUES (5, 0, 5, 'Template', '', 120, 500, 1000, 1);
             INSERT INTO data_template (id, hash, name) VALUES (3, '33333333333333333333333333333333', 'Source');
@@ -191,13 +195,43 @@ final class GraphCreationWorkerNativeTest extends TestCase
         self::assertSame($expected, $answer['status'], json_encode($answer, JSON_THROW_ON_ERROR));
         if ($expected === 'ok') {
             self::assertSame([['host_id' => '12', 'snmp_query_id' => '7']], $this->state()['probe_queries']);
-            // The other device's query and cache are left alone.
-            self::assertSame($before['host_snmp_query'][1], $this->state()['host_snmp_query'][1]);
-            self::assertSame($before['host_snmp_cache'][1], $this->state()['host_snmp_cache'][1]);
+            // The interfaces are sorted by their number. The other device's query and cache are left alone.
+            self::assertSame(['ifIndex', ''], array_column($this->state()['host_snmp_query'], 'sort_field'));
+            $other = static fn(array $state): array => array_map(static fn(string $table): array => array_values(array_filter($state[$table], static fn(array $row): bool => $row['host_id'] === '13')), ['host_snmp_query', 'host_snmp_cache']);
+            self::assertSame([1, 2], array_map(count(...), $other($before)));
+            self::assertSame($other($before), $other($this->state()));
 
             return;
         }
         self::assertSame($before, $this->state());
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function failedQueryRuns(): iterable
+    {
+        // The library catches the refusal, writes it to the log and answers false.
+        yield 'the database refuses a statement' => ["CREATE TRIGGER refuse_reindex BEFORE UPDATE ON host_snmp_query FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused'"];
+        yield 'nothing answers the query' => ["UPDATE plugin_hooks SET status = 0 WHERE name = 'queryprobe'"];
+    }
+
+    #[DataProvider('failedQueryRuns')]
+    public function testADataQueryRunThatDidNotCompleteIsNoSuccess(string $change): void
+    {
+        $this->db->exec($change);
+        $before = $this->state();
+        [$status, $answer] = $this->creator('reload_query', ['query_id' => 7], 12);
+
+        self::assertSame([1, 'failed'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
+        self::assertSame($before, $this->state());
+    }
+
+    public function testADataQueryTheDeviceDoesNotHaveIsNotRun(): void
+    {
+        $this->db->exec('DELETE FROM host_snmp_query WHERE host_id = 12');
+        [$status, $answer] = $this->creator('reload_query', ['query_id' => 7], 12);
+
+        self::assertSame([1, 'not_found', ['message' => 'Data Query is not associated with the selected Device.']], [$status, $answer['status'], $answer['result']]);
+        self::assertSame([], $this->state()['probe_queries']);
     }
 
     /** @return iterable<string, array{int, bool}> */
