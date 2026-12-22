@@ -708,6 +708,30 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame(1, (int) $this->db->query('SELECT COUNT(*) FROM graph_template_input_defs WHERE graph_template_input_id = 1 AND graph_template_item_id = 5')->fetchColumn());
     }
 
+    /** @return iterable<string, array{int, string}> the item saved as a legend and what goes wrong in the database */
+    public static function brokenLegends(): iterable
+    {
+        // The first line is stored, the second is refused.
+        $refused = "CREATE TRIGGER refuse_line BEFORE INSERT ON graph_templates_item FOR EACH ROW BEGIN IF NEW.consolidation_function_id = 1 AND NEW.text_format = 'Avg:' THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'; END IF; END";
+        // A table that lost its AUTO_INCREMENT stores a new row as 0 without an error, and the next one over it.
+        $items = 'ALTER TABLE graph_templates_item MODIFY id INT UNSIGNED NOT NULL';
+        $inputs = 'ALTER TABLE graph_template_input MODIFY id MEDIUMINT UNSIGNED NOT NULL';
+        yield 'a refused line of a new legend' => [0, $refused];
+        yield 'a refused line of an existing item' => [9, $refused];
+        yield 'a new legend without ids' => [0, $items];
+        yield 'later lines without ids' => [9, $items];
+        yield 'an input without an id' => [9, $inputs];
+    }
+
+    #[DataProvider('brokenLegends')]
+    public function testALegendIsSavedWithAllItsLinesOrNotAtAll(int $item, string $failure): void
+    {
+        $this->seedDataSources();
+        $this->db->exec($failure);
+        self::assertSame([1, 'failed'], $this->outcome($this->saveItem($item, ['graph_type_id' => 10, 'task_item_id' => 402])));
+        self::assertSame($this->seeded, $this->state());
+    }
+
     public function testARefusedItemWritesNothing(): void
     {
         $this->seedDataSources();

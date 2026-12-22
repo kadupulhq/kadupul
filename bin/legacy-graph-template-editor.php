@@ -570,6 +570,9 @@ function graphTemplateWorkerSaveItem(PDO $db, int $templateId, int $itemId, Grap
         ];
 
         $savedId = (int) sql_save($save, 'graph_templates_item');
+        if ($savedId < 1 || ($currentRowId > 0 && $savedId !== $currentRowId)) {
+            throw new RuntimeException('Item save was not confirmed.');
+        }
         if ($firstSavedId === 0) {
             $firstSavedId = $savedId;
         }
@@ -591,6 +594,10 @@ function graphTemplateWorkerSaveItem(PDO $db, int $templateId, int $itemId, Grap
                 $insInput = $db->prepare("REPLACE INTO graph_template_input (hash, graph_template_id, name, column_name) VALUES (?, ?, ?, 'task_item_id')");
                 $insInput->execute([get_hash_graph_template(0, 'graph_template_input'), $templateId, "Data Source [$dsName]"]);
                 $newInputId = (int) $db->lastInsertId();
+                if ($newInputId < 1) {
+                    throw new RuntimeException('Graph template input save was not confirmed.');
+                }
+
                 $itemsStmt = $db->prepare('SELECT id FROM graph_templates_item WHERE graph_template_id = ? AND local_graph_id = 0 AND task_item_id = ?');
                 $itemsStmt->execute([$templateId, $edit->taskItemId]);
                 $repDefs = $db->prepare('REPLACE INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES (?, ?)');
@@ -613,7 +620,7 @@ function graphTemplateWorkerSaveItem(PDO $db, int $templateId, int $itemId, Grap
         $currentRowId = 0;
     }
 
-    if (($itemId > 0 && $firstSavedId !== $itemId) || graphTemplateWorkerCount($db, 'graph_templates_item', 'id = ? AND graph_template_id = ? AND local_graph_id = 0', [$firstSavedId, $templateId]) !== 1) {
+    if ($firstSavedId < 1 || graphTemplateWorkerCount($db, 'graph_templates_item', 'id = ? AND graph_template_id = ? AND local_graph_id = 0', [$firstSavedId, $templateId]) !== 1) {
         throw new RuntimeException('Item save was not confirmed.');
     }
 
