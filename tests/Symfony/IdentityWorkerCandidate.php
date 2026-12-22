@@ -280,6 +280,18 @@ trait IdentityWorkerCandidate
         self::assertSame('ok', $this->change('save_realms', $id, ['realm_ids' => [8]])['status']);
     }
 
+    /** The form leaves out the fonts while the system sets them, so a save must not clear the stored choice. */
+    public function testFontsThatTheFormLeavesOutKeepTheirStoredValue(): void
+    {
+        [$id, $table, $owner] = self::TABLE === 'user_auth' ? [42, 'settings_user', 'user_id'] : [5, 'settings_user_group', 'group_id'];
+        $this->db->exec("INSERT INTO $table ($owner, name, value) VALUES ($id, 'custom_fonts', 'on'), ($id, 'title_size', '14')");
+        foreach (['1' => ['on', '2', '14'], '0' => ['', '2', '14']] as $method => $stored) {
+            $this->db->exec("REPLACE INTO settings (name, value) VALUES ('font_method', '$method')");
+            self::assertSame('ok', $this->change('save_settings', $id, ['settings' => ['default_view_mode' => '2']])['status']);
+            self::assertSame($stored, $this->column("SELECT value FROM $table WHERE $owner = $id AND name IN ('custom_fonts', 'default_view_mode', 'title_size') ORDER BY name"));
+        }
+    }
+
     /** Each form is written only over the record it was opened for; a missing revision counts as an old one. */
     public function testAChangeNeedsTheCurrentRevision(): void
     {

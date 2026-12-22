@@ -290,6 +290,18 @@ final class IdentityWorkersNativeTest extends TestCase
         self::assertSame(['probe_shown' => 'on'] + $rows, ['probe_shown' => 'on'] + $saved->fetchAll(\PDO::FETCH_KEY_PAIR));
     }
 
+    /** The profile leaves out the fonts while the system sets them, so a save keeps the stored choice. */
+    public function testAProfileSaveKeepsTheFontsItsFormLeavesOut(): void
+    {
+        $this->database->exec("UPDATE user_auth SET graph_settings = 'on' WHERE id = 1; REPLACE INTO settings_user (user_id, name, value) VALUES (1, 'custom_fonts', 'on')");
+        foreach (['1' => 'on', '0' => ''] as $method => $stored) {
+            $this->database->exec("REPLACE INTO settings (name, value) VALUES ('font_method', '$method')");
+            $save = ['tab' => 'general', 'full_name' => 'Administrator', 'email_address' => '', 'settings' => ['default_view_mode' => '1']];
+            self::assertSame(['status' => 'ok'], $this->command('legacy-account-profile.php', 1, 'save', $save));
+            self::assertSame(['1', $stored], [$this->viewMode(), $this->database->query("SELECT value FROM settings_user WHERE user_id = 1 AND name = 'custom_fonts'")->fetchColumn()]);
+        }
+    }
+
     /** @return iterable<string, array{string}> */
     public static function sharedFiles(): iterable
     {

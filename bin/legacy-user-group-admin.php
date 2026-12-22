@@ -225,44 +225,42 @@ try {
         $id = is_int($payload['id'] ?? null) ? $payload['id'] : 0;
         kadupul_user_group_unchanged($id, $payload);
 
-        $settings_user = $GLOBALS['settings_user'] ?? null;
+        $settings_user = \Kadupul\LegacyWorker\offered_settings($GLOBALS['settings_user'] ?? null);
         $submitted = is_array($payload['settings'] ?? null) ? $payload['settings'] : [];
         // Every value is checked before the first is stored.
         $writes = [];
-        if (is_array($settings_user ?? null)) {
-            foreach ($settings_user as $tabFields) {
-                if (!is_array($tabFields)) {
+        foreach ($settings_user as $tabFields) {
+            if (!is_array($tabFields)) {
+                continue;
+            }
+            foreach ($tabFields as $fName => $fDef) {
+                if (!is_string($fName) || $fName === 'auth_credential_generation' || !is_array($fDef)) {
                     continue;
                 }
-                foreach ($tabFields as $fName => $fDef) {
-                    if (!is_string($fName) || $fName === 'auth_credential_generation' || !is_array($fDef)) {
-                        continue;
-                    }
-                    $method = is_string($fDef['method'] ?? null) ? $fDef['method'] : 'textbox';
-                    if (in_array($method, ['spacer', 'hidden', 'textbox_password'], true)) {
-                        continue;
-                    }
-                    if ($method === 'checkbox_group' && is_array($fDef['items'] ?? null)) {
-                        foreach ($fDef['items'] as $subName => $subDef) {
-                            if (!is_string($subName) || $subName === 'auth_credential_generation' || !is_array($subDef)) {
-                                continue;
-                            }
-                            $writes[$subName] = ($submitted[$subName] ?? '') === 'on' ? 'on' : '';
-                        }
-                        continue;
-                    }
-                    if ($method === 'checkbox') {
-                        $val = ($submitted[$fName] ?? '') === 'on' ? 'on' : '';
-                    } elseif (array_key_exists($fName, $submitted) && is_scalar($submitted[$fName])) {
-                        $val = (string) $submitted[$fName];
-                        if (!settings_value_passes_filter($fName, $val, true)) {
-                            throw new UserGroupRejected('One or more Group Settings contain invalid values.', $fName);
-                        }
-                    } else {
-                        continue;
-                    }
-                    $writes[$fName] = $val;
+                $method = is_string($fDef['method'] ?? null) ? $fDef['method'] : 'textbox';
+                if (in_array($method, ['spacer', 'hidden', 'textbox_password'], true)) {
+                    continue;
                 }
+                if ($method === 'checkbox_group' && is_array($fDef['items'] ?? null)) {
+                    foreach ($fDef['items'] as $subName => $subDef) {
+                        if (!is_string($subName) || $subName === 'auth_credential_generation' || !is_array($subDef)) {
+                            continue;
+                        }
+                        $writes[$subName] = ($submitted[$subName] ?? '') === 'on' ? 'on' : '';
+                    }
+                    continue;
+                }
+                if ($method === 'checkbox') {
+                    $val = ($submitted[$fName] ?? '') === 'on' ? 'on' : '';
+                } elseif (array_key_exists($fName, $submitted) && is_scalar($submitted[$fName])) {
+                    $val = (string) $submitted[$fName];
+                    if (!settings_value_passes_filter($fName, $val, true)) {
+                        throw new UserGroupRejected('One or more Group Settings contain invalid values.', $fName);
+                    }
+                } else {
+                    continue;
+                }
+                $writes[$fName] = $val;
             }
         }
         foreach ($writes as $name => $value) {

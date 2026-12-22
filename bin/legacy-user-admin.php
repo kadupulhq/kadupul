@@ -399,9 +399,11 @@ try {
         $id = is_int($payload['id'] ?? null) ? $payload['id'] : 0;
         kadupul_user_admin_unchanged($id, $payload);
 
+        // save_user_settings() writes every setting that this global defines.
+        $GLOBALS['settings_user'] = \Kadupul\LegacyWorker\offered_settings($GLOBALS['settings_user'] ?? null);
         $_POST = array_replace(
             ['id' => (string) $id],
-            \Kadupul\LegacyWorker\posted_settings($GLOBALS['settings_user'] ?? null, $payload['settings'] ?? null),
+            \Kadupul\LegacyWorker\posted_settings($GLOBALS['settings_user'], $payload['settings'] ?? null),
         );
         $_REQUEST = $_POST;
         $_SESSION['sess_error_fields'] = [];

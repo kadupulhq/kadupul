@@ -591,6 +591,23 @@ function principal_setting_sections(array $stored): array
 }
 
 /**
+ * The user settings that a form offers. The fonts are left out while the system
+ * sets them, so a save must not take their absence for a cleared checkbox.
+ *
+ * @param mixed $settings the settings_user definitions
+ * @return array<mixed>
+ */
+function offered_settings(mixed $settings): array
+{
+    $settings = is_array($settings) ? $settings : [];
+    if ((int) read_config_option('font_method') === 1) {
+        unset($settings['fonts']);
+    }
+
+    return $settings;
+}
+
+/**
  * User settings by section, without empty sections, spacers, hidden fields and the session binding.
  *
  * @param mixed $settings the settings_user definitions
@@ -600,10 +617,9 @@ function principal_setting_sections(array $stored): array
 function setting_sections(mixed $settings, \Closure $draw): array
 {
     $titles = $GLOBALS['tabs_graphs'] ?? null;
-    $systemFonts = (int) read_config_option('font_method') === 1;
     $sections = [];
-    foreach (is_array($settings) ? $settings : [] as $key => $definitions) {
-        if (!is_string($key) || !is_array($definitions) || ($key === 'fonts' && $systemFonts)) {
+    foreach (offered_settings($settings) as $key => $definitions) {
+        if (!is_string($key) || !is_array($definitions)) {
             continue;
         }
         $fields = [];

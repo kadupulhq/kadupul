@@ -201,13 +201,9 @@ try {
             'plugin_csrf_token' => $pluginCsrfToken,
         ];
     } elseif ($command['action'] === 'save') {
-        $settings_user = kadupul_account_profile_settings($settings_user ?? null, read_config_option('auth_method') != 0);
+        $settings_user = \Kadupul\LegacyWorker\offered_settings(kadupul_account_profile_settings($settings_user ?? null, read_config_option('auth_method') != 0));
         $fullName = is_string($payload['full_name'] ?? null) ? $payload['full_name'] : '';
         $emailAddress = is_string($payload['email_address'] ?? null) ? $payload['email_address'] : '';
-
-        if ((int) read_config_option('font_method') === 1) {
-            unset($settings_user['fonts']);
-        }
 
         $_POST = array_replace([
             'tab' => $currentTab,
