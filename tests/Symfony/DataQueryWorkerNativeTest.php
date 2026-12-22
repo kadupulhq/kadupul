@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 require_once __DIR__ . '/ApplicationWorker.php';
+require_once __DIR__ . '/UnremovableWorkerBuffer.php';
 
 use Kadupul\DataInput\Domain\DataQuerySettings;
 use PHPUnit\Framework\TestCase;
@@ -22,6 +23,8 @@ use Symfony\Component\Process\Process;
  */
 final class DataQueryWorkerNativeTest extends TestCase
 {
+    use UnremovableWorkerBuffer;
+
     private const string XML = '<path_cacti>/resource/snmp_queries/interface.xml';
 
     private static ?\PDO $administrator = null;
@@ -185,6 +188,12 @@ final class DataQueryWorkerNativeTest extends TestCase
         self::assertMatchesRegularExpression('/^[a-f0-9]{32}$/', $row['hash']);
         self::assertSame(['New', '90'], [$row['name'], $row['data_input_id']]);
         self::assertSame($templates, $this->db->query('SELECT id, data_input_id FROM data_template_data ORDER BY id')->fetchAll(\PDO::FETCH_KEY_PAIR));
+    }
+
+    public function testOutputThatCannotBeDroppedFailsTheCommand(): void
+    {
+        [$status, $answer] = self::withUnremovableBuffer(fn(): array => $this->worker(9, 'find', 20, []));
+        self::assertSame([1, 'failed'], [$status, $answer['status']]);
     }
 
     /**

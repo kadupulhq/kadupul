@@ -127,7 +127,6 @@ data_input_field_id: data_input_field_id
 'New Device': 'Nové zařízení'
 'Enter a Data Source Name.': 'Enter a Data Source Name.'
 'Enter a valid positive integer.': 'Enter a valid positive integer.'
-'Enter a valid Internal Data Source Name (1-19 alphanumeric or underscore characters).': 'Enter a valid Internal Data Source Name (1-19 alphanumeric or underscore characters).'
 'Enter a valid RRD limit or U.': 'Enter a valid RRD limit or U.'
 'Enter single-line text.': 'Enter single-line text.'
 'Enter at most %count% characters.': 'Enter at most %count% characters.'

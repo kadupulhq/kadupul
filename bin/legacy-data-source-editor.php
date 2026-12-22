@@ -112,6 +112,22 @@ function dataSourceWorkerRevision(PDO $db, int $id, bool $lock): string
     ]);
 }
 
+/**
+ * Saves one row. A refused statement throws, but a table without one of the
+ * columns only makes sql_save() return false.
+ *
+ * @param array<string, mixed> $row
+ */
+function dataSourceWorkerSave(array $row, string $table): int
+{
+    $saved = (int) sql_save($row, $table);
+    if ($saved < 1) {
+        throw new RuntimeException('Data Source save was not confirmed.');
+    }
+
+    return $saved;
+}
+
 function dataSourceWorkerIntervalText(int $seconds, int $profileId): string
 {
     if ($seconds === 0 || $profileId === 0) {
@@ -351,12 +367,13 @@ try {
         foreach (db_fetch_assoc('SELECT id, name FROM data_input ORDER BY name') as $di) {
             $dataInputs[(int) $di['id']] = (string) $di['name'];
         }
-        $profiles = [];
+        // A data source may have no profile, only a step of its own.
+        $profiles = [0 => __('External')];
         foreach (db_fetch_assoc('SELECT id, name FROM data_source_profiles ORDER BY name') as $p) {
             $profiles[(int) $p['id']] = (string) $p['name'];
         }
         $types = [];
-        foreach ($data_source_types ?? [1 => 'GAUGE', 2 => 'COUNTER', 3 => 'DERIVE', 4 => 'ABSOLUTE'] as $tk => $tv) {
+        foreach ($data_source_types as $tk => $tv) {
             $types[(int) $tk] = (string) $tv;
         }
 
@@ -368,7 +385,7 @@ try {
             foreach (db_fetch_assoc('SELECT id, name FROM data_template ORDER BY name') as $t) {
                 $templates[(int) $t['id']] = (string) $t['name'];
             }
-            $defaultProfile = $profiles !== [] ? (int) array_key_first($profiles) : 1;
+            $defaultProfile = (int) db_fetch_cell('SELECT id FROM data_source_profiles ORDER BY `default` DESC, id LIMIT 1');
             $editableSource = $untemplated ? [
                 'name' => true,
                 'data_source_path' => true,
@@ -398,7 +415,7 @@ try {
                 'values' => [
                     'data_source_name' => 'ds',
                     'rrd_minimum' => '0',
-                    'rrd_maximum' => '100',
+                    'rrd_maximum' => 'U',
                     'data_source_type_id' => '1',
                     'rrd_heartbeat' => '600',
                 ],
@@ -543,10 +560,12 @@ try {
                 $hostHostname = $hostId > 0 ? (string) db_fetch_cell_prepared('SELECT hostname FROM host WHERE id = ?', [$hostId]) : '';
                 foreach (db_fetch_assoc_prepared("SELECT id, name, data_name, type_code, allow_nulls FROM data_input_fields WHERE data_input_id = ? AND input_output = 'in' ORDER BY name, id", [$dataInputId]) as $cf) {
                     $cfId = (int) $cf['id'];
-                    $hostDerived = $hostId > 0 && ($cf['type_code'] ?? '') !== '' && preg_match('/^' . VALID_HOST_FIELDS . '$/i', (string) $cf['type_code']) === 1;
                     $canTemplate = $templateId === 0
                         ? 'on'
                         : (string) db_fetch_cell_prepared('SELECT t_value FROM data_input_data WHERE data_template_data_id = ? AND data_input_field_id = ?', [$templateDataId, $cfId]);
+                    // A template can leave a device field, such as the SNMP community, to each of its data sources.
+                    $hostDerived = $hostId > 0 && ($templateId === 0 || $canTemplate !== 'on')
+                        && preg_match('/^' . VALID_HOST_FIELDS . '$/i', (string) ($cf['type_code'] ?? '')) === 1;
                     $secret = dataSourceWorkerIsSecret($cf);
                     $storedVal = $storedCustom[$cfId] ?? '';
                     $customFields[] = [
@@ -557,7 +576,7 @@ try {
                         'host_label' => $hostHostname,
                         'secret' => $secret,
                         'has_stored_value' => $storedVal !== '',
-                        'allow_nulls' => ($cf['allow_nulls'] ?? '') === 'on',
+                        'allow_nulls' => $templateId === 0 || ($cf['allow_nulls'] ?? '') === 'on',
                         'value' => $secret ? '' : $storedVal,
                     ];
                 }
@@ -647,12 +666,21 @@ try {
 
         if ($id === 0) {
             if ($targetTemplateId > 0) {
-                $newId = (int) sql_save([
+                $newId = dataSourceWorkerSave([
                     'id' => 0,
                     'host_id' => $targetHostId,
                     'data_template_id' => $targetTemplateId,
                 ], 'data_local');
                 change_data_template($newId, $targetTemplateId);
+                // The library does not say when a table took none of the copied rows.
+                $copied = db_fetch_row_prepared(
+                    'SELECT (SELECT COUNT(*) FROM data_template_data WHERE local_data_id = ?) AS settings, (SELECT COUNT(*) FROM data_template_rrd WHERE local_data_id = ?) AS items,
+                        (SELECT COUNT(*) FROM data_template_rrd WHERE local_data_id = 0 AND data_template_id = ?) AS expected',
+                    [$newId, $newId, $targetTemplateId],
+                );
+                if ((int) $copied['settings'] !== 1 || (int) $copied['items'] !== (int) $copied['expected']) {
+                    throw new RuntimeException('Data Source save was not confirmed.');
+                }
                 update_data_source_title_cache($newId);
                 if ($targetHostId > 0) {
                     push_out_host($targetHostId, $newId);
@@ -680,16 +708,16 @@ try {
                     throw new DataSourceRejected('Enter a positive integer step.', 'ds_rrd_step');
                 }
                 $profileId = (int) ($sourceFields['data_source_profile_id'] ?? 0);
-                if ($profileId < 1 || db_fetch_cell_prepared('SELECT id FROM data_source_profiles WHERE id = ?', [$profileId]) === false) {
+                if ($profileId < 0 || ($profileId > 0 && db_fetch_cell_prepared('SELECT id FROM data_source_profiles WHERE id = ?', [$profileId]) === false)) {
                     throw new DataSourceRejected('Select a valid Data Source Profile.', 'ds_data_source_profile_id');
                 }
-                $rrd0 = is_array($rrdFields[0] ?? null) ? $rrdFields[0] : (is_array($rrdFields['0'] ?? null) ? $rrdFields['0'] : []);
+                $rrd0 = is_array($rrdFields[0] ?? null) ? $rrdFields[0] : [];
                 $dsName = (string) ($rrd0['data_source_name'] ?? 'ds');
                 if (preg_match('/\A[a-zA-Z0-9_-]{1,19}\z/', $dsName) !== 1) {
                     throw new DataSourceRejected('Enter a valid internal Data Source name (1-19 characters).', 'rrd_0_data_source_name');
                 }
                 $minVal = (string) ($rrd0['rrd_minimum'] ?? '0');
-                $maxVal = (string) ($rrd0['rrd_maximum'] ?? '100');
+                $maxVal = (string) ($rrd0['rrd_maximum'] ?? 'U');
                 if (preg_match('/' . data_source_limit_pattern() . '/', $minVal) !== 1) {
                     throw new DataSourceRejected('Enter a valid minimum value.', 'rrd_0_rrd_minimum');
                 }
@@ -704,12 +732,12 @@ try {
                     throw new DataSourceRejected('Enter a positive integer heartbeat.', 'rrd_0_rrd_heartbeat');
                 }
 
-                $newId = (int) sql_save([
+                $newId = dataSourceWorkerSave([
                     'id' => 0,
                     'host_id' => $targetHostId,
                     'data_template_id' => 0,
                 ], 'data_local');
-                sql_save([
+                dataSourceWorkerSave([
                     'id' => 0,
                     'local_data_template_data_id' => 0,
                     'local_data_id' => $newId,
@@ -721,7 +749,7 @@ try {
                     'data_source_profile_id' => $profileId,
                     'rrd_step' => (int) $stepRaw,
                 ], 'data_template_data');
-                sql_save([
+                dataSourceWorkerSave([
                     'id' => 0,
                     'local_data_template_rrd_id' => 0,
                     'local_data_id' => $newId,
@@ -840,7 +868,7 @@ try {
             $customSaves = [];
             if ($customValues !== []) {
                 $inputDefs = [];
-                foreach (db_fetch_assoc_prepared("SELECT dif.id, dif.regexp_match, dif.allow_nulls FROM data_template_data AS dtd INNER JOIN data_input_fields AS dif ON dif.data_input_id = dtd.data_input_id WHERE dtd.id = ? AND dif.input_output = 'in'", [(int) $dataRow['id']]) as $idf) {
+                foreach (db_fetch_assoc_prepared("SELECT dif.id, dif.regexp_match, dif.allow_nulls, did.t_value FROM data_template_data AS dtd INNER JOIN data_input_fields AS dif ON dif.data_input_id = dtd.data_input_id LEFT JOIN data_input_data AS did ON did.data_input_field_id = dif.id AND did.data_template_data_id = dtd.local_data_template_data_id WHERE dtd.id = ? AND dif.input_output = 'in'", [(int) $dataRow['id']]) as $idf) {
                     $inputDefs[(int) $idf['id']] = $idf;
                 }
                 foreach ($customValues as $cfKey => $entry) {
@@ -853,8 +881,8 @@ try {
                     }
                     $val = (string) ($entry['value'] ?? '');
                     $def = $inputDefs[$cfId];
-                    $allowNulls = ($def['allow_nulls'] ?? '') === 'on';
-                    if (!$allowNulls && $val === '') {
+                    // Only a template can ask a data source for a value of its own.
+                    if ($val === '' && ($def['t_value'] ?? '') === 'on' && ($def['allow_nulls'] ?? '') !== 'on') {
                         throw new DataSourceRejected('This custom input field cannot be empty.', 'custom_' . $cfId);
                     }
                     $regexp = (string) ($def['regexp_match'] ?? '');
@@ -865,14 +893,14 @@ try {
                 }
             }
 
-            sql_save([
+            dataSourceWorkerSave([
                 'id' => $id,
                 'data_template_id' => $targetTemplateId,
                 'host_id' => $targetHostId,
             ], 'data_local');
-            sql_save($saveData, 'data_template_data');
+            dataSourceWorkerSave($saveData, 'data_template_data');
             foreach ($rrdSaves as $rs) {
-                sql_save($rs, 'data_template_rrd');
+                dataSourceWorkerSave($rs, 'data_template_rrd');
             }
             foreach ($customSaves as $cfId => $val) {
                 db_execute_prepared(
@@ -964,8 +992,6 @@ try {
                 $scope1 = GraphDataRemovalScope::review('data', $ids, 1);
             } catch (GraphDataRemovalAccessDenied) {
                 throw new DataInputWorkerDenied('Access denied.');
-            } catch (GraphDataRemovalBatchTooLarge) {
-                throw new DataSourceRejected('Select up to %count% rows at a time.', null, ['%count%' => DataSourceEdit::MAX_BATCH]);
             }
             $verifiedIds = $scope1->selectedIds();
             if (count($verifiedIds) !== count($ids)) {
@@ -1103,6 +1129,20 @@ try {
             $db->commit();
             $status = 'ok';
             $result = ['applied' => count($ids)];
+        }
+        // The old bulk action told the SNMP agent and plugins what it had done, under its
+        // action codes. The change is committed: a listener that fails must not report it
+        // as failed, because a retry would find other revisions or no data source at all.
+        $actionCode = ['delete' => '1', 'change-device' => '3', 'enable' => '6', 'disable' => '7', 'reapply-names' => '8'][$operation];
+        foreach ([
+            'SNMP agent' => static fn() => snmpagent_data_source_action_bottom([$actionCode, $ids]),
+            'plugin' => static fn() => api_plugin_hook_function('data_source_action_bottom', [$actionCode, $ids]),
+        ] as $listener => $notify) {
+            try {
+                $notify();
+            } catch (Throwable $error) {
+                cacti_log('WARNING: The ' . $listener . ' listener failed after a Data Source action was saved (' . $error::class . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'DATASOURCE');
+            }
         }
     }
 } catch (Throwable $error) {

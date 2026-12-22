@@ -175,7 +175,7 @@ final class DataSourceEditorWorkerSaveTest extends TestCase
 
         self::assertSame([0, 'ok', 7], [$status, $answer['status'], $answer['result']['id'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
         self::assertSame(
-            [['host_id' => '0', 'name' => 'New', 'data_source_path' => 'new.rrd', 'data_source_name' => 'ds', 'rrd_minimum' => '0', 'rrd_maximum' => '100']],
+            [['host_id' => '0', 'name' => 'New', 'data_source_path' => 'new.rrd', 'data_source_name' => 'ds', 'rrd_minimum' => '0', 'rrd_maximum' => 'U']],
             $this->rows('SELECT dl.host_id, dtd.name, dtd.data_source_path, dtr.data_source_name, dtr.rrd_minimum, dtr.rrd_maximum FROM data_local dl
                 INNER JOIN data_template_data dtd ON dtd.local_data_id = dl.id INNER JOIN data_template_rrd dtr ON dtr.local_data_id = dl.id WHERE dl.id = 7'),
         );

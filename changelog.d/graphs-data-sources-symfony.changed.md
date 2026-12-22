@@ -4,3 +4,8 @@
   `graphs_items.php` and `graphs_new.php` are now compatibility forwarders.
   A data source whose minimum or maximum is not valid is refused as a whole;
   the old page left out the item and saved the rest.
+- The data source pages no longer run the plugin hooks that print legacy HTML or
+  add actions: `data_source_action_array`, `data_source_action_prepare`,
+  `data_source_action_execute`, `data_sources_table`, `data_source_edit_top` and
+  `data_source_edit_bottom`. `data_source_action_bottom` still runs after each
+  bulk action.

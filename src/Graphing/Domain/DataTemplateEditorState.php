@@ -143,16 +143,12 @@ final readonly class DataTemplateEditorState
     {
         $firstProfile = array_key_first($this->choices['profiles']);
         $defaultProfile = $firstProfile === null ? '1' : (string) $firstProfile;
-        $firstInput = array_key_first($this->choices['data_inputs']);
-        $defaultInput = $firstInput === null ? '0' : (string) $firstInput;
-        $firstOutput = array_key_first($this->choices['output_fields']);
-        $defaultOutputField = $firstOutput === null ? '0' : (string) $firstOutput;
 
         $data = [
             'template_name' => $this->template['name'] ?? '',
             'data_template_data_id' => (string) $this->dataRowId,
             'data_template_rrd_id' => (string) $this->rrdRowId,
-            'data_input_id' => (string) ($this->values['data_input_id'] ?? $defaultInput),
+            'data_input_id' => (string) ($this->values['data_input_id'] ?? '0'),
             't_name' => ($this->values['t_name'] ?? false) === true,
             'name' => (string) ($this->values['name'] ?? ''),
             't_active' => ($this->values['t_active'] ?? false) === true,
@@ -168,7 +164,7 @@ final readonly class DataTemplateEditorState
             't_data_source_name' => ($this->values['t_data_source_name'] ?? false) === true,
             'data_source_name' => (string) ($this->values['data_source_name'] ?? 'ds'),
             't_data_input_field_id' => ($this->values['t_data_input_field_id'] ?? false) === true,
-            'data_input_field_id' => (string) (($this->values['data_input_field_id'] ?? 0) !== 0 ? $this->values['data_input_field_id'] : $defaultOutputField),
+            'data_input_field_id' => (string) ($this->values['data_input_field_id'] ?? '0'),
             'revision' => $this->revision,
         ];
 

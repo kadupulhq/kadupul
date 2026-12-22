@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 require_once __DIR__ . '/ApplicationWorker.php';
+require_once __DIR__ . '/UnremovableWorkerBuffer.php';
 
 use Kadupul\Inventory\Domain\DeviceTemplateSettings;
 use PHPUnit\Framework\TestCase;
@@ -22,6 +23,8 @@ use Symfony\Component\Process\Process;
  */
 final class DeviceTemplateEditorWorkerNativeTest extends TestCase
 {
+    use UnremovableWorkerBuffer;
+
     private static ?\PDO $administrator = null;
     private static string $candidate = '';
     private static string $directory = '';
@@ -430,6 +433,12 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
             self::assertSame([1, 'failed'], [$status, $answer['status']], $action);
         }
         self::assertSame($before, $this->state());
+    }
+
+    public function testOutputThatCannotBeDroppedFailsTheCommand(): void
+    {
+        [$status, $answer] = self::withUnremovableBuffer(fn(): array => $this->worker(9, 'find', 1, []));
+        self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']]);
     }
 
     public function testAMalformedCommandIsRefusedBeforeTheDatabaseIsTouched(): void
