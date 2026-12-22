@@ -3673,12 +3673,6 @@ parameters:
 			path: src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php
 
 		-
-			message: '#^Strict comparison using \!\=\= between ''00000'' and ''00000'' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php
-
-		-
 			message: '#^Function db_fetch_assoc_prepared not found\.$#'
 			identifier: function.notFound
 			count: 1
@@ -4767,12 +4761,6 @@ parameters:
 		-
 			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
 			identifier: ternary.shortNotAllowed
-			count: 1
-			path: src/Inventory/Infrastructure/Legacy/DeviceCollectorReplication.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between ''00000'' and ''00000'' will always evaluate to true\.$#'
-			identifier: identical.alwaysTrue
 			count: 1
 			path: src/Inventory/Infrastructure/Legacy/DeviceCollectorReplication.php
 
