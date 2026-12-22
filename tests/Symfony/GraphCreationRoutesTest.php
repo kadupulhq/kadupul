@@ -13,6 +13,8 @@ use Kadupul\Graphing\Application\Port\AggregateTemplateEditorAccess;
 use Kadupul\Graphing\Application\Port\GraphCreationGateway;
 use Kadupul\Graphing\Application\Query\AggregateTemplateAccessDenied;
 use Kadupul\Graphing\Domain\GraphCreationPreference;
+use Kadupul\Graphing\Domain\GraphNotFound;
+use Kadupul\Graphing\Domain\GraphRejected;
 use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
 use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
@@ -20,6 +22,7 @@ use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Kernel;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -36,6 +39,14 @@ final class GraphCreationRoutesTest extends TestCase
     private array $reloads = [];
     /** @var list<GraphCreationPreference> */
     private array $preferences = [];
+    /** Thrown by the page's own permission check, after the route's realm check has passed. */
+    private ?\Throwable $accessFailure = null;
+    private ?\Throwable $catalogFailure = null;
+    private ?\Throwable $writeFailure = null;
+    /** @var list<array{?int, ?int, string, int, array<int, int>}> */
+    private array $catalogReads = [];
+    /** How many more times the session answers with its actor. */
+    private int $sessionReads = PHP_INT_MAX;
 
     protected function setUp(): void
     {
@@ -44,7 +55,7 @@ final class GraphCreationRoutesTest extends TestCase
         $container = $this->kernel->getContainer()->get('test.service_container');
         $this->actor = new Actor(42, 'operator');
 
-        $console = new class (fn(): ?Actor => $this->actor) implements AuthenticatedSession, ConsoleAccess {
+        $console = new class (fn(): ?Actor => $this->sessionReads-- > 0 ? $this->actor : null) implements AuthenticatedSession, ConsoleAccess {
             /** @param \Closure(): ?Actor $actor */
             public function __construct(private readonly \Closure $actor) {}
 
@@ -66,6 +77,7 @@ final class GraphCreationRoutesTest extends TestCase
 
         $access = $this->createMock(AggregateTemplateEditorAccess::class);
         $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
+            $this->accessFailure !== null => throw $this->accessFailure,
             $this->actor === null => throw new AggregateTemplateAccessDenied(true),
             $this->denied => throw new AggregateTemplateAccessDenied(false),
             default => $this->actor,
@@ -98,7 +110,11 @@ final class GraphCreationRoutesTest extends TestCase
                 ],
             ],
         ];
-        $gateway->method('catalog')->willReturnCallback(static function (int $actorId, ?int $hostId) use ($catalog): array {
+        $gateway->method('catalog')->willReturnCallback(function (int $actorId, ?int $hostId, ?int $graphType, string $filter, int $rows, array $pages) use ($catalog): array {
+            $this->catalogReads[] = [$hostId, $graphType, $filter, $rows, $pages];
+            if ($this->catalogFailure !== null) {
+                throw $this->catalogFailure;
+            }
             if ($hostId === 13) {
                 throw new AggregateTemplateAccessDenied(false);
             }
@@ -106,6 +122,9 @@ final class GraphCreationRoutesTest extends TestCase
             return $catalog;
         });
         $gateway->method('create')->willReturnCallback(function (int $actorId, int $hostId, array $templateIds, array $queries, array $overrides, bool $overridesSubmitted): array {
+            if ($this->writeFailure !== null) {
+                throw $this->writeFailure;
+            }
             $this->creations[] = [$hostId, $templateIds, $queries, $overrides, $overridesSubmitted];
             if ($this->requirePrompt && !$overridesSubmitted) {
                 return [
@@ -117,9 +136,15 @@ final class GraphCreationRoutesTest extends TestCase
             return ['created' => 2, 'prompts' => []];
         });
         $gateway->method('reloadQuery')->willReturnCallback(function (int $actorId, int $hostId, int $queryId): void {
+            if ($this->writeFailure !== null) {
+                throw $this->writeFailure;
+            }
             $this->reloads[] = [$hostId, $queryId];
         });
         $gateway->method('savePreference')->willReturnCallback(function (int $actorId, GraphCreationPreference $pref): void {
+            if ($this->writeFailure !== null) {
+                throw $this->writeFailure;
+            }
             $this->preferences[] = $pref;
         });
         $container->set(GraphCreationGateway::class, $gateway);
@@ -218,6 +243,162 @@ final class GraphCreationRoutesTest extends TestCase
         self::assertSame('/graphing/create', $clear->headers->get('Location'));
 
         self::assertSame(409, $this->request('POST', '/graphing/create/legacy')->getStatusCode());
+    }
+
+    private const array POSTS = [
+        'create' => ['/graphing/create', 'graph_creation_create', ['host_id' => '12', 'templates' => ['5']]],
+        'reload' => ['/graphing/create/reload', 'graph_creation_reload', ['host_id' => '12', 'query_id' => '1']],
+        'preference' => ['/graphing/create/preferences', 'graph_creation_preference', ['kind' => 'filters', 'host_id' => '12', 'rows' => '25', 'graph_type' => '-1']],
+    ];
+
+    /** @return iterable<string, array{?\Throwable, int, int}> the refusal, how often the session answers and the status */
+    public static function pageRefusals(): iterable
+    {
+        yield 'session ended' => [new AggregateTemplateAccessDenied(true), PHP_INT_MAX, 401];
+        yield 'not permitted' => [new AggregateTemplateAccessDenied(false), PHP_INT_MAX, 403];
+        yield 'permission check unavailable' => [new \RuntimeException('private database detail'), PHP_INT_MAX, 503];
+        // The route's realm check saw the session; the page no longer does.
+        yield 'session gone after the route check' => [null, 1, 401];
+    }
+
+    #[DataProvider('pageRefusals')]
+    public function testThePagesOwnPermissionCheckStopsReadsAndChanges(?\Throwable $refusal, int $sessionReads, int $status): void
+    {
+        $this->accessFailure = $refusal;
+
+        foreach (['page' => ['/graphing/create', null, []]] + self::POSTS as $case => [$path, $token, $fields]) {
+            $this->sessionReads = $sessionReads;
+            $response = $token === null ? $this->request('GET', $path) : $this->submit($case);
+            self::assertSame($status, $response->getStatusCode(), $case);
+            self::assertStringNotContainsString('private database detail', (string) $response->getContent(), $case);
+        }
+        self::assertSame([[], [], [], []], [$this->catalogReads, $this->creations, $this->reloads, $this->preferences]);
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function malformedQueries(): iterable
+    {
+        yield 'device' => ['host_id=abc'];
+        yield 'graph type' => ['graph_type=abc'];
+        yield 'graph type beyond the column' => ['graph_type=9999999999'];
+        yield 'search' => ['filter[]=eth'];
+        yield 'page size' => ['rows=17'];
+        yield 'query page' => ['page1=0'];
+    }
+
+    #[DataProvider('malformedQueries')]
+    public function testAMalformedCatalogQueryIsRefusedBeforeAnythingIsRead(string $query): void
+    {
+        $response = $this->request('GET', '/graphing/create?' . $query);
+
+        self::assertSame(400, $response->getStatusCode());
+        self::assertSame('Invalid New Graphs request.', $response->getContent());
+        self::assertSame([], $this->catalogReads);
+    }
+
+    public function testNumbersThatArriveAsNumbersAreReadLikeTheirText(): void
+    {
+        $request = Request::create('/graphing/create');
+        $request->query->add(['host_id' => 12, 'graph_type' => -1, 'rows' => 25, 'page1' => 2]);
+
+        self::assertSame(200, $this->kernel->handle($request)->getStatusCode());
+        self::assertSame([[12, -1, '', 25, [1 => 2]]], $this->catalogReads);
+    }
+
+    public function testACatalogThatCannotBeReadIsNotShown(): void
+    {
+        foreach ([
+            [new \RuntimeException('private database detail'), '?host_id=12', 503],
+            [new AggregateTemplateAccessDenied(true), '?host_id=12', 401],
+            // With no device asked for there is nothing to fall back to.
+            [new AggregateTemplateAccessDenied(false), '', 403],
+        ] as [$failure, $query, $status]) {
+            $this->catalogFailure = $failure;
+            $response = $this->request('GET', '/graphing/create' . $query);
+            self::assertSame($status, $response->getStatusCode(), $query);
+            self::assertStringNotContainsString('private database detail', (string) $response->getContent());
+            self::assertSame($status === 503 ? '30' : null, $response->headers->get('Retry-After'));
+        }
+    }
+
+    public function testOnlyCompleteSelectionsReachTheWorker(): void
+    {
+        $index = '0123456789abcdef0123456789abcdef';
+        $response = $this->submit('create', [
+            'templates' => ['5', '0', 'x'],
+            'queries' => ['1' => [$index, 'not an index'], '2' => 'not a list', 'x' => [$index], '3' => [$index], '4' => ['short']],
+            'sgg' => ['1' => 13, '2' => '13', '4' => '13'],
+        ]);
+
+        self::assertSame(303, $response->getStatusCode());
+        self::assertSame([[12, [5], [1 => ['graph_type_id' => 13, 'indexes' => [$index]]], [], false]], $this->creations);
+    }
+
+    /** @return iterable<string, array{string, \Throwable, int, string}> */
+    public static function refusedChanges(): iterable
+    {
+        $broken = new \RuntimeException('private database detail');
+        foreach (array_keys(self::POSTS) as $change) {
+            yield "$change: session ended" => [$change, new AggregateTemplateAccessDenied(true), 401, 'Access denied.'];
+            yield "$change: not permitted" => [$change, new AggregateTemplateAccessDenied(false), 403, 'Access denied.'];
+        }
+        yield 'create: refused' => ['create', new GraphRejected('Choose one of the offered values.'), 422, 'Choose one of the offered values.'];
+        yield 'create: unknown outcome' => ['create', $broken, 502, 'Graph creation outcome is uncertain. Reload before retrying.'];
+        yield 'reload: unknown query' => ['reload', new GraphNotFound('Data Query not found.'), 404, 'Data Query not found.'];
+        yield 'reload: unknown outcome' => ['reload', $broken, 502, 'Action outcome is uncertain. Reload before retrying.'];
+        yield 'preference: refused' => ['preference', new GraphRejected('Choose one of the offered values.'), 422, 'Choose one of the offered values.'];
+        yield 'preference: unknown outcome' => ['preference', $broken, 502, 'Save outcome is uncertain. Reload before retrying.'];
+    }
+
+    #[DataProvider('refusedChanges')]
+    public function testARefusedOrFailedChangeSaysWhy(string $change, \Throwable $failure, int $status, string $message): void
+    {
+        $this->writeFailure = $failure;
+
+        $response = $this->submit($change);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertStringContainsString($message, (string) $response->getContent());
+        self::assertStringNotContainsString('private database detail', (string) $response->getContent());
+        self::assertNull($response->headers->get('Location'));
+    }
+
+    /** @return iterable<string, array{string, array<string, mixed>}> */
+    public static function malformedChanges(): iterable
+    {
+        yield 'create without a token' => ['create', ['_token' => null]];
+        yield 'reload without a device' => ['reload', ['host_id' => '0']];
+        yield 'reload of no query' => ['reload', ['query_id' => 'x']];
+        yield 'preference without a token' => ['preference', ['_token' => 'forged']];
+        yield 'preference of an unknown kind' => ['preference', ['kind' => 'theme']];
+        yield 'preference page size' => ['preference', ['rows' => 'many']];
+    }
+
+    /** @param array<string, mixed> $fields */
+    #[DataProvider('malformedChanges')]
+    public function testAMalformedChangeIsNotMade(string $change, array $fields): void
+    {
+        $response = $this->submit($change, $fields);
+
+        self::assertSame(422, $response->getStatusCode());
+        self::assertSame('Invalid New Graphs request.', $response->getContent());
+        self::assertSame([[], [], []], [$this->creations, $this->reloads, $this->preferences]);
+    }
+
+    public function testAQueryGraphTypeChoiceIsSavedForThatQuery(): void
+    {
+        $response = $this->submit('preference', ['kind' => 'query', 'query_id' => 1, 'item_id' => '14']);
+
+        self::assertSame('/graphing/create?host_id=12&saved=1', $response->headers->get('Location'));
+        self::assertEquals([GraphCreationPreference::query(1, 14)], $this->preferences);
+    }
+
+    /** @param array<string, mixed> $fields replaces the fields of a valid change */
+    private function submit(string $change, array $fields = []): Response
+    {
+        [$path, $token, $valid] = self::POSTS[$change];
+
+        return $this->request('POST', $path, $fields + ['_token' => 'csrf-token'] + $valid);
     }
 
     /** @param array<string, mixed> $post */

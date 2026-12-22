@@ -37,6 +37,13 @@ final class GraphRoutesTest extends TestCase
     private bool $untemplatedStep = false;
     private int $stepHost = 0;
     private bool $conflict = false;
+    /** Thrown by the page's own permission check, after the route's realm check has passed. */
+    private ?\Throwable $accessFailure = null;
+    private ?\Throwable $readFailure = null;
+    /** @var list<array<string, mixed>> */
+    private array $listFilters = [];
+    /** @var list<int> */
+    private array $selectedTrees = [];
     /** @var list<string> */
     private array $rowChanges = [];
     /** @var list<array{int, GraphEdit, string}> */
@@ -75,6 +82,7 @@ final class GraphRoutesTest extends TestCase
 
         $access = $this->createMock(AggregateTemplateEditorAccess::class);
         $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
+            $this->accessFailure !== null => throw $this->accessFailure,
             $this->actor === null => throw new AggregateTemplateAccessDenied(true),
             $this->denied => throw new AggregateTemplateAccessDenied(false),
             default => $this->actor,
@@ -82,18 +90,22 @@ final class GraphRoutesTest extends TestCase
         $container->set(AggregateTemplateEditorAccess::class, $access);
 
         $gateway = $this->createMock(GraphEditorGateway::class);
-        $gateway->method('list')->willReturn([
-            'header' => 'Graph Management [ All Devices ]',
-            'can_create' => true,
-            'records' => [
-                ['id' => 101, 'title' => 'Traffic <script>', 'source_type' => 'Graph Template', 'source_name' => 'Interface - Traffic', 'size' => '120x500'],
-            ],
-            'has_next' => false,
-            'sites' => [['id' => 1, 'name' => 'HQ']],
-            'devices' => [['id' => 12, 'name' => 'Core (10.0.0.1)']],
-            'templates' => [['id' => 'cg_4', 'name' => 'Interface - Traffic']],
-            'trees' => [['id' => 2, 'name' => 'Main Tree']],
-        ]);
+        $gateway->method('list')->willReturnCallback(function (int $actorId, array $filters): array {
+            $this->listFilters[] = $filters;
+
+            return $this->readFailure !== null ? throw $this->readFailure : [
+                'header' => 'Graph Management [ All Devices ]',
+                'can_create' => true,
+                'records' => [
+                    ['id' => 101, 'title' => 'Traffic <script>', 'source_type' => 'Graph Template', 'source_name' => 'Interface - Traffic', 'size' => '120x500'],
+                ],
+                'has_next' => false,
+                'sites' => [['id' => 1, 'name' => 'HQ']],
+                'devices' => [['id' => 12, 'name' => 'Core (10.0.0.1)']],
+                'templates' => [['id' => 'cg_4', 'name' => 'Interface - Traffic']],
+                'trees' => [['id' => 2, 'name' => 'Main Tree']],
+            ];
+        });
         $gateway->method('find')->willReturnCallback(function (int $actorId, int $id, int $hostId, bool $untemplated, bool $locked, bool $debug): array {
             if ($id === 999) {
                 throw new GraphNotFound('Graph not found.');
@@ -135,7 +147,7 @@ final class GraphRoutesTest extends TestCase
 
             return ['id' => $id === 0 ? 102 : $id, 'changed' => true, 'untemplated_step' => $this->untemplatedStep, 'host_id' => $this->untemplatedStep ? $this->stepHost : $edit->hostId];
         });
-        $gateway->method('findItem')->willReturn([
+        $gateway->method('findItem')->willReturnCallback(fn(): array => $this->readFailure !== null ? throw $this->readFailure : [
             'graph_id' => 101,
             'graph_title' => 'Traffic <script>',
             'item_id' => 77,
@@ -164,25 +176,29 @@ final class GraphRoutesTest extends TestCase
         $gateway->method('removeItem')->willReturnCallback(function (): void {
             $this->rowChanges[] = 'remove';
         });
-        $gateway->method('itemDataSources')->willReturn([
+        $gateway->method('itemDataSources')->willReturnCallback(fn(): array => $this->readFailure !== null ? throw $this->readFailure : [
             ['id' => 0, 'label' => 'None'],
             ['id' => 31, 'label' => 'Core <x> (traffic_in)'],
         ]);
-        $gateway->method('select')->willReturn([
-            'items' => [['id' => 101, 'title' => 'Traffic <script>', 'revision' => self::REVISION]],
-            'delete_modes' => [1 => 'Leave referenced Data Sources untouched.', 2 => 'Delete Data Sources.'],
-            'default_delete_mode' => 1,
-            'referenced_data_sources' => ['Core DS'],
-            'templates' => ['4' => 'Interface - Traffic'],
-            'devices' => [0 => 'None', 12 => 'Core (10.0.0.1)'],
-            'aggregate_templates' => [3 => 'Total Traffic'],
-            'default_title_format' => 'Aggregate Traffic',
-            'reports' => [1 => 'Weekly Report'],
-            'timespans' => [7 => 'Last Day'],
-            'alignments' => [2 => 'Center'],
-            'trees' => [2 => 'Main Tree'],
-            'branches' => [0 => '[Root]', 21 => 'Core Routers'],
-        ]);
+        $gateway->method('select')->willReturnCallback(function (int $actorId, string $operation, array $ids, int $treeId): array {
+            $this->selectedTrees[] = $treeId;
+
+            return $this->readFailure !== null ? throw $this->readFailure : [
+                'items' => [['id' => 101, 'title' => 'Traffic <script>', 'revision' => self::REVISION]],
+                'delete_modes' => [1 => 'Leave referenced Data Sources untouched.', 2 => 'Delete Data Sources.'],
+                'default_delete_mode' => 1,
+                'referenced_data_sources' => ['Core DS'],
+                'templates' => ['4' => 'Interface - Traffic'],
+                'devices' => [0 => 'None', 12 => 'Core (10.0.0.1)'],
+                'aggregate_templates' => [3 => 'Total Traffic'],
+                'default_title_format' => 'Aggregate Traffic',
+                'reports' => [1 => 'Weekly Report'],
+                'timespans' => [7 => 'Last Day'],
+                'alignments' => [2 => 'Center'],
+                'trees' => [2 => 'Main Tree'],
+                'branches' => [0 => '[Root]', 21 => 'Core Routers'],
+            ];
+        });
         $gateway->method('apply')->willReturnCallback(function (int $actorId, string $operation, array $revisions, array $options): array {
             $this->applied[] = [$operation, $revisions, $options];
 
@@ -441,6 +457,124 @@ final class GraphRoutesTest extends TestCase
         $fields['_token'] = 'csrf-token';
         self::assertSame(303, $this->request('POST', $path, $form === null ? $fields : [$form => $fields])->getStatusCode());
         self::assertSame($changes, $this->changeCount());
+    }
+
+    /** @return iterable<string, array{\Throwable, int}> */
+    public static function editorRefusals(): iterable
+    {
+        yield 'session ended' => [new AggregateTemplateAccessDenied(true), 401];
+        yield 'not permitted' => [new AggregateTemplateAccessDenied(false), 403];
+        yield 'permission check unavailable' => [new \RuntimeException('private database detail'), 503];
+    }
+
+    #[DataProvider('editorRefusals')]
+    public function testTheEditorsOwnPermissionCheckStopsEveryPageAndChange(\Throwable $refusal, int $status): void
+    {
+        $this->accessFailure = $refusal;
+
+        foreach (['/graphing/graphs', '/graphing/graphs/items/data-sources'] as $path) {
+            $response = $this->request('GET', $path);
+            self::assertSame($status, $response->getStatusCode(), $path);
+            self::assertStringNotContainsString('private database detail', (string) $response->getContent(), $path);
+        }
+        foreach (self::changes() as $case => [$path, $form, $fields]) {
+            $fields['_token'] = 'csrf-token';
+            self::assertSame($status, $this->request('POST', $path, $form === null ? $fields : [$form => $fields])->getStatusCode(), $case);
+        }
+        self::assertSame(0, $this->changeCount());
+    }
+
+    /** @return iterable<string, array{string, string, int, string}> */
+    public static function refusedRequests(): iterable
+    {
+        $graph = 'Invalid Graph request.';
+        $item = 'Invalid Graph item request.';
+        $filters = 'Invalid list filters.';
+        yield 'list: unknown sort' => ['GET', '/graphing/graphs?sort_column=password', 400, $filters];
+        yield 'list: unknown source' => ['GET', '/graphing/graphs?source=9', 400, $filters];
+        yield 'list: template filter' => ['GET', '/graphing/graphs?template_id=xx_1', 400, $filters];
+        yield 'list: graph ids' => ['GET', '/graphing/graphs?local_graph_ids=1,,2', 400, $filters];
+        yield 'edit: unknown graph' => ['GET', '/graphing/graphs/999/edit', 404, 'Graph not found.'];
+        yield 'edit: id beyond the column' => ['GET', '/graphing/graphs/9999999999/edit', 404, 'Graph not found.'];
+        yield 'edit: debug switch' => ['GET', '/graphing/graphs/101/edit?debug=2', 400, $graph];
+        yield 'edit: device id' => ['GET', '/graphing/graphs/new?host_id=abc', 400, $graph];
+        yield 'lock: id beyond the column' => ['POST', '/graphing/graphs/9999999999/lock', 404, 'Graph not found.'];
+        yield 'locked graph' => ['POST', '/graphing/graphs/101/edit?locked=1', 409, 'Unlock the Graph before editing.'];
+        yield 'item: graph beyond the column' => ['GET', '/graphing/graphs/9999999999/items/77/edit', 404, 'Graph not found.'];
+        yield 'item: beyond the column' => ['GET', '/graphing/graphs/101/items/9999999999/edit', 404, 'Graph item not found.'];
+        yield 'item: filter' => ['GET', '/graphing/graphs/101/items/77/edit?host_id=abc', 400, $item];
+        yield 'item move: beyond the column' => ['POST', '/graphing/graphs/101/items/9999999999/move/up', 404, 'Graph item not found.'];
+        yield 'item sources: filter' => ['GET', '/graphing/graphs/items/data-sources?task_item_id=abc', 400, $item];
+        yield 'bulk: malformed selection' => ['GET', '/graphing/graphs/actions/delete?id[]=abc', 400, 'Invalid Graph selection.'];
+        yield 'bulk: tree id' => ['GET', '/graphing/graphs/actions/place-on-tree?id[]=101&tree_id=abc', 400, 'Invalid Graph selection.'];
+        yield 'bulk: posted tree id' => ['POST', '/graphing/graphs/actions/place-on-tree', 422, 'Invalid Graph selection.'];
+    }
+
+    #[DataProvider('refusedRequests')]
+    public function testARequestForSomethingThePageDoesNotOfferIsRefused(string $method, string $path, int $status, string $message): void
+    {
+        $post = str_contains($path, 'place-on-tree') ? ['graph_action' => ['selection' => '101', 'tree_id' => 'abc']] : ['_token' => 'csrf-token', 'revision' => self::REVISION];
+        $response = $this->request($method, $path, $method === 'POST' ? $post : []);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertSame($message, $response->getContent());
+        self::assertSame(0, $this->changeCount());
+    }
+
+    /** @return iterable<string, array{string, \Throwable, int, string}> */
+    public static function failedReads(): iterable
+    {
+        $broken = new \RuntimeException('private database detail');
+        $unavailable = 'Unable to load Graphs. Reload before retrying.';
+        yield 'list' => ['/graphing/graphs', $broken, 503, $unavailable];
+        yield 'bulk selection' => ['/graphing/graphs/actions/delete?id[]=101', $broken, 503, $unavailable];
+        yield 'bulk selection gone' => ['/graphing/graphs/actions/delete?id[]=101', new GraphNotFound('gone'), 404, 'One or more selected Graphs no longer exist.'];
+        yield 'item editor' => ['/graphing/graphs/101/items/77/edit', $broken, 503, $unavailable];
+        yield 'item of no graph' => ['/graphing/graphs/101/items/77/edit', new GraphNotFound('Graph not found.'), 404, 'Graph not found.'];
+        yield 'item data sources' => ['/graphing/graphs/items/data-sources', $broken, 503, $unavailable];
+    }
+
+    #[DataProvider('failedReads')]
+    public function testAReadThatFailsIsReportedWithoutItsDetail(string $path, \Throwable $failure, int $status, string $message): void
+    {
+        $this->readFailure = $failure;
+
+        $response = $this->request('GET', $path);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertSame($message, $response->getContent());
+    }
+
+    public function testBulkPagesStartFromTheirOwnDefaults(): void
+    {
+        foreach (['duplicate' => '<graph_title> (1)', 'convert-to-template' => '<graph_title> Template', 'create-aggregate' => 'Aggregate Traffic'] as $operation => $title) {
+            $html = (string) $this->request('GET', '/graphing/graphs/actions/' . $operation . '?id[]=101')->getContent();
+            $dom = new \DOMDocument();
+            self::assertTrue(@$dom->loadHTML($html));
+            self::assertSame($title, (new \DOMXPath($dom))->evaluate('string(//input[@name="graph_action[title_format]"]/@value)'), $operation);
+        }
+
+        // A number is read like its text.
+        $request = Request::create('/graphing/graphs/actions/place-on-tree?id[]=101');
+        $request->query->set('tree_id', 2);
+        self::assertSame(200, $this->kernel->handle($request)->getStatusCode());
+        self::assertSame(2, $this->selectedTrees[3]);
+
+        $request = Request::create('/graphing/graphs');
+        $request->query->set('template_id', 4);
+        self::assertSame(200, $this->kernel->handle($request)->getStatusCode());
+        self::assertSame('4', $this->listFilters[0]['template_id']);
+    }
+
+    public function testAnItemIsNotSavedWithoutTheRevisionItWasDrawnFrom(): void
+    {
+        [$path, $form, $fields] = iterator_to_array(self::changes())['item edit'];
+
+        $response = $this->request('POST', $path, [$form => ['revision' => 'old', '_token' => 'csrf-token'] + $fields]);
+
+        self::assertSame(422, $response->getStatusCode());
+        self::assertStringContainsString('Invalid Graph item request.', (string) $response->getContent());
+        self::assertSame(0, $this->changeCount());
     }
 
     private function changeCount(): int
