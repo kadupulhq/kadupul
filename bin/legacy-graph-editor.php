@@ -697,7 +697,7 @@ try {
                 throw new GraphRejected('Enter a Graph title.', 'g_title');
             }
             foreach (['height', 'width', 'base_value'] as $posField) {
-                if (preg_match('/\A[1-9][0-9]{0,5}\z/', (string) ($merged[$posField] ?? '')) !== 1) {
+                if (preg_match('/\A[1-9][0-9]{0,6}\z/', (string) ($merged[$posField] ?? '')) !== 1) {
                     throw new GraphRejected('Enter a positive integer.', 'g_' . $posField);
                 }
             }
@@ -778,6 +778,7 @@ try {
 
             $prevHostId = (int) ($local['host_id'] ?? 0);
             $prevTemplateId = (int) ($local['graph_template_id'] ?? 0);
+            $prevTemplateSpec = (string) get_current_graph_template($id);
             $deviceChanged = $prevHostId !== $targetHostId;
             if ($deviceChanged && api_graph_device_change_scope($id, $targetHostId) === false) {
                 throw new DataInputWorkerDenied('Access denied.');
@@ -829,7 +830,8 @@ try {
             if ($deviceChanged && api_graph_change_device($id, $targetHostId) === false) {
                 throw new DataInputWorkerDenied('Access denied.');
             }
-            if ($targetTemplateId > 0 && $targetTemplateId !== $prevTemplateId) {
+            // Graph types of a data query can share a template, so the whole choice is compared, not the template alone.
+            if ($targetTemplateId > 0 && $templateSpec !== $prevTemplateSpec) {
                 change_graph_template($id, $templateSpec, true);
                 $dqId = (int) db_fetch_cell_prepared('SELECT snmp_query_id FROM graph_local WHERE id = ?', [$id]);
                 if ($dqId > 0) {

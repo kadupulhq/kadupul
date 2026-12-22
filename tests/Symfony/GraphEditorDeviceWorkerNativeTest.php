@@ -336,6 +336,115 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertStringNotContainsString('Denied', json_encode($editor, JSON_THROW_ON_ERROR));
     }
 
+    /** The input of graph template 5 that sets a column. */
+    private function input(string $column): int
+    {
+        return (int) $this->db->query("SELECT id FROM graph_template_input WHERE column_name = '$column'")->fetchColumn();
+    }
+
+    /**
+     * @param array<string, mixed> $settings
+     * @return array{string, array<string, mixed>} the status and result of a save by an editor opened now
+     */
+    private function save(int $graph, array $settings): array
+    {
+        [, $answer] = $this->worker('save', ['settings' => $settings, 'revision' => $graph === 0 ? '' : $this->revision($graph)], $graph);
+
+        return [$answer['status'], $answer['result']];
+    }
+
+    /** @return array<string, mixed> */
+    private function row(string $table, int $id): array
+    {
+        return $this->db->query("SELECT * FROM $table WHERE id = $id")->fetch(\PDO::FETCH_ASSOC);
+    }
+
+    public function testASaveStoresTheFieldsAndTheInputsOfATemplatedGraph(): void
+    {
+        $this->templated();
+        $settings = ['template_spec' => '5', 'host_id' => 12, 'graph_fields' => ['title' => 'After |host_description|', 'height' => '150'], 'input_values' => [
+            $this->input('color_id') => '', $this->input('text_format') => 'New text', $this->input('hard_return') => 'on', $this->input('alpha') => '7F',
+            $this->input('task_item_id') => '401', $this->input('line_width') => '', 999 => 'of no input']];
+        self::assertSame(['ok', ['id' => 102, 'changed' => true, 'untemplated_step' => false, 'host_id' => 12]], $this->save(102, $settings));
+        $graph = $this->row('graph_templates_graph', 202);
+        self::assertSame(['After |host_description|', 'After Allowed device', '150', '300', '5', '50'], [$graph['title'], $graph['title_cache'], $graph['height'], $graph['width'], $graph['graph_template_id'], $graph['local_graph_template_graph_id']]);
+        $item = $this->row('graph_templates_item', 502);
+        self::assertSame(['0', 'New text', 'on', '7F', '401', '0.00'], [$item['color_id'], $item['text_format'], $item['hard_return'], $item['alpha'], $item['task_item_id'], $item['line_width']]);
+        // The inputs name item 51, so the graph's copy of item 52 keeps its values.
+        $legend = $this->row('graph_templates_item', 512);
+        self::assertSame(['Current:', 'FF', '402'], [$legend['text_format'], $legend['alpha'], $legend['task_item_id']]);
+        self::assertGreaterThan(0, (int) $this->db->query("SELECT value FROM settings WHERE name = 'time_last_change_graph'")->fetchColumn());
+        // The same form again stores the same values.
+        self::assertSame(['ok', ['id' => 102, 'changed' => false, 'untemplated_step' => false, 'host_id' => 12]], $this->save(102, $settings));
+    }
+
+    public function testARefusedSaveStoresNothing(): void
+    {
+        $this->templated();
+        $before = $this->state();
+        $settings = ['template_spec' => '5', 'host_id' => 12];
+        foreach ([
+            'no title' => [['graph_fields' => ['title' => ' ']], 'g_title'],
+            'a height of zero' => [['graph_fields' => ['height' => '0']], 'g_height'],
+            'a width that is no number' => [['graph_fields' => ['width' => '5x']], 'g_width'],
+            'a base value beyond its column' => [['graph_fields' => ['base_value' => '10000000']], 'g_base_value'],
+            'an upper limit that is no number' => [['graph_fields' => ['upper_limit' => 'high']], 'g_upper_limit'],
+            'a lower limit that is no number' => [['graph_fields' => ['lower_limit' => '1-2']], 'g_lower_limit'],
+            'an exponent with a fraction' => [['graph_fields' => ['unit_exponent_value' => '1.5']], 'g_unit_exponent_value'],
+            'half a right axis' => [['graph_fields' => ['right_axis' => '5']], 'g_right_axis'],
+            'a negative right axis format' => [['graph_fields' => ['right_axis_format' => '-1']], 'g_right_axis_format'],
+            'a unit length that is no number' => [['graph_fields' => ['unit_length' => 'x']], 'g_unit_length'],
+            'a tab width that is no number' => [['graph_fields' => ['tab_width' => 'x']], 'g_tab_width'],
+            'a template that does not exist' => [['template_spec' => '99'], 'template_spec'],
+            'a malformed template' => [['template_spec' => '5_'], 'template_spec'],
+            'an invalid input value' => [['input_values' => [$this->input('color_id') => 'red']], 'inp_' . $this->input('color_id')],
+            'an input value that is no text' => [['input_values' => [$this->input('alpha') => ['FF']]], 'inp_' . $this->input('alpha')],
+        ] as $case => [$change, $field]) {
+            [$status, $result] = $this->save(102, $change + $settings);
+            self::assertSame(['rejected', $field], [$status, $result['field'] ?? null], $case);
+        }
+        self::assertSame(['rejected', ['message' => 'Invalid Graph request.', 'field' => null, 'parameters' => []]], $this->refusal('save', ['revision' => ''], 102));
+        self::assertSame(['denied', []], $this->save(102, ['template_spec' => '5']), 'no device');
+        self::assertSame(['denied', []], $this->save(102, ['template_spec' => '5', 'host_id' => 13]), 'a denied device');
+        self::assertSame(['denied', []], $this->save(102, ['template_spec' => '5', 'host_id' => 99]), 'a missing device');
+        $this->db->exec("UPDATE graph_template_input SET column_name = 'hash' WHERE column_name = 'value'");
+        [$status, $result] = $this->save(102, $settings);
+        self::assertSame(['rejected', 'Graph Template contains an unsupported input definition.'], [$status, $result['message']]);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testASaveAppliesAnotherTemplateOrAnotherGraphTypeOfTheSameTemplate(): void
+    {
+        $this->templated();
+        $this->db->exec('UPDATE graph_local SET host_id = 0 WHERE id = 102; UPDATE data_local SET host_id = 0 WHERE id = 302');
+        $editor = $this->editor(102);
+        self::assertSame([true, true, ['5' => 'Memory template', '6' => 'Swap template']], [$editor['can_change_template'], $editor['can_change_device'], $editor['templates']]);
+        self::assertSame('ok', $this->save(102, ['template_spec' => '6', 'host_id' => 0])[0]);
+        // The template's own values replace those of the graph, and its item draws the graph's data source.
+        $graph = $this->row('graph_templates_graph', 202);
+        self::assertSame(['6', '60', 'Swap', '90', '400', '1024'], [$graph['graph_template_id'], $graph['local_graph_template_graph_id'], $graph['title'], $graph['height'], $graph['width'], $graph['base_value']]);
+        self::assertSame('6', $this->row('graph_local', 102)['graph_template_id']);
+        self::assertSame([['61', 'Swapped', '402']], $this->db->query('SELECT local_graph_template_item_id, text_format, task_item_id FROM graph_templates_item WHERE local_graph_id = 102')->fetchAll(\PDO::FETCH_NUM));
+
+        // Graph types 71 and 72 of data query 7 share template 6. The type is an input of the data source.
+        $this->db->exec("INSERT INTO snmp_query (id, hash, name) VALUES (7, 'b7', 'Interfaces');
+            INSERT INTO snmp_query_graph (id, hash, snmp_query_id, name, graph_template_id) VALUES (71, 'c1', 7, 'In/Out Bits', 6), (72, 'c2', 7, 'In/Out Errors', 6);
+            INSERT INTO snmp_query_graph_rrd (snmp_query_graph_id, data_template_id, data_template_rrd_id, snmp_field_name) VALUES (71, 8, 80, 'ifInOctets'), (72, 8, 80, 'ifInOctets');
+            INSERT INTO data_input (id, hash, name, type_id) VALUES (90, 'd90', 'Query input', 3);
+            INSERT INTO data_input_fields (id, hash, data_input_id, name, data_name, input_output, type_code, sequence) VALUES (901, 'e1', 90, 'Type', 'index_type', 'in', 'index_type', 1), (902, 'e2', 90, 'Value', 'index_value', 'in', 'index_value', 2), (903, 'e3', 90, 'Output', 'output_type', 'in', 'output_type', 3);
+            UPDATE data_template_data SET data_input_id = 90 WHERE local_data_id = 302;
+            INSERT INTO data_input_data (data_input_field_id, data_template_data_id, value) SELECT 901, id, 'ifDescr' FROM data_template_data WHERE local_data_id = 302;
+            INSERT INTO data_input_data (data_input_field_id, data_template_data_id, value) SELECT 902, id, 'eth0' FROM data_template_data WHERE local_data_id = 302;
+            INSERT INTO data_input_data (data_input_field_id, data_template_data_id, value) SELECT 903, id, '71' FROM data_template_data WHERE local_data_id = 302;
+            INSERT INTO host_snmp_cache (host_id, snmp_query_id, field_name, field_value, snmp_index, oid) VALUES (0, 7, 'ifDescr', 'eth0', '4', '');
+            UPDATE graph_local SET snmp_query_id = 7, snmp_query_graph_id = 71, snmp_index = '3' WHERE id = 102");
+        $editor = $this->editor(102);
+        self::assertSame(['6_71', ['6_71' => 'In/Out Bits', '6_72' => 'In/Out Errors']], [$editor['template_spec'], $editor['templates']]);
+        self::assertSame('ok', $this->save(102, ['template_spec' => '6_72', 'host_id' => 0])[0]);
+        self::assertSame('6_72', $this->editor(102)['template_spec']);
+        self::assertSame(['7', '72', '4'], array_values(array_intersect_key($this->row('graph_local', 102), ['snmp_query_id' => 1, 'snmp_query_graph_id' => 1, 'snmp_index' => 1])));
+    }
+
     /**
      * @param array<string, mixed> $payload
      * @return array{string, array<string, mixed>} the status and result of a command that the worker refuses
