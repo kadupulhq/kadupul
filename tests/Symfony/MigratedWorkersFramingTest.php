@@ -60,7 +60,6 @@ final class MigratedWorkersFramingTest extends TestCase
         'lib/snmp.php',
         'lib/sort.php',
         'lib/template.php',
-        'lib/user_admin.php',
         'lib/user_group_admin.php',
         'lib/utility.php',
         'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php',
