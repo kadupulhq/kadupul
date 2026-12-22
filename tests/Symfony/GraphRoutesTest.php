@@ -33,6 +33,8 @@ final class GraphRoutesTest extends TestCase
     private Kernel $kernel;
     private ?Actor $actor;
     private bool $denied = false;
+    private bool $untemplatedStep = false;
+    private int $stepHost = 0;
     private bool $conflict = false;
     /** @var list<array{int, GraphEdit, string}> */
     private array $saves = [];
@@ -128,7 +130,7 @@ final class GraphRoutesTest extends TestCase
             }
             $this->saves[] = [$id, $edit, $revision];
 
-            return ['id' => $id === 0 ? 102 : $id, 'changed' => true, 'untemplated_step' => false, 'host_id' => $edit->hostId];
+            return ['id' => $id === 0 ? 102 : $id, 'changed' => true, 'untemplated_step' => $this->untemplatedStep, 'host_id' => $this->untemplatedStep ? $this->stepHost : $edit->hostId];
         });
         $gateway->method('findItem')->willReturn([
             'graph_id' => 101,
@@ -281,6 +283,35 @@ final class GraphRoutesTest extends TestCase
         $ajax = $this->request('GET', '/graphing/graphs/items/data-sources?host_id=12&data_template_id=-1&task_item_id=31');
         self::assertSame(200, $ajax->getStatusCode());
         self::assertStringContainsString('Core &lt;x&gt; (traffic_in)', (string) $ajax->getContent());
+    }
+
+    public function testASaveThatOnlyChoseTheTemplateGoesOnToTheSecondStep(): void
+    {
+        $token = $this->extractToken((string) $this->request('GET', '/graphing/graphs/101/edit')->getContent(), 'graph_edit[_token]');
+        $submitted = [
+            '_token' => $token,
+            'host_id' => '12',
+            'template_spec' => '0',
+            'g_title' => 'Updated Graph',
+            'g_height' => '150',
+            'g_width' => '600',
+            'g_base_value' => '1000',
+            'g_image_format_id' => '1',
+            'revision' => self::REVISION,
+        ];
+        $this->untemplatedStep = true;
+        foreach ([12 => '/graphing/graphs/new?host_id=12&untemplated=1', 0 => '/graphing/graphs/new?untemplated=1'] as $host => $location) {
+            $this->stepHost = $host;
+            $response = $this->request('POST', '/graphing/graphs/101/edit', ['graph_edit' => $submitted]);
+            self::assertSame(303, $response->getStatusCode());
+            self::assertSame($location, $response->headers->get('Location'));
+        }
+
+        // An existing record is not saved without the revision the form was drawn from.
+        $unrevised = $this->request('POST', '/graphing/graphs/101/edit', ['graph_edit' => ['revision' => ''] + $submitted]);
+        self::assertSame(422, $unrevised->getStatusCode());
+        self::assertStringContainsString('Invalid Graph request.', (string) $unrevised->getContent());
+        self::assertCount(2, $this->saves);
     }
 
     public function testBulkAggregateCreationRedirectsToAggregateGraphEditor(): void

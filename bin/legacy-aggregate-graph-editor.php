@@ -84,56 +84,12 @@ function aggregateGraphWorkerItemList(PDO $db, int $graphTemplateId, array $stor
     if ($graphTemplateId < 1) {
         return [];
     }
-    $query = $db->prepare('SELECT gti.id, gti.text_format, gti.value, gti.hard_return, gti.graph_type_id, gti.consolidation_function_id, colors.hex
-        FROM graph_templates_item AS gti
-        LEFT JOIN colors ON gti.color_id = colors.id
-        WHERE gti.local_graph_id = 0 AND gti.graph_template_id = ?
-        ORDER BY gti.sequence');
-    $query->execute([$graphTemplateId]);
     $items = [];
-    foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $item) {
-        $id = (int) $item['id'];
-        $type = (string) ($graph_item_types[$item['graph_type_id']] ?? '');
-        $forced = false;
-        $title = '';
-        switch (true) {
-            case preg_match('/(TEXTALIGN)/', $type) === 1:
-                $title = 'TEXTALIGN: ';
-                break;
-            case preg_match('/(TICK)/', $type) === 1:
-                $title = '(): ' . $item['text_format'];
-                break;
-            case preg_match('/(AREA|STACK|GPRINT|LINE[123])/', $type) === 1:
-                $title = (string) $item['text_format'];
-                break;
-            case preg_match('/(HRULE)/', $type) === 1:
-                $title = 'HRULE: ' . $item['value'];
-                $forced = preg_match('/(:bits:|:bytes:|\|sum:)/', (string) $item['value']) !== 1;
-                break;
-            case preg_match('/(VRULE)/', $type) === 1:
-                $title = 'VRULE: ' . $item['value'];
-                $forced = true;
-                break;
-            case preg_match('/(COMMENT)/', $type) === 1:
-                $title = 'COMMENT: ' . $item['text_format'];
-                $forced = (string) $item['text_format'] === '';
-                break;
-        }
-        $saved = $stored[$id] ?? null;
-        if ($saved !== null && ($saved['t_graph_type_id'] ?? '') === 'on') {
-            $type = (string) ($graph_item_types[$saved['graph_type_id']] ?? $type);
-        }
-        $items[] = [
-            'id' => $id,
-            'title' => $title,
-            'type' => $type,
-            'consolidation' => (string) ($consolidation_functions[$item['consolidation_function_id']] ?? ''),
-            'color' => (string) ($item['hex'] ?? ''),
-            'hard_return' => $item['hard_return'] === 'on',
-            'forced' => $forced,
-            'color_template' => $saved === null ? 0 : (int) $saved['color_template'],
-            'skip' => $forced || $saved === null || $saved['item_skip'] === 'on',
-            'total' => !$forced && $saved !== null && $saved['item_total'] === 'on',
+    foreach (\Kadupul\LegacyWorker\aggregate_source_items($db, $graphTemplateId, $stored, $graph_item_types, $consolidation_functions) as $item) {
+        $saved = $stored[$item['id']] ?? null;
+        $items[] = $item + [
+            'skip' => $item['forced'] || $saved === null || $saved['item_skip'] === 'on',
+            'total' => !$item['forced'] && $saved !== null && $saved['item_total'] === 'on',
         ];
     }
 
@@ -455,29 +411,16 @@ $command = [];
 $db = null;
 try {
     $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 262144, 8, InvalidArgumentException::class, 'Invalid command.');
-    if (!is_array($command) || array_diff(array_keys($command), ['actor', 'action', 'id', 'nonce', 'payload']) !== []
-        || !is_int($command['actor'] ?? null) || $command['actor'] < 1
-        || !is_int($command['id'] ?? null) || $command['id'] < 0 || $command['id'] > AggregateGraphEdit::ID_MAX
-        || !is_string($command['nonce'] ?? null) || preg_match('/\A[a-f0-9]{32}\z/', $command['nonce']) !== 1
-        || !in_array($command['action'] ?? null, ['list', 'find', 'save', 'select', 'apply'], true)
-        || !is_array($command['payload'] ?? null)) {
+    if (!\Kadupul\LegacyWorker\is_command_envelope($command, ['list', 'find', 'save', 'select', 'apply'], AggregateGraphEdit::ID_MAX)) {
         throw new InvalidArgumentException('Invalid command.');
     }
-    $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
-    $writes = in_array($command['action'], ['save', 'apply'], true);
-    if (!$db instanceof PDO || ($writes && (int) ($config['poller_id'] ?? 0) !== 1)) {
-        throw new RuntimeException('Primary database required.');
-    }
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-    if (!$db->beginTransaction()) {
-        throw new RuntimeException('Transaction unavailable.');
-    }
+    $db = \Kadupul\LegacyWorker\database_connection(in_array($command['action'], ['save', 'apply'], true));
+    \Kadupul\LegacyWorker\begin_repeatable_read($db);
 
     $actor = $command['actor'];
     $id = $command['id'];
     $payload = $command['payload'];
-    $_SESSION = ['sess_user_id' => $actor, 'sess_error_fields' => [], 'sess_field_values' => [], 'sess_messages' => []];
+    $_SESSION = \Kadupul\LegacyWorker\editor_session($actor);
     dataInputWorkerAuthorize($db, $actor, [8, 5]);
 
     if ($command['action'] === 'list') {
@@ -935,38 +878,16 @@ try {
 } catch (DataInputWorkerDenied) {
     $status = 'denied';
     $result = ['unauthenticated' => false];
-} catch (AggregateTemplateConflict) {
-    $status = 'conflict';
-} catch (AggregateTemplateNotFound $error) {
-    $status = 'not_found';
-    $result = ['message' => $error->getMessage()];
-} catch (AggregateTemplateRejected $error) {
-    $status = 'invalid';
-    $result = ['message' => $error->getMessage(), 'parameters' => $error->parameters, 'field' => $error->field];
 } catch (AggregateTemplateRegenerationFailed) {
     $status = 'regeneration_failed';
-} catch (InvalidArgumentException|JsonException) {
-    $status = 'invalid';
-    $result = ['message' => 'Invalid command.', 'parameters' => [], 'field' => null];
 } catch (Throwable $error) {
-    $status = 'failed';
-    cacti_log('Aggregate graph operation failed (' . $error::class . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'AGGREGATE');
+    [$status, $result] = \Kadupul\LegacyWorker\form_failure($error, $result, AggregateTemplateNotFound::class, AggregateTemplateRejected::class, AggregateTemplateConflict::class, 'Aggregate graph operation', 'AGGREGATE');
 } finally {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
+    \Kadupul\LegacyWorker\roll_back($db);
 }
 if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
     $status = 'failed';
     $result = [];
 }
-$envelope = is_array($command) ? $command : [];
-echo AGGREGATE_GRAPH_MARKER . '=' . json_encode([
-    'actor' => $envelope['actor'] ?? 0,
-    'action' => $envelope['action'] ?? '',
-    'request_id' => $envelope['id'] ?? 0,
-    'nonce' => $envelope['nonce'] ?? '',
-    'status' => $status,
-    'result' => $result,
-], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+echo \Kadupul\LegacyWorker\command_result(AGGREGATE_GRAPH_MARKER, $command, $status, $result);
 exit($status === 'ok' ? 0 : 1);

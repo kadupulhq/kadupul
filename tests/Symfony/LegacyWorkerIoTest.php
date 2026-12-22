@@ -10,11 +10,20 @@ declare(strict_types=1);
 namespace Kadupul\Tests\Symfony;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
+use function Kadupul\LegacyWorker\command_result;
+use function Kadupul\LegacyWorker\data_query_columns;
+use function Kadupul\LegacyWorker\database_connection;
+use function Kadupul\LegacyWorker\editor_failure;
 use function Kadupul\LegacyWorker\end_output_buffers;
+use function Kadupul\LegacyWorker\form_failure;
+use function Kadupul\LegacyWorker\is_command_envelope;
 use function Kadupul\LegacyWorker\pass_through_output;
 use function Kadupul\LegacyWorker\read_json_command;
+use function Kadupul\LegacyWorker\roll_back;
 
 require_once __DIR__ . '/../../bin/worker-io.php';
 
@@ -176,5 +185,131 @@ final class LegacyWorkerIoTest extends TestCase
         }));
         self::assertSame(1, $calls);
         self::assertSame($level, ob_get_level());
+    }
+
+    /** @return iterable<string, array{mixed, bool}> */
+    public static function envelopes(): iterable
+    {
+        $command = ['actor' => 1, 'action' => 'find', 'id' => 5, 'nonce' => str_repeat('a', 32), 'payload' => []];
+        yield 'a command' => [$command, true];
+        yield 'the highest id' => [['id' => 10] + $command, true];
+        yield 'not an array' => [7, false];
+        yield 'an extra key' => [$command + ['extra' => 1], false];
+        yield 'no payload' => [array_diff_key($command, ['payload' => true]), false];
+        yield 'an anonymous actor' => [['actor' => 0] + $command, false];
+        yield 'a text actor' => [['actor' => '1'] + $command, false];
+        yield 'an id past the maximum' => [['id' => 11] + $command, false];
+        yield 'a negative id' => [['id' => -1] + $command, false];
+        yield 'an unknown action' => [['action' => 'drop'] + $command, false];
+        yield 'a short nonce' => [['nonce' => 'a'] + $command, false];
+        yield 'a nonce with a newline' => [['nonce' => str_repeat('a', 32) . "\n"] + $command, false];
+    }
+
+    #[DataProvider('envelopes')]
+    public function testOnlyAWholeCommandIsAccepted(mixed $command, bool $accepted): void
+    {
+        self::assertSame($accepted, is_command_envelope($command, ['find'], 10));
+    }
+
+    public function testTheResultLineEchoesWhatTheCommandNamed(): void
+    {
+        self::assertSame(
+            'MARK={"actor":2,"action":"find","request_id":3,"nonce":"n","status":"ok","result":{"id":3}}' . "\n",
+            command_result('MARK', ['actor' => 2, 'action' => 'find', 'id' => 3, 'nonce' => 'n', 'payload' => []], 'ok', ['id' => 3]),
+        );
+        self::assertSame('MARK={"actor":0,"action":"","request_id":0,"nonce":"","status":"failed","result":[]}' . "\n", command_result('MARK', 'not a command', 'failed', []));
+    }
+
+    public function testAnEditorFailureIsARefusalOrNamesItsClass(): void
+    {
+        $failure = static fn(\Throwable $error): array => editor_failure($error, ['kept' => 1], \OutOfBoundsException::class, RefusedForTest::class, \OverflowException::class);
+
+        self::assertSame(['not_found', ['message' => 'gone']], $failure(new \OutOfBoundsException('gone')));
+        self::assertSame(['conflict', ['message' => 'stale']], $failure(new \OverflowException('stale')));
+        self::assertSame(['rejected', ['message' => 'no', 'field' => 'title', 'parameters' => ['a' => 'b']]], $failure(new RefusedForTest('no', 'title', ['a' => 'b'])));
+        self::assertSame(['rejected', ['message' => 'Invalid command.', 'field' => null, 'parameters' => []]], $failure(new \JsonException('detail')));
+        self::assertSame(['failed', ['error' => 'LogicException']], $failure(new \LogicException('detail')));
+    }
+
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testAFormFailureKeepsTheResultAndLogsOnlyTheUnexpected(): void
+    {
+        require_once __DIR__ . '/../../lib/data_input_worker.php';
+        require_once __DIR__ . '/../../bin/worker-io.php';
+        eval('function cacti_log($message, $output = false, $environ = "") { $GLOBALS["logged"][] = [$message, $environ]; }');
+        $GLOBALS['logged'] = [];
+        $failure = static fn(\Throwable $error): array => form_failure($error, ['kept' => 1], \OutOfBoundsException::class, RefusedForTest::class, \OverflowException::class, 'Fixture operation', 'FIXTURE');
+
+        self::assertSame(['denied', ['kept' => 1]], $failure(new \DataInputWorkerDenied()));
+        self::assertSame(['conflict', ['kept' => 1]], $failure(new \OverflowException('stale')));
+        self::assertSame(['not_found', ['message' => 'gone']], $failure(new \OutOfBoundsException('gone')));
+        self::assertSame(['invalid', ['message' => 'no', 'parameters' => [], 'field' => null]], $failure(new RefusedForTest('no')));
+        self::assertSame(['invalid', ['message' => 'Invalid command.', 'parameters' => [], 'field' => null]], $failure(new \InvalidArgumentException('detail')));
+        self::assertSame(['denied', []], editor_failure(new \DataInputWorkerDenied(), [], \OutOfBoundsException::class, RefusedForTest::class));
+        self::assertSame([], $GLOBALS['logged']);
+
+        $line = __LINE__ + 1;
+        self::assertSame(['failed', ['kept' => 1]], $failure(new \LogicException('a stored secret')));
+        self::assertSame([['Fixture operation failed (LogicException at LegacyWorkerIoTest.php:' . $line . ').', 'FIXTURE']], $GLOBALS['logged']);
+    }
+
+    public function testTheDatabaseIsTheConfiguredConnectionAndACollectorReadsOnly(): void
+    {
+        $names = ['config', 'database_sessions', 'database_hostname', 'database_port', 'database_default'];
+        $saved = array_intersect_key($GLOBALS, array_flip($names));
+        try {
+            $db = new \PDO('sqlite::memory:');
+            $GLOBALS['config'] = ['poller_id' => 2];
+            $GLOBALS['database_hostname'] = 'h';
+            $GLOBALS['database_port'] = '1';
+            $GLOBALS['database_default'] = 'd';
+            $GLOBALS['database_sessions'] = ['h:1:d' => $db];
+
+            self::assertSame($db, database_connection(false));
+            self::assertSame(\PDO::ERRMODE_EXCEPTION, $db->getAttribute(\PDO::ATTR_ERRMODE));
+            foreach ([[2, $db, 'Primary database required.'], [1, null, 'Database unavailable.']] as [$poller, $connection, $message]) {
+                $GLOBALS['config'] = ['poller_id' => $poller];
+                $GLOBALS['database_sessions'] = ['h:1:d' => $connection];
+                try {
+                    database_connection(true, $message);
+                    self::fail('A connection was given out');
+                } catch (\RuntimeException $refused) {
+                    self::assertSame($message, $refused->getMessage());
+                }
+            }
+
+            roll_back(null);
+            $db->beginTransaction();
+            roll_back($db);
+            roll_back($db);
+            self::assertFalse($db->inTransaction());
+        } finally {
+            foreach ($names as $name) {
+                unset($GLOBALS[$name]);
+            }
+            foreach ($saved as $name => $value) {
+                $GLOBALS[$name] = $value;
+            }
+        }
+    }
+
+    public function testOnlyColumnsOfTheChosenDirectionsAreListed(): void
+    {
+        $xml = ['fields' => ['a' => ['direction' => 'input', 'name' => 'A'], 'b' => ['direction' => 'output'], 'c' => 'not a field', 'd' => ['name' => 'D']]];
+
+        self::assertSame(['a' => 'A'], data_query_columns($xml, ['input']));
+        self::assertSame(['a' => 'A', 'b' => ''], data_query_columns($xml, ['input', 'output']));
+        self::assertSame([], data_query_columns(false, ['input']));
+        self::assertSame([], data_query_columns(['fields' => 'none'], ['input']));
+    }
+}
+
+final class RefusedForTest extends \DomainException
+{
+    /** @param array<string, string> $parameters */
+    public function __construct(string $message, public readonly ?string $field = null, public readonly array $parameters = [])
+    {
+        parent::__construct($message);
     }
 }

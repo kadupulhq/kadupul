@@ -15,6 +15,7 @@ use Kadupul\Graphing\Application\Query\DataSourceAccessDenied;
 use Kadupul\Graphing\Domain\DataSourceConflict;
 use Kadupul\Graphing\Domain\DataSourceEdit;
 use Kadupul\Graphing\Domain\DataSourceNotFound;
+use Kadupul\Graphing\Domain\DataSourceRejected;
 use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
 use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
@@ -33,7 +34,10 @@ final class DataSourceRoutesTest extends TestCase
     private Kernel $kernel;
     private ?Actor $actor;
     private bool $denied = false;
+    private bool $untemplatedStep = false;
+    private int $stepHost = 0;
     private bool $conflict = false;
+    private ?DataSourceRejected $refusal = null;
     /** @var list<array{int, DataSourceEdit, string}> */
     private array $saves = [];
     /** @var list<array{string, array<int, string>, array<string, mixed>}> */
@@ -180,9 +184,12 @@ final class DataSourceRoutesTest extends TestCase
             if ($this->conflict) {
                 throw new DataSourceConflict('Stale.');
             }
+            if ($this->refusal !== null) {
+                throw $this->refusal;
+            }
             $this->saves[] = [$id, $edit, $revision];
 
-            return ['id' => $id === 0 ? 55 : $id, 'changed' => true, 'untemplated_step' => false, 'host_id' => $edit->hostId];
+            return ['id' => $id === 0 ? 55 : $id, 'changed' => true, 'untemplated_step' => $this->untemplatedStep, 'host_id' => $this->untemplatedStep ? $this->stepHost : $edit->hostId];
         });
         $gateway->method('addRrdItem')->willReturn(33);
         $gateway->method('select')->willReturn([
@@ -282,6 +289,69 @@ final class DataSourceRoutesTest extends TestCase
         ]);
         self::assertSame(422, $oversized->getStatusCode());
         self::assertCount(1, $this->saves);
+    }
+
+    public function testRefusalAboutAFieldTheFormDoesNotOfferIsDrawnOnTheForm(): void
+    {
+        $token = $this->extractToken((string) $this->request('GET', '/graphing/data-sources/21/edit')->getContent(), 'data_source_edit[_token]');
+        $this->refusal = new DataSourceRejected('Enter a Data Source name.', 'not_offered');
+        $response = $this->request('POST', '/graphing/data-sources/21/edit', ['data_source_edit' => [
+            '_token' => $token,
+            'data_template_id' => '0',
+            'host_id' => '12',
+            'ds_name' => 'Core Traffic',
+            'ds_data_source_path' => '<path_rra>/core_21.rrd',
+            'ds_data_input_id' => '1',
+            'ds_data_source_profile_id' => '1',
+            'ds_rrd_step' => '300',
+            'ds_active' => '1',
+            'rrd_31_data_source_name' => 'traffic_in',
+            'rrd_31_rrd_minimum' => '0',
+            'rrd_31_rrd_maximum' => '1000',
+            'rrd_31_data_source_type_id' => '2',
+            'rrd_31_rrd_heartbeat' => '600',
+            'custom_9' => '',
+            'revision' => self::REVISION,
+        ]]);
+
+        self::assertSame(422, $response->getStatusCode());
+        self::assertStringContainsString('Enter a Data Source name.', (string) $response->getContent());
+    }
+
+    public function testASaveThatOnlyChoseTheTemplateGoesOnToTheSecondStep(): void
+    {
+        $token = $this->extractToken((string) $this->request('GET', '/graphing/data-sources/21/edit')->getContent(), 'data_source_edit[_token]');
+        $submitted = [
+            '_token' => $token,
+            'host_id' => '12',
+            'data_template_id' => '0',
+            'ds_name' => 'Core Traffic',
+            'ds_data_source_path' => '<path_rra>/core_21.rrd',
+            'ds_data_input_id' => '1',
+            'ds_data_source_profile_id' => '1',
+            'ds_rrd_step' => '300',
+            'ds_active' => '1',
+            'rrd_31_data_source_name' => 'traffic_in',
+            'rrd_31_rrd_minimum' => '0',
+            'rrd_31_rrd_maximum' => '1000',
+            'rrd_31_data_source_type_id' => '2',
+            'rrd_31_rrd_heartbeat' => '600',
+            'custom_9' => '',
+            'revision' => self::REVISION,
+        ];
+        $this->untemplatedStep = true;
+        foreach ([12 => '/graphing/data-sources/new?host_id=12&untemplated=1', 0 => '/graphing/data-sources/new?untemplated=1'] as $host => $location) {
+            $this->stepHost = $host;
+            $response = $this->request('POST', '/graphing/data-sources/21/edit', ['data_source_edit' => $submitted]);
+            self::assertSame(303, $response->getStatusCode());
+            self::assertSame($location, $response->headers->get('Location'));
+        }
+
+        // An existing record is not saved without the revision the form was drawn from.
+        $unrevised = $this->request('POST', '/graphing/data-sources/21/edit', ['data_source_edit' => ['revision' => ''] + $submitted]);
+        self::assertSame(422, $unrevised->getStatusCode());
+        self::assertStringContainsString('Invalid Data Source request.', (string) $unrevised->getContent());
+        self::assertCount(2, $this->saves);
     }
 
     public function testBulkDeleteRendersDependentGraphsAndAppliesCsrfProtectedSubmission(): void

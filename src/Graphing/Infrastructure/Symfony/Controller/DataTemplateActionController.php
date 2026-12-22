@@ -11,16 +11,12 @@ namespace Kadupul\Graphing\Infrastructure\Symfony\Controller;
 
 use Kadupul\Graphing\Application\Port\DataTemplateAccess;
 use Kadupul\Graphing\Application\Port\DataTemplateEditorGateway;
-use Kadupul\Graphing\Application\Query\DataTemplateAccessDenied;
-use Kadupul\Graphing\Domain\DataTemplateConflict;
-use Kadupul\Graphing\Domain\DataTemplateNotFound;
 use Kadupul\Graphing\Domain\DataTemplateRejected;
 use Kadupul\Graphing\Domain\DataTemplateSelection;
+use Kadupul\Graphing\Infrastructure\Symfony\ConsolePage;
 use Kadupul\Graphing\Infrastructure\Symfony\Form\DataTemplateActionType;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
-use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -31,23 +27,20 @@ use Twig\Environment;
 
 final readonly class DataTemplateActionController
 {
-    private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     private const string DOMAIN = 'data_template';
     private const string INVALID = 'Invalid Data Template selection.';
+    private const string UNAVAILABLE = 'Unable to load the selected Data Templates. Reload before retrying.';
+    private const string NOT_FOUND = 'One or more selected Data Templates no longer exist.';
+    private const string STALE = 'The selected Data Templates changed since you opened this page. Reload before retrying.';
 
     #[Route('/templates/data-sources/actions/{operation}', name: 'data_template_action', requirements: ['operation' => 'delete|duplicate|change-profile'], defaults: ['_native_session' => 'console'], methods: ['GET', 'HEAD', 'POST'])]
     #[IsGranted('KADUPUL_REALM_11')]
     public function __invoke(string $operation, Request $request, ConsoleAccess $console, DataTemplateAccess $access, DataTemplateEditorGateway $gateway, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
-        if ($console->consoleActor() === null) {
-            return $this->message('Access denied.', 401, $translator);
-        }
-        try {
-            $actor = $access->authorize();
-        } catch (DataTemplateAccessDenied $error) {
-            return $this->message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-        } catch (\Throwable) {
-            return $this->unavailable($translator);
+        $page = $this->page($translator);
+        $actor = $page->admit($console->consoleActor(), $access->authorize(...));
+        if ($actor instanceof Response) {
+            return $actor;
         }
 
         try {
@@ -58,15 +51,13 @@ final readonly class DataTemplateActionController
                 self::INVALID,
                 DataTemplateSelection::validateIds(...),
             );
-            $snapshot = $gateway->select($actor->id, $ids);
-        } catch (DataTemplateAccessDenied $error) {
-            return $this->message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
         } catch (\InvalidArgumentException $error) {
-            return $this->message($error->getMessage(), 400, $translator);
-        } catch (DataTemplateNotFound) {
-            return $this->message('One or more selected Data Templates no longer exist.', 404, $translator);
-        } catch (\Throwable) {
-            return $this->unavailable($translator);
+            return $page->text($error->getMessage(), 400);
+        }
+
+        $snapshot = $page->read(fn(): array => $gateway->select($actor->id, $ids), missing: self::NOT_FOUND);
+        if ($snapshot instanceof Response) {
+            return $snapshot;
         }
 
         $selected = $snapshot['templates'];
@@ -92,43 +83,37 @@ final readonly class DataTemplateActionController
         $status = $request->isMethod('POST') ? 422 : 200;
 
         if ($form->isSubmitted() && !$used) {
-            if (TemplateEditorForm::hasExtraData($form)) {
-                $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], self::DOMAIN)));
-            }
+            $page->refuseExtraFields($form);
             if ($form->isValid()) {
-                try {
-                    $this->apply($actor->id, $operation, $form->getData(), $ids, $gateway);
+                $uncertain = match ($operation) {
+                    'duplicate' => 'Duplicate outcome is uncertain. Check the Data Template list before retrying.',
+                    'change-profile' => 'Change Profile outcome is uncertain. Check the Data Template list before retrying.',
+                    default => 'Delete outcome is uncertain. Check the Data Template list before retrying.',
+                };
+                $outcome = $page->submit($form, function () use ($page, $form, $gateway, $actor, $operation, $ids, $urls): Response|int {
+                    try {
+                        $this->apply($actor->id, $operation, $form->getData(), $ids, $gateway);
+                    } catch (\InvalidArgumentException) {
+                        $form->addError($page->error(self::INVALID));
 
-                    return new RedirectResponse($urls->generate('admin_data_templates'), 303, self::HEADERS);
-                } catch (DataTemplateAccessDenied $error) {
-                    return $this->message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-                } catch (DataTemplateNotFound) {
-                    return $this->message('One or more selected Data Templates no longer exist.', 404, $translator);
-                } catch (DataTemplateConflict) {
-                    $status = 409;
-                    $form->addError(new FormError($translator->trans('The selected Data Templates changed since you opened this page. Reload before retrying.', [], self::DOMAIN)));
-                } catch (DataTemplateRejected $error) {
-                    $target = $error->field !== null && $form->has($error->field) ? $form->get($error->field) : $form;
-                    $target->addError(new FormError($translator->trans($error->getMessage(), $error->parameters, self::DOMAIN)));
-                } catch (\InvalidArgumentException) {
-                    $form->addError(new FormError($translator->trans(self::INVALID, [], self::DOMAIN)));
-                } catch (\Throwable) {
-                    $status = 502;
-                    $form->addError(new FormError($translator->trans(match ($operation) {
-                        'duplicate' => 'Duplicate outcome is uncertain. Check the Data Template list before retrying.',
-                        'change-profile' => 'Change Profile outcome is uncertain. Check the Data Template list before retrying.',
-                        default => 'Delete outcome is uncertain. Check the Data Template list before retrying.',
-                    }, [], self::DOMAIN)));
+                        return 422;
+                    }
+
+                    return $page->redirect($urls->generate('admin_data_templates'));
+                }, self::NOT_FOUND, self::STALE, $uncertain, target: TemplateEditorForm::named(...));
+                if ($outcome instanceof Response) {
+                    return $outcome;
                 }
+                $status = $outcome;
             }
         }
 
-        return new Response($request->isMethod('HEAD') ? '' : $twig->render('graphing/data_template_action.html.twig', [
+        return $page->html($request, fn(): string => $twig->render('graphing/data_template_action.html.twig', [
             'operation' => $operation,
             'templates' => $selected,
             'form' => $form->createView(),
             'used' => $used,
-        ]), $status, self::HEADERS);
+        ]), $status);
     }
 
     /**
@@ -160,13 +145,8 @@ final readonly class DataTemplateActionController
         $gateway->delete($actorId, $selection);
     }
 
-    private function message(string $message, int $status, TranslatorInterface $translator): Response
+    private function page(TranslatorInterface $translator): ConsolePage
     {
-        return new Response($translator->trans($message, [], self::DOMAIN), $status, self::HEADERS);
-    }
-
-    private function unavailable(TranslatorInterface $translator): Response
-    {
-        return new Response($translator->trans('Unable to load the selected Data Templates. Reload before retrying.', [], self::DOMAIN), 503, self::HEADERS + ['Retry-After' => '30']);
+        return new ConsolePage($translator, self::DOMAIN, self::UNAVAILABLE);
     }
 }

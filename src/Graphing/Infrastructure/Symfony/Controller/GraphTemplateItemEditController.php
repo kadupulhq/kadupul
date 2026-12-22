@@ -11,19 +11,14 @@ namespace Kadupul\Graphing\Infrastructure\Symfony\Controller;
 
 use Kadupul\Graphing\Application\Port\GraphTemplateAccess;
 use Kadupul\Graphing\Application\Port\GraphTemplateItemEditorGateway;
-use Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied;
-use Kadupul\Graphing\Domain\GraphTemplateConflict;
 use Kadupul\Graphing\Domain\GraphTemplateEdit;
 use Kadupul\Graphing\Domain\GraphTemplateItemEditorState;
-use Kadupul\Graphing\Domain\GraphTemplateNotFound;
-use Kadupul\Graphing\Domain\GraphTemplateRejected;
 use Kadupul\Graphing\Domain\GraphTemplateSelection;
+use Kadupul\Graphing\Infrastructure\Symfony\ConsolePage;
 use Kadupul\Graphing\Infrastructure\Symfony\Form\GraphTemplateItemEditType;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Platform\Contract\LegacyRequestId;
-use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -34,7 +29,6 @@ use Twig\Environment;
 
 final readonly class GraphTemplateItemEditController
 {
-    private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     private const string DOMAIN = 'graph_template';
     private const string UNAVAILABLE = 'Unable to load the Graph Template. Reload before retrying.';
     private const string NOT_FOUND = 'Graph Template item not found.';
@@ -46,22 +40,16 @@ final readonly class GraphTemplateItemEditController
     #[IsGranted('KADUPUL_REALM_10')]
     public function __invoke(int $id, Request $request, ConsoleAccess $console, GraphTemplateAccess $access, GraphTemplateItemEditorGateway $gateway, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator, int $item = 0): Response
     {
-        $actor = $console->consoleActor();
-        if ($actor === null) {
-            return $this->text('Access denied.', 401, $translator);
-        }
-        try {
-            $actor = $access->authorize();
-        } catch (GraphTemplateAccessDenied $error) {
-            return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-        } catch (\Throwable) {
-            return $this->unavailable($translator);
+        $page = $this->page($translator);
+        $actor = $page->admit($console->consoleActor(), $access->authorize(...));
+        if ($actor instanceof Response) {
+            return $actor;
         }
         if ($id > GraphTemplateSelection::ID_MAX) {
-            return $this->text(self::TEMPLATE_NOT_FOUND, 404, $translator);
+            return $page->text(self::TEMPLATE_NOT_FOUND, 404);
         }
         if ($item > GraphTemplateEdit::ROW_ID_MAX) {
-            return $this->text(self::NOT_FOUND, 404, $translator);
+            return $page->text(self::NOT_FOUND, 404);
         }
 
         $query = $request->query->all();
@@ -74,7 +62,7 @@ final readonly class GraphTemplateItemEditController
                 }
                 $filter = $parsed;
             } catch (\InvalidArgumentException) {
-                return $this->text('Invalid Graph Template item request.', 400, $translator);
+                return $page->text('Invalid Graph Template item request.', 400);
             }
         }
         // When posting with a changed data_template_id filter, ensure all data sources remain offered so Symfony ChoiceType accepts task_item_id.
@@ -82,14 +70,13 @@ final readonly class GraphTemplateItemEditController
             $filter = 0;
         }
 
-        try {
-            $state = GraphTemplateItemEditorState::fromArray($gateway->findItem($actor->id, $id, $item, $filter));
-        } catch (GraphTemplateAccessDenied $error) {
-            return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-        } catch (GraphTemplateNotFound $error) {
-            return $this->text($error->getMessage() === self::TEMPLATE_NOT_FOUND ? self::TEMPLATE_NOT_FOUND : self::NOT_FOUND, 404, $translator);
-        } catch (\Throwable) {
-            return $this->unavailable($translator);
+        $state = $page->read(
+            fn(): GraphTemplateItemEditorState => GraphTemplateItemEditorState::fromArray($gateway->findItem($actor->id, $id, $item, $filter)),
+            missing: self::NOT_FOUND,
+            also: self::TEMPLATE_NOT_FOUND,
+        );
+        if ($state instanceof Response) {
+            return $state;
         }
 
         $actionUrl = $item === 0
@@ -99,54 +86,30 @@ final readonly class GraphTemplateItemEditController
             'state' => $state,
             'action' => $actionUrl,
         ]);
-        $form->handleRequest($request);
-        $status = $request->isMethod('POST') ? 422 : 200;
+        $status = $page->edit($request, $form, function () use ($page, $form, $gateway, $actor, $id, $item, $state, $urls): Response|int {
+            $data = $form->getData();
+            $revision = $data['revision'] ?? null;
+            if (!ConsolePage::isRevision($revision)) {
+                $form->addError($page->error('Invalid Graph Template item request.'));
 
-        if ($form->isSubmitted()) {
-            if (TemplateEditorForm::hasExtraData($form)) {
-                $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], self::DOMAIN)));
+                return 422;
             }
-            if ($form->isValid()) {
-                $data = $form->getData();
-                $revision = $data['revision'] ?? null;
-                if (!is_string($revision) || preg_match('/\A[a-f0-9]{64}\z/D', $revision) !== 1) {
-                    $form->addError(new FormError($translator->trans('Invalid Graph Template item request.', [], self::DOMAIN)));
-                } else {
-                    try {
-                        $gateway->saveItem($actor->id, $id, $item, $state->edit($data), $revision);
+            $gateway->saveItem($actor->id, $id, $item, $state->edit($data), $revision);
 
-                        return new RedirectResponse($urls->generate('graph_template_edit', ['id' => $id, 'item' => 'saved']), 303, self::HEADERS);
-                    } catch (GraphTemplateAccessDenied $error) {
-                        return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-                    } catch (GraphTemplateNotFound $error) {
-                        return $this->text($error->getMessage() === self::TEMPLATE_NOT_FOUND ? self::TEMPLATE_NOT_FOUND : self::NOT_FOUND, 404, $translator);
-                    } catch (GraphTemplateConflict) {
-                        $status = 409;
-                        $form->addError(new FormError($translator->trans(self::STALE, [], self::DOMAIN)));
-                    } catch (GraphTemplateRejected $error) {
-                        $target = $error->field !== null && $form->has($error->field) ? $form->get($error->field) : $form;
-                        $target->addError(new FormError($translator->trans($error->getMessage(), $error->parameters, self::DOMAIN)));
-                    } catch (\Throwable) {
-                        $status = 502;
-                        $form->addError(new FormError($translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN)));
-                    }
-                }
-            }
+            return $page->redirect($urls->generate('graph_template_edit', ['id' => $id, 'item' => 'saved']));
+        }, self::NOT_FOUND, self::STALE, also: self::TEMPLATE_NOT_FOUND, target: TemplateEditorForm::named(...));
+        if ($status instanceof Response) {
+            return $status;
         }
 
-        return new Response($request->isMethod('HEAD') ? '' : $twig->render('graphing/graph_template_item_edit.html.twig', [
+        return $page->html($request, fn(): string => $twig->render('graphing/graph_template_item_edit.html.twig', [
             'state' => $state,
             'form' => $form->createView(),
-        ]), $status, self::HEADERS);
+        ]), $status);
     }
 
-    private function unavailable(TranslatorInterface $translator): Response
+    private function page(TranslatorInterface $translator): ConsolePage
     {
-        return new Response($translator->trans(self::UNAVAILABLE, [], self::DOMAIN), 503, self::HEADERS + ['Retry-After' => '30']);
-    }
-
-    private function text(string $message, int $status, TranslatorInterface $translator): Response
-    {
-        return new Response($translator->trans($message, [], self::DOMAIN), $status, self::HEADERS);
+        return new ConsolePage($translator, self::DOMAIN, self::UNAVAILABLE);
     }
 }

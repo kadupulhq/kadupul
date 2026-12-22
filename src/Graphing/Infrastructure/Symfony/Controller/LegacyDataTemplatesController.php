@@ -10,13 +10,12 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Infrastructure\Symfony\Controller;
 
 use Kadupul\Graphing\Application\Port\DataTemplateAccess;
-use Kadupul\Graphing\Application\Query\DataTemplateAccessDenied;
 use Kadupul\Graphing\Domain\DataTemplateEdit;
 use Kadupul\Graphing\Domain\DataTemplateSelection;
+use Kadupul\Graphing\Infrastructure\Symfony\ConsolePage;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Navigation\Contract\Administration\LegacyListLinks;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
-use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -29,7 +28,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  */
 final readonly class LegacyDataTemplatesController
 {
-    private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     private const string DOMAIN = 'data_template';
     private const array LIST_KEYS = ['filter', 'rows', 'page', 'sort_column', 'sort_direction'];
     private const array SORT_ALIASES = ['dt.id' => 'id', 'data_input_name' => 'data_input_method'];
@@ -38,41 +36,31 @@ final readonly class LegacyDataTemplatesController
     #[IsGranted('KADUPUL_REALM_11')]
     public function __invoke(Request $request, ConsoleAccess $console, DataTemplateAccess $access, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
-        if ($console->consoleActor() === null) {
-            return $this->text('Access denied.', 401, $translator);
+        $page = new ConsolePage($translator, self::DOMAIN, 'Unable to load the Data Template. Reload before retrying.');
+        $actor = $page->admit($console->consoleActor(), $access->authorize(...));
+        if ($actor instanceof Response) {
+            return $actor;
         }
-        try {
-            $access->authorize();
-        } catch (DataTemplateAccessDenied $error) {
-            return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-        } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the Data Template. Reload before retrying.', [], self::DOMAIN), 503, self::HEADERS + ['Retry-After' => '30']);
-        }
-        if ($request->isMethod('POST')) {
-            return $this->text('This Data Template form has expired. Open Data Templates again and use the editor.', 409, $translator);
-        }
-        $query = $request->query->all();
-        $action = $query['action'] ?? '';
-        if (!is_string($action)) {
-            return $this->text('Invalid Data Template link.', 400, $translator);
-        }
-        try {
-            return match ($action) {
-                '', 'list' => new RedirectResponse($urls->generate('admin_data_templates', LegacyListLinks::listQuery(ListScreen::DataTemplates, $query, self::LIST_KEYS, self::SORT_ALIASES)), 302, self::HEADERS),
-                'template_edit' => $this->editor($urls, $query),
-                default => $this->text('Open Data Templates and use their current forms.', 405, $translator, ['Allow' => 'GET, HEAD']),
-            };
-        } catch (\InvalidArgumentException) {
-            return $this->text('Invalid Data Template link.', 400, $translator);
-        }
+
+        return $page->legacy(
+            $request,
+            fn(string $action, array $query): ?Response => match ($action) {
+                '', 'list' => $page->redirect($urls->generate('admin_data_templates', LegacyListLinks::listQuery(ListScreen::DataTemplates, $query, self::LIST_KEYS, self::SORT_ALIASES)), 302),
+                'template_edit' => $this->editor($page, $urls, $query),
+                default => null,
+            },
+            expired: 'This Data Template form has expired. Open Data Templates again and use the editor.',
+            invalid: 'Invalid Data Template link.',
+            unsupported: 'Open Data Templates and use their current forms.',
+        );
     }
 
     /** @param array<mixed> $query */
-    private function editor(UrlGeneratorInterface $urls, array $query): Response
+    private function editor(ConsolePage $page, UrlGeneratorInterface $urls, array $query): Response
     {
         $id = LegacyListLinks::id($query['id'] ?? '', DataTemplateSelection::ID_MAX);
         if ($id === 0) {
-            return new RedirectResponse($urls->generate('data_template_create'), 302, self::HEADERS);
+            return $page->redirect($urls->generate('data_template_create'), 302);
         }
         $params = ['id' => $id];
         if (array_key_exists('view_rrd', $query) && $query['view_rrd'] !== '') {
@@ -82,12 +70,6 @@ final readonly class LegacyDataTemplatesController
             }
         }
 
-        return new RedirectResponse($urls->generate('data_template_edit', $params), 302, self::HEADERS);
-    }
-
-    /** @param array<string, string> $extra */
-    private function text(string $message, int $status, TranslatorInterface $translator, array $extra = []): Response
-    {
-        return new Response($translator->trans($message, [], self::DOMAIN), $status, self::HEADERS + $extra);
+        return $page->redirect($urls->generate('data_template_edit', $params), 302);
     }
 }

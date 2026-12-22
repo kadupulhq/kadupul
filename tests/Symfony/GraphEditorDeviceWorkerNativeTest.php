@@ -89,6 +89,7 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         $change = match ($case) {
             'plain' => '',
             'foreign linked source' => 'UPDATE data_local SET host_id = 13 WHERE id = 301; UPDATE poller_item SET host_id = 13 WHERE local_data_id = 301',
+            'foreign source record alone' => 'UPDATE data_local SET host_id = 13 WHERE id = 301',
             'foreign poller owner' => 'UPDATE poller_item SET host_id = 13 WHERE local_data_id = 301',
             'SNMP Graph' => 'UPDATE graph_local SET snmp_query_id = 7 WHERE id = 101',
             // Restrictive policy and no exception for the Graph.
@@ -108,6 +109,7 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
     {
         yield 'foreign linked source' => ['foreign linked source', 0, null, false];
         yield 'foreign linked source, forged previous' => ['foreign linked source', 0, 0, false];
+        yield 'foreign source record alone' => ['foreign source record alone', 0, null, false];
         yield 'foreign poller owner' => ['foreign poller owner', 0, null, false];
         yield 'admitted non-device move' => ['plain', 0, null, true];
         yield 'admitted forged previous still moves children' => ['plain', 0, 0, true];
@@ -149,6 +151,7 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         yield 'denied positive destination' => ['plain', 13, false];
         yield 'missing destination' => ['plain', null, false];
         yield 'foreign linked source' => ['foreign linked source', 0, false];
+        yield 'foreign source record alone' => ['foreign source record alone', 0, false];
         yield 'foreign poller owner' => ['foreign poller owner', 0, false];
         yield 'SNMP association preserved' => ['SNMP Graph', 0, false];
     }
@@ -194,6 +197,18 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         $this->assertOwners(101, 0, 0, 'Before');
         $this->assertOwners(102, 0, 0, 'Before');
         self::assertSame([['code' => '5', 'graphs' => '101,102']], $this->state()['probe_hooks']);
+    }
+
+    public function testAFailingPluginDoesNotReportASavedChangeAsFailed(): void
+    {
+        $revision = $this->revision(101);
+        // The probe plugin's own statement now fails, after the change is committed.
+        $this->db->exec('DROP TABLE probe_hooks');
+        [$status, $answer] = $this->changeDevice([101 => $revision], 0);
+
+        self::assertSame([0, 'ok', ['applied' => 1]], [$status, $answer['status'], $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
+        $this->assertOwners(101, 0, 0, 'Before');
+        self::assertStringContainsString('The plugin listener failed after a Graph action was saved', (string) file_get_contents(self::$candidate . '/log/cacti.log'));
     }
 
     private function assertOwners(int $graph, int $graphDevice, int $sourceDevice, string $title): void

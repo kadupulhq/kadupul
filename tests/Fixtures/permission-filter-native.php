@@ -11,7 +11,7 @@ $root = dirname(__DIR__, 2);
 $scenario = json_decode($argv[1], true, 512, JSON_THROW_ON_ERROR);
 if (isset($argv[3])) {
     require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
-    $nativeChildCoverageSnapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/permission-filter-native.php', $argv[1], array('src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'lib/auth.php', 'lib/user_admin.php', 'lib/user_group_admin.php', 'lib/html.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php'));
+    $nativeChildCoverageSnapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/permission-filter-native.php', $argv[1], array('src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'lib/auth.php', 'lib/html.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php'));
 }
 $directory = $argv[2];
 mkdir($directory . '/include', 0700, true);
@@ -200,12 +200,9 @@ function raise_message($key, ...$arguments)
     throw new RuntimeException('Native association unexpectedly failed.');
 }
 function api_plugin_hook($name) {}
-function cacti_require_post_actions($actions) {}
-function set_default_action() {}
-// Stop unrelated dispatch using the controller's native plugin boundary.
 function api_plugin_hook_function($name, $value)
 {
-    return true;
+    return $value;
 }
 final class CactiSecureHeaders
 {
@@ -223,9 +220,9 @@ if (isset($argv[3])) {
     define('PERMISSION_FILTER_TEST_COVERAGE', true);
     require __DIR__ . '/rrd-process-coverage.php';
 }
-require (getenv('PERMISSION_FILTER_CONTROLLER_ROOT') ?: ($root . '/lib')) . '/' . $scenario['page'];
+require $root . '/src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
+require $root . '/src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php';
 if (!empty($scenario['no_association'])) {
-    require $root . '/src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
     $tab = \Kadupul\IdentityAccess\Infrastructure\Legacy\PermissionAssociations::apply($scenario['page'] === 'user_group_admin.php', array_keys($_POST));
     $nativeChildCoverageMarkers = array('association-contract-returned');
     // nosemgrep: php.lang.security.injection.printed-request.printed-request -- CLI JSON protocol; the PHP_SAPI guard rejects HTTP before reading input.
@@ -238,16 +235,40 @@ if (isset($scenario['association'])) {
         $GLOBALS['nativeChildCoverageMarkers'] = array('association-state-readback');
         print json_encode($state, JSON_THROW_ON_ERROR);
     });
-    if (array_key_exists('submitted_fields', $scenario)) {
-        require $root . '/src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
-        \Kadupul\IdentityAccess\Infrastructure\Legacy\PermissionAssociations::apply($scenario['page'] === 'user_group_admin.php', $scenario['submitted_fields']);
-        exit;
-    }
-    form_actions();
-    throw new RuntimeException('Association did not complete its controller redirect');
+    \Kadupul\IdentityAccess\Infrastructure\Legacy\PermissionAssociations::apply($group, $scenario['submitted_fields'] ?? array_keys($_POST));
+    exit;
 }
+// The arguments each retired permission page passed for its tabs.
+$user = $scenario['page'] === 'user_admin.php';
+[$tab, $title, $rowLabel, $associatedLabel, $templateField, $applyForm, $clearForm] = ($user ? array(
+    'graph' => array('permsg', 'Graph Permissions Example', 'Graphs', 'Show All', 'graph_template_id', false, true),
+    'group' => array('permsgr', 'Group Membership Example', 'Groups', 'Show All', '', false, false),
+    'device' => array('permsd', 'Devices Permission Example', 'Devices', 'Only Show Exceptions', 'host_template_id', false, true),
+    'template' => array('permste', 'Template Permission Example', 'Templates', 'Only Show Exceptions', '', false, false),
+    'tree' => array('permstr', 'Tree Permission Example', 'Trees', 'Only Show Exceptions', '', false, false),
+    'member' => array('members', 'Tree Permission Example', 'Trees', 'Only Show Exceptions', '', true, true),
+) : array(
+    'graph' => array('permsg', 'Graph Permissions Example', 'Graphs', 'Only Show Exceptions', 'graph_template_id', false, false),
+    'device' => array('permsd', 'Devices Permission Example', 'Devices', 'Only Show Exceptions', 'host_template_id', false, false),
+    'template' => array('permste', 'Template Permission Example', 'Templates', 'Only Show Exceptions', '', false, false),
+    'tree' => array('permstr', 'Tree Permission Example', 'Trees', 'Only Show Exceptions', '', false, false),
+    'member' => array('members', 'Example', 'Users', 'Show Members', '', false, false),
+))[$scenario['function']];
 ob_start();
-($scenario['function'] . '_filter')('Example', $scenario['row_choices'] ?? (is_array($item_rows) ? $item_rows : array()));
+\Kadupul\IdentityAccess\Infrastructure\Legacy\PermissionFilter::render(
+    $scenario['row_choices'] ?? (is_array($item_rows) ? $item_rows : array()),
+    $scenario['page'],
+    $user ? 'user_edit' : 'edit',
+    $tab,
+    $title,
+    $rowLabel,
+    $associatedLabel,
+    $templateField,
+    $user ? 'Go' : 'filter: use:Go',
+    $user ? 'Clear' : ($scenario['function'] === 'member' ? 'filter reset:Clear' : 'filter: reset:Clear'),
+    $applyForm,
+    $clearForm
+);
 $html = ob_get_clean();
 // Browser behavior tests execute the script nodes parsed from the actual markup.
 $document = new DOMDocument();

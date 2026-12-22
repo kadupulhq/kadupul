@@ -201,6 +201,27 @@ function graphWorkerTreeBranches(PDO $db, int $treeId): array
     return $branches;
 }
 
+// The columns of graph_templates_graph that the graph form shows and saves, in the order it lists them.
+const GRAPH_EDITOR_FIELDS = [
+    'title', 'vertical_label', 'image_format_id', 'height', 'width',
+    'slope_mode', 'auto_scale', 'auto_scale_opts', 'auto_scale_log',
+    'scale_log_units', 'auto_scale_rigid', 'auto_padding', 'base_value',
+    'unit_value', 'unit_exponent_value', 'upper_limit', 'lower_limit',
+    'alt_y_grid', 'right_axis', 'right_axis_label', 'right_axis_format',
+    'right_axis_formatter', 'left_axis_formatter', 'no_gridfit',
+    'unit_length', 'tab_width', 'dynamic_labels', 'force_rules_legend',
+    'legend_position', 'legend_direction',
+];
+
+/** @return array<string, string> what the form offers for a new graph without a template, in the order of GRAPH_EDITOR_FIELDS */
+function graphWorkerNewGraphValues(): array
+{
+    return array_replace(array_fill_keys(GRAPH_EDITOR_FIELDS, ''), [
+        'image_format_id' => '1', 'height' => '120', 'width' => '500', 'slope_mode' => 'on', 'auto_scale' => 'on',
+        'auto_scale_opts' => '2', 'auto_padding' => 'on', 'base_value' => '1000', 'upper_limit' => '100', 'lower_limit' => '0', 'tab_width' => '30',
+    ]);
+}
+
 $status = 'failed';
 $result = [];
 $command = [];
@@ -209,29 +230,16 @@ $db = null;
 try {
     $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 65536, 8, InvalidArgumentException::class, 'Invalid command.');
     $actions = ['list', 'find', 'save', 'find_item', 'save_item', 'move_item', 'remove_item', 'item_data_sources', 'select', 'apply'];
-    if (!is_array($command)
-        || array_diff(array_keys($command), ['actor', 'action', 'id', 'nonce', 'payload']) !== []
-        || !is_int($command['actor'] ?? null) || $command['actor'] < 1
-        || !is_int($command['id'] ?? null) || $command['id'] < 0 || $command['id'] > GraphEdit::ID_MAX
-        || !is_string($command['nonce'] ?? null) || preg_match('/\A[a-f0-9]{32}\z/', $command['nonce']) !== 1
-        || !in_array($command['action'] ?? null, $actions, true)
-        || !is_array($command['payload'] ?? null)) {
+    if (!\Kadupul\LegacyWorker\is_command_envelope($command, $actions, GraphEdit::ID_MAX)) {
         throw new InvalidArgumentException('Invalid command.');
     }
 
-    $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
-    if (!$db instanceof PDO || (int) ($config['poller_id'] ?? 0) !== 1) {
-        throw new RuntimeException('Primary database required.');
-    }
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-    if (!$db->beginTransaction()) {
-        throw new RuntimeException('Transaction unavailable.');
-    }
+    $db = \Kadupul\LegacyWorker\database_connection();
+    \Kadupul\LegacyWorker\begin_repeatable_read($db);
     dataInputWorkerAuthorize($db, $command['actor'], [8, 5]);
     $payload = $command['payload'];
     $id = $command['id'];
-    $_SESSION = ['sess_user_id' => $command['actor'], 'sess_error_fields' => [], 'sess_field_values' => [], 'sess_messages' => []];
+    $_SESSION = \Kadupul\LegacyWorker\editor_session($command['actor']);
 
     if ($command['action'] === 'list') {
         $siteId = (int) ($payload['site_id'] ?? -1);
@@ -387,15 +395,7 @@ try {
             ];
         }
 
-        $sites = [];
-        foreach (db_fetch_assoc('SELECT id, name FROM sites ORDER BY name') as $s) {
-            $sites[] = ['id' => (int) $s['id'], 'name' => (string) $s['name']];
-        }
-        $devices = [];
-        $siteClause = $siteId > 0 ? ' AND site_id = ' . $siteId : ($siteId === 0 ? ' AND (site_id = 0 OR site_id IS NULL)' : '');
-        foreach (db_fetch_assoc("SELECT id, CONCAT_WS('', description, ' (', hostname, ')') AS name FROM host WHERE id IN ($allowedDevicesSql)$siteClause ORDER BY description, hostname") as $d) {
-            $devices[] = ['id' => (int) $d['id'], 'name' => (string) $d['name']];
-        }
+        ['sites' => $sites, 'devices' => $devices] = \Kadupul\LegacyWorker\site_and_device_choices($siteId, $allowedDevicesSql);
         $totalTemplates = -1;
         $hostWhere = $hostId === 0 ? 'gl.host_id=0' : ($hostId > 0 && is_device_allowed($hostId) ? 'gl.host_id=' . $hostId : '');
         $templates = [];
@@ -433,17 +433,6 @@ try {
         foreach ($image_types ?? [1 => 'PNG', 3 => 'SVG'] as $fk => $fv) {
             $formats[(int) $fk] = (string) $fv;
         }
-        $allGraphFields = [
-            'title', 'vertical_label', 'image_format_id', 'height', 'width',
-            'slope_mode', 'auto_scale', 'auto_scale_opts', 'auto_scale_log',
-            'scale_log_units', 'auto_scale_rigid', 'auto_padding', 'base_value',
-            'unit_value', 'unit_exponent_value', 'upper_limit', 'lower_limit',
-            'alt_y_grid', 'right_axis', 'right_axis_label', 'right_axis_format',
-            'right_axis_formatter', 'left_axis_formatter', 'no_gridfit',
-            'unit_length', 'tab_width', 'dynamic_labels', 'force_rules_legend',
-            'legend_position', 'legend_direction',
-        ];
-
         if ($id === 0) {
             if (!graphWorkerDeviceIdAllowed($requestedHostId)) {
                 throw new DataInputWorkerDenied('Access denied.');
@@ -455,41 +444,10 @@ try {
             $editableGraph = [];
             $graphValues = [];
             if ($untemplated) {
-                foreach ($allGraphFields as $gf) {
+                foreach (GRAPH_EDITOR_FIELDS as $gf) {
                     $editableGraph[$gf] = true;
                 }
-                $graphValues = [
-                    'title' => '',
-                    'vertical_label' => '',
-                    'image_format_id' => '1',
-                    'height' => '120',
-                    'width' => '500',
-                    'slope_mode' => 'on',
-                    'auto_scale' => 'on',
-                    'auto_scale_opts' => '2',
-                    'auto_scale_log' => '',
-                    'scale_log_units' => '',
-                    'auto_scale_rigid' => '',
-                    'auto_padding' => 'on',
-                    'base_value' => '1000',
-                    'unit_value' => '',
-                    'unit_exponent_value' => '',
-                    'upper_limit' => '100',
-                    'lower_limit' => '0',
-                    'alt_y_grid' => '',
-                    'right_axis' => '',
-                    'right_axis_label' => '',
-                    'right_axis_format' => '',
-                    'right_axis_formatter' => '',
-                    'left_axis_formatter' => '',
-                    'no_gridfit' => '',
-                    'unit_length' => '',
-                    'tab_width' => '30',
-                    'dynamic_labels' => '',
-                    'force_rules_legend' => '',
-                    'legend_position' => '',
-                    'legend_direction' => '',
-                ];
+                $graphValues = graphWorkerNewGraphValues();
             }
 
             $db->commit();
@@ -559,7 +517,7 @@ try {
 
             $editableGraph = [];
             $graphValues = [];
-            foreach ($allGraphFields as $gf) {
+            foreach (GRAPH_EDITOR_FIELDS as $gf) {
                 $editableGraph[$gf] = $templateId === 0 || ($tmplGraphRow['t_' . $gf] ?? '') === 'on';
                 $graphValues[$gf] = (string) ($graphRow[$gf] ?? '');
             }
@@ -724,18 +682,18 @@ try {
             ];
         }
     } elseif ($command['action'] === 'save') {
-        $settings = is_array($payload['settings'] ?? null) ? $payload['settings'] : null;
+        $submittedSettings = is_array($payload['settings'] ?? null) ? $payload['settings'] : null;
         $expectedRevision = is_string($payload['revision'] ?? null) ? $payload['revision'] : '';
-        if ($settings === null) {
+        if ($submittedSettings === null) {
             throw new GraphRejected('Invalid Graph request.');
         }
 
-        $templateSpec = is_string($settings['template_spec'] ?? null) ? $settings['template_spec'] : '0';
+        $templateSpec = is_string($submittedSettings['template_spec'] ?? null) ? $submittedSettings['template_spec'] : '0';
         // A request without a destination is refused, not read as the None device.
-        $targetHostId = is_int($settings['host_id'] ?? null) ? $settings['host_id'] : -1;
-        $untemplated = (bool) ($settings['untemplated'] ?? false);
-        $graphFields = is_array($settings['graph_fields'] ?? null) ? $settings['graph_fields'] : [];
-        $inputValues = is_array($settings['input_values'] ?? null) ? $settings['input_values'] : [];
+        $targetHostId = is_int($submittedSettings['host_id'] ?? null) ? $submittedSettings['host_id'] : -1;
+        $untemplated = (bool) ($submittedSettings['untemplated'] ?? false);
+        $graphFields = is_array($submittedSettings['graph_fields'] ?? null) ? $submittedSettings['graph_fields'] : [];
+        $inputValues = is_array($submittedSettings['input_values'] ?? null) ? $submittedSettings['input_values'] : [];
 
         if (!graphWorkerDeviceIdAllowed($targetHostId)) {
             throw new DataInputWorkerDenied('Access denied.');
@@ -817,18 +775,8 @@ try {
                 $status = 'ok';
                 $result = ['id' => 0, 'changed' => false, 'untemplated_step' => true, 'host_id' => $targetHostId];
             } else {
-                $defaults = [
-                    'image_format_id' => '1', 'title' => '', 'height' => '120', 'width' => '500',
-                    'upper_limit' => '100', 'lower_limit' => '0', 'vertical_label' => '',
-                    'slope_mode' => '', 'auto_scale' => '', 'auto_scale_opts' => '2',
-                    'auto_scale_log' => '', 'scale_log_units' => '', 'auto_scale_rigid' => '',
-                    'auto_padding' => '', 'base_value' => '1000', 'unit_value' => '',
-                    'unit_exponent_value' => '', 'alt_y_grid' => '', 'right_axis' => '',
-                    'right_axis_label' => '', 'right_axis_format' => '', 'no_gridfit' => '',
-                    'unit_length' => '', 'tab_width' => '30', 'dynamic_labels' => '',
-                    'force_rules_legend' => '', 'legend_position' => '', 'legend_direction' => '',
-                    'right_axis_formatter' => '', 'left_axis_formatter' => '',
-                ];
+                // An unticked checkbox is not posted, so a save cannot default one to ticked.
+                $defaults = array_replace(graphWorkerNewGraphValues(), ['slope_mode' => '', 'auto_scale' => '', 'auto_padding' => '']);
                 $validated = $validateGraphFields($defaults, $graphFields);
                 $newGraphId = (int) sql_save([
                     'id' => 0,
@@ -873,15 +821,7 @@ try {
             }
 
             $baseFields = [];
-            foreach ([
-                'image_format_id', 'title', 'height', 'width', 'upper_limit', 'lower_limit',
-                'vertical_label', 'slope_mode', 'auto_scale', 'auto_scale_opts',
-                'auto_scale_log', 'scale_log_units', 'auto_scale_rigid', 'auto_padding',
-                'base_value', 'unit_value', 'unit_exponent_value', 'alt_y_grid',
-                'right_axis', 'right_axis_label', 'right_axis_format', 'no_gridfit',
-                'unit_length', 'tab_width', 'dynamic_labels', 'force_rules_legend',
-                'legend_position', 'legend_direction', 'right_axis_formatter', 'left_axis_formatter',
-            ] as $gf) {
+            foreach (GRAPH_EDITOR_FIELDS as $gf) {
                 $baseFields[$gf] = (string) ($graphRow[$gf] ?? '');
             }
             $validated = $validateGraphFields($baseFields, $graphFields);
@@ -1075,20 +1015,11 @@ try {
             'local_graph_template_item_id' => (string) ($existingItem['local_graph_template_item_id'] ?? 0),
             'sequence' => (string) ($existingItem['sequence'] ?? 0),
             'task_item_id' => (string) $taskItemId,
-            'graph_type_id' => (string) ($itemData['graph_type_id'] ?? 4),
-            'color_id' => (string) ($itemData['color_id'] ?? 0),
-            'alpha' => (string) ($itemData['alpha'] ?? 'FF'),
-            'consolidation_function_id' => (string) ($itemData['consolidation_function_id'] ?? 1),
-            'cdef_id' => (string) ($itemData['cdef_id'] ?? 0),
-            'vdef_id' => (string) ($itemData['vdef_id'] ?? 0),
-            'gprint_id' => (string) ($itemData['gprint_id'] ?? 0),
-            'textalign' => (string) ($itemData['textalign'] ?? ''),
-            'text_format' => (string) ($itemData['text_format'] ?? ''),
-            'value' => (string) ($itemData['value'] ?? ''),
-            'line_width' => (string) ($itemData['line_width'] ?? '1.00'),
-            'dashes' => (string) ($itemData['dashes'] ?? ''),
-            'dash_offset' => (string) ($itemData['dash_offset'] ?? ''),
         ];
+        foreach (['graph_type_id' => 4, 'color_id' => 0, 'alpha' => 'FF', 'consolidation_function_id' => 1, 'cdef_id' => 0, 'vdef_id' => 0,
+            'gprint_id' => 0, 'textalign' => '', 'text_format' => '', 'value' => '', 'line_width' => '1.00', 'dashes' => '', 'dash_offset' => ''] as $field => $default) {
+            $_REQUEST[$field] = (string) ($itemData[$field] ?? $default);
+        }
         if (($itemData['shift'] ?? '') === 'on') {
             $_REQUEST['shift'] = 'on';
         }
@@ -1504,58 +1435,28 @@ try {
             'place-on-tree' => 'tr_' . (int) ($options['tree_id'] ?? 0),
         ][$operation] ?? null;
         if ($actionCode !== null) {
-            snmpagent_graphs_action_bottom([$actionCode, $ids]);
-            api_plugin_hook_function('graphs_action_bottom', [$actionCode, $ids]);
+            // The change is committed: a listener that fails must not report it as failed,
+            // because a retry would apply it twice.
+            foreach ([
+                'SNMP agent' => static fn() => snmpagent_graphs_action_bottom([$actionCode, $ids]),
+                'plugin' => static fn() => api_plugin_hook_function('graphs_action_bottom', [$actionCode, $ids]),
+            ] as $listener => $notify) {
+                try {
+                    $notify();
+                } catch (Throwable $error) {
+                    cacti_log('WARNING: The ' . $listener . ' listener failed after a Graph action was saved (' . $error::class . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'GRAPH');
+                }
+            }
         }
     }
-} catch (DataInputWorkerDenied) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'denied';
-} catch (GraphNotFound $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'not_found';
-    $result = ['message' => $error->getMessage()];
-} catch (GraphConflict $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'conflict';
-    $result = ['message' => $error->getMessage()];
-} catch (GraphRejected $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'rejected';
-    $result = ['message' => $error->getMessage(), 'field' => $error->field, 'parameters' => $error->parameters];
-} catch (InvalidArgumentException|JsonException) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'rejected';
-    $result = ['message' => 'Invalid command.', 'field' => null, 'parameters' => []];
 } catch (Throwable $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'failed';
-    $result = ['error' => $error::class];
+    \Kadupul\LegacyWorker\roll_back($db);
+    [$status, $result] = \Kadupul\LegacyWorker\editor_failure($error, $result, GraphNotFound::class, GraphRejected::class, GraphConflict::class);
 }
 
 if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
     $status = 'failed';
     $result = [];
 }
-$envelope = is_array($command) ? $command : [];
-echo GRAPH_EDITOR_MARKER . '=' . json_encode([
-    'actor' => $envelope['actor'] ?? 0,
-    'action' => $envelope['action'] ?? '',
-    'request_id' => $envelope['id'] ?? 0,
-    'nonce' => $envelope['nonce'] ?? '',
-    'status' => $status,
-    'result' => $result,
-], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+echo \Kadupul\LegacyWorker\command_result(GRAPH_EDITOR_MARKER, $command, $status, $result);
 exit($status === 'ok' ? 0 : 1);

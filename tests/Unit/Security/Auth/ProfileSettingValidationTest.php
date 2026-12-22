@@ -129,20 +129,6 @@ test('the form save rejects malformed numeric defaults without replacing the sub
         ->and($result['messages'])->toContain(35)->not->toContain(1);
 });
 
-
-test('administrator graph settings reports failure without a success message for rejected input', function () {
-    $result = profile_setting_run('form_save', array('id' => 42, 'save_component_graph_settings' => '1', 'min_tree_width' => 'invalid-number'), true, 'lib/user_admin.php');
-    expect($result['session']['sess_error_fields'])->toHaveKey('min_tree_width')
-        ->and($result['messages'])->toContain(35)->not->toContain(1);
-});
-
-test('administrator graph settings reports a rejected user id as a failure without saving', function (int $id) {
-    $result = profile_setting_run('form_save', array('id' => $id, 'save_component_graph_settings' => '1', 'min_tree_width' => '300'), true, 'lib/user_admin.php');
-    expect(admin_action_probe_writes($result, '/^set_user_setting$/'))->toBe(array())
-        ->and($result['session']['sess_error_fields'])->toBe(array('id' => 'id'))
-        ->and($result['messages'])->toContain(35)->not->toContain(1);
-})->with(array('negative' => array(-5), 'past the column' => array(16777216)));
-
 test('nested thumbnail checkboxes can be enabled and disabled', function (bool $enabled) {
     $request = array('tab' => 'general');
     if ($enabled) {

@@ -31,70 +31,21 @@ final class GraphTemplateItemEditType extends AbstractType
         $state = $options['state'];
         $choices = $state->choices;
 
+        self::optional($builder, 'data_template_id', 'Data Template Filter', 'This filter will limit the Data Sources visible in the Data Source dropdown.', $choices['data_templates']);
+        $builder->add('graph_type_id', ChoiceType::class, [
+            'label' => 'Graph Item Type',
+            'help' => 'How data for this item is represented visually on the graph.',
+            'choices' => self::flip($choices['graph_types']),
+            'choice_translation_domain' => false,
+            'required' => true,
+        ]);
+        self::optional($builder, 'task_item_id', 'Data Source', 'The data source to use for this graph item.', $choices['data_sources']);
+        self::optional($builder, 'color_id', 'Color', 'The color to use for the legend.', $choices['colors']);
+        self::optional($builder, 'alpha', 'Opacity/Alpha Channel', 'The opacity/alpha channel of the color.', $choices['alphas']);
+        self::optional($builder, 'consolidation_function_id', 'Consolidation Function', 'How data for this item is represented statistically on the graph.', $choices['consolidation_functions']);
+        self::optional($builder, 'cdef_id', 'CDEF Function', 'A CDEF (math) function to apply to this item on the graph or legend.', $choices['cdefs']);
+        self::optional($builder, 'vdef_id', 'VDEF Function', 'A VDEF (math) function to apply to this item on the graph legend.', $choices['vdefs']);
         $builder
-            ->add('data_template_id', ChoiceType::class, [
-                'label' => 'Data Template Filter',
-                'help' => 'This filter will limit the Data Sources visible in the Data Source dropdown.',
-                'choices' => self::flip($choices['data_templates']),
-                'choice_translation_domain' => false,
-                'required' => false,
-                'placeholder' => false,
-            ])
-            ->add('graph_type_id', ChoiceType::class, [
-                'label' => 'Graph Item Type',
-                'help' => 'How data for this item is represented visually on the graph.',
-                'choices' => self::flip($choices['graph_types']),
-                'choice_translation_domain' => false,
-                'required' => true,
-            ])
-            ->add('task_item_id', ChoiceType::class, [
-                'label' => 'Data Source',
-                'help' => 'The data source to use for this graph item.',
-                'choices' => self::flip($choices['data_sources']),
-                'choice_translation_domain' => false,
-                'required' => false,
-                'placeholder' => false,
-            ])
-            ->add('color_id', ChoiceType::class, [
-                'label' => 'Color',
-                'help' => 'The color to use for the legend.',
-                'choices' => self::flip($choices['colors']),
-                'choice_translation_domain' => false,
-                'required' => false,
-                'placeholder' => false,
-            ])
-            ->add('alpha', ChoiceType::class, [
-                'label' => 'Opacity/Alpha Channel',
-                'help' => 'The opacity/alpha channel of the color.',
-                'choices' => self::flip($choices['alphas']),
-                'choice_translation_domain' => false,
-                'required' => false,
-                'placeholder' => false,
-            ])
-            ->add('consolidation_function_id', ChoiceType::class, [
-                'label' => 'Consolidation Function',
-                'help' => 'How data for this item is represented statistically on the graph.',
-                'choices' => self::flip($choices['consolidation_functions']),
-                'choice_translation_domain' => false,
-                'required' => false,
-                'placeholder' => false,
-            ])
-            ->add('cdef_id', ChoiceType::class, [
-                'label' => 'CDEF Function',
-                'help' => 'A CDEF (math) function to apply to this item on the graph or legend.',
-                'choices' => self::flip($choices['cdefs']),
-                'choice_translation_domain' => false,
-                'required' => false,
-                'placeholder' => false,
-            ])
-            ->add('vdef_id', ChoiceType::class, [
-                'label' => 'VDEF Function',
-                'help' => 'A VDEF (math) function to apply to this item on the graph legend.',
-                'choices' => self::flip($choices['vdefs']),
-                'choice_translation_domain' => false,
-                'required' => false,
-                'placeholder' => false,
-            ])
             ->add('shift', CheckboxType::class, [
                 'label' => 'Shift Data',
                 'help' => "Offset your data on the time axis (x-axis) by the amount specified in the 'value' field.",
@@ -107,23 +58,10 @@ final class GraphTemplateItemEditType extends AbstractType
                 'trim' => false,
                 'empty_data' => '',
                 'attr' => ['maxlength' => 255, 'size' => 60],
-            ])
-            ->add('gprint_id', ChoiceType::class, [
-                'label' => 'GPRINT Type',
-                'help' => 'If this graph item is a GPRINT, you can optionally choose another format here. You can define additional types under "GPRINT Presets".',
-                'choices' => self::flip($choices['gprints']),
-                'choice_translation_domain' => false,
-                'required' => false,
-                'placeholder' => false,
-            ])
-            ->add('textalign', ChoiceType::class, [
-                'label' => 'Text Alignment (TEXTALIGN)',
-                'help' => 'All subsequent legend line(s) will be aligned as given here.',
-                'choices' => self::flip($choices['textaligns']),
-                'choice_translation_domain' => false,
-                'required' => false,
-                'placeholder' => false,
-            ])
+            ]);
+        self::optional($builder, 'gprint_id', 'GPRINT Type', 'If this graph item is a GPRINT, you can optionally choose another format here. You can define additional types under "GPRINT Presets".', $choices['gprints']);
+        self::optional($builder, 'textalign', 'Text Alignment (TEXTALIGN)', 'All subsequent legend line(s) will be aligned as given here.', $choices['textaligns']);
+        $builder
             ->add('text_format', TextType::class, [
                 'label' => 'Text Format',
                 'help' => 'Text that will be displayed on the legend for this graph item.',
@@ -161,7 +99,7 @@ final class GraphTemplateItemEditType extends AbstractType
                 'empty_data' => '',
                 'attr' => ['maxlength' => 4, 'size' => 4],
             ])
-            ->add('revision', HiddenType::class, ['required' => false]);
+                        ->add('revision', HiddenType::class, ['required' => false]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
@@ -180,6 +118,24 @@ final class GraphTemplateItemEditType extends AbstractType
     public function getBlockPrefix(): string
     {
         return 'graph_template_item_edit';
+    }
+
+    /**
+     * A list the item may leave unset.
+     *
+     * @param FormBuilderInterface<array<string, mixed>|null> $builder
+     * @param array<int|string, string> $map value => label
+     */
+    private static function optional(FormBuilderInterface $builder, string $field, string $label, string $help, array $map): void
+    {
+        $builder->add($field, ChoiceType::class, [
+            'label' => $label,
+            'help' => $help,
+            'choices' => self::flip($map),
+            'choice_translation_domain' => false,
+            'required' => false,
+            'placeholder' => false,
+        ]);
     }
 
     /**

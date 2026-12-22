@@ -140,6 +140,27 @@ function dataSourceWorkerAllowedDevices(PDO $db): array
     return $devices;
 }
 
+/**
+ * Locks the data source whose items are about to change, and refuses a change
+ * the page would not offer or one made against an older revision.
+ */
+function dataSourceWorkerLockForItemChange(PDO $db, int $id, string $expectedRevision): void
+{
+    $local = dataSourceWorkerLocalRow($db, $id, true);
+    if ($local === null) {
+        throw new DataSourceNotFound('Data Source not found.');
+    }
+    if (!data_source_device_id_is_allowed((int) ($local['host_id'] ?? 0))) {
+        throw new DataInputWorkerDenied('Access denied.');
+    }
+    if ((int) ($local['data_template_id'] ?? 0) !== 0) {
+        throw new DataSourceRejected('Templated Data Sources inherit items from their Data Template.');
+    }
+    if (!hash_equals(dataSourceWorkerRevision($db, $id, true), $expectedRevision)) {
+        throw new DataSourceConflict('Data Source changed.');
+    }
+}
+
 $status = 'failed';
 $result = [];
 $command = [];
@@ -148,29 +169,16 @@ $db = null;
 try {
     $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 65536, 8, InvalidArgumentException::class, 'Invalid command.');
     $actions = ['list', 'find', 'save', 'rrd_add', 'rrd_remove', 'toggle', 'select', 'apply'];
-    if (!is_array($command)
-        || array_diff(array_keys($command), ['actor', 'action', 'id', 'nonce', 'payload']) !== []
-        || !is_int($command['actor'] ?? null) || $command['actor'] < 1
-        || !is_int($command['id'] ?? null) || $command['id'] < 0 || $command['id'] > DataSourceEdit::ID_MAX
-        || !is_string($command['nonce'] ?? null) || preg_match('/\A[a-f0-9]{32}\z/', $command['nonce']) !== 1
-        || !in_array($command['action'] ?? null, $actions, true)
-        || !is_array($command['payload'] ?? null)) {
+    if (!\Kadupul\LegacyWorker\is_command_envelope($command, $actions, DataSourceEdit::ID_MAX)) {
         throw new InvalidArgumentException('Invalid command.');
     }
 
-    $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
-    if (!$db instanceof PDO || (int) ($config['poller_id'] ?? 0) !== 1) {
-        throw new RuntimeException('Primary database required.');
-    }
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-    if (!$db->beginTransaction()) {
-        throw new RuntimeException('Transaction unavailable.');
-    }
+    $db = \Kadupul\LegacyWorker\database_connection();
+    \Kadupul\LegacyWorker\begin_repeatable_read($db);
     dataInputWorkerAuthorize($db, $command['actor'], [8, 3]);
     $payload = $command['payload'];
     $id = $command['id'];
-    $_SESSION = ['sess_user_id' => $command['actor'], 'sess_error_fields' => [], 'sess_field_values' => [], 'sess_messages' => []];
+    $_SESSION = \Kadupul\LegacyWorker\editor_session($command['actor']);
 
     if ($command['action'] === 'list') {
         $siteId = (int) ($payload['site_id'] ?? -1);
@@ -306,15 +314,7 @@ try {
             ];
         }
 
-        $sites = [];
-        foreach (db_fetch_assoc('SELECT id, name FROM sites ORDER BY name') as $s) {
-            $sites[] = ['id' => (int) $s['id'], 'name' => (string) $s['name']];
-        }
-        $devices = [];
-        $siteClause = $siteId > 0 ? ' AND site_id = ' . $siteId : ($siteId === 0 ? ' AND (site_id = 0 OR site_id IS NULL)' : '');
-        foreach (db_fetch_assoc("SELECT id, CONCAT_WS('', description, ' (', hostname, ')') AS name FROM host WHERE id IN ($allowedDevicesSql)$siteClause ORDER BY description, hostname") as $d) {
-            $devices[] = ['id' => (int) $d['id'], 'name' => (string) $d['name']];
-        }
+        ['sites' => $sites, 'devices' => $devices] = \Kadupul\LegacyWorker\site_and_device_choices($siteId, $allowedDevicesSql);
         $templates = [];
         foreach (db_fetch_assoc("SELECT DISTINCT dt.id, dt.name FROM data_template AS dt INNER JOIN data_template_data AS dtd ON dt.id = dtd.data_template_id INNER JOIN data_local AS dl ON dl.id = dtd.local_data_id WHERE dtd.local_data_id > 0 AND (dl.host_id = 0 OR dl.host_id IS NULL OR dl.host_id IN ($allowedDevicesSql)) ORDER BY dt.name") as $t) {
             $templates[] = ['id' => (int) $t['id'], 'name' => (string) $t['name']];
@@ -619,18 +619,18 @@ try {
             ];
         }
     } elseif ($command['action'] === 'save') {
-        $settings = is_array($payload['settings'] ?? null) ? $payload['settings'] : null;
+        $submittedSettings = is_array($payload['settings'] ?? null) ? $payload['settings'] : null;
         $expectedRevision = is_string($payload['revision'] ?? null) ? $payload['revision'] : '';
-        if ($settings === null) {
+        if ($submittedSettings === null) {
             throw new DataSourceRejected('Invalid Data Source request.');
         }
 
-        $targetTemplateId = (int) ($settings['data_template_id'] ?? 0);
-        $targetHostId = (int) ($settings['host_id'] ?? 0);
-        $untemplated = (bool) ($settings['untemplated'] ?? false);
-        $sourceFields = is_array($settings['source_fields'] ?? null) ? $settings['source_fields'] : [];
-        $rrdFields = is_array($settings['rrd_fields'] ?? null) ? $settings['rrd_fields'] : [];
-        $customValues = is_array($settings['custom_values'] ?? null) ? $settings['custom_values'] : [];
+        $targetTemplateId = (int) ($submittedSettings['data_template_id'] ?? 0);
+        $targetHostId = (int) ($submittedSettings['host_id'] ?? 0);
+        $untemplated = (bool) ($submittedSettings['untemplated'] ?? false);
+        $sourceFields = is_array($submittedSettings['source_fields'] ?? null) ? $submittedSettings['source_fields'] : [];
+        $rrdFields = is_array($submittedSettings['rrd_fields'] ?? null) ? $submittedSettings['rrd_fields'] : [];
+        $customValues = is_array($submittedSettings['custom_values'] ?? null) ? $submittedSettings['custom_values'] : [];
 
         if (!data_source_device_id_is_allowed($targetHostId)) {
             throw new DataInputWorkerDenied('Access denied.');
@@ -899,19 +899,7 @@ try {
         }
     } elseif ($command['action'] === 'rrd_add') {
         $expectedRevision = is_string($payload['revision'] ?? null) ? $payload['revision'] : '';
-        $local = dataSourceWorkerLocalRow($db, $id, true);
-        if ($local === null) {
-            throw new DataSourceNotFound('Data Source not found.');
-        }
-        if (!data_source_device_id_is_allowed((int) ($local['host_id'] ?? 0))) {
-            throw new DataInputWorkerDenied('Access denied.');
-        }
-        if ((int) ($local['data_template_id'] ?? 0) !== 0) {
-            throw new DataSourceRejected('Templated Data Sources inherit items from their Data Template.');
-        }
-        if (!hash_equals(dataSourceWorkerRevision($db, $id, true), $expectedRevision)) {
-            throw new DataSourceConflict('Data Source changed.');
-        }
+        dataSourceWorkerLockForItemChange($db, $id, $expectedRevision);
         db_execute_prepared(
             "INSERT INTO data_template_rrd (local_data_id, rrd_maximum, rrd_minimum, rrd_heartbeat, data_source_type_id, data_source_name) VALUES (?, 100, 0, 600, 1, 'ds')",
             [$id],
@@ -923,19 +911,7 @@ try {
     } elseif ($command['action'] === 'rrd_remove') {
         $rrdId = (int) ($payload['rrd_id'] ?? 0);
         $expectedRevision = is_string($payload['revision'] ?? null) ? $payload['revision'] : '';
-        $local = dataSourceWorkerLocalRow($db, $id, true);
-        if ($local === null) {
-            throw new DataSourceNotFound('Data Source not found.');
-        }
-        if (!data_source_device_id_is_allowed((int) ($local['host_id'] ?? 0))) {
-            throw new DataInputWorkerDenied('Access denied.');
-        }
-        if ((int) ($local['data_template_id'] ?? 0) !== 0) {
-            throw new DataSourceRejected('Templated Data Sources inherit items from their Data Template.');
-        }
-        if (!hash_equals(dataSourceWorkerRevision($db, $id, true), $expectedRevision)) {
-            throw new DataSourceConflict('Data Source changed.');
-        }
+        dataSourceWorkerLockForItemChange($db, $id, $expectedRevision);
         $owner = db_fetch_cell_prepared('SELECT local_data_id FROM data_template_rrd WHERE id = ?', [$rrdId]);
         if ($owner === false || (int) $owner !== $id) {
             throw new DataSourceNotFound('Data Source item not found.');
@@ -1126,54 +1102,14 @@ try {
             $result = ['applied' => count($ids)];
         }
     }
-} catch (DataInputWorkerDenied) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'denied';
-} catch (DataSourceNotFound $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'not_found';
-    $result = ['message' => $error->getMessage()];
-} catch (DataSourceConflict $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'conflict';
-    $result = ['message' => $error->getMessage()];
-} catch (DataSourceRejected $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'rejected';
-    $result = ['message' => $error->getMessage(), 'field' => $error->field, 'parameters' => $error->parameters];
-} catch (InvalidArgumentException|JsonException) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'rejected';
-    $result = ['message' => 'Invalid command.', 'field' => null, 'parameters' => []];
 } catch (Throwable $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'failed';
-    $result = ['error' => $error::class];
+    \Kadupul\LegacyWorker\roll_back($db);
+    [$status, $result] = \Kadupul\LegacyWorker\editor_failure($error, $result, DataSourceNotFound::class, DataSourceRejected::class, DataSourceConflict::class);
 }
 
 if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
     $status = 'failed';
     $result = [];
 }
-$envelope = is_array($command) ? $command : [];
-echo DATA_SOURCE_MARKER . '=' . json_encode([
-    'actor' => $envelope['actor'] ?? 0,
-    'action' => $envelope['action'] ?? '',
-    'request_id' => $envelope['id'] ?? 0,
-    'nonce' => $envelope['nonce'] ?? '',
-    'status' => $status,
-    'result' => $result,
-], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+echo \Kadupul\LegacyWorker\command_result(DATA_SOURCE_MARKER, $command, $status, $result);
 exit($status === 'ok' ? 0 : 1);

@@ -325,7 +325,6 @@ jobs:
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/administration-list-phpunit.cache" Symfony/AdministrationCatalogNativeTest.php Symfony/RelationshipCatalogNativeTest.php Symfony/IdentityRelationshipsNativeTest.php Symfony/IdentitySettingsNativeTest.php Symfony/NativeAdministrativeActorPolicyTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/system-diagnostics-phpunit.cache" Symfony/SystemDiagnosticsDatabaseTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/management-catalog-phpunit.cache" Symfony/ManagementCatalogNativeTest.php Symfony/MappingMetadataNativeTest.php Symfony/InstanceCatalogNativeTest.php Symfony/TemplateDetailsNativeTest.php Symfony/ConfigurationDetailsNativeTest.php Symfony/UsageDetailsNativeTest.php Symfony/ReportPluginDetailsNativeTest.php Symfony/OperationalStatusNativeTest.php Symfony/ReferenceDetailsNativeTest.php Symfony/TemplateDependenciesNativeTest.php Symfony/FunctionReferencesNativeTest.php Symfony/CollectionDetailsNativeTest.php Symfony/GraphPresentationNativeTest.php Symfony/QueueInspectionNativeTest.php
-        php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/group-settings-presence-phpunit.cache" Symfony/GroupSettingsPresenceNativeTest.php
         # The data query worker test loads cacti.sql into its own random schema,
         # which needs the disposable server's administrator identity.
         KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
@@ -358,6 +357,14 @@ jobs:
         KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
           KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
           php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/graph-creation-worker-phpunit.cache" Symfony/GraphCreationWorkerNativeTest.php
+        # And adding or removing a data source item, with the lists' site and device choices.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/data-item-worker-phpunit.cache" Symfony/DataItemChangeWorkerNativeTest.php
+        # The user, group and profile workers' account, permission and session rules.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/identity-worker-phpunit.cache" Symfony/UserAdminWorkerNativeTest.php Symfony/UserGroupAdminWorkerNativeTest.php Symfony/IdentityWorkersNativeTest.php
         # The Boost application test also loads cacti.sql into its own random
         # schema, then runs poller_boost.php, bin/console kadupul:boost:run, a
         # Messenger consumer and cli/upgrade_database.php against it.

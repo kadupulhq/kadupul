@@ -9,14 +9,4 @@ declare(strict_types=1);
 
 namespace Kadupul\IdentityAccess\Domain;
 
-final class UserGroupRejected extends \RuntimeException
-{
-    /** @param array<string, int|string> $parameters */
-    public function __construct(
-        string $message,
-        public readonly ?string $field = null,
-        public readonly array $parameters = [],
-    ) {
-        parent::__construct($message);
-    }
-}
+final class UserGroupRejected extends EditRejected {}

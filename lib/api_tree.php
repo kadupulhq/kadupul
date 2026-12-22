@@ -1665,6 +1665,28 @@ function tree_branch_editable($branch, $function)
     return $tree_id !== false && $tree_id !== null && api_tree_node_access($tree_id, $function);
 }
 
+/**
+ * The branch a sort change names, which is the first "tbranch" part of the posted
+ * node id, or null when there is none or $function may not edit its tree.
+ */
+function tree_sort_target($function)
+{
+    if (isset_request_var('nodeid')) {
+        foreach (explode('_', get_request_var('nodeid')) as $n) {
+            $parts = explode(':', $n);
+
+            if (isset($parts[0]) && $parts[0] == 'tbranch') {
+                $branch = $parts[1];
+                input_validate_input_number($branch);
+
+                return tree_branch_editable($branch, $function) ? $branch : null;
+            }
+        }
+    }
+
+    return null;
+}
+
 function get_host_sort_type()
 {
     if (isset_request_var('nodeid')) {
@@ -1703,46 +1725,26 @@ function get_host_sort_type()
 
 function set_host_sort_type()
 {
-    $type   = '';
-    $branch = '';
-
     if (isset_request_var('type')) {
         set_request_var('type', sanitize_search_string(get_request_var('type')));
     }
 
-    if (isset_request_var('nodeid')) {
-        $ndata = explode('_', get_request_var('nodeid'));
-        if (cacti_sizeof($ndata)) {
-            foreach ($ndata as $n) {
-                $parts = explode(':', $n);
-
-                if (isset($parts[0]) && $parts[0] == 'tbranch') {
-                    $branch = $parts[1];
-                    input_validate_input_number($branch);
-
-                    if (!tree_branch_editable($branch, 'set_host_sort')) {
-                        break;
-                    }
-
-                    if (get_request_var('type') == 'hsgt') {
-                        $type = HOST_GROUPING_GRAPH_TEMPLATE;
-                    } else {
-                        $type = HOST_GROUPING_DATA_QUERY_INDEX;
-                    }
-
-                    db_execute_prepared(
-                        'UPDATE graph_tree_items
-						SET host_grouping_type = ?
-						WHERE id = ?
-						AND local_graph_id = 0
-						AND site_id = 0',
-                        array($type, $branch)
-                    );
-
-                    break;
-                }
-            }
+    $branch = tree_sort_target('set_host_sort');
+    if ($branch !== null) {
+        if (get_request_var('type') == 'hsgt') {
+            $type = HOST_GROUPING_GRAPH_TEMPLATE;
+        } else {
+            $type = HOST_GROUPING_DATA_QUERY_INDEX;
         }
+
+        db_execute_prepared(
+            'UPDATE graph_tree_items
+			SET host_grouping_type = ?
+			WHERE id = ?
+			AND local_graph_id = 0
+			AND site_id = 0',
+            array($type, $branch)
+        );
     }
 
     return;
@@ -1804,75 +1806,57 @@ function get_branch_sort_type()
 
 function set_branch_sort_type()
 {
-    $type   = '';
-    $branch = '';
+    $type = '';
 
     if (isset_request_var('type')) {
         set_request_var('type', sanitize_search_string(get_request_var('type')));
     }
 
-    if (isset_request_var('nodeid')) {
-        $ndata = explode('_', get_request_var('nodeid'));
-        if (cacti_sizeof($ndata)) {
-            foreach ($ndata as $n) {
-                $parts = explode(':', $n);
+    $branch = tree_sort_target('set_branch_sort');
+    if ($branch !== null) {
+        switch (get_request_var('type')) {
+            case 'inherit':
+                $type = TREE_ORDERING_INHERIT;
+                break;
+            case 'manual':
+                $type = TREE_ORDERING_NONE;
+                break;
+            case 'alpha':
+                $type = TREE_ORDERING_ALPHABETIC;
+                break;
+            case 'natural':
+                $type = TREE_ORDERING_NATURAL;
+                break;
+            case 'numeric':
+                $type = TREE_ORDERING_NUMERIC;
+                break;
+            default:
+                break;
+        }
 
-                if (isset($parts[0]) && $parts[0] == 'tbranch') {
-                    $branch = $parts[1];
-                    input_validate_input_number($branch);
+        if (is_numeric($type) && is_numeric($branch)) {
+            db_execute_prepared(
+                'UPDATE graph_tree_items
+				SET sort_children_type = ?
+				WHERE id = ?
+				AND local_graph_id = 0
+				AND host_id = 0
+				AND site_id = 0',
+                array($type, $branch)
+            );
+        }
 
-                    if (!tree_branch_editable($branch, 'set_branch_sort')) {
-                        break;
-                    }
+        $first_child = db_fetch_row_prepared(
+            'SELECT id, graph_tree_id
+			FROM graph_tree_items
+			WHERE parent = ?
+			ORDER BY position
+			LIMIT 1',
+            array($branch)
+        );
 
-                    switch (get_request_var('type')) {
-                        case 'inherit':
-                            $type = TREE_ORDERING_INHERIT;
-                            break;
-                        case 'manual':
-                            $type = TREE_ORDERING_NONE;
-                            break;
-                        case 'alpha':
-                            $type = TREE_ORDERING_ALPHABETIC;
-                            break;
-                        case 'natural':
-                            $type = TREE_ORDERING_NATURAL;
-                            break;
-                        case 'numeric':
-                            $type = TREE_ORDERING_NUMERIC;
-                            break;
-                        default:
-                            break;
-                    }
-
-                    if (is_numeric($type) && is_numeric($branch)) {
-                        db_execute_prepared(
-                            'UPDATE graph_tree_items
-							SET sort_children_type = ?
-							WHERE id = ?
-							AND local_graph_id = 0
-							AND host_id = 0
-							AND site_id = 0',
-                            array($type, $branch)
-                        );
-                    }
-
-                    $first_child = db_fetch_row_prepared(
-                        'SELECT id, graph_tree_id
-						FROM graph_tree_items
-						WHERE parent = ?
-						ORDER BY position
-						LIMIT 1',
-                        array($branch)
-                    );
-
-                    if (!empty($first_child)) {
-                        api_tree_sort_branch($first_child['id'], $first_child['graph_tree_id']);
-                    }
-
-                    break;
-                }
-            }
+        if (!empty($first_child)) {
+            api_tree_sort_branch($first_child['id'], $first_child['graph_tree_id']);
         }
     }
 }

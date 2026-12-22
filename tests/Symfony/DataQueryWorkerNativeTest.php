@@ -251,7 +251,7 @@ final class DataQueryWorkerNativeTest extends TestCase
     {
         $nonce = bin2hex(random_bytes(16));
         $process = new Process(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/bin/legacy-data-query.php'],
+            [PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'log_errors=1', self::$candidate . '/bin/legacy-data-query.php'],
             self::$candidate,
             ['KADUPUL_DATA_QUERY_TEST_SCHEMA' => $this->schema],
             json_encode(['actor' => $actor, 'action' => $action, 'id' => $id, 'nonce' => $nonce, 'payload' => $payload], JSON_THROW_ON_ERROR),

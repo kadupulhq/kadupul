@@ -38,7 +38,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
         {% if operation == 'copy' %}
             <div class="formRow">
                 <label for="group-copy-prefix">{{ 'Group Prefix'|trans }}</label>
-                <input type="text" id="group-copy-prefix" name="group_prefix" value="{{ group_prefix }}" maxlength="18" required>
+                <input type="text" id="group-copy-prefix" name="group_prefix" value="{{ options.group_prefix }}" maxlength="18" required>
                 <p class="formFieldDescription">{{ 'Copied Group Names must not exceed 20 characters including the numeric suffix.'|trans }}</p>
             </div>
         {% endif %}
