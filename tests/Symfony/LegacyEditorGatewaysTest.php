@@ -39,6 +39,7 @@ use Kadupul\Graphing\Domain\GraphCreationPreference;
 use Kadupul\Graphing\Domain\GraphEdit;
 use Kadupul\Graphing\Domain\GraphNotFound;
 use Kadupul\Graphing\Domain\GraphRejected;
+use Kadupul\Graphing\Domain\GraphValuesRejected;
 use Kadupul\Graphing\Domain\GraphTemplateConflict;
 use Kadupul\Graphing\Domain\GraphTemplateItemEdit;
 use Kadupul\Graphing\Domain\GraphTemplateNotFound;
@@ -129,7 +130,7 @@ final class LegacyEditorGatewaysTest extends TestCase
         yield 'graph item move' => [LegacyGraphEditorGateway::class, 'moveItem', [1, 7, 3, 'up', $revision], [], 'move_item', 7, 'graph.item_move', 'graphing.graph', '7:3'];
         yield 'graph item remove' => [LegacyGraphEditorGateway::class, 'removeItem', [1, 7, 3, $revision], [], 'remove_item', 7, 'graph.item_remove', 'graphing.graph', '7:3'];
         yield 'graph action' => [LegacyGraphEditorGateway::class, 'apply', [1, 'duplicate', [7 => $revision]], [], 'apply', 0, 'graph.duplicate', 'graphing.graph', '7'];
-        yield 'data query reload' => [LegacyGraphCreationGateway::class, 'reloadQuery', [1, 7, 3], [], 'reload_query', 7, 'graph_creation.reload_query', 'graphing.graph_creation', '7:3'];
+        yield 'data query reload' => [LegacyGraphCreationGateway::class, 'reloadQuery', [1, 7, 3], ['reloaded' => true], 'reload_query', 7, 'graph_creation.reload_query', 'graphing.graph_creation', '7:3'];
         yield 'creation preference' => [LegacyGraphCreationGateway::class, 'savePreference', [1, GraphCreationPreference::query(2, 4)], [], 'preference', 0, 'graph_creation.preference', 'graphing.graph_creation', '1'];
         yield 'aggregate action' => [LegacyAggregateGraphEditorGateway::class, 'apply', [1, 'associate', [7 => $revision], ['aggregate_id' => 9]], [], 'apply', 9, 'aggregate_graph.associate', 'graphing.aggregate_graph', '7'];
         yield 'aggregate save' => [LegacyAggregateGraphEditorGateway::class, 'save', [1, 7, self::aggregateEdit(), $revision], ['id' => 7, 'changed' => true], 'save', 7, 'aggregate_graph.save', 'graphing.aggregate_graph', '7'];
@@ -262,6 +263,38 @@ final class LegacyEditorGatewaysTest extends TestCase
             ['key' => 'g_0_4_auto_scale', 'label' => 'Auto Scale', 'kind' => 'checkbox', 'value' => '', 'choices' => [], 'max_length' => null, 'stored' => false],
             ['key' => 'c_0_4_3_9', 'label' => 'Community', 'kind' => 'credential', 'value' => '', 'choices' => [], 'max_length' => null, 'stored' => true],
         ]], $this->gateway(LegacyGraphCreationGateway::class)->create(1, 7, [4], []));
+    }
+
+    public function testRefusedValuesComeWithWhatToAskAgainAndAreAuditedAsAFailure(): void
+    {
+        $prompt = ['key' => 'c_0_4_3_9', 'label' => 'Community', 'kind' => 'credential', 'value' => '', 'choices' => [], 'max_length' => null, 'stored' => true];
+        $this->answer('rejected', ['message' => 'Unable to create Graphs with the submitted values.', 'prompts' => [['value' => 'never shown'] + $prompt, 'no prompt'], 'refused' => ['g_0_4_title', 7], 'retype' => ['c_0_4_3_9', null]]);
+        try {
+            $this->gateway(LegacyGraphCreationGateway::class)->create(1, 7, [4], [], ['c_0_4_3_9' => '?'], true);
+            self::fail('The refusal was accepted');
+        } catch (GraphValuesRejected $error) {
+            self::assertSame(['Unable to create Graphs with the submitted values.', [$prompt], ['g_0_4_title'], ['c_0_4_3_9']], [$error->getMessage(), $error->prompts, $error->refused, $error->retype]);
+        }
+        self::assertSame([['graph_creation.create', 'graphing.graph_creation', '7', AuditEvent::ALLOWED, AuditEvent::FAILED]], $this->audited);
+    }
+
+    public function testADataQueryThatWasNotRunIsNoChange(): void
+    {
+        $gateway = $this->gateway(LegacyGraphCreationGateway::class);
+        $this->answer('ok', ['reloaded' => false]);
+        self::assertSame([false, []], [$gateway->reloadQuery(1, 7, 3), $this->audited]);
+        $this->answer('ok', ['reloaded' => true]);
+        self::assertTrue($gateway->reloadQuery(1, 7, 3));
+        $this->answer('ok', ['reloaded' => 3]);
+        $this->expectExceptionMessage('Data Query run could not be verified.');
+        $gateway->reloadQuery(1, 7, 3);
+    }
+
+    public function testACreationWithoutACountIsNotConfirmed(): void
+    {
+        $this->answer('ok', ['prompts' => []]);
+        $this->expectExceptionMessage('Graph creation outcome could not be verified.');
+        $this->gateway(LegacyGraphCreationGateway::class)->create(1, 7, [4], []);
     }
 
     /** @return iterable<string, array{class-string, string}> */

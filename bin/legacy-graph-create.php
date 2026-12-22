@@ -419,22 +419,38 @@ try {
             $result = ['created' => 0, 'prompts' => array_values($prompts)];
         } else {
             $_POST = [];
+            // Only what the templates leave open is taken from the page.
+            $overrides = array_filter(array_intersect_key($overrides, $prompts), is_scalar(...));
+            foreach ($overrides as $key => $value) {
+                $prompts[$key]['value'] = $prompts[$key]['kind'] === 'credential' ? '' : (string) $value;
+            }
             // The page did not show the credential of the template, so a field left blank keeps it.
-            $overrides = array_filter($overrides, static fn(mixed $value, int|string $key): bool => $value !== '' || !($prompts[$key]['stored'] ?? false), ARRAY_FILTER_USE_BOTH);
+            $overrides = array_filter($overrides, static fn(mixed $value, string $key): bool => $value !== '' || !$prompts[$key]['stored'], ARRAY_FILTER_USE_BOTH);
             foreach ($overrides as $k => $v) {
-                if (is_string($k) && is_scalar($v)) {
-                    $_POST[$k] = (string) $v;
-                }
+                $_POST[$k] = (string) $v;
             }
             $_REQUEST = ['selected_graphs_array' => serialize($selectedArray)] + $_POST;
             $beforeCount = (int) db_fetch_cell_prepared('SELECT COUNT(*) FROM graph_local WHERE host_id = ?', [$hostId]);
-            if (!host_new_graphs_save($hostId)) {
-                throw new GraphRejected('Unable to create Graphs with the submitted values.');
+            if (host_new_graphs_save($hostId)) {
+                $afterCount = (int) db_fetch_cell_prepared('SELECT COUNT(*) FROM graph_local WHERE host_id = ?', [$hostId]);
+                $db->commit();
+                $status = 'ok';
+                $result = ['created' => max(0, $afterCount - $beforeCount), 'prompts' => []];
+            } else {
+                // As the old page did, ask for the same values again with the answers, and say which were refused. A
+                // credential is not sent back, so one that was answered or refused has to be typed again.
+                $refused = array_values(array_intersect(array_keys($prompts), $_SESSION['sess_error_fields'] ?? []));
+                $retype = array_filter(array_keys($prompts), static fn(string $key): bool => $prompts[$key]['kind'] === 'credential'
+                    && (in_array($key, $refused, true) || ($overrides[$key] ?? '') !== ''));
+                \Kadupul\LegacyWorker\roll_back($db);
+                $status = 'rejected';
+                $result = [
+                    'message' => 'Unable to create Graphs with the submitted values.',
+                    'prompts' => array_values($prompts),
+                    'refused' => $refused,
+                    'retype' => array_values($retype),
+                ];
             }
-            $afterCount = (int) db_fetch_cell_prepared('SELECT COUNT(*) FROM graph_local WHERE host_id = ?', [$hostId]);
-            $db->commit();
-            $status = 'ok';
-            $result = ['created' => max(0, $afterCount - $beforeCount), 'prompts' => []];
         }
     } elseif ($command['action'] === 'reload_query') {
         $queryId = (int) ($payload['query_id'] ?? 0);
@@ -445,13 +461,16 @@ try {
         if ($associated === false || $associated === null) {
             throw new GraphNotFound('Data Query is not associated with the selected Device.');
         }
+        // The library runs nothing on a device that is down or disabled, and answers true all the same.
+        $device = db_fetch_row_prepared('SELECT status, disabled FROM host WHERE id = ?', [$id]);
+        $runs = (int) $device['status'] !== HOST_DOWN && $device['disabled'] !== 'on';
         // The library catches a refused statement, logs it and answers false, as it does for a device that does not answer.
         if (!run_data_query($id, $queryId)) {
             throw new RuntimeException('Data Query run was not confirmed.');
         }
         $db->commit();
         $status = 'ok';
-        $result = ['reloaded' => $queryId];
+        $result = ['reloaded' => $runs];
     } elseif ($command['action'] === 'preference') {
         $submittedSettings = is_array($payload['settings'] ?? null) ? $payload['settings'] : [];
         $query = (int) ($payload['query'] ?? 0);
