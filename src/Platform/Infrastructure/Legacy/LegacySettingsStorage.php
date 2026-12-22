@@ -280,10 +280,7 @@ final readonly class LegacySettingsStorage
         // db_affected_rows() before it runs the statement.
         $queries = $GLOBALS['database_total_queries'] ?? 0;
         $GLOBALS['database_total_queries'] = (is_int($queries) ? $queries : 0) + 1;
-        if (!is_array($GLOBALS['affected_rows'] ?? null)) {
-            $GLOBALS['affected_rows'] = [];
-        }
-        $GLOBALS['affected_rows'][spl_object_id($pdo)] = 0;
+        self::selected($pdo, 0);
 
         return $loud ? new LegacyDatabaseCall() : new LegacyDatabaseCall(static function (): void {});
     }
