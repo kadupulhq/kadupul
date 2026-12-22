@@ -44,14 +44,7 @@ final readonly class LegacyConsoleHomeContent implements ConsoleHomeContent
             || !is_array($result['policies'] ?? null) || $result['policies'] === []) {
             throw new \RuntimeException('Invalid console state.');
         }
-        $policies = [];
-        foreach ($result['policies'] as $name => $value) {
-            if (!in_array($name, ['Content-Security-Policy', 'Content-Security-Policy-Report-Only'], true)
-                || !is_string($value) || strlen($value) > 16384 || preg_match('/[\x00-\x1f\x7f]/', $value) !== 0) {
-                throw new \RuntimeException('Invalid console security policy.');
-            }
-            $policies[$name] = $value;
-        }
+        $policies = SecurityPolicyHeaders::accepted($result['policies'], 'Invalid console security policy.');
         $collector = null;
         if ($result['collector'] !== null) {
             $status = $result['collector'];

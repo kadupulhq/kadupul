@@ -39,14 +39,7 @@ final readonly class LegacyPermissionDeniedContent implements PermissionDeniedCo
         if (!is_array($result['policies'] ?? null) || $result['policies'] === []) {
             throw new \RuntimeException('Invalid permission denied security policy.');
         }
-        $policies = [];
-        foreach ($result['policies'] as $name => $value) {
-            if (!in_array($name, ['Content-Security-Policy', 'Content-Security-Policy-Report-Only'], true)
-                || !is_string($value) || strlen($value) > 16384 || preg_match('/[\x00-\x1f\x7f]/', $value) !== 0) {
-                throw new \RuntimeException('Invalid permission denied security policy.');
-            }
-            $policies[$name] = $value;
-        }
+        $policies = SecurityPolicyHeaders::accepted($result['policies'], 'Invalid permission denied security policy.');
 
         return new PermissionDenied($returnTo, $result['ajax'], $result['version'], $result['copyright'], $replacement, $policies);
     }
