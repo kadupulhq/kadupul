@@ -140,3 +140,6 @@ Pagination: Pagination
 'Page %page%': 'पृष्ठ %page%'
 'User delete not permitted for designated template or guest user.': 'नामित टेम्पलेट या अतिथि उपयोगकर्ता के लिए उपयोगकर्ता को हटाने की अनुमति नहीं है।'
 'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'
+'Done:': 'Done:'
+'Not done:': 'Not done:'
+'The action stopped before it was complete.': 'The action stopped before it was complete.'

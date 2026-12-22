@@ -140,3 +140,6 @@ Pagination: Pagination
 'Page %page%': '%page% 페이지'
 'User delete not permitted for designated template or guest user.': '지정된 템플릿 또는 게스트 사용자에 대해 사용자 삭제가 허용되지 않습니다.'
 'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'
+'Done:': 'Done:'
+'Not done:': 'Not done:'
+'The action stopped before it was complete.': 'The action stopped before it was complete.'

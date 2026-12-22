@@ -505,6 +505,48 @@ function submit_plugin_form(string $hook, array $payload): bool
 }
 
 /**
+ * Applies a bulk action to one record after another. A failure ends it, and
+ * $changed then holds the records that were already changed.
+ *
+ * @param array<int, array<string, mixed>> $rows by id
+ * @param \Closure(int, array<string, mixed>): mixed $change
+ * @param list<int> $changed
+ */
+function change_each(array $rows, \Closure $change, array &$changed): void
+{
+    foreach ($rows as $id => $row) {
+        $change($id, $row);
+        $changed[] = $id;
+    }
+}
+
+/**
+ * What a bulk action that did not succeed had done before it stopped.
+ *
+ * @param list<int> $changed
+ * @param list<array{id: int, name: string, message: string}> $skipped
+ * @return array{changed?: list<int>, skipped?: list<array{id: int, name: string, message: string}>}
+ */
+function unfinished_selection(string $status, array $changed, array $skipped): array
+{
+    return $status === 'ok' || ($changed === [] && $skipped === []) ? [] : ['changed' => $changed, 'skipped' => $skipped];
+}
+
+/** Enables or disables a user or user group, and fails when the database did not store it. */
+function set_enabled(bool $group, int $id, bool $enabled): void
+{
+    match (true) {
+        $group && $enabled => user_group_enable($id),
+        $group => user_group_disable($id),
+        $enabled => user_enable($id),
+        default => user_disable($id),
+    };
+    if ((string) db_fetch_cell_prepared('SELECT enabled FROM ' . ($group ? 'user_auth_group' : 'user_auth') . ' WHERE id = ?', [$id]) !== ($enabled ? 'on' : '')) {
+        throw new \RuntimeException('The database did not store the change.');
+    }
+}
+
+/**
  * Replaces the realms of a user or user group, all or none, while the record is locked against its removal.
  *
  * @param array<int, int> $realmIds

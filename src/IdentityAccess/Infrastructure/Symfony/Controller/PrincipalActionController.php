@@ -12,6 +12,7 @@ namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Controller;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Domain\EditRejected;
 use Kadupul\IdentityAccess\Domain\EditTargetNotFound;
+use Kadupul\IdentityAccess\Domain\SelectionPartlyChanged;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\PrincipalKind;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\PrincipalResponses;
 use Kadupul\Navigation\Contract\Administration\ListSelection;
@@ -86,6 +87,7 @@ abstract readonly class PrincipalActionController
         $status = 200;
         $errorMessage = null;
         $skipped = [];
+        $changed = null;
         $options = $this->defaultOptions($selection);
 
         if ($request->isMethod('POST')) {
@@ -110,7 +112,12 @@ abstract readonly class PrincipalActionController
                     }
                     $status = 200;
                 } catch (\Throwable $error) {
-                    $refusal = $this->responses->refusal($kind, $error, 'selected_stale', 'selected_not_found', 'Action outcome is uncertain. Reload before retrying.');
+                    if ($error instanceof SelectionPartlyChanged) {
+                        [$changed, $skipped, $error] = [$error->changed, $error->skipped, $error->reason];
+                    }
+                    $refusal = $this->responses->refusal($kind, $error, 'selected_stale', 'selected_not_found', $changed === null
+                        ? 'Action outcome is uncertain. Reload before retrying.'
+                        : 'The action stopped before it was complete.');
                     if ($refusal instanceof Response) {
                         return $refusal;
                     }
@@ -124,6 +131,8 @@ abstract readonly class PrincipalActionController
             'options' => $options,
             'error_message' => $errorMessage,
             'skipped' => $skipped,
+            // Set only when the action stopped partway: the ids that it had changed by then.
+            'changed' => $changed,
         ] + $selection, $status);
     }
 }

@@ -20,7 +20,11 @@ SPDX-License-Identifier: GPL-2.0-or-later
 <div class="messageBox error" role="alert">{{ error_message }}</div>
 {% endif %}
 
-{% if skipped is not empty %}
+{% if changed is not null %}
+{{ include('identity_access/_partly_changed.html.twig', {items: items, changed: changed, skipped: skipped, domain: 'user_admin'}, with_context = false) }}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+<p><a href="{{ path('admin_users') }}">{{ 'Back to Users'|trans }}</a></p>
+{% elseif skipped is not empty %}
 <div class="messageBox" role="status">
     <p>{{ 'The other selected Users were changed. These Users were skipped:'|trans }}</p>
     <ul>

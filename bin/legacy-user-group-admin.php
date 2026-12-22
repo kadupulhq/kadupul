@@ -97,6 +97,7 @@ $_SESSION['sess_user_id'] = $actorId;
 
 $status = 'failed';
 $result = [];
+$changed = [];
 
 try {
     \Kadupul\LegacyWorker\require_user_administrator($actorId);
@@ -348,22 +349,14 @@ try {
         }
 
         if ($op === 'delete') {
-            foreach (array_keys($rows) as $gid) {
-                \Kadupul\LegacyWorker\remove_principal(true, $gid, static function () use ($gid): void {
-                    user_group_remove($gid);
-                    api_plugin_hook_function('user_group_remove', $gid);
-                });
-            }
-        } elseif ($op === 'enable') {
-            foreach (array_keys($rows) as $gid) {
-                user_group_enable($gid);
-            }
-        } elseif ($op === 'disable') {
-            foreach (array_keys($rows) as $gid) {
-                user_group_disable($gid);
-            }
+            \Kadupul\LegacyWorker\change_each($rows, static fn(int $gid) => \Kadupul\LegacyWorker\remove_principal(true, $gid, static function () use ($gid): void {
+                user_group_remove($gid);
+                api_plugin_hook_function('user_group_remove', $gid);
+            }), $changed);
+        } elseif ($op === 'enable' || $op === 'disable') {
+            \Kadupul\LegacyWorker\change_each($rows, static fn(int $gid) => \Kadupul\LegacyWorker\set_enabled(true, $gid, $op === 'enable'), $changed);
         } elseif ($op === 'copy') {
-            foreach (array_keys($rows) as $gid) {
+            \Kadupul\LegacyWorker\change_each($rows, static function (int $gid) use ($groupPrefix): void {
                 $validationError = null;
                 if (!user_group_copy($gid, $groupPrefix, $validationError)) {
                     if ($validationError !== null) {
@@ -371,7 +364,7 @@ try {
                     }
                     throw new RuntimeException('User Group copy failed.');
                 }
-            }
+            }, $changed);
         } else {
             throw new UserGroupRejected('Unsupported User Group operation.');
         }
@@ -389,5 +382,6 @@ try {
 } catch (Throwable) {
     $status = 'failed';
 }
+$result += \Kadupul\LegacyWorker\unfinished_selection($status, $changed, []);
 
 \Kadupul\LegacyWorker\finish_identity_command(USER_GROUP_MARKER, $status, $result);

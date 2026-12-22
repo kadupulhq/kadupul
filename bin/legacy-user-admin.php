@@ -162,6 +162,8 @@ $_SESSION['sess_user_id'] = $actorId;
 
 $status = 'failed';
 $result = [];
+$changed = [];
+$skipped = [];
 
 try {
     if ($workerSession['id'] !== '' && !$workerSession['open']) {
@@ -500,21 +502,14 @@ try {
             $rows[$uid] = $row;
         }
 
-        $skipped = [];
         if ($op === 'delete') {
             [$rows, $skipped] = kadupul_user_admin_unprotected($op, $rows, $actorId, $adminUserId);
-            foreach (array_keys($rows) as $uid) {
-                \Kadupul\LegacyWorker\remove_principal(false, $uid, static fn() => user_remove($uid));
-            }
+            \Kadupul\LegacyWorker\change_each($rows, static fn(int $uid) => \Kadupul\LegacyWorker\remove_principal(false, $uid, static fn() => user_remove($uid)), $changed);
         } elseif ($op === 'enable') {
-            foreach (array_keys($rows) as $uid) {
-                user_enable($uid);
-            }
+            \Kadupul\LegacyWorker\change_each($rows, static fn(int $uid) => \Kadupul\LegacyWorker\set_enabled(false, $uid, true), $changed);
         } elseif ($op === 'disable') {
             [$rows, $skipped] = kadupul_user_admin_unprotected($op, $rows, $actorId, $adminUserId);
-            foreach (array_keys($rows) as $uid) {
-                user_disable($uid);
-            }
+            \Kadupul\LegacyWorker\change_each($rows, static fn(int $uid) => \Kadupul\LegacyWorker\set_enabled(false, $uid, false), $changed);
         } elseif ($op === 'copy') {
             $sourceRow = reset($rows);
             if (!is_array($sourceRow)) {
@@ -546,12 +541,12 @@ try {
                 throw new UserAdminRejected('Select a valid local Template User.', 'template_user');
             }
             [$rows, $skipped] = kadupul_user_admin_unprotected($op, $rows, $actorId, $adminUserId);
-            foreach ($rows as $uid => $targetRow) {
+            \Kadupul\LegacyWorker\change_each($rows, static function (int $uid, array $targetRow) use ($templateRow): void {
                 if (user_copy((string) $templateRow['username'], (string) $targetRow['username'], 0, (int) $targetRow['realm'], true) === false) {
                     throw new RuntimeException('Batch user copy failed.');
                 }
                 reset_user_perms($uid);
-            }
+            }, $changed);
         } else {
             throw new UserAdminRejected('Unsupported User operation.');
         }
@@ -570,6 +565,7 @@ try {
 } catch (Throwable) {
     $status = 'failed';
 }
+$result += \Kadupul\LegacyWorker\unfinished_selection($status, $changed, $skipped);
 
 $ended = \Kadupul\LegacyWorker\end_browser_session($workerSession, $status === 'ok', static function () use ($command, $payload, $actorId): void {
     if ($command['action'] === 'save_settings' && (int) ($payload['id'] ?? 0) === $actorId) {

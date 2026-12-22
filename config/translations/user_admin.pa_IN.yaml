@@ -140,3 +140,6 @@ Pagination: Pagination
 'Page %page%': 'ਪੰਨਾ %page%'
 'User delete not permitted for designated template or guest user.': 'ਨਿਰਧਾਰਤ ਟੈਮਪਲੇਟ ਜਾਂ ਗੈਸਟ ਉਪਭੋਗਤਾ ਲਈ ਉਪਭੋਗਤਾ ਮਿਟਾਉਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।'
 'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'
+'Done:': 'Done:'
+'Not done:': 'Not done:'
+'The action stopped before it was complete.': 'The action stopped before it was complete.'

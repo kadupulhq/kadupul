@@ -140,3 +140,6 @@ Pagination: Pagination
 'Page %page%': 'பக்கம் %page%'
 'User delete not permitted for designated template or guest user.': 'நியமிக்கப்பட்ட வார்ப்புரு அல்லது விருந்தினர் பயனருக்குப் பயனர் நீக்கம் அனுமதிக்கப்படவில்லை.'
 'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'
+'Done:': 'Done:'
+'Not done:': 'Not done:'
+'The action stopped before it was complete.': 'The action stopped before it was complete.'

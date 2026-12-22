@@ -140,3 +140,6 @@ Pagination: Pagination
 'Page %page%': 'Pàgina %page%'
 'User delete not permitted for designated template or guest user.': 'No es permet suprimir l''usuari per a la plantilla designada o l''usuari convidat.'
 'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'
+'Done:': 'Done:'
+'Not done:': 'Not done:'
+'The action stopped before it was complete.': 'The action stopped before it was complete.'

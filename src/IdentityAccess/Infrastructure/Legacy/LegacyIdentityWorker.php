@@ -14,6 +14,7 @@ use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Domain\EditConflict;
 use Kadupul\IdentityAccess\Domain\EditRejected;
 use Kadupul\IdentityAccess\Domain\EditTargetNotFound;
+use Kadupul\IdentityAccess\Domain\SelectionPartlyChanged;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -45,15 +46,17 @@ final readonly class LegacyIdentityWorker
         /** @var array<string, mixed> $result */
         $result = $run['result'];
         $status = is_string($result['status'] ?? null) ? $result['status'] : '';
-        $refused = $refusal($status, $result);
-        if ($refused !== null) {
-            throw $refused;
+        $error = $refusal($status, $result);
+        if ($error === null && (!$run['ok'] || $status !== 'ok')) {
+            $error = new \RuntimeException($failed);
         }
-        if (!$run['ok'] || $status !== 'ok') {
-            throw new \RuntimeException($failed);
+        if ($error === null) {
+            return $result;
         }
+        $changed = array_values(array_filter(is_array($result['changed'] ?? null) ? $result['changed'] : [], is_int(...)));
+        $skipped = self::skipped($result);
 
-        return $result;
+        throw $changed === [] && $skipped === [] ? $error : new SelectionPartlyChanged($changed, $skipped, $error);
     }
 
     /** @param array<string, mixed> $result */
@@ -150,7 +153,8 @@ final readonly class LegacyIdentityWorker
     /**
      * Runs one write and records its outcome for every record it is for. A
      * created record is audited under the id the worker saved, and one that the
-     * worker skipped as denied.
+     * worker skipped as denied. When a bulk action stops, the records it had
+     * already changed are still audited as changed.
      *
      * @param string|list<string> $targetIds
      * @param \Closure(): array<string, mixed> $write
@@ -165,11 +169,18 @@ final readonly class LegacyIdentityWorker
         $targetIds = (array) $targetIds;
         try {
             $result = $write();
-        } catch (EditTargetNotFound|EditConflict|EditRejected $error) {
-            array_map(static fn(string $id) => $record($id, AuditEvent::DENIED, AuditEvent::DENIED), $targetIds);
-            throw $error;
         } catch (\Throwable $error) {
-            array_map(static fn(string $id) => $record($id, AuditEvent::ALLOWED, AuditEvent::FAILED), $targetIds);
+            [$changed, $skipped, $reason] = $error instanceof SelectionPartlyChanged
+                ? [$error->changed, array_column($error->skipped, 'id'), $error->reason]
+                : [[], [], $error];
+            $refused = $reason instanceof EditTargetNotFound || $reason instanceof EditConflict || $reason instanceof EditRejected;
+            foreach ($targetIds as $targetId) {
+                match (true) {
+                    in_array((int) $targetId, $changed, true) => $record($targetId, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED),
+                    $refused || in_array((int) $targetId, $skipped, true) => $record($targetId, AuditEvent::DENIED, AuditEvent::DENIED),
+                    default => $record($targetId, AuditEvent::ALLOWED, AuditEvent::FAILED),
+                };
+            }
             throw $error;
         }
         $savedId = $result['saved_id'] ?? null;
