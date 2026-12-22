@@ -208,4 +208,52 @@ final class LegacyLinkStoreTest extends TestCase
         }
         self::assertSame($before, $this->store->snapshot()['revision']);
     }
+
+
+    /** @return array<string, array{string, array<array-key, mixed>}> */
+    public static function malformedSelections(): array
+    {
+        return [
+            'a text id' => ['delete', ['1']],
+            'an id below one' => ['disable', [0]],
+            'an id past the column' => ['delete', [16767216]],
+            'the same link twice' => ['delete', [1, 1]],
+            'two links moved at once' => ['up', [1, 2]],
+        ];
+    }
+
+    /** @param array<array-key, mixed> $ids */
+    #[\PHPUnit\Framework\Attributes\DataProvider('malformedSelections')]
+    public function testAMalformedSelectionIsRefusedAndNothingChanges(string $operation, array $ids): void
+    {
+        $this->create();
+        $this->create('B');
+        $before = $this->store->snapshot();
+        try {
+            $this->store->mutate(1, $ids, $operation, $before['revision']);
+            self::fail('A malformed selection was accepted.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertSame('Invalid link selection.', $error->getMessage());
+        }
+        self::assertSame($before['revision'], $this->store->snapshot()['revision']);
+    }
+
+    public function testMovingTheLastLinkDownLeavesTheOrderAlone(): void
+    {
+        $this->create();
+        $b = $this->create('B');
+        $before = $this->store->snapshot()['revision'];
+        $this->store->mutate(1, [$b], 'down', $before);
+        self::assertSame($before, $this->store->snapshot()['revision']);
+    }
+
+    public function testUnreadableLinkRowsAreNotReportedAsAnEmptyList(): void
+    {
+        // Silent mode makes query() return false for the missing table.
+        $this->db->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_SILENT);
+        $this->db->exec('DROP TABLE external_links');
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Link rows could not be read.');
+        $this->store->snapshot();
+    }
 }

@@ -81,6 +81,10 @@ final class LinkPreferencesTest extends TestCase
         self::assertNull($preferences->load());
         $db->exec("UPDATE settings_user SET value='[\"value\"]'");
         self::assertNull($preferences->load());
+        foreach (['{"rows":true}', '{"filter":["x"]}'] as $stored) {
+            $db->prepare('UPDATE settings_user SET value = ?')->execute([$stored]);
+            self::assertNull($preferences->load(), $stored);
+        }
         $this->expectException(\InvalidArgumentException::class);
         $preferences->save(['return_url' => 'https://attacker.invalid']);
     }
