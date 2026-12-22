@@ -168,6 +168,12 @@ final class DataTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame(['Own', 'on', '1'], array_values($this->row('SELECT name, active, data_source_profile_id FROM data_template_data WHERE id = 41')));
         self::assertSame(['on', '', 'on', '', 'on'], array_values($this->row('SELECT t_rrd_maximum, rrd_maximum, t_rrd_minimum, rrd_minimum, t_data_input_field_id FROM data_template_rrd WHERE id = 603')));
         self::assertSame('700', $this->row('SELECT rrd_maximum FROM data_template_rrd WHERE id = 651')['rrd_maximum']);
+        // The template needs no output field of its own while every data source chooses one.
+        $chosen = $this->column('SELECT data_input_field_id FROM data_template_rrd WHERE id IN (651, 654) ORDER BY id');
+        $this->save(3, ['data_input_field_id' => '0']);
+        self::assertSame(['on', '0'], array_values($this->row('SELECT t_data_input_field_id, data_input_field_id FROM data_template_rrd WHERE id = 603')));
+        self::assertSame(['16', '16'], $chosen);
+        self::assertSame($chosen, $this->column('SELECT data_input_field_id FROM data_template_rrd WHERE id IN (651, 654) ORDER BY id'));
         self::assertSame([['3', 'on', ''], ['41', '', '/'], ['44', '', '/']], array_map(array_values(...), $this->db->query('SELECT data_template_data_id, t_value, value FROM data_input_data WHERE data_input_field_id = 15 AND data_template_data_id IN (3, 41, 44) ORDER BY data_template_data_id')->fetchAll(\PDO::FETCH_ASSOC)));
     }
 
