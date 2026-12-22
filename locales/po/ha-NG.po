@@ -242,19 +242,19 @@ msgid "Tree View"
 msgstr "Kallon Bishiya"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Mintuna %d"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "Daƙiƙa %d"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 msgid "1 Minute"
 msgstr "Minti 1"
 
@@ -284,7 +284,6 @@ msgid "Delete all Graphs referencing the selected Data Sources."
 msgstr ""
 
 #: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/api_data_source.php
 msgid "External"
 msgstr "Na Waje"
 
@@ -294,15 +293,15 @@ msgstr ""
 
 #: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
 #: bin/legacy-graph-create.php bin/legacy-graph-editor.php
-#: bin/legacy-graph-template-editor.php bin/worker-identity.php
-#: include/global_arrays.php include/global_form.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php
 msgid "None"
 msgstr "Babu"
 
-#: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/html_utility.php
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
 msgid "Not Selected"
 msgstr "Ba a Zaɓa Ba"
 
@@ -361,6 +360,10 @@ msgstr ""
 msgid "Any"
 msgstr "Kowane"
 
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "Jadawali da Ya Lalace"
+
 #: bin/legacy-graph-editor.php include/global_arrays.php
 #: include/global_form.php
 msgid "Data Query"
@@ -395,6 +398,10 @@ msgstr "Samfurin Jadawali"
 #: bin/legacy-graph-editor.php
 msgid "Leave referenced Data Sources untouched."
 msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "Ba a Samu Ba"
 
 #: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
 #: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
@@ -8158,10 +8165,6 @@ msgstr "Babu Na'urori Masu Dacewa"
 msgid "No Tree Creation Criteria"
 msgstr "Babu Sharuddan Ƙirƙirar Bishiya"
 
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "Ba a Samu Ba"
-
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Ba Ya Aiki"
@@ -9266,46 +9269,12 @@ msgid "Line Width"
 msgstr "Faɗin Layi"
 
 #: lib/graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "Shigar da Abun Jadawali yana ƙunshe da ƙimar da ba daidai ba."
-
-#: lib/graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "Ba a iya tabbatar da ƙirƙirar jadawalin haɗaka ba. Duba saitunan jadawali kafin sake gwadawa."
-
-#: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Na'ura Mai Haɗaka"
 
 #: lib/graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "An ƙirƙiri jadawali: %s"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "Jadawali da Ya Lalace"
-
-#: lib/graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "KUSKURE: Babu Tushen Bayanai da aka haɗa. Duba Samfuri"
-
-#: lib/graphs.php
-msgid "Graph access denied"
-msgstr "An hana shiga jadawali"
-
-#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Ba Ya Aiki"
-
-#: lib/graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Sanya a Bishiya (%s)"
-
-#: lib/graphs.php
-msgid "The selected Tree is not available."
-msgstr "Bishiyar da aka zaɓa ba ta samuwa."
 
 #: lib/html.php
 msgid "#"
@@ -9960,10 +9929,6 @@ msgstr "Mai Zaɓar Ranar Farawa"
 #: lib/html_graph.php lib/html_tree.php
 msgid "Stop"
 msgstr "Tsayar"
-
-#: lib/html_graph.php
-msgid "The requested device is not available."
-msgstr "Na'urar da aka nema ba ta samuwa."
 
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "To"
@@ -12638,6 +12603,10 @@ msgstr "Ana Yunƙurin Ƙirƙirar Jadawali daga Samfurin Jadawali da Aka Cire"
 #, php-format
 msgid "Created: %s"
 msgstr "An Ƙirƙira: %s"
+
+#: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "KUSKURE: Babu Tushen Bayanai da aka haɗa. Duba Samfuri"
 
 #: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"

@@ -228,7 +228,7 @@ try {
 
         $settings_user = \Kadupul\LegacyWorker\saved_settings($GLOBALS['settings_user'] ?? null, $payload['settings'] ?? null);
         $submitted = is_array($payload['settings'] ?? null) ? $payload['settings'] : [];
-        // Every value is checked before the first is stored.
+        // Every value is checked before one statement stores them all.
         $writes = [];
         foreach ($settings_user as $tabFields) {
             if (!is_array($tabFields)) {
@@ -264,11 +264,15 @@ try {
                 $writes[$fName] = $val;
             }
         }
-        foreach ($writes as $name => $value) {
+        if ($writes !== []) {
+            $values = [];
+            foreach ($writes as $name => $value) {
+                array_push($values, $id, $name, $value);
+            }
             user_group_execute_child(
                 $id,
-                'REPLACE INTO settings_user_group (group_id, name, value) VALUES (?, ?, ?)',
-                [$id, $name, $value],
+                'REPLACE INTO settings_user_group (group_id, name, value) VALUES ' . implode(', ', array_fill(0, count($writes), '(?, ?, ?)')),
+                $values,
             );
         }
         reset_group_perms($id);

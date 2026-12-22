@@ -128,7 +128,7 @@ function create_graph_node(int $graphId, int $parent, array $rule): int {
 PHP);
 
         $extract = [
-            'lib/api_tree.php' => ['api_tree_get_branch_ordering', 'api_tree_sort_branch', 'api_tree_sort_recursive', 'api_tree_leaves_exist', 'api_tree_parse_node_data'],
+            'lib/api_tree.php' => ['api_tree_get_branch_ordering', 'api_tree_order_elements', 'api_tree_store_order', 'api_tree_sort_branch', 'api_tree_sort_recursive', 'api_tree_leaves_exist', 'api_tree_parse_node_data'],
             'lib/html_tree.php' => ['process_tree_settings', 'grow_dropdown_tree'],
             'lib/auth.php' => ['is_tree_branch_empty'],
             'lib/reports.php' => ['expand_branch'],

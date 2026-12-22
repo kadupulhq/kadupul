@@ -16,6 +16,7 @@ use Kadupul\Graphing\Domain\AggregateGraphEdit;
 use Kadupul\Graphing\Domain\AggregateTemplateConflict;
 use Kadupul\Graphing\Domain\AggregateTemplateNotFound;
 use Kadupul\Graphing\Domain\AggregateTemplateRegenerationFailed;
+use Kadupul\Graphing\Domain\AggregateTemplateRejected;
 use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
 use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
@@ -36,6 +37,16 @@ final class AggregateGraphRoutesTest extends TestCase
     private bool $conflict = false;
     private bool $regenerationFails = false;
     private ?string $migrationNotice = null;
+    /** Thrown by the editor's own permission check, after the route's realm check has passed. */
+    private ?\Throwable $accessFailure = null;
+    /** Thrown by the gateway's reads. */
+    private ?\Throwable $failure = null;
+    /** Thrown by the gateway's apply. */
+    private ?\Throwable $applyFailure = null;
+    /** @var array<string, mixed> replaces parts of the gateway's selection snapshot */
+    private array $snapshot = [];
+    /** @var array<string, int> replaces the editor's aggregate settings */
+    private array $settings = ['graph_type' => 50, 'total' => 2, 'total_type' => 1, 'order_type' => 1];
     /** @var list<array{int, AggregateGraphEdit, string}> */
     private array $saves = [];
     /** @var list<array{string, array<int, string>, array<string, mixed>}> */
@@ -70,6 +81,7 @@ final class AggregateGraphRoutesTest extends TestCase
 
         $access = $this->createMock(AggregateTemplateEditorAccess::class);
         $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
+            $this->accessFailure !== null => throw $this->accessFailure,
             $this->actor === null => throw new AggregateTemplateAccessDenied(true),
             $this->denied => throw new AggregateTemplateAccessDenied(false),
             default => $this->actor,
@@ -77,7 +89,7 @@ final class AggregateGraphRoutesTest extends TestCase
         $container->set(AggregateTemplateEditorAccess::class, $access);
 
         $gateway = $this->createMock(AggregateGraphEditorGateway::class);
-        $gateway->method('list')->willReturn([
+        $gateway->method('list')->willReturnCallback(fn(): array => $this->failure === null ? [
             'records' => [
                 ['id' => 42, 'title' => 'Core Aggregate <script>', 'template' => 'Traffic <x>', 'size' => '120x500', 'members' => 3],
             ],
@@ -85,10 +97,13 @@ final class AggregateGraphRoutesTest extends TestCase
             'templates' => [
                 ['id' => 2, 'name' => 'Traffic <x>'],
             ],
-        ]);
+        ] : throw $this->failure);
         $gateway->method('find')->willReturnCallback(function (int $actorId, int $id, string $tab, array $itemFilters, bool $debug): array {
             if ($id === 999) {
                 throw new AggregateTemplateNotFound('Aggregate Graph not found.');
+            }
+            if ($itemFilters['rfilter'] === 'a*{*') {
+                throw new AggregateTemplateRejected('Invalid list filters.');
             }
             if ($id === 403) {
                 throw new AggregateTemplateAccessDenied(false);
@@ -120,7 +135,7 @@ final class AggregateGraphRoutesTest extends TestCase
                     'total_type' => [['value' => '1', 'label' => 'Total Similar Data Sources'], ['value' => '2', 'label' => 'Total All Data Sources']],
                     'order_type' => [['value' => '1', 'label' => 'No Reordering'], ['value' => '2', 'label' => 'Data Source, Graph']],
                 ],
-                'settings' => ['graph_type' => 50, 'total' => 2, 'total_type' => 1, 'order_type' => 1],
+                'settings' => $this->settings,
                 'helpers' => '|host_description|, |query_ifName|',
                 'default_rra_id' => 1,
                 'debug_command' => $debug ? '/usr/bin/rrdtool graph -' : null,
@@ -151,12 +166,15 @@ final class AggregateGraphRoutesTest extends TestCase
             if (in_array(999, $ids, true)) {
                 throw new AggregateTemplateNotFound('One or more selected graphs no longer exist.');
             }
+            if ($this->failure !== null) {
+                throw $this->failure;
+            }
             $graphs = [];
             foreach ($ids as $gid) {
                 $graphs[] = ['id' => $gid, 'title' => 'Graph #' . $gid . ' <x>', 'revision' => self::REVISION];
             }
 
-            return [
+            return array_replace([
                 'graphs' => $graphs,
                 'aggregate_templates' => $this->migrationNotice === null ? [['id' => 2, 'name' => 'Traffic Aggregate']] : [],
                 'migration_notice' => $this->migrationNotice,
@@ -165,9 +183,12 @@ final class AggregateGraphRoutesTest extends TestCase
                 'alignments' => [['value' => '1', 'label' => 'Center']],
                 'default_timespan' => 7,
                 'trees' => [['id' => 6, 'name' => 'Core Tree', 'branches' => [['id' => 0, 'label' => '[Root]'], ['id' => 8, 'label' => '- Branch']]]],
-            ];
+            ], $this->snapshot);
         });
         $gateway->method('apply')->willReturnCallback(function (int $actorId, string $operation, array $revisions, array $options): void {
+            if ($this->applyFailure !== null) {
+                throw $this->applyFailure;
+            }
             if ($this->conflict) {
                 throw new AggregateTemplateConflict();
             }
@@ -210,7 +231,8 @@ final class AggregateGraphRoutesTest extends TestCase
         $details = $this->get('/graphing/aggregates/42/edit?saved=1');
         self::assertSame(200, $details->getStatusCode());
         $detailsHtml = (string) $details->getContent();
-        self::assertStringContainsString('Aggregate Graph saved.', $detailsHtml);
+        self::assertStringContainsString('<output>Aggregate Graph saved.</output>', $detailsHtml);
+        self::assertStringContainsString('<output>Nothing changed, so nothing was saved.</output>', (string) $this->get('/graphing/aggregates/42/edit?saved=unchanged')->getContent());
         self::assertStringContainsString('Inbound &lt;in&gt;', $detailsHtml);
 
         // Items tab escapes hostile rfilter attribute and member titles (GHSA-cfhh / GHSA-fwh3)
@@ -225,6 +247,14 @@ final class AggregateGraphRoutesTest extends TestCase
         $xpath = new \DOMXPath($dom);
         self::assertSame($hostileFilter, $xpath->query('//input[@id="rfilter"]')->item(0)?->attributes?->getNamedItem('value')?->nodeValue);
         self::assertSame(0, $xpath->query('//script[not(@src)] | //@*[starts-with(name(), "on")]')->length);
+
+        // The worker decides which expression it can search for, so an escaped slash gets there.
+        self::assertSame(200, $this->get('/graphing/aggregates/42/edit?tab=items&rfilter=' . rawurlencode('a\/b'))->getStatusCode());
+        // The worker refuses the first; the page refuses the second without asking it.
+        foreach (['a*{*', "a\0"] as $search) {
+            $refused = $this->get('/graphing/aggregates/42/edit?tab=items&rfilter=' . rawurlencode($search));
+            self::assertSame([400, 'Invalid list filters.'], [$refused->getStatusCode(), $refused->getContent()], $search);
+        }
 
         // Preview tab with debug output
         $preview = $this->get('/graphing/aggregates/42/edit?tab=preview&debug=1');
@@ -392,6 +422,206 @@ final class AggregateGraphRoutesTest extends TestCase
         // With its token the same request is a change, so the token alone was refused above.
         self::assertSame(303, $this->post($path, [$form => $fields + ['_token' => 'csrf-token']])->getStatusCode());
         self::assertSame(1, count($this->saves) + count($this->applied));
+    }
+
+    /** @return iterable<string, array{\Throwable, int}> */
+    public static function editorRefusals(): iterable
+    {
+        yield 'session ended' => [new AggregateTemplateAccessDenied(true), 401];
+        yield 'not permitted' => [new AggregateTemplateAccessDenied(false), 403];
+        yield 'permission check unavailable' => [new \RuntimeException('private database detail'), 503];
+    }
+
+    #[DataProvider('editorRefusals')]
+    public function testTheEditorsOwnPermissionCheckStopsEveryPage(\Throwable $refusal, int $status): void
+    {
+        $this->accessFailure = $refusal;
+
+        foreach (['/graphing/aggregates', '/graphing/aggregates/42/edit', '/graphing/aggregates/actions/delete?ids[]=42'] as $path) {
+            $response = $this->get($path);
+            self::assertSame($status, $response->getStatusCode(), $path);
+            self::assertStringNotContainsString('private database detail', (string) $response->getContent(), $path);
+            self::assertStringNotContainsString('Core Aggregate', (string) $response->getContent(), $path);
+        }
+    }
+
+    public function testAListThatCannotBeReadIsReportedAsUnavailable(): void
+    {
+        $this->failure = new \RuntimeException('private database detail');
+
+        $response = $this->get('/graphing/aggregates');
+
+        self::assertSame(503, $response->getStatusCode());
+        self::assertSame('30', $response->headers->get('Retry-After'));
+        self::assertSame('Unable to load Aggregate Graphs. Reload before retrying.', $response->getContent());
+    }
+
+    /** @return iterable<string, array{string, int, string}> */
+    public static function refusedEditorRequests(): iterable
+    {
+        yield 'id beyond the column' => ['/graphing/aggregates/4294967296/edit', 404, 'Aggregate Graph not found.'];
+        yield 'debug switch' => ['/graphing/aggregates/42/edit?debug=2', 400, 'Invalid Aggregate Graph request.'];
+        yield 'item filter' => ['/graphing/aggregates/42/edit?tab=items&matching=perhaps', 400, 'Invalid list filters.'];
+        yield 'item sort' => ['/graphing/aggregates/42/edit?tab=items&sort_column=password', 400, 'Invalid list filters.'];
+    }
+
+    #[DataProvider('refusedEditorRequests')]
+    public function testTheEditorRefusesAQueryItDidNotOffer(string $path, int $status, string $message): void
+    {
+        $response = $this->get($path);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertSame($message, $response->getContent());
+    }
+
+    public function testASettingNoLongerOfferedStaysSelected(): void
+    {
+        $this->settings['graph_type'] = 99;
+
+        $editor = $this->xpath($this->get('/graphing/aggregates/42/edit'));
+
+        self::assertSame('99', $editor->evaluate('string(//select[@name="aggregate_graph_edit[graph_type]"]/option[@selected]/@value)'));
+    }
+
+    public function testASelectionTheGatewayCannotUseIsNotConfirmed(): void
+    {
+        $this->failure = new \InvalidArgumentException('private detail');
+        $invalid = $this->get('/graphing/aggregates/actions/delete?ids[]=42');
+        self::assertSame(400, $invalid->getStatusCode());
+        self::assertSame('Invalid graph selection.', $invalid->getContent());
+
+        // Fewer graphs came back than were selected, so the confirmation would name the wrong set.
+        $this->failure = null;
+        $this->snapshot = ['graphs' => [['id' => 42, 'title' => 'Only one', 'revision' => self::REVISION]]];
+        self::assertSame(503, $this->get('/graphing/aggregates/actions/delete?ids[]=42&ids[]=43')->getStatusCode());
+    }
+
+    /** @return iterable<string, array{string, array<string, mixed>, string}> */
+    public static function blockedActions(): iterable
+    {
+        yield 'no reports' => ['add-to-report', ['reports' => []], 'You currently have no reports defined.'];
+        yield 'no trees' => ['place-on-tree', ['trees' => []], 'No permitted trees are available.'];
+        yield 'mixed templates' => ['migrate-template', ['aggregate_templates' => [], 'migration_notice' => 'More than one Graph Template.'], 'More than one Graph Template.'];
+    }
+
+    /** @param array<string, mixed> $snapshot */
+    #[DataProvider('blockedActions')]
+    public function testAnActionWithNothingToActOnIsExplainedAndNotApplied(string $operation, array $snapshot, string $message): void
+    {
+        $this->snapshot = $snapshot;
+        $path = '/graphing/aggregates/actions/' . $operation . '?ids[]=42';
+
+        $shown = $this->get($path);
+        self::assertSame(200, $shown->getStatusCode());
+        self::assertStringContainsString($message, (string) $shown->getContent());
+        self::assertSame(0, $this->xpath($shown)->query('//button[@type="submit"]')->length);
+
+        $posted = $this->confirm($path, [42]);
+        self::assertSame(422, $posted->getStatusCode());
+        self::assertStringContainsString($message, (string) $posted->getContent());
+        self::assertSame([], $this->applied);
+    }
+
+    public function testConfirmationsStartFromTheOfferedDefaults(): void
+    {
+        $combine = $this->xpath($this->get('/graphing/aggregates/actions/combine?ids[]=42'));
+        self::assertSame('New Aggregate', $combine->evaluate('string(//input[@name="aggregate_graph_action[aggregate_name]"]/@value)'));
+
+        $this->snapshot = ['timespans' => [['value' => '1', 'label' => 'Last Hour'], ['value' => '9', 'label' => 'Last Week']], 'default_timespan' => '9'];
+        $report = $this->xpath($this->get('/graphing/aggregates/actions/add-to-report?ids[]=42'));
+        self::assertSame('9', $report->evaluate('string(//select[@name="aggregate_graph_action[timespan]"]/option[@selected]/@value)'));
+
+        // A row the gateway could not describe is left out rather than offered.
+        $this->snapshot = ['trees' => [
+            'not a tree',
+            ['id' => 6, 'name' => 'Core Tree', 'branches' => [['id' => 0, 'label' => '[Root]']]],
+            ['id' => 7, 'name' => 'Edge Tree', 'branches' => [['id' => 0, 'label' => '[Root]']]],
+        ]];
+        foreach (['' => '6', '&tree_id=7' => '7'] as $query => $tree) {
+            $page = $this->xpath($this->get('/graphing/aggregates/actions/place-on-tree?ids[]=42' . $query));
+            self::assertSame(2, $page->query('//select[@name="aggregate_graph_action[tree_id]"]/option')->length, $query);
+            self::assertSame($tree, $page->evaluate('string(//select[@name="aggregate_graph_action[tree_id]"]/option[@selected]/@value)'), $query);
+            self::assertSame($tree . ':0', $page->evaluate('string(//select[@name="aggregate_graph_action[tree_item_id]"]/option[@selected]/@value)'), $query);
+        }
+
+        $associate = $this->xpath($this->get('/graphing/aggregates/actions/associate?ids[]=102&aggregate_id=42'));
+        self::assertSame(1, $associate->query('//a[@href="/graphing/aggregates/42/edit?tab=items"]')->length);
+    }
+
+    /** @return iterable<string, array{string, array<string, string>, array<string, mixed>}> */
+    public static function confirmedActions(): iterable
+    {
+        yield 'combine' => ['combine', ['aggregate_name' => 'All uplinks'], ['aggregate_name' => 'All uplinks']];
+        yield 'migrate' => ['migrate-template', ['aggregate_template_id' => '2'], ['aggregate_template_id' => 2]];
+        yield 'report' => ['add-to-report', ['report_id' => '4', 'timespan' => '7', 'align' => '1'], ['report_id' => 4, 'timespan' => 7, 'align' => 1]];
+        // The branch names its own tree, which wins over a tree chosen before the branch.
+        yield 'tree' => ['place-on-tree', ['tree_id' => '6', 'tree_item_id' => '7:8'], ['tree_id' => 7, 'tree_item_id' => 8]];
+    }
+
+    /**
+     * @param array<string, string> $fields
+     * @param array<string, mixed> $options
+     */
+    #[DataProvider('confirmedActions')]
+    public function testAConfirmedActionSendsTheChosenValues(string $operation, array $fields, array $options): void
+    {
+        $this->snapshot = ['trees' => [
+            ['id' => 6, 'name' => 'Core Tree', 'branches' => [['id' => 0, 'label' => '[Root]']]],
+            ['id' => 7, 'name' => 'Edge Tree', 'branches' => [['id' => 8, 'label' => '- Branch']]],
+        ]];
+
+        $response = $this->confirm('/graphing/aggregates/actions/' . $operation . '?ids[]=42', [42], $fields);
+
+        self::assertSame(303, $response->getStatusCode(), (string) $response->getContent());
+        self::assertSame('/graphing/aggregates', $response->headers->get('Location'));
+        self::assertSame([[$operation, [42 => self::REVISION], ['aggregate_id' => 0] + $options]], $this->applied);
+    }
+
+    /** @return iterable<string, array{\Throwable, int, string}> */
+    public static function refusedActions(): iterable
+    {
+        yield 'regeneration failed' => [new AggregateTemplateRegenerationFailed(), 502, 'Aggregate graph regeneration failed, so no changes were saved. Try again.'];
+        yield 'changed since shown' => [new \InvalidArgumentException('One or more selected graphs changed since you opened this confirmation. Review the selection again.'), 409, 'changed since you opened this confirmation'];
+        yield 'not applicable' => [new \InvalidArgumentException('Select at least one graph.'), 422, 'Select at least one graph.'];
+        yield 'refused by a rule' => [new \Kadupul\Graphing\Domain\AggregateTemplateRejected('Choose one of the offered values.'), 422, 'Choose one of the offered values.'];
+        yield 'conflict' => [new AggregateTemplateConflict(), 409, 'changed since you opened this confirmation'];
+        yield 'unknown outcome' => [new \RuntimeException('private detail'), 502, 'Operation outcome is uncertain. Reload before retrying.'];
+    }
+
+    #[DataProvider('refusedActions')]
+    public function testARefusedActionKeepsTheConfirmationAndSaysWhy(\Throwable $failure, int $status, string $message): void
+    {
+        // The selection is still read for the page; only the change fails.
+        $response = $this->confirm('/graphing/aggregates/actions/delete?ids[]=42', [42], [], $failure);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertStringContainsString($message, (string) $response->getContent());
+        self::assertStringContainsString('Graph #42', (string) $response->getContent());
+        self::assertStringNotContainsString('private detail', (string) $response->getContent());
+        self::assertNull($response->headers->get('Location'));
+    }
+
+    /**
+     * @param list<int> $ids
+     * @param array<string, string> $fields
+     */
+    private function confirm(string $path, array $ids, array $fields = [], ?\Throwable $applyFails = null): Response
+    {
+        $this->applyFailure = $applyFails;
+
+        return $this->post($path, ['aggregate_graph_action' => $fields + [
+            'selection' => json_encode($ids, JSON_THROW_ON_ERROR),
+            'revisions' => json_encode(array_fill_keys($ids, self::REVISION), JSON_THROW_ON_ERROR | JSON_FORCE_OBJECT),
+            '_token' => 'csrf-token',
+        ]]);
+    }
+
+    private function xpath(Response $response): \DOMXPath
+    {
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $response->getContent()));
+
+        return new \DOMXPath($dom);
     }
 
     private function get(string $uri): Response

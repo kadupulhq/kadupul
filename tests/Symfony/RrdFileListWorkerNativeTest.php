@@ -102,7 +102,7 @@ final class RrdFileListWorkerNativeTest extends TestCase
     /** @return array{status: string, listing: string} */
     private function runWorker(string $stdin, int $exitCode): array
     {
-        $process = $this->runMeasuredWorker('legacy-rrd-file-list.php', $stdin);
+        $process = $this->runLegacyScript('legacy-rrd-file-list.php', $stdin);
         $lines = preg_grep('/^' . LegacyRrdFileInventory::MARKER . '=/', explode("\n", $process->getOutput()));
         self::assertCount(1, $lines, $process->getOutput() . $process->getErrorOutput());
         self::assertSame($exitCode, $process->getExitCode(), $process->getErrorOutput());

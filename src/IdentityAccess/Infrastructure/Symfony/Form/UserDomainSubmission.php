@@ -28,7 +28,7 @@ final readonly class UserDomainSubmission
     /** @param FormInterface<*> $form */
     public function refuseExtraFields(FormInterface $form): void
     {
-        if (self::hasExtraData($form)) {
+        if ($form->getExtraData() !== []) {
             $this->addError($form, 'Unexpected fields were submitted.');
         }
     }
@@ -70,20 +70,5 @@ final readonly class UserDomainSubmission
 
             return 502;
         }
-    }
-
-    /** @param FormInterface<*> $form */
-    private static function hasExtraData(FormInterface $form): bool
-    {
-        if ($form->getExtraData() !== []) {
-            return true;
-        }
-        foreach ($form as $child) {
-            if (self::hasExtraData($child)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

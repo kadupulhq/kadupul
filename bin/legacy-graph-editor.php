@@ -23,6 +23,7 @@ ob_start();
 require __DIR__ . '/../include/cli_check.php';
 require_once __DIR__ . '/../lib/data_input_worker.php';
 require_once __DIR__ . '/worker-io.php';
+require_once __DIR__ . '/worker-graph-parameters.php';
 foreach ([
     'api_aggregate', 'api_automation', 'api_data_source', 'api_device',
     'api_graph', 'graph_data_removal', 'api_tree', 'data_query', 'graphs',
@@ -34,17 +35,26 @@ foreach ([
 
 const GRAPH_EDITOR_MARKER = 'KADUPUL_GRAPH_EDITOR_RESULT';
 
-/** @return ?array<string, string> */
-function graphWorkerLocalRow(PDO $db, int $id, bool $lock): ?array
+/** @return array<string, string> */
+function graphWorkerLocalRow(PDO $db, int $id, bool $lock, string $missing = 'Graph not found.'): array
 {
     $stmt = $db->prepare('SELECT id, graph_template_id, host_id, snmp_query_id, snmp_query_graph_id, snmp_index FROM graph_local WHERE id = ?' . ($lock ? ' FOR UPDATE' : ''));
     $stmt->execute([$id]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
     if (!is_array($row)) {
-        return null;
+        throw new GraphNotFound($missing);
     }
 
     return array_map(static fn(mixed $v): string => $v === null ? '' : (string) $v, $row);
+}
+
+/** Refuse a Graph the user may not edit, and say so when it no longer exists. */
+function graphWorkerRequireGraph(PDO $db, int $id, string $missing = 'Graph not found.'): void
+{
+    if (!graph_edit_graph_is_allowed($id)) {
+        graphWorkerLocalRow($db, $id, false, $missing);
+        throw new DataInputWorkerDenied('Access denied.');
+    }
 }
 
 /** @return array<string, string> */
@@ -53,11 +63,9 @@ function graphWorkerGraphRow(PDO $db, int $localGraphId, bool $lock): array
     $stmt = $db->prepare('SELECT * FROM graph_templates_graph WHERE local_graph_id = ? ORDER BY id LIMIT 1' . ($lock ? ' FOR UPDATE' : ''));
     $stmt->execute([$localGraphId]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
-    if (!is_array($row)) {
-        return [];
-    }
 
-    return array_map(static fn(mixed $v): string => $v === null ? '' : (string) $v, $row);
+    // The permission check joins this row, so a Graph without one is refused before.
+    return array_map(static fn(mixed $v): string => $v === null ? '' : (string) $v, is_array($row) ? $row : []);
 }
 
 /** @return list<array<string, string>> */
@@ -78,9 +86,6 @@ function graphWorkerItemRows(PDO $db, int $localGraphId, bool $lock): array
 function graphWorkerRevision(PDO $db, int $id, bool $lock): string
 {
     $local = graphWorkerLocalRow($db, $id, $lock);
-    if ($local === null) {
-        throw new GraphNotFound('Graph not found.');
-    }
     $graph = graphWorkerGraphRow($db, $id, $lock);
     $items = graphWorkerItemRows($db, $id, $lock);
 
@@ -184,13 +189,9 @@ function graphWorkerTreeBranches(PDO $db, int $treeId): array
         $parent = (int) ($row['parent'] ?? 0);
         $byParent[$parent][] = ['id' => (int) $row['id'], 'title' => (string) ($row['title'] ?? '')];
     }
-    $visited = [0 => true];
-    $walk = static function (int $parentId, string $prefix) use (&$walk, &$branches, &$visited, $byParent): void {
+    // Every branch has one parent, so branches that hold each other are never reached from the root.
+    $walk = static function (int $parentId, string $prefix) use (&$walk, &$branches, $byParent): void {
         foreach ($byParent[$parentId] ?? [] as $node) {
-            if (isset($visited[$node['id']])) {
-                continue;
-            }
-            $visited[$node['id']] = true;
             $label = $prefix === '' ? $node['title'] : $prefix . ' / ' . $node['title'];
             $branches[$node['id']] = $label !== '' ? $label : sprintf('#%d', $node['id']);
             $walk($node['id'], $label);
@@ -248,6 +249,9 @@ try {
         $source = (int) ($payload['source'] ?? -1);
         $orphans = (bool) ($payload['orphans'] ?? false);
         $rfilter = is_string($payload['rfilter'] ?? null) ? $payload['rfilter'] : '';
+        if (!\Kadupul\LegacyWorker\is_list_search($rfilter)) {
+            throw new GraphRejected('Invalid list filters.');
+        }
         $localIds = is_string($payload['local_graph_ids'] ?? null) ? $payload['local_graph_ids'] : '';
         $rows = max(1, min(100, (int) ($payload['rows'] ?? 25)));
         $page = max(1, (int) ($payload['page'] ?? 1));
@@ -266,7 +270,6 @@ try {
         $rfilterSql = graphs_list_rfilter_where();
         if ($rfilterSql !== '') {
             $sqlWhere .= ' AND ' . $rfilterSql;
-            $sqlWhere2 .= ' AND (gl.id = ' . (int) $rfilter . ')';
         }
 
         if ($localIds !== '') {
@@ -309,8 +312,8 @@ try {
         }
 
         if ($templateRaw === '0') {
-            $sqlWhere .= ' AND gtg.graph_template_id = 0';
-            $sqlWhere2 .= ' AND gtg.graph_template_id = 0';
+            $sqlWhere .= ' AND gl.graph_template_id = 0';
+            $sqlWhere2 .= ' AND gl.graph_template_id = 0';
         } elseif ($templateRaw !== '-1') {
             if (str_starts_with($templateRaw, 'cg_')) {
                 $tid = (int) substr($templateRaw, 3);
@@ -345,6 +348,10 @@ try {
                 LEFT JOIN data_local AS dl ON dl.id = dtr.local_data_id
                 LEFT JOIN host AS h ON h.id = gl.host_id
                 WHERE gti.graph_type_id IN (4, 5, 6, 7, 8, 20)
+                AND gti.cdef_id NOT IN (
+                    SELECT ci.cdef_id FROM cdef_items AS ci
+                    WHERE ci.type = 4 OR (ci.type = 6 AND ci.value LIKE '%DATA_SOURCE%')
+                )
                 AND (dl.orphan = 1 OR dtr.id IS NULL OR (gl.snmp_query_id > 0 AND gl.snmp_index = ''))
                 $sqlWhere2
             ) AS dtr ON gl.id = dtr.local_graph_id";
@@ -359,15 +366,18 @@ try {
         };
         $offset = ($page - 1) * $rows;
         $limit = $rows + 1;
+        // Plugins may narrow the list. The aliases they can name are those of the query below.
+        $sqlWhere = (string) api_plugin_hook_function('graphs_sql_where', $sqlWhere);
         $fetched = db_fetch_assoc("SELECT gtg.id, gl.id AS local_graph_id, gtg.height, gtg.width,
-            gtg.title_cache, gt.name, gl.host_id,
-            IF(gl.graph_template_id = 0, 0, IF(gl.snmp_query_id = 0, 1, 2)) AS graph_source,
+            gtg.title_cache, gt.name, gl.host_id, gl.snmp_query_graph_id,
+            IF(gl.graph_template_id = 0, " . GRAPH_SOURCE_PLAIN . ', IF(gl.snmp_query_id = 0, ' . GRAPH_SOURCE_TEMPLATE . ', ' . GRAPH_SOURCE_DATA_QUERY . ")) AS graph_source,
             IF(gl.snmp_query_id > 0, sqg.name, gt.name) AS source_name
             FROM graph_local AS gl
             INNER JOIN graph_templates_graph AS gtg ON gl.id = gtg.local_graph_id
             LEFT JOIN graph_templates AS gt ON gl.graph_template_id = gt.id
             LEFT JOIN aggregate_graphs AS ag ON ag.local_graph_id = gl.id
             LEFT JOIN host AS h ON h.id = gl.host_id
+            LEFT JOIN sites AS s ON s.id = h.site_id
             LEFT JOIN snmp_query_graph AS sqg ON gl.snmp_query_id = sqg.snmp_query_id
                 AND gl.graph_template_id = sqg.graph_template_id
                 AND gl.snmp_query_graph_id = sqg.id
@@ -379,18 +389,26 @@ try {
         $hasNext = count($fetched) > $rows;
         $records = [];
         foreach (array_slice($fetched, 0, $rows) as $row) {
-            $srcCode = (int) ($row['graph_source'] ?? 0);
-            $srcLabel = match ($srcCode) {
-                1 => __('Graph Template'),
-                2 => __('Data Query'),
-                default => __('Not Templated'),
-            };
+            $graphId = (int) $row['local_graph_id'];
+            $sourceName = (string) ($row['source_name'] ?? '') ?: __('Not Found');
+            if ((int) $row['graph_source'] === GRAPH_SOURCE_DATA_QUERY) {
+                $srcLabel = __('Data Query');
+                $sourceName = (int) $row['snmp_query_graph_id'] > 0 ? $sourceName : __('Damaged Graph');
+            } elseif ((int) $row['graph_source'] === GRAPH_SOURCE_TEMPLATE) {
+                $srcLabel = __('Graph Template');
+            } else {
+                $srcLabel = __('Not Templated');
+                // A plugin that makes graphs of its own names them and their source.
+                $details = api_plugin_hook_function('customize_template_details', ['id' => $graphId, 'name' => __('Not Templated'), 'url' => '', 'source' => GRAPH_SOURCE_PLAIN]);
+                $sourceName = (string) ($details['name'] ?? '');
+                $row = api_plugin_hook_function('customize_graph', $row);
+            }
             $title = (string) ($row['title_cache'] ?? '');
             $records[] = [
-                'id' => (int) $row['local_graph_id'],
-                'title' => $title !== '' ? $title : sprintf('#%d', (int) $row['local_graph_id']),
+                'id' => $graphId,
+                'title' => $title !== '' ? $title : sprintf('#%d', $graphId),
                 'source_type' => $srcLabel,
-                'source_name' => (string) ($row['source_name'] ?? '') ?: __('Not Templated'),
+                'source_name' => $sourceName,
                 'size' => (int) ($row['height'] ?? 0) . 'x' . (int) ($row['width'] ?? 0),
             ];
         }
@@ -425,7 +443,8 @@ try {
     } elseif ($command['action'] === 'find') {
         $requestedHostId = (int) ($payload['host_id'] ?? 0);
         $untemplated = (bool) ($payload['untemplated'] ?? false);
-        $locked = (bool) ($payload['locked'] ?? false);
+        // Without a choice of the user, a graph with a template opens locked unless the installation unlocks graphs.
+        $locked = is_bool($payload['locked'] ?? null) ? $payload['locked'] : read_config_option('graphs_auto_unlock') !== 'on';
         $debug = (bool) ($payload['debug'] ?? false);
 
         $devices = graphWorkerAllowedDevices($db, false);
@@ -478,21 +497,9 @@ try {
                 'revision' => '',
             ];
         } else {
-            if (!graph_edit_graph_is_allowed($id)) {
-                $exists = db_fetch_cell_prepared('SELECT id FROM graph_local WHERE id = ?', [$id]);
-                if ($exists === false || $exists === null) {
-                    throw new GraphNotFound('Graph not found.');
-                }
-                throw new DataInputWorkerDenied('Access denied.');
-            }
+            graphWorkerRequireGraph($db, $id);
             $local = graphWorkerLocalRow($db, $id, false);
-            if ($local === null) {
-                throw new GraphNotFound('Graph not found.');
-            }
             $graphRow = graphWorkerGraphRow($db, $id, false);
-            if ($graphRow === []) {
-                throw new GraphNotFound('Graph not found.');
-            }
             $hostId = (int) ($local['host_id'] ?? 0);
             $templateId = (int) ($local['graph_template_id'] ?? 0);
             $templateSpec = (string) get_current_graph_template($id);
@@ -524,66 +531,36 @@ try {
 
             $inputFields = [];
             if ($templateId > 0) {
-                $taskChoices = null;
-                foreach (db_fetch_assoc_prepared('SELECT id, name, column_name FROM graph_template_input WHERE graph_template_id = ? ORDER BY name, id', [$templateId]) as $inp) {
+                $controls = \Kadupul\LegacyWorker\graph_parameter_fields($db, $struct_graph_item, 'graph_templates_item', ['task_item_id']);
+                foreach (db_fetch_assoc_prepared('SELECT id, name, column_name FROM graph_template_input WHERE graph_template_id = ? ORDER BY column_name, name, id', [$templateId]) as $inp) {
                     $col = graph_template_input_column($inp['column_name'] ?? null);
                     if ($col === null) {
                         continue;
                     }
                     $inpId = (int) $inp['id'];
-                    $currentVal = (string) db_fetch_cell_prepared(
+                    $current = db_fetch_row_prepared(
                         "SELECT gti.`$col` FROM graph_template_input_defs AS gtid INNER JOIN graph_templates_item AS gti ON gtid.graph_template_item_id = gti.local_graph_template_item_id WHERE gti.local_graph_id = ? AND gtid.graph_template_input_id = ? ORDER BY gti.sequence LIMIT 1",
                         [$id, $inpId],
                     );
-                    $kind = 'text';
+                    if ($current === []) {
+                        // The graph has no item that the input sets, so there is nothing to show or to save.
+                        continue;
+                    }
+                    $currentVal = (string) $current[$col];
                     $choices = [];
                     if ($col === 'task_item_id') {
                         $kind = 'choice';
-                        $taskChoices ??= graphWorkerTaskItemChoices($db, $hostId > 0 ? $hostId : -1, -1, (int) $currentVal);
-                        foreach ($taskChoices as $tc) {
+                        foreach (graphWorkerTaskItemChoices($db, $hostId > 0 ? $hostId : -1, -1, (int) $currentVal) as $tc) {
                             $choices[(string) $tc['id']] = $tc['label'];
                         }
-                        if (!isset($choices[$currentVal])) {
-                            $taskExtra = graphWorkerTaskItemChoices($db, -1, -1, (int) $currentVal);
-                            foreach ($taskExtra as $tc) {
-                                $choices[(string) $tc['id']] = $tc['label'];
-                            }
-                        }
-                    } elseif ($col === 'color_id') {
-                        $kind = 'choice';
-                        $choices['0'] = __('None');
-                        foreach (db_fetch_assoc("SELECT id, IF(name != '', CONCAT(name, ' (#', hex, ')'), CONCAT('#', hex)) AS label FROM colors ORDER BY name, hex") as $c) {
-                            $choices[(string) $c['id']] = (string) $c['label'];
-                        }
-                    } elseif ($col === 'consolidation_function_id') {
-                        $kind = 'choice';
-                        foreach ($consolidation_functions ?? [1 => 'AVERAGE', 2 => 'MIN', 3 => 'MAX', 4 => 'LAST'] as $ck => $cv) {
-                            $choices[(string) $ck] = (string) $cv;
-                        }
-                    } elseif ($col === 'cdef_id') {
-                        $kind = 'choice';
-                        $choices['0'] = __('None');
-                        foreach (db_fetch_assoc('SELECT id, name FROM cdef ORDER BY name') as $cd) {
-                            $choices[(string) $cd['id']] = (string) $cd['name'];
-                        }
-                    } elseif ($col === 'vdef_id') {
-                        $kind = 'choice';
-                        $choices['0'] = __('None');
-                        foreach (db_fetch_assoc('SELECT id, name FROM vdef ORDER BY name') as $vd) {
-                            $choices[(string) $vd['id']] = (string) $vd['name'];
-                        }
-                    } elseif ($col === 'gprint_id') {
-                        $kind = 'choice';
-                        foreach (db_fetch_assoc('SELECT id, name FROM graph_templates_gprint ORDER BY name') as $gp) {
-                            $choices[(string) $gp['id']] = (string) $gp['name'];
-                        }
-                    } elseif ($col === 'graph_type_id') {
-                        $kind = 'choice';
-                        foreach ($graph_item_types ?? [] as $gk => $gv) {
-                            $choices[(string) $gk] = (string) $gv;
-                        }
-                    } elseif (in_array($col, ['hard_return', 'shift'], true)) {
-                        $kind = 'checkbox';
+                    } else {
+                        ['method' => $method, 'none' => $none, 'options' => $offered] = $controls[$col];
+                        $kind = $method === 'checkbox' ? 'checkbox' : ($offered === null ? 'text' : 'choice');
+                        $choices = ($none === null ? [] : ['0' => $none]) + array_column($offered ?? [], 'label', 'value');
+                    }
+                    if ($kind === 'choice' && !isset($choices[$currentVal])) {
+                        // A stored value that is no longer offered stays selected until the user replaces it.
+                        $choices = [$currentVal => $currentVal === '' ? __('None') : '#' . $currentVal] + $choices;
                     }
 
                     $inputFields[] = [
@@ -638,18 +615,9 @@ try {
             $debugCommand = null;
             $debugOutput = null;
             if ($debug) {
-                $graphData = [
-                    'output_flag' => RRDTOOL_OUTPUT_STDERR,
-                    'print_source' => 1,
-                    'graph_start' => -86400,
-                    'graph_end' => '-' . (int) read_config_option('poller_interval'),
-                ];
-                $nullParam = [];
-                $cmdOut = @rrdtool_function_graph($id, 1, $graphData, '', $nullParam, $command['actor']);
-                $debugCommand = is_string($cmdOut) ? $cmdOut : '';
-                unset($graphData['print_source']);
-                $saysOut = @rrdtool_function_graph($id, 1, $graphData, '', $nullParam, $command['actor']);
-                $debugOutput = is_string($saysOut) ? $saysOut : '';
+                $window = ['graph_start' => -86400, 'graph_end' => '-' . (int) read_config_option('poller_interval')];
+                $debugCommand = \Kadupul\LegacyWorker\rrdtool_graph_text($id, $command['actor'], ['print_source' => 1] + $window);
+                $debugOutput = \Kadupul\LegacyWorker\rrdtool_graph_text($id, $command['actor'], ['get_error' => 1] + $window);
             }
 
             $revision = graphWorkerRevision($db, $id, false);
@@ -725,7 +693,7 @@ try {
                 throw new GraphRejected('Enter a Graph title.', 'g_title');
             }
             foreach (['height', 'width', 'base_value'] as $posField) {
-                if (preg_match('/\A[1-9][0-9]{0,5}\z/', (string) ($merged[$posField] ?? '')) !== 1) {
+                if (preg_match('/\A[1-9][0-9]{0,6}\z/', (string) ($merged[$posField] ?? '')) !== 1) {
                     throw new GraphRejected('Enter a positive integer.', 'g_' . $posField);
                 }
             }
@@ -783,6 +751,9 @@ try {
                     'host_id' => $targetHostId,
                     'graph_template_id' => 0,
                 ], 'graph_local');
+                if ($newGraphId < 1) {
+                    throw new RuntimeException('Graph save was not confirmed.');
+                }
                 sql_save([
                     'id' => 0,
                     'local_graph_template_graph_id' => 0,
@@ -796,18 +767,9 @@ try {
                 $result = ['id' => $newGraphId, 'changed' => true, 'untemplated_step' => false, 'host_id' => $targetHostId];
             }
         } else {
-            if (!graph_edit_graph_is_allowed($id)) {
-                $exists = db_fetch_cell_prepared('SELECT id FROM graph_local WHERE id = ?', [$id]);
-                if ($exists === false || $exists === null) {
-                    throw new GraphNotFound('Graph not found.');
-                }
-                throw new DataInputWorkerDenied('Access denied.');
-            }
+            graphWorkerRequireGraph($db, $id);
             $local = graphWorkerLocalRow($db, $id, true);
             $graphRow = graphWorkerGraphRow($db, $id, true);
-            if ($local === null || $graphRow === []) {
-                throw new GraphNotFound('Graph not found.');
-            }
             $beforeRev = graphWorkerRevision($db, $id, true);
             if (!hash_equals($beforeRev, $expectedRevision)) {
                 throw new GraphConflict('Graph changed.');
@@ -815,6 +777,7 @@ try {
 
             $prevHostId = (int) ($local['host_id'] ?? 0);
             $prevTemplateId = (int) ($local['graph_template_id'] ?? 0);
+            $prevTemplateSpec = (string) get_current_graph_template($id);
             $deviceChanged = $prevHostId !== $targetHostId;
             if ($deviceChanged && api_graph_device_change_scope($id, $targetHostId) === false) {
                 throw new DataInputWorkerDenied('Access denied.');
@@ -866,8 +829,11 @@ try {
             if ($deviceChanged && api_graph_change_device($id, $targetHostId) === false) {
                 throw new DataInputWorkerDenied('Access denied.');
             }
-            if ($targetTemplateId > 0 && $targetTemplateId !== $prevTemplateId) {
-                change_graph_template($id, $templateSpec, true);
+            // Graph types of a data query can share a template, so the whole choice is compared, not the template alone.
+            if ($targetTemplateId > 0 && $templateSpec !== $prevTemplateSpec) {
+                if (change_graph_template($id, $templateSpec, true) === false) {
+                    throw new GraphRejected('Select a valid Graph Template.', 'template_spec');
+                }
                 $dqId = (int) db_fetch_cell_prepared('SELECT snmp_query_id FROM graph_local WHERE id = ?', [$id]);
                 if ($dqId > 0) {
                     update_graph_data_query_cache($id);
@@ -890,17 +856,8 @@ try {
         $hostFilter = (int) ($payload['host_filter'] ?? -1);
         $dtFilter = (int) ($payload['data_template_filter'] ?? -1);
 
-        if (!graph_edit_graph_is_allowed($id)) {
-            $exists = db_fetch_cell_prepared('SELECT id FROM graph_local WHERE id = ?', [$id]);
-            if ($exists === false || $exists === null) {
-                throw new GraphNotFound('Graph not found.');
-            }
-            throw new DataInputWorkerDenied('Access denied.');
-        }
+        graphWorkerRequireGraph($db, $id);
         $local = graphWorkerLocalRow($db, $id, false);
-        if ($local === null) {
-            throw new GraphNotFound('Graph not found.');
-        }
         $itemRow = [];
         if ($itemId > 0) {
             $fetchedItem = db_fetch_row_prepared('SELECT * FROM graph_templates_item WHERE id = ? AND local_graph_id = ?', [$itemId, $id]);
@@ -931,10 +888,7 @@ try {
         foreach ($graph_item_types ?? [] as $gk => $gv) {
             $types[(int) $gk] = (string) $gv;
         }
-        $colors = [0 => __('None')];
-        foreach (db_fetch_assoc("SELECT id, IF(name != '', CONCAT(name, ' (#', hex, ')'), CONCAT('#', hex)) AS label FROM colors ORDER BY name, hex") as $c) {
-            $colors[(int) $c['id']] = (string) $c['label'];
-        }
+        $colors = [0 => __('None')] + array_column(\Kadupul\LegacyWorker\color_choices($db), 'label', 'value');
         $cfs = [];
         foreach ($consolidation_functions ?? [1 => 'AVERAGE', 2 => 'MIN', 3 => 'MAX', 4 => 'LAST'] as $ck => $cv) {
             $cfs[(int) $ck] = (string) $cv;
@@ -978,17 +932,7 @@ try {
         $itemData = is_array($payload['item'] ?? null) ? $payload['item'] : [];
         $expectedRevision = is_string($payload['revision'] ?? null) ? $payload['revision'] : '';
 
-        if (!graph_edit_graph_is_allowed($id)) {
-            $exists = db_fetch_cell_prepared('SELECT id FROM graph_local WHERE id = ?', [$id]);
-            if ($exists === false || $exists === null) {
-                throw new GraphNotFound('Graph not found.');
-            }
-            throw new DataInputWorkerDenied('Access denied.');
-        }
-        $local = graphWorkerLocalRow($db, $id, true);
-        if ($local === null) {
-            throw new GraphNotFound('Graph not found.');
-        }
+        graphWorkerRequireGraph($db, $id);
         if (!hash_equals(graphWorkerRevision($db, $id, true), $expectedRevision)) {
             throw new GraphConflict('Graph changed.');
         }
@@ -1044,9 +988,7 @@ try {
         if (!in_array($direction, ['up', 'down'], true)) {
             throw new GraphRejected('Invalid move direction.');
         }
-        if (!graph_edit_graph_is_allowed($id)) {
-            throw new DataInputWorkerDenied('Access denied.');
-        }
+        graphWorkerRequireGraph($db, $id);
         if (!hash_equals(graphWorkerRevision($db, $id, true), $expectedRevision)) {
             throw new GraphConflict('Graph changed.');
         }
@@ -1062,9 +1004,7 @@ try {
     } elseif ($command['action'] === 'remove_item') {
         $itemId = (int) ($payload['item_id'] ?? 0);
         $expectedRevision = is_string($payload['revision'] ?? null) ? $payload['revision'] : '';
-        if (!graph_edit_graph_is_allowed($id)) {
-            throw new DataInputWorkerDenied('Access denied.');
-        }
+        graphWorkerRequireGraph($db, $id);
         if (!hash_equals(graphWorkerRevision($db, $id, true), $expectedRevision)) {
             throw new GraphConflict('Graph changed.');
         }
@@ -1160,6 +1100,7 @@ try {
 
         $aggTemplates = [];
         $defaultTitleFormat = '';
+        $aggregate = [];
         if ($operation === 'create-aggregate' || $operation === 'create-aggregate-from-template') {
             $dsOut = [];
             $gtOut = '';
@@ -1174,12 +1115,18 @@ try {
                 if ($aggTemplates === []) {
                     throw new GraphRejected('No Aggregate Templates exist for the selected Graph Template.');
                 }
+            } else {
+                $aggregate = [
+                    'choices' => ['graph_type' => $agg_graph_types, 'total' => $agg_totals, 'total_type' => $agg_totals_type, 'order_type' => $agg_order_types],
+                    'defaults' => ['graph_type' => GRAPH_ITEM_TYPE_STACK, 'total' => AGGREGATE_TOTAL_NONE, 'total_type' => AGGREGATE_TOTAL_TYPE_SIMILAR, 'order_type' => AGGREGATE_ORDER_NONE],
+                ];
             }
         }
 
         $reports = [];
         $timespans = [];
         $alignments = [];
+        $defaultTimespan = 0;
         if ($operation === 'place-on-report') {
             foreach (db_fetch_assoc_prepared('SELECT id, name FROM reports WHERE user_id = ? ORDER BY name', [$command['actor']]) as $rep) {
                 $reports[(int) $rep['id']] = (string) $rep['name'];
@@ -1187,12 +1134,9 @@ try {
             if ($reports === []) {
                 throw new GraphRejected('Create a Report before adding Graphs to a Report.');
             }
-            foreach ($graph_timespans ?? [7 => 'Last Day'] as $tk => $tv) {
-                $timespans[(int) $tk] = (string) $tv;
-            }
-            foreach ($alignment ?? [1 => 'Left', 2 => 'Center', 3 => 'Right'] as $ak => $av) {
-                $alignments[(int) $ak] = (string) $av;
-            }
+            $timespans = $graph_timespans;
+            $alignments = $alignment;
+            $defaultTimespan = (int) read_user_setting('default_timespan');
         }
 
         $trees = [];
@@ -1225,8 +1169,10 @@ try {
             'devices' => $devices,
             'aggregate_templates' => $aggTemplates,
             'default_title_format' => $defaultTitleFormat,
+            'aggregate' => $aggregate,
             'reports' => $reports,
             'timespans' => $timespans,
+            'default_timespan' => $defaultTimespan,
             'alignments' => $alignments,
             'trees' => $trees,
             'branches' => $branches,
@@ -1242,13 +1188,7 @@ try {
         $ids = array_map('intval', array_keys($revisions));
         foreach ($revisions as $rawId => $expectedRev) {
             $gid = (int) $rawId;
-            if (!graph_edit_graph_is_allowed($gid)) {
-                $exists = db_fetch_cell_prepared('SELECT id FROM graph_local WHERE id = ?', [$gid]);
-                if ($exists === false || $exists === null) {
-                    throw new GraphNotFound('One or more selected Graphs no longer exist.');
-                }
-                throw new DataInputWorkerDenied('Access denied.');
-            }
+            graphWorkerRequireGraph($db, $gid, 'One or more selected Graphs no longer exist.');
             if (!is_string($expectedRev) || !hash_equals(graphWorkerRevision($db, $gid, true), $expectedRev)) {
                 throw new GraphConflict('One or more selected Graphs changed.');
             }
@@ -1267,6 +1207,8 @@ try {
                 });
             } catch (GraphDataRemovalAccessDenied) {
                 throw new DataInputWorkerDenied('Access denied.');
+            } catch (GraphDataRemovalBatchTooLarge) {
+                throw new GraphRejected('Select up to %count% rows at a time.', null, ['%count%' => GraphEdit::MAX_BATCH]);
             }
             $status = 'ok';
             $result = ['applied' => count($ids)];
@@ -1276,7 +1218,9 @@ try {
                 throw new GraphRejected('Select a valid Graph Template.', 'template_spec');
             }
             foreach ($ids as $gid) {
-                change_graph_template($gid, $spec, true);
+                if (change_graph_template($gid, $spec, true) === false) {
+                    throw new GraphRejected('Select a valid Graph Template.', 'template_spec');
+                }
             }
             $db->commit();
             $status = 'ok';
@@ -1317,7 +1261,9 @@ try {
             }
             foreach ($ids as $gid) {
                 if ($operation === 'duplicate') {
-                    api_duplicate_graph($gid, 0, $titleFormat);
+                    if ((int) api_duplicate_graph($gid, 0, $titleFormat) < 1) {
+                        throw new RuntimeException('Graph duplication was not confirmed.');
+                    }
                 } else {
                     graph_to_graph_template($gid, $titleFormat);
                 }
@@ -1327,7 +1273,9 @@ try {
             $result = ['applied' => count($ids)];
         } elseif ($operation === 'apply-automation') {
             foreach ($ids as $gid) {
-                automation_execute_graph_create_tree($gid);
+                if (!automation_execute_graph_create_tree($gid)) {
+                    throw new RuntimeException('Automation was not confirmed.');
+                }
             }
             $db->commit();
             $status = 'ok';
@@ -1410,10 +1358,9 @@ try {
                 $_POST['aggregate_total_type'] = (string) ((int) ($options['aggregate_total_type'] ?? 1));
                 $_POST['aggregate_total_prefix'] = (string) ($options['aggregate_total_prefix'] ?? 'Total');
                 $_POST['aggregate_order_type'] = (string) ((int) ($options['aggregate_order_type'] ?? 1));
-                foreach (db_fetch_assoc_prepared('SELECT id FROM graph_templates_item WHERE local_graph_id = 0 AND graph_template_id = ? ORDER BY sequence', [(int) $gtOut]) as $idx => $tmplItem) {
-                    $num = $idx + 1;
-                    $_POST['agg_color_' . $num] = '0';
-                    $_POST['agg_total_' . $num] = 'on';
+                foreach (db_fetch_assoc_prepared('SELECT id FROM graph_templates_item WHERE local_graph_id = 0 AND graph_template_id = ? ORDER BY sequence', [(int) $gtOut]) as $tmplItem) {
+                    $_POST['agg_color_' . $tmplItem['id']] = '0';
+                    $_POST['agg_total_' . $tmplItem['id']] = 'on';
                 }
             }
             $_REQUEST = $_POST;

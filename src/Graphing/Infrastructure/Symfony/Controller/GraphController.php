@@ -99,16 +99,18 @@ final readonly class GraphController
         $query = $request->query->all();
         $hostId = ListQuery::optionalId($query['host_id'] ?? '0', GraphEdit::ID_MAX);
         $untemplatedRaw = $query['untemplated'] ?? $query['new'] ?? '0';
-        $lockedRaw = $query['locked'] ?? '0';
+        $lockedRaw = $query['locked'] ?? null;
         $debugRaw = $query['debug'] ?? '0';
         if ($hostId === null
             || !in_array($untemplatedRaw, ['0', '1', 0, 1], true)
-            || !in_array($lockedRaw, ['0', '1', 0, 1], true)
+            || !in_array($lockedRaw, [null, '0', '1', 0, 1], true)
             || !in_array($debugRaw, ['0', '1', 0, 1], true)) {
             return $page->text('Invalid Graph request.', 400);
         }
         $untemplated = (string) $untemplatedRaw === '1';
-        $locked = $id > 0 && (string) $lockedRaw === '1';
+        $locked = $id === 0 || $lockedRaw === null ? null : (string) $lockedRaw === '1';
+        // An unlocked graph stays unlocked while its page is used and saved.
+        $lock = $locked === null ? [] : ['locked' => $locked ? '1' : '0'];
         $debug = $id > 0 && (string) $debugRaw === '1';
 
         $state = $page->read(
@@ -126,14 +128,14 @@ final readonly class GraphController
 
         $actionParams = $id === 0
             ? array_filter(['host_id' => $hostId > 0 ? $hostId : null, 'untemplated' => $untemplated ? '1' : null], static fn(mixed $v): bool => $v !== null)
-            : ['id' => $id];
+            : ['id' => $id] + $lock;
 
         $form = $forms->create(GraphEditType::class, $state->formData(), [
             'state' => $state,
             'action' => $urls->generate($id === 0 ? 'graph_create' : 'graph_edit', $actionParams),
             'csrf_token_id' => $id === 0 ? 'graph_create' : 'graph_edit',
         ]);
-        $save = new RecordSave($page, $urls, 'graph_create', 'graph_edit', 'Invalid Graph request.');
+        $save = new RecordSave($page, $urls, 'graph_create', 'graph_edit', 'Invalid Graph request.', $lock);
         $status = $page->edit($request, $form, fn(): Response|int => $save->apply(
             $form,
             $id,
@@ -147,6 +149,7 @@ final readonly class GraphController
 
         return $page->html($request, fn(): string => $twig->render('graphing/graph_edit.html.twig', [
             'state' => $state,
+            'lock' => $lock,
             'debug' => $debug,
             'form' => $form->createView(),
             'saved' => in_array($savedFlag, ['1', 'unchanged', 'item'], true) ? $savedFlag : null,
@@ -180,7 +183,7 @@ final readonly class GraphController
             return $page->text('Invalid Graph request.', 422);
         }
 
-        return $page->redirect($urls->generate('graph_edit', array_filter(['id' => $id, 'locked' => $locked === '1' ? '1' : null], static fn(mixed $v): bool => $v !== null)));
+        return $page->redirect($urls->generate('graph_edit', ['id' => $id, 'locked' => $locked]));
     }
 
     private function page(TranslatorInterface $translator): ConsolePage

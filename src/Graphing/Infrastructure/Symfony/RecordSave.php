@@ -19,12 +19,14 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  */
 final readonly class RecordSave
 {
+    /** @param array<string, string> $editQuery what the editor's address keeps after a save */
     public function __construct(
         private ConsolePage $page,
         private UrlGeneratorInterface $urls,
         private string $createRoute,
         private string $editRoute,
         private string $invalid,
+        private array $editQuery = [],
     ) {}
 
     /**
@@ -48,6 +50,6 @@ final readonly class RecordSave
             return $this->page->redirect($this->urls->generate($this->createRoute, $next + ['untemplated' => '1']));
         }
 
-        return $this->page->redirect($this->urls->generate($this->editRoute, ['id' => $saved['id'], 'saved' => $saved['changed'] ? '1' : 'unchanged']));
+        return $this->page->redirect($this->urls->generate($this->editRoute, ['id' => $saved['id'], 'saved' => $saved['changed'] ? '1' : 'unchanged'] + $this->editQuery));
     }
 }

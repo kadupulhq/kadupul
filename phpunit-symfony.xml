@@ -69,6 +69,7 @@
             <file>install/upgrades/1_2_42.php</file>
             <file>install/upgrades/1_2_43.php</file>
             <file>install/upgrades/1_2_44.php</file>
+            <file>install/id_columns.php</file>
             <file>scripts/script_command.php</file>
             <file>scripts/ping.php</file>
             <file>scripts/unix_processes.php</file>

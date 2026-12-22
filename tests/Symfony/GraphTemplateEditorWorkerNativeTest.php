@@ -14,10 +14,10 @@ require_once __DIR__ . '/NativeWorkerCandidate.php';
 use Kadupul\Graphing\Domain\GraphParameterField;
 use Kadupul\Graphing\Domain\GraphTemplateEdit;
 use Kadupul\Graphing\Domain\GraphTemplateEditorState;
+use Kadupul\Graphing\Domain\GraphTemplateItemEdit;
 use Kadupul\Graphing\Domain\GraphTemplateSelection;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Process\Process;
 use Symfony\Component\Yaml\Yaml;
 
 /**
@@ -560,6 +560,195 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame($this->seeded, $this->state());
     }
 
+    /** The template data sources an item can name: two of data template 1, "Interface", and one of data template 2, "Collisions". */
+    private function seedDataSources(): void
+    {
+        $this->db->exec("INSERT INTO data_template (id, hash, name) VALUES (2, '89898989898989898989898989898989', 'Collisions');
+            INSERT INTO data_template_rrd (id, hash, local_data_id, local_data_template_rrd_id, data_template_id, data_source_name) VALUES
+                (401, '', 0, 0, 1, 'traffic_in'), (402, '', 0, 0, 1, 'traffic_out'), (403, '', 0, 0, 2, 'collisions')");
+        $this->seeded = $this->state();
+    }
+
+    /** @return array<string, mixed> what an open item form shows */
+    private function itemForm(int $item, ?int $filter = null, int $template = 1): array
+    {
+        [$status, $answer] = $this->worker(9, 'item_find', ['item' => $item] + ($filter === null ? [] : ['data_template_id' => $filter]), '1', $template);
+        self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
+
+        return $answer['result'];
+    }
+
+    /**
+     * Saves an item with the values that the page sends, the given ones replaced.
+     *
+     * @param array<string, mixed> $values
+     * @return array{int, array<string, mixed>}
+     */
+    private function saveItem(int $item, array $values, ?string $revision = null, int $template = 1): array
+    {
+        $settings = GraphTemplateItemEdit::fromArray($values + ['graph_type_id' => 4, 'gprint_id' => 2])->toArray();
+
+        return $this->worker(9, 'item_save', ['item' => $item, 'settings' => $settings, 'revision' => $revision ?? $this->itemsRevision($template)], '1', $template);
+    }
+
+    /** @return list<string> "input:item" for every input of template 1 that chooses a data source */
+    private function dataSourceInputs(): array
+    {
+        return $this->db->query("SELECT CONCAT(gti.name, ':', gtid.graph_template_item_id) FROM graph_template_input AS gti
+            INNER JOIN graph_template_input_defs AS gtid ON gtid.graph_template_input_id = gti.id
+            WHERE gti.graph_template_id = 1 AND gti.column_name = 'task_item_id' ORDER BY gti.id, gtid.graph_template_item_id")->fetchAll(\PDO::FETCH_COLUMN);
+    }
+
+    public function testTheItemFormOffersTheChoicesOfTheOldPage(): void
+    {
+        $this->seedDataSources();
+        // A new item of a template whose items name no data source starts with None and lists every one.
+        $new = $this->itemForm(0);
+        self::assertSame([['id' => 1, 'name' => 'Traffic'], null, 0, 0], [$new['template'], $new['item'], $new['data_template_id'], $new['default_task_item_id']]);
+        self::assertSame($this->itemsRevision(1), $new['items_revision']);
+        $every = ['0' => 'None', '403' => 'Collisions -  (collisions)', '401' => 'Interface -  (traffic_in)', '402' => 'Interface -  (traffic_out)'];
+        self::assertSame($every, $new['choices']['data_sources']);
+        self::assertSame(['0' => 'Any', '2' => 'Collisions', '1' => 'Interface'], $new['choices']['data_templates']);
+        self::assertSame(['LINE1', 'AREA', 'LEGEND'], [$new['choices']['graph_types'][4], $new['choices']['graph_types'][7], $new['choices']['graph_types'][10]]);
+        self::assertSame('AVERAGE', $new['choices']['consolidation_functions'][1]);
+        self::assertSame(['None', 'Black (000000)', 'FAFD9E'], [$new['choices']['colors'][0], $new['choices']['colors'][1], $new['choices']['colors'][4]]);
+        self::assertSame(['None', 'Turn Bytes into Bits'], [$new['choices']['cdefs'][0], $new['choices']['cdefs'][2]]);
+        self::assertSame('None', $new['choices']['vdefs'][0]);
+        self::assertSame('100%', $new['choices']['alphas']['FF']);
+        self::assertArrayNotHasKey('0', $new['choices']['gprints']);
+        self::assertContains('Normal', $new['choices']['gprints']);
+        self::assertSame(['', 'left'], array_slice(array_keys($new['choices']['textaligns']), 0, 2));
+
+        // The stored item, with its data source filtered to the data template that the item uses.
+        $this->db->exec("UPDATE graph_templates_item SET task_item_id = 402, alpha = '7f', shift = 'on', value = '-3600', hard_return = 'on', dashes = '2,1', dash_offset = '3', line_width = 2.5, graph_type_id = 20, cdef_id = 2, gprint_id = 3 WHERE id = 9");
+        $stored = $this->itemForm(9);
+        self::assertSame(['id' => 9, 'graph_type_id' => 20, 'task_item_id' => 402, 'color_id' => 2, 'alpha' => '7F', 'consolidation_function_id' => 1, 'cdef_id' => 2, 'vdef_id' => 0,
+            'shift' => true, 'value' => '-3600', 'gprint_id' => 3, 'textalign' => '', 'text_format' => 'Out', 'hard_return' => true, 'line_width' => '2.50', 'dashes' => '2,1', 'dash_offset' => '3', 'sequence' => 2], $stored['item']);
+        self::assertSame([1, ['0', '401', '402']], [$stored['data_template_id'], array_map(strval(...), array_keys($stored['choices']['data_sources']))]);
+        // A new item starts with the data source chosen last, and an item without one lists them all.
+        $next = $this->itemForm(0);
+        self::assertSame([1, 402], [$next['data_template_id'], $next['default_task_item_id']]);
+        self::assertSame([0, 0, $every], [$this->itemForm(5)['data_template_id'], $this->itemForm(5)['item']['task_item_id'], $this->itemForm(5)['choices']['data_sources']]);
+        // A chosen filter keeps the item's own data source in the list; a data template that is gone filters nothing.
+        self::assertSame([2, ['0', '403', '402']], [$this->itemForm(9, 2)['data_template_id'], array_map(strval(...), array_keys($this->itemForm(9, 2)['choices']['data_sources']))]);
+        self::assertSame([0, $every], [$this->itemForm(9, 999)['data_template_id'], $this->itemForm(9, 999)['choices']['data_sources']]);
+
+        foreach (['a missing template' => [99, ['item' => 0], 'not_found'], 'a missing item' => [1, ['item' => 999], 'not_found'], 'an item of another template' => [1, ['item' => 7], 'not_found'],
+            "a graph's own item" => [1, ['item' => 11], 'not_found'], 'no item' => [1, [], 'invalid'], 'a malformed filter' => [1, ['item' => 5, 'data_template_id' => '1'], 'invalid']] as $case => [$template, $payload, $status]) {
+            self::assertSame([1, $status], $this->outcome($this->worker(9, 'item_find', $payload, '1', $template)), $case);
+        }
+    }
+
+    public function testANewItemIsAddedToTheTemplateItsGraphsAndTheInputOfItsDataSource(): void
+    {
+        $this->seedDataSources();
+        [$status, $answer] = $this->saveItem(0, ['task_item_id' => 401, 'color_id' => 9, 'alpha' => '', 'text_format' => 'New', 'line_width' => '9', 'hard_return' => true]);
+        self::assertSame([0, ['item' => 32]], [$status, $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
+        $tables = $this->state();
+        $item = $this->row($tables, 'graph_templates_item', '32');
+        self::assertMatchesRegularExpression('/\A[0-9a-f]{32}\z/', $item['hash']);
+        self::assertSame(['0', '1', '0', '401', '9', 'FF', '4', '1.00', '2', 'New', 'on', '3'], [$item['local_graph_id'], $item['graph_template_id'], $item['local_graph_template_item_id'], $item['task_item_id'], $item['color_id'],
+            $item['alpha'], $item['graph_type_id'], $item['line_width'], $item['gprint_id'], $item['text_format'], $item['hard_return'], $item['sequence']]);
+        // Each graph of the template receives the item, drawn from its own data source of the same name.
+        $copies = array_values(array_filter($tables['graph_templates_item'], static fn(array $row): bool => $row['local_graph_template_item_id'] === '32'));
+        self::assertSame([['10', '101', 'New', '3'], ['11', '201', 'New', '3']], array_map(static fn(array $row): array => [$row['local_graph_id'], $row['task_item_id'], $row['text_format'], $row['sequence']], $copies));
+        // The data source had no input, so one is made for it; a second item with the same data source joins it.
+        self::assertSame(['Data Source [traffic_in]:32'], $this->dataSourceInputs());
+        self::assertSame(['1', '2'], array_column($this->seeded['graph_template_input'], 'id'));
+        [$status, $answer] = $this->saveItem(0, ['graph_type_id' => 9, 'task_item_id' => 401, 'text_format' => 'Last']);
+        self::assertSame(0, $status, json_encode($answer, JSON_THROW_ON_ERROR));
+        $second = $answer['result']['item'];
+        self::assertSame(['Data Source [traffic_in]:32', 'Data Source [traffic_in]:' . $second], $this->dataSourceInputs());
+        self::assertSame(['0.00', '4'], [$this->row($this->state(), 'graph_templates_item', (string) $second)['line_width'], $this->row($this->state(), 'graph_templates_item', (string) $second)['sequence']]);
+        // Nothing of another template or graph is touched.
+        self::assertSame($this->row($this->seeded, 'graph_templates_item', '31'), $this->row($this->state(), 'graph_templates_item', '31'));
+    }
+
+    public function testALegendIsSavedAsOneItemForEachOfItsLines(): void
+    {
+        $this->seedDataSources();
+        [$status, $answer] = $this->saveItem(9, ['graph_type_id' => 10, 'task_item_id' => 402, 'color_id' => 9, 'text_format' => 'ignored']);
+        self::assertSame([0, ['item' => 9]], [$status, $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
+        $lines = array_values(array_filter($this->state()['graph_templates_item'], static fn(array $row): bool => $row['graph_template_id'] === '1' && $row['local_graph_id'] === '0' && $row['id'] !== '5'));
+        self::assertSame([['9', '4', 'Cur:', '', '2'], ['1', 'Avg:', '', '3'], ['3', 'Max:', 'on', '4']], [
+            ['9', $lines[0]['consolidation_function_id'], $lines[0]['text_format'], $lines[0]['hard_return'], $lines[0]['sequence']],
+            ...array_map(static fn(array $row): array => [$row['consolidation_function_id'], $row['text_format'], $row['hard_return'], $row['sequence']], array_slice($lines, 1)),
+        ]);
+        self::assertSame([['9', '0', '402'], ['9', '0', '402'], ['9', '0', '402']], array_map(static fn(array $row): array => [$row['graph_type_id'], $row['color_id'], $row['task_item_id']], $lines));
+        self::assertSame(array_map(static fn(array $row): string => 'Data Source [traffic_out]:' . $row['id'], $lines), $this->dataSourceInputs());
+    }
+
+    public function testAnEditedItemReachesItsGraphsAndMovesBetweenTheInputsOfTheDataSources(): void
+    {
+        $this->seedDataSources();
+        // The data source of item 5 is chosen, then kept, then replaced by that of item 9, then removed.
+        self::assertSame(0, $this->saveItem(9, ['task_item_id' => 402])[0]);
+        self::assertSame(0, $this->saveItem(5, ['task_item_id' => 401])[0]);
+        self::assertSame(['Data Source [traffic_out]:9', 'Data Source [traffic_in]:5'], $this->dataSourceInputs());
+
+        [$status, $answer] = $this->saveItem(5, ['graph_type_id' => 20, 'task_item_id' => 401, 'color_id' => 9, 'alpha' => '7f', 'line_width' => '2,5', 'cdef_id' => 2, 'text_format' => 'Both', 'textalign' => 'left', 'value' => 'x', 'dashes' => '4', 'dash_offset' => '1']);
+        self::assertSame([0, ['item' => 5]], [$status, $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
+        $tables = $this->state();
+        foreach (['5' => '401', '11' => '101', '21' => '201'] as $id => $dataSource) {
+            $row = $this->row($tables, 'graph_templates_item', (string) $id);
+            self::assertSame([$dataSource, '20', '9', '7F', '2.50', '2', 'Both', 'left', 'x', '4', '1', '1'], [$row['task_item_id'], $row['graph_type_id'], $row['color_id'], $row['alpha'], $row['line_width'], $row['cdef_id'],
+                $row['text_format'], $row['textalign'], $row['value'], $row['dashes'], $row['dash_offset'], $row['sequence']], 'item ' . $id);
+        }
+
+        self::assertSame(0, $this->saveItem(5, ['task_item_id' => 402])[0]);
+        self::assertSame(['Data Source [traffic_out]:5', 'Data Source [traffic_out]:9'], $this->dataSourceInputs());
+        // The graph's copy follows the other items of the input that the item joined.
+        self::assertSame(['102', '202'], [$this->row($this->state(), 'graph_templates_item', '11')['task_item_id'], $this->row($this->state(), 'graph_templates_item', '21')['task_item_id']]);
+
+        $this->db->exec('INSERT INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES (1, 5)');
+        self::assertSame(0, $this->saveItem(5, ['task_item_id' => 0])[0]);
+        self::assertSame(['Data Source [traffic_out]:9'], $this->dataSourceInputs());
+        self::assertSame('0', $this->row($this->state(), 'graph_templates_item', '5')['task_item_id']);
+        // An input that does not choose the data source keeps the item.
+        self::assertSame(1, (int) $this->db->query('SELECT COUNT(*) FROM graph_template_input_defs WHERE graph_template_input_id = 1 AND graph_template_item_id = 5')->fetchColumn());
+    }
+
+    /** @return iterable<string, array{int, string}> the item saved as a legend and what goes wrong in the database */
+    public static function brokenLegends(): iterable
+    {
+        // The first line is stored, the second is refused.
+        $refused = "CREATE TRIGGER refuse_line BEFORE INSERT ON graph_templates_item FOR EACH ROW BEGIN IF NEW.consolidation_function_id = 1 AND NEW.text_format = 'Avg:' THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'; END IF; END";
+        // A table that lost its AUTO_INCREMENT stores a new row as 0 without an error, and the next one over it.
+        $items = 'ALTER TABLE graph_templates_item MODIFY id INT UNSIGNED NOT NULL';
+        $inputs = 'ALTER TABLE graph_template_input MODIFY id MEDIUMINT UNSIGNED NOT NULL';
+        yield 'a refused line of a new legend' => [0, $refused];
+        yield 'a refused line of an existing item' => [9, $refused];
+        yield 'a new legend without ids' => [0, $items];
+        yield 'later lines without ids' => [9, $items];
+        yield 'an input without an id' => [9, $inputs];
+    }
+
+    #[DataProvider('brokenLegends')]
+    public function testALegendIsSavedWithAllItsLinesOrNotAtAll(int $item, string $failure): void
+    {
+        $this->seedDataSources();
+        $this->db->exec($failure);
+        self::assertSame([1, 'failed'], $this->outcome($this->saveItem($item, ['graph_type_id' => 10, 'task_item_id' => 402])));
+        self::assertSame($this->seeded, $this->state());
+    }
+
+    public function testARefusedItemWritesNothing(): void
+    {
+        $this->seedDataSources();
+        foreach (['graph_type_id' => 99, 'alpha' => '01', 'consolidation_function_id' => 200, 'textalign' => 'middle', 'task_item_id' => 101, 'color_id' => 9999, 'cdef_id' => 9999, 'vdef_id' => 9999, 'gprint_id' => 9999] as $field => $value) {
+            [$status, $answer] = $this->saveItem(5, [$field => $value]);
+            self::assertSame([1, 'invalid', $field], [$status, $answer['status'], $answer['result']['field'] ?? null], $field);
+        }
+        self::assertSame([1, 'invalid'], $this->outcome($this->worker(9, 'item_save', ['item' => 5, 'settings' => 'text', 'revision' => $this->itemsRevision(1)], '1', 1)), 'malformed');
+        self::assertSame([1, 'conflict'], $this->outcome($this->saveItem(5, [], str_repeat('0', 64))), 'stale');
+        self::assertSame([1, 'not_found'], $this->outcome($this->saveItem(7, [])), 'an item of another template');
+        self::assertSame([1, 'not_found'], $this->outcome($this->saveItem(0, [], str_repeat('0', 64), 99)), 'a missing template');
+        // A trigger that stores the item elsewhere stands for a write that the database did not keep.
+        $this->db->exec('CREATE TRIGGER astray BEFORE INSERT ON graph_templates_item FOR EACH ROW SET NEW.graph_template_id = 3');
+        self::assertSame([1, 'failed'], $this->outcome($this->saveItem(0, [])), 'unconfirmed');
+        self::assertSame($this->seeded, $this->state());
+    }
+
     /** Detaches the graphs of templates, with the statements the old Delete ran, so that the templates are unused when the selection is built. */
     private function detachGraphsOf(string $ids): void
     {
@@ -864,8 +1053,7 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         $nonce = str_repeat('a', 32);
         foreach (['not json', '[]', '{"actor":1,"action":"select","id":0,"nonce":"x","payload":[]}', '{"actor":1,"action":"frobnicate","id":0,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"find","id":16777216,"nonce":"' . $nonce . '","payload":[]}',
             '{"actor":1,"action":"select","id":5,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"delete","id":1,"nonce":"' . $nonce . '","payload":[]}', '{"actor":1,"action":"select","id":0,"nonce":"' . $nonce . '","payload":[],"extra":1}', str_repeat('x', 70000)] as $input) {
-            $process = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'log_errors=1', self::$candidate . '/bin/legacy-graph-template-editor.php'], self::$candidate, ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema], $input, 120);
-            $process->run();
+            $process = (new ApplicationWorker(self::$candidate, 'bin/legacy-graph-template-editor.php'))->run($input, ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema]);
             self::assertSame(1, $process->getExitCode(), $input);
             self::assertSame(1, preg_match('/^KADUPUL_GRAPH_TEMPLATE_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
             self::assertSame('invalid', json_decode($match[1], true)['status'], $input);

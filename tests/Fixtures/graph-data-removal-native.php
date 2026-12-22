@@ -415,7 +415,6 @@ function escape_page_action(...$args)
 {
     return '';
 }
-function add_tree_names_to_actions_array() {}
 function form_hidden_box(...$args) {}
 function form_save_button(...$args) {}
 function form_end() {}

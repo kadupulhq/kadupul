@@ -7,12 +7,13 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__, 3) . '/Helpers/PhpSource.php';
 
+// The revocation bin/legacy-account-profile.php runs for Logout Everywhere, with the session
+// binding of lib/auth.php. LegacyAccountProfileGatewayTest covers the browser's own session.
+
 function logout_everywhere_probe(string $scenario): array
 {
     $root = dirname(__DIR__, 4);
-    $program = 'require ' . var_export($root . '/lib/auth.php', true) . ';'
-        . test_php_function_source(file_get_contents($root . '/lib/auth_profile.php'), 'api_auth_logout_everywhere')
-        . <<<'PHP'
+    $program = 'require ' . var_export($root . '/lib/auth.php', true) . ';' . <<<'PHP'
 class RevocationPdo extends PDO {
     public bool $refuseCommit = false;
     public function commit(): bool { return $this->refuseCommit ? false : parent::commit(); }
@@ -30,9 +31,7 @@ $db->exec("CREATE TABLE user_auth(id INTEGER PRIMARY KEY, password TEXT, realm I
     INSERT INTO user_auth_cache VALUES(42,'first-token'),(42,'second-token'),(43,'other-token');");
 function db_fetch_cell_prepared($sql, $parameters = []) { $q = $GLOBALS['db']->prepare($sql); $q->execute($parameters); return $q->fetchColumn(); }
 function db_execute_prepared($sql, $parameters = []) { return $GLOBALS['db']->prepare($sql)->execute($parameters); }
-function cacti_cookie_session_logout() { $GLOBALS['expired'] = true; }
-function cacti_session_destroy() { $_SESSION = []; $GLOBALS['destroyed'] = true; }
-function cacti_log(...$args) { $GLOBALS['audit'][] = $args[0]; }
+function cacti_log(...$args) {}
 $_SESSION = ['sess_user_id' => 42];
 auth_session_bind_credentials(42);
 if ($argv[1] === 'rehash') {
@@ -52,21 +51,14 @@ elseif ($argv[1] === 'caller') { $db->beginTransaction(); $db->exec("INSERT INTO
 elseif ($argv[1] === 'stale') { $_SESSION['sess_user_credential'] = str_repeat('a',64); }
 elseif ($argv[1] === 'unbound') { unset($_SESSION['sess_user_credential']); }
 elseif ($argv[1] === 'missing') { $db->exec('DELETE FROM user_auth WHERE id=42'); }
-$_COOKIE['cacti_remembers'] = '42,0,old-token';
-api_auth_logout_everywhere();
-$response = http_response_code() ?: 200;
-$destroyed = $GLOBALS['destroyed'] ?? false;
-$expired = $GLOBALS['expired'] ?? false;
-$cookieRemoved = !isset($_COOKIE['cacti_remembers']);
-$currentSessionCleared = $_SESSION === [];
+$revoked = auth_logout_everywhere(42, $_SESSION['sess_user_credential'] ?? null);
 $_SESSION = $oldSession;
 $oldValid = auth_session_credentials_valid($password);
 $_SESSION = ['sess_user_id' => 42];
 auth_session_bind_credentials(42);
 $newValid = auth_session_credentials_valid($password);
 $mapping = db_fetch_cell_prepared("SELECT value FROM settings_user WHERE user_id=42 AND name='auth_credential_generation'");
-$state = ['status' => $response, 'old_valid' => $oldValid, 'new_valid' => $newValid,
-    'destroyed' => $destroyed, 'expired' => $expired, 'cookie_removed' => $cookieRemoved, 'current_cleared' => $currentSessionCleared,
+$state = ['revoked' => $revoked, 'old_valid' => $oldValid, 'new_valid' => $newValid,
     'mapping_preserved' => $mapping === $beforeMapping, 'in_transaction' => $db->inTransaction(),
     'sessions' => $db->query('SELECT id FROM sessions ORDER BY id')->fetchAll(PDO::FETCH_COLUMN),
     'tokens' => $db->query('SELECT token FROM user_auth_cache ORDER BY token')->fetchAll(PDO::FETCH_COLUMN),
@@ -83,10 +75,8 @@ PHP;
 
 test('logout everywhere revokes both sessions and remembered logins while preserving other users', function (string $scenario) {
     $state = logout_everywhere_probe($scenario);
-    expect($state['status'])->toBe(200)
+    expect($state['revoked'])->toBeTrue()
         ->and($state['old_valid'])->toBeFalse()->and($state['new_valid'])->toBeTrue()
-        ->and($state['destroyed'])->toBeTrue()->and($state['expired'])->toBeTrue()
-        ->and($state['current_cleared'])->toBeTrue()->and($state['cookie_removed'])->toBeTrue()
         ->and($state['sessions'])->toBe(['other'])->and($state['tokens'])->toBe(['other-token'])
         ->and($state['preference'])->toBe('60')->and($state['in_transaction'])->toBeFalse()
         ->and($state['password'])->toBe($scenario === 'rehash' ? 'upgraded-hash' : 'unchanged-hash');
@@ -94,9 +84,8 @@ test('logout everywhere revokes both sessions and remembered logins while preser
 
 test('failed revocation preserves all sessions and tokens and never returns success', function (string $scenario) {
     $state = logout_everywhere_probe($scenario);
-    expect($state['status'])->toBe(503)
-        ->and($state['destroyed'])->toBeFalse()->and($state['expired'])->toBeFalse()
-        ->and($state['cookie_removed'])->toBeFalse()->and($state['mapping_preserved'])->toBeTrue()
+    expect($state['revoked'])->toBeFalse()
+        ->and($state['mapping_preserved'])->toBeTrue()
         ->and($state['sessions'])->toBe(['first', 'other', 'second'])
         ->and($state['tokens'])->toBe(['first-token', 'other-token', 'second-token'])
         ->and($state['in_transaction'])->toBe($scenario === 'caller');

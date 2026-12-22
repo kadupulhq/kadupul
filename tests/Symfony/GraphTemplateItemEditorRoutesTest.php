@@ -35,6 +35,13 @@ final class GraphTemplateItemEditorRoutesTest extends TestCase
     private ?Actor $actor;
     private bool $denied = false;
     private bool $conflict = false;
+    /** Thrown by the page's own permission check, after the route's realm check has passed. */
+    private ?\Throwable $accessFailure = null;
+    private ?\Throwable $catalogFailure = null;
+    /** How many more times the session answers with its actor. */
+    private int $sessionReads = PHP_INT_MAX;
+    /** @var list<?int> */
+    private array $filters = [];
     /** @var list<array{int, int, GraphTemplateItemEdit, string}> */
     private array $saves = [];
 
@@ -45,7 +52,7 @@ final class GraphTemplateItemEditorRoutesTest extends TestCase
         $container = $this->kernel->getContainer()->get('test.service_container');
         $this->actor = new Actor(42, 'operator');
 
-        $console = new class (fn(): ?Actor => $this->actor) implements AuthenticatedSession, ConsoleAccess {
+        $console = new class (fn(): ?Actor => $this->sessionReads-- > 0 ? $this->actor : null) implements AuthenticatedSession, ConsoleAccess {
             /** @param \Closure(): ?Actor $actor */
             public function __construct(private readonly \Closure $actor) {}
 
@@ -67,6 +74,7 @@ final class GraphTemplateItemEditorRoutesTest extends TestCase
 
         $access = $this->createMock(GraphTemplateAccess::class);
         $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
+            $this->accessFailure !== null => throw $this->accessFailure,
             $this->actor === null => throw new GraphTemplateAccessDenied(true),
             $this->denied => throw new GraphTemplateAccessDenied(false),
             default => $this->actor,
@@ -75,6 +83,7 @@ final class GraphTemplateItemEditorRoutesTest extends TestCase
 
         $gateway = $this->createMock(GraphTemplateItemEditorGateway::class);
         $gateway->method('findItem')->willReturnCallback(function (int $actorId, int $templateId, int $itemId, ?int $filter): array {
+            $this->filters[] = $filter;
             if ($templateId === 999) {
                 throw new GraphTemplateNotFound('Graph Template not found.');
             }
@@ -131,7 +140,7 @@ final class GraphTemplateItemEditorRoutesTest extends TestCase
         $container->set(GraphTemplateItemEditorGateway::class, $gateway);
 
         $catalog = $this->createMock(GraphTemplateInputCatalog::class);
-        $catalog->method('dataSources')->willReturn([
+        $catalog->method('dataSources')->willReturnCallback(fn(): array => $this->catalogFailure !== null ? throw $this->catalogFailure : [
             ['id' => 6, 'template' => 'Interface <Traffic>', 'source' => 'traffic_in'],
         ]);
         $container->set(GraphTemplateInputCatalog::class, $catalog);
@@ -291,6 +300,90 @@ final class GraphTemplateItemEditorRoutesTest extends TestCase
         // With its token the same request is a change, so the token alone was refused above.
         self::assertSame(303, $this->post($path, ['graph_template_item_edit' => $fields + ['_token' => 'csrf-token']])->getStatusCode());
         self::assertCount(1, $this->saves);
+    }
+
+    /** @return iterable<string, array{?\Throwable, int, int}> the refusal, how often the session answers and the status */
+    public static function pageRefusals(): iterable
+    {
+        yield 'session ended' => [new GraphTemplateAccessDenied(true), PHP_INT_MAX, 401];
+        yield 'not permitted' => [new GraphTemplateAccessDenied(false), PHP_INT_MAX, 403];
+        yield 'permission check unavailable' => [new \RuntimeException('private database detail'), PHP_INT_MAX, 503];
+        // The route's realm check saw the session; the page no longer does.
+        yield 'session gone after the route check' => [null, 1, 401];
+    }
+
+    #[DataProvider('pageRefusals')]
+    public function testThePagesOwnPermissionCheckStopsEveryPage(?\Throwable $refusal, int $sessionReads, int $status): void
+    {
+        $this->accessFailure = $refusal;
+
+        foreach (['/templates/graphs/3/items/11/edit', '/templates/graphs/items/data-sources'] as $path) {
+            $this->sessionReads = $sessionReads;
+            $response = $this->get($path);
+            self::assertSame($status, $response->getStatusCode(), $path);
+            self::assertStringNotContainsString('private database detail', (string) $response->getContent(), $path);
+            self::assertStringNotContainsString('traffic_in', (string) $response->getContent(), $path);
+        }
+        self::assertSame([], $this->filters);
+    }
+
+    /** @return iterable<string, array{string, int, string}> */
+    public static function refusedRequests(): iterable
+    {
+        $invalid = 'Invalid Graph Template item request.';
+        yield 'template beyond the column' => ['/templates/graphs/16777216/items/new', 404, 'Graph Template not found.'];
+        yield 'item beyond the column' => ['/templates/graphs/3/items/4294967296/edit', 404, 'Graph Template item not found.'];
+        yield 'filter beyond the column' => ['/templates/graphs/3/items/new?data_template_id=16777216', 400, $invalid];
+        yield 'data sources of a Data Template beyond the column' => ['/templates/graphs/items/data-sources?data_template_id=16777216', 400, $invalid];
+        yield 'data source beyond the column' => ['/templates/graphs/items/data-sources?task_item_id=4294967296', 400, $invalid];
+    }
+
+    #[DataProvider('refusedRequests')]
+    public function testARequestBeyondWhatTheColumnsHoldIsRefused(string $path, int $status, string $message): void
+    {
+        $response = $this->get($path);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertSame($message, $response->getContent());
+        self::assertSame([], $this->filters);
+    }
+
+    public function testTheEditorOffersTheDataSourcesOfTheChosenDataTemplate(): void
+    {
+        self::assertSame(200, $this->get('/templates/graphs/3/items/new?data_template_id=4')->getStatusCode());
+        self::assertSame([4], $this->filters);
+    }
+
+    public function testDataSourcesThatCannotBeReadAreNotListed(): void
+    {
+        $this->catalogFailure = new \RuntimeException('private database detail');
+
+        $response = $this->get('/templates/graphs/items/data-sources?data_template_id=4');
+
+        self::assertSame(503, $response->getStatusCode());
+        self::assertSame('Unable to load the Graph Template. Reload before retrying.', $response->getContent());
+    }
+
+    public function testAnItemIsNotSavedWithoutTheRevisionItWasDrawnFrom(): void
+    {
+        $response = $this->post('/templates/graphs/3/items/11/edit', ['graph_template_item_edit' => [
+            'data_template_id' => '4',
+            'graph_type_id' => '20',
+            'task_item_id' => '6',
+            'color_id' => '2',
+            'alpha' => 'CC',
+            'consolidation_function_id' => '1',
+            'cdef_id' => '0',
+            'vdef_id' => '0',
+            'gprint_id' => '2',
+            'line_width' => '2.50',
+            'revision' => 'old',
+            '_token' => 'csrf-token',
+        ]]);
+
+        self::assertSame(422, $response->getStatusCode());
+        self::assertStringContainsString('Invalid Graph Template item request.', (string) $response->getContent());
+        self::assertSame([], $this->saves);
     }
 
     private function get(string $uri): Response

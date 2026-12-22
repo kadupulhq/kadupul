@@ -225,7 +225,7 @@ final readonly class DataTemplateEdit
 
     private static function text(mixed $raw, string $field, int $maxLength): string
     {
-        if (!is_string($raw) || preg_match('/[\r\n\0]/', $raw) === 1) {
+        if (!is_string($raw) || preg_match('/[\r\n\0]/', $raw) === 1 || !mb_check_encoding($raw, 'UTF-8')) {
             throw new DataTemplateRejected('Enter single-line text.', [], $field);
         }
         if (mb_strlen($raw, 'UTF-8') > $maxLength) {
