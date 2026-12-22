@@ -14,6 +14,7 @@ use Kadupul\Graphing\Domain\GraphRejected;
 use Kadupul\Graphing\Infrastructure\Legacy\LegacyTemplateWorker;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyAccountProfileGateway;
+use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyIdentityWorker;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyUserAdminGateway;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\ReadOnlyDatabaseSessionHandler;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\SharedSession;
@@ -597,8 +598,9 @@ PHP,
             $shared = new SharedSession($requests, $cfg, new ReadOnlyDatabaseSessionHandler($db), $db);
             $workerProcess = new LegacyWorkerProcess($this->directory, PHP_BINARY);
             $audit = $this->createStub(AuditTrail::class);
-            $profileGateway = new LegacyAccountProfileGateway($workerProcess, $audit, $shared, $requests);
-            $userAdminGateway = new LegacyUserAdminGateway($workerProcess, $audit, $shared, $requests);
+            $identityWorker = new LegacyIdentityWorker($workerProcess, $audit, $shared, $requests);
+            $profileGateway = new LegacyAccountProfileGateway($identityWorker, $shared);
+            $userAdminGateway = new LegacyUserAdminGateway($identityWorker);
 
             $state = $profileGateway->find(1, 'notify', true);
             self::assertSame(PHP_SESSION_NONE, session_status());

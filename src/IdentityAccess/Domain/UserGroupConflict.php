@@ -9,4 +9,4 @@ declare(strict_types=1);
 
 namespace Kadupul\IdentityAccess\Domain;
 
-final class UserGroupConflict extends \RuntimeException {}
+final class UserGroupConflict extends EditConflict {}

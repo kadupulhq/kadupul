@@ -20,6 +20,7 @@ use Kadupul\IdentityAccess\Contract\LocalePreference;
 use Kadupul\IdentityAccess\Domain\AccountProfileRejected;
 use Kadupul\IdentityAccess\Domain\AccountProfileState;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyAccountProfileGateway;
+use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyIdentityWorker;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\ReadOnlyDatabaseSessionHandler;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\SharedSession;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Controller\AccountProfileController;
@@ -368,12 +369,12 @@ final class AccountProfileRoutesTest extends TestCase
             ]);
 
             $shared = new SharedSession($requests, $cfg, new ReadOnlyDatabaseSessionHandler($db), $db);
-            $realGateway = new LegacyAccountProfileGateway(
+            $realGateway = new LegacyAccountProfileGateway(new LegacyIdentityWorker(
                 $this->createStub(LegacyWorkerRunner::class),
                 $this->createStub(AuditTrail::class),
                 $shared,
                 $requests,
-            );
+            ), $shared);
 
             self::assertTrue($realGateway->verifyPageToken($randomizedHttpsToken, true));
             self::assertSame(PHP_SESSION_NONE, session_status());
