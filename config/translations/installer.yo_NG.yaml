@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Àkókò ìṣiṣẹ́ òṣìṣẹ́ tí a ṣètò kò fìdí ìfiwéra tó ní ààlà múlẹ̀."
 "The inherited worker secret could not be confirmed against the web secret.": "A kò lè fìdí àṣírí òṣìṣẹ́ tí a jogún múlẹ̀ lòdì sí àṣírí wẹ́ẹ̀bù."
 "PHP runtime comparison": "Ìfiwéra àkókò ìṣiṣẹ́ PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Àwọn àyíká ìṣiṣẹ́ méjèèjì gbọ́dọ̀ ṣètìlẹ́yìn fún PHP 8.4; àwọn ẹ̀yà àtúnṣe tí ó yàtọ̀ nílò àtúnyẹ̀wò."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Àwọn àyíká ìṣiṣẹ́ méjèèjì gbọ́dọ̀ ṣètìlẹ́yìn fún PHP 8.4.1; àwọn ẹ̀yà àtúnṣe tí ó yàtọ̀ nílò àtúnyẹ̀wò."
 "Required extension comparison": "Ìfiwéra ìfẹ̀sí tí a nílò"
 "Required extension availability is checked; differing versions require review.": "A ṣàyẹ̀wò wíwà ìfẹ̀sí tí a nílò; àwọn ẹ̀yà tí ó yàtọ̀ nílò àtúnyẹ̀wò."
 "Process identity comparison": "Ìfiwéra ìdánimọ̀ ìṣiṣẹ́"

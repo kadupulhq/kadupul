@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Seadistatud töötaja käituskeskkond ei kinnitanud piiratud võrdlust."
 "The inherited worker secret could not be confirmed against the web secret.": "Päritud töötaja saladust ei saanud veebi saladusega võrrelda."
 "PHP runtime comparison": "PHP käituskeskkonna võrdlus"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Mõlemad käituskeskkonnad peavad toetama PHP 8.4; erinevad paigaversioonid vajavad ülevaatust."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Mõlemad käituskeskkonnad peavad toetama PHP 8.4.1; erinevad paigaversioonid vajavad ülevaatust."
 "Required extension comparison": "Nõutavate laienduste võrdlus"
 "Required extension availability is checked; differing versions require review.": "Nõutavate laienduste saadavust kontrollitakse; erinevad versioonid vajavad ülevaatust."
 "Process identity comparison": "Protsessi identiteedi võrdlus"

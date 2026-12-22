@@ -5,8 +5,8 @@
 
 `composer.lock` on each branch records the installed version.
 
-The installer floor and Composer platform resolution on main are both 8.4.0.
-Main now requires PHP 8.4; CI validates that floor. Do not backport that PHP floor
+The installer floor and Composer platform resolution on main are both 8.4.1.
+CI validates that floor. Do not backport that PHP floor
 to LTS.
 
 The application RSA key-generation helper uses the `phpseclib4` namespace.

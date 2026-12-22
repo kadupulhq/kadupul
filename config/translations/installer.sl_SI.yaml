@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Konfigurirano izvajalno okolje delavca ni potrdilo omejene primerjave."
 "The inherited worker secret could not be confirmed against the web secret.": "Podedovane skrivnosti delavca ni bilo mogoče potrditi glede na spletno skrivnost."
 "PHP runtime comparison": "Primerjava izvajalnih okolij PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Obe izvajalni okolji morata podpirati PHP 8.4; različne popravne različice zahtevajo pregled."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Obe izvajalni okolji morata podpirati PHP 8.4.1; različne popravne različice zahtevajo pregled."
 "Required extension comparison": "Primerjava zahtevanih razširitev"
 "Required extension availability is checked; differing versions require review.": "Preverja se razpoložljivost zahtevanih razširitev; različne različice zahtevajo pregled."
 "Process identity comparison": "Primerjava identitete procesa"

@@ -208,7 +208,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "A beállított munkafolyamat-futtatókörnyezet nem erősítette meg a korlátozott összehasonlítást."
 "The inherited worker secret could not be confirmed against the web secret.": "Az örökölt munkafolyamat-titok nem erősíthető meg a webes titokkal szemben."
 "PHP runtime comparison": "PHP-futtatókörnyezet összehasonlítása"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Mindkét futtatókörnyezetnek támogatnia kell a PHP 8.4-et; a különböző javítóverziók felülvizsgálatot igényelnek."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Mindkét futtatókörnyezetnek támogatnia kell a PHP 8.4.1-et; a különböző javítóverziók felülvizsgálatot igényelnek."
 "Required extension comparison": "Szükséges bővítmények összehasonlítása"
 "Required extension availability is checked; differing versions require review.": "A szükséges bővítmények elérhetősége ellenőrzésre kerül; a különböző verziók felülvizsgálatot igényelnek."
 "Process identity comparison": "Folyamatazonosság összehasonlítása"

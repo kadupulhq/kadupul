@@ -36,11 +36,14 @@ test('every declaration of the PHP floor names the same release', function (): v
     $application = json_decode(file_get_contents($root . '/composer.json'), true, flags: JSON_THROW_ON_ERROR);
     $runner = json_decode(file_get_contents($root . '/tests/composer.json'), true, flags: JSON_THROW_ON_ERROR);
     $infrastructure = $root . '/src/Platform/Infrastructure/Legacy/';
+    $comparison = file_get_contents($infrastructure . 'InstallerRuntimeComparison.php');
 
     expect($application['require']['php'])->toBe('>=8.4.1')
         ->and($application['config']['platform']['php'])->toBe('8.4.1')
         ->and($runner['config']['platform']['php'])->toBe('8.4.1')
         ->and(file_get_contents($infrastructure . 'NativeInstallerBackend.php'))->toContain("version_compare(PHP_VERSION, '8.4.1', '>=')")
+        ->and($comparison)->toContain('$web[\'version_id\'] >= 80401 && $worker[\'version_id\'] >= 80401', 'Both runtimes must support PHP 8.4.1;')
+        ->and(file_get_contents($root . '/include/global_constants.php'))->toContain("define('CACTI_PHP_VERSION_MINIMUM', '8.4.1');")
         ->and(file_get_contents($root . '/README.md'))->toContain('| `main` | 8.4.1 or later |');
 });
 

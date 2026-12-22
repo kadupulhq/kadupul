@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "የተዋቀረው የሠራተኛ አሂድ ጊዜ የተገደበ ንጽጽርን አላረጋገጠም።"
 "The inherited worker secret could not be confirmed against the web secret.": "የተወረሰው የሠራተኛ ምስጢር ከድር ምስጢር ጋር ሊረጋገጥ አልቻለም።"
 "PHP runtime comparison": "የPHP አሂድ ጊዜ ንጽጽር"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "ሁለቱም አሂድ ጊዜያት PHP 8.4 መደገፍ አለባቸው፤ የሚለያዩ የጥገና ስሪቶች ግምገማ ይፈልጋሉ።"
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "ሁለቱም አሂድ ጊዜያት PHP 8.4.1 መደገፍ አለባቸው፤ የሚለያዩ የጥገና ስሪቶች ግምገማ ይፈልጋሉ።"
 "Required extension comparison": "የሚያስፈልግ የቅጥያ ንጽጽር"
 "Required extension availability is checked; differing versions require review.": "የሚያስፈልግ የቅጥያ መገኘት ተፈትሿል፤ የተለያዩ ስሪቶች ግምገማ ይፈልጋሉ።"
 "Process identity comparison": "የሂደት ማንነት ንጽጽር"

@@ -208,7 +208,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Runtime pekerja yang dikonfigurasi tidak mengesahkan perbandingan yang terhad."
 "The inherited worker secret could not be confirmed against the web secret.": "Rahsia pekerja yang diwarisi tidak dapat disahkan berbanding rahsia web."
 "PHP runtime comparison": "Perbandingan runtime PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Kedua-dua runtime mesti menyokong PHP 8.4; versi tampalan yang berbeza memerlukan semakan."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Kedua-dua runtime mesti menyokong PHP 8.4.1; versi tampalan yang berbeza memerlukan semakan."
 "Required extension comparison": "Perbandingan sambungan yang diperlukan"
 "Required extension availability is checked; differing versions require review.": "Ketersediaan sambungan yang diperlukan disemak; versi yang berbeza memerlukan semakan."
 "Process identity comparison": "Perbandingan identiti proses"

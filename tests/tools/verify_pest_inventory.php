@@ -76,7 +76,7 @@ final class PestInventory
         $nativeClasses = [];
         $nativeFiles = [];
         foreach (self::xml($discovery)->getElementsByTagName('testClass') as $class) {
-            // Pest 4 emits its generated class under P\ followed by the test
+            // Pest emits its generated class under P\ followed by the test
             // path. The XML file attribute points at eval() in its factory.
             $name = $class->getAttribute('name');
             if ($name === '' || isset($nativeClasses[$name])) {

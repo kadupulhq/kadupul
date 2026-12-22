@@ -19,7 +19,7 @@ def main():
     version = subprocess.check_output(php + ['-r', 'echo PHP_VERSION;'], cwd=ROOT, text=True).strip()
     if version != args.php_version:
         raise AssertionError(f'Requested PHP {args.php_version}, got {version}')
-    supported = tuple(int(part) for part in version.split('.')[:3]) >= (8, 4, 1)
+    supported = int(subprocess.check_output(php + ['-r', 'echo PHP_VERSION_ID;'], cwd=ROOT, text=True)) >= 80401
     entries = ['include/runtime.php'] if supported else ['include/runtime.php', 'include/global.php', 'config/bootstrap.php']
     for entry in entries:
         result = subprocess.run(php + ['-r', 'require $argv[1];', str(ROOT / entry)],

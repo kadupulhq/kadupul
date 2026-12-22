@@ -4,7 +4,7 @@ The web installer and `kadupul:install` share a Symfony application workflow.
 The existing native installer remains responsible for schema migrations,
 template imports, plugin hooks and collector synchronization. This change does
 not introduce a new schema version or change the supported dependency stack.
-Use PHP 8.4 with the locked Symfony 7.4 dependencies.
+Use PHP 8.4.1 or later with the locked Symfony 7.4 dependencies.
 
 ## Prepare and review
 

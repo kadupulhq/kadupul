@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Konfigurētā darbinieka izpildvide neapstiprināja ierobežotu salīdzinājumu."
 "The inherited worker secret could not be confirmed against the web secret.": "Mantoto darbinieka noslēpumu nevarēja apstiprināt pret tīmekļa noslēpumu."
 "PHP runtime comparison": "PHP izpildvides salīdzinājums"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Abām izpildvidēm jāatbalsta PHP 8.4; atšķirīgas ielāpu versijas prasa pārskatīšanu."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Abām izpildvidēm jāatbalsta PHP 8.4.1; atšķirīgas ielāpu versijas prasa pārskatīšanu."
 "Required extension comparison": "Nepieciešamo paplašinājumu salīdzinājums"
 "Required extension availability is checked; differing versions require review.": "Tiek pārbaudīta nepieciešamo paplašinājumu pieejamība; atšķirīgas versijas prasa pārskatīšanu."
 "Process identity comparison": "Procesa identitātes salīdzinājums"

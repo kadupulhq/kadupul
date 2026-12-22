@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Yapılandırılmış çalışan (worker) çalışma zamanı sınırlı bir karşılaştırmayı doğrulamadı."
 "The inherited worker secret could not be confirmed against the web secret.": "Devralınan çalışan (worker) gizli anahtarı web gizli anahtarına karşı doğrulanamadı."
 "PHP runtime comparison": "PHP çalışma zamanı karşılaştırması"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Her iki çalışma zamanı da PHP 8.4 sürümünü desteklemelidir; farklı yama sürümleri inceleme gerektirir."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Her iki çalışma zamanı da PHP 8.4.1 sürümünü desteklemelidir; farklı yama sürümleri inceleme gerektirir."
 "Required extension comparison": "Gerekli eklenti karşılaştırması"
 "Required extension availability is checked; differing versions require review.": "Gerekli eklenti kullanılabilirliği kontrol edilir; farklı sürümler inceleme gerektirir."
 "Process identity comparison": "İşlem kimliği karşılaştırması"

@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "L’environnement d’exécution de travail configuré n’a pas confirmé la comparaison dans les limites prévues."
 "The inherited worker secret could not be confirmed against the web secret.": "La correspondance entre le secret hérité du processus de travail et le secret web n’a pas pu être confirmée."
 "PHP runtime comparison": "Comparaison de l’environnement d’exécution PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Les deux environnements d’exécution doivent prendre en charge PHP 8.4; les différences de version corrective doivent être examinées."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Les deux environnements d’exécution doivent prendre en charge PHP 8.4.1; les différences de version corrective doivent être examinées."
 "Required extension comparison": "Comparaison des extensions requises"
 "Required extension availability is checked; differing versions require review.": "La disponibilité des extensions requises est vérifiée; les différences de version doivent être examinées."
 "Process identity comparison": "Comparaison des identités des processus"

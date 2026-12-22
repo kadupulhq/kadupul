@@ -190,7 +190,7 @@ final class InstallerRuntimeComparison
                 'PHP runtime comparison',
                 $supported,
                 !$supported ? 'action_required' : ($web['php'] === $worker['php'] ? 'verified' : 'advisory'),
-                'Both runtimes must support PHP 8.4; differing patch versions require review.',
+                'Both runtimes must support PHP 8.4.1; differing patch versions require review.',
                 $web['php'] . ' / ' . $worker['php']
             ),
             $this->check(

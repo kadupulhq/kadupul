@@ -213,7 +213,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Runtime-ul configurat al worker-ului nu a confirmat o comparare limitată."
 "The inherited worker secret could not be confirmed against the web secret.": "Secretul moștenit al worker-ului nu a putut fi confirmat față de secretul web."
 "PHP runtime comparison": "Compararea runtime-urilor PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Ambele runtime-uri trebuie să accepte PHP 8.4; versiunile de corecție diferite necesită verificare."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Ambele runtime-uri trebuie să accepte PHP 8.4.1; versiunile de corecție diferite necesită verificare."
 "Required extension comparison": "Compararea extensiilor necesare"
 "Required extension availability is checked; differing versions require review.": "Disponibilitatea extensiilor necesare este verificată; versiunile diferite necesită verificare."
 "Process identity comparison": "Compararea identității proceselor"

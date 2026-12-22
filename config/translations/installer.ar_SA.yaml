@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "لم تؤكد بيئة تشغيل العامل المكوّنة إجراء مقارنة محدودة."
 "The inherited worker secret could not be confirmed against the web secret.": "تعذّر تأكيد سرّ العامل الموروث مقابل سرّ الويب."
 "PHP runtime comparison": "مقارنة بيئة تشغيل PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "يجب أن يدعم كلا بيئتَي التشغيل PHP 8.4؛ وتستلزم اختلافات إصدارات التصحيح مراجعة."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "يجب أن يدعم كلا بيئتَي التشغيل PHP 8.4.1؛ وتستلزم اختلافات إصدارات التصحيح مراجعة."
 "Required extension comparison": "مقارنة الإضافات المطلوبة"
 "Required extension availability is checked; differing versions require review.": "يتم فحص توفر الإضافات المطلوبة؛ وتستلزم اختلافات الإصدارات مراجعة."
 "Process identity comparison": "مقارنة هوية العملية"
