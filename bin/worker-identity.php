@@ -505,6 +505,76 @@ function submit_plugin_form(string $hook, array $payload): bool
 }
 
 /**
+ * Applies a bulk action to one record after another. A failure ends it, and
+ * $changed then holds the records that were already changed.
+ *
+ * @param array<int, array<string, mixed>> $rows by id
+ * @param \Closure(int, array<string, mixed>): mixed $change
+ * @param list<int> $changed
+ */
+function change_each(array $rows, \Closure $change, array &$changed): void
+{
+    foreach ($rows as $id => $row) {
+        $change($id, $row);
+        $changed[] = $id;
+    }
+}
+
+/**
+ * What a bulk action that did not succeed had done before it stopped.
+ *
+ * @param list<int> $changed
+ * @param list<array{id: int, name: string, message: string}> $skipped
+ * @return array{changed?: list<int>, skipped?: list<array{id: int, name: string, message: string}>}
+ */
+function unfinished_selection(string $status, array $changed, array $skipped): array
+{
+    return $status === 'ok' || ($changed === [] && $skipped === []) ? [] : ['changed' => $changed, 'skipped' => $skipped];
+}
+
+/** Enables or disables a user or user group, and fails when the database did not store it. */
+function set_enabled(bool $group, int $id, bool $enabled): void
+{
+    match (true) {
+        $group && $enabled => user_group_enable($id),
+        $group => user_group_disable($id),
+        $enabled => user_enable($id),
+        default => user_disable($id),
+    };
+    if ((string) db_fetch_cell_prepared('SELECT enabled FROM ' . ($group ? 'user_auth_group' : 'user_auth') . ' WHERE id = ?', [$id]) !== ($enabled ? 'on' : '')) {
+        throw new \RuntimeException('The database did not store the change.');
+    }
+}
+
+/**
+ * Replaces the realms of a user or user group, all or none, while the record is locked against its removal.
+ *
+ * @param array<int, int> $realmIds
+ */
+function replace_realms(bool $group, int $id, array $realmIds): void
+{
+    [$parent, $table, $owner] = $group
+        ? ['user_auth_group', 'user_auth_group_realm', 'group_id']
+        : ['user_auth', 'user_auth_realm', 'user_id'];
+    $unit = auth_membership_begin([$parent, $table]);
+    try {
+        if ($group) {
+            isset(auth_membership_lock_groups([$id], $unit['db'])[$id]) || throw new \RuntimeException('The User Group was removed.');
+        } else {
+            auth_membership_lock_users([$id], true, $unit['db']);
+        }
+        auth_membership_execute($unit['db'], "DELETE FROM $table WHERE $owner = ?", [$id]);
+        foreach ($realmIds as $realmId) {
+            auth_membership_execute($unit['db'], "REPLACE INTO $table ($owner, realm_id) VALUES (?, ?)", [$id, $realmId]);
+        }
+        auth_membership_finish($unit, true);
+    } catch (\Throwable $error) {
+        auth_membership_finish($unit, false);
+        throw $error;
+    }
+}
+
+/**
  * Removes a user or user group. Plugins hear of it once the removal is
  * committed, so a listener that fails must not report the removal as failed.
  *
@@ -563,6 +633,40 @@ function principal_setting_sections(array $stored): array
 }
 
 /**
+ * The user settings that a form offers: the fonts only while the system does not set them.
+ *
+ * @param mixed $settings the settings_user definitions
+ * @return array<mixed>
+ */
+function offered_settings(mixed $settings): array
+{
+    $settings = is_array($settings) ? $settings : [];
+    if ((int) read_config_option('font_method') === 1) {
+        unset($settings['fonts']);
+    }
+
+    return $settings;
+}
+
+/**
+ * The user settings that a save writes. Of a section that the form leaves out
+ * it takes only what was submitted: the rest was not cleared, but never shown.
+ *
+ * @param mixed $settings the settings_user definitions
+ * @param mixed $submitted
+ * @return array<mixed>
+ */
+function saved_settings(mixed $settings, mixed $submitted): array
+{
+    $settings = is_array($settings) ? $settings : [];
+    foreach (array_diff_key($settings, offered_settings($settings)) as $section => $definitions) {
+        $settings[$section] = array_intersect_key(is_array($definitions) ? $definitions : [], is_array($submitted) ? $submitted : []);
+    }
+
+    return $settings;
+}
+
+/**
  * User settings by section, without empty sections, spacers, hidden fields and the session binding.
  *
  * @param mixed $settings the settings_user definitions
@@ -572,10 +676,9 @@ function principal_setting_sections(array $stored): array
 function setting_sections(mixed $settings, \Closure $draw): array
 {
     $titles = $GLOBALS['tabs_graphs'] ?? null;
-    $systemFonts = (int) read_config_option('font_method') === 1;
     $sections = [];
-    foreach (is_array($settings) ? $settings : [] as $key => $definitions) {
-        if (!is_string($key) || !is_array($definitions) || ($key === 'fonts' && $systemFonts)) {
+    foreach (offered_settings($settings) as $key => $definitions) {
+        if (!is_string($key) || !is_array($definitions)) {
             continue;
         }
         $fields = [];

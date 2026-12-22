@@ -17,7 +17,9 @@ use Kadupul\IdentityAccess\Application\Port\UserGroupGateway;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Contract\LocalePreference;
+use Kadupul\IdentityAccess\Domain\SelectionPartlyChanged;
 use Kadupul\IdentityAccess\Domain\UserAdminRejected;
+use Kadupul\IdentityAccess\Domain\UserGroupRejected;
 use Kadupul\Kernel;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
@@ -63,18 +65,18 @@ final class IdentityAdminPagesTest extends TestCase
             'permission_items' => [['id' => 12, 'name' => 'Core', 'detail' => '', 'associated' => false, 'effective' => 'Restricted', 'reason' => 'Device <img src=x onerror=alert(1)>']],
             'has_next_items' => false, 'policy_column' => '', 'policy_value' => 1, 'setting_sections' => [],
         ];
-        $selection = ['id' => 7, 'name' => 'Seven', 'revision' => self::REVISION];
+        $selection = static fn(array $ids): array => array_map(static fn(int $id): array => ['id' => $id, 'name' => 'Name <' . $id . '>', 'revision' => self::REVISION], $ids);
         $user = $this->createStub(UserAdminGateway::class);
         $user->method('find')->willReturnCallback(static fn(int $actor, int $id, string $tab): array => ['id' => $id, 'current_tab' => $tab] + $shared + [
             'username' => 'operator', 'full_name' => '', 'email_address' => '', 'realm' => 0, 'locked' => false, 'has_password' => true, 'must_change_password' => false,
             'password_change' => true, 'show_tree' => true, 'show_list' => true, 'show_preview' => true, 'is_primary_admin' => false, 'is_template_account' => false, 'auth_realms' => [0 => 'Local'],
         ]);
-        $user->method('select')->willReturn(['items' => [$selection], 'realms' => [0 => 'Local'], 'template_users' => [4 => 'guest']]);
+        $user->method('select')->willReturnCallback(static fn(int $actor, string $operation, array $ids): array => ['items' => $selection($ids), 'realms' => [0 => 'Local'], 'template_users' => [4 => 'guest']]);
         $group = $this->createStub(UserGroupGateway::class);
         $group->method('find')->willReturnCallback(static fn(int $actor, int $id, string $tab): array => ['id' => $id, 'current_tab' => $tab] + $shared + [
             'name' => 'Operators', 'description' => '', 'show_tree' => '1', 'show_list' => '1', 'show_preview' => '1',
         ]);
-        $group->method('select')->willReturn([$selection]);
+        $group->method('select')->willReturnCallback(static fn(int $actor, string $operation, array $ids): array => $selection($ids));
         foreach ([$user, $group] as $gateway) {
             $gateway->method('saveGeneral')->willReturnCallback(function (): int {
                 $this->writes[] = 'saveGeneral';
@@ -90,6 +92,9 @@ final class IdentityAdminPagesTest extends TestCase
             foreach (['saveRealms', 'saveSettings', 'updatePolicy', 'changePermissions', 'apply'] as $write) {
                 $gateway->method($write)->willReturnCallback(function () use ($write): ?array {
                     $this->writes[] = $write;
+                    if ($this->refusal !== null) {
+                        throw $this->refusal;
+                    }
 
                     return $write === 'apply' ? [] : null;
                 });
@@ -159,6 +164,34 @@ final class IdentityAdminPagesTest extends TestCase
 
         self::assertSame(303, $this->request('POST', $target, ['_token' => $token] + $fields)->getStatusCode());
         self::assertSame([$write], $this->writes);
+    }
+
+    /** The operator learns which records a stopped action had changed, and cannot send the old selection again. */
+    public function testAStoppedBulkActionNamesWhatItDid(): void
+    {
+        foreach (['/administration/users' => new UserAdminRejected('Invalid User selection.'), '/administration/user-groups' => new UserGroupRejected('Invalid User Group selection.')] as $base => $rejection) {
+            $target = $base . '/actions/disable';
+            $post = ['_token' => $this->token($target . '?ids[]=7&ids[]=8&ids[]=9', $target), 'ids' => ['7', '8', '9'], 'revisions' => array_fill_keys([7, 8, 9], self::REVISION)];
+            $skipped = [['id' => 7, 'name' => 'Name <7>', 'message' => 'Kept <b>.']];
+            foreach ([[new \RuntimeException('private detail'), 502, 'The action stopped before it was complete.'], [$rejection, 422, $rejection->getMessage()]] as [$reason, $status, $message]) {
+                $this->refusal = new SelectionPartlyChanged([8], $skipped, $reason);
+                $answer = $this->request('POST', $target, $post);
+                $html = (string) $answer->getContent();
+                self::assertSame($status, $answer->getStatusCode());
+                self::assertStringContainsString($message, $html);
+                self::assertStringNotContainsString('private detail', $html);
+                self::assertStringNotContainsString('name="revisions[', $html);
+                $text = trim((string) preg_replace('/\s+/', ' ', strip_tags(substr($html, (int) strpos($html, '<p>Done:')))));
+                self::assertStringStartsWith('Done: Name &lt;8&gt; (#8) Not done: Name &lt;7&gt; (#7): Kept &lt;b&gt;. Name &lt;9&gt; (#9) Back to', $text);
+            }
+
+            // Without a report of what it did, the outcome stays open and the page as it was.
+            $this->refusal = new \RuntimeException('private detail');
+            $answer = $this->request('POST', $target, $post);
+            self::assertSame(502, $answer->getStatusCode());
+            self::assertStringContainsString('Action outcome is uncertain.', (string) $answer->getContent());
+            self::assertStringNotContainsString('Done:', (string) $answer->getContent());
+        }
     }
 
     /** @return iterable<string, array{string, string}> page, one of its built-in forms */

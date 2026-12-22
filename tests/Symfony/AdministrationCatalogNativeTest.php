@@ -129,8 +129,9 @@ final class AdministrationCatalogNativeTest extends TestCase
     {
         $this->seed();
         $users = array_column($this->read(ListScreen::Users), null, 'id');
-        self::assertSame('2026-01-01 12:00:00', $users[7]['last_attempt']);
-        self::assertNull($users[8]['last_attempt']);
+        // By account id alone, as user_admin.php did: account 7 last signed in under its former name.
+        self::assertSame('2026-02-01 12:00:00', $users[7]['last_attempt']);
+        self::assertSame('2026-03-01 12:00:00', $users[8]['last_attempt']);
         self::assertSame('Domain seven', $users[8]['domain_name']);
         $log = $this->read(ListScreen::LoginHistory);
         self::assertCount(3, $log);
@@ -389,6 +390,9 @@ final class AdministrationCatalogNativeTest extends TestCase
         foreach ([[1, 2, 3, 4, 5, 6], [1], [1, 2], [3, 4, 5], [4, 5], [5], [6]] as $login => $ids) {
             self::assertSame($ids, $shown(['login' => (string) $login]), 'login ' . $login);
         }
+        // A new name does not make an active account look unused.
+        $this->database->update('user_auth', ['username' => 'renamed'], ['id' => 2]);
+        self::assertSame([[1, 2], [6]], [$shown(['login' => '2']), $shown(['login' => '6'])]);
         // Every filter narrows the others and the search, whose own alternatives stay together.
         self::assertSame([4], $shown(['filter' => 'user', 'group' => '7', 'realm' => '4', 'login' => '4']));
         self::assertSame([], $shown(['filter' => 'user1', 'realm' => '4']));

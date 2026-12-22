@@ -41,8 +41,7 @@ SELECT u.id, u.username AS name, u.full_name, u.enabled, u.realm AS auth_realm, 
  l.last_attempt
  FROM user_auth u
  LEFT JOIN user_domains d ON u.realm = 1000 + d.domain_id
- LEFT JOIN (SELECT user_id, username, MAX(time) AS last_attempt FROM user_log GROUP BY user_id, username) l
- ON l.user_id = u.id AND l.username = u.username
+ LEFT JOIN (SELECT user_id, MAX(time) AS last_attempt FROM user_log GROUP BY user_id) l ON l.user_id = u.id
 SQL,
             ListScreen::UserGroups => <<<'SQL'
 SELECT g.id, g.name, g.description, g.enabled, g.policy_graphs AS graph_policy,

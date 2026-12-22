@@ -140,3 +140,6 @@ Pagination: Pagination
 'Page %page%': 'Страница %page%'
 'User delete not permitted for designated template or guest user.': 'Удаление пользователя запрещено для назначенного шаблонного или гостевого пользователя.'
 'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'
+'Done:': 'Done:'
+'Not done:': 'Not done:'
+'The action stopped before it was complete.': 'The action stopped before it was complete.'

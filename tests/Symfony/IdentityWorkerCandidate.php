@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Process\Process;
 
 /**
@@ -266,6 +267,61 @@ trait IdentityWorkerCandidate
         self::assertSame('ok', $this->applyTo('delete', $ids)['status']);
         self::assertSame([[], []], array_map($this->record(...), $ids));
         self::assertSame(array_map(strval(...), $ids), $this->column("SELECT value FROM probe_hooks WHERE hook = 'removed'"));
+    }
+
+    /** Realms are replaced together: a refused one must not leave the record with fewer than before, or be reported as saved. */
+    public function testARefusedRealmKeepsTheStoredOnes(): void
+    {
+        [$id, $table] = self::TABLE === 'user_auth' ? [42, 'user_auth_realm'] : [5, 'user_auth_group_realm'];
+        $before = $this->state();
+        $this->db->exec("CREATE TRIGGER refuse_realm BEFORE INSERT ON $table FOR EACH ROW
+            IF NEW.realm_id = 12 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
+        self::assertSame(['status' => 'failed'], $this->change('save_realms', $id, ['realm_ids' => [8, 12]]));
+        self::assertSame($before, $this->state());
+        self::assertSame('ok', $this->change('save_realms', $id, ['realm_ids' => [8]])['status']);
+    }
+
+    /** The form leaves out the fonts while the system sets them, so a save must not clear the stored choice. */
+    public function testFontsThatTheFormLeavesOutKeepTheirStoredValue(): void
+    {
+        [$id, $table, $owner] = self::TABLE === 'user_auth' ? [42, 'settings_user', 'user_id'] : [5, 'settings_user_group', 'group_id'];
+        $this->db->exec("INSERT INTO $table ($owner, name, value) VALUES ($id, 'custom_fonts', 'on'), ($id, 'title_size', '14')");
+        foreach (['1' => ['on', '2', '14'], '0' => ['', '2', '14']] as $method => $stored) {
+            $this->db->exec("REPLACE INTO settings (name, value) VALUES ('font_method', '$method')");
+            self::assertSame('ok', $this->change('save_settings', $id, ['settings' => ['default_view_mode' => '2']])['status']);
+            self::assertSame($stored, $this->column("SELECT value FROM $table WHERE $owner = $id AND name IN ('custom_fonts', 'default_view_mode', 'title_size') ORDER BY name"));
+        }
+    }
+
+    /** @return iterable<string, array{string, string}> operation, the write that the database refuses */
+    public static function stoppedOperations(): iterable
+    {
+        yield 'delete' => ['delete', 'DELETE'];
+        yield 'enable' => ['enable', 'UPDATE'];
+        yield 'disable' => ['disable', 'UPDATE'];
+    }
+
+    /** A bulk action that stops partway says what it had changed and skipped by then. */
+    #[DataProvider('stoppedOperations')]
+    public function testAStoppedBulkActionNamesWhatItChanged(string $operation, string $write): void
+    {
+        [$selected, $refused] = self::TABLE === 'user_auth' ? [[7, 42, 43], 43] : [[5, 6], 6];
+        $skips = self::TABLE === 'user_auth' && $operation !== 'enable';
+        $this->db->exec('UPDATE ' . self::TABLE . " SET enabled = '" . ($operation === 'enable' ? '' : 'on') . "' WHERE id IN (42, 43, 5, 6)");
+        $this->db->exec('CREATE TRIGGER refuse_change BEFORE ' . $write . ' ON ' . self::TABLE . " FOR EACH ROW
+            IF OLD.id = $refused THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
+        $kept = $this->record($refused);
+
+        $answer = $this->applyTo($operation, $selected);
+        self::assertSame('failed', $answer['status']);
+        self::assertSame(array_values(array_diff($selected, [$refused], $skips ? [7] : [])), $answer['changed']);
+        self::assertSame($skips ? [7] : [], array_column($answer['skipped'], 'id'));
+        self::assertSame($kept, $this->record($refused));
+        $changed = $this->record($selected[count($selected) - 2]);
+        self::assertSame(['delete' => null, 'enable' => 'on', 'disable' => ''][$operation], $changed['enabled'] ?? null);
+
+        // A selection of which nothing was settled answers as before.
+        self::assertSame(['status' => 'failed'], $this->applyTo($operation, [$refused]));
     }
 
     /** Each form is written only over the record it was opened for; a missing revision counts as an old one. */

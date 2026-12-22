@@ -162,6 +162,8 @@ $_SESSION['sess_user_id'] = $actorId;
 
 $status = 'failed';
 $result = [];
+$changed = [];
+$skipped = [];
 
 try {
     if ($workerSession['id'] !== '' && !$workerSession['open']) {
@@ -262,18 +264,17 @@ try {
             $history = (string) ($current['password_history'] ?? '-1');
         }
 
-        $authRealms = kadupul_user_admin_auth_realms();
-        $submittedRealm = is_numeric($data['realm'] ?? null) ? (int) $data['realm'] : $oldRealm;
-        if (!isset($authRealms[$submittedRealm])) {
-            throw new UserAdminRejected('Select a valid Authentication Realm.', 'realm');
-        }
-
+        // As in user_admin.php: the primary administrator keeps any realm and a template is always local.
         if ($id > 0 && $adminUserId === $id) {
             $realm = $oldRealm;
         } elseif ($id > 0 && is_template_account($id)) {
             $realm = 0;
         } else {
-            $realm = $submittedRealm;
+            $realm = is_numeric($data['realm'] ?? null) ? (int) $data['realm'] : $oldRealm;
+            // An account may stay in a realm that is no longer offered, but not move to one.
+            if (($id === 0 || $realm !== $oldRealm) && !isset(kadupul_user_admin_auth_realms()[$realm])) {
+                throw new UserAdminRejected('Select a valid Authentication Realm.', 'realm');
+            }
         }
 
         $username = is_string($data['username'] ?? null) ? trim($data['username']) : '';
@@ -393,19 +394,18 @@ try {
             throw new UserAdminRejected('You cannot remove User Management permission from your own active account.');
         }
 
-        db_execute_prepared('DELETE FROM user_auth_realm WHERE user_id = ?', [$id]);
-        foreach ($realmIds as $rid) {
-            db_execute_prepared('REPLACE INTO user_auth_realm (user_id, realm_id) VALUES (?, ?)', [$id, $rid]);
-        }
+        \Kadupul\LegacyWorker\replace_realms(false, $id, $realmIds);
         reset_user_perms($id);
         $status = 'ok';
     } elseif ($command['action'] === 'save_settings') {
         $id = is_int($payload['id'] ?? null) ? $payload['id'] : 0;
         kadupul_user_admin_unchanged($id, $payload);
 
+        // save_user_settings() writes every setting that this global defines.
+        $GLOBALS['settings_user'] = \Kadupul\LegacyWorker\saved_settings($GLOBALS['settings_user'] ?? null, $payload['settings'] ?? null);
         $_POST = array_replace(
             ['id' => (string) $id],
-            \Kadupul\LegacyWorker\posted_settings($GLOBALS['settings_user'] ?? null, $payload['settings'] ?? null),
+            \Kadupul\LegacyWorker\posted_settings($GLOBALS['settings_user'], $payload['settings'] ?? null),
         );
         $_REQUEST = $_POST;
         $_SESSION['sess_error_fields'] = [];
@@ -502,21 +502,14 @@ try {
             $rows[$uid] = $row;
         }
 
-        $skipped = [];
         if ($op === 'delete') {
             [$rows, $skipped] = kadupul_user_admin_unprotected($op, $rows, $actorId, $adminUserId);
-            foreach (array_keys($rows) as $uid) {
-                \Kadupul\LegacyWorker\remove_principal(false, $uid, static fn() => user_remove($uid));
-            }
+            \Kadupul\LegacyWorker\change_each($rows, static fn(int $uid) => \Kadupul\LegacyWorker\remove_principal(false, $uid, static fn() => user_remove($uid)), $changed);
         } elseif ($op === 'enable') {
-            foreach (array_keys($rows) as $uid) {
-                user_enable($uid);
-            }
+            \Kadupul\LegacyWorker\change_each($rows, static fn(int $uid) => \Kadupul\LegacyWorker\set_enabled(false, $uid, true), $changed);
         } elseif ($op === 'disable') {
             [$rows, $skipped] = kadupul_user_admin_unprotected($op, $rows, $actorId, $adminUserId);
-            foreach (array_keys($rows) as $uid) {
-                user_disable($uid);
-            }
+            \Kadupul\LegacyWorker\change_each($rows, static fn(int $uid) => \Kadupul\LegacyWorker\set_enabled(false, $uid, false), $changed);
         } elseif ($op === 'copy') {
             $sourceRow = reset($rows);
             if (!is_array($sourceRow)) {
@@ -548,12 +541,12 @@ try {
                 throw new UserAdminRejected('Select a valid local Template User.', 'template_user');
             }
             [$rows, $skipped] = kadupul_user_admin_unprotected($op, $rows, $actorId, $adminUserId);
-            foreach ($rows as $uid => $targetRow) {
+            \Kadupul\LegacyWorker\change_each($rows, static function (int $uid, array $targetRow) use ($templateRow): void {
                 if (user_copy((string) $templateRow['username'], (string) $targetRow['username'], 0, (int) $targetRow['realm'], true) === false) {
                     throw new RuntimeException('Batch user copy failed.');
                 }
                 reset_user_perms($uid);
-            }
+            }, $changed);
         } else {
             throw new UserAdminRejected('Unsupported User operation.');
         }
@@ -572,6 +565,7 @@ try {
 } catch (Throwable) {
     $status = 'failed';
 }
+$result += \Kadupul\LegacyWorker\unfinished_selection($status, $changed, $skipped);
 
 $ended = \Kadupul\LegacyWorker\end_browser_session($workerSession, $status === 'ok', static function () use ($command, $payload, $actorId): void {
     if ($command['action'] === 'save_settings' && (int) ($payload['id'] ?? 0) === $actorId) {

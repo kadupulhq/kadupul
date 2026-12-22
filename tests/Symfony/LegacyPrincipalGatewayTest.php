@@ -12,6 +12,7 @@ namespace Kadupul\Tests;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Domain\EditRejected;
+use Kadupul\IdentityAccess\Domain\SelectionPartlyChanged;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyIdentityWorker;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyUserAdminGateway;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyUserGroupGateway;
@@ -63,6 +64,33 @@ final class LegacyPrincipalGatewayTest extends TestCase
             }
             self::assertSame([['user_admin.batch_copy', '7', $outcome], ['user_admin.batch_copy', '42', $outcome], ['user_admin.batch_copy', '43', $outcome]], $this->events);
         }
+    }
+
+    /** The records changed before a bulk action stopped are not audited as failed, and the page can name them. */
+    public function testAStoppedBulkActionIsAuditedByWhatItDid(): void
+    {
+        $skipped = [['id' => 7, 'name' => 'operator', 'message' => 'You are not allowed to delete the current login account.']];
+        foreach (['failed' => [\RuntimeException::class, AuditEvent::FAILED], 'rejected' => [EditRejected::class, AuditEvent::DENIED]] as $status => [$reason, $outcome]) {
+            $this->events = [];
+            $this->answer = ['status' => $status, 'changed' => [42], 'skipped' => $skipped];
+            try {
+                new LegacyUserAdminGateway($this->worker())->apply(7, 'delete', self::REVISIONS);
+                self::fail($status . ' was accepted.');
+            } catch (SelectionPartlyChanged $stopped) {
+                self::assertSame([[42], $skipped], [$stopped->changed, $stopped->skipped]);
+                self::assertInstanceOf($reason, $stopped->reason);
+            }
+            self::assertSame([['user_admin.delete', '7', AuditEvent::DENIED], ['user_admin.delete', '42', AuditEvent::SUCCEEDED], ['user_admin.delete', '43', $outcome]], $this->events);
+        }
+
+        $this->events = [];
+        $this->answer = ['status' => 'failed', 'changed' => [5], 'skipped' => []];
+        try {
+            new LegacyUserGroupGateway($this->worker())->apply(7, 'disable', [5 => 'a', 6 => 'b']);
+            self::fail('A stopped action was accepted.');
+        } catch (SelectionPartlyChanged) {
+        }
+        self::assertSame([['user_group.disable', '5', AuditEvent::SUCCEEDED], ['user_group.disable', '6', AuditEvent::FAILED]], $this->events);
     }
 
     private function worker(): LegacyIdentityWorker

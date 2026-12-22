@@ -184,7 +184,7 @@ final class UserGroupAdminWorkerNativeTest extends TestCase
         $this->db->exec("INSERT INTO user_auth_group_perms (group_id, item_id, type) VALUES (5, 10, 1);
             CREATE TRIGGER refuse_copy BEFORE INSERT ON user_auth_group_perms FOR EACH ROW
                 IF NEW.group_id > 6 AND NEW.item_id = 10 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
-        self::assertSame('failed', $this->applyTo('copy', [6, 5], ['group_prefix' => 'Copy'])['status']);
+        self::assertSame(['status' => 'failed', 'changed' => [6], 'skipped' => []], $this->applyTo('copy', [6, 5], ['group_prefix' => 'Copy']));
         self::assertSame(['Copy 1:Second'], $this->column("SELECT CONCAT(name, ':', description) FROM user_auth_group WHERE id > 6"));
         $copy = $this->column('SELECT id FROM user_auth_group WHERE id > 6');
         self::assertSame($copy, $this->column('SELECT DISTINCT group_id FROM user_auth_group_perms WHERE group_id > 6'));

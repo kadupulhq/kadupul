@@ -114,3 +114,6 @@ Next: Következő
 'Unsupported User Group operation.': 'Unsupported User Group operation.'
 Pagination: Pagination
 'Page %page%': '%page%. oldal'
+'Done:': 'Done:'
+'Not done:': 'Not done:'
+'The action stopped before it was complete.': 'The action stopped before it was complete.'
