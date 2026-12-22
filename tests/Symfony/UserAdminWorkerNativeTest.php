@@ -497,6 +497,38 @@ final class UserAdminWorkerNativeTest extends TestCase
         self::assertSame(['rejected', 'username'], [$answer['status'], $answer['field']]);
     }
 
+    public function testTheFormOfANewUserOffersTheDefaultsOfAnAccount(): void
+    {
+        $before = $this->state();
+        $new = $this->ask('find', ['id' => 0, 'tab' => 'realms']);
+        $stored = $this->ask('find', ['id' => 42]);
+        self::assertSame(array_keys($stored), array_keys($new), 'the page reads the same answer for both');
+        self::assertSame($stored['auth_realms'], $new['auth_realms']);
+        self::assertSame(['general', '', '', 0, [], []], [$new['current_tab'], $new['username'], $new['revision'], $new['realm'], $new['realm_sections'], $new['setting_sections']]);
+        self::assertSame([true, false, false, false], [$new['enabled'], $new['locked'], $new['has_password'], $new['must_change_password']]);
+        self::assertSame('not_found', $this->ask('find', ['id' => 99])['status']);
+        self::assertSame($before, $this->state());
+
+        $data = ['username' => 'carol', 'password' => self::STRONG, 'password_confirm' => self::STRONG] + $new;
+        $saved = $this->ask('save_general', ['id' => 0, 'data' => $data])['saved_id'];
+        self::assertSame(['carol', '0', 'on', 'on', 'on', '1'], array_map(fn(string $column): ?string => $this->record($saved)[$column], ['username', 'realm', 'enabled', 'password_change', 'graph_settings', 'login_opts']));
+    }
+
+    public function testARefusedAccountFormNamesItsFieldAndStoresNothing(): void
+    {
+        $before = $this->state();
+        foreach ([
+            [42, 'password_change', ['must_change_password' => true, 'password_change' => false]],
+            [42, 'login_opts', ['login_opts' => 4]],
+            [7, 'enabled', ['enabled' => false]],
+        ] as [$id, $field, $data]) {
+            $answer = $this->save($id, ['full_name' => 'Renamed'] + $data);
+            self::assertSame(['rejected', $field], [$answer['status'], $answer['field']]);
+        }
+        self::assertSame($before, $this->state());
+        self::assertSame([], $this->column('SELECT hook FROM probe_hooks'));
+    }
+
     /** A save of something else must not end the lock, which too many failed logins may have set. */
     public function testTheLockOfThePrimaryAdministratorStaysUntilItIsCleared(): void
     {
@@ -512,6 +544,52 @@ final class UserAdminWorkerNativeTest extends TestCase
             self::assertSame('ok', $this->save($id, ['locked' => true])['status']);
             self::assertSame(['', '0'], $lock($id));
         }
+    }
+
+    public function testASelectionOrOperationThatIsNoneIsRefused(): void
+    {
+        $revision = $this->revision(42);
+        $before = $this->state();
+        foreach ([['42'], [42, 0], [[42]]] as $ids) {
+            self::assertSame(['rejected', 'Invalid User selection.'], array_slice(array_values($this->ask('select', ['operation' => 'delete', 'ids' => $ids])), 0, 2));
+        }
+        self::assertSame('not_found', $this->ask('select', ['operation' => 'delete', 'ids' => [42, 99]])['status']);
+        foreach ([['x' => $revision], [42 => $revision, 0 => $revision], [42 => null]] as $revisions) {
+            self::assertSame(['rejected', 'Invalid User selection.'], array_slice(array_values($this->ask('apply', ['operation' => 'delete', 'revisions' => $revisions])), 0, 2));
+        }
+        self::assertSame('Select a single User to copy.', $this->ask('apply', ['operation' => 'copy', 'revisions' => []])['message']);
+        self::assertSame('Unsupported User operation.', $this->ask('apply', ['operation' => 'remove', 'revisions' => [42 => $revision]])['message']);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testACopyNeedsAValidNameAndRealmOfItsOwn(): void
+    {
+        $before = $this->state();
+        foreach ([
+            ['new_username', ['new_username' => ' ']],
+            ['new_username', ['new_username' => 'carol<b>']],
+            ['new_username', ['new_username' => str_repeat('a', 51)]],
+            ['new_username', ['new_username' => 'bob']],
+            ['new_fullname', ['new_fullname' => str_repeat('é', 101)]],
+            ['new_realm', ['new_realm' => 1002]],
+        ] as [$field, $options]) {
+            $answer = $this->applyTo('copy', [42], ['options' => $options + ['new_username' => 'carol', 'new_fullname' => 'Carol', 'new_realm' => 0]]);
+            self::assertSame(['rejected', $field], [$answer['status'], $answer['field']]);
+        }
+        self::assertSame($before, $this->state());
+
+        $options = ['new_username' => 'bob', 'new_fullname' => str_repeat('é', 100), 'new_realm' => 3];
+        self::assertSame('ok', $this->applyTo('copy', [42], ['options' => $options])['status']);
+        self::assertSame([str_repeat('é', 100)], $this->column("SELECT full_name FROM user_auth WHERE username = 'bob' AND realm = 3"));
+    }
+
+    public function testAPolicyThatTheDatabaseRefusesIsNotReportedAsSaved(): void
+    {
+        $before = $this->state();
+        $this->db->exec("CREATE TRIGGER refuse_policy BEFORE UPDATE ON user_auth FOR EACH ROW
+            IF NEW.policy_trees = 2 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
+        self::assertSame(['status' => 'failed'], $this->change('update_policy', 42, ['policy_column' => 'policy_trees', 'policy_value' => 2]));
+        self::assertSame($before, $this->state());
     }
 
     /** The fonts of a user or group stay editable; the old form drew them with the font method. */

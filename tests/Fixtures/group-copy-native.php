@@ -111,6 +111,11 @@ class GroupCopyPdo extends PDO
         }
         return parent::prepare($query, $options);
     }
+    public function lastInsertId(?string $name = null): string|false
+    {
+        // The database would still find the copy by this, so only a check of the id itself refuses it.
+        return ($this->fault === 'identity' ? '+' : '') . parent::lastInsertId($name);
+    }
     public function rollBack(): bool
     {
         return $this->fault === 'cleanup-failed' ? false : parent::rollBack();
@@ -188,7 +193,13 @@ if (str_contains($scenario, 'mismatch')) {
         throw new RuntimeException('Group-copy mismatch not installed');
     }
 }
-foreach (array('cleanup-failed', 'prepare', 'commit', 'parent-sqlstate', 'child-sqlstate', 'source-read', 'late-source', 'parent-insert') as $fault) {
+if (str_contains($scenario, 'altered')) {
+    $sql = $mysql ? "CREATE TRIGGER alter_copy BEFORE INSERT ON user_auth_group FOR EACH ROW SET NEW.policy_graphs=2" : 'CREATE TRIGGER alter_copy AFTER INSERT ON user_auth_group BEGIN UPDATE user_auth_group SET policy_graphs=2 WHERE id=NEW.id; END';
+    if ($db->exec($sql) === false) {
+        throw new RuntimeException('Group-copy alteration not installed');
+    }
+}
+foreach (array('identity', 'cleanup-failed', 'prepare', 'commit', 'parent-sqlstate', 'child-sqlstate', 'source-read', 'late-source', 'parent-insert') as $fault) {
     if (str_contains($scenario, $fault)) {
         $db->fault = $fault;
     }

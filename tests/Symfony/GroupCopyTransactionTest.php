@@ -88,7 +88,7 @@ final class GroupCopyTransactionTest extends TestCase
     }
     public static function cases(): iterable
     {
-        foreach (array('cleanup-failed','caller-cleanup-failed','success','caller-success','denied','caller-denied','prepare','caller-prepare','parent-sqlstate','child-sqlstate','caller-child-sqlstate','mismatch','caller-mismatch','source-read','late-source','commit','empty','absent') as $case) {
+        foreach (array('cleanup-failed','caller-cleanup-failed','success','caller-success','denied','caller-denied','prepare','caller-prepare','parent-sqlstate','child-sqlstate','caller-child-sqlstate','mismatch','caller-mismatch','altered','caller-altered','identity','caller-identity','source-read','late-source','commit','empty','absent') as $case) {
             yield $case => array($case);
         }
     }

@@ -200,8 +200,10 @@ final class IdentityWorkersNativeTest extends TestCase
         $this->database->prepare("INSERT INTO sessions (id, remote_addr, access, data, user_id, user_agent) VALUES (?, '192.0.2.1', 1, ?, 1, 'Fixture')")->execute([self::SESSION, $own]);
         $stored = fn(): string => (string) $this->database->query('SELECT data FROM sessions')->fetchColumn();
         $payload = ['tab' => 'general', 'name' => 'default_view_mode'];
+        $save = ['id' => 1, 'settings' => ['default_view_mode' => '3'], 'expected_revision' => $this->revision('legacy-user-admin.php')];
 
         $this->database->exec('CREATE TRIGGER lose_session BEFORE UPDATE ON sessions FOR EACH ROW BEGIN IF NOT (NEW.data <=> OLD.data) THEN ' . $loss . '; END IF; END');
+        self::assertSame(['status' => 'failed'], $this->command('legacy-user-admin.php', 1, 'save_settings', $save, 'main', self::SESSION));
         self::assertSame(['status' => 'failed'], $this->command('legacy-account-profile.php', 1, 'reset_setting', $payload, 'main', self::SESSION));
         self::assertSame($own, $stored());
 
@@ -440,6 +442,44 @@ final class IdentityWorkersNativeTest extends TestCase
         self::assertSame($before, [$this->account(1), $this->settingsOf(1), $this->pluginCalls()]);
     }
 
+    public function testAResetClearsTheAccountsOwnSettingsButNotItsSessionBinding(): void
+    {
+        $this->database->exec("INSERT INTO settings_user (user_id, name, value) VALUES (1, 'auth_credential_generation', 'binding'), (1, 'title_size', '14'), (7, 'default_view_mode', '3')");
+        foreach (['', 'auth_credential_generation'] as $name) {
+            self::assertSame(['status' => 'ok'], $this->command('legacy-account-profile.php', 1, 'reset_setting', ['tab' => 'general', 'name' => $name]));
+        }
+        self::assertSame(['auth_credential_generation' => 'binding', 'default_view_mode' => '2', 'title_size' => '14'], $this->settingsOf(1));
+
+        $this->sessionOf(1);
+        self::assertSame(['status' => 'ok'], $this->command('legacy-account-profile.php', 1, 'reset_all', ['tab' => 'general'], 'main', self::SESSION));
+        self::assertSame(['auth_credential_generation' => 'binding'], $this->settingsOf(1));
+        self::assertSame(['default_view_mode' => '3'], $this->settingsOf(7));
+        self::assertStringNotContainsString('sess_messages', $this->storedSession(), 'the page reports the reset itself');
+    }
+
+    /** The page saves on every keystroke, so a value that a setting refuses is left unsaved without an error. */
+    public function testAnUpdateStoresAnAllowedValueAlone(): void
+    {
+        $update = fn(string $name, mixed $value): array => $this->command('legacy-account-profile.php', 1, 'update_setting', ['tab' => 'general', 'name' => $name, 'value' => $value]);
+        self::assertSame(['status' => 'ok'], $update('default_view_mode', '3'));
+        self::assertSame('2', $this->viewMode(), 'an account that keeps no settings of its own');
+
+        $this->database->exec("UPDATE user_auth SET graph_settings = 'on' WHERE id = 1; INSERT INTO settings_user (user_id, name, value) VALUES (1, 'auth_credential_generation', 'binding')");
+        self::assertSame(['status' => 'ok'], $update('default_view_mode', 3));
+        self::assertSame('3', $this->viewMode());
+        $before = [$this->account(1), $this->settingsOf(1)];
+        foreach (['default_view_mode' => '9', 'title_size' => 'large', 'auth_credential_generation' => 'other', 'no_such_setting' => '1', 'password' => 'x'] as $name => $value) {
+            self::assertSame(['status' => 'ok'], $update($name, $value), $name);
+        }
+        self::assertSame($before, [$this->account(1), $this->settingsOf(1)]);
+
+        $other = $this->account(7);
+        self::assertSame(['status' => 'ok'], $update('full_name', 'Ada & Co'));
+        self::assertSame(['status' => 'ok'], $update('email_address', 'ada@example.test'));
+        self::assertSame(['Ada & Co', 'ada@example.test'], [$this->account(1)['full_name'], $this->account(1)['email_address']]);
+        self::assertSame($other, $this->account(7));
+    }
+
     /** One bad value refuses the whole form: nothing that was submitted with it is stored, in the account or in the session. */
     public function testARefusedFormStoresNoneOfItsValues(): void
     {
@@ -537,6 +577,96 @@ final class IdentityWorkersNativeTest extends TestCase
         }
     }
 
+    /** A view that the account may not open is no choice for its default, whatever is submitted. */
+    public function testTheDefaultViewIsAViewTheAccountMayOpen(): void
+    {
+        $this->database->exec("UPDATE user_auth SET graph_settings = 'on', show_tree = '', show_list = 'on', show_preview = 'on' WHERE id = 7");
+        $choices = function (): ?array {
+            $sections = $this->command('legacy-account-profile.php', 7, 'find', ['tab' => 'general'], 'web')['sections'];
+
+            return array_column(array_merge(...array_column($sections, 'fields')), 'choices', 'name')['default_view_mode'] ?? null;
+        };
+        $save = fn(string $mode): string => $this->command('legacy-account-profile.php', 7, 'save', ['tab' => 'general', 'settings' => ['default_view_mode' => $mode]])['status'];
+        self::assertSame([2 => 'List View', 3 => 'Preview View'], $choices());
+        self::assertSame('ok', $save('2'));
+
+        $this->database->exec("UPDATE user_auth SET show_list = '', show_preview = '' WHERE id = 7");
+        self::assertNull($choices());
+        self::assertSame('ok', $save('3'));
+        self::assertSame('2', $this->settingsOf(7)['default_view_mode']);
+    }
+
+    public function testLogoutEverywhereNeedsTheBindingOfTheAccount(): void
+    {
+        $this->database->exec("UPDATE user_auth SET password = 'stored' WHERE id = 1; INSERT INTO sessions (id, data, user_id) VALUES ('one', '', 1), ('seven', '', 7);
+            INSERT INTO user_auth_cache (user_id, hostname, last_update, token) VALUES (1, 'host', NOW(), 't1'), (7, 'host', NOW(), 't7')");
+        $holders = fn(): array => $this->database->query('SELECT user_id FROM sessions UNION ALL SELECT user_id FROM user_auth_cache')->fetchAll(\PDO::FETCH_COLUMN);
+        $binding = $this->probe("auth_session_credential_generation(1, 'stored')");
+        foreach ([null, 'x', str_repeat('0', 64)] as $credential) {
+            self::assertSame(['status' => 'ok', 'revoked' => false], $this->command('legacy-account-profile.php', 1, 'logout_everywhere', ['credential' => $credential]));
+        }
+        self::assertCount(4, $holders());
+        self::assertStringContainsString('Logout Everywhere could not be committed for user 1', $this->log());
+
+        self::assertSame(['status' => 'ok', 'revoked' => true], $this->command('legacy-account-profile.php', 1, 'logout_everywhere', ['credential' => $binding]));
+        self::assertSame([7, 7], array_map(intval(...), $holders()));
+        self::assertStringContainsString('All sessions revoked for user 1', $this->log());
+        self::assertSame(['status' => 'ok', 'revoked' => false], $this->command('legacy-account-profile.php', 1, 'logout_everywhere', ['credential' => $binding]), 'the binding was replaced');
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function malformedCommands(): iterable
+    {
+        $command = ['actor' => 1, 'action' => 'find', 'database' => 'web', 'payload' => ['id' => 1]];
+        yield 'no JSON' => ['{'];
+        yield 'too long' => [json_encode(['payload' => ['x' => str_repeat('x', 131_072)]] + $command)];
+        yield 'no command' => ['7'];
+        yield 'an anonymous actor' => [json_encode(['actor' => 0] + $command)];
+        yield 'a text actor' => [json_encode(['actor' => '1'] + $command)];
+        yield 'an unknown action' => [json_encode(['action' => 'drop'] + $command)];
+        yield 'no payload' => [json_encode(['payload' => null] + $command)];
+    }
+
+    /** The command is refused before the worker loads the application, which is not there in this test. */
+    #[DataProvider('malformedCommands')]
+    public function testAMalformedCommandIsRefusedUnread(string $command): void
+    {
+        self::assertTrue(unlink($this->directory . '/include/global.php'));
+        foreach (self::MARKERS as $worker => $marker) {
+            $process = $this->runLegacyScript($worker, $command);
+            self::assertSame([1, $marker . '={"status":"failed"}' . "\n", ''], [$process->getExitCode(), $process->getOutput(), $process->getErrorOutput()]);
+        }
+    }
+
+    /** What a plugin or the configuration prints could be taken for the answer, so output that cannot be dropped fails the command. */
+    public function testOutputThatCannotBeDroppedFailsTheCommand(): void
+    {
+        $this->addConfiguration('ob_start(null, 0, PHP_OUTPUT_HANDLER_STDFLAGS ^ PHP_OUTPUT_HANDLER_REMOVABLE); print "printed\n";');
+        foreach (self::MARKERS as $worker => $marker) {
+            $process = $this->runLegacyScript($worker, json_encode(['actor' => 1, 'action' => 'find', 'payload' => ['id' => 1]], JSON_THROW_ON_ERROR));
+            self::assertSame(1, $process->getExitCode());
+            self::assertStringStartsWith('printed', $process->getOutput());
+            self::assertStringEndsWith("\n" . $marker . '={"status":"failed"}' . "\n", $process->getOutput());
+        }
+    }
+
+    /** The database handler stores the browser with the session: the one that the command names, or else the one before. The address stays that of the login. */
+    public function testADatabaseSessionKeepsItsBrowser(): void
+    {
+        $this->addConfiguration('$cacti_db_session = true;');
+        $this->database->prepare("INSERT INTO sessions (id, remote_addr, access, data, user_id, user_agent) VALUES (?, '192.0.2.1', 1, ?, 1, 'Fixture')")->execute([self::SESSION, $this->sessionOf(1)]);
+        $browser = fn(): array => $this->database->query('SELECT remote_addr, user_agent FROM sessions')->fetch(\PDO::FETCH_NUM);
+        $reset = fn(array $server): array => $this->command('legacy-account-profile.php', 1, 'reset_all', ['tab' => 'general'], 'main', self::SESSION, $server);
+        self::assertSame(['status' => 'ok'], $reset([]));
+        self::assertSame(['192.0.2.1', 'Fixture'], $browser());
+        self::assertSame(['status' => 'ok'], $reset(['REMOTE_ADDR' => '192.0.2.2', 'HTTP_USER_AGENT' => 'Another']));
+        self::assertSame(['192.0.2.1', 'Another'], $browser());
+
+        $this->database->exec("DROP TABLE sessions; INSERT INTO settings_user (user_id, name, value) VALUES (1, 'default_view_mode', '2')");
+        self::assertSame(['status' => 'failed'], $reset([]));
+        self::assertSame('2', $this->viewMode());
+    }
+
     /** Realms that belong to no role are offered on their own, and a form that could offer none would remove every realm that is granted. */
     public function testTheRealmFormOffersEveryRealmOrFails(): void
     {
@@ -555,6 +685,83 @@ final class IdentityWorkersNativeTest extends TestCase
         foreach ($workers as $worker) {
             self::assertSame(['status' => 'failed'], $this->command($worker, 1, 'find', ['id' => 1, 'tab' => 'realms'], 'web'), $worker);
         }
+    }
+
+    /** As on the old pages: who may see a graph, and which policy says so. Hide Disabled is a setting of an account, so it restricts no group. */
+    public function testTheGraphPermissionsNameThePolicyThatDecides(): void
+    {
+        $this->setting('graph_auth_method', '1');
+        $this->database->exec("UPDATE user_auth SET policy_graphs = 2, policy_hosts = 2, policy_graph_templates = 2, graph_settings = 'on' WHERE id = 6;
+            UPDATE user_auth_group SET name = 'R&D', policy_graphs = 2, policy_hosts = 2, policy_graph_templates = 2 WHERE id = 1;
+            INSERT INTO host (id, description, hostname, disabled) VALUES (21, 'Switch', 'switch.example.test', 'on'), (22, 'Server', 'server.example.test', '');
+            INSERT INTO graph_templates (id, name) VALUES (31, 'Interface');
+            INSERT INTO graph_local (id, graph_template_id, host_id) VALUES (11, 31, 21), (12, 0, 22);
+            INSERT INTO graph_templates_graph (local_graph_id, graph_template_id, title_cache) VALUES (0, 31, 'Template'), (12, 0, 'Memory'), (11, 31, 'Traffic');
+            INSERT INTO user_auth_group_perms (group_id, item_id, type) VALUES (1, 11, 1), (1, 12, 3);
+            INSERT INTO settings_user (user_id, name, value) VALUES (6, 'hide_disabled', '')");
+        $items = fn(string $worker, int $id, array $filters = []): array => $this->command($worker, 1, 'find', ['id' => $id, 'tab' => 'permsg', 'filters' => $filters], 'web')['permission_items'];
+        $memory = ['id' => 12, 'name' => 'Memory', 'detail' => ''];
+        $traffic = ['id' => 11, 'name' => 'Traffic', 'detail' => 'Interface'];
+        $group = 'Graph:(Group/R&D)';
+
+        self::assertSame([
+            $memory + ['associated' => false, 'effective' => 'Restricted', 'reason' => "Restricted By: $group, Graph+Device+Template:(Group/R&D)"],
+            $traffic + ['associated' => true, 'effective' => 'Granted', 'reason' => "Granted By: $group"],
+        ], $items('legacy-user-group-admin.php', 1));
+
+        $own = 'Restricted By: Graph:(User), Graph+Device+Template:(User)';
+        $refused = $memory + ['associated' => false, 'effective' => 'Restricted', 'reason' => "$own, $group, Graph+Device+Template:(Group/R&D)"];
+        self::assertSame([$refused, $traffic + ['associated' => false, 'effective' => 'Granted', 'reason' => "Granted By: $group, $own"]], $items('legacy-user-admin.php', 6));
+
+        // An account that never chose hides them.
+        $this->database->exec('DELETE FROM settings_user WHERE user_id = 6');
+        $hidden = $traffic + ['associated' => false, 'effective' => 'Restricted', 'reason' => "Restricted By: Device:(Hide Disabled), Granted By: $group, $own"];
+        self::assertSame([$refused, $hidden], $items('legacy-user-admin.php', 6));
+        self::assertSame([$hidden], $items('legacy-user-admin.php', 6, ['filter' => 'Traf']));
+        self::assertSame([], $items('legacy-user-admin.php', 6, ['associated' => 'true']));
+    }
+
+    /** What a plugin adds to the settings may be of a kind the forms do not know. The rest of the form still works. */
+    public function testASettingThatIsNoneIsLeftOutOfTheForms(): void
+    {
+        self::assertNotFalse(file_put_contents($this->directory . '/include/global_settings.php', <<<'PHP'
+
+            $settings_user['general'] += ['probe_none' => 'no definition', 'probe_color' => ['method' => 'drop_color', 'friendly_name' => 'Color', 'default' => '0']];
+            $settings_user += ['probe_section' => 'no section'];
+            PHP, FILE_APPEND));
+        $this->database->exec("UPDATE user_auth SET graph_settings = 'on' WHERE id = 1; INSERT INTO colors (id, name, hex) VALUES (1, 'Blue', '0000FF'), (2, '', '00FF00')");
+        foreach (['legacy-user-admin.php' => 'settings', 'legacy-user-group-admin.php' => 'settings', 'legacy-account-profile.php' => 'general'] as $worker => $tab) {
+            $answer = $this->command($worker, 1, 'find', ['id' => 1, 'tab' => $tab], 'web');
+            $sections = array_column($answer['sections'] ?? $answer['setting_sections'], 'fields', 'key');
+            self::assertArrayNotHasKey('probe_section', $sections, $worker);
+            $choices = array_column($sections['general'], 'choices', 'name');
+            self::assertArrayNotHasKey('probe_none', $choices, $worker);
+            self::assertSame(['0' => 'None', '1' => 'Blue (#0000FF)', '2' => '#00FF00'], $choices['probe_color'], $worker);
+        }
+
+        $write = ['id' => 1, 'settings' => ['default_view_mode' => '1', 'probe_none' => 'x'], 'expected_revision' => $this->revision('legacy-user-group-admin.php')];
+        self::assertSame(['status' => 'ok'], $this->command('legacy-user-group-admin.php', 1, 'save_settings', $write));
+        $saved = $this->database->query('SELECT name, value FROM settings_user_group WHERE group_id = 1')->fetchAll(\PDO::FETCH_KEY_PAIR);
+        self::assertSame(['1', false], [$saved['default_view_mode'], isset($saved['probe_none'])]);
+
+        foreach (['legacy-account-profile.php' => 'save', 'legacy-user-admin.php' => 'save_settings'] as $worker => $action) {
+            $this->database->exec('DELETE FROM settings_user');
+            $write = ['id' => 1, 'tab' => 'general', 'settings' => ['default_view_mode' => '1', 'probe_none' => 'x']];
+            $write['expected_revision'] = $this->revision('legacy-user-admin.php');
+            self::assertSame(['status' => 'ok'], $this->command($worker, 1, $action, $write), $worker);
+            $saved = $this->settingsOf(1);
+            self::assertSame(['1', false], [$saved['default_view_mode'], isset($saved['probe_none'])], $worker);
+        }
+    }
+
+    /** Without the configured realms an administrator can still choose the ones that Kadupul has itself. */
+    public function testTheBuiltInAuthenticationRealmsStandInForMissingOnes(): void
+    {
+        $realms = fn(): array => $this->command('legacy-user-admin.php', 1, 'find', ['id' => 1, 'tab' => 'general'], 'web')['auth_realms'];
+        $builtIn = [0 => 'Local', 2 => 'Web Basic', 3 => 'LDAP'];
+        self::assertNotSame($builtIn, $realms());
+        self::assertNotFalse(file_put_contents($this->directory . '/include/global_arrays.php', "\n\$auth_realms = ['none'  => 'Unusable'];", FILE_APPEND));
+        self::assertSame($builtIn, $realms());
     }
 
     /**
