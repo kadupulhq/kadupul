@@ -213,7 +213,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "ਸੰਰਚਿਤ ਵਰਕਰ ਰਨਟਾਈਮ ਨੇ ਸੀਮਤ ਤੁਲਨਾ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕੀਤੀ।"
 "The inherited worker secret could not be confirmed against the web secret.": "ਵਿਰਾਸਤ ਵਿੱਚ ਮਿਲੇ ਵਰਕਰ ਗੁਪਤ ਮੁੱਲ ਦੀ ਵੈੱਬ ਗੁਪਤ ਮੁੱਲ ਨਾਲ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ।"
 "PHP runtime comparison": "PHP ਰਨਟਾਈਮ ਤੁਲਨਾ"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "ਦੋਵੇਂ ਰਨਟਾਈਮ PHP 8.4 ਨੂੰ ਸਮਰਥਨ ਦੇਣੇ ਚਾਹੀਦੇ ਹਨ; ਵੱਖ-ਵੱਖ ਪੈਚ ਵਰਜਨਾਂ ਦੀ ਸਮੀਖਿਆ ਲੋੜੀਂਦੀ ਹੈ।"
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "ਦੋਵੇਂ ਰਨਟਾਈਮ PHP 8.4.1 ਨੂੰ ਸਮਰਥਨ ਦੇਣੇ ਚਾਹੀਦੇ ਹਨ; ਵੱਖ-ਵੱਖ ਪੈਚ ਵਰਜਨਾਂ ਦੀ ਸਮੀਖਿਆ ਲੋੜੀਂਦੀ ਹੈ।"
 "Required extension comparison": "ਲੋੜੀਂਦੀ ਐਕਸਟੈਂਸ਼ਨ ਤੁਲਨਾ"
 "Required extension availability is checked; differing versions require review.": "ਲੋੜੀਂਦੀ ਐਕਸਟੈਂਸ਼ਨ ਦੀ ਉਪਲਬਧਤਾ ਜਾਂਚੀ ਜਾਂਦੀ ਹੈ; ਵੱਖ-ਵੱਖ ਵਰਜਨਾਂ ਦੀ ਸਮੀਖਿਆ ਲੋੜੀਂਦੀ ਹੈ।"
 "Process identity comparison": "ਪ੍ਰਕਿਰਿਆ ਪਛਾਣ ਤੁਲਨਾ"

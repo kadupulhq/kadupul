@@ -3,9 +3,9 @@
 Date: 2026-09-21. Scope: `main`, based on `f4e8a056c` plus the site-editor and
 PHP-floor changes in PR #170. LTS is excluded and retains its existing runtime.
 
-Main now requires PHP 8.4 in Composer, the early legacy/Symfony runtime checks,
+Main now requires PHP 8.4.1 in Composer, the early legacy/Symfony runtime checks,
 installer diagnostics, CI, local tooling and test images. Dependency resolution
-uses PHP 8.4.0; local verification used PHP 8.4.25 through mise. The existing
+uses PHP 8.4.1; local verification used PHP 8.4.25 through mise. The existing
 production image digest already contains PHP 8.4.25.
 
 ## Required compatibility work, still open
@@ -43,7 +43,7 @@ explains the deprecation and libxml-dependent parser behavior.
 
 ## Test dependency debt
 
-The isolated `tests/composer.json` now uses Pest 4 / PHPUnit 12. Pest 4's
+The isolated `tests/composer.json` now uses Pest 5 / PHPUnit 13. Pest's
 default test directory is `tests`; CI runs from the isolated `tests/` Composer
 root, so those commands set `--test-directory=.` to use that root directly.
 The CSV/spike-removal, database-contract, and legacy coverage jobs still use the

@@ -42,7 +42,12 @@ final class NativeCoverageStack
         if ($canonicalRoot === false) throw new \RuntimeException('The coverage project root is unavailable.');
         $autoload = realpath($canonicalRoot . '/' . self::VENDORS[$stack] . '/autoload.php');
         if ($autoload === false) throw new \RuntimeException('The coverage autoloader is unavailable.');
-        require_once $autoload;
+        if ($stack === 'tests') {
+            require_once $canonicalRoot . '/tests/Helpers/NativeChildCoverageEvidence.php';
+            \NativeChildCoverageEvidence::loadLibrary($canonicalRoot);
+        } else {
+            require_once $autoload;
+        }
         self::verify($root, $expected);
         return dirname($autoload);
     }

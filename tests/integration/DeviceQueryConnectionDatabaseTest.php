@@ -7,10 +7,6 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-$applicationLoader = require dirname(__DIR__, 2) . '/include/vendor/autoload.php';
-$applicationLoader->unregister();
-$applicationLoader->register(false);
-
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;
 

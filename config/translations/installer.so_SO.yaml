@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Waqtiga-socodka hawlwadeenka ee la qaabeeyay ma xaqiijin isbarbardhig xaddidan."
 "The inherited worker secret could not be confirmed against the web secret.": "Sirta hawlwadeenka ee la dhaxlay lama xaqiijin karin marka loo eego sirta shabakadda."
 "PHP runtime comparison": "Isbarbardhigga deegaanka fulinta PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Labada deegaan fulinba waa inay taageeraan PHP 8.4; noocyada hagaajinta ee kala duwan waxay u baahan yihiin dib-u-eegis."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Labada deegaan fulinba waa inay taageeraan PHP 8.4.1; noocyada hagaajinta ee kala duwan waxay u baahan yihiin dib-u-eegis."
 "Required extension comparison": "Isbarbardhigga kordhinnada loo baahan yahay"
 "Required extension availability is checked; differing versions require review.": "Helitaanka kordhinnada loo baahan yahay waa la hubiyaa; noocyada kala duwan waxay u baahan yihiin dib-u-eegis."
 "Process identity comparison": "Isbarbardhigga aqoonsiga habsocodka"

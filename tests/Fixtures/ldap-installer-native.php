@@ -17,8 +17,8 @@ $mode = $scenario['mode'];
 $coverage = null;
 $markers = [];
 if (($argv[3] ?? '') === 'coverage') {
-    require $root . '/tests/vendor/autoload.php';
     require $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
+    NativeChildCoverageEvidence::loadLibrary($root);
     $snapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/ldap-installer-native.php', $scenarioJson, [
         'src/Platform/Infrastructure/Legacy/NativeInstallerFunctions.php', 'src/Platform/Infrastructure/Legacy/InstallerToolPaths.php', 'src/Platform/Infrastructure/Legacy/InstallerLogger.php', 'lib/auth.php', 'lib/ldap.php', 'install/functions.php', 'cacti.sql', 'composer.lock',
         'tests/composer.lock', 'tests/Helpers/NativeChildCoverageEvidence.php',

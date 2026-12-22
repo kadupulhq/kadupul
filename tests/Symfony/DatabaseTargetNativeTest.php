@@ -19,6 +19,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 require_once __DIR__ . '/Fixtures/RealMariaDb.php';
 require_once __DIR__ . '/Fixtures/DatabaseTargetFaultPdo.php';
+require_once __DIR__ . '/FailureTrace.php';
 
 final class DatabaseTargetNativeTest extends TestCase
 {
@@ -108,7 +109,7 @@ final class DatabaseTargetNativeTest extends TestCase
                     DatabaseFingerprint::capture($database, array_replace($values, ['port' => 0, 'password' => 'private-target-canary']));
                     $this->fail('Invalid target metadata was admitted.');
                 } catch (\RuntimeException $error) {
-                    $this->assertStringNotContainsString('private-target-canary', print_r($error->getTrace(), true));
+                    $this->assertStringNotContainsString('private-target-canary', FailureTrace::printed($error));
                 }
             } finally {
                 ini_set('zend.exception_ignore_args', $traceSetting);

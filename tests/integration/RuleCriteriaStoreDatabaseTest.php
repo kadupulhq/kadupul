@@ -5,11 +5,6 @@ declare(strict_types=1);
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-$applicationLoader = require dirname(__DIR__, 2) . '/include/vendor/autoload.php';
-// Keep the database matrix's PHPUnit ahead of application dev dependencies.
-$applicationLoader->unregister();
-$applicationLoader->register(false);
-
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Kadupul\Automation\Application\Port\AutomationTemplateAccess;

@@ -17,6 +17,7 @@ use Kadupul\Graphing\Infrastructure\Legacy\LegacyPaletteColorStore;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class PaletteColorTest extends TestCase
@@ -104,7 +105,7 @@ final class PaletteColorTest extends TestCase
         PaletteCsv::parse($csv);
     }
 
-    /** @dataProvider invalidCsv */
+    #[DataProvider('invalidCsv')]
     public function testInvalidCsvFailsBeforeWriting(string $csv): void
     {
         $this->expectException(\InvalidArgumentException::class);

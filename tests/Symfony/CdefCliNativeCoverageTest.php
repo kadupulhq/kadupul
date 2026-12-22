@@ -9,6 +9,9 @@ namespace Kadupul\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use SebastianBergmann\CodeCoverage\CodeCoverage;
+use SebastianBergmann\CodeCoverage\Driver\Selector;
+use SebastianBergmann\CodeCoverage\Filter;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Process;
 
@@ -198,16 +201,16 @@ final class CdefCliNativeCoverageTest extends TestCase
                     // at the canonical PHPUnit root; candidate provenance was
                     // validated before this path-only normalization.
                     self::assertSame(hash_file('sha256', $root . '/cli/upgrade_database.php'), hash_file('sha256', $candidate . '/cli/upgrade_database.php'));
-                    $data = $coverage->getData();
-                    $lines = $data->lineCoverage();
-                    $lines[realpath($root . '/cli/upgrade_database.php')] = $lines[realpath($candidate . '/cli/upgrade_database.php')];
-                    unset($lines[realpath($candidate . '/cli/upgrade_database.php')]);
-                    $data->setLineCoverage($lines);
-                    $coverage->setData($data);
-                    $coverage->filter()->excludeFile($candidate . '/cli/upgrade_database.php');
-                    $coverage->filter()->includeFile($root . '/cli/upgrade_database.php');
-                    self::assertSame([realpath($root . '/cli/upgrade_database.php')], $coverage->filter()->files());
-                    $active->merge($coverage);
+                    self::assertSame([realpath($candidate . '/cli/upgrade_database.php')], $coverage->filter()->files());
+                    $data = $coverage->getData(true);
+                    $data->renameFile(realpath($candidate . '/cli/upgrade_database.php'), realpath($root . '/cli/upgrade_database.php'));
+                    $filter = new Filter();
+                    $filter->includeFile($root . '/cli/upgrade_database.php');
+                    self::assertSame([realpath($root . '/cli/upgrade_database.php')], $filter->files());
+                    $canonical = new CodeCoverage((new Selector())->forLineCoverage($filter), $filter);
+                    $canonical->setData($data);
+                    $canonical->setTests($coverage->getTests());
+                    $active->merge($canonical);
                 }
             }
             sort($ordinals);

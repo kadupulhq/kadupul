@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Sukonfigūruota vykdytojo aplinka nepatvirtino apribotos trukmės palyginimo."
 "The inherited worker secret could not be confirmed against the web secret.": "Paveldėtos vykdytojo paslapties nepavyko patvirtinti pagal žiniatinklio paslaptį."
 "PHP runtime comparison": "PHP aplinkų palyginimas"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Abi aplinkos turi palaikyti PHP 8.4; skirtingos pataisų versijos reikalauja peržiūros."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Abi aplinkos turi palaikyti PHP 8.4.1; skirtingos pataisų versijos reikalauja peržiūros."
 "Required extension comparison": "Reikalingų plėtinių palyginimas"
 "Required extension availability is checked; differing versions require review.": "Tikrinamas reikalingų plėtinių prieinamumas; skirtingos versijos reikalauja peržiūros."
 "Process identity comparison": "Proceso tapatybės palyginimas"

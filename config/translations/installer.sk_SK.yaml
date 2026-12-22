@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Nakonfigurované worker prostredie nepotvrdilo ohraničené porovnanie."
 "The inherited worker secret could not be confirmed against the web secret.": "Zdedené tajomstvo workera sa nepodarilo potvrdiť voči webovému tajomstvu."
 "PHP runtime comparison": "Porovnanie prostredí PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Obe prostredia musia podporovať PHP 8.4; odlišné verzie záplat vyžadujú kontrolu."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Obe prostredia musia podporovať PHP 8.4.1; odlišné verzie záplat vyžadujú kontrolu."
 "Required extension comparison": "Porovnanie požadovaných rozšírení"
 "Required extension availability is checked; differing versions require review.": "Kontroluje sa dostupnosť požadovaných rozšírení; odlišné verzie vyžadujú kontrolu."
 "Process identity comparison": "Porovnanie identity procesu"

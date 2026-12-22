@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Each case builds a throwaway Git repository with the real infection.json5 and
 phpunit-symfony.xml. PHP, PHPUnit and Infection are replaced by scripts that
-reproduce one observed PHPUnit 10.5 or Infection 0.35 outcome.
+reproduce one observed PHPUnit 13.5 or Infection 0.35 outcome.
 """
 import json
 import os
@@ -53,8 +53,10 @@ if mode == "child-coverage":
         '</testsuite></testsuites>')
     (coverage / "Guard.php.xml").write_text(
         '<?xml version="1.0"?><phpunit xmlns="https://schema.phpunit.de/coverage/1.0"><file name="Guard.php">'
-        '<coverage><line nr="4"><covered by="Kadupul\\Tests\\GuardTest::testGuard"/>'
-        '<covered by="native RRD child 42-0123abcd"/></line></coverage></file></phpunit>')
+        '<coverage><line nr="4"><covered by="Kadupul\\Tests\\GuardTest::testGuard" count="1"/>'
+        '<covered by="native RRD child 42-0123abcd" count="1"/></line></coverage></file></phpunit>')
+if mode == "unknown-coverage-format":
+    (coverage / "Guard.php.xml").write_text('<phpunit><covered id="native RRD child 42-0123abcd"/></phpunit>')
 '''
 
 FAKE_INFECTION = r'''
@@ -309,9 +311,16 @@ class MutationChangedLinesTest(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         self.assertIn("Dropped 1 child-process coverage entries", result.stdout)
         coverage = (self.root / "var/infection/tmp/initial-coverage/coverage-xml/Guard.php.xml").read_text()
-        self.assertIn('<covered by="Kadupul\\Tests\\GuardTest::testGuard"/>', coverage)
+        self.assertIn('<covered by="Kadupul\\Tests\\GuardTest::testGuard" count="1"/>', coverage)
         self.assertNotIn("native RRD child", coverage)
         self.assertIn("| Escaped | 1 |", self.summary_text())
+
+    def test_an_unknown_covering_test_format_is_a_tool_failure(self):
+        self.change_source()
+        result = self.run_wrapper(infection="lookup", phpunit="unknown-coverage-format")
+        self.assertEqual(1, result.returncode)
+        self.assertIn("cannot read the covering tests in Guard.php.xml", result.stderr)
+        self.assertIsNone(self.receipt("infection"))
 
     def test_a_nonzero_infection_exit_is_a_tool_failure(self):
         self.change_source()

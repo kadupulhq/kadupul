@@ -16,6 +16,8 @@ use Symfony\Component\HttpFoundation\Request;
 
 final class KernelTest extends TestCase
 {
+    use RestoresErrorHandlers;
+
     public static function environments(): iterable
     {
         yield ['test', true];

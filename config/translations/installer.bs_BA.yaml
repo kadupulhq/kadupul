@@ -209,7 +209,7 @@ readable: čitljivo
 'The configured worker runtime did not confirm a bounded comparison.': 'Konfigurisano radno okruženje radnika nije potvrdilo ograničeno poređenje.'
 'The inherited worker secret could not be confirmed against the web secret.': 'Naslijeđenu tajnu radnika nije bilo moguće potvrditi u odnosu na web tajnu.'
 'PHP runtime comparison': 'Usporedba PHP okruženja'
-'Both runtimes must support PHP 8.4; differing patch versions require review.': 'Oba okruženja moraju podržavati PHP 8.4; različite zakrpe verzija zahtijevaju pregled.'
+'Both runtimes must support PHP 8.4.1; differing patch versions require review.': 'Oba okruženja moraju podržavati PHP 8.4.1; različite zakrpe verzija zahtijevaju pregled.'
 'Required extension comparison': 'Usporedba potrebnih ekstenzija'
 'Required extension availability is checked; differing versions require review.': 'Provjerava se dostupnost potrebnih ekstenzija; različite verzije zahtijevaju pregled.'
 'Process identity comparison': 'Usporedba identiteta procesa'

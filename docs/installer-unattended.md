@@ -1,6 +1,6 @@
 # Unattended installer configuration
 
-Use the existing PHP 8.4 and Symfony 7.4 stack. Prepare the database and eligible
+Use the existing stack: PHP 8.4.1 or later and Symfony 7.4. Prepare the database and eligible
 installation operator, and provide the shared application secret as described in
 [the installer workflow](installer-1.3.md). Configuration validation does not
 provision an administrator or replace installation readiness checks.

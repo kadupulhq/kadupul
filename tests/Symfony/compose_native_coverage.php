@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 
 use Kadupul\Tests\NativeCoverageComposition;
-use SebastianBergmann\CodeCoverage\Report\Clover;
+use SebastianBergmann\CodeCoverage\Report\Facade;
 
 $root = dirname(__DIR__, 2);
 require $root . '/tests/vendor/autoload.php';
@@ -31,7 +31,7 @@ if ($temporary === false) throw new RuntimeException('Cannot create composed nat
 try {
     $actualTemporary = realpath($temporary);
     if ($actualTemporary !== $temporary || dirname($temporary) !== $directory) throw new RuntimeException('The composed coverage temporary file escaped its destination directory.');
-    (new Clover())->process($coverage, $temporary);
+    Facade::fromObject($coverage)->renderClover($temporary);
     if (!rename($temporary, $argv[3])) throw new RuntimeException('Cannot publish composed native coverage report.');
 } finally {
     if (is_file($temporary)) unlink($temporary);

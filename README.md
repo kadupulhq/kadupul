@@ -31,7 +31,7 @@ screenshot and do not come from real equipment.
 
 | Branch | PHP | phpseclib | Notes |
 |---|---|---|---|
-| `main` | 8.4 or later | 4.x | The Symfony 7.4 experiment |
+| `main` | 8.4.1 or later | 4.x | The Symfony 7.4 experiment |
 | `lts/1.2` | 8.1 or later | 4.x | Experiments on the 1.2 code base |
 
 [VERSIONING.md](VERSIONING.md) and [SECURITY.md](SECURITY.md) describe how

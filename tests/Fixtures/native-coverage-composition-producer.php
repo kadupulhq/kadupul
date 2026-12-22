@@ -12,6 +12,7 @@ use Kadupul\Tests\NativeCoverageStack;
 use SebastianBergmann\CodeCoverage\CodeCoverage;
 use SebastianBergmann\CodeCoverage\Driver\Selector;
 use SebastianBergmann\CodeCoverage\Filter;
+use SebastianBergmann\CodeCoverage\Report\Facade;
 
 $root = dirname(__DIR__, 2);
 require $root . '/tests/Symfony/NativeCoverageStack.php';
@@ -84,4 +85,4 @@ if ($reusedPid) {
     file_put_contents($argv[3] . '.invocations.json', json_encode($invocations, JSON_THROW_ON_ERROR));
 }
 NativeCoverageComposition::write($coverage, $root, $argv[2], $argv[3]);
-(new \SebastianBergmann\CodeCoverage\Report\Clover())->process($coverage, $argv[3] . '.xml');
+Facade::fromObject($coverage)->renderClover($argv[3] . '.xml');

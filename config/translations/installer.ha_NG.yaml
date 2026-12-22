@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Lokacin aiki na ma'aikaci da aka saita bai tabbatar da kwatancen da ke da iyaka ba."
 "The inherited worker secret could not be confirmed against the web secret.": "Ba a iya tabbatar da sirrin ma'aikacin da aka gada a kan sirrin yanar gizo ba."
 "PHP runtime comparison": "Kwatancen yanayin aiki na PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Duk lokutan gudanarwa guda biyu dole ne su goyi bayan PHP 8.4; sigogin gyara masu bambanci suna buƙatar dubawa."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Duk lokutan gudanarwa guda biyu dole ne su goyi bayan PHP 8.4.1; sigogin gyara masu bambanci suna buƙatar dubawa."
 "Required extension comparison": "Kwatancen extension da ake buƙata"
 "Required extension availability is checked; differing versions require review.": "Ana duba samuwar extension da ake buƙata; nau'ika masu bambanci suna buƙatar bita."
 "Process identity comparison": "Kwatancen ainihin tsari"

@@ -7,8 +7,8 @@
 
 // Keep this preflight parseable by older installations so upgrades fail clearly
 // before configuration, database access or Composer's generated autoloader.
-if (PHP_VERSION_ID < 80400) {
-    $message = 'Kadupul main requires PHP 8.4 or later.';
+if (PHP_VERSION_ID < 80401) {
+    $message = 'Kadupul main requires PHP 8.4.1 or later.';
     if (PHP_SAPI === 'cli') {
         fwrite(STDERR, $message . PHP_EOL);
     } else {

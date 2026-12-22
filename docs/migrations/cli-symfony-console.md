@@ -176,7 +176,7 @@ objects built by hand.
 ## Symfony and PHP conventions
 
 The command-line tools are written as idiomatic Symfony 7.4 applications for
-PHP 8.4, the floor on `main`, and use a Symfony component wherever one does
+PHP 8.4.1, the floor on `main`, and use a Symfony component wherever one does
 the job.
 
 Commands:
