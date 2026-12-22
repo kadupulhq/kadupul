@@ -47,17 +47,13 @@ final readonly class AccountProfileController
     public function edit(
         Request $request,
         #[CurrentUser]
-        ?SessionIdentity $user,
+        SessionIdentity $user,
         AccountProfileGateway $gateway,
         CsrfTokenManagerInterface $csrf,
         UrlGeneratorInterface $urls,
         Environment $twig,
         TranslatorInterface $translator,
     ): Response {
-        if ($user === null) {
-            return $this->text('Access denied.', 401, $translator);
-        }
-
         $query = $request->query->all();
         if ((isset($query['saved']) && !is_string($query['saved'])) || (isset($query['reset']) && !is_string($query['reset']))) {
             return $this->text('Invalid profile query.', 400, $translator);
@@ -149,16 +145,12 @@ final readonly class AccountProfileController
     public function reset(
         Request $request,
         #[CurrentUser]
-        ?SessionIdentity $user,
+        SessionIdentity $user,
         AccountProfileGateway $gateway,
         CsrfTokenManagerInterface $csrf,
         UrlGeneratorInterface $urls,
         TranslatorInterface $translator,
     ): Response {
-        if ($user === null) {
-            return $this->text('Access denied.', 401, $translator);
-        }
-
         $post = $request->request->all();
         $token = $post['_token'] ?? null;
         $rawTab = $post['tab'] ?? 'general';
@@ -194,17 +186,13 @@ final readonly class AccountProfileController
     public function logoutEverywhere(
         Request $request,
         #[CurrentUser]
-        ?SessionIdentity $user,
+        SessionIdentity $user,
         AccountProfileGateway $gateway,
         CsrfTokenManagerInterface $csrf,
         UrlGeneratorInterface $urls,
         InstallationPaths $paths,
         TranslatorInterface $translator,
     ): Response {
-        if ($user === null) {
-            return $this->text('Access denied.', 401, $translator);
-        }
-
         $token = $request->request->all()['_token'] ?? null;
         if (!is_string($token) || !$csrf->isTokenValid(new CsrfToken('account_profile_logout_everywhere', $token))) {
             return $this->text('The form token is invalid. Reload the page and try again.', 403, $translator);
