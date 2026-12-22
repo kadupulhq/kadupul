@@ -28,8 +28,7 @@ final readonly class InstallerTableConversion
     public static function run(string $table): InstallerTableResult
     {
         try {
-            // src/Platform/Infrastructure/Legacy -> repository root is 4 levels up.
-            $kernel = require dirname(__DIR__, 4) . '/config/bootstrap.php';
+            $kernel = LegacyKernelBootstrap::create();
             try {
                 $kernel->boot();
 

@@ -18,7 +18,7 @@ final readonly class PlannedMetric
     /**
      * @param string $source the path, OID or resource#/property in the target's subscription that yields the metric
      * @param list<string> $labels
-     * @param array<string, int>|null $valueMap
+     * @param array<int|string, int>|null $valueMap
      * @param PlanBinding|null $binding set only when the source yields exactly one resource with an approved binding
      */
     public function __construct(
@@ -33,7 +33,7 @@ final readonly class PlannedMetric
         public ?PlanBinding $binding = null,
     ) {}
 
-    /** @return array<string, mixed> */
+    /** @return list<mixed> */
     public function canonical(): array
     {
         $canonical = [$this->id->toString(), $this->type->value, $this->unit, $this->source, $this->counterBits, $this->labels, $this->scale, $this->valueMap];

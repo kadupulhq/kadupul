@@ -53,10 +53,11 @@ final class DeviceTemplateController
         $status = $request->isMethod('POST') ? 422 : 200;
         if ($form->isSubmitted()) {
             $validation->validate($form, 'template_id', 'Select a valid device template.');
-            if ($form->isValid()) {
+            $templateId = $form->get('template_id')->getData();
+            if ($form->isValid() && is_int($templateId)) {
                 $data = $form->getData();
                 try {
-                    $assign($id, $data['template_id'], (string) $data['revision']);
+                    $assign($id, $templateId, is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '');
                     return new RedirectResponse($urls->generate('inventory_device_template', $editParameters + ['saved' => 1]), 303, $headers);
                 } catch (\RuntimeException|\InvalidArgumentException $error) {
                     $status = $failures->apply($form, $error);

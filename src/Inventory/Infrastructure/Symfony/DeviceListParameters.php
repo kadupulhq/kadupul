@@ -18,44 +18,37 @@ final class DeviceListParameters
     /**
      * Builds the list criteria from query parameters, applying defaults for absent ones.
      *
-     * @param array $query Query parameters; every filter value must be a string.
+     * @param array<int|string, mixed> $query Query parameters; every filter value must be a string.
      * @throws \InvalidArgumentException When a value is malformed or out of range.
      */
     public static function parse(array $query): DeviceListCriteria
     {
-        foreach (['q', 'state', 'status', 'sort', 'direction', 'page', 'size', 'site', 'template', 'collector', 'location', 'location_mode'] as $key) {
-            if (isset($query[$key]) && !is_string($query[$key])) {
-                throw new \InvalidArgumentException('Invalid device list filters.');
-            }
-        }
-        $page = $query['page'] ?? '1';
-        $size = $query['size'] ?? '25';
-        if (!ctype_digit($page) || !ctype_digit($size) || strlen($page) > 6 || strlen($size) > 3) {
-            throw new \InvalidArgumentException('Invalid device list filters.');
-        }
-        $site = $query['site'] ?? '';
+        $strings = ListQuery::strings($query, ['q', 'state', 'status', 'sort', 'direction', 'page', 'size', 'site', 'template', 'collector', 'location', 'location_mode'], 'Invalid device list filters.');
+        [$page, $size] = ListQuery::paging($strings, 'Invalid device list filters.');
+        $site = $strings['site'] ?? '';
         if ($site !== '' && (!ctype_digit($site) || strlen($site) > 10)) {
             throw new \InvalidArgumentException('Invalid device site.');
         }
         $ids = [];
         foreach (['template', 'collector'] as $key) {
-            $value = $query[$key] ?? '';
+            $value = $strings[$key] ?? '';
             if ($value !== '' && (!ctype_digit($value) || strlen($value) > 8)) {
                 throw new \InvalidArgumentException('Invalid device list filters.');
             }
             $ids[$key] = $value === '' ? null : (int) $value;
         }
-        if (!in_array($query['location_mode'] ?? 'all', ['all', 'exact'], true)) {
+        $locationMode = $strings['location_mode'] ?? 'all';
+        if (!in_array($locationMode, ['all', 'exact'], true)) {
             throw new \InvalidArgumentException('Invalid device list filters.');
         }
-        return new DeviceListCriteria($query['q'] ?? '', $query['state'] ?? 'all', (int) $page, (int) $size, $query['status'] ?? 'all', new DeviceOrder($query['sort'] ?? 'name', $query['direction'] ?? 'asc'), $site === '' ? null : (int) $site, $ids['template'], $ids['collector'], ($query['location_mode'] ?? 'all') === 'exact' ? ($query['location'] ?? '') : null);
+        return new DeviceListCriteria($strings['q'] ?? '', $strings['state'] ?? 'all', $page, $size, $strings['status'] ?? 'all', new DeviceOrder($strings['sort'] ?? 'name', $strings['direction'] ?? 'asc'), $site === '' ? null : (int) $site, $ids['template'], $ids['collector'], $locationMode === 'exact' ? ($strings['location'] ?? '') : null);
     }
 
     /**
      * Reads the list filters carried in a form request's "list" parameter and returns them in normalized form.
      *
-     * @param array $query Map from string to mixed.
-     * @return array Map from string to int|string.
+     * @param array<int|string, mixed> $query
+     * @return array<string, int|string>
      * @throws \InvalidArgumentException When "list" is not an array or its filters are invalid.
      */
     public static function context(array $query): array
@@ -70,7 +63,7 @@ final class DeviceListParameters
     /**
      * Returns the criteria as query parameters, leaving out template, collector and location filters that are not set.
      *
-     * @return array Map from string to int|string.
+     * @return array<string, int|string>
      */
     public static function encode(DeviceListCriteria $criteria): array
     {

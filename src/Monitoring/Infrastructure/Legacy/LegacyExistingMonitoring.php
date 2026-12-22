@@ -119,28 +119,35 @@ final class LegacyExistingMonitoring implements ExistingMonitoring
                 }
             }
         }
-        $describe = static fn(array $c): string => sprintf('data source %d field %s (%s; %s)', $c[0]->localDataId, $c[1]->name, $c[2][1], $c[3][1]);
         if ($candidates === []) {
             return new BindingMatch(MatchConfidence::None, [sprintf('No legacy field on device %d carries %s for %s.', $key->deviceId, $key->metric->toString(), $resource->toString())], null, null);
         }
         if (count($candidates) > 1) {
-            return new BindingMatch(MatchConfidence::Ambiguous, array_map(static fn(array $c): string => 'Candidate ' . $describe($c) . '.', $candidates), null, null);
+            return new BindingMatch(MatchConfidence::Ambiguous, array_map(static fn(array $c): string => 'Candidate ' . self::describe($c) . '.', $candidates), null, null);
         }
         [$source, $field, [$resourceStrength], [$metricStrength]] = $candidates[0];
         $storage = null;
         try {
             $storage = new StorageField($source->localDataId, new RrdDataSourceName($field->name));
         } catch (InvalidBinding $e) {
-            return new BindingMatch(MatchConfidence::Heuristic, ['Only candidate is ' . $describe($candidates[0]) . ', but ' . $e->getMessage()], null, null);
+            return new BindingMatch(MatchConfidence::Heuristic, ['Only candidate is ' . self::describe($candidates[0]) . ', but ' . $e->getMessage()], null, null);
         }
         if ($resourceStrength !== 'strong' || $metricStrength !== 'strong') {
-            return new BindingMatch(MatchConfidence::Heuristic, ['Only candidate is ' . $describe($candidates[0]) . ', on name evidence alone.'], $storage, $field->type);
+            return new BindingMatch(MatchConfidence::Heuristic, ['Only candidate is ' . self::describe($candidates[0]) . ', on name evidence alone.'], $storage, $field->type);
         }
         if ($field->type === null) {
-            return new BindingMatch(MatchConfidence::Heuristic, ['Only candidate is ' . $describe($candidates[0]) . sprintf(', but data-source type %d cannot be bound.', $field->typeId)], $storage, null);
+            return new BindingMatch(MatchConfidence::Heuristic, ['Only candidate is ' . self::describe($candidates[0]) . sprintf(', but data-source type %d cannot be bound.', $field->typeId)], $storage, null);
         }
 
-        return new BindingMatch(MatchConfidence::Confirmed, ['Device, resource and metric agree: ' . $describe($candidates[0]) . '.'], $storage, $field->type);
+        return new BindingMatch(MatchConfidence::Confirmed, ['Device, resource and metric agree: ' . self::describe($candidates[0]) . '.'], $storage, $field->type);
+    }
+
+    /**
+     * @param array{LegacyDataSource, LegacyDataSourceField, array{string, string}, array{string, string}} $candidate
+     */
+    private static function describe(array $candidate): string
+    {
+        return sprintf('data source %d field %s (%s; %s)', $candidate[0]->localDataId, $candidate[1]->name, $candidate[2][1], $candidate[3][1]);
     }
 
     /**

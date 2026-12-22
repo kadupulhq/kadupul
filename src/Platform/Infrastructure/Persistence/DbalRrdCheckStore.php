@@ -58,7 +58,8 @@ final readonly class DbalRrdCheckStore implements RrdCheckStore
 
     public function count(): int
     {
-        return (int) $this->database->fetchOne('SELECT COUNT(*) FROM rrdcheck');
+        $count = $this->database->fetchOne('SELECT COUNT(*) FROM rrdcheck');
+        return is_numeric($count) ? (int) $count : 0;
     }
 
     public function list(RrdCheckFilters $filters): RrdCheckPage
@@ -79,7 +80,8 @@ final readonly class DbalRrdCheckStore implements RrdCheckStore
             array_push($params, $like, $like, $like);
             array_push($types, ParameterType::STRING, ParameterType::STRING, ParameterType::STRING);
         }
-        $total = (int) $this->database->fetchOne('SELECT COUNT(*)' . self::FROM . $where, $params, $types);
+        $rawTotal = $this->database->fetchOne('SELECT COUNT(*)' . self::FROM . $where, $params, $types);
+        $total = is_numeric($rawTotal) ? (int) $rawTotal : 0;
         $order = self::SORT_EXPRESSIONS[$filters->sortColumn] . ' ' . $filters->sortDirection;
         $rows = $this->database->fetchAllAssociative(
             'SELECT rc.local_data_id, h.description, dtd.name_cache, rc.message, rc.test_date' . self::FROM . $where
@@ -87,13 +89,18 @@ final readonly class DbalRrdCheckStore implements RrdCheckStore
             [...$params, $filters->rows, ($filters->page - 1) * $filters->rows],
             [...$types, ParameterType::INTEGER, ParameterType::INTEGER],
         );
-        $problems = array_map(static fn(array $row): RrdCheckProblem => new RrdCheckProblem(
-            (int) $row['local_data_id'],
-            $row['description'] === null || $row['description'] === '' ? null : (string) $row['description'],
-            $row['name_cache'] === null || $row['name_cache'] === '' ? null : (string) $row['name_cache'],
-            (string) $row['message'],
-            (string) $row['test_date'],
-        ), $rows);
+        $problems = array_map(static function (array $row): RrdCheckProblem {
+            $description = is_scalar($row['description'] ?? null) ? (string) $row['description'] : '';
+            $nameCache = is_scalar($row['name_cache'] ?? null) ? (string) $row['name_cache'] : '';
+
+            return new RrdCheckProblem(
+                is_numeric($row['local_data_id'] ?? null) ? (int) $row['local_data_id'] : 0,
+                $description === '' ? null : $description,
+                $nameCache === '' ? null : $nameCache,
+                is_scalar($row['message'] ?? null) ? (string) $row['message'] : '',
+                is_scalar($row['test_date'] ?? null) ? (string) $row['test_date'] : '',
+            );
+        }, $rows);
         return new RrdCheckPage($problems, $total, $filters);
     }
 

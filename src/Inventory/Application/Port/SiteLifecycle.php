@@ -14,7 +14,10 @@ use Kadupul\Inventory\Domain\SiteSelection;
  */
 interface SiteLifecycle
 {
-    /** @return list<\Kadupul\Inventory\Domain\Site> */
+    /**
+     * @param list<int> $ids
+     * @return list<\Kadupul\Inventory\Domain\Site>
+     */
     public function find(array $ids): array;
     /**
      * Deletes every site in the selection.

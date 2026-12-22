@@ -39,7 +39,9 @@ final class AutomationTemplateMoveController
             if (!$form->isSubmitted() || !$form->isValid()) {
                 return new Response($translator->trans('Invalid automation template order.', [], 'automation'), 422, $headers);
             }
-            $store->move($actor->id, $id, $direction === 'up' ? -1 : 1, (string) $form->getData()['revision']);
+            $data = $form->getData();
+            $revision = is_array($data) && is_string($data['revision'] ?? null) ? $data['revision'] : '';
+            $store->move($actor->id, $id, $direction === 'up' ? -1 : 1, $revision);
             // Return to the list the move was made from; its filters are restored from preferences.
             return new RedirectResponse($urls->generate('automation_templates'), 303, $headers);
         } catch (AutomationTemplateAccessDenied $error) {

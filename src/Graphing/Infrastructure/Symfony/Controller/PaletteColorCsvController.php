@@ -80,7 +80,7 @@ final class PaletteColorCsvController
         if ($form->isSubmitted() && $form->isValid()) {
             try {
                 $data = $form->getData();
-                $file = $data['file'];
+                $file = $data['file'] ?? null;
                 if (!$file instanceof UploadedFile || !$file->isValid() || !is_uploaded_file($file->getPathname()) || $file->getSize() > PaletteCsv::MAX_BYTES) {
                     throw new \InvalidArgumentException('Select a valid CSV upload no larger than 1 MiB.');
                 }
@@ -89,7 +89,7 @@ final class PaletteColorCsvController
                     throw new \InvalidArgumentException('Unable to read CSV upload.');
                 }
                 $rows = PaletteCsv::parse($bytes);
-                $counts = $store->import($actor->id, $rows, $data['allow_update'] === true, (string) $data['revision']);
+                $counts = $store->import($actor->id, $rows, ($data['allow_update'] ?? false) === true, is_string($data['revision'] ?? null) ? $data['revision'] : '');
                 $status = 200;
                 // A successful import consumes the submitted revision. New uploads need a fresh form.
                 $form = $forms->create(PaletteColorImportType::class, ['revision' => $store->snapshot()], ['action' => $urls->generate('palette_color_import')]);

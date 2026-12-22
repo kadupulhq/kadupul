@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Oge ọrụ worker ahaziri ahazi ekwenyeghị ntụnyere nwere oke."
 "The inherited worker secret could not be confirmed against the web secret.": "Enweghị ike ikwenye nzuzo worker e ketara megide nzuzo weebụ."
 "PHP runtime comparison": "Ntụnyere oge arụmọrụ PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Sistemụ arụmọrụ abụọ ga-akwadorịrị PHP 8.4; nsụgharị patch dị iche iche chọrọ nyocha."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Sistemụ arụmọrụ abụọ ga-akwadorịrị PHP 8.4.1; nsụgharị patch dị iche iche chọrọ nyocha."
 "Required extension comparison": "Ntụnyere ndọtị achọrọ"
 "Required extension availability is checked; differing versions require review.": "Enyochala ịdị adị ndọtị achọrọ; ụdị dị iche iche chọrọ nyocha."
 "Process identity comparison": "Ntụnyere njirimara usoro"

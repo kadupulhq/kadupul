@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
-$applicationLoader = require dirname(__DIR__, 3) . '/include/vendor/autoload.php';
-// Keep the isolated Pest runner dependency versions ahead of application dev tools.
-$applicationLoader->unregister();
-$applicationLoader->register(false);
 // Maintenance POST/CSRF/worker behavior is covered by the Symfony HTTP suite.
 test('legacy device actions never replay writes and validate navigation identifiers', function ($method, $id, $action, $status) {
     $access = $this->createMock(\Kadupul\IdentityAccess\Contract\ConsoleAccess::class);

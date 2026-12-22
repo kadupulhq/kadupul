@@ -28,15 +28,16 @@ final class QueuedCollectorPurge
      * Returns the connection to the authoritative primary database for the current collector configuration.
      * The primary itself uses its own session; an online collector uses the connection supplied for the primary.
      *
-     * @param array $configuration Collector id ("poller_id") and connection state.
-     * @param array $sessions Open connections keyed by $key.
+     * @param array<int|string, mixed> $configuration Collector id ("poller_id") and connection state.
+     * @param array<int|string, mixed> $sessions Open connections keyed by $key.
      * @throws RuntimeException When no usable connection exists.
      */
     public static function primary(array $configuration, array $sessions, string $key, mixed $onlinePrimary): PDO
     {
-        if (($configuration['poller_id'] ?? null) == 1) {
+        $pollerId = $configuration['poller_id'] ?? null;
+        if ($pollerId === 1 || $pollerId === '1') {
             $connection = $sessions[$key] ?? null;
-        } elseif (($configuration['poller_id'] ?? 0) > 1 && ($configuration['connection'] ?? null) === 'online') {
+        } elseif ((is_int($pollerId) || (is_string($pollerId) && is_numeric($pollerId))) && (int) $pollerId > 1 && ($configuration['connection'] ?? null) === 'online') {
             $connection = $onlinePrimary;
         } else {
             throw new RuntimeException('Authoritative collector connection unavailable');
@@ -52,7 +53,7 @@ final class QueuedCollectorPurge
      * Returns "changed" when the command is no longer queued as given, "obsolete" when the device has returned to that collector (the command is acknowledged without purging), and "purged" after the collector's data was removed and the command acknowledged. Both servers are locked so a returning device assignment cannot interleave.
      *
      * @param int $collector Collector id, 2 to 65535.
-     * @param array $command The queued command row; its action must be the purge action and its command the device id.
+     * @param array<string, mixed> $command The queued command row; its action must be the purge action and its command the device id.
      * @param Closure $connect Returns the collector's connection.
      * @param Closure $purge Removes the device from the collector; must return true.
      * @throws RuntimeException When the command or an identity is invalid, or a step cannot be confirmed.
@@ -65,20 +66,29 @@ final class QueuedCollectorPurge
             throw new RuntimeException('Invalid queued collector identity');
         }
         $this->command($command);
-        if (!defined('POLLER_COMMAND_PURGE') || (string) $command['action'] !== (string) constant('POLLER_COMMAND_PURGE')) {
+        $action = $command['action'] ?? null;
+        if (!defined('POLLER_COMMAND_PURGE') || !is_scalar($action) || (string) $action !== (string) constant('POLLER_COMMAND_PURGE')) {
             throw new RuntimeException('Queued command is not a purge');
         }
         $id = (int) $command['command'];
 
+        /** @var string */
         return $this->session($primary, function () use ($primary, $collector, $command, $id, $connect, $purge): string {
+            /** @var string */
             return $this->transactions->run($primary, function () use ($primary, $collector, $command, $id, $connect, $purge): string {
                 $host = $this->rows($primary, 'SELECT id, poller_id, deleted FROM host WHERE id = ? FOR UPDATE', [$id]);
                 if (count($host) > 1) {
                     throw new RuntimeException('Primary device identity unavailable');
                 }
-                if ($host !== [] && ((string) $host[0]['id'] !== (string) $id || !is_string($host[0]['deleted'])
-                    || preg_match('/\A[1-9][0-9]*\z/D', (string) $host[0]['poller_id']) !== 1 || (int) $host[0]['poller_id'] > 65535)) {
-                    throw new RuntimeException('Primary collector identity unavailable');
+                $hostPoller = 0;
+                if ($host !== []) {
+                    $hostId = is_scalar($host[0]['id'] ?? null) ? (string) $host[0]['id'] : '';
+                    $hostPollerRaw = is_scalar($host[0]['poller_id'] ?? null) ? (string) $host[0]['poller_id'] : '';
+                    if ($hostId !== (string) $id || !is_string($host[0]['deleted'] ?? null)
+                        || preg_match('/\A[1-9][0-9]*\z/D', $hostPollerRaw) !== 1 || (int) $hostPollerRaw > 65535) {
+                        throw new RuntimeException('Primary collector identity unavailable');
+                    }
+                    $hostPoller = (int) $hostPollerRaw;
                 }
                 $queued = $this->rows($primary, 'SELECT action, command, time, last_updated FROM poller_command WHERE poller_id = ? AND action = ? AND BINARY command = BINARY ? FOR UPDATE', [$collector, $command['action'], $command['command']]);
                 if ($queued === [] || count($queued) === 1 && !$this->sameCommand($queued[0], $command)) {
@@ -87,7 +97,7 @@ final class QueuedCollectorPurge
                 if (count($queued) !== 1) {
                     throw new RuntimeException('Queued collector identity unavailable');
                 }
-                if ($host !== [] && $host[0]['deleted'] === '' && (int) $host[0]['poller_id'] === $collector) {
+                if ($host !== [] && $host[0]['deleted'] === '' && $hostPoller === $collector) {
                     $this->acknowledge($primary, $collector, $command);
                     return 'obsolete';
                 }
@@ -114,15 +124,19 @@ final class QueuedCollectorPurge
         });
     }
 
-    /** Preserve non-PURGE behavior without deleting newer or failed commands. */
+    /**
+     * Preserve non-PURGE behavior without deleting newer or failed commands.
+     *
+     * @param array<string, mixed> $command
+     */
     public function acknowledge(PDO $connection, int $collector, array $command): void
     {
         $this->command($command);
-        $query = $this->execute($connection, 'DELETE FROM poller_command WHERE poller_id = ? AND action = ? AND BINARY command = BINARY ? AND time = ? AND last_updated = ?', [$collector, $command['action'], $command['command'], $command['time'], $command['last_updated']]);
+        $query = $this->execute($connection, 'DELETE FROM poller_command WHERE poller_id = ? AND action = ? AND BINARY command = BINARY ? AND time = ? AND last_updated = ?', [$collector, $command['action'] ?? null, $command['command'] ?? null, $command['time'] ?? null, $command['last_updated'] ?? null]);
         if ($query->rowCount() !== 1) {
             throw new RuntimeException('Queued command acknowledgement changed');
         }
-        if ($this->rows($connection, 'SELECT command FROM poller_command WHERE poller_id = ? AND action = ? AND BINARY command = BINARY ? AND time = ? AND last_updated = ?', [$collector, $command['action'], $command['command'], $command['time'], $command['last_updated']]) !== []) {
+        if ($this->rows($connection, 'SELECT command FROM poller_command WHERE poller_id = ? AND action = ? AND BINARY command = BINARY ? AND time = ? AND last_updated = ?', [$collector, $command['action'] ?? null, $command['command'] ?? null, $command['time'] ?? null, $command['last_updated'] ?? null]) !== []) {
             throw new RuntimeException('Queued command acknowledgement could not be confirmed');
         }
     }
@@ -130,7 +144,7 @@ final class QueuedCollectorPurge
     /**
      * Checks that a queued command row has a valid action and valid timestamps.
      *
-     * @param array $command Map from string to mixed.
+     * @param array<string, mixed> $command Map from string to mixed.
      * @throws RuntimeException When it does not.
      */
     private function command(array $command): void
@@ -149,13 +163,15 @@ final class QueuedCollectorPurge
     /**
      * Returns whether the current queued row matches the expected command in action, command and both timestamps.
      *
-     * @param array $current Map from string to mixed.
-     * @param array $expected Map from string to mixed.
+     * @param array<string, mixed> $current Map from string to mixed.
+     * @param array<string, mixed> $expected Map from string to mixed.
      */
     private function sameCommand(array $current, array $expected): bool
     {
-        return (string) $current['action'] === (string) $expected['action'] && $current['command'] === $expected['command']
-            && $current['time'] === $expected['time'] && $current['last_updated'] === $expected['last_updated'];
+        $currentAction = is_scalar($current['action'] ?? null) ? (string) $current['action'] : '';
+        $expectedAction = is_scalar($expected['action'] ?? null) ? (string) $expected['action'] : '';
+        return $currentAction === $expectedAction && ($current['command'] ?? null) === ($expected['command'] ?? null)
+            && ($current['time'] ?? null) === ($expected['time'] ?? null) && ($current['last_updated'] ?? null) === ($expected['last_updated'] ?? null);
     }
 
     /**
@@ -173,6 +189,9 @@ final class QueuedCollectorPurge
         $variables = $this->rows($connection, "SHOW SESSION VARIABLES WHERE Variable_name IN ('transaction_isolation', 'tx_isolation', 'innodb_lock_wait_timeout', 'lock_wait_timeout')", []);
         $options = [];
         foreach ($variables as $row) {
+            if (!is_string($row['Variable_name'] ?? null) || !is_string($row['Value'] ?? null)) {
+                throw new RuntimeException('Collector session options unavailable');
+            }
             $options[strtolower($row['Variable_name'])] = $row['Value'];
         }
         $isolation = $options['transaction_isolation'] ?? $options['tx_isolation'] ?? null;
@@ -188,7 +207,8 @@ final class QueuedCollectorPurge
             $this->execute($connection, 'SET SESSION lock_wait_timeout = 30', []);
             $confirmed = $this->rows($connection, "SHOW SESSION VARIABLES WHERE Variable_name IN ('transaction_isolation', 'tx_isolation', 'innodb_lock_wait_timeout', 'lock_wait_timeout')", []);
             foreach ($confirmed as $row) {
-                if (in_array(strtolower($row['Variable_name']), ['transaction_isolation', 'tx_isolation'], true) ? $row['Value'] !== 'REPEATABLE-READ' : $row['Value'] !== '30') {
+                if (!is_string($row['Variable_name'] ?? null) || !is_string($row['Value'] ?? null)
+                    || (in_array(strtolower($row['Variable_name']), ['transaction_isolation', 'tx_isolation'], true) ? $row['Value'] !== 'REPEATABLE-READ' : $row['Value'] !== '30')) {
                     throw new RuntimeException('Collector session options could not be confirmed');
                 }
             }
@@ -212,6 +232,9 @@ final class QueuedCollectorPurge
                 $restored = $this->rows($connection, "SHOW SESSION VARIABLES WHERE Variable_name IN ('transaction_isolation', 'tx_isolation', 'innodb_lock_wait_timeout', 'lock_wait_timeout')", []);
                 $restoredOptions = [];
                 foreach ($restored as $row) {
+                    if (!is_string($row['Variable_name'] ?? null) || !is_string($row['Value'] ?? null)) {
+                        throw new RuntimeException('Collector session restoration could not be confirmed');
+                    }
                     $restoredOptions[strtolower($row['Variable_name'])] = $row['Value'];
                 }
                 if ($restoredOptions !== $options) {
@@ -229,7 +252,7 @@ final class QueuedCollectorPurge
     /**
      * Prepares and runs a statement, and fails when any step cannot be confirmed.
      *
-     * @param array $parameters Map from int|string to mixed.
+     * @param array<int|string, mixed> $parameters Map from int|string to mixed.
      * @throws RuntimeException When preparing or running the statement fails.
      */
     private function execute(PDO $connection, string $sql, array $parameters): PDOStatement
@@ -244,17 +267,12 @@ final class QueuedCollectorPurge
     /**
      * Runs a query and returns all rows, failing when the read cannot be confirmed.
      *
-     * @param array $parameters Map from int|string to mixed.
-     * @return array The rows, each an array keyed by column name.
+     * @param array<int|string, mixed> $parameters Map from int|string to mixed.
+     * @return list<array<string, mixed>> The rows, each an array keyed by column name.
      * @throws RuntimeException When the query fails.
      */
     private function rows(PDO $connection, string $sql, array $parameters): array
     {
-        $query = $this->execute($connection, $sql, $parameters);
-        $rows = $query->fetchAll(PDO::FETCH_ASSOC);
-        if ($query->errorCode() !== '00000' || !$query->closeCursor() || $query->errorCode() !== '00000') {
-            throw new RuntimeException('Collector command read unavailable');
-        }
-        return $rows;
+        return ConfirmedRows::of($this->execute($connection, $sql, $parameters), 'Collector command read unavailable');
     }
 }

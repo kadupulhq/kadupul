@@ -36,6 +36,12 @@ final class AuthenticationGateTest extends TestCase
         yield 'the logout confirmation' => ['GET', 'identity_logout_confirm', null];
     }
 
+    /** @return array<string, list<mixed>> The first two arguments of each requests case. */
+    public static function requestRoutes(): array
+    {
+        return array_map(static fn(array $case): array => array_slice($case, 0, 2), iterator_to_array(self::requests()));
+    }
+
     #[DataProvider('requests')]
     public function testAPendingPasswordChangeClosesEverythingElse(string $method, string $route, ?int $status): void
     {
@@ -64,7 +70,7 @@ final class AuthenticationGateTest extends TestCase
         self::assertNull($anonymous->getResponse());
     }
 
-    #[DataProvider('requests')]
+    #[DataProvider('requestRoutes')]
     public function testATokenAwaitingItsSecondFactorIsLeftToAccessControl(string $method, string $route): void
     {
         // The forced change applies to the token the second factor issues, so the

@@ -9,5 +9,6 @@ namespace Kadupul\Platform\Contract;
 
 interface LegacyConfiguration
 {
+    /** @return array<string, mixed> */
     public function values(): array;
 }

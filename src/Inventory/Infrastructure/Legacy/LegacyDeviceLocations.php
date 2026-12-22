@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -22,13 +24,19 @@ final readonly class LegacyDeviceLocations implements DeviceLocations
     /**
      * Returns the distinct, non-empty locations that contain the term.
      *
-     * @return array List of string.
+     * @return list<string>
      */
     public function matching(int $actorId, string $term): array
     {
         $where = $this->visibility->predicate($actorId);
         $query = $this->database->get()->prepare("SELECT DISTINCT h.location FROM host h LEFT JOIN graph_local gl ON gl.host_id = h.id WHERE h.deleted = '' AND h.location <> '' AND h.location LIKE ? ESCAPE '!' AND ($where) ORDER BY h.location LIMIT 100");
         $query->execute(['%' . strtr($term, ['!' => '!!','%' => '!%','_' => '!_']) . '%']);
-        return $query->fetchAll(\PDO::FETCH_COLUMN);
+        $locations = [];
+        foreach ($query->fetchAll(\PDO::FETCH_COLUMN) as $location) {
+            if (is_scalar($location)) {
+                $locations[] = (string) $location;
+            }
+        }
+        return $locations;
     }
 }

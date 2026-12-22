@@ -377,40 +377,140 @@ final class PackValidator
     private function build(\stdClass $pack): MonitoringPack
     {
         $metrics = [];
-        foreach ($pack->metrics as $metric) {
+        foreach (self::objectListField($pack, 'metrics') as $metric) {
             $mappings = [];
-            foreach (get_object_vars($metric->mappings) as $protocol => $mapping) {
+            // validate() admits nothing but protocol objects under mappings.
+            $declared = array_filter(get_object_vars(self::objectField($metric, 'mappings')), static fn(mixed $mapping): bool => $mapping instanceof \stdClass);
+            foreach ($declared as $protocol => $mapping) {
                 $mappings[(string) $protocol] = new PackMapping(
-                    (string) $protocol,
-                    $mapping->oid ?? $mapping->path ?? $mapping->resource_path ?? $mapping->xpath,
-                    $mapping->property ?? null,
-                    $mapping->scale ?? null,
-                    isset($mapping->value_map) ? array_map('intval', get_object_vars($mapping->value_map)) : null,
+                    $protocol,
+                    self::mappingPath($mapping),
+                    isset($mapping->property) && is_string($mapping->property) ? $mapping->property : null,
+                    self::optionalNumberField($mapping, 'scale'),
+                    self::mappingValueMap($mapping),
                 );
             }
             $metrics[] = new PackMetric(
-                new MetricId($metric->id),
-                MetricType::from($metric->type),
-                $metric->unit,
-                isset($metric->counter_bits) ? (int) $metric->counter_bits : null,
-                $metric->labels ?? [],
+                new MetricId(self::stringField($metric, 'id')),
+                MetricType::from(self::stringField($metric, 'type')),
+                self::stringField($metric, 'unit'),
+                self::optionalIntField($metric, 'counter_bits'),
+                self::stringListField($metric, 'labels'),
                 $mappings,
             );
         }
+        $capabilities = self::objectField($pack, 'capabilities');
+        $discovery = self::objectField($pack, 'discovery');
+        $identity = self::objectField($discovery, 'identity');
+        $collection = self::objectField($pack, 'collection');
+        $interval = self::objectField($collection, 'interval_seconds');
+        $compatibility = self::objectField($pack, 'compatibility');
 
         return new MonitoringPack(
-            $pack->name,
-            SemanticVersion::parse($pack->version),
-            new CapabilityRequirement($pack->capabilities->all ?? [], $pack->capabilities->any ?? []),
-            $pack->model_families,
-            new PackDiscovery($pack->discovery->resource, $pack->discovery->identity->key),
+            self::stringField($pack, 'name'),
+            SemanticVersion::parse(self::stringField($pack, 'version')),
+            new CapabilityRequirement(self::stringListField($capabilities, 'all'), self::stringListField($capabilities, 'any')),
+            self::stringListField($pack, 'model_families'),
+            new PackDiscovery(self::stringField($discovery, 'resource'), self::stringField($identity, 'key')),
             $metrics,
-            $pack->collection->protocol_preference,
-            (int) $pack->collection->interval_seconds->min,
-            (int) $pack->collection->interval_seconds->default,
-            array_map(static fn(\stdClass $g): PackGraph => new PackGraph($g->name, $g->metrics, $g->unit), $pack->graphs ?? []),
-            $pack->compatibility->kadupul,
+            self::stringListField($collection, 'protocol_preference'),
+            self::intField($interval, 'min'),
+            self::intField($interval, 'default'),
+            array_map(
+                static fn(\stdClass $g): PackGraph => new PackGraph(self::stringField($g, 'name'), self::stringListField($g, 'metrics'), self::stringField($g, 'unit')),
+                self::objectListField($pack, 'graphs'),
+            ),
+            self::stringField($compatibility, 'kadupul'),
         );
+    }
+
+    private static function objectField(\stdClass $object, string $field): \stdClass
+    {
+        return isset($object->{$field}) && $object->{$field} instanceof \stdClass ? $object->{$field} : new \stdClass();
+    }
+
+    private static function stringField(\stdClass $object, string $field): string
+    {
+        return isset($object->{$field}) && is_string($object->{$field}) ? $object->{$field} : '';
+    }
+
+    private static function intField(\stdClass $object, string $field): int
+    {
+        $value = $object->{$field} ?? 0;
+
+        return is_int($value) ? $value : (is_float($value) ? (int) $value : 0);
+    }
+
+    private static function optionalIntField(\stdClass $object, string $field): ?int
+    {
+        if (!isset($object->{$field})) {
+            return null;
+        }
+        $value = $object->{$field};
+
+        return is_int($value) ? $value : (is_float($value) ? (int) $value : null);
+    }
+
+    private static function optionalNumberField(\stdClass $object, string $field): int|float|null
+    {
+        $value = $object->{$field} ?? null;
+
+        return is_int($value) || is_float($value) ? $value : null;
+    }
+
+    /** @return list<string> */
+    private static function stringListField(\stdClass $object, string $field): array
+    {
+        $strings = [];
+        // Absent, or the array validate() required.
+        foreach ((array) ($object->{$field} ?? []) as $item) {
+            if (is_string($item)) {
+                $strings[] = $item;
+            }
+        }
+
+        return $strings;
+    }
+
+    /** @return list<\stdClass> */
+    private static function objectListField(\stdClass $object, string $field): array
+    {
+        $objects = [];
+        foreach ((array) ($object->{$field} ?? []) as $item) {
+            if ($item instanceof \stdClass) {
+                $objects[] = $item;
+            }
+        }
+
+        return $objects;
+    }
+
+    private static function mappingPath(\stdClass $mapping): string
+    {
+        foreach (['oid', 'path', 'resource_path'] as $key) {
+            if (isset($mapping->{$key}) && is_string($mapping->{$key})) {
+                return $mapping->{$key};
+            }
+        }
+
+        // A validated mapping without any of those is a NETCONF one.
+        return self::stringField($mapping, 'xpath');
+    }
+
+    /** @return array<int|string, int>|null */
+    private static function mappingValueMap(\stdClass $mapping): ?array
+    {
+        if (!isset($mapping->value_map) || !$mapping->value_map instanceof \stdClass) {
+            return null;
+        }
+        $map = [];
+        foreach (get_object_vars($mapping->value_map) as $key => $number) {
+            if (is_int($number) || is_float($number)) {
+                $map[$key] = (int) $number;
+            }
+        }
+
+        return $map;
     }
 
     /**
@@ -446,7 +546,7 @@ final class PackValidator
         return $value;
     }
 
-    /** @return array<int, mixed>|null */
+    /** @return array<array-key, mixed>|null */
     private function array(mixed $value, string $p, int $minItems, bool $unique): ?array
     {
         if (!is_array($value)) {
@@ -548,7 +648,11 @@ final class PackValidator
     /** True when the value is a number equal to $expected, whether it decoded as an int or a float. */
     private function equalsNumber(mixed $value, int $expected): bool
     {
-        return (is_int($value) || is_float($value)) && $value == $expected;
+        if (is_int($value)) {
+            return $value === $expected;
+        }
+
+        return is_float($value) && $value === (float) $expected;
     }
 
     /** True when the field exists, even if its value is null. */

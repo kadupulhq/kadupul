@@ -25,7 +25,8 @@ final readonly class RrdtoolResult
      */
     public function diagnostic(): string
     {
-        $line = trim(strtok($this->stderr, "\r\n") ?: '');
+        $firstLine = strtok($this->stderr, "\r\n");
+        $line = trim($firstLine === false ? '' : $firstLine);
         $line = (string) preg_replace('/\AERROR:\s*/', '', $line);
         $line = (string) preg_replace('~\S*[/\\\\]\S*~', '[file]', $line);
         $line = (string) preg_replace('/[^\x20-\x7e]/', '?', $line);

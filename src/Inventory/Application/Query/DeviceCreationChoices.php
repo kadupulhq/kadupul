@@ -12,6 +12,13 @@ namespace Kadupul\Inventory\Application\Query;
  */
 final readonly class DeviceCreationChoices
 {
-    /** Reference choices map positive IDs to display names. Defaults contain no credentials. */
+    /**
+     * Reference choices map positive IDs to display names. Defaults contain no credentials.
+     *
+     * @param array<string, bool|int|string> $defaults
+     * @param array<int, string> $templates
+     * @param array<int, string> $sites
+     * @param array<int, string> $pollers
+     */
     public function __construct(public array $defaults, public array $templates, public array $sites, public array $pollers) {}
 }

@@ -35,7 +35,7 @@ final class BoostImageCacheCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $json = $input->getOption('json');
+        $json = $input->getOption('json') === true;
         // An operator running this by hand wants the purge even when the cache setting is off,
         // as poller_boost.php does for a forced run.
         try {

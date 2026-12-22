@@ -98,6 +98,10 @@ require_once dirname(__DIR__, 4) . '/src/Graphing/Infrastructure/Rrd/GraphOption
             ->and($rendered)->toContain('--upper-limit="100"')
             ->and($rendered)->toContain('--lower-limit="10"');
 
+        $fileOptions = array('output_filename' => '/tmp/traffic.png');
+        $rendered = $generator->build(1700000000, 1700003600, $graph, $fileOptions);
+        expect($rendered)->toStartWith('/tmp/traffic.png');
+
         $graph['auto_scale_opts'] = '1';
         $exportOptions = array('export' => true, 'export_filename' => 'traffic.svg');
         $rendered = $generator->build(1700000000, 1700003600, $graph, $exportOptions);

@@ -75,6 +75,9 @@ final class GraphFontResolver
     /** The point size to draw with, or $default when $size is not one RRDtool can draw. */
     public static function size(mixed $size, float $default): float
     {
+        if (!is_int($size) && !is_float($size) && !is_string($size)) {
+            return $default;
+        }
         if (self::acceptsSize($size)) {
             return (float) $size;
         }

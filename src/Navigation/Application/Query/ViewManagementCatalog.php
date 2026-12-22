@@ -25,7 +25,9 @@ final readonly class ViewManagementCatalog
      * Returns the page for the screen, scoped to the parent record when the screen has one.
      * The result holds the filters, the records, hasNext, parentName and operationParameters.
      *
+     * @param array<string, mixed> $query
      * @param string $id the parent record id from the URL; "0" for screens without a parent
+     * @return array{filters: array<string, string>, records: list<array<string, float|int|string|null>>, hasNext: bool, parentName: string|null, operationParameters: array<string, int|string>|null}
      * @throws \Kadupul\Navigation\Application\Query\AdministrationListDenied when the user lacks access
      * @throws \InvalidArgumentException when the id or the query is invalid
      * @throws \LogicException when no catalog supports the screen
@@ -33,7 +35,7 @@ final readonly class ViewManagementCatalog
     public function __invoke(CatalogScreen $screen, array $query, string $id): array
     {
         $actor = $this->access->authorize($screen);
-        if (!preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D', $id) || (filter_var($id, FILTER_VALIDATE_INT) === false || (int) $id > $screen->maximumParentId())
+        if (preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D', $id) !== 1 || (filter_var($id, FILTER_VALIDATE_INT) === false || (int) $id > $screen->maximumParentId())
             || ($screen->scoped() ? $id === '0' : $id !== '0')) {
             throw new \InvalidArgumentException('Invalid parent identity.');
         }

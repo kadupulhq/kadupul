@@ -12,12 +12,13 @@ namespace Kadupul\Inventory\Domain;
  */
 final readonly class DeviceSelection
 {
+    /** @var array<int, string> */
     public array $revisions;
 
     /**
      * Validates the ids and revisions.
      *
-     * @param array $revisions SHA-256 revision tokens keyed by device id.
+     * @param array<int|string, mixed> $revisions SHA-256 revision tokens keyed by device id.
      * @throws \InvalidArgumentException When the ids or revisions are invalid.
      */
     public function __construct(array $revisions)
@@ -29,8 +30,8 @@ final readonly class DeviceSelection
     /**
      * Normalizes device ids to a sorted list of unique integers.
      *
-     * @param array $ids Map from int to int|string.
-     * @return array List of int.
+     * @param array<int|string, mixed> $ids
+     * @return list<int>
      * @throws \InvalidArgumentException When there are not 1 to 100 ids, or an id is malformed or repeated.
      */
     public static function validateIds(array $ids): array

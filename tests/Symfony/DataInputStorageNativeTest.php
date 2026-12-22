@@ -10,6 +10,7 @@ use Kadupul\DataInput\Infrastructure\Legacy\LegacyDataInputAccess;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Platform\Contract\DatabaseConnection;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class DataInputStorageNativeTest extends TestCase
@@ -78,7 +79,7 @@ final class DataInputStorageNativeTest extends TestCase
         }
     }
 
-    /** @dataProvider listCases */
+    #[DataProvider('listCases')]
     public function testActualListWorkerPersistsOnlyConfirmedTransactionalPreferences(string $engine, bool $fail, bool $allowed): void
     {
         $this->database->exec('ALTER TABLE settings_user ENGINE=' . $engine);
@@ -114,7 +115,7 @@ final class DataInputStorageNativeTest extends TestCase
         return [['MyISAM', true, true], ['MyISAM', false, true], ['InnoDB', true, true], ['InnoDB', false, true], ['MyISAM', false, false]];
     }
 
-    /** @dataProvider groupTableCases */
+    #[DataProvider('groupTableCases')]
     public function testNativeGroupTableProbesPreserveGrantAndMissingTableOutcomes(?string $missing): void
     {
         $this->database->exec("DELETE FROM user_auth_realm WHERE realm_id=2;

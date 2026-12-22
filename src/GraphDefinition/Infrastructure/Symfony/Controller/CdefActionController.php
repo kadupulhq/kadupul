@@ -76,17 +76,23 @@ final class CdefActionController
             if ($form->isValid()) {
                 try {
                     $data = $form->getData();
-                    $submitted = json_decode((string) $data['selection'], false, 8, JSON_THROW_ON_ERROR);
-                    $submittedRevisions = json_decode((string) $data['revisions'], true, 8, JSON_THROW_ON_ERROR);
+                    $selectionJson = is_scalar($data['selection'] ?? null) ? (string) $data['selection'] : '';
+                    $revisionsJson = is_scalar($data['revisions'] ?? null) ? (string) $data['revisions'] : '';
+                    $submitted = json_decode($selectionJson, false, 8, JSON_THROW_ON_ERROR);
+                    $submittedRevisions = json_decode($revisionsJson, true, 8, JSON_THROW_ON_ERROR);
                     if ($submitted !== $ids || !is_array($submittedRevisions)) {
                         throw new \InvalidArgumentException('Invalid CDEF selection.');
                     }
                     $expected = [];
                     foreach ($submittedRevisions as $id => $revision) {
+                        if (!is_string($revision)) {
+                            throw new \InvalidArgumentException('The CDEF changed since you opened this form. Reload before saving.');
+                        }
                         $expected[(int) $id] = $revision;
                     }
                     if ($duplicate) {
-                        $store->duplicate($actor->id, $ids, $expected, (string) $data['title_format']);
+                        $titleFormat = is_scalar($data['title_format'] ?? null) ? (string) $data['title_format'] : '';
+                        $store->duplicate($actor->id, $ids, $expected, $titleFormat);
                     } else {
                         $store->delete($actor->id, $ids, $expected);
                     }

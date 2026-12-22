@@ -15,14 +15,14 @@ final class Site
     /**
      * Loads a site from stored values.
      *
-     * @param array $details Address and map fields beyond the name and notes; missing ones use NewSite::DEFAULTS.
+     * @param array<string, string> $details Address and map fields beyond the name and notes; missing ones use NewSite::DEFAULTS.
      */
     public function __construct(public readonly int $id, private string $name, private string $notes, private array $details = []) {}
 
     /**
      * Returns every site field, with defaults filled in.
      *
-     * @return array Map from string to string.
+     * @return array<string, string>
      */
     public function fields(): array
     {
@@ -67,6 +67,7 @@ final class Site
      * Applies an edit after checking that the caller saw the current revision.
      * A null $fields leaves the address and map details unchanged.
      *
+     * @param array<string, mixed>|null $fields
      * @throws SiteEditConflict When the site changed since $expectedRevision was issued.
      * @throws \InvalidArgumentException When a value is invalid.
      */
@@ -87,7 +88,7 @@ final class Site
     /**
      * Trims and validates a site name and notes.
      *
-     * @return array The trimmed name and the notes.
+     * @return array{string, string} The trimmed name and the notes.
      * @throws \InvalidArgumentException When the name is not 1 to 100 characters or the notes exceed 1,024 characters.
      */
     public static function validateText(string $name, string $notes): array

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -18,11 +20,19 @@ final class DeviceMutationSelection
      * Authorizes the actor and locks the sites, devices and collectors an operation will touch.
      * Sites are locked in id order, then devices are re-read and checked for visibility, then collectors in id order, so concurrent workers lock in the same order. Reports "denied" or "missing" through $markStatus before throwing.
      *
-     * @param array $ids The devices to lock.
+     * @param list<int> $ids The devices to lock.
      * @param callable(string): mixed $markStatus Records the worker status ("denied" or "missing") on failure.
-     * @param array $additionalSiteIds Extra sites to lock, such as an assignment target.
-     * @param array $additionalPollerIds Extra collectors to lock; each must exist and be enabled.
-     * @param array $cleanupPollers Collectors with pending cleanup; each must exist and be enabled.
+     * @param list<int|string> $additionalSiteIds Extra sites to lock, such as an assignment target.
+     * @param list<int|string> $additionalPollerIds Extra collectors to lock; each must exist and be enabled.
+     * @param list<int> $cleanupPollers Collectors with pending cleanup; each must exist and be enabled.
+     * @return array{
+     *     associations: list<array<string, mixed>>,
+     *     rows: list<array<string, mixed>>,
+     *     pollers: list<int>,
+     *     read: \Closure(PDO, string, array<int|string, mixed>): list<array<string, mixed>>,
+     *     site_locks: array<int, list<array<string, mixed>>>,
+     *     poller_locks: array<int, list<array<string, mixed>>>,
+     * }
      * @throws RuntimeException When access is denied, a device is missing or invisible, or a collector is unavailable.
      */
     public function lock(PDO $connection, int $actorId, array $ids, callable $markStatus, array $additionalSiteIds = [], array $additionalPollerIds = [], array $cleanupPollers = []): array
@@ -31,12 +41,16 @@ final class DeviceMutationSelection
             $markStatus('denied');
             throw new RuntimeException('Access denied');
         }
+        /**
+         * @param array<int|string, mixed> $parameters
+         * @return list<array<string, mixed>>
+         */
         $read = static function (PDO $db, string $sql, array $parameters): array {
             $query = $db->prepare($sql);
-            if (!$query->execute($parameters)) {
+            if ($query === false || !$query->execute($parameters)) {
                 throw new RuntimeException('Device query failed');
             }
-            return $query->fetchAll(PDO::FETCH_ASSOC);
+            return ConfirmedRows::confirm($query->fetchAll(PDO::FETCH_ASSOC), 'Device query failed');
         };
         $placeholders = implode(',', array_fill(0, count($ids), '?'));
         $associations = $read($connection, "SELECT id, site_id FROM host WHERE id IN ($placeholders) AND deleted = '' ORDER BY id", $ids);
@@ -44,7 +58,10 @@ final class DeviceMutationSelection
             $markStatus('missing');
             throw new RuntimeException('Devices unavailable');
         }
-        $sites = array_unique([...array_map(static fn($row) => (int) $row['site_id'], $associations), ...array_map('intval', $additionalSiteIds)]);
+        $sites = array_values(array_unique([
+            ...array_map(static fn(array $row): int => is_scalar($row['site_id'] ?? null) ? (int) $row['site_id'] : 0, $associations),
+            ...array_map(static fn(int|string $id): int => (int) $id, $additionalSiteIds),
+        ]));
         sort($sites, SORT_NUMERIC);
         $siteLocks = [];
         foreach ($sites as $siteId) {
@@ -76,15 +93,20 @@ final class DeviceMutationSelection
             $markStatus('missing');
             throw new RuntimeException('Devices unavailable');
         }
-        $pollers = array_unique([...array_map(static fn($row) => (int) $row['poller_id'], $rows), ...array_map('intval', $additionalPollerIds), ...array_map('intval', $cleanupPollers)]);
+        $additionalPollers = array_map(static fn(int|string $id): int => (int) $id, $additionalPollerIds);
+        $pollers = array_values(array_unique([
+            ...array_map(static fn(array $row): int => is_scalar($row['poller_id'] ?? null) ? (int) $row['poller_id'] : 0, $rows),
+            ...$additionalPollers,
+            ...$cleanupPollers,
+        ]));
         sort($pollers, SORT_NUMERIC);
         $pollerLocks = [];
         foreach ($pollers as $pollerId) {
             $lockedPoller = $read($connection, 'SELECT id, disabled FROM poller WHERE id = ? FOR UPDATE', [$pollerId]);
-            if (in_array($pollerId, array_map('intval', $additionalPollerIds), true) && (count($lockedPoller) !== 1 || $lockedPoller[0]['disabled'] !== '')) {
+            if (in_array($pollerId, $additionalPollers, true) && (count($lockedPoller) !== 1 || ($lockedPoller[0]['disabled'] ?? null) !== '')) {
                 throw new RuntimeException('Assignment collector unavailable');
             }
-            if (in_array($pollerId, $cleanupPollers, true) && (count($lockedPoller) !== 1 || $lockedPoller[0]['disabled'] !== '')) {
+            if (in_array($pollerId, $cleanupPollers, true) && (count($lockedPoller) !== 1 || ($lockedPoller[0]['disabled'] ?? null) !== '')) {
                 throw new RuntimeException('Pending cleanup collector unavailable');
             }
             $pollerLocks[$pollerId] = $lockedPoller;

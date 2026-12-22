@@ -19,7 +19,7 @@ final readonly class CapabilityDiscoveryResult
     public array $capabilities;
 
     /**
-     * @param list<Capability> $capabilities ordered by key so equal discoveries compare equal
+     * @param array<mixed> $capabilities ordered by key so equal discoveries compare equal
      * @param list<CollectionError> $errors
      * @param list<Capability> $notReported verified outcomes a provider stopped reporting; kept, not dropped
      */

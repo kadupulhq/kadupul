@@ -100,4 +100,16 @@ final class LegacyDatabaseConnectionTest extends TestCase
             }
         }
     }
+
+
+    public function testNoConnectionIsSelectedBeforeAnySessionIsOpened(): void
+    {
+        $before = $GLOBALS['database_sessions'] ?? null;
+        unset($GLOBALS['database_sessions']);
+        try {
+            self::assertNull(\Kadupul\Platform\Infrastructure\Legacy\Dbal\LegacyDatabaseConnection::select());
+        } finally {
+            $GLOBALS['database_sessions'] = $before;
+        }
+    }
 }

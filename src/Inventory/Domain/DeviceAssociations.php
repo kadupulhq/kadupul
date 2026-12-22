@@ -15,8 +15,8 @@ final readonly class DeviceAssociations
     /**
      * Captures the associations of one device.
      *
-     * @param array $items Existing associations keyed by target id.
-     * @param array $methods Reindex methods for the existing associations.
+     * @param array<int, string> $items Existing associations keyed by target id.
+     * @param array<int, int> $methods Reindex methods for the existing associations.
      * @param string $kind Either "graph" or "query".
      */
     public function __construct(public int $id, public string $description, public int $siteId, public int $pollerId, public int $templateId, public array $items, public array $methods = [], public string $kind = 'graph', public int $snmpVersion = 2) {}

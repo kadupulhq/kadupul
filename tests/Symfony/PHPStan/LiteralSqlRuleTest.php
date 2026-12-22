@@ -12,10 +12,18 @@ namespace Kadupul\Tests\PHPStan;
 use Kadupul\Tools\PHPStan\Rules\LiteralSqlRule;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
+ * PHPStan's archive declares its own copy of PhpParser. When Pest runs
+ * TranslationExtractionTest after this test in one process, PHP stops because
+ * an interface is declared twice.
+ *
  * @extends RuleTestCase<LiteralSqlRule>
  */
+#[RunTestsInSeparateProcesses]
+#[PreserveGlobalState(false)]
 final class LiteralSqlRuleTest extends RuleTestCase
 {
     private const string FIXTURES = __DIR__ . '/Fixture/LiteralSql/';

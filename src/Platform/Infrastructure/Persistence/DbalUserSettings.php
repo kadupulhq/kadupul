@@ -25,13 +25,15 @@ final readonly class DbalUserSettings implements UserSettings
     {
         $value = $this->connection->fetchOne('SELECT value FROM settings_user WHERE name = ? AND user_id = ?', [$name, $userId]);
 
-        return $value === false ? null : $value;
+        return $value === false || $value === null || !is_scalar($value) ? null : (string) $value;
     }
 
     #[\Override]
     public function exists(int|string $userId, string $name): bool
     {
-        return (int) $this->connection->fetchOne('SELECT COUNT(*) FROM settings_user WHERE name = ? AND user_id = ?', [$name, $userId]) > 0;
+        $count = $this->connection->fetchOne('SELECT COUNT(*) FROM settings_user WHERE name = ? AND user_id = ?', [$name, $userId]);
+
+        return is_numeric($count) && (int) $count > 0;
     }
 
     #[\Override]

@@ -22,6 +22,8 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
  * Sub-form for changing the location and polling options of many devices at once.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class DeviceOptionsType extends AbstractType
 {
@@ -63,7 +65,7 @@ final class DeviceOptionsType extends AbstractType
             }
             $changes = [];
             foreach (DeviceOptionsChange::DEFAULTS as $field => $default) {
-                if ($data['apply_' . $field] ?? false) {
+                if (($data['apply_' . $field] ?? false) === true) {
                     $changes[$field] = $data[$field] ?? null;
                 }
             }

@@ -17,12 +17,13 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/** @extends AbstractType<array<string, mixed>> */
 final class DataSourceProfileRraType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         // Disabled in the browser only, as on the profile form; the store refuses a forged change.
-        $structure = $options['read_only'] ? ['disabled' => 'disabled'] : [];
+        $structure = $options['read_only'] === true ? ['disabled' => 'disabled'] : [];
         $builder
             ->add('name', TextType::class, ['label' => 'Name', 'required' => false, 'trim' => false, 'empty_data' => '', 'help' => 'How data is to be entered in RRAs.', 'attr' => ['maxlength' => DataSourceProfileRra::MAX_NAME, 'size' => 60]])
             ->add('steps', ChoiceType::class, ['label' => 'Aggregation Level', 'required' => false, 'placeholder' => false, 'choices' => $options['level_choices'], 'choice_translation_domain' => false, 'help' => 'The number of samples required prior to filling a row in the RRA specification.  The first RRA should always have a value of 1.', 'attr' => $structure])

@@ -46,7 +46,7 @@ final class CdefItemController
             if ($cdef === null || ($itemId > 0 && $item === null)) {
                 return new Response($translator->trans('CDEF item not found.', [], 'cdef'), 404, self::HEADERS);
             }
-            $type = self::type($request->query->all()['type'] ?? null, $item?->type ?? CdefFunctions::FUNCTION);
+            $type = self::type($request->query->all()['type'] ?? null, $item !== null ? $item->type : CdefFunctions::FUNCTION);
             $choices = match ($type) {
                 CdefFunctions::FUNCTION => $store->functions(),
                 CdefFunctions::OPERATOR => CdefFunctions::OPERATORS,
@@ -68,8 +68,10 @@ final class CdefItemController
                 }
                 if ($form->isValid()) {
                     $data = $form->getData();
+                    $submittedValue = is_scalar($data['value'] ?? null) ? (string) $data['value'] : '';
+                    $submittedRevision = is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '';
                     try {
-                        $store->saveItem($actor->id, $cdefId, $itemId === 0 ? null : $itemId, $type, (string) $data['value'], (string) $data['revision']);
+                        $store->saveItem($actor->id, $cdefId, $itemId === 0 ? null : $itemId, $type, $submittedValue, $submittedRevision);
                         return new RedirectResponse($urls->generate('graph_cdef_edit', ['id' => $cdefId]), 303, self::HEADERS);
                     } catch (\InvalidArgumentException $error) {
                         $form->addError(new FormError($translator->trans($error->getMessage(), [], 'cdef')));
@@ -119,8 +121,10 @@ final class CdefItemController
             $form->handleRequest($request);
             $status = $request->isMethod('POST') ? 422 : 200;
             if ($form->isSubmitted() && $form->isValid()) {
+                $data = $form->getData();
+                $submittedRevision = is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '';
                 try {
-                    $store->deleteItem($actor->id, $cdefId, $itemId, (string) $form->getData()['revision']);
+                    $store->deleteItem($actor->id, $cdefId, $itemId, $submittedRevision);
                     return new RedirectResponse($urls->generate('graph_cdef_edit', ['id' => $cdefId]), 303, self::HEADERS);
                 } catch (\InvalidArgumentException $error) {
                     $form->addError(new FormError($translator->trans($error->getMessage(), [], 'cdef')));
@@ -160,7 +164,9 @@ final class CdefItemController
             if (!$form->isSubmitted() || !$form->isValid()) {
                 return new Response($translator->trans('Invalid CDEF item order.', [], 'cdef'), 422, self::HEADERS);
             }
-            $store->moveItem($actor->id, $cdefId, $itemId, $direction === 'up' ? -1 : 1, (string) $form->getData()['revision']);
+            $data = $form->getData();
+            $submittedRevision = is_array($data) && is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '';
+            $store->moveItem($actor->id, $cdefId, $itemId, $direction === 'up' ? -1 : 1, $submittedRevision);
             return new RedirectResponse($urls->generate('graph_cdef_edit', ['id' => $cdefId]), 303, self::HEADERS);
         } catch (CdefAccessDenied $error) {
             return new Response($translator->trans('Access denied.', [], 'cdef'), $error->unauthenticated ? 401 : 403, self::HEADERS);

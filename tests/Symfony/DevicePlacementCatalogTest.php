@@ -184,4 +184,69 @@ final class DevicePlacementCatalogTest extends TestCase
         yield 'empty header' => [0, ''];
     }
 
+
+    /** @return array<string, array{string}> */
+    public static function unreadableTreeTables(): array
+    {
+        return ['trees' => ['graph_tree'], 'branches' => ['graph_tree_items']];
+    }
+
+    #[DataProvider('unreadableTreeTables')]
+    public function testUnreadableTreeDestinationsAreNotReportedAsEmpty(string $missing): void
+    {
+        // Silent mode makes query() return false for the missing table.
+        $pdo = new \PDO('sqlite::memory:', null, null, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_SILENT]);
+        $pdo->exec("CREATE TABLE graph_tree (id INTEGER, name TEXT, user_id INTEGER, locked INTEGER, modified_by INTEGER);
+            INSERT INTO graph_tree VALUES (1,'Owned',42,0,0);
+            CREATE TABLE graph_tree_items (id INTEGER, title TEXT, graph_tree_id INTEGER, host_id INTEGER, local_graph_id INTEGER, site_id INTEGER)");
+        $pdo->exec('DROP TABLE ' . $missing);
+        $db = $this->createMock(DatabaseConnection::class);
+        $db->method('get')->willReturn($pdo);
+        $access = $this->createMock(ResourceAccess::class);
+        $access->method('canManageTree')->willReturn(true);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Tree destinations unavailable');
+
+        (new LegacyDeviceTreePlacement($db, $access))->destinations(42);
+    }
+
+    /** @return array<string, array{bool}> */
+    public static function writerOutcomes(): array
+    {
+        return ['the writer saves the row' => [true], 'the writer reports failure' => [false]];
+    }
+
+    #[DataProvider('writerOutcomes')]
+    public function testPlacementRelaysWhetherTheTreeWriterSavedTheDevice(bool $saves): void
+    {
+        $sqlite = new \PDO('sqlite::memory:');
+        $sqlite->exec("CREATE TABLE graph_tree (id INTEGER, name TEXT, user_id INTEGER, locked INTEGER, modified_by INTEGER);
+            INSERT INTO graph_tree VALUES (1,'Owned',42,0,0);
+            CREATE TABLE graph_tree_items (id INTEGER, graph_tree_id INTEGER, parent INTEGER, host_id INTEGER, local_graph_id INTEGER, site_id INTEGER, title TEXT, host_grouping_type INTEGER, sort_children_type INTEGER)");
+        $pdo = $this->createMock(\PDO::class);
+        $pdo->method('inTransaction')->willReturn(true);
+        $pdo->method('prepare')->willReturnCallback(static fn(string $sql): \PDOStatement => $sqlite->prepare(preg_replace('/ FOR UPDATE$/', '', $sql)));
+        $db = $this->createMock(DatabaseConnection::class);
+        $db->method('get')->willReturn($pdo);
+        $access = $this->createMock(ResourceAccess::class);
+        $access->method('canManageTree')->willReturn(true);
+        $placement = new LegacyDeviceTreePlacement($db, $access, static function (int $tree, int $parent, int $device) use ($sqlite, $saves): int {
+            if (!$saves) {
+                return 0;
+            }
+            $sqlite->prepare("INSERT INTO graph_tree_items VALUES (20,?,?,?,0,0,'',1,1)")->execute([$tree, $parent, $device]);
+            return 20;
+        });
+
+        try {
+            $records = $placement->place(42, [7], 1, 0);
+            self::assertTrue($saves);
+            self::assertSame([20], array_map('intval', array_column($records, 'id')));
+        } catch (\RuntimeException $error) {
+            self::assertFalse($saves);
+            self::assertSame('Tree placement failed', $error->getMessage());
+            self::assertSame(0, (int) $sqlite->query('SELECT COUNT(*) FROM graph_tree_items')->fetchColumn());
+        }
+    }
 }

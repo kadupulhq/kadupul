@@ -73,6 +73,12 @@ final class AccountSecurityConfigurationTest extends TestCase
         yield 'over 72 bytes truncated match' => [password_hash($long, PASSWORD_DEFAULT), str_repeat('x', 72) . 'y'];
     }
 
+    /** @return array<string, list<mixed>> The first argument of each storedFormats case. */
+    public static function storedHashes(): array
+    {
+        return array_map(static fn(array $case): array => array_slice($case, 0, 1), iterator_to_array(self::storedFormats()));
+    }
+
     #[DataProvider('storedFormats')]
     public function testAccountHasherVerifiesExactlyAsTheLegacyHasher(string $hash, string $password): void
     {
@@ -81,7 +87,7 @@ final class AccountSecurityConfigurationTest extends TestCase
         $this->assertSame($legacy->verify($hash, $password), $this->accountHasher()->verify($hash, $password));
     }
 
-    #[DataProvider('storedFormats')]
+    #[DataProvider('storedHashes')]
     public function testAccountHasherRehashesExactlyWhenTheLegacyHasherDoes(string $hash): void
     {
         $this->assertSame((new LegacyPasswordHasher())->needsRehash($hash), $this->accountHasher()->needsRehash($hash));

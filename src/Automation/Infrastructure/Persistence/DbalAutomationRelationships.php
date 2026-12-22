@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Automation\Infrastructure\Persistence;
 
+use Kadupul\Navigation\Contract\Administration\ListRow;
 use Doctrine\DBAL\Connection;
 use Kadupul\Navigation\Contract\RelationshipCatalog;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
@@ -50,9 +51,8 @@ final readonly class DbalAutomationRelationships implements RelationshipCatalog
                 FROM automation_match_rule_items WHERE rule_id = ? AND rule_type = ' . ($screen === RelationshipScreen::GraphDeviceCriteria ? 1 : 3),
             RelationshipScreen::GraphQueryCriteria => 'SELECT id, field AS name, sequence, operation, operator, pattern
                 FROM automation_graph_rule_items WHERE rule_id = ?',
-            RelationshipScreen::TreeSteps => 'SELECT id, field AS name, sequence, sort_type, propagate_changes AS propagate, search_pattern, replace_pattern
+            default => 'SELECT id, field AS name, sequence, sort_type, propagate_changes AS propagate, search_pattern, replace_pattern
                 FROM automation_tree_rule_items WHERE rule_id = ?',
-            default => throw new \LogicException('Missing automation relationship query.'),
         };
         if (!array_key_exists($filters->sortColumn, $screen->columns())) {
             throw new \InvalidArgumentException('Invalid relationship sort.');
@@ -63,6 +63,7 @@ final readonly class DbalAutomationRelationships implements RelationshipCatalog
         $parameters = [$parentId, ...array_fill(0, count($search), '%' . $filters->filter . '%')];
         $records = $this->database->fetchAllAssociative('SELECT listing.* FROM (' . $source . ') listing WHERE (' . $where . ') ORDER BY listing.`'
             . $filters->sortColumn . '` ' . $filters->sortDirection . ', listing.id ASC LIMIT ' . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), $parameters);
-        return new RelationshipPage($parent, $records);
+        $parentName = is_string($parent) ? $parent : (is_scalar($parent) ? (string) $parent : '');
+        return new RelationshipPage($parentName, array_map(ListRow::scalars(...), $records));
     }
 }

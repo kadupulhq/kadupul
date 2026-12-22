@@ -64,11 +64,12 @@ final readonly class DbalRrdCheckAccess implements RrdCheckAccess
             return false;
         }
         $method = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'auth_method'" . $lock);
-        if ($method !== false && !in_array((int) $method, [1, 2, 3, 4], true)) {
+        if ($method !== false && (!is_scalar($method) || !in_array((int) $method, [1, 2, 3, 4], true))) {
             return false;
         }
         $guest = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'guest_user'" . $lock);
-        return $actorId !== (int) $guest && $user['username'] !== $guest;
+        $guestId = is_scalar($guest) ? (int) $guest : 0;
+        return $actorId !== $guestId && $user['username'] !== $guest;
     }
 
     private function hasRealm(int $actorId, int $realmId, string $lock): bool

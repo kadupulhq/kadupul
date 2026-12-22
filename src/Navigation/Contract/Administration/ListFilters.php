@@ -52,7 +52,7 @@ final readonly class ListFilters
         $page = $query['page'] ?? '1';
         $column = $query['sort_column'] ?? $defaultColumn;
         $direction = $query['sort_direction'] ?? $defaultDirection;
-        if (!mb_check_encoding($filter, 'UTF-8') || mb_strlen($filter) > 255 || preg_match('/[\x00-\x1f\x7f]/', $filter)
+        if (!mb_check_encoding($filter, 'UTF-8') || mb_strlen($filter) > 255 || preg_match('/[\x00-\x1f\x7f]/', $filter) === 1
             || ($rowsParam !== '-1' && (preg_match('/\A[1-9][0-9]{0,3}\z/D', $rowsParam) !== 1 || (int) $rowsParam > 5000))
             || preg_match('/\A[1-9][0-9]{0,4}\z/D', $page) !== 1
             || !array_key_exists($column, $columns) || !in_array($direction, ['ASC', 'DESC'], true)) {
@@ -68,6 +68,19 @@ final readonly class ListFilters
             $extra[$name] = $value;
         }
         return new self($filter, $rows, $rowsParam, (int) $page, $column, $direction, $extra);
+    }
+
+    /**
+     * A substring match of the filter text against a catalog's own result aliases, never request text.
+     *
+     * @param non-empty-list<string> $columns
+     * @return array{string, list<string>} the condition over "listing" and one parameter per column
+     */
+    public function search(array $columns): array
+    {
+        $where = implode(' OR ', array_map(static fn(string $column): string => 'listing.' . $column . ' LIKE ?', $columns));
+
+        return [$where, array_fill(0, count($columns), '%' . $this->filter . '%')];
     }
 
     /** @return array<string, string> */

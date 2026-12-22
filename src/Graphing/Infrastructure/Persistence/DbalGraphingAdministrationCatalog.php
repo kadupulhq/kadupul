@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Infrastructure\Persistence;
 
+use Kadupul\Navigation\Contract\Administration\ListRow;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Kadupul\Navigation\Contract\AdministrationCatalog;
@@ -123,12 +124,14 @@ SQL,
             $params[] = '%' . $filters->filter . '%';
             $types[] = ParameterType::STRING;
         }
-        return $this->database->fetchAllAssociative(
+        $rows = $this->database->fetchAllAssociative(
             'SELECT listing.* FROM (' . $source . ') listing WHERE (' . $where . ') ORDER BY listing.'
                 . $filters->sortColumn . ' ' . $filters->sortDirection . ', listing.id ASC LIMIT ? OFFSET ?',
             [...$params, $filters->rows + 1, ($filters->page - 1) * $filters->rows],
             [...$types, ParameterType::INTEGER, ParameterType::INTEGER],
         );
+
+        return array_map(ListRow::scalars(...), $rows);
     }
 
     /**

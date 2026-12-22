@@ -26,13 +26,15 @@ final readonly class DbalConfigurationSettings implements ConfigurationSettings
     {
         $value = $this->connection->fetchOne('SELECT value FROM settings WHERE name = ?', [$name]);
 
-        return $value === false ? null : $value;
+        return $value === false || $value === null || !is_scalar($value) ? null : (string) $value;
     }
 
     #[\Override]
     public function exists(string $name): bool
     {
-        return (int) $this->connection->fetchOne('SELECT COUNT(*) FROM settings WHERE name = ?', [$name]) > 0;
+        $count = $this->connection->fetchOne('SELECT COUNT(*) FROM settings WHERE name = ?', [$name]);
+
+        return is_numeric($count) && (int) $count > 0;
     }
 
     #[\Override]
@@ -44,7 +46,8 @@ final readonly class DbalConfigurationSettings implements ConfigurationSettings
         $rows = $this->connection->fetchAllAssociative('SELECT name, value FROM settings WHERE name IN (' . implode(', ', array_fill(0, count($names), '?')) . ')', $names);
         $values = [];
         foreach ($rows as $row) {
-            $values[$row['name']] = $row['value'];
+            $key = is_scalar($row['name'] ?? null) ? (string) $row['name'] : '';
+            $values[$key] = is_scalar($row['value'] ?? null) ? (string) $row['value'] : '';
         }
 
         return $values;

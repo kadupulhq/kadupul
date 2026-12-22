@@ -54,8 +54,16 @@ final class LegacyAccountProfileGatewayTest extends TestCase
         self::assertSame([[19, AuditEvent::ALLOWED]], $this->decisions);
     }
 
+    /** @return iterable<string, array{array<string, mixed>, bool, bool}> worker answer, whether it ended well, revoked */
+    public static function revocations(): iterable
+    {
+        foreach (self::logouts() as $name => [$result, $ok, $revoked]) {
+            yield $name => [$result, $ok, $revoked];
+        }
+    }
+
     /** @param array<string, mixed> $result */
-    #[DataProvider('logouts')]
+    #[DataProvider('revocations')]
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     public function testOnlyAConfirmedRevocationEndsTheBrowsersOwnSession(array $result, bool $ok, bool $revoked): void

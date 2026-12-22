@@ -32,21 +32,15 @@ final readonly class LegacyPermissionDeniedContent implements PermissionDeniedCo
             || preg_match('/\A[a-z][a-z0-9+.-]*:/i', $returnTo) === 1)) {
             throw new \RuntimeException('Invalid permission denied return location.');
         }
-        foreach (['version', 'copyright'] as $key) {
-            if (!is_string($result[$key] ?? null) || strlen($result[$key]) > 256) {
-                throw new \RuntimeException('Invalid permission denied product information.');
-            }
+        if (!is_string($result['version'] ?? null) || strlen($result['version']) > 256
+            || !is_string($result['copyright'] ?? null) || strlen($result['copyright']) > 256) {
+            throw new \RuntimeException('Invalid permission denied product information.');
         }
         if (!is_array($result['policies'] ?? null) || $result['policies'] === []) {
             throw new \RuntimeException('Invalid permission denied security policy.');
         }
-        foreach ($result['policies'] as $name => $value) {
-            if (!in_array($name, ['Content-Security-Policy', 'Content-Security-Policy-Report-Only'], true)
-                || !is_string($value) || strlen($value) > 16384 || preg_match('/[\x00-\x1f\x7f]/', $value)) {
-                throw new \RuntimeException('Invalid permission denied security policy.');
-            }
-        }
+        $policies = SecurityPolicyHeaders::accepted($result['policies'], 'Invalid permission denied security policy.');
 
-        return new PermissionDenied($returnTo, $result['ajax'], $result['version'], $result['copyright'], $replacement, $result['policies']);
+        return new PermissionDenied($returnTo, $result['ajax'], $result['version'], $result['copyright'], $replacement, $policies);
     }
 }

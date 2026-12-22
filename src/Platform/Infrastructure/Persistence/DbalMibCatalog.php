@@ -36,10 +36,11 @@ final readonly class DbalMibCatalog implements ManagementCatalog
         $parent = null;
         $parameters = [];
         if ($screen !== CatalogScreen::Mibs) {
-            $parent = $this->database->fetchOne('SELECT name FROM snmpagent_mibs WHERE id = ?', [$parentId]);
-            if ($parent === false) {
+            $found = $this->database->fetchOne('SELECT name FROM snmpagent_mibs WHERE id = ?', [$parentId]);
+            if ($found === false) {
                 throw new CatalogParentNotFound();
             }
+            $parent = is_scalar($found) ? (string) $found : '';
             $parameters[] = $parent;
         }
         // Registered names and cached module names share the MibCache producer.
@@ -57,8 +58,14 @@ final readonly class DbalMibCatalog implements ManagementCatalog
             default => ', listing.id ASC',
         };
         $parameters[] = '%' . $filters->filter . '%';
-        $records = $this->database->fetchAllAssociative('SELECT listing.* FROM (' . $source . ') listing WHERE listing.name LIKE ? ORDER BY listing.`'
-            . $filters->sortColumn . '` ' . $filters->sortDirection . $tie . ' LIMIT ' . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), $parameters);
+        $records = array_map(
+            static fn(array $row): array => array_map(
+                static fn(mixed $value): float|int|string|null => is_int($value) || is_float($value) || is_string($value) || $value === null ? $value : (is_bool($value) ? (int) $value : null),
+                $row,
+            ),
+            $this->database->fetchAllAssociative('SELECT listing.* FROM (' . $source . ') listing WHERE listing.name LIKE ? ORDER BY listing.`'
+                . $filters->sortColumn . '` ' . $filters->sortDirection . $tie . ' LIMIT ' . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), $parameters),
+        );
         return new CatalogPage($records, $parent, ['action' => 'view_snmpagent_cache']);
     }
 }

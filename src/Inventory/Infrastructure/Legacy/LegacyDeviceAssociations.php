@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -29,7 +31,7 @@ final readonly class LegacyDeviceAssociations implements DeviceAssociationStore
         $query = $this->database->get()->prepare("SELECT DISTINCT h.id, h.description, h.site_id, h.poller_id, h.host_template_id, h.snmp_version FROM host h LEFT JOIN graph_local gl ON gl.host_id = h.id WHERE h.id = ? AND h.deleted = '' AND (" . $this->visibility->predicate($actorId) . ')');
         $query->execute([$id]);
         $row = $query->fetch(\PDO::FETCH_ASSOC);
-        return $row ? $this->records->snapshot($this->database->get(), $row, $kind) : null;
+        return is_array($row) ? $this->records->snapshot($this->database->get(), $row, $kind) : null;
     }
     /**
      * Returns the configured reindex method (0 to 3), or 1 when none is saved or the saved value is invalid.
@@ -37,14 +39,14 @@ final readonly class LegacyDeviceAssociations implements DeviceAssociationStore
     public function defaultReindexMethod(): int
     {
         $query = $this->database->get()->query("SELECT value FROM settings WHERE name = 'reindex_method'");
-        $value = $query->fetchColumn();
+        $value = $query === false ? false : $query->fetchColumn();
         // Matches the legacy configuration default when no setting was saved.
-        return in_array((string) $value, ['0', '1', '2', '3'], true) ? (int) $value : 1;
+        return is_scalar($value) && in_array((string) $value, ['0', '1', '2', '3'], true) ? (int) $value : 1;
     }
     /**
      * Lists the associable graph templates or data queries, with names keyed by id.
      *
-     * @return array Map from int to string.
+     * @return array<int, string> Map from int to string.
      */
     public function available(string $kind, int $snmpVersion): array
     {

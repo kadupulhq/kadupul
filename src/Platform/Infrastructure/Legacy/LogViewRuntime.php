@@ -59,34 +59,37 @@ final class LogViewRuntime
         \set_request_var('page_referrer', 'view_logfile');
         \load_current_session_value('page_referrer', 'page_referrer', 'view_logfile');
 
-        $logfile = basename((string) \get_nfilter_request_var('filename'));
+        $logfile = basename(self::str(\get_nfilter_request_var('filename')));
         if (!\clog_validate_filename($logfile, $logpath, $logname, true)) {
-            $logfile = (string) \read_config_option('path_cactilog');
+            $logfile = self::str(\read_config_option('path_cactilog'));
         } else {
-            $logfile = $logpath . '/' . $logfile;
+            $logfile = self::str($logpath) . '/' . self::str($logfile);
         }
-        $page = (int) \get_request_var('page');
-        $tailLines = (int) \get_request_var('tail_lines');
-        $lines = $tailLines < 0 ? (int) \read_config_option('max_display_rows') : $tailLines;
+        $page = self::num(\get_request_var('page'));
+        $tailLines = self::num(\get_request_var('tail_lines'));
+        $lines = $tailLines < 0 ? self::num(\read_config_option('max_display_rows')) : $tailLines;
         $total = 0;
-        $exclude = $administrator ? '' : (string) \read_config_option('clog_exclude', true);
+        $exclude = $administrator ? '' : self::str(\read_config_option('clog_exclude', true));
         $limited = false;
         $rows = [];
 
         LogPatternBudget::within(function () use ($logfile, $lines, &$page, &$total, $exclude, &$limited, &$rows): void {
-            $contents = \tail_file($logfile, $lines, \get_request_var('message_type'), \get_request_var('rfilter'), $page, $total, \get_request_var('matches'));
-            if ((int) \get_request_var('reverse') === 1) {
+            $rawContents = \tail_file($logfile, $lines, \get_request_var('message_type'), \get_request_var('rfilter'), $page, $total, \get_request_var('matches'));
+            $contents = is_array($rawContents) ? $rawContents : [];
+            if (self::num(\get_request_var('reverse')) === 1) {
                 $contents = array_reverse($contents);
             }
             if ($exclude !== '' && !LogPatternBudget::compiles($exclude)) {
                 self::reportInvalidExclusion($exclude);
             }
             $regex = \clog_get_regex_array();
+            // clog_get_regex_array() always joins its patterns into this one string.
+            $completePattern = self::str(is_array($regex) ? $regex['complete'] ?? null : null);
             $even = false;
             foreach ($contents as $item) {
-                $escaped = \html_escape($item);
+                $escaped = \html_escape(self::str($item));
                 // A line too long for the link patterns' budget stays unlinked.
-                $html = preg_replace_callback($regex['complete'], 'clog_regex_parser', $escaped) ?? $escaped;
+                $html = preg_replace_callback($completePattern, static fn(array $matches): string => self::str(\clog_regex_parser($matches)), $escaped) ?? $escaped;
                 if ($exclude !== '') {
                     $excluded = LogPatternBudget::excluded($exclude, $html);
                     if ($excluded === null) {
@@ -110,26 +113,38 @@ final class LogViewRuntime
             }
         });
 
+        $logfiles = \clog_get_logfiles();
+
         return [
-            'files' => array_values(array_map('strval', \clog_get_logfiles())),
+            'files' => is_array($logfiles) ? array_values(array_map(self::str(...), $logfiles)) : [],
             'rows' => $rows,
             'total' => $total,
             'lines_per_page' => $lines,
             'filters' => [
-                'page' => $page,
+                'page' => self::num($page),
                 'tail_lines' => $tailLines,
-                'message_type' => (int) \get_request_var('message_type'),
+                'message_type' => self::num(\get_request_var('message_type')),
                 'filename' => basename($logfile),
-                'refresh' => (int) \get_request_var('refresh'),
-                'reverse' => (int) \get_request_var('reverse'),
-                'matches' => (int) \get_request_var('matches'),
-                'rfilter' => (string) \get_request_var('rfilter'),
+                'refresh' => self::num(\get_request_var('refresh')),
+                'reverse' => self::num(\get_request_var('reverse')),
+                'matches' => self::num(\get_request_var('matches')),
+                'rfilter' => self::str(\get_request_var('rfilter')),
             ],
-            'threshold' => (bool) \api_plugin_is_enabled('thold'),
+            'threshold' => \api_plugin_is_enabled('thold'),
             'scope' => $administrator ? 'admin' : ($exclude !== '' ? 'filtered' : 'unfiltered'),
             'regex_error' => $regexError,
             'limited' => $limited,
         ];
+    }
+
+    private static function str(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
+    }
+
+    private static function num(mixed $value): int
+    {
+        return is_numeric($value) ? (int) $value : 0;
     }
 
     /**

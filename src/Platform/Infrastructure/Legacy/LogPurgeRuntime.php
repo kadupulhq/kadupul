@@ -31,17 +31,20 @@ final class LogPurgeRuntime
             return ['outcome' => 'clog_invalid'];
         }
         // Set aside messages another page left, so only this purge's is read.
-        $before = array_intersect_key($_SESSION['sess_messages'] ?? [], array_flip(self::OUTCOMES));
+        $existingMessages = is_array($_SESSION['sess_messages'] ?? null) ? $_SESSION['sess_messages'] : [];
+        $before = array_intersect_key($existingMessages, array_flip(self::OUTCOMES));
         foreach (self::OUTCOMES as $key) {
-            unset($_SESSION['sess_messages'][$key]);
+            unset($existingMessages[$key]);
         }
+        $_SESSION['sess_messages'] = $existingMessages;
         \set_request_var('filename', $filename);
         \clog_purge_logfile();
-        $raised = array_values(array_filter(self::OUTCOMES, static fn(string $key): bool => isset($_SESSION['sess_messages'][$key])));
+        $afterMessages = is_array($_SESSION['sess_messages'] ?? null) ? $_SESSION['sess_messages'] : [];
+        $raised = array_values(array_filter(self::OUTCOMES, static fn(string $key): bool => isset($afterMessages[$key])));
         foreach (self::OUTCOMES as $key) {
-            unset($_SESSION['sess_messages'][$key]);
+            unset($afterMessages[$key]);
         }
-        $_SESSION['sess_messages'] = $before + ($_SESSION['sess_messages'] ?? []);
+        $_SESSION['sess_messages'] = $before + $afterMessages;
         if (count($raised) !== 1) {
             throw new \RuntimeException('The log purge outcome could not be confirmed.');
         }

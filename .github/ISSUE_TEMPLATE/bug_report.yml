@@ -34,7 +34,7 @@ body:
     id: php
     attributes:
       label: PHP version
-      placeholder: "8.3.12"
+      placeholder: "8.4.1"
     validations:
       required: true
 

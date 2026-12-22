@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Imikorere y'umukozi yagenwe ntiyemeje igereranya rifite imbibi."
 "The inherited worker secret could not be confirmed against the web secret.": "Ibanga ry'umukozi ryakomotsweho ntiryashoboye kwemezwa ugereranyije n'ibanga ry'urubuga."
 "PHP runtime comparison": "Igereranya ry'ikorwa rya PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Imikorere yombi igomba gushyigikira PHP 8.4; verisiyo z'ibisana bitandukanye bisaba kugenzurwa."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Imikorere yombi igomba gushyigikira PHP 8.4.1; verisiyo z'ibisana bitandukanye bisaba kugenzurwa."
 "Required extension comparison": "Igereranya ry'inyongera zisabwa"
 "Required extension availability is checked; differing versions require review.": "Ukuboneka kw'inyongera zisabwa kurasuzumwa; verisiyo zitandukanye zisaba kugenzurwa."
 "Process identity comparison": "Igereranya ry'umwirondoro w'igikorwa"

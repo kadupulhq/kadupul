@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /* SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later */
 
@@ -71,7 +73,11 @@ final class DataInputController
     {
         try {
             $state = $methods->execute('find', $id);
-            $form = $forms->create(DataInputMethodType::class, ($state['method'] ?: ['name' => '', 'input_string' => '', 'type_id' => 1]) + ['revision' => $state['revision']], ['existing_type' => (int) ($state['method']['type_id'] ?? 1)]);
+            $stateMethod = is_array($state['method'] ?? null) && $state['method'] !== []
+                ? $state['method']
+                : ['name' => '', 'input_string' => '', 'type_id' => 1];
+            $existingType = self::int($stateMethod['type_id'] ?? 1);
+            $form = $forms->create(DataInputMethodType::class, $stateMethod + ['revision' => $state['revision'] ?? ''], ['existing_type' => $existingType > 0 ? $existingType : 1]);
             $form->handleRequest($request);
             if ($form->isSubmitted() && $form->getExtraData() !== []) {
                 $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], 'data_input')));
@@ -81,7 +87,7 @@ final class DataInputController
                 $data = $form->getData();
                 try {
                     $result = $methods->execute('save', $id, ['revision' => $data['revision'] ?? '', 'data' => $data]);
-                    return new RedirectResponse($urls->generate('data_input_edit', ['id' => $result['id'], 'saved' => $result['partial'] === true ? 'partial' : '1']), 303, self::HEADERS);
+                    return new RedirectResponse($urls->generate('data_input_edit', ['id' => $result['id'] ?? 0, 'saved' => ($result['partial'] ?? false) === true ? 'partial' : '1']), 303, self::HEADERS);
                 } catch (DataInputConflict $error) {
                     $status = 409;
                     $form->addError(new FormError($translator->trans($error->getMessage(), [], 'data_input')));
@@ -104,40 +110,52 @@ final class DataInputController
         try {
             $access->authorize();
             $state = $methods->execute('find', $id);
+            $stateFields = is_array($state['fields'] ?? null) ? $state['fields'] : [];
+            $stateMethod = is_array($state['method'] ?? null) ? $state['method'] : [];
             $data = null;
-            foreach ($state['fields'] as $candidate) {
-                if ((int) $candidate['id'] === $field) {
+            foreach ($stateFields as $candidate) {
+                if (is_array($candidate) && self::int($candidate['id'] ?? 0) === $field) {
                     $data = $candidate;
                 }
             }
             if ($field > 0 && $data === null) {
                 throw new DataInputNotFound('Field not found.');
             }
-            $direction = $data['input_output'] ?? $this->queryString($request, 'direction', 'in');
+            $direction = is_array($data) && is_string($data['input_output'] ?? null)
+                ? $data['input_output']
+                : $this->queryString($request, 'direction', 'in');
             if (!in_array($direction, ['in', 'out'], true)) {
                 throw new \InvalidArgumentException('Invalid field direction.');
             }
             $data ??= ['name' => '', 'data_name' => '', 'input_output' => $direction, 'type_code' => '', 'regexp_match' => '', 'allow_nulls' => '', 'update_rra' => $direction === 'out' ? 'on' : ''];
             foreach (['allow_nulls', 'update_rra'] as $key) {
-                $data[$key] = $data[$key] === 'on';
+                $data[$key] = ($data[$key] ?? '') === 'on';
             }
-            $placeholders = $direction === 'in' && in_array((int) $state['method']['type_id'], [1, 5], true) ? DataInputState::placeholders($state['method']['input_string']) : null;
+            $inputString = is_string($stateMethod['input_string'] ?? null) ? $stateMethod['input_string'] : '';
+            $placeholders = $direction === 'in' && in_array(self::int($stateMethod['type_id'] ?? 0), [1, 5], true)
+                ? DataInputState::placeholders($inputString)
+                : null;
             if ($placeholders !== null) {
-                $used = array_column(array_filter($state['fields'], static fn(array $item): bool => $item['input_output'] === 'in' && (int) $item['id'] !== $field), 'data_name');
+                $used = [];
+                foreach ($stateFields as $item) {
+                    if (is_array($item) && ($item['input_output'] ?? null) === 'in' && self::int($item['id'] ?? 0) !== $field && is_string($item['data_name'] ?? null)) {
+                        $used[] = $item['data_name'];
+                    }
+                }
                 $placeholders = array_values(array_diff($placeholders, $used));
             }
-            $form = $forms->create(DataInputFieldType::class, $data + ['revision' => $state['revision']], ['direction' => $direction, 'placeholders' => $placeholders]);
+            $form = $forms->create(DataInputFieldType::class, $data + ['revision' => $state['revision'] ?? ''], ['direction' => $direction, 'placeholders' => $placeholders]);
             $form->handleRequest($request);
             if ($form->isSubmitted() && $form->getExtraData() !== []) {
                 $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], 'data_input')));
             }
             $status = $request->isMethod('POST') ? 422 : 200;
             if ($form->isSubmitted() && $form->isValid()) {
-                $data = $form->getData();
+                $submittedData = $form->getData();
                 try {
-                    $data['input_output'] = $direction;
-                    $result = $methods->execute('field_save', $id, ['field' => $field, 'revision' => $data['revision'], 'data' => $data]);
-                    return new RedirectResponse($urls->generate('data_input_edit', ['id' => $id, 'saved' => $result['partial'] === true ? 'partial' : '1']), 303, self::HEADERS);
+                    $submittedData['input_output'] = $direction;
+                    $result = $methods->execute('field_save', $id, ['field' => $field, 'revision' => $submittedData['revision'] ?? '', 'data' => $submittedData]);
+                    return new RedirectResponse($urls->generate('data_input_edit', ['id' => $id, 'saved' => ($result['partial'] ?? false) === true ? 'partial' : '1']), 303, self::HEADERS);
                 } catch (DataInputConflict $error) {
                     $status = 409;
                     $form->addError(new FormError($translator->trans($error->getMessage(), [], 'data_input')));
@@ -160,15 +178,17 @@ final class DataInputController
         try {
             $access->authorize();
             $state = $methods->execute('find', $id);
+            $stateFields = is_array($state['fields'] ?? null) ? $state['fields'] : [];
             $field = 0;
             $selectedField = null;
             if ($operation === 'field_delete') {
                 $raw = $request->query->all()['field'] ?? null;
-                if (!is_string($raw) || !preg_match('/\A[1-9][0-9]{0,7}\z/D', $raw)) {
+                if (!is_string($raw) || preg_match('/\A[1-9][0-9]{0,7}\z/D', $raw) !== 1) {
                     throw new \InvalidArgumentException('Invalid field.');
-                } $field = (int) $raw;
-                foreach ($state['fields'] as $candidate) {
-                    if ((int) $candidate['id'] === $field) {
+                }
+                $field = (int) $raw;
+                foreach ($stateFields as $candidate) {
+                    if (is_array($candidate) && self::int($candidate['id'] ?? 0) === $field) {
                         $selectedField = $candidate;
                         break;
                     }
@@ -177,7 +197,7 @@ final class DataInputController
                     throw new DataInputNotFound('Field does not belong to this input.');
                 }
             }
-            $form = $forms->create(DataInputActionType::class, ['revision' => $state['revision'], 'title' => '<input_title> (1)'], ['duplicate' => $operation === 'duplicate']);
+            $form = $forms->create(DataInputActionType::class, ['revision' => $state['revision'] ?? '', 'title' => '<input_title> (1)'], ['duplicate' => $operation === 'duplicate']);
             $form->handleRequest($request);
             if ($form->isSubmitted() && $form->getExtraData() !== []) {
                 $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], 'data_input')));
@@ -187,7 +207,7 @@ final class DataInputController
                 $data = $form->getData();
                 try {
                     $result = $methods->execute($operation, $id, $data + ['field' => $field]);
-                    return new RedirectResponse($urls->generate($operation === 'delete' ? 'data_inputs' : 'data_input_edit', $operation === 'delete' ? [] : ['id' => $result['id'], 'saved' => $result['partial'] === true ? 'partial' : '1', 'operation' => $operation]), 303, self::HEADERS);
+                    return new RedirectResponse($urls->generate($operation === 'delete' ? 'data_inputs' : 'data_input_edit', $operation === 'delete' ? [] : ['id' => $result['id'] ?? 0, 'saved' => ($result['partial'] ?? false) === true ? 'partial' : '1', 'operation' => $operation]), 303, self::HEADERS);
                 } catch (DataInputConflict $error) {
                     $status = 409;
                     $form->addError(new FormError($translator->trans($error->getMessage(), [], 'data_input')));
@@ -216,14 +236,15 @@ final class DataInputController
             }
             $selected = [];
             foreach ($ids as $raw) {
-                if (!is_string($raw) || !preg_match('/\A[1-9][0-9]{0,7}\z/D', $raw)) {
+                if (!is_string($raw) || preg_match('/\A[1-9][0-9]{0,7}\z/D', $raw) !== 1) {
                     throw new \InvalidArgumentException('Invalid selection.');
-                } $selected[(int) $raw] = true;
+                }
+                $selected[(int) $raw] = true;
             }
             ksort($selected, SORT_NUMERIC);
             $snapshot = $methods->execute('selection', 0, ['ids' => array_keys($selected)]);
-            $selection = $snapshot['selection'];
-            $names = $snapshot['names'];
+            $selection = is_array($snapshot['selection'] ?? null) ? $snapshot['selection'] : [];
+            $names = $snapshot['names'] ?? [];
             $form = $forms->create(DataInputActionType::class, ['revision' => json_encode($selection, JSON_THROW_ON_ERROR), 'title' => '<input_title> (1)'], ['duplicate' => $operation === 'duplicate']);
             $form->handleRequest($request);
             if ($form->isSubmitted() && $form->getExtraData() !== []) {
@@ -233,16 +254,28 @@ final class DataInputController
             if ($form->isSubmitted() && $form->isValid()) {
                 $data = $form->getData();
                 try {
-                    $snapshot = json_decode($data['revision'], true, 16, JSON_THROW_ON_ERROR);
-                    if (!is_array($snapshot) || array_keys($snapshot) !== array_keys($selection)) {
+                    if (!is_string($data['revision'] ?? null)) {
                         throw new \InvalidArgumentException('Invalid selection.');
                     }
-                    $result = $methods->execute('bulk_' . $operation, 0, ['selection' => $snapshot, 'title' => $data['title'] ?? '<input_title> (1)']);
-                    return new RedirectResponse($urls->generate('data_inputs', ['saved' => $result['partial'] === true ? 'partial' : '1', 'operation' => 'bulk_' . $operation, 'retry_ids' => $operation === 'duplicate' && $result['partial'] === true ? implode(',', $result['ids']) : '']), 303, self::HEADERS);
+                    $decodedSnapshot = json_decode($data['revision'], true, 16, JSON_THROW_ON_ERROR);
+                    if (!is_array($decodedSnapshot) || array_keys($decodedSnapshot) !== array_keys($selection)) {
+                        throw new \InvalidArgumentException('Invalid selection.');
+                    }
+                    $result = $methods->execute('bulk_' . $operation, 0, ['selection' => $decodedSnapshot, 'title' => $data['title'] ?? '<input_title> (1)']);
+                    $resultIds = [];
+                    if (is_array($result['ids'] ?? null)) {
+                        foreach ($result['ids'] as $rid) {
+                            if (is_int($rid) || is_string($rid)) {
+                                $resultIds[] = (string) $rid;
+                            }
+                        }
+                    }
+                    $partial = ($result['partial'] ?? false) === true;
+                    return new RedirectResponse($urls->generate('data_inputs', ['saved' => $partial ? 'partial' : '1', 'operation' => 'bulk_' . $operation, 'retry_ids' => $operation === 'duplicate' && $partial ? implode(',', $resultIds) : '']), 303, self::HEADERS);
                 } catch (DataInputConflict $error) {
                     $status = 409;
                     $form->addError(new FormError($translator->trans($error->getMessage(), [], 'data_input')));
-                } catch (\InvalidArgumentException|\JsonException $error) {
+                } catch (\InvalidArgumentException|\JsonException) {
                     $form->addError(new FormError($translator->trans('Invalid selection.', [], 'data_input')));
                 }
             }
@@ -251,13 +284,20 @@ final class DataInputController
             return $this->failure($error, $translator);
         }
     }
+
+    /** @return list<int> */
     private function retryIds(Request $request): array
     {
         $value = $request->query->all()['retry_ids'] ?? '';
-        if (!is_string($value) || strlen($value) > 899 || ($value !== '' && !preg_match('/\A[1-9][0-9]{0,7}(?:,[1-9][0-9]{0,7}){0,99}\z/D', $value))) {
+        if (!is_string($value) || strlen($value) > 899 || ($value !== '' && preg_match('/\A[1-9][0-9]{0,7}(?:,[1-9][0-9]{0,7}){0,99}\z/D', $value) !== 1)) {
             throw new \InvalidArgumentException('Invalid selection.');
         }
         return $value === '' ? [] : array_values(array_unique(array_map('intval', explode(',', $value))));
+    }
+
+    private static function int(mixed $value): int
+    {
+        return is_int($value) ? $value : (is_numeric($value) ? (int) $value : 0);
     }
     private function queryString(Request $request, string $name, string $default = ''): string
     {

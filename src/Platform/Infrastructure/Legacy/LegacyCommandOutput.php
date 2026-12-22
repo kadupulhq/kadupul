@@ -34,7 +34,7 @@ final readonly class LegacyCommandOutput
             $status = 0;
             exec($commandLine, $lines, $status);
 
-            return array_values($lines);
+            return $lines;
         }
     }
 

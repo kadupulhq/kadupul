@@ -289,6 +289,41 @@ final class ConsoleMenuTest extends TestCase
         return new LegacyConsoleMenu($session, $configuration ?? self::online(), self::database(), new IdentityTranslator(), self::noPlugins(), new NullLogger());
     }
 
+    public function testAMissingExternalLinkTableLeavesTheRestOfTheMenu(): void
+    {
+        // Silent mode makes query() return false instead of throwing.
+        $pdo = new \PDO('sqlite::memory:', options: [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_SILENT]);
+        $database = new class ($pdo) implements DatabaseConnection {
+            public function __construct(private \PDO $pdo) {}
+
+            public function get(): \PDO
+            {
+                return $this->pdo;
+            }
+        };
+        $session = new class implements ConsoleAccess, RealmGrants {
+            public function consoleActor(): ?Actor
+            {
+                return new Actor(7, 'operator');
+            }
+
+            public function canManageDevices(Actor $actor): bool
+            {
+                return false;
+            }
+
+            public function grantedRealms(Actor $actor, array $realmIds): array
+            {
+                return $realmIds;
+            }
+        };
+
+        $sections = (new LegacyConsoleMenu($session, self::online(), $database, new IdentityTranslator(), self::noPlugins(), new NullLogger()))->sections();
+
+        self::assertNotSame([], $sections);
+        self::assertStringNotContainsString('link.php?id=', json_encode($sections, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
+    }
+
     private static function noPlugins(): PluginConsoleMenu
     {
         return new class implements PluginConsoleMenu {

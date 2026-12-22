@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -31,14 +33,14 @@ final class DeviceCreationVerifier
             $expected = $this->rows($primary, "SELECT $key FROM $templateTable WHERE host_template_id = ? ORDER BY $key" . $lock, $templateId);
             $actual = $this->rows($primary, "SELECT $key FROM $table WHERE host_id = ? ORDER BY $key" . $lock, $deviceId);
             foreach ($expected as $row) {
-                if (!in_array($row, $actual)) {
+                if (!in_array($row, $actual, true)) {
                     throw new \RuntimeException('Required device association was not saved');
                 }
             }
             if ($remote !== null) {
                 $columns = $key === 'snmp_query_id' ? 'snmp_query_id, reindex_method' : $key;
                 $sql = "SELECT $columns FROM $table WHERE host_id = ? ORDER BY $key";
-                if ($this->rows($primary, $sql . $lock, $deviceId) != $this->rows($remote, $sql, $deviceId)) {
+                if ($this->rows($primary, $sql . $lock, $deviceId) !== $this->rows($remote, $sql, $deviceId)) {
                     throw new \RuntimeException('Collector associations could not be confirmed');
                 }
             }
@@ -48,7 +50,7 @@ final class DeviceCreationVerifier
     /**
      * Runs a query that takes one id and returns all rows.
      *
-     * @return array The rows, each an array keyed by column name.
+     * @return list<array<string, ?string>> The rows, each an array keyed by column name.
      * @throws \RuntimeException When the query fails.
      */
     private function rows(\PDO $connection, string $sql, int $id): array
@@ -57,7 +59,15 @@ final class DeviceCreationVerifier
         if ($statement === false || !$statement->execute([$id])) {
             throw new \RuntimeException('Device association verification unavailable');
         }
+        $rows = [];
+        foreach (ConfirmedRows::confirm($statement->fetchAll(\PDO::FETCH_ASSOC), 'Device association verification unavailable') as $row) {
+            $normalized = [];
+            foreach ($row as $column => $value) {
+                $normalized[$column] = $value === null ? null : (is_scalar($value) ? (string) $value : throw new \RuntimeException('Device association verification unavailable'));
+            }
+            $rows[] = $normalized;
+        }
 
-        return $statement->fetchAll(\PDO::FETCH_ASSOC);
+        return $rows;
     }
 }

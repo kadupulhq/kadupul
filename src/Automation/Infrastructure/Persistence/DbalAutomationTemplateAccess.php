@@ -64,11 +64,16 @@ final readonly class DbalAutomationTemplateAccess implements AutomationTemplateA
             return false;
         }
         $method = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'auth_method'" . $lock);
-        if ($method !== false && !in_array((int) $method, [1, 2, 3, 4], true)) {
+        if ($method !== false && !in_array(self::int($method), [1, 2, 3, 4], true)) {
             return false;
         }
         $guest = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'guest_user'" . $lock);
-        return $actorId !== (int) $guest && $user['username'] !== $guest;
+        return $actorId !== self::int($guest) && $user['username'] !== $guest;
+    }
+
+    private static function int(mixed $value): int
+    {
+        return is_scalar($value) ? (int) $value : 0;
     }
 
     private function hasRealm(int $actorId, int $realmId, string $lock): bool

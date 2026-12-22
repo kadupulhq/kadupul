@@ -62,7 +62,7 @@ final class InputStringSubstitution
             $previous = $template;
             $template = (string) preg_replace_callback(
                 '/<([A-Za-z0-9_]+)>/',
-                static fn(array $m): string => array_key_exists($m[1], $escaped_values) && (string) $escaped_values[$m[1]] !== '' ? $m[0] : '',
+                static fn(array $m): string => array_key_exists($m[1], $escaped_values) && self::valueText($escaped_values[$m[1]]) !== '' ? $m[0] : '',
                 $template
             );
         } while ($template !== $previous);
@@ -79,14 +79,18 @@ final class InputStringSubstitution
 
         // quote: the quote this frame has open; quoteEmpty: nothing emitted since it
         // opened; kind: top, cmdsub ($(...)), backtick or param (${...})
+        /** @var list<array{quote: string, quoteEmpty: bool, kind: string}> $stack */
         $stack = [['quote' => '', 'quoteEmpty' => false, 'kind' => 'top']];
 
         while ($i < $len) {
-            $top   = count($stack) - 1;
-            $quote = $stack[$top]['quote'];
-            $ch    = $template[$i];
+            $top        = count($stack) - 1;
+            $frame      = $stack[$top];
+            $quote      = $frame['quote'];
+            $quoteEmpty = $frame['quoteEmpty'];
+            $frameKind  = $frame['kind'];
+            $ch         = $template[$i];
 
-            if ($ch === '<' && preg_match('/\G<([A-Za-z0-9_]+)>/', $template, $m, 0, $i)) {
+            if ($ch === '<' && preg_match('/\G<([A-Za-z0-9_]+)>/', $template, $m, 0, $i) === 1) {
                 // The pre-pass left only tokens with a non-empty value. The shell
                 // ends a backtick substitution at the next backtick even inside
                 // quotes, so no value is safe there or inside ${...}.
@@ -97,9 +101,10 @@ final class InputStringSubstitution
                 }
 
                 $token_len  = strlen($m[0]);
-                $value      = (string) $escaped_values[$m[1]];
+                $value      = self::valueText($escaped_values[$m[1]] ?? '');
                 $value_len  = strlen($value);
                 $self_quote = $value_len >= 2 && ($value[0] === '"' || $value[0] === "'") && $value[$value_len - 1] === $value[0];
+                $next_quote = $quote;
 
                 if (!$self_quote) {
                     $out .= $value;
@@ -113,7 +118,7 @@ final class InputStringSubstitution
                     }
 
                     $out .= $value;
-                } elseif ($stack[$top]['quoteEmpty'] && ($i + $token_len) < $len && $template[$i + $token_len] === $quote) {
+                } elseif ($quoteEmpty && ($i + $token_len) < $len && $template[$i + $token_len] === $quote) {
                     $out = self::shedOddBackslash(substr($out, 0, -1));
 
                     if (self::endsWithDollar($out)) {
@@ -122,7 +127,7 @@ final class InputStringSubstitution
 
                     $out .= $value;
                     $i++;
-                    $stack[$top]['quote'] = '';
+                    $next_quote = '';
                 } else {
                     // Inside double quotes a trailing odd backslash would escape
                     // the closing quote; inside single quotes it is literal text.
@@ -138,7 +143,7 @@ final class InputStringSubstitution
                 }
 
                 $i += $token_len;
-                $stack[$top]['quoteEmpty'] = false;
+                $stack[$top] = ['quote' => $next_quote, 'quoteEmpty' => false, 'kind' => $frameKind];
 
                 continue;
             }
@@ -160,20 +165,17 @@ final class InputStringSubstitution
             }
 
             if ($quote === "'") {
-                if ($ch === "'") {
-                    $stack[$top]['quote'] = '';
-                }
-
+                $next_quote = $ch === "'" ? '' : $quote;
                 $out .= $ch;
-                $stack[$top]['quoteEmpty'] = false;
+                $stack[$top] = ['quote' => $next_quote, 'quoteEmpty' => false, 'kind' => $frameKind];
                 $i++;
 
                 continue;
             }
 
-            if ($quote === '' && ($stack[$top]['kind'] === 'cmdsub' || $stack[$top]['kind'] === 'backtick')
+            if ($quote === '' && ($frameKind === 'cmdsub' || $frameKind === 'backtick')
                 && ($ch === '(' || $ch === '#' || $ch === '<' || $ch === '>'
-                    || (preg_match('/\Gcase(?=\s|$)/', $template, $unused, 0, $i)
+                    || (preg_match('/\Gcase(?=\s|$)/', $template, $unused, 0, $i) === 1
                         && ($i === 0 || strpos(" \t\r\n;|&(", $template[$i - 1]) !== false)))) {
                 return '';
             }
@@ -198,7 +200,7 @@ final class InputStringSubstitution
                 continue;
             }
 
-            if ($ch === '}' && $quote === '' && $stack[$top]['kind'] === 'param') {
+            if ($ch === '}' && $quote === '' && $frameKind === 'param') {
                 array_pop($stack);
                 $out .= '}';
                 $i++;
@@ -206,7 +208,7 @@ final class InputStringSubstitution
                 continue;
             }
 
-            if ($ch === ')' && $quote === '' && $stack[$top]['kind'] === 'cmdsub') {
+            if ($ch === ')' && $quote === '' && $frameKind === 'cmdsub') {
                 array_pop($stack);
                 $out .= ')';
                 $i++;
@@ -217,12 +219,12 @@ final class InputStringSubstitution
             if ($ch === '`') {
                 // Inside backticks a bare backtick always ends the outer one, so a
                 // nested context cannot open another.
-                if ($stack[$top]['kind'] !== 'backtick' && in_array('backtick', $kinds, true)) {
+                if ($frameKind !== 'backtick' && in_array('backtick', $kinds, true)) {
                     return '';
                 }
 
                 // Only an unquoted backtick inside a backtick frame closes it.
-                if ($stack[$top]['kind'] === 'backtick' && $quote === '') {
+                if ($frameKind === 'backtick' && $quote === '') {
                     array_pop($stack);
                 } else {
                     $stack[] = ['quote' => '', 'quoteEmpty' => false, 'kind' => 'backtick'];
@@ -248,15 +250,14 @@ final class InputStringSubstitution
                 }
 
                 if ($quote === '"') {
-                    $stack[$top]['quoteEmpty'] = false;
+                    $stack[$top] = ['quote' => $quote, 'quoteEmpty' => false, 'kind' => $frameKind];
                 }
 
                 continue;
             }
 
             if ($quote === '' && ($ch === '"' || $ch === "'")) {
-                $stack[$top]['quote']      = $ch;
-                $stack[$top]['quoteEmpty'] = true;
+                $stack[$top] = ['quote' => $ch, 'quoteEmpty' => true, 'kind' => $frameKind];
                 $out .= $ch;
                 $i++;
 
@@ -264,7 +265,7 @@ final class InputStringSubstitution
             }
 
             if ($quote === '"' && $ch === '"') {
-                $stack[$top]['quote'] = '';
+                $stack[$top] = ['quote' => '', 'quoteEmpty' => $quoteEmpty, 'kind' => $frameKind];
                 $out .= $ch;
                 $i++;
 
@@ -272,7 +273,7 @@ final class InputStringSubstitution
             }
 
             $out .= $ch;
-            $stack[$top]['quoteEmpty'] = false;
+            $stack[$top] = ['quote' => $quote, 'quoteEmpty' => false, 'kind' => $frameKind];
             $i++;
         }
 
@@ -295,5 +296,10 @@ final class InputStringSubstitution
         $before = substr($text, 0, -1);
 
         return (strlen($before) - strlen(rtrim($before, '\\'))) % 2 === 0;
+    }
+
+    private static function valueText(mixed $value): string
+    {
+        return is_string($value) ? $value : (is_scalar($value) ? (string) $value : '');
     }
 }

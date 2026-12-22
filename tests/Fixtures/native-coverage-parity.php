@@ -14,6 +14,7 @@ use SebastianBergmann\CodeCoverage\Filter;
 $root = dirname(__DIR__, 2);
 require $root . '/' . $argv[1] . '/vendor/autoload.php';
 require $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
+require $root . '/tests/Symfony/NativeCoverageStack.php';
 $producer = 'tests/Fixtures/native-coverage-parity.php';
 $sources = ['src/Alerting/Domain/AdministratorRecipient.php', 'lib/auth.php', 'lib/rrd.php'];
 $filter = new Filter();
@@ -25,9 +26,14 @@ foreach ($sources as $source) {
 $native = extension_loaded('pcov') || extension_loaded('xdebug');
 final class NativeCoverageParityRecordedDriver extends Driver
 {
-    public function nameAndVersion(): string
+    public function name(): string
     {
         return 'Recorded library-parity data';
+    }
+
+    public function version(): string
+    {
+        return '1';
     }
 
     public function start(): void {}
@@ -35,7 +41,7 @@ final class NativeCoverageParityRecordedDriver extends Driver
     public function stop(): RawCodeCoverageData
     {
         $constructor = new ReflectionMethod(Kadupul\Alerting\Domain\AdministratorRecipient::class, '__construct');
-        return RawCodeCoverageData::fromXdebugWithoutPathCoverage([
+        return RawCodeCoverageData::fromLineCoverage([
             $constructor->getFileName() => [$constructor->getStartLine() => self::LINE_EXECUTED],
         ]);
     }
@@ -93,7 +99,7 @@ try {
     } catch (RuntimeException $error) {
         $filteredRejected = str_contains($error->getMessage(), 'unregistered source');
     }
-    $output = json_encode(['driver' => $native ? 'native' : 'recorded-library-data', 'version' => Composer\InstalledVersions::getPrettyVersion('phpunit/php-code-coverage'), 'parity' => $parents[0] === $parents[1],
+    $output = json_encode(['driver' => $native ? 'native' : 'recorded-library-data', 'stack' => Kadupul\Tests\NativeCoverageStack::capture($root), 'parity' => $parents[0] === $parents[1],
         'rawFiles' => $rawFiles, 'finalFiles' => count($parents[1]['lines']), 'filterFiles' => count($parents[1]['filter']),
         'uncovered' => !array_filter($parents[1]['lines'][$root . '/lib/rrd.php'], static fn($value) => is_array($value) && $value !== []),
         'controls' => $controls, 'restored' => $restored, 'filteredRejected' => $filteredRejected], JSON_THROW_ON_ERROR);

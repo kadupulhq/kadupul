@@ -78,9 +78,9 @@ final class GprintPresetEditController
         }
         $route = $id === null ? 'gprint_preset_create' : 'gprint_preset_edit';
         $form = $forms->create(GprintPresetType::class, [
-            'name' => $preset?->name ?? '',
-            'gprint_text' => $preset?->gprintText ?? '',
-            'revision' => $preset?->revision ?? '',
+            'name' => $preset === null ? '' : $preset->name,
+            'gprint_text' => $preset === null ? '' : $preset->gprintText,
+            'revision' => $preset === null ? '' : $preset->revision,
         ], [
             'action' => $urls->generate($route, ($id === null ? [] : ['id' => $id]) + $filters),
             'csrf_token_id' => $id === null ? 'gprint_preset_create' : 'gprint_preset_edit',
@@ -96,7 +96,13 @@ final class GprintPresetEditController
                 $this->validate($form, $data, $translator);
                 if ($form->isValid()) {
                     try {
-                        $saved = $store->save($actorId, $id, (string) $data['name'], (string) $data['gprint_text'], is_string($data['revision']) ? $data['revision'] : null);
+                        $saved = $store->save(
+                            $actorId,
+                            $id,
+                            is_string($data['name'] ?? null) ? $data['name'] : '',
+                            is_string($data['gprint_text'] ?? null) ? $data['gprint_text'] : '',
+                            is_string($data['revision'] ?? null) ? $data['revision'] : null,
+                        );
                         return new RedirectResponse($urls->generate('gprint_preset_edit', ['id' => $saved] + $filters + ['saved' => 1]), 303, $headers);
                     } catch (GprintPresetAccessDenied $error) {
                         return $this->denied($error, $translator);
@@ -120,6 +126,7 @@ final class GprintPresetEditController
         ]), $status, $headers);
     }
 
+    /** @return array<string, int|string> */
     private function filterContext(Request $request, GprintPresetStore $store): array
     {
         $query = $request->query->all();
@@ -130,10 +137,17 @@ final class GprintPresetEditController
         return GprintPresetFilters::fromQuery($query, $store->defaultRows(), $store->defaultHasGraphs())->query();
     }
 
+    /**
+     * @param \Symfony\Component\Form\FormInterface<array<string, mixed>> $form
+     * @param array<string, mixed> $data
+     */
     private function validate(\Symfony\Component\Form\FormInterface $form, array $data, TranslatorInterface $translator): void
     {
         try {
-            GprintPreset::validate((string) ($data['name'] ?? ''), (string) ($data['gprint_text'] ?? ''));
+            GprintPreset::validate(
+                is_string($data['name'] ?? null) ? $data['name'] : '',
+                is_string($data['gprint_text'] ?? null) ? $data['gprint_text'] : '',
+            );
         } catch (\InvalidArgumentException $error) {
             $form->addError(new FormError($translator->trans($error->getMessage(), [], 'gprint')));
         }

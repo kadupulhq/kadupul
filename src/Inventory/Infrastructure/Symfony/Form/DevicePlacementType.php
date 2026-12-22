@@ -15,6 +15,8 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
  * Form for choosing where to place the selected devices.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class DevicePlacementType extends AbstractType
 {
@@ -25,11 +27,16 @@ final class DevicePlacementType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $targets = $options['targets'];
+        $targets = [];
+        foreach (is_array($options['targets']) ? $options['targets'] : [] as $id => $label) {
+            if (is_scalar($label)) {
+                $targets[(string) $id] = (string) $label;
+            }
+        }
         $builder->add('selection', HiddenType::class)->add('target', ChoiceType::class, [
             'label' => 'Placement destination',
             'choices' => array_map('strval', array_keys($targets)),
-            'choice_label' => static fn(string $id): string => $targets[$id],
+            'choice_label' => static fn(string $id): string => $targets[$id] ?? '',
             'choice_value' => static fn(?string $id): string => $id ?? '',
             'choice_translation_domain' => false,
             'placeholder' => 'Select a placement destination',

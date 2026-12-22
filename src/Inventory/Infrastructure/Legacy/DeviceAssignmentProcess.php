@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -20,7 +22,7 @@ final class DeviceAssignmentProcess
      * The command is passed as JSON on standard input. Anything other than an explicit "ok" result is treated as a failure, and a missing or malformed result as an unknown outcome.
      *
      * @param string $kind One of "collector", "template" or "associations".
-     * @param array $command The request for the worker.
+     * @param array<string, mixed> $command The request for the worker.
      * @throws \InvalidArgumentException When $kind is unknown or the worker rejects the request as invalid.
      * @throws DeviceEditConflict When the worker reports that the device changed.
      * @throws InventoryAccessDenied When the worker reports that the actor may not make the change.
@@ -32,21 +34,23 @@ final class DeviceAssignmentProcess
             throw new \InvalidArgumentException('Unknown assignment worker.');
         }
         $label = ucfirst($kind);
-        $configured = $database->query("SELECT value FROM settings WHERE name = 'path_php_binary'")->fetchColumn();
+        $setting = $database->query("SELECT value FROM settings WHERE name = 'path_php_binary'");
+        $configured = $setting === false ? false : $setting->fetchColumn();
         $binary = is_string($configured) && trim($configured) !== '' ? trim($configured) : PHP_BINDIR . (PHP_OS_FAMILY === 'Windows' ? '/php.exe' : '/php');
         $process = new Process([$binary, $projectDir . '/bin/legacy-device-' . $kind . '.php'], $projectDir);
         $process->setTimeout(DeviceWorkerTimeout::assignment($kind, $command));
         $process->setInput(json_encode($command, JSON_THROW_ON_ERROR));
         $process->run();
         $marker = 'KADUPUL_' . strtoupper($kind) . '_RESULT';
-        if (!preg_match('/' . $marker . '=(\{[^\r\n]+\})/', $process->getOutput(), $match)) {
+        if (preg_match('/' . $marker . '=(\{[^\r\n]+\})/', $process->getOutput(), $match) !== 1) {
             throw new \RuntimeException($label . ' assignment outcome is unknown.');
         }
         try {
-            $status = json_decode($match[1], true, 16, JSON_THROW_ON_ERROR)['status'] ?? '';
+            $decoded = json_decode($match[1], true, 16, JSON_THROW_ON_ERROR);
         } catch (\JsonException) {
             throw new \RuntimeException($label . ' assignment outcome is unknown.');
         }
+        $status = is_array($decoded) && is_string($decoded['status'] ?? null) ? $decoded['status'] : '';
         if ($status === 'conflict') {
             throw new DeviceEditConflict('This device changed. Reload it before saving.');
         }

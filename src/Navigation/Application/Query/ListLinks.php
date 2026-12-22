@@ -9,6 +9,7 @@ namespace Kadupul\Navigation\Application\Query;
 
 use Kadupul\Navigation\Application\Port\LinkAccess;
 use Kadupul\Navigation\Application\Port\LinkStore;
+use Kadupul\Navigation\Domain\ExternalLink;
 
 /** Reads external links for an authorized user. */
 final readonly class ListLinks
@@ -18,6 +19,8 @@ final readonly class ListLinks
     /**
      * Returns every link with its revision, or one filtered page when filters are given.
      *
+     * @param array{filter: string, rows?: string, page: int|string, sort_column: string, sort_direction: string, limit: int}|null $filters
+     * @return ($filters is null ? array{links: list<ExternalLink>, revision: string} : array{links: list<ExternalLink>, total: int})
      * @throws LinkAccessDenied when the user may not manage links
      */
     public function __invoke(?array $filters = null): array

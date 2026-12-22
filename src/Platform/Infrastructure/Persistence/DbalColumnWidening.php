@@ -76,17 +76,22 @@ final readonly class DbalColumnWidening implements ColumnWidening
     {
         $columns = [];
         foreach ($rows as $row) {
-            $columns[(string) $row['TABLE_NAME']][] = new ColumnDefinition(
-                (string) $row['COLUMN_NAME'],
-                (string) $row['COLUMN_TYPE'],
+            $columns[self::str($row['TABLE_NAME'] ?? null)][] = new ColumnDefinition(
+                self::str($row['COLUMN_NAME'] ?? null),
+                self::str($row['COLUMN_TYPE'] ?? null),
                 $row['IS_NULLABLE'] === 'YES',
                 // Only integer columns are widened, so a string default
                 // that reads "NULL" cannot be mistaken for SQL NULL here.
-                ColumnDdl::defaultValue($row['COLUMN_DEFAULT'] === null ? null : (string) $row['COLUMN_DEFAULT']),
-                (string) $row['EXTRA'],
+                ColumnDdl::defaultValue($row['COLUMN_DEFAULT'] === null ? null : self::str($row['COLUMN_DEFAULT'])),
+                self::str($row['EXTRA'] ?? null),
             );
         }
 
         return new ColumnCatalog($columns);
+    }
+
+    private static function str(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 }

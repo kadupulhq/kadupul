@@ -26,7 +26,10 @@ interface ColorTemplateStore
 
     public function find(int $id): ?ColorTemplate;
 
-    /** @param list<int> $ids @return list<ColorTemplate> */
+    /**
+     * @param list<int> $ids
+     * @return list<ColorTemplate>
+     */
     public function findMany(array $ids): array;
 
     /** @return list<ColorTemplateItem> in sequence order */
@@ -38,7 +41,7 @@ interface ColorTemplateStore
     /**
      * Revisions over each template's name and items, as a confirmation shows them.
      *
-     * @param list<int> $ids
+     * @param array<array-key, mixed> $ids
      * @return array<int, string>
      */
     public function selectionRevisions(array $ids): array;
@@ -49,12 +52,18 @@ interface ColorTemplateStore
 
     public function removeItem(int $actorId, int $templateId, int $itemId, string $revision): void;
 
-    /** @param list<int> $itemIds the complete new order */
+    /** @param array<array-key, mixed> $itemIds the complete new order */
     public function reorder(int $actorId, int $templateId, array $itemIds, string $revision): void;
 
-    /** @param list<int> $ids @param array<int|string, mixed> $revisions */
+    /**
+     * @param array<array-key, mixed> $ids
+     * @param array<int|string, mixed> $revisions
+     */
     public function delete(int $actorId, array $ids, array $revisions): void;
 
-    /** @param list<int> $ids @param array<int|string, mixed> $revisions */
+    /**
+     * @param array<array-key, mixed> $ids
+     * @param array<int|string, mixed> $revisions
+     */
     public function duplicate(int $actorId, array $ids, string $titleFormat, array $revisions): void;
 }

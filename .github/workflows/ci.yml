@@ -506,7 +506,7 @@ jobs:
           mise exec python@3.12.12 -- python tests/security/test_cdef_reference_gettext.py
           mise exec "php@$KADUPUL_CI_PHP_VERSION" -- php -d pcov.directory="$GITHUB_WORKSPACE" \
             -d pcov.exclude='~/(include/vendor|tests)/~' include/vendor/bin/phpunit \
-            -c phpunit-symfony.xml --filter 'NativeCollectorRecoveryProbeTest|CdefReferenceNativeTest|InstallerVersionConfirmationTest|InstallerNativeStateTest|InstallerFailedPollTest|InstallerOperationalNativeEvidenceTest|LegacyAggregateSaveRefusalTest|AggregateItemTransactionTest|CdefNativeProbeCoverageTest|CdefCliNativeCoverageTest|AggregateGraphStatementTest|AggregateGraphItemsBoundaryTest|AggregateCacheCursorTest|HostDataSubstitutionTest|ForwardSchemaRepairTest|PackageScriptUpgradeTest|ModelDrivenSchemaDatabaseTest|BoostSchemaUpgradeTest|AccountIdColumnWidthUpgradeTest|AlertingSchemaUpgradeTest|DbalMonitoringStoreDatabaseTest' \
+            -c phpunit-symfony.xml --filter 'NativeCollectorRecoveryProbeTest|CdefReferenceNativeTest|InstallerVersionConfirmationTest|InstallerNativeStateTest|InstallerFailedPollTest|InstallerOperationalNativeEvidenceTest|LegacyAggregateSaveRefusalTest|AggregateItemTransactionTest|CdefNativeProbeCoverageTest|CdefCliNativeCoverageTest|AggregateGraphStatementTest|AggregateGraphItemsBoundaryTest|AggregateCacheCursorTest|HostDataSubstitutionTest|ForwardSchemaRepairTest|PackageScriptUpgradeTest|ModelDrivenSchemaDatabaseTest|BoostSchemaUpgradeTest|AccountIdColumnWidthUpgradeTest|TreeItemIdColumnWidthUpgradeTest|TwoFactorSchemaUpgradeTest|AlertingSchemaUpgradeTest|DbalMonitoringStoreDatabaseTest' \
             --coverage-php "$RUNNER_TEMP/cdef-api-coverage/native.php" \
             --coverage-clover "$RUNNER_TEMP/cdef-api-coverage/native.xml"
           mise exec "php@$KADUPUL_CI_PHP_VERSION" python@3.12.12 -- python tests/security/run_cdef_reference_contracts.py \
@@ -574,7 +574,7 @@ jobs:
         if: hashFiles('composer.lock') != ''
         run: composer install --prefer-dist --no-progress --no-interaction
 
-      # Native composition tests execute both locked coverage libraries.
+      # Native composition tests execute the coverage library of both locked trees.
       - name: Install isolated test dependencies
         run: composer install --working-dir=tests --prefer-dist --no-progress --no-interaction
 

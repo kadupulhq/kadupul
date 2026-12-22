@@ -63,9 +63,15 @@ final class SiteEditController
                 $data = $form->getData();
                 $data['timezone'] ??= '';
                 try {
-                    $revision = (string) $data['revision'];
+                    $revision = is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '';
                     unset($data['revision']);
-                    $edit($id, (string) $data['name'], (string) $data['notes'], $revision, $data);
+                    $edit(
+                        $id,
+                        is_scalar($data['name'] ?? null) ? (string) $data['name'] : '',
+                        is_scalar($data['notes'] ?? null) ? (string) $data['notes'] : '',
+                        $revision,
+                        $data,
+                    );
                     return new RedirectResponse($urls->generate('inventory_site_edit', $parameters + ['saved' => 1]), 303, $headers);
                 } catch (InventoryAccessDenied $error) {
                     return new Response($translator->trans('Access denied.', [], 'inventory'), $error->unauthenticated ? 401 : 403, $headers);

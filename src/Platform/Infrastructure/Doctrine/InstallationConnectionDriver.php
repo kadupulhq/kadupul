@@ -35,22 +35,43 @@ final class InstallationConnectionDriver extends AbstractDriverMiddleware
         }
         // The marker names a target for this driver; it is not a PDO attribute.
         unset($params['driverOptions']['kadupul_target']);
-        $target = ConnectionTarget::tryFrom((string) $marker) ?? throw new \RuntimeException('Invalid database configuration.');
+        if (!is_string($marker)) {
+            throw new \RuntimeException('Invalid database configuration.');
+        }
+        $target = ConnectionTarget::tryFrom($marker) ?? throw new \RuntimeException('Invalid database configuration.');
         $config = $this->credentials($target);
-        if (array_any(['host', 'database'], static fn(string $key): bool => str_contains((string) $config[$key], ';') || str_contains((string) $config[$key], "\0"))) {
+        if (array_any(['host', 'database'], static fn(string $key): bool => str_contains(self::stringValue($config[$key] ?? null), ';') || str_contains(self::stringValue($config[$key] ?? null), "\0"))) {
             throw new \RuntimeException('Invalid database configuration.');
         }
         $options = array_replace($params['driverOptions'] + [\PDO::ATTR_EMULATE_PREPARES => false], DatabaseTls::options($config));
 
         return parent::connect(array_replace($params, [
-            'host' => (string) $config['host'],
-            'port' => (int) $config['port'],
-            'dbname' => (string) $config['database'],
-            'user' => (string) $config['username'],
-            'password' => (string) $config['password'],
+            'host' => self::stringValue($config['host'] ?? null),
+            'port' => self::intValue($config['port'] ?? null),
+            'dbname' => self::stringValue($config['database'] ?? null),
+            'user' => self::stringValue($config['username'] ?? null),
+            'password' => self::stringValue($config['password'] ?? null),
             'charset' => 'utf8mb4',
             'driverOptions' => $options,
         ]));
+    }
+
+    private static function stringValue(mixed $value): string
+    {
+        if ($value !== null && !is_scalar($value)) {
+            throw new \RuntimeException('Invalid database configuration.');
+        }
+
+        return (string) $value;
+    }
+
+    private static function intValue(mixed $value): int
+    {
+        if ($value !== null && !is_scalar($value)) {
+            throw new \RuntimeException('Invalid database configuration.');
+        }
+
+        return (int) $value;
     }
 
     /** @return array<string, mixed> */

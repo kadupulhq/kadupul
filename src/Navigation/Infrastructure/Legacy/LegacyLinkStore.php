@@ -30,12 +30,17 @@ final readonly class LegacyLinkStore implements LinkStore
         private PlatformConfiguration $platform,
         private RealmGrantManager $realmGrants,
     ) {}
-    /** Lists the regular files in include/content, sorted by name, skipping links, README and index.php. */
+    /**
+     * Lists the regular files in include/content, sorted by name, skipping links, README and index.php.
+     *
+     * @return list<string>
+     */
     public function files(): array
     {
         $directory = $this->platform->basePath . '/include/content';
         $files = [];
-        foreach (is_dir($directory) ? scandir($directory) ?: [] : [] as $name) {
+        $entries = is_dir($directory) ? scandir($directory) : false;
+        foreach ($entries === false ? [] : $entries as $name) {
             $path = $directory . '/' . $name;
             if (is_file($path) && !is_link($path) && !in_array($name, ['README', 'index.php'], true)
                 && preg_match('/^[A-Za-z0-9_.-]+$/D', $name) === 1) {
@@ -48,8 +53,9 @@ final readonly class LegacyLinkStore implements LinkStore
     /** The num_rows_table setting, or 25 when it is unset or outside 1 to 5000. */
     public function defaultRows(): int
     {
-        $rows = filter_var(
-            $this->database->get()->query("SELECT value FROM settings WHERE name = 'num_rows_table'")->fetchColumn(),
+        $statement = $this->database->get()->query("SELECT value FROM settings WHERE name = 'num_rows_table'");
+        $rows = $statement === false ? false : filter_var(
+            $statement->fetchColumn(),
             FILTER_VALIDATE_INT,
             ['options' => ['min_range' => 1, 'max_range' => 5000]]
         );
@@ -58,6 +64,8 @@ final readonly class LegacyLinkStore implements LinkStore
     /**
      * Queries one page of links with the filter, sort and paging in $filters.
      *
+     * @param array{filter: string, rows?: string, page: int|string, sort_column: string, sort_direction: string, limit: int} $filters
+     * @return array{links: list<ExternalLink>, total: int}
      * @throws \InvalidArgumentException when the sort column or direction is not allowed
      */
     public function list(array $filters): array
@@ -73,10 +81,15 @@ final readonly class LegacyLinkStore implements LinkStore
         $count->execute($params);
         $query = $db->prepare('SELECT id, sortorder, title, contentfile, style, extendedstyle, enabled, refresh FROM external_links' . $where . ' ORDER BY ' . $sort . ' ' . $filters['sort_direction'] . ', id ASC LIMIT ? OFFSET ?');
         $query->execute([...$params, $filters['limit'], ((int) $filters['page'] - 1) * $filters['limit']]);
-        $links = array_map(static fn(array $row): ExternalLink => new ExternalLink((int) $row['id'], (int) $row['sortorder'], (string) $row['title'], (string) $row['contentfile'], (string) $row['style'], (string) $row['extendedstyle'], $row['enabled'] === 'on', (int) $row['refresh']), $query->fetchAll(\PDO::FETCH_ASSOC));
-        return ['links' => $links, 'total' => (int) $count->fetchColumn()];
+        $links = array_values(array_map(fn(mixed $row): ExternalLink => $this->hydrate(self::normalizeRow($row)), $query->fetchAll(\PDO::FETCH_ASSOC)));
+        $total = $count->fetchColumn();
+        return ['links' => $links, 'total' => is_scalar($total) ? (int) $total : 0];
     }
-    /** Reads every link and computes the revision from the rows. */
+    /**
+     * Reads every link and computes the revision from the rows.
+     *
+     * @return array{links: list<ExternalLink>, revision: string}
+     */
     public function snapshot(): array
     {
         $rows = $this->rows(false);
@@ -86,6 +99,7 @@ final readonly class LegacyLinkStore implements LinkStore
      * Validates the fields, then inserts or updates the link inside a locked transaction and gives the actor the link's realm.
      * A saved link always moves to the end of the order, as the legacy editor does.
      *
+     * @param array<string, mixed> $fields
      * @throws \InvalidArgumentException when the fields or the console section are invalid
      * @throws \Kadupul\Navigation\Domain\LinkConflict when the revision is stale or the link no longer exists
      * @throws \RuntimeException when a write or the commit cannot be confirmed
@@ -104,7 +118,8 @@ final readonly class LegacyLinkStore implements LinkStore
                 throw new LinkConflict('Link no longer exists.');
             }
             // Legacy saves append even edited links to the end; keep that visible ordering contract.
-            $order = ($rows === [] ? 0 : max(array_column($rows, 'sortorder'))) + 1;
+            $orders = array_column($rows, 'sortorder');
+            $order = ($orders === [] ? 0 : max($orders)) + 1;
             if ($order > 4294967295) {
                 throw new \RuntimeException('Link order capacity exceeded.');
             }
@@ -127,36 +142,51 @@ final readonly class LegacyLinkStore implements LinkStore
     /**
      * Applies the operation inside a locked transaction; up and down move one link and renumber the order, and delete also removes the link's realm grants.
      *
+     * @param array<int, mixed> $ids
      * @throws \InvalidArgumentException when the operation or selection is invalid
      * @throws \Kadupul\Navigation\Domain\LinkConflict when the revision is stale or a link no longer exists
      */
     public function mutate(int $actorId, array $ids, string $operation, string $revision): void
     {
-        if (!in_array($operation, ['delete', 'enable', 'disable', 'up', 'down'], true) || $ids === [] || count($ids) > 100
-            || array_any($ids, static fn(mixed $id): bool => !is_int($id) || $id < 1 || $id > 16767215) || count(array_unique($ids)) !== count($ids)
-            || (in_array($operation, ['up', 'down'], true) && count($ids) !== 1)) {
+        if (!in_array($operation, ['delete', 'enable', 'disable', 'up', 'down'], true) || $ids === [] || count($ids) > 100) {
             throw new \InvalidArgumentException('Invalid link selection.');
         }
-        $this->write($actorId, $operation, function (\PDO $db) use ($ids, $operation, $revision): void {
+        $validatedIds = [];
+        foreach ($ids as $id) {
+            if (!is_int($id) || $id < 1 || $id > 16767215) {
+                throw new \InvalidArgumentException('Invalid link selection.');
+            }
+            $validatedIds[] = $id;
+        }
+        if (count(array_unique($validatedIds)) !== count($validatedIds)
+            || (in_array($operation, ['up', 'down'], true) && count($validatedIds) !== 1)) {
+            throw new \InvalidArgumentException('Invalid link selection.');
+        }
+        $this->write($actorId, $operation, function (\PDO $db) use ($validatedIds, $operation, $revision): void {
             $rows = $this->checkedRows($revision);
-            if (array_diff($ids, array_column($rows, 'id')) !== []) {
+            if (array_diff($validatedIds, array_column($rows, 'id')) !== []) {
                 throw new LinkConflict('Link no longer exists.');
             }
             if (in_array($operation, ['up', 'down'], true)) {
                 $ordered = $rows;
                 usort($ordered, static fn(array $a, array $b): int => [$a['sortorder'], $a['id']] <=> [$b['sortorder'], $b['id']]);
-                $index = array_search($ids[0], array_column($ordered, 'id'), true);
-                $next = $index + ($operation === 'up' ? -1 : 1);
-                if (isset($ordered[$next])) {
+                $step = $operation === 'up' ? -1 : 1;
+                // The check above already established that the selected link is one of these rows.
+                foreach ($ordered as $index => $selected) {
+                    $next = $index + $step;
+                    if ($selected['id'] !== $validatedIds[0] || !isset($ordered[$next])) {
+                        continue;
+                    }
                     [$ordered[$index], $ordered[$next]] = [$ordered[$next], $ordered[$index]];
                     // Consecutive positions repair historical gaps/duplicates while preserving every other row's relative order.
                     foreach ($ordered as $i => $row) {
                         $db->prepare('UPDATE external_links SET sortorder = ? WHERE id = ?')->execute([$i + 1, $row['id']]);
                     }
+                    break;
                 }
                 return;
             }
-            foreach ($ids as $id) {
+            foreach ($validatedIds as $id) {
                 if ($operation === 'delete') {
                     $db->prepare('DELETE FROM external_links WHERE id = ?')->execute([$id]);
                     $this->realmGrants->revokeRealm($id + 10000);
@@ -167,7 +197,13 @@ final readonly class LegacyLinkStore implements LinkStore
             // Bulk deletion intentionally keeps surviving legacy sort values.
         });
     }
-    /** Runs $operation in a transaction after rechecking access, then records an audit event; an audit failure does not change the result. */
+    /**
+     * Runs $operation in a transaction after rechecking access, then records an audit event; an audit failure does not change the result.
+     *
+     * @template T
+     * @param callable(\PDO): T $operation
+     * @return T
+     */
     private function write(int $actorId, string $action, callable $operation): mixed
     {
         $db = $this->database->get();
@@ -233,16 +269,24 @@ final readonly class LegacyLinkStore implements LinkStore
             }
         }
     }
-    /** Reads every link row in id order; $lock adds FOR UPDATE on MySQL. */
+    /**
+     * Reads every link row in id order; $lock adds FOR UPDATE on MySQL.
+     *
+     * @return list<array{id: int, sortorder: int, title: string, contentfile: string, style: string, extendedstyle: string, enabled: string, refresh: int}>
+     */
     private function rows(bool $lock): array
     {
         $suffix = $lock && $this->database->get()->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
-        $rows = $this->database->get()->query('SELECT id, sortorder, title, contentfile, style, extendedstyle, enabled, refresh FROM external_links ORDER BY id' . $suffix)->fetchAll(\PDO::FETCH_ASSOC);
-        return array_map(static fn(array $row): array => ['id' => (int) $row['id'], 'sortorder' => (int) $row['sortorder'], 'title' => (string) $row['title'], 'contentfile' => (string) $row['contentfile'], 'style' => (string) $row['style'], 'extendedstyle' => (string) $row['extendedstyle'], 'enabled' => (string) $row['enabled'], 'refresh' => (int) $row['refresh']], $rows);
+        $statement = $this->database->get()->query('SELECT id, sortorder, title, contentfile, style, extendedstyle, enabled, refresh FROM external_links ORDER BY id' . $suffix);
+        if ($statement === false) {
+            throw new \RuntimeException('Link rows could not be read.');
+        }
+        return array_values(array_map(self::normalizeRow(...), $statement->fetchAll(\PDO::FETCH_ASSOC)));
     }
     /**
      * Reads the rows with a lock and compares their revision with the one the caller holds.
      *
+     * @return list<array{id: int, sortorder: int, title: string, contentfile: string, style: string, extendedstyle: string, enabled: string, refresh: int}>
      * @throws \Kadupul\Navigation\Domain\LinkConflict when the links changed since $revision
      */
     private function checkedRows(string $revision): array
@@ -253,14 +297,40 @@ final readonly class LegacyLinkStore implements LinkStore
         }
         return $rows;
     }
-    /** A SHA-256 over the rows, so any change to any link changes the revision. */
+    /**
+     * A SHA-256 over the rows, so any change to any link changes the revision.
+     *
+     * @param list<array{id: int, sortorder: int, title: string, contentfile: string, style: string, extendedstyle: string, enabled: string, refresh: int}> $rows
+     */
     private function revision(array $rows): string
     {
         return hash('sha256', json_encode($rows, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
-    /** Builds a link from a row. */
+    /**
+     * Builds a link from a row.
+     *
+     * @param array{id: int, sortorder: int, title: string, contentfile: string, style: string, extendedstyle: string, enabled: string, refresh: int} $row
+     */
     private function hydrate(array $row): ExternalLink
     {
         return new ExternalLink($row['id'], $row['sortorder'], $row['title'], $row['contentfile'], $row['style'], $row['extendedstyle'], $row['enabled'] === 'on', $row['refresh']);
+    }
+
+    /**
+     * @return array{id: int, sortorder: int, title: string, contentfile: string, style: string, extendedstyle: string, enabled: string, refresh: int}
+     */
+    private static function normalizeRow(mixed $row): array
+    {
+        $values = is_array($row) ? $row : [];
+        return [
+            'id' => is_scalar($values['id'] ?? null) ? (int) $values['id'] : 0,
+            'sortorder' => is_scalar($values['sortorder'] ?? null) ? (int) $values['sortorder'] : 0,
+            'title' => is_scalar($values['title'] ?? null) ? (string) $values['title'] : '',
+            'contentfile' => is_scalar($values['contentfile'] ?? null) ? (string) $values['contentfile'] : '',
+            'style' => is_scalar($values['style'] ?? null) ? (string) $values['style'] : '',
+            'extendedstyle' => is_scalar($values['extendedstyle'] ?? null) ? (string) $values['extendedstyle'] : '',
+            'enabled' => is_scalar($values['enabled'] ?? null) ? (string) $values['enabled'] : '',
+            'refresh' => is_scalar($values['refresh'] ?? null) ? (int) $values['refresh'] : 0,
+        ];
     }
 }

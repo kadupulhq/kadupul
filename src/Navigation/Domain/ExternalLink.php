@@ -33,6 +33,9 @@ final readonly class ExternalLink
     /**
      * Checks submitted form values against the installed content files and converts them to the stored column values.
      *
+     * @param array<string, mixed> $fields
+     * @param list<string> $files
+     * @return array{title: string, contentfile: string, style: string, extendedstyle: string, enabled: string, refresh: int}
      * @throws \InvalidArgumentException when a value is malformed, too long or not allowed
      */
     public static function validate(array $fields, array $files): array
@@ -52,7 +55,7 @@ final readonly class ExternalLink
             $content = $fields['fileurl'];
             if (strlen($content) > 255 || filter_var($content, FILTER_VALIDATE_URL) === false
                 || !in_array(strtolower((string) parse_url($content, PHP_URL_SCHEME)), ['http', 'https', 'ftp', 'ftps'], true)
-                || preg_match('/[\x00-\x20\x7f]/', $content)) {
+                || preg_match('/[\x00-\x20\x7f]/', $content) === 1) {
                 throw new \InvalidArgumentException('Invalid content URL.');
             }
         } elseif (!in_array($content, $files, true) || $content !== basename($content) || preg_match('/^[A-Za-z0-9_.-]+$/D', $content) !== 1) {
@@ -69,7 +72,12 @@ final readonly class ExternalLink
         return ['title' => $title, 'contentfile' => $content, 'style' => $fields['style'], 'extendedstyle' => $section,
             'enabled' => $fields['enabled'] ? 'on' : '', 'refresh' => $fields['refresh']];
     }
-    /** The link as form values; a content file that is no longer installed is shown as a web URL. */
+    /**
+     * The link as form values; a content file that is no longer installed is shown as a web URL.
+     *
+     * @param list<string> $files
+     * @return array{title: string, style: string, filename: string, fileurl: string, consolesection: string, consolenewsection: string, enabled: bool, refresh: int}
+     */
     public function fields(array $files): array
     {
         return ['title' => $this->title, 'style' => $this->style, 'filename' => in_array($this->contentfile, $files, true) ? $this->contentfile : '0',

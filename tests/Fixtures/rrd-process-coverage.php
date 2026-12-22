@@ -13,10 +13,11 @@ if (defined('RRD_TEST_PARENT_COVERAGE_STACK')) {
     require_once $coverageRoot . '/include/vendor/autoload.php';
     // Symfony's module suite uses the application's coverage stack. Child
     // reports are serialized into that parent process, so they
-    // must use the same class versions instead of tests/' PHPUnit 12 stack.
+    // must use the same installed library instead of the tests/ stack.
     $testVendorPath = $coverageRoot . '/include/vendor';
 } else {
-    require_once $coverageRoot . '/tests/vendor/autoload.php';
+    require_once $coverageRoot . '/tests/Helpers/NativeChildCoverageEvidence.php';
+    NativeChildCoverageEvidence::loadLibrary($coverageRoot);
     $testVendorPath = $coverageRoot . '/tests/vendor';
 }
 $testLoader = Composer\Autoload\ClassLoader::getRegisteredLoaders()[$testVendorPath] ?? null;
@@ -25,9 +26,7 @@ if (!$testLoader instanceof Composer\Autoload\ClassLoader) {
 }
 // Load the selected stack's RawCodeCoverageData class before application
 // bootstrap code changes Composer loader priority.
-if (!class_exists(SebastianBergmann\CodeCoverage\Data\RawCodeCoverageData::class)) {
-    class_exists(SebastianBergmann\CodeCoverage\RawCodeCoverageData::class);
-}
+class_exists(SebastianBergmann\CodeCoverage\Data\RawCodeCoverageData::class);
 $coveragePackageVersion = defined('RRD_TEST_PARENT_COVERAGE_STACK')
     ? RRD_TEST_PARENT_COVERAGE_STACK['version']
     : Composer\InstalledVersions::getVersion('phpunit/php-code-coverage');
@@ -71,7 +70,7 @@ if (defined('POLLER_RESULT_HELPERS_TEST_COVERAGE')) {
 }
 if (defined('POLLER_OUTPUT_TYPE_TEST_COVERAGE')) {
     foreach (['lib/utility.php', 'lib/database.php', 'lib/api_poller.php', 'lib/data_query.php', 'lib/xml.php',
-        'src/Inventory/Infrastructure/Legacy/PollerCacheBufferWrite.php', 'src/Inventory/Infrastructure/Legacy/QueuedCollectorPurge.php',
+        'src/Inventory/Infrastructure/Legacy/ConfirmedRows.php', 'src/Inventory/Infrastructure/Legacy/PollerCacheBufferWrite.php', 'src/Inventory/Infrastructure/Legacy/QueuedCollectorPurge.php',
         'src/Platform/Infrastructure/Legacy/NativeReferenceWriteTransactionRunner.php', 'src/Platform/Infrastructure/Legacy/LegacyReferenceWriteTransaction.php'] as $coverageFile) {
         $coverageFilter->includeFile($coverageRoot . '/' . $coverageFile);
     }
@@ -347,6 +346,9 @@ if (defined('LEGACY_RUNTIME_LIBRARY_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/aggregate.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/functions.php');
 }
+if (defined('RUNTIME_FLOOR_TEST_COVERAGE')) {
+    $coverageFilter->includeFile($coverageRoot . '/include/runtime.php');
+}
 if (defined('MIB_CACHE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/mib_cache.php');
 }
@@ -606,7 +608,7 @@ register_shutdown_function(function () use ($childCoverage, $childCoverageFile, 
     // close/drain is measured too, not just the main body of the child script.
     register_shutdown_function(function () use ($childCoverage, $childCoverageFile, $coveragePackageVersion, $testLoader, $copiedCliSources) {
         // Application bootstrap prepends its Composer loader. Restore the test
-        // loader as first choice before PHPUnit 12 lazily creates its analyser.
+        // loader as first choice before the library lazily creates its analyser.
         $testLoader->unregister();
         $testLoader->register(true);
         $childCoverage->stop();
@@ -631,32 +633,21 @@ register_shutdown_function(function () use ($childCoverage, $childCoverageFile, 
                     $childCoverage->getData(true)->renameFile(realpath($copy), realpath($source));
                 }
             }
-            // Preserve canonical measured paths and support both installed filter APIs.
-            if (method_exists($childCoverage->filter(), 'excludeFile')) {
-                foreach ($canonicalCliSources as $copy => $source) {
-                    $childCoverage->filter()->excludeFile($copy);
-                    $childCoverage->filter()->includeFile($source);
-                }
-            } else {
-                // The newer allowlist cannot remove a copy. Rebuild it with the
-                // canonical path so getData() cannot rediscover the old copy as
-                // uncovered after its measured lines have been renamed.
-                $canonicalFilter = new SebastianBergmann\CodeCoverage\Filter();
-                foreach ($childCoverage->filter()->files() as $file) {
-                    $canonicalFilter->includeFile($canonicalCliSources[$file] ?? $file);
-                }
-                $canonicalCoverage = new SebastianBergmann\CodeCoverage\CodeCoverage(
-                    (new SebastianBergmann\CodeCoverage\Driver\Selector())->forLineCoverage($canonicalFilter),
-                    $canonicalFilter
-                );
-                $canonicalCoverage->setData($childCoverage->getData(true));
-                $canonicalCoverage->setTests($childCoverage->getTests());
-                $childCoverage = $canonicalCoverage;
+            // The filter cannot remove a copy. Rebuild it with the canonical
+            // path so getData() cannot rediscover the old copy as uncovered
+            // after its measured lines have been renamed. No global temporary
+            // manifest or deferred source restoration is needed.
+            $canonicalFilter = new SebastianBergmann\CodeCoverage\Filter();
+            foreach ($childCoverage->filter()->files() as $file) {
+                $canonicalFilter->includeFile($canonicalCliSources[$file] ?? $file);
             }
-
-            // Both filter APIs now report only canonical paths. No global
-            // temporary manifest or deferred source restoration is needed.
-
+            $canonicalCoverage = new SebastianBergmann\CodeCoverage\CodeCoverage(
+                (new SebastianBergmann\CodeCoverage\Driver\Selector())->forLineCoverage($canonicalFilter),
+                $canonicalFilter
+            );
+            $canonicalCoverage->setData($childCoverage->getData(true));
+            $canonicalCoverage->setTests($childCoverage->getTests());
+            $childCoverage = $canonicalCoverage;
         }
         if (defined('RRD_TEST_ADDITIONAL_COVERAGE_COPIES')) {
             $mapping = array();
@@ -680,8 +671,8 @@ register_shutdown_function(function () use ($childCoverage, $childCoverageFile, 
                     $childCoverage->getData(true)->renameFile($copyPath, $sourcePath);
                 }
             }
-            // Both installed filter APIs preserve the complete filter. Only
-            // hash-verified native copies change their canonical filenames.
+            // The rebuilt filter keeps every file. Only hash-verified native
+            // copies change their canonical filenames.
             $canonicalFilter = new SebastianBergmann\CodeCoverage\Filter();
             foreach ($childCoverage->filter()->files() as $file) {
                 $canonicalFilter->includeFile($mapping[$file] ?? $file);

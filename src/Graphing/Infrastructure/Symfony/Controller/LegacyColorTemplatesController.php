@@ -125,7 +125,7 @@ final class LegacyColorTemplatesController
     private function id(mixed $raw, bool $allowZero, int $digits = 8): int
     {
         $pattern = '/\A' . ($allowZero ? '(?:0|' : '(?:') . '[1-9][0-9]{0,' . ($digits - 1) . '})\z/D';
-        if (!is_string($raw) || !preg_match($pattern, $raw)) {
+        if (!is_string($raw) || preg_match($pattern, $raw) !== 1) {
             throw new \InvalidArgumentException('Invalid color template request.');
         }
         return (int) $raw;

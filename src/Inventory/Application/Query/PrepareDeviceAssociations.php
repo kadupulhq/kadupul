@@ -23,7 +23,7 @@ final readonly class PrepareDeviceAssociations
      * Returns the associations and what can be added.
      *
      * @param string $kind Either "graph" or "query".
-     * @return array The default reindex method (0 unless the device supports data query reindexing), the associations (null when the device does not exist or is not visible), and the available targets (empty when the device is null).
+     * @return array{default_reindex: int, device: ?\Kadupul\Inventory\Domain\DeviceAssociations, available: array<int, string>} The default reindex method (0 unless the device supports data query reindexing), the associations (null when the device does not exist or is not visible), and the available targets (empty when the device is null).
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices.
      */
     public function __invoke(int $id, string $kind): array

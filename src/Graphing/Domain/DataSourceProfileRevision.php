@@ -20,9 +20,9 @@ final class DataSourceProfileRevision
     public static function of(array $parent, array $functions, array $archives): string
     {
         return hash('sha256', json_encode([
-            (int) $parent['id'], (string) $parent['hash'], (string) $parent['name'], (int) $parent['step'], (int) $parent['heartbeat'],
+            StoredScalar::int($parent['id'] ?? 0), StoredScalar::string($parent['hash'] ?? ''), StoredScalar::string($parent['name'] ?? ''), StoredScalar::int($parent['step'] ?? 0), StoredScalar::int($parent['heartbeat'] ?? 0),
             // The column is a double; compare the value, not the driver's text.
-            (float) $parent['x_files_factor'], (string) ($parent['default'] ?? ''),
+            StoredScalar::float($parent['x_files_factor'] ?? 0.0), StoredScalar::string($parent['default'] ?? ''),
             $functions,
             array_map(static fn(DataSourceProfileRra $archive): string => $archive->revision, $archives),
         ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION));

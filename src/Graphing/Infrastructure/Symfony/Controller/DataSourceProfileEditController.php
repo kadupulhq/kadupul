@@ -74,18 +74,18 @@ final class DataSourceProfileEditController
     {
         $query = $request->query->all();
         $form = $forms->create(DataSourceProfileType::class, [
-            'name' => $profile?->name ?? $translator->trans('New Profile', [], 'data_source_profile'),
+            'name' => $profile === null ? $translator->trans('New Profile', [], 'data_source_profile') : $profile->name,
             'step' => $defaults['step'],
             'heartbeat' => $defaults['heartbeat'],
             'x_files_factor' => $profile === null ? '0.5' : self::factor($profile->xFilesFactor),
-            'consolidation_function_id' => $profile?->consolidationFunctions ?? [],
-            'default' => $profile?->isDefault ?? false,
-            'revision' => $profile?->revision ?? '',
+            'consolidation_function_id' => $profile === null ? [] : $profile->consolidationFunctions,
+            'default' => $profile !== null && $profile->isDefault,
+            'revision' => $profile === null ? '' : $profile->revision,
         ], [
             'action' => $profile === null ? $urls->generate('data_source_profile_create') : $urls->generate('data_source_profile_edit', ['id' => $profile->id]),
             'csrf_token_id' => $profile === null ? 'data_source_profile_create' : 'data_source_profile_edit',
-            'read_only' => $profile?->isReadOnly() ?? false,
-            'is_default' => $profile?->isDefault ?? false,
+            'read_only' => $profile !== null && $profile->isReadOnly(),
+            'is_default' => $profile !== null && $profile->isDefault,
             'step_choices' => $text->choices(DataSourceProfile::SAMPLING_INTERVALS, $profile?->step, $text->interval(...)),
             'heartbeat_choices' => $text->choices(DataSourceProfile::HEARTBEATS, $profile?->heartbeat, $text->heartbeat(...)),
         ]);
@@ -96,23 +96,25 @@ final class DataSourceProfileEditController
                 $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], 'data_source_profile')));
             }
             // The choice field folds repeated values into one; the legacy save refused them.
-            $functions = $request->request->all()[$form->getName()]['consolidation_function_id'] ?? [];
+            $formPayload = $request->request->all()[$form->getName()] ?? null;
+            $functions = is_array($formPayload) ? ($formPayload['consolidation_function_id'] ?? []) : [];
             if (is_array($functions) && count($functions) !== count(array_unique($functions, SORT_REGULAR))) {
                 $form->get('consolidation_function_id')->addError(new FormError($translator->trans('Choose valid consolidation functions.', [], 'data_source_profile')));
             }
             if ($form->isValid()) {
                 $data = $form->getData();
+                $rawFunctions = is_array($data['consolidation_function_id'] ?? null) ? $data['consolidation_function_id'] : [];
                 try {
                     $saved = $store->save(
                         $actorId,
                         $profile?->id,
-                        (string) $data['name'],
-                        is_int($data['step']) ? $data['step'] : null,
-                        is_int($data['heartbeat']) ? $data['heartbeat'] : null,
-                        is_string($data['x_files_factor']) ? $data['x_files_factor'] : null,
-                        array_values(array_filter((array) $data['consolidation_function_id'], 'is_int')),
-                        $data['default'] === true,
-                        $profile === null ? null : (string) $data['revision'],
+                        is_string($data['name'] ?? null) ? $data['name'] : '',
+                        is_int($data['step'] ?? null) ? $data['step'] : null,
+                        is_int($data['heartbeat'] ?? null) ? $data['heartbeat'] : null,
+                        is_string($data['x_files_factor'] ?? null) ? $data['x_files_factor'] : null,
+                        array_values(array_filter($rawFunctions, 'is_int')),
+                        ($data['default'] ?? false) === true,
+                        $profile === null ? null : (is_string($data['revision'] ?? null) ? $data['revision'] : ''),
                     );
                     return new RedirectResponse($urls->generate('data_source_profile_edit', ['id' => $saved['id'], 'saved' => 1] + ($saved['retune'] ? ['retune' => 1] : [])), 303, self::HEADERS);
                 } catch (DataSourceProfileAccessDenied $error) {
@@ -131,7 +133,7 @@ final class DataSourceProfileEditController
             'form' => $form->createView(),
             'saved' => ($query['saved'] ?? null) === '1',
             'retune' => ($query['retune'] ?? null) === '1',
-            'rows' => array_sum(array_map(static fn($archive): int => $archive->rows, $profile?->archives ?? [])),
+            'rows' => array_sum(array_map(static fn($archive): int => $archive->rows, $profile === null ? [] : $profile->archives)),
         ]), $status, self::HEADERS);
     }
 

@@ -20,7 +20,7 @@ final class NativeSessionCoverageRegistration
         'tests/Fixtures/session-data-native.php', 'tests/Fixtures/session-store-native.php', 'tests/Fixtures/session-store-fault-native.php',
         'tests/Fixtures/session-store-budget-native.php', 'tests/Fixtures/session-store-metadata-lock-native.php', 'tests/Fixtures/session-engine-native.php', 'tests/Fixtures/session-engine-endpoint.php'];
 
-    /** @param array<string,array<int,list<string>|null>> $lines */
+    /** @param array<string,array<int,array<int,int>|null>> $lines */
     public static function requireMeasured(array $lines, string $root): void
     {
         foreach (self::MEASURED as $source) {

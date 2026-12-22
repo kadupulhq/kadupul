@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -15,19 +17,28 @@ final readonly class DeviceRemovalDependencyReceipt
 {
     /**
      * Holds the captured ids and rows; use capture() to build one.
+     *
+     * @param list<array{string, string, list<int>}> $checks
+     * @param list<int> $rrds
+     * @param list<int> $graphs
+     * @param list<int> $templates
+     * @param list<array{string, string, string, list<int>, list<string>, list<array<string, int>>}> $scopeRows
+     * @param list<array{data_template_data_id: int, data_input_field_id: int}> $inputFields
      */
     private function __construct(private array $checks, private array $rrds, private array $graphs, private array $templates, private array $scopeRows, private array $inputFields) {}
 
     /**
      * Locks and records the dependent rows of the reviewed graphs and data sources, so the removal can later prove it deleted exactly those.
      *
-     * @param array $graphs Reviewed graph ids.
-     * @param array $data Reviewed data source ids.
+     * @param array<int|string, int> $graphs Reviewed graph ids.
+     * @param array<int|string, int> $data Reviewed data source ids.
      * @throws \LogicException When no transaction is active.
      * @throws RuntimeException When a dependent cannot be read.
      */
     public static function capture(PDO $db, array $graphs, array $data): self
     {
+        $graphs = array_values(array_map(intval(...), $graphs));
+        $data = array_values(array_map(intval(...), $data));
         $checks = [];
         $scopeRows = [];
         $templates = $rrds = [];
@@ -62,7 +73,7 @@ final readonly class DeviceRemovalDependencyReceipt
     {
         foreach ($this->scopeRows as [$table, $parentColumn, $ownerTable, $ownerIds, $identityColumns, $capturedRows]) {
             $existingOwners = self::read($db, $ownerTable, 'id', 'id', $ownerIds);
-            $expectedRows = array_values(array_filter($capturedRows, static fn(array $row): bool => in_array($row[$parentColumn], $existingOwners, true)));
+            $expectedRows = array_values(array_filter($capturedRows, static fn(array $row): bool => in_array($row[$parentColumn] ?? -1, $existingOwners, true)));
             if (self::readRows($db, $table, $identityColumns, $parentColumn, $ownerIds) !== $expectedRows) {
                 throw new RuntimeException('Reviewed dependent scope changed');
             }
@@ -93,7 +104,7 @@ final readonly class DeviceRemovalDependencyReceipt
         }
         foreach ($this->inputFields as $field) {
             $query = $db->prepare('SELECT COUNT(*) FROM data_input_data WHERE data_template_data_id = ? AND data_input_field_id = ? FOR UPDATE');
-            if (!$query || !$query->execute([$field['data_template_data_id'], $field['data_input_field_id']]) || (int) $query->fetchColumn() !== 0) {
+            if ($query === false || !$query->execute([$field['data_template_data_id'], $field['data_input_field_id']]) || (int) $query->fetchColumn() !== 0) {
                 throw new RuntimeException('Reviewed primary dependent remains');
             }
         }
@@ -102,8 +113,8 @@ final readonly class DeviceRemovalDependencyReceipt
     /**
      * Locks rows matching the given parent ids and returns one column as integers.
      *
-     * @param array $ids Parent ids; empty returns nothing.
-     * @return array List of int.
+     * @param list<int> $ids Parent ids; empty returns nothing.
+     * @return list<int>
      * @throws \LogicException When no transaction is active.
      * @throws RuntimeException When the rows cannot be read.
      */
@@ -116,21 +127,25 @@ final readonly class DeviceRemovalDependencyReceipt
             return [];
         }
         $query = $db->prepare("SELECT $select FROM $table WHERE $column IN (" . implode(',', array_fill(0, count($ids), '?')) . ') FOR UPDATE');
-        if (!$query || !$query->execute($ids)) {
+        if ($query === false || !$query->execute($ids)) {
             throw new RuntimeException('Dependency receipt unavailable');
         }
         $rows = $query->fetchAll(PDO::FETCH_COLUMN);
         if ($query->errorCode() !== '00000') {
             throw new RuntimeException('Dependency receipt unavailable');
         }
-        return array_map('intval', $rows);
+        $values = [];
+        foreach ($rows as $value) {
+            $values[] = is_scalar($value) ? (int) $value : 0;
+        }
+        return $values;
     }
 
     /**
      * Locks and returns the data input values of the given data templates as pairs of data template and input field ids.
      *
-     * @param array $templateIds List of int.
-     * @return array The pairs, each an array with "data_template_data_id" and "data_input_field_id".
+     * @param list<int> $templateIds List of int.
+     * @return list<array{data_template_data_id: int, data_input_field_id: int}> The pairs, each an array with "data_template_data_id" and "data_input_field_id".
      * @throws \LogicException When no transaction is active.
      * @throws RuntimeException When the rows cannot be read.
      */
@@ -144,13 +159,16 @@ final readonly class DeviceRemovalDependencyReceipt
         }
         $lock = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite' ? '' : ' FOR UPDATE';
         $query = $db->prepare('SELECT data_template_data_id, data_input_field_id FROM data_input_data WHERE data_template_data_id IN (' . implode(',', array_fill(0, count($templateIds), '?')) . ') ORDER BY data_template_data_id, data_input_field_id' . $lock);
-        if (!$query || !$query->execute($templateIds)) {
+        if ($query === false || !$query->execute($templateIds)) {
             throw new RuntimeException('Dependency receipt unavailable');
         }
-        $rows = array_map(static fn(array $row): array => [
-            'data_template_data_id' => (int) $row['data_template_data_id'],
-            'data_input_field_id' => (int) $row['data_input_field_id'],
-        ], $query->fetchAll(PDO::FETCH_ASSOC));
+        $rows = [];
+        foreach (ConfirmedRows::confirm($query->fetchAll(PDO::FETCH_ASSOC), 'Dependency receipt unavailable') as $row) {
+            $rows[] = [
+                'data_template_data_id' => is_scalar($row['data_template_data_id'] ?? null) ? (int) $row['data_template_data_id'] : 0,
+                'data_input_field_id' => is_scalar($row['data_input_field_id'] ?? null) ? (int) $row['data_input_field_id'] : 0,
+            ];
+        }
         if ($query->errorCode() !== '00000') {
             throw new RuntimeException('Dependency receipt unavailable');
         }
@@ -160,9 +178,9 @@ final readonly class DeviceRemovalDependencyReceipt
     /**
      * Locks and returns the identity columns of the rows under the given parents, as integers, ordered by parent and id.
      *
-     * @param array $columns Columns to select.
-     * @param array $parentIds List of int.
-     * @return array The rows, each an array of integers keyed by column name.
+     * @param list<string> $columns Columns to select.
+     * @param list<int> $parentIds List of int.
+     * @return list<array<string, int>> The rows, each an array of integers keyed by column name.
      * @throws \LogicException When no transaction is active.
      * @throws RuntimeException When the rows cannot be read.
      */
@@ -177,10 +195,17 @@ final readonly class DeviceRemovalDependencyReceipt
         $select = implode(', ', $columns);
         $lock = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite' ? '' : ' FOR UPDATE';
         $query = $db->prepare("SELECT $select FROM $table WHERE $parentColumn IN (" . implode(',', array_fill(0, count($parentIds), '?')) . ") ORDER BY $parentColumn, id$lock");
-        if (!$query || !$query->execute($parentIds)) {
+        if ($query === false || !$query->execute($parentIds)) {
             throw new RuntimeException('Dependency receipt unavailable');
         }
-        $rows = array_map(static fn(array $row): array => array_map('intval', $row), $query->fetchAll(PDO::FETCH_ASSOC));
+        $rows = [];
+        foreach (ConfirmedRows::confirm($query->fetchAll(PDO::FETCH_ASSOC), 'Dependency receipt unavailable') as $row) {
+            $normalized = [];
+            foreach ($row as $column => $value) {
+                $normalized[$column] = is_scalar($value) ? (int) $value : 0;
+            }
+            $rows[] = $normalized;
+        }
         if ($query->errorCode() !== '00000') {
             throw new RuntimeException('Dependency receipt unavailable');
         }

@@ -1,0 +1,526 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/**
+ * Symbol discovery only: PHPStan scans this file without executing it.
+ * Legacy procedural libraries under include/ and lib/ own the runtime
+ * implementations loaded inside isolated legacy workers.
+ */
+const CHECKED = 'on';
+const COPYRIGHT_YEARS_SHORT = '(c) 2004-2026 - The Cacti Group';
+const FILTER_VALIDATE_IS_REGEX = 99999;
+const GRAPH_ITEM_TYPE_LINE1 = 4;
+const GRAPH_ITEM_TYPE_LINE2 = 5;
+const GRAPH_ITEM_TYPE_LINE3 = 6;
+const GRAPH_ITEM_TYPE_AREA = 7;
+const GRAPH_ITEM_TYPE_STACK = 8;
+const GRAPH_ITEM_TYPE_GPRINT = 9;
+const GRAPH_ITEM_TYPE_GPRINT_LAST = 11;
+const GRAPH_ITEM_TYPE_GPRINT_MAX = 12;
+const GRAPH_ITEM_TYPE_GPRINT_MIN = 13;
+const GRAPH_ITEM_TYPE_GPRINT_AVERAGE = 14;
+const GRAPH_ITEM_TYPE_LINESTACK = 20;
+const GRAPH_ITEM_TYPE_TIC = 30;
+const OPER_MODE_NATIVE = 0;
+const OPER_MODE_RESKIN = 1;
+const POLLER_COMMAND_PURGE = 3;
+const RRD_NL = " \\\n";
+const TREE_ITEM_TYPE_HOST = 3;
+
+class CactiSecureHeaders
+{
+    public static function getNonce(): string
+    {
+        throw new LogicException('Static analysis symbols must not be executed.');
+    }
+
+    public static function getNonceAttribute(): string
+    {
+        throw new LogicException('Static analysis symbols must not be executed.');
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function contentSecurityPolicies(): array
+    {
+        throw new LogicException('Static analysis symbols must not be executed.');
+    }
+}
+
+function __(string $text, mixed ...$args): string
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function __esc(string $text, mixed ...$args): string
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function admin_email(mixed $subject, mixed $message): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_device_disable_devices(mixed $device_ids): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_device_dq_add(mixed $device_id, mixed $data_query_id, mixed $reindex_method): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_device_dq_change(mixed $device_id, mixed $data_query_id, mixed $reindex_method): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_device_dq_remove(mixed $device_id, mixed $data_query_id): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_device_ping_device(mixed $device_id, mixed $from_remote = false): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_device_purge_from_remote(
+    mixed $device_ids,
+    mixed $poller_id = 0,
+    mixed $reviewed_associations = null,
+    mixed $reviewed_connection = null,
+    mixed $queue_purge = true,
+): mixed {
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_device_replicate_out(mixed $device_id, mixed $poller_id = 1): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_device_update_host_template(mixed $device_id, mixed $device_template_id, ?callable $reindex = null): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_plugin_hook(mixed $name, mixed ...$args): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_plugin_hook_function(mixed $name, mixed $parm = null): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_plugin_is_enabled(mixed $plugin): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function api_tree_item_save(
+    mixed $id,
+    mixed $tree_id,
+    mixed $type,
+    mixed $parent_tree_item_id,
+    mixed $title,
+    mixed $local_graph_id,
+    mixed $host_id,
+    mixed $site_id,
+    mixed $host_grouping_type,
+    mixed $sort_children_type,
+    mixed $propagate_changes,
+): int|string|false {
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function auth_cookie_generation_valid(string $token, string $generation): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function automation_hook_graph_template(mixed $host_id, mixed $graph_template_id): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function automation_update_device(mixed $host_id): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function cacti_documentation_url(string $page): string
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+/**
+ * @param array<array-key, mixed> $allowlist
+ */
+function cacti_http(
+    mixed $url,
+    mixed $timeout = 10,
+    array $allowlist = [],
+    mixed &$status = 0,
+    mixed $connect_address = '',
+): string|false {
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function cacti_log(mixed $string, mixed $output = false, mixed $environ = 'CMDPHP', mixed $level = ''): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function cacti_path_is_within(mixed $candidate, mixed $base): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function cacti_session_close(): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function cacti_sizeof(mixed $array): int
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function cacti_time_zone_set(mixed $gmt_offset): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function cacti_version_compare(mixed $version1, mixed $version2, mixed $operator = '>'): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function clear_auth_cookie(mixed $db = false, mixed $expire = null, mixed $remembered = null): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function clog_get_logfiles(): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function clog_get_regex_array(): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+/** @param array<mixed> $matches */
+function clog_regex_parser(array $matches): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function clog_purge_logfile(): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function clog_validate_filename(mixed &$file, mixed &$filepath, mixed &$filename, mixed $filecheck = false): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function db_affected_rows(mixed $db_conn = false): int|false|null
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function db_execute_prepared(
+    mixed $sql,
+    mixed $params = [],
+    mixed $log = true,
+    mixed $db_conn = false,
+    mixed $execute_name = 'Exec',
+    mixed $default_value = true,
+    mixed $return_func = 'no_return_function',
+    mixed $return_params = [],
+): mixed {
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function db_fetch_assoc(mixed $sql, mixed $log = true, mixed $db_conn = false): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function db_fetch_assoc_prepared(mixed $sql, mixed $params = [], mixed $log = true, mixed $db_conn = false): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function db_fetch_cell(mixed $sql, mixed $col_name = '', mixed $log = true, mixed $db_conn = false): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function db_fetch_cell_prepared(
+    mixed $sql,
+    mixed $params = [],
+    mixed $col_name = '',
+    mixed $log = true,
+    mixed $db_conn = false,
+): mixed {
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function db_fetch_row_prepared(mixed $sql, mixed $params = [], mixed $log = true, mixed $db_conn = false): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function debounce_claim_notification(mixed $id, mixed $frequency = 7200): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function debug_log_clear(mixed $type = ''): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function debug_log_return(mixed $type): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function draw_login_status(mixed $using_guest_account = false): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function draw_menu(mixed $user_menu = ''): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function draw_navigation_text(mixed $type = 'url'): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function generate_graph_best_cf(
+    mixed $local_data_id,
+    mixed $requested_cf,
+    mixed $ds_step = 60,
+    mixed $rrdtool_pipe = false,
+): mixed {
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function get_cacti_version(): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function get_filter_request_var(mixed $name, mixed $filter = FILTER_VALIDATE_INT, mixed $options = []): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function get_rrdtool_version(mixed $force = false): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function get_uptime(mixed $host): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function get_url_type(): string
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function get_username(mixed $user_id): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function html_common_header(mixed $title, mixed $selectedTheme = '', mixed $printTitle = true): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function html_end_box(mixed $trailing_br = true, mixed $div = false): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+/**
+ * @return ($string is null ? null : string)
+ */
+function html_escape(mixed $string): ?string
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function html_escape_request_var(mixed $string): string
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function html_graph_tabs_right(): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function html_show_tabs_left(): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function html_start_box(
+    mixed $title,
+    mixed $width,
+    mixed $div,
+    mixed $cell_padding,
+    mixed $align,
+    mixed $add_text,
+    mixed $add_label = false,
+): void {
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function input_validate_input_number(mixed $value): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function is_error_message(): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function is_page_ajax(): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function is_realm_allowed(mixed $realm, mixed $check_user = false): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function kill_session_var(mixed $var_name): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function load_current_session_value(mixed $request_var_name, mixed $session_var_name, mixed $default_value): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function push_out_host(mixed $host_id, mixed $local_data_id = 0, mixed $data_template_id = 0): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function raise_message(mixed $message_id, mixed $message = '', mixed $message_level = 0): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function regex_usable_error(mixed $regex, mixed $open = null, mixed $close = ''): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function replicate_table_to_poller(mixed $conn, mixed &$data, mixed $table, mixed $exclude = false): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function rrd_substituted_text_placeholder(mixed &$quoted_text, mixed $option, mixed $text, mixed $graph): string
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function rrdtool_function_format_graph_date(mixed &$graph_data_array, ?DateTimeImmutable $now = null): string
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function rrdtool_function_theme_font_options(mixed &$graph_data_array): string
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function rrdtool_pipe_quote(mixed $argument): string
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function rrdtool_pipe_quote_substituted(mixed $text, mixed $graph): string
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function run_data_query(mixed $host_id, mixed $snmp_query_id, mixed $automation = false, mixed $force = false): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function send_mail(
+    mixed $to,
+    mixed $from,
+    mixed $subject,
+    mixed $body,
+    mixed $attachments = '',
+    mixed $headers = '',
+    mixed $html = false,
+): string {
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function set_config_option(mixed $config_name, mixed $value, mixed $remote = false): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function sql_save(
+    mixed $array_items,
+    mixed $table_name,
+    mixed $key_cols = 'id',
+    mixed $autoinc = true,
+    mixed $db_conn = false,
+): mixed {
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function tail_file(
+    mixed $file_name,
+    mixed $number_of_lines,
+    mixed $message_type = -1,
+    mixed $filter = '',
+    mixed &$page_nr = 1,
+    mixed &$total_rows = 0,
+    mixed $matches = true,
+): mixed {
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function validate_store_request_vars(mixed $filters, mixed $sess_prefix = ''): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}

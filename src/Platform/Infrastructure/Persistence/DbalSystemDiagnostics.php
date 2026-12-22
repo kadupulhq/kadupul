@@ -90,9 +90,9 @@ final readonly class DbalSystemDiagnostics implements SystemDiagnostics
         }
         $rows = [
             ['Kadupul Version', $this->version->release()->version], ['Operating System', PHP_OS_FAMILY],
-            ['PHP Version', PHP_VERSION], ['PHP SAPI', PHP_SAPI], ['Devices', $counts[0]],
-            ['Graphs', $counts[1]], ['Data Sources', $counts[2]], ['Poller Items', $counts[3]],
-            ['Database Version', $counts[4]],
+            ['PHP Version', PHP_VERSION], ['PHP SAPI', PHP_SAPI], ['Devices', self::cell($counts[0] ?? null)],
+            ['Graphs', self::cell($counts[1] ?? null)], ['Data Sources', self::cell($counts[2] ?? null)], ['Poller Items', self::cell($counts[3] ?? null)],
+            ['Database Version', self::cell($counts[4] ?? null)],
         ];
         array_push($rows, ...$this->settings(self::SUMMARY_SETTINGS));
         return $this->page(['Name', 'Value'], $rows, $filters);
@@ -104,7 +104,8 @@ final readonly class DbalSystemDiagnostics implements SystemDiagnostics
             AVG_ROW_LENGTH, DATA_LENGTH, INDEX_LENGTH, TABLE_COLLATION, ROW_FORMAT, TABLE_COMMENT
             FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME LIKE ?
             ORDER BY TABLE_NAME LIMIT ' . ($filters->rows + 1) . ' OFFSET ' . $filters->offset(), ['%' . $filters->query['filter'] . '%']);
-        return new DiagnosticPage(['Table', 'Engine', 'Estimated Rows', 'Average Row Length', 'Data Length', 'Index Length', 'Collation', 'Row Format', 'Comment'], array_slice($rows, 0, $filters->rows), count($rows) > $filters->rows);
+        $sliced = array_map(static fn(array $row): array => array_map(self::cell(...), $row), array_slice($rows, 0, $filters->rows));
+        return new DiagnosticPage(['Table', 'Engine', 'Estimated Rows', 'Average Row Length', 'Data Length', 'Index Length', 'Collation', 'Row Format', 'Comment'], $sliced, count($rows) > $filters->rows);
     }
 
     private function variables(DiagnosticFilters $filters, bool $status): DiagnosticPage
@@ -113,8 +114,10 @@ final readonly class DbalSystemDiagnostics implements SystemDiagnostics
         // the approved names, or numeric status counters, into the view model.
         $values = $this->database->fetchAllNumeric($status ? 'SHOW GLOBAL STATUS' : 'SHOW GLOBAL VARIABLES');
         $rows = [];
-        foreach ($values as [$name, $value]) {
-            if (($status && preg_match('/\A[0-9]+(?:\.[0-9]+)?\z/D', (string) $value))
+        foreach ($values as $entry) {
+            $name = is_scalar($entry[0] ?? null) ? (string) $entry[0] : '';
+            $value = is_scalar($entry[1] ?? null) ? (string) $entry[1] : '';
+            if (($status && preg_match('/\A[0-9]+(?:\.[0-9]+)?\z/D', $value) === 1)
                 || (!$status && in_array(strtolower($name), self::DATABASE_SETTINGS, true))) {
                 $rows[] = [$name, $value];
             }
@@ -132,7 +135,8 @@ final readonly class DbalSystemDiagnostics implements SystemDiagnostics
         $extensions = get_loaded_extensions();
         sort($extensions, SORT_NATURAL | SORT_FLAG_CASE);
         foreach ($extensions as $extension) {
-            $rows[] = [$extension, phpversion($extension) ?: 'Installed'];
+            $version = phpversion($extension);
+            $rows[] = [$extension, $version !== false && $version !== '' ? $version : 'Installed'];
         }
         return $this->page(['Name', 'Value'], $rows, $filters);
     }
@@ -151,7 +155,8 @@ final readonly class DbalSystemDiagnostics implements SystemDiagnostics
         } finally {
             fclose($handle);
         }
-        $rows = array_map(static fn(string $line): array => [$line], preg_split('/\r?\n/', $text));
+        $lines = preg_split('/\r?\n/', $text);
+        $rows = array_map(static fn(string $line): array => [$line], $lines === false ? [] : $lines);
         return $this->page(['ChangeLog'], $rows, $filters);
     }
 
@@ -168,11 +173,11 @@ final readonly class DbalSystemDiagnostics implements SystemDiagnostics
             throw new \RuntimeException('Missing Boost storage statistics.');
         }
         [$pending, $archive, $bytes] = $storage;
-        $rows[] = ['Estimated Pending Records', $pending];
-        $rows[] = ['Estimated Archived Records', $archive];
-        $rows[] = ['Allocated Storage Bytes', $bytes];
-        $rows[] = ['Running Boost Processes', $this->database->fetchOne("SELECT COUNT(*) FROM processes WHERE tasktype = 'boost' AND taskname = 'child'")];
-        $rows[] = ['Pending Data Sources', $this->database->fetchOne('SELECT COUNT(*) FROM poller_output_boost_local_data_ids')];
+        $rows[] = ['Estimated Pending Records', self::cell($pending)];
+        $rows[] = ['Estimated Archived Records', self::cell($archive)];
+        $rows[] = ['Allocated Storage Bytes', self::cell($bytes)];
+        $rows[] = ['Running Boost Processes', self::cell($this->database->fetchOne("SELECT COUNT(*) FROM processes WHERE tasktype = 'boost' AND taskname = 'child'"))];
+        $rows[] = ['Pending Data Sources', self::cell($this->database->fetchOne('SELECT COUNT(*) FROM poller_output_boost_local_data_ids'))];
         return $this->page(['Name', 'Value'], $rows, $filters);
     }
 
@@ -186,18 +191,37 @@ final readonly class DbalSystemDiagnostics implements SystemDiagnostics
         return new DiagnosticPage($columns, array_slice($rows, 0, $filters->rows), count($rows) > $filters->rows);
     }
 
-    /** @param list<string> $names @return list<list<string>> */
+    /**
+     * @param list<string> $names
+     * @return list<list<int|string|null>>
+     */
     private function settings(array $names): array
     {
-        return $this->database->fetchAllNumeric('SELECT name, value FROM settings WHERE name IN (' . implode(',', array_fill(0, count($names), '?')) . ') ORDER BY name', $names);
+        return array_map(
+            static fn(array $row): array => array_map(self::cell(...), $row),
+            $this->database->fetchAllNumeric('SELECT name, value FROM settings WHERE name IN (' . implode(',', array_fill(0, count($names), '?')) . ') ORDER BY name', $names),
+        );
     }
 
+    /**
+     * @param list<string> $columns
+     * @param list<list<int|string|null>> $rows
+     */
     private function page(array $columns, array $rows, DiagnosticFilters $filters): DiagnosticPage
     {
         if ($filters->query['filter'] !== '') {
             $search = $filters->query['filter'];
-            $rows = array_values(array_filter($rows, static fn(array $row): bool => array_any($row, static fn(mixed $value): bool => mb_stripos((string) $value, $search) !== false)));
+            $rows = array_values(array_filter($rows, static fn(array $row): bool => array_any($row, static fn(int|string|null $value): bool => mb_stripos((string) $value, $search) !== false)));
         }
         return new DiagnosticPage($columns, array_slice($rows, $filters->offset(), $filters->rows), count($rows) > $filters->offset() + $filters->rows);
+    }
+
+    private static function cell(mixed $value): int|string|null
+    {
+        if ($value === null || is_int($value)) {
+            return $value;
+        }
+
+        return is_scalar($value) ? (string) $value : null;
     }
 }

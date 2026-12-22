@@ -37,7 +37,8 @@ final readonly class VersionConstraint
             throw new InvalidVersionConstraint('A version constraint must not be empty.');
         }
         $alternatives = [];
-        foreach (preg_split('/\s*\|\|?\s*/', $trimmed) ?: [] as $group) {
+        $groups = preg_split('/\s*\|\|?\s*/', $trimmed);
+        foreach ($groups === false ? [] : $groups as $group) {
             $alternatives[] = self::group($group, $text);
         }
 
@@ -86,7 +87,8 @@ final readonly class VersionConstraint
         }
         $conditions = [];
         $joined = preg_replace('/(' . self::OPERATORS . ')\s+/', '$1', $group) ?? $group;
-        foreach (preg_split('/[\s,]+/', trim($joined)) ?: [] as $term) {
+        $terms = preg_split('/[\s,]+/', trim($joined));
+        foreach ($terms === false ? [] : $terms as $term) {
             array_push($conditions, ...self::term($term, $text));
         }
 
@@ -103,7 +105,7 @@ final readonly class VersionConstraint
         $operator = $m[1] ?? '';
         $operand = $m[2] ?? '';
         if (preg_match('/^v?(\d+)(?:\.(\d+))?\.[*xX]$/D', $operand, $w) === 1 && in_array($operator, ['', '=', '=='], true)) {
-            $given = isset($w[2]) && $w[2] !== '' ? 2 : 1;
+            $given = isset($w[2]) ? 2 : 1;
             $low = [(int) $w[1], $given === 2 ? (int) $w[2] : 0, 0, 0, 0, 0];
 
             return [['>=', $low], ['<', self::bump($low, $given - 1)]];
@@ -163,7 +165,7 @@ final readonly class VersionConstraint
         }
         $next[$position] = $version[$position] + 1;
 
-        return $next;
+        return array_values($next);
     }
 
     /** Applies a comparison operator to the result of a three-way comparison. */

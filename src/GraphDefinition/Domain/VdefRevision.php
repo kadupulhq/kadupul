@@ -18,7 +18,7 @@ final class VdefRevision
         return hash('sha256', json_encode([
             $name,
             array_map(static fn(array $item): array => [
-                (int) $item['id'], (int) $item['sequence'], (int) $item['type'], (string) $item['value'],
+                $item['id'], $item['sequence'], $item['type'], $item['value'],
             ], $items),
         ], JSON_THROW_ON_ERROR));
     }

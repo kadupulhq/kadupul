@@ -179,6 +179,9 @@ final class ColorTemplateRoutesTest extends TestCase
         foreach ([['moveUp' => '10'], ['moveDown' => '11'], ['items' => '{"0":10,"1":11}'], ['moveUp' => '11', 'moveDown' => '10']] as $invalid) {
             self::assertSame(400, $this->kernel->handle($request($invalid + $order))->getStatusCode(), json_encode($invalid));
         }
+        foreach (['["10",11]', '[0,11]', '[10,null]'] as $items) {
+            self::assertSame(400, $this->kernel->handle($request(['items' => $items] + $order))->getStatusCode(), $items);
+        }
         self::assertCount(1, $calls);
     }
 

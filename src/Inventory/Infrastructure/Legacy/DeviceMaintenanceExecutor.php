@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -31,20 +33,22 @@ final class DeviceMaintenanceExecutor
      * Supports toggling selective device debug, connectivity checks, refreshing the poller cache (verified against the collector), and reloading or diagnosing data queries.
      *
      * @param ?PDO $remote The collector's connection, or null when the device is on the primary.
-     * @param array $host The device's row, including SNMP credentials to redact from output.
+     * @param array<string, mixed> $host The device's row, including SNMP credentials to redact from output.
      * @throws \RuntimeException When a remote step or a confirmation fails.
      */
     public function execute(PDO $primary, ?PDO $remote, DeviceMaintenanceState $state, DeviceMaintenanceRequest $request, #[\SensitiveParameter] array $host): DeviceMaintenanceResult
     {
         $id = $state->device->id;
+        /** @var array<string, mixed> $remoteHost */
         $remoteHost = [];
         if ($remote !== null && in_array($request->operation, ['query-diagnostics', 'connectivity'], true)) {
             $query = $remote->prepare("SELECT snmp_community, snmp_username, snmp_password, snmp_priv_passphrase FROM host WHERE id = ? AND poller_id = ? AND deleted = ''");
             $query->execute([$id, $state->device->pollerId]);
-            $remoteHost = $query->fetch(PDO::FETCH_ASSOC);
-            if (!$remoteHost) {
+            $fetched = $query->fetch(PDO::FETCH_ASSOC);
+            if (!is_array($fetched) || $fetched === []) {
                 throw new \RuntimeException('Remote diagnostics credentials unavailable');
             }
+            $remoteHost = $fetched;
         }
         $clean = static fn(string $text): string => DeviceDiagnosticText::clean($text, $host, $remoteHost);
         if (in_array($request->operation, ['enable-debug', 'disable-debug'], true)) {
@@ -74,9 +78,17 @@ final class DeviceMaintenanceExecutor
                 $read = static function (PDO $db) use ($id): array {
                     $query = $db->prepare('SELECT local_data_id, poller_id, action, hostname, snmp_version, snmp_community, snmp_port, snmp_timeout, snmp_username, snmp_password, snmp_auth_protocol, snmp_priv_passphrase, snmp_priv_protocol, snmp_context, snmp_engine_id, rrd_name FROM poller_item WHERE host_id = ? ORDER BY local_data_id, rrd_name');
                     $query->execute([$id]);
-                    return $query->fetchAll(PDO::FETCH_ASSOC);
+                    $rows = [];
+                    foreach (ConfirmedRows::confirm($query->fetchAll(PDO::FETCH_ASSOC), 'Collector polling cache could not be confirmed') as $row) {
+                        $normalized = [];
+                        foreach ($row as $column => $value) {
+                            $normalized[$column] = $value === null ? null : (is_scalar($value) ? (string) $value : throw new \RuntimeException('Collector polling cache could not be confirmed'));
+                        }
+                        $rows[] = $normalized;
+                    }
+                    return $rows;
                 };
-                if ($read($primary) != $read($remote)) {
+                if ($read($primary) !== $read($remote)) {
                     throw new \RuntimeException('Collector polling cache could not be confirmed');
                 }
             }
@@ -94,7 +106,8 @@ final class DeviceMaintenanceExecutor
                 if ($remote !== null && ($_SESSION['inventory_diagnostics_sanitized'] ?? false) !== true) {
                     throw new \RuntimeException('Remote diagnostic protocol unavailable');
                 }
-                $output = $clean((string) debug_log_return('data_query'));
+                $debugLog = debug_log_return('data_query');
+                $output = $clean(is_scalar($debugLog) ? (string) $debugLog : '');
             }
         } finally {
             unset($_SESSION['debug_log'], $_SESSION['inventory_diagnostics_sanitized']);
@@ -113,9 +126,9 @@ final class DeviceMaintenanceExecutor
         $query = $primary->prepare('SELECT hostname FROM poller WHERE id = ?');
         $query->execute([$pollerId]);
         $hostname = $query->fetchColumn();
-        if (!is_string($hostname) || $hostname === '' || preg_match('/[\\\\\/\s@?#]/', $hostname)
+        if (!is_string($hostname) || $hostname === '' || preg_match('/[\\\\\/\s@?#]/', $hostname) === 1
             || !str_starts_with($this->basePath, '/') || str_starts_with($this->basePath, '//')
-            || str_contains($this->basePath, '..') || preg_match('/[\\\\\s?#]/', $this->basePath)) {
+            || str_contains($this->basePath, '..') || preg_match('/[\\\\\s?#]/', $this->basePath) === 1) {
             throw new \RuntimeException('Invalid remote collector address');
         }
         $host = CollectorAddress::host($hostname);
@@ -125,7 +138,8 @@ final class DeviceMaintenanceExecutor
         }
         $urlHost = CollectorAddress::urlHost($host);
         $url = get_url_type() . '://' . $urlHost . rtrim($this->basePath, '/') . '/remote_agent.php?action=ping&safe_diagnostics=1&host_id=' . $deviceId;
-        $timeout = max(1, min(300, (int) read_config_option('remote_agent_timeout')));
+        $configuredTimeout = read_config_option('remote_agent_timeout');
+        $timeout = max(1, min(300, is_scalar($configuredTimeout) ? (int) $configuredTimeout : 0));
         $status = 0;
         $output = cacti_http($url, $timeout, [$urlHost], $status, $address);
         if ($output === false) {
@@ -152,8 +166,11 @@ final class DeviceMaintenanceExecutor
                 throw new \RuntimeException('Debug transaction unavailable');
             }
             $db->exec("INSERT IGNORE INTO settings (name,value) VALUES ('selective_device_debug','')");
-            $query = $db->query("SELECT value FROM settings WHERE name='selective_device_debug' FOR UPDATE");
-            $ids = array_filter(explode(',', (string) $query->fetchColumn()), static fn($value) => $value !== '' && $value !== (string) $id);
+            $select = $db->query("SELECT value FROM settings WHERE name='selective_device_debug' FOR UPDATE");
+            if ($select === false) {
+                throw new \RuntimeException('Debug settings could not be confirmed');
+            }
+            $ids = array_filter(explode(',', (string) $select->fetchColumn()), static fn(string $value): bool => $value !== '' && $value !== (string) $id);
             if ($enabled) {
                 $ids[] = (string) $id;
             }
@@ -161,16 +178,29 @@ final class DeviceMaintenanceExecutor
             sort($ids, SORT_NUMERIC);
             $value = implode(',', $ids);
             $query = $db->prepare("UPDATE settings SET value = ? WHERE name='selective_device_debug'");
-            if (!$query->execute([$value]) || (string) $db->query("SELECT value FROM settings WHERE name='selective_device_debug'")->fetchColumn() !== $value) {
+            $confirm = $query->execute([$value]) ? $db->query("SELECT value FROM settings WHERE name='selective_device_debug'") : false;
+            if ($confirm === false || (string) $confirm->fetchColumn() !== $value) {
                 throw new \RuntimeException('Debug settings could not be confirmed');
             }
             if ($ownsTransaction && !$db->commit()) {
                 throw new \RuntimeException('Debug commit failed');
             }
-        } finally {
-            if ($ownsTransaction && $db->inTransaction()) {
+        } catch (\Throwable $failure) {
+            if ($ownsTransaction) {
+                $this->rollbackIfActive($db);
+            }
+            throw $failure;
+        }
+    }
+
+    private function rollbackIfActive(PDO $db): void
+    {
+        try {
+            if ($db->inTransaction()) {
                 $db->rollBack();
             }
+        } catch (\Throwable) {
+            // Preserve the original unconfirmed write or commit failure.
         }
     }
 }

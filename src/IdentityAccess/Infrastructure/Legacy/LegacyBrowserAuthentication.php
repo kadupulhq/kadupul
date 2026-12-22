@@ -40,8 +40,8 @@ final readonly class LegacyBrowserAuthentication
             return null;
         }
         require_once dirname(__DIR__, 4) . '/lib/auth.php';
-        return hash_equals(\auth_session_credential_generation($id, $user['password'], $database), $credential)
-            ? new Actor($id, $user['username']) : null;
+        return hash_equals(\auth_session_credential_generation($id, $user['password'] ?? '', $database), $credential)
+            ? new Actor($id, $this->stringValue($user['username'] ?? null)) : null;
     }
 
     public function restore(): ?Actor
@@ -63,8 +63,10 @@ final readonly class LegacyBrowserAuthentication
             throw new \RuntimeException('Browser authentication cannot own an existing transaction.');
         }
         $config = $this->configuration->values();
+        $cookiePath = is_string($config['url_path'] ?? null) ? $config['url_path'] : '';
+        $cookieDomain = is_string($config['cookie_domain'] ?? null) ? $config['cookie_domain'] : '';
         $tables = ['settings', 'user_auth', 'settings_user', 'user_log'];
-        if ($config['database_sessions'] === true) {
+        if (($config['database_sessions'] ?? null) === true) {
             $tables[] = 'sessions';
         }
         $this->requireEngines($database, $tables);
@@ -80,6 +82,7 @@ final readonly class LegacyBrowserAuthentication
         $session = null;
         $replacement = null;
         $actor = null;
+        $credential = null;
         $reason = 'basic_restore';
         try {
             BrowserAuthenticationSql::confirmConnection($database);
@@ -110,11 +113,13 @@ final readonly class LegacyBrowserAuthentication
                 $this->rollback($database);
                 return null;
             }
-            $id = (int) $user['id'];
+            $id = $this->intValue($user['id'] ?? null);
+            $accountUsername = $this->stringValue($user['username'] ?? null);
             require_once dirname(__DIR__, 4) . '/lib/auth.php';
-            $generation = \auth_session_credential_generation($id, $user['password'], $database);
-            $actor = new Actor($id, $user['username']);
-            if ($reason === 'cookie_restore') {
+            $generation = \auth_session_credential_generation($id, $user['password'] ?? '', $database);
+            $actor = new Actor($id, $accountUsername);
+            // Only a remembered token sets $credential, and only its user reaches this point.
+            if ($credential !== null) {
                 $removed = BrowserAuthenticationSql::execute($database, 'DELETE FROM user_auth_cache WHERE id = ? AND user_id = ? AND hostname = ? AND token = ?', [$credential['cache'], $id, $ip, $credential['hash']]);
                 if ($removed->rowCount() !== 1) {
                     throw new \RuntimeException('Remembered authentication token was not consumed.');
@@ -126,14 +131,14 @@ final readonly class LegacyBrowserAuthentication
                 }
             }
             $session = $this->sessions->establish($id, $request, $ip, $generation);
-            $this->log($database, $user['username'], $id, $reason === 'basic_restore' ? 1 : 2, $ip);
+            $this->log($database, $accountUsername, $id, $reason === 'basic_restore' ? 1 : 2, $ip);
             if (!$database->commit()) {
                 throw new \RuntimeException('Browser authentication commit was not confirmed.');
             }
             BrowserAuthenticationSql::confirmConnection($database);
             $this->record($actor, $reason, AuditEvent::SUCCEEDED);
             $this->sessions->publish($session, $request);
-            if ($replacement !== null && !setcookie('cacti_remembers', $id . ',' . (int) $user['realm'] . ',' . $replacement, ['expires' => time() + 86400 * 30, 'path' => $config['url_path'], 'domain' => $config['cookie_domain'], 'secure' => SessionCookieSecurity::isSecure($request->isSecure()), 'httponly' => true, 'samesite' => 'Strict'])) {
+            if ($replacement !== null && !setcookie('cacti_remembers', $id . ',' . $this->intValue($user['realm'] ?? null) . ',' . $replacement, ['expires' => time() + 86400 * 30, 'path' => $cookiePath, 'domain' => $cookieDomain, 'secure' => SessionCookieSecurity::isSecure($request->isSecure()), 'httponly' => true, 'samesite' => 'Strict'])) {
                 throw new \RuntimeException('Remembered authentication cookie could not be rotated.');
             }
             return $actor;
@@ -161,7 +166,7 @@ final readonly class LegacyBrowserAuthentication
                     $cleanup ??= $cleanupFailure;
                 }
                 try {
-                    if (!setcookie('cacti_remembers', '', ['expires' => time() - 3600, 'path' => $config['url_path'], 'domain' => $config['cookie_domain'], 'secure' => SessionCookieSecurity::isSecure($request->isSecure()), 'httponly' => true, 'samesite' => 'Strict'])) {
+                    if (!setcookie('cacti_remembers', '', ['expires' => time() - 3600, 'path' => $cookiePath, 'domain' => $cookieDomain, 'secure' => SessionCookieSecurity::isSecure($request->isSecure()), 'httponly' => true, 'samesite' => 'Strict'])) {
                         throw new \RuntimeException('Failed authentication cookie cleanup.');
                     }
                 } catch (\Throwable $cleanupFailure) {
@@ -186,7 +191,7 @@ final readonly class LegacyBrowserAuthentication
     private function log(\PDO $database, string $username, int $id, int $result, string $ip): void
     {
         $time = BrowserAuthenticationSql::column(BrowserAuthenticationSql::execute($database, 'SELECT CURRENT_TIMESTAMP'));
-        if (!is_string($time) || !preg_match('/\A[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\z/D', $time)) {
+        if (!is_string($time) || preg_match('/\A[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\z/D', $time) !== 1) {
             throw new \RuntimeException('Authentication log timestamp was not confirmed.');
         }
         // Legacy logging deduplicates the same account within one second.
@@ -210,7 +215,7 @@ final readonly class LegacyBrowserAuthentication
         if (count($parts) === 2) {
             [$identity, $token] = $parts;
             $realm = 0;
-        } elseif (count($parts) === 3 && preg_match('/\A[0-9]+\z/D', $parts[1])) {
+        } elseif (count($parts) === 3 && preg_match('/\A[0-9]+\z/D', $parts[1]) === 1) {
             [$identity, $realm, $token] = $parts;
             $realm = (int) $realm;
         } else {
@@ -223,19 +228,20 @@ final readonly class LegacyBrowserAuthentication
         $user = BrowserAuthenticationSql::row(BrowserAuthenticationSql::execute($database, 'SELECT id, username, realm, enabled, locked, password, must_change_password, password_change FROM user_auth WHERE ' . $field . ' = ? AND realm = ?' . $this->lock($database), [$identity, $realm]));
         // The locked account must satisfy the same local forced-change policy
         // as legacy remembered authentication before any credential is consumed.
-        if (!$this->eligible($database, $user) || ((int) $user['realm'] === 0 && $user['must_change_password'] === 'on' && $user['password_change'] === 'on')) {
+        if (!$this->eligible($database, $user) || ($this->intValue($user['realm'] ?? null) === 0 && ($user['must_change_password'] ?? null) === 'on' && ($user['password_change'] ?? null) === 'on')) {
             return null;
         }
+        $userId = $this->intValue($user['id'] ?? null);
         require_once dirname(__DIR__, 4) . '/lib/auth.php';
-        if (str_starts_with($token, 'v1.') && !\auth_cookie_generation_valid($token, \auth_session_credential_generation((int) $user['id'], $user['password'], $database))) {
+        if (str_starts_with($token, 'v1.') && !\auth_cookie_generation_valid($token, \auth_session_credential_generation($userId, $user['password'] ?? '', $database))) {
             return null;
         }
         $hash = hash('sha512', $token);
         $mysql = $database->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'mysql';
         // The cookie expires 30 days after the row is written, so an older row only serves a copied cookie.
         $cutoff = $mysql ? 'NOW() - INTERVAL 30 DAY' : "datetime('now', '-30 days')";
-        $cached = BrowserAuthenticationSql::row(BrowserAuthenticationSql::execute($database, 'SELECT id FROM user_auth_cache WHERE user_id = ? AND token = ? AND hostname = ? AND last_update >= ' . $cutoff . ($mysql ? ' FOR UPDATE' : ''), [(int) $user['id'], $hash, $ip]));
-        return $cached === false ? null : ['user' => $user, 'cache' => (int) $cached['id'], 'hash' => $hash];
+        $cached = BrowserAuthenticationSql::row(BrowserAuthenticationSql::execute($database, 'SELECT id FROM user_auth_cache WHERE user_id = ? AND token = ? AND hostname = ? AND last_update >= ' . $cutoff . ($mysql ? ' FOR UPDATE' : ''), [$userId, $hash, $ip]));
+        return $cached === false ? null : ['user' => $user, 'cache' => $this->intValue($cached['id'] ?? null), 'hash' => $hash];
     }
 
     /**
@@ -244,11 +250,15 @@ final readonly class LegacyBrowserAuthentication
      */
     private function eligible(\PDO $database, array|false $user): bool
     {
-        if ($user === false || (int) $user['id'] <= 0 || $user['enabled'] !== 'on' || $user['locked'] === 'on') {
+        if ($user === false || !is_string($user['username'] ?? null)) {
+            return false;
+        }
+        $userId = $this->intValue($user['id'] ?? null);
+        if ($userId <= 0 || ($user['enabled'] ?? null) !== 'on' || ($user['locked'] ?? null) === 'on') {
             return false;
         }
         $guest = $this->setting($database, 'guest_user');
-        return (int) $user['id'] !== (int) $guest && $user['username'] !== $guest;
+        return $userId !== (int) $guest && $user['username'] !== $guest;
     }
 
     private function method(\PDO $database): int
@@ -260,7 +270,7 @@ final readonly class LegacyBrowserAuthentication
     private function setting(\PDO $database, string $name): string|false
     {
         $value = BrowserAuthenticationSql::column(BrowserAuthenticationSql::execute($database, 'SELECT value FROM settings WHERE name = ?' . $this->lock($database), [$name]));
-        return $value === false ? false : (string) $value;
+        return $value === false ? false : $this->stringValue($value);
     }
 
     private function lock(\PDO $database): string
@@ -276,6 +286,7 @@ final readonly class LegacyBrowserAuthentication
         BrowserAuthenticationSql::confirmConnection($database);
     }
 
+    /** @param list<string> $tables */
     private function requireEngines(\PDO $database, array $tables): void
     {
         $driver = $database->getAttribute(\PDO::ATTR_DRIVER_NAME);
@@ -344,7 +355,7 @@ final readonly class LegacyBrowserAuthentication
             }
             foreach ($records as $record) {
                 $columns = str_getcsv($record, ',', '"', '\\');
-                if (count($columns) >= 2 && trim($columns[0]) === $username) {
+                if (count($columns) >= 2 && is_string($columns[0]) && is_string($columns[1]) && trim($columns[0]) === $username) {
                     return trim($columns[1]);
                 }
             }
@@ -352,11 +363,15 @@ final readonly class LegacyBrowserAuthentication
         return $username;
     }
 
-    /** Resolve the client exactly as get_client_addr() does for legacy pages. */
+    /**
+     * Resolve the client exactly as get_client_addr() does for legacy pages.
+     *
+     * @param array<mixed> $config
+     */
     private function nativeIp(Request $request, array $config): ?string
     {
         $peer = $this->nativeServer($request, 'REMOTE_ADDR');
-        if ($peer === null || !filter_var($peer, FILTER_VALIDATE_IP)) {
+        if ($peer === null || filter_var($peer, FILTER_VALIDATE_IP) === false) {
             return null;
         }
         // Forwarded headers are client input unless REMOTE_ADDR is an exact
@@ -374,7 +389,7 @@ final readonly class LegacyBrowserAuthentication
             return null;
         }
         $client = $this->nativeServer($request, $header);
-        if ($client === null || str_contains($client, ',') || !filter_var(trim($client), FILTER_VALIDATE_IP)) {
+        if ($client === null || str_contains($client, ',') || filter_var(trim($client), FILTER_VALIDATE_IP) === false) {
             return null;
         }
         return trim($client);
@@ -385,7 +400,7 @@ final readonly class LegacyBrowserAuthentication
     {
         $packed = inet_pton($peer);
         foreach ($trusted as $proxy) {
-            if (!is_string($proxy) || !filter_var($proxy, FILTER_VALIDATE_IP)) {
+            if (!is_string($proxy) || filter_var($proxy, FILTER_VALIDATE_IP) === false) {
                 continue;
             }
             $candidate = inet_pton($proxy);
@@ -406,5 +421,15 @@ final readonly class LegacyBrowserAuthentication
     private function record(?Actor $actor, string $reason, string $outcome): void
     {
         $this->audit->record(new AuditEvent(bin2hex(random_bytes(16)), $actor?->id, 'authentication.' . $reason, 'account', $actor === null ? 'unknown' : (string) $actor->id, AuditEvent::ALLOWED, $outcome));
+    }
+
+    private function intValue(mixed $value): int
+    {
+        return is_scalar($value) ? (int) $value : 0;
+    }
+
+    private function stringValue(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 }

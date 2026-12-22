@@ -25,26 +25,26 @@ final readonly class LegacyConsoleHomeContent implements ConsoleHomeContent
         if (!is_bool($result['full_page'] ?? null) || !is_bool($result['header_content'] ?? null)) {
             throw new \RuntimeException('Invalid console framing.');
         }
-        if (!is_array($result['chrome'] ?? null) || array_keys($result['chrome']) !== ['title', 'tabs', 'graph_tabs', 'breadcrumb', 'login', 'menu']
-            || count(array_filter($result['chrome'], 'is_string')) !== 6) {
+        if (!is_array($result['chrome'] ?? null) || array_keys($result['chrome']) !== ['title', 'tabs', 'graph_tabs', 'breadcrumb', 'login', 'menu']) {
             throw new \RuntimeException('Invalid console navigation output.');
         }
-        foreach (['head', 'before', 'after', 'bottom'] as $key) {
-            if (!is_string($result[$key] ?? null)) {
-                throw new \RuntimeException('Invalid console extension output.');
+        $chrome = [];
+        foreach ($result['chrome'] as $chromeKey => $chromeHtml) {
+            if (!is_string($chromeKey) || !is_string($chromeHtml)) {
+                throw new \RuntimeException('Invalid console navigation output.');
             }
+            $chrome[$chromeKey] = $chromeHtml;
+        }
+        if (!is_string($result['head'] ?? null) || !is_string($result['before'] ?? null)
+            || !is_string($result['after'] ?? null) || !is_string($result['bottom'] ?? null)) {
+            throw new \RuntimeException('Invalid console extension output.');
         }
         if (!is_string($result['nonce'] ?? null) || preg_match('/\A[A-Za-z0-9_-]{24}\z/D', $result['nonce']) !== 1
             || !is_bool($result['show_introduction'] ?? null) || !array_key_exists('collector', $result)
             || !is_array($result['policies'] ?? null) || $result['policies'] === []) {
             throw new \RuntimeException('Invalid console state.');
         }
-        foreach ($result['policies'] as $name => $value) {
-            if (!in_array($name, ['Content-Security-Policy', 'Content-Security-Policy-Report-Only'], true)
-                || !is_string($value) || strlen($value) > 16384 || preg_match('/[\x00-\x1f\x7f]/', $value)) {
-                throw new \RuntimeException('Invalid console security policy.');
-            }
-        }
+        $policies = SecurityPolicyHeaders::accepted($result['policies'], 'Invalid console security policy.');
         $collector = null;
         if ($result['collector'] !== null) {
             $status = $result['collector'];
@@ -60,9 +60,9 @@ final readonly class LegacyConsoleHomeContent implements ConsoleHomeContent
             $result['before'],
             $result['after'],
             $result['bottom'],
-            $result['policies'],
+            $policies,
             $result['nonce'],
-            $result['chrome'],
+            $chrome,
             $result['full_page'],
             $result['header_content'],
         ));

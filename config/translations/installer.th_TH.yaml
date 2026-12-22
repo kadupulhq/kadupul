@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "รันไทม์เวิร์กเกอร์ที่กำหนดค่าไว้ไม่ได้ยืนยันการเปรียบเทียบที่มีขอบเขตจำกัด"
 "The inherited worker secret could not be confirmed against the web secret.": "ไม่สามารถยืนยันข้อมูลลับของเวิร์กเกอร์ที่สืบทอดมากับข้อมูลลับของเว็บได้"
 "PHP runtime comparison": "การเปรียบเทียบรันไทม์ PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "รันไทม์ทั้งสองต้องรองรับ PHP 8.4 หากเวอร์ชันแพตช์ต่างกันจำเป็นต้องตรวจสอบ"
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "รันไทม์ทั้งสองต้องรองรับ PHP 8.4.1 หากเวอร์ชันแพตช์ต่างกันจำเป็นต้องตรวจสอบ"
 "Required extension comparison": "การเปรียบเทียบส่วนขยายที่จำเป็น"
 "Required extension availability is checked; differing versions require review.": "ตรวจสอบความพร้อมใช้งานของส่วนขยายที่จำเป็นแล้ว หากเวอร์ชันแตกต่างกันจำเป็นต้องตรวจสอบ"
 "Process identity comparison": "การเปรียบเทียบตัวตนของกระบวนการ"

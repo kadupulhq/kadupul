@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -57,7 +59,10 @@ final readonly class LegacyDeviceCatalog implements DeviceCatalog
             } else {
                 $where .= ' AND h.status = ?';
                 $parameters[] = match ($criteria->status) {
-                    'down' => 1, 'recovering' => 2, 'up' => 3, 'error' => 4,
+                    'down' => 1,
+                    'recovering' => 2,
+                    'up' => 3,
+                    'error' => 4,
                 };
             }
         }
@@ -77,18 +82,22 @@ final readonly class LegacyDeviceCatalog implements DeviceCatalog
         }
         $where .= ' AND (' . $this->visibility->predicate($userId) . ')';
         $column = match ($criteria->order->field) {
-            'name' => 'h.description', 'hostname' => 'h.hostname',
+            'name' => 'h.description',
+            'hostname' => 'h.hostname',
         };
         $direction = $criteria->order->direction === 'desc' ? 'DESC' : 'ASC';
         $query = $db->prepare("SELECT DISTINCT h.id, h.description, h.hostname, h.disabled, h.status, h.location, h.external_id
             FROM host h LEFT JOIN graph_local gl ON gl.host_id = h.id
             WHERE $where ORDER BY $column $direction, h.id $direction LIMIT " . $criteria->offset() . ',' . ($criteria->pageSize + 1));
         $query->execute($parameters);
-        $rows = $query->fetchAll();
+        $rows = $query->fetchAll(\PDO::FETCH_ASSOC);
         $hasNext = count($rows) > $criteria->pageSize;
         $devices = [];
         foreach (array_slice($rows, 0, $criteria->pageSize) as $row) {
-            $devices[] = LegacyDeviceProjection::summary($row);
+            if (is_array($row)) {
+                /** @var array<string, mixed> $row */
+                $devices[] = LegacyDeviceProjection::summary($row);
+            }
         }
 
         return new DevicePage($devices, $hasNext);

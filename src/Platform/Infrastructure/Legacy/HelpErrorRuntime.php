@@ -21,11 +21,14 @@ final class HelpErrorRuntime
     public function report(string $requested, int $status, string $basePath): array
     {
         $page = basename($requested);
-        $userId = (int) $_SESSION['sess_user_id'];
-        $username = \get_username($userId);
+        $rawUserId = $_SESSION['sess_user_id'] ?? 0;
+        $userId = is_numeric($rawUserId) ? (int) $rawUserId : 0;
+        $rawUsername = \get_username($userId);
+        $username = is_scalar($rawUsername) ? (string) $rawUsername : '';
         // The browser reports every failed request, so a session may log one
         // report every 10 seconds.
-        if (isset($_SESSION['sess_help_error_time']) && time() - $_SESSION['sess_help_error_time'] < 10) {
+        $lastErrorTime = $_SESSION['sess_help_error_time'] ?? null;
+        if (is_numeric($lastErrorTime) && time() - (int) $lastErrorTime < 10) {
             return ['reported' => false];
         }
         $_SESSION['sess_help_error_time'] = time();
@@ -35,14 +38,14 @@ final class HelpErrorRuntime
         // so one account cannot mail the admin for every page in turn.
         $script = basename(explode('?', $requested)[0]);
         if (preg_match('/^[a-z0-9_.-]+\.php$/i', $script) !== 1
-            || (!file_exists($basePath . '/' . $script) && !\cacti_sizeof(glob($basePath . '/plugins/*/' . $script)))) {
+            || (!file_exists($basePath . '/' . $script) && \cacti_sizeof(glob($basePath . '/plugins/*/' . $script)) === 0)) {
             $script = 'unknown';
         }
         if (\debounce_claim_notification('page_error_user_' . $userId, 300) && \debounce_claim_notification('page_error_' . $script)) {
             // The notice is HTML mail and the page is the request's own value.
             // Only angle brackets are escaped, so a page query string reads as before.
             $tags = ['<' => '&lt;', '>' => '&gt;'];
-            \admin_email(\__('Kadupul System Warning'), \__('WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!', strtr($page, $tags), strtr((string) $username, $tags), $status));
+            \admin_email(\__('Kadupul System Warning'), \__('WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!', strtr($page, $tags), strtr($username, $tags), $status));
         }
 
         return ['reported' => true];

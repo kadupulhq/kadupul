@@ -24,13 +24,24 @@ final readonly class SharedPdoResult implements Result
     #[\Override]
     public function fetchNumeric(): array|false
     {
-        return $this->fetch(\PDO::FETCH_NUM);
+        $row = $this->fetch(\PDO::FETCH_NUM);
+
+        return is_array($row) ? array_values($row) : false;
     }
 
     #[\Override]
     public function fetchAssociative(): array|false
     {
-        return $this->fetch(\PDO::FETCH_ASSOC);
+        $row = $this->fetch(\PDO::FETCH_ASSOC);
+        if (!is_array($row)) {
+            return false;
+        }
+        $assoc = [];
+        foreach ($row as $key => $value) {
+            $assoc[(string) $key] = $value;
+        }
+
+        return $assoc;
     }
 
     #[\Override]
@@ -42,13 +53,31 @@ final readonly class SharedPdoResult implements Result
     #[\Override]
     public function fetchAllNumeric(): array
     {
-        return $this->fetchAll(\PDO::FETCH_NUM);
+        $rows = [];
+        foreach ($this->fetchAll(\PDO::FETCH_NUM) as $row) {
+            if (is_array($row)) {
+                $rows[] = array_values($row);
+            }
+        }
+
+        return $rows;
     }
 
     #[\Override]
     public function fetchAllAssociative(): array
     {
-        return $this->fetchAll(\PDO::FETCH_ASSOC);
+        $rows = [];
+        foreach ($this->fetchAll(\PDO::FETCH_ASSOC) as $row) {
+            if (is_array($row)) {
+                $assoc = [];
+                foreach ($row as $key => $value) {
+                    $assoc[(string) $key] = $value;
+                }
+                $rows[] = $assoc;
+            }
+        }
+
+        return $rows;
     }
 
     #[\Override]
@@ -58,7 +87,7 @@ final readonly class SharedPdoResult implements Result
     }
 
     #[\Override]
-    public function rowCount(): int|string
+    public function rowCount(): int
     {
         return SharedPdoConnection::raising($this->pdo, fn(): int => $this->statement->rowCount());
     }
@@ -97,6 +126,6 @@ final readonly class SharedPdoResult implements Result
     /** @return list<mixed> */
     private function fetchAll(int $mode): array
     {
-        return SharedPdoConnection::raising($this->pdo, fn(): array => $this->statement->fetchAll($mode));
+        return SharedPdoConnection::raising($this->pdo, fn(): array => array_values($this->statement->fetchAll($mode)));
     }
 }

@@ -16,6 +16,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Form for choosing a device's collector.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class DeviceCollectorType extends AbstractType
 {
@@ -28,7 +30,13 @@ final class DeviceCollectorType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $builder->add('collector_id', ChoiceType::class, ['label' => 'Device collector', 'choices' => array_map('intval', array_keys($options['collectors'])), 'choice_label' => fn(int $id): string => $options['collectors'][$id], 'choice_value' => static fn(?int $id): string => $id === null ? '' : (string) $id, 'choice_translation_domain' => false, 'placeholder' => 'Select a device collector', 'invalid_message' => $this->translator->trans('Select a valid device collector.', [], 'inventory')])->add('revision', HiddenType::class);
+        $collectors = [];
+        foreach (is_array($options['collectors']) ? $options['collectors'] : [] as $id => $label) {
+            if (is_scalar($label)) {
+                $collectors[(int) $id] = (string) $label;
+            }
+        }
+        $builder->add('collector_id', ChoiceType::class, ['label' => 'Device collector', 'choices' => array_keys($collectors), 'choice_label' => static fn(int $id): string => $collectors[$id] ?? '', 'choice_value' => static fn(?int $id): string => $id === null ? '' : (string) $id, 'choice_translation_domain' => false, 'placeholder' => 'Select a device collector', 'invalid_message' => $this->translator->trans('Select a valid device collector.', [], 'inventory')])->add('revision', HiddenType::class);
     }
     /**
      * Requires the "collectors" option (names keyed by id), and enables CSRF protection and POST.

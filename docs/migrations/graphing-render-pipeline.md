@@ -833,7 +833,7 @@ That call shape stays supported.
 ### Deprecation
 
 Every function above keeps its name and signature through 1.3 and delegates
-once its code has moved. On PHP 8.4, the floor on main (`composer.json:12`),
+once its code has moved. On PHP 8.4.1, the floor on main (`composer.json:12`),
 `#[\Deprecated]` raises `E_USER_DEPRECATED` on each call. Thold calls
 `rrdtool_function_fetch()` and `rrdtool_execute()` on poller paths, and
 `boost_error_handler()` maps `E_DEPRECATED` but not `E_USER_DEPRECATED`

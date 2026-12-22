@@ -66,10 +66,10 @@ final readonly class AuditDatabaseCommand
             if (!$upgraded instanceof AuditReport) {
                 return $upgraded;
             }
-            if (!$upgraded->upgrade?->streamed) {
-                $output->write($upgraded->upgrade?->stdout ?? '', false, OutputInterface::OUTPUT_RAW);
+            if ($upgraded->upgrade?->streamed !== true) {
+                $output->write($upgraded->upgrade !== null ? $upgraded->upgrade->stdout : '', false, OutputInterface::OUTPUT_RAW);
             }
-            $errors = $upgraded->upgrade?->streamed ? '' : ($upgraded->upgrade?->stderr ?? '');
+            $errors = $upgraded->upgrade === null || $upgraded->upgrade->streamed ? '' : $upgraded->upgrade->stderr;
             if ($errors !== '') {
                 ($output instanceof ConsoleOutputInterface ? $output->getErrorOutput() : $output)->write($errors, false, OutputInterface::OUTPUT_RAW);
             }
@@ -148,7 +148,7 @@ final readonly class AuditDatabaseCommand
     private function legacy(OutputInterface $output, AuditReport $report, AuditDatabaseLegacyArguments $legacy, bool $alters): int
     {
         // Stand-in upgrades without streaming still need their captured diagnostics.
-        $stderr = $report->upgrade?->streamed ? '' : ($report->upgrade?->stderr ?? '');
+        $stderr = $report->upgrade === null || $report->upgrade->streamed ? '' : $report->upgrade->stderr;
         if ($stderr !== '') {
             ($output instanceof ConsoleOutputInterface ? $output->getErrorOutput() : $output)->write($stderr, false, OutputInterface::OUTPUT_RAW);
         }

@@ -16,6 +16,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Form for choosing a device's template.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class DeviceTemplateType extends AbstractType
 {
@@ -28,7 +30,13 @@ final class DeviceTemplateType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $builder->add('template_id', ChoiceType::class, ['label' => 'Device template', 'choices' => [0, ...array_map('intval', array_keys($options['templates']))], 'choice_label' => fn(int $id): string => $id === 0 ? $this->translator->trans('Unassigned', [], 'inventory') : $options['templates'][$id], 'choice_value' => static fn(?int $id): string => $id === null ? '' : (string) $id, 'choice_translation_domain' => false, 'placeholder' => 'Select a device template', 'invalid_message' => $this->translator->trans('Select a valid device template.', [], 'inventory')])->add('revision', HiddenType::class);
+        $templates = [];
+        foreach (is_array($options['templates']) ? $options['templates'] : [] as $id => $label) {
+            if (is_scalar($label)) {
+                $templates[(int) $id] = (string) $label;
+            }
+        }
+        $builder->add('template_id', ChoiceType::class, ['label' => 'Device template', 'choices' => [0, ...array_keys($templates)], 'choice_label' => fn(int $id): string => $id === 0 ? $this->translator->trans('Unassigned', [], 'inventory') : ($templates[$id] ?? ''), 'choice_value' => static fn(?int $id): string => $id === null ? '' : (string) $id, 'choice_translation_domain' => false, 'placeholder' => 'Select a device template', 'invalid_message' => $this->translator->trans('Select a valid device template.', [], 'inventory')])->add('revision', HiddenType::class);
     }
     /**
      * Requires the "templates" option (names keyed by id), and enables CSRF protection and POST.

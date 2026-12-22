@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -40,7 +42,17 @@ final class DeviceCollectorReplication
         foreach ($queries as $table => $where) {
             // Match the legacy transfer's schema compatibility: only columns
             // present on both ends are copied. Identity is always mandatory.
-            $columns = static fn(PDO $db): array => $db->query("SHOW COLUMNS FROM $table")->fetchAll(PDO::FETCH_COLUMN);
+            $columns = static function (PDO $db) use ($table): array {
+                $statement = $db->query("SHOW COLUMNS FROM $table");
+                if ($statement === false) {
+                    throw new \RuntimeException('Collector schema lacks required identity');
+                }
+                $names = [];
+                foreach ($statement->fetchAll(PDO::FETCH_COLUMN) as $column) {
+                    $names[] = is_scalar($column) ? (string) $column : '';
+                }
+                return $names;
+            };
             $common = array_values(array_intersect($columns($primary), $columns($target)));
             $required = match ($table) {
                 'host' => ['id', 'poller_id', 'host_template_id', 'hostname', 'disabled', 'deleted'],
@@ -60,18 +72,18 @@ final class DeviceCollectorReplication
                 throw new \RuntimeException('Collector schema lacks required identity');
             }
             foreach ($common as $column) {
-                if (!preg_match('/\A[a-zA-Z0-9_]+\z/D', $column)) {
+                if (preg_match('/\A[a-zA-Z0-9_]+\z/D', $column) !== 1) {
                     throw new \RuntimeException('Unexpected collector column');
                 }
             }
-            $projection = implode(', ', array_map(static fn($column) => "`$column`", $common));
+            $projection = implode(', ', array_map(static fn(string $column): string => "`$column`", $common));
             $read = static function (PDO $db) use ($table, $where, $deviceId, $projection): array {
                 $query = $db->prepare("SELECT $projection FROM $table WHERE $where");
                 if (!$query->execute([$deviceId])) {
                     throw new \RuntimeException('Collector replication verification failed');
                 }
                 $rows = [];
-                foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
+                foreach (ConfirmedRows::confirm($query->fetchAll(PDO::FETCH_ASSOC), 'Collector replication verification failed') as $row) {
                     // Pollers own these observations; they can change immediately
                     // after replication without changing device configuration.
                     $volatile = match ($table) {
@@ -83,7 +95,7 @@ final class DeviceCollectorReplication
                     };
                     $row = array_diff_key($row, array_flip($volatile));
                     ksort($row);
-                    $rows[] = json_encode(array_map(static fn($value) => $value === null ? null : (string) $value, $row), JSON_THROW_ON_ERROR);
+                    $rows[] = json_encode(array_map(static fn(mixed $value): ?string => $value === null ? null : (is_scalar($value) ? (string) $value : throw new \RuntimeException('Collector replication verification failed')), $row), JSON_THROW_ON_ERROR);
                 }
                 sort($rows, SORT_STRING);
                 return $rows;
@@ -108,7 +120,7 @@ final class DeviceCollectorReplication
         $lock = $source->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite' ? '' : ' FOR UPDATE';
         foreach (['graph_local' => $snapshot->graphIds, 'data_local' => $snapshot->dataSourceIds] as $table => $expected) {
             $query = $source->prepare("SELECT id FROM $table WHERE host_id = ? ORDER BY id" . $lock);
-            if (!$query->execute([$snapshot->device->id]) || array_map('intval', $query->fetchAll(PDO::FETCH_COLUMN)) !== $expected) {
+            if (!$query->execute([$snapshot->device->id]) || self::ints($query->fetchAll(PDO::FETCH_COLUMN)) !== $expected) {
                 throw new \RuntimeException('Collector removal scope changed');
             }
         }
@@ -138,7 +150,11 @@ final class DeviceCollectorReplication
         }
     }
 
-    /** Capture stable dependent identities, including composite polling keys. */
+    /**
+     * Capture stable dependent identities, including composite polling keys.
+     *
+     * @return array<string, list<mixed>>
+     */
     public function purgeReviewedDependents(PDO $source, DeviceRemoval $snapshot): array
     {
         if (!$source->inTransaction()) {
@@ -151,19 +167,19 @@ final class DeviceCollectorReplication
             if (!$query->execute([$snapshot->device->id, ...$snapshot->dataSourceIds])) {
                 throw new \RuntimeException('Collector dependent scope unavailable');
             }
-            $templateIds = array_map('intval', $query->fetchAll(PDO::FETCH_COLUMN));
+            $templateIds = self::ints($query->fetchAll(PDO::FETCH_COLUMN));
             $query = $source->prepare('SELECT id FROM data_template_rrd WHERE local_data_id IN (SELECT id FROM data_local WHERE host_id = ? AND id IN (' . implode(',', array_fill(0, count($snapshot->dataSourceIds), '?')) . ')) ORDER BY id' . $lock);
             if (!$query->execute([$snapshot->device->id, ...$snapshot->dataSourceIds])) {
                 throw new \RuntimeException('Collector RRD scope unavailable');
             }
-            $rrdIds = array_map('intval', $query->fetchAll(PDO::FETCH_COLUMN));
+            $rrdIds = self::ints($query->fetchAll(PDO::FETCH_COLUMN));
         }
         if ($snapshot->graphIds !== []) {
             $query = $source->prepare('SELECT id FROM graph_templates_item WHERE local_graph_id IN (SELECT id FROM graph_local WHERE host_id = ? AND id IN (' . implode(',', array_fill(0, count($snapshot->graphIds), '?')) . ')) ORDER BY id' . $lock);
             if (!$query->execute([$snapshot->device->id, ...$snapshot->graphIds])) {
                 throw new \RuntimeException('Collector graph item scope unavailable');
             }
-            $graphItemIds = array_map('intval', $query->fetchAll(PDO::FETCH_COLUMN));
+            $graphItemIds = self::ints($query->fetchAll(PDO::FETCH_COLUMN));
         }
         $inputFields = [];
         if ($templateIds !== []) {
@@ -171,20 +187,16 @@ final class DeviceCollectorReplication
             if (!$query->execute($templateIds)) {
                 throw new \RuntimeException('Collector input field scope unavailable');
             }
-            $inputFields = array_map(static fn(array $row): array => [
-                'data_template_data_id' => (int) $row['data_template_data_id'],
-                'data_input_field_id' => (int) $row['data_input_field_id'],
-            ], $query->fetchAll(PDO::FETCH_ASSOC));
-            usort($inputFields, static fn(array $left, array $right): int => [$left['data_template_data_id'], $left['data_input_field_id']] <=> [$right['data_template_data_id'], $right['data_input_field_id']]);
+            $inputFields = self::inputFieldPairs($query->fetchAll(PDO::FETCH_ASSOC));
         }
         $placements = [];
         foreach (['graph_tree_items' => 'tree_items', 'reports_items' => 'report_items', 'poller_item' => 'poller_items'] as $table => $key) {
             $columns = $table === 'poller_item' ? 'local_data_id, rrd_name' : 'id';
             $query = $source->prepare("SELECT $columns FROM $table WHERE host_id = ?" . $lock);
-            if (!$query || !$query->execute([$snapshot->device->id])) {
+            if ($query === false || !$query->execute([$snapshot->device->id])) {
                 throw new \RuntimeException('Collector placement scope unavailable');
             }
-            $placements[$key] = $query->fetchAll(PDO::FETCH_ASSOC);
+            $placements[$key] = ConfirmedRows::confirm($query->fetchAll(PDO::FETCH_ASSOC), 'Collector placement scope unavailable');
             if ($query->errorCode() !== '00000') {
                 throw new \RuntimeException('Collector placement scope unavailable');
             }
@@ -197,11 +209,7 @@ final class DeviceCollectorReplication
             if (!$query->execute($templateIds)) {
                 throw new \RuntimeException('Collector input field scope unavailable');
             }
-            $currentFields = array_map(static fn(array $row): array => [
-                'data_template_data_id' => (int) $row['data_template_data_id'],
-                'data_input_field_id' => (int) $row['data_input_field_id'],
-            ], $query->fetchAll(PDO::FETCH_ASSOC));
-            usort($currentFields, static fn(array $left, array $right): int => [$left['data_template_data_id'], $left['data_input_field_id']] <=> [$right['data_template_data_id'], $right['data_input_field_id']]);
+            $currentFields = self::inputFieldPairs($query->fetchAll(PDO::FETCH_ASSOC));
             if ($currentFields !== $inputFields) {
                 throw new \RuntimeException('Collector input field scope changed');
             }
@@ -237,7 +245,7 @@ final class DeviceCollectorReplication
                 continue;
             }
             $current = $source->prepare("SELECT id FROM $table WHERE $where ORDER BY id$lock");
-            if (!$current->execute($parents) || array_map('intval', $current->fetchAll(PDO::FETCH_COLUMN)) !== $reviewedIds) {
+            if (!$current->execute($parents) || self::ints($current->fetchAll(PDO::FETCH_COLUMN)) !== $reviewedIds) {
                 throw new \RuntimeException('Collector dependent scope changed');
             }
             $delete = $source->prepare("DELETE FROM $table WHERE id IN (" . implode(',', array_fill(0, count($reviewedIds), '?')) . ") AND $where");
@@ -258,7 +266,7 @@ final class DeviceCollectorReplication
      * Checks that a collector no longer holds the device or any data reviewed for it.
      *
      * @param ?DeviceRemoval $snapshot The reviewed graphs and data sources that must also be gone; null checks only the device's own rows.
-     * @param array $reviewedDependents Reviewed dependent ids, such as "templates" for data input rows.
+     * @param array<string, mixed> $reviewedDependents Reviewed dependent ids, such as "templates" for data input rows.
      * @throws \RuntimeException When anything remains or its absence cannot be confirmed.
      */
     public function verifyPurged(PDO $source, int $deviceId, ?DeviceRemoval $snapshot = null, array $reviewedDependents = []): void
@@ -281,6 +289,9 @@ final class DeviceCollectorReplication
                 }
             }
         }
+        $reviewedTemplates = is_array($reviewedDependents['templates'] ?? null) ? self::ints($reviewedDependents['templates']) : [];
+        $reviewedRrds = is_array($reviewedDependents['rrds'] ?? null) ? self::ints($reviewedDependents['rrds']) : [];
+        $reviewedGraphItems = is_array($reviewedDependents['graph_items'] ?? null) ? self::ints($reviewedDependents['graph_items']) : [];
         if ($snapshot !== null) {
             foreach ([
                 'poller_output' => ['local_data_id', $snapshot->dataSourceIds],
@@ -288,7 +299,7 @@ final class DeviceCollectorReplication
                 'data_template_data' => ['local_data_id', $snapshot->dataSourceIds],
                 'data_template_rrd' => ['local_data_id', $snapshot->dataSourceIds],
                 'graph_templates_item' => ['local_graph_id', $snapshot->graphIds],
-                'data_input_data' => ['data_template_data_id', $reviewedDependents['templates'] ?? []],
+                'data_input_data' => ['data_template_data_id', $reviewedTemplates],
             ] as $table => [$column, $ids]) {
                 if ($ids === []) {
                     continue;
@@ -302,8 +313,7 @@ final class DeviceCollectorReplication
             }
         }
         if ($snapshot !== null) {
-            foreach (['data_template_data' => 'templates', 'data_template_rrd' => 'rrds', 'graph_templates_item' => 'graph_items'] as $table => $key) {
-                $ids = $reviewedDependents[$key] ?? [];
+            foreach (['data_template_data' => $reviewedTemplates, 'data_template_rrd' => $reviewedRrds, 'graph_templates_item' => $reviewedGraphItems] as $table => $ids) {
                 if ($ids === []) {
                     continue;
                 }
@@ -313,16 +323,20 @@ final class DeviceCollectorReplication
                 }
             }
             foreach (['graph_tree_items' => 'tree_items', 'reports_items' => 'report_items', 'poller_item' => 'poller_items'] as $table => $key) {
-                foreach ($reviewedDependents[$key] ?? [] as $identity) {
+                $identities = is_array($reviewedDependents[$key] ?? null) ? $reviewedDependents[$key] : [];
+                foreach ($identities as $identity) {
+                    if (!is_array($identity)) {
+                        throw new \RuntimeException('Reviewed collector placement identity remains');
+                    }
                     $where = $table === 'poller_item' ? 'local_data_id = ? AND rrd_name = ?' : 'id = ?';
-                    $parameters = $table === 'poller_item' ? [$identity['local_data_id'], $identity['rrd_name']] : [$identity['id']];
+                    $parameters = $table === 'poller_item' ? [$identity['local_data_id'] ?? null, $identity['rrd_name'] ?? null] : [$identity['id'] ?? null];
                     $query = $source->prepare("SELECT COUNT(*) FROM $table WHERE $where" . $lock);
                     if (!$this->confirmedAbsent($query, $parameters)) {
                         throw new \RuntimeException('Reviewed collector placement identity remains');
                     }
                 }
             }
-            $this->assertNoOutsideReferences($source, $snapshot->graphIds, $reviewedDependents['rrds'] ?? []);
+            $this->assertNoOutsideReferences($source, $snapshot->graphIds, $reviewedRrds);
         }
         $query = $source->prepare("SELECT COUNT(*) FROM poller_command WHERE SUBSTRING_INDEX(command, ':', 1) = ?" . $lock);
         if (!$this->confirmedAbsent($query, [(string) $deviceId])) {
@@ -332,13 +346,18 @@ final class DeviceCollectorReplication
     /**
      * Runs a count query and returns true only when it succeeds and counts zero rows.
      *
-     * @param array $parameters Map from int|string to mixed.
+     * @param array<int|string, mixed> $parameters Map from int|string to mixed.
      */
     private function confirmedAbsent(\PDOStatement|false $query, array $parameters): bool
     {
         if ($query === false || !$query->execute($parameters) || $query->errorCode() !== "00000") {
             return false;
         }
+        return $this->fetchedZero($query);
+    }
+
+    private function fetchedZero(\PDOStatement $query): bool
+    {
         $count = $query->fetchColumn();
         return ($count === 0 || $count === "0") && $query->errorCode() === "00000";
     }
@@ -346,8 +365,8 @@ final class DeviceCollectorReplication
     /**
      * Checks that no graph outside the reviewed set uses the given data source items.
      *
-     * @param array $graphIds Reviewed graph ids.
-     * @param array $rrdIds Data source item ids to check.
+     * @param array<int|string, int> $graphIds Reviewed graph ids.
+     * @param list<int> $rrdIds Data source item ids to check.
      * @throws \RuntimeException When an unreviewed graph references them.
      */
     private function assertNoOutsideReferences(PDO $source, array $graphIds, array $rrdIds): void
@@ -356,11 +375,42 @@ final class DeviceCollectorReplication
             return;
         }
         $lock = $source->inTransaction() && $source->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'sqlite' ? ' FOR UPDATE' : '';
-        $graphs = implode(',', array_map('intval', $graphIds)) ?: '-1';
+        $joinedGraphs = implode(',', array_map(intval(...), $graphIds));
+        $graphs = $joinedGraphs !== '' && $joinedGraphs !== '0' ? $joinedGraphs : '-1';
         $query = $source->prepare('SELECT COUNT(*) FROM graph_templates_item WHERE task_item_id IN (' . implode(',', array_fill(0, count($rrdIds), '?')) . ") AND local_graph_id NOT IN ($graphs)" . $lock);
         if (!$query->execute($rrdIds) || ($count = $query->fetchColumn()) === false || (int) $count !== 0) {
             throw new \RuntimeException('Collector data is shared with an unreviewed graph');
         }
+    }
+
+    /**
+     * @param array<int|string, mixed> $values
+     * @return list<int>
+     */
+    private static function ints(array $values): array
+    {
+        $result = [];
+        foreach ($values as $value) {
+            $result[] = is_scalar($value) ? (int) $value : 0;
+        }
+        return $result;
+    }
+
+    /**
+     * @param array<int|string, mixed> $rows
+     * @return list<array{data_template_data_id: int, data_input_field_id: int}>
+     */
+    private static function inputFieldPairs(array $rows): array
+    {
+        $pairs = [];
+        foreach (ConfirmedRows::confirm($rows, 'Collector input field scope unavailable') as $row) {
+            $pairs[] = [
+                'data_template_data_id' => is_scalar($row['data_template_data_id'] ?? null) ? (int) $row['data_template_data_id'] : 0,
+                'data_input_field_id' => is_scalar($row['data_input_field_id'] ?? null) ? (int) $row['data_input_field_id'] : 0,
+            ];
+        }
+        usort($pairs, static fn(array $left, array $right): int => [$left['data_template_data_id'], $left['data_input_field_id']] <=> [$right['data_template_data_id'], $right['data_input_field_id']]);
+        return $pairs;
     }
 
 }

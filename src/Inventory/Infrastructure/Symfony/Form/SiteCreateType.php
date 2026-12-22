@@ -17,6 +17,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Form for creating a site.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class SiteCreateType extends AbstractType
 {

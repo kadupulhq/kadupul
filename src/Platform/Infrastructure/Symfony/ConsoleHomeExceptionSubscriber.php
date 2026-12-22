@@ -23,6 +23,7 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 /** Map the home use case's refusals without exposing worker diagnostics. */
 final readonly class ConsoleHomeExceptionSubscriber implements EventSubscriberInterface
 {
+    /** @param \Closure(): ConsoleLoginLocation $login */
     public function __construct(#[AutowireServiceClosure(ConsoleLoginLocation::class)] private \Closure $login, private LoggerInterface $logger) {}
 
     public static function getSubscribedEvents(): array

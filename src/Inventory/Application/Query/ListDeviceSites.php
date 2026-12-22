@@ -23,7 +23,7 @@ final readonly class ListDeviceSites
     /**
      * Returns the sites.
      *
-     * @return array List of DeviceSite.
+     * @return list<\Kadupul\Inventory\Application\ReadModel\DeviceSite>
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices.
      */
     public function __invoke(): array

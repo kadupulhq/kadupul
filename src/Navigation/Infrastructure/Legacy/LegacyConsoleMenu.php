@@ -352,9 +352,19 @@ final class LegacyConsoleMenu
             // draw_menu() skips links when the table is absent; so does this.
             return [];
         }
+        if ($query === false) {
+            return [];
+        }
         $links = [];
-        foreach ($query->fetchAll(\PDO::FETCH_ASSOC) as $row) {
-            $links[] = ['id' => (int) $row['id'], 'title' => (string) $row['title'], 'section' => (string) ($row['extendedstyle'] ?? '')];
+        while (is_array($row = $query->fetch(\PDO::FETCH_ASSOC))) {
+            $id = $row['id'] ?? 0;
+            $title = $row['title'] ?? '';
+            $section = $row['extendedstyle'] ?? '';
+            $links[] = [
+                'id' => is_scalar($id) ? (int) $id : 0,
+                'title' => is_scalar($title) ? (string) $title : '',
+                'section' => is_scalar($section) ? (string) $section : '',
+            ];
         }
 
         return $links;

@@ -78,8 +78,10 @@ final class LinkActionController
         }
         $status = $request->isMethod('POST') ? 422 : 200;
         if ($form->isSubmitted() && $form->isValid()) {
+            $rawRevision = $form->getData()['revision'] ?? '';
+            $revision = is_scalar($rawRevision) ? (string) $rawRevision : '';
             try {
-                $change($ids, $operation, (string) $form->getData()['revision']);
+                $change($ids, $operation, $revision);
                 return new RedirectResponse($urls->generate('navigation_links'), 303, $headers);
             } catch (\RuntimeException|\InvalidArgumentException $error) {
                 $status = $failure($error, $form);

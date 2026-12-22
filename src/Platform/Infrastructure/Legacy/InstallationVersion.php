@@ -30,7 +30,8 @@ final readonly class InstallationVersion
         // get_cacti_version() reads the default (local) connection through
         // db_fetch_cell(), which yields an empty cell rather than failing.
         try {
-            $db = trim((string) $this->localConnection->fetchOne('SELECT cacti FROM version LIMIT 1'));
+            $raw = $this->localConnection->fetchOne('SELECT cacti FROM version LIMIT 1');
+            $db = is_scalar($raw) && $raw !== false ? trim((string) $raw) : '';
         } catch (Exception) {
             $db = '';
         }

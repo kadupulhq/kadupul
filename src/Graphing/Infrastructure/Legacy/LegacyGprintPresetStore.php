@@ -14,6 +14,7 @@ use Kadupul\Graphing\Application\Port\GprintPresetStore;
 use Kadupul\Graphing\Domain\GprintPreset;
 use Kadupul\Graphing\Domain\GprintPresetFilters;
 use Kadupul\Graphing\Domain\GprintPresetPage;
+use Kadupul\Graphing\Domain\SelectedIds;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
@@ -43,7 +44,7 @@ final readonly class LegacyGprintPresetStore implements GprintPresetStore
     public function find(int $id): ?GprintPreset
     {
         $row = GprintPresetSql::one(GprintPresetSql::execute($this->database->get(), $this->query() . ' WHERE gp.id = ?', [$id]));
-        return $row ? $this->hydrate($row) : null;
+        return $row !== false ? $this->hydrate($row) : null;
     }
 
     public function findMany(array $ids): array
@@ -90,7 +91,7 @@ final readonly class LegacyGprintPresetStore implements GprintPresetStore
                 return $newId;
             }
             $row = GprintPresetSql::one(GprintPresetSql::execute($db, 'SELECT id, name, gprint_text, hash FROM graph_templates_gprint WHERE id = ?' . $this->lock(), [$id]));
-            if (!$row) {
+            if ($row === false) {
                 throw new \InvalidArgumentException('GPRINT Preset not found.');
             }
             if ($revision === null || !hash_equals($this->hydrate($row)->revision, $revision)) {
@@ -103,15 +104,11 @@ final readonly class LegacyGprintPresetStore implements GprintPresetStore
 
     public function delete(int $actorId, array $ids, array $revisions): void
     {
-        if ($ids === [] || count($ids) > GprintPresetStore::MAX_DELETE_SELECTION || array_any($ids, static fn(mixed $id): bool => !is_int($id) || $id < 1)) {
-            throw new \InvalidArgumentException('Invalid GPRINT preset selection.');
-        }
-        $ids = array_values(array_unique($ids));
-        sort($ids, SORT_NUMERIC);
-        $this->write($actorId, 'delete', function (\PDO $db) use ($ids, $revisions): void {
-            $placeholders = implode(',', array_fill(0, count($ids), '?'));
-            $rows = GprintPresetSql::all(GprintPresetSql::execute($db, 'SELECT id, name, gprint_text, hash FROM graph_templates_gprint WHERE id IN (' . $placeholders . ') ORDER BY id' . $this->lock(), $ids));
-            if (count($rows) !== count($ids)) {
+        $selectedIds = SelectedIds::distinct($ids, GprintPresetStore::MAX_DELETE_SELECTION, 'Invalid GPRINT preset selection.');
+        $this->write($actorId, 'delete', function (\PDO $db) use ($selectedIds, $revisions): void {
+            $placeholders = implode(',', array_fill(0, count($selectedIds), '?'));
+            $rows = GprintPresetSql::all(GprintPresetSql::execute($db, 'SELECT id, name, gprint_text, hash FROM graph_templates_gprint WHERE id IN (' . $placeholders . ') ORDER BY id' . $this->lock(), $selectedIds));
+            if (count($rows) !== count($selectedIds)) {
                 throw new \InvalidArgumentException('One or more selected GPRINT Presets no longer exist.');
             }
             foreach ($rows as $row) {
@@ -121,17 +118,22 @@ final readonly class LegacyGprintPresetStore implements GprintPresetStore
                 }
             }
             // The legacy page only disabled the checkbox; refuse in-use presets here.
-            $query = GprintPresetSql::execute($db, 'SELECT gprint_id FROM graph_templates_item WHERE gprint_id IN (' . $placeholders . ')' . $this->lock(), $ids);
+            $query = GprintPresetSql::execute($db, 'SELECT gprint_id FROM graph_templates_item WHERE gprint_id IN (' . $placeholders . ')' . $this->lock(), $selectedIds);
             if (GprintPresetSql::column($query) !== false) {
                 throw new \InvalidArgumentException('GPRINT Presets in use by a graph or graph template cannot be deleted.');
             }
-            $query = GprintPresetSql::execute($db, 'DELETE FROM graph_templates_gprint WHERE id IN (' . $placeholders . ')', $ids);
-            if ($query->rowCount() !== count($ids)) {
+            $query = GprintPresetSql::execute($db, 'DELETE FROM graph_templates_gprint WHERE id IN (' . $placeholders . ')', $selectedIds);
+            if ($query->rowCount() !== count($selectedIds)) {
                 throw new \RuntimeException('GPRINT Preset deletion was not confirmed.');
             }
         });
     }
 
+    /**
+     * @template T
+     * @param callable(\PDO): T $operation
+     * @return T
+     */
     private function write(int $actorId, string $action, callable $operation): mixed
     {
         return $this->transaction->run($actorId, $action, 'gprint_preset', $operation);
@@ -151,6 +153,7 @@ final readonly class LegacyGprintPresetStore implements GprintPresetStore
             FROM graph_templates_gprint gp';
     }
 
+    /** @param array<int|string, bool|float|int|string|null> $row */
     private function hydrate(array $row): GprintPreset
     {
         return new GprintPreset((int) $row['id'], (string) $row['name'], (string) ($row['gprint_text'] ?? ''), (string) $row['hash'], (int) ($row['graphs'] ?? 0), (int) ($row['templates'] ?? 0));

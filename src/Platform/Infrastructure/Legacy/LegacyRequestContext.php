@@ -18,13 +18,13 @@ final readonly class LegacyRequestContext
     {
         $scriptName = $request->server->get('SCRIPT_NAME');
 
-        if (isset($scriptName) && $scriptName !== '') {
+        if (is_string($scriptName) && $scriptName !== '') {
             return $basename ? basename($scriptName) : $scriptName;
         }
 
         $scriptFilename = $request->server->get('SCRIPT_FILENAME');
 
-        if (isset($scriptFilename) && $scriptFilename !== '') {
+        if (is_string($scriptFilename) && $scriptFilename !== '') {
             return $basename ? basename($scriptFilename) : $scriptFilename;
         }
 
@@ -34,6 +34,8 @@ final readonly class LegacyRequestContext
     public function browserQueryString(Request $request): string
     {
         // The legacy wrapper owns fallback selection and missing-page logging.
-        return (string) $request->server->get('REQUEST_URI', '');
+        $uri = $request->server->get('REQUEST_URI', '');
+
+        return is_scalar($uri) ? (string) $uri : '';
     }
 }

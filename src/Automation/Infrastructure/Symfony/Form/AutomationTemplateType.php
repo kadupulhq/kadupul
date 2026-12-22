@@ -18,18 +18,25 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/** @extends AbstractType<array<string, mixed>> */
 final class AutomationTemplateType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $templates = $options['device_templates'];
+        $rawTemplates = is_array($options['device_templates'] ?? null) ? $options['device_templates'] : [];
+        $templates = [];
+        foreach ($rawTemplates as $templateId => $templateName) {
+            if (is_int($templateId) && is_string($templateName)) {
+                $templates[$templateId] = $templateName;
+            }
+        }
         $builder
             // Choices are IDs, so device templates that share a name stay distinct.
             ->add('host_template', ChoiceType::class, [
                 'label' => 'Device Template',
                 'help' => 'Select a Device Template that Devices will be matched to.',
                 'choices' => array_keys($templates),
-                'choice_label' => static fn(int $id): string => $templates[$id],
+                'choice_label' => static fn(int $id): string => $templates[$id] ?? '',
                 'choice_translation_domain' => false,
                 'placeholder' => 'Choose a Device Template',
                 'required' => false,

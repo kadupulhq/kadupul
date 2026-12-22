@@ -39,6 +39,10 @@ final class CounterNormalizer
             return new NormalizationReport([], [], 0);
         }
         $first = $samples[array_key_first($samples)];
+        if (!$first instanceof Sample) {
+            throw new UnusableSeries('Only Sample values can be normalized.');
+        }
+        $typedSamples = [];
         foreach ($samples as $sample) {
             if (!$sample instanceof Sample) {
                 throw new UnusableSeries('Only Sample values can be normalized.');
@@ -54,10 +58,11 @@ final class CounterNormalizer
             if ($sample->seriesKey() !== $first->seriesKey() || $sample->protocol !== $first->protocol) {
                 throw new UnusableSeries('All samples must belong to one series; got ' . self::describe($first) . ' and ' . self::describe($sample) . '.');
             }
+            $typedSamples[] = $sample;
         }
         $this->cardinality->admit($first->metric->toString(), $first->protocol->value . "\n" . $first->seriesKey());
 
-        [$series, $errors, $duplicates] = $this->deduplicate($samples);
+        [$series, $errors, $duplicates] = $this->deduplicate($typedSamples);
         // Sorting rather than rejecting: gNMI streams and retried polls deliver
         // late readings, and ordering by instant gives one answer for any arrival order.
         usort($series, static fn(Sample $a, Sample $b): int => [$a->timestamp->getTimestamp(), (int) $a->timestamp->format('u')] <=> [$b->timestamp->getTimestamp(), (int) $b->timestamp->format('u')]);

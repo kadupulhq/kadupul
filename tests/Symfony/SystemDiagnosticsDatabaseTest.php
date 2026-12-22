@@ -147,6 +147,14 @@ final class SystemDiagnosticsDatabaseTest extends TestCase
         self::assertSame(['Non-device source'], array_column($this->read(DiagnosticScreen::PollerCache)->rows, 0));
     }
 
+    public function testTheSummaryFilterMatchesAnyCellWithoutRegardToCase(): void
+    {
+        $page = $this->read(DiagnosticScreen::Summary, ['filter' => 'php sapi']);
+
+        self::assertSame([['PHP SAPI', PHP_SAPI]], $page->rows);
+        self::assertFalse($page->hasNext);
+    }
+
     public function testStableLookaheadPagingAndDatabaseErrorsAreNotEmptySuccess(): void
     {
         $this->database->executeStatement("UPDATE user_auth SET policy_hosts = 1 WHERE id = 42");

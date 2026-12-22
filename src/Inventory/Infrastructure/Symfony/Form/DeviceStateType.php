@@ -14,6 +14,8 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
  * Form for confirming a bulk device operation.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class DeviceStateType extends AbstractType
 {
@@ -23,10 +25,10 @@ final class DeviceStateType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('selection', HiddenType::class);
-        if ($options['edit_snmp']) {
+        if ($options['edit_snmp'] === true) {
             $builder->add('snmp', DeviceSnmpType::class, ['label' => 'SNMP settings', 'bulk' => true]);
         }
-        if ($options['edit_options']) {
+        if ($options['edit_options'] === true) {
             $builder->add('options', DeviceOptionsType::class, ['label' => 'Device options']);
         }
     }

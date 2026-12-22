@@ -54,8 +54,8 @@ final class ApplicationUseCasesTest extends TestCase
             ldapConfig: new LdapDirectoryConfig(server: 'ldap.example.internal', dnTemplate: 'uid=<username>,dc=example'),
         );
 
-        $domains = $this->createStub(AuthDomainRepository::class);
-        $domains->method('findEnabledById')->with(4)->willReturn($domain);
+        $domains = $this->createMock(AuthDomainRepository::class);
+        $domains->expects($this->atLeastOnce())->method('findEnabledById')->with(4)->willReturn($domain);
 
         $authenticator = $this->createMock(DirectoryAuthenticator::class);
         $authenticator->expects($this->never())->method('authenticate');

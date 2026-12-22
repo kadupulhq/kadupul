@@ -71,7 +71,8 @@ final class SiteActionController
             if ($form->isValid()) {
                 try {
                     $data = $form->getData();
-                    $raw = json_decode((string) $data['selection'], true, 8, JSON_THROW_ON_ERROR);
+                    $encoded = is_scalar($data['selection'] ?? null) ? (string) $data['selection'] : '';
+                    $raw = json_decode($encoded, true, 8, JSON_THROW_ON_ERROR);
                     if (!is_array($raw)) {
                         throw new \InvalidArgumentException('Invalid site selection.');
                     }
@@ -82,7 +83,7 @@ final class SiteActionController
                     if ($operation === 'delete') {
                         $delete($selection);
                     } else {
-                        $duplicate($selection, (string) $data['pattern']);
+                        $duplicate($selection, is_scalar($data['pattern'] ?? null) ? (string) $data['pattern'] : '');
                     }
                     return new RedirectResponse($urls->generate('inventory_sites', $filters + ['completed' => $operation]), 303, $headers);
                 } catch (InventoryAccessDenied $error) {

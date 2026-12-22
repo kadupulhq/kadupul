@@ -33,8 +33,8 @@ final readonly class DbalTableConversion implements TableConversion
     {
         return array_any(
             $this->connections->for($target)->fetchAllAssociative('SHOW ENGINES'),
-            static fn(array $engine): bool => strcasecmp((string) $engine['Engine'], 'InnoDB') === 0
-                && in_array(strtoupper((string) $engine['Support']), ['YES', 'DEFAULT'], true),
+            static fn(array $engine): bool => strcasecmp(self::str($engine['Engine'] ?? null), 'InnoDB') === 0
+                && in_array(strtoupper(self::str($engine['Support'] ?? null)), ['YES', 'DEFAULT'], true),
         );
     }
 
@@ -43,7 +43,12 @@ final readonly class DbalTableConversion implements TableConversion
     {
         $row = $this->connections->for($target)->fetchAssociative("SHOW GLOBAL VARIABLES LIKE 'innodb_file_per_table'");
 
-        return is_array($row) && strtolower((string) $row['Value']) === 'on';
+        return is_array($row) && strtolower(self::str($row['Value'] ?? null)) === 'on';
+    }
+
+    private static function str(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 
     #[\Override]

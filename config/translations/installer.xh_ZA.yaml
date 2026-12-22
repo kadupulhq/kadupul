@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Ixesha lokuqhuba lomsebenzi oqwalaselweyo aluqinisekisanga uthelekiso olunomda."
 "The inherited worker secret could not be confirmed against the web secret.": "Imfihlo yomsebenzi efumaneke njengelifa ayikwazanga ukuqinisekiswa ngokuchasene nemfihlo yewebhu."
 "PHP runtime comparison": "Uthelekiso lokusebenza kwe-PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Omabini amaxesha okusebenza kufuneka axhase i-PHP 8.4; iinguqulelo zesiqendu ezahlukileyo zifuna uphononongo."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Omabini amaxesha okusebenza kufuneka axhase i-PHP 8.4.1; iinguqulelo zesiqendu ezahlukileyo zifuna uphononongo."
 "Required extension comparison": "Uthelekiso lwe-extension efunekayo"
 "Required extension availability is checked; differing versions require review.": "Ukufumaneka kwe-extension efunekayo kuyajongwa; iinguqulelo ezahlukeneyo zifuna uhlaziyo."
 "Process identity comparison": "Uthelekiso lobunjani benkqubo"

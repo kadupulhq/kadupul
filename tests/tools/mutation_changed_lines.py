@@ -51,7 +51,7 @@ STAT_KEYS = (
 RESULT_KEYS = ("escaped", "uncovered", "timeouted", "errored", "syntaxErrors")
 HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+\d+(?:,(\d+))? @@")
 # One covering test in a PHPUnit XML coverage file, as php-code-coverage writes it.
-COVERED_BY = re.compile(r'<covered by="([^"]*)"\s*/>')
+COVERED_BY = re.compile(r'<covered by="([^"]*)" count="[0-9]+"\s*/>')
 
 
 class ToolFailure(Exception):
@@ -251,6 +251,8 @@ def drop_unmapped_covering_tests(coverage):
 
     for path in sorted((coverage / "coverage-xml").rglob("*.xml")):
         text = path.read_text(encoding="utf-8")
+        if len(COVERED_BY.findall(text)) != text.count("<covered "):
+            raise ToolFailure(f"cannot read the covering tests in {path.name}; the coverage format changed")
         updated = COVERED_BY.sub(keep, text)
         if updated != text:
             path.write_text(updated, encoding="utf-8")

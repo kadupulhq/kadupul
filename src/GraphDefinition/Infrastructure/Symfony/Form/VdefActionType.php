@@ -15,7 +15,11 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/** The confirmation form for deleting or duplicating VDEFs. */
+/**
+ * The confirmation form for deleting or duplicating VDEFs.
+ *
+ * @extends AbstractType<array<string, mixed>>
+ */
 final class VdefActionType extends AbstractType
 {
     /** Adds the hidden selection and revisions and the title format. */

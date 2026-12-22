@@ -15,8 +15,8 @@ final readonly class DeviceMaintenanceState
     /**
      * Captures the device state for one maintenance request.
      *
-     * @param array $queries Data queries associated with the device, keyed by query id.
-     * @param array $methods Reindex methods for those queries.
+     * @param array<int, string> $queries Data queries associated with the device, keyed by query id.
+     * @param array<int, int> $methods Reindex methods for those queries.
      */
     public function __construct(public DeviceState $device, public array $queries, public array $methods, public bool $debugEnabled) {}
     /**

@@ -51,8 +51,8 @@ $GLOBALS['nativePresentationObserver'] = static function (array $result) use ($r
     $GLOBALS['nativePresentationMarkers'] = PresentationPageEvidence::markers($case);
 };
 if (getenv('PRESENTATION_PAGE_COVERAGE') === '1') {
-    $testLoader = require $root . '/tests/vendor/autoload.php';
     require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
+    $testLoader = NativeChildCoverageEvidence::loadLibrary($root);
     require_once $root . '/tests/Helpers/PresentationPageEvidence.php';
     $filter = new SebastianBergmann\CodeCoverage\Filter();
     foreach (PresentationPageEvidence::measuredSources() as $source) {

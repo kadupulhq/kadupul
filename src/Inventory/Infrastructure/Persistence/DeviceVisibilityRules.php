@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Inventory\Infrastructure\Persistence;
 
+use Kadupul\Inventory\Infrastructure\Legacy\ConfirmedRows;
 use Kadupul\IdentityAccess\Contract\VisibilitySql;
 
 /** Compatibility entry for Inventory's existing readers and locked writers. */
@@ -33,11 +34,11 @@ final class DeviceVisibilityRules
      * Builds the SQL condition that limits devices to those the policies allow.
      * The condition refers to the host table as "h" and the local graph table as "gl", so the query embedding it must join both under those aliases.
      *
-     * @param array $policies Rows selected by POLICIES.
+     * @param array<int|string, mixed> $policies Rows selected by POLICIES.
      * @param ?\Closure(string): string $exceptions Turns an exception subquery into the SQL list placed inside IN (...); an empty string means the policy has no exceptions of that type.
      */
     public static function predicate(int $mode, array $policies, ?\Closure $exceptions = null): string
     {
-        return VisibilitySql::predicate($mode, $policies, $exceptions);
+        return VisibilitySql::predicate($mode, ConfirmedRows::confirm($policies, 'Unsupported visibility policy.'), $exceptions);
     }
 }

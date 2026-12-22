@@ -65,8 +65,9 @@ final class DeviceBulkAssignmentWriter
             $query = $database->prepare("SELECT poller_id, host_template_id, site_id, disabled FROM host WHERE id = ? AND deleted = ''");
             $query->execute([$device->id]);
             $row = $query->fetch(PDO::FETCH_ASSOC);
-            if (!is_array($row) || (int) $row['poller_id'] !== $poller || (int) $row['host_template_id'] !== $template
-                || (int) $row['site_id'] !== $site || ($row['disabled'] !== 'on') !== $enabled) {
+            if (!is_array($row) || !is_scalar($row['poller_id'] ?? null) || !is_scalar($row['host_template_id'] ?? null)
+                || !is_scalar($row['site_id'] ?? null) || (int) $row['poller_id'] !== $poller || (int) $row['host_template_id'] !== $template
+                || (int) $row['site_id'] !== $site || (($row['disabled'] ?? '') !== 'on') !== $enabled) {
                 throw new RuntimeException('Assignment could not be confirmed');
             }
         }

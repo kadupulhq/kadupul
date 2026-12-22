@@ -22,6 +22,8 @@ final readonly class DeviceAssignmentForm
     /**
      * Adds form errors for unexpected extra fields and for a choice field that did not resolve to an integer.
      *
+     * @template TData
+     * @param FormInterface<TData> $form
      * @param string $field Name of the choice field to check.
      * @param string $invalidMessage Untranslated message used when the choice is not an integer.
      */

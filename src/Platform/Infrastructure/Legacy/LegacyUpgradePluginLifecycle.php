@@ -14,20 +14,24 @@ final class LegacyUpgradePluginLifecycle
     /**
      * Retain the legacy locals visible to setup.php and includes/database.php.
      * @param list<string>|null $preorder
+     * @param-out list<string> $preorder
      * @return list<string>
      */
     public static function orderedDirectories(?array &$preorder, mixed &$p): array
     {
         global $config;
 
+        $basePath = is_array($config) && is_string($config['base_path'] ?? null) ? $config['base_path'] : '';
+
         // Upgrade plugins now
-        $plugins = glob($config['base_path'] . '/plugins/*', GLOB_ONLYDIR);
+        $plugins = glob($basePath . '/plugins/*', GLOB_ONLYDIR);
 
         // Do syslog and thold first if found
-        $preorder[] = $config['base_path'] . '/plugins/thold';
-        $preorder[] = $config['base_path'] . '/plugins/syslog';
+        $preorder ??= [];
+        $preorder[] = $basePath . '/plugins/thold';
+        $preorder[] = $basePath . '/plugins/syslog';
 
-        foreach ($plugins as $p) {
+        foreach ($plugins === false ? [] : $plugins as $p) {
             if (str_contains($p, 'thold')) {
                 // Skip, upgrading this first
             } elseif (str_contains($p, 'syslog')) {
@@ -44,6 +48,8 @@ final class LegacyUpgradePluginLifecycle
     {
         global $config;
 
+        $basePath = is_array($config) && is_string($config['base_path'] ?? null) ? $config['base_path'] : '';
+
         // Unregister plugins that no longer exist
         // We keep legacy tables due to potential
         // issues.
@@ -52,12 +58,13 @@ final class LegacyUpgradePluginLifecycle
         cacti_log('NOTE: Pruning invalid and deprecated plugins while preserving tables', true, 'UPGRADE');
 
         $plugins = db_fetch_assoc('SELECT directory FROM plugin_config');
-        if (cacti_sizeof($plugins)) {
-            foreach ($plugins as $p) {
-                $pname = $p['directory'];
+        if (is_array($plugins) && cacti_sizeof($plugins) > 0) {
+            // plugin_config.directory is NOT NULL text.
+            foreach (array_filter(array_column($plugins, 'directory'), is_scalar(...)) as $directory) {
+                $pname = (string) $directory;
 
-                if (!file_exists($config['base_path'] . '/plugins/' . $pname . '/INFO')) {
-                    if (file_exists($config['base_path'] . '/plugins/' . $pname . '/setup.php')) {
+                if (!file_exists($basePath . '/plugins/' . $pname . '/INFO')) {
+                    if (file_exists($basePath . '/plugins/' . $pname . '/setup.php')) {
                         cacti_log("NOTE: Uninstalling Plugin $pname which is not supported.  Preserving tables.", true, 'UPGRADE');
 
                         api_plugin_uninstall($pname, false);

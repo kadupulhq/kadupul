@@ -17,6 +17,7 @@ abstract class LegacyPdoSql
 {
     protected const string LABEL = '';
 
+    /** @param array<int|string, mixed> $parameters */
     public static function execute(\PDO $database, string $sql, array $parameters = []): \PDOStatement
     {
         $statement = $database->prepare($sql);
@@ -29,21 +30,28 @@ abstract class LegacyPdoSql
         return $statement;
     }
 
+    /** @return array<int|string, bool|float|int|string|null>|false */
     public static function one(\PDOStatement $statement, int $mode = \PDO::FETCH_ASSOC): array|false
     {
         $row = $statement->fetch($mode);
         self::confirmRead($statement);
+        if (!is_array($row)) {
+            return false;
+        }
+        /** @var array<int|string, bool|float|int|string|null> $row */
         return $row;
     }
 
+    /** @return list<array<string, bool|float|int|string|null>> */
     public static function all(\PDOStatement $statement): array
     {
+        /** @var list<array<string, bool|float|int|string|null>> $rows */
         $rows = $statement->fetchAll(\PDO::FETCH_ASSOC);
         self::confirmRead($statement);
         return $rows;
     }
 
-    public static function column(\PDOStatement $statement): mixed
+    public static function column(\PDOStatement $statement): bool|float|int|string|null
     {
         $value = $statement->fetchColumn();
         self::confirmRead($statement);

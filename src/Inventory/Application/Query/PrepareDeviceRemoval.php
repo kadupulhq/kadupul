@@ -24,8 +24,8 @@ final readonly class PrepareDeviceRemoval
     /**
      * Returns the devices for the confirmation step.
      *
-     * @param array $ids Devices selected for removal.
-     * @return array List of DeviceRemoval.
+     * @param array<int|string, mixed> $ids Devices selected for removal.
+     * @return list<\Kadupul\Inventory\Domain\DeviceRemoval>
      * @throws \Kadupul\Inventory\Application\Command\DevicesNotFound When a selected device does not exist or is not visible.
      * @throws \InvalidArgumentException When the ids are not 1 to 100 valid, unique ids.
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices.

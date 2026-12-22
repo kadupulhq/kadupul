@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -32,8 +34,22 @@ final readonly class LegacyDeviceEditor implements DeviceEditor
             FROM host h LEFT JOIN graph_local gl ON gl.host_id = h.id
             WHERE h.id = ? AND h.deleted = '' AND (" . $this->visibility->predicate($userId) . ')');
         $query->execute([$id]);
-        $row = $query->fetch();
-        return $row ? new Device((int) $row['id'], $row['description'], (string) $row['hostname'], (string) $row['notes'], $row['disabled'] !== 'on', (string) $row['location'], (string) $row['external_id'], (int) $row['site_id'], array_intersect_key($row, \Kadupul\Inventory\Domain\DevicePolling::DEFAULTS), array_intersect_key($row, \Kadupul\Inventory\Domain\DeviceSnmpConfiguration::PUBLIC_DEFAULTS)) : null;
+        $row = $query->fetch(\PDO::FETCH_ASSOC);
+        if (!is_array($row)) {
+            return null;
+        }
+        return new Device(
+            is_scalar($row['id'] ?? null) ? (int) $row['id'] : 0,
+            is_scalar($row['description'] ?? null) ? (string) $row['description'] : '',
+            is_scalar($row['hostname'] ?? null) ? (string) $row['hostname'] : '',
+            is_scalar($row['notes'] ?? null) ? (string) $row['notes'] : '',
+            ($row['disabled'] ?? '') !== 'on',
+            is_scalar($row['location'] ?? null) ? (string) $row['location'] : '',
+            is_scalar($row['external_id'] ?? null) ? (string) $row['external_id'] : '',
+            is_scalar($row['site_id'] ?? null) ? (int) $row['site_id'] : 0,
+            array_intersect_key($row, \Kadupul\Inventory\Domain\DevicePolling::DEFAULTS),
+            array_intersect_key($row, \Kadupul\Inventory\Domain\DeviceSnmpConfiguration::PUBLIC_DEFAULTS),
+        );
     }
     /**
      * Saves the device in the edit worker, which rechecks the revision.
@@ -52,10 +68,11 @@ final readonly class LegacyDeviceEditor implements DeviceEditor
             'description' => $device->description(), 'hostname' => $device->hostname(), 'notes' => $device->notes(), 'enabled' => $device->enabled(),
             'location' => $device->location(), 'external_id' => $device->externalId(), 'site_id' => $device->siteId(), 'polling' => $device->polling(), 'snmp' => $device->snmpChange()->fields], JSON_THROW_ON_ERROR));
         $process->run();
-        if (!preg_match('/KADUPUL_EDIT_RESULT=(\{[^\r\n]+\})/', $process->getOutput(), $match)) {
+        if (preg_match('/KADUPUL_EDIT_RESULT=(\{[^\r\n]+\})/', $process->getOutput(), $match) !== 1) {
             throw new \RuntimeException('Save outcome is unknown. Reload the device before retrying.');
         }
-        $status = json_decode($match[1], true, 512, JSON_THROW_ON_ERROR)['status'] ?? '';
+        $decoded = json_decode($match[1], true, 512, JSON_THROW_ON_ERROR);
+        $status = is_array($decoded) && is_string($decoded['status'] ?? null) ? $decoded['status'] : '';
         if ($status === 'snmp_invalid') {
             throw new \InvalidArgumentException('SNMP settings and stored credentials are incompatible. Replace credentials or review the selected settings.');
         }

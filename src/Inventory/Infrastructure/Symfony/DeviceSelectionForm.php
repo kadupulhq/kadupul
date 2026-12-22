@@ -29,8 +29,9 @@ final readonly class DeviceSelectionForm
      * Loads the devices named in the request's "ids" query parameter for a confirmation page.
      * The callback runs before the ids are validated so that authorization comes first.
      *
-     * @param callable $prepare Receives the raw ids and returns the devices to confirm.
-     * @return array|Response The devices, the validated ids and the list filters to return to; or a 400, 401, 403 or 404 response.
+     * @template TDevice
+     * @param callable(array<int|string, mixed>): list<TDevice> $prepare Receives the raw ids and returns the devices to confirm.
+     * @return array{list<TDevice>, list<int>, array<string, int|string>}|Response The devices, the validated ids and the list filters to return to; or a 400, 401, 403 or 404 response.
      */
     public function prepare(Request $request, callable $prepare): array|Response
     {
@@ -53,14 +54,15 @@ final readonly class DeviceSelectionForm
     /**
      * Decodes the submitted selection and checks that it covers exactly the ids that were confirmed.
      *
-     * @param array $data Submitted form data containing a JSON "selection".
-     * @param array $ids The ids shown on the confirmation page.
+     * @param array<string, mixed> $data Submitted form data containing a JSON "selection".
+     * @param list<int> $ids The ids shown on the confirmation page.
      * @throws \InvalidArgumentException When the selection is malformed or differs from $ids.
      * @throws \JsonException When the selection is not valid JSON.
      */
     public function selection(array $data, array $ids): DeviceSelection
     {
-        $raw = json_decode((string) $data['selection'], true, 8, JSON_THROW_ON_ERROR);
+        $encoded = is_scalar($data['selection'] ?? null) ? (string) $data['selection'] : '';
+        $raw = json_decode($encoded, true, 8, JSON_THROW_ON_ERROR);
         if (!is_array($raw)) {
             throw new \InvalidArgumentException('Invalid device selection.');
         }
@@ -73,6 +75,9 @@ final readonly class DeviceSelectionForm
 
     /**
      * Adds a form error when the submission has fields the form does not define.
+     *
+     * @template TData
+     * @param FormInterface<TData> $form
      */
     public function rejectExtraFields(FormInterface $form): void
     {
@@ -85,6 +90,8 @@ final readonly class DeviceSelectionForm
      * Records a failed bulk operation on the form and picks the HTTP status for it.
      * Conflicts give 409, an invalid selection gives 422, and any other failure is reported as uncertain with 502. An access or not-found error returns a final response instead.
      *
+     * @template TData
+     * @param FormInterface<TData> $form
      * @param string $uncertain Untranslated message shown when the outcome is unknown.
      * @return int|Response The status to render the form with, or a final response.
      */

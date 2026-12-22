@@ -14,6 +14,7 @@ final readonly class DiagnosticFilters
     /** @param array<string, string> $query */
     private function __construct(public array $query, public int $page, public int $rows) {}
 
+    /** @param array<array-key, mixed> $input */
     public static function fromQuery(array $input, DiagnosticScreen $screen): self
     {
         $defaults = ['filter' => '', 'page' => '1', 'rows' => '25'];
@@ -22,17 +23,19 @@ final readonly class DiagnosticFilters
         } elseif ($screen === DiagnosticScreen::DataQueryCache) {
             $defaults += ['host_id' => '-1', 'snmp_query_id' => '-1', 'with_index' => '0'];
         }
+        $overrides = [];
         foreach ($input as $key => $value) {
-            if (!array_key_exists($key, $defaults) || !is_string($value)) {
+            if (!is_string($key) || !array_key_exists($key, $defaults) || !is_string($value)) {
                 throw new \InvalidArgumentException('Invalid diagnostic filters.');
             }
+            $overrides[$key] = $value;
         }
-        $query = array_replace($defaults, $input);
-        if (!preg_match('//u', $query['filter']) || mb_strlen($query['filter'], 'UTF-8') > 512 || preg_match('/[\x00-\x1f\x7f]/', $query['filter'])) {
+        $query = array_replace($defaults, $overrides);
+        if (preg_match('//u', $query['filter']) !== 1 || mb_strlen($query['filter'], 'UTF-8') > 512 || preg_match('/[\x00-\x1f\x7f]/', $query['filter']) !== 0) {
             throw new \InvalidArgumentException('Invalid diagnostic filters.');
         }
         foreach (['page' => [1, 99999], 'host_id' => [-1, 16777215], 'template_id' => [-1, 16777215], 'snmp_query_id' => [-1, 16777215], 'poller_action' => [-1, 2], 'status' => [-1, 1], 'with_index' => [0, 1]] as $key => [$min, $max]) {
-            if (isset($query[$key]) && (!preg_match('/\A(?:0|[1-9][0-9]{0,8}|-1)\z/D', $query[$key]) || (int) $query[$key] < $min || (int) $query[$key] > $max)) {
+            if (isset($query[$key]) && (preg_match('/\A(?:0|[1-9][0-9]{0,8}|-1)\z/D', $query[$key]) !== 1 || (int) $query[$key] < $min || (int) $query[$key] > $max)) {
                 throw new \InvalidArgumentException('Invalid diagnostic filters.');
             }
         }

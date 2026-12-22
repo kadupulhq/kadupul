@@ -9,9 +9,10 @@ declare(strict_types=1);
 
 use SebastianBergmann\CodeCoverage\CodeCoverage;
 use SebastianBergmann\CodeCoverage\Data\ProcessedCodeCoverageData;
+use SebastianBergmann\CodeCoverage\Data\RawCodeCoverageData;
 use SebastianBergmann\CodeCoverage\Driver\Selector;
 use SebastianBergmann\CodeCoverage\Filter;
-use SebastianBergmann\CodeCoverage\Report\Clover;
+use SebastianBergmann\CodeCoverage\Report\Facade;
 
 $root = dirname(__DIR__, 3);
 require $root . '/tests/vendor/autoload.php';
@@ -20,11 +21,9 @@ if ($argc !== 4) {
     throw new RuntimeException('Usage: merge_poller_coverage.php UNIT.php INTEGRATION_DIR OUTPUT.xml');
 }
 
-// The serialized object is produced locally by PHPUnit in this same CI job.
-$coverage = require $argv[1];
-if (!$coverage instanceof CodeCoverage) {
-    throw new RuntimeException('Invalid unit coverage artifact');
-}
+// The serialized report is produced by PHPUnit in this same CI run.
+require_once $root . '/tests/Symfony/SerializedCoverage.php';
+$coverage = \Kadupul\Tests\SerializedCoverage::load($argv[1]);
 $manifest = json_decode(file_get_contents($argv[2] . '/observations.json'), true, 512, JSON_THROW_ON_ERROR);
 $expected = ['database/fresh-schema', 'upgrade/install', 'poller/run-reachable', 'graphs/definition',
     'poller/rrd-failure', 'poller/device-unreachable', 'faults/missing-rrd-file', 'faults/database-unreachable',
@@ -77,8 +76,8 @@ foreach (array_keys($mapped) as $path) {
     $coverage->filter()->includeFile($path);
 }
 
-// PHPUnit 12 retains copied CLI files in the coverage filter even after the
-// child fixture remaps measured data to the checked-in source path. Native
+// A report can name a copied CLI file: one that still existed when PHPUnit
+// wrote the report, or one whose measured lines kept the copy's path. Native
 // tests remove their scratch directories before this merger runs, so restore
 // only copies referenced by this artifact, using an exact hash-bound manifest
 // for renamed entrypoints or an unambiguous source suffix for older artifacts.
@@ -200,6 +199,7 @@ $lineCoverage = $canonicalData->lineCoverage();
 $functionCoverage = $canonicalData->functionCoverage();
 foreach ($temporaryCoverageSources as $path => $source) {
     $copiedData = new ProcessedCodeCoverageData();
+    $copiedData->setTestIds($canonicalData->testIds());
     $copiedData->setLineCoverage(isset($lineCoverage[$path]) ? [$source => $lineCoverage[$path]] : []);
     $copiedData->setFunctionCoverage(isset($functionCoverage[$path]) ? [$source => $functionCoverage[$path]] : []);
     $canonicalData->merge($copiedData);
@@ -220,16 +220,13 @@ $canonicalCoverage->setData($canonicalData);
 $canonicalCoverage->setTests($coverage->getTests());
 $coverage = $canonicalCoverage;
 
-$rawCoverageClass = class_exists(\SebastianBergmann\CodeCoverage\Data\RawCodeCoverageData::class)
-    ? \SebastianBergmann\CodeCoverage\Data\RawCodeCoverageData::class
-    : \SebastianBergmann\CodeCoverage\RawCodeCoverageData::class;
-$coverage->append($rawCoverageClass::fromXdebugWithoutPathCoverage($mapped), 'poller integration');
+$coverage->append(RawCodeCoverageData::fromLineCoverage($mapped), 'poller integration');
 require_once $root . '/tests/Symfony/NativeCoverageComposition.php';
 \Kadupul\Tests\NativeCoverageComposition::write($coverage, $root, 'legacy', $argv[3] . '.native.json');
 // Use PHPUnit's writer to recompute all metrics from measured line data.
 $temp = tempnam(dirname($argv[3]), 'poller-clover-');
 try {
-    (new Clover())->process($coverage, $temp);
+    Facade::fromObject($coverage)->renderClover($temp);
     if (!rename($temp, $argv[3])) {
         throw new RuntimeException('Cannot publish combined coverage');
     }

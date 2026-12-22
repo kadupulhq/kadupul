@@ -68,7 +68,7 @@ final readonly class LegacyColorTemplateStore implements ColorTemplateStore
     public function find(int $id): ?ColorTemplate
     {
         $row = ColorTemplateSql::one(ColorTemplateSql::execute($this->database->get(), $this->query() . ' WHERE ct.color_template_id = ?', [$id]));
-        return $row ? $this->hydrate($row) : null;
+        return $row !== false ? $this->hydrate($row) : null;
     }
 
     public function findMany(array $ids): array
@@ -113,7 +113,7 @@ final readonly class LegacyColorTemplateStore implements ColorTemplateStore
                 return $newId;
             }
             $row = ColorTemplateSql::one(ColorTemplateSql::execute($db, 'SELECT color_template_id, name FROM color_templates WHERE color_template_id = ?' . $this->lock(), [$id]));
-            if (!$row) {
+            if ($row === false) {
                 throw new \InvalidArgumentException('Color Template not found.');
             }
             if ($revision === null || !hash_equals((new ColorTemplate($id, (string) $row['name']))->revision, $revision)) {
@@ -171,22 +171,31 @@ final readonly class LegacyColorTemplateStore implements ColorTemplateStore
 
     public function reorder(int $actorId, int $templateId, array $itemIds, string $revision): void
     {
-        if (!array_is_list($itemIds) || count($itemIds) > 1000 || count(array_unique($itemIds)) !== count($itemIds)
-            || array_filter($itemIds, static fn(mixed $id): bool => !is_int($id) || $id < 1) !== []) {
+        if (!array_is_list($itemIds) || count($itemIds) > 1000) {
             throw new \InvalidArgumentException('Invalid color item order.');
         }
-        $this->write($actorId, 'item.reorder', (string) $templateId, function (\PDO $db) use ($templateId, $itemIds, $revision): void {
+        $orderedIds = [];
+        foreach ($itemIds as $id) {
+            if (!is_int($id) || $id < 1) {
+                throw new \InvalidArgumentException('Invalid color item order.');
+            }
+            $orderedIds[] = $id;
+        }
+        if (count(array_unique($orderedIds)) !== count($orderedIds)) {
+            throw new \InvalidArgumentException('Invalid color item order.');
+        }
+        $this->write($actorId, 'item.reorder', (string) $templateId, function (\PDO $db) use ($templateId, $orderedIds, $revision): void {
             $this->lockTemplate($db, $templateId);
             $rows = ColorTemplateSql::all(ColorTemplateSql::execute($db, 'SELECT color_template_item_id, color_template_id, color_id, sequence FROM color_template_items WHERE color_template_id = ? ORDER BY sequence, color_template_item_id' . $this->lock(), [$templateId]));
             $current = array_map(static fn(array $row): ColorTemplateItem => new ColorTemplateItem((int) $row['color_template_item_id'], $templateId, (int) $row['color_id'], (int) $row['sequence'], ''), $rows);
             $stored = array_map(static fn(ColorTemplateItem $item): int => $item->id, $current);
-            $submitted = $itemIds;
+            $submitted = $orderedIds;
             sort($stored, SORT_NUMERIC);
             sort($submitted, SORT_NUMERIC);
             if (!hash_equals(ColorTemplateItem::orderRevision($current), $revision) || $stored !== $submitted) {
                 throw new \InvalidArgumentException('Color item order changed. Reload before reordering.');
             }
-            foreach ($itemIds as $position => $itemId) {
+            foreach ($orderedIds as $position => $itemId) {
                 ColorTemplateSql::execute($db, 'UPDATE color_template_items SET sequence = ? WHERE color_template_item_id = ? AND color_template_id = ?', [$position + 1, $itemId, $templateId]);
             }
         });
@@ -226,7 +235,11 @@ final readonly class LegacyColorTemplateStore implements ColorTemplateStore
         });
     }
 
-    /** @return array<int, string> names of the locked selection */
+    /**
+     * @param list<int> $ids
+     * @param array<int|string, mixed> $expected
+     * @return array<int, string> names of the locked selection
+     */
     private function assertRevisions(\PDO $db, array $ids, array $expected): array
     {
         $rows = ColorTemplateSql::all(ColorTemplateSql::execute($db, 'SELECT color_template_id, name FROM color_templates WHERE color_template_id IN (' . $this->placeholders($ids) . ') ORDER BY color_template_id' . $this->lock(), $ids));
@@ -238,7 +251,11 @@ final readonly class LegacyColorTemplateStore implements ColorTemplateStore
                 throw new \InvalidArgumentException(self::CHANGED);
             }
         }
-        return array_column($rows, 'name', 'color_template_id');
+        $names = [];
+        foreach ($rows as $row) {
+            $names[(int) $row['color_template_id']] = (string) $row['name'];
+        }
+        return $names;
     }
 
     /**
@@ -252,7 +269,10 @@ final readonly class LegacyColorTemplateStore implements ColorTemplateStore
     {
         $placeholders = implode(',', array_fill(0, count($ids), '?'));
         $suffix = $lock && $db->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
-        $names = array_column(ColorTemplateSql::all(ColorTemplateSql::execute($db, 'SELECT color_template_id, name FROM color_templates WHERE color_template_id IN (' . $placeholders . ') ORDER BY color_template_id' . $suffix, $ids)), 'name', 'color_template_id');
+        $names = [];
+        foreach (ColorTemplateSql::all(ColorTemplateSql::execute($db, 'SELECT color_template_id, name FROM color_templates WHERE color_template_id IN (' . $placeholders . ') ORDER BY color_template_id' . $suffix, $ids)) as $row) {
+            $names[(int) $row['color_template_id']] = (string) $row['name'];
+        }
         $items = [];
         $query = ColorTemplateSql::execute($db, 'SELECT color_template_id, color_template_item_id, color_id, sequence FROM color_template_items WHERE color_template_id IN (' . $placeholders . ') ORDER BY color_template_id, sequence, color_template_item_id' . $suffix, $ids);
         foreach (ColorTemplateSql::all($query) as $row) {
@@ -260,12 +280,16 @@ final readonly class LegacyColorTemplateStore implements ColorTemplateStore
         }
         $revisions = [];
         foreach ($names as $id => $name) {
-            $revisions[(int) $id] = hash('sha256', json_encode([(int) $id, (string) $name, $items[(int) $id] ?? []], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+            $revisions[$id] = hash('sha256', json_encode([$id, $name, $items[$id] ?? []], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
         }
         return $revisions;
     }
 
-    /** Lock the reference rows so a concurrent aggregate save waits for this write. */
+    /**
+     * Lock the reference rows so a concurrent aggregate save waits for this write.
+     *
+     * @param list<int> $ids
+     */
     private function referenced(\PDO $db, array $ids): bool
     {
         foreach (['aggregate_graph_templates_item', 'aggregate_graphs_graph_item'] as $table) {
@@ -287,7 +311,7 @@ final readonly class LegacyColorTemplateStore implements ColorTemplateStore
     private function lockItem(\PDO $db, int $templateId, int $itemId, ?string $revision): void
     {
         $row = ColorTemplateSql::one(ColorTemplateSql::execute($db, 'SELECT color_template_item_id, color_template_id, color_id, sequence FROM color_template_items WHERE color_template_item_id = ? AND color_template_id = ?' . $this->lock(), [$itemId, $templateId]));
-        if (!$row) {
+        if ($row === false) {
             throw new \InvalidArgumentException('Color item not found.');
         }
         $current = new ColorTemplateItem($itemId, $templateId, (int) $row['color_id'], (int) $row['sequence'], '');
@@ -296,22 +320,38 @@ final readonly class LegacyColorTemplateStore implements ColorTemplateStore
         }
     }
 
-    /** @return list<int> */
+    /**
+     * @param array<array-key, mixed> $ids
+     * @return non-empty-list<int>
+     */
     private function selection(array $ids): array
     {
-        if ($ids === [] || count($ids) > ColorTemplateStore::MAX_SELECTION || array_filter($ids, static fn(mixed $id): bool => !is_int($id) || $id < 1) !== []) {
+        if ($ids === [] || count($ids) > ColorTemplateStore::MAX_SELECTION) {
             throw new \InvalidArgumentException('Invalid color template selection.');
         }
-        $ids = array_values(array_unique($ids));
-        sort($ids, SORT_NUMERIC);
-        return $ids;
+        $selected = [];
+        foreach ($ids as $id) {
+            if (!is_int($id) || $id < 1) {
+                throw new \InvalidArgumentException('Invalid color template selection.');
+            }
+            $selected[] = $id;
+        }
+        $selected = array_values(array_unique($selected));
+        sort($selected, SORT_NUMERIC);
+        return $selected;
     }
 
+    /** @param non-empty-list<int> $ids */
     private function target(array $ids): string
     {
-        return count($ids) === 1 ? (string) $ids[0] : 'selection-' . substr(hash('sha256', implode(',', $ids)), 0, 32);
+        return count($ids) === 1 ? (string) $ids[0] : 'selection-' . substr(hash('sha256', implode(',', array_map(strval(...), $ids))), 0, 32);
     }
 
+    /**
+     * @template T
+     * @param callable(\PDO): T $operation
+     * @return T
+     */
     private function write(int $actorId, string $action, string $target, callable $operation): mixed
     {
         return $this->transaction->run($actorId, $action, $target, $operation);
@@ -325,6 +365,7 @@ final readonly class LegacyColorTemplateStore implements ColorTemplateStore
         return $shared ? ' LOCK IN SHARE MODE' : ' FOR UPDATE';
     }
 
+    /** @param list<int> $ids */
     private function placeholders(array $ids): string
     {
         return implode(',', array_fill(0, count($ids), '?'));
@@ -340,6 +381,7 @@ final readonly class LegacyColorTemplateStore implements ColorTemplateStore
             FROM color_templates ct';
     }
 
+    /** @param array<int|string, bool|float|int|string|null> $row */
     private function hydrate(array $row): ColorTemplate
     {
         return new ColorTemplate((int) $row['color_template_id'], (string) $row['name'], (int) ($row['graphs'] ?? 0), (int) ($row['templates'] ?? 0), (int) ($row['items'] ?? 0));

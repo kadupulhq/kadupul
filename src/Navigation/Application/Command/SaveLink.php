@@ -19,6 +19,7 @@ final readonly class SaveLink
      * Saves the link and returns its id.
      *
      * @param int|null $id the link to update, or null to create one
+     * @param array<string, mixed> $fields
      * @param string $revision the revision of the link list the caller last read; a stale one is refused
      * @throws \Kadupul\Navigation\Application\Query\LinkAccessDenied when the actor may not manage links
      * @throws \InvalidArgumentException when the fields are invalid

@@ -81,11 +81,17 @@ SQL,
         $where = implode(' OR ', array_map(static fn(string $column): string => 'listing.' . $column . ' LIKE ?', $search));
         $params = array_fill(0, count($search), '%' . $filters->filter . '%');
         $types = array_fill(0, count($search), ParameterType::STRING);
-        return $this->database->fetchAllAssociative(
-            'SELECT listing.* FROM (' . $source . ') listing WHERE (' . $where . ') ORDER BY listing.'
-                . $filters->sortColumn . ' ' . $filters->sortDirection . ', listing.id ASC LIMIT ? OFFSET ?',
-            [...$params, $filters->rows + 1, ($filters->page - 1) * $filters->rows],
-            [...$types, ParameterType::INTEGER, ParameterType::INTEGER],
+        return array_map(
+            static fn(array $row): array => array_map(
+                static fn(mixed $value): float|int|string|null => is_int($value) || is_float($value) || is_string($value) || $value === null ? $value : (is_bool($value) ? (int) $value : null),
+                $row,
+            ),
+            $this->database->fetchAllAssociative(
+                'SELECT listing.* FROM (' . $source . ') listing WHERE (' . $where . ') ORDER BY listing.'
+                    . $filters->sortColumn . ' ' . $filters->sortDirection . ', listing.id ASC LIMIT ? OFFSET ?',
+                [...$params, $filters->rows + 1, ($filters->page - 1) * $filters->rows],
+                [...$types, ParameterType::INTEGER, ParameterType::INTEGER],
+            ),
         );
     }
 }

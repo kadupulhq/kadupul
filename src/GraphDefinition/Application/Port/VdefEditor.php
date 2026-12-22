@@ -39,6 +39,9 @@ interface VdefEditor
     /** @param list<int> $orderedItemIds */
     public function reorder(int $actorId, int $vdefId, array $orderedItemIds, string $revision): void;
 
-    /** @param list<int> $ids */
+    /**
+     * @param list<int> $ids
+     * @param array<int|string, string> $revisions
+     */
     public function act(int $actorId, string $action, array $ids, string $titleFormat = '<vdef_title> (1)', array $revisions = []): void;
 }

@@ -43,13 +43,13 @@ final class ColumnDrift
             // MODIFY resets omitted attributes. Preserve the actual text
             // collation for compatible character types, including when a
             // newer baseline records a different installation's collation.
-            $targetType = ColumnType::parse((string) $dbc['table_type']);
+            $targetType = ColumnType::parse($dbc['table_type'] ?? '');
             if (is_string($c['Collation'] ?? null)
                 && in_array($targetType?->base, [ColumnBase::Char, ColumnBase::Varchar, ColumnBase::Tinytext,
                     ColumnBase::Text, ColumnBase::Mediumtext, ColumnBase::Longtext], true)) {
                 $dbc['table_collation'] = $c['Collation'];
             }
-            $liveType = ColumnType::parse(strtolower(trim((string) $c['Type'])));
+            $liveType = ColumnType::parse(strtolower(trim($c['Type'])));
             if ($targetType !== null && $liveType !== null && $targetType->changesIntegerSignedness($liveType)) {
                 if ($output) {
                     $lines[] = "ERROR Col: '" . $c['Field'] . "', integer signedness differs. Audit schema: '" . $dbc['table_type'] . "', Is: '" . $c['Type'] . "'. Manual range review is required; not modified.";
@@ -142,9 +142,9 @@ final class ColumnDrift
         return $value;
     }
 
-    private static function display(mixed $value): string
+    private static function display(?string $value): string
     {
-        return $value === null ? 'NULL' : "'" . (string) $value . "'";
+        return $value === null ? 'NULL' : "'" . $value . "'";
     }
 
     private static function withoutIntegerDisplayWidth(mixed $type): mixed
@@ -160,28 +160,29 @@ final class ColumnDrift
      * The column, when the audit schema lists it in a type narrower than the
      * live one. Types outside ColumnType's grammar are never narrower.
      *
-     * @param array{Field: string, Type: string} $live the column as SHOW COLUMNS printed it
-     * @param array<string, mixed> $dbc the baseline row as loaded
+     * @param array{Field: string, Type: string, ...} $live the column as SHOW COLUMNS printed it
+     * @param array{table_name: string, table_sequence: int, table_field: string, table_type: ?string, table_null: ?string, table_key: ?string, table_default: ?string, table_extra: ?string, table_collation: ?string} $dbc the baseline row as loaded
      */
     private static function widened(array $live, array $dbc): ?WidenedColumn
     {
-        $type = ColumnType::parse((string) $live['Type']);
-        $listed = ColumnType::parse((string) $dbc['table_type']);
+        $listedType = $dbc['table_type'] ?? '';
+        $type = ColumnType::parse($live['Type']);
+        $listed = ColumnType::parse($listedType);
         if ($type === null || $listed === null || !$listed->narrows($type)) {
             return null;
         }
 
-        return new WidenedColumn((string) $live['Field'], (string) $live['Type'], (string) $dbc['table_type']);
+        return new WidenedColumn($live['Field'], $live['Type'], $listedType);
     }
 
     /**
-     * @param array<string, mixed> $dbc the baseline row as the attribute loop left it
+     * @param array{table_name: string, table_sequence: int, table_field: string, table_type: ?string, table_null: ?string, table_key: ?string, table_default: ?string, table_extra: ?string, table_collation: ?string} $dbc the baseline row as the attribute loop left it
      * @param string $field the column as the server lists it; the baseline matched it without letter case
      */
     private static function modify(array $dbc, string $field): AlterClause
     {
-        $head = 'MODIFY COLUMN `' . $dbc['table_field'] . '` ' . $dbc['table_type']
-            . ($dbc['table_collation'] === null ? '' : ' COLLATE ' . $dbc['table_collation']) . ($dbc['table_null'] == 'NO' ? ' NOT NULL' : '');
+        $head = 'MODIFY COLUMN `' . $dbc['table_field'] . '` ' . ($dbc['table_type'] ?? '')
+            . ($dbc['table_collation'] === null ? '' : ' COLLATE ' . $dbc['table_collation']) . ($dbc['table_null'] === 'NO' ? ' NOT NULL' : '');
         [$props, $default, $now, $extra] = self::props($dbc);
         // The typed clause names the live column exactly, so the adapter can
         // hold it to the catalog; the original's text keeps the baseline's case.
@@ -190,16 +191,16 @@ final class ColumnDrift
         return $spec === null ? new UnbuildableClause($head . $props) : new ModifyColumn($spec, $head . $props);
     }
 
-    /** @param array<string, mixed> $dbc the baseline row as loaded */
+    /** @param array{table_name: string, table_sequence: int, table_field: string, table_type: ?string, table_null: ?string, table_key: ?string, table_default: ?string, table_extra: ?string, table_collation: ?string} $dbc the baseline row as loaded */
     private static function add(AuditBaseline $baseline, string $table, array $dbc): AlterClause
     {
         $after = self::previous($baseline, $table, $dbc['table_field']);
-        $position = $after === 'first' ? 'first' : 'AFTER `' . $after . '`';
-        $head = 'ADD COLUMN `' . $dbc['table_field'] . '` ' . $dbc['table_type']
-            . ($dbc['table_collation'] === null ? '' : ' COLLATE ' . $dbc['table_collation']) . ($dbc['table_null'] == 'NO' ? ' NOT NULL' : '');
+        $position = $after === 'first' ? 'first' : 'AFTER `' . ($after ?? '') . '`';
+        $head = 'ADD COLUMN `' . $dbc['table_field'] . '` ' . ($dbc['table_type'] ?? '')
+            . ($dbc['table_collation'] === null ? '' : ' COLLATE ' . $dbc['table_collation']) . ($dbc['table_null'] === 'NO' ? ' NOT NULL' : '');
         [$props, $default, $now, $extra] = self::props($dbc);
         $legacy = $head . $props . ' ' . $position;
-        $spec = self::spec((string) $dbc['table_field'], $dbc, $default, $now, $extra);
+        $spec = self::spec($dbc['table_field'], $dbc, $default, $now, $extra);
         // get_previous_column() returned nothing for a column without a
         // sequence, which made "AFTER ``".
         if ($spec === null || ($after !== 'first' && !BaselineName::valid($after))) {
@@ -213,20 +214,20 @@ final class ColumnDrift
     private static function previous(AuditBaseline $baseline, string $table, string $field): ?string
     {
         $sequence = $baseline->column($table, $field)?->sequence;
-        if (empty($sequence)) {
+        if ($sequence === null || $sequence === 0) {
             return null;
         }
-        if ($sequence == 1) {
+        if ($sequence === 1) {
             return 'first';
         }
 
-        return array_find($baseline->columns($table), static fn(BaselineColumn $column): bool => $column->sequence == $sequence - 1)?->field;
+        return array_find($baseline->columns($table), static fn(BaselineColumn $column): bool => $column->sequence === $sequence - 1)?->field;
     }
 
     /**
      * make_column_props(): the text, and the same decisions as typed parts.
      *
-     * @param array<string, mixed> $dbc
+     * @param array{table_name: string, table_sequence: int, table_field: string, table_type: ?string, table_null: ?string, table_key: ?string, table_default: ?string, table_extra: ?string, table_collation: ?string} $dbc
      * @return array{0: string, 1: ?string, 2: bool, 3: string}
      */
     private static function props(array $dbc): array
@@ -239,42 +240,43 @@ final class ColumnDrift
             $dbc['table_extra'] = str_replace('current_timestamp()', 'CURRENT_TIMESTAMP', $dbc['table_extra']);
             $dbc['table_extra'] = trim(str_replace('DEFAULT_GENERATED', '', $dbc['table_extra']));
         }
+        $tableType = $dbc['table_type'] ?? '';
         if ($dbc['table_default'] === 'CURRENT_TIMESTAMP') {
             $text .= ' DEFAULT CURRENT_TIMESTAMP';
             $now = true;
         } elseif ($dbc['table_default'] !== null) {
-            if ($dbc['table_null'] == 'YES') {
-                $text .= ' DEFAULT ' . (preg_match('/^(?:tinyint|smallint|mediumint|int|bigint|decimal|float|double)/i', (string) $dbc['table_type']) === 1
+            if ($dbc['table_null'] === 'YES') {
+                $text .= ' DEFAULT ' . (preg_match('/^(?:tinyint|smallint|mediumint|int|bigint|decimal|float|double)/i', $tableType) === 1
                     && $dbc['table_default'] !== '' && is_numeric($dbc['table_default'])
                     ? "'" . $dbc['table_default'] . "'" : '"' . $dbc['table_default'] . '"');
-                $default = (string) $dbc['table_default'];
+                $default = $dbc['table_default'];
             } else {
-                if (str_contains((string) $dbc['table_type'], 'int(') && $dbc['table_default'] === '') {
+                if (str_contains($tableType, 'int(') && $dbc['table_default'] === '') {
                     $text .= ' DEFAULT "0"';
                     $default = '0';
                 } else {
                     $text .= " DEFAULT '" . $dbc['table_default'] . "'";
-                    $default = (string) $dbc['table_default'];
+                    $default = $dbc['table_default'];
                 }
             }
         }
-        $extra = (string) $dbc['table_extra'];
-        if ($dbc['table_extra'] != '') {
-            $text .= ' ' . $dbc['table_extra'];
+        $extra = $dbc['table_extra'] ?? '';
+        if ($extra !== '') {
+            $text .= ' ' . $extra;
         }
 
         return [$text, $default, $now, $extra];
     }
 
-    /** @param array<string, mixed> $dbc */
+    /** @param array{table_name: string, table_sequence: int, table_field: string, table_type: ?string, table_null: ?string, table_key: ?string, table_default: ?string, table_extra: ?string, table_collation: ?string} $dbc */
     private static function spec(string $name, array $dbc, ?string $default, bool $now, string $extra): ?ColumnSpec
     {
-        $type = ColumnType::parse((string) $dbc['table_type']);
+        $type = ColumnType::parse($dbc['table_type'] ?? '');
         $parsed = ColumnExtra::fromLegacy($extra);
         if ($type === null || $parsed === null || !BaselineName::valid($name)) {
             return null;
         }
 
-        return new ColumnSpec($name, $type, $dbc['table_null'] == 'NO', $default, $now, $parsed, $dbc['table_collation'] ?? null);
+        return new ColumnSpec($name, $type, $dbc['table_null'] === 'NO', $default, $now, $parsed, $dbc['table_collation']);
     }
 }

@@ -189,4 +189,24 @@ final class NativeAuthenticationSessionTest extends TestCase
             self::assertSame('', session_id());
         }
     }
+
+
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testAnInstallationWithoutASessionNameStartsNoSession(): void
+    {
+        $configuration = $this->createMock(LegacyConfiguration::class);
+        $configuration->method('values')->willReturn(['root' => sys_get_temp_dir(), 'database_sessions' => false, 'url_path' => '/', 'cookie_domain' => '']);
+        $database = $this->createMock(DatabaseConnection::class);
+        $database->expects(self::never())->method('get');
+        ini_set('session.sid_length', '48');
+
+        try {
+            (new NativeAuthenticationSession($configuration, $database))->establish(9, Request::create('/about'), '127.0.0.1', str_repeat('a', 64));
+            self::fail('A session was started under no name.');
+        } catch (RuntimeException $failure) {
+            self::assertSame('Authentication session name is not configured.', $failure->getMessage());
+            self::assertSame(PHP_SESSION_NONE, session_status());
+        }
+    }
 }

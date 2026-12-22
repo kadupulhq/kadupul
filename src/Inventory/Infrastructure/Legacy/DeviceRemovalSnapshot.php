@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -28,17 +30,25 @@ final class DeviceRemovalSnapshot
         if ($lock && !$db->inTransaction()) {
             throw new \LogicException('Removal locks require a transaction');
         }
-        $ids = [];
+        $graphIds = $dataSourceIds = [];
         // The removal worker uses REPEATABLE READ. InnoDB next-key locks on
         // these host_id ranges also exclude concurrent inserts/reassignments,
         // even for an empty set; a host-row lock alone would not provide that.
         foreach (['graph_local', 'data_local'] as $table) {
             $query = $db->prepare("SELECT id FROM $table WHERE host_id = ? ORDER BY id" . ($lock ? ' FOR UPDATE' : ''));
-            if (!$query->execute([$device->id])) {
+            if ($query === false || !$query->execute([$device->id])) {
                 throw new \RuntimeException('Removal preview unavailable');
             }
-            $ids[] = array_map('intval', $query->fetchAll(\PDO::FETCH_COLUMN));
+            $list = [];
+            foreach ($query->fetchAll(\PDO::FETCH_COLUMN) as $value) {
+                $list[] = is_scalar($value) ? (int) $value : 0;
+            }
+            if ($table === 'graph_local') {
+                $graphIds = $list;
+            } else {
+                $dataSourceIds = $list;
+            }
         }
-        return new DeviceRemoval($device, ...$ids);
+        return new DeviceRemoval($device, $graphIds, $dataSourceIds);
     }
 }

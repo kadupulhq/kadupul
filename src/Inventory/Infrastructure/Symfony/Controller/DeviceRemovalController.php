@@ -51,7 +51,8 @@ final class DeviceRemovalController
                 try {
                     $data = $form->getData();
                     $selection = $selectionForm->selection($data, $ids);
-                    $policy = DeviceRemovalPolicy::tryFrom($data['policy']);
+                    $rawPolicy = $data['policy'] ?? null;
+                    $policy = is_int($rawPolicy) || is_string($rawPolicy) ? DeviceRemovalPolicy::tryFrom($rawPolicy) : null;
                     if ($policy === null) {
                         throw new \InvalidArgumentException('Unknown removal policy');
                     }

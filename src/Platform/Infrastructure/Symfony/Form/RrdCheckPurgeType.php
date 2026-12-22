@@ -12,7 +12,11 @@ namespace Kadupul\Platform\Infrastructure\Symfony\Form;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/** Carries only the CSRF token; purging takes no other input. */
+/**
+ * Carries only the CSRF token; purging takes no other input.
+ *
+ * @extends AbstractType<array<string, mixed>>
+ */
 final class RrdCheckPurgeType extends AbstractType
 {
     public function configureOptions(OptionsResolver $resolver): void

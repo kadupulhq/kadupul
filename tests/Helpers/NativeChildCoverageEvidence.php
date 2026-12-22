@@ -6,6 +6,37 @@
 /** Bind native child coverage to its producer, inputs, measured sources and completion. */
 final class NativeChildCoverageEvidence
 {
+    /**
+     * Load the unit suite's coverage library into a child, and nothing else.
+     *
+     * tests/vendor/autoload.php also registers the application's autoloader. A
+     * child measures production code that has to do that itself, so it must not
+     * find the application's classes already available.
+     */
+    public static function loadLibrary(string $root): Composer\Autoload\ClassLoader
+    {
+        $vendor = realpath($root . '/tests/vendor');
+        if ($vendor === false) {
+            throw new RuntimeException('The coverage dependency tree is unavailable.');
+        }
+        if (!class_exists(Composer\Autoload\ClassLoader::class, false)) {
+            require $vendor . '/composer/ClassLoader.php';
+        }
+        // A child that has loaded the tree already may have moved it behind the
+        // application's packages. A second loader would undo that order.
+        $registered = Composer\Autoload\ClassLoader::getRegisteredLoaders()[$vendor] ?? null;
+        if ($registered !== null) {
+            return $registered;
+        }
+        $loader = new Composer\Autoload\ClassLoader($vendor);
+        foreach (require $vendor . '/composer/autoload_psr4.php' as $prefix => $paths) {
+            $loader->setPsr4($prefix, $paths);
+        }
+        $loader->addClassMap(require $vendor . '/composer/autoload_classmap.php');
+        $loader->register(true);
+        return $loader;
+    }
+
     public static function snapshot(string $root, string $producer, string $scenario, array $sources, ?array $coverageStack = null): array
     {
         $hashes = [];
@@ -168,11 +199,10 @@ final class NativeChildCoverageEvidence
             file_put_contents($report . '.json', $originalEvidence);
             $reject(['index.php'], 'source is missing or stale');
             $injected = unserialize($originalReport);
-            $injectedData = $injected->getData(true);
-            $lines = $injectedData->lineCoverage();
-            $lines[realpath($root . '/index.php')] = [1 => ['negative unregistered source probe']];
-            $injectedData->setLineCoverage($lines);
-            $injected->setData($injectedData);
+            $probe = new SebastianBergmann\CodeCoverage\Data\ProcessedCodeCoverageData();
+            $probe->setTestIds(['negative unregistered source probe']);
+            $probe->setLineCoverage([realpath($root . '/index.php') => [1 => [0 => 1]]]);
+            $injected->getData(true)->merge($probe);
             file_put_contents($report, serialize($injected));
             $changed = $evidence;
             $changed['report'] = hash_file('sha256', $report);

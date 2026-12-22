@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -14,7 +16,6 @@ use Kadupul\Inventory\Domain\DeviceSelection;
 use Kadupul\Inventory\Application\Command\DevicesNotFound;
 use Kadupul\Inventory\Domain\DeviceEditConflict;
 use Kadupul\Platform\Contract\DatabaseConnection;
-use Symfony\Component\Process\Process;
 
 /**
  * Reads device state from the legacy tables and applies bulk device operations by running the state worker script in a separate PHP process.
@@ -29,16 +30,27 @@ final readonly class LegacyDeviceStates implements DeviceStates, \Kadupul\Invent
     /**
      * Builds a device state snapshot from a device row.
      *
-     * @param array $row Map from string to mixed.
+     * @param array<string, mixed> $row Map from string to mixed.
      */
     public static function state(array $row): DeviceState
     {
-        return new DeviceState((int) $row['id'], (string) $row['description'], (string) $row['hostname'], $row['disabled'] !== 'on', (int) $row['site_id'], (int) $row['poller_id'], (int) $row['host_template_id'], array_map(static fn($value): string => (string) $value, array_intersect_key($row, \Kadupul\Inventory\Domain\DeviceOptionsChange::DEFAULTS)), array_map(static fn($value): string => (string) $value, array_intersect_key($row, \Kadupul\Inventory\Domain\DeviceSnmpConfiguration::PUBLIC_DEFAULTS)));
+        return new DeviceState(
+            is_scalar($row['id'] ?? null) ? (int) $row['id'] : 0,
+            is_scalar($row['description'] ?? null) ? (string) $row['description'] : '',
+            is_scalar($row['hostname'] ?? null) ? (string) $row['hostname'] : '',
+            ($row['disabled'] ?? '') !== 'on',
+            is_scalar($row['site_id'] ?? null) ? (int) $row['site_id'] : 0,
+            is_scalar($row['poller_id'] ?? null) ? (int) $row['poller_id'] : 0,
+            is_scalar($row['host_template_id'] ?? null) ? (int) $row['host_template_id'] : 0,
+            array_map(static fn(mixed $value): string => is_scalar($value) ? (string) $value : '', array_intersect_key($row, \Kadupul\Inventory\Domain\DeviceOptionsChange::DEFAULTS)),
+            array_map(static fn(mixed $value): string => is_scalar($value) ? (string) $value : '', array_intersect_key($row, \Kadupul\Inventory\Domain\DeviceSnmpConfiguration::PUBLIC_DEFAULTS)),
+        );
     }
     /**
      * Returns the state of every selected device.
      *
-     * @param array $ids List of int|string.
+     * @param array<int|string, mixed> $ids
+     * @return list<DeviceState>
      * @throws DevicesNotFound When a selected device does not exist, is deleted or is not visible to the actor.
      * @throws \InvalidArgumentException When the ids are not 1 to 100 valid, unique ids.
      */
@@ -52,7 +64,11 @@ final readonly class LegacyDeviceStates implements DeviceStates, \Kadupul\Invent
         if (count($rows) !== count($ids)) {
             throw new DevicesNotFound();
         }
-        return array_map(self::state(...), $rows);
+        $states = [];
+        foreach (ConfirmedRows::confirm($rows, 'Device read could not be confirmed.') as $row) {
+            $states[] = self::state($row);
+        }
+        return $states;
     }
     /**
      * Enables or disables every device in the selection.
@@ -106,7 +122,7 @@ final readonly class LegacyDeviceStates implements DeviceStates, \Kadupul\Invent
     /**
      * Sends the operation to the state worker and checks its reported outcome.
      *
-     * @param array $operation The operation name and its parameters, added to the actor and selection.
+     * @param array<string, mixed> $operation The operation name and its parameters, added to the actor and selection.
      * @throws \InvalidArgumentException When the SNMP settings are incompatible with the stored credentials.
      * @throws DeviceEditConflict When the selected devices changed since the confirmation page was shown.
      * @throws InventoryAccessDenied When the worker denies the actor.
@@ -115,20 +131,15 @@ final readonly class LegacyDeviceStates implements DeviceStates, \Kadupul\Invent
      */
     private function run(int $actorId, DeviceSelection $selection, array $operation): void
     {
-        $configured = $this->database->get()->query("SELECT value FROM settings WHERE name = 'path_php_binary'")->fetchColumn();
-        $binary = is_string($configured) && trim($configured) !== '' ? trim($configured) : PHP_BINDIR . (PHP_OS_FAMILY === 'Windows' ? '/php.exe' : '/php');
-        $process = new Process([$binary, $this->projectDir . '/bin/legacy-device-state.php'], $this->projectDir);
-        $process->setTimeout(120);
-        $process->setInput(json_encode(['actor' => $actorId, 'selection' => $selection->revisions] + $operation, JSON_THROW_ON_ERROR));
-        $process->run();
-        if (!preg_match('/KADUPUL_STATE_RESULT=(\{[^\r\n]+\})/', $process->getOutput(), $match)) {
-            throw new \RuntimeException('Device state change outcome is unknown.');
-        }
-        try {
-            $status = json_decode($match[1], true, 16, JSON_THROW_ON_ERROR)['status'] ?? '';
-        } catch (\JsonException $error) {
-            throw new \RuntimeException('Device state change outcome is unknown.', 0, $error);
-        }
+        [$status, $successful] = DeviceSelectionWorker::run(
+            $this->database->get(),
+            $this->projectDir,
+            'legacy-device-state.php',
+            ['actor' => $actorId, 'selection' => $selection->revisions] + $operation,
+            'KADUPUL_STATE_RESULT',
+            16,
+            'Device state change outcome is unknown.',
+        );
         if ($status === 'snmp_invalid') {
             throw new \InvalidArgumentException('SNMP settings and stored credentials are incompatible. Replace credentials or review the selected settings.');
         }
@@ -141,7 +152,7 @@ final readonly class LegacyDeviceStates implements DeviceStates, \Kadupul\Invent
         if ($status === 'missing') {
             throw new DevicesNotFound();
         }
-        if (!$process->isSuccessful() || $status !== 'ok') {
+        if (!$successful || $status !== 'ok') {
             throw new \RuntimeException('Device state change could not be confirmed.');
         }
     }

@@ -52,6 +52,28 @@ final class DeviceCollectorReplicationTest extends TestCase
         }
     }
 
+    public function testACollectorThatRefusesToDescribeItsTablesIsRejected(): void
+    {
+        // SQLite refuses SHOW COLUMNS, as a server refuses a statement.
+        $database = new PDO('sqlite::memory:');
+        $database->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_SILENT);
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Collector schema lacks required identity');
+        (new DeviceCollectorReplication())->verifyTarget($database, $database, 7);
+    }
+
+    public function testAMalformedPlacementReceiptCannotConfirmCleanup(): void
+    {
+        $db = $this->removalDatabase();
+        $db->beginTransaction();
+        $snapshot = new DeviceRemoval(new DeviceState(7, 'Router', 'router.invalid', true, 0, 2, 0), [], []);
+        $replication = new DeviceCollectorReplication();
+        $receipt = $replication->purgeReviewedDependents($db, $snapshot);
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Reviewed collector placement identity remains');
+        $replication->verifyPurged($db, 7, $snapshot, ['tree_items' => [101]] + $receipt);
+    }
+
     public function testOptionalSchemaDifferencesRemainCompatible(): void
     {
         (new DeviceCollectorReplication())->verifyTarget($this->connection(), $this->connection('host', 'notes'), 7);

@@ -27,7 +27,7 @@ final readonly class DuplicateSites
      *
      * @param SiteSelection $selection Sites to copy.
      * @param string $pattern Name for each copy, where "<site>" stands for the original name.
-     * @return array Ids of the new sites.
+     * @return list<int> Ids of the new sites.
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices.
      */
     public function __invoke(SiteSelection $selection, string $pattern): array

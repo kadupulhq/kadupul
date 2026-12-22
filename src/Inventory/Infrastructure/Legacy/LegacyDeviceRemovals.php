@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -28,12 +30,17 @@ final readonly class LegacyDeviceRemovals implements DeviceRemovals
     /**
      * Returns the visible devices with the graphs and data sources that removal would affect.
      *
-     * @param array $ids List of int.
+     * @param array<int|string, mixed> $ids
+     * @return list<\Kadupul\Inventory\Domain\DeviceRemoval>
      * @throws DevicesNotFound When a selected device does not exist or is not visible.
      */
     public function findVisible(int $actorId, array $ids): array
     {
-        return array_map(fn($device) => DeviceRemovalSnapshot::read($this->database->get(), $device), $this->states->findVisible($actorId, $ids));
+        $removals = [];
+        foreach ($this->states->findVisible($actorId, $ids) as $device) {
+            $removals[] = DeviceRemovalSnapshot::read($this->database->get(), $device);
+        }
+        return $removals;
     }
     /**
      * Removes the selected devices in the worker.
@@ -45,20 +52,22 @@ final readonly class LegacyDeviceRemovals implements DeviceRemovals
      */
     public function remove(int $actorId, DeviceSelection $selection, DeviceRemovalPolicy $policy): void
     {
-        $configured = $this->database->get()->query("SELECT value FROM settings WHERE name = 'path_php_binary'")->fetchColumn();
+        $setting = $this->database->get()->query("SELECT value FROM settings WHERE name = 'path_php_binary'");
+        $configured = $setting === false ? false : $setting->fetchColumn();
         $binary = is_string($configured) && trim($configured) !== '' ? trim($configured) : PHP_BINDIR . (PHP_OS_FAMILY === 'Windows' ? '/php.exe' : '/php');
         $process = new Process([$binary, $this->projectDir . '/bin/legacy-device-remove.php'], $this->projectDir);
         $process->setTimeout(120);
         $process->setInput(json_encode(['actor' => $actorId, 'selection' => $selection->revisions, 'policy' => $policy->value], JSON_THROW_ON_ERROR));
         $process->run();
-        if (!preg_match('/KADUPUL_REMOVE_RESULT=(\{[^\r\n]+\})/', $process->getOutput(), $match)) {
+        if (preg_match('/KADUPUL_REMOVE_RESULT=(\{[^\r\n]+\})/', $process->getOutput(), $match) !== 1) {
             throw new \RuntimeException('Device removal outcome is unknown.');
         }
         try {
-            $status = json_decode($match[1], true, 16, JSON_THROW_ON_ERROR)['status'] ?? '';
+            $decoded = json_decode($match[1], true, 16, JSON_THROW_ON_ERROR);
         } catch (\JsonException) {
             throw new \RuntimeException('Device removal outcome is unknown.');
         }
+        $status = is_array($decoded) && is_string($decoded['status'] ?? null) ? $decoded['status'] : '';
         if ($status === 'conflict') {
             throw new DeviceEditConflict('Selected devices or their graphs and data sources changed. Reload the confirmation before removing devices.');
         }

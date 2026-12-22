@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -31,7 +33,8 @@ final readonly class LegacySiteLifecycle implements SiteLifecycle
     /**
      * Returns the selected sites in id order.
      *
-     * @param array $ids List of int|string.
+     * @param array<int|string, mixed> $ids
+     * @return list<Site>
      * @throws SiteNotFound When a selected site does not exist.
      * @throws \InvalidArgumentException When the ids are not 1 to 100 valid, unique ids.
      */
@@ -43,19 +46,23 @@ final readonly class LegacySiteLifecycle implements SiteLifecycle
     /**
      * Reads sites by id in id order, locking them when $lock is set.
      *
-     * @param array $ids List of int.
-     * @return array List of Site.
+     * @param list<int> $ids
+     * @return list<Site>
      * @throws SiteNotFound When a site does not exist.
      */
     private function load(array $ids, bool $lock): array
     {
         $query = $this->database->get()->prepare('SELECT ' . SiteRecord::COLUMNS . ' FROM sites WHERE id IN (' . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY id' . ($lock ? ' FOR UPDATE' : ''));
         $query->execute($ids);
-        $rows = $query->fetchAll();
+        $rows = $query->fetchAll(\PDO::FETCH_ASSOC);
         if (count($rows) !== count($ids)) {
             throw new SiteNotFound();
         }
-        return array_map(SiteRecord::hydrate(...), $rows);
+        $sites = [];
+        foreach (ConfirmedRows::confirm($rows, 'Site read could not be confirmed.') as $row) {
+            $sites[] = SiteRecord::hydrate($row);
+        }
+        return $sites;
     }
 
     /**
@@ -76,6 +83,7 @@ final readonly class LegacySiteLifecycle implements SiteLifecycle
      * Every copy is validated before any is inserted.
      *
      * @param string $pattern Name for each copy, where "<site>" stands for the original name.
+     * @return list<int>
      * @throws InventoryAccessDenied When nobody is signed in, the user is not $userId, or the user may not manage devices.
      * @throws SiteNotFound When a selected site does not exist.
      * @throws SiteEditConflict When a site changed since the confirmation page was shown.
@@ -90,7 +98,7 @@ final readonly class LegacySiteLifecycle implements SiteLifecycle
      * Deletes the selected sites, or duplicates them when $pattern is given, in one transaction with an audit record.
      * The actor is rechecked inside the transaction, and each site's revision must match the one the user saw.
      *
-     * @return array Ids of the new sites; empty for a delete.
+     * @return list<int> Ids of the new sites; empty for a delete.
      */
     private function change(int $userId, SiteSelection $selection, ?string $pattern): array
     {

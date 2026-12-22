@@ -50,19 +50,19 @@ final readonly class LiveTable
     /** db_index_exists(): in_array() over the Key_name values, loosely but with letter case. */
     public function hasIndex(string $key): bool
     {
-        return in_array($key, array_column($this->indexes, 'Key_name'), false);
+        return array_any($this->indexes, static fn(array $index): bool => ($key <=> $index['Key_name']) === 0);
     }
 
     /** get_sequence_count(): how many SHOW INDEXES rows the index has. */
     public function indexWidth(string $key): int
     {
-        return count(array_filter($this->indexes, static fn(array $index): bool => $key == $index['Key_name']));
+        return count(array_filter($this->indexes, static fn(array $index): bool => ($key <=> $index['Key_name']) === 0));
     }
 
     /** get_column_sequence_number(): the column's Seq_in_index in the index, or -1. */
     public function indexPosition(string $key, string $column): int|string
     {
-        $index = array_find($this->indexes, static fn(array $index): bool => $index['Key_name'] == $key && $index['Column_name'] == $column);
+        $index = array_find($this->indexes, static fn(array $index): bool => ($index['Key_name'] <=> $key) === 0 && ($index['Column_name'] <=> $column) === 0);
 
         return $index === null ? -1 : $index['Seq_in_index'];
     }

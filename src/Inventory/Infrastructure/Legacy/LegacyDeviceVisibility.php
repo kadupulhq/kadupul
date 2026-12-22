@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -9,6 +11,7 @@ namespace Kadupul\Inventory\Infrastructure\Legacy;
 
 use Kadupul\Inventory\Infrastructure\Persistence\DeviceVisibilityRules;
 use Kadupul\Platform\Contract\DatabaseConnection;
+use Kadupul\Platform\Contract\RequiredValue;
 
 /**
  * Builds the SQL condition that limits devices to those a user may see, using the legacy connection.
@@ -25,6 +28,7 @@ final readonly class LegacyDeviceVisibility
      * The condition refers to the host table as "h" and the local graph table as "gl". With $lock, the policy rows and their exceptions are read in share mode so the condition reflects current committed state.
      *
      * @throws \LogicException When locking is requested outside a transaction.
+     * @throws \RuntimeException When the policies cannot be read.
      */
     public function predicate(int $userId, bool $lock = false): string
     {
@@ -33,7 +37,7 @@ final readonly class LegacyDeviceVisibility
             throw new \LogicException('Visibility locks require a transaction.');
         }
         $suffix = $lock ? ' LOCK IN SHARE MODE' : '';
-        $mode = DeviceVisibilityRules::mode($db->query(DeviceVisibilityRules::MODE . $suffix)->fetchColumn());
+        $mode = DeviceVisibilityRules::mode(RequiredValue::of($db->query(DeviceVisibilityRules::MODE . $suffix)));
         if (!$lock) {
             $query = $db->prepare(DeviceVisibilityRules::POLICIES);
             $query->execute([$userId, $userId]);
@@ -50,6 +54,16 @@ final readonly class LegacyDeviceVisibility
 
         // Materialize current locked exceptions instead of evaluating a
         // non-locking subquery against an earlier MVCC snapshot.
-        return DeviceVisibilityRules::predicate($mode, $policies, static fn(string $exceptions): string => implode(',', array_map(intval(...), $db->query($exceptions . $suffix)->fetchAll(\PDO::FETCH_COLUMN))));
+        return DeviceVisibilityRules::predicate($mode, $policies, static function (string $exceptions) use ($db, $suffix): string {
+            $exceptionQuery = $db->query($exceptions . $suffix);
+            if ($exceptionQuery === false) {
+                throw new \RuntimeException('Visibility exceptions unavailable.');
+            }
+            $ids = [];
+            foreach ($exceptionQuery->fetchAll(\PDO::FETCH_COLUMN) as $value) {
+                $ids[] = is_scalar($value) ? (int) $value : 0;
+            }
+            return implode(',', $ids);
+        });
     }
 }

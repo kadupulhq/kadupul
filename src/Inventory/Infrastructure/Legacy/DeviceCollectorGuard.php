@@ -96,7 +96,8 @@ final readonly class DeviceCollectorGuard
     /** @param array<string, mixed> $row */
     private static function requireAvailable(#[\SensitiveParameter] array $row, ?int $maximumHeartbeatAge): void
     {
-        if ($maximumHeartbeatAge !== null && ($row['disabled'] !== '' || $row['heartbeat_age'] === null || (int) $row['heartbeat_age'] >= $maximumHeartbeatAge)) {
+        $age = $row['heartbeat_age'] ?? null;
+        if ($maximumHeartbeatAge !== null && ($row['disabled'] !== '' || !is_scalar($age) || (int) $age >= $maximumHeartbeatAge)) {
             throw new RuntimeException('Collector unavailable');
         }
     }

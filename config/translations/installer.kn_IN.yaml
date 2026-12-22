@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ ವರ್ಕರ್ ರನ್‌ಟೈಮ್ ಸೀಮಿತ ಹೋಲಿಕೆಯನ್ನು ದೃಢೀಕರಿಸಲಿಲ್ಲ."
 "The inherited worker secret could not be confirmed against the web secret.": "ಆನುವಂಶಿಕ ವರ್ಕರ್ ರಹಸ್ಯವನ್ನು ವೆಬ್ ರಹಸ್ಯದೊಂದಿಗೆ ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
 "PHP runtime comparison": "PHP ರನ್‌ಟೈಮ್ ಹೋಲಿಕೆ"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "ಎರಡೂ ರನ್‌ಟೈಮ್‌ಗಳು PHP 8.4 ಅನ್ನು ಬೆಂಬಲಿಸಬೇಕು; ಭಿನ್ನ ಪ್ಯಾಚ್ ಆವೃತ್ತಿಗಳಿಗೆ ಪರಿಶೀಲನೆ ಅಗತ್ಯ."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "ಎರಡೂ ರನ್\u200Cಟೈಮ್\u200Cಗಳು PHP 8.4.1 ಅನ್ನು ಬೆಂಬಲಿಸಬೇಕು; ಭಿನ್ನ ಪ್ಯಾಚ್ ಆವೃತ್ತಿಗಳಿಗೆ ಪರಿಶೀಲನೆ ಅಗತ್ಯ."
 "Required extension comparison": "ಅಗತ್ಯ ಎಕ್ಸ್‌ಟೆನ್ಶನ್ ಹೋಲಿಕೆ"
 "Required extension availability is checked; differing versions require review.": "ಅಗತ್ಯ ಎಕ್ಸ್‌ಟೆನ್ಶನ್ ಲಭ್ಯತೆಯನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ; ಭಿನ್ನ ಆವೃತ್ತಿಗಳಿಗೆ ಪರಿಶೀಲನೆ ಅಗತ್ಯ."
 "Process identity comparison": "ಪ್ರಕ್ರಿಯೆ ಗುರುತು ಹೋಲಿಕೆ"

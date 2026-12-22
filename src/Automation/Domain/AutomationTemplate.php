@@ -36,7 +36,8 @@ final readonly class AutomationTemplate
     public static function storedDescription(string $entered): string
     {
         // Invalid UTF-8 would encode to an empty string and silently clear the match.
-        $stored = self::singleLine($entered) ? (string) filter_var($entered, FILTER_SANITIZE_FULL_SPECIAL_CHARS) : null;
+        $filtered = self::singleLine($entered) ? filter_var($entered, FILTER_SANITIZE_FULL_SPECIAL_CHARS) : false;
+        $stored = is_string($filtered) ? $filtered : null;
         if ($stored === null || mb_strlen($stored) > self::DESCRIPTION_LENGTH) {
             throw new \InvalidArgumentException('Enter a System Description Match of one line and at most 255 characters, counting each special character as its HTML entity.');
         }

@@ -4,8 +4,8 @@ Audit baseline: `ee000fd3ce5c10a872adb1d7bc7f20b30e7d20f4` on `main`.
 The last eight rows of the workflow table describe workflows the audit did not
 cover; they were added to the table later, most recently at `44e2f7071d`.
 This is a PHP 8.4 application migrating from Cacti to Symfony 7.4. Application
-Composer dependencies live in `include/vendor`; PHPUnit 10 runs through
-`composer test`. Pest 4 has its own locked `tests/composer.json` and vendor tree.
+Composer dependencies live in `include/vendor`; PHPUnit 13 runs through
+`composer test`. Pest 5 has its own locked `tests/composer.json` and vendor tree.
 Node 22 builds compatibility assets and runs native JavaScript tests. Python 3.12
 coordinates Docker, HTTP, database, browser, and coverage harnesses. `mise.toml`
 selects local runtimes. `make test` means ordered behavioral characterization,

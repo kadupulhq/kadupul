@@ -32,7 +32,7 @@ final readonly class CatalogFilters
         $page = $query['page'] ?? '1';
         $column = $query['sort_column'] ?? $screen->defaultSort();
         $direction = $query['sort_direction'] ?? 'ASC';
-        if (!mb_check_encoding($filter, 'UTF-8') || mb_strlen($filter) > 255 || preg_match('/[\x00-\x1f\x7f]/', $filter)
+        if (!mb_check_encoding($filter, 'UTF-8') || mb_strlen($filter) > 255 || preg_match('/[\x00-\x1f\x7f]/', $filter) === 1
             || !in_array($rows, ['10', '25', '50', '100'], true)
             || preg_match('/\A[1-9][0-9]{0,4}\z/D', $page) !== 1
             || !array_key_exists($column, $screen->columns()) || !in_array($direction, ['ASC', 'DESC'], true)) {

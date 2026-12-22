@@ -64,7 +64,7 @@ final readonly class LegacyColorTemplateAccess implements ColorTemplateAccess
         $suffix = $db->inTransaction() && $db->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' LOCK IN SHARE MODE' : '';
         $query = ColorTemplateSql::execute($db, 'SELECT id, username, enabled, locked, must_change_password FROM user_auth WHERE id = ?' . $suffix, [$actorId]);
         $user = ColorTemplateSql::one($query);
-        if (!$user || $user['enabled'] !== 'on' || $user['locked'] === 'on' || ($user['must_change_password'] ?? '') === 'on') {
+        if ($user === false || $user['enabled'] !== 'on' || $user['locked'] === 'on' || ($user['must_change_password'] ?? '') === 'on') {
             return false;
         }
         $auth = ColorTemplateSql::column(ColorTemplateSql::execute($db, "SELECT value FROM settings WHERE name = 'auth_method'" . $suffix));

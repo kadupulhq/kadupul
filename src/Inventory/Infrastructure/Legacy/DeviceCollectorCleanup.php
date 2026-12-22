@@ -29,6 +29,7 @@ final class DeviceCollectorCleanup
      */
     public function pending(PDO $connection, array $ids, bool $lock = false): array
     {
+        /** @var array<int, array<int, int>> */
         return $this->transactions->run($connection, function () use ($connection, $ids, $lock): array {
             if ($ids === []) {
                 return [];
@@ -46,7 +47,7 @@ final class DeviceCollectorCleanup
             }
             $pending = [];
             foreach ($rows as $row) {
-                if (!is_string($row['name'] ?? null) || preg_match('/\A' . self::PREFIX . '([1-9][0-9]*)_([1-9][0-9]*)\z/D', $row['name'], $match) !== 1
+                if (!is_array($row) || !is_string($row['name'] ?? null) || preg_match('/\A' . self::PREFIX . '([1-9][0-9]*)_([1-9][0-9]*)\z/D', $row['name'], $match) !== 1
                     || !is_string($row['value'] ?? null) || preg_match('/\A[1-9][0-9]*\z/D', $row['value']) !== 1) {
                     throw new RuntimeException('Collector cleanup receipt invalid');
                 }
@@ -67,13 +68,19 @@ final class DeviceCollectorCleanup
         }, ['settings']);
     }
 
-    /** The caller holds the primary device lock and owns the mutation transaction. */
+    /**
+     * The caller holds the primary device lock and owns the mutation transaction.
+     *
+     * @param array<int, int> $previousOwners
+     * @return array<int, array<int, int>>
+     */
     public function retain(PDO $connection, array $previousOwners, int $target): array
     {
         $this->identity($target);
         if (!$connection->inTransaction()) {
             throw new RuntimeException('Collector cleanup receipt transaction unavailable');
         }
+        /** @var array<int, array<int, int>> */
         return $this->transactions->run($connection, function () use ($connection, $previousOwners, $target): array {
             $ids = array_keys($previousOwners);
             $existing = $this->pending($connection, $ids, true);
@@ -135,7 +142,7 @@ final class DeviceCollectorCleanup
     /**
      * Prepares and runs a statement against the receipts.
      *
-     * @param array $parameters Map from int|string to mixed.
+     * @param array<int|string, mixed> $parameters Map from int|string to mixed.
      * @throws RuntimeException When preparing or running the statement fails.
      */
     private function execute(PDO $connection, string $sql, array $parameters): \PDOStatement

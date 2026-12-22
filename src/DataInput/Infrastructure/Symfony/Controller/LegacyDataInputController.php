@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /* SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later */
 
@@ -40,7 +42,7 @@ final class LegacyDataInputController
                 throw new \InvalidArgumentException();
             }
             $id = $query['id'] ?? '0';
-            if (!is_string($id) || ($id !== '' && !preg_match('/\A[0-9]{1,8}\z/D', $id))) {
+            if (!is_string($id) || ($id !== '' && preg_match('/\A[0-9]{1,8}\z/D', $id) !== 1)) {
                 throw new \InvalidArgumentException();
             }
             if ($action === 'edit') {
@@ -48,7 +50,7 @@ final class LegacyDataInputController
             }
             if (in_array($action, ['field_edit', 'field_remove_confirm'], true)) {
                 $parent = $query['data_input_id'] ?? null;
-                if (!is_string($parent) || !preg_match('/\A[1-9][0-9]{0,7}\z/D', $parent)) {
+                if (!is_string($parent) || preg_match('/\A[1-9][0-9]{0,7}\z/D', $parent) !== 1) {
                     throw new \InvalidArgumentException();
                 }
                 $route = $action === 'field_edit' ? 'data_input_field' : 'data_input_action';

@@ -18,16 +18,19 @@ final class ConsoleExtensionRuntime
     {
         global $config, $local_db_cnn_id;
 
-        $fullPage = !\isset_request_var('header') || \get_nfilter_request_var('header') == 'true';
+        $headerVar = \isset_request_var('header') ? \get_nfilter_request_var('header') : null;
+        $fullPage = !\isset_request_var('header') || $headerVar === 'true' || $headerVar === true;
         $headerContent = \isset_request_var('headercontent');
-        $title = \api_plugin_hook_function('page_title', \draw_navigation_text('title'));
+        $rawTitle = \api_plugin_hook_function('page_title', \draw_navigation_text('title'));
+        $title = is_scalar($rawTitle) ? (string) $rawTitle : '';
         $head = $fullPage && !$headerContent ? $this->output(static fn() => \html_common_header($title)) : '';
+        $breadcrumb = $fullPage ? \draw_navigation_text() : '';
         $chrome = [
             'title' => \html_escape($title),
             'tabs' => $fullPage && !$headerContent ? $this->output(static fn() => \html_show_tabs_left()) : '',
             'graph_tabs' => $fullPage && !$headerContent ? $this->output(static fn() => \html_graph_tabs_right()) : '',
-            'breadcrumb' => $fullPage ? (string) \draw_navigation_text() : '',
-            'login' => $fullPage && !$headerContent && \read_config_option('auth_method') != 0 ? $this->output(static fn() => \draw_login_status(false)) : '',
+            'breadcrumb' => is_scalar($breadcrumb) ? (string) $breadcrumb : '',
+            'login' => $fullPage && !$headerContent && !in_array(\read_config_option('auth_method'), [0, '0', null, false], true) ? $this->output(static fn() => \draw_login_status(false)) : '',
             'menu' => $fullPage ? $this->output(static fn() => \draw_menu()) : '',
         ];
         $before = $this->output(function (): void {
@@ -36,13 +39,15 @@ final class ConsoleExtensionRuntime
         });
         $show = \read_config_option('hide_console') !== 'on';
         $collector = null;
-        if ($show && (int) $config['poller_id'] > 1) {
-            $state = $config['connection'];
+        $cfg = is_array($config) ? $config : [];
+        $pollerId = is_numeric($cfg['poller_id'] ?? null) ? (int) $cfg['poller_id'] : 1;
+        if ($show && $pollerId > 1) {
+            $state = $cfg['connection'] ?? null;
             $queued = $state === 'online' ? null : \db_fetch_cell('SELECT COUNT(*) FROM poller_output_boost', '', true, $local_db_cnn_id);
             if ($queued === false) {
                 throw new \RuntimeException('Collector queue could not be read.');
             }
-            $collector = ['connection' => $state, 'queued' => $queued === null ? null : (int) $queued];
+            $collector = ['connection' => $state, 'queued' => $queued === null ? null : (is_numeric($queued) ? (int) $queued : 0)];
         }
         $after = $this->output(function (): void {
             $this->links('FRONT');
@@ -101,22 +106,31 @@ final class ConsoleExtensionRuntime
         global $config;
 
         $consoles = \db_fetch_assoc_prepared('SELECT id, contentfile FROM external_links WHERE enabled = "on" AND style = ?', [$style]);
-        if ($consoles === false) {
+        if (!is_array($consoles)) {
             throw new \RuntimeException('Console links could not be read.');
         }
+        $basePath = is_array($config) && is_string($config['base_path'] ?? null) ? $config['base_path'] : '';
         foreach ($consoles as $page) {
-            if (!\is_realm_allowed((int) $page['id'] + 10000)) {
+            if (!is_array($page)) {
                 continue;
             }
-            if (preg_match('/^((((ht|f)tp(s?))\:\/\/){1}\S+)/i', $page['contentfile'])) {
-                print '<iframe class="content" src="' . \html_escape($page['contentfile']) . '" frameborder="0"></iframe>';
+            $pageId = is_numeric($page['id'] ?? null) ? (int) $page['id'] : 0;
+            if (!\is_realm_allowed($pageId + 10000)) {
+                continue;
+            }
+            $contentFile = is_scalar($page['contentfile'] ?? null) ? (string) $page['contentfile'] : '';
+            if (preg_match('/^((((ht|f)tp(s?))\:\/\/){1}\S+)/i', $contentFile) === 1) {
+                print '<iframe class="content" src="' . \html_escape($contentFile) . '" frameborder="0"></iframe>';
             } else {
                 print '<div id="content">';
-                $file = $config['base_path'] . '/include/content/' . $page['contentfile'];
-                if (\cacti_path_is_within($file, $config['base_path'] . '/include/content')) {
-                    include_once realpath($file);
+                $file = $basePath . '/include/content/' . $contentFile;
+                if (\cacti_path_is_within($file, $basePath . '/include/content')) {
+                    $resolved = realpath($file);
+                    if ($resolved !== false) {
+                        include_once $resolved;
+                    }
                 } else {
-                    print '<h1>The file \'' . \html_escape($page['contentfile']) . '\' does not exist!!</h1>';
+                    print '<h1>The file \'' . \html_escape($contentFile) . '\' does not exist!!</h1>';
                 }
                 print '</div>';
             }

@@ -12,6 +12,7 @@ use Kadupul\Navigation\Application\Query\LinkAccessDenied;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Platform\Contract\DatabaseConnection;
+use Kadupul\Platform\Contract\RequiredValue;
 
 /** Link access rules over the legacy user, realm and group tables. Managing links needs realm 15; writes also need realm 8 and are rechecked inside the transaction. */
 final readonly class LegacyLinkAccess implements LinkAccess
@@ -67,15 +68,15 @@ final readonly class LegacyLinkAccess implements LinkAccess
         $query = $db->prepare('SELECT id, username, enabled, locked, must_change_password FROM user_auth WHERE id = ?' . $suffix);
         $query->execute([$actorId]);
         $user = $query->fetch(\PDO::FETCH_ASSOC);
-        if (!$user || $user['enabled'] !== 'on' || $user['locked'] === 'on' || ($user['must_change_password'] ?? '') === 'on') {
+        if (!is_array($user) || ($user['enabled'] ?? null) !== 'on' || ($user['locked'] ?? null) === 'on' || ($user['must_change_password'] ?? '') === 'on') {
             return false;
         }
-        $auth = $db->query("SELECT value FROM settings WHERE name = 'auth_method'" . $suffix)->fetchColumn();
-        if ($auth !== false && !in_array((int) $auth, [1, 2, 3, 4], true)) {
+        $auth = RequiredValue::of($db->query("SELECT value FROM settings WHERE name = 'auth_method'" . $suffix));
+        if ($auth !== false && !in_array(is_scalar($auth) ? (int) $auth : 0, [1, 2, 3, 4], true)) {
             return false;
         }
-        $guest = $db->query("SELECT value FROM settings WHERE name = 'guest_user'" . $suffix)->fetchColumn();
-        return $actorId !== (int) $guest && $user['username'] !== $guest;
+        $guest = RequiredValue::of($db->query("SELECT value FROM settings WHERE name = 'guest_user'" . $suffix));
+        return $actorId !== (is_scalar($guest) ? (int) $guest : 0) && ($user['username'] ?? null) !== $guest;
     }
 
     /** True when the user holds the realm directly or through an enabled group; $lock adds a share lock on MySQL. */
@@ -122,16 +123,9 @@ final readonly class LegacyLinkAccess implements LinkAccess
             return true;
         }
         try {
-            $query = $db->query("SHOW TABLES LIKE 'user_auth_group_realm'");
-            if ($query->fetchColumn() === false) {
-                return false;
-            }
-            $query = $db->query("SHOW TABLES LIKE 'user_auth_group_members'");
-            if ($query->fetchColumn() === false) {
-                return false;
-            }
-            $query = $db->query("SHOW TABLES LIKE 'user_auth_group'");
-            return $query->fetchColumn() !== false;
+            return RequiredValue::of($db->query("SHOW TABLES LIKE 'user_auth_group_realm'")) !== false
+                && RequiredValue::of($db->query("SHOW TABLES LIKE 'user_auth_group_members'")) !== false
+                && RequiredValue::of($db->query("SHOW TABLES LIKE 'user_auth_group'")) !== false;
         } catch (\Throwable) {
             return false;
         }

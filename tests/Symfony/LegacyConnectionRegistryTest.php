@@ -12,6 +12,8 @@ namespace Kadupul\Tests;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry;
 use PHPUnit\Framework\TestCase;
 
+require_once __DIR__ . '/FailureTrace.php';
+
 /**
  * lib/database.php takes its connection state from LegacyConnectionRegistry
  * instead of declaring it global, and the registry reads the globals when it
@@ -157,7 +159,7 @@ final class LegacyConnectionRegistryTest extends TestCase
         } finally {
             ini_set('zend.exception_ignore_args', (string) $previous);
         }
-        $trace = $error->getTraceAsString() . print_r($error->getTrace(), true) . var_export($error->getTrace(), true) . $error;
+        $trace = $error->getTraceAsString() . FailureTrace::printed($error) . $error;
         self::assertStringNotContainsString($secret, $trace);
         self::assertStringContainsString('SensitiveParameterValue', $trace);
         self::assertArrayNotHasKey('database_details', array_filter($GLOBALS, static fn(mixed $value): bool => $value !== null));

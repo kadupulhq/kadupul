@@ -61,6 +61,7 @@ final readonly class LegacySettingsStorage
     /** Shared by legacy wrappers, including calls before Composer is loaded. */
     public static function instance(): self
     {
+        /** @var ?self $storage */
         static $storage = null;
 
         return $storage ??= new self();
@@ -75,7 +76,7 @@ final readonly class LegacySettingsStorage
     {
         $pdo = self::session();
         if ($pdo === null || !is_string($name)) {
-            return db_fetch_row_prepared('SELECT value FROM settings WHERE name = ?', [$name], $log);
+            return self::normalizeValueRow(db_fetch_row_prepared('SELECT value FROM settings WHERE name = ?', [$name], $log));
         }
         $loud = self::helperWouldLog($pdo, $log);
 
@@ -108,28 +109,52 @@ final readonly class LegacySettingsStorage
      * array_rekey(db_fetch_assoc_prepared('SELECT name, value FROM settings
      * WHERE name IN (...)', ...), 'name', 'value'); a failure reads as no rows.
      *
-     * @param list<string> $names
+     * @param array<array-key, mixed> $names
      *
      * @return array<string, string>
      */
     public function settingValues(array $names): array
     {
         $pdo = self::session();
-        if ($pdo === null || array_any($names, static fn(mixed $name): bool => !is_string($name))) {
+        $stringNames = [];
+        foreach ($names as $name) {
+            if (!is_string($name)) {
+                $pdo = null;
+                break;
+            }
+            $stringNames[] = $name;
+        }
+        if ($pdo === null) {
             $rows = db_fetch_assoc_prepared('SELECT name, value FROM settings WHERE name IN (' . implode(', ', array_fill(0, count($names), '?')) . ')', $names);
+            if (!is_array($rows)) {
+                return [];
+            }
+            $legacyValues = [];
+            foreach (array_column($rows, 'value', 'name') as $key => $val) {
+                $legacyValues[(string) $key] = is_scalar($val) ? (string) $val : '';
+            }
 
-            return is_array($rows) ? array_column($rows, 'value', 'name') : [];
+            return $legacyValues;
         }
         $loud = self::helperWouldLog($pdo, true);
-        $values = $this->call($pdo, $loud)->row(function (Connection $connection) use ($pdo, $names, $loud): array {
-            $values = $this->retry->run($loud, static fn(): array => (new DbalConfigurationSettings($connection))->values($names));
+        $values = $this->call($pdo, $loud)->row(function (Connection $connection) use ($pdo, $stringNames, $loud): array {
+            $values = $this->retry->run($loud, static fn(): array => (new DbalConfigurationSettings($connection))->values($stringNames));
             // One row per stored name, which is what the helper counted.
             self::selected($pdo, count($values));
 
             return $values;
         }, $loud, $pdo);
+        if ($values === false) {
+            return [];
+        }
+        $result = [];
+        foreach ($values as $key => $val) {
+            if (is_string($val)) {
+                $result[$key] = $val;
+            }
+        }
 
-        return $values === false ? [] : $values;
+        return $result;
     }
 
     /** db_execute_prepared('INSERT INTO settings ... ON DUPLICATE KEY UPDATE ...', ...) */
@@ -137,7 +162,7 @@ final readonly class LegacySettingsStorage
     {
         $pdo = self::session();
         if ($pdo === null || !is_string($name) || !(is_string($value) || is_int($value))) {
-            return db_execute_prepared('INSERT INTO settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)', [$name, $value]);
+            return (bool) db_execute_prepared('INSERT INTO settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)', [$name, $value]);
         }
         $loud = self::helperWouldLog($pdo, true);
 
@@ -154,7 +179,7 @@ final readonly class LegacySettingsStorage
     {
         $pdo = self::session();
         if ($pdo === null || !is_string($name) || !(is_int($userId) || is_string($userId))) {
-            return db_fetch_row_prepared('SELECT value FROM settings_user WHERE name = ? AND user_id = ?', [$name, $userId]);
+            return self::normalizeValueRow(db_fetch_row_prepared('SELECT value FROM settings_user WHERE name = ? AND user_id = ?', [$name, $userId]));
         }
         $loud = self::helperWouldLog($pdo, true);
 
@@ -193,7 +218,7 @@ final readonly class LegacySettingsStorage
     {
         $pdo = self::session();
         if ($pdo === null || !(is_int($userId) || is_string($userId)) || !is_string($name) || !(is_string($value) || is_int($value))) {
-            return db_execute_prepared('INSERT INTO settings_user (user_id, name, value) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)', [$userId, $name, $value]);
+            return (bool) db_execute_prepared('INSERT INTO settings_user (user_id, name, value) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)', [$userId, $name, $value]);
         }
         $loud = self::helperWouldLog($pdo, true);
 
@@ -205,11 +230,24 @@ final readonly class LegacySettingsStorage
     {
         $pdo = self::session();
         if ($pdo === null || !is_string($name) || !(is_int($userId) || is_string($userId))) {
-            return db_execute_prepared('DELETE FROM settings_user WHERE name = ? AND user_id = ?', [$name, $userId]);
+            return (bool) db_execute_prepared('DELETE FROM settings_user WHERE name = ? AND user_id = ?', [$name, $userId]);
         }
         $loud = self::helperWouldLog($pdo, true);
 
         return $this->call($pdo, $loud)->execute(fn(Connection $connection): int => $this->retry->run($loud, static fn(): int => (new DbalUserSettings($connection))->remove($userId, $name)), $loud, $pdo);
+    }
+
+    /** @return array{value: string}|array{}|false */
+    private static function normalizeValueRow(mixed $row): array|false
+    {
+        if ($row === false || !is_array($row)) {
+            return false;
+        }
+        if (!array_key_exists('value', $row) || !is_scalar($row['value'])) {
+            return [];
+        }
+
+        return ['value' => (string) $row['value']];
     }
 
     /** The session to run DBAL on, or null when the helper has to run. */
@@ -240,8 +278,9 @@ final readonly class LegacySettingsStorage
     {
         // The helper counts every call, retried or not, and clears
         // db_affected_rows() before it runs the statement.
-        $GLOBALS['database_total_queries'] = ($GLOBALS['database_total_queries'] ?? 0) + 1;
-        $GLOBALS['affected_rows'][spl_object_id($pdo)] = 0;
+        $queries = $GLOBALS['database_total_queries'] ?? 0;
+        $GLOBALS['database_total_queries'] = (is_int($queries) ? $queries : 0) + 1;
+        self::selected($pdo, 0);
 
         return $loud ? new LegacyDatabaseCall() : new LegacyDatabaseCall(static function (): void {});
     }
@@ -253,6 +292,9 @@ final readonly class LegacySettingsStorage
      */
     private static function selected(\PDO $pdo, int $rows): void
     {
+        if (!is_array($GLOBALS['affected_rows'] ?? null)) {
+            $GLOBALS['affected_rows'] = [];
+        }
         $GLOBALS['affected_rows'][spl_object_id($pdo)] = $rows;
     }
 }

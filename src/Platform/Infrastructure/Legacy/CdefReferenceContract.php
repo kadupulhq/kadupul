@@ -16,8 +16,6 @@ namespace Kadupul\Platform\Infrastructure\Legacy;
  */
 final class CdefReferenceContract
 {
-    private const TABLES = ['cdef', 'cdef_items', 'graph_templates_item', 'aggregate_graph_templates_item', 'aggregate_graphs_graph_item'];
-
     public function __construct(private readonly \PDO $database, private readonly mixed $collectorId) {}
 
     public function ready(): bool
@@ -61,31 +59,23 @@ final class CdefReferenceContract
         if ($this->database->getAttribute(\PDO::ATTR_DRIVER_NAME) !== 'mysql') {
             throw new \RuntimeException('The CDEF reference contract requires native MySQL or MariaDB.');
         }
-        foreach (self::TABLES as $table) {
-            $rows = $this->read("SHOW CREATE TABLE `$table`");
-            $create = $rows[0]['Create Table'] ?? '';
-            $storage = $this->read("SHOW TABLE STATUS WHERE Name=" . $this->database->quote($table));
-            if (!is_string($create) || preg_match('/\ACREATE TABLE\s/i', $create) !== 1
-                || count($storage) !== 1 || ($storage[0]['Name'] ?? null) !== $table
-                || strcasecmp($storage[0]['Engine'] ?? '', 'InnoDB') !== 0) {
+        foreach (CdefReferenceSchema::TABLES as $table) {
+            if (!CdefReferenceSchema::persistentInnoDb($this->database, $this->read(...), $table)) {
                 throw new \RuntimeException('The CDEF reference contract requires persistent InnoDB tables.');
             }
-            $columns = [];
-            foreach ($this->read("SHOW COLUMNS FROM `$table`") as $column) {
-                $columns[$column['Field']] = $column;
-            }
-            $identity = $columns[$table === 'cdef' ? 'id' : 'cdef_id'] ?? [];
-            if (preg_match('/^mediumint(?:\([0-9]+\))? unsigned$/D', $identity['Type'] ?? '') !== 1
-                || str_contains(strtoupper($identity['Extra'] ?? ''), 'GENERATED')) {
+            $columns = CdefReferenceSchema::columns($this->read(...), $table);
+            if (!CdefReferenceSchema::unsignedIdentity($columns, $table)) {
                 throw new \RuntimeException('The CDEF reference contract requires the existing unsigned mediumint identity schema.');
             }
             if ($table === 'cdef') {
                 $primary = array_values(array_filter($this->read('SHOW INDEX FROM cdef'), static fn(array $row): bool => $row['Key_name'] === 'PRIMARY'));
-                if (count($primary) !== 1 || $primary[0]['Column_name'] !== 'id' || (int) $primary[0]['Non_unique'] !== 0) {
+                $nonUnique = $primary[0]['Non_unique'] ?? null;
+                if (count($primary) !== 1 || $primary[0]['Column_name'] !== 'id' || !is_numeric($nonUnique) || (int) $nonUnique !== 0) {
                     throw new \RuntimeException('The CDEF reference contract requires the unique parent identity.');
                 }
             } elseif ($table === 'cdef_items') {
-                if (preg_match('/^tinyint(?:\([0-9]+\))? unsigned$/D', $columns['type']['Type'] ?? '') !== 1
+                $itemType = is_string($columns['type']['Type'] ?? null) ? $columns['type']['Type'] : '';
+                if (preg_match('/^tinyint(?:\([0-9]+\))? unsigned$/D', $itemType) !== 1
                     || ($columns['value']['Type'] ?? '') !== 'varchar(150)'
                     || ($columns['value']['Null'] ?? '') !== 'NO') {
                     throw new \RuntimeException('The CDEF reference contract requires the existing item type and target schema.');
@@ -121,9 +111,9 @@ final class CdefReferenceContract
         $actor = $this->read('SELECT CURRENT_USER() AS actor')[0]['actor'] ?? null;
         foreach ($this->read('SELECT TRIGGER_NAME, EVENT_MANIPULATION, EVENT_OBJECT_TABLE, ACTION_TIMING, ACTION_STATEMENT, DEFINER'
             . ' FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE()') as $row) {
-            $name = $row['TRIGGER_NAME'];
+            $name = is_string($row['TRIGGER_NAME'] ?? null) ? $row['TRIGGER_NAME'] : '';
             if (!isset($expected[$name])) {
-                if ($row['ACTION_TIMING'] === 'BEFORE' && in_array($row['EVENT_OBJECT_TABLE'], self::TABLES, true)) {
+                if ($row['ACTION_TIMING'] === 'BEFORE' && in_array($row['EVENT_OBJECT_TABLE'], CdefReferenceSchema::TABLES, true)) {
                     throw new \RuntimeException('An existing CDEF table trigger requires explicit operator review.');
                 }
                 continue;
@@ -131,6 +121,7 @@ final class CdefReferenceContract
             $definition = $expected[$name];
             if ($row['ACTION_TIMING'] !== 'BEFORE' || $row['EVENT_MANIPULATION'] !== $definition['event']
                 || $row['EVENT_OBJECT_TABLE'] !== $definition['table'] || $row['DEFINER'] !== $actor
+                || !is_string($row['ACTION_STATEMENT'] ?? null)
                 || self::normalized($row['ACTION_STATEMENT']) !== self::normalized($definition['body'])) {
                 throw new \RuntimeException('An existing CDEF contract trigger differs from the reviewed definition or installer identity.');
             }
@@ -148,11 +139,15 @@ final class CdefReferenceContract
             $rows = $this->read("SHOW INDEX FROM `$table`");
             $hasIndex = false;
             foreach ($rows as $row) {
-                $usable = (int) $row['Seq_in_index'] === 1 && $row['Column_name'] === 'cdef_id'
+                $seq = $row['Seq_in_index'] ?? null;
+                $indexType = is_string($row['Index_type'] ?? null) ? $row['Index_type'] : '';
+                $visible = is_string($row['Visible'] ?? null) ? $row['Visible'] : 'YES';
+                $ignored = is_string($row['Ignored'] ?? null) ? $row['Ignored'] : 'NO';
+                $usable = is_numeric($seq) && (int) $seq === 1 && $row['Column_name'] === 'cdef_id'
                     && ($row['Sub_part'] ?? null) === null
-                    && strtoupper($row['Index_type'] ?? '') === 'BTREE'
-                    && strtoupper($row['Visible'] ?? 'YES') === 'YES'
-                    && strtoupper($row['Ignored'] ?? 'NO') === 'NO';
+                    && strtoupper($indexType) === 'BTREE'
+                    && strtoupper($visible) === 'YES'
+                    && strtoupper($ignored) === 'NO';
                 if ($row['Key_name'] === 'kadupul_cdef_reference' && !$usable) {
                     throw new \RuntimeException('An existing CDEF cache index is not the expected usable full-column index.');
                 }
@@ -186,7 +181,8 @@ final class CdefReferenceContract
             } catch (\PDOException $error) {
                 $info = $error->errorInfo ?? [];
             }
-            if (($info[0] ?? null) !== '45000' || (int) ($info[1] ?? 0) !== 1644
+            $nativeCode = is_numeric($info[1] ?? null) ? (int) $info[1] : 0;
+            if (($info[0] ?? null) !== '45000' || $nativeCode !== 1644
                 || count($this->read("SELECT id FROM `$table`")) !== 1) {
                 throw new \RuntimeException('The native CDEF trigger capability probe did not enforce its rejection.');
             }
@@ -214,15 +210,6 @@ final class CdefReferenceContract
     /** @return list<array<string, mixed>> */
     private function read(string $sql): array
     {
-        $statement = $this->database->query($sql);
-        if ($statement === false || $this->database->errorCode() !== '00000') {
-            throw new \RuntimeException('The CDEF schema or reference read could not be confirmed.');
-        }
-        $rows = $statement->fetchAll(\PDO::FETCH_ASSOC);
-        if ($statement->errorCode() !== '00000') {
-            throw new \RuntimeException('The CDEF schema or reference fetch could not be confirmed.');
-        }
-
-        return $rows;
+        return CdefReferenceSchema::rows($this->database, $this->database->query($sql), 'The CDEF schema or reference read could not be confirmed.', 'The CDEF schema or reference fetch could not be confirmed.');
     }
 }

@@ -66,12 +66,15 @@ final class VdefActionController
                 if ($form->isValid()) {
                     try {
                         $data = $form->getData();
-                        $submittedIds = json_decode((string) $data['selection'], false, 8, JSON_THROW_ON_ERROR);
-                        $submittedRevisions = json_decode((string) $data['revisions'], true, 8, JSON_THROW_ON_ERROR);
+                        $selectionJson = is_scalar($data['selection'] ?? null) ? (string) $data['selection'] : '';
+                        $revisionsJson = is_scalar($data['revisions'] ?? null) ? (string) $data['revisions'] : '';
+                        $titleFormat = is_scalar($data['title_format'] ?? null) ? (string) $data['title_format'] : '';
+                        $submittedIds = json_decode($selectionJson, false, 8, JSON_THROW_ON_ERROR);
+                        $submittedRevisions = json_decode($revisionsJson, true, 8, JSON_THROW_ON_ERROR);
                         if (self::ids($submittedIds) !== $ids || $submittedRevisions !== $revisions) {
                             throw new \InvalidArgumentException('The selected VDEFs changed. Reload the confirmation.');
                         }
-                        $editor->act($actor, $operation, $ids, (string) $data['title_format'], $revisions);
+                        $editor->act($actor, $operation, $ids, $titleFormat, $revisions);
                         return new RedirectResponse($urls->generate('graph_vdefs'), 303, $headers);
                     } catch (\InvalidArgumentException $error) {
                         $form->addError(new FormError($translator->trans($error->getMessage(), [], 'graph_definition')));

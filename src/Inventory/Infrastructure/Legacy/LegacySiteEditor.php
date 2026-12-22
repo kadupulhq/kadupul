@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -32,8 +34,8 @@ final readonly class LegacySiteEditor implements SiteEditor
     {
         $query = $this->database->get()->prepare('SELECT ' . SiteRecord::COLUMNS . ' FROM sites WHERE id = ? AND id > 0');
         $query->execute([$id]);
-        $row = $query->fetch();
-        return $row ? SiteRecord::hydrate($row) : null;
+        $row = $query->fetch(\PDO::FETCH_ASSOC);
+        return is_array($row) ? SiteRecord::hydrate($row) : null;
     }
 
     /**
@@ -61,8 +63,8 @@ final readonly class LegacySiteEditor implements SiteEditor
             $outcome = AuditEvent::FAILED;
             $query = $db->prepare('SELECT ' . SiteRecord::COLUMNS . ' FROM sites WHERE id = ? AND id > 0 FOR UPDATE');
             $query->execute([$site->id]);
-            $row = $query->fetch();
-            if (!$row) {
+            $row = $query->fetch(\PDO::FETCH_ASSOC);
+            if (!is_array($row)) {
                 throw new SiteNotFound();
             }
             $current = SiteRecord::hydrate($row);

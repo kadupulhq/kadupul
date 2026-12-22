@@ -14,6 +14,7 @@ use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\GraphDefinition\Domain\VdefListCriteria;
 use Kadupul\GraphDefinition\Infrastructure\Legacy\LegacyVdefEditor;
 use Kadupul\GraphDefinition\Infrastructure\Persistence\DoctrineVdefCatalog;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class VdefAdministrationTest extends TestCase
@@ -195,7 +196,7 @@ final class VdefAdministrationTest extends TestCase
         self::assertSame(2, (int) $this->database->fetchOne('SELECT COUNT(*) FROM vdef_items WHERE vdef_id = 2'));
     }
 
-    /** @dataProvider legacyReferenceValues */
+    #[DataProvider('legacyReferenceValues')]
     public function testLegacyReferenceIdentityMatchesPreviewAndDeletion(string $value): void
     {
         $this->database->executeStatement("INSERT INTO vdef VALUES (3, 'hash-three', 'Nested target')");
@@ -216,7 +217,7 @@ final class VdefAdministrationTest extends TestCase
         self::assertSame('Nested target', $this->database->fetchOne('SELECT name FROM vdef WHERE id = 3'));
     }
 
-    /** @dataProvider legacyReferenceValues */
+    #[DataProvider('legacyReferenceValues')]
     public function testSelfReferenceDoesNotCountAsExternalUsage(string $value): void
     {
         $this->database->insert('vdef', ['id' => 3, 'hash' => 'self-parent', 'name' => 'Self reference']);
@@ -226,7 +227,7 @@ final class VdefAdministrationTest extends TestCase
         self::assertFalse($rows[0]->inUse());
     }
 
-    /** @dataProvider legacyReferenceValues */
+    #[DataProvider('legacyReferenceValues')]
     public function testDeletingSelfReferenceRemovesOwnedItemsAtomically(string $value): void
     {
         $this->database->insert('vdef', ['id' => 3, 'hash' => 'self-parent', 'name' => 'Self reference']);
@@ -242,7 +243,7 @@ final class VdefAdministrationTest extends TestCase
         return array_map(static fn(string $value): array => [$value], ['03', '3 ', ' 3', '+3', '3tail', '3.9', '3e0', '30e-1']);
     }
 
-    /** @dataProvider invalidDuplicateTitles */
+    #[DataProvider('invalidDuplicateTitles')]
     public function testDuplicateRejectsInvalidNamesWithoutPartialCopies(string $format): void
     {
         $parents = $this->database->fetchAllAssociative('SELECT * FROM vdef ORDER BY id');
@@ -394,5 +395,42 @@ final class VdefAdministrationTest extends TestCase
     private function revision(int $id): string
     {
         return (string) $this->catalog->find($id)['revision'];
+    }
+
+
+    /** @return array<string, array{string, array<array-key, mixed>, string}> */
+    public static function malformedSelections(): array
+    {
+        return [
+            'an order with a text id' => ['reorder', ['11', 12], 'The VDEF item order is invalid.'],
+            'an order with an id below one' => ['reorder', [0, 12], 'The VDEF item order is invalid.'],
+            'an unknown action' => ['rename', [1], 'Invalid VDEF action.'],
+            'an action on no VDEF' => ['delete', [], 'Invalid VDEF action.'],
+            'an action with a text id' => ['delete', ['2'], 'Invalid VDEF action.'],
+            'an action with an id past the column' => ['delete', [2, 100000000], 'Invalid VDEF action.'],
+            'an action repeating an id' => ['delete', [2, 2], 'Invalid VDEF action.'],
+            'a confirmation with a text id' => ['selected', ['2'], 'Invalid VDEF selection.'],
+            'a confirmation repeating an id' => ['selected', [2, 2], 'Invalid VDEF selection.'],
+        ];
+    }
+
+    /** @param array<array-key, mixed> $ids */
+    #[\PHPUnit\Framework\Attributes\DataProvider('malformedSelections')]
+    public function testAMalformedSelectionIsRefusedAndNothingChanges(string $operation, array $ids, string $message): void
+    {
+        $stored = fn(): array => [$this->database->fetchAllAssociative('SELECT * FROM vdef ORDER BY id'), $this->database->fetchAllAssociative('SELECT * FROM vdef_items ORDER BY id')];
+        $before = $stored();
+        $revision = $this->revision(1);
+        try {
+            match ($operation) {
+                'reorder' => $this->editor->reorder(42, 1, $ids, $revision),
+                'selected' => $this->catalog->selected($ids),
+                default => $this->editor->act(42, $operation, $ids),
+            };
+            self::fail('A malformed selection was accepted.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertSame($message, $error->getMessage());
+        }
+        self::assertSame($before, $stored());
     }
 }

@@ -196,7 +196,11 @@ enum CatalogScreen: string
         };
     }
 
-    /** Fixed legacy destination and encoded data; never operator-supplied URLs. */
+    /**
+     * Fixed legacy destination and encoded data; never operator-supplied URLs.
+     *
+     * @return array<string, int|string>
+     */
     public function legacyQuery(int $parentId = 0, ?int $recordId = null): array
     {
         if ($this->instanceView()) {

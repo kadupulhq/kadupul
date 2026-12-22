@@ -15,7 +15,11 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/** The confirmation form for deleting or duplicating CDEFs; the "duplicate" option adds the title format field. */
+/**
+ * The confirmation form for deleting or duplicating CDEFs; the "duplicate" option adds the title format field.
+ *
+ * @extends AbstractType<array<string, mixed>>
+ */
 final class CdefActionType extends AbstractType
 {
     /** Adds the hidden selection and revisions, and the title format when duplicating. */
@@ -23,7 +27,7 @@ final class CdefActionType extends AbstractType
     {
         $builder->add('selection', HiddenType::class)->add('revisions', HiddenType::class);
         // Only duplication has a title; a delete form must not render a stray input.
-        if ($options['duplicate']) {
+        if ($options['duplicate'] === true) {
             $builder->add('title_format', TextType::class, ['label' => 'Title Format', 'required' => false, 'trim' => false, 'empty_data' => '', 'attr' => ['maxlength' => 255, 'size' => 30]]);
         }
     }

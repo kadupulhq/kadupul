@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Môi trường chạy worker đã cấu hình không xác nhận được phép so sánh giới hạn."
 "The inherited worker secret could not be confirmed against the web secret.": "Không thể xác nhận bí mật worker kế thừa khớp với bí mật web."
 "PHP runtime comparison": "So sánh môi trường chạy PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Cả hai môi trường chạy phải hỗ trợ PHP 8.4; sự khác biệt về phiên bản vá cần được xem xét."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Cả hai môi trường chạy phải hỗ trợ PHP 8.4.1; sự khác biệt về phiên bản vá cần được xem xét."
 "Required extension comparison": "So sánh phần mở rộng bắt buộc"
 "Required extension availability is checked; differing versions require review.": "Tính khả dụng của các phần mở rộng bắt buộc đã được kiểm tra; sự khác biệt về phiên bản cần được xem xét."
 "Process identity comparison": "So sánh danh tính tiến trình"

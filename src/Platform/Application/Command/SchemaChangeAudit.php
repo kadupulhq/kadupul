@@ -52,7 +52,7 @@ final readonly class SchemaChangeAudit
             $denied->actorId,
             $dryRun ? $action . '.dry-run' : $action,
             'database',
-            $denied->target?->value ?? 'unselected',
+            $denied->target !== null ? $denied->target->value : 'unselected',
             AuditEvent::DENIED,
             AuditEvent::DENIED,
         );

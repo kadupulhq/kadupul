@@ -23,7 +23,7 @@ final readonly class SuggestDeviceLocations
      * Returns the locations that contain the term.
      *
      * @param string $term Text to look for, at most 200 bytes of valid UTF-8.
-     * @return array List of string.
+     * @return list<string>
      * @throws \InvalidArgumentException When the term is too long or not valid text.
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices.
      */

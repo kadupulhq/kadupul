@@ -92,18 +92,20 @@ final class DeviceStateController
                     $data = $form->getData();
                     $selection = $selectionForm->selection($data, $ids);
                     if ($operation === 'snmp') {
-                        $changes = ['keep_credentials' => $data['snmp']['keep_credentials']];
+                        $snmp = is_array($data['snmp'] ?? null) ? $data['snmp'] : [];
+                        $changes = ['keep_credentials' => $snmp['keep_credentials'] ?? null];
                         foreach (DeviceSnmpConfiguration::PUBLIC_DEFAULTS + DeviceSnmpConfiguration::CREDENTIAL_DEFAULTS as $field => $default) {
-                            if ($data['snmp']['apply_' . $field] ?? false) {
-                                $changes[$field] = $data['snmp'][$field];
+                            if (($snmp['apply_' . $field] ?? false) === true) {
+                                $changes[$field] = $snmp[$field] ?? null;
                             }
                         }
                         $changeSnmp($selection, new DeviceBulkSnmpChange($changes));
                     } elseif ($operation === 'options') {
+                        $options = is_array($data['options'] ?? null) ? $data['options'] : [];
                         $changes = [];
                         foreach (DeviceOptionsChange::DEFAULTS as $field => $default) {
-                            if ($data['options']['apply_' . $field] ?? false) {
-                                $changes[$field] = $data['options'][$field];
+                            if (($options['apply_' . $field] ?? false) === true) {
+                                $changes[$field] = $options[$field] ?? null;
                             }
                         }
                         $changeOptions($selection, new DeviceOptionsChange($changes));

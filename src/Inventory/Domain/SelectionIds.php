@@ -10,27 +10,34 @@ namespace Kadupul\Inventory\Domain;
 /** Common batch shape and identity contract; resource-specific bounds stay with callers. */
 final class SelectionIds
 {
-    /** IDs are admitted by the resource-specific caller before revision validation. */
+    /**
+     * IDs are admitted by the resource-specific caller before revision validation.
+     *
+     * @param array<int|string, mixed> $revisions
+     * @return array<int, string>
+     */
     public static function normalizeRevisions(array $revisions, string $identityError): array
     {
-        foreach ($revisions as $revision) {
-            if (!is_string($revision) || !preg_match('/\A[a-f0-9]{64}\z/D', $revision)) {
+        $normalized = [];
+        foreach ($revisions as $id => $revision) {
+            if (!is_string($revision) || preg_match('/\A[a-f0-9]{64}\z/D', $revision) !== 1) {
                 throw new \InvalidArgumentException($identityError);
             }
+            $normalized[(int) $id] = $revision;
         }
-        ksort($revisions, SORT_NUMERIC);
-        return $revisions;
+        ksort($normalized, SORT_NUMERIC);
+        return $normalized;
     }
 
     /**
      * Validates a batch of 1 to 100 ids and returns them as a sorted list of unique integers.
      *
-     * @param array $ids List of int|string.
+     * @param array<int|string, mixed> $ids
      * @param int $digits Maximum number of decimal digits per id.
      * @param int $maximum Largest allowed id.
      * @param string $cardinalityError Message used when the batch size is wrong.
      * @param string $identityError Message used when an id is malformed, repeated or the input is not a list.
-     * @return array List of int.
+     * @return list<int>
      * @throws \InvalidArgumentException
      */
     public static function normalize(array $ids, int $digits, int $maximum, string $cardinalityError, string $identityError): array
@@ -43,7 +50,7 @@ final class SelectionIds
         }
         $normalized = [];
         foreach ($ids as $id) {
-            if ((!is_int($id) && !is_string($id)) || !preg_match('/\A[1-9][0-9]{0,' . ($digits - 1) . '}\z/D', (string) $id) || (int) $id > $maximum) {
+            if ((!is_int($id) && !is_string($id)) || preg_match('/\A[1-9][0-9]{0,' . ($digits - 1) . '}\z/D', (string) $id) !== 1 || (int) $id > $maximum) {
                 throw new \InvalidArgumentException($identityError);
             }
             $normalized[] = (int) $id;

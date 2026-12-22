@@ -20,7 +20,7 @@ final readonly class DatabaseTls
      */
     public static function options(#[\SensitiveParameter] array $config): array
     {
-        if (!$config['ssl']) {
+        if (\in_array($config['ssl'] ?? false, [false, 0, 0.0, '', '0', null, []], true)) {
             return [];
         }
         if ($config['ssl_ca'] === '') {

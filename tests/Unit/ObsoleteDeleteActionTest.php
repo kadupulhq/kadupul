@@ -5,10 +5,6 @@ declare(strict_types=1);
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-$applicationLoader = require dirname(__DIR__, 2) . '/include/vendor/autoload.php';
-$applicationLoader->unregister();
-$applicationLoader->register(false);
-
 use Kadupul\Graphing\Application\Port\DataSourceEditorAccess;
 use Kadupul\Graphing\Infrastructure\Symfony\Controller\LegacyDataSourcesController;
 use Kadupul\IdentityAccess\Contract\Actor;

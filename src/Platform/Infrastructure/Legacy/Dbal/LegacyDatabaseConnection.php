@@ -35,7 +35,13 @@ final readonly class LegacyDatabaseConnection
             return $db_conn;
         }
         global $database_sessions, $database_hostname, $database_port, $database_default;
-        $session = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
+        if (!is_array($database_sessions)) {
+            return null;
+        }
+        $host = is_scalar($database_hostname) ? (string) $database_hostname : '';
+        $port = is_scalar($database_port) ? (string) $database_port : '';
+        $name = is_scalar($database_default) ? (string) $database_default : '';
+        $session = $database_sessions["$host:$port:$name"] ?? null;
 
         return $session instanceof \PDO ? $session : null;
     }

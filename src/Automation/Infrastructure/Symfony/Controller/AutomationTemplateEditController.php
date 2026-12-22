@@ -79,10 +79,10 @@ final class AutomationTemplateEditController
         $form = $forms->create(AutomationTemplateType::class, [
             'host_template' => $hostTemplate,
             'availability_method' => $availability,
-            'sysDescr' => $template?->sysDescr ?? '',
-            'sysName' => $template?->sysName ?? '',
-            'sysOid' => $template?->sysOid ?? '',
-            'revision' => $template?->revision ?? '',
+            'sysDescr' => $template === null ? '' : $template->sysDescr,
+            'sysName' => $template === null ? '' : $template->sysName,
+            'sysOid' => $template === null ? '' : $template->sysOid,
+            'revision' => $template === null ? '' : $template->revision,
         ], [
             'device_templates' => $templates,
             'action' => $template === null ? $urls->generate('automation_template_create') : $urls->generate('automation_template_edit', ['id' => $template->id]),
@@ -100,7 +100,18 @@ final class AutomationTemplateEditController
             }
             if ($form->isValid()) {
                 try {
-                    $store->save($actorId, $template?->id, $data['host_template'], (int) $data['availability_method'], (string) $data['sysDescr'], (string) $data['sysName'], (string) $data['sysOid'], $template === null ? null : (string) $data['revision']);
+                    $selectedHostTemplate = is_int($data['host_template'] ?? null) ? $data['host_template'] : 0;
+                    $selectedAvailability = is_int($data['availability_method'] ?? null) ? $data['availability_method'] : (is_numeric($data['availability_method'] ?? null) ? (int) $data['availability_method'] : 0);
+                    $store->save(
+                        $actorId,
+                        $template?->id,
+                        $selectedHostTemplate,
+                        $selectedAvailability,
+                        self::text($data['sysDescr'] ?? null),
+                        self::text($data['sysName'] ?? null),
+                        self::text($data['sysOid'] ?? null),
+                        $template === null ? null : self::text($data['revision'] ?? null),
+                    );
                     return new RedirectResponse($urls->generate('automation_templates', ['saved' => 1]), 303, self::HEADERS);
                 } catch (AutomationTemplateAccessDenied $error) {
                     return $this->denied($error, $translator);
@@ -123,5 +134,10 @@ final class AutomationTemplateEditController
     private function denied(AutomationTemplateAccessDenied $error, TranslatorInterface $translator): Response
     {
         return new Response($translator->trans('Access denied.', [], 'automation'), $error->unauthenticated ? 401 : 403, self::HEADERS);
+    }
+
+    private static function text(mixed $value): string
+    {
+        return is_string($value) ? $value : (is_scalar($value) ? (string) $value : '');
     }
 }

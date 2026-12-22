@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "Mazingira ya utekelezaji ya mfanyakazi yaliyosanidiwa hayakuthibitisha ulinganishaji wenye mipaka."
 "The inherited worker secret could not be confirmed against the web secret.": "Siri ya mfanyakazi iliyorithiwa haikuweza kuthibitishwa dhidi ya siri ya wavuti."
 "PHP runtime comparison": "Ulinganishaji wa mazingira ya utekelezaji ya PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "Mazingira yote mawili lazima yatumie PHP 8.4; matoleo tofauti ya kiraka yanahitaji ukaguzi."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "Mazingira yote mawili lazima yatumie PHP 8.4.1; matoleo tofauti ya kiraka yanahitaji ukaguzi."
 "Required extension comparison": "Ulinganishaji wa viendelezi vinavyohitajika"
 "Required extension availability is checked; differing versions require review.": "Upatikanaji wa viendelezi vinavyohitajika hukaguliwa; matoleo tofauti yanahitaji ukaguzi."
 "Process identity comparison": "Ulinganishaji wa utambulisho wa mchakato"

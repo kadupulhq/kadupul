@@ -15,6 +15,8 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
  * Form for confirming a bulk site action.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class SiteActionType extends AbstractType
 {
@@ -24,7 +26,7 @@ final class SiteActionType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('selection', HiddenType::class);
-        if ($options['duplicate']) {
+        if ($options['duplicate'] === true) {
             $builder->add('pattern', TextType::class, ['label' => 'Copy name', 'trim' => false, 'help' => 'Use <site> for each original site name.']);
         }
     }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -35,7 +37,7 @@ final readonly class DataInputHandoff
             $command['revision'] = $revision;
         }
         $process->setInput(json_encode($command, JSON_THROW_ON_ERROR));
-        if (!$this->run($process) || !preg_match('/^KADUPUL_DATA_INPUT_HANDOFF_RESULT=(\{[^\r\n]+\})$/m', $process->getOutput(), $match)) {
+        if (!$this->run($process) || preg_match('/^KADUPUL_DATA_INPUT_HANDOFF_RESULT=(\{[^\r\n]+\})$/m', $process->getOutput(), $match) !== 1) {
             return false;
         }
         try {

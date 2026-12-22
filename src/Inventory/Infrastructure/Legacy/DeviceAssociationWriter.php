@@ -51,8 +51,8 @@ final class DeviceAssociationWriter
             }
             match ($change->operation) {
                 'add' => api_device_dq_add($device->id, $change->targetId, $change->reindexMethod),
-                'change' => api_device_dq_change($device->id, $change->targetId, $change->reindexMethod),
                 'remove' => api_device_dq_remove($device->id, $change->targetId),
+                'change' => api_device_dq_change($device->id, $change->targetId, $change->reindexMethod),
             };
             return;
         }
@@ -92,7 +92,8 @@ final class DeviceAssociationWriter
                 throw new \RuntimeException('Device identity could not be confirmed');
             }
             $row = $query->fetch(PDO::FETCH_ASSOC);
-            if (!$row || (int) $row['site_id'] !== $device->siteId || (int) $row['poller_id'] !== $device->pollerId || (int) $row['host_template_id'] !== $device->templateId) {
+            if (!is_array($row) || !is_scalar($row['site_id'] ?? null) || !is_scalar($row['poller_id'] ?? null) || !is_scalar($row['host_template_id'] ?? null)
+                || (int) $row['site_id'] !== $device->siteId || (int) $row['poller_id'] !== $device->pollerId || (int) $row['host_template_id'] !== $device->templateId) {
                 throw new \RuntimeException('Device identity changed');
             }
             if ($change->kind === 'query') {

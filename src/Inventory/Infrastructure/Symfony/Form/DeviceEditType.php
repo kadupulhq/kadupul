@@ -18,6 +18,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Form for editing a device.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class DeviceEditType extends AbstractType
 {
@@ -31,6 +33,12 @@ final class DeviceEditType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        $sites = [];
+        foreach (is_array($options['sites']) ? $options['sites'] : [] as $id => $label) {
+            if (is_scalar($label)) {
+                $sites[(int) $id] = (string) $label;
+            }
+        }
         $builder->add('description', TextType::class, ['label' => 'Name', 'attr' => ['maxlength' => 150]])
             ->add('hostname', TextType::class, ['label' => 'Hostname or IP address', 'attr' => ['maxlength' => 100]])
             ->add('location', TextType::class, ['label' => 'Location', 'required' => false, 'trim' => false, 'empty_data' => '', 'attr' => ['maxlength' => 40]])
@@ -40,8 +48,8 @@ final class DeviceEditType extends AbstractType
                 'choice_value' => static fn(?bool $enabled): string => $enabled === null ? '' : ($enabled ? 'enabled' : 'disabled'),
                 'invalid_message' => $this->translator->trans('Choose whether polling is enabled or disabled.', [], 'inventory'),
                 'placeholder' => false, 'help' => 'Disabled devices are excluded from polling. Existing graphs and data are retained.'])
-            ->add('site_id', ChoiceType::class, ['label' => 'Site', 'choices' => [0, ...array_map('intval', array_keys($options['sites']))],
-                'choice_label' => fn(int $id): string => $id === 0 ? $this->translator->trans('Unassigned', [], 'inventory') : $options['sites'][$id],
+            ->add('site_id', ChoiceType::class, ['label' => 'Site', 'choices' => [0, ...array_keys($sites)],
+                'choice_label' => fn(int $id): string => $id === 0 ? $this->translator->trans('Unassigned', [], 'inventory') : ($sites[$id] ?? ''),
                 'choice_value' => static fn(?int $id): string => $id === null ? '' : (string) $id,
                 'choice_translation_domain' => false, 'placeholder' => 'Select a site',
                 'invalid_message' => $this->translator->trans('Select a valid site.', [], 'inventory')])

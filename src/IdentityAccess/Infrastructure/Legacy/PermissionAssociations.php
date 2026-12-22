@@ -28,8 +28,9 @@ final class PermissionAssociations
     /** Unknown removal types retain the controller's successful no-op redirect. */
     public static function removePermission(bool $group): bool
     {
+        $requestedType = get_request_var('type');
         foreach (array('graph' => 1, 'tree' => 2, 'host' => 3, 'graph_template' => 4) as $name => $type) {
-            if (get_request_var('type') == $name) {
+            if (is_string($requestedType) && $requestedType === $name) {
                 return self::writePermission($group, false, $type, get_request_var($group ? 'group_id' : 'user_id'), get_request_var('id'));
             }
         }
@@ -43,7 +44,8 @@ final class PermissionAssociations
         $sql = $associate
             ? 'REPLACE INTO ' . $table . ' (' . $column . ', item_id, type) VALUES (?, ?, ?)'
             : 'DELETE FROM ' . $table . ' WHERE ' . $column . ' = ? AND item_id = ? AND type = ?';
-        return PermissionMutation::write($sql, array($principal, $item, $type), $group, (int) $principal);
+        $principalId = is_scalar($principal) ? (int) $principal : 0;
+        return PermissionMutation::write($sql, array($principal, $item, $type), $group, $principalId);
     }
 
     /** @param list<int|string> $submittedFieldNames POST field names captured by the authenticated HTTP boundary. */
@@ -56,18 +58,20 @@ final class PermissionAssociations
             if (!isset_request_var($flag)) {
                 continue;
             }
-            $associate = get_nfilter_request_var('drp_action') == '1';
+            $action = get_nfilter_request_var('drp_action');
+            $associate = is_string($action) ? trim($action) === '1' : $action === 1;
             $selected = array();
             foreach ($submittedFieldNames as $name) {
-                if (!is_string($name) || !preg_match('/^chk_([0-9]+)$/', $name, $matches)) {
+                if (!is_string($name) || preg_match('/^chk_([0-9]+)$/', $name, $matches) !== 1) {
                     continue;
                 }
                 input_validate_input_number($matches[1]);
                 $selected[] = (int) $matches[1];
             }
-            $principal = (int) get_filter_request_var('id');
+            $rawPrincipal = get_filter_request_var('id');
+            $principal = is_scalar($rawPrincipal) ? (int) $rawPrincipal : 0;
             $table = $type === 0 ? 'user_auth_group_members' : ($group ? 'user_auth_group_perms' : 'user_auth_perms');
-            $tables = array_unique(array('user_auth', $table, ...($group || $type === 0 ? array('user_auth_group', 'user_auth_group_members') : array())));
+            $tables = array_values(array_unique(array('user_auth', $table, ...($group || $type === 0 ? array('user_auth_group', 'user_auth_group_members') : array()))));
             $groups = $group ? array($principal) : ($type === 0 ? $selected : array());
             $failed = false;
             if ($selected !== array() || $group) {

@@ -22,7 +22,7 @@ final readonly class PrepareDeviceTemplateAssignment
     /**
      * Returns the assignment and the templates.
      *
-     * @return array The assignment (null when the device does not exist or is not visible) and the templates keyed by id (empty when the device is null).
+     * @return array{device: ?\Kadupul\Inventory\Domain\DeviceTemplateAssignment, templates: array<int, string>} The assignment (null when the device does not exist or is not visible) and the templates keyed by id (empty when the device is null).
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices.
      */
     public function __invoke(int $id): array

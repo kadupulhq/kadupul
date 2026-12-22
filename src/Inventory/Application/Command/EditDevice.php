@@ -25,8 +25,8 @@ final readonly class EditDevice
      *
      * @param int $id Device id.
      * @param string $revision Token from the device when the form was loaded.
-     * @param array|null $polling Polling fields to replace; null keeps the current ones.
-     * @param array|null $snmp SNMP fields to replace; null keeps the current ones.
+     * @param array<string, mixed>|null $polling Polling fields to replace; null keeps the current ones.
+     * @param array<string, mixed>|null $snmp SNMP fields to replace; null keeps the current ones.
      * @throws \Kadupul\Inventory\Domain\DeviceEditConflict When the device changed since $revision was issued.
      * @throws \InvalidArgumentException When a value is invalid.
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices, or the device is not visible to the user.

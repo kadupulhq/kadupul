@@ -107,6 +107,20 @@ final class DoctrineDeviceVisibilityTest extends TestCase
         }
     }
 
+    /** The legacy connection returns false for a failed query instead of throwing. */
+    public function testAModeThatCannotBeReadIsAFailureAndNotTheFirstLegacyMode(): void
+    {
+        [$pdo] = $this->databases([]);
+        $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_SILENT);
+        $visibility = new LegacyDeviceVisibility($this->connection($pdo));
+        self::assertNotSame('', $visibility->predicate(7), 'An absent setting still selects the first mode.');
+        $pdo->exec('DROP TABLE settings');
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Required installation data is unavailable.');
+        $visibility->predicate(7);
+    }
+
     public function testMissingModeFallsBackToTheFirstLegacyMode(): void
     {
         [$pdo, $dbal] = $this->databases(['INSERT INTO user_auth VALUES (7, 2, 2, 1)']);

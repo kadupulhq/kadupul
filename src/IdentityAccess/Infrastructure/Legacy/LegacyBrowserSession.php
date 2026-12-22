@@ -16,6 +16,7 @@ final readonly class LegacyBrowserSession implements BrowserSession
 {
     public function __construct(private SharedSession $session) {}
 
+    /** @return array<string, mixed> */
     public function read(): array
     {
         return $this->session->read();

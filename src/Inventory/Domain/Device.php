@@ -17,6 +17,9 @@ final class Device
 
     /**
      * Loads a device from stored values; no validation runs until revise() is called.
+     *
+     * @param array<string, mixed> $polling
+     * @param array<string, mixed> $snmp
      */
     public function __construct(public readonly int $id, private string $description, private string $hostname, private string $notes, private bool $enabled, private string $location, private string $externalId, private int $siteId = 0, private array $polling = [], private array $snmp = []) {}
     /**
@@ -71,17 +74,20 @@ final class Device
     /**
      * Returns the polling fields merged over the defaults, with every value cast to a string.
      *
-     * @return array Map from string to string.
+     * @return array<string, string>
      */
     public function polling(): array
     {
-        return array_map(static fn($value): string => (string) $value, array_replace(DevicePolling::DEFAULTS, $this->polling));
+        return array_map(
+            static fn(mixed $value): string => is_scalar($value) || $value instanceof \Stringable ? (string) $value : '',
+            array_replace(DevicePolling::DEFAULTS, $this->polling),
+        );
     }
     /**
      * Returns the non-secret SNMP fields merged over the defaults, with every value cast to a string.
      * An empty authentication or privacy protocol is reported as "[None]". Credentials are never included.
      *
-     * @return array Map from string to string.
+     * @return array<string, string>
      */
     public function snmp(): array
     {
@@ -91,7 +97,10 @@ final class Device
                 $fields[$key] = '[None]';
             }
         }
-        return array_map(static fn($value): string => (string) $value, $fields);
+        return array_map(
+            static fn(mixed $value): string => is_scalar($value) || $value instanceof \Stringable ? (string) $value : '',
+            $fields,
+        );
     }
     /**
      * Returns the pending SNMP change from the last revise() call.
@@ -113,8 +122,8 @@ final class Device
      * A null $siteId, $polling or $snmp leaves that part unchanged. Nothing is modified when a check fails.
      *
      * @param string $expectedRevision Token from revision() at the time the form was loaded.
-     * @param array|null $polling Polling fields to replace; null keeps the current ones.
-     * @param array|null $snmp SNMP fields, including credentials; null keeps the current ones.
+     * @param array<string, mixed>|null $polling Polling fields to replace; null keeps the current ones.
+     * @param array<string, mixed>|null $snmp SNMP fields, including credentials; null keeps the current ones.
      * @throws DeviceEditConflict When the device changed since $expectedRevision was issued.
      * @throws \InvalidArgumentException When a value is out of range, malformed or not valid UTF-8.
      */
@@ -132,7 +141,7 @@ final class Device
         if ($description === '' || !mb_check_encoding($description, 'UTF-8') || mb_strlen($description) > 150 || str_contains($description, "\0")) {
             throw new \InvalidArgumentException('The name must contain 1–150 characters.');
         }
-        if ($hostname === '' || strlen($hostname) > 100 || !preg_match('/\A[a-zA-Z0-9._:\[\]%-]+\z/D', $hostname)) {
+        if ($hostname === '' || strlen($hostname) > 100 || preg_match('/\A[a-zA-Z0-9._:\[\]%-]+\z/D', $hostname) !== 1) {
             throw new \InvalidArgumentException('Enter a hostname or IP address of at most 100 characters.');
         }
         if (strlen($notes) > 65535 || !mb_check_encoding($notes, 'UTF-8') || str_contains($notes, "\0")) {

@@ -58,8 +58,8 @@ final class DeviceRouteNativeTest extends PHPUnit\Framework\TestCase
     {
         $state = DeviceRouteNativeHarness::run(['kind' => 'destinations'], $this->getTestResultObject()->getCodeCoverage());
         self::assertSame(0, $state['exit']);
-        self::assertSame(138, $state['tests']);
-        self::assertSame(1392, $state['assertions']);
+        self::assertSame(143, $state['tests']);
+        self::assertSame(1403, $state['assertions']);
         self::assertDoesNotMatchRegularExpression('/PHP (?:Warning|Fatal|Notice)/', $state['stderr']);
     }
 }

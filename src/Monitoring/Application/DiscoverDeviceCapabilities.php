@@ -149,7 +149,9 @@ final class DiscoverDeviceCapabilities
         $missing = [];
         $tooOld = [];
         foreach ($summary->dependencies as $dependency) {
-            [$identity, $minimum] = array_pad(explode('@', $dependency, 2), 2, null);
+            $parts = explode('@', $dependency, 2);
+            $identity = $parts[0];
+            $minimum = $parts[1] ?? null;
             $present = [];
             foreach ($device as $other) {
                 if ($other->model->identityKey() === $identity && in_array($other->status, [CapabilityStatus::Advertised, CapabilityStatus::Verified, CapabilityStatus::Partial], true)) {

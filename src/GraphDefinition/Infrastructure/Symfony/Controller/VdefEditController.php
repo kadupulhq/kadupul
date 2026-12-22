@@ -57,12 +57,15 @@ final class VdefEditController
                 }
                 if ($form->isValid()) {
                     $data = $form->getData();
-                    if ((int) $data['id'] !== (int) $record['id'] || trim((string) $data['name']) === ''
-                        || mb_strlen((string) $data['name']) > 255 || preg_match('/[\x00\r\n]/', (string) $data['name'])) {
+                    $submittedId = is_scalar($data['id'] ?? null) ? (int) $data['id'] : -1;
+                    $submittedName = is_scalar($data['name'] ?? null) ? (string) $data['name'] : '';
+                    $submittedRevision = is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '';
+                    if ($submittedId !== $record['id'] || trim($submittedName) === ''
+                        || mb_strlen($submittedName) > 255 || preg_match('/[\x00\r\n]/', $submittedName) === 1) {
                         $form->addError(new FormError($translator->trans('Enter a VDEF name.', [], 'graph_definition')));
                     } else {
                         try {
-                            $savedId = $editor->save($actor, (int) $data['id'], (string) $data['name'], (string) $data['revision']);
+                            $savedId = $editor->save($actor, $submittedId, $submittedName, $submittedRevision);
                             return new RedirectResponse($urls->generate('graph_vdef_edit', ['id' => $savedId]), 303, $headers);
                         } catch (\InvalidArgumentException $error) {
                             $form->addError(new FormError($translator->trans($error->getMessage(), [], 'graph_definition')));

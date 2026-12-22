@@ -15,7 +15,11 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/** The form for creating a CDEF or renaming one. */
+/**
+ * The form for creating a CDEF or renaming one.
+ *
+ * @extends AbstractType<array<string, mixed>>
+ */
 final class CdefType extends AbstractType
 {
     /** Adds the name and the hidden revision. */

@@ -52,11 +52,17 @@ abstract readonly class LegacyFilterPreferences
         } catch (\JsonException) {
             return null;
         }
-        if (!is_array($filters) || array_diff(array_keys($filters), $this->keys) !== []
-            || array_any($filters, static fn(mixed $value): bool => !is_int($value) && !is_string($value))) {
+        if (!is_array($filters) || array_diff(array_keys($filters), $this->keys) !== []) {
             return null;
         }
-        return array_map(static fn(int|string $value): string => (string) $value, $filters);
+        $normalized = [];
+        foreach ($filters as $key => $value) {
+            if (!is_string($key) || (!is_int($value) && !is_string($value))) {
+                return null;
+            }
+            $normalized[$key] = (string) $value;
+        }
+        return $normalized;
     }
 
     private function prepareMutation(\PDO $db): void
@@ -96,7 +102,7 @@ abstract readonly class LegacyFilterPreferences
         }
     }
 
-    /** @param array<string, int|string> $filters */
+    /** @param array<string, mixed> $filters */
     public function save(array $filters): void
     {
         if (array_diff(array_keys($filters), $this->keys) !== [] || array_any($filters, static fn(mixed $value): bool => !is_int($value) && !is_string($value))) {

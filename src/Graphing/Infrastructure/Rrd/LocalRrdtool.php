@@ -15,7 +15,7 @@ final class LocalRrdtool
 
     /** Start a persistent RRDtool process without invoking a shell.
      *
-     * @param array<int, array<int, string>|array{0: string}> $descriptors Process descriptors.
+     * @param array<int, list<string>|resource> $descriptors Process descriptors.
      * @param array<int, resource> $streams Process streams populated during startup.
      * @param bool $acknowledged Whether this process has a response stream.
      *
@@ -24,7 +24,9 @@ final class LocalRrdtool
     public function open(array $descriptors, &$streams, bool $acknowledged = false)
     {
         $streams = array();
-        $process = proc_open(array(read_config_option('path_rrdtool'), '-'), $descriptors, $streams);
+        $rrdtoolPath = read_config_option('path_rrdtool');
+        $binary = is_string($rrdtoolPath) ? $rrdtoolPath : '';
+        $process = proc_open(array($binary, '-'), $descriptors, $streams);
         if (!is_resource($process)) {
             return false;
         }

@@ -66,7 +66,7 @@ final readonly class LegacyVdefEditor implements VdefEditor
                 $this->database->update('vdef_items', ['type' => $type, 'value' => $value], ['id' => $itemId, 'vdef_id' => $vdefId]);
                 return;
             }
-            $sequence = (int) $this->database->fetchOne('SELECT COALESCE(MAX(sequence), 0) + 1 FROM vdef_items WHERE vdef_id = ?', [$vdefId]);
+            $sequence = self::intValue($this->database->fetchOne('SELECT COALESCE(MAX(sequence), 0) + 1 FROM vdef_items WHERE vdef_id = ?', [$vdefId]));
             $this->database->insert('vdef_items', ['hash' => bin2hex(random_bytes(16)), 'vdef_id' => $vdefId, 'sequence' => $sequence, 'type' => $type, 'value' => $value]);
         });
     }
@@ -93,23 +93,30 @@ final readonly class LegacyVdefEditor implements VdefEditor
     /**
      * Renumbers the items to match $orderedItemIds, which must name every item exactly once.
      *
+     * @param array<int, mixed> $orderedItemIds
      * @throws \InvalidArgumentException when the order is invalid or stale, or the VDEF changed since $revision
      */
     public function reorder(int $actorId, int $vdefId, array $orderedItemIds, string $revision): void
     {
-        if ($vdefId < 1 || count($orderedItemIds) > 500 || array_any($orderedItemIds, static fn(mixed $id): bool => !is_int($id) || $id < 1 || $id > 2147483647)) {
+        if ($vdefId < 1 || count($orderedItemIds) > 500) {
             throw new \InvalidArgumentException('The VDEF item order is invalid.');
         }
-        $this->transaction($actorId, function () use ($vdefId, $orderedItemIds, $revision): void {
+        $checkedOrder = [];
+        foreach ($orderedItemIds as $id) {
+            if (!is_int($id) || $id < 1 || $id > 2147483647) {
+                throw new \InvalidArgumentException('The VDEF item order is invalid.');
+            }
+            $checkedOrder[] = $id;
+        }
+        $this->transaction($actorId, function () use ($vdefId, $checkedOrder, $revision): void {
             $state = $this->lockState($vdefId);
             $this->assertRevision($state, $revision);
-            $rows = array_column($state['items'], 'id');
-            $expected = array_map('intval', $rows);
-            $actual = array_values(array_unique($orderedItemIds));
+            $expected = array_column($state['items'], 'id');
+            $actual = array_values(array_unique($checkedOrder));
             sort($expected);
             $sortedActual = $actual;
             sort($sortedActual);
-            if ($expected !== $sortedActual || count($actual) !== count($orderedItemIds)) {
+            if ($expected !== $sortedActual || count($actual) !== count($checkedOrder)) {
                 throw new \InvalidArgumentException('The VDEF item order is stale or invalid.');
             }
             foreach ($actual as $index => $itemId) {
@@ -123,26 +130,36 @@ final readonly class LegacyVdefEditor implements VdefEditor
      * Deleting is refused for a VDEF used by a graph template or referenced by another VDEF outside the selection. A copy's name is $titleFormat with <vdef_title> replaced by the original name.
      *
      * @param string $action delete or duplicate
+     * @param array<int, mixed> $ids
+     * @param array<int|string, mixed> $revisions
      * @throws \InvalidArgumentException when the action, selection, title or a revision is invalid, or a VDEF is in use
      */
     public function act(int $actorId, string $action, array $ids, string $titleFormat = '<vdef_title> (1)', array $revisions = []): void
     {
-        if (!in_array($action, ['delete', 'duplicate'], true) || $ids === [] || count($ids) > 500
-            || count(array_unique($ids)) !== count($ids)
-            || array_any($ids, static fn(mixed $id): bool => !is_int($id) || $id < 1 || $id > 99999999)) {
+        if (!in_array($action, ['delete', 'duplicate'], true) || $ids === [] || count($ids) > 500) {
             throw new \InvalidArgumentException('Invalid VDEF action.');
         }
-        $this->transaction($actorId, function () use ($action, $ids, $titleFormat, $revisions): void {
-            foreach ($ids as $id) {
+        $checkedIds = [];
+        foreach ($ids as $id) {
+            if (!is_int($id) || $id < 1 || $id > 99999999) {
+                throw new \InvalidArgumentException('Invalid VDEF action.');
+            }
+            $checkedIds[] = $id;
+        }
+        if (count(array_unique($checkedIds)) !== count($checkedIds)) {
+            throw new \InvalidArgumentException('Invalid VDEF action.');
+        }
+        $this->transaction($actorId, function () use ($action, $checkedIds, $titleFormat, $revisions): void {
+            foreach ($checkedIds as $id) {
                 $state = $this->lockState($id);
                 $this->assertRevision($state, is_string($revisions[$id] ?? null) ? $revisions[$id] : '');
                 $vdef = ['name' => $state['name']];
                 if ($action === 'delete') {
                     $usage = $this->database->fetchFirstColumn('SELECT id FROM graph_templates_item WHERE vdef_id = ?' . $this->forUpdate(), [$id]);
                     // Preserve the PHP integer identity used by legacy preview/runtime.
-                    $marks = implode(',', array_fill(0, count($ids), '?'));
-                    $references = $this->database->fetchFirstColumn('SELECT value FROM vdef_items WHERE type = 5 AND vdef_id NOT IN (' . $marks . ')' . $this->forUpdate(), $ids);
-                    $nestedUsage = array_filter($references, static fn(mixed $value): bool => (int) $value === $id);
+                    $marks = implode(',', array_fill(0, count($checkedIds), '?'));
+                    $references = $this->database->fetchFirstColumn('SELECT value FROM vdef_items WHERE type = 5 AND vdef_id NOT IN (' . $marks . ')' . $this->forUpdate(), $checkedIds);
+                    $nestedUsage = array_filter($references, static fn(mixed $value): bool => self::intValue($value) === $id);
                     if ($usage !== [] || $nestedUsage !== []) {
                         throw new \InvalidArgumentException('VDEFs in use cannot be deleted.');
                     }
@@ -150,7 +167,7 @@ final readonly class LegacyVdefEditor implements VdefEditor
                     $this->database->executeStatement('DELETE FROM vdef WHERE id = ?', [$id]);
                     continue;
                 }
-                $name = str_replace('<vdef_title>', (string) $vdef['name'], $titleFormat);
+                $name = str_replace('<vdef_title>', $vdef['name'], $titleFormat);
                 $this->validateName($name);
                 $this->database->insert('vdef', ['hash' => bin2hex(random_bytes(16)), 'name' => $name]);
                 $copyId = (int) $this->database->lastInsertId();
@@ -167,7 +184,7 @@ final readonly class LegacyVdefEditor implements VdefEditor
      */
     private function validateName(string $name): void
     {
-        if (trim($name) === '' || mb_strlen($name) > 255 || preg_match('/[\x00\r\n]/', $name)) {
+        if (trim($name) === '' || mb_strlen($name) > 255 || preg_match('/[\x00\r\n]/', $name) === 1) {
             throw new \InvalidArgumentException('Enter a valid VDEF name.');
         }
     }
@@ -185,7 +202,7 @@ final readonly class LegacyVdefEditor implements VdefEditor
         if ($type === 4 && !isset(VdefFunctions::DATA_SOURCES[$value])) {
             throw new \InvalidArgumentException('Choose a valid special data source.');
         }
-        if ($type === 6 && (mb_strlen($value) > 150 || preg_match('/[\x00\r\n]/', $value))) {
+        if ($type === 6 && (mb_strlen($value) > 150 || preg_match('/[\x00\r\n]/', $value) === 1)) {
             throw new \InvalidArgumentException('Enter a valid custom VDEF value.');
         }
         if (!in_array($type, [1, 4, 6], true)) {
@@ -202,17 +219,19 @@ final readonly class LegacyVdefEditor implements VdefEditor
         }
         $items = $this->database->fetchAllAssociative('SELECT id, sequence, type, value FROM vdef_items WHERE vdef_id = ? ORDER BY sequence, id' . $this->forUpdate(), [$id]);
         $normalized = array_map(static fn(array $item): array => [
-            'id' => (int) $item['id'], 'sequence' => (int) $item['sequence'],
-            'type' => (int) $item['type'], 'value' => (string) $item['value'],
+            'id' => self::intValue($item['id'] ?? null), 'sequence' => self::intValue($item['sequence'] ?? null),
+            'type' => self::intValue($item['type'] ?? null), 'value' => self::stringValue($item['value'] ?? null),
         ], $items);
+        $name = self::stringValue($vdef['name'] ?? null);
         return [
-            'name' => (string) $vdef['name'],
+            'name' => $name,
             'items' => $normalized,
-            'revision' => VdefRevision::fromState((string) $vdef['name'], $normalized),
+            'revision' => VdefRevision::fromState($name, $normalized),
         ];
     }
 
     /**
+     * @param array{name:string, items:list<array{id:int, sequence:int, type:int, value:string}>, revision:string} $state
      * @throws \InvalidArgumentException when the revision is empty or differs from the locked state's
      */
     private function assertRevision(array $state, string $revision): void
@@ -226,6 +245,9 @@ final readonly class LegacyVdefEditor implements VdefEditor
      * Runs $operation in its own transaction after rechecking that the actor may still change VDEFs.
      * On MySQL it also requires the primary collector and InnoDB tables.
      *
+     * @template T
+     * @param callable(): T $operation
+     * @return T
      * @throws \RuntimeException when a transaction is already open or the database cannot give a safe one
      * @throws \Kadupul\GraphDefinition\Application\Query\VdefAccessDenied when the actor lost access
      */
@@ -284,8 +306,8 @@ final readonly class LegacyVdefEditor implements VdefEditor
         $guest = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'guest_user'" . $lock);
         if ($user === false || $user['enabled'] !== 'on' || $user['locked'] === 'on'
             || $user['must_change_password'] === 'on'
-            || ($authMethod !== false && !in_array((int) $authMethod, [1, 2, 3, 4], true))
-            || $actorId === (int) $guest || $user['username'] === $guest
+            || ($authMethod !== false && !in_array(self::intValue($authMethod), [1, 2, 3, 4], true))
+            || $actorId === self::intValue($guest) || $user['username'] === $guest
             || !$this->hasRealm($actorId, 8) || !$this->hasRealm($actorId, 14)) {
             throw new VdefAccessDenied();
         }
@@ -308,5 +330,15 @@ final readonly class LegacyVdefEditor implements VdefEditor
     private function forUpdate(): string
     {
         return $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' FOR UPDATE' : '';
+    }
+
+    private static function intValue(mixed $value): int
+    {
+        return is_scalar($value) ? (int) $value : 0;
+    }
+
+    private static function stringValue(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 }

@@ -23,6 +23,7 @@ final class ConsoleExtensionRuntimeTest extends TestCase
         yield 'body fragment' => ['modern', ['header' => 'false'], 1, ['show_list'], false, false];
         yield 'header fragment' => ['modern', ['headercontent' => '1'], 1, ['show_list'], false, false];
         yield 'authentication disabled' => ['modern', [], 0, ['show_list'], true, false];
+        yield 'null page title hook' => ['modern', ['null_title' => '1'], 1, ['show_list'], true, true];
     }
 
     /** @param array<string, string> $query @param list<string> $views */
@@ -62,7 +63,7 @@ function is_realm_allowed($realm) { return in_array($realm, [8, 20, 28], true); 
 function db_fetch_row_prepared(...$arguments) { return ['username' => '<operator&test>', 'password_change' => 'on', 'realm' => 0]; }
 function db_fetch_assoc_prepared(...$arguments) { return []; }
 function api_plugin_hook($name) { $GLOBALS['hooks'][] = $name; }
-function api_plugin_hook_function($name, $value) { return $value; }
+function api_plugin_hook_function($name, $value) { return $name === 'page_title' && isset($_GET['null_title']) ? null : $value; }
 function draw_navigation_text($type = 'url') { return $type === 'title' ? 'Console' : '<nav>Console</nav>'; }
 function html_common_header($title) { echo '<meta name="console-title" content="' . html_escape($title) . '">'; }
 function html_show_tabs_left() { echo '<nav>Console tabs</nav>'; }
@@ -92,6 +93,7 @@ PHP;
         $observed = json_decode($process->getOutput(), true, 512, JSON_THROW_ON_ERROR);
         self::assertSame('', $observed['leaked']);
         $chrome = $observed['result']['chrome'];
+        self::assertSame(isset($query['null_title']) ? '' : 'Console', $chrome['title']);
         if ($graphTabs) {
             $document = new \DOMDocument();
             @$document->loadHTML($chrome['graph_tabs'], LIBXML_NONET);

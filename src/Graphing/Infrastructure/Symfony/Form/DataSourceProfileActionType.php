@@ -15,13 +15,14 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/** @extends AbstractType<array<string, mixed>> */
 final class DataSourceProfileActionType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('selection', HiddenType::class)->add('revisions', HiddenType::class);
         // Only duplication has a title; a delete form must not render a stray input.
-        if ($options['duplicate']) {
+        if ($options['duplicate'] === true) {
             $builder->add('title_format', TextType::class, ['label' => 'Title Format', 'required' => false, 'trim' => false, 'empty_data' => '', 'attr' => ['maxlength' => 255, 'size' => 30]]);
         }
     }

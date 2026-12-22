@@ -83,11 +83,14 @@ final readonly class DbalWriterClaimStore implements WriterClaimStore
      */
     private static function field(array $row): StorageField
     {
+        $localDataId = is_scalar($row['local_data_id']) ? (string) $row['local_data_id'] : '';
+        $dataSourceName = is_scalar($row['data_source_name']) ? (string) $row['data_source_name'] : '';
+        $writer = is_scalar($row['writer']) ? (string) $row['writer'] : '';
         if ($row['writer'] !== WriterOwnership::ModelDriven->value) {
-            throw new StoredBindingUnreadable(sprintf('The kadupul_writer_ownership row for %s:%s names writer "%s"; only model_driven claims are recorded.', (string) $row['local_data_id'], (string) $row['data_source_name'], (string) $row['writer']));
+            throw new StoredBindingUnreadable(sprintf('The kadupul_writer_ownership row for %s:%s names writer "%s"; only model_driven claims are recorded.', $localDataId, $dataSourceName, $writer));
         }
         try {
-            return new StorageField((int) $row['local_data_id'], new RrdDataSourceName((string) $row['data_source_name']));
+            return new StorageField(is_scalar($row['local_data_id']) ? (int) $row['local_data_id'] : 0, new RrdDataSourceName($dataSourceName));
         } catch (InvalidBinding $e) {
             throw new StoredBindingUnreadable('A kadupul_writer_ownership row cannot be read: ' . $e->getMessage(), 0, $e);
         }

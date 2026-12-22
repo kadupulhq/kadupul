@@ -83,6 +83,6 @@ final class CompiledAssetManifest
     private static function isSafePublicPath(string $path): bool
     {
         return preg_match('#^(?:/[A-Za-z0-9_@~.-]+)+$#D', $path) === 1
-            && !preg_match('#/\.\.?(?:/|$)#', $path);
+            && preg_match('#/\.\.?(?:/|$)#', $path) === 0;
     }
 }

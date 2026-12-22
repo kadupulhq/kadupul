@@ -89,7 +89,16 @@ final readonly class DoctrineCacheDiagnostics implements CacheDiagnostics
             $where .= ' AND (' . implode(' OR ', array_map(static fn(string $column): string => "$column LIKE ?", $search)) . ')';
             array_push($parameters, ...array_fill(0, count($search), '%' . $filters['filter'] . '%'));
         }
-        return $this->database->fetchAllNumeric($select . $from . " WHERE $where ORDER BY $order LIMIT " . ($rows + 1) . " OFFSET $offset", $parameters);
+        $rowsData = $this->database->fetchAllNumeric($select . $from . " WHERE $where ORDER BY $order LIMIT " . ($rows + 1) . " OFFSET $offset", $parameters);
+        return array_map(
+            static fn(array $row): array => array_map(
+                static fn(mixed $cell): int|string|null => is_int($cell) || is_string($cell) || $cell === null
+                    ? $cell
+                    : (is_scalar($cell) ? (string) $cell : null),
+                $row,
+            ),
+            $rowsData,
+        );
     }
 
     /**
@@ -106,8 +115,10 @@ final readonly class DoctrineCacheDiagnostics implements CacheDiagnostics
         if ($user === null) {
             throw new \RuntimeException('Management actor is unavailable.');
         }
-        $simple = (int) $user['policy_hosts'] === 1
-            && (int) $this->database->fetchOne('SELECT COUNT(*) FROM user_auth_perms WHERE user_id = ? AND type = 3', [$actorId]) === 0;
+        $policyHosts = $user['policy_hosts'] ?? null;
+        $exceptionCount = $this->database->fetchOne('SELECT COUNT(*) FROM user_auth_perms WHERE user_id = ? AND type = 3', [$actorId]);
+        $simple = (is_int($policyHosts) || is_string($policyHosts)) && (int) $policyHosts === 1
+            && (is_int($exceptionCount) || is_string($exceptionCount)) && (int) $exceptionCount === 0;
         $predicate = $simple ? '1 = 1' : DeviceVisibilityRules::predicate(
             DeviceVisibilityRules::mode($this->database->fetchOne(DeviceVisibilityRules::MODE)),
             $policies,

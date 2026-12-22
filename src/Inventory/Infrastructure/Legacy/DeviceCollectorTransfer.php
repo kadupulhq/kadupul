@@ -98,6 +98,7 @@ final class DeviceCollectorTransfer
      *
      * @param array<int, PDO> $connections
      * @param array<int, int> $previousOwners
+     * @param ?array<int, array<int, int>> $receipts
      */
     public function finish(PDO $connection, int $actorId, array $connections, array $previousOwners, int $target, ?array $receipts = null): void
     {
@@ -121,7 +122,10 @@ final class DeviceCollectorTransfer
                 sort($owners, SORT_NUMERIC);
                 $locked = (new DeviceMutationSelection())->lock($connection, $actorId, $ids, static function (string $status): void {}, [], [$target], $owners);
                 foreach ($locked["rows"] as $index => $row) {
-                    if ((int) $row["poller_id"] !== $target || (int) $row["site_id"] !== (int) $locked["associations"][$index]["site_id"]) {
+                    $rowPoller = is_scalar($row["poller_id"] ?? null) ? (int) $row["poller_id"] : 0;
+                    $rowSite = is_scalar($row["site_id"] ?? null) ? (int) $row["site_id"] : 0;
+                    $associatedSite = is_scalar($locked["associations"][$index]["site_id"] ?? null) ? (int) $locked["associations"][$index]["site_id"] : -1;
+                    if ($rowPoller !== $target || $rowSite !== $associatedSite) {
                         throw new RuntimeException("Collector ownership changed before cleanup");
                     }
                 }
@@ -157,7 +161,11 @@ final class DeviceCollectorTransfer
         }
     }
 
-    /** Remove the old copy only after the caller has committed primary ownership. */
+    /**
+     * Remove the old copy only after the caller has committed primary ownership.
+     *
+     * @param array<int, PDO> $connections
+     */
     public function cleanupPrevious(array $connections, int $deviceId, int $previous, int $target, bool $queuePurge = true): void
     {
         if ($previous <= 1 || $previous === $target) {

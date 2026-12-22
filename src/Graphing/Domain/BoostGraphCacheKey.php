@@ -63,8 +63,8 @@ final readonly class BoostGraphCacheKey
             'locale' => $viewer['locale'], 'country' => $viewer['country']];
 
         // A window the caller leaves out is keyed as absent.
-        $parts['graph_start'] = (string) ($graphDataArray['graph_start'] ?? '');
-        $parts['graph_end'] = (string) ($graphDataArray['graph_end'] ?? '');
+        $parts['graph_start'] = self::scalarString($graphDataArray['graph_start'] ?? '');
+        $parts['graph_end'] = self::scalarString($graphDataArray['graph_end'] ?? '');
 
         // The file name casts dimensions and tests thumbnails with isset(), while the
         // renderer validates dimensions and tests the legend value, so the key keeps
@@ -74,15 +74,15 @@ final readonly class BoostGraphCacheKey
         }
 
         $parts['graphv'] = isset($graphDataArray['graphv']) ? 'on' : '';
-        $parts['image_format'] = (string) ($graphDataArray['image_format'] ?? '');
+        $parts['image_format'] = self::scalarString($graphDataArray['image_format'] ?? '');
 
         return new self(
             $localGraphId,
             $rraId,
             $timespan,
             $viewer['selected_theme'],
-            isset($graphDataArray['graph_height']) ? (int) $graphDataArray['graph_height'] : null,
-            isset($graphDataArray['graph_width']) ? (int) $graphDataArray['graph_width'] : null,
+            isset($graphDataArray['graph_height']) ? self::scalarInt($graphDataArray['graph_height']) : null,
+            isset($graphDataArray['graph_width']) ? self::scalarInt($graphDataArray['graph_width']) : null,
             isset($graphDataArray['graph_nolegend']),
             // serialize() is binary safe, so no part has to be valid UTF-8.
             hash('sha256', serialize($parts)),
@@ -126,5 +126,15 @@ final readonly class BoostGraphCacheKey
         $name .= '_rk_' . $this->renderKey;
 
         return $cacheDirectory . '/' . $name . ($this->thumbnail ? '_thumb.png' : '.png');
+    }
+
+    private static function scalarString(mixed $value): string
+    {
+        return is_string($value) || is_int($value) || is_float($value) || is_bool($value) ? (string) $value : '';
+    }
+
+    private static function scalarInt(mixed $value): int
+    {
+        return is_int($value) || is_float($value) || is_string($value) || is_bool($value) ? (int) $value : 0;
     }
 }

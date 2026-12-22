@@ -36,7 +36,7 @@ app.php/alerting/rules	symfony:alerting_rule_list	methods=GET|HEAD; ConsoleAcces
 app.php/alerting/rules/new	symfony:alerting_rule_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 29
 app.php/alerting/rules/{id}/delete	symfony:alerting_rule_delete	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 29
 app.php/alerting/rules/{id}/edit	symfony:alerting_rule_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 29
-app.php/assets	symfony:asset_register	methods=GET|HEAD|POST; opt-in; primary collector; ConsoleAccess realm 8 + realm 15; CSRF before mutation; reviewed at db6d549a30395337ea36d90ca52f791f7e67b4bb31a0607fc3c9cd42a73d3909
+app.php/assets	symfony:asset_register	methods=GET|HEAD|POST; opt-in; primary collector; ConsoleAccess realm 8 + realm 15; CSRF before mutation; reviewed at b15466a1456802928914b010d6063a9f224e8ffca92ac0db50de52c10bae1f98
 app.php/automation/discovered-devices	symfony:admin_discovered_devices	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
 app.php/automation/discovered-devices/actions/{operation}	symfony:automation_discovered_device_action	methods=GET|HEAD|POST requirements=operation=add|delete; ConsoleAccess realm 8 + realm 23
 app.php/automation/discovered-devices/export	symfony:automation_discovered_device_export	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
@@ -124,13 +124,13 @@ app.php/data-collection/queries/{id}/graphs/{graphId}/delete	symfony:data_query_
 app.php/data-collection/queries/{id}/graphs/{graphId}/edit	symfony:data_query_graph_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},graphId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
 app.php/data-collection/queries/{id}/graphs/{graphId}/suggestions/{kind}/{template}/new	symfony:data_query_suggestion_add	methods=POST requirements=id=[1-9][0-9]{0,7},graphId=[1-9][0-9]{0,7},kind=graph|data,template=0|[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
 app.php/data-collection/queries/{id}/graphs/{graphId}/suggestions/{kind}/{valueId}/{operation}	symfony:data_query_suggestion_change	methods=POST requirements=id=[1-9][0-9]{0,7},graphId=[1-9][0-9]{0,7},kind=graph|data,valueId=[1-9][0-9]{0,7},operation=up|down|delete; ConsoleAccess realm 8 + realm 13
-app.php/data-inputs	symfony:data_inputs	methods=GET|HEAD; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action 55539f0a80ef and controller 66a22835b84f and workflow b0abc0295d4c: feature realm 2
-app.php/data-inputs/actions/{operation}	symfony:data_input_bulk	methods=GET|HEAD|POST requirements=operation=delete|duplicate; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action 9476a4e7c18d and controller 66a22835b84f and workflow b0abc0295d4c: feature realm 2
-app.php/data-inputs/legacy	symfony:data_input_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action af73f4343625 and controller e011435a3fdf and workflow b0abc0295d4c: feature realm 2
-app.php/data-inputs/new	symfony:data_input_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action 815bd496666c and controller 66a22835b84f and workflow b0abc0295d4c: feature realm 2
-app.php/data-inputs/{id}/edit	symfony:data_input_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action f5da79ca881e and controller 66a22835b84f and workflow b0abc0295d4c: feature realm 2
-app.php/data-inputs/{id}/fields/{field}	symfony:data_input_field	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},field=[0-9]{1,8}; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action 3aa289802227 and controller 66a22835b84f and workflow b0abc0295d4c: feature realm 2
-app.php/data-inputs/{id}/{operation}	symfony:data_input_action	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},operation=delete|duplicate|field_delete|propagate|whitelist; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action a702b2b7d9a2 and controller 66a22835b84f and workflow b0abc0295d4c: feature realm 2
+app.php/data-inputs	symfony:data_inputs	methods=GET|HEAD; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at 73e04f23e1a8 and action 55539f0a80ef and controller fe5592a68ecc and workflow b0abc0295d4c: feature realm 2
+app.php/data-inputs/actions/{operation}	symfony:data_input_bulk	methods=GET|HEAD|POST requirements=operation=delete|duplicate; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at 73e04f23e1a8 and action ac293102ad0f and controller fe5592a68ecc and workflow b0abc0295d4c: feature realm 2
+app.php/data-inputs/legacy	symfony:data_input_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at 73e04f23e1a8 and action 4ecaf486564a and controller a517f4116272 and workflow b0abc0295d4c: feature realm 2
+app.php/data-inputs/new	symfony:data_input_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at 73e04f23e1a8 and action 815bd496666c and controller fe5592a68ecc and workflow b0abc0295d4c: feature realm 2
+app.php/data-inputs/{id}/edit	symfony:data_input_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at 73e04f23e1a8 and action f5da79ca881e and controller fe5592a68ecc and workflow b0abc0295d4c: feature realm 2
+app.php/data-inputs/{id}/fields/{field}	symfony:data_input_field	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},field=[0-9]{1,8}; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at 73e04f23e1a8 and action f63e6de01003 and controller fe5592a68ecc and workflow b0abc0295d4c: feature realm 2
+app.php/data-inputs/{id}/{operation}	symfony:data_input_action	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},operation=delete|duplicate|field_delete|propagate|whitelist; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at 73e04f23e1a8 and action a369a049c140 and controller fe5592a68ecc and workflow b0abc0295d4c: feature realm 2
 app.php/function-references/aggregate-base-cdefs/{id}	symfony:function_reference_aggregate_base_cdefs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5 + realm 10 + realm 14
 app.php/function-references/aggregate-override-cdefs/{id}	symfony:function_reference_aggregate_override_cdefs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5 + realm 10 + realm 14
 app.php/function-references/data-template-cdefs/{id}	symfony:function_reference_data_template_cdefs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 10 + realm 14
@@ -249,7 +249,7 @@ app.php/graphing/viewer/realtime	symfony:graphing_viewer_realtime	methods=GET|HE
 app.php/healthz	symfony:health	methods=GET|HEAD; anonymous-allowed: liveness probe; returns a fixed status document
 app.php/help	symfony:platform_help	methods=GET|HEAD; AuthenticatedAccess signed-in account; no realm required
 app.php/help/legacy	symfony:platform_help_legacy	methods=GET|HEAD|POST; Symfony Security native session; signed-in account or established guest session; no realm required
-app.php/installer	symfony:platform_installer	methods=GET|HEAD|POST; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at 24a141b95b2b9f37f293acf607e0a06a2e58857e6fa5474c049cb7f8a0db8769
+app.php/installer	symfony:platform_installer	methods=GET|HEAD|POST; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at 707640694e385d20558e2cdd28040e1a86211152db7db28a006f9e73314163d6
 app.php/inventory/devices	symfony:inventory_devices	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
 app.php/inventory/devices.csv	symfony:inventory_devices_csv	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
 app.php/inventory/devices.json	symfony:inventory_devices_json	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
@@ -587,7 +587,7 @@ include/js/LC_MESSAGES/index.php	anonymous-allowed	redirect-only
 include/js/index.php	anonymous-allowed	redirect-only
 include/plugins.php	web-server-denied	nginx; apache .htaccess
 include/request_profile.php	anonymous-allowed	inert: declarations and literal assignments only
-include/runtime.php	anonymous-allowed	fragment without bootstrap, reviewed at 338bc1c9ed7b; included by cli/install_cacti.php, config/bootstrap.php, include/global.php
+include/runtime.php	anonymous-allowed	fragment without bootstrap, reviewed at 1181b608f800; included by cli/install_cacti.php, config/bootstrap.php, include/global.php
 include/session.php	anonymous-allowed	fragment without bootstrap, reviewed at 5ca27d90f616; included by bin/worker-identity.php, include/global.php
 include/themes/classic/default/index.php	anonymous-allowed	redirect-only
 include/themes/classic/images/index.php	anonymous-allowed	redirect-only
@@ -624,14 +624,14 @@ include/top_header.php	anonymous-allowed	fragment without bootstrap, reviewed at
 include/top_header_common.php	anonymous-allowed	fragment without bootstrap, reviewed at 7d6459d21ff2; included by include/top_general_header.php, include/top_graph_header.php, include/top_header.php
 include/vendor/	web-server-denied	nginx; apache .htaccess
 index.php	symfony:forward	forwards to app.php/console
-install/background.php	cli-only	native CLI guard; reserved installer token and current actor eligibility before execution; reviewed at 24a141b95b2b9f37f293acf607e0a06a2e58857e6fa5474c049cb7f8a0db8769
+install/background.php	cli-only	native CLI guard; reserved installer token and current actor eligibility before execution; reviewed at 707640694e385d20558e2cdd28040e1a86211152db7db28a006f9e73314163d6
 install/cli_check.php	cli-only	guard: include/cli_check.php
 install/cli_test.php	cli-only	guard: php_sapi_name() check
 install/functions.php	anonymous-allowed	inert: declarations and literal assignments only
 install/id_columns.php	anonymous-allowed	inert: declarations and literal assignments only
 install/index.php	anonymous-allowed	redirect-only
-install/install.php	realm:26	native login/account policy and uncached realm 26 before workflow; CSRF before mutations; reviewed at 24a141b95b2b9f37f293acf607e0a06a2e58857e6fa5474c049cb7f8a0db8769
-install/installer-bootstrap.php	guarded-fragment	direct requests return 404 before includes; only authenticated installer or trusted CLI bootstrap defines the capability; reviewed at 24a141b95b2b9f37f293acf607e0a06a2e58857e6fa5474c049cb7f8a0db8769
+install/install.php	realm:26	native login/account policy and uncached realm 26 before workflow; CSRF before mutations; reviewed at 707640694e385d20558e2cdd28040e1a86211152db7db28a006f9e73314163d6
+install/installer-bootstrap.php	guarded-fragment	direct requests return 404 before includes; only authenticated installer or trusted CLI bootstrap defines the capability; reviewed at 707640694e385d20558e2cdd28040e1a86211152db7db28a006f9e73314163d6
 install/step_json.php	realm:26	include/auth.php; auth_json
 install/upgrades/0_8_1.php	anonymous-allowed	inert: declarations and literal assignments only
 install/upgrades/0_8_2.php	anonymous-allowed	inert: declarations and literal assignments only

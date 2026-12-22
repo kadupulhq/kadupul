@@ -14,6 +14,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Kadupul\Navigation\Contract\AdministrationCatalog;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
+use Kadupul\Navigation\Contract\Administration\ListRow;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
@@ -96,14 +97,14 @@ SQL,
             ListScreen::GraphRules => ['name', 'graph_type_name', 'snmp_query_name'],
             default => ['name'],
         };
-        $where = implode(' OR ', array_map(static fn(string $column): string => 'listing.' . $column . ' LIKE ?', $search));
-        $params = array_fill(0, count($search), '%' . $filters->filter . '%');
-        $types = array_fill(0, count($search), ParameterType::STRING);
-        return $this->database->fetchAllAssociative(
+        [$where, $params] = $filters->search($search);
+        $types = array_fill(0, count($params), ParameterType::STRING);
+        $rows = $this->database->fetchAllAssociative(
             'SELECT listing.* FROM (' . $source . ') listing WHERE (' . $where . ') ORDER BY listing.'
                 . $filters->sortColumn . ' ' . $filters->sortDirection . ', listing.id ASC LIMIT ? OFFSET ?',
             [...$params, $filters->rows + 1, ($filters->page - 1) * $filters->rows],
             [...$types, ParameterType::INTEGER, ParameterType::INTEGER],
         );
+        return array_map(ListRow::scalars(...), $rows);
     }
 }

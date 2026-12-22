@@ -74,7 +74,7 @@ final class CdefEditController
     {
         $headers = ['Cache-Control' => 'private, no-store'];
         $saved = $request->query->all()['saved'] ?? null;
-        $form = $forms->create(CdefType::class, ['name' => $cdef?->name ?? '', 'revision' => $cdef?->revision ?? ''], [
+        $form = $forms->create(CdefType::class, ['name' => $cdef !== null ? $cdef->name : '', 'revision' => $cdef !== null ? $cdef->revision : ''], [
             'action' => $cdef === null ? $urls->generate('graph_cdef_create') : $urls->generate('graph_cdef_edit', ['id' => $cdef->id]),
             'csrf_token_id' => $cdef === null ? 'graph_cdef_create' : 'graph_cdef_edit',
         ]);
@@ -86,8 +86,10 @@ final class CdefEditController
             }
             if ($form->isValid()) {
                 $data = $form->getData();
+                $submittedName = is_scalar($data['name'] ?? null) ? (string) $data['name'] : '';
+                $submittedRevision = is_scalar($data['revision'] ?? null) ? (string) $data['revision'] : '';
                 try {
-                    $id = $store->save($actorId, $cdef?->id, (string) $data['name'], $cdef === null ? null : (string) $data['revision']);
+                    $id = $store->save($actorId, $cdef?->id, $submittedName, $cdef === null ? null : $submittedRevision);
                     return new RedirectResponse($urls->generate('graph_cdef_edit', ['id' => $id, 'saved' => 1]), 303, $headers);
                 } catch (CdefAccessDenied $error) {
                     return $this->denied($error, $translator);
@@ -101,8 +103,10 @@ final class CdefEditController
             }
         }
         $changes = [];
-        foreach ($cdef?->items ?? [] as $item) {
-            $changes[$item->id] = $forms->createNamed('cdef_item_change_' . $item->id, CdefRevisionType::class, ['revision' => $cdef->revision])->createView();
+        if ($cdef !== null) {
+            foreach ($cdef->items as $item) {
+                $changes[$item->id] = $forms->createNamed('cdef_item_change_' . $item->id, CdefRevisionType::class, ['revision' => $cdef->revision])->createView();
+            }
         }
         return new Response($request->isMethod('HEAD') ? '' : $twig->render('graph_definition/cdef_edit.html.twig', [
             'cdef' => $cdef,

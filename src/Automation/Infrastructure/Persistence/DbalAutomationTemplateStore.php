@@ -71,7 +71,7 @@ final readonly class DbalAutomationTemplateStore implements AutomationTemplateSt
             $where = " WHERE (ht.name LIKE ? ESCAPE '!' OR at.sysName LIKE ? ESCAPE '!' OR at.sysDescr LIKE ? ESCAPE '!' OR at.sysOid LIKE ? ESCAPE '!')";
             $params = array_fill(0, 4, '%' . strtr($filters->filter, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%');
         }
-        $total = (int) $this->database->fetchOne('SELECT COUNT(*) FROM automation_templates at LEFT JOIN host_template ht ON ht.id = at.host_template' . $where, $params);
+        $total = self::int($this->database->fetchOne('SELECT COUNT(*) FROM automation_templates at LEFT JOIN host_template ht ON ht.id = at.host_template' . $where, $params));
         $rows = $this->database->fetchAllAssociative(
             self::SELECT . $where . ' ORDER BY at.sequence, at.id LIMIT ? OFFSET ?',
             [...$params, $filters->rows, ($filters->page - 1) * $filters->rows],
@@ -83,8 +83,8 @@ final readonly class DbalAutomationTemplateStore implements AutomationTemplateSt
             $total,
             $filters,
             AutomationTemplateRevision::order($order),
-            $order === [] ? null : (int) $order[0]['id'],
-            $order === [] ? null : (int) $order[count($order) - 1]['id'],
+            $order === [] ? null : self::int($order[0]['id']),
+            $order === [] ? null : self::int($order[count($order) - 1]['id']),
         );
     }
 
@@ -102,7 +102,7 @@ final readonly class DbalAutomationTemplateStore implements AutomationTemplateSt
         $marks = implode(',', array_fill(0, count($ids), '?'));
         $templates = [];
         foreach ($this->database->fetchAllAssociative(self::SELECT . " WHERE at.id IN ($marks) ORDER BY at.id", $ids) as $row) {
-            $templates[(int) $row['id']] = self::template($row);
+            $templates[self::int($row['id'])] = self::template($row);
         }
         return $templates;
     }
@@ -111,7 +111,7 @@ final readonly class DbalAutomationTemplateStore implements AutomationTemplateSt
     {
         $choices = [];
         foreach ($this->database->fetchAllAssociative('SELECT id, name FROM host_template ORDER BY name, id') as $row) {
-            $choices[(int) $row['id']] = (string) $row['name'];
+            $choices[self::int($row['id'])] = self::text($row['name']);
         }
         return $choices;
     }
@@ -162,7 +162,7 @@ final readonly class DbalAutomationTemplateStore implements AutomationTemplateSt
             if (!hash_equals(AutomationTemplateRevision::order($rows), $order)) {
                 throw new \InvalidArgumentException(self::ORDER_STALE);
             }
-            $ids = array_map(static fn(array $row): int => (int) $row['id'], $rows);
+            $ids = array_map(static fn(array $row): int => self::int($row['id']), $rows);
             $position = array_search($id, $ids, true);
             if (!is_int($position) || !isset($ids[$position + $offset])) {
                 throw new \InvalidArgumentException('Invalid automation template order.');
@@ -172,7 +172,7 @@ final readonly class DbalAutomationTemplateStore implements AutomationTemplateSt
             // ties that legacy left unordered are settled by ID, as listed.
             $current = array_column($rows, 'sequence', 'id');
             foreach ($ids as $index => $templateId) {
-                if ((int) $current[$templateId] !== $index + 1) {
+                if (self::int($current[$templateId] ?? null) !== $index + 1) {
                     $this->database->update('automation_templates', ['sequence' => $index + 1], ['id' => $templateId]);
                 }
             }
@@ -203,16 +203,26 @@ final readonly class DbalAutomationTemplateStore implements AutomationTemplateSt
     private static function template(array $row): AutomationTemplate
     {
         return new AutomationTemplate(
-            (int) $row['id'],
-            (int) $row['host_template'],
-            $row['name'] === null ? null : (string) $row['name'],
-            (int) $row['availability_method'],
-            (string) $row['sysDescr'],
-            (string) $row['sysName'],
-            (string) $row['sysOid'],
-            (int) $row['sequence'],
+            self::int($row['id']),
+            self::int($row['host_template']),
+            $row['name'] === null ? null : self::text($row['name']),
+            self::int($row['availability_method']),
+            self::text($row['sysDescr']),
+            self::text($row['sysName']),
+            self::text($row['sysOid']),
+            self::int($row['sequence']),
             AutomationTemplateRevision::of($row),
         );
+    }
+
+    private static function int(mixed $value): int
+    {
+        return is_int($value) ? $value : (is_numeric($value) ? (int) $value : 0);
+    }
+
+    private static function text(mixed $value): string
+    {
+        return is_string($value) ? $value : (is_scalar($value) ? (string) $value : '');
     }
 
     private function lockRevision(int $id, ?string $revision): void

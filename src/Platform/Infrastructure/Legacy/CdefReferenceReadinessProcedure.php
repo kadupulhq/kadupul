@@ -24,12 +24,13 @@ final class CdefReferenceReadinessProcedure
             return false;
         }
         $actor = $this->read('SELECT CURRENT_USER() AS actor')[0]['actor'] ?? null;
+        $parameterCount = $this->read("SELECT COUNT(*) AS count FROM information_schema.PARAMETERS WHERE SPECIFIC_SCHEMA=DATABASE()"
+            . " AND SPECIFIC_NAME='" . self::NAME . "'")[0]['count'] ?? -1;
         if (count($rows) !== 1 || $rows[0]['ROUTINE_TYPE'] !== 'PROCEDURE' || $rows[0]['SECURITY_TYPE'] !== 'DEFINER'
             || $rows[0]['SQL_DATA_ACCESS'] !== 'READS SQL DATA' || $rows[0]['DEFINER'] !== $actor
             || !is_string($rows[0]['ROUTINE_DEFINITION'])
             || self::normalized($rows[0]['ROUTINE_DEFINITION']) !== self::normalized($this->body())
-            || (int) ($this->read("SELECT COUNT(*) AS count FROM information_schema.PARAMETERS WHERE SPECIFIC_SCHEMA=DATABASE()"
-                . " AND SPECIFIC_NAME='" . self::NAME . "'")[0]['count'] ?? -1) !== 0) {
+            || !is_numeric($parameterCount) || (int) $parameterCount !== 0) {
             throw new \RuntimeException('An existing CDEF readiness routine differs from the reviewed definition or installer identity.');
         }
 
@@ -73,8 +74,9 @@ final class CdefReferenceReadinessProcedure
                 . ' AND SHA2(BINARY ACTION_STATEMENT,256)=' . $quote(hash('sha256', $definition['body'])) . ')';
         }
         $schema = $quote($context['schema_name']);
-        $tables = implode(',', array_map($quote, ['cdef', 'cdef_items', 'graph_templates_item', 'aggregate_graph_templates_item', 'aggregate_graphs_graph_item']));
-        $visible = str_contains($context['server_version'], 'MariaDB') ? "IGNORED='NO'" : "IS_VISIBLE='YES'";
+        $tables = implode(',', array_map($quote, CdefReferenceSchema::TABLES));
+        $serverVersion = is_string($context['server_version'] ?? null) ? $context['server_version'] : '';
+        $visible = str_contains($serverVersion, 'MariaDB') ? "IGNORED='NO'" : "IS_VISIBLE='YES'";
 
         return 'SELECT 1 AS contract_version, ('
             . '(SELECT COUNT(*) FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=' . $schema
@@ -97,15 +99,6 @@ final class CdefReferenceReadinessProcedure
     /** @return list<array<string, mixed>> */
     private function read(string $sql): array
     {
-        $statement = $this->database->query($sql);
-        if ($statement === false || $this->database->errorCode() !== '00000') {
-            throw new \RuntimeException('The native CDEF routine metadata read could not be confirmed.');
-        }
-        $rows = $statement->fetchAll(\PDO::FETCH_ASSOC);
-        if ($statement->errorCode() !== '00000') {
-            throw new \RuntimeException('The native CDEF routine metadata fetch could not be confirmed.');
-        }
-
-        return $rows;
+        return CdefReferenceSchema::rows($this->database, $this->database->query($sql), 'The native CDEF routine metadata read could not be confirmed.', 'The native CDEF routine metadata fetch could not be confirmed.');
     }
 }

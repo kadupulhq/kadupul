@@ -69,7 +69,11 @@ final class DeviceSnmpWriter
     {
         $columns = implode(', ', array_keys($change->fields));
         $query = $connection->prepare("SELECT $columns FROM host WHERE id = ? AND poller_id = ? AND deleted = ''");
-        if (!$query->execute([$device->id, $device->pollerId]) || !($row = $query->fetch(\PDO::FETCH_ASSOC))) {
+        if (!$query->execute([$device->id, $device->pollerId])) {
+            throw new \RuntimeException('Device SNMP settings could not be confirmed.');
+        }
+        $row = $query->fetch(\PDO::FETCH_ASSOC);
+        if (!is_array($row) || $row === []) {
             throw new \RuntimeException('Device SNMP settings could not be confirmed.');
         }
         if ($change->fields['snmp_version'] === '0') {
@@ -81,7 +85,8 @@ final class DeviceSnmpWriter
             }
         }
         foreach ($change->fields as $field => $value) {
-            if ((string) $row[$field] !== $value) {
+            $cell = $row[$field] ?? null;
+            if ((!is_scalar($cell) && $cell !== null) || ($cell === null ? '' : (string) $cell) !== $value) {
                 throw new \RuntimeException('Device SNMP settings could not be confirmed.');
             }
         }

@@ -14,6 +14,8 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
  * Form for editing a site; the site fields are inherited from SiteCreateType.
+ *
+ * @extends AbstractType<array<string, mixed>>
  */
 final class SiteEditType extends AbstractType
 {

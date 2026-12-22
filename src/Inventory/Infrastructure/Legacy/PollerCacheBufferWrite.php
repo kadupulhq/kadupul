@@ -23,7 +23,10 @@ final class PollerCacheBufferWrite
      */
     public function __construct(private readonly ReferenceWriteTransactionRunner $transactions) {}
 
-    /** @param list<int> $ids @param list<string|null|false> $items */
+    /**
+     * @param list<int> $ids
+     * @param array<int|string, mixed> $items
+     */
     public function write(PDO $primary, array $ids, array $items, int $poller, string $prefix, string $suffix, Closure $connect, Closure $unavailable): ?int
     {
         if ($poller < 1 || $poller > 65535) {
@@ -59,8 +62,10 @@ final class PollerCacheBufferWrite
         $selected = array_values(array_unique(array_merge($ids, array_keys($identities))));
         sort($selected, SORT_NUMERIC);
         if ($selected === []) {
+            /** @var ?int */
             return $this->transactions->run($primary, fn(): int => $this->changed($primary), ['settings']);
         }
+        /** @var ?int */
         return $this->transactions->run($primary, function () use ($primary, $ids, $selected, $identities, $records, $poller, $prefix, $suffix, $connect, $unavailable): int {
             $mapping = $this->mapping($primary, $selected, false);
             $hosts = array_values(array_unique(array_filter(array_values($mapping), static fn(int $id): bool => $id > 0)));
@@ -115,13 +120,18 @@ final class PollerCacheBufferWrite
         $changed = time();
         $this->execute($primary, 'INSERT INTO settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)', ['time_last_change_poller_item', $changed]);
         $stored = $this->rows($primary, 'SELECT value FROM settings WHERE name = ? FOR UPDATE', ['time_last_change_poller_item']);
-        if (count($stored) !== 1 || (string) $stored[0]['value'] !== (string) $changed) {
+        if (count($stored) !== 1 || !is_scalar($stored[0]['value'] ?? null) || (string) $stored[0]['value'] !== (string) $changed) {
             throw new RuntimeException('Polling cache timestamp could not be confirmed.');
         }
         return $changed;
     }
 
-    /** @param list<int> $selected @param list<int> $cleanup @param array<int,int> $mapping @param array<int,int> $identities */
+    /**
+     * @param list<int> $selected
+     * @param list<int> $cleanup
+     * @param array<int, int> $mapping
+     * @param array<int, int> $identities
+     */
     private function confirmCache(PDO $database, array $selected, array $cleanup, array $mapping, array $identities, int $poller): void
     {
         $found = [];
@@ -129,12 +139,14 @@ final class PollerCacheBufferWrite
         foreach (array_chunk($selected, 500) as $chunk) {
             $rows = $this->rows($database, 'SELECT local_data_id, host_id, present FROM poller_item WHERE poller_id = ? AND local_data_id IN (' . implode(',', array_fill(0, count($chunk), '?')) . ') ORDER BY local_data_id, rrd_name FOR UPDATE', array_merge([$poller], $chunk));
             foreach ($rows as $row) {
-                $id = (int) $row['local_data_id'];
-                if (!in_array($id, $chunk, true) || (string) $row['host_id'] !== (string) $mapping[$id]
-                    || isset($cleaned[$id]) && (!isset($identities[$id]) || (string) $row['present'] !== '1')) {
+                $id = is_scalar($row['local_data_id'] ?? null) ? (int) $row['local_data_id'] : 0;
+                $hostId = is_scalar($row['host_id'] ?? null) ? (string) $row['host_id'] : '';
+                $present = is_scalar($row['present'] ?? null) ? (string) $row['present'] : '';
+                if (!in_array($id, $chunk, true) || $hostId !== (string) $mapping[$id]
+                    || isset($cleaned[$id]) && (!isset($identities[$id]) || $present !== '1')) {
                     throw new RuntimeException('Polling cache stored ownership could not be confirmed.');
                 }
-                if (isset($identities[$id]) && (string) $row['present'] === '1') {
+                if (isset($identities[$id]) && $present === '1') {
                     $found[$id] = true;
                 }
             }
@@ -146,18 +158,22 @@ final class PollerCacheBufferWrite
         }
     }
 
-    /** @param list<int> $ids @return array<int,int> */
+    /**
+     * @param list<int> $ids
+     * @return array<int, int>
+     */
     private function mapping(PDO $database, array $ids, bool $lock): array
     {
         $result = [];
         foreach (array_chunk($ids, 500) as $chunk) {
             $rows = $this->rows($database, 'SELECT id, host_id FROM data_local WHERE id IN (' . implode(',', array_fill(0, count($chunk), '?')) . ') ORDER BY id' . ($lock ? ' FOR UPDATE' : ''), $chunk);
             foreach ($rows as $row) {
-                $id = (int) $row['id'];
-                if (!in_array($id, $chunk, true) || isset($result[$id]) || !preg_match('/\A(?:0|[1-9][0-9]*)\z/D', (string) $row['host_id']) || (int) $row['host_id'] > 16777215) {
+                $id = is_scalar($row['id'] ?? null) ? (int) $row['id'] : 0;
+                $hostRaw = is_scalar($row['host_id'] ?? null) ? (string) $row['host_id'] : '';
+                if (!in_array($id, $chunk, true) || isset($result[$id]) || preg_match('/\A(?:0|[1-9][0-9]*)\z/D', $hostRaw) !== 1 || (int) $hostRaw > 16777215) {
                     throw new RuntimeException('Polling cache source identity could not be confirmed.');
                 }
-                $result[$id] = (int) $row['host_id'];
+                $result[$id] = (int) $hostRaw;
             }
         }
         ksort($result, SORT_NUMERIC);
@@ -174,8 +190,9 @@ final class PollerCacheBufferWrite
             $rows = $this->rows($database, 'SELECT id, poller_id, deleted FROM host WHERE id IN (' . implode(',', array_fill(0, count($chunk), '?')) . ') ORDER BY id FOR UPDATE', $chunk);
             $found = [];
             foreach ($rows as $row) {
-                $id = (int) $row['id'];
-                if (!in_array($id, $chunk, true) || isset($found[$id]) || (string) $row['poller_id'] !== (string) $poller || $row['deleted'] !== '') {
+                $id = is_scalar($row['id'] ?? null) ? (int) $row['id'] : 0;
+                $pollerId = is_scalar($row['poller_id'] ?? null) ? (string) $row['poller_id'] : '';
+                if (!in_array($id, $chunk, true) || isset($found[$id]) || $pollerId !== (string) $poller || ($row['deleted'] ?? null) !== '') {
                     throw new RuntimeException('Polling cache update could not be confirmed. Rebuild the cache.');
                 }
                 $found[$id] = true;
@@ -186,7 +203,11 @@ final class PollerCacheBufferWrite
         }
     }
 
-    /** @param list<int> $ids @param list<string> $records @return list<array{string,array}> */
+    /**
+     * @param list<int> $ids
+     * @param list<string> $records
+     * @return list<array{string, list<int>}>
+     */
     private function statements(array $ids, array $records, int $poller, string $prefix, string $suffix): array
     {
         $statements = [];
@@ -217,7 +238,7 @@ final class PollerCacheBufferWrite
     /**
      * Prepares and runs a statement, and fails when any step cannot be confirmed.
      *
-     * @param array $parameters Map from int|string to mixed.
+     * @param array<int|string, mixed> $parameters Map from int|string to mixed.
      * @throws RuntimeException When preparing or running the statement fails.
      */
     private function execute(PDO $database, string $sql, array $parameters): PDOStatement
@@ -229,14 +250,12 @@ final class PollerCacheBufferWrite
         return $query;
     }
 
-    /** @return list<array<string,mixed>> */
+    /**
+     * @param array<int|string, mixed> $parameters
+     * @return list<array<string, mixed>>
+     */
     private function rows(PDO $database, string $sql, array $parameters): array
     {
-        $query = $this->execute($database, $sql, $parameters);
-        $rows = $query->fetchAll(PDO::FETCH_ASSOC);
-        if ($query->errorCode() !== '00000' || !$query->closeCursor() || $query->errorCode() !== '00000') {
-            throw new RuntimeException('Polling cache database read could not be confirmed.');
-        }
-        return $rows;
+        return ConfirmedRows::of($this->execute($database, $sql, $parameters), 'Polling cache database read could not be confirmed.');
     }
 }

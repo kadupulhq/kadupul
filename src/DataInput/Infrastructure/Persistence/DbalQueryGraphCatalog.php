@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Kadupul\DataInput\Infrastructure\Persistence;
 
+use Kadupul\Navigation\Contract\Administration\ListRow;
 use Doctrine\DBAL\Connection;
 use Kadupul\Navigation\Contract\ManagementCatalog;
 use Kadupul\Navigation\Contract\Management\CatalogFilters;
@@ -43,6 +44,7 @@ final readonly class DbalQueryGraphCatalog implements ManagementCatalog
             LEFT JOIN (SELECT snmp_query_graph_id, COUNT(*) AS data_sources FROM snmp_query_graph_rrd GROUP BY snmp_query_graph_id) d ON d.snmp_query_graph_id = qg.id
             WHERE qg.snmp_query_id = ? AND qg.name LIKE ? ORDER BY `' . $filters->sortColumn . '` ' . $filters->sortDirection . ', qg.id ASC LIMIT '
             . ($filters->rows + 1) . ' OFFSET ' . (($filters->page - 1) * $filters->rows), [$parentId, '%' . $filters->filter . '%']);
-        return new CatalogPage($records, $parent);
+        $parentName = $parent === null ? null : (is_string($parent) ? $parent : (is_scalar($parent) ? (string) $parent : ''));
+        return new CatalogPage(array_map(ListRow::scalars(...), $records), $parentName);
     }
 }

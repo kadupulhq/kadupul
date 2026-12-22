@@ -50,6 +50,11 @@ final readonly class LegacyAuditedTransaction
         private string $auditType,
     ) {}
 
+    /**
+     * @template T
+     * @param callable(\PDO): T $operation
+     * @return T
+     */
     public function run(int $actorId, string $action, string $target, callable $operation): mixed
     {
         $db = $this->database->get();

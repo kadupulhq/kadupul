@@ -209,7 +209,7 @@
 "The configured worker runtime did not confirm a bounded comparison.": "محیط اجرای کارگر پیکربندی‌شده، یک مقایسه کران‌دار را تأیید نکرد."
 "The inherited worker secret could not be confirmed against the web secret.": "رمز به ارث‌رسیده کارگر در برابر رمز وب قابل تأیید نبود."
 "PHP runtime comparison": "مقایسه محیط اجرای PHP"
-"Both runtimes must support PHP 8.4; differing patch versions require review.": "هر دو محیط اجرا باید از PHP 8.4 پشتیبانی کنند؛ تفاوت در نسخه‌های وصله نیازمند بررسی است."
+"Both runtimes must support PHP 8.4.1; differing patch versions require review.": "هر دو محیط اجرا باید از PHP 8.4.1 پشتیبانی کنند؛ تفاوت در نسخه\u200Cهای وصله نیازمند بررسی است."
 "Required extension comparison": "مقایسه افزونه مورد نیاز"
 "Required extension availability is checked; differing versions require review.": "در دسترس بودن افزونه مورد نیاز بررسی شده است؛ تفاوت در نسخه‌ها نیازمند بررسی است."
 "Process identity comparison": "مقایسه هویت فرآیند"

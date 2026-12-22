@@ -115,7 +115,8 @@ final class LegacyDataSourceProfilesController
             return $translator->trans('N/A', [], 'data_source_profile');
         }
         // A missing profile has no step, so its span is empty, as the legacy lookup printed.
-        $seconds = DataSourceProfileSizing::retention($level === 1 ? ($store->find($profileId)?->step ?? 0) : $level, 1, $rows);
+        $foundProfile = $level === 1 ? $store->find($profileId) : null;
+        $seconds = DataSourceProfileSizing::retention($level === 1 ? ($foundProfile === null ? 0 : $foundProfile->step) : $level, 1, $rows);
         return $seconds === null ? $translator->trans('N/A', [], 'data_source_profile') : $text->span($seconds);
     }
 
@@ -128,10 +129,10 @@ final class LegacyDataSourceProfilesController
     private function size(array $query, DataSourceProfileStore $store, DataSourceProfileText $text): string
     {
         $profile = $store->find(self::id($query['id'] ?? '0'));
-        $functions = count($profile?->consolidationFunctions ?? []);
+        $functions = $profile === null ? 0 : count($profile->consolidationFunctions);
         if (($query['type'] ?? '') === 'profile') {
             $checked = ($query['cfs'] ?? '') === '' ? 0 : self::integer($query['cfs'], 0, count(DataSourceProfile::CONSOLIDATION_FUNCTIONS));
-            return $text->profileSize(array_sum(array_map(static fn(DataSourceProfileRra $archive): int => $archive->rows, $profile?->archives ?? [])), $checked === 0 ? $functions : $checked);
+            return $text->profileSize(array_sum(array_map(static fn(DataSourceProfileRra $archive): int => $archive->rows, $profile === null ? [] : $profile->archives)), $checked === 0 ? $functions : $checked);
         }
         $rows = ($query['rows'] ?? '') === '' ? 0 : self::integer($query['rows'], PHP_INT_MIN, DataSourceProfileRra::MAX_ROWS);
         return $text->archiveSize($rows, $functions);

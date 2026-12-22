@@ -48,7 +48,9 @@ final readonly class LegacyHelpTopics implements HelpTopics
 
     private function localOnly(): bool
     {
-        return $this->database->get()->query("SELECT value FROM settings WHERE name = 'local_documentation'")->fetchColumn() === 'on';
+        $statement = $this->database->get()->query("SELECT value FROM settings WHERE name = 'local_documentation'");
+
+        return $statement !== false && $statement->fetchColumn() === 'on';
     }
 
     private function url(string $page, bool $local): ?string
@@ -60,8 +62,6 @@ final readonly class LegacyHelpTopics implements HelpTopics
         }
         require_once __DIR__ . '/../../../../lib/documentation.php';
 
-        $url = \cacti_documentation_url($page);
-
-        return is_string($url) ? $url : null;
+        return \cacti_documentation_url($page);
     }
 }

@@ -18,6 +18,7 @@ final readonly class ChangeLinks
     /**
      * Runs delete, enable, disable, up or down on the given links.
      *
+     * @param array<int, mixed> $ids
      * @param string $revision the revision of the link list the caller last read; a stale one is refused
      * @throws \Kadupul\Navigation\Application\Query\LinkAccessDenied when the actor may not manage links
      * @throws \InvalidArgumentException when the operation or selection is invalid

@@ -65,14 +65,26 @@ final readonly class SignPackageCommand
             }
             $signed = $this->signer->sign($xml, $key);
             $target = $output ?? $package;
-            $this->write($target, gzencode($signed, 9));
+            $compressedOutput = gzencode($signed, 9);
+            if ($compressedOutput === false) {
+                throw new PackageSigningFailed('Cannot write ' . $target . '.');
+            }
+            $this->write($target, $compressedOutput);
         } catch (PackageSigningFailed $error) {
             $io->error($error->getMessage());
 
             return Command::FAILURE;
         }
 
-        $fingerprint = hash('sha256', base64_decode(preg_replace('/-----[^-]+-----|\s/', '', openssl_pkey_get_details($key)['key'])));
+        $details = openssl_pkey_get_details($key);
+        $publicPem = $details === false || !is_string($details['key'] ?? null) ? '' : $details['key'];
+        $publicDer = base64_decode((string) preg_replace('/-----[^-]+-----|\s/', '', $publicPem), true);
+        if ($publicDer === false) {
+            $io->error('Cannot decode signing public key.');
+
+            return Command::FAILURE;
+        }
+        $fingerprint = hash('sha256', $publicDer);
         $io->writeln('Signing key SHA-256: ' . $fingerprint);
         if ($fingerprint !== self::KADUPUL_KEY_SHA256) {
             $io->warning('This key is not the built-in Kadupul package key; Kadupul installations will reject the package.');

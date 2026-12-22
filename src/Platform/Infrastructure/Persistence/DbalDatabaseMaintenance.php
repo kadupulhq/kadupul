@@ -32,15 +32,16 @@ final readonly class DbalDatabaseMaintenance implements DatabaseMaintenance
     #[\Override]
     public function tables(DatabaseTarget $target): array
     {
-        return array_map('strval', $this->connection($target)->fetchFirstColumn('SHOW TABLES'));
+        return array_map(static fn(mixed $table): string => is_scalar($table) ? (string) $table : '', $this->connection($target)->fetchFirstColumn('SHOW TABLES'));
     }
 
     #[\Override]
     public function binlogEnabled(DatabaseTarget $target): bool
     {
         $row = $this->connection($target)->fetchAssociative("SHOW GLOBAL VARIABLES LIKE 'log_bin'");
+        $value = is_array($row) && is_scalar($row['Value'] ?? null) ? (string) $row['Value'] : '';
 
-        return is_array($row) && (strtolower((string) $row['Value']) === 'on' || (string) $row['Value'] === '1');
+        return strtolower($value) === 'on' || $value === '1';
     }
 
     #[\Override]
@@ -58,7 +59,7 @@ final readonly class DbalDatabaseMaintenance implements DatabaseMaintenance
             return false;
         }
 
-        return !array_any($rows, static fn(array $row): bool => strcasecmp((string) ($row['Msg_type'] ?? ''), 'error') === 0);
+        return !array_any($rows, static fn(array $row): bool => is_scalar($row['Msg_type'] ?? null) && strcasecmp((string) $row['Msg_type'], 'error') === 0);
     }
 
     #[\Override]

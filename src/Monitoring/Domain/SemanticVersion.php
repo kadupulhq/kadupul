@@ -78,7 +78,9 @@ final readonly class SemanticVersion
         $aNumeric = ctype_digit($a);
         $bNumeric = ctype_digit($b);
         if ($aNumeric && $bNumeric) {
-            return strlen($a) <=> strlen($b) ?: strcmp($a, $b) <=> 0;
+            $lengthOrder = strlen($a) <=> strlen($b);
+
+            return $lengthOrder !== 0 ? $lengthOrder : (strcmp($a, $b) <=> 0);
         }
         if ($aNumeric !== $bNumeric) {
             return $aNumeric ? -1 : 1;

@@ -25,7 +25,7 @@ final readonly class CreateDevice
     /**
      * Validates the fields and creates the device.
      *
-     * @param array $fields Submitted values; see NewDevice::DEFAULTS for the keys.
+     * @param array<string, mixed> $fields Submitted values; see NewDevice::DEFAULTS for the keys.
      * @return int Id of the new device.
      * @throws \InvalidArgumentException When a field is invalid.
      * @throws InventoryAccessDenied When nobody is signed in or the user may not manage devices.

@@ -134,7 +134,11 @@ enum RelationshipScreen: string
         return $this === self::ReceiverHistory ? 'id' : (in_array($this, [self::AggregateItems, self::GraphDeviceCriteria, self::GraphQueryCriteria, self::TreeDeviceCriteria, self::TreeSteps], true) ? 'sequence' : 'name');
     }
 
-    /** The columns the list shows. */
+    /**
+     * The columns the list shows.
+     *
+     * @return array<string, string>
+     */
     public function columns(): array
     {
         return match ($this) {
@@ -156,7 +160,11 @@ enum RelationshipScreen: string
         };
     }
 
-    /** The query for the parent record's legacy editor page showing this relationship. */
+    /**
+     * The query for the parent record's legacy editor page showing this relationship.
+     *
+     * @return array<string, int|string>
+     */
     public function legacyQuery(int $parentId): array
     {
         if ($this->identityView()) {
@@ -205,7 +213,11 @@ enum RelationshipScreen: string
             self::UserLogin, self::GroupLogin], true);
     }
 
-    /** Explicit public setting keys only. Plugin and credential settings are excluded. @return array<string, string> */
+    /**
+     * Explicit public setting keys only. Plugin and credential settings are excluded.
+     *
+     * @return array<string, string>
+     */
     public function settingLabels(): array
     {
         return match ($this) {
@@ -245,7 +257,11 @@ enum RelationshipScreen: string
         return $this === self::DeviceQueries ? 'data_queries.php' : $this->parentScreen()->legacyScript();
     }
 
-    /** The query for one record's legacy editor page. */
+    /**
+     * The query for one record's legacy editor page.
+     *
+     * @return array<string, int|string>
+     */
     public function entryQuery(int $parentId, int $recordId): array
     {
         return match ($this) {

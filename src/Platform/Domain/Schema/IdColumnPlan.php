@@ -13,8 +13,8 @@ final class IdColumnPlan
     /**
      * An entry with no verdict is a statement to plan or send for its columns.
      *
-     * @param array<string, list<ColumnDefinition>> $schema base tables in the server's order
-     * @return list<array{table: string, column: ?string, verdict: ?ColumnVerdict, columns: list<ColumnDefinition>}> in the order fix_mediumint.php printed its lines
+     * @param array<int|string, list<ColumnDefinition>> $schema base tables in the server's order
+     * @return list<array{table: string, column: null, verdict: null, columns: non-empty-list<ColumnDefinition>}|array{table: string, column: string, verdict: ColumnVerdict, columns: array{}}> in the order fix_mediumint.php printed its lines
      */
     public static function decide(array $schema): array
     {
@@ -38,7 +38,7 @@ final class IdColumnPlan
      * @param list<ColumnDefinition> $columns
      * @param list<string> $wanted
      * @param list<string> $shared grows by each widened column other than id or an auto-increment
-     * @return list<array{table: string, column: ?string, verdict: ?ColumnVerdict, columns: list<ColumnDefinition>}>
+     * @return list<array{table: string, column: null, verdict: null, columns: non-empty-list<ColumnDefinition>}|array{table: string, column: string, verdict: ColumnVerdict, columns: array{}}>
      */
     private static function named(array $columns, string $table, array $wanted, array &$shared): array
     {
@@ -51,11 +51,11 @@ final class IdColumnPlan
         foreach ($wanted as $name) {
             $column = $found[$name] ?? null;
             if ($column === null) {
-                $decisions[] = self::decision($table, $name, ColumnVerdict::MissingColumn);
+                $decisions[] = self::verdict($table, $name, ColumnVerdict::MissingColumn);
             } elseif (!$column->needsWidening()) {
-                $decisions[] = self::decision($table, $name, ColumnVerdict::AlreadyWide);
+                $decisions[] = self::verdict($table, $name, ColumnVerdict::AlreadyWide);
             } elseif (!$column->changeable()) {
-                $decisions[] = self::decision($table, $name, ColumnVerdict::Skipped);
+                $decisions[] = self::verdict($table, $name, ColumnVerdict::Skipped);
             } else {
                 if (!$column->change()->autoIncrement && $name !== 'id') {
                     $shared[] = $name;
@@ -65,7 +65,7 @@ final class IdColumnPlan
         }
         // The original announced a named table's statement after its columns.
         if ($narrow !== []) {
-            $decisions[] = self::decision($table, null, null, $narrow);
+            $decisions[] = self::statement($table, $narrow);
         }
 
         return $decisions;
@@ -74,7 +74,7 @@ final class IdColumnPlan
     /**
      * @param list<ColumnDefinition> $columns
      * @param list<string> $shared
-     * @return list<array{table: string, column: ?string, verdict: ?ColumnVerdict, columns: list<ColumnDefinition>}>
+     * @return list<array{table: string, column: null, verdict: null, columns: non-empty-list<ColumnDefinition>}|array{table: string, column: string, verdict: ColumnVerdict, columns: array{}}>
      */
     private static function other(array $columns, string $table, array $shared): array
     {
@@ -86,7 +86,7 @@ final class IdColumnPlan
                 continue;
             }
             if (!$column->needsWidening() || !$column->changeable()) {
-                $decisions[] = self::decision($table, $column->name, $column->needsWidening() ? ColumnVerdict::Skipped : ColumnVerdict::AlreadyWide);
+                $decisions[] = self::verdict($table, $column->name, $column->needsWidening() ? ColumnVerdict::Skipped : ColumnVerdict::AlreadyWide);
                 continue;
             }
             if ($narrow === []) {
@@ -98,18 +98,24 @@ final class IdColumnPlan
         // the cli/ copy appended these to the previous table's statement. It is
         // reported where the original printed its first "Updating Table" line.
         if ($narrow !== []) {
-            array_splice($decisions, $first, 0, [self::decision($table, null, null, $narrow)]);
+            array_splice($decisions, $first, 0, [self::statement($table, $narrow)]);
         }
 
         return $decisions;
     }
 
-    /**
-     * @param list<ColumnDefinition> $columns
-     * @return array{table: string, column: ?string, verdict: ?ColumnVerdict, columns: list<ColumnDefinition>}
-     */
-    private static function decision(string $table, ?string $column, ?ColumnVerdict $verdict, array $columns = []): array
+    /** @return array{table: string, column: string, verdict: ColumnVerdict, columns: array{}} */
+    private static function verdict(string $table, string $column, ColumnVerdict $verdict): array
     {
-        return ['table' => $table, 'column' => $column, 'verdict' => $verdict, 'columns' => $columns];
+        return ['table' => $table, 'column' => $column, 'verdict' => $verdict, 'columns' => []];
+    }
+
+    /**
+     * @param non-empty-list<ColumnDefinition> $columns
+     * @return array{table: string, column: null, verdict: null, columns: non-empty-list<ColumnDefinition>}
+     */
+    private static function statement(string $table, array $columns): array
+    {
+        return ['table' => $table, 'column' => null, 'verdict' => null, 'columns' => $columns];
     }
 }

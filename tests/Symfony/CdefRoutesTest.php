@@ -228,6 +228,8 @@ final class CdefRoutesTest extends TestCase
         $one = ['selection' => '[4]', 'revisions' => json_encode(['4' => self::REVISION]), '_token' => 'csrf-token'];
         self::assertSame(422, $this->post('/graph-definitions/cdefs/actions/delete?ids[]=4', ['cdef_action' => ['selection' => '[3]'] + $one])->getStatusCode());
         self::assertSame(409, $this->post('/graph-definitions/cdefs/actions/delete?ids[]=4', ['cdef_action' => ['revisions' => json_encode(['4' => 'stale'])] + $one])->getStatusCode());
+        self::assertSame(409, $this->post('/graph-definitions/cdefs/actions/delete?ids[]=4', ['cdef_action' => ['revisions' => '{"4":7}'] + $one])->getStatusCode());
+        self::assertSame([], $this->writes);
         $deleted = $this->post('/graph-definitions/cdefs/actions/delete?ids[]=4', ['cdef_action' => $one]);
         self::assertSame('/graph-definitions/cdefs?deleted=1', $deleted->headers->get('Location'));
         self::assertSame(['delete', [42, [4], [4 => self::REVISION]]], $this->writes[0]);

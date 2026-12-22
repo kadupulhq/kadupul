@@ -22,6 +22,7 @@ parameters:
         - tools/phpstan/legacy-auth-symbols.stub
         - tools/phpstan/legacy-report-symbols.stub
         - tools/phpstan/legacy-plugin-symbols.stub
+        - tools/phpstan/legacy-core-symbols.stub
     paths:
         - src
     checkUninitializedProperties: true

@@ -24,15 +24,20 @@ final class InstallationDatabase implements DatabaseConnection
             return $this->connection;
         }
         $config = $this->configuration->values();
-        foreach (['host', 'database'] as $key) {
-            if (str_contains($config[$key], ';') || str_contains($config[$key], "\0")) {
+        $host = is_scalar($config['host'] ?? null) ? (string) $config['host'] : '';
+        $database = is_scalar($config['database'] ?? null) ? (string) $config['database'] : '';
+        foreach ([$host, $database] as $value) {
+            if (str_contains($value, ';') || str_contains($value, "\0")) {
                 throw new \RuntimeException('Invalid database configuration.');
             }
         }
         $options = [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION, \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC,
             \PDO::ATTR_EMULATE_PREPARES => false] + DatabaseTls::options($config);
+        $port = is_numeric($config['port'] ?? null) ? (int) $config['port'] : 3306;
+        $username = $config['username'] ?? null;
+        $password = $config['password'] ?? null;
 
-        return $this->connection = new \PDO('mysql:host=' . $config['host'] . ';port=' . (int) $config['port']
-            . ';dbname=' . $config['database'] . ';charset=utf8mb4', $config['username'], $config['password'], $options);
+        return $this->connection = new \PDO('mysql:host=' . $host . ';port=' . $port
+            . ';dbname=' . $database . ';charset=utf8mb4', is_scalar($username) ? (string) $username : null, is_scalar($password) ? (string) $password : null, $options);
     }
 }

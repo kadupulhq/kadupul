@@ -22,9 +22,10 @@ final class SharedPdoFailure extends AbstractException
         // errorInfo carries the server's native error number, which the
         // converter and LegacyDatabaseCall key on; getCode() is the SQLSTATE.
         if ($exception->errorInfo !== null) {
-            [$sqlState, $code] = $exception->errorInfo + [null, 0];
+            $sqlState = is_string($exception->errorInfo[0] ?? null) ? $exception->errorInfo[0] : null;
+            $code = is_numeric($exception->errorInfo[1] ?? null) ? (int) $exception->errorInfo[1] : 0;
 
-            return new self($exception->getMessage(), $sqlState, (int) $code, $exception);
+            return new self($exception->getMessage(), $sqlState, $code, $exception);
         }
 
         return new self($exception->getMessage(), null, 0, $exception);
