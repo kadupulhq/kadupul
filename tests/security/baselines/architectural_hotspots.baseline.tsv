@@ -275,8 +275,8 @@ dynamic_include	./lib/api_aggregate.php:485	        include_once($config['base_p
 dynamic_include	./lib/api_automation.php:2602	    include_once($config['base_path'] . '/lib/template.php');
 dynamic_include	./lib/api_automation.php:2603	    include_once($config['base_path'] . '/lib/api_automation_tools.php');
 dynamic_include	./lib/api_automation.php:2604	    include_once($config['base_path'] . '/lib/utility.php');
-dynamic_include	./lib/api_automation.php:3453	                include_once($config['base_path'] . '/plugins/thold/thold-functions.php');
-dynamic_include	./lib/api_automation.php:3456	                include_once($config['base_path'] . '/plugins/thold/thold_functions.php');
+dynamic_include	./lib/api_automation.php:3460	                include_once($config['base_path'] . '/plugins/thold/thold-functions.php');
+dynamic_include	./lib/api_automation.php:3463	                include_once($config['base_path'] . '/plugins/thold/thold_functions.php');
 dynamic_include	./lib/api_device.php:1313	    include_once($config['base_path'] . '/lib/utility.php');
 dynamic_include	./lib/api_device.php:1314	    include_once($config['base_path'] . '/lib/variables.php');
 dynamic_include	./lib/api_device.php:1315	    include_once($config['base_path'] . '/lib/data_query.php');
