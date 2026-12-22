@@ -109,6 +109,22 @@ function dataSourceWorkerRevision(PDO $db, int $id, bool $lock): string
     ]);
 }
 
+/**
+ * Saves one row. A refused statement throws, but a table without one of the
+ * columns only makes sql_save() return false.
+ *
+ * @param array<string, mixed> $row
+ */
+function dataSourceWorkerSave(array $row, string $table): int
+{
+    $saved = (int) sql_save($row, $table);
+    if ($saved < 1) {
+        throw new RuntimeException('Data Source save was not confirmed.');
+    }
+
+    return $saved;
+}
+
 function dataSourceWorkerIntervalText(int $seconds, int $profileId): string
 {
     if ($seconds === 0 || $profileId === 0) {
@@ -644,7 +660,7 @@ try {
 
         if ($id === 0) {
             if ($targetTemplateId > 0) {
-                $newId = (int) sql_save([
+                $newId = dataSourceWorkerSave([
                     'id' => 0,
                     'host_id' => $targetHostId,
                     'data_template_id' => $targetTemplateId,
@@ -701,12 +717,12 @@ try {
                     throw new DataSourceRejected('Enter a positive integer heartbeat.', 'rrd_0_rrd_heartbeat');
                 }
 
-                $newId = (int) sql_save([
+                $newId = dataSourceWorkerSave([
                     'id' => 0,
                     'host_id' => $targetHostId,
                     'data_template_id' => 0,
                 ], 'data_local');
-                sql_save([
+                dataSourceWorkerSave([
                     'id' => 0,
                     'local_data_template_data_id' => 0,
                     'local_data_id' => $newId,
@@ -718,7 +734,7 @@ try {
                     'data_source_profile_id' => $profileId,
                     'rrd_step' => (int) $stepRaw,
                 ], 'data_template_data');
-                sql_save([
+                dataSourceWorkerSave([
                     'id' => 0,
                     'local_data_template_rrd_id' => 0,
                     'local_data_id' => $newId,
@@ -862,14 +878,14 @@ try {
                 }
             }
 
-            sql_save([
+            dataSourceWorkerSave([
                 'id' => $id,
                 'data_template_id' => $targetTemplateId,
                 'host_id' => $targetHostId,
             ], 'data_local');
-            sql_save($saveData, 'data_template_data');
+            dataSourceWorkerSave($saveData, 'data_template_data');
             foreach ($rrdSaves as $rs) {
-                sql_save($rs, 'data_template_rrd');
+                dataSourceWorkerSave($rs, 'data_template_rrd');
             }
             foreach ($customSaves as $cfId => $val) {
                 db_execute_prepared(

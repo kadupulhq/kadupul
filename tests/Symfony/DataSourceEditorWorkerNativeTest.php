@@ -631,6 +631,21 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
         self::assertSame('own community', $this->row('SELECT snmp_community FROM poller_item WHERE local_data_id = 43')['snmp_community']);
     }
 
+    public function testASaveThatATableCannotTakeStoresNothing(): void
+    {
+        $before = $this->state();
+        // sql_save() reports a missing column by its return value only. A table restored from another version lacks one.
+        foreach (['data_local' => 'data_template_id', 'data_template_data' => 'data_source_profile_id', 'data_template_rrd' => 'data_source_type_id'] as $table => $column) {
+            $this->db->exec("ALTER TABLE $table RENAME COLUMN $column TO other");
+            $this->refused('failed', 'save', $this->settings(0, 0, [], [self::ITEM]), 0, 'create, ' . $table);
+            if ($table !== 'data_local') {
+                $this->refused('failed', 'save', $this->post(40, ['ds_name' => 'Changed', 'rrd_640_rrd_maximum' => '900']), 40, 'edit, ' . $table);
+            }
+            $this->db->exec("ALTER TABLE $table RENAME COLUMN other TO $column");
+            self::assertSame($before, $this->state(), $table);
+        }
+    }
+
     public function testTheWorkerServesOnlyItsOwnActorsAndCommands(): void
     {
         $before = $this->state();
