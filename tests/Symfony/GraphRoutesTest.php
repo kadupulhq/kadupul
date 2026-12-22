@@ -44,6 +44,9 @@ final class GraphRoutesTest extends TestCase
     private array $listFilters = [];
     /** @var list<int> */
     private array $selectedTrees = [];
+    /** @var array<string, mixed> replaces parts of the Graph editor's state */
+    private array $state = [];
+    private string $itemAlpha = 'FF';
     /** @var list<string> */
     private array $rowChanges = [];
     /** @var list<array{int, GraphEdit, string}> */
@@ -111,7 +114,7 @@ final class GraphRoutesTest extends TestCase
                 throw new GraphNotFound('Graph not found.');
             }
 
-            return [
+            return array_replace([
                 'id' => $id,
                 'title' => 'Traffic <script>',
                 'graph_template_id' => 0,
@@ -137,7 +140,7 @@ final class GraphRoutesTest extends TestCase
                 'debug_command' => $debug ? 'rrdtool graph -' : null,
                 'debug_output' => $debug ? 'OK' : null,
                 'revision' => self::REVISION,
-            ];
+            ], $this->state);
         });
         $gateway->method('save')->willReturnCallback(function (int $actorId, int $id, GraphEdit $edit, string $revision): array {
             if ($this->conflict) {
@@ -162,7 +165,7 @@ final class GraphRoutesTest extends TestCase
             'cdefs' => [0 => 'None'],
             'vdefs' => [0 => 'None'],
             'gprints' => [2 => 'Normal'],
-            'values' => ['task_item_id' => '31', 'graph_type_id' => '20', 'color_id' => '5', 'alpha' => 'FF', 'consolidation_function_id' => '1', 'gprint_id' => '2', 'line_width' => '2.50', 'text_format' => 'Inbound'],
+            'values' => ['task_item_id' => '31', 'graph_type_id' => '20', 'color_id' => '5', 'alpha' => $this->itemAlpha, 'consolidation_function_id' => '1', 'gprint_id' => '2', 'line_width' => '2.50', 'text_format' => 'Inbound'],
             'revision' => self::REVISION,
         ]);
         $gateway->method('saveItem')->willReturnCallback(function (int $actorId, int $graphId, int $itemId, array $itemPayload, string $revision): int {
@@ -561,9 +564,9 @@ final class GraphRoutesTest extends TestCase
         self::assertSame(2, $this->selectedTrees[3]);
 
         $request = Request::create('/graphing/graphs');
-        $request->query->set('template_id', 4);
+        $request->query->add(['template_id' => 4, 'host_id' => 12]);
         self::assertSame(200, $this->kernel->handle($request)->getStatusCode());
-        self::assertSame('4', $this->listFilters[0]['template_id']);
+        self::assertSame(['4', 12], [$this->listFilters[0]['template_id'], $this->listFilters[0]['host_id']]);
     }
 
     public function testAnItemIsNotSavedWithoutTheRevisionItWasDrawnFrom(): void
@@ -575,6 +578,104 @@ final class GraphRoutesTest extends TestCase
         self::assertSame(422, $response->getStatusCode());
         self::assertStringContainsString('Invalid Graph item request.', (string) $response->getContent());
         self::assertSame(0, $this->changeCount());
+    }
+
+    public function testAnOpacityOffTheOfferedStepsIsKeptThroughASave(): void
+    {
+        $this->itemAlpha = '7E';
+        $editor = $this->xpath($this->request('GET', '/graphing/graphs/101/items/77/edit'));
+        self::assertSame('7E', $editor->evaluate('string(//select[@name="graph_item_edit[alpha]"]/option[@selected]/@value)'));
+
+        [$path, $form, $fields] = iterator_to_array(self::changes())['item edit'];
+        $saved = $this->request('POST', $path, [$form => ['alpha' => '7E', '_token' => 'csrf-token'] + $fields]);
+
+        self::assertSame(303, $saved->getStatusCode());
+        self::assertSame('7E', $this->itemSaves[0][2]['alpha']);
+    }
+
+    public function testTheGraphEditorDrawsEachKindOfSettingAndSavesIt(): void
+    {
+        $this->state = [
+            'editable_graph_fields' => ['title' => true, 'vertical_label' => false, 'slope_mode' => true, 'auto_scale_opts' => true, 'legend_position' => true, 'legend_direction' => true],
+            'graph_values' => ['title' => 'Traffic Graph', 'slope_mode' => 'on', 'auto_scale_opts' => '2', 'legend_position' => 'north', 'legend_direction' => ''],
+            'input_fields' => [
+                ['id' => 3, 'name' => 'Stacked', 'column_name' => 'hard_return', 'kind' => 'checkbox', 'choices' => [], 'value' => 'on'],
+                ['id' => 4, 'name' => 'Legend', 'column_name' => 'text_format', 'kind' => 'text', 'choices' => [], 'value' => 'Inbound'],
+            ],
+        ];
+
+        $editor = $this->xpath($this->request('GET', '/graphing/graphs/101/edit'));
+        self::assertSame(0, $editor->query('//*[@name="graph_edit[g_vertical_label]"]')->length);
+        self::assertSame(1, $editor->query('//input[@type="checkbox" and @name="graph_edit[g_slope_mode]" and @checked]')->length);
+        self::assertSame(1, $editor->query('//input[@type="checkbox" and @name="graph_edit[inp_3]" and @checked]')->length);
+        self::assertSame('Inbound', $editor->evaluate('string(//input[@name="graph_edit[inp_4]"]/@value)'));
+        foreach (['g_auto_scale_opts' => '2', 'g_legend_position' => 'north', 'g_legend_direction' => ''] as $select => $selected) {
+            self::assertSame($selected, $editor->evaluate('string(//select[@name="graph_edit[' . $select . ']"]/option[@selected]/@value)'), $select);
+        }
+
+        $saved = $this->request('POST', '/graphing/graphs/101/edit', ['graph_edit' => [
+            'template_spec' => '0',
+            'host_id' => '12',
+            'g_title' => 'Updated Graph',
+            'g_auto_scale_opts' => '4',
+            'g_legend_position' => 'east',
+            'g_legend_direction' => 'topdown',
+            'inp_4' => 'Outbound',
+            'revision' => self::REVISION,
+            '_token' => 'csrf-token',
+        ]]);
+
+        self::assertSame(303, $saved->getStatusCode(), (string) $saved->getContent());
+        $edit = $this->saves[0][1];
+        self::assertSame(
+            ['title' => 'Updated Graph', 'slope_mode' => '', 'auto_scale_opts' => '4', 'legend_position' => 'east', 'legend_direction' => 'topdown'],
+            $edit->graphFields,
+        );
+        self::assertSame([3 => '', 4 => 'Outbound'], $edit->inputValues);
+    }
+
+    public function testChoosingAnotherTemplateInTheEditorSavesThatTemplate(): void
+    {
+        $fields = iterator_to_array(self::changes())['edit'][2];
+
+        $saved = $this->request('POST', '/graphing/graphs/101/edit', ['graph_edit' => ['template_spec' => '4', '_token' => 'csrf-token'] + $fields]);
+
+        self::assertSame(303, $saved->getStatusCode(), (string) $saved->getContent());
+        self::assertSame('4', $this->saves[0][1]->templateSpec);
+    }
+
+    /** @return iterable<string, array{string, array<string, string>, array<string, int|string>}> */
+    public static function confirmedActions(): iterable
+    {
+        yield 'delete' => ['delete', ['delete_type' => '2'], ['delete_type' => 2]];
+        yield 'change template' => ['change-template', ['template_spec' => '4'], ['template_spec' => '4']];
+        yield 'place on report' => ['place-on-report', ['report_id' => '1', 'timespan' => '7', 'align' => '2'], ['report_id' => 1, 'timespan' => 7, 'align' => 2]];
+    }
+
+    /**
+     * @param array<string, string> $fields
+     * @param array<string, int|string> $options
+     */
+    #[DataProvider('confirmedActions')]
+    public function testABulkActionSendsTheChosenValues(string $operation, array $fields, array $options): void
+    {
+        $response = $this->request('POST', '/graphing/graphs/actions/' . $operation, ['graph_action' => $fields + [
+            '_token' => 'csrf-token',
+            'selection' => '101',
+            'revisions' => '{"101":"' . self::REVISION . '"}',
+        ]]);
+
+        self::assertSame(303, $response->getStatusCode(), (string) $response->getContent());
+        self::assertSame($operation, $this->applied[0][0]);
+        self::assertSame($options, array_intersect_key($this->applied[0][2], $options));
+    }
+
+    private function xpath(Response $response): \DOMXPath
+    {
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $response->getContent()));
+
+        return new \DOMXPath($dom);
     }
 
     private function changeCount(): int

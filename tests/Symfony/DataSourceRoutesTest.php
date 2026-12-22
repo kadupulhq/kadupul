@@ -42,6 +42,10 @@ final class DataSourceRoutesTest extends TestCase
     private bool $broken = false;
     /** Thrown by the gateway's list and selection reads. */
     private ?\Throwable $readFailure = null;
+    /** Thrown by the gateway's row and bulk changes. */
+    private ?\Throwable $writeFailure = null;
+    /** @var array<string, mixed> replaces parts of the editor's state */
+    private array $state = [];
     /** @var list<string> */
     private array $rowChanges = [];
     private ?DataSourceRejected $refusal = null;
@@ -146,7 +150,7 @@ final class DataSourceRoutesTest extends TestCase
                 ];
             }
 
-            return [
+            return array_replace([
                 'id' => $id,
                 'title' => 'Core Traffic <script>',
                 'data_template_id' => 0,
@@ -185,7 +189,7 @@ final class DataSourceRoutesTest extends TestCase
                 'debug_output' => $debug ? 'rrdtool create /rra/core_21.rrd' : null,
                 'info_output' => $info ? 'filename = core_21.rrd' : null,
                 'revision' => self::REVISION,
-            ];
+            ], $this->state);
         });
         $gateway->method('save')->willReturnCallback(function (int $actorId, int $id, DataSourceEdit $edit, string $revision): array {
             if ($this->conflict) {
@@ -202,6 +206,9 @@ final class DataSourceRoutesTest extends TestCase
             return ['id' => $id === 0 ? 55 : $id, 'changed' => true, 'untemplated_step' => $this->untemplatedStep, 'host_id' => $this->untemplatedStep ? $this->stepHost : $edit->hostId];
         });
         $gateway->method('addRrdItem')->willReturnCallback(function (): int {
+            if ($this->writeFailure !== null) {
+                throw $this->writeFailure;
+            }
             $this->rowChanges[] = 'rrd_add';
 
             return 33;
@@ -220,6 +227,9 @@ final class DataSourceRoutesTest extends TestCase
             'default_delete_mode' => 1,
         ]);
         $gateway->method('apply')->willReturnCallback(function (int $actorId, string $operation, array $revisions, array $options): void {
+            if ($this->writeFailure !== null) {
+                throw $this->writeFailure;
+            }
             if ($this->conflict) {
                 throw new DataSourceConflict('Stale.');
             }
@@ -564,6 +574,116 @@ final class DataSourceRoutesTest extends TestCase
         self::assertSame(422, $response->getStatusCode());
         self::assertStringContainsString('Invalid Data Source selection.', (string) $response->getContent());
         self::assertSame(0, $this->changeCount());
+    }
+
+    public function testTheEditorOffersOnlyTheFieldsThatCanChangeAndSavesWhatTheyHold(): void
+    {
+        $this->state = [
+            'editable_source_fields' => ['name' => true, 'data_source_path' => false],
+            'source_values' => ['name' => 'Core Traffic', 'data_source_path' => '<path_rra>/core_21.rrd'],
+            'output_fields' => [0 => 'Not Selected', 5 => 'octets'],
+            'rrd_items' => [[
+                'id' => 31,
+                'name' => 'traffic_in',
+                'editable' => ['data_source_name' => false, 'data_input_field_id' => true],
+                'values' => ['data_source_name' => 'traffic_in', 'data_input_field_id' => '0'],
+            ]],
+            'custom_fields' => [
+                ['id' => 8, 'name' => 'Community', 'editable' => true, 'host_derived' => false, 'host_label' => '', 'secret' => false, 'has_stored_value' => true, 'allow_nulls' => false, 'value' => 'public'],
+                ['id' => 9, 'name' => 'Host Address', 'editable' => false, 'host_derived' => true, 'host_label' => 'Core', 'secret' => false, 'has_stored_value' => true, 'allow_nulls' => true, 'value' => '10.0.0.1'],
+            ],
+        ];
+
+        $editor = $this->xpath($this->request('GET', '/graphing/data-sources/21/edit'));
+        foreach (['ds_name' => 1, 'ds_data_source_path' => 0, 'rrd_31_data_source_name' => 0, 'rrd_31_data_input_field_id' => 1, 'custom_8' => 1, 'custom_9' => 0] as $field => $controls) {
+            self::assertSame($controls, $editor->query('//*[@name="data_source_edit[' . $field . ']"]')->length, $field);
+        }
+        self::assertSame('public', $editor->evaluate('string(//input[@name="data_source_edit[custom_8]"]/@value)'));
+
+        $saved = $this->request('POST', '/graphing/data-sources/21/edit', ['data_source_edit' => [
+            'data_template_id' => '0',
+            'host_id' => '12',
+            'ds_name' => 'Core Traffic',
+            'rrd_31_data_input_field_id' => '5',
+            'custom_8' => 'private',
+            'revision' => self::REVISION,
+            '_token' => 'csrf-token',
+        ]]);
+        self::assertSame(303, $saved->getStatusCode(), (string) $saved->getContent());
+        $edit = $this->saves[0][1];
+        self::assertSame('5', (string) $edit->rrdFields[31]['data_input_field_id']);
+        self::assertSame(['submitted' => true, 'value' => 'private'], $edit->customValues[8]);
+        self::assertArrayNotHasKey(9, $edit->customValues);
+    }
+
+    public function testABulkDeviceChangeSendsTheChosenDevice(): void
+    {
+        $page = $this->xpath($this->request('GET', '/graphing/data-sources/actions/change-device?id[]=21'));
+        self::assertSame(2, $page->query('//select[@name="data_source_action[host_id]"]/option')->length);
+
+        $response = $this->confirm('change-device', ['host_id' => '12']);
+
+        self::assertSame(303, $response->getStatusCode());
+        self::assertSame(12, $this->applied[0][2]['host_id']);
+    }
+
+    /** @return iterable<string, array{string, \Throwable, int, string}> */
+    public static function failedWrites(): iterable
+    {
+        $gone = new DataSourceNotFound('gone');
+        yield 'add item: session ended' => ['add', new DataSourceAccessDenied(true), 401, 'Access denied.'];
+        yield 'add item: gone' => ['add', $gone, 404, 'Data Source not found.'];
+        yield 'add item: stale' => ['add', new DataSourceConflict('Stale.'), 409, 'The Data Source changed since you opened this page. Reload before retrying.'];
+        yield 'bulk: not permitted' => ['bulk', new DataSourceAccessDenied(false), 403, 'Access denied.'];
+        yield 'bulk: gone' => ['bulk', $gone, 404, 'One or more selected Data Sources no longer exist.'];
+    }
+
+    #[DataProvider('failedWrites')]
+    public function testAChangeThatCannotBeMadeSaysWhy(string $change, \Throwable $failure, int $status, string $message): void
+    {
+        $this->writeFailure = $failure;
+
+        $response = $change === 'add'
+            ? $this->request('POST', '/graphing/data-sources/21/rrd/add', ['_token' => 'csrf-token', 'revision' => self::REVISION])
+            : $this->confirm('delete', ['delete_type' => '2']);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertSame($message, $response->getContent());
+        self::assertSame(0, $this->changeCount());
+    }
+
+    public function testMoreRowsThanOneActionTakesAreRefused(): void
+    {
+        $response = $this->request('GET', '/graphing/data-sources/actions/delete?' . http_build_query(['id' => range(1, DataSourceEdit::MAX_BATCH + 1)]));
+
+        self::assertSame(400, $response->getStatusCode());
+        self::assertSame('Select up to ' . DataSourceEdit::MAX_BATCH . ' rows at a time.', $response->getContent());
+    }
+
+    public function testALegacyActionThatIsNotTextIsRefused(): void
+    {
+        $response = $this->request('GET', '/management/data-sources/legacy?action[]=ds_edit');
+
+        self::assertSame(400, $response->getStatusCode());
+        self::assertSame('Invalid Data Source link.', $response->getContent());
+    }
+
+    /** @param array<string, string> $fields */
+    private function confirm(string $operation, array $fields): Response
+    {
+        return $this->request('POST', '/graphing/data-sources/actions/' . $operation, ['data_source_action' => $fields + [
+            '_token' => 'csrf-token',
+            'selection' => '21',
+            'revisions' => '{"21":"' . self::REVISION . '"}',
+        ]]);
+    }
+
+    private function xpath(Response $response): \DOMXPath
+    {
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $response->getContent()));
+
+        return new \DOMXPath($dom);
     }
 
     private function changeCount(): int

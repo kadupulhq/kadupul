@@ -44,6 +44,8 @@ final class AggregateGraphRoutesTest extends TestCase
     private ?\Throwable $applyFailure = null;
     /** @var array<string, mixed> replaces parts of the gateway's selection snapshot */
     private array $snapshot = [];
+    /** @var array<string, int> replaces the editor's aggregate settings */
+    private array $settings = ['graph_type' => 50, 'total' => 2, 'total_type' => 1, 'order_type' => 1];
     /** @var list<array{int, AggregateGraphEdit, string}> */
     private array $saves = [];
     /** @var list<array{string, array<int, string>, array<string, mixed>}> */
@@ -129,7 +131,7 @@ final class AggregateGraphRoutesTest extends TestCase
                     'total_type' => [['value' => '1', 'label' => 'Total Similar Data Sources'], ['value' => '2', 'label' => 'Total All Data Sources']],
                     'order_type' => [['value' => '1', 'label' => 'No Reordering'], ['value' => '2', 'label' => 'Data Source, Graph']],
                 ],
-                'settings' => ['graph_type' => 50, 'total' => 2, 'total_type' => 1, 'order_type' => 1],
+                'settings' => $this->settings,
                 'helpers' => '|host_description|, |query_ifName|',
                 'default_rra_id' => 1,
                 'debug_command' => $debug ? '/usr/bin/rrdtool graph -' : null,
@@ -457,6 +459,15 @@ final class AggregateGraphRoutesTest extends TestCase
 
         self::assertSame($status, $response->getStatusCode());
         self::assertSame($message, $response->getContent());
+    }
+
+    public function testASettingNoLongerOfferedStaysSelected(): void
+    {
+        $this->settings['graph_type'] = 99;
+
+        $editor = $this->xpath($this->get('/graphing/aggregates/42/edit'));
+
+        self::assertSame('99', $editor->evaluate('string(//select[@name="aggregate_graph_edit[graph_type]"]/option[@selected]/@value)'));
     }
 
     public function testASelectionTheGatewayCannotUseIsNotConfirmed(): void

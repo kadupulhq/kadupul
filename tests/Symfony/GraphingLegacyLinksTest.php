@@ -108,6 +108,7 @@ final class GraphingLegacyLinksTest extends TestCase
     public static function followedLinks(): iterable
     {
         yield 'aggregate debug' => [self::AGGREGATES . '?action=edit&id=42&tab=nowhere&debug=1', '/graphing/aggregates/42/edit?debug=1'];
+        yield 'data source item' => [self::DATA_SOURCES . '?action=ds_edit&id=21&view_rrd=31&info=1', '/graphing/data-sources/21/edit?view_rrd=31&info=1'];
         yield 'data sources cleared' => [self::DATA_SOURCES . '?clear=1&host_id=12', '/graphing/data-sources'];
         yield 'graph list' => [
             self::GRAPHS . '?template_id=cg_4&host_id=12&source=1&orphans=on&rfilter=eth&rows=50',

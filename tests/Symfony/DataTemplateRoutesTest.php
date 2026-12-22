@@ -46,6 +46,7 @@ final class DataTemplateRoutesTest extends TestCase
     /** @var array<int|string, string> */
     private array $inputs = ['2' => 'Get SNMP Data'];
     private bool $templateRemoved = false;
+    private bool $secretField = true;
     /** @var list<mixed> the last argument of a bulk write */
     private array $written = [];
     /** @var list<array{int, DataTemplateEdit, ?string}> */
@@ -139,7 +140,7 @@ final class DataTemplateRoutesTest extends TestCase
                         'data_name' => 'snmp_password',
                         'name' => 'SNMP Password',
                         'help' => 'SNMP v3 password',
-                        'secret' => true,
+                        'secret' => $this->secretField,
                         'has_stored_secret' => true,
                         'disabled' => false,
                         'override' => true,
@@ -572,6 +573,20 @@ final class DataTemplateRoutesTest extends TestCase
             }
             self::assertSame($expected, $labels, $path);
         }
+    }
+
+    public function testACustomFieldThatIsNotSecretShowsItsValue(): void
+    {
+        $this->secretField = false;
+
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $this->get('/templates/data-sources/4/edit')->getContent()));
+        $xpath = new \DOMXPath($dom);
+
+        $input = '//input[@name="data_template_edit[custom_snmp_password]"]';
+        self::assertSame('text', $xpath->evaluate('string(' . $input . '/@type)'));
+        self::assertSame('TOP_SECRET_MUST_NEVER_RENDER', $xpath->evaluate('string(' . $input . '/@value)'));
+        self::assertSame(0, $xpath->query('//input[@name="data_template_edit[clear_custom_snmp_password]"]')->length);
     }
 
     /** @param array<string, string> $fields */
