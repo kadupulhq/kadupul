@@ -9,6 +9,7 @@ use Kadupul\Graphing\Domain\DataTemplateEdit;
 
 $root = dirname(__DIR__, 3);
 require_once $root . '/src/Graphing/Domain/DataTemplateSelection.php';
+require_once $root . '/src/Graphing/Domain/EditRefusal.php';
 require_once $root . '/src/Graphing/Domain/DataTemplateRejected.php';
 require_once $root . '/src/Graphing/Domain/DataTemplateEdit.php';
 
