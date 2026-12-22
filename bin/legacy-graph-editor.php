@@ -1100,6 +1100,7 @@ try {
 
         $aggTemplates = [];
         $defaultTitleFormat = '';
+        $aggregate = [];
         if ($operation === 'create-aggregate' || $operation === 'create-aggregate-from-template') {
             $dsOut = [];
             $gtOut = '';
@@ -1114,12 +1115,18 @@ try {
                 if ($aggTemplates === []) {
                     throw new GraphRejected('No Aggregate Templates exist for the selected Graph Template.');
                 }
+            } else {
+                $aggregate = [
+                    'choices' => ['graph_type' => $agg_graph_types, 'total' => $agg_totals, 'total_type' => $agg_totals_type, 'order_type' => $agg_order_types],
+                    'defaults' => ['graph_type' => GRAPH_ITEM_TYPE_STACK, 'total' => AGGREGATE_TOTAL_NONE, 'total_type' => AGGREGATE_TOTAL_TYPE_SIMILAR, 'order_type' => AGGREGATE_ORDER_NONE],
+                ];
             }
         }
 
         $reports = [];
         $timespans = [];
         $alignments = [];
+        $defaultTimespan = 0;
         if ($operation === 'place-on-report') {
             foreach (db_fetch_assoc_prepared('SELECT id, name FROM reports WHERE user_id = ? ORDER BY name', [$command['actor']]) as $rep) {
                 $reports[(int) $rep['id']] = (string) $rep['name'];
@@ -1127,12 +1134,9 @@ try {
             if ($reports === []) {
                 throw new GraphRejected('Create a Report before adding Graphs to a Report.');
             }
-            foreach ($graph_timespans ?? [7 => 'Last Day'] as $tk => $tv) {
-                $timespans[(int) $tk] = (string) $tv;
-            }
-            foreach ($alignment ?? [1 => 'Left', 2 => 'Center', 3 => 'Right'] as $ak => $av) {
-                $alignments[(int) $ak] = (string) $av;
-            }
+            $timespans = $graph_timespans;
+            $alignments = $alignment;
+            $defaultTimespan = (int) read_user_setting('default_timespan');
         }
 
         $trees = [];
@@ -1165,8 +1169,10 @@ try {
             'devices' => $devices,
             'aggregate_templates' => $aggTemplates,
             'default_title_format' => $defaultTitleFormat,
+            'aggregate' => $aggregate,
             'reports' => $reports,
             'timespans' => $timespans,
+            'default_timespan' => $defaultTimespan,
             'alignments' => $alignments,
             'trees' => $trees,
             'branches' => $branches,
@@ -1328,10 +1334,9 @@ try {
                 $_POST['aggregate_total_type'] = (string) ((int) ($options['aggregate_total_type'] ?? 1));
                 $_POST['aggregate_total_prefix'] = (string) ($options['aggregate_total_prefix'] ?? 'Total');
                 $_POST['aggregate_order_type'] = (string) ((int) ($options['aggregate_order_type'] ?? 1));
-                foreach (db_fetch_assoc_prepared('SELECT id FROM graph_templates_item WHERE local_graph_id = 0 AND graph_template_id = ? ORDER BY sequence', [(int) $gtOut]) as $idx => $tmplItem) {
-                    $num = $idx + 1;
-                    $_POST['agg_color_' . $num] = '0';
-                    $_POST['agg_total_' . $num] = 'on';
+                foreach (db_fetch_assoc_prepared('SELECT id FROM graph_templates_item WHERE local_graph_id = 0 AND graph_template_id = ? ORDER BY sequence', [(int) $gtOut]) as $tmplItem) {
+                    $_POST['agg_color_' . $tmplItem['id']] = '0';
+                    $_POST['agg_total_' . $tmplItem['id']] = 'on';
                 }
             }
             $_REQUEST = $_POST;

@@ -180,9 +180,19 @@ final class GraphRoutesTest extends TestCase
             'devices' => [0 => 'None', 12 => 'Core (10.0.0.1)'],
             'aggregate_templates' => [3 => 'Total Traffic'],
             'default_title_format' => 'Aggregate Traffic',
+            'aggregate' => [
+                'choices' => [
+                    'graph_type' => [0 => 'Keep Graph Types', 50 => 'Keep Type and STACK', 8 => 'Convert to AREA/STACK Graph'],
+                    'total' => [1 => 'No Totals', 2 => 'Print All Legend Items'],
+                    'total_type' => [1 => 'Total Similar Data Sources', 2 => 'Total All Data Sources'],
+                    'order_type' => [1 => 'No Reordering', 3 => 'Graph, Data Source'],
+                ],
+                'defaults' => ['graph_type' => 8, 'total' => 1, 'total_type' => 1, 'order_type' => 1],
+            ],
             'reports' => [1 => 'Weekly Report'],
-            'timespans' => [7 => 'Last Day'],
-            'alignments' => [2 => 'Center'],
+            'timespans' => [5 => 'Last 6 Hours', 7 => 'Last Day'],
+            'default_timespan' => 7,
+            'alignments' => [1 => 'Left', 2 => 'Center'],
             'trees' => [2 => 'Main Tree'],
             'branches' => [0 => '[Root]', 21 => 'Core Routers'],
         ]);
@@ -376,6 +386,13 @@ final class GraphRoutesTest extends TestCase
         $get = $this->request('GET', '/graphing/graphs/actions/create-aggregate?id[]=101');
         self::assertSame(200, $get->getStatusCode());
         $token = $this->extractToken((string) $get->getContent(), 'graph_action[_token]');
+        // The settings are those the installation knows, with the ones the old page preselected.
+        self::assertSame([
+            'aggregate_graph_type' => ['0' => 'Keep Graph Types', '50' => 'Keep Type and STACK', '8*' => 'Convert to AREA/STACK Graph'],
+            'aggregate_total' => ['1*' => 'No Totals', '2' => 'Print All Legend Items'],
+            'aggregate_total_type' => ['1*' => 'Total Similar Data Sources', '2' => 'Total All Data Sources'],
+            'aggregate_order_type' => ['1*' => 'No Reordering', '3' => 'Graph, Data Source'],
+        ], self::selects((string) $get->getContent()));
 
         $post = $this->request('POST', '/graphing/graphs/actions/create-aggregate', [
             'graph_action' => [
@@ -384,15 +401,39 @@ final class GraphRoutesTest extends TestCase
                 'revisions' => json_encode([101 => self::REVISION], JSON_THROW_ON_ERROR),
                 'title_format' => 'Combined Traffic',
                 'gprint_prefix' => '|host_description|',
-                'aggregate_graph_type' => '0',
+                'aggregate_graph_type' => '8',
                 'aggregate_total' => '2',
                 'aggregate_total_type' => '1',
                 'aggregate_total_prefix' => 'Total',
-                'aggregate_order_type' => '1',
+                'aggregate_order_type' => '3',
             ],
         ]);
         self::assertSame(303, $post->getStatusCode());
         self::assertSame('/graphing/aggregates/300/edit', $post->headers->get('Location'));
+        $options = $this->applied[0][2];
+        self::assertSame([8, 2, 1, 3], [$options['aggregate_graph_type'], $options['aggregate_total'], $options['aggregate_total_type'], $options['aggregate_order_type']]);
+    }
+
+    public function testAReportIsOfferedTheTimespanOfTheUserAndACentredGraph(): void
+    {
+        $page = $this->request('GET', '/graphing/graphs/actions/place-on-report?id[]=101');
+        self::assertSame(200, $page->getStatusCode());
+        self::assertSame(['report_id' => ['1' => 'Weekly Report'], 'timespan' => ['5' => 'Last 6 Hours', '7*' => 'Last Day'], 'align' => ['1' => 'Left', '2*' => 'Center']], self::selects((string) $page->getContent()));
+    }
+
+    /** @return array<string, array<string, string>> the options of every list of the action form, the chosen ones marked with "*" */
+    private static function selects(string $html): array
+    {
+        $lists = [];
+        foreach (\Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR)->querySelectorAll('select[name^="graph_action["]') as $select) {
+            $options = [];
+            foreach ($select->querySelectorAll('option') as $option) {
+                $options[$option->getAttribute('value') . ($option->hasAttribute('selected') ? '*' : '')] = trim((string) $option->textContent);
+            }
+            $lists[substr((string) $select->getAttribute('name'), strlen('graph_action['), -1)] = $options;
+        }
+
+        return $lists;
     }
 
     public function testABulkDeviceChangeNeverReadsAMissingDeviceAsNone(): void

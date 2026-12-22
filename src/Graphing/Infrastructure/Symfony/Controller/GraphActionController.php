@@ -31,6 +31,8 @@ final readonly class GraphActionController
     private const string UNAVAILABLE = 'Unable to load Graphs. Reload before retrying.';
     private const string NOT_FOUND = 'One or more selected Graphs no longer exist.';
     private const string INVALID = 'Invalid Graph selection.';
+    /** REPORTS_ALIGN_CENTER, the alignment the old page preselected. */
+    private const int ALIGN_CENTER = 2;
     private const string STALE = 'One or more selected Graphs changed since you opened this page. Reload before retrying.';
 
     #[Route(
@@ -87,6 +89,9 @@ final readonly class GraphActionController
         $templates = self::strStringMap($selection['templates'] ?? []);
         $devices = BulkSelection::choicesById($selection['devices'] ?? []);
         $aggregateTemplates = BulkSelection::choicesById($selection['aggregate_templates'] ?? []);
+        $aggregate = is_array($selection['aggregate'] ?? null) ? $selection['aggregate'] : [];
+        $aggregateChoices = array_map(BulkSelection::choicesById(...), is_array($aggregate['choices'] ?? null) ? $aggregate['choices'] : []);
+        $aggregateDefaults = BulkSelection::integers($aggregate['defaults'] ?? []);
         $reports = BulkSelection::choicesById($selection['reports'] ?? []);
         $timespans = BulkSelection::choicesById($selection['timespans'] ?? []);
         $alignments = BulkSelection::choicesById($selection['alignments'] ?? []);
@@ -107,11 +112,13 @@ final readonly class GraphActionController
             },
             'gprint_prefix' => '|host_description|',
             'gprint_format' => false,
-            'aggregate_graph_type' => 0,
-            'aggregate_total' => 2,
-            'aggregate_total_type' => 1,
+            'aggregate_graph_type' => $aggregateDefaults['graph_type'] ?? null,
+            'aggregate_total' => $aggregateDefaults['total'] ?? null,
+            'aggregate_total_type' => $aggregateDefaults['total_type'] ?? null,
             'aggregate_total_prefix' => 'Total',
-            'aggregate_order_type' => 1,
+            'aggregate_order_type' => $aggregateDefaults['order_type'] ?? null,
+            'timespan' => is_int($selection['default_timespan'] ?? null) ? $selection['default_timespan'] : null,
+            'align' => self::ALIGN_CENTER,
             'tree_id' => $defaultTree,
             'tree_item_id' => 0,
         ];
@@ -122,6 +129,7 @@ final readonly class GraphActionController
             'templates' => $templates,
             'devices' => $devices,
             'aggregate_templates' => $aggregateTemplates,
+            'aggregate' => $aggregateChoices,
             'reports' => $reports,
             'timespans' => $timespans,
             'alignments' => $alignments,
