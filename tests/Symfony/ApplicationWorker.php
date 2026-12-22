@@ -43,8 +43,11 @@ final class ApplicationWorker
     private string $reports = '';
     private string $scenario = '';
 
-    /** @param string $worker path below the application, such as bin/legacy-graph-editor.php */
-    public function __construct(private readonly string $application, private readonly string $worker) {}
+    /**
+     * @param string $worker path below the application, such as bin/legacy-graph-editor.php
+     * @param list<string> $reduced libraries of which the application holds only some functions: their lines are not those of the original, so they are not measured
+     */
+    public function __construct(private readonly string $application, private readonly string $worker, private readonly array $reduced = []) {}
 
     /** @return list<string> */
     public static function sources(string $worker): array
@@ -170,7 +173,8 @@ final class ApplicationWorker
             [...(self::$childPcovLoaded ? [] : ['-d', 'extension=pcov.so']), '-d', 'pcov.enabled=1', '-d', 'pcov.directory=/',
                 '-d', 'pcov.exclude=~/(include/vendor|tests)/~', '-d', 'auto_prepend_file=' . dirname(__DIR__, 2) . '/' . self::PRODUCER],
             ['KADUPUL_WORKER_COVERAGE_APPLICATION' => $this->application, 'KADUPUL_WORKER_COVERAGE_REPORTS' => $this->reports,
-                'KADUPUL_WORKER_COVERAGE_WORKER' => $this->worker, 'KADUPUL_WORKER_COVERAGE_SCENARIO' => $this->scenario],
+                'KADUPUL_WORKER_COVERAGE_WORKER' => $this->worker, 'KADUPUL_WORKER_COVERAGE_SCENARIO' => $this->scenario,
+                'KADUPUL_WORKER_COVERAGE_REDUCED' => json_encode($this->reduced, JSON_THROW_ON_ERROR)],
         ];
     }
 }

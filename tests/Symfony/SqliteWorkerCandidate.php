@@ -40,6 +40,7 @@ trait SqliteWorkerCandidate
         foreach (['bin/' . $worker, 'bin/worker-io.php', 'lib/data_input_worker.php'] as $file) {
             $filesystem->copy($root . '/' . $file, self::$candidate . '/' . $file);
         }
+        self::$reducedLibraries = array_map(static fn(string $library): string => "lib/$library.php", array_keys($libraries));
         foreach ($libraries as $library => $functions) {
             $filesystem->dumpFile(self::$candidate . "/lib/$library.php", "<?php\n" . self::shipped("lib/$library.php", $functions));
         }

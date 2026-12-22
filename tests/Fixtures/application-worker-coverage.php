@@ -22,9 +22,13 @@ use Kadupul\Tests\ApplicationWorker;
     if (!is_string($application) || !is_string($reports) || !is_dir($reports) || !is_string($worker)) {
         throw new RuntimeException('Missing application worker coverage setup.');
     }
+    $reduced = json_decode((string) getenv('KADUPUL_WORKER_COVERAGE_REDUCED'), true, 2, JSON_THROW_ON_ERROR);
+    if (!is_array($reduced) || in_array($worker, $reduced, true)) {
+        throw new RuntimeException('A worker is measured as a whole.');
+    }
     $copies = $originals = [];
     // A worker refuses a web request before it loads a library.
-    foreach (array_unique([$worker, ...(PHP_SAPI === 'cli' ? ApplicationWorker::LIBRARIES : [])]) as $source) {
+    foreach (array_unique([$worker, ...(PHP_SAPI === 'cli' ? array_diff(ApplicationWorker::LIBRARIES, $reduced) : [])]) as $source) {
         // A copy that has only the workers it needs links to the other folders, or lacks the file.
         $used = realpath($application . '/' . $source);
         if ($used === realpath($root . '/' . $source)) {

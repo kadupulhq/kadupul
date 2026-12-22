@@ -310,10 +310,6 @@ if (defined('GRAPH_INPUT_TEST_COVERAGE')) {
 if (defined('INSTALLER_CSRF_BOOTSTRAP_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/include/csrf.php');
 }
-if (defined('DATA_SOURCE_LIMIT_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/lib/api_data_source.php');
-    $coverageFilter->includeFile($coverageRoot . '/lib/functions.php');
-}
 if (defined('DOMAINS_LOGIN_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/src/IdentityAccess/Infrastructure/Symfony/LoginPageRenderer.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/auth.php');
