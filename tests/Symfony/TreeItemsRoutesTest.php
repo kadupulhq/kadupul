@@ -626,7 +626,7 @@ final class TreeItemsRoutesTest extends TestCase
     public function testACopyAndAChildListAnswerInTheirOwnForms(): void
     {
         $this->answer = 'tbranch:26';
-        $copy = $this->node('copy_node', ['id' => 'tbranch:21', 'parent' => '#', 'position' => '0']);
+        $copy = $this->node('copy_node', ['id' => 'tbranch:22_thost:7', 'parent' => '#', 'position' => '0']);
         self::assertSame(['tbranch:26', 'text/plain; charset=UTF-8'], [$copy->getContent(), $copy->headers->get('Content-Type')]);
 
         $head = $this->kernel->handle(Request::create('/graphing/trees/nodes/get_node?tree_id=2&id=%23', 'HEAD'));
