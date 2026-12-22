@@ -196,6 +196,27 @@ function graphWorkerTreeBranches(PDO $db, int $treeId): array
     return $branches;
 }
 
+// The columns of graph_templates_graph that the graph form shows and saves, in the order it lists them.
+const GRAPH_EDITOR_FIELDS = [
+    'title', 'vertical_label', 'image_format_id', 'height', 'width',
+    'slope_mode', 'auto_scale', 'auto_scale_opts', 'auto_scale_log',
+    'scale_log_units', 'auto_scale_rigid', 'auto_padding', 'base_value',
+    'unit_value', 'unit_exponent_value', 'upper_limit', 'lower_limit',
+    'alt_y_grid', 'right_axis', 'right_axis_label', 'right_axis_format',
+    'right_axis_formatter', 'left_axis_formatter', 'no_gridfit',
+    'unit_length', 'tab_width', 'dynamic_labels', 'force_rules_legend',
+    'legend_position', 'legend_direction',
+];
+
+/** @return array<string, string> what the form offers for a new graph without a template, in the order of GRAPH_EDITOR_FIELDS */
+function graphWorkerNewGraphValues(): array
+{
+    return array_replace(array_fill_keys(GRAPH_EDITOR_FIELDS, ''), [
+        'image_format_id' => '1', 'height' => '120', 'width' => '500', 'slope_mode' => 'on', 'auto_scale' => 'on',
+        'auto_scale_opts' => '2', 'auto_padding' => 'on', 'base_value' => '1000', 'upper_limit' => '100', 'lower_limit' => '0', 'tab_width' => '30',
+    ]);
+}
+
 $status = 'failed';
 $result = [];
 $command = [];
@@ -369,15 +390,7 @@ try {
             ];
         }
 
-        $sites = [];
-        foreach (db_fetch_assoc('SELECT id, name FROM sites ORDER BY name') as $s) {
-            $sites[] = ['id' => (int) $s['id'], 'name' => (string) $s['name']];
-        }
-        $devices = [];
-        $siteClause = $siteId > 0 ? ' AND site_id = ' . $siteId : ($siteId === 0 ? ' AND (site_id = 0 OR site_id IS NULL)' : '');
-        foreach (db_fetch_assoc("SELECT id, CONCAT_WS('', description, ' (', hostname, ')') AS name FROM host WHERE id IN ($allowedDevicesSql)$siteClause ORDER BY description, hostname") as $d) {
-            $devices[] = ['id' => (int) $d['id'], 'name' => (string) $d['name']];
-        }
+        ['sites' => $sites, 'devices' => $devices] = \Kadupul\LegacyWorker\site_and_device_choices($siteId, $allowedDevicesSql);
         $totalTemplates = -1;
         $hostWhere = $hostId === 0 ? 'gl.host_id=0' : ($hostId > 0 && is_device_allowed($hostId) ? 'gl.host_id=' . $hostId : '');
         $templates = [];
@@ -415,17 +428,6 @@ try {
         foreach ($image_types ?? [1 => 'PNG', 3 => 'SVG'] as $fk => $fv) {
             $formats[(int) $fk] = (string) $fv;
         }
-        $allGraphFields = [
-            'title', 'vertical_label', 'image_format_id', 'height', 'width',
-            'slope_mode', 'auto_scale', 'auto_scale_opts', 'auto_scale_log',
-            'scale_log_units', 'auto_scale_rigid', 'auto_padding', 'base_value',
-            'unit_value', 'unit_exponent_value', 'upper_limit', 'lower_limit',
-            'alt_y_grid', 'right_axis', 'right_axis_label', 'right_axis_format',
-            'right_axis_formatter', 'left_axis_formatter', 'no_gridfit',
-            'unit_length', 'tab_width', 'dynamic_labels', 'force_rules_legend',
-            'legend_position', 'legend_direction',
-        ];
-
         if ($id === 0) {
             if (!graphWorkerDeviceIdAllowed($requestedHostId)) {
                 throw new DataInputWorkerDenied('Access denied.');
@@ -437,41 +439,10 @@ try {
             $editableGraph = [];
             $graphValues = [];
             if ($untemplated) {
-                foreach ($allGraphFields as $gf) {
+                foreach (GRAPH_EDITOR_FIELDS as $gf) {
                     $editableGraph[$gf] = true;
                 }
-                $graphValues = [
-                    'title' => '',
-                    'vertical_label' => '',
-                    'image_format_id' => '1',
-                    'height' => '120',
-                    'width' => '500',
-                    'slope_mode' => 'on',
-                    'auto_scale' => 'on',
-                    'auto_scale_opts' => '2',
-                    'auto_scale_log' => '',
-                    'scale_log_units' => '',
-                    'auto_scale_rigid' => '',
-                    'auto_padding' => 'on',
-                    'base_value' => '1000',
-                    'unit_value' => '',
-                    'unit_exponent_value' => '',
-                    'upper_limit' => '100',
-                    'lower_limit' => '0',
-                    'alt_y_grid' => '',
-                    'right_axis' => '',
-                    'right_axis_label' => '',
-                    'right_axis_format' => '',
-                    'right_axis_formatter' => '',
-                    'left_axis_formatter' => '',
-                    'no_gridfit' => '',
-                    'unit_length' => '',
-                    'tab_width' => '30',
-                    'dynamic_labels' => '',
-                    'force_rules_legend' => '',
-                    'legend_position' => '',
-                    'legend_direction' => '',
-                ];
+                $graphValues = graphWorkerNewGraphValues();
             }
 
             $db->commit();
@@ -541,7 +512,7 @@ try {
 
             $editableGraph = [];
             $graphValues = [];
-            foreach ($allGraphFields as $gf) {
+            foreach (GRAPH_EDITOR_FIELDS as $gf) {
                 $editableGraph[$gf] = $templateId === 0 || ($tmplGraphRow['t_' . $gf] ?? '') === 'on';
                 $graphValues[$gf] = (string) ($graphRow[$gf] ?? '');
             }
@@ -799,18 +770,8 @@ try {
                 $status = 'ok';
                 $result = ['id' => 0, 'changed' => false, 'untemplated_step' => true, 'host_id' => $targetHostId];
             } else {
-                $defaults = [
-                    'image_format_id' => '1', 'title' => '', 'height' => '120', 'width' => '500',
-                    'upper_limit' => '100', 'lower_limit' => '0', 'vertical_label' => '',
-                    'slope_mode' => '', 'auto_scale' => '', 'auto_scale_opts' => '2',
-                    'auto_scale_log' => '', 'scale_log_units' => '', 'auto_scale_rigid' => '',
-                    'auto_padding' => '', 'base_value' => '1000', 'unit_value' => '',
-                    'unit_exponent_value' => '', 'alt_y_grid' => '', 'right_axis' => '',
-                    'right_axis_label' => '', 'right_axis_format' => '', 'no_gridfit' => '',
-                    'unit_length' => '', 'tab_width' => '30', 'dynamic_labels' => '',
-                    'force_rules_legend' => '', 'legend_position' => '', 'legend_direction' => '',
-                    'right_axis_formatter' => '', 'left_axis_formatter' => '',
-                ];
+                // An unticked checkbox is not posted, so a save cannot default one to ticked.
+                $defaults = array_replace(graphWorkerNewGraphValues(), ['slope_mode' => '', 'auto_scale' => '', 'auto_padding' => '']);
                 $validated = $validateGraphFields($defaults, $graphFields);
                 $newGraphId = (int) sql_save([
                     'id' => 0,
@@ -855,15 +816,7 @@ try {
             }
 
             $baseFields = [];
-            foreach ([
-                'image_format_id', 'title', 'height', 'width', 'upper_limit', 'lower_limit',
-                'vertical_label', 'slope_mode', 'auto_scale', 'auto_scale_opts',
-                'auto_scale_log', 'scale_log_units', 'auto_scale_rigid', 'auto_padding',
-                'base_value', 'unit_value', 'unit_exponent_value', 'alt_y_grid',
-                'right_axis', 'right_axis_label', 'right_axis_format', 'no_gridfit',
-                'unit_length', 'tab_width', 'dynamic_labels', 'force_rules_legend',
-                'legend_position', 'legend_direction', 'right_axis_formatter', 'left_axis_formatter',
-            ] as $gf) {
+            foreach (GRAPH_EDITOR_FIELDS as $gf) {
                 $baseFields[$gf] = (string) ($graphRow[$gf] ?? '');
             }
             $validated = $validateGraphFields($baseFields, $graphFields);
@@ -1057,20 +1010,11 @@ try {
             'local_graph_template_item_id' => (string) ($existingItem['local_graph_template_item_id'] ?? 0),
             'sequence' => (string) ($existingItem['sequence'] ?? 0),
             'task_item_id' => (string) $taskItemId,
-            'graph_type_id' => (string) ($itemData['graph_type_id'] ?? 4),
-            'color_id' => (string) ($itemData['color_id'] ?? 0),
-            'alpha' => (string) ($itemData['alpha'] ?? 'FF'),
-            'consolidation_function_id' => (string) ($itemData['consolidation_function_id'] ?? 1),
-            'cdef_id' => (string) ($itemData['cdef_id'] ?? 0),
-            'vdef_id' => (string) ($itemData['vdef_id'] ?? 0),
-            'gprint_id' => (string) ($itemData['gprint_id'] ?? 0),
-            'textalign' => (string) ($itemData['textalign'] ?? ''),
-            'text_format' => (string) ($itemData['text_format'] ?? ''),
-            'value' => (string) ($itemData['value'] ?? ''),
-            'line_width' => (string) ($itemData['line_width'] ?? '1.00'),
-            'dashes' => (string) ($itemData['dashes'] ?? ''),
-            'dash_offset' => (string) ($itemData['dash_offset'] ?? ''),
         ];
+        foreach (['graph_type_id' => 4, 'color_id' => 0, 'alpha' => 'FF', 'consolidation_function_id' => 1, 'cdef_id' => 0, 'vdef_id' => 0,
+            'gprint_id' => 0, 'textalign' => '', 'text_format' => '', 'value' => '', 'line_width' => '1.00', 'dashes' => '', 'dash_offset' => ''] as $field => $default) {
+            $_REQUEST[$field] = (string) ($itemData[$field] ?? $default);
+        }
         if (($itemData['shift'] ?? '') === 'on') {
             $_REQUEST['shift'] = 'on';
         }

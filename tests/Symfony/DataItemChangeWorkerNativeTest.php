@@ -17,7 +17,9 @@ use PHPUnit\Framework\TestCase;
 /**
  * Adds and removes an item of a data source and of a data template through the
  * unchanged bin/legacy-data-source-editor.php and
- * bin/legacy-data-template-editor.php. A refused change stores nothing.
+ * bin/legacy-data-template-editor.php: a refused change stores nothing. Also
+ * the site and device choices of the data source and graph lists, and the
+ * defaults of a new graph without a template.
  */
 final class DataItemChangeWorkerNativeTest extends TestCase
 {
@@ -88,5 +90,57 @@ final class DataItemChangeWorkerNativeTest extends TestCase
         [, $answer] = $this->runWorker('bin/legacy-data-template-editor.php', 'KADUPUL_DATA_TEMPLATE_RESULT', 9, 'rrd_add', ['revision' => $revision], 3);
         self::assertSame(['invalid', 'Data Templates in use cannot add Data Source Items.'], [$answer['status'], $answer['result']['message']]);
         self::assertSame($before, $this->db->query('SELECT * FROM data_template_rrd ORDER BY id')->fetchAll(\PDO::FETCH_ASSOC));
+    }
+
+    /** @return iterable<string, array{int, list<string>}> the site asked for and the devices offered */
+    public static function sites(): iterable
+    {
+        yield 'every site' => [-1, ['Elsewhere (b.invalid)', 'Nowhere (c.invalid)']];
+        yield 'one site' => [7, ['Elsewhere (b.invalid)']];
+        yield 'no site' => [0, ['Nowhere (c.invalid)']];
+    }
+
+    /** @param list<string> $devices */
+    #[DataProvider('sites')]
+    public function testBothListsOfferTheSitesAndTheDevicesOfTheChosenSite(int $site, array $devices): void
+    {
+        $this->db->exec("INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, 5);
+            INSERT INTO sites (id, name) VALUES (7, 'Depot'), (8, 'Annex');
+            INSERT INTO host (id, description, hostname, site_id) VALUES (12, 'Elsewhere', 'b.invalid', 7), (13, 'Nowhere', 'c.invalid', 0)");
+
+        foreach (['bin/legacy-data-source-editor.php' => 'KADUPUL_DATA_SOURCE_RESULT', 'bin/legacy-graph-editor.php' => 'KADUPUL_GRAPH_EDITOR_RESULT'] as $worker => $marker) {
+            [$status, $answer] = $this->runWorker($worker, $marker, 9, 'list', ['site_id' => $site]);
+
+            self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
+            // Every site, the install's own among them.
+            self::assertSame($this->db->query('SELECT name FROM sites ORDER BY name')->fetchAll(\PDO::FETCH_COLUMN), array_column($answer['result']['sites'], 'name'));
+            self::assertSame($devices, array_column($answer['result']['devices'], 'name'));
+        }
+    }
+
+    public function testANewUntemplatedGraphStartsFromTheFormsDefaults(): void
+    {
+        $this->db->exec('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, 5)');
+        $run = fn(string $action, array $payload): array => $this->runWorker('bin/legacy-graph-editor.php', 'KADUPUL_GRAPH_EDITOR_RESULT', 9, $action, $payload)[1];
+
+        $found = $run('find', ['host_id' => 0, 'untemplated' => true]);
+        $values = $found['result']['graph_values'];
+        self::assertSame(
+            ['title', 'vertical_label', 'image_format_id', 'height', 'width', 'slope_mode', 'auto_scale', 'auto_scale_opts', 'auto_scale_log', 'scale_log_units',
+                'auto_scale_rigid', 'auto_padding', 'base_value', 'unit_value', 'unit_exponent_value', 'upper_limit', 'lower_limit', 'alt_y_grid', 'right_axis', 'right_axis_label',
+                'right_axis_format', 'right_axis_formatter', 'left_axis_formatter', 'no_gridfit', 'unit_length', 'tab_width', 'dynamic_labels', 'force_rules_legend', 'legend_position', 'legend_direction'],
+            array_keys($values),
+        );
+        self::assertSame(array_keys($values), array_keys($found['result']['editable_graph_fields']));
+        self::assertSame(
+            ['image_format_id' => '1', 'height' => '120', 'width' => '500', 'slope_mode' => 'on', 'auto_scale' => 'on', 'auto_scale_opts' => '2', 'auto_padding' => 'on', 'base_value' => '1000', 'upper_limit' => '100', 'lower_limit' => '0', 'tab_width' => '30'],
+            array_filter($values, static fn(string $value): bool => $value !== ''),
+        );
+
+        // A checkbox left unticked is not posted, so the save stores none as ticked.
+        $saved = $run('save', ['revision' => '', 'settings' => ['host_id' => 0, 'untemplated' => true, 'graph_fields' => ['title' => 'Plain graph']]]);
+        self::assertSame('ok', $saved['status'], json_encode($saved, JSON_THROW_ON_ERROR));
+        $row = $this->db->query('SELECT title, height, width, slope_mode, auto_scale, auto_padding, auto_scale_opts, base_value, upper_limit, tab_width FROM graph_templates_graph WHERE local_graph_id = ' . (int) $saved['result']['id'])->fetch(\PDO::FETCH_ASSOC);
+        self::assertSame(['Plain graph', '120', '500', '', '', '', '2', '1000', '100', '30'], array_map(strval(...), array_values($row)));
     }
 }

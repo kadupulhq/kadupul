@@ -263,3 +263,21 @@ function data_query_columns(mixed $xml, array $directions): array
 
     return $columns;
 }
+
+/**
+ * The sites, and the devices of the chosen site the actor may manage, that the
+ * graph and data source lists filter by.
+ *
+ * @param int $siteId 0 for devices without a site, below 0 for every site
+ * @param string $allowedDevicesSql the ids from get_allowed_management_device_ids_sql()
+ * @return array{sites: list<array{id: int, name: string}>, devices: list<array{id: int, name: string}>}
+ */
+function site_and_device_choices(int $siteId, string $allowedDevicesSql): array
+{
+    $choice = static fn(array $row): array => ['id' => (int) $row['id'], 'name' => (string) $row['name']];
+    $sites = array_map($choice, db_fetch_assoc('SELECT id, name FROM sites ORDER BY name'));
+    $siteClause = $siteId > 0 ? ' AND site_id = ' . $siteId : ($siteId === 0 ? ' AND (site_id = 0 OR site_id IS NULL)' : '');
+    $devices = array_map($choice, db_fetch_assoc("SELECT id, CONCAT_WS('', description, ' (', hostname, ')') AS name FROM host WHERE id IN ($allowedDevicesSql)$siteClause ORDER BY description, hostname"));
+
+    return ['sites' => array_values($sites), 'devices' => array_values($devices)];
+}

@@ -314,15 +314,7 @@ try {
             ];
         }
 
-        $sites = [];
-        foreach (db_fetch_assoc('SELECT id, name FROM sites ORDER BY name') as $s) {
-            $sites[] = ['id' => (int) $s['id'], 'name' => (string) $s['name']];
-        }
-        $devices = [];
-        $siteClause = $siteId > 0 ? ' AND site_id = ' . $siteId : ($siteId === 0 ? ' AND (site_id = 0 OR site_id IS NULL)' : '');
-        foreach (db_fetch_assoc("SELECT id, CONCAT_WS('', description, ' (', hostname, ')') AS name FROM host WHERE id IN ($allowedDevicesSql)$siteClause ORDER BY description, hostname") as $d) {
-            $devices[] = ['id' => (int) $d['id'], 'name' => (string) $d['name']];
-        }
+        ['sites' => $sites, 'devices' => $devices] = \Kadupul\LegacyWorker\site_and_device_choices($siteId, $allowedDevicesSql);
         $templates = [];
         foreach (db_fetch_assoc("SELECT DISTINCT dt.id, dt.name FROM data_template AS dt INNER JOIN data_template_data AS dtd ON dt.id = dtd.data_template_id INNER JOIN data_local AS dl ON dl.id = dtd.local_data_id WHERE dtd.local_data_id > 0 AND (dl.host_id = 0 OR dl.host_id IS NULL OR dl.host_id IN ($allowedDevicesSql)) ORDER BY dt.name") as $t) {
             $templates[] = ['id' => (int) $t['id'], 'name' => (string) $t['name']];
