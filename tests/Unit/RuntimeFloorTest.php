@@ -60,3 +60,15 @@ test('tests load the application\'s packages and only the runner from its own tr
     'coverage' => [SebastianBergmann\CodeCoverage\CodeCoverage::class, '/tests/vendor/phpunit/php-code-coverage/'],
     'Pest' => [Pest\Expectation::class, '/tests/vendor/pestphp/pest/'],
 ]);
+
+test('a child that loads the application first still gets its packages', function (): void {
+    $root = dirname(__DIR__, 2);
+    $code = 'require $argv[1]; require $argv[2]; echo (new ReflectionClass(Symfony\Component\Process\Process::class))->getFileName(), "\n", (new ReflectionClass(PHPUnit\Framework\TestCase::class))->getFileName();';
+    $child = new Symfony\Component\Process\Process([PHP_BINARY, '-r', $code, $root . '/include/vendor/autoload.php', $root . '/tests/vendor/autoload.php']);
+    $child->mustRun();
+
+    expect(explode("\n", $child->getOutput()))->toBe([
+        $root . '/include/vendor/symfony/process/Process.php',
+        $root . '/tests/vendor/phpunit/phpunit/src/Framework/TestCase.php',
+    ]);
+});

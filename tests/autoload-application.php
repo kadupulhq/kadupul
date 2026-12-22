@@ -18,7 +18,11 @@ if (!is_file($application)) {
     // Source checks run without the application's packages installed.
     return;
 }
-require_once $application;
+// The loader registered last is asked first. Register the application's again,
+// because a child process can have loaded it before this tree.
+$loader = require dirname(__DIR__) . '/include/vendor/autoload.php';
+$loader->unregister();
+$loader->register(true);
 spl_autoload_register(static function (string $class) use ($runner): void {
     if (preg_match('/\A(?:PHPUnit|SebastianBergmann|Pest|ParaTest)\\\\/', $class) === 1) {
         $runner->loadClass($class);
