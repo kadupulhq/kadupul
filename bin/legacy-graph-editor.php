@@ -614,7 +614,9 @@ try {
             $debugCommand = null;
             $debugOutput = null;
             if ($debug) {
-                [$debugCommand, $debugOutput] = \Kadupul\LegacyWorker\rrdtool_debug($id, ['graph_start' => -86400, 'graph_end' => '-' . (int) read_config_option('poller_interval')], $command['actor']);
+                $window = ['graph_start' => -86400, 'graph_end' => '-' . (int) read_config_option('poller_interval')];
+                $debugCommand = \Kadupul\LegacyWorker\rrdtool_graph_text($id, $command['actor'], ['print_source' => 1] + $window);
+                $debugOutput = \Kadupul\LegacyWorker\rrdtool_graph_text($id, $command['actor'], ['get_error' => 1] + $window);
             }
 
             $revision = graphWorkerRevision($db, $id, false);

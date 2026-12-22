@@ -9,10 +9,9 @@ declare(strict_types=1);
 
 // Reads that the graph, template and aggregate editor workers share: the field
 // list of the legacy graph configuration definitions ($struct_graph) with the
-// range of each integer column it is stored in, the graph template items an
-// aggregate is built from, and what RRDtool says to a graph. Plain PHP with no
-// autoloader. The name is not legacy-*.php, so the worker runner refuses to
-// start it as a worker.
+// range of each integer column it is stored in, and the graph template items an
+// aggregate is built from. Plain PHP with no autoloader. The name is not
+// legacy-*.php, so the worker runner refuses to start it as a worker.
 
 namespace Kadupul\LegacyWorker;
 
@@ -39,26 +38,6 @@ function choices(array $labels): array
     }
 
     return $choices;
-}
-
-/**
- * RRDtool's command for a graph and what RRDtool says to it, as plain text. The library prints both, the command as
- * markup, and returns only "OK" and the reasons it does not start RRDtool for.
- *
- * @param array<string, int|string> $window the time span of the graph
- * @return array{string, string}
- */
-function rrdtool_debug(int $graphId, array $window, int $actor): array
-{
-    $answer = static function (array $mode) use ($graphId, $window, $actor): string {
-        $none = [];
-        ob_start();
-        $returned = @rrdtool_function_graph($graphId, 1, ['output_flag' => RRDTOOL_OUTPUT_STDERR] + $mode + $window, '', $none, $actor);
-
-        return ob_get_clean() . (is_string($returned) ? $returned : '');
-    };
-
-    return [plain_text(str_replace('</pre>', "\n", $answer(['print_source' => 1]))), trim($answer(['get_error' => true]))];
 }
 
 /**
