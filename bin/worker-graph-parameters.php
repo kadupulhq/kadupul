@@ -105,6 +105,32 @@ function graph_parameter_fields(\PDO $db, array $struct, string $table, array $s
     return $fields;
 }
 
+/**
+ * How a field of graph_parameter_fields() is shown with a stored value.
+ *
+ * @param array<string, mixed> $field
+ * @return array{string, array<int|string, string>} "text", "checkbox" or "choice", and the labels of a choice by value
+ */
+function field_control(array $field, string $value): array
+{
+    if ($field['options'] === null) {
+        return [$field['method'] === 'checkbox' ? 'checkbox' : 'text', []];
+    }
+
+    return ['choice', with_stored_choice(($field['none'] === null ? [] : ['0' => $field['none']]) + array_column($field['options'], 'label', 'value'), $value)];
+}
+
+/**
+ * A stored value that is no longer offered stays selected until the user replaces it.
+ *
+ * @param array<int|string, string> $choices
+ * @return array<int|string, string>
+ */
+function with_stored_choice(array $choices, string $value): array
+{
+    return isset($choices[$value]) ? $choices : [$value => $value === '' ? __('None') : '#' . $value] + $choices;
+}
+
 /** Whether a stored column holds what was posted: the same text, the same number, or an empty value either way. */
 function same_value(mixed $stored, mixed $posted): bool
 {

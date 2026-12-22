@@ -552,14 +552,9 @@ try {
                         foreach (graphWorkerTaskItemChoices($db, $hostId > 0 ? $hostId : -1, -1, (int) $currentVal) as $tc) {
                             $choices[(string) $tc['id']] = $tc['label'];
                         }
+                        $choices = \Kadupul\LegacyWorker\with_stored_choice($choices, $currentVal);
                     } else {
-                        ['method' => $method, 'none' => $none, 'options' => $offered] = $controls[$col];
-                        $kind = $method === 'checkbox' ? 'checkbox' : ($offered === null ? 'text' : 'choice');
-                        $choices = ($none === null ? [] : ['0' => $none]) + array_column($offered ?? [], 'label', 'value');
-                    }
-                    if ($kind === 'choice' && !isset($choices[$currentVal])) {
-                        // A stored value that is no longer offered stays selected until the user replaces it.
-                        $choices = [$currentVal => $currentVal === '' ? __('None') : '#' . $currentVal] + $choices;
+                        [$kind, $choices] = \Kadupul\LegacyWorker\field_control($controls[$col], $currentVal);
                     }
 
                     $inputFields[] = [
