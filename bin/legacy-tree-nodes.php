@@ -175,9 +175,14 @@ function treeNodeWorkerItems(PDO $db, int $treeId): array
         $byParent[$parent][] = $row;
     }
     $items = [];
-    $walk = static function (string $parent, int $depth) use (&$walk, &$items, $byParent): void {
+    $visited = [];
+    $walk = static function (string $parent, int $depth) use (&$walk, &$items, &$visited, $byParent): void {
         foreach ($byParent[$parent] ?? [] as $row) {
             $id = (string) $row['id'];
+            if (isset($visited[$id])) {
+                continue;
+            }
+            $visited[$id] = true;
             $hostId = (int) $row['host_id'];
             $siteId = (int) $row['site_id'];
             $graphId = (int) $row['local_graph_id'];

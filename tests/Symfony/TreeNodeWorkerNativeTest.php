@@ -78,6 +78,10 @@ final class TreeNodeWorkerNativeTest extends TestCase
         ], $this->ok('items', [])['items']);
 
         self::assertSame([], $this->ok('items', [], 1)['items'], 'a tree without items');
+        // No unique key keeps a second row of settings away from a graph.
+        $before = array_column($this->ok('items', [])['items'], 'id');
+        $this->db->exec("INSERT INTO graph_templates_graph (local_graph_id, graph_template_id, title, title_cache) VALUES (21, 1, 'a', 'Alpha again')");
+        self::assertSame($before, array_column($this->ok('items', [])['items'], 'id'), 'each item once');
         $this->db->exec("UPDATE sites SET name = ' ' WHERE id = 3");
         self::assertSame('Site #3', array_column($this->ok('items', [])['items'], 'label', 'id')['15']);
     }
@@ -231,9 +235,12 @@ final class TreeNodeWorkerNativeTest extends TestCase
             'the order of no branch' => ['set_branch_sort', ['node_id' => 'thost:5', 'type' => 'alpha']],
         ] as $case => [$action, $payload]) {
             [, $answer] = $this->worker('perform', ['node_action' => $action] + $payload);
+            self::assertContains($answer['status'], ['ok', 'denied'], $case . ': left alone or refused, not failed');
             self::assertSame('', $answer['result']['body'] ?? '', $case);
             self::assertSame($before, $this->items(), $case);
         }
+        $this->perform('rename_node', ['node_id' => 'tbranch:10', 'text' => 'Changed']);
+        self::assertNotSame($before, $this->items(), 'the same account may change the tree itself');
     }
 
     public function testAFailureStoresNothingAndSaysSo(): void
