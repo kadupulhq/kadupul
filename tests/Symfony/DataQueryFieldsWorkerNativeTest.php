@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 require_once __DIR__ . '/ApplicationWorker.php';
+require_once __DIR__ . '/UnremovableWorkerBuffer.php';
 
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
@@ -22,6 +23,8 @@ use Symfony\Component\Process\Process;
  */
 final class DataQueryFieldsWorkerNativeTest extends TestCase
 {
+    use UnremovableWorkerBuffer;
+
     private static ?\PDO $administrator = null;
     private static string $candidate = '';
     private static string $directory = '';
@@ -126,6 +129,12 @@ final class DataQueryFieldsWorkerNativeTest extends TestCase
             [$status, $answer] = $this->worker($command);
             self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']], $command);
         }
+    }
+
+    public function testOutputThatCannotBeDroppedLeavesNoAnswer(): void
+    {
+        $process = self::withUnremovableBuffer(fn(): Process => (new ApplicationWorker(self::$candidate, 'bin/legacy-data-query-fields.php'))->run('{"snmp_query_id":20}', ['KADUPUL_DATA_QUERY_TEST_SCHEMA' => $this->schema]));
+        self::assertSame([1, '', ''], [$process->getExitCode(), $process->getOutput(), $process->getErrorOutput()]);
     }
 
     /** @return array{int, array<string, mixed>} */
