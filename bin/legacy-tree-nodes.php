@@ -90,20 +90,14 @@ function treeNodeWorkerAvailable(PDO $db, string $kind, string $filter, string $
         if ($siteIds !== []) {
             $sqlWhere .= ($sqlWhere !== '' ? ' AND ' : '') . 'h.site_id IN (' . implode(',', $siteIds) . ')';
         }
-        $hosts = get_allowed_devices($sqlWhere, 'description', $limit);
-        if (is_array($hosts)) {
-            foreach ($hosts as $host) {
-                $id = (int) ($host['id'] ?? 0);
-                if ($id < 1) {
-                    continue;
-                }
-                $description = (string) ($host['description'] ?? '');
-                $hostname = (string) ($host['hostname'] ?? '');
-                $nodeId = 'thost:' . $id;
-                $label = $description . ' (' . $hostname . ')';
-                $html .= "<ul><li id='" . $nodeId . "' data-jstree='{ \"type\" : \"device\"}'>" . html_escape($description) . ' (' . html_escape($hostname) . ")</li></ul>\n";
-                $items[] = ['node_id' => $nodeId, 'id' => $id, 'label' => $label];
-            }
+        foreach (get_allowed_devices($sqlWhere, 'description', $limit) as $host) {
+            $id = (int) $host['id'];
+            $description = (string) $host['description'];
+            $hostname = (string) $host['hostname'];
+            $nodeId = 'thost:' . $id;
+            $label = $description . ' (' . $hostname . ')';
+            $html .= "<ul><li id='" . $nodeId . "' data-jstree='{ \"type\" : \"device\"}'>" . html_escape($description) . ' (' . html_escape($hostname) . ")</li></ul>\n";
+            $items[] = ['node_id' => $nodeId, 'id' => $id, 'label' => $label];
         }
 
         return ['html' => $html, 'items' => $items];
@@ -176,14 +170,9 @@ function treeNodeWorkerItems(PDO $db, int $treeId): array
         $byParent[$parent][] = $row;
     }
     $items = [];
-    $visited = [];
-    $walk = static function (string $parent, int $depth) use (&$walk, &$items, &$visited, $byParent): void {
+    $walk = static function (string $parent, int $depth) use (&$walk, &$items, $byParent): void {
         foreach ($byParent[$parent] ?? [] as $row) {
             $id = (string) $row['id'];
-            if (isset($visited[$id])) {
-                continue;
-            }
-            $visited[$id] = true;
             $hostId = (int) $row['host_id'];
             $siteId = (int) $row['site_id'];
             $graphId = (int) $row['local_graph_id'];

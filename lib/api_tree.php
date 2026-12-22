@@ -1468,8 +1468,6 @@ function get_host_sort_type()
                 }
             }
         }
-    } else {
-        return '';
     }
 }
 
@@ -1547,8 +1545,6 @@ function get_branch_sort_type()
                 }
             }
         }
-    } else {
-        print '';
     }
 }
 
