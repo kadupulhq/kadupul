@@ -7,7 +7,7 @@
 $databaseSource        = file_get_contents(__DIR__ . '/../../lib/database.php');
 $graphViewSource       = file_get_contents(__DIR__ . '/../../graph_view.php');
 $reportsSource         = file_get_contents(__DIR__ . '/../../lib/reports.php');
-$aggregateGraphsSource = file_get_contents(__DIR__ . '/../../lib/aggregate.php');
+$aggregateGraphsSource = file_get_contents(__DIR__ . '/../../bin/legacy-aggregate-graph-editor.php');
 
 test('GHSA-69gg/xrh3/gp82/pf37: db_qstr_rlike caps operand length at 255 bytes', function () use ($databaseSource) {
 	$start = strpos($databaseSource, 'function db_qstr_rlike(');

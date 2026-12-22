@@ -581,6 +581,9 @@ try {
         if ($tab === 'items') {
             $itemFilters = is_array($payload['item_filters'] ?? null) ? $payload['item_filters'] : [];
             $rfilter = is_string($itemFilters['rfilter'] ?? null) ? $itemFilters['rfilter'] : '';
+            if (!\Kadupul\LegacyWorker\is_list_search($rfilter)) {
+                throw new AggregateTemplateRejected('Invalid list filters.');
+            }
             $matching = ($itemFilters['matching'] ?? true) === true;
             $mRows = is_int($itemFilters['rows'] ?? null) && $itemFilters['rows'] >= 1 && $itemFilters['rows'] <= 100 ? $itemFilters['rows'] : 25;
             $mPage = is_int($itemFilters['page'] ?? null) && $itemFilters['page'] >= 1 && $itemFilters['page'] <= 100000 ? $itemFilters['page'] : 1;
@@ -592,7 +595,7 @@ try {
             };
             $mSortDir = ($itemFilters['sort_direction'] ?? 'ASC') === 'DESC' ? 'DESC' : 'ASC';
 
-            $sqlWhere = aggregate_items_filter_sql('', $rfilter, 'gtg.title_cache');
+            $sqlWhere = $rfilter === '' ? '' : 'WHERE gtg.title_cache ' . db_qstr_rlike($rfilter);
             if ($matching) {
                 $sqlWhere .= ($sqlWhere !== '' ? ' AND ' : 'WHERE ') . '(agi.local_graph_id IS NOT NULL)';
             } elseif ($sourceGraphTemplateId > 0) {

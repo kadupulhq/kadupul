@@ -112,6 +112,7 @@ final readonly class AggregateGraphController
         $state = $page->read(
             fn(): AggregateGraphEditorState => AggregateGraphEditorState::fromArray($gateway->find($actor->id, $id, $tab, $itemFilters, $debug)),
             missing: self::NOT_FOUND,
+            rejected: 400,
         );
         if ($state instanceof Response) {
             return $state;
@@ -176,7 +177,7 @@ final readonly class AggregateGraphController
      */
     private static function parseItemFilters(array $query): ?array
     {
-        $rfilter = ListQuery::search($query['rfilter'] ?? '');
+        $rfilter = ListQuery::pattern($query['rfilter'] ?? '');
         $matching = ListQuery::flag($query['matching'] ?? '1');
         $view = ListQuery::view($query, self::ITEM_SORTS, 'title_cache');
 

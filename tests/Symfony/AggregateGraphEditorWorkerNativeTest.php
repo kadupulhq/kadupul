@@ -175,6 +175,39 @@ final class AggregateGraphEditorWorkerNativeTest extends TestCase
         $this->refused('denied', 'find', [], 'a graph the account may not see', 28, ['unauthenticated' => false]);
     }
 
+    public function testTheItemsTabListsTheMembersAndTheGraphsThatCanJoin(): void
+    {
+        $ids = function (array $filters, int $id): array {
+            $found = $this->accepted('find', ['tab' => 'items', 'item_filters' => $filters], $id);
+
+            return [array_column($found['member_rows'], 'id'), $found['member_has_next']];
+        };
+        self::assertSame([
+            ['id' => 21, 'title' => 'Member', 'size' => '120x500', 'included' => true],
+            ['id' => 22, 'title' => 'Other <b>', 'size' => '200x500', 'included' => true],
+        ], $this->accepted('find', ['tab' => 'items'], 27)['member_rows'], 'the account may not see member 24');
+        $candidates = $this->accepted('find', ['tab' => 'items', 'item_filters' => ['matching' => false]], 20)['member_rows'];
+        self::assertSame([23 => false, 21 => true, 22 => false], array_column($candidates, 'included', 'id'));
+        foreach ([
+            'an expression' => [['rfilter' => '^mem.*r$'], 27, [21]],
+            'an escaped apostrophe' => [['rfilter' => "b\\'r"], 27, []],
+            'a pipe, which db_qstr_rlike() drops' => [['rfilter' => 'mem|ber'], 27, [21]],
+            'by id' => [['sort_column' => 'id', 'sort_direction' => 'DESC'], 27, [22, 21]],
+            'by size' => [['sort_column' => 'size', 'matching' => false], 20, [23, 21, 22]],
+            'by membership' => [['sort_column' => 'included', 'sort_direction' => 'DESC', 'matching' => false], 20, [21, 22, 23]],
+            'the second page' => [['rows' => 1, 'page' => 2], 27, [22]],
+        ] as $case => [$filters, $id, $expected]) {
+            self::assertSame([$expected, false], $ids($filters, $id), $case);
+        }
+        self::assertSame([[21], true], $ids(['rows' => 1], 27));
+
+        // validate_is_regex() refused these on the old page, which then emptied the search. The last
+        // one is an expression only until db_qstr_rlike() drops its brace.
+        foreach (['foo (', '*', "x' OR '1'='1", 'a;b', str_repeat('a', 51), 'a*{*'] as $search) {
+            $this->refused('invalid', 'find', ['tab' => 'items', 'item_filters' => ['rfilter' => $search]], $search, 20, ['message' => 'Invalid list filters.', 'parameters' => [], 'field' => null]);
+        }
+    }
+
     public function testThePreviewShowsTheCommandAndWhatRrdtoolSays(): void
     {
         $this->db->exec('UPDATE graph_templates_item SET graph_type_id = 1, task_item_id = 0, text_format = "In & <out>" WHERE id = 25');

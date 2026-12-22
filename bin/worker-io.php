@@ -177,6 +177,16 @@ function editor_session(int $actor): array
 }
 
 /**
+ * Whether a list can search for this regular expression. validate_is_regex()
+ * compiles it under its own match limits. db_qstr_rlike() then drops "|", "{"
+ * and "}", so what is left has to be an expression too.
+ */
+function is_list_search(string $search): bool
+{
+    return \is_usable_regex($search) && \is_usable_regex(str_replace(['|', '{', '}'], '', $search));
+}
+
+/**
  * The answer of the graph, data source and graph creation workers to a command
  * that threw: a refusal is "rejected", and any other failure names its class.
  * A denial keeps $result.
