@@ -455,29 +455,16 @@ $command = [];
 $db = null;
 try {
     $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 262144, 8, InvalidArgumentException::class, 'Invalid command.');
-    if (!is_array($command) || array_diff(array_keys($command), ['actor', 'action', 'id', 'nonce', 'payload']) !== []
-        || !is_int($command['actor'] ?? null) || $command['actor'] < 1
-        || !is_int($command['id'] ?? null) || $command['id'] < 0 || $command['id'] > AggregateGraphEdit::ID_MAX
-        || !is_string($command['nonce'] ?? null) || preg_match('/\A[a-f0-9]{32}\z/', $command['nonce']) !== 1
-        || !in_array($command['action'] ?? null, ['list', 'find', 'save', 'select', 'apply'], true)
-        || !is_array($command['payload'] ?? null)) {
+    if (!\Kadupul\LegacyWorker\is_command_envelope($command, ['list', 'find', 'save', 'select', 'apply'], AggregateGraphEdit::ID_MAX)) {
         throw new InvalidArgumentException('Invalid command.');
     }
-    $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
-    $writes = in_array($command['action'], ['save', 'apply'], true);
-    if (!$db instanceof PDO || ($writes && (int) ($config['poller_id'] ?? 0) !== 1)) {
-        throw new RuntimeException('Primary database required.');
-    }
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-    if (!$db->beginTransaction()) {
-        throw new RuntimeException('Transaction unavailable.');
-    }
+    $db = \Kadupul\LegacyWorker\database_connection(in_array($command['action'], ['save', 'apply'], true));
+    \Kadupul\LegacyWorker\begin_repeatable_read($db);
 
     $actor = $command['actor'];
     $id = $command['id'];
     $payload = $command['payload'];
-    $_SESSION = ['sess_user_id' => $actor, 'sess_error_fields' => [], 'sess_field_values' => [], 'sess_messages' => []];
+    $_SESSION = \Kadupul\LegacyWorker\editor_session($actor);
     dataInputWorkerAuthorize($db, $actor, [8, 5]);
 
     if ($command['action'] === 'list') {
@@ -918,38 +905,16 @@ try {
 } catch (DataInputWorkerDenied) {
     $status = 'denied';
     $result = ['unauthenticated' => false];
-} catch (AggregateTemplateConflict) {
-    $status = 'conflict';
-} catch (AggregateTemplateNotFound $error) {
-    $status = 'not_found';
-    $result = ['message' => $error->getMessage()];
-} catch (AggregateTemplateRejected $error) {
-    $status = 'invalid';
-    $result = ['message' => $error->getMessage(), 'parameters' => $error->parameters, 'field' => $error->field];
 } catch (AggregateTemplateRegenerationFailed) {
     $status = 'regeneration_failed';
-} catch (InvalidArgumentException|JsonException) {
-    $status = 'invalid';
-    $result = ['message' => 'Invalid command.', 'parameters' => [], 'field' => null];
 } catch (Throwable $error) {
-    $status = 'failed';
-    cacti_log('Aggregate graph operation failed (' . $error::class . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'AGGREGATE');
+    [$status, $result] = \Kadupul\LegacyWorker\form_failure($error, $result, AggregateTemplateNotFound::class, AggregateTemplateRejected::class, AggregateTemplateConflict::class, 'Aggregate graph operation', 'AGGREGATE');
 } finally {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
+    \Kadupul\LegacyWorker\roll_back($db);
 }
 if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
     $status = 'failed';
     $result = [];
 }
-$envelope = is_array($command) ? $command : [];
-echo AGGREGATE_GRAPH_MARKER . '=' . json_encode([
-    'actor' => $envelope['actor'] ?? 0,
-    'action' => $envelope['action'] ?? '',
-    'request_id' => $envelope['id'] ?? 0,
-    'nonce' => $envelope['nonce'] ?? '',
-    'status' => $status,
-    'result' => $result,
-], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+echo \Kadupul\LegacyWorker\command_result(AGGREGATE_GRAPH_MARKER, $command, $status, $result);
 exit($status === 'ok' ? 0 : 1);

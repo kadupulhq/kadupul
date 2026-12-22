@@ -148,29 +148,16 @@ $db = null;
 try {
     $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 65536, 8, InvalidArgumentException::class, 'Invalid command.');
     $actions = ['list', 'find', 'save', 'rrd_add', 'rrd_remove', 'toggle', 'select', 'apply'];
-    if (!is_array($command)
-        || array_diff(array_keys($command), ['actor', 'action', 'id', 'nonce', 'payload']) !== []
-        || !is_int($command['actor'] ?? null) || $command['actor'] < 1
-        || !is_int($command['id'] ?? null) || $command['id'] < 0 || $command['id'] > DataSourceEdit::ID_MAX
-        || !is_string($command['nonce'] ?? null) || preg_match('/\A[a-f0-9]{32}\z/', $command['nonce']) !== 1
-        || !in_array($command['action'] ?? null, $actions, true)
-        || !is_array($command['payload'] ?? null)) {
+    if (!\Kadupul\LegacyWorker\is_command_envelope($command, $actions, DataSourceEdit::ID_MAX)) {
         throw new InvalidArgumentException('Invalid command.');
     }
 
-    $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
-    if (!$db instanceof PDO || (int) ($config['poller_id'] ?? 0) !== 1) {
-        throw new RuntimeException('Primary database required.');
-    }
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-    if (!$db->beginTransaction()) {
-        throw new RuntimeException('Transaction unavailable.');
-    }
+    $db = \Kadupul\LegacyWorker\database_connection();
+    \Kadupul\LegacyWorker\begin_repeatable_read($db);
     dataInputWorkerAuthorize($db, $command['actor'], [8, 3]);
     $payload = $command['payload'];
     $id = $command['id'];
-    $_SESSION = ['sess_user_id' => $command['actor'], 'sess_error_fields' => [], 'sess_field_values' => [], 'sess_messages' => []];
+    $_SESSION = \Kadupul\LegacyWorker\editor_session($command['actor']);
 
     if ($command['action'] === 'list') {
         $siteId = (int) ($payload['site_id'] ?? -1);
@@ -1126,54 +1113,14 @@ try {
             $result = ['applied' => count($ids)];
         }
     }
-} catch (DataInputWorkerDenied) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'denied';
-} catch (DataSourceNotFound $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'not_found';
-    $result = ['message' => $error->getMessage()];
-} catch (DataSourceConflict $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'conflict';
-    $result = ['message' => $error->getMessage()];
-} catch (DataSourceRejected $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'rejected';
-    $result = ['message' => $error->getMessage(), 'field' => $error->field, 'parameters' => $error->parameters];
-} catch (InvalidArgumentException|JsonException) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'rejected';
-    $result = ['message' => 'Invalid command.', 'field' => null, 'parameters' => []];
 } catch (Throwable $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
-    $status = 'failed';
-    $result = ['error' => $error::class];
+    \Kadupul\LegacyWorker\roll_back($db);
+    [$status, $result] = \Kadupul\LegacyWorker\editor_failure($error, $result, DataSourceNotFound::class, DataSourceRejected::class, DataSourceConflict::class);
 }
 
 if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
     $status = 'failed';
     $result = [];
 }
-$envelope = is_array($command) ? $command : [];
-echo DATA_SOURCE_MARKER . '=' . json_encode([
-    'actor' => $envelope['actor'] ?? 0,
-    'action' => $envelope['action'] ?? '',
-    'request_id' => $envelope['id'] ?? 0,
-    'nonce' => $envelope['nonce'] ?? '',
-    'status' => $status,
-    'result' => $result,
-], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+echo \Kadupul\LegacyWorker\command_result(DATA_SOURCE_MARKER, $command, $status, $result);
 exit($status === 'ok' ? 0 : 1);

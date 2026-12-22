@@ -204,24 +204,13 @@ $command = [];
 $db = null;
 try {
     $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 262144, 8, InvalidArgumentException::class, 'Invalid command.');
-    if (!is_array($command) || array_diff(array_keys($command), ['actor', 'action', 'id', 'nonce', 'payload']) !== []
-        || !is_int($command['actor'] ?? null) || $command['actor'] < 1
-        || !is_int($command['id'] ?? null) || $command['id'] < 0 || $command['id'] > AggregateTemplateEdit::ID_MAX
-        || !is_string($command['nonce'] ?? null) || preg_match('/\A[a-f0-9]{32}\z/', $command['nonce']) !== 1
-        || !in_array($command['action'] ?? null, ['find', 'save', 'select', 'delete'], true) || !is_array($command['payload'] ?? null)
+    if (!\Kadupul\LegacyWorker\is_command_envelope($command, ['find', 'save', 'select', 'delete'], AggregateTemplateEdit::ID_MAX)
         // A selection has no single template id; the nonce binds the answer to this call.
         || ($command['id'] !== 0 && in_array($command['action'], ['select', 'delete'], true))) {
         throw new InvalidArgumentException('Invalid command.');
     }
-    $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
-    if (!$db instanceof PDO || (int) ($config['poller_id'] ?? 0) !== 1) {
-        throw new RuntimeException('Primary database required.');
-    }
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-    if (!$db->beginTransaction()) {
-        throw new RuntimeException('Transaction unavailable.');
-    }
+    $db = \Kadupul\LegacyWorker\database_connection();
+    \Kadupul\LegacyWorker\begin_repeatable_read($db);
     // The grant is read with shared locks inside the transaction that writes.
     dataInputWorkerAuthorize($db, $command['actor'], [8, 5]);
     $payload = $command['payload'];
@@ -480,32 +469,15 @@ try {
         }
         $status = 'ok';
     }
-} catch (DataInputWorkerDenied) {
-    $status = 'denied';
-} catch (AggregateTemplateConflict) {
-    $status = 'conflict';
-} catch (AggregateTemplateNotFound $error) {
-    $status = 'not_found';
-    $result = ['message' => $error->getMessage()];
-} catch (AggregateTemplateRejected $error) {
-    $status = 'invalid';
-    $result = ['message' => $error->getMessage(), 'parameters' => $error->parameters, 'field' => $error->field];
 } catch (AggregateTemplateRegenerationFailed) {
     $status = 'regeneration_failed';
-} catch (InvalidArgumentException|JsonException) {
-    $status = 'invalid';
-    $result = ['message' => 'Invalid command.', 'parameters' => [], 'field' => null];
 } catch (Throwable $error) {
-    $status = 'failed';
-    cacti_log('Aggregate template operation failed (' . get_class($error) . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'AGGREGATE');
+    [$status, $result] = \Kadupul\LegacyWorker\form_failure($error, $result, AggregateTemplateNotFound::class, AggregateTemplateRejected::class, AggregateTemplateConflict::class, 'Aggregate template operation', 'AGGREGATE');
 } finally {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
+    \Kadupul\LegacyWorker\roll_back($db);
 }
 while (ob_get_level() > 0) {
     ob_end_clean();
 }
-echo AGGREGATE_TEMPLATE_MARKER . '=' . json_encode(['actor' => $command['actor'] ?? 0, 'action' => $command['action'] ?? '', 'request_id' => $command['id'] ?? 0,
-    'nonce' => $command['nonce'] ?? '', 'status' => $status, 'result' => $result], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+echo \Kadupul\LegacyWorker\command_result(AGGREGATE_TEMPLATE_MARKER, $command, $status, $result);
 exit($status === 'ok' ? 0 : 1);

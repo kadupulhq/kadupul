@@ -24,19 +24,13 @@ require_once __DIR__ . '/worker-io.php';
 $status = 'failed';
 $result = [];
 try {
-    $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 200, 2);
-    if (!is_array($command) || array_keys($command) !== ['snmp_query_id'] || !is_int($command['snmp_query_id']) || $command['snmp_query_id'] < 1) {
-        throw new RuntimeException('Invalid command');
-    }
-    $xml = get_data_query_array($command['snmp_query_id']);
+    $query = \Kadupul\LegacyWorker\read_data_query_id();
     $fields = [];
-    foreach (is_array($xml['fields'] ?? null) ? $xml['fields'] : [] as $name => $field) {
-        // Graph creation rules can match only input and bidirectional fields.
-        if (is_array($field) && in_array($field['direction'] ?? null, ['input', 'input-output'], true)) {
-            $fields[(string) $name] = (string) $name . ' - ' . (is_scalar($field['name'] ?? null) ? (string) $field['name'] : '');
-        }
+    // Graph creation rules can match only input and bidirectional fields.
+    foreach (\Kadupul\LegacyWorker\data_query_columns(get_data_query_array($query), ['input', 'input-output']) as $name => $label) {
+        $fields[$name] = $name . ' - ' . $label;
     }
-    $result = ['query_id' => $command['snmp_query_id'], 'fields' => $fields];
+    $result = ['query_id' => $query, 'fields' => $fields];
     $status = 'ok';
 } catch (Throwable $error) {
     cacti_log('ERROR: Data query fields worker failed: ' . get_class($error), false, 'WEBLOG');
