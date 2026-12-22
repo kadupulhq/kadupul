@@ -497,6 +497,23 @@ final class UserAdminWorkerNativeTest extends TestCase
         self::assertSame(['rejected', 'username'], [$answer['status'], $answer['field']]);
     }
 
+    /** A save of something else must not end the lock, which too many failed logins may have set. */
+    public function testTheLockOfThePrimaryAdministratorStaysUntilItIsCleared(): void
+    {
+        $lock = fn(int $id): array => [$this->record($id)['locked'], $this->record($id)['failed_attempts']];
+        $this->db->exec("UPDATE user_auth SET locked = 'on', failed_attempts = 5 WHERE id = 1");
+        self::assertSame('ok', $this->save(1, ['full_name' => 'Renamed', 'locked' => true])['status']);
+        self::assertSame(['on', '5'], $lock(1));
+        self::assertSame('ok', $this->save(1, ['locked' => false])['status']);
+        self::assertSame(['', '0'], $lock(1));
+
+        // Nobody sets one for it, or for the own account.
+        foreach ([1, 7] as $id) {
+            self::assertSame('ok', $this->save($id, ['locked' => true])['status']);
+            self::assertSame(['', '0'], $lock($id));
+        }
+    }
+
     /** The fonts of a user or group stay editable; the old form drew them with the font method. */
     public function testFontNamesAreOffered(): void
     {
