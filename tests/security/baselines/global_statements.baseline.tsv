@@ -47,7 +47,7 @@ lib/aggregate.php	8	9
 lib/api_aggregate.php	9	19
 lib/api_automation.php	31	54
 lib/api_automation_tools.php	2	4
-lib/api_data_source.php	2	3
+lib/api_data_source.php	1	2
 lib/api_device.php	21	28
 lib/api_graph.php	2	3
 lib/api_poller.php	1	1
