@@ -280,6 +280,25 @@ final class EditorWorkerStatusTest extends TestCase
         }
     }
 
+    /**
+     * These three once retried such a buffer for ever; the process timeout
+     * turns that into an error.
+     */
+    public function testABufferThatCannotBeRemovedEndsTheWorkerWithoutSuccess(): void
+    {
+        $unremovable = '$none = set_error_handler(static fn(): bool => true, E_NOTICE); ob_start(null, 0, PHP_OUTPUT_HANDLER_STDFLAGS & ~PHP_OUTPUT_HANDLER_REMOVABLE);';
+        file_put_contents($this->directory . '/include/cli_check.php', $unremovable, FILE_APPEND);
+
+        foreach (['aggregate-template-editor' => 'AGGREGATE_TEMPLATE', 'device-template-editor' => 'DEVICE_TEMPLATE'] as $worker => $marker) {
+            $run = $this->worker($worker, '[]', null);
+
+            self::assertSame('bootstrap outputKADUPUL_' . $marker . '_RESULT={"actor":0,"action":"","request_id":0,"nonce":"","status":"failed","result":[]}' . "\n", $run['stdout']);
+            self::assertSame(1, $run['exit']);
+        }
+        $run = $this->worker('data-query-fields', '{"snmp_query_id":4}', null);
+        self::assertSame(['bootstrap output', 1], [$run['stdout'], $run['exit']]);
+    }
+
     /** @param array<string, mixed> $change */
     private function command(string $action, array $change = []): string
     {

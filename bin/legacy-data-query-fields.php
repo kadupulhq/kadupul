@@ -32,8 +32,8 @@ try {
 } catch (Throwable $error) {
     cacti_log('ERROR: Data query fields worker failed: ' . get_class($error), false, 'WEBLOG');
 }
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    exit(1);
 }
 echo 'KADUPUL_DATA_QUERY_FIELDS_RESULT=' . json_encode(['status' => $status, 'result' => $result], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE | JSON_FORCE_OBJECT) . PHP_EOL;
 exit($status === 'ok' ? 0 : 1);

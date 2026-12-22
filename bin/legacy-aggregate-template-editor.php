@@ -476,8 +476,9 @@ try {
 } finally {
     \Kadupul\LegacyWorker\roll_back($db);
 }
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $status = 'failed';
+    $result = [];
 }
 echo \Kadupul\LegacyWorker\command_result(AGGREGATE_TEMPLATE_MARKER, $command, $status, $result);
 exit($status === 'ok' ? 0 : 1);
