@@ -90,8 +90,8 @@ final class MigratedWorkersFramingTest extends TestCase
         ] as $folder) {
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
-        foreach (['worker-io.php', 'worker-identity.php', 'worker-main-database.php'] as $shared) {
-            self::assertTrue(copy($this->root . '/bin/' . $shared, $this->directory . '/bin/' . $shared));
+        foreach (glob($this->root . '/bin/worker-*.php') ?: [] as $shared) {
+            self::assertTrue(copy($shared, $this->directory . '/bin/' . basename($shared)));
         }
         self::assertNotFalse(file_put_contents(
             $this->directory . '/src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php',
