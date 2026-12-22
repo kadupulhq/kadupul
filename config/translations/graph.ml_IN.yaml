@@ -292,3 +292,6 @@ Align: Align
 'Enter a valid positive integer.': 'Enter a valid positive integer.'
 'Enter a valid integer.': 'Enter a valid integer.'
 'Enter single-line text.': 'Enter single-line text.'
+"List pages": "ലിസ്റ്റ് പേജുകൾ"
+"Page %page%": "പേജ് %page%"
+"Leave blank to keep the stored value.": "സംഭരിച്ച മൂല്യം നിലനിർത്താൻ ശൂന്യമായി വിടുക."

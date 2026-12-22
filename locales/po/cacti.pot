@@ -290,34 +290,6 @@ msgstr ""
 msgid "Added manually through device automation interface."
 msgstr ""
 
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
 msgstr ""
@@ -892,6 +864,10 @@ msgstr ""
 
 #: graph_xport.php include/global_form.php lib/html.php
 msgid "Title"
+msgstr ""
+
+#: graph_xport.php
+msgid "Vertical Label"
 msgstr ""
 
 #: graph_xport.php
@@ -7764,6 +7740,10 @@ msgstr ""
 
 #: lib/api_automation.php
 msgid "Device Description"
+msgstr ""
+
+#: lib/api_automation.php
+msgid "Graph Title"
 msgstr ""
 
 #: lib/api_automation.php

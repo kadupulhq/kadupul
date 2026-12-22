@@ -314,29 +314,9 @@ msgstr "Ti fi kún ní ọwọ́ nípasẹ̀ ojú-ọ̀nà ìṣiṣẹ́ alád�
 msgid "All"
 msgstr "Gbogbo"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Orúkọ Orísun Dátà"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Olúborí Àdàkọ Àtẹ àwòrán"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Àkọlé Àtẹ àwòrán"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Àwọn Àtẹ àwòrán Tuntun fún Irú Olùgbàlejò Kò Sí"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Àwọn Àtẹ àwòrán Tuntun fún [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Àmì Inaro"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1242,6 +1214,10 @@ msgstr "Àkọlé"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Àpapọ̀ Àwọn Ìlà"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Àmì Inaro"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8098,6 +8074,10 @@ msgstr "Òfin Ìbámu Àtẹ àwòrán"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Orúkọ Àdàkọ Àtẹ àwòrán"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Àkọlé Àtẹ àwòrán"
 
 #: lib/api_automation.php
 msgid "ID"

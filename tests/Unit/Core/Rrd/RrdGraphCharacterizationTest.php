@@ -308,11 +308,7 @@ test('graph options match their golden for each scale and axis setting', functio
         'no legend and export' => array(array(), array('graph_nolegend' => true, 'graph_height' => '150', 'graph_width' => '300', 'export' => true, 'export_filename' => 'x.svg')),
         'non-numeric exponent' => array(array('unit_exponent_value' => '3x'), $window),
     );
-    // Exercise the form-to-renderer contract with the real RRDtool quoting path.
-    foreach (array('lib/graphs.php') as $form) {
-        $source = file_get_contents(dirname(__DIR__, 4) . '/' . $form);
-        expect($source)->toContain("'unit_exponent_value', '^-?[0-9]+$', true, 3");
-    }
+    // The graph editor stores whole exponents only; GraphEditorDeviceWorkerNativeTest covers what it refuses.
     foreach (range(-18, 18) as $exponent) {
         $cases['form exponent ' . $exponent] = array(array('unit_exponent_value' => (string) $exponent), $window);
     }

@@ -314,29 +314,9 @@ msgstr "Pridėta rankiniu būdu per įrenginių automatizavimo sąsają."
 msgid "All"
 msgstr "Visi"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Duomenų šaltinio pavadinimas"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Pagrįsta grafiko šablonu"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Grafiko pavadinimas"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Nauji grafikai ne kompiuterio tipui"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Nauji grafikai įrenginiui [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Vertikali etiketė"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1250,6 +1222,10 @@ msgstr "Pavadinimas"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Iš viso eilučių"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Vertikali etiketė"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8106,6 +8082,10 @@ msgstr "Grafiko atitikties taisyklė"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Grafiko šablono pavadinimas"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Grafiko pavadinimas"
 
 #: lib/api_automation.php
 msgid "ID"

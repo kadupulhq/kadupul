@@ -292,3 +292,6 @@ Align: Align
 'Enter a valid positive integer.': 'Enter a valid positive integer.'
 'Enter a valid integer.': 'Enter a valid integer.'
 'Enter single-line text.': 'Enter single-line text.'
+"List pages": "一覧ページ"
+"Page %page%": "ページ %page%"
+"Leave blank to keep the stored value.": "保存されている値を維持するには空欄のままにしてください。"

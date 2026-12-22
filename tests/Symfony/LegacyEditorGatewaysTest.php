@@ -247,6 +247,23 @@ final class LegacyEditorGatewaysTest extends TestCase
         self::assertSame([], $this->audited);
     }
 
+    public function testTheValuesNewGraphsAsksForKeepTheirKindAndChoices(): void
+    {
+        $this->answer('ok', ['created' => 0, 'prompts' => [
+            ['key' => 'gi_0_4_8_color_id', 'label' => 'Color', 'kind' => 'choice', 'value' => 9, 'choices' => ['0' => 'None', '9' => 'Red', '10' => ['no label']], 'max_length' => null],
+            ['key' => 'g_0_4_title', 'label' => 'Title', 'kind' => 'unknown', 'value' => 'Memory', 'choices' => 'none', 'max_length' => 255],
+            ['key' => 'g_0_4_auto_scale', 'label' => 'Auto Scale', 'kind' => 'checkbox', 'value' => ['on']],
+            ['key' => 'c_0_4_3_9', 'label' => 'Community', 'kind' => 'credential', 'value' => 'never shown', 'choices' => [], 'max_length' => null, 'stored' => true],
+            ['label' => 'Without a key'],
+        ]]);
+        self::assertSame(['created' => 0, 'prompts' => [
+            ['key' => 'gi_0_4_8_color_id', 'label' => 'Color', 'kind' => 'choice', 'value' => '9', 'choices' => [0 => 'None', 9 => 'Red'], 'max_length' => null, 'stored' => false],
+            ['key' => 'g_0_4_title', 'label' => 'Title', 'kind' => 'text', 'value' => 'Memory', 'choices' => [], 'max_length' => 255, 'stored' => false],
+            ['key' => 'g_0_4_auto_scale', 'label' => 'Auto Scale', 'kind' => 'checkbox', 'value' => '', 'choices' => [], 'max_length' => null, 'stored' => false],
+            ['key' => 'c_0_4_3_9', 'label' => 'Community', 'kind' => 'credential', 'value' => '', 'choices' => [], 'max_length' => null, 'stored' => true],
+        ]], $this->gateway(LegacyGraphCreationGateway::class)->create(1, 7, [4], []));
+    }
+
     /** @return iterable<string, array{class-string, string}> */
     public static function bulkActions(): iterable
     {
@@ -408,7 +425,15 @@ final class LegacyEditorGatewaysTest extends TestCase
         yield 'aggregate selection' => [$aggregate, 'select', [1, 'associate', [7], 9], 'select', 9, ['operation' => 'associate', 'ids' => [7]], ['records' => []]];
         $graph = LegacyGraphEditorGateway::class;
         yield 'graph list' => [$graph, 'list', [1, $filters], 'list', 0, $filters, $page];
+        yield 'graph' => [$graph, 'find', [1, 7, 3, true, false, true], 'find', 7, ['host_id' => 3, 'untemplated' => true, 'locked' => false, 'debug' => true], ['id' => 7]];
+        yield 'graph whose lock the user did not choose' => [$graph, 'find', [1, 7], 'find', 7, ['host_id' => 0, 'untemplated' => false, 'locked' => null, 'debug' => false], ['id' => 7]];
         yield 'graph item' => [$graph, 'findItem', [1, 7, 3, 4, 5], 'find_item', 7, ['item_id' => 3, 'host_filter' => 4, 'data_template_filter' => 5], ['item_id' => 3]];
+        $question = ['host_filter' => 3, 'data_template_filter' => 8, 'current_task_item_id' => 41];
+        yield 'data sources of a graph item' => [$graph, 'itemDataSources', [1, 3, 8, 41], 'item_data_sources', 0, $question,
+            ['options' => [['id' => 0, 'label' => 'None'], ['id' => '40', 'label' => 'Id as text'], ['id' => 42], 'no option', ['id' => 41, 'label' => 'Traffic', 'extra' => 'dropped']]],
+            [['id' => 0, 'label' => 'None'], ['id' => 41, 'label' => 'Traffic']]];
+        yield 'data sources that are no list' => [$graph, 'itemDataSources', [1, 3, 8, 41], 'item_data_sources', 0, $question, ['options' => 'None'], []];
+        yield 'graph selection' => [$graph, 'select', [1, 'place-on-tree', [7, 8], 81], 'select', 0, ['operation' => 'place-on-tree', 'ids' => [7, 8], 'tree_id' => 81], ['items' => []]];
         $creation = LegacyGraphCreationGateway::class;
         yield 'creation catalog of a device' => [$creation, 'catalog', [1, 7, 2, 'x', 10, [3 => 2]], 'catalog', 7, ['host_explicit' => true, 'graph_type' => 2, 'filter' => 'x', 'rows' => 10, 'query_pages' => [3 => 2]], ['host_id' => 7]];
         yield 'creation catalog without one' => [$creation, 'catalog', [1, null, null, '', 10], 'catalog', 0, ['host_explicit' => false, 'graph_type' => null, 'filter' => '', 'rows' => 10, 'query_pages' => []], ['host_id' => 0]];

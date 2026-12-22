@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 require_once __DIR__ . '/NativeWorkerCandidate.php';
+require_once __DIR__ . '/UnremovableWorkerBuffer.php';
 
 use Kadupul\Graphing\Domain\GraphParameterField;
 use Kadupul\Graphing\Domain\GraphTemplateEdit;
@@ -29,6 +30,8 @@ use Symfony\Component\Yaml\Yaml;
 final class GraphTemplateEditorWorkerNativeTest extends TestCase
 {
     use NativeWorkerCandidate;
+    use UnremovableWorkerBuffer;
+
     private const array TABLES = [
         'graph_templates' => 'id', 'graph_templates_graph' => 'id', 'graph_templates_item' => 'id', 'graph_local' => 'id', 'graph_template_input' => 'id',
         'graph_template_input_defs' => 'graph_template_input_id, graph_template_item_id', 'snmp_query_graph' => 'id',
@@ -662,6 +665,24 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame(['0.00', '4'], [$this->row($this->state(), 'graph_templates_item', (string) $second)['line_width'], $this->row($this->state(), 'graph_templates_item', (string) $second)['sequence']]);
         // Nothing of another template or graph is touched.
         self::assertSame($this->row($this->seeded, 'graph_templates_item', '31'), $this->row($this->state(), 'graph_templates_item', '31'));
+    }
+
+    public function testALineIsAsWideAsItsTypeSaysWhateverWidthIsPosted(): void
+    {
+        $widths = [];
+        foreach ([4, 5, 6, 7, 20] as $type) {
+            [$status, $answer] = $this->saveItem(5, ['graph_type_id' => $type, 'line_width' => '4.50']);
+            self::assertSame(0, $status, json_encode($answer, JSON_THROW_ON_ERROR));
+            // The item of the template, and its copies on both graphs.
+            $widths[$type] = array_map(fn(string $item): string => $this->row($this->state(), 'graph_templates_item', $item)['line_width'], ['5', '11', '21']);
+        }
+        self::assertSame(array_map(static fn(string $width): array => [$width, $width, $width], [4 => '1.00', 5 => '2.00', 6 => '3.00', 7 => '0.00', 20 => '4.50']), $widths);
+    }
+
+    public function testAnAnswerThatCannotBeSeparatedFromOtherOutputIsNoSuccess(): void
+    {
+        [$status, $answer] = self::withUnremovableBuffer(fn(): array => $this->worker(9, 'find', [], '1', 1));
+        self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']]);
     }
 
     public function testALegendIsSavedAsOneItemForEachOfItsLines(): void

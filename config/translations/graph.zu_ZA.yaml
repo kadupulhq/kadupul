@@ -292,3 +292,6 @@ Align: Align
 'Enter a valid positive integer.': 'Enter a valid positive integer.'
 'Enter a valid integer.': 'Enter a valid integer.'
 'Enter single-line text.': 'Enter single-line text.'
+"List pages": "Amakhasi ohlu"
+"Page %page%": "Ikhasi %page%"
+"Leave blank to keep the stored value.": "Kushiye kungenalutho ukuze ugcine inani eligciniwe."

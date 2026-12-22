@@ -124,21 +124,23 @@ final class GraphTreePlacementWorkerNativeTest extends TestCase
 
     public function testATreeRuleThatFailsDoesNotStopTheNextOne(): void
     {
-        // Rules 1 to 3 add a branch below one that is gone, the item there, and the item to a device. Rule 4 is complete, for graphs and for devices.
+        // Rules 1 to 3 add a branch below one that is gone, the item there, and the item to a device. Rules 4 and 5 have a header without a title. Rule 6 is complete, for graphs and for devices.
         $this->db->exec("DELETE FROM automation_tree_rules;
             DELETE FROM automation_tree_rule_items;
             DELETE FROM automation_match_rule_items");
         foreach ([2 => 0, 3 => 10] as $type => $rule) {
             $this->db->exec("INSERT INTO automation_tree_rules (id, name, tree_id, tree_item_id, leaf_type, host_grouping_type, enabled) VALUES
                     ($rule + 1, 'Lost branch', 3, 99, $type, 1, 'on'), ($rule + 2, 'Lost place', 3, 98, $type, 1, 'on'), ($rule + 3, 'Device', 3, 12, $type, 1, 'on'),
-                    ($rule + 4, 'Whole', 3, 10, $type, 1, 'on'), ($rule + 5, 'Off', 4, 0, $type, 1, '');
-                INSERT INTO automation_tree_rule_items (rule_id, sequence, field, sort_type, search_pattern) VALUES ($rule + 1, 1, '0', 1, 'Never'), ($rule + 4, 1, '0', 1, 'Rule $type');
+                    ($rule + 4, 'Empty', 3, 10, $type, 1, 'on'), ($rule + 5, 'Blank', 3, 10, $type, 1, 'on'), ($rule + 6, 'Whole', 3, 10, $type, 1, 'on'), ($rule + 7, 'Off', 4, 0, $type, 1, '');
+                INSERT INTO automation_tree_rule_items (rule_id, sequence, field, sort_type, search_pattern) VALUES ($rule + 1, 1, '0', 1, 'Never'), ($rule + 4, 1, '0', 1, ''), ($rule + 5, 1, '0', 1, '  '), ($rule + 6, 1, '0', 1, 'Rule $type');
                 INSERT INTO automation_match_rule_items (rule_id, rule_type, sequence, operation, field, operator, pattern)
                     SELECT id, 3, 1, 0, 'h.description', 1, 'Core' FROM automation_tree_rules WHERE leaf_type = $type");
         }
 
-        self::assertSame([0, 'ok'], array_slice($this->apply('graph', 'apply-automation', $this->offered('graph', [101])[2], []), 0, 2));
-        // The graph is in its place now, so only the failed rules can make this false.
+        $before = $this->items();
+        self::assertSame([1, 'failed'], array_slice($this->apply('graph', 'apply-automation', $this->offered('graph', [101])[2], []), 0, 2));
+        self::assertSame($before, $this->items(), 'the page places all graphs or none');
+        // The poller goes on with the next rule.
         self::assertSame([['', 'false'], ['', 'false']], $this->called([['automation_execute_graph_create_tree', 101], ['automation_execute_device_create_tree', 12]]), 'a failed rule is reported');
 
         $added = array_values(array_filter($this->items(), static fn(array $item): bool => (int) $item['id'] > 50));

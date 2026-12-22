@@ -314,29 +314,9 @@ msgstr "An ƙara da hannu ta hanyar sarrafa kansa na na'ura."
 msgid "All"
 msgstr "Duka"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Sunan Tushen Bayanai"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Bisa Samfurin Jadawali"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Taken Jadawali"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Sabbin Jadawalai don Nau'in Mai Masauki na Babu"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Sabbin Jadawalai don [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Alamar Tsaye"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1246,6 +1218,10 @@ msgstr "Take"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Jimillar Layuka"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Alamar Tsaye"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8102,6 +8078,10 @@ msgstr "Ƙa'idar Dacewar Jadawali"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Sunan Samfurin Jadawali"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Taken Jadawali"
 
 #: lib/api_automation.php
 msgid "ID"

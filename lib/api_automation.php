@@ -3166,6 +3166,13 @@ function create_header_node($title, $rule, $item, $parent_tree_item_id)
     $propagate      = ($item['propagate_changes'] != '');
     $function       = automation_function_with_pid(__FUNCTION__);
 
+    // An item without a title is no branch. Its save would also leave a form error behind, which stops every later save.
+    if (trim((string) $title) === '') {
+        cacti_log('WARNING: ' . $function . ' Parent[' . $parent_tree_item_id . '] Tree Item - Not Added, the header has no title', false, 'AUTOM8');
+
+        return 0;
+    }
+
     if (api_tree_branch_exists($rule['tree_id'], $parent_tree_item_id, $title)) {
         $new_item = api_tree_get_branch_id($rule['tree_id'], $parent_tree_item_id, $title);
         cacti_log('NOTE: ' . $function . ' Parent[' . $parent_tree_item_id . '] Tree Item - Already Exists', false, 'AUTOM8', POLLER_VERBOSITY_MEDIUM);

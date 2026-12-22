@@ -315,29 +315,9 @@ msgstr "נוסף ידנית דרך ממשק אוטומציה המכשיר."
 msgid "All"
 msgstr "הכל"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "שם מקור הנתונים"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "תבנית גרף מבוססת"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "כותרת גרף"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -347,14 +327,6 @@ msgstr "גרפים חדשים עבור אף סוג מארח"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "גרפים חדשים עבור [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "תווית אנכית"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1255,6 +1227,10 @@ msgstr "כותרת"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "סה\"כ שורות"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "תווית אנכית"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8111,6 +8087,10 @@ msgstr "כלל התאמה של גרף"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "שם תבנית גרף"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "כותרת גרף"
 
 #: lib/api_automation.php
 msgid "ID"

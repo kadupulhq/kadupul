@@ -210,18 +210,11 @@ function get_common_graph_templates(&$graph)
                         array($dqidInt)
                     );
 
-                    if ($gtids != '') {
-                        $gtidsList = implode(',', array_map('intval', explode(',', (string) $gtids)));
-                        $gtsql = "SELECT CONCAT_WS('', graph_template_id, '_', id, '') AS id, name
-							FROM snmp_query_graph
-							WHERE (snmp_query_id = $dqidInt AND id IN ($ids))
-							OR graph_template_id IN ($gtidsList) ORDER BY name";
-                    } else {
-                        $gtsql = "SELECT CONCAT_WS('', graph_template_id, '_', id, '') AS id, name
-							FROM snmp_query_graph
-							WHERE (snmp_query_id = $dqidInt AND id IN ($ids))
-							ORDER BY name";
-                    }
+                    $gtidsList = implode(',', array_map('intval', explode(',', (string) $gtids)));
+                    $gtsql = "SELECT CONCAT_WS('', graph_template_id, '_', id, '') AS id, name
+						FROM snmp_query_graph
+						WHERE (snmp_query_id = $dqidInt AND id IN ($ids))
+						OR graph_template_id IN ($gtidsList) ORDER BY name";
                 }
             }
         }

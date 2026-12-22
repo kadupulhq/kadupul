@@ -314,29 +314,9 @@ msgstr "Přidáno ručně prostřednictvím rozhraní automatizace zařízení."
 msgid "All"
 msgstr "Vše"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Název zdroje dat"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Založené na šabloně grafu"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Název grafu"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Nové grafy pro typ hostitele None"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Nové grafy pro [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Svislý popisek"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1250,6 +1222,10 @@ msgstr "Titulek"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Celkem řádků"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Svislý popisek"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8106,6 +8082,10 @@ msgstr "Pravidlo shody grafu"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Název šablony grafu"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Název grafu"
 
 #: lib/api_automation.php
 msgid "ID"

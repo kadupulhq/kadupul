@@ -314,29 +314,9 @@ msgstr "Imeongezwa kwa mkono kupitia kiolesura cha uendeshaji kiotomatiki wa kif
 msgid "All"
 msgstr "Zote"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Jina la Chanzo cha Data"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Kulingana na Kiolezo cha Grafu"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Kichwa cha Grafu"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Grafu Mpya kwa Aina ya Hakuna Kipangishi"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Grafu Mpya kwa [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Lebo Wima"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1246,6 +1218,10 @@ msgstr "Kichwa"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Jumla ya Safu"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Lebo Wima"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8102,6 +8078,10 @@ msgstr "Kanuni ya Ulinganishaji wa Grafu"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Jina la Kiolezo cha Grafu"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Kichwa cha Grafu"
 
 #: lib/api_automation.php
 msgid "ID"

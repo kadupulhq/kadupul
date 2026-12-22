@@ -66,8 +66,8 @@ final class GraphEditorWorkerAccessTest extends TestCase
         INSERT INTO refused VALUES ('graph', 13), ('device', 8);
         CREATE TABLE host (id INTEGER PRIMARY KEY, description TEXT, hostname TEXT);
         INSERT INTO host VALUES (7, 'Allowed device', 'allowed.invalid'), (8, 'Refused device', 'refused.invalid');
-        CREATE TABLE graph_tree (id INTEGER PRIMARY KEY, name TEXT);
-        INSERT INTO graph_tree VALUES (1, 'Allowed'), (2, 'Refused');
+        CREATE TABLE graph_tree (id INTEGER PRIMARY KEY, name TEXT, locked INTEGER DEFAULT 0, modified_by INTEGER DEFAULT 0);
+        INSERT INTO graph_tree (id, name) VALUES (1, 'Allowed'), (2, 'Refused');
         CREATE TABLE graph_tree_items (id INTEGER PRIMARY KEY, graph_tree_id INTEGER, parent INTEGER, position INTEGER, title TEXT, local_graph_id INTEGER DEFAULT 0,
             host_id INTEGER DEFAULT 0, site_id INTEGER DEFAULT 0, host_grouping_type INTEGER DEFAULT 1, sort_children_type INTEGER DEFAULT 1);
         INSERT INTO graph_tree_items (id, graph_tree_id, parent, position, title) VALUES (10, 1, 0, 1, 'Allowed branch'), (20, 2, 0, 1, 'Refused branch');
@@ -79,8 +79,9 @@ final class GraphEditorWorkerAccessTest extends TestCase
         INSERT INTO graph_template_input VALUES (3, 4, 'text_format'), (6, 4, 'color_id');
         CREATE TABLE graph_template_input_defs (graph_template_input_id INTEGER, graph_template_item_id INTEGER);
         INSERT INTO graph_template_input_defs VALUES (3, 40), (6, 40);
-        CREATE TABLE graph_templates_item (id INTEGER PRIMARY KEY, local_graph_id INTEGER, local_graph_template_item_id INTEGER, graph_template_id INTEGER, sequence INTEGER, text_format TEXT, color_id INTEGER);
-        INSERT INTO graph_templates_item VALUES (111, 11, 40, 4, 1, 'Before', 1), (112, 12, 40, 4, 1, 'Before', 1), (113, 13, 40, 4, 1, 'Before', 1), (114, 14, 40, 4, 1, 'Before', 1);
+        CREATE TABLE graph_templates_item (id INTEGER PRIMARY KEY, local_graph_id INTEGER, local_graph_template_item_id INTEGER, graph_template_id INTEGER, sequence INTEGER, text_format TEXT, color_id INTEGER, task_item_id INTEGER DEFAULT 0);
+        INSERT INTO graph_templates_item (id, local_graph_id, local_graph_template_item_id, graph_template_id, sequence, text_format, color_id)
+        VALUES (111, 11, 40, 4, 1, 'Before', 1), (112, 12, 40, 4, 1, 'Before', 1), (113, 13, 40, 4, 1, 'Before', 1), (114, 14, 40, 4, 1, 'Before', 1);
         CREATE TABLE listeners (listener TEXT, code TEXT, graphs TEXT);
         SQL;
 
@@ -96,8 +97,8 @@ final class GraphEditorWorkerAccessTest extends TestCase
         self::prepareSqliteCandidate(
             'legacy-graph-editor.php',
             [
-                'api_tree' => ['api_tree_node_access', 'api_tree_branch_in_tree', 'api_tree_item_save', 'api_tree_item_save_locked'],
-                'graphs' => ['graph_edit_graph_is_allowed'],
+                'api_tree' => ['api_tree_node_access', 'api_tree_is_header_branch', 'api_tree_item_save', 'api_tree_item_save_locked'],
+                'graphs' => ['graph_edit_graph_is_allowed', 'get_current_graph_template'],
                 'graph_template_input' => ['graph_template_input_column', 'graph_template_input_value_is_allowed', 'graph_template_input_storage_value'],
             ] + array_fill_keys(['api_aggregate', 'api_automation', 'api_data_source', 'api_device', 'api_graph', 'graph_data_removal', 'data_query',
                 'graph_item_editor', 'html_tree', 'poller', 'reports', 'rrd', 'template', 'utility'], []),

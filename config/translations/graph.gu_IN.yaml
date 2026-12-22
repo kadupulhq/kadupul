@@ -292,3 +292,6 @@ Align: Align
 'Enter a valid positive integer.': 'Enter a valid positive integer.'
 'Enter a valid integer.': 'Enter a valid integer.'
 'Enter single-line text.': 'Enter single-line text.'
+"List pages": "યાદી પૃષ્ઠો"
+"Page %page%": "પૃષ્ઠ %page%"
+"Leave blank to keep the stored value.": "સંગ્રહિત મૂલ્ય રાખવા માટે ખાલી છોડો."

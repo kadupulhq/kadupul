@@ -292,3 +292,6 @@ Align: Align
 'Enter a valid positive integer.': 'Enter a valid positive integer.'
 'Enter a valid integer.': 'Enter a valid integer.'
 'Enter single-line text.': 'Saisissez un texte sur une seule ligne.'
+"List pages": "Pages de la liste"
+"Page %page%": "Page %page%"
+"Leave blank to keep the stored value.": "Laissez vide pour conserver la valeur enregistrée."

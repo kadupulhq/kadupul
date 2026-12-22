@@ -19,16 +19,13 @@ final readonly class GraphCreationPreference
         public ?int $item,
     ) {}
 
-    /** @param list<int> $allowedRows */
-    public static function filters(int $rows, int $type, array $allowedRows, int $defaultRows): ?self
+    /**
+     * @param int $rows one of the allowed page sizes, or -1 for the one of the installation
+     * @param list<int> $allowedRows
+     */
+    public static function filters(int $rows, int $type, array $allowedRows): ?self
     {
-        if ($rows === -1) {
-            $rows = $defaultRows;
-        } elseif (!in_array($rows, $allowedRows, true)) {
-            return null;
-        }
-
-        if ($rows < 1 || $rows > 5000 || $type < -2 || $type === 0 || $type > 16777215) {
+        if (($rows !== -1 && !in_array($rows, $allowedRows, true)) || $type < -2 || $type === 0 || $type > 16777215) {
             return null;
         }
 
