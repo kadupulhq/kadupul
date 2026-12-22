@@ -18,7 +18,7 @@ final class GraphValuesRejected extends \DomainException
     /**
      * @param list<array{key: string, label: string, kind: string, value: string, choices: array<int|string, string>, max_length: ?int, stored: bool}> $prompts
      *     what was asked for, with the answers; a credential comes without its answer
-     * @param list<string> $refused the keys of the refused ones
+     * @param list<string> $refused the keys to answer anew: the refused ones, and each credential that was answered
      */
     public function __construct(
         string $message,

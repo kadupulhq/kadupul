@@ -1574,7 +1574,7 @@ function get_selective_log_level()
 function cacti_log($string, $output = false, $environ = 'CMDPHP', $level = '')
 {
     if (defined('KADUPUL_REDACT_DATABASE_LOGS') && KADUPUL_REDACT_DATABASE_LOGS && in_array($environ, array('DBCALL', 'DSTRACE'), true)) {
-        $string = 'Database diagnostic omitted during sensitive device creation';
+        $string = $environ === 'DBCALL' ? 'Database diagnostic omitted during sensitive device creation' : 'Data source trace omitted, as it can hold credentials';
     }
 
     global $config, $database_log;

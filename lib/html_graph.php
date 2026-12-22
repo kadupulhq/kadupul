@@ -674,7 +674,7 @@ function graphs_new_host_is_allowed($host_id, bool $requires_device = false)
 function graphs_new_credential_field(array $field): bool
 {
     foreach (array('type_code', 'data_name', 'name') as $column) {
-        $name = (string) ($field[$column] ?? '');
+        $name = str_replace(' ', '_', (string) ($field[$column] ?? ''));
 
         if (cacti_is_sensitive_key($name) || stripos($name, 'username') !== false) {
             return true;

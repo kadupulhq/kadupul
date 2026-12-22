@@ -340,6 +340,10 @@ final class GraphCreationWorkerNativeTest extends TestCase
             self::assertSame($again, array_column($answer['result']['prompts'], null, 'key'));
             self::assertStringNotContainsString('SECRET', json_encode($answer, JSON_THROW_ON_ERROR));
         }
+        // A credential is not sent back, so one that was answered has to be typed again; one left blank does not.
+        [, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_901' => 'no path', 'c_0_5_3_902' => 'typed', 'c_0_5_3_908' => ''], 'overrides_submitted' => true], 12);
+        self::assertSame(['c_0_5_3_902', 'c_0_5_3_901'], $answer['result']['refused'], json_encode($answer, JSON_THROW_ON_ERROR));
+        self::assertStringNotContainsString('typed', json_encode($answer, JSON_THROW_ON_ERROR));
         self::assertSame($before, $this->state());
         $logged = (string) file_get_contents($log);
         unlink($log);
@@ -366,6 +370,7 @@ final class GraphCreationWorkerNativeTest extends TestCase
         yield 'name of a token' => ['API Token', 'text', '', true];
         yield 'variable of a secret' => ['Text', 'client_secret', '', true];
         yield 'user name' => ['Text', 'snmp_username', '', true];
+        yield 'name in two words' => ['Private Key', 'text', '', true];
         yield 'port' => ['Port', 'port', 'snmp_port', false];
     }
 
@@ -387,7 +392,7 @@ final class GraphCreationWorkerNativeTest extends TestCase
         $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_902' => 'typed', 'c_0_5_3_908' => 'secret'], 'overrides_submitted' => true], 12);
         $logged = (string) file_get_contents($log);
         unlink($log);
-        self::assertStringContainsString('DSTRACE', $logged);
+        self::assertStringContainsString('DSTRACE Data source trace omitted, as it can hold credentials', $logged);
         self::assertDoesNotMatchRegularExpression('/hidden|typed|secret/', $logged);
     }
 
