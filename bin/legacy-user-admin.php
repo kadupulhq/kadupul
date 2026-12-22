@@ -23,9 +23,8 @@ const USER_ADMIN_MARKER = 'KADUPUL_USER_ADMIN_RESULT';
 
 require_once __DIR__ . '/worker-identity.php';
 
-$command = \Kadupul\LegacyWorker\read_identity_command(USER_ADMIN_MARKER, ['find', 'save_general', 'save_realms', 'save_settings', 'update_policy', 'change_permissions', 'select', 'apply']);
+$command = \Kadupul\LegacyWorker\read_identity_command(USER_ADMIN_MARKER, ['find', 'save_general', 'save_realms', 'save_settings', 'update_policy', 'change_permissions', 'select', 'apply', 'plugin_save']);
 $useMain = \Kadupul\LegacyWorker\uses_main_database($command);
-define('KADUPUL_USER_ADMIN_LIBRARY_ONLY', true);
 
 \Kadupul\LegacyWorker\forward_browser_request($command);
 
@@ -33,9 +32,6 @@ $no_http_headers = true;
 ob_start();
 require __DIR__ . '/../include/global.php';
 require_once __DIR__ . '/../lib/auth.php';
-require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php';
-require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
-require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php';
 
 if ($useMain && !require __DIR__ . '/worker-main-database.php') {
     \Kadupul\LegacyWorker\fail_identity_command(USER_ADMIN_MARKER);
@@ -59,15 +55,7 @@ function kadupul_user_admin_revision(array $row): string
         'locked' => (string) ($row['locked'] ?? ''),
         'must_change_password' => (string) ($row['must_change_password'] ?? ''),
         'password_change' => (string) ($row['password_change'] ?? ''),
-        'graph_settings' => (string) ($row['graph_settings'] ?? ''),
-        'show_tree' => (string) ($row['show_tree'] ?? ''),
-        'show_list' => (string) ($row['show_list'] ?? ''),
-        'show_preview' => (string) ($row['show_preview'] ?? ''),
-        'login_opts' => (int) ($row['login_opts'] ?? 1),
-        'policy_graphs' => (int) ($row['policy_graphs'] ?? 1),
-        'policy_trees' => (int) ($row['policy_trees'] ?? 1),
-        'policy_hosts' => (int) ($row['policy_hosts'] ?? 1),
-        'policy_graph_templates' => (int) ($row['policy_graph_templates'] ?? 1),
+        ...\Kadupul\LegacyWorker\access_revision_fields($row, ''),
         'pw_hash_digest' => hash('sha256', (string) ($row['password'] ?? '')),
         'realms' => $realms,
         'groups' => $groups,
@@ -116,6 +104,48 @@ function kadupul_user_admin_unchanged(int $id, array $payload): array
     }
 
     return $row;
+}
+
+/** Why a bulk action leaves an account as it is, or null when it does not. */
+function kadupul_user_admin_protection(string $operation, int $id, int $actorId, int $adminUserId): ?string
+{
+    [$ofActor, $ofAdministrator] = match ($operation) {
+        'delete' => ['You are not allowed to delete the current login account.', 'You are not allowed to delete the primary administrator account.'],
+        'disable' => ['You are not allowed to disable the current login account.', 'You are not allowed to disable the primary administrator account.'],
+        'batch-copy' => ['You are not allowed to overwrite the current login account.', 'You are not allowed to overwrite the primary administrator account.'],
+        default => [null, null],
+    };
+
+    return match (true) {
+        $id === $actorId => $ofActor,
+        $adminUserId > 0 && $id === $adminUserId => $ofAdministrator,
+        // user_remove() keeps these accounts and reports it only as message 21.
+        $operation === 'delete' && (is_template_account($id) || $id === (int) get_guest_account()) => 'User delete not permitted for designated template or guest user.',
+        default => null,
+    };
+}
+
+/**
+ * A bulk action skips protected accounts and changes the others. A selection of protected accounts alone is refused.
+ *
+ * @param array<int, array<string, mixed>> $rows by id
+ * @return array{array<int, array<string, mixed>>, list<array{id: int, name: string, message: string}>} the accounts to change, and those skipped
+ */
+function kadupul_user_admin_unprotected(string $operation, array $rows, int $actorId, int $adminUserId): array
+{
+    $skipped = [];
+    foreach ($rows as $id => $row) {
+        $message = kadupul_user_admin_protection($operation, $id, $actorId, $adminUserId);
+        if ($message !== null) {
+            $skipped[] = ['id' => $id, 'name' => (string) ($row['username'] ?? ''), 'message' => $message];
+            unset($rows[$id]);
+        }
+    }
+    if ($rows === [] && $skipped !== []) {
+        throw new UserAdminRejected($skipped[0]['message']);
+    }
+
+    return [$rows, $skipped];
 }
 
 $actorId = $command['actor'];
@@ -233,7 +263,7 @@ try {
         }
 
         $authRealms = kadupul_user_admin_auth_realms();
-        $submittedRealm = is_numeric($data['realm'] ?? null) ? (int) $data['realm'] : 0;
+        $submittedRealm = is_numeric($data['realm'] ?? null) ? (int) $data['realm'] : $oldRealm;
         if (!isset($authRealms[$submittedRealm])) {
             throw new UserAdminRejected('Select a valid Authentication Realm.', 'realm');
         }
@@ -330,7 +360,7 @@ try {
             $save['failed_attempts'] = 0;
         }
 
-        $save = api_plugin_hook_function('user_admin_setup_sql_save', $save);
+        $save = \Kadupul\LegacyWorker\plugin_changed_row('user_admin_setup_sql_save', $save) ?? throw new UserAdminRejected('Invalid User submission.');
         $savedId = (int) sql_save($save, 'user_auth');
         if ($savedId < 1) {
             throw new RuntimeException('Failed to persist user account.');
@@ -415,6 +445,15 @@ try {
         };
         \Kadupul\LegacyWorker\change_associations(false, $id, $flag, $op, $itemIds);
         $status = 'ok';
+    } elseif ($command['action'] === 'plugin_save') {
+        if (!\Kadupul\LegacyWorker\submit_plugin_form('user_admin_user_save', $payload)) {
+            throw new UserAdminRejected('Invalid User submission.');
+        }
+        $id = is_int($payload['id'] ?? null) ? $payload['id'] : 0;
+        if ($id > 0) {
+            reset_user_perms($id);
+        }
+        $status = 'ok';
     } elseif ($command['action'] === 'select') {
         $ids = is_array($payload['ids'] ?? null) ? $payload['ids'] : [];
         $items = [];
@@ -463,31 +502,18 @@ try {
             $rows[$uid] = $row;
         }
 
+        $skipped = [];
         if ($op === 'delete') {
+            [$rows, $skipped] = kadupul_user_admin_unprotected($op, $rows, $actorId, $adminUserId);
             foreach (array_keys($rows) as $uid) {
-                if ($uid === $actorId) {
-                    throw new UserAdminRejected('You are not allowed to delete the current login account.');
-                }
-                if ($adminUserId > 0 && $uid === $adminUserId) {
-                    throw new UserAdminRejected('You are not allowed to delete the primary administrator account.');
-                }
-            }
-            foreach (array_keys($rows) as $uid) {
-                user_remove($uid);
+                \Kadupul\LegacyWorker\remove_principal(false, $uid, static fn() => user_remove($uid));
             }
         } elseif ($op === 'enable') {
             foreach (array_keys($rows) as $uid) {
                 user_enable($uid);
             }
         } elseif ($op === 'disable') {
-            foreach (array_keys($rows) as $uid) {
-                if ($uid === $actorId) {
-                    throw new UserAdminRejected('You are not allowed to disable the current login account.');
-                }
-                if ($adminUserId > 0 && $uid === $adminUserId) {
-                    throw new UserAdminRejected('You are not allowed to disable the primary administrator account.');
-                }
-            }
+            [$rows, $skipped] = kadupul_user_admin_unprotected($op, $rows, $actorId, $adminUserId);
             foreach (array_keys($rows) as $uid) {
                 user_disable($uid);
             }
@@ -521,14 +547,7 @@ try {
             if (!cacti_sizeof($templateRow)) {
                 throw new UserAdminRejected('Select a valid local Template User.', 'template_user');
             }
-            foreach (array_keys($rows) as $uid) {
-                if ($uid === $actorId) {
-                    throw new UserAdminRejected('You are not allowed to overwrite the current login account.');
-                }
-                if ($adminUserId > 0 && $uid === $adminUserId) {
-                    throw new UserAdminRejected('You are not allowed to overwrite the primary administrator account.');
-                }
-            }
+            [$rows, $skipped] = kadupul_user_admin_unprotected($op, $rows, $actorId, $adminUserId);
             foreach ($rows as $uid => $targetRow) {
                 if (user_copy((string) $templateRow['username'], (string) $targetRow['username'], 0, (int) $targetRow['realm'], true) === false) {
                     throw new RuntimeException('Batch user copy failed.');
@@ -539,6 +558,7 @@ try {
             throw new UserAdminRejected('Unsupported User operation.');
         }
         $status = 'ok';
+        $result = ['skipped' => $skipped];
     }
 } catch (UserAdminNotFound $error) {
     $status = 'not_found';

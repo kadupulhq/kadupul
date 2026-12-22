@@ -138,3 +138,5 @@ Next: അടുത്തത്
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'പേജ് %page%'
+'User delete not permitted for designated template or guest user.': 'നിശ്ചയിച്ച ടെംപ്ലേറ്റ് അല്ലെങ്കിൽ അതിഥി ഉപയോക്താവിനെ ഇല്ലാതാക്കാൻ അനുവാദമില്ല.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'

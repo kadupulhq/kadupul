@@ -253,19 +253,29 @@ final class UserAdminWorkerNativeTest extends TestCase
         yield 'disable the acting account' => ['disable', 7, 'current login'];
         yield 'overwrite the primary administrator' => ['batch-copy', 1, 'primary administrator'];
         yield 'overwrite the acting account' => ['batch-copy', 7, 'current login'];
+        yield 'delete the guest account' => ['delete', 3, 'template or guest'];
+        yield 'delete the template account' => ['delete', 43, 'template or guest'];
     }
 
-    /** A protected account refuses the whole selection, in either order, before anything is written. */
+    /** A protected account stays as it is and is named, and the rest of the selection is changed. On its own it is refused. */
     #[DataProvider('protectedAccounts')]
     public function testABulkActionSparesProtectedAccounts(string $operation, int $protected, string $reason): void
     {
+        $this->setting('user_template', $operation === 'delete' ? '43' : '0');
+        $this->db->exec("UPDATE user_auth SET show_tree = '' WHERE id = 43");
+        $options = ['options' => ['template_user' => 43]];
         $before = $this->state();
-        foreach ([[$protected, 42], [42, $protected]] as $selection) {
-            $answer = $this->applyTo($operation, $selection, ['options' => ['template_user' => 43]]);
-            self::assertSame('rejected', $answer['status']);
-            self::assertStringContainsString($reason, $answer['message']);
-        }
+        $refused = $this->applyTo($operation, [$protected], $options);
+        self::assertSame('rejected', $refused['status']);
+        self::assertStringContainsString($reason, $refused['message']);
         self::assertSame($before, $this->state());
+
+        $kept = $this->record($protected);
+        $answer = $this->applyTo($operation, [$protected, 42], $options);
+        self::assertSame(['ok', [['id' => $protected, 'name' => $kept['username'], 'message' => $refused['message']]]], [$answer['status'], $answer['skipped']]);
+        self::assertSame($kept, $this->record($protected));
+        $changed = $this->record(42);
+        self::assertSame(['delete' => null, 'disable' => '', 'batch-copy' => ''][$operation], $changed[$operation === 'disable' ? 'enabled' : 'show_tree'] ?? null);
     }
 
     public function testABulkActionChangesOrdinaryAccounts(): void
@@ -393,15 +403,22 @@ final class UserAdminWorkerNativeTest extends TestCase
         self::assertSame(['2'], $this->column("SELECT value FROM settings_user WHERE user_id = 42 AND name = 'default_view_mode'"));
     }
 
+    /** @return array<string, array<string, mixed>> one valid payload for every change of one user */
+    private static function changes(): array
+    {
+        return [
+            'save_general' => ['data' => ['username' => 'renamed', 'realm' => 0, 'enabled' => true, 'password_change' => true, 'login_opts' => 1]],
+            'save_realms' => ['realm_ids' => [8, 12]],
+            'save_settings' => ['settings' => ['default_view_mode' => '2']],
+            'update_policy' => ['policy_column' => 'policy_trees', 'policy_value' => 2],
+            'change_permissions' => ['perm_kind' => 'groups', 'operation' => 'add', 'item_ids' => [6]],
+        ];
+    }
+
     public function testAMissingUserIsNotFoundByAnyChange(): void
     {
         $before = $this->state();
-        $changes = [
-            'save_general' => ['data' => ['username' => 'ghost']], 'save_realms' => ['realm_ids' => [7]], 'save_settings' => ['settings' => []],
-            'update_policy' => ['policy_column' => 'policy_trees', 'policy_value' => 2],
-            'change_permissions' => ['perm_kind' => 'groups', 'operation' => 'add', 'item_ids' => [5]],
-        ];
-        foreach ($changes as $action => $payload) {
+        foreach (self::changes() as $action => $payload) {
             self::assertSame('not_found', $this->ask($action, ['id' => 99, 'expected_revision' => str_repeat('a', 64)] + $payload)['status'], $action);
         }
         self::assertSame('not_found', $this->ask('apply', ['operation' => 'enable', 'revisions' => [99 => str_repeat('a', 64)]])['status']);
@@ -420,5 +437,45 @@ final class UserAdminWorkerNativeTest extends TestCase
         $this->db->exec("UPDATE user_auth SET locked = '' WHERE id = 7");
         self::assertSame('ok', $this->ask('find', ['id' => 42])['status']);
         self::assertSame($before, $this->state());
+    }
+
+    /** A plugin refuses a save by raising an error field, as the old page allowed. */
+    public function testAPluginCanRefuseASave(): void
+    {
+        $this->setting('identityprobe_refuses', 'on');
+        $before = $this->state();
+        self::assertSame('rejected', $this->save(42, ['full_name' => 'Alice Renamed'])['status']);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testARefusedMembershipChangeIsNotReportedAsDone(): void
+    {
+        $before = $this->state();
+        self::assertSame('failed', $this->change('change_permissions', 42, ['perm_kind' => 'groups', 'operation' => 'add', 'item_ids' => [6, 999]])['status']);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testAnAccountSavedWithoutARealmKeepsTheStoredOne(): void
+    {
+        $this->db->exec('UPDATE user_auth SET realm = 3 WHERE id IN (42, 43)');
+        $data = ['username' => 'alice', 'password' => self::STRONG, 'password_confirm' => self::STRONG, 'enabled' => true, 'password_change' => true, 'login_opts' => 1];
+        self::assertSame('ok', $this->change('save_general', 42, ['data' => $data])['status']);
+        self::assertSame('3', $this->record(42)['realm']);
+        $answer = $this->change('save_general', 42, ['data' => ['username' => 'bob'] + $data]);
+        self::assertSame(['rejected', 'username'], [$answer['status'], $answer['field']]);
+    }
+
+    /** The fonts of a user or group stay editable; the old form drew them with the font method. */
+    public function testFontNamesAreOffered(): void
+    {
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('font_method', '0')");
+        $names = [];
+        foreach ($this->ask('find', ['id' => 42, 'tab' => 'settings'])['setting_sections'] as $section) {
+            $names = [...$names, ...array_column($section['fields'], 'name')];
+        }
+        self::assertSame(['title_font', 'legend_font', 'axis_font', 'unit_font'], array_values(array_intersect($names, ['title_font', 'legend_font', 'axis_font', 'unit_font'])));
+        self::assertSame('ok', $this->change('save_settings', 42, ['settings' => ['title_font' => '', 'title_size' => '10']])['status']);
+        $refused = $this->change('save_settings', 42, ['settings' => ['title_font' => "bad\\font'name"]]);
+        self::assertSame('rejected', $refused['status']);
     }
 }

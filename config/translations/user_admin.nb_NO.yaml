@@ -138,3 +138,5 @@ Next: Neste
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'Side %page%'
+'User delete not permitted for designated template or guest user.': 'Sletting av bruker er ikke tillatt for den angitte malbrukeren eller gjestebrukeren.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'

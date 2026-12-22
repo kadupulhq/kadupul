@@ -138,3 +138,5 @@ Next: Tókàn
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'Ojú-ewé %page%'
+'User delete not permitted for designated template or guest user.': 'Ìparẹ́ olùlò kò ní ìyọ̀ǹda fún àdàkọ tàbí olùlò àlejò tí a yàn.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'

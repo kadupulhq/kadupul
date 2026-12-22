@@ -25,6 +25,9 @@ if (PHP_SAPI !== 'cli') {
 }
 
 require_once __DIR__ . '/worker-io.php';
+require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php';
+require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
+require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php';
 
 /**
  * Reads the command and checks its shape, or ends the worker as failed. A
@@ -187,6 +190,25 @@ function end_browser_session(array $session, bool $succeeded, \Closure $beforeWr
 }
 
 /**
+ * The view and policy columns that users and user groups share, as their revisions record them.
+ *
+ * @param array<string, mixed> $row
+ * @return array<string, int|string>
+ */
+function access_revision_fields(array $row, string $shownDefault): array
+{
+    $fields = ['graph_settings' => (string) ($row['graph_settings'] ?? '')];
+    foreach (['show_tree', 'show_list', 'show_preview'] as $view) {
+        $fields[$view] = (string) ($row[$view] ?? $shownDefault);
+    }
+    foreach (['login_opts', 'policy_graphs', 'policy_trees', 'policy_hosts', 'policy_graph_templates'] as $option) {
+        $fields[$option] = (int) ($row[$option] ?? 1);
+    }
+
+    return $fields;
+}
+
+/**
  * User and user group administration needs an enabled, unlocked account with
  * console access that holds realm 1 itself: a group cannot grant realm 1.
  */
@@ -251,8 +273,37 @@ function realm_sections(bool $group, int $id): array
     if ($others !== []) {
         $sections[] = ['title' => __('Other Realms'), 'items' => $others];
     }
+    $links = external_link_realms($selected);
+    if ($links !== []) {
+        $sections[] = ['title' => __('External Link Permissions'), 'items' => $links];
+    }
 
     return $sections;
+}
+
+/**
+ * Every external link has a realm of its own, 10000 above its id. Saving the
+ * realms of a user or group replaces all of them, so each link has to be offered.
+ *
+ * @param array<int|string, mixed> $selected by realm that the user or group holds
+ * @return list<array{id: int, label: string, checked: bool}>
+ */
+function external_link_realms(array $selected): array
+{
+    $places = ['CONSOLE' => __('Console'), 'TAB' => __('Top Tab'), 'FRONT' => __('Bottom Console'), 'FRONTTOP' => __('Top Console')];
+    $items = [];
+    foreach (db_fetch_assoc('SELECT id, title, style, extendedstyle FROM external_links ORDER BY sortorder') as $link) {
+        $realm = (int) $link['id'] + 10000;
+        $title = (string) $link['title'];
+        if ($link['style'] === 'CONSOLE') {
+            $title = ((string) $link['extendedstyle'] === '' ? __('External Links') : $link['extendedstyle']) . '/' . $title;
+        } else {
+            $title = ucfirst($title);
+        }
+        $items[] = ['id' => $realm, 'label' => ($places[$link['style']] ?? $link['style']) . ': ' . $title, 'checked' => isset($selected[$realm])];
+    }
+
+    return $items;
 }
 
 /**
@@ -413,7 +464,62 @@ function change_associations(bool $group, int $id, string $flag, string $operati
         }
     }
     $_REQUEST = $_POST;
+    // It undoes a refused change and reports it only as message 2.
+    unset($_SESSION['sess_messages'][2]);
     PermissionAssociations::apply($group, array_keys($_POST));
+    if (isset($_SESSION['sess_messages'][2])) {
+        throw new \RuntimeException('Permission change could not be persisted.');
+    }
+}
+
+/**
+ * Lets plugins change the row about to be saved, or refuse it by raising an error field.
+ *
+ * @param array<string, mixed> $save
+ * @return array<string, mixed>|null null when a plugin refused
+ */
+function plugin_changed_row(string $hook, array $save): ?array
+{
+    unset($_SESSION['sess_error_fields']);
+    $save = api_plugin_hook_function($hook, $save);
+
+    return is_error_message() ? null : $save;
+}
+
+/**
+ * Gives a plugin the form that it posted to the old page, as the request it was.
+ *
+ * @param array<mixed> $payload
+ * @return bool false when the plugin raised an error field
+ */
+function submit_plugin_form(string $hook, array $payload): bool
+{
+    $_GET = is_array($payload['query'] ?? null) ? $payload['query'] : [];
+    $_POST = is_array($payload['post'] ?? null) ? $payload['post'] : [];
+    $_REQUEST = array_replace($_GET, $_POST);
+    $_SERVER['REQUEST_METHOD'] = 'POST';
+    unset($_SESSION['sess_error_fields']);
+    api_plugin_hook($hook);
+
+    return !is_error_message();
+}
+
+/**
+ * Removes a user or user group. Plugins hear of it once the removal is
+ * committed, so a listener that fails must not report the removal as failed.
+ *
+ * @param \Closure(): mixed $remove the removal and its listeners
+ */
+function remove_principal(bool $group, int $id, \Closure $remove): void
+{
+    try {
+        $remove();
+    } catch (\Throwable $error) {
+        if ((string) db_fetch_cell_prepared('SELECT COUNT(*) FROM ' . ($group ? 'user_auth_group' : 'user_auth') . ' WHERE id = ?', [$id]) !== '0') {
+            throw $error;
+        }
+        cacti_log('WARNING: A plugin listener failed after a ' . ($group ? 'User Group' : 'User') . ' was removed (' . $error::class . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'AUTH');
+    }
 }
 
 /** @return array<string, string> an account's own settings, without its session binding */
@@ -439,7 +545,7 @@ function principal_setting_sections(array $stored): array
 {
     return setting_sections($GLOBALS['settings_user'] ?? null, static function (string $name, string $method, array $field) use ($stored): ?array {
         $control = setting_control($method, $field, $stored);
-        if ($method === 'textbox_password' || ($control === null && $method !== 'textbox')) {
+        if ($method === 'textbox_password' || ($control === null && !in_array($method, ['textbox', 'font'], true))) {
             return null;
         }
         $control ??= ['kind' => 'text', 'choices' => [], 'items' => []];

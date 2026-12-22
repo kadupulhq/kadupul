@@ -9,6 +9,9 @@ declare(strict_types=1);
 
 namespace Kadupul\IdentityAccess\Infrastructure\Symfony;
 
+use Kadupul\IdentityAccess\Domain\EditConflict;
+use Kadupul\IdentityAccess\Domain\EditRejected;
+use Kadupul\IdentityAccess\Domain\EditTargetNotFound;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -60,6 +63,24 @@ final readonly class PrincipalResponses
     public function page(Request $request, string $template, array $context, int $status): Response
     {
         return new Response($request->isMethod('HEAD') ? '' : $this->twig->render($template, $context), $status, self::HEADERS);
+    }
+
+    /**
+     * What a form shows after a change that did not go through: the status and the message, or the whole answer when the record
+     * is gone. Any other error leaves the outcome open, which is what the uncertain message says.
+     *
+     * @param 'stale'|'selected_stale' $stale
+     * @param 'not_found'|'selected_not_found' $notFound
+     * @return array{int, string}|Response
+     */
+    public function refusal(PrincipalKind $kind, \Throwable $error, string $stale, string $notFound, string $uncertain): array|Response
+    {
+        return match (true) {
+            $error instanceof EditRejected => [422, $this->translate($kind, $error->getMessage(), $error->parameters)],
+            $error instanceof EditConflict => [409, $this->translate($kind, $kind->message($stale))],
+            $error instanceof EditTargetNotFound => $this->text($kind, $kind->message($notFound), 404),
+            default => [502, $this->translate($kind, $uncertain)],
+        };
     }
 
     public function hasValidToken(string $id, mixed $token): bool

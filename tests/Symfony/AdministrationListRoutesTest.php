@@ -471,6 +471,42 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertSame(1, $this->defaultHasReads);
     }
 
+    public function testUserFiltersReachTheCatalogStayOnTheLinksAndAreRemembered(): void
+    {
+        $this->choices = ['group' => [5 => 'Operators <b>']];
+        $chosen = function (string $query): array {
+            $dom = new \DOMDocument();
+            self::assertTrue(@$dom->loadHTML((string) $this->get(ListScreen::Users, $query)->getContent()));
+            $xpath = new \DOMXPath($dom);
+            $selected = [];
+            foreach (['group', 'login', 'realm'] as $name) {
+                self::assertSame(1, $xpath->query('//label[@for="' . $name . '"]')->length);
+                $options = $xpath->query('//select[@id="' . $name . '"]/option[@selected]');
+                self::assertSame(1, $options->length, $name);
+                $selected[$name] = [$options->item(0)->getAttribute('value'), $options->item(0)->textContent];
+            }
+            $selected['sort'] = $xpath->query('//th/a')->item(0)?->getAttribute('href');
+
+            return $selected;
+        };
+        self::assertSame([['-1', 'All'], ['0', 'All'], ['-1', 'All']], array_values(array_slice($chosen(''), 0, 3)));
+        self::assertSame([], $this->preferenceSaves);
+        $selected = $chosen('?group=5&login=4&realm=0');
+        self::assertSame([['5', 'Operators <b>'], ['4', '> 2 Months Ago'], ['0', 'Local']], array_values(array_slice($selected, 0, 3)));
+        self::assertStringContainsString('group=5&login=4&realm=0', (string) $selected['sort']);
+        self::assertSame(['group' => '5', 'login' => '4', 'realm' => '0'], $this->lastFilters?->extra);
+        // As on the old page, coming back to the list keeps the choice until it is cleared. A group deleted since is still shown as chosen.
+        $this->choices = ['group' => []];
+        self::assertSame([['5', '5'], ['4', '> 2 Months Ago'], ['0', 'Local']], array_values(array_slice($chosen(''), 0, 3)));
+        self::assertSame([['-1', 'All'], ['0', 'All'], ['-1', 'All']], array_values(array_slice($chosen('?clear=1'), 0, 3)));
+
+        $reads = $this->reads;
+        foreach (['group=0', 'group=05', 'group[]=5', 'login=7', 'login=', 'login[]=1', 'realm=1', 'realm=5', 'realm=0%20OR%201', 'realm[]=0', 'class=router'] as $query) {
+            self::assertSame(400, $this->get(ListScreen::Users, '?' . $query)->getStatusCode(), $query);
+        }
+        self::assertSame($reads, $this->reads);
+    }
+
     #[DataProvider('hasGraphsScreens')]
     public function testTemplateListsKeepTheHasGraphsSwitchAndRememberIt(ListScreen $screen, string $path): void
     {

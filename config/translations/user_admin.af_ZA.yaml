@@ -138,3 +138,5 @@ Next: Volgende
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'Bladsy %page%'
+'User delete not permitted for designated template or guest user.': 'Gebruikerskrapping word nie toegelaat vir aangewese sjabloon- of gasgebruiker nie.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'

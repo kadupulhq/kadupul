@@ -85,6 +85,21 @@ SPDX-License-Identifier: GPL-2.0-or-later
     {# An unchecked box sends nothing, so the hidden false keeps the configured default from re-checking it. #}
     <input type="hidden" name="has_hosts" value="false">
     <label for="has_hosts"><input id="has_hosts" type="checkbox" name="has_hosts" value="true"{% if filters.has_hosts == 'true' %} checked{% endif %}> {{ 'Devices in use'|trans }}</label>
+    {% elseif screen.value == 'users' %}
+    {# The old page's own filters, kept under their old parameter names. #}
+    {% for name, select in {
+        group: {label: 'Group', options: {'-1': 'All'}},
+        login: {label: 'Last Login', options: {'0': 'All', '1': '< 1 Week Ago', '2': '< 1 Month Ago', '3': '> 1 Month Ago', '4': '> 2 Months Ago', '5': '> 4 Months Ago', '6': 'Never'}},
+        realm: {label: 'Realm', options: {'-1': 'All', '0': 'Local', '2': 'Web Basic', '3': 'LDAP', '4': 'Domain'}}
+    } %}
+    <label for="{{ name }}">{{ select.label|trans }}</label>
+    <select id="{{ name }}" name="{{ name }}">
+        {% for value, text in select.options %}<option value="{{ value }}"{% if filters[name] == value %} selected{% endif %}>{{ text|trans }}</option>{% endfor %}
+        {% for id, text in choices[name] ?? {} %}<option value="{{ id }}"{% if filters[name] == id %} selected{% endif %}>{{ text }}</option>{% endfor %}
+        {# A chosen group that no longer exists stays visible, so the dropdown never claims All while the list is narrowed. #}
+        {% if select.options[filters[name]] is not defined and (choices[name] ?? {})[filters[name]] is not defined %}<option value="{{ filters[name] }}" selected>{{ filters[name] }}</option>{% endif %}
+    </select>
+    {% endfor %}
     {% elseif screen.value in ['aggregate-templates', 'graph-templates'] %}
     {# The old pages' Has Graphs switch; an unchecked box sends nothing, so the hidden false keeps the configured default from re-checking it. #}
     <input type="hidden" name="has_graphs" value="false">

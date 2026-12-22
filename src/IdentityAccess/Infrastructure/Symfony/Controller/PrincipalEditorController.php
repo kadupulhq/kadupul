@@ -42,9 +42,10 @@ abstract readonly class PrincipalEditorController
 
     /**
      * @param array<mixed> $post
+     * @param array<string, bool|int|string> $stored the General form as stored, for a field that the browser does not submit
      * @return array<string, bool|int|string> the General form as submitted, which a refused save shows again
      */
-    abstract protected function submittedValues(array $post): array;
+    abstract protected function submittedValues(array $post, array $stored): array;
 
     /**
      * Submitted values that are saved but never sent back to the browser.
@@ -100,7 +101,7 @@ abstract readonly class PrincipalEditorController
             if (!SubmittedValue::areScalar($post, $this->scalarFields())) {
                 return $this->responses->text($kind, $kind->message('invalid_submission'), 400);
             }
-            $formValues = $this->submittedValues($post);
+            $formValues = $this->submittedValues($post, $formValues);
 
             if (!$this->responses->hasValidToken($kind->id($id === 0 ? 'create' : 'edit'), $post['_token'] ?? null)) {
                 $errorMessage = $this->responses->translate($kind, 'The form token is invalid. Reload the page and try again.');
@@ -114,17 +115,13 @@ abstract readonly class PrincipalEditorController
                     $savedId = $gateway->saveGeneral($actor->id, $id, $formValues + $this->secretValues($post), $id === 0 ? null : $revision);
 
                     return $this->saved($kind, $savedId, 'general');
-                } catch (EditRejected $error) {
-                    $errorMessage = $this->responses->translate($kind, $error->getMessage(), $error->parameters);
-                    $invalidField = $error->field;
-                } catch (EditConflict) {
-                    $status = 409;
-                    $errorMessage = $this->responses->translate($kind, $kind->message('stale'));
-                } catch (EditTargetNotFound) {
-                    return $this->responses->text($kind, $kind->message('not_found'), 404);
-                } catch (\Throwable) {
-                    $status = 502;
-                    $errorMessage = $this->responses->translate($kind, 'Save outcome is uncertain. Reload before retrying.');
+                } catch (\Throwable $error) {
+                    $refusal = $this->responses->refusal($kind, $error, 'stale', 'not_found', 'Save outcome is uncertain. Reload before retrying.');
+                    if ($refusal instanceof Response) {
+                        return $refusal;
+                    }
+                    [$status, $errorMessage] = $refusal;
+                    $invalidField = $error instanceof EditRejected ? $error->field : null;
                 }
             }
         }

@@ -138,3 +138,5 @@ Next: Tiếp
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'Trang %page%'
+'User delete not permitted for designated template or guest user.': 'Xóa người dùng không được phép cho mẫu được chỉ định hoặc người dùng khách.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'

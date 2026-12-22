@@ -39,7 +39,7 @@ final readonly class UserAdminActionController extends PrincipalActionController
             $request,
             $operation,
             static fn(int $actorId, array $ids): array => $gateway->select($actorId, $operation, $ids),
-            static fn(int $actorId, array $revisions, array $options) => $gateway->apply($actorId, $operation, $revisions, $options),
+            static fn(int $actorId, array $revisions, array $options): array => $gateway->apply($actorId, $operation, $revisions, $options),
             $operation === 'copy' ? 'Select a single User to copy.' : null,
         );
     }

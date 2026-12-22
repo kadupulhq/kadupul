@@ -138,3 +138,5 @@ Next: पुढील
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'पृष्ठ %page%'
+'User delete not permitted for designated template or guest user.': 'निर्दिष्ट टेम्पलेट किंवा अतिथी वापरकर्त्यासाठी वापरकर्ता हटवण्याची परवानगी नाही.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'

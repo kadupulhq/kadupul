@@ -44,9 +44,20 @@ trait IdentityWorkerCandidate
                     // What the plugin returns is what gets stored.
                     return array_merge($save, json_decode((string) db_fetch_cell("SELECT value FROM settings WHERE name = 'identityprobe_changes'"), true) ?: []);
                 }
+                function identityprobe_form(array $arguments): void
+                {
+                    db_execute_prepared('INSERT INTO probe_hooks (hook, value) VALUES (?, ?)', [$arguments[0], get_filter_request_var('id') . ' ' . get_nfilter_request_var('probe') . ' ' . $_GET['tab'] . ' ' . count($arguments)]);
+                    print 'Anything a plugin prints is not part of the answer.';
+                    if (db_fetch_cell("SELECT value FROM settings WHERE name = 'identityprobe_refuses'") === 'on') {
+                        $_SESSION['sess_error_fields']['identityprobe'] = 'identityprobe';
+                    }
+                }
                 function identityprobe_removed($id)
                 {
                     db_execute_prepared('INSERT INTO probe_hooks (hook, value) VALUES (?, ?)', ['removed', (string) $id]);
+                    if (db_fetch_cell("SELECT value FROM settings WHERE name = 'identityprobe_breaks'") === 'on') {
+                        throw new RuntimeException('The fixture plugin failed.');
+                    }
 
                     return $id;
                 }
@@ -63,6 +74,8 @@ trait IdentityWorkerCandidate
             INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES
                 ('identityprobe', 'user_admin_setup_sql_save', 'setup.php', 'identityprobe_save', 1),
                 ('identityprobe', 'user_group_admin_setup_sql_save', 'setup.php', 'identityprobe_save', 1),
+                ('identityprobe', 'user_admin_user_save', 'setup.php', 'identityprobe_form', 1),
+                ('identityprobe', 'user_group_admin_save', 'setup.php', 'identityprobe_form', 1),
                 ('identityprobe', 'user_remove', 'setup.php', 'identityprobe_removed', 1),
                 ('identityprobe', 'user_group_remove', 'setup.php', 'identityprobe_removed', 1);
             REPLACE INTO settings (name, value) VALUES ('auth_method', '1'), ('admin_user', '1'), ('guest_user', '3'),
@@ -208,6 +221,71 @@ trait IdentityWorkerCandidate
                 $filters = [['associated' => 'true'], ['filter' => 'Beta'], ['filter' => 'missing']][$index];
                 self::assertSame($expected, array_column($this->permissionTab($id, $tab, $filters)['permission_items'], 'id'), $tab);
             }
+        }
+    }
+
+    /** A link the page does not offer would lose its grant with the next save of the realms. */
+    public function testExternalLinksAreOfferedAndKeepTheirGrants(): void
+    {
+        [$id, $table, $owner] = self::TABLE === 'user_auth' ? [42, 'user_auth_realm', 'user_id'] : [5, 'user_auth_group_realm', 'group_id'];
+        $this->db->exec("INSERT INTO external_links (id, sortorder, contentfile, title, style, extendedstyle) VALUES (1, 2, 'a', 'one & link', 'CONSOLE', ''), (2, 1, 'b', 'two', 'TAB', '');
+            INSERT INTO $table ($owner, realm_id) VALUES ($id, 10002)");
+        $items = array_merge(...array_column($this->permissionTab($id, 'realms')['realm_sections'], 'items'));
+        $links = array_values(array_filter($items, static fn(array $item): bool => $item['id'] > 10000));
+        self::assertSame([['id' => 10002, 'label' => 'Top Tab: Two', 'checked' => true], ['id' => 10001, 'label' => 'Console: External Links/one & link', 'checked' => false]], $links);
+        $checked = array_values(array_unique(array_column(array_filter($items, static fn(array $item): bool => $item['checked']), 'id')));
+        self::assertSame('ok', $this->change('save_realms', $id, ['realm_ids' => $checked])['status']);
+        self::assertContains('10002', $this->column("SELECT realm_id FROM $table WHERE $owner = $id"));
+    }
+
+    /** As on the old page, the save hook runs for a form that is none of the page's own, without arguments but its name, and nothing it returns counts. */
+    public function testAPluginsOwnFormReachesItsSaveHook(): void
+    {
+        [$id, $hook, $reset] = self::TABLE === 'user_auth' ? [42, 'user_admin_user_save', [42]] : [5, 'user_group_admin_save', []];
+        $form = ['id' => $id, 'query' => ['tab' => 'probe'], 'post' => ['action' => 'save', 'id' => (string) $id, 'probe' => 'on & off']];
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('identityprobe_refuses', 'on')");
+        self::assertSame('rejected', $this->ask('plugin_save', $form)['status']);
+        $this->assertReset([]);
+
+        $this->db->exec("DELETE FROM settings WHERE name = 'identityprobe_refuses'");
+        self::assertSame(['status' => 'ok'], $this->ask('plugin_save', $form));
+        $this->assertReset($reset);
+        self::assertSame(array_fill(0, 2, $id . ' on & off probe 1'), $this->column("SELECT value FROM probe_hooks WHERE hook = '$hook'"));
+        self::assertSame('failed', $this->ask('plugin_save', $form, 42)['status']);
+
+        // The page's own forms never reached it.
+        self::assertSame('ok', $this->change('update_policy', $id, ['policy_column' => 'policy_graphs', 'policy_value' => 2])['status']);
+        self::assertCount(2, $this->column("SELECT value FROM probe_hooks WHERE hook = '$hook'"));
+    }
+
+    /** Plugins hear of a removal once it is committed, so their failure neither reports it as failed nor spares the rest. */
+    public function testAListenerThatFailsAfterARemovalLeavesItDone(): void
+    {
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('identityprobe_breaks', 'on')");
+        $ids = self::TABLE === 'user_auth' ? [42, 43] : [5, 6];
+        self::assertSame('ok', $this->applyTo('delete', $ids)['status']);
+        self::assertSame([[], []], array_map($this->record(...), $ids));
+        self::assertSame(array_map(strval(...), $ids), $this->column("SELECT value FROM probe_hooks WHERE hook = 'removed'"));
+    }
+
+    /** Each form is written only over the record it was opened for; a missing revision counts as an old one. */
+    public function testAChangeNeedsTheCurrentRevision(): void
+    {
+        $id = self::TABLE === 'user_auth' ? 42 : 5;
+        $changes = self::changes() + ['apply' => ['operation' => 'disable']];
+        foreach ($changes as $action => $payload) {
+            $stale = $this->revision($id);
+            $this->db->exec('UPDATE ' . self::TABLE . ' SET policy_hosts = 3 - policy_hosts WHERE id = ' . $id);
+            $before = $this->state();
+            $named = static fn(string $revision): array => $payload + ($action === 'apply' ? ['revisions' => [$id => $revision]] : ['id' => $id, 'expected_revision' => $revision]);
+            foreach ([$stale, '', str_repeat('0', 64)] as $revision) {
+                self::assertSame('conflict', $this->ask($action, $named($revision))['status'], $action);
+            }
+            if ($action !== 'apply') {
+                self::assertSame('conflict', $this->ask($action, ['id' => $id] + $payload)['status'], $action);
+            }
+            self::assertSame($before, $this->state(), $action);
+            self::assertSame('ok', $this->ask($action, $named($this->revision($id)))['status'], $action);
         }
     }
 

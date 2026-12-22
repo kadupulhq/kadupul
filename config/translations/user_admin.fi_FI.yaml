@@ -138,3 +138,5 @@ Next: Seuraava
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'Sivu %page%'
+'User delete not permitted for designated template or guest user.': 'Käyttäjän poisto ei ole sallittu määritetylle mallille tai vierailijakäyttäjälle.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'
