@@ -432,6 +432,11 @@ final class GraphRoutesTest extends TestCase
         self::assertSame('/graphing/graphs?local_graph_ids=11,12', $list->headers->get('Location'));
         $searched = $this->request('GET', '/management/graphs/legacy?local_graph_ids=11,12&rfilter=' . str_repeat('a', 51));
         self::assertSame('/graphing/graphs?local_graph_ids=11,12', $searched->headers->get('Location'));
+        // The old filter script sent the search in base64; a link typed by hand may hold it plainly.
+        foreach ([base64_encode('eth[0-9]'), 'eth[0-9]'] as $search) {
+            $encoded = $this->request('GET', '/management/graphs/legacy?host_id=12&rfilter=' . rawurlencode($search));
+            self::assertSame('/graphing/graphs?' . http_build_query(['host_id' => '12', 'rfilter' => 'eth[0-9]']), $encoded->headers->get('Location'));
+        }
 
         $edit = $this->request('GET', '/management/graphs/legacy?action=graph_edit&id=101');
         self::assertSame(302, $edit->getStatusCode());

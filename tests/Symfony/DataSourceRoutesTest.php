@@ -427,6 +427,11 @@ final class DataSourceRoutesTest extends TestCase
         self::assertSame('/graphing/data-sources?host_id=12', $list->headers->get('Location'));
         $searched = $this->request('GET', '/management/data-sources/legacy?host_id=12&rfilter=' . str_repeat('a', 51));
         self::assertSame('/graphing/data-sources?host_id=12', $searched->headers->get('Location'));
+        // The old filter script sent the search in base64, which may be longer than the search itself.
+        foreach (['eth[0-9]', str_repeat('é', 25)] as $search) {
+            $encoded = $this->request('GET', '/management/data-sources/legacy?host_id=12&rfilter=' . rawurlencode(base64_encode($search)));
+            self::assertSame('/graphing/data-sources?' . http_build_query(['host_id' => '12', 'rfilter' => $search]), $encoded->headers->get('Location'));
+        }
 
         $edit = $this->request('GET', '/management/data-sources/legacy?action=ds_edit&id=21&debug=1');
         self::assertSame(302, $edit->getStatusCode());
