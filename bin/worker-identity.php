@@ -30,8 +30,7 @@ require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionA
 require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php';
 
 /**
- * Reads the command and checks its shape, or ends the worker as failed. A
- * command for the main database marks the bootstrap that follows.
+ * Reads the command and checks its shape, or ends the worker as failed.
  *
  * @param list<string> $actions
  * @return array{actor: int, action: string, payload: array<mixed>, database?: mixed, session_id?: mixed, session_path?: mixed, server?: mixed}
@@ -50,9 +49,6 @@ function read_identity_command(string $marker, array $actions): array
         || !in_array($command['action'], $actions, true)
         || !is_array($command['payload'] ?? null)) {
         fail_identity_command($marker);
-    }
-    if (uses_main_database($command)) {
-        define('KADUPUL_WORKER_USE_REMOTE_MAIN_DB', true);
     }
 
     return $command;
@@ -178,9 +174,6 @@ function end_browser_session(array $session, bool $succeeded, \Closure $beforeWr
     }
     try {
         $beforeWrite();
-        if (!class_exists(BrowserWorkerSession::class)) {
-            require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php';
-        }
         BrowserWorkerSession::close();
 
         return !$session['database'] || cacti_db_session_write_confirmed($session['id']);

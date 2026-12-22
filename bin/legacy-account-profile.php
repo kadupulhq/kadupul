@@ -23,9 +23,6 @@ $command = \Kadupul\LegacyWorker\read_identity_command(ACCOUNT_PROFILE_MARKER, [
 $useMain = \Kadupul\LegacyWorker\uses_main_database($command);
 
 \Kadupul\LegacyWorker\forward_browser_request($command);
-if (array_key_exists('https', $command['payload'])) {
-    $_SERVER['HTTPS'] = !empty($command['payload']['https']) ? 'on' : 'off';
-}
 
 $no_http_headers = true;
 ob_start();

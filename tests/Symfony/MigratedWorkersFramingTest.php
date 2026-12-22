@@ -94,10 +94,6 @@ final class MigratedWorkersFramingTest extends TestCase
             self::assertTrue(copy($this->root . '/bin/' . $shared, $this->directory . '/bin/' . $shared));
         }
         self::assertNotFalse(file_put_contents(
-            $this->directory . '/src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php',
-            '<?php require_once ' . var_export($this->root . '/src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php', true) . ';',
-        ));
-        self::assertNotFalse(file_put_contents(
             $this->directory . '/src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php',
             '<?php require_once ' . var_export($this->root . '/src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php', true) . ';',
         ));
