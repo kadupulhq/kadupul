@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Controller;
 
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
-use Kadupul\IdentityAccess\Domain\EditConflict;
 use Kadupul\IdentityAccess\Domain\EditRejected;
 use Kadupul\IdentityAccess\Domain\EditTargetNotFound;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\PrincipalKind;
@@ -110,16 +109,12 @@ abstract readonly class PrincipalActionController
                         return $this->responses->redirect($kind->listRoute(), [], 303);
                     }
                     $status = 200;
-                } catch (EditRejected $error) {
-                    $errorMessage = $this->responses->translate($kind, $error->getMessage(), $error->parameters);
-                } catch (EditConflict) {
-                    $status = 409;
-                    $errorMessage = $this->responses->translate($kind, $kind->message('selected_stale'));
-                } catch (EditTargetNotFound) {
-                    return $this->responses->text($kind, $kind->message('selected_not_found'), 404);
-                } catch (\Throwable) {
-                    $status = 502;
-                    $errorMessage = $this->responses->translate($kind, 'Action outcome is uncertain. Reload before retrying.');
+                } catch (\Throwable $error) {
+                    $refusal = $this->responses->refusal($kind, $error, 'selected_stale', 'selected_not_found', 'Action outcome is uncertain. Reload before retrying.');
+                    if ($refusal instanceof Response) {
+                        return $refusal;
+                    }
+                    [$status, $errorMessage] = $refusal;
                 }
             }
         }

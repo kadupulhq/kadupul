@@ -25,6 +25,9 @@ if (PHP_SAPI !== 'cli') {
 }
 
 require_once __DIR__ . '/worker-io.php';
+require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php';
+require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
+require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php';
 
 /**
  * Reads the command and checks its shape, or ends the worker as failed. A
@@ -184,6 +187,25 @@ function end_browser_session(array $session, bool $succeeded, \Closure $beforeWr
     } catch (\Throwable) {
         return false;
     }
+}
+
+/**
+ * The view and policy columns that users and user groups share, as their revisions record them.
+ *
+ * @param array<string, mixed> $row
+ * @return array<string, int|string>
+ */
+function access_revision_fields(array $row, string $shownDefault): array
+{
+    $fields = ['graph_settings' => (string) ($row['graph_settings'] ?? '')];
+    foreach (['show_tree', 'show_list', 'show_preview'] as $view) {
+        $fields[$view] = (string) ($row[$view] ?? $shownDefault);
+    }
+    foreach (['login_opts', 'policy_graphs', 'policy_trees', 'policy_hosts', 'policy_graph_templates'] as $option) {
+        $fields[$option] = (int) ($row[$option] ?? 1);
+    }
+
+    return $fields;
 }
 
 /**

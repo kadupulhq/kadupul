@@ -115,17 +115,13 @@ abstract readonly class PrincipalEditorController
                     $savedId = $gateway->saveGeneral($actor->id, $id, $formValues + $this->secretValues($post), $id === 0 ? null : $revision);
 
                     return $this->saved($kind, $savedId, 'general');
-                } catch (EditRejected $error) {
-                    $errorMessage = $this->responses->translate($kind, $error->getMessage(), $error->parameters);
-                    $invalidField = $error->field;
-                } catch (EditConflict) {
-                    $status = 409;
-                    $errorMessage = $this->responses->translate($kind, $kind->message('stale'));
-                } catch (EditTargetNotFound) {
-                    return $this->responses->text($kind, $kind->message('not_found'), 404);
-                } catch (\Throwable) {
-                    $status = 502;
-                    $errorMessage = $this->responses->translate($kind, 'Save outcome is uncertain. Reload before retrying.');
+                } catch (\Throwable $error) {
+                    $refusal = $this->responses->refusal($kind, $error, 'stale', 'not_found', 'Save outcome is uncertain. Reload before retrying.');
+                    if ($refusal instanceof Response) {
+                        return $refusal;
+                    }
+                    [$status, $errorMessage] = $refusal;
+                    $invalidField = $error instanceof EditRejected ? $error->field : null;
                 }
             }
         }

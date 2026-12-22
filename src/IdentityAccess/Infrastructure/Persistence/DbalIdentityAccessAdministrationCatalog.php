@@ -105,9 +105,7 @@ SQL,
         }
         $groups = [];
         foreach ($this->database->fetchAllAssociative("SELECT id, COALESCE(NULLIF(description, ''), name) AS label FROM user_auth_group ORDER BY label, id") as $row) {
-            if (is_numeric($row['id']) && is_string($row['label'])) {
-                $groups[(string) $row['id']] = $row['label'];
-            }
+            $groups[(string) (is_int($row['id']) || is_string($row['id']) ? $row['id'] : 0)] = is_string($row['label']) ? $row['label'] : '';
         }
 
         return ['group' => $groups];

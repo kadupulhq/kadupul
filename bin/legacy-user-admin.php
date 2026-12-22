@@ -32,9 +32,6 @@ $no_http_headers = true;
 ob_start();
 require __DIR__ . '/../include/global.php';
 require_once __DIR__ . '/../lib/auth.php';
-require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php';
-require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
-require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php';
 
 if ($useMain && !require __DIR__ . '/worker-main-database.php') {
     \Kadupul\LegacyWorker\fail_identity_command(USER_ADMIN_MARKER);
@@ -58,15 +55,7 @@ function kadupul_user_admin_revision(array $row): string
         'locked' => (string) ($row['locked'] ?? ''),
         'must_change_password' => (string) ($row['must_change_password'] ?? ''),
         'password_change' => (string) ($row['password_change'] ?? ''),
-        'graph_settings' => (string) ($row['graph_settings'] ?? ''),
-        'show_tree' => (string) ($row['show_tree'] ?? ''),
-        'show_list' => (string) ($row['show_list'] ?? ''),
-        'show_preview' => (string) ($row['show_preview'] ?? ''),
-        'login_opts' => (int) ($row['login_opts'] ?? 1),
-        'policy_graphs' => (int) ($row['policy_graphs'] ?? 1),
-        'policy_trees' => (int) ($row['policy_trees'] ?? 1),
-        'policy_hosts' => (int) ($row['policy_hosts'] ?? 1),
-        'policy_graph_templates' => (int) ($row['policy_graph_templates'] ?? 1),
+        ...\Kadupul\LegacyWorker\access_revision_fields($row, ''),
         'pw_hash_digest' => hash('sha256', (string) ($row['password'] ?? '')),
         'realms' => $realms,
         'groups' => $groups,

@@ -31,9 +31,6 @@ ob_start();
 require __DIR__ . '/../include/global.php';
 require_once __DIR__ . '/../lib/auth.php';
 require_once __DIR__ . '/../lib/user_group_admin.php';
-require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php';
-require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
-require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php';
 
 if ($useMain && !require __DIR__ . '/worker-main-database.php') {
     \Kadupul\LegacyWorker\fail_identity_command(USER_GROUP_MARKER);
@@ -52,15 +49,7 @@ function kadupul_user_group_revision(array $row): string
         'name' => (string) ($row['name'] ?? ''),
         'description' => (string) ($row['description'] ?? ''),
         'enabled' => (string) ($row['enabled'] ?? ''),
-        'graph_settings' => (string) ($row['graph_settings'] ?? ''),
-        'show_tree' => (string) ($row['show_tree'] ?? '1'),
-        'show_list' => (string) ($row['show_list'] ?? '1'),
-        'show_preview' => (string) ($row['show_preview'] ?? '1'),
-        'login_opts' => (int) ($row['login_opts'] ?? 1),
-        'policy_graphs' => (int) ($row['policy_graphs'] ?? 1),
-        'policy_trees' => (int) ($row['policy_trees'] ?? 1),
-        'policy_hosts' => (int) ($row['policy_hosts'] ?? 1),
-        'policy_graph_templates' => (int) ($row['policy_graph_templates'] ?? 1),
+        ...\Kadupul\LegacyWorker\access_revision_fields($row, '1'),
         'realms' => $realms,
         'members' => $members,
         'perms' => $perms,
