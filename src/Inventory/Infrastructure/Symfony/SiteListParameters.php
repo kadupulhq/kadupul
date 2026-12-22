@@ -22,21 +22,9 @@ final class SiteListParameters
      */
     public static function parse(array $query): SiteListCriteria
     {
-        $strings = [];
-        foreach (['q', 'page', 'size', 'direction', 'sort'] as $key) {
-            if (isset($query[$key])) {
-                if (!is_string($query[$key])) {
-                    throw new \InvalidArgumentException('Invalid site list filters.');
-                }
-                $strings[$key] = $query[$key];
-            }
-        }
-        $page = $strings['page'] ?? '1';
-        $size = $strings['size'] ?? '25';
-        if (!ctype_digit($page) || !ctype_digit($size) || strlen($page) > 6 || strlen($size) > 3) {
-            throw new \InvalidArgumentException('Invalid site list filters.');
-        }
-        return new SiteListCriteria($strings['q'] ?? '', (int) $page, (int) $size, $strings['direction'] ?? 'asc', $strings['sort'] ?? 'name');
+        $strings = ListQuery::strings($query, ['q', 'page', 'size', 'direction', 'sort'], 'Invalid site list filters.');
+        [$page, $size] = ListQuery::paging($strings, 'Invalid site list filters.');
+        return new SiteListCriteria($strings['q'] ?? '', $page, $size, $strings['direction'] ?? 'asc', $strings['sort'] ?? 'name');
     }
 
     /**

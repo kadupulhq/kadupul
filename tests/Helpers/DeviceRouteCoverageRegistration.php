@@ -230,6 +230,7 @@ final class DeviceRouteCoverageRegistration
         'src/Inventory/Infrastructure/Symfony/DeviceAssignmentForm.php',
         'src/Inventory/Infrastructure/Symfony/DeviceFormFailure.php',
         'src/Inventory/Infrastructure/Symfony/DeviceFormPage.php',
+        'src/Inventory/Infrastructure/Symfony/ListQuery.php',
         'src/Inventory/Infrastructure/Symfony/DeviceListParameters.php',
         'src/Inventory/Infrastructure/Symfony/DeviceSelectionForm.php',
         'src/Inventory/Infrastructure/Symfony/Export/DevicePageCsv.php',

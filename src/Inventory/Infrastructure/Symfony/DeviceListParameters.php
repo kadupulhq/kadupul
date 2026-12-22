@@ -23,20 +23,8 @@ final class DeviceListParameters
      */
     public static function parse(array $query): DeviceListCriteria
     {
-        $strings = [];
-        foreach (['q', 'state', 'status', 'sort', 'direction', 'page', 'size', 'site', 'template', 'collector', 'location', 'location_mode'] as $key) {
-            if (isset($query[$key])) {
-                if (!is_string($query[$key])) {
-                    throw new \InvalidArgumentException('Invalid device list filters.');
-                }
-                $strings[$key] = $query[$key];
-            }
-        }
-        $page = $strings['page'] ?? '1';
-        $size = $strings['size'] ?? '25';
-        if (!ctype_digit($page) || !ctype_digit($size) || strlen($page) > 6 || strlen($size) > 3) {
-            throw new \InvalidArgumentException('Invalid device list filters.');
-        }
+        $strings = ListQuery::strings($query, ['q', 'state', 'status', 'sort', 'direction', 'page', 'size', 'site', 'template', 'collector', 'location', 'location_mode'], 'Invalid device list filters.');
+        [$page, $size] = ListQuery::paging($strings, 'Invalid device list filters.');
         $site = $strings['site'] ?? '';
         if ($site !== '' && (!ctype_digit($site) || strlen($site) > 10)) {
             throw new \InvalidArgumentException('Invalid device site.');
@@ -53,7 +41,7 @@ final class DeviceListParameters
         if (!in_array($locationMode, ['all', 'exact'], true)) {
             throw new \InvalidArgumentException('Invalid device list filters.');
         }
-        return new DeviceListCriteria($strings['q'] ?? '', $strings['state'] ?? 'all', (int) $page, (int) $size, $strings['status'] ?? 'all', new DeviceOrder($strings['sort'] ?? 'name', $strings['direction'] ?? 'asc'), $site === '' ? null : (int) $site, $ids['template'], $ids['collector'], $locationMode === 'exact' ? ($strings['location'] ?? '') : null);
+        return new DeviceListCriteria($strings['q'] ?? '', $strings['state'] ?? 'all', $page, $size, $strings['status'] ?? 'all', new DeviceOrder($strings['sort'] ?? 'name', $strings['direction'] ?? 'asc'), $site === '' ? null : (int) $site, $ids['template'], $ids['collector'], $locationMode === 'exact' ? ($strings['location'] ?? '') : null);
     }
 
     /**
