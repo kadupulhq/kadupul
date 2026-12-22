@@ -15,6 +15,7 @@ use Kadupul\Graphing\Application\Query\AggregateTemplateAccessDenied;
 use Kadupul\Graphing\Domain\GraphCreationPreference;
 use Kadupul\Graphing\Domain\GraphNotFound;
 use Kadupul\Graphing\Domain\GraphRejected;
+use Kadupul\Graphing\Domain\GraphValuesRejected;
 use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
 use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
@@ -43,6 +44,8 @@ final class GraphCreationRoutesTest extends TestCase
     private ?\Throwable $accessFailure = null;
     private ?\Throwable $catalogFailure = null;
     private ?\Throwable $writeFailure = null;
+    /** Whether the device is asked when a data query is reloaded. */
+    private bool $reloading = true;
     /** @var list<array{?int, ?int, string, int, array<int, int>}> */
     private array $catalogReads = [];
     /** How many more times the session answers with its actor. */
@@ -142,11 +145,13 @@ final class GraphCreationRoutesTest extends TestCase
 
             return ['created' => 2, 'prompts' => []];
         });
-        $gateway->method('reloadQuery')->willReturnCallback(function (int $actorId, int $hostId, int $queryId): void {
+        $gateway->method('reloadQuery')->willReturnCallback(function (int $actorId, int $hostId, int $queryId): bool {
             if ($this->writeFailure !== null) {
                 throw $this->writeFailure;
             }
             $this->reloads[] = [$hostId, $queryId];
+
+            return $this->reloading;
         });
         $gateway->method('savePreference')->willReturnCallback(function (int $actorId, GraphCreationPreference $pref): void {
             if ($this->writeFailure !== null) {
@@ -230,8 +235,11 @@ final class GraphCreationRoutesTest extends TestCase
             'host_id' => '12',
             'query_id' => '1',
         ]);
-        self::assertSame(303, $reload->getStatusCode());
+        self::assertSame([303, '/graphing/create?host_id=12&reloaded=1'], [$reload->getStatusCode(), $reload->headers->get('Location')]);
         self::assertSame([[12, 1]], $this->reloads);
+        // A device that is down or disabled is not asked, and nothing says that it was.
+        $this->reloading = false;
+        self::assertSame('/graphing/create?host_id=12', $this->submit('reload')->headers->get('Location'));
 
         preg_match('/action="\/graphing\/create\/preferences"[^>]*>\s*<input type="hidden" name="_token" value="([^"]+)"/', $html, $prefToken);
         $pref = $this->request('POST', '/graphing/create/preferences', [
@@ -406,6 +414,34 @@ final class GraphCreationRoutesTest extends TestCase
 
         self::assertSame(303, $response->getStatusCode());
         self::assertSame([[12, [5], [1 => ['graph_type_id' => 13, 'indexes' => [$index]]], [], false]], $this->creations);
+    }
+
+    public function testRefusedValuesAreAskedForAgainWithTheAnswers(): void
+    {
+        $this->writeFailure = new GraphValuesRejected('Unable to create Graphs with the submitted values.', array_map(static fn(array $prompt): array => $prompt + ['choices' => [], 'max_length' => null, 'stored' => false], [
+            ['key' => 'g_0_5_title', 'label' => 'Graph Title', 'kind' => 'text', 'value' => 'Chosen'],
+            ['key' => 'c_0_5_3_4', 'label' => 'Path <b>', 'kind' => 'text', 'value' => 'no path'],
+            ['key' => 'c_0_5_3_6', 'label' => 'Community', 'kind' => 'credential', 'value' => '', 'stored' => true],
+            ['key' => 'c_0_5_3_7', 'label' => 'Password', 'kind' => 'credential', 'value' => '', 'stored' => true],
+        ]), ['c_0_5_3_4', 'c_0_5_3_6']);
+
+        $response = $this->submit('create', ['overrides_submitted' => '1', 'templates' => ['5'], 'overrides' => ['c_0_5_3_4' => 'no path', 'c_0_5_3_6' => 'SECRET 1']]);
+
+        self::assertSame(422, $response->getStatusCode());
+        self::assertStringNotContainsString('SECRET', (string) $response->getContent());
+        $page = \Dom\HTMLDocument::createFromString((string) $response->getContent(), LIBXML_NOERROR);
+        self::assertSame('Unable to create Graphs with the submitted values.Path <b>Community', $page->querySelector('[role="alert"]')->textContent);
+        self::assertSame([['override_g_0_5_title', 'Chosen', null], ['override_c_0_5_3_4', 'no path', 'true'], ['override_c_0_5_3_6', null, 'true'], ['override_c_0_5_3_7', null, null]], array_map(
+            static fn(\Dom\Element $field): array => [$field->id, $field->getAttribute('value'), $field->getAttribute('aria-invalid')],
+            iterator_to_array($page->querySelectorAll('[id^="override_"]')),
+        ));
+        // The credential that was typed cannot be left blank now, which would keep the one of the template.
+        self::assertSame([['override_c_0_5_3_6'], ['stored_c_0_5_3_7']], [
+            array_map(static fn(\Dom\Element $field): string => $field->id, iterator_to_array($page->querySelectorAll('[id^="override_"][required]'))),
+            array_map(static fn(\Dom\Element $hint): string => $hint->id, iterator_to_array($page->querySelectorAll('[id^="stored_"]'))),
+        ]);
+        // The form creates the same selection once the values are right.
+        self::assertSame(['5'], array_map(static fn(\Dom\Element $field): ?string => $field->getAttribute('value'), iterator_to_array($page->querySelectorAll('[name="templates[]"]'))));
     }
 
     /** @return iterable<string, array{string, \Throwable, int, string}> */
