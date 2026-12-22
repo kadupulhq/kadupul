@@ -96,6 +96,7 @@ final readonly class GraphCreationController
         $errorMessage = null;
         $prompts = [];
         $refused = [];
+        $retype = [];
         $pendingTemplates = [];
         $pendingQueries = [];
         $status = 200;
@@ -193,6 +194,7 @@ final readonly class GraphCreationController
                 $errorMessage = $translator->trans($error->getMessage(), [], self::DOMAIN);
                 $prompts = $error->prompts;
                 $refused = $error->refused;
+                $retype = $error->retype;
                 $pendingTemplates = $templateIds;
                 $pendingQueries = $selectedQueries;
             } catch (GraphRejected $error) {
@@ -232,6 +234,7 @@ final readonly class GraphCreationController
             'errorMessage' => $errorMessage,
             'prompts' => $prompts,
             'refused' => $refused,
+            'retype' => $retype,
             'pendingTemplates' => $pendingTemplates,
             'pendingQueries' => $pendingQueries,
             'createdCount' => $createdCount,

@@ -117,14 +117,20 @@ final readonly class LegacyGraphCreationGateway implements GraphCreationGateway
         return $prompts;
     }
 
+    /** @return list<string> */
+    private static function keys(mixed $keys): array
+    {
+        return is_array($keys) ? array_values(array_filter($keys, is_string(...))) : [];
+    }
+
     /** @return array<string, callable(array<mixed>): \Throwable> */
     private static function refusals(): array
     {
         return [
             'denied' => static fn(): AggregateTemplateAccessDenied => new AggregateTemplateAccessDenied(false),
             'not_found' => static fn(array $r): GraphNotFound => new GraphNotFound(LegacyTemplateWorker::stated($r, 'Device or Data Query not found.')),
-            'rejected' => static fn(array $r): GraphRejected|GraphValuesRejected => is_array($r['prompts'] ?? null) && is_array($r['refused'] ?? null)
-                ? new GraphValuesRejected(LegacyTemplateWorker::stated($r, 'Invalid New Graphs request.'), self::prompts($r['prompts']), array_values(array_filter($r['refused'], is_string(...))))
+            'rejected' => static fn(array $r): GraphRejected|GraphValuesRejected => is_array($r['prompts'] ?? null)
+                ? new GraphValuesRejected(LegacyTemplateWorker::stated($r, 'Invalid New Graphs request.'), self::prompts($r['prompts']), self::keys($r['refused'] ?? null), self::keys($r['retype'] ?? null))
                 : new GraphRejected(LegacyTemplateWorker::stated($r, 'Invalid New Graphs request.'), LegacyTemplateWorker::field($r), LegacyTemplateWorker::scalarParameters($r)),
         ];
     }
