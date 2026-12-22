@@ -74,6 +74,23 @@ function runPreferences(string $mode): array
                 array($fields['title_font'], 'Arial'), array($fields['title_font'], '<bad>'), array(array('method' => 'unknown'), 'value'));
             $result = array_map(static fn($case) => user_setting_value_allowed($case[0], $case[1]), $cases);
             $GLOBALS['nativeChildCoverageMarkers'] = array('native-preference-validation-completed');
+        } elseif ($argv[2] === 'form') {
+            function __($text) { return $text; }
+            session_save_path(sys_get_temp_dir());
+            session_start(array('use_cookies' => false, 'cache_limiter' => ''));
+            $log = tempnam(sys_get_temp_dir(), 'form-validation-');
+            $config = array('is_web' => false, 'poller_id' => 1, 'base_path' => $argv[1], 'cacti_server_os' => 'unix', 'config_options_array' => array(
+                'log_validation' => 'on', 'log_destination' => '1', 'log_verbosity' => '2', 'path_cactilog' => $log, 'syslog_destination' => '1'));
+            $values = array('port' => bin2hex(random_bytes(6)) . 'x', 'community' => bin2hex(random_bytes(6)) . 'x');
+            $returned = array(form_input_validate($values['port'], 'port', '^[0-9]+$', false),
+                form_input_validate($values['community'], 'community', '^[0-9]+$', false, 3, true));
+            $written = (string) file_get_contents($log);
+            unlink($log);
+            $result = array('returned' => $returned === array_values($values), 'errors' => array_keys($_SESSION['sess_error_fields']),
+                'kept' => array_map(static fn($name) => $_SESSION['sess_field_values'][$name] === $values[$name], array('port' => 'port', 'community' => 'community')),
+                'logged' => array_map(static fn($value) => str_contains($written, $value), $values), 'lines' => substr_count($written, 'Form Validation Failed'));
+            session_destroy();
+            $GLOBALS['nativeChildCoverageMarkers'] = array('native-form-credential-withheld');
         } else {
             $first = debounce_claim_notification('page_error_user_42', 300);
             $repeated = debounce_claim_notification('page_error_user_42', 300);
@@ -90,6 +107,7 @@ function runPreferences(string $mode): array
     $markers = match ($mode) {
         'save' => array('native-preference-persistence-readback', 'credential-generation-retained'),
         'validate' => array('native-preference-validation-completed'),
+        'form' => array('native-form-credential-withheld'),
         default => array('native-debounce-persistence-readback'),
     };
     $registration = \child_coverage_registration(
@@ -137,6 +155,11 @@ test('native preference saving preserves validation and authentication metadata'
 
 test('native setting validation admits field choices and rejects malformed values', function () {
     expect(runPreferences('validate'))->toBe(array(false, true, true, false, true, true, false, true, true, false, true, false, true, false, true, false, false));
+});
+
+test('a refused credential is neither logged nor kept for the form', function () {
+    expect(runPreferences('form'))->toBe(array('returned' => true, 'errors' => array('port', 'community'),
+        'kept' => array('port' => true, 'community' => false), 'logged' => array('port' => true, 'community' => false), 'lines' => 2));
 });
 
 test('native debounce claims persist one row and recover expired or malformed timestamps', function () {
