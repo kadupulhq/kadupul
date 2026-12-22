@@ -1706,26 +1706,15 @@ function get_branch_sort_type()
                         break;
                     }
 
-                    switch ($sort_type) {
-                        case TREE_ORDERING_INHERIT:
-                            print __x('ordering of tree items', 'inherit');
-                            break;
-                        case TREE_ORDERING_NONE:
-                            print __x('ordering of tree items', 'manual');
-                            break;
-                        case TREE_ORDERING_ALPHABETIC:
-                            print __x('ordering of tree items', 'alpha');
-                            break;
-                        case TREE_ORDERING_NATURAL:
-                            print __x('ordering of tree items', 'natural');
-                            break;
-                        case TREE_ORDERING_NUMERIC:
-                            print __x('ordering of tree items', 'numeric');
-                            break;
-                        default:
-                            print '';
-                            break;
-                    }
+                    $names = array(
+                        TREE_ORDERING_INHERIT    => __x('ordering of tree items', 'inherit'),
+                        TREE_ORDERING_NONE       => __x('ordering of tree items', 'manual'),
+                        TREE_ORDERING_ALPHABETIC => __x('ordering of tree items', 'alpha'),
+                        TREE_ORDERING_NATURAL    => __x('ordering of tree items', 'natural'),
+                        TREE_ORDERING_NUMERIC    => __x('ordering of tree items', 'numeric'),
+                    );
+
+                    print $names[$sort_type] ?? '';
                     break;
                 }
             }
