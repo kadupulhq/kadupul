@@ -84,11 +84,11 @@ msgstr "मिश्र केस (लहान-मोठी अक्षरे)
 msgid "New password"
 msgstr "नवीन पासवर्ड"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "पासवर्ड खूप लहान आहे"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "पासवर्ड पडताळणी यशस्वी"
 
@@ -96,11 +96,11 @@ msgstr "पासवर्ड पडताळणी यशस्वी"
 msgid "Password requirements include:"
 msgstr "पासवर्ड आवश्यकतांमध्ये समाविष्ट आहे:"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "पासवर्ड जुळतात"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "पासवर्ड जुळत नाहीत"
 
@@ -137,7 +137,7 @@ msgstr "वापरकर्तानाव"
 msgid "Version %s | %s"
 msgstr "आवृत्ती %s | %s"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "तुम्ही पूर्वी प्रविष्ट केलेला पासवर्ड वापरू शकत नाही!"
 
@@ -188,7 +188,7 @@ msgstr "मला साइन इन ठेवा"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php lib/user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "स्थानिक"
 
@@ -204,7 +204,7 @@ msgstr "Kadupul मध्ये लॉगिन करा"
 msgid "Password"
 msgstr "पासवर्ड"
 
-#: auth_login.php lib/user_admin.php lib/user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "रेल्म"
 
@@ -225,24 +225,12 @@ msgid "You do not have access to any area of Kadupul.  Contact your administrato
 msgstr "तुम्हाला Kadupul च्या कोणत्याही भागावर प्रवेश नाही. तुमच्या प्रशासकाशी संपर्क साधा."
 
 #: bin/legacy-account-profile.php include/global_settings.php lib/html.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "General"
 msgstr "सामान्य"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "सूची दृश्य"
-
-#: bin/legacy-account-profile.php bin/legacy-data-source-editor.php
-#: bin/legacy-data-template-editor.php bin/legacy-graph-create.php
-#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "काहीही नाही"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
@@ -304,6 +292,15 @@ msgstr "बाह्य"
 msgid "Leave dependent Graphs untouched."
 msgstr ""
 
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-identity.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "काहीही नाही"
+
 #: bin/legacy-data-source-editor.php include/global_form.php
 #: lib/html_utility.php
 msgid "Not Selected"
@@ -314,7 +311,7 @@ msgid "Added manually through device automation interface."
 msgstr "डिव्हाइस ऑटोमेशन इंटरफेसद्वारे व्यक्तिचलितपणे जोडले."
 
 #: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 msgid "All"
 msgstr "सर्व"
 
@@ -326,8 +323,7 @@ msgstr "डेटा स्रोताचे नाव"
 msgid "Graph Template Based"
 msgstr "आलेख टेम्पलेट आधारित"
 
-#: bin/legacy-graph-create.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: bin/legacy-graph-create.php lib/api_automation.php
 msgid "Graph Title"
 msgstr "आलेख शीर्षक"
 
@@ -362,7 +358,6 @@ msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "कोणतेही"
 
@@ -409,26 +404,6 @@ msgstr "टेम्पलेट केलेले नाही"
 #: bin/legacy-graph-editor.php
 msgid "[Root]"
 msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Granted"
-msgstr "मंजूर"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/user_admin.php
-msgid "Member"
-msgstr "सदस्य"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Non-Member"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Other Realms"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Restricted"
-msgstr "मर्यादित"
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -589,6 +564,57 @@ msgstr "Kadupul मध्ये एकाधिक डेटा कलेक्�
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "तुम्ही Kadupul मधून डेटा सोर्सेस हटवता तेव्हा, संबंधित RRDfiles आपोआप काढल्या जात नाहीत. या जुन्या फाइल्स काढणे सोपे करण्यासाठी ही उपयुक्तता वापरा."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "तळाशी कन्सोल"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "कन्सोल"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "बाह्य लिंक परवानग्या"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "बाह्य लिंक्स"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "मंजूर"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "सदस्य"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "मर्यादित"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "शीर्ष कन्सोल"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "वरचा टॅब"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "अज्ञात"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1028,25 +1054,22 @@ msgid "All Graphs & Templates"
 msgstr "सर्व आलेख आणि टेम्पलेट्स"
 
 #: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_reports.php
 msgid "Cancel"
 msgstr "रद्द करा"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Clear"
 msgstr "साफ करा"
 
-#: graph_view.php lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php lib/html_tree.php
 msgid "Clear Filters"
 msgstr "फिल्टर्स साफ करा"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_reports.php
 msgid "Default"
 msgstr "डीफॉल्ट"
 
@@ -1057,7 +1080,7 @@ msgstr "डिव्हाइस"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Go"
 msgstr "जा"
 
@@ -1074,8 +1097,7 @@ msgid "Graph Preview Filters"
 msgstr "आलेख पूर्वावलोकन फिल्टर्स"
 
 #: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html_graph.php lib/html_tree.php
 msgid "Graphs"
 msgstr "ग्राफ"
 
@@ -1097,8 +1119,7 @@ msgstr "अहवाल नाव"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php
 msgid "Search"
 msgstr "शोधा"
 
@@ -1106,9 +1127,7 @@ msgstr "शोधा"
 msgid "Select the Report to add the selected Graphs to."
 msgstr "निवडलेले आलेख जोडण्यासाठी अहवाल निवडा."
 
-#: graph_view.php lib/html_graph.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php
 msgid "Set/Refresh Filters"
 msgstr "फिल्टर सेट/रीफ्रेश करा"
 
@@ -1122,7 +1141,6 @@ msgstr "स्रोत प्रकार"
 
 #: graph_view.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "टेम्पलेट"
 
@@ -1563,7 +1581,7 @@ msgstr "सर्व समान डेटा स्रोत (डुप्ल�
 msgid "All User Settings have been returned to their default values."
 msgstr "सर्व वापरकर्ता सेटिंग्ज त्यांच्या डीफॉल्ट मूल्यांवर परत आणल्या गेल्या आहेत."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "परवानगी द्या"
 
@@ -1712,11 +1730,6 @@ msgstr "रंग"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "कॉन्फिगरेशन"
-
-#: include/global_arrays.php lib/functions.php lib/html.php lib/user_admin.php
-#: lib/user_group_admin.php
-msgid "Console"
-msgstr "कन्सोल"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -1919,8 +1932,7 @@ msgstr "डेटा स्रोत अस्तित्वात नाही
 msgid "Data Source, Graph"
 msgstr "डेटा स्रोत, आलेख"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Sources"
 msgstr "डेटा स्रोत"
 
@@ -1974,8 +1986,7 @@ msgid "December"
 msgstr "डिसेंबर"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
 msgid "Delete"
 msgstr "हटवा"
 
@@ -2003,18 +2014,17 @@ msgstr "डिव्हाइस टेम्पलेट अद्यतनि�
 msgid "Device Templates"
 msgstr "डिव्हाइस टेम्पलेट्स"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "डिव्हाइसेस"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Disable"
 msgstr "अक्षम करा"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
-#: lib/html_utility.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_utility.php
 msgid "Disabled"
 msgstr "अक्षम"
 
@@ -2042,14 +2052,12 @@ msgstr "डच"
 msgid "East"
 msgstr "पूर्व"
 
-#: include/global_arrays.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Enable"
 msgstr "सक्षम करा"
 
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Enabled"
 msgstr "सक्षम"
 
@@ -2125,10 +2133,6 @@ msgstr "टेम्पलेट्स निर्यात करा"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "बाह्य लिंक"
-
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
-msgid "External Links"
-msgstr "बाह्य लिंक्स"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -2240,8 +2244,7 @@ msgstr "आलेख टेम्पलेटमध्ये हटवलेल�
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "निर्यात करताना आलेख टेम्पलेट सापडले नाही. ओळखण्यासाठी कृपया डेटाबेस दुरुस्ती स्क्रिप्ट चालवा."
 
-#: include/global_arrays.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/html_tree.php
 msgid "Graph Templates"
 msgstr "ग्राफ टेम्पलेट्स"
 
@@ -2669,7 +2672,6 @@ msgid "Networks"
 msgstr "नेटवर्क्स"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: lib/user_admin.php
 msgid "Never"
 msgstr "कधीही नाही"
 
@@ -3147,8 +3149,7 @@ msgstr "टेलको संबंधित"
 msgid "Template Editor"
 msgstr "टेम्पलेट संपादक"
 
-#: include/global_arrays.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "टेम्पलेट्स"
 
@@ -3233,7 +3234,7 @@ msgstr "ट्री नियम आयटम"
 msgid "Tree Rules"
 msgstr "ट्री नियम"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "ट्रीज"
 
@@ -3370,7 +3371,7 @@ msgstr "वापरकर्तानाव आधीच वापरात आ
 msgid "Username change not permitted for designated template or guest user."
 msgstr "निर्दिष्ट टेम्पलेट किंवा अतिथी वापरकर्त्यासाठी वापरकर्तानाव बदलण्याची परवानगी नाही."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "वापरकर्ते"
 
@@ -4011,7 +4012,6 @@ msgid "Default Timespan"
 msgstr "डीफॉल्ट टाइमस्पॅन"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Description"
 msgstr "वर्णन"
 
@@ -4019,7 +4019,7 @@ msgstr "वर्णन"
 msgid "Determines if the user account is locked."
 msgstr "वापरकर्ता खाते लॉक केलेले आहे की नाही हे ठरवते."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "वापरकर्ता लॉगिन करू शकतो की नाही हे ठरवते."
 
@@ -4145,8 +4145,7 @@ msgstr "या घटकानंतर लीजेंडला पुढच्
 msgid "Friendly Name"
 msgstr "मैत्रीपूर्ण नाव"
 
-#: include/global_form.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php include/global_settings.php
 msgid "Full Name"
 msgstr "पूर्ण नाव"
 
@@ -4226,8 +4225,7 @@ msgstr "उंची (--height)"
 msgid "Hex Value"
 msgstr "हेक्स मूल्य"
 
-#: include/global_form.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "होस्टनेम"
 
@@ -4372,7 +4370,7 @@ msgstr "लॉगरिदमिक स्केलिंग (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "नियम एकत्र करण्यासाठी तार्किक क्रिया."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "लॉगिन पर्याय"
 
@@ -4408,7 +4406,7 @@ msgstr "एकाधिक उदाहरणे"
 msgid "Must Change Password at Next Login"
 msgstr "पुढील लॉगिनवर पासवर्ड बदलणे आवश्यक"
 
-#: include/global_form.php lib/installer.php lib/user_admin.php lib/vdef.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "नाव"
 
@@ -5037,7 +5035,7 @@ msgstr "वापरकर्त्याला पूर्वावलोक�
 msgid "User Has Rights to Tree View"
 msgstr "वापरकर्त्याला ट्री दृश्याचे अधिकार आहेत"
 
-#: include/global_form.php lib/user_admin.php
+#: include/global_form.php
 msgid "User Name"
 msgstr "वापरकर्ता नाव"
 
@@ -6503,7 +6501,7 @@ msgid "New Window"
 msgstr "नवीन विंडो"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/user_admin.php lib/user_group_admin.php
+#: lib/automation_rule_preview.php
 msgid "No"
 msgstr "नाही"
 
@@ -7949,8 +7947,7 @@ msgid "Word Wrap"
 msgstr "वर्ड रॅप"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/automation_rule_preview.php lib/installer.php
 msgid "Yes"
 msgstr "होय"
 
@@ -8099,7 +8096,7 @@ msgstr "आलेख जुळणी नियम"
 msgid "Graph Template Name"
 msgstr "आलेख टेम्पलेट नाव"
 
-#: lib/api_automation.php lib/user_admin.php lib/user_group_admin.php
+#: lib/api_automation.php
 msgid "ID"
 msgstr "ID"
 
@@ -8208,7 +8205,6 @@ msgid "Search Pattern"
 msgstr "शोध पॅटर्न"
 
 #: lib/api_automation.php lib/html_reports.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Status"
 msgstr "स्थिती"
 
@@ -8219,13 +8215,6 @@ msgstr "या नियमाशी जुळणारे कोणतेही
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "प्रकार"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
-#: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
-#: lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "अज्ञात"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -8478,8 +8467,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "लॉग फाइल रिकामा करण्यासाठी 'पुढे जा' वर क्लिक करा.<br><br><br>टीप: लॉगिंग Kadupul आणि Syslog या दोन्हींवर सेट केले असल्यास, लॉग माहिती Syslog मध्ये राहील."
 
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 msgid "Continue"
 msgstr "सुरू ठेवा"
 
@@ -9079,7 +9067,7 @@ msgstr "बायपास केलेले"
 msgid "Checking Configuration...<br>"
 msgstr "कॉन्फिगरेशन तपासत आहे...<br>"
 
-#: lib/functions.php lib/user_admin.php lib/user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "कॉपी करा"
 
@@ -9165,7 +9153,6 @@ msgid "Method: SMTP"
 msgstr "पद्धत: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: lib/user_admin.php
 msgid "N/A"
 msgstr "लागू नाही"
 
@@ -9708,7 +9695,7 @@ msgstr "बग कळवा"
 msgid "Save graph"
 msgstr "आलेख जतन करा"
 
-#: lib/html.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html.php
 msgid "Select All"
 msgstr "सर्व निवडा"
 
@@ -9720,7 +9707,7 @@ msgstr "सर्व पंक्ती निवडा"
 msgid "Shortcuts"
 msgstr "शॉर्टकट्स"
 
-#: lib/html.php lib/user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "सर्व दर्शवा"
 
@@ -10460,12 +10447,12 @@ msgstr "वापरकर्ता स्तर"
 msgid "Using CSS"
 msgstr "CSS वापरत आहे"
 
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 #, php-format
 msgid "[edit: %s]"
 msgstr "[संपादन: %s]"
 
-#: lib/html_reports.php lib/import.php lib/user_admin.php
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[नवीन]"
 
@@ -12666,616 +12653,9 @@ msgstr "चुकीच्या डेटा मुळे %s साठी आ�
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "टीप: डेटा स्रोत पडताळणी अपयशामुळे डेटा क्वेरी %s आणि निर्देशांक %s साठी आलेख जोडला गेला नाही"
 
-#: lib/user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 महिन्यापूर्वी"
-
-#: lib/user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 आठवड्यापूर्वी"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>टीप:</b> सिस्टम आलेख धोरण 'Device' आहे, म्हणजे वापरकर्त्याकडे आलेख किंवा डिव्हाइसचा प्रवेश असल्यास त्याला आलेखाचा प्रवेश मिळतो"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>टीप:</b> सिस्टम आलेख धोरण 'Graph Template' आहे, म्हणजे वापरकर्त्याकडे आलेख किंवा आलेख टेम्पलेटचा प्रवेश असल्यास त्याला आलेखाचा प्रवेश मिळतो"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>टीप:</b> सिस्टम आलेख धोरण 'Permissive' आहे, म्हणजे वापरकर्त्याकडे आलेख, डिव्हाइस किंवा आलेख टेम्पलेटपैकी किमान एकाचा प्रवेश असल्यास त्याला आलेखाचा प्रवेश मिळतो"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>टीप:</b> सिस्टम आलेख धोरण 'Restrictive' आहे, म्हणजे वापरकर्त्याकडे आलेखाचा किंवा डिव्हाइस आणि आलेख टेम्पलेट या दोन्हींचा प्रवेश असल्यास त्याला आलेखाचा प्रवेश मिळतो"
-
-#: lib/user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 महिन्यापूर्वी"
-
-#: lib/user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 महिन्यांपूर्वी"
-
-#: lib/user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 महिन्यांपूर्वी"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "ALLOW"
-msgstr "परवानगी द्या"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Granted"
-msgstr "प्रवेश मंजूर"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Restricted"
-msgstr "प्रवेश प्रतिबंधित"
-
-#: lib/user_admin.php
-msgid "Assign Membership"
-msgstr "सदस्यत्व नियुक्त करा"
-
-#: lib/user_admin.php
-msgid "Basic"
-msgstr "मूलभूत"
-
-#: lib/user_admin.php
-msgid "Batch Copy"
-msgstr "बॅच कॉपी"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Bottom Console"
-msgstr "तळाशी कन्सोल"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "निवडलेल्या वापरकर्त्याची खालील नवीन वापरकर्त्यामध्ये प्रत तयार करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "निवडलेले वापरकर्ते हटवण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "निवडलेले वापरकर्ते अक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "निवडलेले वापरकर्ते सक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "निवडलेल्या टेम्पलेट वापरकर्ता सेटिंग्ज आणि परवानग्यांसह वापरकर्त्याच्या सेटिंग्ज ओव्हरराइट करण्यासाठी 'पुढे जा' वर क्लिक करा. मूळ वापरकर्त्याचे पूर्ण नाव, पासवर्ड, क्षेत्र (Realm) आणि सक्षम स्थिती कायम ठेवली जाईल, इतर सर्व फील्ड टेम्पलेट वापरकर्त्याकडून ओव्हरराइट केले जातील."
-
-#: lib/user_admin.php
-msgid "Copy User"
-msgstr "वापरकर्ता कॉपी करा"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "DENY"
-msgstr "नाकारा"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Device Policy"
-msgstr "डीफॉल्ट डिव्हाइस धोरण"
-
-#: lib/user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "या वापरकर्त्यासाठी डीफॉल्ट डिव्हाइस धोरण"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "डीफॉल्ट आलेख धोरण"
-
-#: lib/user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "या वापरकर्त्यासाठी डीफॉल्ट आलेख धोरण"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "डीफॉल्ट आलेख टेम्पलेट धोरण"
-
-#: lib/user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "या वापरकर्त्यासाठी डीफॉल्ट आलेख टेम्पलेट धोरण"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "डीफॉल्ट वृक्ष धोरण"
-
-#: lib/user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "या वापरकर्त्यासाठी डीफॉल्ट वृक्ष धोरण"
-
-#: lib/user_admin.php
-msgid "Delete User(s)"
-msgstr "वापरकर्ते हटवा"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Deny"
-msgstr "नाकारा"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Perms"
-msgstr "डिव्हाइस परवानग्या"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Policy"
-msgstr "डिव्हाइस धोरण"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "डिव्हाइस परवानगी %s"
-
-#: lib/user_admin.php
-msgid "Disable User(s)"
-msgstr "वापरकर्ते अक्षम करा"
-
-#: lib/user_admin.php
-msgid "Domain"
-msgstr "डोमेन"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Effective Policy"
-msgstr "प्रभावी धोरण"
-
-#: lib/user_admin.php
-msgid "Enable User(s)"
-msgstr "वापरकर्ते सक्षम करा"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "External Link Permissions"
-msgstr "बाह्य लिंक परवानग्या"
-
-#: lib/user_admin.php
-msgid "Full Name:"
-msgstr "पूर्ण नाव:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Grant Access"
-msgstr "प्रवेश मंजूर करा"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "आलेख परवानग्या %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Perms"
-msgstr "आलेख परवानग्या"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Policy"
-msgstr "ग्राफ धोरण"
-
-#: lib/user_admin.php
-msgid "Group"
-msgstr "गट"
-
-#: lib/user_admin.php
-msgid "Group Membership"
-msgstr "गट सदस्यत्व"
-
-#: lib/user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "गट सदस्यत्व %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Groups"
-msgstr "गट"
-
-#: lib/user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: lib/user_admin.php
-msgid "Last Login"
-msgstr "शेवटचे लॉगिन"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "जुन्या परवानग्या"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "कोणतीही जुळणारी डिव्हाइसेस सापडली नाहीत"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "कोणतेही जुळणारे आलेख टेम्पलेट्स सापडले नाहीत"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "कोणतेही जुळणारे आलेख सापडले नाहीत"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "कोणतेही जुळणारे ट्री आढळले नाहीत"
-
-#: lib/user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "कोणतेही जुळणारे वापरकर्ता गट आढळले नाहीत"
-
-#: lib/user_admin.php
-msgid "No Users Found"
-msgstr "कोणतेही वापरकर्ते आढळले नाहीत"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Non Member"
-msgstr "सदस्य नसलेला"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "केवळ अपवाद दर्शवा"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Permissions"
-msgstr "परवानग्या"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "प्लगइन परवानग्या"
-
-#: lib/user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "धोरणे (आलेख/डिव्हाइस/टेम्पलेट)"
-
-#: lib/user_admin.php
-msgid "Realm:"
-msgstr "क्षेत्र (Realm):"
-
-#: lib/user_admin.php
-msgid "Remove Membership"
-msgstr "सदस्यत्व काढा"
-
-#: lib/user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "वापरकर्ता सेटिंग्ज रीसेट करा"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Revoke Access"
-msgstr "प्रवेश रद्द करा"
-
-#: lib/user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "हे खाते स्थानिक (Local) क्षेत्रात हलविण्यासाठी नवीन पासवर्ड सेट करा."
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Name"
-msgstr "टेम्पलेट नाव"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "टेम्पलेट परवानगी %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Perms"
-msgstr "टेम्पलेट परवानग्या"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Policy"
-msgstr "टेम्पलेट धोरण"
-
-#: lib/user_admin.php
-msgid "Template User:"
-msgstr "टेम्पलेट वापरकर्ता:"
-
-#: lib/user_admin.php
-msgid "Template Username:"
-msgstr "टेम्पलेट वापरकर्तानाव:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Console"
-msgstr "शीर्ष कन्सोल"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Tab"
-msgstr "वरचा टॅब"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Total Graphs"
-msgstr "एकूण आलेख"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Name"
-msgstr "ट्री नाव"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "ट्री परवानगी %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Perms"
-msgstr "ट्री परवानग्या"
-
-#: lib/user_admin.php
-msgid "Unavailable"
-msgstr "अनुपलब्ध"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Update"
-msgstr "अद्यतनित करा"
-
-#: lib/user_admin.php
-msgid "User ID"
-msgstr "वापरकर्ता ID"
-
-#: lib/user_admin.php
-msgid "User Management"
-msgstr "वापरकर्ता व्यवस्थापन"
-
-#: lib/user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "वापरकर्ता व्यवस्थापन %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Permissions"
-msgstr "वापरकर्ता परवानग्या"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Settings"
-msgstr "वापरकर्ता सेटिंग्ज"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "वापरकर्ता सेटिंग्ज %s"
-
-#: lib/user_admin.php
-msgid "User not found."
-msgstr "वापरकर्ता आढळला नाही."
-
-#: lib/user_admin.php
-msgid "User(s) to update:"
-msgstr "अद्यतनित करायचे वापरकर्ते:"
-
-#: lib/user_admin.php
-msgid "Username:"
-msgstr "वापरकर्तानाव:"
-
-#: lib/user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "तुम्हाला वर्तमान लॉगिन खाते हटवण्याची परवानगी नाही"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "तुम्हाला वर्तमान लॉगिन खाते अक्षम करण्याची परवानगी नाही"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "तुम्हाला प्राथमिक प्रशासक खाते अक्षम करण्याची परवानगी नाही"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "तुम्हाला वर्तमान लॉगिन खात्यावर ओव्हरराइट करण्याची परवानगी नाही"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "तुम्हाला प्राथमिक प्रशासक खात्यावर ओव्हरराइट करण्याची परवानगी नाही"
-
-#: lib/user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "या गटासाठी अधिक वर्णनात्मक नाव, ज्यामध्ये मोकळी जागा किंवा विशेष वर्णांचा समावेश असू शकतो."
-
-#: lib/user_group_admin.php
-msgid "Add to Group"
-msgstr "गटात जोडा"
-
-#: lib/user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "या गटातील वापरकर्त्यांना सानुकूल वापरकर्ता सेटिंग्ज ठेवण्याची अनुमती द्या"
-
-#: lib/user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "साफ करा"
-
-#: lib/user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "साफ करा"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "खालील वापरकर्ता गटाची नवीन वापरकर्ता गटामध्ये प्रत तयार करण्यासाठी 'पुढे जा' वर क्लिक करा."
-msgstr[1] "खालील वापरकर्ता गटांच्या नवीन वापरकर्ता गटांमध्ये प्रती तयार करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "खालील वापरकर्ता गट हटवण्यासाठी 'पुढे जा' वर क्लिक करा"
-msgstr[1] "खालील वापरकर्ता गट हटवण्यासाठी 'पुढे जा' वर क्लिक करा"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "खालील वापरकर्ता गट अक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा."
-msgstr[1] "खालील वापरकर्ता गट अक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "खालील वापरकर्ता गट सक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा."
-msgstr[1] "खालील वापरकर्ता गट सक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: lib/user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "वापरकर्ता गट कॉपी करा"
-msgstr[1] "वापरकर्ता गट कॉपी करा"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "या वापरकर्ता गटासाठी डीफॉल्ट आलेख धोरण"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "या वापरकर्ता गटासाठी डीफॉल्ट आलेख टेम्पलेट धोरण"
-
-#: lib/user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "या वापरकर्ता गटासाठी डीफॉल्ट वृक्ष धोरण"
-
-#: lib/user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "वापरकर्त्याच्या सेटिंगवर सोडा"
-
-#: lib/user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "वापरकर्ता गट हटवा"
-msgstr[1] "वापरकर्ता गट हटवा"
-
-#: lib/user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "वापरकर्ता गट अक्षम करा"
-msgstr[1] "वापरकर्ता गट अक्षम करा"
-
-#: lib/user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "वापरकर्ता गट सक्षम करा"
-msgstr[1] "वापरकर्ता गट सक्षम करा"
-
-#: lib/user_group_admin.php
-msgid "General Group Options"
-msgstr "सामान्य गट पर्याय"
-
-#: lib/user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "जा"
-
-#: lib/user_group_admin.php
-msgid "Graph List Rights"
-msgstr "आलेख सूची अधिकार"
-
-#: lib/user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "आलेख पूर्वावलोकन अधिकार"
-
-#: lib/user_group_admin.php
-msgid "Group Description"
-msgstr "गट वर्णन"
-
-#: lib/user_group_admin.php
-msgid "Group Member"
-msgstr "गट सदस्य"
-
-#: lib/user_group_admin.php
-msgid "Group Name"
-msgstr "गटाचे नाव"
-
-#: lib/user_group_admin.php
-msgid "Group Prefix:"
-msgstr "गट उपसर्ग:"
-
-#: lib/user_group_admin.php
-msgid "Login Name"
-msgstr "लॉगिन नाव"
-
-#: lib/user_group_admin.php
-msgid "Members"
-msgstr "सदस्य"
-
-#: lib/user_group_admin.php
-msgid "Membership"
-msgstr "सदस्यत्व"
-
-#: lib/user_group_admin.php
-msgid "New Group"
-msgstr "नवीन गट"
-
-#: lib/user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "कोणतेही जुळणारे गट सदस्य आढळले नाहीत"
-
-#: lib/user_group_admin.php
-msgid "No User Groups Found"
-msgstr "कोणतेही वापरकर्ता गट आढळले नाहीत"
-
-#: lib/user_group_admin.php
-msgid "Remove from Group"
-msgstr "गटातून काढा"
-
-#: lib/user_group_admin.php
-msgid "Restrict Access"
-msgstr "प्रवेश मर्यादित करा"
-
-#: lib/user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "येथे कोणतेही वापरकर्ता खाते-विशिष्ट पर्याय सेट करा."
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "या गटातील वापरकर्त्यांना आलेख सूचीवर प्रवेश असावा का?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "या गटातील वापरकर्त्यांना आलेख पूर्वावलोकनावर प्रवेश असावा का?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "या गटातील वापरकर्त्यांना ट्रीवर प्रवेश असावा का?"
-
-#: lib/user_group_admin.php
-msgid "Show Members"
-msgstr "सदस्य दर्शवा"
-
-#: lib/user_group_admin.php
-msgid "Show the Console"
-msgstr "कन्सोल दर्शवा"
-
-#: lib/user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "वापरकर्त्याने त्यांच्या ब्राउझरवर निर्देशित केलेले पृष्ठ दर्शवा"
-
-#: lib/user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "डीफॉल्ट आलेख स्क्रीन दर्शवा"
-
-#: lib/user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "गट उपसर्गामध्ये केवळ अक्षरे, अंक, मोकळी जागा आणि . _ \\ @ - वर्ण असू शकतात"
-
 #: lib/user_group_admin.php
 msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
 msgstr "कॉपी केलेले गट नाव अंकीय प्रत्ययासह 20 वर्णांपेक्षा जास्त नसावे."
-
-#: lib/user_group_admin.php
-msgid "The name of this Group."
-msgstr "या गटाचे नाव."
-
-#: lib/user_group_admin.php
-msgid "Tree Rights"
-msgstr "ट्री अधिकार"
-
-#: lib/user_group_admin.php
-msgid "User Group Management"
-msgstr "वापरकर्ता गट व्यवस्थापन"
-
-#: lib/user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "वापरकर्ता गट व्यवस्थापन [संपादन: %s]"
-
-#: lib/user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "वापरकर्ता गट व्यवस्थापन [नवीन]"
-
-#: lib/user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "या वापरकर्ता गटातील वापरकर्ता लॉग इन करतो तेव्हा काय करावे."
 
 #: lib/utility.php
 #, php-format

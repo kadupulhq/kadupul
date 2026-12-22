@@ -85,11 +85,11 @@ msgstr "Jāsatur jaukts reģistrs"
 msgid "New password"
 msgstr "Jaunā parole"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "Parole par īsu"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "Paroles prasības pārbaude izturēta"
 
@@ -97,11 +97,11 @@ msgstr "Paroles prasības pārbaude izturēta"
 msgid "Password requirements include:"
 msgstr "Paroles prasības:"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "Paroles sakrīt"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "Paroles nesakrīt"
 
@@ -138,7 +138,7 @@ msgstr "Lietotājvārds"
 msgid "Version %s | %s"
 msgstr "Versija %s | %s"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "Jūs nevarat izmantot iepriekš ievadītu paroli!"
 
@@ -189,7 +189,7 @@ msgstr "Saglabāt mani kā autorizējušos"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php lib/user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Vietējais"
 
@@ -205,7 +205,7 @@ msgstr "Autorizēties Kadupul"
 msgid "Password"
 msgstr "Parole"
 
-#: auth_login.php lib/user_admin.php lib/user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Apgabals"
 
@@ -226,24 +226,12 @@ msgid "You do not have access to any area of Kadupul.  Contact your administrato
 msgstr "Jums nav piekļuves nevienai Kadupul sadaļai.  Sazinieties ar savu Kadupul administratoru."
 
 #: bin/legacy-account-profile.php include/global_settings.php lib/html.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "General"
 msgstr "Pamata"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "Saraksta skats"
-
-#: bin/legacy-account-profile.php bin/legacy-data-source-editor.php
-#: bin/legacy-data-template-editor.php bin/legacy-graph-create.php
-#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Neviena"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
@@ -305,6 +293,15 @@ msgstr "Ārējais"
 msgid "Leave dependent Graphs untouched."
 msgstr ""
 
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-identity.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Neviena"
+
 #: bin/legacy-data-source-editor.php include/global_form.php
 #: lib/html_utility.php
 msgid "Not Selected"
@@ -315,7 +312,7 @@ msgid "Added manually through device automation interface."
 msgstr "Pievienots manuāli, izmantojot ierīces automatizācijas saskarni."
 
 #: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 msgid "All"
 msgstr "Visi"
 
@@ -327,8 +324,7 @@ msgstr "Datu avota nosaukums"
 msgid "Graph Template Based"
 msgstr "Pamatojoties uz diagrammas veidni"
 
-#: bin/legacy-graph-create.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: bin/legacy-graph-create.php lib/api_automation.php
 msgid "Graph Title"
 msgstr "Grafika nosaukums"
 
@@ -363,7 +359,6 @@ msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Jebkuru"
 
@@ -410,26 +405,6 @@ msgstr "Nav veidnes"
 #: bin/legacy-graph-editor.php
 msgid "[Root]"
 msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Granted"
-msgstr "Piešķirts"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/user_admin.php
-msgid "Member"
-msgstr "Biedrs"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Non-Member"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Other Realms"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Restricted"
-msgstr "Ierobežots"
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -590,6 +565,57 @@ msgstr "Darbinot vairākus datu vācējus sistēmā Kadupul, Kadupul mēģinās 
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Dzēšot datu avotus no Kadupul, attiecīgie RRD faili netiek noņemti automātiski. Izmantojiet šo utilītu, lai atvieglotu šo veco failu noņemšanu."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "Apakšējā konsole"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "Konsole"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Ārējo saišu atļaujas"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Ārējās saites"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "Piešķirts"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Biedrs"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Ierobežots"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "Augšējā konsole"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "Augšējā cilne"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Nezināms"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1033,25 +1059,22 @@ msgid "All Graphs & Templates"
 msgstr "Visi grafiki un veidnes"
 
 #: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_reports.php
 msgid "Cancel"
 msgstr "Atcelt"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Clear"
 msgstr "Notīrīt"
 
-#: graph_view.php lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php lib/html_tree.php
 msgid "Clear Filters"
 msgstr "Notīrīt filtrus"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_reports.php
 msgid "Default"
 msgstr "Noklusējuma"
 
@@ -1062,7 +1085,7 @@ msgstr "Ierīce"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Go"
 msgstr "Doties"
 
@@ -1079,8 +1102,7 @@ msgid "Graph Preview Filters"
 msgstr "Grafika priekšskatījuma filtrēšana"
 
 #: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html_graph.php lib/html_tree.php
 msgid "Graphs"
 msgstr "Grafiki"
 
@@ -1102,8 +1124,7 @@ msgstr "Pārskata nosaukums"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php
 msgid "Search"
 msgstr "Meklēt"
 
@@ -1111,9 +1132,7 @@ msgstr "Meklēt"
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Atlasiet pārskatu, kuram pievienot atlasītos grafikus."
 
-#: graph_view.php lib/html_graph.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php
 msgid "Set/Refresh Filters"
 msgstr "Atlasīt/Atjaunināt filtrus"
 
@@ -1127,7 +1146,6 @@ msgstr "Avota veids"
 
 #: graph_view.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Veidne"
 
@@ -1568,7 +1586,7 @@ msgstr "Visi līdzīgi datu avoti (ieskaitot dublikātus)"
 msgid "All User Settings have been returned to their default values."
 msgstr "Visi lietotāja iestatījumi ir atgriezti to noklusējuma vērtībās."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Atļaut"
 
@@ -1717,11 +1735,6 @@ msgstr "Krāsas"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Konfigurācija"
-
-#: include/global_arrays.php lib/functions.php lib/html.php lib/user_admin.php
-#: lib/user_group_admin.php
-msgid "Console"
-msgstr "Konsole"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -1924,8 +1937,7 @@ msgstr "Datu avots nepastāv."
 msgid "Data Source, Graph"
 msgstr "Datu avots, grafiks"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Sources"
 msgstr "Datu avoti"
 
@@ -1979,8 +1991,7 @@ msgid "December"
 msgstr "Decembris"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
 msgid "Delete"
 msgstr "Dzēst"
 
@@ -2008,18 +2019,17 @@ msgstr "Ierīces veidne ir atjaunināta. Atcerieties sinhronizēt ierīces, lai 
 msgid "Device Templates"
 msgstr "Ierīču veidnes"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Ierīces"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Disable"
 msgstr "Atspējot"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
-#: lib/html_utility.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_utility.php
 msgid "Disabled"
 msgstr "Atspējots"
 
@@ -2047,14 +2057,12 @@ msgstr "Holandiešu"
 msgid "East"
 msgstr "Austrumi"
 
-#: include/global_arrays.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Enable"
 msgstr "Iespējot"
 
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Enabled"
 msgstr "Iespējots"
 
@@ -2130,10 +2138,6 @@ msgstr "Izgūt veidnes"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "Ārējā saite"
-
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
-msgid "External Links"
-msgstr "Ārējās saites"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -2245,8 +2249,7 @@ msgstr "Diagrammas veidnē ir dzēsts GPrint prefikss. Lūdzu, palaidiet datu b�
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "Izgūšanas laikā netika atrasta neviena diagrammas veidne.  Lūdzu, palaidiet datubāzes labošanas skriptu, lai identificētu."
 
-#: include/global_arrays.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/html_tree.php
 msgid "Graph Templates"
 msgstr "Grafiku veidnes"
 
@@ -2674,7 +2677,6 @@ msgid "Networks"
 msgstr "Tīkli"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: lib/user_admin.php
 msgid "Never"
 msgstr "Nekad"
 
@@ -3152,8 +3154,7 @@ msgstr "Telekomunikācijas uzņēmuma saistīta"
 msgid "Template Editor"
 msgstr "Veidņu redaktors"
 
-#: include/global_arrays.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Veidnes"
 
@@ -3238,7 +3239,7 @@ msgstr "Koka kārtulas vienumi"
 msgid "Tree Rules"
 msgstr "Koku noteikumi"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Koki"
 
@@ -3375,7 +3376,7 @@ msgstr "Lietotājvārds jau tiek lietots."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "Lietotājvārda maiņa nav atļauta noteiktai veidnei vai vieslietotājam."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Lietotāji"
 
@@ -4016,7 +4017,6 @@ msgid "Default Timespan"
 msgstr "Noklusējuma laika posms"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Description"
 msgstr "Apraksts"
 
@@ -4024,7 +4024,7 @@ msgstr "Apraksts"
 msgid "Determines if the user account is locked."
 msgstr "Nosaka, vai lietotāja konts ir bloķēts."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Nosaka, vai lietotājs var pieteikties."
 
@@ -4150,8 +4150,7 @@ msgstr "Piespiež rādīt leģendu nākamā rindā pēc šī elementa."
 msgid "Friendly Name"
 msgstr "Draudzīgs Vārds"
 
-#: include/global_form.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php include/global_settings.php
 msgid "Full Name"
 msgstr "Pilnais vārds un uzvārds"
 
@@ -4231,8 +4230,7 @@ msgstr "Augstums (--height)"
 msgid "Hex Value"
 msgstr "Hex vērtība"
 
-#: include/global_form.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Resursdatora nosaukums"
 
@@ -4377,7 +4375,7 @@ msgstr "Logaritmiskā mērogošana (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "Loģiska darbība noteikumu apvienošanai."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Pieteikšanās opcijas"
 
@@ -4413,7 +4411,7 @@ msgstr "Vairāki gadījumi"
 msgid "Must Change Password at Next Login"
 msgstr "Nākamajā pieteikšanās reizē ir jāmaina parole"
 
-#: include/global_form.php lib/installer.php lib/user_admin.php lib/vdef.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Nosaukums"
 
@@ -5042,7 +5040,7 @@ msgstr "Lietotājam ir tiesības uz priekšskatījuma skatu"
 msgid "User Has Rights to Tree View"
 msgstr "Lietotājam ir tiesības uz koka skatu"
 
-#: include/global_form.php lib/user_admin.php
+#: include/global_form.php
 msgid "User Name"
 msgstr "Lietotājvārds"
 
@@ -6508,7 +6506,7 @@ msgid "New Window"
 msgstr "Jauns logs"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/user_admin.php lib/user_group_admin.php
+#: lib/automation_rule_preview.php
 msgid "No"
 msgstr "Nē"
 
@@ -7954,8 +7952,7 @@ msgid "Word Wrap"
 msgstr "Vārdu aplaušana"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/automation_rule_preview.php lib/installer.php
 msgid "Yes"
 msgstr "Jā"
 
@@ -8104,7 +8101,7 @@ msgstr "Grafika atbilstības kārtula"
 msgid "Graph Template Name"
 msgstr "Grafika veidnes nosaukums"
 
-#: lib/api_automation.php lib/user_admin.php lib/user_group_admin.php
+#: lib/api_automation.php
 msgid "ID"
 msgstr "ID"
 
@@ -8213,7 +8210,6 @@ msgid "Search Pattern"
 msgstr "Meklēšanas modelis"
 
 #: lib/api_automation.php lib/html_reports.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Status"
 msgstr "Statuss"
 
@@ -8224,13 +8220,6 @@ msgstr "Nav neviena objekta, kas atbilstu šai kārtulai."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Tips"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
-#: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
-#: lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Nezināms"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -8483,8 +8472,7 @@ msgstr "Pastiprināt"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Noklikšķiniet uz \"Turpināt\", lai iztīrītu žurnāla failu.<br><br><br> Piezīme. Ja reģistrēšana ir iestatīta gan uz Kadupul, gan uz Syslog, žurnāla informācija paliks sistēmā Syslog."
 
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 msgid "Continue"
 msgstr "Turpināt"
 
@@ -9084,7 +9072,7 @@ msgstr "Apbraukts"
 msgid "Checking Configuration...<br>"
 msgstr "Notiek konfigurācijas pārbaude...<br>"
 
-#: lib/functions.php lib/user_admin.php lib/user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Kopēt"
 
@@ -9170,7 +9158,6 @@ msgid "Method: SMTP"
 msgstr "Metode: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: lib/user_admin.php
 msgid "N/A"
 msgstr "Nav pieejams"
 
@@ -9713,7 +9700,7 @@ msgstr "Ziņot par kļūdu"
 msgid "Save graph"
 msgstr "Saglabāt grafiku"
 
-#: lib/html.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html.php
 msgid "Select All"
 msgstr "Izvēlieties visu"
 
@@ -9725,7 +9712,7 @@ msgstr "Atlasiet Visas rindas"
 msgid "Shortcuts"
 msgstr "Īsceļi"
 
-#: lib/html.php lib/user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Rādīt visu"
 
@@ -10465,12 +10452,12 @@ msgstr "Lietotāja līmenis"
 msgid "Using CSS"
 msgstr "Izmantojot CSS"
 
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 #, php-format
 msgid "[edit: %s]"
 msgstr "[labot: %s]"
 
-#: lib/html_reports.php lib/import.php lib/user_admin.php
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[jauns]"
 
@@ -12671,624 +12658,9 @@ msgstr "Grafiks %s nav izveidots sliktu datu dēļ"
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "PIEZĪME: Grafiks nav pievienots %s datu vaicājumam un %s indeksam datu avota pārbaudes kļūmes dēļ"
 
-#: lib/user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< Pirms mazāk nekā 1 mēneša"
-
-#: lib/user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< Pirms mazāk nekā 1 nedēļas"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Piezīme.</b> Sistēmas grafika politika ir “ierīce”, kas nozīmē, ka lietotājam ir jābūt piekļuvei grafikam vai ierīcei, lai piekļūtu grafikam"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Piezīme:</b> Sistēmas grafika politika ir \"Grafika veidne\", kas nozīmē, ka lietotājam ir jābūt piekļuvei grafikam vai grafika veidnei, lai piekļūtu grafikam"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Piezīme.</b> Sistēmas grafika politika ir “atļaujoša”, kas nozīmē, ka lietotājam ir jābūt piekļuvei vismaz vienai no diagrammām, ierīcēm vai diagrammas veidnēm, lai piekļūtu grafikam"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Piezīme.</b> Sistēmas grafika politika ir “ierobežojoša”, kas nozīmē, ka lietotājam ir jābūt piekļuvei grafikam vai ierīcei un grafika veidnei, lai piekļūtu grafikam"
-
-#: lib/user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> Pirms vairāk nekā 1 mēneša"
-
-#: lib/user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> Pirms vairāk nekā 2 mēnešiem"
-
-#: lib/user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> Pirms vairāk nekā 4 mēnešiem"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "ALLOW"
-msgstr "ATĻAUT"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Granted"
-msgstr "Piekļuve piešķirta"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Restricted"
-msgstr "Piekļuve ierobežota"
-
-#: lib/user_admin.php
-msgid "Assign Membership"
-msgstr "Piešķirt dalību"
-
-#: lib/user_admin.php
-msgid "Basic"
-msgstr "Pamata"
-
-#: lib/user_admin.php
-msgid "Batch Copy"
-msgstr "Partijas kopija"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Bottom Console"
-msgstr "Apakšējā konsole"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "Noklikšķiniet uz 'Turpināt', lai kopētu atlasīto lietotāju uz jaunu tālāk norādīto lietotāju."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "Noklikšķiniet uz \"Turpināt\", lai dzēstu atlasītos lietotājus."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "Noklikšķiniet uz \"Turpināt\", lai atspējotu atlasītos lietotājus."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "Noklikšķiniet uz \"Turpināt\", lai iespējotu atlasītos lietotājus."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "Noklikšķiniet uz \"Turpināt\", lai pārrakstītu lietotāja(-u) iestatījumus ar atlasīto veidni Lietotāja iestatījumi un atļaujas. Sākotnējie lietotāji Pilns vārds, Parole, Realm un Enable statuss tiks saglabāti, visi pārējie lauki tiks pārrakstīti no Veidnes lietotāja."
-
-#: lib/user_admin.php
-msgid "Copy User"
-msgstr "Kopēt lietotāju"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "DENY"
-msgstr "NOLIEGT"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Device Policy"
-msgstr "Noklusējuma ierīces politika"
-
-#: lib/user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "Noklusējuma ierīces politika šim lietotājam"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "Noklusējuma grafika politika"
-
-#: lib/user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "Noklusējuma grafika politika šim lietotājam"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "Noklusējuma grafika veidņu politika"
-
-#: lib/user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "Noklusējuma grafika veidņu politika šim lietotājam"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "Noklusējuma koka politika"
-
-#: lib/user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "Šī lietotāja noklusējuma koka politika"
-
-#: lib/user_admin.php
-msgid "Delete User(s)"
-msgstr "Dzēst lietotāju(s)"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Deny"
-msgstr "Noliegt"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Perms"
-msgstr "Ierīces atļaujas"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Policy"
-msgstr "Ierīces politika"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Ierīču atļauja %s"
-
-#: lib/user_admin.php
-msgid "Disable User(s)"
-msgstr "Atspējot lietotājus"
-
-#: lib/user_admin.php
-msgid "Domain"
-msgstr "Domēns"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Effective Policy"
-msgstr "Efektivitātes politika"
-
-#: lib/user_admin.php
-msgid "Enable User(s)"
-msgstr "Iespējot lietotājus"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Ārējo saišu atļaujas"
-
-#: lib/user_admin.php
-msgid "Full Name:"
-msgstr "Pilnais vārds:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Grant Access"
-msgstr "Piešķirt piekļuvi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "Diagrammas atļaujas %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Perms"
-msgstr "Grafika atļaujas"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Policy"
-msgstr "Grafika politika"
-
-#: lib/user_admin.php
-msgid "Group"
-msgstr "Grupa"
-
-#: lib/user_admin.php
-msgid "Group Membership"
-msgstr "Dalība grupā"
-
-#: lib/user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Dalība grupā %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Groups"
-msgstr "Grupas"
-
-#: lib/user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: lib/user_admin.php
-msgid "Last Login"
-msgstr "Pēdējā Vizīte"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Mantotās atļaujas"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "Netika atrasta neviena atbilstoša ierīce"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "Nav atrasta neviena atbilstoša grafika veidne"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "Neatrada nevienu atbilstošu grafiku"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "Nav atrasts neviens atbilstošs koks"
-
-#: lib/user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "Netika atrasta neviena atbilstoša lietotāju grupa"
-
-#: lib/user_admin.php
-msgid "No Users Found"
-msgstr "Nav atrasts neviens lietotājs"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Non Member"
-msgstr "Nav deputāts"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Rādīt tikai izņēmumus"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Permissions"
-msgstr "Atļaujas"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Spraudņa atļaujas"
-
-#: lib/user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Politikas (grafiks/ierīce/veidne)"
-
-#: lib/user_admin.php
-msgid "Realm:"
-msgstr "Joma:"
-
-#: lib/user_admin.php
-msgid "Remove Membership"
-msgstr "Noņemt dalību"
-
-#: lib/user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "Atiestatīt lietotāja(-u) iestatījumus"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Revoke Access"
-msgstr "Atsaukt piekļuvi"
-
-#: lib/user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Iestatiet jaunu paroli, lai pārvietotu šo kontu uz lokālo jomu."
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Name"
-msgstr "Veidnes nosaukums"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Veidnes atļauja %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Perms"
-msgstr "Veidnes atļaujas"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Policy"
-msgstr "Veidņu politika"
-
-#: lib/user_admin.php
-msgid "Template User:"
-msgstr "Veidnes lietotājs:"
-
-#: lib/user_admin.php
-msgid "Template Username:"
-msgstr "Veidnes lietotājvārds:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Console"
-msgstr "Augšējā konsole"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Tab"
-msgstr "Augšējā cilne"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Total Graphs"
-msgstr "Kopējie grafiki"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Name"
-msgstr "Koka nosaukums"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Koka atļauja %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Perms"
-msgstr "Koka atļaujas"
-
-#: lib/user_admin.php
-msgid "Unavailable"
-msgstr "Nepieejams"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Update"
-msgstr "Atjaunot"
-
-#: lib/user_admin.php
-msgid "User ID"
-msgstr "Lietotāja ID"
-
-#: lib/user_admin.php
-msgid "User Management"
-msgstr "Lietotāju pārvaldība"
-
-#: lib/user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Lietotāju pārvaldība %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Permissions"
-msgstr "Lietotāja atļaujas"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Settings"
-msgstr "Lietotāja iestatījumi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Lietotāja iestatījumi %s"
-
-#: lib/user_admin.php
-msgid "User not found."
-msgstr "Lietotājs nav atrasts."
-
-#: lib/user_admin.php
-msgid "User(s) to update:"
-msgstr "Lietotājs(-i), ko atjaunināt:"
-
-#: lib/user_admin.php
-msgid "Username:"
-msgstr "Lietotājvārds:"
-
-#: lib/user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "Jums nav atļauts dzēst pašreizējo pieteikšanās kontu"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "Jums nav atļauts atspējot pašreizējo pieteikšanās kontu"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "Jums nav atļauts atspējot galvenā administratora kontu"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "Jums nav atļauts pārrakstīt pašreizējo pieteikšanās kontu"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "Jums nav atļauts pārrakstīt galvenā administratora kontu"
-
-#: lib/user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "Šīs grupas aprakstošāks nosaukums, kas var ietvert atstarpes vai speciālās rakstzīmes."
-
-#: lib/user_group_admin.php
-msgid "Add to Group"
-msgstr "Pievienot grupai"
-
-#: lib/user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "Atļaut šīs grupas lietotājiem saglabāt pielāgotus lietotāja iestatījumus"
-
-#: lib/user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "Notīrīt"
-
-#: lib/user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Notīrīt"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "Noklikšķiniet uz 'Turpināt', lai nokopētu sekojošās lietotāju grupas uz jaunām lietotāju grupām."
-msgstr[1] "Noklikšķiniet uz 'Turpināt', lai nokopētu sekojošo lietotāju grupu uz jaunu lietotāju grupu."
-msgstr[2] "Noklikšķiniet uz 'Turpināt', lai nokopētu sekojošās lietotāju grupas uz jaunām lietotāju grupām."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "Noklikšķiniet uz 'Turpināt', lai dzēstu sekojošās lietotāju grupas"
-msgstr[1] "Noklikšķiniet uz 'Turpināt', lai dzēstu sekojošo lietotāju grupu"
-msgstr[2] "Noklikšķiniet uz 'Turpināt', lai dzēstu sekojošās lietotāju grupas"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "Noklikšķiniet uz 'Turpināt', lai atspējotu sekojošās lietotāju grupas."
-msgstr[1] "Noklikšķiniet uz 'Turpināt', lai atspējotu sekojošo lietotāju grupu."
-msgstr[2] "Noklikšķiniet uz 'Turpināt', lai atspējotu sekojošās lietotāju grupas."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "Noklikšķiniet uz 'Turpināt', lai iespējotu sekojošās lietotāju grupas."
-msgstr[1] "Noklikšķiniet uz 'Turpināt', lai iespējotu sekojošo lietotāju grupu."
-msgstr[2] "Noklikšķiniet uz 'Turpināt', lai iespējotu sekojošās lietotāju grupas."
-
-#: lib/user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Kopēt lietotāju grupas"
-msgstr[1] "Kopēt lietotāju grupu"
-msgstr[2] "Kopēt lietotāju grupas"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "Noklusējuma grafika politika šai lietotāju grupai"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "Noklusējuma grafika veidņu politika šai lietotāju grupai"
-
-#: lib/user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "Šīs lietotāju grupas noklusējuma koka politika"
-
-#: lib/user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "Atlikt uz Lietotāju iestatījumu"
-
-#: lib/user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Dzēst lietotāju grupas"
-msgstr[1] "Dzēst lietotāju grupu"
-msgstr[2] "Dzēst lietotāju grupas"
-
-#: lib/user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "Atspējot lietotāju grupas"
-msgstr[1] "Atspējot lietotāju grupu"
-msgstr[2] "Atspējot lietotāju grupas"
-
-#: lib/user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "Iespējot lietotāju grupas"
-msgstr[1] "Iespējot lietotāju grupu"
-msgstr[2] "Iespējot lietotāju grupas"
-
-#: lib/user_group_admin.php
-msgid "General Group Options"
-msgstr "Pamatgrupas opcijas"
-
-#: lib/user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Palaist"
-
-#: lib/user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Grafiku saraksta tiesības"
-
-#: lib/user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Grafika priekšskatījuma tiesības"
-
-#: lib/user_group_admin.php
-msgid "Group Description"
-msgstr "Grupas apraksts"
-
-#: lib/user_group_admin.php
-msgid "Group Member"
-msgstr "Grupas dalībnieks"
-
-#: lib/user_group_admin.php
-msgid "Group Name"
-msgstr "Grupas nosaukums"
-
-#: lib/user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Grupas prefikss:"
-
-#: lib/user_group_admin.php
-msgid "Login Name"
-msgstr "Lietotāja vārdu"
-
-#: lib/user_group_admin.php
-msgid "Members"
-msgstr "Biedri"
-
-#: lib/user_group_admin.php
-msgid "Membership"
-msgstr "Biedrība"
-
-#: lib/user_group_admin.php
-msgid "New Group"
-msgstr "Jauna grupa"
-
-#: lib/user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "Nav atrasts neviens atbilstošs grupas dalībnieks"
-
-#: lib/user_group_admin.php
-msgid "No User Groups Found"
-msgstr "Netika atrasta neviena lietotāju grupa"
-
-#: lib/user_group_admin.php
-msgid "Remove from Group"
-msgstr "Noņemt no grupas"
-
-#: lib/user_group_admin.php
-msgid "Restrict Access"
-msgstr "Ierobežot piekļuvi"
-
-#: lib/user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Šeit iestatiet visas lietotāja kontam raksturīgās opcijas."
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Vai šīs grupas lietotājiem vajadzētu piekļūt grafiku sarakstam?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Vai šīs grupas lietotājiem vajadzētu piekļūt diagrammas priekšskatījumam?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Vai šīs grupas lietotājiem vajadzētu piekļūt kokam?"
-
-#: lib/user_group_admin.php
-msgid "Show Members"
-msgstr "Rādīt dalībniekus"
-
-#: lib/user_group_admin.php
-msgid "Show the Console"
-msgstr "Parādiet konsoli"
-
-#: lib/user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Parādiet lapu, uz kuru lietotājs norādīja savu pārlūkprogrammu"
-
-#: lib/user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Rādīt noklusējuma diagrammas ekrānu"
-
-#: lib/user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "Grupas prefikss drīkst saturēt tikai burtus, ciparus, atstarpes un rakstzīmes . _ \\ @ -"
-
 #: lib/user_group_admin.php
 msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
 msgstr "Nokopētās grupas nosaukums nedrīkst pārsniegt 20 rakstzīmes, ieskaitot skaitlisko sufiksu."
-
-#: lib/user_group_admin.php
-msgid "The name of this Group."
-msgstr "Šīs grupas nosaukums."
-
-#: lib/user_group_admin.php
-msgid "Tree Rights"
-msgstr "Koka tiesības"
-
-#: lib/user_group_admin.php
-msgid "User Group Management"
-msgstr "Lietotāju grupu pārvaldība"
-
-#: lib/user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Lietotāju grupu pārvaldība [rediģēt: %s]"
-
-#: lib/user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Lietotāju grupu pārvaldība [jauns]"
-
-#: lib/user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Kā rīkoties, kad piesakās lietotājs no šīs lietotāju grupas."
 
 #: lib/utility.php
 #, php-format

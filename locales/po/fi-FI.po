@@ -84,11 +84,11 @@ msgstr "Sisällettävä isoja ja pieniä kirjaimia"
 msgid "New password"
 msgstr "Uusi salasana"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "Salasana on liian lyhyt"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "Salasanan tarkistus läpäisty"
 
@@ -96,11 +96,11 @@ msgstr "Salasanan tarkistus läpäisty"
 msgid "Password requirements include:"
 msgstr "Salasanavaatimukset:"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "Salasanat täsmäävät"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "Salasanat eivät täsmää"
 
@@ -137,7 +137,7 @@ msgstr "Käyttäjätunnus"
 msgid "Version %s | %s"
 msgstr "Versio %s | %s"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "Et voi käyttää aiemmin annettua salasanaa!"
 
@@ -188,7 +188,7 @@ msgstr "Pysy kirjautuneena"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php lib/user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Paikallinen"
 
@@ -204,7 +204,7 @@ msgstr "Kirjaudu Kadupuliin"
 msgid "Password"
 msgstr "Salasana"
 
-#: auth_login.php lib/user_admin.php lib/user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Alue"
 
@@ -225,24 +225,12 @@ msgid "You do not have access to any area of Kadupul.  Contact your administrato
 msgstr "Sinulla ei ole pääsyä mihinkään Kadupulin osaan.  Ota yhteyttä ylläpitäjään."
 
 #: bin/legacy-account-profile.php include/global_settings.php lib/html.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "General"
 msgstr "Yleiset"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "Luettelonäkymä"
-
-#: bin/legacy-account-profile.php bin/legacy-data-source-editor.php
-#: bin/legacy-data-template-editor.php bin/legacy-graph-create.php
-#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Ei mitään"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
@@ -304,6 +292,15 @@ msgstr "Ulkoinen"
 msgid "Leave dependent Graphs untouched."
 msgstr ""
 
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-identity.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Ei mitään"
+
 #: bin/legacy-data-source-editor.php include/global_form.php
 #: lib/html_utility.php
 msgid "Not Selected"
@@ -314,7 +311,7 @@ msgid "Added manually through device automation interface."
 msgstr "Lisätty manuaalisesti laitteiden automaatiokäyttöliittymän kautta."
 
 #: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 msgid "All"
 msgstr "Kaikki"
 
@@ -326,8 +323,7 @@ msgstr "Tietolähteen nimi"
 msgid "Graph Template Based"
 msgstr "Kaaviomallipohjainen"
 
-#: bin/legacy-graph-create.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: bin/legacy-graph-create.php lib/api_automation.php
 msgid "Graph Title"
 msgstr "Kaavion otsikko"
 
@@ -362,7 +358,6 @@ msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Mikä tahansa"
 
@@ -409,26 +404,6 @@ msgstr "Ei mallipohjainen"
 #: bin/legacy-graph-editor.php
 msgid "[Root]"
 msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Granted"
-msgstr "Myönnetty"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/user_admin.php
-msgid "Member"
-msgstr "Jäsen"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Non-Member"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Other Realms"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Restricted"
-msgstr "Rajoitettu"
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -589,6 +564,57 @@ msgstr "Kun Kadupulissa käytetään useita tiedonkerääjiä, Kadupul yrittää
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Kun poistat tietolähteitä Kadupulista, vastaavia RRDfile-tiedostoja ei poisteta automaattisesti.  Käytä tätä työkalua näiden vanhojen tiedostojen poistamisen helpottamiseen."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "Alakonsoli"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "Konsoli"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Ulkoisten linkkien käyttöoikeudet"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Ulkoiset linkit"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "Myönnetty"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Jäsen"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Rajoitettu"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "Yläkonsoli"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "Ylävälilehti"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Tuntematon"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1028,25 +1054,22 @@ msgid "All Graphs & Templates"
 msgstr "Kaikki kaaviot ja mallit"
 
 #: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_reports.php
 msgid "Cancel"
 msgstr "Peruuta"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Clear"
 msgstr "Tyhjennä"
 
-#: graph_view.php lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php lib/html_tree.php
 msgid "Clear Filters"
 msgstr "Tyhjennä suodattimet"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_reports.php
 msgid "Default"
 msgstr "Oletus"
 
@@ -1057,7 +1080,7 @@ msgstr "Laite"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Go"
 msgstr "Siirry"
 
@@ -1074,8 +1097,7 @@ msgid "Graph Preview Filters"
 msgstr "Kaavioiden esikatselun suodattimet"
 
 #: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html_graph.php lib/html_tree.php
 msgid "Graphs"
 msgstr "Kaaviot"
 
@@ -1097,8 +1119,7 @@ msgstr "Raportin nimi"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php
 msgid "Search"
 msgstr "Haku"
 
@@ -1106,9 +1127,7 @@ msgstr "Haku"
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Valitse raportti, johon valitut kaaviot lisätään."
 
-#: graph_view.php lib/html_graph.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php
 msgid "Set/Refresh Filters"
 msgstr "Aseta/päivitä suodattimet"
 
@@ -1122,7 +1141,6 @@ msgstr "Lähteen tyyppi"
 
 #: graph_view.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Malli"
 
@@ -1563,7 +1581,7 @@ msgstr "Kaikki samankaltaiset tietolähteet (kaksoiskappaleet mukaan lukien)"
 msgid "All User Settings have been returned to their default values."
 msgstr "Kaikki käyttäjäasetukset on palautettu oletusarvoihinsa."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Salli"
 
@@ -1712,11 +1730,6 @@ msgstr "Värit"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Määritykset"
-
-#: include/global_arrays.php lib/functions.php lib/html.php lib/user_admin.php
-#: lib/user_group_admin.php
-msgid "Console"
-msgstr "Konsoli"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -1919,8 +1932,7 @@ msgstr "Tietolähdettä ei ole olemassa."
 msgid "Data Source, Graph"
 msgstr "Tietolähde, kaavio"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Sources"
 msgstr "Tietolähteet"
 
@@ -1974,8 +1986,7 @@ msgid "December"
 msgstr "Joulukuu"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
 msgid "Delete"
 msgstr "Poista"
 
@@ -2003,18 +2014,17 @@ msgstr "Laitemalli päivitetty.  Muista synkronoida laitteet, jotta kaikki muuto
 msgid "Device Templates"
 msgstr "Laitemallit"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Laitteet"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Disable"
 msgstr "Poista käytöstä"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
-#: lib/html_utility.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_utility.php
 msgid "Disabled"
 msgstr "Poistettu käytöstä"
 
@@ -2042,14 +2052,12 @@ msgstr "Hollanti"
 msgid "East"
 msgstr "Itä"
 
-#: include/global_arrays.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Enable"
 msgstr "Ota käyttöön"
 
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Enabled"
 msgstr "Käytössä"
 
@@ -2125,10 +2133,6 @@ msgstr "Vie mallit"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "Ulkoinen linkki"
-
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
-msgid "External Links"
-msgstr "Ulkoiset linkit"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -2240,8 +2244,7 @@ msgstr "Kaaviomalli sisältää poistetun GPrint-etuliitteen.  Suorita tietokann
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "Kaaviomallia ei löytynyt viennin aikana.  Suorita tietokannan korjauskomentosarja tunnistaaksesi ongelman."
 
-#: include/global_arrays.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/html_tree.php
 msgid "Graph Templates"
 msgstr "Kaaviomallit"
 
@@ -2669,7 +2672,6 @@ msgid "Networks"
 msgstr "Verkot"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: lib/user_admin.php
 msgid "Never"
 msgstr "Ei koskaan"
 
@@ -3147,8 +3149,7 @@ msgstr "Teleoperaattoreihin liittyvät"
 msgid "Template Editor"
 msgstr "Mallieditori"
 
-#: include/global_arrays.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Mallit"
 
@@ -3233,7 +3234,7 @@ msgstr "Puusäännön kohteet"
 msgid "Tree Rules"
 msgstr "Puusäännöt"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Puut"
 
@@ -3370,7 +3371,7 @@ msgstr "Käyttäjätunnus on jo käytössä."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "Käyttäjätunnuksen vaihto ei ole sallittu määritetylle mallille tai vierailijakäyttäjälle."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Käyttäjät"
 
@@ -4011,7 +4012,6 @@ msgid "Default Timespan"
 msgstr "Oletusaikaväli"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Description"
 msgstr "Kuvaus"
 
@@ -4019,7 +4019,7 @@ msgstr "Kuvaus"
 msgid "Determines if the user account is locked."
 msgstr "Määrittää, onko käyttäjätili lukittu."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Määrittää, voiko käyttäjä kirjautua sisään."
 
@@ -4145,8 +4145,7 @@ msgstr "Pakottaa selitteen seuraavalle riville tämän kohteen jälkeen."
 msgid "Friendly Name"
 msgstr "Näyttönimi"
 
-#: include/global_form.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php include/global_settings.php
 msgid "Full Name"
 msgstr "Koko nimi"
 
@@ -4226,8 +4225,7 @@ msgstr "Korkeus (--height)"
 msgid "Hex Value"
 msgstr "Heksa-arvo"
 
-#: include/global_form.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Isäntänimi"
 
@@ -4372,7 +4370,7 @@ msgstr "Logaritminen skaalaus (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "Sääntöjen yhdistämiseen käytettävä looginen operaatio."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Kirjautumisasetukset"
 
@@ -4408,7 +4406,7 @@ msgstr "Useita esiintymiä"
 msgid "Must Change Password at Next Login"
 msgstr "Salasana on vaihdettava seuraavassa kirjautumisessa"
 
-#: include/global_form.php lib/installer.php lib/user_admin.php lib/vdef.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Nimi"
 
@@ -5037,7 +5035,7 @@ msgstr "Käyttäjällä on oikeus esikatselunäkymään"
 msgid "User Has Rights to Tree View"
 msgstr "Käyttäjällä on oikeus puunäkymään"
 
-#: include/global_form.php lib/user_admin.php
+#: include/global_form.php
 msgid "User Name"
 msgstr "Käyttäjätunnus"
 
@@ -6503,7 +6501,7 @@ msgid "New Window"
 msgstr "Uusi ikkuna"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/user_admin.php lib/user_group_admin.php
+#: lib/automation_rule_preview.php
 msgid "No"
 msgstr "Ei"
 
@@ -7949,8 +7947,7 @@ msgid "Word Wrap"
 msgstr "Rivitys"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/automation_rule_preview.php lib/installer.php
 msgid "Yes"
 msgstr "Kyllä"
 
@@ -8099,7 +8096,7 @@ msgstr "Kaavion vastaavuussääntö"
 msgid "Graph Template Name"
 msgstr "Kaaviomallin nimi"
 
-#: lib/api_automation.php lib/user_admin.php lib/user_group_admin.php
+#: lib/api_automation.php
 msgid "ID"
 msgstr "Tunnus"
 
@@ -8208,7 +8205,6 @@ msgid "Search Pattern"
 msgstr "Hakukaava"
 
 #: lib/api_automation.php lib/html_reports.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Status"
 msgstr "Tila"
 
@@ -8219,13 +8215,6 @@ msgstr "Tätä sääntöä vastaavia objekteja ei ole."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Tyyppi"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
-#: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
-#: lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Tuntematon"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -8478,8 +8467,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Poista lokitiedosto valitsemalla 'Jatka'.<br><br><br>Huomautus: jos lokitus on asetettu sekä Kadupuliin että Syslogiin, lokitiedot säilyvät Syslogissa."
 
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 msgid "Continue"
 msgstr "Jatka"
 
@@ -9079,7 +9067,7 @@ msgstr "Ohitettu"
 msgid "Checking Configuration...<br>"
 msgstr "Tarkistetaan määrityksiä...<br>"
 
-#: lib/functions.php lib/user_admin.php lib/user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Kopioi"
 
@@ -9165,7 +9153,6 @@ msgid "Method: SMTP"
 msgstr "Menetelmä: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: lib/user_admin.php
 msgid "N/A"
 msgstr "Ei saatavilla"
 
@@ -9708,7 +9695,7 @@ msgstr "Ilmoita virheestä"
 msgid "Save graph"
 msgstr "Tallenna kaavio"
 
-#: lib/html.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html.php
 msgid "Select All"
 msgstr "Valitse kaikki"
 
@@ -9720,7 +9707,7 @@ msgstr "Valitse kaikki rivit"
 msgid "Shortcuts"
 msgstr "Pikanäppäimet"
 
-#: lib/html.php lib/user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Näytä kaikki"
 
@@ -10460,12 +10447,12 @@ msgstr "Käyttäjätaso"
 msgid "Using CSS"
 msgstr "CSS:n käyttö"
 
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 #, php-format
 msgid "[edit: %s]"
 msgstr "[muokkaa: %s]"
 
-#: lib/html_reports.php lib/import.php lib/user_admin.php
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[uusi]"
 
@@ -12666,616 +12653,9 @@ msgstr "Kaaviota ei luotu kohteelle %s virheellisten tietojen vuoksi"
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "HUOMAA: Kaaviota ei lisätty tietokyselylle %s ja indeksille %s tietolähteen varmennuksen epäonnistumisen vuoksi"
 
-#: lib/user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 kuukausi sitten"
-
-#: lib/user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 viikko sitten"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Huomautus:</b> Järjestelmän kaaviokäytäntö on 'Laite', mikä tarkoittaa, että käyttäjällä on oltava pääsy kaavioon tai laitteeseen saadakseen pääsyn kaavioon"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Huomautus:</b> Järjestelmän kaaviokäytäntö on 'Kaaviomalli', mikä tarkoittaa, että käyttäjällä on oltava pääsy kaavioon tai kaaviomalliin saadakseen pääsyn kaavioon"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Huomautus:</b> Järjestelmän kaaviokäytäntö on 'Sallittava', mikä tarkoittaa, että käyttäjällä on oltava pääsy vähintään yhteen kohteista kaavio, laite tai kaaviomalli saadakseen pääsyn kaavioon"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Huomautus:</b> Järjestelmän kaaviokäytäntö on 'Rajoittava', mikä tarkoittaa, että käyttäjällä on oltava pääsy joko kaavioon tai laitteeseen ja kaaviomalliin saadakseen pääsyn kaavioon"
-
-#: lib/user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 kuukausi sitten"
-
-#: lib/user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 kuukautta sitten"
-
-#: lib/user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 kuukautta sitten"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "ALLOW"
-msgstr "SALLI"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Granted"
-msgstr "Käyttöoikeus myönnetty"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Restricted"
-msgstr "Käyttöoikeus rajoitettu"
-
-#: lib/user_admin.php
-msgid "Assign Membership"
-msgstr "Määritä jäsenyys"
-
-#: lib/user_admin.php
-msgid "Basic"
-msgstr "Perus"
-
-#: lib/user_admin.php
-msgid "Batch Copy"
-msgstr "Eräkopiointi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Bottom Console"
-msgstr "Alakonsoli"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "Napsauta 'Jatka' kopioidaksesi valitun käyttäjän alla olevaan uuteen käyttäjään."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "Napsauta 'Jatka' poistaaksesi valitut käyttäjät."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "Napsauta 'Jatka' poistaaksesi käytöstä valitut käyttäjät."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "Napsauta 'Jatka' ottaaksesi käyttöön valitut käyttäjät."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "Napsauta 'Jatka' ylikirjoittaaksesi käyttäjien asetukset valitun mallikäyttäjän asetuksilla ja käyttöoikeuksilla.  Alkuperäisen käyttäjän koko nimi, salasana, alue ja käyttöönoton tila säilytetään, kaikki muut kentät ylikirjoitetaan mallikäyttäjältä."
-
-#: lib/user_admin.php
-msgid "Copy User"
-msgstr "Kopioi käyttäjä"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "DENY"
-msgstr "ESTÄ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Device Policy"
-msgstr "Oletuslaitekäytäntö"
-
-#: lib/user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "Tämän käyttäjän oletuslaitekäytäntö"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "Oletuskaaviokäytäntö"
-
-#: lib/user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "Tämän käyttäjän oletuskaaviokäytäntö"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "Oletuskaaviomallikäytäntö"
-
-#: lib/user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "Tämän käyttäjän oletuskaaviomallikäytäntö"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "Oletuspuukäytäntö"
-
-#: lib/user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "Tämän käyttäjän oletuspuukäytäntö"
-
-#: lib/user_admin.php
-msgid "Delete User(s)"
-msgstr "Poista käyttäjät"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Deny"
-msgstr "Estä"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Perms"
-msgstr "Laitteiden oikeudet"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Policy"
-msgstr "Laitekäytäntö"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Laitteiden käyttöoikeudet %s"
-
-#: lib/user_admin.php
-msgid "Disable User(s)"
-msgstr "Poista käyttäjät käytöstä"
-
-#: lib/user_admin.php
-msgid "Domain"
-msgstr "Toimialue"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Effective Policy"
-msgstr "Voimassa oleva käytäntö"
-
-#: lib/user_admin.php
-msgid "Enable User(s)"
-msgstr "Ota käyttäjät käyttöön"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Ulkoisten linkkien käyttöoikeudet"
-
-#: lib/user_admin.php
-msgid "Full Name:"
-msgstr "Koko nimi:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Grant Access"
-msgstr "Myönnä käyttöoikeus"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "Kaavioiden käyttöoikeudet %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Perms"
-msgstr "Kaavioiden oikeudet"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Policy"
-msgstr "Kaaviokäytäntö"
-
-#: lib/user_admin.php
-msgid "Group"
-msgstr "Ryhmä"
-
-#: lib/user_admin.php
-msgid "Group Membership"
-msgstr "Ryhmäjäsenyys"
-
-#: lib/user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Ryhmäjäsenyys %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Groups"
-msgstr "Ryhmät"
-
-#: lib/user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: lib/user_admin.php
-msgid "Last Login"
-msgstr "Viimeisin kirjautuminen"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Vanhat käyttöoikeudet"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "Vastaavia laitteita ei löytynyt"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "Vastaavia kaaviomalleja ei löytynyt"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "Vastaavia kaavioita ei löytynyt"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "Vastaavia puita ei löytynyt"
-
-#: lib/user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "Vastaavia käyttäjäryhmiä ei löytynyt"
-
-#: lib/user_admin.php
-msgid "No Users Found"
-msgstr "Käyttäjiä ei löytynyt"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Non Member"
-msgstr "Ei jäsen"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Näytä vain poikkeukset"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Permissions"
-msgstr "Käyttöoikeudet"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Lisäosien käyttöoikeudet"
-
-#: lib/user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Käytännöt (kaavio/laite/malli)"
-
-#: lib/user_admin.php
-msgid "Realm:"
-msgstr "Alue:"
-
-#: lib/user_admin.php
-msgid "Remove Membership"
-msgstr "Poista jäsenyys"
-
-#: lib/user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "Nollaa käyttäjien asetukset"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Revoke Access"
-msgstr "Peru käyttöoikeus"
-
-#: lib/user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Aseta uusi salasana siirtääksesi tämän tilin paikalliseen alueeseen."
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Name"
-msgstr "Mallin nimi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Mallien käyttöoikeudet %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Perms"
-msgstr "Mallien oikeudet"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Policy"
-msgstr "Mallikäytäntö"
-
-#: lib/user_admin.php
-msgid "Template User:"
-msgstr "Mallikäyttäjä:"
-
-#: lib/user_admin.php
-msgid "Template Username:"
-msgstr "Mallin käyttäjätunnus:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Console"
-msgstr "Yläkonsoli"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Tab"
-msgstr "Ylävälilehti"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Total Graphs"
-msgstr "Kaaviot yhteensä"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Name"
-msgstr "Puun nimi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Puiden käyttöoikeudet %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Perms"
-msgstr "Puiden oikeudet"
-
-#: lib/user_admin.php
-msgid "Unavailable"
-msgstr "Ei saatavilla"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Update"
-msgstr "Päivitä"
-
-#: lib/user_admin.php
-msgid "User ID"
-msgstr "Käyttäjätunnus"
-
-#: lib/user_admin.php
-msgid "User Management"
-msgstr "Käyttäjien hallinta"
-
-#: lib/user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Käyttäjien hallinta %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Permissions"
-msgstr "Käyttäjän käyttöoikeudet"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Settings"
-msgstr "Käyttäjäasetukset"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Käyttäjän asetukset %s"
-
-#: lib/user_admin.php
-msgid "User not found."
-msgstr "Käyttäjää ei löytynyt."
-
-#: lib/user_admin.php
-msgid "User(s) to update:"
-msgstr "Päivitettävät käyttäjät:"
-
-#: lib/user_admin.php
-msgid "Username:"
-msgstr "Käyttäjätunnus:"
-
-#: lib/user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "Nykyistä kirjautumistiliä ei saa poistaa"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "Nykyistä kirjautumistiliä ei saa poistaa käytöstä"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "Ensisijaista ylläpitäjätiliä ei saa poistaa käytöstä"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "Nykyistä kirjautumistiliä ei saa ylikirjoittaa"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "Ensisijaista ylläpitäjätiliä ei saa ylikirjoittaa"
-
-#: lib/user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "Kuvaavampi nimi tälle ryhmälle, joka voi sisältää välilyöntejä tai erikoismerkkejä."
-
-#: lib/user_group_admin.php
-msgid "Add to Group"
-msgstr "Lisää ryhmään"
-
-#: lib/user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "Salli tämän ryhmän käyttäjien säilyttää mukautetut käyttäjäasetukset"
-
-#: lib/user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "Tyhjennä"
-
-#: lib/user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Tyhjennä"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "Napsauta 'Jatka' kopioidaksesi seuraavan käyttäjäryhmän uudeksi käyttäjäryhmäksi."
-msgstr[1] "Napsauta 'Jatka' kopioidaksesi seuraavat käyttäjäryhmät uusiksi käyttäjäryhmiksi."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "Napsauta 'Jatka' poistaaksesi seuraavan käyttäjäryhmän"
-msgstr[1] "Napsauta 'Jatka' poistaaksesi seuraavat käyttäjäryhmät"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "Napsauta 'Jatka' poistaaksesi käytöstä seuraavan käyttäjäryhmän."
-msgstr[1] "Napsauta 'Jatka' poistaaksesi käytöstä seuraavat käyttäjäryhmät."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "Napsauta 'Jatka' ottaaksesi käyttöön seuraavan käyttäjäryhmän."
-msgstr[1] "Napsauta 'Jatka' ottaaksesi käyttöön seuraavat käyttäjäryhmät."
-
-#: lib/user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Kopioi käyttäjäryhmä"
-msgstr[1] "Kopioi käyttäjäryhmät"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "Tämän käyttäjäryhmän oletuskaaviokäytäntö"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "Tämän käyttäjäryhmän oletuskaaviomallikäytäntö"
-
-#: lib/user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "Tämän käyttäjäryhmän oletuspuukäytäntö"
-
-#: lib/user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "Noudata käyttäjän asetusta"
-
-#: lib/user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Poista käyttäjäryhmä"
-msgstr[1] "Poista käyttäjäryhmät"
-
-#: lib/user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "Poista käyttäjäryhmä käytöstä"
-msgstr[1] "Poista käyttäjäryhmät käytöstä"
-
-#: lib/user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "Ota käyttäjäryhmä käyttöön"
-msgstr[1] "Ota käyttäjäryhmät käyttöön"
-
-#: lib/user_group_admin.php
-msgid "General Group Options"
-msgstr "Ryhmän yleiset asetukset"
-
-#: lib/user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Siirry"
-
-#: lib/user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Kaaviolistan oikeudet"
-
-#: lib/user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Kaavioesikatselun oikeudet"
-
-#: lib/user_group_admin.php
-msgid "Group Description"
-msgstr "Ryhmän kuvaus"
-
-#: lib/user_group_admin.php
-msgid "Group Member"
-msgstr "Ryhmän jäsen"
-
-#: lib/user_group_admin.php
-msgid "Group Name"
-msgstr "Ryhmän nimi"
-
-#: lib/user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Ryhmän etuliite:"
-
-#: lib/user_group_admin.php
-msgid "Login Name"
-msgstr "Kirjautumisnimi"
-
-#: lib/user_group_admin.php
-msgid "Members"
-msgstr "Jäsenet"
-
-#: lib/user_group_admin.php
-msgid "Membership"
-msgstr "Jäsenyys"
-
-#: lib/user_group_admin.php
-msgid "New Group"
-msgstr "Uusi ryhmä"
-
-#: lib/user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "Vastaavia ryhmän jäseniä ei löytynyt"
-
-#: lib/user_group_admin.php
-msgid "No User Groups Found"
-msgstr "Käyttäjäryhmiä ei löytynyt"
-
-#: lib/user_group_admin.php
-msgid "Remove from Group"
-msgstr "Poista ryhmästä"
-
-#: lib/user_group_admin.php
-msgid "Restrict Access"
-msgstr "Rajoita käyttöoikeutta"
-
-#: lib/user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Aseta tässä käyttäjätilikohtaiset asetukset."
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Pitäisikö tämän ryhmän käyttäjillä olla pääsy kaaviolistaan?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Pitäisikö tämän ryhmän käyttäjillä olla pääsy kaavioesikatseluun?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Pitäisikö tämän ryhmän käyttäjillä olla pääsy puuhun?"
-
-#: lib/user_group_admin.php
-msgid "Show Members"
-msgstr "Näytä jäsenet"
-
-#: lib/user_group_admin.php
-msgid "Show the Console"
-msgstr "Näytä konsoli"
-
-#: lib/user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Näytä sivu, jolle käyttäjä ohjasi selaimensa"
-
-#: lib/user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Näytä oletuskaavionäkymä"
-
-#: lib/user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "Ryhmän etuliite voi sisältää vain kirjaimia, numeroita, välilyöntejä ja merkkejä . _ \\ @ -"
-
 #: lib/user_group_admin.php
 msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
 msgstr "Kopioidun ryhmän nimi ei saa ylittää 20 merkkiä, numeerinen pääte mukaan lukien."
-
-#: lib/user_group_admin.php
-msgid "The name of this Group."
-msgstr "Tämän ryhmän nimi."
-
-#: lib/user_group_admin.php
-msgid "Tree Rights"
-msgstr "Puun oikeudet"
-
-#: lib/user_group_admin.php
-msgid "User Group Management"
-msgstr "Käyttäjäryhmien hallinta"
-
-#: lib/user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Käyttäjäryhmien hallinta [muokkaa: %s]"
-
-#: lib/user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Käyttäjäryhmien hallinta [uusi]"
-
-#: lib/user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Mitä tehdään, kun tämän käyttäjäryhmän käyttäjä kirjautuu sisään."
 
 #: lib/utility.php
 #, php-format

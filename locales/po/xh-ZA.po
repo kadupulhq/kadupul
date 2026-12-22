@@ -84,11 +84,11 @@ msgstr "Kufuneka iquke oonobumba abakhulu nabancinci"
 msgid "New password"
 msgstr "Iphasiwedi entsha"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "Iphasiwedi iFutshane Kakhulu"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "Uqinisekiso lwePhasiwedi luPhumelele"
 
@@ -96,11 +96,11 @@ msgstr "Uqinisekiso lwePhasiwedi luPhumelele"
 msgid "Password requirements include:"
 msgstr "Iimfuno zephasiwedi ziquka:"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "Iiphasiwedi ziYahambelana"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "Iiphasiwedi aZihambelani"
 
@@ -137,7 +137,7 @@ msgstr "Igama lomsebenzisi"
 msgid "Version %s | %s"
 msgstr "Uguqulelo %s | %s"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "Awunakusebenzisa igama lokugqitha elalifakiwe ngaphambili!"
 
@@ -188,7 +188,7 @@ msgstr "Ndigcine ndingenile"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php lib/user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Yendawo"
 
@@ -204,7 +204,7 @@ msgstr "Ngena kwi-Kadupul"
 msgid "Password"
 msgstr "Iphasiwedi"
 
-#: auth_login.php lib/user_admin.php lib/user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "I-Realm"
 
@@ -225,24 +225,12 @@ msgid "You do not have access to any area of Kadupul.  Contact your administrato
 msgstr "Awunakufikelela kuyo nayiphi na indawo ye-Kadupul.  Qhagamshelana nomlawuli wakho."
 
 #: bin/legacy-account-profile.php include/global_settings.php lib/html.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "General"
 msgstr "Ngokubanzi"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "UMbono woLuhlu"
-
-#: bin/legacy-account-profile.php bin/legacy-data-source-editor.php
-#: bin/legacy-data-template-editor.php bin/legacy-graph-create.php
-#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Akukho nto"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
@@ -304,6 +292,15 @@ msgstr "Yangaphandle"
 msgid "Leave dependent Graphs untouched."
 msgstr ""
 
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-identity.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Akukho nto"
+
 #: bin/legacy-data-source-editor.php include/global_form.php
 #: lib/html_utility.php
 msgid "Not Selected"
@@ -314,7 +311,7 @@ msgid "Added manually through device automation interface."
 msgstr "Yongezwe ngesandla ngokusebenzisa isijongano sozenzekelo sesixhobo."
 
 #: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 msgid "All"
 msgstr "Zonke"
 
@@ -326,8 +323,7 @@ msgstr "Igama loMthombo weDatha"
 msgid "Graph Template Based"
 msgstr "Isekelwe kwiThempleyithi yeGrafu"
 
-#: bin/legacy-graph-create.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: bin/legacy-graph-create.php lib/api_automation.php
 msgid "Graph Title"
 msgstr "Isihloko seGrafu"
 
@@ -362,7 +358,6 @@ msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Nayiphi na"
 
@@ -409,26 +404,6 @@ msgstr "Ayinayo iThempleyithi"
 #: bin/legacy-graph-editor.php
 msgid "[Root]"
 msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Granted"
-msgstr "KuNikiwe"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/user_admin.php
-msgid "Member"
-msgstr "Ilungu"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Non-Member"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Other Realms"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Restricted"
-msgstr "Kuthintelwe"
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -589,6 +564,57 @@ msgstr "Xa usebenzisa abaqokeleli bedatha abaninzi kwi-Kadupul, i-Kadupul iya ku
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Xa ucima iMithombo yeDatha kwi-Kadupul, ii-RRDfile ezihambelanayo azisuswa ngokuzenzekelayo.  Sebenzisa esi sixhobo ukuququzelela ukususwa kwezi fayile zindala."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "IKhonsoli engaPhantsi"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "IKhonsoli"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Iimvume zeKhonkco laNgaphandle"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Amakhonkco aNgaphandle"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "KuNikiwe"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Ilungu"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Kuthintelwe"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "I-Console ePhezulu"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "I-Tab ePhezulu"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Ayaziwa"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1028,25 +1054,22 @@ msgid "All Graphs & Templates"
 msgstr "Zonke iiGrafu kunye neZakhelo"
 
 #: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_reports.php
 msgid "Cancel"
 msgstr "Rhoxisa"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Clear"
 msgstr "Coca"
 
-#: graph_view.php lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php lib/html_tree.php
 msgid "Clear Filters"
 msgstr "Coca iZihluzo"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_reports.php
 msgid "Default"
 msgstr "Okusisiseko"
 
@@ -1057,7 +1080,7 @@ msgstr "ISixhobo"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Go"
 msgstr "Hamba"
 
@@ -1074,8 +1097,7 @@ msgid "Graph Preview Filters"
 msgstr "Izihluzi zokuJonga kuqala iGrafu"
 
 #: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html_graph.php lib/html_tree.php
 msgid "Graphs"
 msgstr "Iigrafu"
 
@@ -1097,8 +1119,7 @@ msgstr "Igama leNgxelo"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php
 msgid "Search"
 msgstr "Khangela"
 
@@ -1106,9 +1127,7 @@ msgstr "Khangela"
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Khetha ingxelo yokongeza kuyo iigrafu ezikhethiweyo."
 
-#: graph_view.php lib/html_graph.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php
 msgid "Set/Refresh Filters"
 msgstr "Seta/Hlaziya izihluzi"
 
@@ -1122,7 +1141,6 @@ msgstr "Uhlobo lomthombo"
 
 #: graph_view.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Itempleyithi"
 
@@ -1563,7 +1581,7 @@ msgstr "Yonke iMithombo yeDatha eFanayo (Quka eziPhindaphindiweyo)"
 msgid "All User Settings have been returned to their default values."
 msgstr "Zonke iisetingi zoMsebenzisi zibuyiselwe kumaxabiso azo asisiseko."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Vumela"
 
@@ -1712,11 +1730,6 @@ msgstr "Imibala"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Uqwalaselo"
-
-#: include/global_arrays.php lib/functions.php lib/html.php lib/user_admin.php
-#: lib/user_group_admin.php
-msgid "Console"
-msgstr "IKhonsoli"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -1919,8 +1932,7 @@ msgstr "UMthombo weDatha awukho."
 msgid "Data Source, Graph"
 msgstr "UMthombo weDatha, IGrafu"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Sources"
 msgstr "Imithombo yeDatha"
 
@@ -1974,8 +1986,7 @@ msgid "December"
 msgstr "Disemba"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
 msgid "Delete"
 msgstr "Cima"
 
@@ -2003,18 +2014,17 @@ msgstr "ISakhelo seSixhobo sihlaziyiwe. Khumbula ukuNgqamanisa iZixhobo ukutyhal
 msgid "Device Templates"
 msgstr "IZakhelo zeSixhobo"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Izixhobo"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Disable"
 msgstr "Khubaza"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
-#: lib/html_utility.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_utility.php
 msgid "Disabled"
 msgstr "Ikhubaziwe"
 
@@ -2042,14 +2052,12 @@ msgstr "IsiDatshi"
 msgid "East"
 msgstr "Mpuma"
 
-#: include/global_arrays.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Enable"
 msgstr "Vula"
 
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Enabled"
 msgstr "Ivuliwe"
 
@@ -2125,10 +2133,6 @@ msgstr "Thumela ngaphandle iZakhelo"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "Ikhonkco laNgaphandle"
-
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
-msgid "External Links"
-msgstr "Amakhonkco aNgaphandle"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -2240,8 +2244,7 @@ msgstr "Ithempleyithi yeGrafu iquka i-GPrint Prefix ecinyiweyo. Nceda uqhube isi
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "Ithempleyithi yeGrafu ayifumanekanga ngexesha lokuThumela ngaphandle. Nceda uqhube isikripthi sokulungisa isiseko sedatha ukuze ichongwe."
 
-#: include/global_arrays.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/html_tree.php
 msgid "Graph Templates"
 msgstr "Iithempleyithi zeGrafu"
 
@@ -2669,7 +2672,6 @@ msgid "Networks"
 msgstr "Iinethiwekhi"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: lib/user_admin.php
 msgid "Never"
 msgstr "Naphakade"
 
@@ -3147,8 +3149,7 @@ msgstr "Okunxulumene ne-Telco"
 msgid "Template Editor"
 msgstr "Umhleli wetempleyithi"
 
-#: include/global_arrays.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Iitempleyithi"
 
@@ -3233,7 +3234,7 @@ msgstr "Izinto zomgaqo womthi"
 msgid "Tree Rules"
 msgstr "Imigaqo yomthi"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Imithi"
 
@@ -3370,7 +3371,7 @@ msgstr "Igama lomsebenzisi sele lisetyenziswa."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "Utshintsho lwegama lomsebenzisi aluvumelekanga kwitempleyithi emiselweyo okanye umsebenzisi ongumhambeli."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Abasebenzisi"
 
@@ -4011,7 +4012,6 @@ msgid "Default Timespan"
 msgstr "ISithuba seXesha esiSisiseko"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Description"
 msgstr "Inkcazelo"
 
@@ -4019,7 +4019,7 @@ msgstr "Inkcazelo"
 msgid "Determines if the user account is locked."
 msgstr "Igqiba ukuba i-akhawunti yomsebenzisi itshixiwe na."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Igqiba ukuba umsebenzisi uyakwazi ukungena na."
 
@@ -4145,8 +4145,7 @@ msgstr "Inyanzelisa i-legend iye kumgca olandelayo emva kwale nto."
 msgid "Friendly Name"
 msgstr "Igama eliQhelekileyo"
 
-#: include/global_form.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php include/global_settings.php
 msgid "Full Name"
 msgstr "Igama eliPheleleyo"
 
@@ -4226,8 +4225,7 @@ msgstr "Ubude (--height)"
 msgid "Hex Value"
 msgstr "Ixabiso le-Hex"
 
-#: include/global_form.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Igama loMsingathi"
 
@@ -4372,7 +4370,7 @@ msgstr "Umlinganiselo we-Logarithmic (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "Umsebenzi wengqiqo wokudibanisa imithetho."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Ukhetho lokuNgena"
 
@@ -4408,7 +4406,7 @@ msgstr "Iimeko eziNinzi"
 msgid "Must Change Password at Next Login"
 msgstr "Kufuneka aTshintshe iPhasiwedi xa eNgena ngokuLandelayo"
 
-#: include/global_form.php lib/installer.php lib/user_admin.php lib/vdef.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Igama"
 
@@ -5037,7 +5035,7 @@ msgstr "Umsebenzisi unamalungelo kwiMboniselo yangaphambili"
 msgid "User Has Rights to Tree View"
 msgstr "Umsebenzisi unamalungelo kwiMboniselo yoMthi"
 
-#: include/global_form.php lib/user_admin.php
+#: include/global_form.php
 msgid "User Name"
 msgstr "Igama lomsebenzisi"
 
@@ -6503,7 +6501,7 @@ msgid "New Window"
 msgstr "Ifestile eNtsha"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/user_admin.php lib/user_group_admin.php
+#: lib/automation_rule_preview.php
 msgid "No"
 msgstr "Hayi"
 
@@ -7949,8 +7947,7 @@ msgid "Word Wrap"
 msgstr "Ukusonga amagama"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/automation_rule_preview.php lib/installer.php
 msgid "Yes"
 msgstr "Ewe"
 
@@ -8099,7 +8096,7 @@ msgstr "Umgaqo wokuHambelana kweGrafu"
 msgid "Graph Template Name"
 msgstr "Igama leThempleyithi yeGrafu"
 
-#: lib/api_automation.php lib/user_admin.php lib/user_group_admin.php
+#: lib/api_automation.php
 msgid "ID"
 msgstr "ID"
 
@@ -8208,7 +8205,6 @@ msgid "Search Pattern"
 msgstr "Iphethini yokukhangela"
 
 #: lib/api_automation.php lib/html_reports.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Status"
 msgstr "Imeko"
 
@@ -8219,13 +8215,6 @@ msgstr "Akukho Zinto zihambelana nalo mgaqo."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Uhlobo"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
-#: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
-#: lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Ayaziwa"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -8478,8 +8467,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Cofa u-'Qhubeka' ukucoca iFayili yeLogi.<br><br><br>Qaphela: Ukuba ukwenza ilogi kusetelwe kokubini i-Kadupul ne-Syslog, ulwazi lwelogi luya kuhlala kwi-Syslog."
 
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 msgid "Continue"
 msgstr "Qhubeka"
 
@@ -9079,7 +9067,7 @@ msgstr "Igqithiwe"
 msgid "Checking Configuration...<br>"
 msgstr "Kuhlolwa uQwalaselo...<br>"
 
-#: lib/functions.php lib/user_admin.php lib/user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Kopa"
 
@@ -9165,7 +9153,6 @@ msgid "Method: SMTP"
 msgstr "Indlela: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: lib/user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -9708,7 +9695,7 @@ msgstr "Xela i-bug"
 msgid "Save graph"
 msgstr "Gcina igrafu"
 
-#: lib/html.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html.php
 msgid "Select All"
 msgstr "Khetha zonke"
 
@@ -9720,7 +9707,7 @@ msgstr "Khetha yonke imiqolo"
 msgid "Shortcuts"
 msgstr "Iindlela ezimfutshane"
 
-#: lib/html.php lib/user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Bonisa zonke"
 
@@ -10460,12 +10447,12 @@ msgstr "Inqanaba lomsebenzisi"
 msgid "Using CSS"
 msgstr "Isebenzisa i-CSS"
 
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 #, php-format
 msgid "[edit: %s]"
 msgstr "[hlela: %s]"
 
-#: lib/html_reports.php lib/import.php lib/user_admin.php
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[entsha]"
 
@@ -12666,616 +12653,9 @@ msgstr "Igrafu ayidalwanga kwi-%s ngenxa yedatha embi"
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "QAPHELA: Igrafu ayongezwanga kuMbuzo weDatha %s kunye ne-index %s ngenxa yokusilela koqinisekiso loMthombo weDatha"
 
-#: lib/user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< KwiNyanga e-1 eDlulileyo"
-
-#: lib/user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< KwiVeki e-1 eDlulileyo"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Qaphela:</b> UMgaqo-nkqubo weGrafu yeNkqubo ngu-'Device' nto leyo ethetha ukuba uMsebenzisi kufuneka abe nofikelelo kwiGrafu okanye kwiSixhobo ukuze afumane ufikelelo kwiGrafu"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Qaphela:</b> UMgaqo-nkqubo weGrafu yeNkqubo ngu-'Graph Template' nto leyo ethetha ukuba uMsebenzisi kufuneka abe nofikelelo kwiGrafu okanye kwiSakhelo seGrafu ukuze afumane ufikelelo kwiGrafu"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Qaphela:</b> UMgaqo-nkqubo weGrafu yeNkqubo ngu-'Permissive' nto leyo ethetha ukuba uMsebenzisi kufuneka abe nofikelelo ubuncinci kwenye yeGrafu, ISixhobo, okanye ISakhelo seGrafu ukuze afumane ufikelelo kwiGrafu"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Qaphela:</b> UMgaqo-nkqubo weGrafu yeNkqubo ngu-'Restrictive' nto leyo ethetha ukuba uMsebenzisi kufuneka abe nofikelelo nokuba kukwiGrafu okanye kwiSixhobo kunye neSakhelo seGrafu ukuze afumane ufikelelo kwiGrafu"
-
-#: lib/user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> KwiNyanga e-1 eDlulileyo"
-
-#: lib/user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> Kwiinyanga ezi-2 eziDlulileyo"
-
-#: lib/user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> Kwiinyanga ezi-4 eziDlulileyo"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "ALLOW"
-msgstr "ALLOW"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Granted"
-msgstr "Ufikelelo luVunyelwe"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Restricted"
-msgstr "Ufikelelo luThintelwe"
-
-#: lib/user_admin.php
-msgid "Assign Membership"
-msgstr "Abela uBulungu"
-
-#: lib/user_admin.php
-msgid "Basic"
-msgstr "Okusisiseko"
-
-#: lib/user_admin.php
-msgid "Batch Copy"
-msgstr "UKopa ngeQela"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Bottom Console"
-msgstr "IKhonsoli engaPhantsi"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "Cofa u-'Qhubeka' ukukopa uMsebenzisi okhethiweyo kuMsebenzisi omtsha ongezantsi."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "Cofa u-'Qhubeka' ukucima aBasebenzisi abakhethiweyo."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "Cofa u-'Qhubeka' ukukhubaza aBasebenzisi abakhethiweyo."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "Cofa u-'Qhubeka' ukuvula aBasebenzisi abakhethiweyo."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "Cofa u-'Qhubeka' ukubhala ngaphezulu kweesetingi zaBasebenzisi ngeesetingi neemvume zoMsebenzisi wesakhelo okhethiweyo. IGama eliPheleleyo labasebenzisi bokuqala, iGama lokugqitha, uMmandla kunye nesimo sokuVula ziya kugcinwa, zonke ezinye iindawo ziya kubhalwa ngaphezulu zivela kuMsebenzisi weSakhelo."
-
-#: lib/user_admin.php
-msgid "Copy User"
-msgstr "Kopa uMsebenzisi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "DENY"
-msgstr "DENY"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Device Policy"
-msgstr "UMgaqo-nkqubo weSixhobo oSisiseko"
-
-#: lib/user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "UMgaqo-nkqubo weSixhobo oSisiseko walo Msebenzisi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "UMgaqo-nkqubo weGrafu oSisiseko"
-
-#: lib/user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "UMgaqo-nkqubo weGrafu oSisiseko walo Msebenzisi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "UMgaqo-nkqubo weSakhelo seGrafu oSisiseko"
-
-#: lib/user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "UMgaqo-nkqubo weSakhelo seGrafu oSisiseko walo Msebenzisi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "UMgaqo-nkqubo woMthi oSisiseko"
-
-#: lib/user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "UMgaqo-nkqubo woMthi oSisiseko walo Msebenzisi"
-
-#: lib/user_admin.php
-msgid "Delete User(s)"
-msgstr "Cima aBasebenzisi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Deny"
-msgstr "Yala"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Perms"
-msgstr "Iimvume zeSixhobo"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Policy"
-msgstr "UMgaqo-nkqubo weSixhobo"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Imvume yeZixhobo %s"
-
-#: lib/user_admin.php
-msgid "Disable User(s)"
-msgstr "Khubaza aBasebenzisi"
-
-#: lib/user_admin.php
-msgid "Domain"
-msgstr "Idomeyini"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Effective Policy"
-msgstr "UMgaqo-nkqubo oSebenzayo"
-
-#: lib/user_admin.php
-msgid "Enable User(s)"
-msgstr "Vula aBasebenzisi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Iimvume zeKhonkco laNgaphandle"
-
-#: lib/user_admin.php
-msgid "Full Name:"
-msgstr "Igama eliPheleleyo:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Grant Access"
-msgstr "Nika uFikelelo"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "Iimvume zeGrafu %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Perms"
-msgstr "Iimvume zeGrafu"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Policy"
-msgstr "Umgaqo-nkqubo weGrafu"
-
-#: lib/user_admin.php
-msgid "Group"
-msgstr "Iqela"
-
-#: lib/user_admin.php
-msgid "Group Membership"
-msgstr "Ubulungu beQela"
-
-#: lib/user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Ubulungu beQela %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Groups"
-msgstr "Amaqela"
-
-#: lib/user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: lib/user_admin.php
-msgid "Last Login"
-msgstr "Ukungena kokugqibela"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Iimvume zakudala"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "Akukho ziXhobo ziHambelanayo ziFunyenweyo"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "Akukho ziiThempleyithi zeGrafu ziHambelanayo ziFunyenweyo"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "Akukho ziiGrafu ziHambelanayo ziFunyenweyo"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "Akukho Mithi iHambelanayo iFunyenweyo"
-
-#: lib/user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "Akukho Maqela oMsebenzisi aHambelanayo aFunyenweyo"
-
-#: lib/user_admin.php
-msgid "No Users Found"
-msgstr "Akukho Basebenzisi baFunyenweyo"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Non Member"
-msgstr "OngeloLungu"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Bonisa iZinto eziKhethekileyo Kuphela"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Permissions"
-msgstr "Iimvume"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Iimvume ze-Plugin"
-
-#: lib/user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Imigaqo-nkqubo (Igrafu/Isixhobo/Ithempleyithi)"
-
-#: lib/user_admin.php
-msgid "Realm:"
-msgstr "I-Realm:"
-
-#: lib/user_admin.php
-msgid "Remove Membership"
-msgstr "Susa uBulungu"
-
-#: lib/user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "Seta kwakhona iiSetingi zo(ba)Msebenzisi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Revoke Access"
-msgstr "Rhoxisa uFikelelo"
-
-#: lib/user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Seta igama lokugqitha elitsha ukuze uhambise le akhawunti kummandla we-Local."
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Name"
-msgstr "Igama letempleyithi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Imvume yetempleyithi %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Perms"
-msgstr "Iimvume zetempleyithi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Policy"
-msgstr "Umgaqo-nkqubo wetempleyithi"
-
-#: lib/user_admin.php
-msgid "Template User:"
-msgstr "Umsebenzisi wetempleyithi:"
-
-#: lib/user_admin.php
-msgid "Template Username:"
-msgstr "Igama lomsebenzisi letempleyithi:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Console"
-msgstr "I-Console ePhezulu"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Tab"
-msgstr "I-Tab ePhezulu"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Total Graphs"
-msgstr "Iigrafu zizonke"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Name"
-msgstr "Igama lomthi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Imvume yomthi %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Perms"
-msgstr "Iimvume zomthi"
-
-#: lib/user_admin.php
-msgid "Unavailable"
-msgstr "Ayifumaneki"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Update"
-msgstr "Hlaziya"
-
-#: lib/user_admin.php
-msgid "User ID"
-msgstr "I-ID yomsebenzisi"
-
-#: lib/user_admin.php
-msgid "User Management"
-msgstr "Ulawulo lwabasebenzisi"
-
-#: lib/user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Ulawulo lwabasebenzisi %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Permissions"
-msgstr "Iimvume zomsebenzisi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Settings"
-msgstr "Iisetingi zomsebenzisi"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Iisetingi zomsebenzisi %s"
-
-#: lib/user_admin.php
-msgid "User not found."
-msgstr "Umsebenzisi akafumanekanga."
-
-#: lib/user_admin.php
-msgid "User(s) to update:"
-msgstr "Umsebenzisi okanye abasebenzisi bokuhlaziya:"
-
-#: lib/user_admin.php
-msgid "Username:"
-msgstr "Igama lomsebenzisi:"
-
-#: lib/user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "Awuvumelekanga ukucima i-akhawunti yokungena yangoku"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "Awuvumelekanga ukukhubaza i-akhawunti yokungena yangoku"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "Awuvumelekanga ukukhubaza i-akhawunti yomlawuli eyintloko"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "Awuvumelekanga ukubhala ngaphezulu kwe-akhawunti yokungena yangoku"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "Awuvumelekanga ukubhala ngaphezulu kwe-akhawunti yomlawuli eyintloko"
-
-#: lib/user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "Igama elichaza ngakumbi leli qela, elinokuquka izithuba okanye iimpawu ezikhethekileyo."
-
-#: lib/user_group_admin.php
-msgid "Add to Group"
-msgstr "Yongeza kwiQela"
-
-#: lib/user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "Vumela aBasebenzisi beli Qela ukuba bagcine iiSetingi zoMsebenzisi eziZikhethelweyo"
-
-#: lib/user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "Coca"
-
-#: lib/user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Coca"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "Cofa u-'Qhubeka' ukukopa eli Qela laBasebenzisi lilandelayo kwiQela laBasebenzisi elitsha."
-msgstr[1] "Cofa u-'Qhubeka' ukukopa la Maqela aBasebenzisi alandelayo kuMaqela aBasebenzisi amatsha."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "Cofa u-'Qhubeka' ukucima eli Qela laBasebenzisi lilandelayo"
-msgstr[1] "Cofa u-'Qhubeka' ukucima la Maqela aBasebenzisi alandelayo"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "Cofa u-'Qhubeka' ukukhubaza eli Qela laBasebenzisi lilandelayo."
-msgstr[1] "Cofa u-'Qhubeka' ukukhubaza la Maqela aBasebenzisi alandelayo."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "Cofa u-'Qhubeka' ukuvula eli Qela laBasebenzisi lilandelayo."
-msgstr[1] "Cofa u-'Qhubeka' ukuvula la Maqela aBasebenzisi alandelayo."
-
-#: lib/user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Kopa iQela laBasebenzisi"
-msgstr[1] "Kopa amaQela aBasebenzisi"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "UMgaqo-nkqubo weGrafu oSisiseko weli Qela laBasebenzisi"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "UMgaqo-nkqubo weSakhelo seGrafu oSisiseko weli Qela laBasebenzisi"
-
-#: lib/user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "UMgaqo-nkqubo woMthi oSisiseko weli Qela laBasebenzisi"
-
-#: lib/user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "Dlulisela kwiiSetingi zaBasebenzisi"
-
-#: lib/user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Cima iQela laBasebenzisi"
-msgstr[1] "Cima amaQela aBasebenzisi"
-
-#: lib/user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "Khubaza iQela laBasebenzisi"
-msgstr[1] "Khubaza amaQela aBasebenzisi"
-
-#: lib/user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "Vula iQela laBasebenzisi"
-msgstr[1] "Vula amaQela aBasebenzisi"
-
-#: lib/user_group_admin.php
-msgid "General Group Options"
-msgstr "Ukhetho lweQela ngokuBanzi"
-
-#: lib/user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Hamba"
-
-#: lib/user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Amalungelo oLuhlu lweeGrafu"
-
-#: lib/user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Amalungelo okuJonga kuqala iGrafu"
-
-#: lib/user_group_admin.php
-msgid "Group Description"
-msgstr "Inkcazelo yeQela"
-
-#: lib/user_group_admin.php
-msgid "Group Member"
-msgstr "Ilungu leQela"
-
-#: lib/user_group_admin.php
-msgid "Group Name"
-msgstr "Igama leQela"
-
-#: lib/user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Isimaphambili seQela:"
-
-#: lib/user_group_admin.php
-msgid "Login Name"
-msgstr "Igama lokuNgena"
-
-#: lib/user_group_admin.php
-msgid "Members"
-msgstr "Amalungu"
-
-#: lib/user_group_admin.php
-msgid "Membership"
-msgstr "Ubulungu"
-
-#: lib/user_group_admin.php
-msgid "New Group"
-msgstr "IQela eliTsha"
-
-#: lib/user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "Akukho Malungu eQela aHambelanayo aFunyenweyo"
-
-#: lib/user_group_admin.php
-msgid "No User Groups Found"
-msgstr "Akukho Maqela oMsebenzisi aFunyenweyo"
-
-#: lib/user_group_admin.php
-msgid "Remove from Group"
-msgstr "Susa kwiQela"
-
-#: lib/user_group_admin.php
-msgid "Restrict Access"
-msgstr "Thintela uFikelelo"
-
-#: lib/user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Seta naziphi na iinketho ezikhethekileyo ze-akhawunti yomsebenzisi apha."
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Ingaba abasebenzisi beli Qela kufuneka bafikelele kuLuhlu lweeGrafu?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Ingaba abasebenzisi beli Qela kufuneka bafikelele kwiMboniselo yangaphambili yeeGrafu?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Ingaba abasebenzisi beli Qela kufuneka bafikelele kuMthi?"
-
-#: lib/user_group_admin.php
-msgid "Show Members"
-msgstr "Bonisa amalungu"
-
-#: lib/user_group_admin.php
-msgid "Show the Console"
-msgstr "Bonisa i-Console"
-
-#: lib/user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Bonisa iphepha elikhombe kulo umsebenzisi ngesikhangeli sakhe"
-
-#: lib/user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Bonisa isikrini segrafu esimiselweyo"
-
-#: lib/user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "Isimaphambili seqela sinokuqulatha kuphela oonobumba, amanani, izithuba kunye namagama . _ \\ @ -"
-
 #: lib/user_group_admin.php
 msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
 msgstr "Igama leqela elikotshiweyo akufuneki lidlule koonobumba abangama-20, kuquka nesimamva samanani."
-
-#: lib/user_group_admin.php
-msgid "The name of this Group."
-msgstr "Igama leli Qela."
-
-#: lib/user_group_admin.php
-msgid "Tree Rights"
-msgstr "Amalungelo omthi"
-
-#: lib/user_group_admin.php
-msgid "User Group Management"
-msgstr "Ulawulo lweQela loMsebenzisi"
-
-#: lib/user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Ulawulo lweQela loMsebenzisi [hlela: %s]"
-
-#: lib/user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Ulawulo lweQela loMsebenzisi [entsha]"
-
-#: lib/user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Into ekufuneka yenziwe xa uMsebenzisi ovela kweli Qela loMsebenzisi engena."
 
 #: lib/utility.php
 #, php-format
