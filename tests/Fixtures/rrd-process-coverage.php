@@ -346,6 +346,9 @@ if (defined('LEGACY_RUNTIME_LIBRARY_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/aggregate.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/functions.php');
 }
+if (defined('RUNTIME_FLOOR_TEST_COVERAGE')) {
+    $coverageFilter->includeFile($coverageRoot . '/include/runtime.php');
+}
 if (defined('MIB_CACHE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/mib_cache.php');
 }

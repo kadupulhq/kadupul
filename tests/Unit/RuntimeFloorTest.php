@@ -7,19 +7,70 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+require_once dirname(__DIR__) . '/Helpers/ChildProcessCoverage.php';
+
 /*
- * The preflight runs unchanged in a child process. Its version constant is
- * unqualified, so a namespace can stand in for another PHP release.
+ * A child process loads the shipped preflight. Its version constant is
+ * unqualified, so a namespace on the first line can stand in for another PHP
+ * release; every line keeps its number.
  */
 function runtime_floor_preflight(int $version): array
 {
-    $source = file_get_contents(dirname(__DIR__, 2) . '/include/runtime.php');
-    expect($source)->toStartWith('<?php');
-    $code = "namespace OtherRelease; const PHP_VERSION_ID = $version;" . substr($source, strlen('<?php')) . "\necho 'started';";
-    $process = proc_open([PHP_BINARY, '-r', $code], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
-    $output = [stream_get_contents($pipes[1]), trim(stream_get_contents($pipes[2]))];
+    $root = dirname(__DIR__, 2);
+    $program = <<<'CHILD'
+        final class OtherRelease
+        {
+            public $context;
+            private $source;
 
-    return [proc_close($process), ...$output];
+            public function stream_open(string $path): bool
+            {
+                stream_wrapper_restore('file');
+                $source = file_get_contents($path);
+                if (!str_starts_with($source, "<?php\n")) {
+                    return false;
+                }
+                $GLOBALS['nativeChildCoverageMarkers'] = ['runtime-preflight-served'];
+                $this->source = fopen('php://memory', 'w+b');
+                fwrite($this->source, '<?php namespace OtherRelease; const PHP_VERSION_ID = ' . (int) $GLOBALS['argv'][2] . ';' . substr($source, 5));
+
+                return rewind($this->source);
+            }
+
+            public function stream_read(int $length): string|false
+            {
+                return fread($this->source, $length);
+            }
+
+            public function stream_eof(): bool
+            {
+                return feof($this->source);
+            }
+
+            public function stream_stat(): array|false
+            {
+                return fstat($this->source);
+            }
+
+            public function stream_set_option(): bool
+            {
+                return false;
+            }
+        }
+        stream_wrapper_unregister('file');
+        stream_wrapper_register('file', OtherRelease::class);
+        require $argv[1] . '/include/runtime.php';
+        echo 'started';
+        CHILD;
+    $registration = child_coverage_registration(__FILE__, 'runtime-floor', [$version], ['runtime-preflight-served'], ['include/runtime.php'], ['include/runtime.php']);
+    $registration['collectorPrelude'] = 'define("RUNTIME_FLOOR_TEST_COVERAGE", true);';
+    $command = child_coverage_command([PHP_BINARY, '-d', 'display_errors=stderr', '-r', $program, $root, (string) $version], $directory, $registration);
+    $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    $output = [stream_get_contents($pipes[1]), trim(stream_get_contents($pipes[2]))];
+    $status = proc_close($process);
+    child_coverage_collect($directory);
+
+    return [$status, ...$output];
 }
 
 test('the preflight stops releases below the floor before anything loads', function (int $version, array $expected): void {
