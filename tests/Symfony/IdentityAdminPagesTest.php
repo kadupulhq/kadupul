@@ -206,6 +206,23 @@ final class IdentityAdminPagesTest extends TestCase
         }
     }
 
+    /** The search of a permission grid comes back as it was typed, for the record and tab it belongs to. */
+    public function testTheSearchOfAPermissionGridIsShownAsText(): void
+    {
+        $search = "\"'><img src=x onerror=alert(1)> A &amp; B `";
+        foreach (['users', 'user-groups'] as $page) {
+            $document = new \DOMDocument();
+            self::assertTrue($document->loadHTML((string) $this->request('GET', '/administration/' . $page . '/7/edit?tab=permsg&filter=' . rawurlencode($search))->getContent(), LIBXML_NOERROR | LIBXML_NONET));
+            $xpath = new \DOMXPath($document);
+            self::assertSame(0, $xpath->query('//img[@onerror]')->length);
+            $input = $xpath->query('//form[@method="get"]//input[@name="filter"]')->item(0);
+            self::assertInstanceOf(\DOMElement::class, $input);
+            self::assertSame($search, $input->getAttribute('value'));
+            self::assertSame('permsg', $xpath->query('//form[@method="get"]//input[@name="tab"]')->item(0)?->getAttribute('value'));
+            self::assertSame(1, $xpath->query('//label[@for="' . $input->getAttribute('id') . '"]')->length);
+        }
+    }
+
     /** @param array<string, mixed> $parameters */
     private function request(string $method, string $uri, array $parameters = []): Response
     {
