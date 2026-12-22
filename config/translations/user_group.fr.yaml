@@ -94,7 +94,7 @@ Next: Suivant
 'Select at least one User Group.': 'Select at least one User Group.'
 'Invalid User Group action request.': 'Invalid User Group action request.'
 'Invalid User Group revision map.': 'Invalid User Group revision map.'
-'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'Action outcome is uncertain. Reload before retrying.': 'Le résultat de l’action est incertain. Rechargez avant de réessayer.'
 'Unable to load User Groups. Reload before retrying.': 'Unable to load User Groups. Reload before retrying.'
 'One or more selected User Groups no longer exist.': 'One or more selected User Groups no longer exist.'
 'One or more selected User Groups changed since you opened this page. Reload before retrying.': 'One or more selected User Groups changed since you opened this page. Reload before retrying.'

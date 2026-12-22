@@ -66,7 +66,7 @@ Next: Suivant
 'Access denied.': 'Accès refusé.'
 'Invalid Data Source selection.': 'Invalid Data Source selection.'
 'Unexpected fields were submitted.': 'Des champs inattendus ont été soumis.'
-'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'Action outcome is uncertain. Reload before retrying.': 'Le résultat de l’action est incertain. Rechargez avant de réessayer.'
 'Unable to load Data Sources. Reload before retrying.': 'Unable to load Data Sources. Reload before retrying.'
 'One or more selected Data Sources no longer exist.': 'One or more selected Data Sources no longer exist.'
 'One or more selected Data Sources changed since you opened this page. Reload before retrying.': 'One or more selected Data Sources changed since you opened this page. Reload before retrying.'

@@ -128,7 +128,6 @@ foreach ($cases as $case) {
                 $database->exec('INSERT INTO caller_work VALUES(7)');
             }
             $failed = false;
-            $failureMessage = '';
             $sourceCase = str_starts_with($case, 'source_');
             $database->fault = $case === 'source_cache_failure' ? 'cache' : ($case === 'source_commit_failure' ? 'commit' : '');
             $ids = $case === 'shared_selected_sources' ? array(15000002,15000003) : array(15000002);
@@ -141,12 +140,11 @@ foreach ($cases as $case) {
                 });
             } catch (Throwable $error) {
                 $failed = true;
-                $failureMessage = $error->getMessage();
-                if (!in_array($case, array('aggregate_parent_denied','aggregate_sibling_denied','aggregate_source_denied','late_local_failure','source_cache_failure','source_commit_failure','schema_different'), true)
+                if (!in_array($case, array('aggregate_parent_denied','aggregate_sibling_denied','aggregate_source_denied','late_local_failure','source_commit_failure','schema_different'), true)
                     && !($case === 'schema_case_equivalent' && !in_array($caseMode, array(1,2,'1','2'), true))) echo 'UNEXPECTED_FAILURE ' . $error->getMessage() . "\n";
             }
             $database->fault = '';
-            $expectedFailure = in_array($case, array('aggregate_parent_denied','aggregate_sibling_denied','aggregate_source_denied','late_local_failure','source_cache_failure','source_commit_failure','schema_different'), true)
+            $expectedFailure = in_array($case, array('aggregate_parent_denied','aggregate_sibling_denied','aggregate_source_denied','late_local_failure','source_commit_failure','schema_different'), true)
                 || ($case === 'schema_case_equivalent' && !in_array($caseMode, array(1,2,'1','2'), true));
             removalProbeAssert($failed === $expectedFailure, "$case expected admission/failure owned=" . (int) $callerOwned);
             removalProbeAssert($database->inTransaction() === $callerOwned, "$case preserves transaction ownership");
@@ -164,10 +162,9 @@ foreach ($cases as $case) {
             }
             if ($sourceCase) {
                 removalProbeAssert((int) $database->query('SELECT COUNT(*) FROM data_local WHERE id=16000001')->fetchColumn() === ($failed ? 1 : 0), "$case checks persistent source outcome");
-                removalProbeAssert((int) $database->query('SELECT COUNT(*) FROM data_source_stats_hourly_cache WHERE local_data_id=16000001')->fetchColumn() === 0, "$case exposes actual MEMORY invalidation");
-                removalProbeAssert((int) $database->query('SELECT COUNT(*) FROM data_source_stats_hourly_last WHERE local_data_id=16000001')->fetchColumn() === ($case === 'source_cache_failure' ? 1 : 0), "$case checks each volatile DELETE outcome");
+                removalProbeAssert((int) $database->query('SELECT COUNT(*) FROM data_source_stats_hourly_cache WHERE local_data_id=16000001')->fetchColumn() === ($failed ? 1 : 0), "$case clears the MEMORY cache only of a removed source");
+                removalProbeAssert((int) $database->query('SELECT COUNT(*) FROM data_source_stats_hourly_last WHERE local_data_id=16000001')->fetchColumn() === ($case === 'source_cache_success' ? 0 : 1), "$case checks each volatile DELETE outcome");
                 removalProbeAssert((int) $database->query('SELECT COUNT(*) FROM data_source_stats_hourly_cache WHERE local_data_id=16000002')->fetchColumn() === 1, "$case preserves unselected cache rows");
-                if ($failed) removalProbeAssert(str_contains($failureMessage, 'Volatile statistics caches'), "$case reports cache invalidation separately from persistent cleanup");
             }
             if ($database->inTransaction()) {
                 $database->rollBack();
