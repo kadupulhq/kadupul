@@ -36,10 +36,7 @@ final readonly class LegacyGraphEditorGateway implements GraphEditorGateway
     #[\Override]
     public function list(int $actorId, array $filters): array
     {
-        $result = $this->worker->read($actorId, 'list', 0, $filters, 20.0);
-        if (!is_array($result['records'] ?? null) || !is_bool($result['has_next'] ?? null)) {
-            throw new \RuntimeException('Unable to load Graphs.');
-        }
+        $result = $this->worker->page($actorId, $filters, 20.0, 'Unable to load Graphs.');
 
         /** @var array{header: string, can_create: bool, records: list<array{id: int, title: string, source_type: string, source_name: string, size: string}>, has_next: bool, sites: list<array{id: int, name: string}>, devices: list<array{id: int, name: string}>, templates: list<array{id: string, name: string}>, trees: list<array{id: int, name: string}>} $result */
         return $result;

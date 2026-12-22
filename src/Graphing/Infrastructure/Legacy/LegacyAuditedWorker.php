@@ -41,6 +41,23 @@ final readonly class LegacyAuditedWorker
     }
 
     /**
+     * A list page, which answers with its records and whether more follow.
+     *
+     * @param array<string, mixed> $filters
+     * @return array<mixed>
+     * @throws \RuntimeException when the answer is not a list page
+     */
+    public function page(int $actorId, array $filters, float $timeout, string $unavailable): array
+    {
+        $result = $this->read($actorId, 'list', 0, $filters, $timeout);
+        if (!is_array($result['records'] ?? null) || !is_bool($result['has_next'] ?? null)) {
+            throw new \RuntimeException($unavailable);
+        }
+
+        return $result;
+    }
+
+    /**
      * A change to the named records, recorded as $event whatever it comes to.
      *
      * @template T

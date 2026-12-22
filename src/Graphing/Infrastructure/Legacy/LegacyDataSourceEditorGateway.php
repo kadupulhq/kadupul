@@ -36,10 +36,7 @@ final readonly class LegacyDataSourceEditorGateway implements DataSourceEditorGa
     #[\Override]
     public function list(int $actorId, array $filters): array
     {
-        $result = $this->worker->read($actorId, 'list', 0, $filters, 20.0);
-        if (!is_array($result['records'] ?? null) || !is_bool($result['has_next'] ?? null)) {
-            throw new \RuntimeException('Unable to load Data Sources.');
-        }
+        $result = $this->worker->page($actorId, $filters, 20.0, 'Unable to load Data Sources.');
 
         /** @var array{header: string, can_create: bool, records: list<array{id: int, name: string, graphs: int, aggregates: int, graph_ids: string, aggregate_ids: string, poller_interval: string, deletable: bool, active: bool, template_name: string}>, has_next: bool, sites: list<array{id: int, name: string}>, devices: list<array{id: int, name: string}>, templates: list<array{id: int, name: string}>, profiles: list<array{id: int, name: string}>} $result */
         return $result;

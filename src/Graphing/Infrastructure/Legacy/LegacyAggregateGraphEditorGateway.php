@@ -37,8 +37,8 @@ final readonly class LegacyAggregateGraphEditorGateway implements AggregateGraph
     #[\Override]
     public function list(int $actorId, array $filters): array
     {
-        $result = $this->worker->read($actorId, 'list', 0, $filters, 15.0);
-        if (!is_array($result['records'] ?? null) || !is_bool($result['has_next'] ?? null) || !is_array($result['templates'] ?? null)) {
+        $result = $this->worker->page($actorId, $filters, 15.0, 'Unable to load Aggregate Graphs.');
+        if (!is_array($result['templates'] ?? null)) {
             throw new \RuntimeException('Unable to load Aggregate Graphs.');
         }
 
