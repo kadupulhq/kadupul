@@ -170,7 +170,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/AssetManagement/Infrastructure/Console/CliAssetAccess.php' => '36ecdfc785c4fdd777a905a15b17836374704a73b4ace7df95fda0a36855be86', // gitleaks:allow
     'src/AssetManagement/Infrastructure/Console/AssetCommand.php' => '0a6d1e5a8765873b494ce45109db28a0e781c2f9b3308b5cb708e4052f2424b1',
     'src/AssetManagement/Application/AssetRegistry.php' => '67bdd6eff21f91c4abe46ef84685cfb27dcad8efa748ff92a5502aa6fdd86400',
-    'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25', // gitleaks:allow
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => 'c7f54cadf0b5b792f6495a557d8ac6d9e0038c3f4e8d54fc8cdf8d59cdfebd76', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106', // gitleaks:allow
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
     'config/services.yaml' => 'c5c378dc0e75c7b690c2a06200a0a965e2ec0d329be1d2d5717955d615df595c',
@@ -320,7 +320,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php' => 'f1bf04516ddd66c0918555bfc640c97613a99514027d72633005371d81581c57',
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationFileSessionHandler.php' => '941e8b6a6673a9a6956a1c6bf15397428f66a515c6b12fe812a31b1419b33a2a',
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
-    'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '2a3bd22c17991b0417d5131f92adccba9c158d8c2c87b81fe815ed2ccc188a05',
+    'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => 'e1e66504c4b48afeea4ce6895b5c0915eaa62fe5d962cfa44f8214955d01239a',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
     'config/services.yaml' => 'c5c378dc0e75c7b690c2a06200a0a965e2ec0d329be1d2d5717955d615df595c',
 ];
@@ -2367,7 +2367,7 @@ const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/routes.yaml' => '769caeaa867b184cb918e4a20bf4563b42f0c3115d7bdf4293f48ce27c662eb6',
     'src/Kernel.php' => 'e452cd8ed09c39153754f4d640ef519629cbd345314d20c5aa8506bc8fdd8fe2',
     'src/IdentityAccess/Application/Query/CurrentActor.php' => '30e90e34b52f2112794ae68c894fc3fb8ff599ff75fe0d49a90727de153f7a73',
-    'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25', // gitleaks:allow
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => 'c7f54cadf0b5b792f6495a557d8ac6d9e0038c3f4e8d54fc8cdf8d59cdfebd76', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Symfony/Controller/SessionController.php' => '01f99f2bba9cf4d2aae8bf46e92fd42cc9a7f4fd236442898d1910dcfade2c0f',
     'src/Platform/Infrastructure/Symfony/Controller/AboutController.php' => '1d37faf43b29a69b37b2059ff0e593f10784f1b85308a238293ecfe2cddbaac6',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php' => '7085680d76b359c646c97123aa78258117cb28347a7198faba1f86d8d1e93821',
@@ -2378,7 +2378,7 @@ const NATIVE_SESSION_FIREWALL_SOURCES = [
     'src/IdentityAccess/Contract/AccessAttribute.php' => '2f1f311eb007c611f0e9a7bcafec7056ee2d35d0fc9dcbf1ee9138ca5c053e0d', // gitleaks:allow
     'src/IdentityAccess/Contract/SecurityActor.php' => '6ad5ccdbd850352ffc13ef05c62c0a94c4103a6f9e30ccb4b46c4882bd848c56',
     'src/IdentityAccess/Contract/ViewerAccess.php' => '21be53e66df9795c1ca3f4829c859f80c64de929b1c77fd6439df8bdc3be697f', // gitleaks:allow
-    'src/IdentityAccess/Infrastructure/Legacy/LegacyViewerAccess.php' => '2a46d09840d6d4f0f04214ba8a81c6f7110df30ddabcd287dd399812b1fdde62', // gitleaks:allow
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyViewerAccess.php' => 'e963cccee4a7c2c582b955aac21ac416b51179cf12315d900597bb3735fff0dd', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Symfony/Security/TokenSecurityActor.php' => '7429bdf4c0ed24607c433f13a1b93b605af4fcb478a3b502073484cb28ea86a3', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
     'src/IdentityAccess/Infrastructure/Symfony/Security/ExternalLinkVoter.php' => '1db5d6a0c44939c5911bd5f11ff90f775733a24b5e40515de10913930adfe49e',
@@ -4507,7 +4507,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'adapter' => 'Kadupul\\DataInput\\Infrastructure\\Legacy\\LegacyDataQueryAccess',
         'sources' => [
             'src/DataInput/Infrastructure/Legacy/LegacyDataQueryAccess.php' => '84e4617a6b4cd77bd4c74afb0886ef9f383c0d35fd93d3cf945b6f2c80f75ade', // gitleaks:allow
-            'src/DataInput/Infrastructure/Legacy/LegacyDataInputAccess.php' => 'c92158f22a0d70b290f4cc7427bbd63f3bc404d0c014230ded1cd4740d544899', // gitleaks:allow
+            'src/DataInput/Infrastructure/Legacy/LegacyDataInputAccess.php' => '3ac88db0a7f8ed02dac857df51805f63ecd30e955b318b9745904de842583d7a', // gitleaks:allow
         ],
     ],
     '/data-collection/queries/{id}' => [
@@ -4517,7 +4517,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'adapter' => 'Kadupul\\DataInput\\Infrastructure\\Legacy\\LegacyDataQueryAccess',
         'sources' => [
             'src/DataInput/Infrastructure/Legacy/LegacyDataQueryAccess.php' => '84e4617a6b4cd77bd4c74afb0886ef9f383c0d35fd93d3cf945b6f2c80f75ade', // gitleaks:allow
-            'src/DataInput/Infrastructure/Legacy/LegacyDataInputAccess.php' => 'c92158f22a0d70b290f4cc7427bbd63f3bc404d0c014230ded1cd4740d544899', // gitleaks:allow
+            'src/DataInput/Infrastructure/Legacy/LegacyDataInputAccess.php' => '3ac88db0a7f8ed02dac857df51805f63ecd30e955b318b9745904de842583d7a', // gitleaks:allow
         ],
     ],
     '/data-collection/queries' => [
