@@ -37,19 +37,19 @@ const GRAPH_CREATE_MARKER = 'KADUPUL_GRAPH_CREATE_RESULT';
  * The values a Graph Template and its Data Templates leave to each graph, with what the templates say. A field that a
  * data query fills from its suggested values is not asked for, because the answer would replace them.
  *
+ * @param array{graph: array<string, mixed>, graph_item: array<string, mixed>, data_source: array<string, mixed>, data_source_item: array<string, mixed>} $forms the legacy form definitions
  * @return list<array{key: string, label: string, kind: string, value: string, choices: array<int|string, string>, max_length: ?int, stored: bool}>
  */
-function graphCreatePrompts(PDO $db, int $graphTemplateId, int $snmpQueryId = 0, int $snmpQueryGraphId = 0): array
+function graphCreatePrompts(PDO $db, array $forms, int $graphTemplateId, int $snmpQueryId = 0, int $snmpQueryGraphId = 0): array
 {
-    global $struct_graph, $struct_graph_item, $struct_data_source, $struct_data_source_item;
     static $graphFields = null, $inputFields = null, $sourceFields = null;
 
     if (!graph_template_has_override($graphTemplateId)) {
         return [];
     }
-    $graphFields ??= \Kadupul\LegacyWorker\graph_parameter_fields($db, $struct_graph, 'graph_templates_graph');
-    $inputFields ??= \Kadupul\LegacyWorker\graph_parameter_fields($db, $struct_graph_item, 'graph_templates_item', ['task_item_id']);
-    $sourceFields ??= \Kadupul\LegacyWorker\graph_parameter_fields($db, $struct_data_source, 'data_template_data', ['data_source_path', 'data_input_id']);
+    $graphFields ??= \Kadupul\LegacyWorker\graph_parameter_fields($db, $forms['graph'], 'graph_templates_graph');
+    $inputFields ??= \Kadupul\LegacyWorker\graph_parameter_fields($db, $forms['graph_item'], 'graph_templates_item', ['task_item_id']);
+    $sourceFields ??= \Kadupul\LegacyWorker\graph_parameter_fields($db, $forms['data_source'], 'data_template_data', ['data_source_path', 'data_input_id']);
 
     $prompts = [];
     $ask = static function (string $key, string $label, string $of, string $value, array $field) use (&$prompts): void {
@@ -102,8 +102,8 @@ function graphCreatePrompts(PDO $db, int $graphTemplateId, int $snmpQueryId = 0,
         $askOpen("d_$scope", $sourceOf, $sourceFields, $source, $suggested);
 
         // The outputs an item can have are those of the data input of its template.
-        $struct_data_source_item['data_input_field_id']['sql'] = "SELECT id, CONCAT(data_name, ' - ', name) AS name FROM data_input_fields WHERE data_input_id = " . (int) $source['data_input_id'] . " AND input_output = 'out' AND update_rra = 'on' ORDER BY data_name, name";
-        $itemFields = \Kadupul\LegacyWorker\graph_parameter_fields($db, $struct_data_source_item, 'data_template_rrd');
+        $forms['data_source_item']['data_input_field_id']['sql'] = "SELECT id, CONCAT(data_name, ' - ', name) AS name FROM data_input_fields WHERE data_input_id = " . (int) $source['data_input_id'] . " AND input_output = 'out' AND update_rra = 'on' ORDER BY data_name, name";
+        $itemFields = \Kadupul\LegacyWorker\graph_parameter_fields($db, $forms['data_source_item'], 'data_template_rrd');
         foreach (db_fetch_assoc_prepared('SELECT * FROM data_template_rrd WHERE data_template_id = ? AND local_data_id = 0 ORDER BY id', [$sourceId]) as $item) {
             $askOpen("di_$scope{$item['id']}_", (string) $item['data_source_name'], $itemFields, $item, $suggested);
         }
@@ -372,13 +372,14 @@ try {
 
         $selectedArray = [];
         $prompts = [];
+        $forms = ['graph' => $struct_graph, 'graph_item' => $struct_graph_item, 'data_source' => $struct_data_source, 'data_source_item' => $struct_data_source_item];
         foreach ($templateIds as $tid) {
             $exists = db_fetch_cell_prepared('SELECT id FROM graph_templates WHERE id = ?', [$tid]);
             if ($exists === false || $exists === null) {
                 throw new GraphRejected('Select a valid Graph Template.');
             }
             $selectedArray['cg'][$tid][$tid] = true;
-            foreach (graphCreatePrompts($db, $tid) as $p) {
+            foreach (graphCreatePrompts($db, $forms, $tid) as $p) {
                 $prompts[$p['key']] = $p;
             }
         }
@@ -403,7 +404,7 @@ try {
                 }
             }
             if (!empty($selectedArray['sg'][$qid][$sqgId])) {
-                foreach (graphCreatePrompts($db, $gtId, $qid, $sqgId) as $p) {
+                foreach (graphCreatePrompts($db, $forms, $gtId, $qid, $sqgId) as $p) {
                     $prompts[$p['key']] = $p;
                 }
             }
