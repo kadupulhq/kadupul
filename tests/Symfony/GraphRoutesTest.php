@@ -39,6 +39,8 @@ final class GraphRoutesTest extends TestCase
     private bool $conflict = false;
     /** @var list<string> */
     private array $rowChanges = [];
+    /** @var list<string> */
+    private array $listedTemplates = [];
     /** @var list<array{int, GraphEdit, string}> */
     private array $saves = [];
     /** @var list<array{int, int, array<string, mixed>, string}> */
@@ -82,18 +84,22 @@ final class GraphRoutesTest extends TestCase
         $container->set(AggregateTemplateEditorAccess::class, $access);
 
         $gateway = $this->createMock(GraphEditorGateway::class);
-        $gateway->method('list')->willReturn([
-            'header' => 'Graph Management [ All Devices ]',
-            'can_create' => true,
-            'records' => [
-                ['id' => 101, 'title' => 'Traffic <script>', 'source_type' => 'Graph Template', 'source_name' => 'Interface - Traffic', 'size' => '120x500'],
-            ],
-            'has_next' => false,
-            'sites' => [['id' => 1, 'name' => 'HQ']],
-            'devices' => [['id' => 12, 'name' => 'Core (10.0.0.1)']],
-            'templates' => [['id' => 'cg_4', 'name' => 'Interface - Traffic']],
-            'trees' => [['id' => 2, 'name' => 'Main Tree']],
-        ]);
+        $gateway->method('list')->willReturnCallback(function (int $actorId, array $filters): array {
+            $this->listedTemplates[] = $filters['template_id'];
+
+            return [
+                'header' => 'Graph Management [ All Devices ]',
+                'can_create' => true,
+                'records' => [
+                    ['id' => 101, 'title' => 'Traffic <script>', 'source_type' => 'Graph Template', 'source_name' => 'Interface - Traffic', 'size' => '120x500'],
+                ],
+                'has_next' => false,
+                'sites' => [['id' => 1, 'name' => 'HQ']],
+                'devices' => [['id' => 12, 'name' => 'Core (10.0.0.1)']],
+                'templates' => [['id' => 'cg_4', 'name' => 'Interface - Traffic']],
+                'trees' => [['id' => 2, 'name' => 'Main Tree']],
+            ];
+        });
         $gateway->method('find')->willReturnCallback(function (int $actorId, int $id, int $hostId, bool $untemplated, bool $locked, bool $debug): array {
             if ($id === 999) {
                 throw new GraphNotFound('Graph not found.');
@@ -292,6 +298,36 @@ final class GraphRoutesTest extends TestCase
         $ajax = $this->request('GET', '/graphing/graphs/items/data-sources?host_id=12&data_template_id=-1&task_item_id=31');
         self::assertSame(200, $ajax->getStatusCode());
         self::assertStringContainsString('Core &lt;x&gt; (traffic_in)', (string) $ajax->getContent());
+    }
+
+    /** @return iterable<string, array{string, bool}> template filter, valid */
+    public static function templateFilters(): iterable
+    {
+        yield 'all templates' => ['-1', true];
+        yield 'no template' => ['0', true];
+        yield 'template id' => ['12', true];
+        yield 'graph template' => ['cg_5', true];
+        yield 'data query graph' => ['dq_17', true];
+        yield 'trailing text' => ['5 OR 1=1', false];
+        yield 'trailing line end' => ["cg_5\n", false];
+        yield 'leading text' => ['x-1', false];
+        yield 'graph template with text' => ["cg_5'; DROP TABLE host", false];
+        yield 'embedded digit' => ['abc1', false];
+        yield 'empty' => ['', false];
+    }
+
+    #[DataProvider('templateFilters')]
+    public function testTheTemplateFilterAcceptsOnlyAWholeTemplateReference(string $filter, bool $valid): void
+    {
+        $query = '?' . http_build_query(['template_id' => $filter]);
+        $list = $this->request('GET', '/graphing/graphs' . $query);
+        self::assertSame($valid ? 200 : 400, $list->getStatusCode());
+        self::assertSame($valid ? [$filter] : [], $this->listedTemplates);
+
+        // An old link keeps a filter the list accepts, and leaves out the default and anything else.
+        $legacy = $this->request('GET', '/management/graphs/legacy' . $query);
+        self::assertSame(302, $legacy->getStatusCode());
+        self::assertSame('/graphing/graphs' . ($valid && $filter !== '-1' ? $query : ''), $legacy->headers->get('Location'));
     }
 
     public function testASaveThatOnlyChoseTheTemplateGoesOnToTheSecondStep(): void
