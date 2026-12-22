@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+require_once __DIR__ . '/IdentityWorkerCandidate.php';
+
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;
@@ -360,7 +362,7 @@ final class UserAdminWorkerNativeTest extends TestCase
         self::assertSame([$added], array_values(array_diff($this->column($rows), $before)));
         $this->assertReset([42]);
         self::assertSame('ok', $this->change('change_permissions', 42, ['perm_kind' => $kind, 'operation' => 'remove', 'item_ids' => [$remove]])['status']);
-        $expected = array_diff([...$before, $added], [$removed]);
+        $expected = array_values(array_diff([...$before, $added], [$removed]));
         self::assertEqualsCanonicalizing($expected, $this->column($rows));
         $this->assertReset([42]);
     }
