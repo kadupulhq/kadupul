@@ -6,7 +6,7 @@
 
 **Architecture:** Phase 0 adds the shared gates (entry-point inventory, request profiling, patch-coverage gate, deduplicated shims and action templates). Phases 1 to 7 then migrate complete workflows in batches of about ten, each through the same slice recipe: characterize, read model, write path, controller, template, shim, profile, retire. Each batch after Phase 0 gets its own detailed plan written from this document when it starts, because the batch plans depend on what the previous batch extracted.
 
-**Tech Stack:** PHP 8.4 (`mise.toml` pins 8.4.25), Symfony 7.4 (FrameworkBundle, TwigBundle, Form, Security CSRF, Console, Translation), Doctrine DBAL 4, PHPUnit 10.5 and Pest, pcov, the Python behavioral harness in `tests/tools`.
+**Tech Stack:** PHP 8.4 (`mise.toml` pins 8.4.25), Symfony 7.4 (FrameworkBundle, TwigBundle, Form, Security CSRF, Console, Translation), Doctrine DBAL 4, PHPUnit 13 and Pest 5, pcov, the Python behavioral harness in `tests/tools`.
 
 **Spec:** The request on 2026-10-27: "move everything to Twig using idiomatic Symfony, have code profiled, 100% test coverage or as close to it as possible, convert the whole workflow, remove globals as applicable, use PHP 8 to 8.4 idioms, keep it DRY, keep it Kadupul idiomatic." Read with `docs/symfony-migration.md`, `docs/architecture.md` and `docs/migrations/twig-global-state-audit.md`.
 
