@@ -12,8 +12,10 @@ namespace Kadupul\Tests;
 use Kadupul\Graphing\Application\AggregateTemplateEditing;
 use Kadupul\Graphing\Application\Port\AggregateTemplateEditorGateway;
 use Kadupul\Graphing\Application\Query\AggregateTemplateAccessDenied;
+use Kadupul\Graphing\Application\Query\DataSourceAccessDenied;
 use Kadupul\Graphing\Domain\AggregateTemplateSelection;
 use Kadupul\Graphing\Infrastructure\Legacy\LegacyAggregateTemplateEditorAccess;
+use Kadupul\Graphing\Infrastructure\Legacy\LegacyDataSourceEditorAccess;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Platform\Contract\DatabaseConnection;
@@ -104,6 +106,29 @@ final class AggregateTemplateEditorAccessTest extends TestCase
         $editing->delete($selection);
     }
 
+    public function testDataSourceEditingAppliesTheSameRulesWithTheDataSourceRealm(): void
+    {
+        [$db, , $console, $connection] = $this->access();
+        $access = new LegacyDataSourceEditorAccess($console, $connection);
+        $refused = static function (bool $anonymous) use ($access): void {
+            try {
+                $access->authorize();
+                self::fail('An actor without the grant was authorized.');
+            } catch (DataSourceAccessDenied $error) {
+                self::assertSame($anonymous, $error->unauthenticated);
+            }
+        };
+        // The Aggregate Templates realm does not open Data Sources.
+        $db->exec('INSERT INTO user_auth_realm VALUES (9,8),(9,5)');
+        $refused(false);
+        $db->exec('INSERT INTO user_auth_realm VALUES (9,3)');
+        self::assertSame(9, $access->authorize()->id);
+        $db->exec("UPDATE user_auth SET locked='on' WHERE id=9");
+        $refused(false);
+        $console->actor = null;
+        $refused(true);
+    }
+
     private static function assertDenied(LegacyAggregateTemplateEditorAccess $access, bool $anonymous): void
     {
         try {
@@ -114,7 +139,7 @@ final class AggregateTemplateEditorAccessTest extends TestCase
         }
     }
 
-    /** @return array{\PDO, LegacyAggregateTemplateEditorAccess, object{actor: ?Actor}} */
+    /** @return array{\PDO, LegacyAggregateTemplateEditorAccess, object{actor: ?Actor}, DatabaseConnection} */
     private function access(): array
     {
         $db = new \PDO('sqlite::memory:');
@@ -149,6 +174,6 @@ final class AggregateTemplateEditorAccessTest extends TestCase
             }
         };
 
-        return [$db, new LegacyAggregateTemplateEditorAccess($console, $connection), $console];
+        return [$db, new LegacyAggregateTemplateEditorAccess($console, $connection), $console, $connection];
     }
 }
