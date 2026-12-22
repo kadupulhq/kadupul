@@ -158,6 +158,9 @@ try {
     if ($command['action'] !== 'find' && $requestedTab !== $currentTab) {
         throw new AccountProfileRejected('Invalid profile tab.');
     }
+    // No plugin runs in a write of the core settings. One that handles a write may need a transaction of its own.
+    $coreWrite = $currentTab === 'general' && ($command['action'] !== 'save' || is_view_allowed('graph_settings'));
+    $write = static fn(Closure $steps) => $coreWrite ? \Kadupul\LegacyWorker\store_account_settings($actorId, $steps) : $steps();
 
     if ($command['action'] === 'find') {
         $canEditGraphSettings = (bool) is_view_allowed('graph_settings');
@@ -210,27 +213,28 @@ try {
         ], \Kadupul\LegacyWorker\posted_settings($settings_user, $payload['settings'] ?? null));
         $_REQUEST = $_POST;
         $_SESSION['sess_error_fields'] = [];
-        api_auth_profile_form_save();
-
-        if (!empty($_SESSION['sess_error_fields']) && is_array($_SESSION['sess_error_fields'])) {
-            $firstField = array_key_first($_SESSION['sess_error_fields']);
-            throw new AccountProfileRejected(
-                'One or more User Settings contain invalid values.',
-                is_string($firstField) ? $firstField : null,
-            );
-        }
+        $write(static function (): void {
+            api_auth_profile_form_save();
+            if (!empty($_SESSION['sess_error_fields']) && is_array($_SESSION['sess_error_fields'])) {
+                $firstField = array_key_first($_SESSION['sess_error_fields']);
+                throw new AccountProfileRejected(
+                    'One or more User Settings contain invalid values.',
+                    is_string($firstField) ? $firstField : null,
+                );
+            }
+        });
         $status = 'ok';
     } elseif ($command['action'] === 'reset_all') {
         $_POST = ['tab' => $currentTab];
         $_REQUEST = $_POST;
-        api_auth_clear_user_settings();
+        $write(api_auth_clear_user_settings(...));
         $status = 'ok';
     } elseif ($command['action'] === 'reset_setting') {
         $name = is_string($payload['name'] ?? null) ? $payload['name'] : '';
         $_POST = ['tab' => $currentTab, 'name' => $name];
         $_REQUEST = $_POST;
         ob_start();
-        api_auth_clear_user_setting($name);
+        $write(static fn() => api_auth_clear_user_setting($name));
         ob_end_clean();
         $status = 'ok';
     } elseif ($command['action'] === 'update_setting') {
@@ -238,7 +242,7 @@ try {
         $val = is_scalar($payload['value'] ?? null) ? (string) $payload['value'] : '';
         $_POST = ['tab' => $currentTab, 'name' => $name, 'value' => $val];
         $_REQUEST = $_POST;
-        api_auth_profile_update_tab($currentTab, $name, $val);
+        $write(static fn() => api_auth_profile_update_tab($currentTab, $name, $val));
         $status = 'ok';
     } elseif ($command['action'] === 'logout_everywhere') {
         $credential = is_string($payload['credential'] ?? null) ? $payload['credential'] : null;

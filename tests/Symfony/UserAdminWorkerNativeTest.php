@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+require_once __DIR__ . '/ConcurrentWorker.php';
 require_once __DIR__ . '/IdentityWorkerCandidate.php';
 
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -18,6 +19,7 @@ use PHPUnit\Framework\TestCase;
 final class UserAdminWorkerNativeTest extends TestCase
 {
     use IdentityWorkerCandidate;
+    use ConcurrentWorker;
 
     private const string WORKER = 'bin/legacy-user-admin.php';
     private const string MARKER = 'KADUPUL_USER_ADMIN_RESULT';
@@ -541,29 +543,20 @@ final class UserAdminWorkerNativeTest extends TestCase
             CREATE TRIGGER refuse_copy BEFORE INSERT ON user_auth_realm FOR EACH ROW
             IF NEW.user_id = 43 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
         $payload = ['operation' => 'batch-copy', 'revisions' => [43 => $this->revision(43)], 'options' => ['template_user' => 50]];
-        $worker = new ApplicationWorker(self::$candidate, self::WORKER);
-        $process = $worker->process(
-            json_encode(['actor' => 7, 'action' => 'apply', 'database' => 'main', 'payload' => $payload], JSON_THROW_ON_ERROR),
-            ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema]
-        );
-        $waiting = self::$administrator?->prepare("SELECT COUNT(*) FROM information_schema.processlist WHERE db = ? AND command <> 'Sleep' AND info LIKE '%FOR UPDATE%'");
-        self::assertInstanceOf(\PDOStatement::class, $waiting);
-
+        self::assertInstanceOf(\PDO::class, self::$administrator);
         $this->db->beginTransaction();
         $this->db->exec('UPDATE user_auth SET reset_perms = 105 WHERE id = 43');
-        $process->start();
-        $seen = 0;
-        for ($try = 0; $try < 200 && $seen === 0 && $process->isRunning(); $try++) {
-            usleep(100_000);
-            $waiting->execute([$this->schema]);
-            $seen = (int) $waiting->fetchColumn();
-        }
-        $this->db->commit();
-        $process->wait();
-        $worker->admit($process->getErrorOutput());
+        $output = self::runIntoLock(
+            new ApplicationWorker(self::$candidate, self::WORKER),
+            ['actor' => 7, 'action' => 'apply', 'database' => 'main', 'payload' => $payload],
+            ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema],
+            self::$administrator,
+            $this->schema,
+            '%FOR UPDATE%',
+            $this->db->commit(...),
+        );
 
-        self::assertSame(1, $seen, 'The copy never waited for the account: ' . $process->getOutput());
-        self::assertStringContainsString('"status":"failed"', $process->getOutput());
+        self::assertStringContainsString('"status":"failed"', $output);
         self::assertSame(['7'], $this->column('SELECT realm_id FROM user_auth_realm WHERE user_id = 43'));
     }
 }

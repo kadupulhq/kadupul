@@ -540,6 +540,45 @@ function set_enabled(bool $group, int $id, bool $enabled): void
 }
 
 /**
+ * Runs the steps of one write. When a step refuses, or the database refuses a
+ * statement, none of them stays stored.
+ *
+ * @param list<string> $tables that the steps write
+ * @param \Closure(\PDO): mixed $steps throws to refuse
+ */
+function all_or_nothing(array $tables, \Closure $steps): void
+{
+    $unit = auth_membership_begin($tables);
+    try {
+        $steps($unit['db']);
+        auth_membership_finish($unit, true);
+    } catch (\Throwable $error) {
+        auth_membership_finish($unit, false);
+        throw $error;
+    }
+}
+
+/**
+ * Stores the settings of an account, all or none. Like removing or copying an
+ * account it takes the row of the account first: two such changes then wait for
+ * each other and do not end in a deadlock.
+ *
+ * It has to be the last write of a command, because no statement that fails
+ * after it is tried again.
+ *
+ * @param \Closure(): mixed $steps throws to refuse
+ */
+function store_account_settings(int $userId, \Closure $steps): void
+{
+    // Without it the settings functions of lib/ go on after a statement that failed.
+    define('KADUPUL_THROW_DATABASE_ERRORS', true);
+    all_or_nothing(['user_auth', 'settings_user'], static function (\PDO $db) use ($userId, $steps): void {
+        auth_membership_lock_users([$userId], true, $db);
+        $steps();
+    });
+}
+
+/**
  * Replaces the realms of a user or user group, all or none, while the record is locked against its removal.
  *
  * @param array<int, int> $realmIds
@@ -549,22 +588,17 @@ function replace_realms(bool $group, int $id, array $realmIds): void
     [$parent, $table, $owner] = $group
         ? ['user_auth_group', 'user_auth_group_realm', 'group_id']
         : ['user_auth', 'user_auth_realm', 'user_id'];
-    $unit = auth_membership_begin([$parent, $table]);
-    try {
+    all_or_nothing([$parent, $table], static function (\PDO $db) use ($group, $id, $realmIds, $table, $owner): void {
         if ($group) {
-            isset(auth_membership_lock_groups([$id], $unit['db'])[$id]) || throw new \RuntimeException('The User Group was removed.');
+            isset(auth_membership_lock_groups([$id], $db)[$id]) || throw new \RuntimeException('The User Group was removed.');
         } else {
-            auth_membership_lock_users([$id], true, $unit['db']);
+            auth_membership_lock_users([$id], true, $db);
         }
-        auth_membership_execute($unit['db'], "DELETE FROM $table WHERE $owner = ?", [$id]);
+        auth_membership_execute($db, "DELETE FROM $table WHERE $owner = ?", [$id]);
         foreach ($realmIds as $realmId) {
-            auth_membership_execute($unit['db'], "REPLACE INTO $table ($owner, realm_id) VALUES (?, ?)", [$id, $realmId]);
+            auth_membership_execute($db, "REPLACE INTO $table ($owner, realm_id) VALUES (?, ?)", [$id, $realmId]);
         }
-        auth_membership_finish($unit, true);
-    } catch (\Throwable $error) {
-        auth_membership_finish($unit, false);
-        throw $error;
-    }
+    });
 }
 
 /**

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+require_once __DIR__ . '/ConcurrentWorker.php';
 require_once __DIR__ . '/NativeLegacyInstallation.php';
 
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -22,6 +23,7 @@ use PHPUnit\Framework\TestCase;
 final class IdentityWorkersNativeTest extends TestCase
 {
     use NativeLegacyInstallation;
+    use ConcurrentWorker;
 
     private const string SESSION = 'identityWorkerSession0123456789';
 
@@ -436,6 +438,103 @@ final class IdentityWorkersNativeTest extends TestCase
             }
         }
         self::assertSame($before, [$this->account(1), $this->settingsOf(1), $this->pluginCalls()]);
+    }
+
+    /** One bad value refuses the whole form: nothing that was submitted with it is stored, in the account or in the session. */
+    public function testARefusedFormStoresNoneOfItsValues(): void
+    {
+        $this->setting('font_method', '0');
+        $this->database->exec("UPDATE user_auth SET graph_settings = 'on' WHERE id = 1");
+        $own = $this->sessionOf(1);
+        $before = [$this->account(1), $this->settingsOf(1)];
+        $settings = ['default_view_mode' => '1', 'title_size' => 'large'];
+
+        $profile = $this->command('legacy-account-profile.php', 1, 'save', ['tab' => 'general', 'full_name' => 'Renamed', 'email_address' => 'a@example.test', 'settings' => $settings], 'main', self::SESSION);
+        self::assertSame(['rejected', 'title_size'], [$profile['status'], $profile['field']]);
+        $user = $this->command('legacy-user-admin.php', 1, 'save_settings', ['id' => 1, 'settings' => $settings, 'expected_revision' => $this->revision('legacy-user-admin.php')], 'main', self::SESSION);
+        self::assertSame('rejected', $user['status']);
+        self::assertSame($before, [$this->account(1), $this->settingsOf(1)]);
+        self::assertSame($own, $this->storedSession());
+    }
+
+    /** A setting that the database refuses fails the write, and takes the others with it. */
+    public function testAWriteThatTheDatabaseStopsLeavesTheSettingsAsTheyWere(): void
+    {
+        $this->database->exec("UPDATE user_auth SET graph_settings = 'on' WHERE id = 1;
+            INSERT INTO settings_user (user_id, name, value) VALUES (1, 'min_tree_width', '200'), (1, 'title_size', '14');
+            INSERT INTO settings_user_group (group_id, name, value) VALUES (1, 'default_view_mode', '2')");
+        $stored = fn(): array => [$this->account(1), $this->settingsOf(1), $this->database->query('SELECT * FROM settings_user_group ORDER BY name')->fetchAll(\PDO::FETCH_ASSOC)];
+        $before = $stored();
+        $form = ['settings' => ['default_view_mode' => '1', 'min_tree_width' => '250']];
+        $writes = [
+            ['legacy-account-profile.php', 'reset_setting', ['tab' => 'general', 'name' => 'min_tree_width']],
+            ['legacy-account-profile.php', 'reset_all', ['tab' => 'general']],
+            ['legacy-account-profile.php', 'update_setting', ['tab' => 'general', 'name' => 'min_tree_width', 'value' => '250']],
+            ['legacy-account-profile.php', 'save', ['tab' => 'general', 'full_name' => 'Renamed', 'email_address' => ''] + $form],
+            ['legacy-user-admin.php', 'save_settings', ['id' => 1, 'expected_revision' => $this->revision('legacy-user-admin.php')] + $form],
+            ['legacy-user-group-admin.php', 'save_settings', ['id' => 1, 'expected_revision' => $this->revision('legacy-user-group-admin.php')] + $form],
+        ];
+        // The view mode of a form is stored before the setting that is refused, and a reset removes a setting before it stores the default.
+        foreach (['settings_user', 'settings_user_group'] as $table) {
+            foreach (["INSERT ON $table" => "NEW.name <> 'default_view_mode'", "DELETE ON $table" => "OLD.name = 'title_size'"] as $event => $refused) {
+                $this->database->exec('CREATE TRIGGER refuse_' . strtolower(str_replace(' ', '_', $event)) . " BEFORE $event FOR EACH ROW
+                    IF $refused THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
+            }
+        }
+        foreach ($writes as [$worker, $action, $payload]) {
+            self::assertSame(['status' => 'failed'], $this->command($worker, 1, $action, $payload), $worker . ' ' . $action);
+            self::assertSame($before, $stored(), $worker . ' ' . $action);
+        }
+    }
+
+    /** @return iterable<string, array{string, string, array<string, mixed>}> */
+    public static function settingsWrites(): iterable
+    {
+        yield 'own profile' => ['legacy-account-profile.php', 'save', ['tab' => 'general', 'settings' => ['default_view_mode' => '1']]];
+        yield 'own setting' => ['legacy-account-profile.php', 'update_setting', ['tab' => 'general', 'name' => 'default_view_mode', 'value' => '1']];
+        yield 'user form' => ['legacy-user-admin.php', 'save_settings', ['id' => 1, 'settings' => ['default_view_mode' => '1']]];
+    }
+
+    /** Whoever writes to an account takes its row first. A second one waits for it, and neither ends in a deadlock. */
+    #[DataProvider('settingsWrites')]
+    public function testTwoWritesToOneAccountWaitForEachOther(string $worker, string $action, array $payload): void
+    {
+        self::assertInstanceOf(\PDO::class, $this->database);
+        $this->database->exec("UPDATE user_auth SET graph_settings = 'on' WHERE id = 1");
+        $payload += $action === 'save_settings' ? ['expected_revision' => $this->revision($worker)] : [];
+        $other = new \PDO($this->installationDsn(), getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ?: 'root', getenv('KADUPUL_TEST_MYSQL_ADMIN_PASSWORD') ?: '', [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
+        $other->beginTransaction();
+        $other->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = 1');
+        $output = self::runIntoLock(
+            new ApplicationWorker($this->directory, 'bin/' . $worker),
+            ['actor' => 1, 'action' => $action, 'database' => 'main', 'payload' => $payload],
+            [],
+            $this->database,
+            $this->schema,
+            'SELECT id FROM user_auth WHERE%FOR UPDATE',
+            static function () use ($other): void {
+                $other->exec("REPLACE INTO settings_user (user_id, name, value) VALUES (1, 'default_view_mode', '3')");
+                $other->commit();
+            },
+        );
+        self::assertStringContainsString('"status":"ok"', $output);
+        self::assertSame('1', $this->viewMode(), 'the later write stays');
+    }
+
+    /** The realms are stored by then. An account that kept its cached permissions would keep a realm that it lost. */
+    public function testTheResetAfterARealmSaveIsTriedAgain(): void
+    {
+        $this->database->exec("INSERT INTO user_auth_group_members (group_id, user_id) VALUES (1, 7);
+            CREATE TRIGGER busy BEFORE UPDATE ON user_auth FOR EACH ROW
+            IF NEW.reset_perms <> OLD.reset_perms AND COALESCE(@refused, 0) < 2 THEN
+                SET @refused = COALESCE(@refused, 0) + 1;
+                SIGNAL SQLSTATE '40001' SET MYSQL_ERRNO = 1213, MESSAGE_TEXT = 'Deadlock of the fixture';
+            END IF");
+        foreach (['legacy-user-admin.php' => 1, 'legacy-user-group-admin.php' => 7] as $worker => $affected) {
+            $epoch = $this->account($affected)['reset_perms'];
+            self::assertSame(['status' => 'ok'], $this->command($worker, 1, 'save_realms', ['id' => 1, 'realm_ids' => [1, 8], 'expected_revision' => $this->revision($worker)]), $worker);
+            self::assertNotSame($epoch, $this->account($affected)['reset_perms'], $worker);
+        }
     }
 
     /**

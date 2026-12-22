@@ -409,11 +409,13 @@ try {
         );
         $_REQUEST = $_POST;
         $_SESSION['sess_error_fields'] = [];
-        save_user_settings($id);
-        reset_user_perms($id);
-        if (!empty($_SESSION['sess_error_fields'])) {
-            throw new UserAdminRejected('One or more User Settings contain invalid values.');
-        }
+        \Kadupul\LegacyWorker\store_account_settings($id, static function () use ($id): void {
+            save_user_settings($id);
+            if (!empty($_SESSION['sess_error_fields'])) {
+                throw new UserAdminRejected('One or more User Settings contain invalid values.');
+            }
+            reset_user_perms($id);
+        });
         $status = 'ok';
     } elseif ($command['action'] === 'update_policy') {
         $id = is_int($payload['id'] ?? null) ? $payload['id'] : 0;
