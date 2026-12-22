@@ -22,6 +22,7 @@ use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalUserDomainStore;
 use Kadupul\Kernel;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -172,6 +173,32 @@ final class UserDomainRoutesTest extends TestCase
         $newId = (int) $this->db->fetchOne("SELECT domain_id FROM user_domains WHERE domain_name = 'Branch AD'");
         self::assertGreaterThan(3, $newId);
         self::assertSame('branch-bind-secret', $this->db->fetchOne('SELECT specific_password FROM user_domains_ldap WHERE domain_id = ?', [$newId]));
+    }
+
+    /** @return iterable<string, array{int, string, bool, string}> domain (0 for a new one), typed password, clear, stored password */
+    public static function searchPasswords(): iterable
+    {
+        yield 'a blank password keeps the stored one' => [3, '', false, 'super-secret-bind-pw'];
+        yield 'a typed password replaces the stored one' => [3, 'replacement', false, 'replacement'];
+        yield 'clearing removes the stored one' => [3, '', true, ''];
+        yield 'clearing wins over a typed password' => [3, 'typed', true, ''];
+        yield 'a new domain without a password stores an empty one' => [0, '', false, ''];
+    }
+
+    #[DataProvider('searchPasswords')]
+    public function testTheStoredSearchPasswordFollowsTheForm(int $domain, string $typed, bool $clear, string $stored): void
+    {
+        $path = $domain === 0 ? '/administration/domains/new' : "/administration/domains/$domain/edit";
+        $fields = $this->extractFormFields((string) $this->request('GET', $path)->getContent());
+        $fields['user_domain_edit']['domain_name'] = 'Directory';
+        $fields['user_domain_edit']['server'] = 'ldap.example.test';
+        $fields['user_domain_edit']['specific_password'] = $typed;
+        if ($clear) {
+            $fields['user_domain_edit']['specific_password_clear'] = '1';
+        }
+
+        self::assertSame(303, $this->request('POST', $path, $fields)->getStatusCode());
+        self::assertSame($stored, $this->db->fetchOne("SELECT specific_password FROM user_domains_ldap INNER JOIN user_domains USING (domain_id) WHERE domain_name = 'Directory'"));
     }
 
     public function testValidationAndMissingDomainErrors(): void
