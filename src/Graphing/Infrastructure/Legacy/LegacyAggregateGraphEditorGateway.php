@@ -27,18 +27,18 @@ final readonly class LegacyAggregateGraphEditorGateway implements AggregateGraph
     private const string MARKER = 'KADUPUL_AGGREGATE_GRAPH_RESULT';
     private const string TARGET_TYPE = 'graphing.aggregate_graph';
 
-    private LegacyTemplateWorker $worker;
+    private LegacyAuditedWorker $worker;
 
-    public function __construct(DatabaseConnection $database, string $projectDir, private AuditTrail $audit)
+    public function __construct(DatabaseConnection $database, string $projectDir, AuditTrail $audit)
     {
-        $this->worker = new LegacyTemplateWorker($database, $projectDir);
+        $this->worker = new LegacyAuditedWorker(new LegacyTemplateWorker($database, $projectDir), $audit, self::SCRIPT, self::MARKER, self::TARGET_TYPE, self::refusals());
     }
 
     #[\Override]
     public function list(int $actorId, array $filters): array
     {
-        $result = $this->worker->run(self::SCRIPT, self::MARKER, $actorId, 'list', 0, $filters, bin2hex(random_bytes(16)), 15.0, $this->refusals());
-        if (!is_array($result['records'] ?? null) || !is_bool($result['has_next'] ?? null) || !is_array($result['templates'] ?? null)) {
+        $result = $this->worker->page($actorId, $filters, 15.0, 'Unable to load Aggregate Graphs.');
+        if (!is_array($result['templates'] ?? null)) {
             throw new \RuntimeException('Unable to load Aggregate Graphs.');
         }
 
@@ -49,114 +49,36 @@ final readonly class LegacyAggregateGraphEditorGateway implements AggregateGraph
     #[\Override]
     public function find(int $actorId, int $localGraphId, string $tab, array $itemFilters, bool $debug = false): array
     {
-        return $this->worker->run(
-            self::SCRIPT,
-            self::MARKER,
-            $actorId,
-            'find',
-            $localGraphId,
-            ['tab' => $tab, 'item_filters' => $itemFilters, 'debug' => $debug],
-            bin2hex(random_bytes(16)),
-            30.0,
-            $this->refusals(),
-        );
+        return $this->worker->read($actorId, 'find', $localGraphId, ['tab' => $tab, 'item_filters' => $itemFilters, 'debug' => $debug], 30.0);
     }
 
     #[\Override]
     public function save(int $actorId, int $localGraphId, AggregateGraphEdit $edit, string $revision): array
     {
-        $nonce = bin2hex(random_bytes(16));
-        $result = $this->audited(
-            $actorId,
-            'aggregate_graph.save',
-            (string) $localGraphId,
-            $nonce,
-            fn(): array => $this->worker->run(
-                self::SCRIPT,
-                self::MARKER,
-                $actorId,
-                'save',
-                $localGraphId,
-                ['settings' => $edit->toArray(), 'revision' => $revision],
-                $nonce,
-                120.0,
-                $this->refusals(),
-            ),
-        );
-        if (!is_int($result['id'] ?? null) || $result['id'] !== $localGraphId || !is_bool($result['changed'] ?? null)) {
-            throw new \RuntimeException('Save outcome could not be verified.');
-        }
+        return $this->worker->change('aggregate_graph.save', [(string) $localGraphId], $actorId, 'save', $localGraphId, ['settings' => $edit->toArray(), 'revision' => $revision], 120.0, static function (array $result) use ($localGraphId): array {
+            if (!is_int($result['id'] ?? null) || $result['id'] !== $localGraphId || !is_bool($result['changed'] ?? null)) {
+                throw new \RuntimeException('Save outcome could not be verified.');
+            }
 
-        return ['id' => $result['id'], 'changed' => $result['changed']];
+            return ['id' => $result['id'], 'changed' => $result['changed']];
+        });
     }
 
     #[\Override]
     public function select(int $actorId, string $operation, array $ids, int $aggregateId = 0): array
     {
-        return $this->worker->run(
-            self::SCRIPT,
-            self::MARKER,
-            $actorId,
-            'select',
-            $aggregateId,
-            ['operation' => $operation, 'ids' => $ids],
-            bin2hex(random_bytes(16)),
-            30.0,
-            $this->refusals(),
-        );
+        return $this->worker->read($actorId, 'select', $aggregateId, ['operation' => $operation, 'ids' => $ids], 30.0);
     }
 
     #[\Override]
     public function apply(int $actorId, string $operation, array $revisions, array $options = []): void
     {
-        $nonce = bin2hex(random_bytes(16));
-        $target = implode(',', array_keys($revisions));
         $aggregateId = is_int($options['aggregate_id'] ?? null) ? $options['aggregate_id'] : 0;
-        $this->audited(
-            $actorId,
-            'aggregate_graph.' . $operation,
-            $target,
-            $nonce,
-            fn(): array => $this->worker->run(
-                self::SCRIPT,
-                self::MARKER,
-                $actorId,
-                'apply',
-                $aggregateId,
-                ['operation' => $operation, 'revisions' => $revisions, 'options' => $options],
-                $nonce,
-                120.0,
-                $this->refusals(),
-            ),
-        );
-    }
-
-    /**
-     * @template T
-     * @param callable(): T $call
-     * @return T
-     */
-    private function audited(int $actorId, string $action, string $target, string $nonce, callable $call): mixed
-    {
-        try {
-            $answer = $call();
-        } catch (AggregateTemplateAccessDenied $error) {
-            LegacyTemplateWorker::audit($this->audit, $nonce, $actorId, $action, self::TARGET_TYPE, $target, 'denied', 'refused');
-            throw $error;
-        } catch (AggregateTemplateRejected|AggregateTemplateConflict|AggregateTemplateNotFound $error) {
-            LegacyTemplateWorker::audit($this->audit, $nonce, $actorId, $action, self::TARGET_TYPE, $target, 'rejected', 'refused');
-            throw $error;
-        } catch (\Throwable $error) {
-            LegacyTemplateWorker::audit($this->audit, $nonce, $actorId, $action, self::TARGET_TYPE, $target, 'allowed', 'failed');
-            throw $error;
-        }
-        LegacyTemplateWorker::audit($this->audit, $nonce, $actorId, $action, self::TARGET_TYPE, $target, 'allowed', 'applied');
-
-        return $answer;
+        $this->worker->change('aggregate_graph.' . $operation, array_map(strval(...), array_keys($revisions)), $actorId, 'apply', $aggregateId, ['operation' => $operation, 'revisions' => $revisions, 'options' => $options], 120.0, static fn(array $result): array => $result);
     }
 
     /** @return array<string, callable(array<mixed>): \Throwable> */
-    private function refusals(): array
+    private static function refusals(): array
     {
         return [
             'denied' => static fn(array $result): AggregateTemplateAccessDenied => new AggregateTemplateAccessDenied(($result['unauthenticated'] ?? false) === true),

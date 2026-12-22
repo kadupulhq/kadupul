@@ -9,4 +9,4 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Domain;
 
-final class DataSourceNotFound extends \RuntimeException {}
+final class DataSourceNotFound extends \RuntimeException implements EditTargetMissing {}

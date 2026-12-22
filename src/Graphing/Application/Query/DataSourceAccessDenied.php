@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Application\Query;
 
-final class DataSourceAccessDenied extends \RuntimeException
+final class DataSourceAccessDenied extends \RuntimeException implements AccessRefusal
 {
     public function __construct(public readonly bool $unauthenticated, string $message = 'Access denied.')
     {

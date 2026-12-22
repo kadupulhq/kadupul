@@ -9,4 +9,4 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Domain;
 
-final class GraphNotFound extends \RuntimeException {}
+final class GraphNotFound extends \RuntimeException implements EditTargetMissing {}

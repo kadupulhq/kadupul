@@ -28,7 +28,7 @@ final readonly class LegacyTreeNodeEditor implements TreeNodeEditor
     private const string MARKER = 'KADUPUL_TREE_NODE_RESULT';
     private const string TARGET_TYPE = 'graphing.tree_item';
 
-    private LegacyTemplateWorker $worker;
+    private LegacyAuditedWorker $worker;
 
     public function __construct(
         #[Autowire(service: 'doctrine.dbal.web_connection')]
@@ -36,11 +36,11 @@ final readonly class LegacyTreeNodeEditor implements TreeNodeEditor
         private TreeAccess $access,
         private TreeStore $store,
         private LegacyConfiguration $configuration,
-        private AuditTrail $audit,
+        AuditTrail $audit,
         DatabaseConnection $legacyDatabase,
         string $projectDir,
     ) {
-        $this->worker = new LegacyTemplateWorker($legacyDatabase, $projectDir);
+        $this->worker = new LegacyAuditedWorker(new LegacyTemplateWorker($legacyDatabase, $projectDir), $audit, self::SCRIPT, self::MARKER, self::TARGET_TYPE, self::refusals());
     }
 
     #[\Override]
@@ -94,59 +94,27 @@ final readonly class LegacyTreeNodeEditor implements TreeNodeEditor
     #[\Override]
     public function perform(int $actorId, TreeNodeOperation $operation): string
     {
-        $nonce = bin2hex(random_bytes(16));
-        $writes = $operation->action->writes();
-        $actionName = 'tree.' . $operation->action->value;
-        try {
-            $result = $this->worker->run(
-                self::SCRIPT,
-                self::MARKER,
-                $actorId,
-                'perform',
-                $operation->tree,
-                [
-                    'node_action' => $operation->action->value,
-                    'node_id' => $operation->id,
-                    'parent' => $operation->parent,
-                    'position' => $operation->position,
-                    'text' => $operation->text,
-                    'type' => $operation->type,
-                ],
-                $nonce,
-                30.0,
-                $this->refusals(),
-            );
-        } catch (TreeAccessDenied $error) {
-            if ($writes) {
-                LegacyTemplateWorker::audit($this->audit, $nonce, $actorId, $actionName, self::TARGET_TYPE, (string) $operation->tree, 'denied', 'refused');
-            }
-            throw $error;
-        } catch (\InvalidArgumentException $error) {
-            if ($writes) {
-                LegacyTemplateWorker::audit($this->audit, $nonce, $actorId, $actionName, self::TARGET_TYPE, (string) $operation->tree, 'rejected', 'refused');
-            }
-            throw $error;
-        } catch (\Throwable $error) {
-            if ($writes) {
-                LegacyTemplateWorker::audit($this->audit, $nonce, $actorId, $actionName, self::TARGET_TYPE, (string) $operation->tree, 'allowed', 'failed');
-            }
-            throw $error;
-        }
-        $body = $result['body'] ?? null;
-        if (!is_string($body)) {
-            throw new \RuntimeException('Tree node operation outcome could not be verified.');
-        }
-        if ($writes) {
-            LegacyTemplateWorker::audit($this->audit, $nonce, $actorId, $actionName, self::TARGET_TYPE, (string) $operation->tree, 'allowed', 'applied');
-        }
+        $payload = [
+            'node_action' => $operation->action->value,
+            'node_id' => $operation->id,
+            'parent' => $operation->parent,
+            'position' => $operation->position,
+            'text' => $operation->text,
+            'type' => $operation->type,
+        ];
+        $body = static fn(array $result): string => is_string($result['body'] ?? null)
+            ? $result['body']
+            : throw new \RuntimeException('Tree node operation outcome could not be verified.');
 
-        return $body;
+        return $operation->action->writes()
+            ? $this->worker->change('tree.' . $operation->action->value, [(string) $operation->tree], $actorId, 'perform', $operation->tree, $payload, 30.0, $body)
+            : $body($this->worker->read($actorId, 'perform', $operation->tree, $payload, 30.0));
     }
 
     #[\Override]
     public function items(int $actorId, int $tree): array
     {
-        $result = $this->worker->run(self::SCRIPT, self::MARKER, $actorId, 'items', $tree, [], bin2hex(random_bytes(16)), 15.0, $this->refusals());
+        $result = $this->worker->read($actorId, 'items', $tree, [], 15.0);
         $rows = $result['items'] ?? null;
         if (!is_array($rows)) {
             throw new \RuntimeException('Unable to load tree items.');
@@ -179,17 +147,7 @@ final readonly class LegacyTreeNodeEditor implements TreeNodeEditor
     #[\Override]
     public function available(int $actorId, string $kind, string $filter, string $siteIds = '', string $hostIds = ''): array
     {
-        $result = $this->worker->run(
-            self::SCRIPT,
-            self::MARKER,
-            $actorId,
-            'available',
-            0,
-            ['kind' => $kind, 'filter' => $filter, 'site_id' => $siteIds, 'host_id' => $hostIds],
-            bin2hex(random_bytes(16)),
-            15.0,
-            $this->refusals(),
-        );
+        $result = $this->worker->read($actorId, 'available', 0, ['kind' => $kind, 'filter' => $filter, 'site_id' => $siteIds, 'host_id' => $hostIds], 15.0);
         $html = $result['html'] ?? null;
         $rows = $result['items'] ?? null;
         if (!is_string($html) || !is_array($rows)) {
@@ -207,7 +165,7 @@ final readonly class LegacyTreeNodeEditor implements TreeNodeEditor
     }
 
     /** @return array<string, callable(array<mixed>): \Throwable> */
-    private function refusals(): array
+    private static function refusals(): array
     {
         return [
             'denied' => static fn(array $result): TreeAccessDenied => new TreeAccessDenied(($result['unauthenticated'] ?? false) === true),

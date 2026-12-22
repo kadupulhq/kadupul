@@ -50,13 +50,13 @@ final class DataSourceEditType extends AbstractType
         $builder
             ->add('data_template_id', ChoiceType::class, [
                 'label' => 'Selected Data Template',
-                'choices' => self::choices($state->templates),
+                'choices' => RecordChoices::labelled($state->templates),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
             ])
             ->add('host_id', ChoiceType::class, [
                 'label' => 'Device',
-                'choices' => self::choices($state->devices),
+                'choices' => RecordChoices::labelled($state->devices),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
             ])
@@ -75,14 +75,14 @@ final class DataSourceEditType extends AbstractType
             } elseif ($field === 'data_input_id') {
                 $builder->add('ds_data_input_id', ChoiceType::class, [
                     'label' => $label,
-                    'choices' => self::choices($state->dataInputs),
+                    'choices' => RecordChoices::labelled($state->dataInputs),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                 ]);
             } elseif ($field === 'data_source_profile_id') {
                 $builder->add('ds_data_source_profile_id', ChoiceType::class, [
                     'label' => $label,
-                    'choices' => self::choices($state->profiles),
+                    'choices' => RecordChoices::labelled($state->profiles),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                 ]);
@@ -112,14 +112,14 @@ final class DataSourceEditType extends AbstractType
                 if ($field === 'data_source_type_id') {
                     $builder->add($prefix . $field, ChoiceType::class, [
                         'label' => $label,
-                        'choices' => self::choices($state->dataSourceTypes),
+                        'choices' => RecordChoices::labelled($state->dataSourceTypes),
                         'choice_translation_domain' => false,
                         'placeholder' => false,
                     ]);
                 } elseif ($field === 'data_input_field_id') {
                     $builder->add($prefix . $field, ChoiceType::class, [
                         'label' => $label,
-                        'choices' => self::choices($state->outputFields),
+                        'choices' => RecordChoices::labelled($state->outputFields),
                         'choice_translation_domain' => false,
                         'placeholder' => false,
                         'required' => false,
@@ -184,22 +184,5 @@ final class DataSourceEditType extends AbstractType
     public function getBlockPrefix(): string
     {
         return 'data_source_edit';
-    }
-
-    /**
-     * @param array<int, string> $items
-     * @return array<string, int>
-     */
-    private static function choices(array $items): array
-    {
-        $counts = array_count_values($items);
-        $choices = [];
-        foreach ($items as $id => $name) {
-            $label = $name === '' ? sprintf('#%d', $id) : $name;
-            $key = ($counts[$name] ?? 0) > 1 ? sprintf('%s (#%d)', $label, $id) : $label;
-            $choices[$key] = $id;
-        }
-
-        return $choices;
     }
 }

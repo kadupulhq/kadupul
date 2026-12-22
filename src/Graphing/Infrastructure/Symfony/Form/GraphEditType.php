@@ -70,7 +70,7 @@ final class GraphEditType extends AbstractType
         if ($state->canChangeTemplate) {
             $builder->add('template_spec', ChoiceType::class, [
                 'label' => 'Selected Graph Template',
-                'choices' => self::strChoices($state->templates),
+                'choices' => RecordChoices::labelled($state->templates),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
                 'disabled' => $state->locked,
@@ -79,7 +79,7 @@ final class GraphEditType extends AbstractType
         if ($state->canChangeDevice) {
             $builder->add('host_id', ChoiceType::class, [
                 'label' => 'Device',
-                'choices' => self::intChoices($state->devices),
+                'choices' => RecordChoices::labelled($state->devices),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
                 'disabled' => $state->locked,
@@ -102,7 +102,7 @@ final class GraphEditType extends AbstractType
             } elseif ($field === 'image_format_id') {
                 $builder->add('g_image_format_id', ChoiceType::class, [
                     'label' => $label,
-                    'choices' => self::intChoices($state->imageFormats),
+                    'choices' => RecordChoices::labelled($state->imageFormats),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                     'disabled' => $state->locked,
@@ -168,7 +168,7 @@ final class GraphEditType extends AbstractType
                 $builder->add($key, ChoiceType::class, [
                     'label' => $inf['name'],
                     'translation_domain' => false,
-                    'choices' => self::strChoices($inf['choices']),
+                    'choices' => RecordChoices::labelled($inf['choices']),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                     'disabled' => $state->locked,
@@ -210,39 +210,5 @@ final class GraphEditType extends AbstractType
     public function getBlockPrefix(): string
     {
         return 'graph_edit';
-    }
-
-    /**
-     * @param array<string, string> $items
-     * @return array<string, string>
-     */
-    private static function strChoices(array $items): array
-    {
-        $counts = array_count_values($items);
-        $choices = [];
-        foreach ($items as $id => $name) {
-            $label = $name === '' ? sprintf('#%s', $id) : $name;
-            $key = ($counts[$name] ?? 0) > 1 ? sprintf('%s (#%s)', $label, $id) : $label;
-            $choices[$key] = $id;
-        }
-
-        return $choices;
-    }
-
-    /**
-     * @param array<int, string> $items
-     * @return array<string, int>
-     */
-    private static function intChoices(array $items): array
-    {
-        $counts = array_count_values($items);
-        $choices = [];
-        foreach ($items as $id => $name) {
-            $label = $name === '' ? sprintf('#%d', $id) : $name;
-            $key = ($counts[$name] ?? 0) > 1 ? sprintf('%s (#%d)', $label, $id) : $label;
-            $choices[$key] = $id;
-        }
-
-        return $choices;
     }
 }

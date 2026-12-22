@@ -9,4 +9,4 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Domain;
 
-final class DataSourceConflict extends \RuntimeException {}
+final class DataSourceConflict extends \RuntimeException implements EditConflicted {}

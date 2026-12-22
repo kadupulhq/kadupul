@@ -41,34 +41,34 @@ final class GraphItemEditType extends AbstractType
         $builder
             ->add('host_id', ChoiceType::class, [
                 'label' => 'Device',
-                'choices' => self::choices($state->devices),
+                'choices' => RecordChoices::labelled($state->devices),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
                 'required' => false,
             ])
             ->add('data_template_id', ChoiceType::class, [
                 'label' => 'Data Template',
-                'choices' => self::choices($state->dataTemplates),
+                'choices' => RecordChoices::labelled($state->dataTemplates),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
                 'required' => false,
             ])
             ->add('graph_type_id', ChoiceType::class, [
                 'label' => 'Graph Item Type',
-                'choices' => self::choices($state->graphTypes),
+                'choices' => RecordChoices::labelled($state->graphTypes),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
             ])
             ->add('task_item_id', ChoiceType::class, [
                 'label' => 'Data Source',
-                'choices' => self::choices($state->taskItems),
+                'choices' => RecordChoices::labelled($state->taskItems),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
                 'required' => false,
             ])
             ->add('color_id', ChoiceType::class, [
                 'label' => 'Color',
-                'choices' => self::choices($state->colors),
+                'choices' => RecordChoices::labelled($state->colors),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
                 'required' => false,
@@ -82,21 +82,21 @@ final class GraphItemEditType extends AbstractType
             ])
             ->add('consolidation_function_id', ChoiceType::class, [
                 'label' => 'Consolidation Function',
-                'choices' => self::choices($state->consolidationFunctions),
+                'choices' => RecordChoices::labelled($state->consolidationFunctions),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
                 'required' => false,
             ])
             ->add('cdef_id', ChoiceType::class, [
                 'label' => 'CDEF Function',
-                'choices' => self::choices($state->cdefs),
+                'choices' => RecordChoices::labelled($state->cdefs),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
                 'required' => false,
             ])
             ->add('vdef_id', ChoiceType::class, [
                 'label' => 'VDEF Function',
-                'choices' => self::choices($state->vdefs),
+                'choices' => RecordChoices::labelled($state->vdefs),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
                 'required' => false,
@@ -114,7 +114,7 @@ final class GraphItemEditType extends AbstractType
             ])
             ->add('gprint_id', ChoiceType::class, [
                 'label' => 'GPRINT Type',
-                'choices' => self::choices($state->gprints),
+                'choices' => RecordChoices::labelled($state->gprints),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
                 'required' => false,
@@ -184,22 +184,5 @@ final class GraphItemEditType extends AbstractType
     public function getBlockPrefix(): string
     {
         return 'graph_item_edit';
-    }
-
-    /**
-     * @param array<int, string> $items
-     * @return array<string, int>
-     */
-    private static function choices(array $items): array
-    {
-        $counts = array_count_values($items);
-        $choices = [];
-        foreach ($items as $id => $name) {
-            $label = $name === '' ? sprintf('#%d', $id) : $name;
-            $key = ($counts[$name] ?? 0) > 1 ? sprintf('%s (#%d)', $label, $id) : $label;
-            $choices[$key] = $id;
-        }
-
-        return $choices;
     }
 }
