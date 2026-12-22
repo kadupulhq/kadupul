@@ -55,11 +55,29 @@ test('tests load the application\'s packages and only the runner from its own tr
     'Symfony Console' => [Symfony\Component\Console\Application::class, '/include/vendor/symfony/console/'],
     'Symfony HTTP kernel' => [Symfony\Component\HttpKernel\Kernel::class, '/include/vendor/symfony/http-kernel/'],
     'Symfony Process' => [Symfony\Component\Process\Process::class, '/include/vendor/symfony/process/'],
+    'class no test loads earlier' => [Symfony\Component\Process\ExecutableFinder::class, '/include/vendor/symfony/process/'],
     'service contracts' => [Symfony\Contracts\Service\ResetInterface::class, '/include/vendor/symfony/service-contracts/'],
     'PHPUnit' => [PHPUnit\Framework\TestCase::class, '/tests/vendor/phpunit/phpunit/'],
     'coverage' => [SebastianBergmann\CodeCoverage\CodeCoverage::class, '/tests/vendor/phpunit/php-code-coverage/'],
     'Pest' => [Pest\Expectation::class, '/tests/vendor/pestphp/pest/'],
 ]);
+
+// Pest loads every test file before it runs the first test, so one file could
+// change the order for all of them.
+test('no test file puts the application\'s loader behind the runner\'s', function (): void {
+    $tests = dirname(__DIR__);
+    $moved = [];
+    foreach (['Unit', 'integration', 'Symfony', 'handoff', 'mutation'] as $directory) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$tests/$directory", FilesystemIterator::SKIP_DOTS)) as $file) {
+            if (str_ends_with($file->getFilename(), 'Test.php') && $file->getPathname() !== __FILE__ && str_contains(file_get_contents($file->getPathname()), 'Loader->register(false)')) {
+                $moved[] = substr($file->getPathname(), strlen($tests) + 1);
+            }
+        }
+    }
+    sort($moved);
+
+    expect($moved)->toBe([]);
+});
 
 test('a child that loads the application first still gets its packages', function (): void {
     $root = dirname(__DIR__, 2);
