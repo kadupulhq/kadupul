@@ -30,6 +30,7 @@ use Kadupul\Navigation\Contract\Administration\ListScreen;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -183,8 +184,16 @@ final class IdentityAdminPagesTest extends TestCase
         self::assertSame([$write], $this->writes);
     }
 
+    /** @return iterable<string, array{string, string, array<string, mixed>}> page with the form, target, fields */
+    public static function changeRequests(): iterable
+    {
+        foreach (self::changes() as $name => [$form, $target, $fields]) {
+            yield $name => [$form, $target, $fields];
+        }
+    }
+
     /** @param array<string, mixed> $fields */
-    #[DataProvider('changes')]
+    #[DataProvider('changeRequests')]
     public function testAChangeNeedsAnAdministratorUntilItIsMade(string $form, string $target, array $fields): void
     {
         $fields['_token'] = $this->token($form, $target);
@@ -389,7 +398,8 @@ final class IdentityAdminPagesTest extends TestCase
     }
 
     /** An old link leads to its new page, or is refused with the reason; it changes nothing. */
-    #[DataProvider('legacyPages')]
+    #[TestWith(['/administration/users'], 'users')]
+    #[TestWith(['/administration/user-groups'], 'user groups')]
     public function testAMalformedOldLinkIsRefused(string $page): void
     {
         [$edit, $name] = $page === '/administration/users' ? ['user_edit', 'User'] : ['edit', 'User Group'];
