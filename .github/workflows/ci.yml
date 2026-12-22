@@ -361,6 +361,14 @@ jobs:
         KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
           KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
           php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/data-item-worker-phpunit.cache" Symfony/DataItemChangeWorkerNativeTest.php
+        # And everything else the data source editor's worker does.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/data-source-worker-phpunit.cache" Symfony/DataSourceEditorWorkerNativeTest.php
+        # So does the data template editor's worker.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/data-template-worker-phpunit.cache" Symfony/DataTemplateEditorWorkerNativeTest.php
         # The user, group and profile workers' account, permission and session rules.
         KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
           KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
