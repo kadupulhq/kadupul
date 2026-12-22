@@ -297,6 +297,7 @@ def main():
         'links.php', 'src/Navigation/Infrastructure/Legacy/LegacyLinkStore.php', 'src/Navigation/Infrastructure/Symfony/Controller/LinkEditController.php',
         'color.php',
         'src/Graphing/Domain/PaletteCsv.php',
+        'src/Graphing/Domain/SelectedIds.php',
         'src/Graphing/Infrastructure/Legacy/LegacyPaletteColorStore.php',
         'src/Graphing/Infrastructure/Legacy/PaletteSql.php',
         'src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php',

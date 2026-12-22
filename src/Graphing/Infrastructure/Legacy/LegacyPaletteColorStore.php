@@ -14,6 +14,7 @@ use Kadupul\Graphing\Application\Port\PaletteColorStore;
 use Kadupul\Graphing\Domain\PaletteColor;
 use Kadupul\Graphing\Domain\PaletteColorFilters;
 use Kadupul\Graphing\Domain\PaletteColorPage;
+use Kadupul\Graphing\Domain\SelectedIds;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
@@ -117,18 +118,7 @@ final readonly class LegacyPaletteColorStore implements PaletteColorStore
     }
     public function delete(int $actorId, array $ids, array $revisions = []): void
     {
-        if ($ids === [] || count($ids) > PaletteColorStore::MAX_DELETE_SELECTION) {
-            throw new \InvalidArgumentException('Invalid color selection.');
-        }
-        $selectedIds = [];
-        foreach ($ids as $id) {
-            if (!is_int($id) || $id < 1) {
-                throw new \InvalidArgumentException('Invalid color selection.');
-            }
-            $selectedIds[] = $id;
-        }
-        $selectedIds = array_values(array_unique($selectedIds));
-        sort($selectedIds, SORT_NUMERIC);
+        $selectedIds = SelectedIds::distinct($ids, PaletteColorStore::MAX_DELETE_SELECTION, 'Invalid color selection.');
         $this->write($actorId, 'delete', function (\PDO $db) use ($selectedIds, $revisions): void {
             $placeholders = implode(',', array_fill(0, count($selectedIds), '?'));
             $query = PaletteSql::execute($db, 'SELECT * FROM colors WHERE id IN (' . $placeholders . ') ORDER BY id' . $this->lock(), $selectedIds);

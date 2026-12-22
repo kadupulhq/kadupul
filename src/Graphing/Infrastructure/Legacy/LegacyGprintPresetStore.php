@@ -14,6 +14,7 @@ use Kadupul\Graphing\Application\Port\GprintPresetStore;
 use Kadupul\Graphing\Domain\GprintPreset;
 use Kadupul\Graphing\Domain\GprintPresetFilters;
 use Kadupul\Graphing\Domain\GprintPresetPage;
+use Kadupul\Graphing\Domain\SelectedIds;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
@@ -103,18 +104,7 @@ final readonly class LegacyGprintPresetStore implements GprintPresetStore
 
     public function delete(int $actorId, array $ids, array $revisions): void
     {
-        if ($ids === [] || count($ids) > GprintPresetStore::MAX_DELETE_SELECTION) {
-            throw new \InvalidArgumentException('Invalid GPRINT preset selection.');
-        }
-        $selectedIds = [];
-        foreach ($ids as $id) {
-            if (!is_int($id) || $id < 1) {
-                throw new \InvalidArgumentException('Invalid GPRINT preset selection.');
-            }
-            $selectedIds[] = $id;
-        }
-        $selectedIds = array_values(array_unique($selectedIds));
-        sort($selectedIds, SORT_NUMERIC);
+        $selectedIds = SelectedIds::distinct($ids, GprintPresetStore::MAX_DELETE_SELECTION, 'Invalid GPRINT preset selection.');
         $this->write($actorId, 'delete', function (\PDO $db) use ($selectedIds, $revisions): void {
             $placeholders = implode(',', array_fill(0, count($selectedIds), '?'));
             $rows = GprintPresetSql::all(GprintPresetSql::execute($db, 'SELECT id, name, gprint_text, hash FROM graph_templates_gprint WHERE id IN (' . $placeholders . ') ORDER BY id' . $this->lock(), $selectedIds));
