@@ -86,3 +86,19 @@ require_once dirname(__DIR__, 4) . '/src/Graphing/Infrastructure/Rrd/GraphItemCo
 
     unset($GLOBALS['graph_cf_calls']);
 });
+
+\test('an item without a data source name or data item id is keyed as unnamed item zero', function () {
+    $GLOBALS['graph_cf_calls'] = array();
+    $resolver = new GraphItemConsolidationResolver();
+    $last = array();
+    $area = array('graph_type_id' => GRAPH_ITEM_TYPE_AREA, 'local_data_id' => 11, 'consolidation_function_id' => 'MAX');
+    $print = array('graph_type_id' => GRAPH_ITEM_TYPE_GPRINT, 'local_data_id' => 11, 'consolidation_function_id' => 'LAST', 'data_source_name' => null, 'local_data_template_rrd_id' => null);
+
+    $resolver->assignReference($area, $last, 300);
+    $resolver->assignReference($print, $last, 300);
+
+    expect($last)->toBe(array('' => array(0 => 'MAX')))
+        ->and($print['cf_reference'])->toBe('MAX');
+
+    unset($GLOBALS['graph_cf_calls']);
+});

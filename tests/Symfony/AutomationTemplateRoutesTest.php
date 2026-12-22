@@ -229,6 +229,12 @@ final class AutomationTemplateRoutesTest extends TestCase
         self::assertSame(422, $this->post('/automation/templates/delete?ids[]=4', ['automation_template_delete' => array_diff_key($one, ['_token' => true])])->getStatusCode());
         self::assertSame(422, $this->post('/automation/templates/delete?ids[]=4', ['automation_template_delete' => ['selection' => '[3]'] + $one])->getStatusCode());
         self::assertSame(422, $this->post('/automation/templates/delete?ids[]=4', ['automation_template_delete' => ['selection' => '{'] + $one])->getStatusCode());
+        // A confirmation that lost a hidden field, or carries a revision that is not text.
+        foreach ([array_diff_key($one, ['selection' => true]), array_diff_key($one, ['revisions' => true]), ['revisions' => '{"4":7}'] + $one] as $fields) {
+            $refused = $this->post('/automation/templates/delete?ids[]=4', ['automation_template_delete' => $fields]);
+            self::assertSame(422, $refused->getStatusCode(), json_encode($fields, JSON_THROW_ON_ERROR));
+            self::assertStringContainsString('Invalid automation template selection.', (string) $refused->getContent());
+        }
         self::assertSame([], $this->writes);
         self::assertSame(409, $this->post('/automation/templates/delete?ids[]=4', ['automation_template_delete' => ['revisions' => json_encode(['4' => 'stale'])] + $one])->getStatusCode());
         $deleted = $this->post('/automation/templates/delete?ids[]=4', ['automation_template_delete' => $one]);
