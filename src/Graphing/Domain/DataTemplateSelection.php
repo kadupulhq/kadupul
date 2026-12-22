@@ -81,7 +81,7 @@ final readonly class DataTemplateSelection
     /** @throws DataTemplateRejected */
     public static function titleFormat(string $raw): string
     {
-        if (preg_match('/[\r\n\0]/', $raw) === 1) {
+        if (preg_match('/[\r\n\0]/', $raw) === 1 || !mb_check_encoding($raw, 'UTF-8')) {
             throw new DataTemplateRejected('Enter single-line text.', [], 'title_format');
         }
         $trimmed = trim($raw);
