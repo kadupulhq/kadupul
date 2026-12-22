@@ -700,10 +700,12 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         // The graph's copy follows the other items of the input that the item joined.
         self::assertSame(['102', '202'], [$this->row($this->state(), 'graph_templates_item', '11')['task_item_id'], $this->row($this->state(), 'graph_templates_item', '21')['task_item_id']]);
 
+        $this->db->exec('INSERT INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES (1, 5)');
         self::assertSame(0, $this->saveItem(5, ['task_item_id' => 0])[0]);
         self::assertSame(['Data Source [traffic_out]:9'], $this->dataSourceInputs());
         self::assertSame('0', $this->row($this->state(), 'graph_templates_item', '5')['task_item_id']);
-
+        // An input that does not choose the data source keeps the item.
+        self::assertSame(1, (int) $this->db->query('SELECT COUNT(*) FROM graph_template_input_defs WHERE graph_template_input_id = 1 AND graph_template_item_id = 5')->fetchColumn());
     }
 
     public function testARefusedItemWritesNothing(): void

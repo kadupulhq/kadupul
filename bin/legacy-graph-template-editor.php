@@ -599,7 +599,8 @@ function graphTemplateWorkerSaveItem(PDO $db, int $templateId, int $itemId, Grap
                 }
             }
         } elseif ($taskItemChanged && $currentRowId > 0) {
-            $delDefs = $db->prepare('DELETE FROM graph_template_input_defs WHERE graph_template_item_id = ?');
+            // Without a data source the item leaves the input that chose it, and stays in every other input.
+            $delDefs = $db->prepare("DELETE gtid FROM graph_template_input_defs AS gtid INNER JOIN graph_template_input AS gtin ON gtin.id = gtid.graph_template_input_id WHERE gtid.graph_template_item_id = ? AND gtin.column_name = 'task_item_id'");
             $delDefs->execute([$savedId]);
         }
 
