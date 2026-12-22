@@ -9,28 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\IdentityAccess\Application\Port;
 
-interface UserAdminGateway
+interface UserAdminGateway extends PrincipalEditorGateway
 {
-    /**
-     * @param array<string, mixed> $filters
-     * @return array<string, mixed>
-     */
-    public function find(int $actorId, int $id, string $tab = 'general', array $filters = []): array;
-
-    /** @param array<string, mixed> $data */
-    public function saveGeneral(int $actorId, int $id, array $data, ?string $expectedRevision): int;
-
-    /** @param list<int> $realmIds */
-    public function saveRealms(int $actorId, int $id, array $realmIds, string $expectedRevision): void;
-
-    /** @param array<string, string> $settings */
-    public function saveSettings(int $actorId, int $id, array $settings, string $expectedRevision): void;
-
-    public function updatePolicy(int $actorId, int $id, string $policyColumn, int $policyValue, string $expectedRevision): void;
-
-    /** @param list<int> $itemIds */
-    public function changePermissions(int $actorId, int $id, string $permKind, string $operation, array $itemIds, string $expectedRevision): void;
-
     /**
      * @param list<int> $ids
      * @return array{
@@ -44,6 +24,7 @@ interface UserAdminGateway
     /**
      * @param array<int, string> $revisions
      * @param array<string, mixed> $options
+     * @return list<array{id: int, name: string, message: string}> the protected accounts that were skipped, each with the reason
      */
-    public function apply(int $actorId, string $operation, array $revisions, array $options = []): void;
+    public function apply(int $actorId, string $operation, array $revisions, array $options = []): array;
 }

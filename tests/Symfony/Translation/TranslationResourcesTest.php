@@ -41,7 +41,7 @@ final class TranslationResourcesTest extends TestCase
         $translator = new Translator('en');
         (new TranslationResources($root))->registerInto($translator);
         self::assertSame('Zielsysteme', $translator->trans('Devices', [], TranslationResources::CACTI_DOMAIN, 'de_DE'));
-        self::assertSame('Zurücksetzen', $translator->trans("filter: reset\x04Clear", [], TranslationResources::CACTI_DOMAIN, 'de_DE'));
+        self::assertSame('Kvě', $translator->trans("A short textual representation of a month, three letters\x04May", [], TranslationResources::CACTI_DOMAIN, 'cs_CZ'));
     }
 
     /** @return iterable<string, array{string, string}> */

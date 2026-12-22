@@ -1,6 +1,6 @@
 # Kadupul E2E Tests (Playwright)
 
-Browser-level checks for the CSP nonce pilot. Six tests split across header
+Browser-level checks for the CSP nonce pilot. Seven tests split across header
 shape, pilot-page nonce match, and browser behavior per mode.
 
 ## What this directory ships
@@ -17,7 +17,7 @@ shape, pilot-page nonce match, and browser behavior per mode.
 
 ## Running locally
 
-Requirements: Docker (with Compose v2) and Node.js 20+, which Playwright 1.64 requires.
+Requirements: Docker (with Compose v2) and Node.js 20+, which Playwright requires.
 
 ### Report-only mode (default, realistic rollout posture)
 

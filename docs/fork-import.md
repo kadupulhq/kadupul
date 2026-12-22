@@ -1,6 +1,6 @@
 # Release preparation
 
-The first release requires validation of device polling, collection, graphing,
+The first stable release requires validation of device polling, collection, graphing,
 installation, and reversible migration.
 
 ## Compatibility boundaries

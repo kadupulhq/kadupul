@@ -34,6 +34,7 @@ $functions = array(
         'api_tree_parse_node_data',
         'api_tree_rename_node',
         'tree_branch_editable',
+        'tree_sort_target',
         'set_host_sort_type',
         'set_branch_sort_type',
     ),

@@ -84,11 +84,11 @@ msgstr "Skal indeholde store og små bogstaver"
 msgid "New password"
 msgstr "Ny adgangskode"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "Adgangskoden er for kort"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "Adgangskoden er gyldig"
 
@@ -96,11 +96,11 @@ msgstr "Adgangskoden er gyldig"
 msgid "Password requirements include:"
 msgstr "Krav til adgangskoden omfatter:"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "Adgangskoderne stemmer overens"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "Adgangskoderne stemmer ikke overens"
 
@@ -137,7 +137,7 @@ msgstr "Brugernavn"
 msgid "Version %s | %s"
 msgstr "Version %s | %s"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "Du kan ikke bruge en tidligere anvendt adgangskode!"
 
@@ -188,7 +188,7 @@ msgstr "Hold mig logget ind"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php lib/user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Lokal"
 
@@ -204,7 +204,7 @@ msgstr "Log ind på Kadupul"
 msgid "Password"
 msgstr "Adgangskode"
 
-#: auth_login.php lib/user_admin.php lib/user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Område"
 
@@ -225,24 +225,12 @@ msgid "You do not have access to any area of Kadupul.  Contact your administrato
 msgstr "Du har ikke adgang til nogen del af Kadupul.  Kontakt din administrator."
 
 #: bin/legacy-account-profile.php include/global_settings.php lib/html.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "General"
 msgstr "Generelt"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "Listevisning"
-
-#: bin/legacy-account-profile.php bin/legacy-data-source-editor.php
-#: bin/legacy-data-template-editor.php bin/legacy-graph-create.php
-#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Ingen"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
@@ -304,6 +292,15 @@ msgstr "Ekstern"
 msgid "Leave dependent Graphs untouched."
 msgstr ""
 
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-identity.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Ingen"
+
 #: bin/legacy-data-source-editor.php include/global_form.php
 #: lib/html_utility.php
 msgid "Not Selected"
@@ -314,7 +311,7 @@ msgid "Added manually through device automation interface."
 msgstr "Tilføjet manuelt via enhedsautomatiseringsgrænsefladen."
 
 #: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 msgid "All"
 msgstr "Alle"
 
@@ -326,8 +323,7 @@ msgstr "Datakildenavn"
 msgid "Graph Template Based"
 msgstr "Grafskabelonbaseret"
 
-#: bin/legacy-graph-create.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: bin/legacy-graph-create.php lib/api_automation.php
 msgid "Graph Title"
 msgstr "Graftitel"
 
@@ -362,7 +358,6 @@ msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Alle"
 
@@ -409,26 +404,6 @@ msgstr "Ikke skabelonstyret"
 #: bin/legacy-graph-editor.php
 msgid "[Root]"
 msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Granted"
-msgstr "Givet"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/user_admin.php
-msgid "Member"
-msgstr "Medlem"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Non-Member"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Other Realms"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Restricted"
-msgstr "Begrænset"
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -589,6 +564,57 @@ msgstr "Når der bruges flere dataindsamlere i Kadupul, forsøger Kadupul at ved
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Når du sletter datakilder fra Kadupul, fjernes de tilsvarende RRDfiles ikke automatisk.  Brug dette værktøj til at fjerne disse gamle filer."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "Nederste konsol"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "Konsol"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Tilladelser til eksterne links"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Eksterne links"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "Givet"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Medlem"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Begrænset"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "Øverste konsol"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "Øverste fane"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Ukendt"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1028,25 +1054,22 @@ msgid "All Graphs & Templates"
 msgstr "Alle grafer og skabeloner"
 
 #: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_reports.php
 msgid "Cancel"
 msgstr "Annuller"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Clear"
 msgstr "Ryd"
 
-#: graph_view.php lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php lib/html_tree.php
 msgid "Clear Filters"
 msgstr "Ryd filtre"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_reports.php
 msgid "Default"
 msgstr "Standard"
 
@@ -1057,7 +1080,7 @@ msgstr "Enhed"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Go"
 msgstr "Gå"
 
@@ -1074,8 +1097,7 @@ msgid "Graph Preview Filters"
 msgstr "Filtre for grafeksempelvisning"
 
 #: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html_graph.php lib/html_tree.php
 msgid "Graphs"
 msgstr "Grafer"
 
@@ -1097,8 +1119,7 @@ msgstr "Rapportnavn"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php
 msgid "Search"
 msgstr "Søg"
 
@@ -1106,9 +1127,7 @@ msgstr "Søg"
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Vælg den rapport, som de valgte grafer skal føjes til."
 
-#: graph_view.php lib/html_graph.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php
 msgid "Set/Refresh Filters"
 msgstr "Indstil/opdater filtre"
 
@@ -1122,7 +1141,6 @@ msgstr "Kildetype"
 
 #: graph_view.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Skabelon"
 
@@ -1563,7 +1581,7 @@ msgstr "Alle lignende datakilder (med dubletter)"
 msgid "All User Settings have been returned to their default values."
 msgstr "Alle brugerindstillinger er blevet nulstillet til deres standardværdier."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Tillad"
 
@@ -1712,11 +1730,6 @@ msgstr "Farver"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Konfiguration"
-
-#: include/global_arrays.php lib/functions.php lib/html.php lib/user_admin.php
-#: lib/user_group_admin.php
-msgid "Console"
-msgstr "Konsol"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -1919,8 +1932,7 @@ msgstr "Datakilden findes ikke."
 msgid "Data Source, Graph"
 msgstr "Datakilde, graf"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Sources"
 msgstr "Datakilder"
 
@@ -1974,8 +1986,7 @@ msgid "December"
 msgstr "december"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
 msgid "Delete"
 msgstr "Slet"
 
@@ -2003,18 +2014,17 @@ msgstr "Enhedsskabelon opdateret.  Husk at synkronisere enheder for at føre all
 msgid "Device Templates"
 msgstr "Enhedsskabeloner"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Enheder"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Disable"
 msgstr "Deaktiver"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
-#: lib/html_utility.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_utility.php
 msgid "Disabled"
 msgstr "Deaktiveret"
 
@@ -2042,14 +2052,12 @@ msgstr "Hollandsk"
 msgid "East"
 msgstr "Øst"
 
-#: include/global_arrays.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Enable"
 msgstr "Aktiver"
 
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Enabled"
 msgstr "Aktiveret"
 
@@ -2125,10 +2133,6 @@ msgstr "Eksporter skabeloner"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "Eksternt link"
-
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
-msgid "External Links"
-msgstr "Eksterne links"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -2240,8 +2244,7 @@ msgstr "Grafskabelonen indeholder et slettet GPrint-præfiks.  Kør databaserepa
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "Grafskabelon ikke fundet under eksport.  Kør databasereparationsscriptet for at identificere den."
 
-#: include/global_arrays.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/html_tree.php
 msgid "Graph Templates"
 msgstr "Grafskabeloner"
 
@@ -2669,7 +2672,6 @@ msgid "Networks"
 msgstr "Netværk"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: lib/user_admin.php
 msgid "Never"
 msgstr "Aldrig"
 
@@ -3147,8 +3149,7 @@ msgstr "Telekomrelateret"
 msgid "Template Editor"
 msgstr "Skabelonredigering"
 
-#: include/global_arrays.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Skabeloner"
 
@@ -3233,7 +3234,7 @@ msgstr "Træregelelementer"
 msgid "Tree Rules"
 msgstr "Træregler"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Træer"
 
@@ -3370,7 +3371,7 @@ msgstr "Brugernavnet er allerede i brug."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "Ændring af brugernavn er ikke tilladt for den angivne skabelon- eller gæstebruger."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Brugere"
 
@@ -4011,7 +4012,6 @@ msgid "Default Timespan"
 msgstr "Standardtidsrum"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Description"
 msgstr "Beskrivelse"
 
@@ -4019,7 +4019,7 @@ msgstr "Beskrivelse"
 msgid "Determines if the user account is locked."
 msgstr "Afgør, om brugerkontoen er låst."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Afgør, om brugeren kan logge ind."
 
@@ -4145,8 +4145,7 @@ msgstr "Tvinger signaturforklaringen til næste linje efter dette element."
 msgid "Friendly Name"
 msgstr "Visningsnavn"
 
-#: include/global_form.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php include/global_settings.php
 msgid "Full Name"
 msgstr "Fulde navn"
 
@@ -4226,8 +4225,7 @@ msgstr "Højde (--height)"
 msgid "Hex Value"
 msgstr "Hex-værdi"
 
-#: include/global_form.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Værtsnavn"
 
@@ -4372,7 +4370,7 @@ msgstr "Logaritmisk skalering (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "Logisk operation til at kombinere regler."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Loginindstillinger"
 
@@ -4408,7 +4406,7 @@ msgstr "Flere forekomster"
 msgid "Must Change Password at Next Login"
 msgstr "Skal skifte adgangskode ved næste login"
 
-#: include/global_form.php lib/installer.php lib/user_admin.php lib/vdef.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Navn"
 
@@ -5037,7 +5035,7 @@ msgstr "Brugeren har rettigheder til eksempelvisning"
 msgid "User Has Rights to Tree View"
 msgstr "Brugeren har rettigheder til trævisning"
 
-#: include/global_form.php lib/user_admin.php
+#: include/global_form.php
 msgid "User Name"
 msgstr "Brugernavn"
 
@@ -6503,7 +6501,7 @@ msgid "New Window"
 msgstr "Nyt vindue"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/user_admin.php lib/user_group_admin.php
+#: lib/automation_rule_preview.php
 msgid "No"
 msgstr "Nej"
 
@@ -7949,8 +7947,7 @@ msgid "Word Wrap"
 msgstr "Ombrydning af ord"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/automation_rule_preview.php lib/installer.php
 msgid "Yes"
 msgstr "Ja"
 
@@ -8099,7 +8096,7 @@ msgstr "Regel for grafmatch"
 msgid "Graph Template Name"
 msgstr "Grafskabelonnavn"
 
-#: lib/api_automation.php lib/user_admin.php lib/user_group_admin.php
+#: lib/api_automation.php
 msgid "ID"
 msgstr "ID"
 
@@ -8208,7 +8205,6 @@ msgid "Search Pattern"
 msgstr "Søgemønster"
 
 #: lib/api_automation.php lib/html_reports.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Status"
 msgstr "Status"
 
@@ -8219,13 +8215,6 @@ msgstr "Der er ingen objekter, der matcher denne regel."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Type"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
-#: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
-#: lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Ukendt"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -8478,8 +8467,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Klik på 'Fortsæt' for at rydde logfilen.<br><br><br>Bemærk: Hvis logning er sat til både Kadupul og Syslog, bevares logoplysningerne i Syslog."
 
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 msgid "Continue"
 msgstr "Fortsæt"
 
@@ -9079,7 +9067,7 @@ msgstr "Sprunget over"
 msgid "Checking Configuration...<br>"
 msgstr "Kontrollerer konfiguration...<br>"
 
-#: lib/functions.php lib/user_admin.php lib/user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Kopiér"
 
@@ -9165,7 +9153,6 @@ msgid "Method: SMTP"
 msgstr "Metode: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: lib/user_admin.php
 msgid "N/A"
 msgstr "I/T"
 
@@ -9708,7 +9695,7 @@ msgstr "Rapportér en fejl"
 msgid "Save graph"
 msgstr "Gem graf"
 
-#: lib/html.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html.php
 msgid "Select All"
 msgstr "Vælg alle"
 
@@ -9720,7 +9707,7 @@ msgstr "Vælg alle rækker"
 msgid "Shortcuts"
 msgstr "Genveje"
 
-#: lib/html.php lib/user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Vis alle"
 
@@ -10460,12 +10447,12 @@ msgstr "Brugerniveau"
 msgid "Using CSS"
 msgstr "Bruger CSS"
 
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 #, php-format
 msgid "[edit: %s]"
 msgstr "[rediger: %s]"
 
-#: lib/html_reports.php lib/import.php lib/user_admin.php
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[ny]"
 
@@ -12666,616 +12653,9 @@ msgstr "Graf ikke oprettet for %s på grund af ugyldige data"
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "BEMÆRK: Graf ikke tilføjet for dataforespørgslen %s og indekset %s på grund af fejl ved verificering af datakilden"
 
-#: lib/user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 måned siden"
-
-#: lib/user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 uge siden"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Bemærk:</b> Systemets grafpolitik er 'Enhed', hvilket betyder, at brugeren skal have adgang til grafen eller enheden for at få adgang til grafen"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Bemærk:</b> Systemets grafpolitik er 'Grafskabelon', hvilket betyder, at brugeren skal have adgang til grafen eller grafskabelonen for at få adgang til grafen"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Bemærk:</b> Systemets grafpolitik er 'Tilladende', hvilket betyder, at brugeren skal have adgang til mindst én af graf, enhed eller grafskabelon for at få adgang til grafen"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Bemærk:</b> Systemets grafpolitik er 'Restriktiv', hvilket betyder, at brugeren skal have adgang til enten grafen eller både enheden og grafskabelonen for at få adgang til grafen"
-
-#: lib/user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 måned siden"
-
-#: lib/user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 måneder siden"
-
-#: lib/user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 måneder siden"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "ALLOW"
-msgstr "TILLAD"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Granted"
-msgstr "Adgang givet"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Restricted"
-msgstr "Adgang begrænset"
-
-#: lib/user_admin.php
-msgid "Assign Membership"
-msgstr "Tildel medlemskab"
-
-#: lib/user_admin.php
-msgid "Basic"
-msgstr "Grundlæggende"
-
-#: lib/user_admin.php
-msgid "Batch Copy"
-msgstr "Batchkopiering"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Bottom Console"
-msgstr "Nederste konsol"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "Klik på 'Fortsæt' for at kopiere den valgte bruger til en ny bruger nedenfor."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "Klik på 'Fortsæt' for at slette de valgte brugere."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "Klik på 'Fortsæt' for at deaktivere de valgte brugere."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "Klik på 'Fortsæt' for at aktivere de valgte brugere."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "Klik på 'Fortsæt' for at overskrive brugernes indstillinger med den valgte skabelonbrugers indstillinger og tilladelser.  Den oprindelige brugers fulde navn, adgangskode, område og aktiveringsstatus bevares, alle andre felter overskrives fra skabelonbrugeren."
-
-#: lib/user_admin.php
-msgid "Copy User"
-msgstr "Kopiér bruger"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "DENY"
-msgstr "AFVIS"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Device Policy"
-msgstr "Standardenhedspolitik"
-
-#: lib/user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "Standardenhedspolitik for denne bruger"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "Standardgrafpolitik"
-
-#: lib/user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "Standardgrafpolitik for denne bruger"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "Standardgrafskabelonpolitik"
-
-#: lib/user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "Standardgrafskabelonpolitik for denne bruger"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "Standardtræpolitik"
-
-#: lib/user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "Standardtræpolitik for denne bruger"
-
-#: lib/user_admin.php
-msgid "Delete User(s)"
-msgstr "Slet bruger(e)"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Deny"
-msgstr "Afvis"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Perms"
-msgstr "Enhedstilladelser"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Policy"
-msgstr "Enhedspolitik"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Enhedstilladelser %s"
-
-#: lib/user_admin.php
-msgid "Disable User(s)"
-msgstr "Deaktivér bruger(e)"
-
-#: lib/user_admin.php
-msgid "Domain"
-msgstr "Domæne"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Effective Policy"
-msgstr "Gældende politik"
-
-#: lib/user_admin.php
-msgid "Enable User(s)"
-msgstr "Aktivér bruger(e)"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Tilladelser til eksterne links"
-
-#: lib/user_admin.php
-msgid "Full Name:"
-msgstr "Fulde navn:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Grant Access"
-msgstr "Giv adgang"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "Graftilladelser %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Perms"
-msgstr "Graftilladelser"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Policy"
-msgstr "Grafpolitik"
-
-#: lib/user_admin.php
-msgid "Group"
-msgstr "Gruppe"
-
-#: lib/user_admin.php
-msgid "Group Membership"
-msgstr "Gruppemedlemskab"
-
-#: lib/user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Gruppemedlemskab %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Groups"
-msgstr "Grupper"
-
-#: lib/user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: lib/user_admin.php
-msgid "Last Login"
-msgstr "Seneste login"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Ældre tilladelser"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "Der blev ikke fundet nogen matchende enheder"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "Der blev ikke fundet nogen matchende grafskabeloner"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "Der blev ikke fundet nogen matchende grafer"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "Der blev ikke fundet nogen matchende træer"
-
-#: lib/user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "Der blev ikke fundet nogen matchende brugergrupper"
-
-#: lib/user_admin.php
-msgid "No Users Found"
-msgstr "Der blev ikke fundet nogen brugere"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Non Member"
-msgstr "Ikke medlem"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Vis kun undtagelser"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Permissions"
-msgstr "Tilladelser"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Plugintilladelser"
-
-#: lib/user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Politikker (graf/enhed/skabelon)"
-
-#: lib/user_admin.php
-msgid "Realm:"
-msgstr "Område:"
-
-#: lib/user_admin.php
-msgid "Remove Membership"
-msgstr "Fjern medlemskab"
-
-#: lib/user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "Nulstil brugerindstillinger"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Revoke Access"
-msgstr "Tilbagekald adgang"
-
-#: lib/user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Angiv en ny adgangskode for at flytte denne konto til det lokale område."
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Name"
-msgstr "Skabelonnavn"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Skabelontilladelser %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Perms"
-msgstr "Skabelontilladelser"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Policy"
-msgstr "Skabelonpolitik"
-
-#: lib/user_admin.php
-msgid "Template User:"
-msgstr "Skabelonbruger:"
-
-#: lib/user_admin.php
-msgid "Template Username:"
-msgstr "Skabelonbrugernavn:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Console"
-msgstr "Øverste konsol"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Tab"
-msgstr "Øverste fane"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Total Graphs"
-msgstr "Grafer i alt"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Name"
-msgstr "Trænavn"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Trætilladelser %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Perms"
-msgstr "Trætilladelser"
-
-#: lib/user_admin.php
-msgid "Unavailable"
-msgstr "Utilgængelig"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Update"
-msgstr "Opdatér"
-
-#: lib/user_admin.php
-msgid "User ID"
-msgstr "Bruger-id"
-
-#: lib/user_admin.php
-msgid "User Management"
-msgstr "Brugeradministration"
-
-#: lib/user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Brugeradministration %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Permissions"
-msgstr "Brugertilladelser"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Settings"
-msgstr "Brugerindstillinger"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Brugerindstillinger %s"
-
-#: lib/user_admin.php
-msgid "User not found."
-msgstr "Brugeren blev ikke fundet."
-
-#: lib/user_admin.php
-msgid "User(s) to update:"
-msgstr "Brugere, der skal opdateres:"
-
-#: lib/user_admin.php
-msgid "Username:"
-msgstr "Brugernavn:"
-
-#: lib/user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "Du har ikke tilladelse til at slette den aktuelle loginkonto"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "Du har ikke tilladelse til at deaktivere den aktuelle loginkonto"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "Du har ikke tilladelse til at deaktivere den primære administratorkonto"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "Du har ikke tilladelse til at overskrive den aktuelle loginkonto"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "Du har ikke tilladelse til at overskrive den primære administratorkonto"
-
-#: lib/user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "Et mere beskrivende navn til denne gruppe, som kan indeholde mellemrum eller specialtegn."
-
-#: lib/user_group_admin.php
-msgid "Add to Group"
-msgstr "Føj til gruppe"
-
-#: lib/user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "Tillad brugere i denne gruppe at beholde brugerdefinerede brugerindstillinger"
-
-#: lib/user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "Ryd"
-
-#: lib/user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Ryd"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "Klik på 'Fortsæt' for at kopiere følgende brugergruppe til en ny brugergruppe."
-msgstr[1] "Klik på 'Fortsæt' for at kopiere følgende brugergrupper til nye brugergrupper."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "Klik på 'Fortsæt' for at slette følgende brugergruppe"
-msgstr[1] "Klik på 'Fortsæt' for at slette følgende brugergrupper"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "Klik på 'Fortsæt' for at deaktivere følgende brugergruppe."
-msgstr[1] "Klik på 'Fortsæt' for at deaktivere følgende brugergrupper."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "Klik på 'Fortsæt' for at aktivere følgende brugergruppe."
-msgstr[1] "Klik på 'Fortsæt' for at aktivere følgende brugergrupper."
-
-#: lib/user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Kopiér brugergruppe"
-msgstr[1] "Kopiér brugergrupper"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "Standardgrafpolitik for denne brugergruppe"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "Standardgrafskabelonpolitik for denne brugergruppe"
-
-#: lib/user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "Standardtræpolitik for denne brugergruppe"
-
-#: lib/user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "Overlad til brugerens indstilling"
-
-#: lib/user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Slet brugergruppe"
-msgstr[1] "Slet brugergrupper"
-
-#: lib/user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "Deaktivér brugergruppe"
-msgstr[1] "Deaktivér brugergrupper"
-
-#: lib/user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "Aktivér brugergruppe"
-msgstr[1] "Aktivér brugergrupper"
-
-#: lib/user_group_admin.php
-msgid "General Group Options"
-msgstr "Generelle gruppeindstillinger"
-
-#: lib/user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Gå"
-
-#: lib/user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Adgang til grafliste"
-
-#: lib/user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Rettigheder til grafeksempelvisning"
-
-#: lib/user_group_admin.php
-msgid "Group Description"
-msgstr "Gruppebeskrivelse"
-
-#: lib/user_group_admin.php
-msgid "Group Member"
-msgstr "Gruppemedlem"
-
-#: lib/user_group_admin.php
-msgid "Group Name"
-msgstr "Gruppenavn"
-
-#: lib/user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Gruppepræfiks:"
-
-#: lib/user_group_admin.php
-msgid "Login Name"
-msgstr "Loginnavn"
-
-#: lib/user_group_admin.php
-msgid "Members"
-msgstr "Medlemmer"
-
-#: lib/user_group_admin.php
-msgid "Membership"
-msgstr "Medlemskab"
-
-#: lib/user_group_admin.php
-msgid "New Group"
-msgstr "Ny gruppe"
-
-#: lib/user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "Der blev ikke fundet nogen matchende gruppemedlemmer"
-
-#: lib/user_group_admin.php
-msgid "No User Groups Found"
-msgstr "Der blev ikke fundet nogen brugergrupper"
-
-#: lib/user_group_admin.php
-msgid "Remove from Group"
-msgstr "Fjern fra gruppe"
-
-#: lib/user_group_admin.php
-msgid "Restrict Access"
-msgstr "Begræns adgang"
-
-#: lib/user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Angiv eventuelle kontospecifikke indstillinger her."
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Skal brugere i denne gruppe have adgang til grafliste?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Skal brugere i denne gruppe have adgang til grafeksempelvisningen?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Skal brugere i denne gruppe have adgang til træet?"
-
-#: lib/user_group_admin.php
-msgid "Show Members"
-msgstr "Vis medlemmer"
-
-#: lib/user_group_admin.php
-msgid "Show the Console"
-msgstr "Vis konsollen"
-
-#: lib/user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Vis den side, som brugeren pegede sin browser på"
-
-#: lib/user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Vis standardgrafskærmen"
-
-#: lib/user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "Gruppepræfikset må kun indeholde bogstaver, tal, mellemrum og tegnene . _ \\ @ -"
-
 #: lib/user_group_admin.php
 msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
 msgstr "Det kopierede gruppenavn må ikke overstige 20 tegn, inklusive det numeriske suffiks."
-
-#: lib/user_group_admin.php
-msgid "The name of this Group."
-msgstr "Navnet på denne gruppe."
-
-#: lib/user_group_admin.php
-msgid "Tree Rights"
-msgstr "Træadgang"
-
-#: lib/user_group_admin.php
-msgid "User Group Management"
-msgstr "Brugergruppeadministration"
-
-#: lib/user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Brugergruppeadministration [redigér: %s]"
-
-#: lib/user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Brugergruppeadministration [ny]"
-
-#: lib/user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Hvad der skal ske, når en bruger fra denne brugergruppe logger ind."
 
 #: lib/utility.php
 #, php-format

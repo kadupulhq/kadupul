@@ -15,6 +15,14 @@ This main-only slice moves ten list views into Symfony and Twig. It migrates bro
 | Discovery networks | `/automation/networks` | 23 | `automation_networks.php` |
 | SNMP notification receivers | `/utilities/notification-receivers` | 15 | `managers.php` |
 
+Current state at `44e2f7071d`: the "Existing forms" column records what served
+those actions when this slice landed. `host_templates.php`,
+`graph_templates.php`, `aggregate_templates.php`, `data_queries.php`,
+`automation_snmp.php`, `automation_networks.php` and `managers.php` are now
+forwarding shims to Symfony. `data_templates.php` is still PHP.
+`automation_graph_rules.php` and `automation_tree_rules.php` still serve rule
+criteria and items, except graph rule Device Selection criteria.
+
 The Symfony console menu opens the new lists. System Utilities links to the new receiver list. Legacy PHP URLs remain available, including bookmarked filters and POST forms. The legacy console's own menu continues to use those URLs. Since this slice, the edit pages for SNMP option sets, graph rules, tree rules, discovery networks and the General tab of notification receivers are Symfony routes, and the legacy pages forward their edit links; see [Symfony migration](../symfony-migration.md). The SNMP option set list also selects rows for the Symfony delete and duplicate actions, and `automation_snmp.php` only forwards. The graph rule list selects rows for the Symfony delete, duplicate, enable and disable actions; `automation_graph_rules.php` forwards its list there and keeps only the criteria editor. The tree rule list does the same, and `automation_tree_rules.php` keeps only its criteria editor. The network list selects rows for the Symfony delete, disable, enable, discover and cancel actions, and `automation_networks.php` only forwards.
 
 Navigation owns the shared list contract and presentation. Graphing, DataInput, Automation and Platform supply their own catalog adapters through dependency injection. Each adapter reads only displayed fields through the configured web connection. SNMP credentials, receiver credentials and network notification settings are not selected. Console realm 8 and the feature realm are required before filter validation or catalog reads. The admission check revalidates the account, guest policy and enabled group grants. Responses use `private, no-store`; the new routes accept only GET and HEAD.

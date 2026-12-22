@@ -433,7 +433,7 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
     public function testAMalformedCommandIsRefusedBeforeTheDatabaseIsTouched(): void
     {
         foreach (['not json', '[]', '{"actor":1,"action":"find","id":0,"nonce":"x","payload":[]}', '{"actor":1,"action":"find","id":99999999,"nonce":"' . str_repeat('a', 32) . '","payload":[]}', '{"actor":1,"action":"find","id":0,"nonce":"' . str_repeat('a', 32) . '","payload":[],"extra":1}', str_repeat('x', 17000)] as $input) {
-            $process = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/bin/legacy-device-template-editor.php'], self::$candidate, ['KADUPUL_DEVICE_TEMPLATE_TEST_SCHEMA' => $this->schema], $input, 120);
+            $process = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'log_errors=1', self::$candidate . '/bin/legacy-device-template-editor.php'], self::$candidate, ['KADUPUL_DEVICE_TEMPLATE_TEST_SCHEMA' => $this->schema], $input, 120);
             $process->run();
             self::assertSame(1, $process->getExitCode(), $input);
             self::assertSame(1, preg_match('/^KADUPUL_DEVICE_TEMPLATE_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
@@ -508,7 +508,7 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
     {
         $nonce = bin2hex(random_bytes(16));
         $process = new Process(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/bin/legacy-device-template-editor.php'],
+            [PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'log_errors=1', self::$candidate . '/bin/legacy-device-template-editor.php'],
             self::$candidate,
             ['KADUPUL_DEVICE_TEMPLATE_TEST_SCHEMA' => $this->schema, 'KADUPUL_DEVICE_TEMPLATE_TEST_POLLER' => $poller],
             json_encode(['actor' => $actor, 'action' => $action, 'id' => $id, 'nonce' => $nonce, 'payload' => $payload], JSON_THROW_ON_ERROR),

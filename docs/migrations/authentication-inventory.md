@@ -180,8 +180,8 @@ returned to core); "action" is `api_plugin_hook` (no return value used).
 | `custom_password` | fn | `auth_changepassword.php:279` | `OPER_MODE_NATIVE`; `OPER_MODE_RESKIN` as above |
 | `change_password_title` | fn | `auth_changepassword.php:371` | the default title string |
 | `auth_profile_update_data` | fn | `lib/auth_profile.php:154` | the current tab |
-| `auth_profile_tabs` | fn | `bin/legacy-account-profile.php:123` | the tab array |
-| `auth_profile_run_action` | fn | `bin/legacy-account-profile.php:277` | the requested tab |
+| `auth_profile_tabs` | fn | `bin/legacy-account-profile.php:147` | the tab array |
+| `auth_profile_run_action` | fn | `bin/legacy-account-profile.php:184` | the requested tab |
 | `auth_profile_reset` | action | `lib/auth_profile.php:40` | none |
 | `auth_profile_reset_value` | fn | `lib/auth_profile.php:89` | the setting name |
 | `auth_profile_save` | action | `lib/auth_profile.php:176` | none |

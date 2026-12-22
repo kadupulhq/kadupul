@@ -1,0 +1,24 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+
+A bulk action that stopped partway: which of the selected items it changed. Takes items, changed, skipped and domain.
+#}
+{% set reasons = {} %}
+{% for item in skipped %}{% set reasons = reasons + {(item.id): item.message} %}{% endfor %}
+<div class="messageBox" role="status">
+    {% if changed is not empty %}
+    <p>{{ 'Done:'|trans({}, domain) }}</p>
+    <ul>
+        {% for item in items|filter(item => item.id in changed) %}
+            <li>{{ item.name }} (#{{ item.id }})</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    <p>{{ 'Not done:'|trans({}, domain) }}</p>
+    <ul>
+        {% for item in items|filter(item => item.id not in changed) %}
+            <li>{{ item.name }} (#{{ item.id }}){% if reasons[item.id] is defined %}: {{ reasons[item.id]|trans({}, domain) }}{% endif %}</li>
+        {% endfor %}
+    </ul>
+</div>

@@ -5,6 +5,10 @@
 
 This ledger carries the original review feedback into the replacement page batch. Native thread state is a snapshot from the superseded pull requests; it is not a claim that the final combined revision has been verified. Closing those pull requests does not discard these obligations.
 
+Note added at `44e2f7071d`: the shared infrastructure (#766) and the About,
+Palette and VDEF pages are on main. "Pending" below describes the snapshot; this
+note does not verify any finding.
+
 ## Verification scope
 
 Snapshot: 2026-10-02. Final source integration before this documentation checkpoint: `c1961c6e873a8e857338cad1a3b84b5e2d147f92`. The prerequisite is [shared infrastructure #766](https://github.com/kadupulhq/kadupul/pull/766); merge it first, then reverify the page batch against `main`.

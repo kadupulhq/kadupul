@@ -19,6 +19,11 @@ SPDX-License-Identifier: GPL-2.0-or-later
 <div class="messageBox error" role="alert">{{ error_message }}</div>
 {% endif %}
 
+{% if changed is not null %}
+{{ include('identity_access/_partly_changed.html.twig', {items: items, changed: changed, skipped: skipped, domain: 'user_group'}, with_context = false) }}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+<p><a href="{{ path('admin_user_groups') }}">{{ 'Back to User Groups'|trans }}</a></p>
+{% else %}
 {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template with route-constrained operation. #}
 <form method="post" action="{{ path('user_group_action', {operation: operation}) }}" autocomplete="off" novalidate>
     <input type="hidden" name="_token" value="{{ csrf_token('user_group_action') }}">
@@ -38,7 +43,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
         {% if operation == 'copy' %}
             <div class="formRow">
                 <label for="group-copy-prefix">{{ 'Group Prefix'|trans }}</label>
-                <input type="text" id="group-copy-prefix" name="group_prefix" value="{{ group_prefix }}" maxlength="18" required>
+                <input type="text" id="group-copy-prefix" name="group_prefix" value="{{ options.group_prefix }}" maxlength="18" required>
                 <p class="formFieldDescription">{{ 'Copied Group Names must not exceed 20 characters including the numeric suffix.'|trans }}</p>
             </div>
         {% endif %}
@@ -50,4 +55,5 @@ SPDX-License-Identifier: GPL-2.0-or-later
         <a href="{{ path('admin_user_groups') }}">{{ 'Cancel'|trans }}</a>
     </div>
 </form>
+{% endif %}
 {% endblock %}

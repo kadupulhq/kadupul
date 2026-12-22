@@ -91,8 +91,9 @@ if ($page === 'user') {
         public function saveSettings(int $actorId, int $id, array $settings, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
         public function updatePolicy(int $actorId, int $id, string $policyColumn, int $policyValue, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
         public function changePermissions(int $actorId, int $id, string $permKind, string $operation, array $itemIds, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
+        public function submitPluginForm(int $actorId, int $id, array $query, array $post): void { throw new LogicException('Rendering never saves.'); }
         public function select(int $actorId, string $operation, array $ids): array { throw new LogicException('Not read by the edit page.'); }
-        public function apply(int $actorId, string $operation, array $revisions, array $options = []): void { throw new LogicException('Rendering never applies.'); }
+        public function apply(int $actorId, string $operation, array $revisions, array $options = []): array { throw new LogicException('Rendering never applies.'); }
     });
 } elseif ($page === 'group') {
     $container->set(UserGroupGateway::class, new class ($permissions) implements UserGroupGateway {
@@ -106,6 +107,7 @@ if ($page === 'user') {
         public function saveSettings(int $actorId, int $id, array $settings, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
         public function updatePolicy(int $actorId, int $id, string $policyColumn, int $policyValue, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
         public function changePermissions(int $actorId, int $id, string $permKind, string $operation, array $itemIds, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
+        public function submitPluginForm(int $actorId, int $id, array $query, array $post): void { throw new LogicException('Rendering never saves.'); }
         public function select(int $actorId, string $operation, array $ids): array { throw new LogicException('Not read by the edit page.'); }
         public function apply(int $actorId, string $operation, array $revisions, string $groupPrefix = 'New Group'): void { throw new LogicException('Rendering never applies.'); }
     });
@@ -135,6 +137,7 @@ if ($page === 'user') {
         public function canView(int $actorId, int $tree): bool { return $tree === 7; }
         public function holdsEditingLock(int $actorId, int $tree): bool { return $tree === 7; }
         public function nodeIdInTree(int $actorId, int $tree, string $branch): ?string { throw new LogicException('Not read by the items page.'); }
+        public function isDescendantInTree(int $actorId, int $tree, string $branch, string $candidate): bool { throw new LogicException('Not read by the items page.'); }
         public function perform(int $actorId, TreeNodeOperation $operation): string { throw new LogicException('Rendering never writes.'); }
         public function items(int $actorId, int $tree): array
         {

@@ -11,18 +11,9 @@ namespace Kadupul\IdentityAccess\Infrastructure\Legacy;
 
 use Kadupul\IdentityAccess\Application\Port\AccountProfileGateway;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
-use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Domain\AccountProfileRejected;
 use Kadupul\IdentityAccess\Domain\AccountProfileState;
-use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\Security\Csrf\CsrfToken;
-use Symfony\Component\Security\Csrf\CsrfTokenManager;
-use Symfony\Component\Security\Csrf\Exception\TokenNotFoundException;
-use Symfony\Component\Security\Csrf\TokenGenerator\UriSafeTokenGenerator;
-use Symfony\Component\Security\Csrf\TokenStorage\TokenStorageInterface;
 
 #[AsAlias(AccountProfileGateway::class)]
 final readonly class LegacyAccountProfileGateway implements AccountProfileGateway
@@ -30,14 +21,10 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
     private const string SCRIPT = 'legacy-account-profile.php';
     private const string MARKER = 'KADUPUL_ACCOUNT_PROFILE_RESULT';
     private const string TARGET_TYPE = 'identity_access.account_profile';
-    private const string PAGE_CSRF_ID = 'kadupul_page';
 
     public function __construct(
-        #[Autowire(service: 'kadupul.web_legacy_worker')]
-        private LegacyWorkerRunner $worker,
-        private AuditTrail $audit,
+        private LegacyIdentityWorker $worker,
         private SharedSession $session,
-        private RequestStack $requests,
     ) {}
 
     #[\Override]
@@ -51,60 +38,7 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
     #[\Override]
     public function verifyPageToken(string $token, bool $https = false): bool
     {
-        if ($token === '') {
-            return false;
-        }
-        $snapshot = $this->session->read();
-        $rawBag = is_array($snapshot['_csrf'] ?? null) ? $snapshot['_csrf'] : [];
-        $tokens = [];
-        foreach ($rawBag as $key => $val) {
-            if (is_string($key) && is_string($val) && $val !== '') {
-                $tokens[$key] = $val;
-            }
-        }
-        if ($tokens === []) {
-            return false;
-        }
-
-        $storage = new class ($tokens) implements TokenStorageInterface {
-            /** @param array<string, string> $tokens */
-            public function __construct(private array $tokens) {}
-
-            #[\Override]
-            public function getToken(string $tokenId): string
-            {
-                if (!isset($this->tokens[$tokenId])) {
-                    throw new TokenNotFoundException();
-                }
-
-                return $this->tokens[$tokenId];
-            }
-
-            #[\Override]
-            public function setToken(string $tokenId, #[\SensitiveParameter] string $token): void
-            {
-                $this->tokens[$tokenId] = $token;
-            }
-
-            #[\Override]
-            public function removeToken(string $tokenId): ?string
-            {
-                $removed = $this->tokens[$tokenId] ?? null;
-                unset($this->tokens[$tokenId]);
-
-                return $removed;
-            }
-
-            #[\Override]
-            public function hasToken(string $tokenId): bool
-            {
-                return isset($this->tokens[$tokenId]);
-            }
-        };
-
-        $manager = new CsrfTokenManager(new UriSafeTokenGenerator(), $storage, $https ? 'https-' : '');
-
-        return $manager->isTokenValid(new CsrfToken(self::PAGE_CSRF_ID, $token));
+        return new SharedSessionPageTokens($this->session)->isValid($token, $https);
     }
 
     #[\Override]
@@ -179,13 +113,7 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
         try {
             $result = $this->runWorker($actorId, 'logout_everywhere', ['credential' => $credential], true);
             $revoked = ($result['revoked'] ?? false) === true;
-            $this->recordAudit(
-                $correlationId,
-                $actorId,
-                'account_profile.logout_everywhere',
-                $revoked ? AuditEvent::ALLOWED : AuditEvent::DENIED,
-                $revoked ? AuditEvent::SUCCEEDED : AuditEvent::FAILED,
-            );
+            $this->auditLogout($correlationId, $actorId, $revoked ? AuditEvent::SUCCEEDED : AuditEvent::FAILED);
             if ($revoked) {
                 try {
                     $this->session->revoke();
@@ -195,16 +123,21 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
 
             return $revoked;
         } catch (\Throwable) {
-            $this->recordAudit($correlationId, $actorId, 'account_profile.logout_everywhere', AuditEvent::ALLOWED, AuditEvent::FAILED);
+            $this->auditLogout($correlationId, $actorId, AuditEvent::FAILED);
 
             return false;
         }
     }
 
+    /** An account may always end its own sessions, so only the outcome differs. */
+    private function auditLogout(string $correlationId, int $actorId, string $outcome): void
+    {
+        $this->worker->record($correlationId, $actorId, 'account_profile.logout_everywhere', self::TARGET_TYPE, (string) $actorId, AuditEvent::ALLOWED, $outcome);
+    }
+
     /** @param array<string, mixed> $payload */
     private function audited(int $actorId, string $auditAction, array $payload): void
     {
-        $correlationId = bin2hex(random_bytes(16));
         $workerAction = match ($auditAction) {
             'account_profile.save' => 'save',
             'account_profile.reset_all' => 'reset_all',
@@ -213,93 +146,46 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
             default => throw new \InvalidArgumentException('Unsupported profile operation.'),
         };
 
-        try {
-            $this->runWorker($actorId, $workerAction, $payload, true);
-            $this->recordAudit($correlationId, $actorId, $auditAction, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED);
-        } catch (AccountProfileRejected $error) {
-            $this->recordAudit($correlationId, $actorId, $auditAction, AuditEvent::DENIED, AuditEvent::DENIED);
-            throw $error;
-        } catch (\Throwable $error) {
-            $this->recordAudit($correlationId, $actorId, $auditAction, AuditEvent::ALLOWED, AuditEvent::FAILED);
-            throw $error;
-        }
+        $this->worker->audited(
+            $actorId,
+            $auditAction,
+            self::TARGET_TYPE,
+            (string) $actorId,
+            function () use ($actorId, $workerAction, $payload): array {
+                $this->runWorker($actorId, $workerAction, $payload, true);
+
+                // A profile write saves no other record: the account stays the audited target.
+                return [];
+            },
+        );
     }
 
     /**
+     * Every write except Logout Everywhere, and a plugin's profile tab, runs in the
+     * account's own session.
+     *
      * @param array<string, mixed> $payload
      * @return array<string, mixed>
      */
     private function runWorker(int $actorId, string $action, array $payload, bool $write): array
     {
-        $request = $this->requests->getCurrentRequest();
-        $server = [];
-        if ($request !== null) {
-            foreach (['REMOTE_ADDR', 'HTTP_USER_AGENT'] as $key) {
-                $value = $request->server->get($key);
-                if (is_string($value) && !str_contains($value, "\0")) {
-                    $server[$key] = $value;
-                }
-            }
-            $server['HTTPS'] = $request->isSecure() ? 'on' : 'off';
-        }
+        $server = $this->worker->browserServer();
         if (array_key_exists('https', $payload)) {
-            $server['HTTPS'] = ($payload['https'] ?? false) === true ? 'on' : 'off';
+            $server['HTTPS'] = $payload['https'] === true ? 'on' : 'off';
         }
+        $session = $write && $action !== 'logout_everywhere'
+            ? $this->worker->actorSession($actorId, 'Account session is unavailable.')
+            : ['session_id' => '', 'session_path' => ''];
 
-        $sessionId = '';
-        $sessionPath = '';
-        if ($write && $action !== 'logout_everywhere') {
-            $snapshot = $this->session->read();
-            $sessionActor = $snapshot['sess_user_id'] ?? null;
-            $currentSessionId = session_id();
-            if (($sessionActor === $actorId || $sessionActor === (string) $actorId) && $currentSessionId !== '') {
-                $sessionId = $currentSessionId;
-                $sessionPath = session_save_path();
-            } elseif ($request !== null) {
-                throw new \RuntimeException('Account session is unavailable.');
-            }
-        }
-
-        $run = $this->worker->run(self::SCRIPT, self::MARKER, [
+        return $this->worker->run(self::SCRIPT, self::MARKER, [
             'actor' => $actorId,
             'action' => $action,
             'database' => $write ? 'main' : 'web',
-            'session_id' => $sessionId,
-            'session_path' => $sessionPath,
+            ...$session,
             'server' => $server,
             'payload' => $payload,
-        ], 30.0);
-
-        /** @var array<string, mixed> $result */
-        $result = $run['result'];
-        $status = is_string($result['status'] ?? null) ? $result['status'] : '';
-        if ($status === 'rejected') {
-            $message = is_string($result['message'] ?? null) && $result['message'] !== ''
-                ? $result['message']
-                : 'Invalid profile settings.';
-            $field = is_string($result['field'] ?? null) && $result['field'] !== '' ? $result['field'] : null;
-            $parameters = [];
-            if (is_array($result['parameters'] ?? null)) {
-                foreach ($result['parameters'] as $k => $v) {
-                    if (is_string($k) && (is_string($v) || is_int($v))) {
-                        $parameters[$k] = $v;
-                    }
-                }
-            }
-            throw new AccountProfileRejected($message, $field, $parameters);
-        }
-        if (!$run['ok'] || $status !== 'ok') {
-            throw new \RuntimeException('Account profile worker failed.');
-        }
-
-        return $result;
-    }
-
-    private function recordAudit(string $correlationId, int $actorId, string $action, string $decision, string $outcome): void
-    {
-        try {
-            $this->audit->record(new AuditEvent($correlationId, $actorId, $action, self::TARGET_TYPE, (string) $actorId, $decision, $outcome));
-        } catch (\Throwable) {
-        }
+        ], static fn(string $status, array $result): ?AccountProfileRejected => $status === 'rejected'
+            ? new AccountProfileRejected(LegacyIdentityWorker::message($result, 'Invalid profile settings.'), LegacyIdentityWorker::field($result), LegacyIdentityWorker::parameters($result))
+            : null, 'Account profile worker failed.');
     }
 }

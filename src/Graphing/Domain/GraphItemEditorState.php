@@ -120,17 +120,17 @@ final readonly class GraphItemEditorState
     public function payload(array $data): array
     {
         $graphTypeId = is_int($data['graph_type_id'] ?? null) ? $data['graph_type_id'] : 4;
-        $alpha = self::text($data['alpha'] ?? 'FF', 'alpha', 2);
+        $alpha = GraphText::singleLine($data['alpha'] ?? 'FF', 'alpha', 2);
         if ($alpha !== '' && preg_match('/\A[a-fA-F0-9]{2}\z/D', $alpha) !== 1) {
             throw new GraphRejected('Enter a valid value.', 'alpha');
         }
-        $value = self::text($data['value'] ?? '', 'value', 255);
-        $textAlign = self::text($data['textalign'] ?? '', 'textalign', 10);
+        $value = GraphText::singleLine($data['value'] ?? '', 'value', 255);
+        $textAlign = GraphText::singleLine($data['textalign'] ?? '', 'textalign', 10);
         if ($textAlign !== '' && !in_array($textAlign, ['left', 'right', 'justified', 'center'], true)) {
             throw new GraphRejected('Choose one of the offered values.', 'textalign');
         }
-        $textFormat = self::text($data['text_format'] ?? '', 'text_format', 255);
-        $rawWidth = self::text($data['line_width'] ?? '1.00', 'line_width', 5);
+        $textFormat = GraphText::singleLine($data['text_format'] ?? '', 'text_format', 255);
+        $rawWidth = GraphText::singleLine($data['line_width'] ?? '1.00', 'line_width', 5);
         if ($rawWidth !== '' && preg_match('/\A(?:[0-9]+[\.,0-9]+|[0-9]+)\z/D', $rawWidth) !== 1) {
             throw new GraphRejected('Enter a valid value.', 'line_width');
         }
@@ -138,11 +138,11 @@ final readonly class GraphItemEditorState
         if ($graphTypeId === 20 && (!is_numeric($lineWidth) || (float) $lineWidth <= 0.0 || (float) $lineWidth > 99.99)) {
             throw new GraphRejected('Enter a valid value.', 'line_width');
         }
-        $dashes = self::text($data['dashes'] ?? '', 'dashes', 20);
+        $dashes = GraphText::singleLine($data['dashes'] ?? '', 'dashes', 20);
         if ($dashes !== '' && preg_match('/\A[0-9]+(?:\.[0-9]+)?(?:,[0-9]+(?:\.[0-9]+)?)*\z/D', $dashes) !== 1) {
             throw new GraphRejected('Enter a valid value.', 'dashes');
         }
-        $dashOffset = self::text($data['dash_offset'] ?? '', 'dash_offset', 4);
+        $dashOffset = GraphText::singleLine($data['dash_offset'] ?? '', 'dash_offset', 4);
         if ($dashOffset !== '' && preg_match('/\A[0-9]+\z/D', $dashOffset) !== 1) {
             throw new GraphRejected('Enter a valid value.', 'dash_offset');
         }
@@ -165,21 +165,5 @@ final readonly class GraphItemEditorState
             'dashes' => $dashes,
             'dash_offset' => $dashOffset,
         ];
-    }
-
-    private static function text(mixed $raw, string $field, int $maxLength): string
-    {
-        if (!is_scalar($raw) && $raw !== null) {
-            throw new GraphRejected('Enter single-line text.', $field);
-        }
-        $value = $raw === null ? '' : (string) $raw;
-        if (preg_match('/[\r\n\0]/', $value) === 1 || !mb_check_encoding($value, 'UTF-8')) {
-            throw new GraphRejected('Enter single-line text.', $field);
-        }
-        if (mb_strlen($value, 'UTF-8') > $maxLength) {
-            throw new GraphRejected('Enter at most %count% characters.', $field, ['%count%' => $maxLength]);
-        }
-
-        return $value;
     }
 }

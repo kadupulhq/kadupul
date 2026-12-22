@@ -22,6 +22,7 @@ use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Kernel;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -253,6 +254,43 @@ final class GraphTemplateItemEditorRoutesTest extends TestCase
         $redirectEdit = $this->get('/templates/graphs/items/legacy?action=item_edit&graph_template_id=3&id=11');
         self::assertSame(302, $redirectEdit->getStatusCode());
         self::assertSame('/templates/graphs/3/items/11/edit', $redirectEdit->headers->get('Location'));
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function itemEditors(): iterable
+    {
+        yield 'create' => ['/templates/graphs/3/items/new'];
+        yield 'edit' => ['/templates/graphs/3/items/11/edit'];
+    }
+
+    #[DataProvider('itemEditors')]
+    public function testAChangeWithAMissingOrWrongTokenIsRefused(string $path): void
+    {
+        $fields = [
+            'data_template_id' => '4',
+            'graph_type_id' => '20',
+            'task_item_id' => '6',
+            'color_id' => '2',
+            'alpha' => 'CC',
+            'consolidation_function_id' => '1',
+            'cdef_id' => '0',
+            'vdef_id' => '0',
+            'value' => '',
+            'gprint_id' => '2',
+            'textalign' => '',
+            'text_format' => 'Updated item',
+            'line_width' => '2.50',
+            'dashes' => '5,3',
+            'dash_offset' => '1',
+            'revision' => self::REVISION,
+        ];
+        foreach (['missing' => [], 'wrong' => ['_token' => 'forged']] as $case => $token) {
+            self::assertSame(422, $this->post($path, ['graph_template_item_edit' => $fields + $token])->getStatusCode(), $case);
+            self::assertSame([], $this->saves, $case);
+        }
+        // With its token the same request is a change, so the token alone was refused above.
+        self::assertSame(303, $this->post($path, ['graph_template_item_edit' => $fields + ['_token' => 'csrf-token']])->getStatusCode());
+        self::assertCount(1, $this->saves);
     }
 
     private function get(string $uri): Response

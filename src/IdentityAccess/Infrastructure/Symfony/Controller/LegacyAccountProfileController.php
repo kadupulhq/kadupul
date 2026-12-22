@@ -12,6 +12,7 @@ namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Controller;
 use Kadupul\IdentityAccess\Application\Port\AccountProfileGateway;
 use Kadupul\IdentityAccess\Domain\AccountProfileRejected;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\SessionIdentity;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\SubmittedValue;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -57,7 +58,7 @@ final readonly class LegacyAccountProfileController
                 );
             }
 
-            $token = self::submittedPageToken($request, $post);
+            $token = SubmittedValue::pageToken($request);
             if ($token === null || !$gateway->verifyPageToken($token, $request->isSecure())) {
                 return new Response($translator->trans('The form token is invalid. Reload the page and try again.', [], self::DOMAIN), 403, self::HEADERS);
             }
@@ -101,17 +102,5 @@ final readonly class LegacyAccountProfileController
         }
 
         return new RedirectResponse($urls->generate('account_profile', $params), 302, self::HEADERS);
-    }
-
-    /** @param array<array-key, mixed> $post */
-    private static function submittedPageToken(Request $request, array $post): ?string
-    {
-        foreach ([$request->headers->get('X-CSRF-Token'), $post['_csrf_token'] ?? null, $post['__csrf_magic'] ?? null] as $candidate) {
-            if ($candidate !== null) {
-                return is_string($candidate) && $candidate !== '' ? $candidate : null;
-            }
-        }
-
-        return null;
     }
 }

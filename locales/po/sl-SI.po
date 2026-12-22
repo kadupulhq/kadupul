@@ -84,11 +84,11 @@ msgstr "Vsebovati mora velike in male črke"
 msgid "New password"
 msgstr "Novo geslo"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "Geslo je prekratko"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "Preverjanje gesla uspešno"
 
@@ -96,11 +96,11 @@ msgstr "Preverjanje gesla uspešno"
 msgid "Password requirements include:"
 msgstr "Zahteve za geslo vključujejo:"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "Gesli se ujemata"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "Gesli se ne ujemata"
 
@@ -137,7 +137,7 @@ msgstr "Uporabniško ime"
 msgid "Version %s | %s"
 msgstr "Različica %s | %s"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "Ne smete uporabiti že prej vnesenega gesla!"
 
@@ -188,7 +188,7 @@ msgstr "Ohrani me prijavljenega"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php lib/user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Lokalno"
 
@@ -204,7 +204,7 @@ msgstr "Prijava v Kadupul"
 msgid "Password"
 msgstr "Geslo"
 
-#: auth_login.php lib/user_admin.php lib/user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Področje"
 
@@ -225,24 +225,12 @@ msgid "You do not have access to any area of Kadupul.  Contact your administrato
 msgstr "Nimate dostopa do nobenega dela sistema Kadupul.  Obrnite se na skrbnika."
 
 #: bin/legacy-account-profile.php include/global_settings.php lib/html.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "General"
 msgstr "Splošno"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "Pogled seznama"
-
-#: bin/legacy-account-profile.php bin/legacy-data-source-editor.php
-#: bin/legacy-data-template-editor.php bin/legacy-graph-create.php
-#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Brez"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
@@ -304,6 +292,15 @@ msgstr "Zunanje"
 msgid "Leave dependent Graphs untouched."
 msgstr ""
 
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-identity.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Brez"
+
 #: bin/legacy-data-source-editor.php include/global_form.php
 #: lib/html_utility.php
 msgid "Not Selected"
@@ -314,7 +311,7 @@ msgid "Added manually through device automation interface."
 msgstr "Dodano ročno prek vmesnika za samodejno odkrivanje naprav."
 
 #: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 msgid "All"
 msgstr "Vse"
 
@@ -326,8 +323,7 @@ msgstr "Ime vira podatkov"
 msgid "Graph Template Based"
 msgstr "Na osnovi predloge grafa"
 
-#: bin/legacy-graph-create.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: bin/legacy-graph-create.php lib/api_automation.php
 msgid "Graph Title"
 msgstr "Naslov grafa"
 
@@ -362,7 +358,6 @@ msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Katerikoli"
 
@@ -409,26 +404,6 @@ msgstr "Brez predloge"
 #: bin/legacy-graph-editor.php
 msgid "[Root]"
 msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Granted"
-msgstr "Odobreno"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/user_admin.php
-msgid "Member"
-msgstr "Član"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Non-Member"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Other Realms"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Restricted"
-msgstr "Omejeno"
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -589,6 +564,57 @@ msgstr "Pri uporabi več zbiralnikov podatkov v Kadupulu bo Kadupul poskušal vz
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Ko iz Kadupula izbrišete vire podatkov, se ustrezni RRDfile ne odstranijo samodejno.  S tem pripomočkom si olajšate odstranjevanje teh starih datotek."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "Spodnja konzola"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "Konzola"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Dovoljenja zunanjih povezav"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Zunanje povezave"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "Odobreno"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Član"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Omejeno"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "Zgornja konzola"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "Zgornji zavihek"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Neznano"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1036,25 +1062,22 @@ msgid "All Graphs & Templates"
 msgstr "Vsi grafi in predloge"
 
 #: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_reports.php
 msgid "Cancel"
 msgstr "Prekliči"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Clear"
 msgstr "Počisti"
 
-#: graph_view.php lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php lib/html_tree.php
 msgid "Clear Filters"
 msgstr "Počisti filtre"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_reports.php
 msgid "Default"
 msgstr "Privzeto"
 
@@ -1065,7 +1088,7 @@ msgstr "Naprava"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Go"
 msgstr "Pojdi"
 
@@ -1082,8 +1105,7 @@ msgid "Graph Preview Filters"
 msgstr "Filtri predogleda grafov"
 
 #: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html_graph.php lib/html_tree.php
 msgid "Graphs"
 msgstr "Grafi"
 
@@ -1105,8 +1127,7 @@ msgstr "Ime poročila"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php
 msgid "Search"
 msgstr "Išči"
 
@@ -1114,9 +1135,7 @@ msgstr "Išči"
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Izberite poročilo, v katerega želite dodati izbrane grafe."
 
-#: graph_view.php lib/html_graph.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php
 msgid "Set/Refresh Filters"
 msgstr "Nastavi/osveži filtre"
 
@@ -1130,7 +1149,6 @@ msgstr "Vrsta vira"
 
 #: graph_view.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Predloga"
 
@@ -1571,7 +1589,7 @@ msgstr "Vsi podobni viri podatkov (z dvojniki)"
 msgid "All User Settings have been returned to their default values."
 msgstr "Vse uporabniške nastavitve so bile vrnjene na privzete vrednosti."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Dovoli"
 
@@ -1720,11 +1738,6 @@ msgstr "Barve"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Konfiguracija"
-
-#: include/global_arrays.php lib/functions.php lib/html.php lib/user_admin.php
-#: lib/user_group_admin.php
-msgid "Console"
-msgstr "Konzola"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -1927,8 +1940,7 @@ msgstr "Vir podatkov ne obstaja."
 msgid "Data Source, Graph"
 msgstr "Vir podatkov, graf"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Sources"
 msgstr "Viri podatkov"
 
@@ -1982,8 +1994,7 @@ msgid "December"
 msgstr "december"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
 msgid "Delete"
 msgstr "Izbriši"
 
@@ -2011,18 +2022,17 @@ msgstr "Predloga naprave je posodobljena.  Ne pozabite sinhronizirati naprav, da
 msgid "Device Templates"
 msgstr "Predloge naprav"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Naprave"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Disable"
 msgstr "Onemogoči"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
-#: lib/html_utility.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_utility.php
 msgid "Disabled"
 msgstr "Onemogočeno"
 
@@ -2050,14 +2060,12 @@ msgstr "nizozemščina"
 msgid "East"
 msgstr "Vzhod"
 
-#: include/global_arrays.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Enable"
 msgstr "Omogoči"
 
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Enabled"
 msgstr "Omogočeno"
 
@@ -2133,10 +2141,6 @@ msgstr "Izvozi predloge"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "Zunanja povezava"
-
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
-msgid "External Links"
-msgstr "Zunanje povezave"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -2248,8 +2252,7 @@ msgstr "Predloga grafa vključuje izbrisano predpono GPrint.  Zaženite skript z
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "Predloga grafa ni bila najdena med izvozom.  Zaženite skript za popravilo zbirke podatkov, da jo prepoznate."
 
-#: include/global_arrays.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/html_tree.php
 msgid "Graph Templates"
 msgstr "Predloge grafov"
 
@@ -2677,7 +2680,6 @@ msgid "Networks"
 msgstr "Omrežja"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: lib/user_admin.php
 msgid "Never"
 msgstr "Nikoli"
 
@@ -3155,8 +3157,7 @@ msgstr "Povezano s telekomunikacijami"
 msgid "Template Editor"
 msgstr "Urejevalnik predlog"
 
-#: include/global_arrays.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Predloge"
 
@@ -3241,7 +3242,7 @@ msgstr "Elementi pravil dreves"
 msgid "Tree Rules"
 msgstr "Pravila dreves"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Drevesa"
 
@@ -3378,7 +3379,7 @@ msgstr "Uporabniško ime je že v uporabi."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "Sprememba uporabniškega imena ni dovoljena za določenega uporabnika predloge ali gosta."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Uporabniki"
 
@@ -4019,7 +4020,6 @@ msgid "Default Timespan"
 msgstr "Privzeto časovno obdobje"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Description"
 msgstr "Opis"
 
@@ -4027,7 +4027,7 @@ msgstr "Opis"
 msgid "Determines if the user account is locked."
 msgstr "Določa, ali je uporabniški račun zaklenjen."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Določa, ali se uporabnik lahko prijavi."
 
@@ -4153,8 +4153,7 @@ msgstr "Vsili, da legenda po tem elementu preide v naslednjo vrstico."
 msgid "Friendly Name"
 msgstr "Prijazno ime"
 
-#: include/global_form.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php include/global_settings.php
 msgid "Full Name"
 msgstr "Polno ime"
 
@@ -4234,8 +4233,7 @@ msgstr "Višina (--height)"
 msgid "Hex Value"
 msgstr "Šestnajstiška vrednost"
 
-#: include/global_form.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Ime gostitelja"
 
@@ -4380,7 +4378,7 @@ msgstr "Logaritemsko merilo (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "Logična operacija za združevanje pravil."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Možnosti prijave"
 
@@ -4416,7 +4414,7 @@ msgstr "Več primerkov"
 msgid "Must Change Password at Next Login"
 msgstr "Ob naslednji prijavi mora zamenjati geslo"
 
-#: include/global_form.php lib/installer.php lib/user_admin.php lib/vdef.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Ime"
 
@@ -5045,7 +5043,7 @@ msgstr "Uporabnik ima pravice do pogleda predogleda"
 msgid "User Has Rights to Tree View"
 msgstr "Uporabnik ima pravice do pogleda drevesa"
 
-#: include/global_form.php lib/user_admin.php
+#: include/global_form.php
 msgid "User Name"
 msgstr "Uporabniško ime"
 
@@ -6511,7 +6509,7 @@ msgid "New Window"
 msgstr "Novo okno"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/user_admin.php lib/user_group_admin.php
+#: lib/automation_rule_preview.php
 msgid "No"
 msgstr "Ne"
 
@@ -7957,8 +7955,7 @@ msgid "Word Wrap"
 msgstr "Prelom besed"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/automation_rule_preview.php lib/installer.php
 msgid "Yes"
 msgstr "Da"
 
@@ -8107,7 +8104,7 @@ msgstr "Pravilo ujemanja grafov"
 msgid "Graph Template Name"
 msgstr "Ime predloge grafa"
 
-#: lib/api_automation.php lib/user_admin.php lib/user_group_admin.php
+#: lib/api_automation.php
 msgid "ID"
 msgstr "ID"
 
@@ -8216,7 +8213,6 @@ msgid "Search Pattern"
 msgstr "Iskalni vzorec"
 
 #: lib/api_automation.php lib/html_reports.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Status"
 msgstr "Stanje"
 
@@ -8227,13 +8223,6 @@ msgstr "Ni objektov, ki bi ustrezali temu pravilu."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Vrsta"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
-#: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
-#: lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Neznano"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -8486,8 +8475,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Kliknite »Nadaljuj«, če želite počistiti datoteko dnevnika.<br><br><br>Opomba: če je beleženje nastavljeno tako na Kadupul kot na Syslog, bodo podatki dnevnika ostali v Syslog."
 
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 msgid "Continue"
 msgstr "Nadaljuj"
 
@@ -9087,7 +9075,7 @@ msgstr "Preskočeno"
 msgid "Checking Configuration...<br>"
 msgstr "Preverjanje konfiguracije...<br>"
 
-#: lib/functions.php lib/user_admin.php lib/user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Kopiraj"
 
@@ -9173,7 +9161,6 @@ msgid "Method: SMTP"
 msgstr "Metoda: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: lib/user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -9716,7 +9703,7 @@ msgstr "Prijavi napako"
 msgid "Save graph"
 msgstr "Shrani graf"
 
-#: lib/html.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html.php
 msgid "Select All"
 msgstr "Izberi vse"
 
@@ -9728,7 +9715,7 @@ msgstr "Izberi vse vrstice"
 msgid "Shortcuts"
 msgstr "Bližnjice"
 
-#: lib/html.php lib/user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Pokaži vse"
 
@@ -10468,12 +10455,12 @@ msgstr "Uporabniška raven"
 msgid "Using CSS"
 msgstr "Uporaba CSS"
 
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 #, php-format
 msgid "[edit: %s]"
 msgstr "[urejanje: %s]"
 
-#: lib/html_reports.php lib/import.php lib/user_admin.php
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[novo]"
 
@@ -12674,632 +12661,9 @@ msgstr "Graf za %s ni bil ustvarjen zaradi slabih podatkov"
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "OPOMBA: Graf ni bil dodan za podatkovno poizvedbo %s in indeks %s zaradi napake pri preverjanju vira podatkov"
 
-#: lib/user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 mesec nazaj"
-
-#: lib/user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 teden nazaj"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Opomba:</b> Sistemska politika grafov je 'Naprava', kar pomeni, da mora imeti uporabnik dostop do grafa ali naprave, da pridobi dostop do grafa"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Opomba:</b> Sistemska politika grafov je 'Predloga grafa', kar pomeni, da mora imeti uporabnik dostop do grafa ali predloge grafa, da pridobi dostop do grafa"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Opomba:</b> Sistemska politika grafov je 'Dovoljevalna', kar pomeni, da mora imeti uporabnik dostop do vsaj enega od grafa, naprave ali predloge grafa, da pridobi dostop do grafa"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Opomba:</b> Sistemska politika grafov je 'Omejevalna', kar pomeni, da mora imeti uporabnik dostop bodisi do grafa bodisi do naprave in predloge grafa, da pridobi dostop do grafa"
-
-#: lib/user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 mesec nazaj"
-
-#: lib/user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 meseca nazaj"
-
-#: lib/user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 mesece nazaj"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "ALLOW"
-msgstr "DOVOLI"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Granted"
-msgstr "Dostop odobren"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Restricted"
-msgstr "Dostop omejen"
-
-#: lib/user_admin.php
-msgid "Assign Membership"
-msgstr "Dodeli članstvo"
-
-#: lib/user_admin.php
-msgid "Basic"
-msgstr "Osnovno"
-
-#: lib/user_admin.php
-msgid "Batch Copy"
-msgstr "Paketno kopiranje"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Bottom Console"
-msgstr "Spodnja konzola"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "Kliknite 'Nadaljuj', da kopirate izbranega uporabnika v novega uporabnika spodaj."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "Kliknite 'Nadaljuj', da izbrišete izbrane uporabnike."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "Kliknite 'Nadaljuj', da onemogočite izbrane uporabnike."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "Kliknite 'Nadaljuj', da omogočite izbrane uporabnike."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "Kliknite 'Nadaljuj', da prepišete nastavitve uporabnikov z nastavitvami in dovoljenji izbranega uporabnika predloge.  Polno ime, geslo, območje in stanje omogočenosti prvotnega uporabnika bodo ohranjeni, vsa druga polja bodo prepisana iz uporabnika predloge."
-
-#: lib/user_admin.php
-msgid "Copy User"
-msgstr "Kopiraj uporabnika"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "DENY"
-msgstr "ZAVRNI"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Device Policy"
-msgstr "Privzeta politika naprav"
-
-#: lib/user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "Privzeta politika naprav za tega uporabnika"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "Privzeta politika grafov"
-
-#: lib/user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "Privzeta politika grafov za tega uporabnika"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "Privzeta politika predlog grafov"
-
-#: lib/user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "Privzeta politika predlog grafov za tega uporabnika"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "Privzeta politika dreves"
-
-#: lib/user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "Privzeta politika dreves za tega uporabnika"
-
-#: lib/user_admin.php
-msgid "Delete User(s)"
-msgstr "Izbriši uporabnike"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Deny"
-msgstr "Zavrni"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Perms"
-msgstr "Dov. naprav"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Policy"
-msgstr "Politika naprav"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Dovoljenja naprav %s"
-
-#: lib/user_admin.php
-msgid "Disable User(s)"
-msgstr "Onemogoči uporabnike"
-
-#: lib/user_admin.php
-msgid "Domain"
-msgstr "Domena"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Effective Policy"
-msgstr "Dejanska politika"
-
-#: lib/user_admin.php
-msgid "Enable User(s)"
-msgstr "Omogoči uporabnike"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Dovoljenja zunanjih povezav"
-
-#: lib/user_admin.php
-msgid "Full Name:"
-msgstr "Polno ime:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Grant Access"
-msgstr "Odobri dostop"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "Dovoljenja grafov %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Perms"
-msgstr "Dov. grafov"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Policy"
-msgstr "Politika grafov"
-
-#: lib/user_admin.php
-msgid "Group"
-msgstr "Skupina"
-
-#: lib/user_admin.php
-msgid "Group Membership"
-msgstr "Članstvo v skupinah"
-
-#: lib/user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Članstvo v skupinah %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Groups"
-msgstr "Skupine"
-
-#: lib/user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: lib/user_admin.php
-msgid "Last Login"
-msgstr "Zadnja prijava"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Stara dovoljenja"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "Ujemajočih se naprav ni bilo mogoče najti"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "Ujemajočih se predlog grafov ni bilo mogoče najti"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "Ujemajočih se grafov ni bilo mogoče najti"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "Ujemajočih se dreves ni bilo mogoče najti"
-
-#: lib/user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "Ujemajočih se uporabniških skupin ni bilo mogoče najti"
-
-#: lib/user_admin.php
-msgid "No Users Found"
-msgstr "Uporabnikov ni bilo mogoče najti"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Non Member"
-msgstr "Ni član"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Pokaži samo izjeme"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Permissions"
-msgstr "Dovoljenja"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Dovoljenja vtičnikov"
-
-#: lib/user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Politike (graf/naprava/predloga)"
-
-#: lib/user_admin.php
-msgid "Realm:"
-msgstr "Območje:"
-
-#: lib/user_admin.php
-msgid "Remove Membership"
-msgstr "Odstrani članstvo"
-
-#: lib/user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "Ponastavi nastavitve uporabnikov"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Revoke Access"
-msgstr "Prekliči dostop"
-
-#: lib/user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Nastavite novo geslo, da ta račun premaknete na lokalno območje."
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Name"
-msgstr "Ime predloge"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Dovoljenja predlog %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Perms"
-msgstr "Dov. predlog"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Policy"
-msgstr "Politika predlog"
-
-#: lib/user_admin.php
-msgid "Template User:"
-msgstr "Uporabnik predloge:"
-
-#: lib/user_admin.php
-msgid "Template Username:"
-msgstr "Uporabniško ime predloge:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Console"
-msgstr "Zgornja konzola"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Tab"
-msgstr "Zgornji zavihek"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Total Graphs"
-msgstr "Skupno grafov"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Name"
-msgstr "Ime drevesa"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Dovoljenja dreves %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Perms"
-msgstr "Dov. dreves"
-
-#: lib/user_admin.php
-msgid "Unavailable"
-msgstr "Ni na voljo"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Update"
-msgstr "Posodobi"
-
-#: lib/user_admin.php
-msgid "User ID"
-msgstr "ID uporabnika"
-
-#: lib/user_admin.php
-msgid "User Management"
-msgstr "Upravljanje uporabnikov"
-
-#: lib/user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Upravljanje uporabnikov %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Permissions"
-msgstr "Uporabniška dovoljenja"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Settings"
-msgstr "Uporabniške nastavitve"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Nastavitve uporabnika %s"
-
-#: lib/user_admin.php
-msgid "User not found."
-msgstr "Uporabnika ni mogoče najti."
-
-#: lib/user_admin.php
-msgid "User(s) to update:"
-msgstr "Uporabniki za posodobitev:"
-
-#: lib/user_admin.php
-msgid "Username:"
-msgstr "Uporabniško ime:"
-
-#: lib/user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "Trenutnega prijavnega računa ni dovoljeno izbrisati"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "Trenutnega prijavnega računa ni dovoljeno onemogočiti"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "Primarnega skrbniškega računa ni dovoljeno onemogočiti"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "Trenutnega prijavnega računa ni dovoljeno prepisati"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "Primarnega skrbniškega računa ni dovoljeno prepisati"
-
-#: lib/user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "Opisnejše ime za to skupino, ki lahko vsebuje presledke ali posebne znake."
-
-#: lib/user_group_admin.php
-msgid "Add to Group"
-msgstr "Dodaj v skupino"
-
-#: lib/user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "Dovoli uporabnikom te skupine, da ohranijo uporabniške nastavitve po meri"
-
-#: lib/user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "Počisti"
-
-#: lib/user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Počisti"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "Kliknite 'Nadaljuj', da kopirate naslednjo uporabniško skupino v novo uporabniško skupino."
-msgstr[1] "Kliknite 'Nadaljuj', da kopirate naslednji uporabniški skupini v novi uporabniški skupini."
-msgstr[2] "Kliknite 'Nadaljuj', da kopirate naslednje uporabniške skupine v nove uporabniške skupine."
-msgstr[3] "Kliknite 'Nadaljuj', da kopirate naslednje uporabniške skupine v nove uporabniške skupine."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "Kliknite 'Nadaljuj', da izbrišete naslednjo uporabniško skupino"
-msgstr[1] "Kliknite 'Nadaljuj', da izbrišete naslednji uporabniški skupini"
-msgstr[2] "Kliknite 'Nadaljuj', da izbrišete naslednje uporabniške skupine"
-msgstr[3] "Kliknite 'Nadaljuj', da izbrišete naslednje uporabniške skupine"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "Kliknite 'Nadaljuj', da onemogočite naslednjo uporabniško skupino."
-msgstr[1] "Kliknite 'Nadaljuj', da onemogočite naslednji uporabniški skupini."
-msgstr[2] "Kliknite 'Nadaljuj', da onemogočite naslednje uporabniške skupine."
-msgstr[3] "Kliknite 'Nadaljuj', da onemogočite naslednje uporabniške skupine."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "Kliknite 'Nadaljuj', da omogočite naslednjo uporabniško skupino."
-msgstr[1] "Kliknite 'Nadaljuj', da omogočite naslednji uporabniški skupini."
-msgstr[2] "Kliknite 'Nadaljuj', da omogočite naslednje uporabniške skupine."
-msgstr[3] "Kliknite 'Nadaljuj', da omogočite naslednje uporabniške skupine."
-
-#: lib/user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Kopiraj uporabniško skupino"
-msgstr[1] "Kopiraj uporabniški skupini"
-msgstr[2] "Kopiraj uporabniške skupine"
-msgstr[3] "Kopiraj uporabniške skupine"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "Privzeta politika grafov za to uporabniško skupino"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "Privzeta politika predlog grafov za to uporabniško skupino"
-
-#: lib/user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "Privzeta politika dreves za to uporabniško skupino"
-
-#: lib/user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "Prepusti uporabnikovi nastavitvi"
-
-#: lib/user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Izbriši uporabniško skupino"
-msgstr[1] "Izbriši uporabniški skupini"
-msgstr[2] "Izbriši uporabniške skupine"
-msgstr[3] "Izbriši uporabniške skupine"
-
-#: lib/user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "Onemogoči uporabniško skupino"
-msgstr[1] "Onemogoči uporabniški skupini"
-msgstr[2] "Onemogoči uporabniške skupine"
-msgstr[3] "Onemogoči uporabniške skupine"
-
-#: lib/user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "Omogoči uporabniško skupino"
-msgstr[1] "Omogoči uporabniški skupini"
-msgstr[2] "Omogoči uporabniške skupine"
-msgstr[3] "Omogoči uporabniške skupine"
-
-#: lib/user_group_admin.php
-msgid "General Group Options"
-msgstr "Splošne možnosti skupine"
-
-#: lib/user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Pojdi"
-
-#: lib/user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Pravice do seznama grafov"
-
-#: lib/user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Pravice do predogleda grafov"
-
-#: lib/user_group_admin.php
-msgid "Group Description"
-msgstr "Opis skupine"
-
-#: lib/user_group_admin.php
-msgid "Group Member"
-msgstr "Član skupine"
-
-#: lib/user_group_admin.php
-msgid "Group Name"
-msgstr "Ime skupine"
-
-#: lib/user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Predpona skupine:"
-
-#: lib/user_group_admin.php
-msgid "Login Name"
-msgstr "Prijavno ime"
-
-#: lib/user_group_admin.php
-msgid "Members"
-msgstr "Člani"
-
-#: lib/user_group_admin.php
-msgid "Membership"
-msgstr "Članstvo"
-
-#: lib/user_group_admin.php
-msgid "New Group"
-msgstr "Nova skupina"
-
-#: lib/user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "Ujemajočih se članov skupine ni bilo mogoče najti"
-
-#: lib/user_group_admin.php
-msgid "No User Groups Found"
-msgstr "Uporabniških skupin ni bilo mogoče najti"
-
-#: lib/user_group_admin.php
-msgid "Remove from Group"
-msgstr "Odstrani iz skupine"
-
-#: lib/user_group_admin.php
-msgid "Restrict Access"
-msgstr "Omeji dostop"
-
-#: lib/user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Tu nastavite možnosti, specifične za uporabniški račun."
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Ali naj imajo uporabniki te skupine dostop do seznama grafov?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Ali naj imajo uporabniki te skupine dostop do predogleda grafov?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Ali naj imajo uporabniki te skupine dostop do drevesa?"
-
-#: lib/user_group_admin.php
-msgid "Show Members"
-msgstr "Pokaži člane"
-
-#: lib/user_group_admin.php
-msgid "Show the Console"
-msgstr "Pokaži konzolo"
-
-#: lib/user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Pokaži stran, na katero je uporabnik usmeril brskalnik"
-
-#: lib/user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Pokaži privzeti zaslon grafov"
-
-#: lib/user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "Predpona skupine lahko vsebuje samo črke, številke, presledke in znake . _ \\ @ -"
-
 #: lib/user_group_admin.php
 msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
 msgstr "Kopirano ime skupine ne sme presegati 20 znakov, vključno s številčno pripono."
-
-#: lib/user_group_admin.php
-msgid "The name of this Group."
-msgstr "Ime te skupine."
-
-#: lib/user_group_admin.php
-msgid "Tree Rights"
-msgstr "Pravice do dreves"
-
-#: lib/user_group_admin.php
-msgid "User Group Management"
-msgstr "Upravljanje uporabniških skupin"
-
-#: lib/user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Upravljanje uporabniških skupin [uredi: %s]"
-
-#: lib/user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Upravljanje uporabniških skupin [novo]"
-
-#: lib/user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Kaj storiti, ko se prijavi uporabnik iz te uporabniške skupine."
 
 #: lib/utility.php
 #, php-format

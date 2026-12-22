@@ -10,6 +10,29 @@ Line numbers refer to origin/main at `3d436ccd9` unless a branch or plugin
 commit is named. A statement marked *inferred* was read from the code and not
 run.
 
+Status at `44e2f7071d`: this is still a plan. The classes, ports, files and tests
+it proposes do not exist unless this note says otherwise, so their paths below
+are intended locations. (`Graphing/Application/Command/GraphRequest.php` on main
+is unrelated to the `GraphRequest` proposed here, and the existing
+`BoostImageCache` port serves only the image cache purge.)
+
+- The P0 corrections are not made: `GraphOptionsGenerator::build()` still honors
+  only a `png` format override, and `boost_process_poller_output()` still calls
+  `cacti_system_zone_set()` without restoring the caller's zone.
+- R0 to R8 and R10 to R13 are not implemented.
+- #1708 did part of R9 in a different shape: `graph_image.php` and
+  `graph_json.php` call `graph_media_serve()` in `lib/graph_media.php`, which
+  runs `Graphing/Infrastructure/Symfony/Controller/GraphMediaController` with a
+  `Graphing/Infrastructure/Legacy/GraphMediaRequest` in the same process. There
+  is no `GraphRequestFromLegacyRequest.php` and no `app.php` image route.
+- The prerequisite work of PRs #661, #705 and #710 is on main. The modules
+  discussed under [Coordination](#coordination) landed as `src/GraphDefinition`
+  and inside `src/Graphing`; `src/ColorTemplates` and `src/AggregateTemplate` do
+  not exist.
+- `lib/template.php`, `lib/api_aggregate.php` and `lib/graph_variables.php` now
+  use four-space indentation, so the formatting-only PRs described there are no
+  longer needed.
+
 ## Current flow
 
 `rrdtool_function_graph()` (`lib/rrd.php:2120`) opens one RRDtool proxy

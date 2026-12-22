@@ -138,3 +138,8 @@ Next: 下一页
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': '第 %page% 页'
+'User delete not permitted for designated template or guest user.': '用户删除不允许指定模板或来宾用户.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'
+'Done:': 'Done:'
+'Not done:': 'Not done:'
+'The action stopped before it was complete.': 'The action stopped before it was complete.'

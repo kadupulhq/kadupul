@@ -87,19 +87,7 @@ test('Basic authentication cannot bypass first-request authorization or account 
     'locked legacy cookie' => array('locked', 'cookie_legacy', array('REJECT'), null, 200),
     'valid remember cookie still restores' => array('enabled', 'cookie', array('COOKIE_CHECK', 'CLEAR_REMEMBER', 'SET_REMEMBER', 'LOGIN_LOG', 'RESTORED'), null, 200),
     'valid legacy cookie still restores' => array('enabled', 'cookie_legacy', array('COOKIE_CHECK', 'CLEAR_REMEMBER', 'SET_REMEMBER', 'LOGIN_LOG', 'RESTORED'), null, 200),
-    'normal disable save revokes credentials' => array('disabled_save', 'save', array('MESSAGE:1', '42:0,0,0', '43:1,1,1'), 1, 302),
-    'plugin-finalized disable revokes credentials' => array('plugin_disabled', 'save', array('MESSAGE:1', '42:0,0,0', '43:1,1,1'), 1, 302),
-    'enabled save retains credentials' => array('enabled', 'save', array('MESSAGE:1', '42:1,1,1', '43:1,1,1'), 1, 302),
-    'failed save does not revoke credentials' => array('save_failed', 'save', array('MESSAGE:2', '42:1,1,1', '43:1,1,1'), 1, 302),
-    'validation failure does not revoke credentials' => array('validation_error', 'save', array('42:1,1,1', '43:1,1,1'), 1, 302),
     'bulk disable retains revocation behavior' => array('disabled_save', 'bulk_disable', array('42:0,0,0', '43:1,1,1'), 1, 200),
-    'failed password save retains credentials' => array('password_save_failed', 'save', array('MESSAGE:2', '42:1,1,1', '43:1,1,1'), 1, 302),
-    'invalid password save retains credentials' => array('password_validation_error', 'save', array('42:1,1,1', '43:1,1,1'), 1, 302),
-    'successful password save revokes remember tokens' => array('password_success', 'save', array('MESSAGE:1', '42:0,1,1', '43:1,1,1'), 1, 302),
-    'failed forced reset retains credentials' => array('reset_save_failed', 'save', array('MESSAGE:2', '42:1,1,1', '43:1,1,1'), 1, 302),
-    'invalid forced reset retains credentials' => array('reset_validation_error', 'save', array('42:1,1,1', '43:1,1,1'), 1, 302),
-    'successful forced reset revokes credentials' => array('reset_success', 'save', array('MESSAGE:1', '42:0,0,0', '43:1,1,1'), 1, 302),
-    'plugin-finalized reset revokes credentials' => array('plugin_reset', 'save', array('MESSAGE:1', '42:0,0,0', '43:1,1,1'), 1, 302),
 ));
 
 
@@ -114,7 +102,7 @@ test('realtime realm guard uses the real guest bootstrap and persisted permissio
     file_put_contents($dir . '/lib/rrd.php', '<?php');
     file_put_contents($dir . '/cache/user_bootstrap_lgi_7.png', 'REALTIME_AUTHORIZED_IMAGE');
     $coverage = $this->getTestResultObject()->getCodeCoverage();
-    $sources = ['include/csrf.php', 'include/auth.php', 'lib/auth.php', 'graph_realtime.php', 'lib/user_admin.php', 'lib/functions.php',
+    $sources = ['include/csrf.php', 'include/auth.php', 'lib/auth.php', 'graph_realtime.php', 'lib/functions.php',
         'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php',
         'include/global_constants.php', 'tests/Helpers/PhpSource.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Fixtures/rrd-process-coverage.php'];
     $prelude = '';

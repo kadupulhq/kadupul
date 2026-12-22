@@ -11,7 +11,6 @@ namespace Kadupul\Graphing\Infrastructure\Symfony\Form;
 
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -30,34 +29,14 @@ final class DataSourceActionType extends AbstractType
         /** @var array<int, string> $deleteModes */
         $deleteModes = $options['delete_modes'];
 
-        $builder
-            ->add('selection', HiddenType::class, ['required' => false])
-            ->add('revisions', HiddenType::class, ['required' => false]);
+        BulkActionFields::selection($builder);
 
         if ($operation === 'delete' && count($deleteModes) > 1) {
-            $choices = [];
-            foreach ($deleteModes as $mode => $label) {
-                $choices[$label] = $mode;
-            }
-            $builder->add('delete_type', ChoiceType::class, [
-                'label' => 'Dependent Graphs',
-                'choices' => $choices,
-                'choice_translation_domain' => false,
-                'expanded' => true,
-                'multiple' => false,
-                'placeholder' => false,
-            ]);
+            BulkActionFields::deleteMode($builder, 'Dependent Graphs', $deleteModes);
         } elseif ($operation === 'change-device') {
-            $counts = array_count_values($devices);
-            $choices = [];
-            foreach ($devices as $id => $name) {
-                $label = $name === '' ? sprintf('#%d', $id) : $name;
-                $key = ($counts[$name] ?? 0) > 1 ? sprintf('%s (#%d)', $label, $id) : $label;
-                $choices[$key] = $id;
-            }
             $builder->add('host_id', ChoiceType::class, [
                 'label' => 'New Device',
-                'choices' => $choices,
+                'choices' => RecordChoices::labelled($devices),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
             ]);

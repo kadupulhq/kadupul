@@ -244,7 +244,7 @@ final readonly class GraphEditorState
             } elseif ($field === 'image_format_id') {
                 $graphFields[$field] = is_int($raw) || (is_string($raw) && ctype_digit($raw)) ? (string) $raw : '1';
             } else {
-                $val = self::singleLine($raw, $formKey, self::maxLengthForColumn($field));
+                $val = GraphText::singleLine($raw, $formKey, self::maxLengthForColumn($field));
                 if ($field === 'title' && trim($val) === '') {
                     throw new GraphRejected('Enter a Graph Title.', $formKey);
                 }
@@ -266,7 +266,7 @@ final readonly class GraphEditorState
             if ($inf['kind'] === 'checkbox') {
                 $inputValues[$inf['id']] = (bool) $raw ? 'on' : '';
             } else {
-                $inputValues[$inf['id']] = self::singleLine($raw, $formKey, self::maxLengthForColumn($inf['column_name']));
+                $inputValues[$inf['id']] = GraphText::singleLine($raw, $formKey, self::maxLengthForColumn($inf['column_name']));
             }
         }
 
@@ -277,21 +277,5 @@ final readonly class GraphEditorState
             graphFields: $graphFields,
             inputValues: $inputValues,
         );
-    }
-
-    private static function singleLine(mixed $raw, string $field, int $maxLength): string
-    {
-        if (!is_scalar($raw) && $raw !== null) {
-            throw new GraphRejected('Enter single-line text.', $field);
-        }
-        $value = $raw === null ? '' : (string) $raw;
-        if (preg_match('/[\r\n\0]/', $value) === 1 || !mb_check_encoding($value, 'UTF-8')) {
-            throw new GraphRejected('Enter single-line text.', $field);
-        }
-        if (mb_strlen($value, 'UTF-8') > $maxLength) {
-            throw new GraphRejected('Enter at most %count% characters.', $field, ['%count%' => $maxLength]);
-        }
-
-        return $value;
     }
 }

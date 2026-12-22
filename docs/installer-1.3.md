@@ -176,13 +176,13 @@ new write paths concurrently.
 
 The installer and `cli/upgrade_database.php` refresh the cache themselves. They
 run `cache:clear --no-optional-warmers` and then `cache:warmup`, each with the
-PHP memory limit lifted, so the translation catalogues of all 40 locales are
+PHP memory limit lifted, so the translation catalogues of every locale are
 compiled after the cache lock is released.
 
 A `cache:clear` or `cache:warmup` run by hand has neither property:
 
 - It compiles every locale in one process. The translator warmup alone peaked
-  at about 142 MB, so PHP's default `memory_limit` of 128M ends it with
+  at about 142 MB when 40 locales shipped, and more ship now, so PHP's default `memory_limit` of 128M ends it with
   "Allowed memory size exhausted". Use at least 256M, for example
   `php -d memory_limit=256M bin/console cache:clear --env=prod --no-debug`.
 - A plain `cache:clear` compiles the catalogues while it holds the cache lock.

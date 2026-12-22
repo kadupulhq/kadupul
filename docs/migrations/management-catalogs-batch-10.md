@@ -8,6 +8,10 @@ relationship lists into Symfony routes, injected read services and Twig. Existin
 PHP editors, bulk operations, report sending and plugin lifecycle actions retain
 their owners. Legacy URLs and preferences remain usable. LTS is unchanged.
 
+Current state at `44e2f7071d`: `plugins.php`, `reports_admin.php` and
+`reports_user.php` are now forwarding shims to Symfony. `graphs.php`,
+`data_sources.php` and `aggregate_graphs.php` are still PHP.
+
 | View | Route below `app.php` | Required feature realm | Legacy destination |
 | --- | --- | --- | --- |
 | Graphs | `/management/graphs` | 5 | `graphs.php` |

@@ -138,3 +138,8 @@ Next: Další
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'Strana %page%'
+'User delete not permitted for designated template or guest user.': 'Odstranění uživatele není pro určenou šablonu nebo uživatele hosta povoleno.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'
+'Done:': 'Done:'
+'Not done:': 'Not done:'
+'The action stopped before it was complete.': 'The action stopped before it was complete.'

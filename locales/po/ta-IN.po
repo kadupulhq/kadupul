@@ -84,11 +84,11 @@ msgstr "பெரிய மற்றும் சிறிய எழுத்த
 msgid "New password"
 msgstr "புதிய கடவுச்சொல்"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "கடவுச்சொல் மிகவும் சிறியது"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "கடவுச்சொல் சரிபார்ப்பு தேர்ச்சி பெற்றது"
 
@@ -96,11 +96,11 @@ msgstr "கடவுச்சொல் சரிபார்ப்பு தே�
 msgid "Password requirements include:"
 msgstr "கடவுச்சொல் தேவைகளில் உள்ளடங்கியவை:"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "கடவுச்சொற்கள் பொருந்துகின்றன"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "கடவுச்சொற்கள் பொருந்தவில்லை"
 
@@ -137,7 +137,7 @@ msgstr "பயனர்பெயர்"
 msgid "Version %s | %s"
 msgstr "பதிப்பு %s | %s"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "முன்பு உள்ளிட்ட கடவுச்சொல்லை நீங்கள் பயன்படுத்த முடியாது!"
 
@@ -188,7 +188,7 @@ msgstr "என்னை உள்நுழைந்திருக்கச் �
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php lib/user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "உள்ளூர்"
 
@@ -204,7 +204,7 @@ msgstr "Kadupul இல் உள்நுழை"
 msgid "Password"
 msgstr "கடவுச்சொல்"
 
-#: auth_login.php lib/user_admin.php lib/user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "ரெல்ம்"
 
@@ -225,24 +225,12 @@ msgid "You do not have access to any area of Kadupul.  Contact your administrato
 msgstr "Kadupul-இன் எந்தப் பகுதிக்கும் உங்களுக்கு அணுகல் இல்லை. உங்கள் நிர்வாகியைத் தொடர்பு கொள்ளவும்."
 
 #: bin/legacy-account-profile.php include/global_settings.php lib/html.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "General"
 msgstr "பொது"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "பட்டியல் காட்சி"
-
-#: bin/legacy-account-profile.php bin/legacy-data-source-editor.php
-#: bin/legacy-data-template-editor.php bin/legacy-graph-create.php
-#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "ஏதுமில்லை"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
@@ -304,6 +292,15 @@ msgstr "வெளிப்புறம்"
 msgid "Leave dependent Graphs untouched."
 msgstr ""
 
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-identity.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "ஏதுமில்லை"
+
 #: bin/legacy-data-source-editor.php include/global_form.php
 #: lib/html_utility.php
 msgid "Not Selected"
@@ -314,7 +311,7 @@ msgid "Added manually through device automation interface."
 msgstr "சாதன தானியக்கமாக்கல் இடைமுகம் மூலம் கைமுறையாகச் சேர்க்கப்பட்டது."
 
 #: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 msgid "All"
 msgstr "அனைத்தும்"
 
@@ -326,8 +323,7 @@ msgstr "தரவு மூலப் பெயர்"
 msgid "Graph Template Based"
 msgstr "வரைபட வார்ப்புரு அடிப்படையிலானது"
 
-#: bin/legacy-graph-create.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: bin/legacy-graph-create.php lib/api_automation.php
 msgid "Graph Title"
 msgstr "வரைபடத் தலைப்பு"
 
@@ -362,7 +358,6 @@ msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "ஏதேனும்"
 
@@ -409,26 +404,6 @@ msgstr "வார்ப்புரு ஆக்கப்படவில்ல�
 #: bin/legacy-graph-editor.php
 msgid "[Root]"
 msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Granted"
-msgstr "வழங்கப்பட்டது"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/user_admin.php
-msgid "Member"
-msgstr "உறுப்பினர்"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Non-Member"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Other Realms"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Restricted"
-msgstr "கட்டுப்படுத்தப்பட்டது"
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -589,6 +564,57 @@ msgstr "Kadupul-இல் பல தரவு சேகரிப்பாளர�
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Kadupul-இலிருந்து தரவு மூலங்களை நீக்கும்போது, தொடர்புடைய RRDfiles தானாக அகற்றப்படாது. இந்தப் பழைய கோப்புகளை அகற்ற உதவ இந்தப் பயன்பாட்டைப் பயன்படுத்தவும்."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "கீழ் பணியகம்"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "கன்சோல்"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "வெளிப்புற இணைப்பு அனுமதிகள்"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "வெளிப்புற இணைப்புகள்"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "வழங்கப்பட்டது"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "உறுப்பினர்"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "கட்டுப்படுத்தப்பட்டது"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "மேல் பணியகம்"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "மேல் தாவல்"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "தெரியாதது"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1028,25 +1054,22 @@ msgid "All Graphs & Templates"
 msgstr "அனைத்து வரைபடங்கள் & வார்ப்புருக்களும்"
 
 #: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_reports.php
 msgid "Cancel"
 msgstr "ரத்துசெய்"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Clear"
 msgstr "அழி"
 
-#: graph_view.php lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php lib/html_tree.php
 msgid "Clear Filters"
 msgstr "வடிகட்டிகளை அழி"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_reports.php
 msgid "Default"
 msgstr "இயல்புநிலை"
 
@@ -1057,7 +1080,7 @@ msgstr "சாதனம்"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Go"
 msgstr "செல்"
 
@@ -1074,8 +1097,7 @@ msgid "Graph Preview Filters"
 msgstr "வரைபட முன்னோட்ட வடிகட்டிகள்"
 
 #: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html_graph.php lib/html_tree.php
 msgid "Graphs"
 msgstr "வரைபடங்கள்"
 
@@ -1097,8 +1119,7 @@ msgstr "அறிக்கை பெயர்"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php
 msgid "Search"
 msgstr "தேடு"
 
@@ -1106,9 +1127,7 @@ msgstr "தேடு"
 msgid "Select the Report to add the selected Graphs to."
 msgstr "தேர்ந்தெடுக்கப்பட்ட வரைபடங்களைச் சேர்க்க வேண்டிய அறிக்கையைத் தேர்ந்தெடுக்கவும்."
 
-#: graph_view.php lib/html_graph.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php
 msgid "Set/Refresh Filters"
 msgstr "வடிப்பான்களை அமை/புதுப்பி"
 
@@ -1122,7 +1141,6 @@ msgstr "மூல வகை"
 
 #: graph_view.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "வார்ப்புரு"
 
@@ -1563,7 +1581,7 @@ msgstr "ஒத்த அனைத்து தரவு மூலங்களு
 msgid "All User Settings have been returned to their default values."
 msgstr "அனைத்து பயனர் அமைப்புகளும் அவற்றின் இயல்புநிலை மதிப்புகளுக்குத் திரும்பப் பெறப்பட்டுள்ளன."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "அனுமதி"
 
@@ -1712,11 +1730,6 @@ msgstr "நிறங்கள்"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "கட்டமைப்பு"
-
-#: include/global_arrays.php lib/functions.php lib/html.php lib/user_admin.php
-#: lib/user_group_admin.php
-msgid "Console"
-msgstr "கன்சோல்"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -1919,8 +1932,7 @@ msgstr "தரவு மூலம் இல்லை."
 msgid "Data Source, Graph"
 msgstr "தரவு மூலம், வரைபடம்"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Sources"
 msgstr "தரவு மூலங்கள்"
 
@@ -1974,8 +1986,7 @@ msgid "December"
 msgstr "டிசம்பர்"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
 msgid "Delete"
 msgstr "நீக்கு"
 
@@ -2003,18 +2014,17 @@ msgstr "சாதன வார்ப்புரு புதுப்பிக�
 msgid "Device Templates"
 msgstr "சாதன வார்ப்புருக்கள்"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "சாதனங்கள்"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Disable"
 msgstr "முடக்கு"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
-#: lib/html_utility.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_utility.php
 msgid "Disabled"
 msgstr "முடக்கப்பட்டது"
 
@@ -2042,14 +2052,12 @@ msgstr "டச்சு"
 msgid "East"
 msgstr "கிழக்கு"
 
-#: include/global_arrays.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Enable"
 msgstr "இயக்கு"
 
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Enabled"
 msgstr "இயக்கப்பட்டது"
 
@@ -2125,10 +2133,6 @@ msgstr "வார்ப்புருக்களை ஏற்றுமதி �
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "வெளிப்புற இணைப்பு"
-
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
-msgid "External Links"
-msgstr "வெளிப்புற இணைப்புகள்"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -2240,8 +2244,7 @@ msgstr "வரைபட வார்ப்புருவில் நீக்�
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "ஏற்றுமதியின் போது வரைபட வார்ப்புரு கிடைக்கவில்லை. அடையாளம் காண தரவுத்தளப் பழுதுபார்ப்பு ஸ்கிரிப்ட்டை இயக்கவும்."
 
-#: include/global_arrays.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/html_tree.php
 msgid "Graph Templates"
 msgstr "வரைபட வார்ப்புருக்கள்"
 
@@ -2669,7 +2672,6 @@ msgid "Networks"
 msgstr "பிணையங்கள்"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: lib/user_admin.php
 msgid "Never"
 msgstr "ஒருபோதும் இல்லை"
 
@@ -3147,8 +3149,7 @@ msgstr "தொலைத்தொடர்பு தொடர்பானவை"
 msgid "Template Editor"
 msgstr "வார்ப்புரு திருத்தி"
 
-#: include/global_arrays.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "வார்ப்புருக்கள்"
 
@@ -3233,7 +3234,7 @@ msgstr "மரம் விதி உருப்படிகள்"
 msgid "Tree Rules"
 msgstr "மர விதிகள்"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "மரங்கள்"
 
@@ -3370,7 +3371,7 @@ msgstr "பயனர்பெயர் ஏற்கனவே பயன்பா�
 msgid "Username change not permitted for designated template or guest user."
 msgstr "நியமிக்கப்பட்ட வார்ப்புரு அல்லது விருந்தினர் பயனருக்குப் பயனர்பெயர் மாற்றம் அனுமதிக்கப்படவில்லை."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "பயனர்கள்"
 
@@ -4011,7 +4012,6 @@ msgid "Default Timespan"
 msgstr "இயல்புநிலை கால அளவு"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Description"
 msgstr "விளக்கம்"
 
@@ -4019,7 +4019,7 @@ msgstr "விளக்கம்"
 msgid "Determines if the user account is locked."
 msgstr "பயனர் கணக்கு பூட்டப்பட்டுள்ளதா என்பதைத் தீர்மானிக்கிறது."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "பயனர் உள்நுழைய முடியுமா என்பதைத் தீர்மானிக்கிறது."
 
@@ -4145,8 +4145,7 @@ msgstr "இந்த உருப்படிக்குப் பிறகு 
 msgid "Friendly Name"
 msgstr "நட்புப் பெயர்"
 
-#: include/global_form.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php include/global_settings.php
 msgid "Full Name"
 msgstr "முழுப் பெயர்"
 
@@ -4226,8 +4225,7 @@ msgstr "உயரம் (--height)"
 msgid "Hex Value"
 msgstr "Hex மதிப்பு"
 
-#: include/global_form.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "புரவலன் பெயர்"
 
@@ -4372,7 +4370,7 @@ msgstr "மடக்கை அளவீடு (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "விதிகளை இணைக்கத் தர்க்கரீதியான செயல்பாடு."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "உள்நுழைவு விருப்பங்கள்"
 
@@ -4408,7 +4406,7 @@ msgstr "பல நிகழ்வுகள்"
 msgid "Must Change Password at Next Login"
 msgstr "அடுத்த உள்நுழைவில் கடவுச்சொல்லை மாற்ற வேண்டும்"
 
-#: include/global_form.php lib/installer.php lib/user_admin.php lib/vdef.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "பெயர்"
 
@@ -5037,7 +5035,7 @@ msgstr "முன்னோட்டக் காட்சிக்குப் �
 msgid "User Has Rights to Tree View"
 msgstr "மரக் காட்சிக்குப் பயனருக்கு உரிமைகள் உள்ளன"
 
-#: include/global_form.php lib/user_admin.php
+#: include/global_form.php
 msgid "User Name"
 msgstr "பயனர் பெயர்"
 
@@ -6503,7 +6501,7 @@ msgid "New Window"
 msgstr "புதிய சாளரம்"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/user_admin.php lib/user_group_admin.php
+#: lib/automation_rule_preview.php
 msgid "No"
 msgstr "இல்லை"
 
@@ -7949,8 +7947,7 @@ msgid "Word Wrap"
 msgstr "சொல் மடிப்பு"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/automation_rule_preview.php lib/installer.php
 msgid "Yes"
 msgstr "ஆம்"
 
@@ -8099,7 +8096,7 @@ msgstr "வரைபடப் பொருத்த விதி"
 msgid "Graph Template Name"
 msgstr "வரைபட வார்ப்புருப் பெயர்"
 
-#: lib/api_automation.php lib/user_admin.php lib/user_group_admin.php
+#: lib/api_automation.php
 msgid "ID"
 msgstr "ID"
 
@@ -8208,7 +8205,6 @@ msgid "Search Pattern"
 msgstr "தேடல் முறைமை"
 
 #: lib/api_automation.php lib/html_reports.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Status"
 msgstr "நிலை"
 
@@ -8219,13 +8215,6 @@ msgstr "இந்த விதியுடன் பொருந்தும் 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "வகை"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
-#: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
-#: lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "தெரியாதது"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -8478,8 +8467,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "பதிவுக்கோப்பைத் துடைக்க 'Continue' என்பதைக் கிளிக் செய்யவும்.<br><br><br>குறிப்பு: பதிவு செய்தல் Kadupul மற்றும் Syslog இரண்டிற்கும் அமைக்கப்பட்டிருந்தால், பதிவுத் தகவல் Syslog இல் இருக்கும்."
 
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 msgid "Continue"
 msgstr "தொடர்"
 
@@ -9079,7 +9067,7 @@ msgstr "புறக்கணிக்கப்பட்டது"
 msgid "Checking Configuration...<br>"
 msgstr "கட்டமைப்பைச் சரிபார்க்கிறது...<br>"
 
-#: lib/functions.php lib/user_admin.php lib/user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "நகலெடு"
 
@@ -9165,7 +9153,6 @@ msgid "Method: SMTP"
 msgstr "முறை: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: lib/user_admin.php
 msgid "N/A"
 msgstr "பொருந்தாது"
 
@@ -9708,7 +9695,7 @@ msgstr "பிழையைப் புகாரளி"
 msgid "Save graph"
 msgstr "வரைபடத்தைச் சேமி"
 
-#: lib/html.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html.php
 msgid "Select All"
 msgstr "அனைத்தையும் தேர்ந்தெடு"
 
@@ -9720,7 +9707,7 @@ msgstr "அனைத்து வரிசைகளையும் தேர்�
 msgid "Shortcuts"
 msgstr "குறுக்குவழிகள்"
 
-#: lib/html.php lib/user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "அனைத்தையும் காட்டு"
 
@@ -10460,12 +10447,12 @@ msgstr "பயனர் நிலை"
 msgid "Using CSS"
 msgstr "CSS பயன்படுத்துதல்"
 
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 #, php-format
 msgid "[edit: %s]"
 msgstr "[திருத்து: %s]"
 
-#: lib/html_reports.php lib/import.php lib/user_admin.php
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[புதியது]"
 
@@ -12666,616 +12653,9 @@ msgstr "தவறான தரவு காரணமாக %s க்கான �
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "குறிப்பு: தரவு மூலச் சரிபார்ப்புத் தோல்வி காரணமாகத் தரவு வினவல் %s மற்றும் குறியீடு %s க்கான வரைபடம் சேர்க்கப்படவில்லை"
 
-#: lib/user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 மாதத்திற்கு முன்"
-
-#: lib/user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 வாரத்திற்கு முன்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>குறிப்பு:</b> கணினி வரைபடக் கொள்கை 'சாதனம்' ஆகும்; அதாவது வரைபடத்திற்கான அணுகலைப் பெற பயனருக்கு வரைபடம் அல்லது சாதனத்திற்கான அணுகல் இருக்க வேண்டும்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>குறிப்பு:</b> கணினி வரைபடக் கொள்கை 'வரைபட வார்ப்புரு' ஆகும்; அதாவது வரைபடத்திற்கான அணுகலைப் பெற பயனருக்கு வரைபடம் அல்லது வரைபட வார்ப்புருவிற்கான அணுகல் இருக்க வேண்டும்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>குறிப்பு:</b> கணினி வரைபடக் கொள்கை 'அனுமதிக்கும்' (Permissive) ஆகும்; அதாவது வரைபடத்திற்கான அணுகலைப் பெற பயனருக்கு வரைபடம், சாதனம் அல்லது வரைபட வார்ப்புரு ஆகியவற்றில் குறைந்தபட்சம் ஒன்றிற்கான அணுகல் இருக்க வேண்டும்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>குறிப்பு:</b> கணினி வரைபடக் கொள்கை 'கட்டுப்படுத்தும்' (Restrictive) ஆகும்; அதாவது வரைபடத்திற்கான அணுகலைப் பெற பயனருக்கு வரைபடம் அல்லது சாதனம் மற்றும் வரைபட வார்ப்புரு ஆகிய இரண்டிற்குமான அணுகல் இருக்க வேண்டும்"
-
-#: lib/user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 மாதத்திற்கு முன்"
-
-#: lib/user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 மாதங்களுக்கு முன்"
-
-#: lib/user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 மாதங்களுக்கு முன்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "ALLOW"
-msgstr "அனுமதி"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Granted"
-msgstr "அணுகல் வழங்கப்பட்டது"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Restricted"
-msgstr "அணுகல் கட்டுப்படுத்தப்பட்டது"
-
-#: lib/user_admin.php
-msgid "Assign Membership"
-msgstr "உறுப்பினர் நிலையை ஒதுக்கு"
-
-#: lib/user_admin.php
-msgid "Basic"
-msgstr "அடிப்படை"
-
-#: lib/user_admin.php
-msgid "Batch Copy"
-msgstr "தொகுப்பு நகல்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Bottom Console"
-msgstr "கீழ் பணியகம்"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "தேர்ந்தெடுக்கப்பட்ட பயனரைக் கீழே உள்ள புதிய பயனருக்கு நகலெடுக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "தேர்ந்தெடுக்கப்பட்ட பயனர்(கள்) ஐ நீக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "தேர்ந்தெடுக்கப்பட்ட பயனர்(கள்) ஐ முடக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "தேர்ந்தெடுக்கப்பட்ட பயனர்(கள்) ஐ இயக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "தேர்ந்தெடுக்கப்பட்ட வார்ப்புரு பயனர் அமைப்புகள் மற்றும் அனுமதிகளுடன் பயனர்(கள்) அமைப்புகளை மேலெழுத 'Continue' என்பதைக் கிளிக் செய்யவும். அசல் பயனர்களின் முழுப் பெயர், கடவுச்சொல், பகுதி (Realm) மற்றும் இயக்க நிலை ஆகியவை தக்கவைக்கப்படும், மற்ற அனைத்துப் புலங்களும் வார்ப்புரு பயனரிடமிருந்து மேலெழுதப்படும்."
-
-#: lib/user_admin.php
-msgid "Copy User"
-msgstr "பயனரை நகலெடு"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "DENY"
-msgstr "மறு"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Device Policy"
-msgstr "இயல்புநிலை சாதனக் கொள்கை"
-
-#: lib/user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "இந்தப் பயனருக்கான இயல்புநிலை சாதனக் கொள்கை"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "இயல்புநிலை வரைபடக் கொள்கை"
-
-#: lib/user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "இந்தப் பயனருக்கான இயல்புநிலை வரைபடக் கொள்கை"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "இயல்புநிலை வரைபட வார்ப்புருக் கொள்கை"
-
-#: lib/user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "இந்தப் பயனருக்கான இயல்புநிலை வரைபட வார்ப்புருக் கொள்கை"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "இயல்புநிலை மரக் கொள்கை"
-
-#: lib/user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "இந்தப் பயனருக்கான இயல்புநிலை மரக் கொள்கை"
-
-#: lib/user_admin.php
-msgid "Delete User(s)"
-msgstr "பயனர்(கள்) ஐ நீக்கு"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Deny"
-msgstr "மறு"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Perms"
-msgstr "சாதன அனுமதிகள்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Policy"
-msgstr "சாதனக் கொள்கை"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "சாதனங்களின் அனுமதி %s"
-
-#: lib/user_admin.php
-msgid "Disable User(s)"
-msgstr "பயனர்(கள்) ஐ முடக்கு"
-
-#: lib/user_admin.php
-msgid "Domain"
-msgstr "டொமைன்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Effective Policy"
-msgstr "செயல்முறைக் கொள்கை"
-
-#: lib/user_admin.php
-msgid "Enable User(s)"
-msgstr "பயனர்(கள்) ஐ இயக்கு"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "External Link Permissions"
-msgstr "வெளிப்புற இணைப்பு அனுமதிகள்"
-
-#: lib/user_admin.php
-msgid "Full Name:"
-msgstr "முழுப் பெயர்:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Grant Access"
-msgstr "அணுகலை வழங்கு"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "வரைபட அனுமதிகள் %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Perms"
-msgstr "வரைபட அனுமதிகள்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Policy"
-msgstr "வரைபடக் கொள்கை"
-
-#: lib/user_admin.php
-msgid "Group"
-msgstr "குழு"
-
-#: lib/user_admin.php
-msgid "Group Membership"
-msgstr "குழு உறுப்பினர் நிலை"
-
-#: lib/user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "குழு உறுப்பினர் நிலை %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Groups"
-msgstr "குழுக்கள்"
-
-#: lib/user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: lib/user_admin.php
-msgid "Last Login"
-msgstr "கடைசி உள்நுழைவு"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "மரபு அனுமதிகள்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "பொருந்தும் சாதனங்கள் எதுவும் கிடைக்கவில்லை"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "பொருந்தும் வரைபட வார்ப்புருக்கள் எதுவும் கிடைக்கவில்லை"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "பொருந்தும் வரைபடங்கள் எதுவும் கிடைக்கவில்லை"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "பொருந்தும் மரங்கள் எவையும் காணப்படவில்லை"
-
-#: lib/user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "பொருந்தும் பயனர் குழுக்கள் எவையும் காணப்படவில்லை"
-
-#: lib/user_admin.php
-msgid "No Users Found"
-msgstr "பயனர்கள் எவரும் காணப்படவில்லை"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Non Member"
-msgstr "உறுப்பினர் அல்லாதவர்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "விதிவிலக்குகளை மட்டும் காட்டு"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Permissions"
-msgstr "அனுமதிகள்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "செருகுநிரல் அனுமதிகள்"
-
-#: lib/user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "கொள்கைகள் (வரைபடம்/சாதனம்/வார்ப்புரு)"
-
-#: lib/user_admin.php
-msgid "Realm:"
-msgstr "பகுதி:"
-
-#: lib/user_admin.php
-msgid "Remove Membership"
-msgstr "உறுப்பினர் நிலையை அகற்று"
-
-#: lib/user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "பயனர்(கள்) அமைப்புகளை மீட்டமை"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Revoke Access"
-msgstr "அணுகலைத் திரும்பப் பெறு"
-
-#: lib/user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "இந்தக் கணக்கை உள்ளூர் பகுதிக்கு நகர்த்தப் புதிய கடவுச்சொல்லை அமைக்கவும்."
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Name"
-msgstr "வார்ப்புருப் பெயர்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "வார்ப்புரு அனுமதி %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Perms"
-msgstr "வார்ப்புரு அனுமதிகள்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Policy"
-msgstr "வார்ப்புருக் கொள்கை"
-
-#: lib/user_admin.php
-msgid "Template User:"
-msgstr "வார்ப்புருப் பயனர்:"
-
-#: lib/user_admin.php
-msgid "Template Username:"
-msgstr "வார்ப்புருப் பயனர்பெயர்:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Console"
-msgstr "மேல் பணியகம்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Tab"
-msgstr "மேல் தாவல்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Total Graphs"
-msgstr "மொத்த வரைபடங்கள்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Name"
-msgstr "மரம் பெயர்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "மரம் அனுமதி %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Perms"
-msgstr "மரம் அனுமதிகள்"
-
-#: lib/user_admin.php
-msgid "Unavailable"
-msgstr "கிடைக்கவில்லை"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Update"
-msgstr "புதுப்பி"
-
-#: lib/user_admin.php
-msgid "User ID"
-msgstr "பயனர் ID"
-
-#: lib/user_admin.php
-msgid "User Management"
-msgstr "பயனர் மேலாண்மை"
-
-#: lib/user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "பயனர் மேலாண்மை %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Permissions"
-msgstr "பயனர் அனுமதிகள்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Settings"
-msgstr "பயனர் அமைப்புகள்"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "பயனர் அமைப்புகள் %s"
-
-#: lib/user_admin.php
-msgid "User not found."
-msgstr "பயனர் காணப்படவில்லை."
-
-#: lib/user_admin.php
-msgid "User(s) to update:"
-msgstr "புதுப்பிக்க வேண்டிய பயனர்(கள்):"
-
-#: lib/user_admin.php
-msgid "Username:"
-msgstr "பயனர்பெயர்:"
-
-#: lib/user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "தற்போதைய உள்நுழைவுக் கணக்கை நீக்க உங்களுக்கு அனுமதி இல்லை"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "தற்போதைய உள்நுழைவுக் கணக்கை முடக்க உங்களுக்கு அனுமதி இல்லை"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "முதன்மை நிர்வாகி கணக்கை முடக்க உங்களுக்கு அனுமதி இல்லை"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "தற்போதைய உள்நுழைவுக் கணக்கை மேலெழுத உங்களுக்கு அனுமதி இல்லை"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "முதன்மை நிர்வாகி கணக்கை மேலெழுத உங்களுக்கு அனுமதி இல்லை"
-
-#: lib/user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "இடைவெளிகள் அல்லது சிறப்பு எழுத்துக்களை உள்ளடக்கக்கூடிய இந்தக் குழுவிற்கான மேலும் விளக்கமான பெயர்."
-
-#: lib/user_group_admin.php
-msgid "Add to Group"
-msgstr "குழுவில் சேர்"
-
-#: lib/user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "தனிப்பயன் பயனர் அமைப்புகளை வைத்திருக்க இந்தக் குழுவின் பயனர்களை அனுமதி"
-
-#: lib/user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "அழி"
-
-#: lib/user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "அழி"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "பின்வரும் பயனர் குழுவைப் புதிய பயனர் குழுவிற்கு நகலெடுக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-msgstr[1] "பின்வரும் பயனர் குழுக்களைப் புதிய பயனர் குழுக்களுக்கு நகலெடுக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "பின்வரும் பயனர் குழுவை நீக்க 'Continue' என்பதைக் கிளிக் செய்யவும்"
-msgstr[1] "பின்வரும் பயனர் குழுக்களை நீக்க 'Continue' என்பதைக் கிளிக் செய்யவும்"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "பின்வரும் பயனர் குழுவை முடக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-msgstr[1] "பின்வரும் பயனர் குழுக்களை முடக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "பின்வரும் பயனர் குழுவை இயக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-msgstr[1] "பின்வரும் பயனர் குழுக்களை இயக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: lib/user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "பயனர் குழுவை நகலெடு"
-msgstr[1] "பயனர் குழுக்களை நகலெடு"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "இந்தப் பயனர் குழுவிற்கான இயல்புநிலை வரைபடக் கொள்கை"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "இந்தப் பயனர் குழுவிற்கான இயல்புநிலை வரைபட வார்ப்புருக் கொள்கை"
-
-#: lib/user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "இந்தப் பயனர் குழுவிற்கான இயல்புநிலை மரக் கொள்கை"
-
-#: lib/user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "பயனர்களின் அமைப்பிற்கு ஒத்திவை"
-
-#: lib/user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "பயனர் குழுவை நீக்கு"
-msgstr[1] "பயனர் குழுக்களை நீக்கு"
-
-#: lib/user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "பயனர் குழுவை முடக்கு"
-msgstr[1] "பயனர் குழுக்களை முடக்கு"
-
-#: lib/user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "பயனர் குழுவை இயக்கு"
-msgstr[1] "பயனர் குழுக்களை இயக்கு"
-
-#: lib/user_group_admin.php
-msgid "General Group Options"
-msgstr "பொதுக் குழு விருப்பங்கள்"
-
-#: lib/user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "செல்"
-
-#: lib/user_group_admin.php
-msgid "Graph List Rights"
-msgstr "வரைபடப் பட்டியல் உரிமைகள்"
-
-#: lib/user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "வரைபட முன்னோட்ட உரிமைகள்"
-
-#: lib/user_group_admin.php
-msgid "Group Description"
-msgstr "குழு விளக்கம்"
-
-#: lib/user_group_admin.php
-msgid "Group Member"
-msgstr "குழு உறுப்பினர்"
-
-#: lib/user_group_admin.php
-msgid "Group Name"
-msgstr "குழுப் பெயர்"
-
-#: lib/user_group_admin.php
-msgid "Group Prefix:"
-msgstr "குழு முன்னொட்டு:"
-
-#: lib/user_group_admin.php
-msgid "Login Name"
-msgstr "உள்நுழைவுப் பெயர்"
-
-#: lib/user_group_admin.php
-msgid "Members"
-msgstr "உறுப்பினர்கள்"
-
-#: lib/user_group_admin.php
-msgid "Membership"
-msgstr "உறுப்பினர் நிலை"
-
-#: lib/user_group_admin.php
-msgid "New Group"
-msgstr "புதிய குழு"
-
-#: lib/user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "பொருந்தும் குழு உறுப்பினர்கள் எவரும் காணப்படவில்லை"
-
-#: lib/user_group_admin.php
-msgid "No User Groups Found"
-msgstr "பயனர் குழுக்கள் எவையும் காணப்படவில்லை"
-
-#: lib/user_group_admin.php
-msgid "Remove from Group"
-msgstr "குழுவிலிருந்து அகற்று"
-
-#: lib/user_group_admin.php
-msgid "Restrict Access"
-msgstr "அணுகலைக் கட்டுப்படுத்து"
-
-#: lib/user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "பயனர் கணக்கு சார்ந்த விருப்பங்களை இங்கே அமைக்கவும்."
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "இந்தக் குழுவின் பயனர்களுக்கு வரைபடப் பட்டியலுக்கான அணுகல் இருக்க வேண்டுமா?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "இந்தக் குழுவின் பயனர்களுக்கு வரைபட முன்னோட்டத்திற்கான அணுகல் இருக்க வேண்டுமா?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "இந்தக் குழுவின் பயனர்களுக்கு மரத்திற்கான அணுகல் இருக்க வேண்டுமா?"
-
-#: lib/user_group_admin.php
-msgid "Show Members"
-msgstr "உறுப்பினர்களைக் காட்டு"
-
-#: lib/user_group_admin.php
-msgid "Show the Console"
-msgstr "பணியகத்தைக் காட்டு"
-
-#: lib/user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "பயனர் தங்கள் உலாவியைச் சுட்டிக்காட்டிய பக்கத்தைக் காட்டு"
-
-#: lib/user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "இயல்புநிலை வரைபடத் திரையைக் காட்டு"
-
-#: lib/user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "குழு முன்னொட்டில் எழுத்துகள், எண்கள், இடைவெளிகள் மற்றும் . _ \\ @ - ஆகிய எழுத்துகள் மட்டுமே இருக்கலாம்"
-
 #: lib/user_group_admin.php
 msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
 msgstr "நகலெடுக்கப்பட்ட குழுப் பெயர் எண் பின்னொட்டு உட்பட 20 எழுத்துகளுக்கு மிகாமல் இருக்க வேண்டும்."
-
-#: lib/user_group_admin.php
-msgid "The name of this Group."
-msgstr "இந்தக் குழுவின் பெயர்."
-
-#: lib/user_group_admin.php
-msgid "Tree Rights"
-msgstr "மரம் உரிமைகள்"
-
-#: lib/user_group_admin.php
-msgid "User Group Management"
-msgstr "பயனர் குழு மேலாண்மை"
-
-#: lib/user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "பயனர் குழு மேலாண்மை [திருத்து: %s]"
-
-#: lib/user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "பயனர் குழு மேலாண்மை [புதியது]"
-
-#: lib/user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "இந்தப் பயனர் குழுவிலிருந்து ஒரு பயனர் உள்நுழையும்போது என்ன செய்ய வேண்டும்."
 
 #: lib/utility.php
 #, php-format

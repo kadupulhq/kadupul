@@ -34,6 +34,7 @@ final class UserAdminRoutesTest extends TestCase
     private bool $directRealm1 = true;
     private bool $groupOnlyRealm1 = false;
     private bool $conflict = false;
+    private int $storedRealm = 0;
     private ?string $preferredLocale = null;
     /** @var list<array{int, int, array<string, mixed>, ?string}> */
     private array $savedGeneral = [];
@@ -97,7 +98,7 @@ final class UserAdminRoutesTest extends TestCase
                 'username' => $id === 0 ? '' : 'operator_<bob>',
                 'full_name' => $id === 0 ? '' : 'Bob <Ops>',
                 'email_address' => 'bob@example.test',
-                'realm' => 0,
+                'realm' => $this->storedRealm,
                 'enabled' => true,
                 'locked' => false,
                 'has_password' => $id > 0,
@@ -158,11 +159,13 @@ final class UserAdminRoutesTest extends TestCase
             'realms' => [0 => 'Local', 3 => 'LDAP'],
             'template_users' => [4 => 'guest_template'],
         ]);
-        $gateway->method('apply')->willReturnCallback(function (int $actorId, string $op, array $revs, array $opts): void {
+        $gateway->method('apply')->willReturnCallback(function (int $actorId, string $op, array $revs, array $opts): array {
             if ($op === 'delete' && isset($revs[1])) {
                 throw new UserAdminRejected('You are not allowed to delete the current login account.');
             }
             $this->applied[] = [$actorId, $op, $revs, $opts];
+
+            return $op === 'disable' ? [['id' => 7, 'name' => 'operator_<bob>', 'message' => 'You are not allowed to disable the current login account.']] : [];
         });
         $container->set(UserAdminGateway::class, $gateway);
 
@@ -249,6 +252,17 @@ final class UserAdminRoutesTest extends TestCase
         self::assertSame(303, $saved->getStatusCode());
         self::assertSame('/administration/users/7/edit?tab=general&saved=1', $saved->headers->get('Location'));
 
+        // A save without the realm field keeps the stored realm.
+        $this->storedRealm = 3;
+        self::assertSame(303, $this->request('POST', '/administration/users/7/edit', [
+            '_token' => $token,
+            'revision' => self::REVISION,
+            'username' => 'operator_bob',
+            'login_opts' => '1',
+        ])->getStatusCode());
+        self::assertSame([0, 3], array_column(array_column($this->savedGeneral, 2), 'realm'));
+        $this->storedRealm = 0;
+
         // Stale revision returns 409.
         $this->conflict = true;
         $stale = $this->request('POST', '/administration/users/7/edit', [
@@ -333,14 +347,27 @@ final class UserAdminRoutesTest extends TestCase
         self::assertSame(303, $copied->getStatusCode());
         self::assertSame('/administration/users', $copied->headers->get('Location'));
 
+        // Accounts that the action skipped are named, with the reason, instead of returning to the list.
+        $partial = $this->request('POST', '/administration/users/actions/disable', [
+            '_token' => $actionToken,
+            'ids' => ['7', '8'],
+            'revisions' => ['7' => self::REVISION, '8' => self::REVISION],
+        ]);
+        self::assertSame(200, $partial->getStatusCode());
+        $html = (string) $partial->getContent();
+        self::assertStringContainsString('operator_&lt;bob&gt; (#7): You are not allowed to disable the current login account.', $html);
+        self::assertStringNotContainsString('name="revisions[', $html);
+        self::assertSame(['copy', 'disable'], array_column($this->applied, 1));
+
         // Legacy URL forwarding & refusals.
         self::assertSame('/administration/users', $this->request('GET', '/administration/users/legacy')->headers->get('Location'));
         self::assertSame('/administration/users?rows=50&page=2&sort_column=name&sort_direction=DESC', $this->request('GET', '/administration/users/legacy?page=2&rows=50&sort_column=username&sort_direction=DESC')->headers->get('Location'));
+        self::assertSame('/administration/users?filter=bob&group=5&login=6&realm=3', $this->request('GET', '/administration/users/legacy?filter=bob&group=5&realm=3&login=6&header=false')->headers->get('Location'));
         self::assertSame('/administration/users/new', $this->request('GET', '/administration/users/legacy?action=user_edit')->headers->get('Location'));
         self::assertSame('/administration/users/7/edit?tab=realms', $this->request('GET', '/administration/users/legacy?action=user_edit&id=7&tab=realms')->headers->get('Location'));
         self::assertSame(405, $this->request('GET', '/administration/users/legacy?update_policy=1&id=7')->getStatusCode());
         self::assertSame(405, $this->request('GET', '/administration/users/legacy?action=perm_remove')->getStatusCode());
-        self::assertSame(409, $this->request('POST', '/administration/users/legacy', ['action' => 'save'])->getStatusCode());
+        self::assertSame(409, $this->request('POST', '/administration/users/legacy', ['action' => 'save', 'save_component_user' => '1'])->getStatusCode());
 
         $this->preferredLocale = 'fr-FR';
         $fr = $this->request('GET', '/administration/users/new', [], ['Cacti' => 'test-session-cookie-value-123456']);

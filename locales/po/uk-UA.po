@@ -85,11 +85,11 @@ msgstr "Повинен містити великі та малі літери"
 msgid "New password"
 msgstr "Новий пароль"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "Пароль надто короткий"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "Перевірки паролю пройдено"
 
@@ -97,11 +97,11 @@ msgstr "Перевірки паролю пройдено"
 msgid "Password requirements include:"
 msgstr "Вимоги до паролю включають:"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "Паролі збігаються"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "Паролі не збігаються"
 
@@ -138,7 +138,7 @@ msgstr "Ім'я користувача"
 msgid "Version %s | %s"
 msgstr "Версія %s | %s"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "Ви не можете використовувати попередньо введений пароль!"
 
@@ -189,7 +189,7 @@ msgstr "Залишатися в системі"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php lib/user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Локально"
 
@@ -205,7 +205,7 @@ msgstr "Вхід в Kadupul"
 msgid "Password"
 msgstr "Пароль"
 
-#: auth_login.php lib/user_admin.php lib/user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Область"
 
@@ -226,24 +226,12 @@ msgid "You do not have access to any area of Kadupul.  Contact your administrato
 msgstr "Ви не маєте доступу до жодної частини Kadupul. Зверніться до вашого адміністратора."
 
 #: bin/legacy-account-profile.php include/global_settings.php lib/html.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "General"
 msgstr "Загальне"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "Перегляд Списку"
-
-#: bin/legacy-account-profile.php bin/legacy-data-source-editor.php
-#: bin/legacy-data-template-editor.php bin/legacy-graph-create.php
-#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Немає"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
@@ -305,6 +293,15 @@ msgstr "Зовнішній"
 msgid "Leave dependent Graphs untouched."
 msgstr ""
 
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-identity.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Немає"
+
 #: bin/legacy-data-source-editor.php include/global_form.php
 #: lib/html_utility.php
 msgid "Not Selected"
@@ -315,7 +312,7 @@ msgid "Added manually through device automation interface."
 msgstr "Додано вручну через інтерфейс автоматизації пристроїв."
 
 #: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 msgid "All"
 msgstr "Усі"
 
@@ -327,8 +324,7 @@ msgstr "І'мя Джерела Даних"
 msgid "Graph Template Based"
 msgstr "На основі Шаблонів Графіків"
 
-#: bin/legacy-graph-create.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: bin/legacy-graph-create.php lib/api_automation.php
 msgid "Graph Title"
 msgstr "Заголовок Графіку"
 
@@ -363,7 +359,6 @@ msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Будь-який"
 
@@ -410,26 +405,6 @@ msgstr "Без Шаблонів"
 #: bin/legacy-graph-editor.php
 msgid "[Root]"
 msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Granted"
-msgstr "Надано"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/user_admin.php
-msgid "Member"
-msgstr "Учасник"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Non-Member"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Other Realms"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Restricted"
-msgstr "Обмежений"
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -590,6 +565,57 @@ msgstr "Під час роботи з кількома збирачами дан
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Коли ви видаляєте джерела даних із Kadupul, відповідні RRD-файли не видаляються автоматично. Використовуйте цю утиліту для зручного видалення цих старих файлів."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "Консоль знизу"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "Консоль"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Дозволи на зовнішні посилання"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Зовнішні Посилання"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "Надано"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Учасник"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Обмежений"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "Головна консоль"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "Верхня вкладка"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Невідомо"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1033,25 +1059,22 @@ msgid "All Graphs & Templates"
 msgstr "Всі Графіки та Шаблони"
 
 #: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_reports.php
 msgid "Cancel"
 msgstr "Відміна"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Clear"
 msgstr "Очистити"
 
-#: graph_view.php lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php lib/html_tree.php
 msgid "Clear Filters"
 msgstr "Очистити Фільтри"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_reports.php
 msgid "Default"
 msgstr "Типово"
 
@@ -1062,7 +1085,7 @@ msgstr "Пристрій"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Go"
 msgstr "Вперед"
 
@@ -1079,8 +1102,7 @@ msgid "Graph Preview Filters"
 msgstr "Фільтри Попереднього Перегляду Графіків"
 
 #: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html_graph.php lib/html_tree.php
 msgid "Graphs"
 msgstr "Графіки"
 
@@ -1102,8 +1124,7 @@ msgstr "Ім'я Звіту"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php
 msgid "Search"
 msgstr "Пошук"
 
@@ -1111,9 +1132,7 @@ msgstr "Пошук"
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Виберіть Звіт до якого додати обрані Графіки."
 
-#: graph_view.php lib/html_graph.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php
 msgid "Set/Refresh Filters"
 msgstr "Встановити/Оновити Фільтри"
 
@@ -1127,7 +1146,6 @@ msgstr "Тип Джерела"
 
 #: graph_view.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Шаблон"
 
@@ -1568,7 +1586,7 @@ msgstr "Усі подібні джерела даних (включно з ду�
 msgid "All User Settings have been returned to their default values."
 msgstr "Усі налаштування користувача відновлено до типових значень."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Дозволити"
 
@@ -1717,11 +1735,6 @@ msgstr "Кольори"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Конфігурація"
-
-#: include/global_arrays.php lib/functions.php lib/html.php lib/user_admin.php
-#: lib/user_group_admin.php
-msgid "Console"
-msgstr "Консоль"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -1924,8 +1937,7 @@ msgstr "Джерело даних не існує."
 msgid "Data Source, Graph"
 msgstr "Джерело даних, графік"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Sources"
 msgstr "Джерела Даних"
 
@@ -1979,8 +1991,7 @@ msgid "December"
 msgstr "Грудень"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
 msgid "Delete"
 msgstr "Видалити"
 
@@ -2008,18 +2019,17 @@ msgstr "Шаблон пристрою оновлено. Не забудьте в
 msgid "Device Templates"
 msgstr "Шаблони пристроїв"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Пристрої"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Disable"
 msgstr "Вимкнути"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
-#: lib/html_utility.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_utility.php
 msgid "Disabled"
 msgstr "Вимкнен"
 
@@ -2047,14 +2057,12 @@ msgstr "Нідерландська"
 msgid "East"
 msgstr "Схід"
 
-#: include/global_arrays.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Enable"
 msgstr "Ввімкнути"
 
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Enabled"
 msgstr "Увімкнено"
 
@@ -2130,10 +2138,6 @@ msgstr "Шаблони Експорту"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "Зовнішнє посилання"
-
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
-msgid "External Links"
-msgstr "Зовнішні Посилання"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -2245,8 +2249,7 @@ msgstr "Шаблон графіка містить видалений префі
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "Шаблон графіка не знайдено під час експорту. Запустіть скрипт відновлення бази даних для діагностики."
 
-#: include/global_arrays.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/html_tree.php
 msgid "Graph Templates"
 msgstr "Шаблони Графіків"
 
@@ -2674,7 +2677,6 @@ msgid "Networks"
 msgstr "Мережі"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: lib/user_admin.php
 msgid "Never"
 msgstr "Ніколи"
 
@@ -3152,8 +3154,7 @@ msgstr "Пов'язано з телекомунікаціями"
 msgid "Template Editor"
 msgstr "Редактор шаблонів"
 
-#: include/global_arrays.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Шаблони"
 
@@ -3238,7 +3239,7 @@ msgstr "Елементи правил дерева"
 msgid "Tree Rules"
 msgstr "Правила Дерев"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Дерева"
 
@@ -3375,7 +3376,7 @@ msgstr "Таке ім'я користувача вже використовує�
 msgid "Username change not permitted for designated template or guest user."
 msgstr "Зміна імені користувача заборонена для призначеного шаблонного або гостьового користувача."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Користувачі"
 
@@ -4016,7 +4017,6 @@ msgid "Default Timespan"
 msgstr "Типовий діапазон часу"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Description"
 msgstr "Опис"
 
@@ -4024,7 +4024,7 @@ msgstr "Опис"
 msgid "Determines if the user account is locked."
 msgstr "Визначає, чи заблоковано обліковий запис користувача."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Визначає, чи може користувач виконувати вхід."
 
@@ -4150,8 +4150,7 @@ msgstr "Переносить легенду на наступний рядок �
 msgid "Friendly Name"
 msgstr "Дружнє Ім'я"
 
-#: include/global_form.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php include/global_settings.php
 msgid "Full Name"
 msgstr "Повне ім'я"
 
@@ -4231,8 +4230,7 @@ msgstr "Висота (--height)"
 msgid "Hex Value"
 msgstr "Шістнадцяткове значення"
 
-#: include/global_form.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Ім'я хоста"
 
@@ -4377,7 +4375,7 @@ msgstr "Логарифмічне масштабування (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "Логічна операція для об'єднання правил."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Параметри входу"
 
@@ -4413,7 +4411,7 @@ msgstr "Кілька екземплярів"
 msgid "Must Change Password at Next Login"
 msgstr "Необхідно змінити пароль під час наступного входу"
 
-#: include/global_form.php lib/installer.php lib/user_admin.php lib/vdef.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Ім'я"
 
@@ -5042,7 +5040,7 @@ msgstr "Користувач має права на попередній пер�
 msgid "User Has Rights to Tree View"
 msgstr "Користувач має права на перегляд дерева"
 
-#: include/global_form.php lib/user_admin.php
+#: include/global_form.php
 msgid "User Name"
 msgstr "Ім'я Користувача"
 
@@ -6508,7 +6506,7 @@ msgid "New Window"
 msgstr "Нове вікно"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/user_admin.php lib/user_group_admin.php
+#: lib/automation_rule_preview.php
 msgid "No"
 msgstr "Ні"
 
@@ -7954,8 +7952,7 @@ msgid "Word Wrap"
 msgstr "Перенос слів"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/automation_rule_preview.php lib/installer.php
 msgid "Yes"
 msgstr "Так"
 
@@ -8104,7 +8101,7 @@ msgstr "Правило відповідності графіків"
 msgid "Graph Template Name"
 msgstr "Ім'я Шаблону Графіків"
 
-#: lib/api_automation.php lib/user_admin.php lib/user_group_admin.php
+#: lib/api_automation.php
 msgid "ID"
 msgstr "ID"
 
@@ -8213,7 +8210,6 @@ msgid "Search Pattern"
 msgstr "Шаблон пошуку"
 
 #: lib/api_automation.php lib/html_reports.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Status"
 msgstr "Стан"
 
@@ -8224,13 +8220,6 @@ msgstr "Немає об'єктів, що відповідають цьому п�
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Тип"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
-#: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
-#: lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Невідомо"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -8483,8 +8472,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Натисніть 'Продовжити', щоб очистити файл журналу.<br><br><br>Примітка: якщо журналювання налаштовано і в Kadupul, і в Syslog, інформація журналу залишиться в Syslog."
 
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 msgid "Continue"
 msgstr "Продовжити"
 
@@ -9084,7 +9072,7 @@ msgstr "Пропущено"
 msgid "Checking Configuration...<br>"
 msgstr "Перевірка конфігурації...<br>"
 
-#: lib/functions.php lib/user_admin.php lib/user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Копіювати"
 
@@ -9170,7 +9158,6 @@ msgid "Method: SMTP"
 msgstr "Метод: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: lib/user_admin.php
 msgid "N/A"
 msgstr "Н/Д"
 
@@ -9713,7 +9700,7 @@ msgstr "Повідомити про помилку"
 msgid "Save graph"
 msgstr "Зберегти графік"
 
-#: lib/html.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html.php
 msgid "Select All"
 msgstr "Вибрати Все"
 
@@ -9725,7 +9712,7 @@ msgstr "Вибрати Всі Рядки"
 msgid "Shortcuts"
 msgstr "Швидкі посилання"
 
-#: lib/html.php lib/user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Показати всі"
 
@@ -10465,12 +10452,12 @@ msgstr "Рівень користувача"
 msgid "Using CSS"
 msgstr "Використання CSS"
 
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 #, php-format
 msgid "[edit: %s]"
 msgstr "[редагування: %s]"
 
-#: lib/html_reports.php lib/import.php lib/user_admin.php
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[новий]"
 
@@ -12671,624 +12658,9 @@ msgstr "Графік не створено для %s через некорект
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "ПРИМІТКА: Графік не додано для запиту даних %s та індексу %s через збій перевірки джерела даних"
 
-#: lib/user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 місяця тому"
-
-#: lib/user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 тижня тому"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Примітка:</b> Системна політика графіків — 'Пристрій' (Device), тобто користувач повинен мати доступ до графіка або пристрою, щоб отримати доступ до графіка"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Примітка:</b> Системна політика графіків — 'Шаблон графіка' (Graph Template), тобто користувач повинен мати доступ до графіка або шаблону графіка, щоб отримати доступ до графіка"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Примітка:</b> Системна політика графіків — 'Дозвільна' (Permissive), тобто користувач повинен мати доступ хоча б до одного з об'єктів: графіка, пристрою або шаблону графіка, щоб отримати доступ до графіка"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Примітка:</b> Системна політика графіків — 'Обмежувальна' (Restrictive), тобто користувач повинен мати доступ або до графіка, або до пристрою та шаблону графіка одночасно, щоб отримати доступ до графіка"
-
-#: lib/user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 місяця тому"
-
-#: lib/user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 місяців тому"
-
-#: lib/user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 місяців тому"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "ALLOW"
-msgstr "ДОЗВОЛИТИ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Granted"
-msgstr "Доступ надано"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Restricted"
-msgstr "Доступ обмежено"
-
-#: lib/user_admin.php
-msgid "Assign Membership"
-msgstr "Призначити членство"
-
-#: lib/user_admin.php
-msgid "Basic"
-msgstr "Базовий"
-
-#: lib/user_admin.php
-msgid "Batch Copy"
-msgstr "Пакетне копіювання"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Bottom Console"
-msgstr "Консоль знизу"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "Натисніть 'Продовжити', щоб скопіювати вибраного користувача до нового користувача нижче."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "Натисніть 'Продовжити', щоб видалити вибраних користувачів."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "Натисніть 'Продовжити', щоб вимкнути вибраних користувачів."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "Натисніть 'Продовжити', щоб увімкнути вибраних користувачів."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "Натисніть 'Продовжити', щоб перезаписати налаштування користувача(ів) налаштуваннями та правами вибраного шаблонного користувача. Початкові повне ім'я, пароль, область (Realm) і статус увімкнення збережуться, а всі інші поля буде перезаписано із шаблонного користувача."
-
-#: lib/user_admin.php
-msgid "Copy User"
-msgstr "Копіювати користувача"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "DENY"
-msgstr "ЗАБОРОНИТИ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Device Policy"
-msgstr "Типова політика пристроїв"
-
-#: lib/user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "Типова політика пристроїв для цього користувача"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "Типова політика графіків"
-
-#: lib/user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "Типова політика графіків для цього користувача"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "Типова політика шаблонів графіків"
-
-#: lib/user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "Типова політика шаблонів графіків для цього користувача"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "Типова політика дерев"
-
-#: lib/user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "Типова політика дерев для цього користувача"
-
-#: lib/user_admin.php
-msgid "Delete User(s)"
-msgstr "Видалити користувача(ів)"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Deny"
-msgstr "Заборонити"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Perms"
-msgstr "Права на пристрої"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Policy"
-msgstr "Політика пристроїв"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Дозволи на пристрої %s"
-
-#: lib/user_admin.php
-msgid "Disable User(s)"
-msgstr "Вимкнути користувача(ів)"
-
-#: lib/user_admin.php
-msgid "Domain"
-msgstr "Домени Користувачів"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Effective Policy"
-msgstr "Фактична політика"
-
-#: lib/user_admin.php
-msgid "Enable User(s)"
-msgstr "Увімкнути користувача(ів)"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Дозволи на зовнішні посилання"
-
-#: lib/user_admin.php
-msgid "Full Name:"
-msgstr "Повне ім'я:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Grant Access"
-msgstr "Надати доступ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "Дозволи на графіки %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Perms"
-msgstr "Права на графіки"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Policy"
-msgstr "Політика графіків"
-
-#: lib/user_admin.php
-msgid "Group"
-msgstr "Група"
-
-#: lib/user_admin.php
-msgid "Group Membership"
-msgstr "Членство в групі"
-
-#: lib/user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Членство в групі %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Groups"
-msgstr "Групи"
-
-#: lib/user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP"
-
-#: lib/user_admin.php
-msgid "Last Login"
-msgstr "Останній вхід"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Застарілі дозволи"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "Відповідних пристроїв не знайдено"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "Відповідних шаблонів графіків не знайдено"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "Відповідних графіків не знайдено"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "Відповідних дерев не знайдено"
-
-#: lib/user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "Відповідних груп користувачів не знайдено"
-
-#: lib/user_admin.php
-msgid "No Users Found"
-msgstr "Користувачі не знайдені"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Non Member"
-msgstr "Не є учасником"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Показувати лише винятки"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Permissions"
-msgstr "Дозволи"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Дозволи плагінів"
-
-#: lib/user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Політики (Графік/Пристрій/Шаблон)"
-
-#: lib/user_admin.php
-msgid "Realm:"
-msgstr "Область:"
-
-#: lib/user_admin.php
-msgid "Remove Membership"
-msgstr "Видалити членство"
-
-#: lib/user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "Скинути налаштування користувачів"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Revoke Access"
-msgstr "Відкликати доступ"
-
-#: lib/user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Установіть новий пароль, щоб перемістити цей обліковий запис до локальної області."
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Name"
-msgstr "Ім`я Шаблона"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Дозвіл шаблону %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Perms"
-msgstr "Права на шаблони"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Policy"
-msgstr "Політика шаблонів"
-
-#: lib/user_admin.php
-msgid "Template User:"
-msgstr "Шаблонний користувач:"
-
-#: lib/user_admin.php
-msgid "Template Username:"
-msgstr "Ім'я шаблонного користувача:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Console"
-msgstr "Головна консоль"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Tab"
-msgstr "Верхня вкладка"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Total Graphs"
-msgstr "Усього графіків"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Name"
-msgstr "Назва дерева"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Дозвіл дерева %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Perms"
-msgstr "Права на дерева"
-
-#: lib/user_admin.php
-msgid "Unavailable"
-msgstr "Недоступно"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Update"
-msgstr "Оновити"
-
-#: lib/user_admin.php
-msgid "User ID"
-msgstr "Користувач"
-
-#: lib/user_admin.php
-msgid "User Management"
-msgstr "Керування користувачами"
-
-#: lib/user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Керування користувачами %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Permissions"
-msgstr "Дозволи користувача"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Settings"
-msgstr "Налаштування користувача"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Налаштування користувача %s"
-
-#: lib/user_admin.php
-msgid "User not found."
-msgstr "Користувача не знайдено."
-
-#: lib/user_admin.php
-msgid "User(s) to update:"
-msgstr "Користувачі для оновлення:"
-
-#: lib/user_admin.php
-msgid "Username:"
-msgstr "Ім'я користувача:"
-
-#: lib/user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "Вам заборонено видаляти поточний обліковий запис, під яким виконано вхід"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "Вам заборонено вимикати поточний обліковий запис, під яким виконано вхід"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "Вам заборонено вимикати обліковий запис головного адміністратора"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "Вам заборонено перезаписувати поточний обліковий запис, під яким виконано вхід"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "Вам заборонено перезаписувати обліковий запис головного адміністратора"
-
-#: lib/user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "Докладніша назва цієї групи, яка може містити пробіли або спеціальні символи."
-
-#: lib/user_group_admin.php
-msgid "Add to Group"
-msgstr "Додати до групи"
-
-#: lib/user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "Дозволити користувачам цієї групи зберігати власні налаштування користувача"
-
-#: lib/user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "Очистити"
-
-#: lib/user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Очистити"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "Натисніть 'Продовжити', щоб скопіювати таку групу користувачів до нової групи користувачів."
-msgstr[1] "Натисніть 'Продовжити', щоб скопіювати такі групи користувачів до нових груп користувачів."
-msgstr[2] "Натисніть 'Продовжити', щоб скопіювати такі групи користувачів до нових груп користувачів."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "Натисніть 'Продовжити', щоб видалити таку групу користувачів"
-msgstr[1] "Натисніть 'Продовжити', щоб видалити такі групи користувачів"
-msgstr[2] "Натисніть 'Продовжити', щоб видалити такі групи користувачів"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "Натисніть 'Продовжити', щоб вимкнути таку групу користувачів."
-msgstr[1] "Натисніть 'Продовжити', щоб вимкнути такі групи користувачів."
-msgstr[2] "Натисніть 'Продовжити', щоб вимкнути такі групи користувачів."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "Натисніть 'Продовжити', щоб увімкнути таку групу користувачів."
-msgstr[1] "Натисніть 'Продовжити', щоб увімкнути такі групи користувачів."
-msgstr[2] "Натисніть 'Продовжити', щоб увімкнути такі групи користувачів."
-
-#: lib/user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Копіювати групу користувачів"
-msgstr[1] "Копіювати групи користувачів"
-msgstr[2] "Копіювати групи користувачів"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "Типова політика графіків для цієї групи користувачів"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "Типова політика шаблонів графіків для цієї групи користувачів"
-
-#: lib/user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "Типова політика дерев для цієї групи користувачів"
-
-#: lib/user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "Використовувати налаштування користувача"
-
-#: lib/user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Видалити групу користувачів"
-msgstr[1] "Видалити групи користувачів"
-msgstr[2] "Видалити групи користувачів"
-
-#: lib/user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "Вимкнути групу користувачів"
-msgstr[1] "Вимкнути групи користувачів"
-msgstr[2] "Вимкнути групи користувачів"
-
-#: lib/user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "Увімкнути групу користувачів"
-msgstr[1] "Увімкнути групи користувачів"
-msgstr[2] "Увімкнути групи користувачів"
-
-#: lib/user_group_admin.php
-msgid "General Group Options"
-msgstr "Загальні параметри групи"
-
-#: lib/user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Вперед"
-
-#: lib/user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Права на список графіків"
-
-#: lib/user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Права на попередній перегляд графіків"
-
-#: lib/user_group_admin.php
-msgid "Group Description"
-msgstr "Опис групи"
-
-#: lib/user_group_admin.php
-msgid "Group Member"
-msgstr "Учасник групи"
-
-#: lib/user_group_admin.php
-msgid "Group Name"
-msgstr "Назва групи"
-
-#: lib/user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Префікс групи:"
-
-#: lib/user_group_admin.php
-msgid "Login Name"
-msgstr "Ім'я для входу"
-
-#: lib/user_group_admin.php
-msgid "Members"
-msgstr "Учасники"
-
-#: lib/user_group_admin.php
-msgid "Membership"
-msgstr "Членство"
-
-#: lib/user_group_admin.php
-msgid "New Group"
-msgstr "Нова група"
-
-#: lib/user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "Відповідних учасників групи не знайдено"
-
-#: lib/user_group_admin.php
-msgid "No User Groups Found"
-msgstr "Групи користувачів не знайдені"
-
-#: lib/user_group_admin.php
-msgid "Remove from Group"
-msgstr "Видалити з групи"
-
-#: lib/user_group_admin.php
-msgid "Restrict Access"
-msgstr "Обмежити доступ"
-
-#: lib/user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Задайте тут параметри, специфічні для облікового запису користувача."
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Чи повинні користувачі цієї групи мати доступ до списку графіків?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Чи повинні користувачі цієї групи мати доступ до попереднього перегляду графіків?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Чи повинні користувачі цієї групи мати доступ до дерева?"
-
-#: lib/user_group_admin.php
-msgid "Show Members"
-msgstr "Показати учасників"
-
-#: lib/user_group_admin.php
-msgid "Show the Console"
-msgstr "Показувати консоль"
-
-#: lib/user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Показувати сторінку, яку користувач відкрив у браузері"
-
-#: lib/user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Показувати типовий екран графіків"
-
-#: lib/user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "Префікс групи може містити лише літери, цифри, пробіли та символи . _ \\ @ -"
-
 #: lib/user_group_admin.php
 msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
 msgstr "Скопійована назва групи не повинна перевищувати 20 символів, включно з числовим суфіксом."
-
-#: lib/user_group_admin.php
-msgid "The name of this Group."
-msgstr "Назва цієї групи."
-
-#: lib/user_group_admin.php
-msgid "Tree Rights"
-msgstr "Права на дерево"
-
-#: lib/user_group_admin.php
-msgid "User Group Management"
-msgstr "Керування групами користувачів"
-
-#: lib/user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Керування групами користувачів [редагування: %s]"
-
-#: lib/user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Керування групами користувачів [нова]"
-
-#: lib/user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Що робити під час входу користувача з цієї групи користувачів."
 
 #: lib/utility.php
 #, php-format

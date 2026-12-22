@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Domain;
 
-final class DataSourceRejected extends \DomainException
+final class DataSourceRejected extends \DomainException implements EditRefusal
 {
     /** @param array<string, string|int> $parameters */
     public function __construct(

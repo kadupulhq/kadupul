@@ -11,16 +11,12 @@ namespace Kadupul\Graphing\Infrastructure\Symfony\Controller;
 
 use Kadupul\Graphing\Application\Port\AggregateTemplateEditorAccess;
 use Kadupul\Graphing\Application\Port\GraphEditorGateway;
-use Kadupul\Graphing\Application\Query\AggregateTemplateAccessDenied;
-use Kadupul\Graphing\Domain\GraphConflict;
 use Kadupul\Graphing\Domain\GraphEdit;
-use Kadupul\Graphing\Domain\GraphNotFound;
-use Kadupul\Graphing\Domain\GraphRejected;
+use Kadupul\Graphing\Infrastructure\Symfony\BulkSelection;
+use Kadupul\Graphing\Infrastructure\Symfony\ConsolePage;
 use Kadupul\Graphing\Infrastructure\Symfony\Form\GraphActionType;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
-use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -31,10 +27,10 @@ use Twig\Environment;
 
 final readonly class GraphActionController
 {
-    private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     private const string DOMAIN = 'graph';
     private const string UNAVAILABLE = 'Unable to load Graphs. Reload before retrying.';
     private const string NOT_FOUND = 'One or more selected Graphs no longer exist.';
+    private const string INVALID = 'Invalid Graph selection.';
     private const string STALE = 'One or more selected Graphs changed since you opened this page. Reload before retrying.';
 
     #[Route(
@@ -56,35 +52,17 @@ final readonly class GraphActionController
         UrlGeneratorInterface $urls,
         TranslatorInterface $translator,
     ): Response {
-        if ($console->consoleActor() === null) {
-            return $this->text('Access denied.', 401, $translator);
-        }
-        try {
-            $actor = $access->authorize();
-        } catch (AggregateTemplateAccessDenied $error) {
-            return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-        } catch (\Throwable) {
-            return $this->unavailable($translator);
+        $page = $this->page($translator);
+        $actor = $page->admit($console->consoleActor(), $access->authorize(...));
+        if ($actor instanceof Response) {
+            return $actor;
         }
 
         $query = $request->query->all();
         $postData = $request->request->all()['graph_action'] ?? [];
-        $ids = $request->isMethod('POST')
-            ? self::parseSelectionIds(is_array($postData) ? ($postData['selection'] ?? null) : null, GraphEdit::ID_MAX)
-            : self::parseSelectionIds($query['id'] ?? null, GraphEdit::ID_MAX);
-
-        if ($ids === null || count($ids) > GraphEdit::MAX_BATCH) {
-            return $this->text(
-                $ids !== null && count($ids) > GraphEdit::MAX_BATCH ? 'Select up to %count% rows at a time.' : 'Invalid Graph selection.',
-                $request->isMethod('POST') ? 422 : 400,
-                $translator,
-                $ids !== null && count($ids) > GraphEdit::MAX_BATCH ? ['%count%' => GraphEdit::MAX_BATCH] : [],
-            );
-        }
-        if ($ids === []) {
-            return $request->isMethod('POST')
-                ? $this->text('Invalid Graph selection.', 422, $translator)
-                : new RedirectResponse($urls->generate('graph_list'), 303, self::HEADERS);
+        $ids = $page->selection($request, BulkSelection::ids($request, 'graph_action', GraphEdit::ID_MAX), GraphEdit::MAX_BATCH, self::INVALID, $urls->generate('graph_list'));
+        if ($ids instanceof Response) {
+            return $ids;
         }
 
         $treeId = 0;
@@ -95,52 +73,26 @@ final readonly class GraphActionController
             $rawTree = (string) $rawTree;
         }
         if (!is_string($rawTree) || preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/', $rawTree) !== 1 || (int) $rawTree > GraphEdit::ID_MAX) {
-            return $this->text('Invalid Graph selection.', $request->isMethod('POST') ? 422 : 400, $translator);
+            return $page->text(self::INVALID, $request->isMethod('POST') ? 422 : 400);
         }
         $treeId = (int) $rawTree;
 
-        try {
-            $selection = $gateway->select($actor->id, $operation, $ids, $treeId);
-        } catch (AggregateTemplateAccessDenied $error) {
-            return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-        } catch (GraphNotFound) {
-            return $this->text(self::NOT_FOUND, 404, $translator);
-        } catch (GraphRejected $error) {
-            return $this->text($error->getMessage(), $request->isMethod('POST') ? 422 : 400, $translator, $error->parameters);
-        } catch (\Throwable) {
-            return $this->unavailable($translator);
+        $selection = $page->read(fn(): array => $gateway->select($actor->id, $operation, $ids, $treeId), missing: self::NOT_FOUND, rejected: $request->isMethod('POST') ? 422 : 400);
+        if ($selection instanceof Response) {
+            return $selection;
         }
 
-        $items = [];
-        $revisions = [];
-        if (is_array($selection['items'] ?? null)) {
-            foreach ($selection['items'] as $item) {
-                if (is_array($item) && is_int($item['id'] ?? null) && is_string($item['revision'] ?? null)) {
-                    $items[] = [
-                        'id' => $item['id'],
-                        'title' => is_scalar($item['title'] ?? null) ? (string) $item['title'] : '',
-                    ];
-                    $revisions[$item['id']] = $item['revision'];
-                }
-            }
-        }
-        $deleteModes = self::intStringMap($selection['delete_modes'] ?? []);
+        [$items, $revisions] = BulkSelection::rows($selection['items'] ?? null, 'title');
+        $deleteModes = BulkSelection::choicesById($selection['delete_modes'] ?? []);
         $templates = self::strStringMap($selection['templates'] ?? []);
-        $devices = self::intStringMap($selection['devices'] ?? []);
-        $aggregateTemplates = self::intStringMap($selection['aggregate_templates'] ?? []);
-        $reports = self::intStringMap($selection['reports'] ?? []);
-        $timespans = self::intStringMap($selection['timespans'] ?? []);
-        $alignments = self::intStringMap($selection['alignments'] ?? []);
-        $trees = self::intStringMap($selection['trees'] ?? []);
-        $branches = self::intStringMap($selection['branches'] ?? []);
-        $referencedDataSources = [];
-        if (is_array($selection['referenced_data_sources'] ?? null)) {
-            foreach ($selection['referenced_data_sources'] as $dsName) {
-                if (is_scalar($dsName)) {
-                    $referencedDataSources[] = (string) $dsName;
-                }
-            }
-        }
+        $devices = BulkSelection::choicesById($selection['devices'] ?? []);
+        $aggregateTemplates = BulkSelection::choicesById($selection['aggregate_templates'] ?? []);
+        $reports = BulkSelection::choicesById($selection['reports'] ?? []);
+        $timespans = BulkSelection::choicesById($selection['timespans'] ?? []);
+        $alignments = BulkSelection::choicesById($selection['alignments'] ?? []);
+        $trees = BulkSelection::choicesById($selection['trees'] ?? []);
+        $branches = BulkSelection::choicesById($selection['branches'] ?? []);
+        $referencedDataSources = BulkSelection::names($selection['referenced_data_sources'] ?? []);
 
         $defaultTree = $treeId > 0 && isset($trees[$treeId]) ? $treeId : ($trees !== [] ? array_key_first($trees) : 0);
         $defaults = [
@@ -177,141 +129,43 @@ final readonly class GraphActionController
             'branches' => $branches,
             'action' => $urls->generate('graph_action', ['operation' => $operation]),
         ]);
-        $form->handleRequest($request);
-        $status = $request->isMethod('POST') ? 422 : 200;
+        $status = $page->bulk($request, $form, $ids, self::INVALID, function (array $revisions) use ($page, $form, $gateway, $actor, $operation, $urls): Response {
+            $data = $form->getData();
+            $options = [
+                'delete_type' => is_int($data['delete_type'] ?? null) ? $data['delete_type'] : 1,
+                'template_spec' => is_string($data['template_spec'] ?? null) ? $data['template_spec'] : '',
+                'host_id' => is_int($data['host_id'] ?? null) ? $data['host_id'] : -1,
+                'title_format' => is_string($data['title_format'] ?? null) ? $data['title_format'] : '',
+                'gprint_prefix' => is_string($data['gprint_prefix'] ?? null) ? $data['gprint_prefix'] : '',
+                'gprint_format' => (bool) ($data['gprint_format'] ?? false),
+                'aggregate_graph_type' => is_int($data['aggregate_graph_type'] ?? null) ? $data['aggregate_graph_type'] : 0,
+                'aggregate_total' => is_int($data['aggregate_total'] ?? null) ? $data['aggregate_total'] : 1,
+                'aggregate_total_type' => is_int($data['aggregate_total_type'] ?? null) ? $data['aggregate_total_type'] : 1,
+                'aggregate_total_prefix' => is_string($data['aggregate_total_prefix'] ?? null) ? $data['aggregate_total_prefix'] : '',
+                'aggregate_order_type' => is_int($data['aggregate_order_type'] ?? null) ? $data['aggregate_order_type'] : 1,
+                'aggregate_template_id' => is_int($data['aggregate_template_id'] ?? null) ? $data['aggregate_template_id'] : 0,
+                'report_id' => is_int($data['report_id'] ?? null) ? $data['report_id'] : 0,
+                'timespan' => is_int($data['timespan'] ?? null) ? $data['timespan'] : 0,
+                'align' => is_int($data['align'] ?? null) ? $data['align'] : 0,
+                'tree_id' => is_int($data['tree_id'] ?? null) ? $data['tree_id'] : 0,
+                'tree_item_id' => is_int($data['tree_item_id'] ?? null) ? $data['tree_item_id'] : 0,
+            ];
+            $applied = $gateway->apply($actor->id, $operation, $revisions, $options);
 
-        if ($form->isSubmitted()) {
-            if (TemplateEditorForm::hasExtraData($form)) {
-                $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], self::DOMAIN)));
-            }
-            $submittedRevisions = self::parseRevisions($form->get('revisions')->getData(), $ids);
-            if ($submittedRevisions === null) {
-                $form->addError(new FormError($translator->trans('Invalid Graph selection.', [], self::DOMAIN)));
-            }
-            if ($form->isValid() && $submittedRevisions !== null) {
-                $data = $form->getData();
-                $options = [
-                    'delete_type' => is_int($data['delete_type'] ?? null) ? $data['delete_type'] : 1,
-                    'template_spec' => is_string($data['template_spec'] ?? null) ? $data['template_spec'] : '',
-                    'host_id' => is_int($data['host_id'] ?? null) ? $data['host_id'] : -1,
-                    'title_format' => is_string($data['title_format'] ?? null) ? $data['title_format'] : '',
-                    'gprint_prefix' => is_string($data['gprint_prefix'] ?? null) ? $data['gprint_prefix'] : '',
-                    'gprint_format' => (bool) ($data['gprint_format'] ?? false),
-                    'aggregate_graph_type' => is_int($data['aggregate_graph_type'] ?? null) ? $data['aggregate_graph_type'] : 0,
-                    'aggregate_total' => is_int($data['aggregate_total'] ?? null) ? $data['aggregate_total'] : 1,
-                    'aggregate_total_type' => is_int($data['aggregate_total_type'] ?? null) ? $data['aggregate_total_type'] : 1,
-                    'aggregate_total_prefix' => is_string($data['aggregate_total_prefix'] ?? null) ? $data['aggregate_total_prefix'] : '',
-                    'aggregate_order_type' => is_int($data['aggregate_order_type'] ?? null) ? $data['aggregate_order_type'] : 1,
-                    'aggregate_template_id' => is_int($data['aggregate_template_id'] ?? null) ? $data['aggregate_template_id'] : 0,
-                    'report_id' => is_int($data['report_id'] ?? null) ? $data['report_id'] : 0,
-                    'timespan' => is_int($data['timespan'] ?? null) ? $data['timespan'] : 0,
-                    'align' => is_int($data['align'] ?? null) ? $data['align'] : 0,
-                    'tree_id' => is_int($data['tree_id'] ?? null) ? $data['tree_id'] : 0,
-                    'tree_item_id' => is_int($data['tree_item_id'] ?? null) ? $data['tree_item_id'] : 0,
-                ];
-                try {
-                    $applied = $gateway->apply($actor->id, $operation, $submittedRevisions, $options);
-                    if (isset($applied['aggregate_graph_id']) && $applied['aggregate_graph_id'] > 0) {
-                        return new RedirectResponse(
-                            $urls->generate('aggregate_graph_edit', ['id' => $applied['aggregate_graph_id']]),
-                            303,
-                            self::HEADERS,
-                        );
-                    }
-
-                    return new RedirectResponse($urls->generate('graph_list'), 303, self::HEADERS);
-                } catch (AggregateTemplateAccessDenied $error) {
-                    return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-                } catch (GraphRejected $error) {
-                    TemplateEditorForm::target($form, $error->field)->addError(new FormError($translator->trans($error->getMessage(), $error->parameters, self::DOMAIN)));
-                } catch (GraphConflict) {
-                    $status = 409;
-                    $form->addError(new FormError($translator->trans(self::STALE, [], self::DOMAIN)));
-                } catch (GraphNotFound) {
-                    return $this->text(self::NOT_FOUND, 404, $translator);
-                } catch (\Throwable) {
-                    $status = 502;
-                    $form->addError(new FormError($translator->trans('Action outcome is uncertain. Reload before retrying.', [], self::DOMAIN)));
-                }
-            }
+            return $page->redirect(isset($applied['aggregate_graph_id']) && $applied['aggregate_graph_id'] > 0
+                ? $urls->generate('aggregate_graph_edit', ['id' => $applied['aggregate_graph_id']])
+                : $urls->generate('graph_list'));
+        }, self::NOT_FOUND, self::STALE);
+        if ($status instanceof Response) {
+            return $status;
         }
 
-        return new Response($request->isMethod('HEAD') ? '' : $twig->render('graphing/graph_action.html.twig', [
+        return $page->html($request, fn(): string => $twig->render('graphing/graph_action.html.twig', [
             'operation' => $operation,
             'items' => $items,
             'referencedDataSources' => $referencedDataSources,
             'form' => $form->createView(),
-        ]), $status, self::HEADERS);
-    }
-
-    /**
-     * @return list<int>|null
-     */
-    private static function parseSelectionIds(mixed $raw, int $max): ?array
-    {
-        if ($raw === null || $raw === '' || $raw === []) {
-            return [];
-        }
-        $parts = is_string($raw) ? explode(',', $raw) : (is_array($raw) && array_is_list($raw) ? $raw : null);
-        if ($parts === null) {
-            return null;
-        }
-        $ids = [];
-        foreach ($parts as $part) {
-            if (is_int($part)) {
-                $part = (string) $part;
-            }
-            if (!is_string($part) || preg_match('/\A[1-9][0-9]{0,9}\z/', $part) !== 1 || (int) $part > $max) {
-                return null;
-            }
-            $ids[(int) $part] = (int) $part;
-        }
-
-        return array_values($ids);
-    }
-
-    /**
-     * @param list<int> $expectedIds
-     * @return array<int, string>|null
-     */
-    private static function parseRevisions(mixed $raw, array $expectedIds): ?array
-    {
-        if (!is_string($raw) || $raw === '') {
-            return null;
-        }
-        try {
-            $decoded = json_decode($raw, true, 4, JSON_THROW_ON_ERROR);
-        } catch (\JsonException) {
-            return null;
-        }
-        if (!is_array($decoded) || count($decoded) !== count($expectedIds)) {
-            return null;
-        }
-        $revisions = [];
-        foreach ($expectedIds as $id) {
-            $rev = $decoded[$id] ?? $decoded[(string) $id] ?? null;
-            if (!is_string($rev) || preg_match('/\A[a-f0-9]{64}\z/D', $rev) !== 1) {
-                return null;
-            }
-            $revisions[$id] = $rev;
-        }
-
-        return $revisions;
-    }
-
-    /** @return array<int, string> */
-    private static function intStringMap(mixed $raw): array
-    {
-        $map = [];
-        if (is_array($raw)) {
-            foreach ($raw as $k => $v) {
-                if ((is_int($k) || preg_match('/\A-?[0-9]+\z/', $k) === 1) && is_scalar($v)) {
-                    $map[(int) $k] = (string) $v;
-                }
-            }
-        }
-
-        return $map;
+        ]), $status);
     }
 
     /** @return array<string, string> */
@@ -329,14 +183,8 @@ final readonly class GraphActionController
         return $map;
     }
 
-    private function unavailable(TranslatorInterface $translator): Response
+    private function page(TranslatorInterface $translator): ConsolePage
     {
-        return new Response($translator->trans(self::UNAVAILABLE, [], self::DOMAIN), 503, self::HEADERS + ['Retry-After' => '30']);
-    }
-
-    /** @param array<string, string|int> $params */
-    private function text(string $message, int $status, TranslatorInterface $translator, array $params = []): Response
-    {
-        return new Response($translator->trans($message, $params, self::DOMAIN), $status, self::HEADERS);
+        return new ConsolePage($translator, self::DOMAIN, self::UNAVAILABLE);
     }
 }

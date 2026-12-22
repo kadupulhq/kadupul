@@ -235,19 +235,11 @@ $command = [];
 $db = null;
 try {
     $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 65536, 8, InvalidArgumentException::class, 'Invalid command.');
-    if (!is_array($command) || array_diff(array_keys($command), ['actor', 'action', 'id', 'nonce', 'payload']) !== []
-        || !is_int($command['actor'] ?? null) || $command['actor'] < 1
-        || !is_int($command['id'] ?? null) || $command['id'] < 0 || $command['id'] > 65535
-        || !is_string($command['nonce'] ?? null) || preg_match('/\A[a-f0-9]{32}\z/', $command['nonce']) !== 1
-        || !in_array($command['action'] ?? null, ['perform', 'items', 'available'], true)
-        || !is_array($command['payload'] ?? null)) {
+    if (!\Kadupul\LegacyWorker\is_command_envelope($command, ['perform', 'items', 'available'], 65535)) {
         throw new InvalidArgumentException('Invalid command.');
     }
-    $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
-    if (!$db instanceof PDO) {
-        throw new RuntimeException('Database unavailable.');
-    }
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    // Reads are served on a collector too; a change needs the primary, below.
+    $db = \Kadupul\LegacyWorker\database_connection($database_sessions, "$database_hostname:$database_port:$database_default", $config['poller_id'] ?? 0, false, 'Database unavailable.');
 
     $actor = $command['actor'];
     $action = $command['action'];
@@ -435,21 +427,15 @@ try {
         $status = 'ok';
     }
 } catch (DataInputWorkerDenied) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
+    \Kadupul\LegacyWorker\roll_back($db);
     $status = 'denied';
     $result = ['unauthenticated' => false];
 } catch (InvalidArgumentException $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
+    \Kadupul\LegacyWorker\roll_back($db);
     $status = 'invalid';
     $result = ['message' => $error->getMessage()];
 } catch (Throwable $error) {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
+    \Kadupul\LegacyWorker\roll_back($db);
     cacti_log('ERROR: Tree node worker failed: ' . $error::class, false, 'WEBLOG');
 }
 if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {

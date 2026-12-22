@@ -74,7 +74,7 @@ final class RenderedCorpusTest extends TestCase
         self::assertSame('Devices', $value('en-US', '__gettext', 'Devices'));
         self::assertSame('Устройства', $value('ru-RU', '__gettext', 'Devices'));
         // Context and no context are different messages.
-        self::assertSame(['Löschen', 'Zurücksetzen'], [$value('de-DE', '__gettext', 'Clear'), $value('de-DE', '__x', 'filter: reset', 'Clear')]);
+        self::assertSame(['Květen', 'Kvě'], [$value('cs-CZ', '__gettext', 'May'), $value('cs-CZ', '__x', 'A short textual representation of a month, three letters', 'May')]);
         // gettext's own Plural-Forms choose the form: Russian has three.
         self::assertSame([0, 1, 2], array_map(static fn(int $n): int => (int) $corpus->renderings['ru-RU']['plural_index']['cacti'][$n], [1, 2, 5]));
         self::assertSame(['Удалить метод ввода данных', 'Удалить методы ввода данных', 'Удалить методы ввода данных'], array_map(static fn(int $n): mixed => $value('ru-RU', '__n', 'Delete Data Input Method', 'Delete Data Input Methods', $n), [1, 2, 5]));

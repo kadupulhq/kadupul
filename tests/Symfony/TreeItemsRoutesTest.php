@@ -33,6 +33,7 @@ final class TreeItemsRoutesTest extends TestCase
     private Kernel $kernel;
     private ?Actor $actor;
     private bool $denied = false;
+    private bool $revoked = false;
     /** @var list<int> */
     private array $hiddenTrees = [];
     /** @var list<TreeNodeOperation> */
@@ -68,7 +69,7 @@ final class TreeItemsRoutesTest extends TestCase
         $access = $this->createMock(TreeAccess::class);
         $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
             $this->actor === null => throw new TreeAccessDenied(true),
-            $this->denied => throw new TreeAccessDenied(false),
+            $this->denied, $this->revoked => throw new TreeAccessDenied(false),
             default => $this->actor,
         });
         $access->method('allowsTree')->willReturnCallback(fn(int $actor, int $tree): bool => !in_array($tree, $this->hiddenTrees, true));
@@ -250,6 +251,13 @@ final class TreeItemsRoutesTest extends TestCase
             self::assertSame($status, $this->post('/graphing/trees/nodes/create_node', ['tree_id' => '2', 'id' => '#', 'position' => '0', 'text' => 'Root', '_token' => 'csrf-token'])->getStatusCode());
         }
         self::assertSame([], $this->operations);
+    }
+
+    public function testTheLegacyAddressRefusesAnAccountWhoseTreeAccessEndedAfterTheRouteGrant(): void
+    {
+        $this->revoked = true;
+
+        self::assertSame(403, $this->get('/graphing/trees/legacy?action=edit&id=2')->getStatusCode());
     }
 
     public function testTreePermissionsAndLockStatesControlTheItemsEditor(): void

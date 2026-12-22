@@ -89,6 +89,67 @@ final readonly class LegacyTemplateWorker
         return $parameters;
     }
 
+    /**
+     * The worker's message as it gave it, or the default when it gave none at all.
+     *
+     * @param array<mixed> $result
+     */
+    public static function stated(array $result, string $default): string
+    {
+        return is_string($result['message'] ?? null) ? $result['message'] : $default;
+    }
+
+    /**
+     * The translation parameters of a refusal whose counts stay numbers.
+     *
+     * @param array<mixed> $result
+     * @return array<string, string|int>
+     */
+    public static function scalarParameters(array $result): array
+    {
+        $parameters = [];
+        foreach (is_array($result['parameters'] ?? null) ? $result['parameters'] : [] as $key => $value) {
+            if (is_string($key) && (is_string($value) || is_int($value))) {
+                $parameters[$key] = $value;
+            }
+        }
+
+        return $parameters;
+    }
+
+    /**
+     * What a Graph or Data Source save answered; an untemplated record is chosen in a first step.
+     *
+     * @param array<mixed> $result
+     * @return array{id: int, changed: bool, untemplated_step: bool, host_id: int}
+     * @throws \RuntimeException when the answer does not say what was saved
+     */
+    public static function saved(array $result): array
+    {
+        if (!is_int($result['id'] ?? null) || !is_bool($result['changed'] ?? null)) {
+            throw new \RuntimeException('Save outcome could not be verified.');
+        }
+
+        return [
+            'id' => $result['id'],
+            'changed' => $result['changed'],
+            'untemplated_step' => (bool) ($result['untemplated_step'] ?? false),
+            'host_id' => is_int($result['host_id'] ?? null) ? $result['host_id'] : 0,
+        ];
+    }
+
+    /**
+     * The records a Graph or Data Source create wrote: none when it only chose what the
+     * record is built from, else the new record, which only the answer names.
+     *
+     * @param array{id: int, changed: bool, untemplated_step: bool, host_id: int} $saved
+     * @return list<string>
+     */
+    public static function created(array $saved): array
+    {
+        return $saved['untemplated_step'] ? [] : [(string) $saved['id']];
+    }
+
     /** @param array<mixed> $result */
     public static function field(array $result): ?string
     {

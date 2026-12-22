@@ -129,7 +129,8 @@ trait NativeWorkerCandidate
     {
         $nonce = bin2hex(random_bytes(16));
         $process = new Process(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/' . $worker],
+            // Warnings reach the error output, which must stay empty, whatever php.ini the host has.
+            [PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'log_errors=1', '-d', 'error_log=', self::$candidate . '/' . $worker],
             self::$candidate,
             ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema, 'KADUPUL_NATIVE_WORKER_TEST_POLLER' => $poller],
             json_encode(['actor' => $actor, 'action' => $action, 'id' => $id, 'nonce' => $nonce, 'payload' => $payload], JSON_THROW_ON_ERROR),

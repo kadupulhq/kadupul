@@ -114,22 +114,11 @@ $command = [];
 $db = null;
 try {
     $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 16384, 4, InvalidArgumentException::class, 'Invalid command.');
-    if (!is_array($command) || array_diff(array_keys($command), ['actor', 'action', 'id', 'nonce', 'payload']) !== []
-        || !is_int($command['actor'] ?? null) || $command['actor'] < 1
-        || !is_int($command['id'] ?? null) || $command['id'] < 0 || $command['id'] > DeviceTemplateSettings::ID_MAX
-        || !is_string($command['nonce'] ?? null) || preg_match('/\A[a-f0-9]{32}\z/', $command['nonce']) !== 1
-        || !in_array($command['action'] ?? null, ['find', 'save', 'link', 'unlink', 'select', 'delete', 'duplicate', 'sync'], true) || !is_array($command['payload'] ?? null)) {
+    if (!\Kadupul\LegacyWorker\is_command_envelope($command, ['find', 'save', 'link', 'unlink', 'select', 'delete', 'duplicate', 'sync'], DeviceTemplateSettings::ID_MAX)) {
         throw new InvalidArgumentException('Invalid command.');
     }
-    $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
-    if (!$db instanceof PDO || (int) ($config['poller_id'] ?? 0) !== 1) {
-        throw new RuntimeException('Primary database required.');
-    }
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-    if (!$db->beginTransaction()) {
-        throw new RuntimeException('Transaction unavailable.');
-    }
+    $db = \Kadupul\LegacyWorker\database_connection($database_sessions, "$database_hostname:$database_port:$database_default", $config['poller_id'] ?? 0);
+    \Kadupul\LegacyWorker\begin_repeatable_read($db);
     // The grant is read with shared locks inside the transaction that writes.
     dataInputWorkerAuthorize($db, $command['actor'], [8, 12]);
     $_SESSION = ['sess_user_id' => $command['actor']];
@@ -159,8 +148,8 @@ try {
         $db->rollBack();
         $status = 'ok';
     } elseif ($command['action'] === 'save') {
-        $settings = DeviceTemplateSettings::fromArray(is_array($payload['settings'] ?? null) ? $payload['settings'] : []);
-        if (!array_key_exists($settings->class, $device_classes)) {
+        $submittedSettings = DeviceTemplateSettings::fromArray(is_array($payload['settings'] ?? null) ? $payload['settings'] : []);
+        if (!array_key_exists($submittedSettings->class, $device_classes)) {
             throw new DeviceTemplateRejected('Choose a valid device class.', [], 'class');
         }
         if ($id > 0) {
@@ -172,12 +161,12 @@ try {
                 throw new DeviceTemplateConflict();
             }
         }
-        $saved = (int) sql_save(['id' => $id, 'hash' => get_hash_host_template($id)] + $settings->columns(), 'host_template');
+        $saved = (int) sql_save(['id' => $id, 'hash' => get_hash_host_template($id)] + $submittedSettings->columns(), 'host_template');
         if ($saved < 1 || ($id > 0 && $saved !== $id)) {
             throw new RuntimeException('Save was not confirmed.');
         }
         $stored = deviceTemplateWorkerRow($db, $saved, true);
-        if ($stored === null || $stored['name'] !== $settings->name || $stored['class'] !== $settings->class) {
+        if ($stored === null || $stored['name'] !== $submittedSettings->name || $stored['class'] !== $submittedSettings->class) {
             throw new RuntimeException('Save was not confirmed.');
         }
         if (!$db->commit()) {
@@ -314,30 +303,14 @@ try {
         $result = [];
         $status = 'ok';
     }
-} catch (DataInputWorkerDenied) {
-    $status = 'denied';
-} catch (DeviceTemplateConflict) {
-    $status = 'conflict';
-} catch (DeviceTemplateNotFound $error) {
-    $status = 'not_found';
-    $result = ['message' => $error->getMessage()];
-} catch (DeviceTemplateRejected $error) {
-    $status = 'invalid';
-    $result = ['message' => $error->getMessage(), 'parameters' => $error->parameters, 'field' => $error->field];
-} catch (InvalidArgumentException|JsonException) {
-    $status = 'invalid';
-    $result = ['message' => 'Invalid command.', 'parameters' => [], 'field' => null];
 } catch (Throwable $error) {
-    $status = 'failed';
-    cacti_log('Device template operation failed (' . get_class($error) . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'DEVICETEMPLATE');
+    [$status, $result] = \Kadupul\LegacyWorker\form_failure($error, $result, DeviceTemplateNotFound::class, DeviceTemplateRejected::class, DeviceTemplateConflict::class, 'Device template operation', 'DEVICETEMPLATE');
 } finally {
-    if ($db instanceof PDO && $db->inTransaction()) {
-        $db->rollBack();
-    }
+    \Kadupul\LegacyWorker\roll_back($db);
 }
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $status = 'failed';
+    $result = [];
 }
-echo DEVICE_TEMPLATE_MARKER . '=' . json_encode(['actor' => $command['actor'] ?? 0, 'action' => $command['action'] ?? '', 'request_id' => $command['id'] ?? 0,
-    'nonce' => $command['nonce'] ?? '', 'status' => $status, 'result' => $result], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+echo \Kadupul\LegacyWorker\command_result(DEVICE_TEMPLATE_MARKER, $command, $status, $result);
 exit($status === 'ok' ? 0 : 1);

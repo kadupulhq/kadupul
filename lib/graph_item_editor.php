@@ -148,8 +148,13 @@ function graph_item_editor_save_fields(array $item, mixed $graph_type_id): array
     return $fields;
 }
 
-/** Persist a concrete graph item through the shared validation rules. */
-function graph_item_editor_save_local(): int
+/**
+ * Persist a concrete graph item through the shared validation rules. A legend is saved
+ * as several items.
+ *
+ * @return list<int> the saved items, with 0 for one the database refused
+ */
+function graph_item_editor_save_local(): array
 {
     global $graph_item_types;
 
@@ -164,7 +169,7 @@ function graph_item_editor_save_local(): int
     $typeName = $graph_item_types[get_nfilter_request_var('graph_type_id')] ?? '';
     $items = graph_item_editor_legend_items((string) $typeName, $typeName !== 'LEGEND');
     $sequence = get_nfilter_request_var('sequence');
-    $graph_template_item_id = 0;
+    $saved = array();
 
     foreach ($items as $item) {
         if (empty($sequence)) {
@@ -190,6 +195,7 @@ function graph_item_editor_save_local(): int
 
         if (!is_error_message()) {
             $graph_template_item_id = (int) sql_save($save, 'graph_templates_item');
+            $saved[] = $graph_template_item_id;
 
             if ($graph_template_item_id) {
                 raise_message(1);
@@ -201,7 +207,7 @@ function graph_item_editor_save_local(): int
         $sequence = 0;
     }
 
-    return $graph_template_item_id;
+    return $saved;
 }
 
 /** Reorder a concrete graph item or its item group within its owning graph. */

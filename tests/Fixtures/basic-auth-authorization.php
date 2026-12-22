@@ -149,15 +149,6 @@ function isset_request_var($name)
     return isset($_REQUEST[$name]);
 }
 function set_default_action() {}
-// This persistence fixture mocks request helpers. The real method/token guard
-// is exercised separately by AdminMutationCsrfTest against the real controller.
-function cacti_require_post_actions(array $actions)
-{
-    if (in_array($_REQUEST['action'] ?? '', $actions, true)
-        && (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || ($_POST['__csrf_magic'] ?? '') !== 'auth-fixture-token')) {
-        throw new RuntimeException('Authentication fixture requires an intentional POST');
-    }
-}
 function form_input_validate($value, ...$args)
 {
     return $value;
@@ -170,21 +161,8 @@ function raise_message($id)
 {
     $GLOBALS['events'][] = 'MESSAGE:' . $id;
 }
-function sql_save($save, $table)
-{
-    if (str_ends_with($GLOBALS['scenario'], 'save_failed')) return false;
-    $query = $GLOBALS['db']->prepare('UPDATE user_auth SET enabled = ? WHERE id = ?');
-    $query->execute(array($save['enabled'], $save['id']));
-    return $save['id'];
-}
 function api_plugin_hook_function($hook, ...$args)
 {
-    if ($hook === 'user_admin_setup_sql_save') {
-        $save = $args[0];
-        if ($GLOBALS['scenario'] === 'plugin_disabled') $save['enabled'] = '';
-        if ($GLOBALS['scenario'] === 'plugin_reset') $save['must_change_password'] = 'on';
-        return $save;
-    }
     if ($hook === 'custom_denied') {
         $GLOBALS['events'][] = 'DENIED';
         return OPER_MODE_RESKIN;
@@ -333,25 +311,9 @@ if (str_starts_with($mode, 'realtime')) {
         $_COOKIE['cacti_remembers'] = '42,2,fixture-token';
     }
     $events[] = check_auth_cookie() === 42 ? 'RESTORED' : 'REJECT';
-} elseif ($mode === 'save' || $mode === 'bulk_disable') {
+} elseif ($mode === 'bulk_disable') {
     $_SESSION['sess_user_id'] = 1;
-    if ($mode === 'bulk_disable') {
-        user_disable(42);
-    } else {
-        $_SERVER['REQUEST_METHOD'] = 'POST';
-        $_POST['__csrf_magic'] = 'auth-fixture-token';
-        $_REQUEST = array('action' => 'save', 'save_component_user' => '1', 'id' => 42, 'realm' => 2, 'username' => 'fixture', 'enabled' => in_array($scenario, array('enabled', 'plugin_disabled'), true) ? 'on' : '');
-        if (str_starts_with($scenario, 'password_')) {
-            $_REQUEST['enabled'] = 'on';
-            $_REQUEST['password'] = $_REQUEST['password_confirm'] = 'fixture-new-password';
-        }
-        if (str_starts_with($scenario, 'reset_') || $scenario === 'plugin_reset') {
-            $_REQUEST['enabled'] = 'on';
-            $_REQUEST['password_change'] = 'on';
-            $_REQUEST['must_change_password'] = $scenario === 'plugin_reset' ? '' : 'on';
-        }
-        require $root . '/lib/user_admin.php';
-    }
+    user_disable(42);
     foreach (array(42, 43) as $id) {
         $counts = array();
         foreach (array('user_auth_cache', 'user_auth_row_cache', 'sessions') as $table) {

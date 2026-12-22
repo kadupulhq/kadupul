@@ -21,6 +21,7 @@ use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Kernel;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -356,6 +357,41 @@ final class AggregateGraphRoutesTest extends TestCase
             'parameters' => [],
             'items' => [],
         ]);
+    }
+
+    /** @return iterable<string, array{string, string, array<string, mixed>}> the path, the form's name and the fields without the token */
+    public static function changes(): iterable
+    {
+        yield 'edit' => ['/graphing/aggregates/42/edit', 'aggregate_graph_edit', [
+            'title_format' => 'Updated Aggregate',
+            'gprint_prefix' => '|host_description|',
+            'gprint_format' => '1',
+            'graph_type' => '50',
+            'total' => '2',
+            'total_type' => '1',
+            'total_prefix' => 'Total',
+            'order_type' => '1',
+            'parameters' => ['height' => ['override' => '1', 'value' => '150']],
+            'items' => ['70' => ['color_template' => '5', 'total' => '1']],
+            'revision' => self::REVISION,
+        ]];
+        yield 'bulk action' => ['/graphing/aggregates/actions/delete?ids[]=42', 'aggregate_graph_action', [
+            'selection' => '[42]',
+            'revisions' => '{"42":"' . self::REVISION . '"}',
+        ]];
+    }
+
+    /** @param array<string, mixed> $fields */
+    #[DataProvider('changes')]
+    public function testAChangeWithAMissingOrWrongTokenIsRefused(string $path, string $form, array $fields): void
+    {
+        foreach (['missing' => [], 'wrong' => ['_token' => 'forged']] as $case => $token) {
+            self::assertSame(422, $this->post($path, [$form => $fields + $token])->getStatusCode(), $case);
+            self::assertSame(0, count($this->saves) + count($this->applied), $case);
+        }
+        // With its token the same request is a change, so the token alone was refused above.
+        self::assertSame(303, $this->post($path, [$form => $fields + ['_token' => 'csrf-token']])->getStatusCode());
+        self::assertSame(1, count($this->saves) + count($this->applied));
     }
 
     private function get(string $uri): Response
