@@ -12,14 +12,12 @@ namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Controller;
 use Kadupul\IdentityAccess\Application\Port\UserDomainStore;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Domain\UserDomainAccessDenied;
-use Kadupul\IdentityAccess\Domain\UserDomainConflict;
 use Kadupul\IdentityAccess\Domain\UserDomainEdit;
 use Kadupul\IdentityAccess\Domain\UserDomainNotFound;
 use Kadupul\IdentityAccess\Domain\UserDomainRejected;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Form\UserDomainEditType;
-use Symfony\Component\Form\FormError;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Form\UserDomainSubmission;
 use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -48,6 +46,7 @@ final readonly class UserDomainEditController
         Environment $twig,
         UrlGeneratorInterface $urls,
         TranslatorInterface $translator,
+        UserDomainSubmission $submission,
         int $id = 0,
     ): Response {
         $actor = $console->consoleActor();
@@ -80,37 +79,29 @@ final readonly class UserDomainEditController
         $status = $request->isMethod('POST') ? 422 : 200;
 
         if ($form->isSubmitted()) {
-            if (self::hasExtraData($form)) {
-                $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], self::DOMAIN)));
-            }
+            $submission->refuseExtraFields($form);
             if ($form->isValid()) {
                 try {
-                    /** @var array<string, mixed> $data */
-                    $data = $form->getData();
-                    $revision = is_string($data['revision'] ?? null) && $data['revision'] !== '' ? $data['revision'] : null;
-                    if ($id > 0 && ($revision === null || preg_match('/\A[a-f0-9]{64}\z/D', $revision) !== 1)) {
-                        throw new UserDomainRejected('Invalid User Domain request.');
-                    }
-                    $savedId = $store->save($actor->id, $id, $state->edit($data), $id === 0 ? null : $revision);
+                    $outcome = $submission->save($form, function () use ($form, $store, $state, $urls, $actor, $id): Response {
+                        /** @var array<string, mixed> $data */
+                        $data = $form->getData();
+                        $revision = is_string($data['revision'] ?? null) && $data['revision'] !== '' ? $data['revision'] : null;
+                        if ($id > 0 && ($revision === null || preg_match('/\A[a-f0-9]{64}\z/D', $revision) !== 1)) {
+                            throw new UserDomainRejected('Invalid User Domain request.');
+                        }
+                        $savedId = $store->save($actor->id, $id, $state->edit($data), $id === 0 ? null : $revision);
 
-                    return new RedirectResponse($urls->generate('user_domain_edit', [
-                        'id' => $savedId,
-                        'saved' => '1',
-                    ]), 303, self::HEADERS);
-                } catch (UserDomainRejected $error) {
-                    $target = $error->field !== null && $form->has($error->field) ? $form->get($error->field) : $form;
-                    $target->addError(new FormError($translator->trans($error->getMessage(), $error->parameters, self::DOMAIN)));
-                } catch (UserDomainConflict) {
-                    $status = 409;
-                    $form->addError(new FormError($translator->trans(self::STALE, [], self::DOMAIN)));
+                        return new RedirectResponse($urls->generate('user_domain_edit', ['id' => $savedId, 'saved' => '1']), 303, self::HEADERS);
+                    }, self::STALE, 'Save outcome is uncertain. Reload before retrying.');
                 } catch (UserDomainAccessDenied) {
                     return $this->text('Access denied.', 403, $translator);
                 } catch (UserDomainNotFound) {
                     return $this->text(self::NOT_FOUND, 404, $translator);
-                } catch (\Throwable) {
-                    $status = 502;
-                    $form->addError(new FormError($translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN)));
                 }
+                if ($outcome instanceof Response) {
+                    return $outcome;
+                }
+                $status = $outcome;
             }
         }
 
@@ -121,24 +112,6 @@ final readonly class UserDomainEditController
             'form' => $form->createView(),
             'saved' => $saved,
         ]), $status, self::HEADERS);
-    }
-
-    /**
-     * @template T
-     * @param FormInterface<T> $form
-     */
-    private static function hasExtraData(FormInterface $form): bool
-    {
-        if ($form->getExtraData() !== []) {
-            return true;
-        }
-        foreach ($form as $child) {
-            if (self::hasExtraData($child)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     private function text(string $message, int $status, TranslatorInterface $translator): Response
