@@ -46,6 +46,16 @@ final class PackValidatorTest extends TestCase
         self::assertSame(['Interface traffic', 'Interface errors'], array_map(static fn($g): string => $g->name, $pack->graphs));
     }
 
+    public function testAWholeFloatSchemaVersionIsTheSameVersion(): void
+    {
+        $document = PackDocuments::example();
+        $document->schema_version = 1.0;
+        self::assertSame([], (new PackValidator(self::RUNNING))->validate($document));
+
+        $document->schema_version = 2.0;
+        self::assertSame(['/schema_version'], array_map(static fn(PackViolation $v): string => $v->pointer, (new PackValidator(self::RUNNING))->validate($document)));
+    }
+
     public function testExtensionFieldsAreAcceptedWhereTheSchemaAllowsThem(): void
     {
         $document = PackDocuments::example();

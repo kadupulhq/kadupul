@@ -187,4 +187,30 @@ final class LegacyDataSourceDiscoveryTest extends TestCase
         ], $overlaps);
         self::assertSame([], $this->existing->monitoredSeries(43), 'device 43 has no identifiable resources');
     }
+
+
+    public function testAStoredFieldNameRrdToolCannotHoldIsNeverBound(): void
+    {
+        $this->fixture->connection->executeStatement("UPDATE data_template_rrd SET data_source_name = 'in.octets' WHERE id = 150");
+
+        $match = $this->existing->match(BindingFixture::key(identity: '9'));
+
+        self::assertSame(MatchConfidence::Heuristic, $match->confidence);
+        self::assertNull($match->field);
+        self::assertFalse($match->canBind());
+        self::assertStringContainsString('Data-source name "in.octets"', $match->reasons[0]);
+    }
+
+    public function testAnAgreeingFieldOfATypeThatCannotBeBoundStaysUnconfirmed(): void
+    {
+        // Type 5 is COMPUTE.
+        $this->fixture->connection->executeStatement('UPDATE data_template_rrd SET data_source_type_id = 5 WHERE id = 100');
+
+        $match = $this->existing->match(BindingFixture::key());
+
+        self::assertSame(MatchConfidence::Heuristic, $match->confidence);
+        self::assertNull($match->type);
+        self::assertFalse($match->canBind());
+        self::assertStringContainsString('data-source type 5 cannot be bound', $match->reasons[0]);
+    }
 }
