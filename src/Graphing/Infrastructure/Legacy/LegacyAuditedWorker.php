@@ -58,15 +58,17 @@ final readonly class LegacyAuditedWorker
     }
 
     /**
-     * A change to the named records, recorded as $event whatever it comes to.
+     * A change to the named records, recorded as $event whatever it comes to. A verified
+     * answer can name other records as written, such as the one a create made, or none.
      *
      * @template T
      * @param list<string> $targets
      * @param array<string, mixed> $payload
      * @param \Closure(array<mixed>): T $verify reads the answer, and throws when it does not prove the change
+     * @param ?\Closure(T): list<string> $written the records to record for a success; none records nothing
      * @return T
      */
-    public function change(string $event, array $targets, int $actorId, string $action, int $id, array $payload, float $timeout, \Closure $verify): mixed
+    public function change(string $event, array $targets, int $actorId, string $action, int $id, array $payload, float $timeout, \Closure $verify, ?\Closure $written = null): mixed
     {
         $nonce = bin2hex(random_bytes(16));
         $decision = AuditEvent::ALLOWED;
@@ -74,6 +76,9 @@ final readonly class LegacyAuditedWorker
         try {
             $result = $verify($this->worker->run($this->script, $this->marker, $actorId, $action, $id, $payload, $nonce, $timeout, $this->refusals));
             $outcome = AuditEvent::SUCCEEDED;
+            if ($written !== null) {
+                $targets = $written($result);
+            }
 
             return $result;
         } catch (AccessRefusal $error) {

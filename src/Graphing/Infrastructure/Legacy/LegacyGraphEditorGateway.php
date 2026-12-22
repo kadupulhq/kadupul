@@ -54,7 +54,7 @@ final readonly class LegacyGraphEditorGateway implements GraphEditorGateway
     #[\Override]
     public function save(int $actorId, int $id, GraphEdit $edit, string $revision): array
     {
-        return $this->worker->change($id === 0 ? 'graph.create' : 'graph.save', [(string) $id], $actorId, 'save', $id, ['settings' => $edit->toArray(), 'revision' => $revision], 60.0, LegacyTemplateWorker::saved(...));
+        return $this->worker->change($id === 0 ? 'graph.create' : 'graph.save', [(string) $id], $actorId, 'save', $id, ['settings' => $edit->toArray(), 'revision' => $revision], 60.0, LegacyTemplateWorker::saved(...), $id === 0 ? LegacyTemplateWorker::created(...) : null);
     }
 
     #[\Override]
@@ -75,7 +75,7 @@ final readonly class LegacyGraphEditorGateway implements GraphEditorGateway
             }
 
             return $result['item_id'];
-        });
+        }, $itemId === 0 ? static fn(int $made): array => [$graphId . ':' . $made] : null);
     }
 
     #[\Override]

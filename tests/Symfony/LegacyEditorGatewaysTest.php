@@ -22,10 +22,12 @@ use Kadupul\Graphing\Domain\AggregateTemplateNotFound;
 use Kadupul\Graphing\Domain\AggregateTemplateRegenerationFailed;
 use Kadupul\Graphing\Domain\AggregateTemplateRejected;
 use Kadupul\Graphing\Domain\DataSourceConflict;
+use Kadupul\Graphing\Domain\DataSourceEdit;
 use Kadupul\Graphing\Domain\DataSourceNotFound;
 use Kadupul\Graphing\Domain\DataSourceRejected;
 use Kadupul\Graphing\Domain\GraphConflict;
 use Kadupul\Graphing\Domain\GraphCreationPreference;
+use Kadupul\Graphing\Domain\GraphEdit;
 use Kadupul\Graphing\Domain\GraphNotFound;
 use Kadupul\Graphing\Domain\GraphRejected;
 use Kadupul\Graphing\Domain\Tree\TreeNodeAction;
@@ -92,7 +94,7 @@ final class LegacyEditorGatewaysTest extends TestCase
         yield 'data source enable' => [LegacyDataSourceEditorGateway::class, 'toggleActive', [1, 7, true, $revision], [], 'toggle', 7, 'data_source.enable', 'graphing.data_source', '7'];
         yield 'data source disable' => [LegacyDataSourceEditorGateway::class, 'toggleActive', [1, 7, false, $revision], [], 'toggle', 7, 'data_source.disable', 'graphing.data_source', '7'];
         yield 'data source action' => [LegacyDataSourceEditorGateway::class, 'apply', [1, 'delete', [7 => $revision]], [], 'apply', 0, 'data_source.delete', 'graphing.data_source', '7'];
-        yield 'graph item save' => [LegacyGraphEditorGateway::class, 'saveItem', [1, 7, 0, [], $revision], ['item_id' => 3], 'save_item', 7, 'graph.item_create', 'graphing.graph', '7:0'];
+        yield 'graph item save' => [LegacyGraphEditorGateway::class, 'saveItem', [1, 7, 3, [], $revision], ['item_id' => 3], 'save_item', 7, 'graph.item_save', 'graphing.graph', '7:3'];
         yield 'graph item move' => [LegacyGraphEditorGateway::class, 'moveItem', [1, 7, 3, 'up', $revision], [], 'move_item', 7, 'graph.item_move', 'graphing.graph', '7:3'];
         yield 'graph item remove' => [LegacyGraphEditorGateway::class, 'removeItem', [1, 7, 3, $revision], [], 'remove_item', 7, 'graph.item_remove', 'graphing.graph', '7:3'];
         yield 'graph action' => [LegacyGraphEditorGateway::class, 'apply', [1, 'duplicate', [7 => $revision]], [], 'apply', 0, 'graph.duplicate', 'graphing.graph', '7'];
@@ -125,6 +127,70 @@ final class LegacyEditorGatewaysTest extends TestCase
                 self::assertSame([[$event, $type, $target, ...$expected]], $this->audited, $status);
             }
         }
+    }
+
+    /** @return iterable<string, array{class-string, string, list<mixed>, array<string, mixed>, string, string, string, string}> */
+    public static function creations(): iterable
+    {
+        $revision = str_repeat('a', 64);
+        $saved = ['changed' => true, 'untemplated_step' => false, 'host_id' => 7];
+        yield 'data source' => [LegacyDataSourceEditorGateway::class, 'save', [1, 0, new DataSourceEdit(4, 7, 0, false, [], [], []), $revision], ['id' => 55] + $saved, 'data_source.create', 'graphing.data_source', '55', '0'];
+        yield 'graph' => [LegacyGraphEditorGateway::class, 'save', [1, 0, new GraphEdit('4', 7, false, [], []), $revision], ['id' => 102] + $saved, 'graph.create', 'graphing.graph', '102', '0'];
+        yield 'graph item' => [LegacyGraphEditorGateway::class, 'saveItem', [1, 7, 0, [], $revision], ['item_id' => 3], 'graph.item_create', 'graphing.graph', '7:3', '7:0'];
+        // The worker counts the graphs it made and names none, so the Device stays the target.
+        yield 'graphs for a device' => [LegacyGraphCreationGateway::class, 'create', [1, 7, [4], []], ['created' => 2, 'prompts' => []], 'graph_creation.create', 'graphing.graph_creation', '7', '7'];
+    }
+
+    /**
+     * A create is recorded for the record it made, which only the worker's answer names; a
+     * create that fails or is refused has none and keeps what was asked for.
+     *
+     * @param class-string $gateway
+     * @param list<mixed> $arguments
+     * @param array<string, mixed> $result
+     */
+    #[DataProvider('creations')]
+    public function testACreateIsAuditedForTheRecordItMade(string $gateway, string $method, array $arguments, array $result, string $event, string $type, string $made, string $asked): void
+    {
+        $this->answer('ok', $result);
+        $this->gateway($gateway)->{$method}(...$arguments);
+        self::assertSame([[$event, $type, $made, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED]], $this->audited);
+
+        foreach (['denied' => [AuditEvent::DENIED, AuditEvent::DENIED], 'broken' => [AuditEvent::ALLOWED, AuditEvent::FAILED]] as $status => $expected) {
+            $this->audited = [];
+            $this->answer($status, []);
+            try {
+                $this->gateway($gateway)->{$method}(...$arguments);
+                self::fail($status . ' was accepted');
+            } catch (\RuntimeException) {
+                self::assertSame([[$event, $type, $asked, ...$expected]], $this->audited, $status);
+            }
+        }
+    }
+
+    /** @return iterable<string, array{class-string, string, list<mixed>, array<string, mixed>}> */
+    public static function stepsThatWriteNothing(): iterable
+    {
+        $revision = str_repeat('a', 64);
+        $chosen = ['id' => 0, 'changed' => false, 'untemplated_step' => true, 'host_id' => 7];
+        yield 'choosing what a data source is built from' => [LegacyDataSourceEditorGateway::class, 'save', [1, 0, new DataSourceEdit(0, 7, 0, false, [], [], []), $revision], $chosen];
+        yield 'choosing what a graph is built from' => [LegacyGraphEditorGateway::class, 'save', [1, 0, new GraphEdit('0', 7, false, [], []), $revision], $chosen];
+        yield 'asking for the values graph creation needs' => [LegacyGraphCreationGateway::class, 'create', [1, 7, [4], []], ['created' => 0, 'prompts' => [['key' => 'g_0_4_title', 'label' => 'Graph Title', 'value' => '']]]];
+    }
+
+    /**
+     * @param class-string $gateway
+     * @param list<mixed> $arguments
+     * @param array<string, mixed> $result
+     */
+    #[DataProvider('stepsThatWriteNothing')]
+    public function testAStepThatWritesNothingIsNotAuditedAsACreate(string $gateway, string $method, array $arguments, array $result): void
+    {
+        $this->answer('ok', $result);
+        $this->gateway($gateway)->{$method}(...$arguments);
+
+        self::assertNotSame([], $this->asked());
+        self::assertSame([], $this->audited);
     }
 
     /** @return iterable<string, array{class-string, string}> */
