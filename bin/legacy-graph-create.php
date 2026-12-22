@@ -22,6 +22,7 @@ ob_start();
 require __DIR__ . '/../include/cli_check.php';
 require_once __DIR__ . '/../lib/data_input_worker.php';
 require_once __DIR__ . '/worker-io.php';
+require_once __DIR__ . '/worker-graph-parameters.php';
 foreach ([
     'api_data_source', 'api_device', 'api_graph', 'api_tree', 'data_query',
     'graph_template_input', 'html_form_template', 'html_graph', 'poller',
@@ -33,95 +34,84 @@ foreach ([
 const GRAPH_CREATE_MARKER = 'KADUPUL_GRAPH_CREATE_RESULT';
 
 /**
- * Collect override prompt fields for a Graph Template when graph_template_has_override() is true.
+ * The values a Graph Template and its Data Templates leave to each graph, with what the templates say. A field that a
+ * data query fills from its suggested values is not asked for, because the answer would replace them.
  *
- * @return list<array{key: string, label: string, value: string}>
+ * @return list<array{key: string, label: string, kind: string, value: string, choices: array<int|string, string>, max_length: ?int, stored: bool}>
  */
-function graphCreatePrompts(int $snmpQueryId, int $graphTemplateId): array
+function graphCreatePrompts(PDO $db, int $graphTemplateId, int $snmpQueryId = 0, int $snmpQueryGraphId = 0): array
 {
+    global $struct_graph, $struct_graph_item, $struct_data_source, $struct_data_source_item;
+    static $graphFields = null, $inputFields = null, $sourceFields = null;
+
     if (!graph_template_has_override($graphTemplateId)) {
         return [];
     }
-    $prompts = [];
-    $gtRow = db_fetch_row_prepared(
-        'SELECT gt.name AS template_name, gtg.* FROM graph_templates AS gt INNER JOIN graph_templates_graph AS gtg ON gt.id = gtg.graph_template_id WHERE gt.id = ? AND gtg.local_graph_id = 0',
-        [$graphTemplateId],
-    );
-    foreach (['title' => __('Graph Title'), 'vertical_label' => __('Vertical Label'), 'height' => __('Height'), 'width' => __('Width')] as $col => $label) {
-        if (($gtRow['t_' . $col] ?? '') === 'on') {
-            $prompts[] = [
-                'key' => sprintf('g_%d_%d_%s', $snmpQueryId, $graphTemplateId, $col),
-                'label' => sprintf('%s (%s)', $label, (string) ($gtRow['template_name'] ?? '')),
-                'value' => (string) ($gtRow[$col] ?? ''),
-            ];
-        }
-    }
+    $graphFields ??= \Kadupul\LegacyWorker\graph_parameter_fields($db, $struct_graph, 'graph_templates_graph');
+    $inputFields ??= \Kadupul\LegacyWorker\graph_parameter_fields($db, $struct_graph_item, 'graph_templates_item', ['task_item_id']);
+    $sourceFields ??= \Kadupul\LegacyWorker\graph_parameter_fields($db, $struct_data_source, 'data_template_data', ['data_source_path', 'data_input_id']);
 
-    foreach (db_fetch_assoc_prepared('SELECT id, name, column_name FROM graph_template_input WHERE graph_template_id = ? ORDER BY name, id', [$graphTemplateId]) as $inp) {
-        $col = graph_template_input_column($inp['column_name'] ?? null);
-        if ($col === null) {
+    $prompts = [];
+    $ask = static function (string $key, string $label, string $of, string $value, array $field) use (&$prompts): void {
+        [$kind, $choices] = $field['method'] === 'credential' ? ['credential', []] : \Kadupul\LegacyWorker\field_control($field, $value);
+        // A credential does not leave the worker; the page says only that the template has one.
+        $credential = $kind === 'credential';
+        $prompts[] = ['key' => $key, 'label' => sprintf('%s (%s)', $label, $of), 'kind' => $kind, 'value' => $credential ? '' : $value, 'choices' => $choices, 'max_length' => $field['max_length'], 'stored' => $credential && $value !== ''];
+    };
+    // The step and the heartbeat follow the data source profile, so the form never showed them.
+    $askOpen = static function (string $prefix, string $of, array $fields, array $row, array $suggested) use ($ask): void {
+        foreach ($fields as $name => $field) {
+            if (($row['t_' . $name] ?? '') === 'on' && $field['method'] !== 'hidden' && !in_array($name, $suggested, true)) {
+                $ask($prefix . $name, $field['label'], $of, (string) $row[$name], $field);
+            }
+        }
+    };
+
+    $template = db_fetch_row_prepared('SELECT gt.name AS template_name, gtg.* FROM graph_templates AS gt INNER JOIN graph_templates_graph AS gtg ON gt.id = gtg.graph_template_id WHERE gt.id = ? AND gtg.local_graph_id = 0', [$graphTemplateId]);
+    $of = (string) ($template['template_name'] ?? '');
+    $suggested = array_column(db_fetch_assoc_prepared('SELECT DISTINCT field_name FROM snmp_query_graph_sv WHERE snmp_query_graph_id = ?', [$snmpQueryGraphId]), 'field_name');
+    $askOpen("g_{$snmpQueryId}_{$graphTemplateId}_", $of, $graphFields, $template, $suggested);
+
+    foreach (db_fetch_assoc_prepared('SELECT id, name, column_name FROM graph_template_input WHERE graph_template_id = ? ORDER BY column_name, name, id', [$graphTemplateId]) as $input) {
+        $column = graph_template_input_column($input['column_name'] ?? null);
+        // The data source of an item exists only after its graph has been created.
+        if ($column === null || $column === 'task_item_id') {
             continue;
         }
-        $prompts[] = [
-            'key' => sprintf('gi_%d_%d_%d_%s', $snmpQueryId, $graphTemplateId, (int) $inp['id'], $col),
-            'label' => (string) $inp['name'],
-            'value' => '',
-        ];
+        $item = db_fetch_row_prepared("SELECT gti.`$column` FROM graph_template_input_defs AS gtid INNER JOIN graph_templates_item AS gti ON gti.id = gtid.graph_template_item_id WHERE gtid.graph_template_input_id = ? AND gti.graph_template_id = ? ORDER BY gti.sequence LIMIT 1", [(int) $input['id'], $graphTemplateId]);
+        if ($item !== []) {
+            $ask("gi_{$snmpQueryId}_{$graphTemplateId}_{$input['id']}_$column", (string) $input['name'], $of, (string) $item[$column], $inputFields[$column]);
+        }
     }
 
     $dataTemplates = db_fetch_assoc_prepared(
-        'SELECT dt.id AS data_template_id, dt.name AS data_template_name, dtd.*
+        'SELECT DISTINCT dt.name AS template_name, dtd.*
         FROM data_template AS dt
         INNER JOIN data_template_rrd AS dtr ON dtr.data_template_id = dt.id
         INNER JOIN data_template_data AS dtd ON dtd.data_template_id = dt.id
         INNER JOIN graph_templates_item AS gti ON gti.task_item_id = dtr.id
         WHERE dtr.local_data_id = 0 AND dtd.local_data_id = 0 AND gti.local_graph_id = 0 AND gti.graph_template_id = ?
-        GROUP BY dt.id ORDER BY dt.name',
+        ORDER BY dt.name, dt.id',
         [$graphTemplateId],
     );
-    foreach ($dataTemplates as $dt) {
-        $dtId = (int) $dt['data_template_id'];
-        $dtName = (string) ($dt['data_template_name'] ?? '');
-        if (($dt['t_name'] ?? '') === 'on') {
-            $prompts[] = [
-                'key' => sprintf('d_%d_%d_%d_name', $snmpQueryId, $graphTemplateId, $dtId),
-                'label' => sprintf('%s (%s)', __('Data Source Name'), $dtName),
-                'value' => (string) ($dt['name'] ?? ''),
-            ];
+    foreach ($dataTemplates as $source) {
+        $sourceId = (int) $source['data_template_id'];
+        $sourceOf = (string) $source['template_name'];
+        $scope = "{$snmpQueryId}_{$graphTemplateId}_{$sourceId}_";
+        $suggested = array_column(db_fetch_assoc_prepared('SELECT DISTINCT field_name FROM snmp_query_graph_rrd_sv WHERE snmp_query_graph_id = ? AND data_template_id = ?', [$snmpQueryGraphId, $sourceId]), 'field_name');
+        $askOpen("d_$scope", $sourceOf, $sourceFields, $source, $suggested);
+
+        // The outputs an item can have are those of the data input of its template.
+        $struct_data_source_item['data_input_field_id']['sql'] = "SELECT id, CONCAT(data_name, ' - ', name) AS name FROM data_input_fields WHERE data_input_id = " . (int) $source['data_input_id'] . " AND input_output = 'out' AND update_rra = 'on' ORDER BY data_name, name";
+        $itemFields = \Kadupul\LegacyWorker\graph_parameter_fields($db, $struct_data_source_item, 'data_template_rrd');
+        foreach (db_fetch_assoc_prepared('SELECT * FROM data_template_rrd WHERE data_template_id = ? AND local_data_id = 0 ORDER BY id', [$sourceId]) as $item) {
+            $askOpen("di_$scope{$item['id']}_", (string) $item['data_source_name'], $itemFields, $item, $suggested);
         }
-        foreach (db_fetch_assoc_prepared('SELECT id, data_source_name, t_rrd_maximum, rrd_maximum, t_rrd_minimum, rrd_minimum FROM data_template_rrd WHERE data_template_id = ? AND local_data_id = 0', [$dtId]) as $dti) {
-            $dtiId = (int) $dti['id'];
-            if (($dti['t_rrd_minimum'] ?? '') === 'on') {
-                $prompts[] = [
-                    'key' => sprintf('di_%d_%d_%d_%d_rrd_minimum', $snmpQueryId, $graphTemplateId, $dtId, $dtiId),
-                    'label' => sprintf('%s (%s)', __('Minimum Value'), (string) $dti['data_source_name']),
-                    'value' => (string) ($dti['rrd_minimum'] ?? '0'),
-                ];
-            }
-            if (($dti['t_rrd_maximum'] ?? '') === 'on') {
-                $prompts[] = [
-                    'key' => sprintf('di_%d_%d_%d_%d_rrd_maximum', $snmpQueryId, $graphTemplateId, $dtId, $dtiId),
-                    'label' => sprintf('%s (%s)', __('Maximum Value'), (string) $dti['data_source_name']),
-                    'value' => (string) ($dti['rrd_maximum'] ?? '100'),
-                ];
-            }
-        }
-        $dataInputId = (int) ($dt['data_input_id'] ?? 0);
-        $dtdId = (int) ($dt['id'] ?? 0);
-        if ($dataInputId > 0 && $dtdId > 0) {
-            foreach (db_fetch_assoc_prepared("SELECT dif.id, dif.name, dif.type_code, did.t_value, did.value FROM data_input_fields AS dif INNER JOIN data_input_data AS did ON did.data_input_field_id = dif.id AND did.data_template_data_id = ? WHERE dif.data_input_id = ? AND dif.input_output = 'in' AND did.t_value = 'on' ORDER BY dif.name, dif.id", [$dtdId, $dataInputId]) as $cf) {
-                $typeCode = (string) ($cf['type_code'] ?? '');
-                if ($typeCode !== '' && preg_match('/^' . VALID_HOST_FIELDS . '$/i', $typeCode) === 1) {
-                    continue;
-                }
-                if ($snmpQueryId > 0 && in_array($typeCode, ['index_type', 'index_value', 'output_type'], true)) {
-                    continue;
-                }
-                $prompts[] = [
-                    'key' => sprintf('c_%d_%d_%d_%d', $snmpQueryId, $graphTemplateId, $dtId, (int) $cf['id']),
-                    'label' => sprintf('%s (%s)', (string) $cf['name'], $dtName),
-                    'value' => (string) ($cf['value'] ?? ''),
-                ];
+
+        foreach (db_fetch_assoc_prepared("SELECT dif.id, dif.name, dif.data_name, dif.type_code, did.value FROM data_input_fields AS dif INNER JOIN data_input_data AS did ON did.data_input_field_id = dif.id AND did.data_template_data_id = ? WHERE dif.data_input_id = ? AND dif.input_output = 'in' AND did.t_value = 'on' ORDER BY dif.sequence, dif.name, dif.id", [(int) $source['id'], (int) $source['data_input_id']]) as $field) {
+            // The data query supplies its index. A device supplies only the fields that the template does not leave open.
+            if ($snmpQueryId < 1 || preg_match('/\A(?:index_type|index_value|output_type)\z/i', (string) $field['type_code']) !== 1) {
+                $ask("c_$scope{$field['id']}", (string) $field['name'], $sourceOf, (string) $field['value'], ['method' => graphs_new_credential_field($field) ? 'credential' : 'textbox', 'options' => null, 'max_length' => null]);
             }
         }
     }
@@ -264,7 +254,11 @@ try {
                     }
                     $createdIndexesByGraph[$sqgId] = $encodedList;
                 }
-                $defaultGraphId = (int) (read_user_setting('default_sgg_' . $qid, '0', true, $command['actor']) ?: ($queryGraphs[0]['id'] ?? 0));
+                $defaultGraphId = (int) read_user_setting('default_sgg_' . $qid, '0', true, $command['actor']);
+                if (!isset($createdIndexesByGraph[$defaultGraphId])) {
+                    // None chosen yet, or the chosen one is gone.
+                    $defaultGraphId = $queryGraphs[0]['id'] ?? 0;
+                }
 
                 $columns = [];
                 $rowsOut = [];
@@ -274,7 +268,9 @@ try {
                 if (!$xmlError) {
                     $matchedIndexes = [];
                     $indexWhere = graphs_new_snmp_index_filter_where($hostId, $qid, $filter, $matchedIndexes);
-                    if ($filter === '' || $matchedIndexes !== []) {
+                    if ($filter !== '' && $matchedIndexes === []) {
+                        $qPage = 1;
+                    } else {
                         $cachedFieldRows = db_fetch_assoc_prepared('SELECT DISTINCT field_name FROM host_snmp_cache WHERE host_id = ? AND snmp_query_id = ?', [$hostId, $qid]);
                         $cachedFields = [];
                         foreach ($cachedFieldRows as $cfr) {
@@ -298,17 +294,22 @@ try {
                         $orderType = (string) ($xml['index_order_type'] ?? '');
                         $orderSql = match ($orderType) {
                             'numeric' => 'ORDER BY CAST(snmp_index AS UNSIGNED)',
-                            'alphabetic' => 'ORDER BY snmp_index',
+                            'natural' => 'ORDER BY INET_ATON(snmp_index)',
                             default => 'ORDER BY snmp_index',
                         };
-                        $offset = ($qPage - 1) * $effectiveRows;
                         $limit = $effectiveRows + 1;
-                        $fetchedRows = db_fetch_assoc("SELECT " . implode(', ', $selectCols) . "
+                        $fetch = static fn(int $page): array => db_fetch_assoc("SELECT " . implode(', ', $selectCols) . "
                             FROM host_snmp_cache
                             WHERE host_id = $hostId AND snmp_query_id = $qid $indexWhere
                             GROUP BY host_id, snmp_query_id, snmp_index
                             $orderSql
-                            LIMIT $offset, $limit");
+                            LIMIT " . ($page - 1) * $effectiveRows . ", $limit");
+                        $fetchedRows = $fetch($qPage);
+                        if ($fetchedRows === [] && $qPage > 1) {
+                            // A page past the end, for example after a reload with fewer rows.
+                            $qPage = 1;
+                            $fetchedRows = $fetch($qPage);
+                        }
                         $hasNext = count($fetchedRows) > $effectiveRows;
                         foreach (array_slice($fetchedRows, 0, $effectiveRows) as $fr) {
                             $encoded = (string) encode_data_query_index((string) $fr['snmp_index']);
@@ -377,7 +378,7 @@ try {
                 throw new GraphRejected('Select a valid Graph Template.');
             }
             $selectedArray['cg'][$tid][$tid] = true;
-            foreach (graphCreatePrompts(0, $tid) as $p) {
+            foreach (graphCreatePrompts($db, $tid) as $p) {
                 $prompts[$p['key']] = $p;
             }
         }
@@ -402,7 +403,7 @@ try {
                 }
             }
             if (!empty($selectedArray['sg'][$qid][$sqgId])) {
-                foreach (graphCreatePrompts($qid, $gtId) as $p) {
+                foreach (graphCreatePrompts($db, $gtId, $qid, $sqgId) as $p) {
                     $prompts[$p['key']] = $p;
                 }
             }
@@ -418,6 +419,8 @@ try {
             $result = ['created' => 0, 'prompts' => array_values($prompts)];
         } else {
             $_POST = [];
+            // The page did not show the credential of the template, so a field left blank keeps it.
+            $overrides = array_filter($overrides, static fn(mixed $value, int|string $key): bool => $value !== '' || !($prompts[$key]['stored'] ?? false), ARRAY_FILTER_USE_BOTH);
             foreach ($overrides as $k => $v) {
                 if (is_string($k) && is_scalar($v)) {
                     $_POST[$k] = (string) $v;
@@ -463,7 +466,8 @@ try {
         }
         foreach ($submittedSettings as $name => $val) {
             if (is_string($name) && is_int($val)) {
-                set_user_setting($name, (string) $val, $command['actor']);
+                // The default page size is stored as the number of rows the installation shows.
+                set_user_setting($name, $name === 'num_rows_table' && $val === -1 ? (string) read_config_option('num_rows_table') : (string) $val, $command['actor']);
             }
         }
         $db->commit();

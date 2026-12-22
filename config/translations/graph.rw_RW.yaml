@@ -292,3 +292,6 @@ Align: Align
 'Enter a valid positive integer.': 'Enter a valid positive integer.'
 'Enter a valid integer.': 'Enter a valid integer.'
 'Enter single-line text.': 'Enter single-line text.'
+"List pages": "Amapaji y'urutonde"
+"Page %page%": "Ipaji %page%"
+"Leave blank to keep the stored value.": "Bireke ubusa kugira ngo ugumane agaciro kabitswe."

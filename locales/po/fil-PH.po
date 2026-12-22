@@ -314,29 +314,9 @@ msgstr "Idinagdag nang mano-mano sa pamamagitan ng device automation interface."
 msgid "All"
 msgstr "Lahat"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Pangalan ng Data Source"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Batay sa Graph Template"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Pamagat ng Graph"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Mga Bagong Graph para sa None Host Type"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Mga Bagong Graph para sa [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Patayong Label"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1246,6 +1218,10 @@ msgstr "Pamagat"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Kabuuang Row"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Patayong Label"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8102,6 +8078,10 @@ msgstr "Panuntunan sa Pagtutugma ng Graph"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Pangalan ng Graph Template"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Pamagat ng Graph"
 
 #: lib/api_automation.php
 msgid "ID"

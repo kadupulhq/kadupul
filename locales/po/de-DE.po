@@ -322,29 +322,9 @@ msgstr "Manuell über die Schnittstelle zur Geräteautomatisierung hinzugefügt.
 msgid "All"
 msgstr "Alle"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Name der Datenquelle"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Name des Graph-Templates"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Graph Titel"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -354,14 +334,6 @@ msgstr "Neue Diagramme für keinen Hosttyp"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Neue Diagramme für [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Vertikale Beschriftung"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1257,6 +1229,10 @@ msgstr "Titel"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Gesamtzahlen"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Vertikale Beschriftung"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8115,6 +8091,10 @@ msgstr "Graphische Übereinstimmungsregel"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Name des Graph Templates"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Graph Titel"
 
 #: lib/api_automation.php
 msgid "ID"

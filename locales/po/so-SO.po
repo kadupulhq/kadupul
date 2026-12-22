@@ -314,29 +314,9 @@ msgstr "Waxaa gacan ahaan loogu daray isdhexgalka otomaatiga qalabka."
 msgid "All"
 msgstr "Dhammaan"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Magaca Isha Xogta"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Ku Salaysan Qaab-dhismeedka Jaantuska"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Cinwaanka Jaantuska"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Jaantusyo Cusub oo loogu talagalay Nooca Martigeliye La'aanta"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Jaantusyo Cusub oo loogu talagalay [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Calaamadda Toosan"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1246,6 +1218,10 @@ msgstr "Cinwaan"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Wadarta Safafka"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Calaamadda Toosan"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8102,6 +8078,10 @@ msgstr "Xeerka Waafaqidda Jaantuska"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Magaca Qaabka Jaantuska"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Cinwaanka Jaantuska"
 
 #: lib/api_automation.php
 msgid "ID"

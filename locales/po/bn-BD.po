@@ -314,29 +314,9 @@ msgstr "ডিভাইস অটোমেশন ইন্টারফেসে�
 msgid "All"
 msgstr "সব"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "ডেটা সোর্স নাম"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "গ্রাফ টেমপ্লেট-ভিত্তিক"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "গ্রাফ শিরোনাম"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "হোস্ট ধরনবিহীন নতুন গ্রাফস
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "[ %s ] (%s %s)-এর জন্য নতুন গ্রাফসমূহ"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "উল্লম্ব লেবেল"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1246,6 +1218,10 @@ msgstr "শিরোনাম"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "মোট সারি"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "উল্লম্ব লেবেল"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8102,6 +8078,10 @@ msgstr "গ্রাফ ম্যাচ নিয়ম"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "গ্রাফ টেমপ্লেটের নাম"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "গ্রাফ শিরোনাম"
 
 #: lib/api_automation.php
 msgid "ID"

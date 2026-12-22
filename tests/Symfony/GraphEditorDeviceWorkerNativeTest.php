@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 require_once __DIR__ . '/NativeWorkerCandidate.php';
+require_once __DIR__ . '/UnremovableWorkerBuffer.php';
 
 use Kadupul\Graphing\Domain\GraphTemplateInputColumn;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -30,6 +31,7 @@ use PHPUnit\Framework\TestCase;
 final class GraphEditorDeviceWorkerNativeTest extends TestCase
 {
     use NativeWorkerCandidate;
+    use UnremovableWorkerBuffer;
 
     private const array TABLES = [
         'graph_local' => 'id', 'graph_templates_graph' => 'id', 'graph_templates_item' => 'id', 'data_local' => 'id',
@@ -62,10 +64,13 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
                     return ['name' => 'Described by a plugin'] + $details;
                 }
 
-                function graphprobe_buffer(): void
+                function graphprobe_choices(): void
                 {
-                    set_error_handler(static fn(): bool => true, E_NOTICE);
-                    ob_start(null, 0, PHP_OUTPUT_HANDLER_STDFLAGS & ~PHP_OUTPUT_HANDLER_REMOVABLE);
+                    $_SESSION['sess_user_id'] = 9;
+                    foreach ([12, 13] as $device) {
+                        $choices = graphWorkerTaskItemChoices(current($GLOBALS['database_sessions']), $device, -1, 0);
+                        db_execute_prepared('INSERT INTO probe_hooks (code, graphs) VALUES (?, ?)', ["device $device", implode(',', array_column($choices, 'id'))]);
+                    }
                 }
 
                 function graphprobe_graph(array $graph): array
@@ -400,6 +405,11 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertGreaterThan(0, (int) $this->db->query("SELECT value FROM settings WHERE name = 'time_last_change_graph'")->fetchColumn());
         // The same form again stores the same values.
         self::assertSame(['ok', ['id' => 102, 'changed' => false, 'untemplated_step' => false, 'host_id' => 12]], $this->save(102, $settings));
+        // A field that is not sent keeps its value.
+        $label = str_repeat('界', 100);
+        self::assertSame('ok', $this->save(102, ['input_values' => [$this->input('line_width') => '1,25', $this->input('text_format') => $label]] + $settings)[0]);
+        $item = $this->row('graph_templates_item', 502);
+        self::assertSame(['1.25', $label, '7F', '401'], [$item['line_width'], $item['text_format'], $item['alpha'], $item['task_item_id']]);
     }
 
     public function testAGraphWithATemplateOpensLockedUnlessTheUserOrTheInstallationUnlocksIt(): void
@@ -443,8 +453,32 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
 
     public function testAnAnswerThatCannotBeSeparatedFromOtherOutputIsNoSuccess(): void
     {
-        $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('graphprobe', 'config_arrays', 'setup.php', 'graphprobe_buffer', 1)");
-        self::assertSame(['failed', []], $this->refusal('find', [], 101));
+        self::assertSame(['failed', []], self::withUnremovableBuffer(fn(): array => $this->refusal('find', [], 101)));
+    }
+
+    public function testACommandTheWorkerDoesNotKnowChangesNothing(): void
+    {
+        $before = $this->state();
+        self::assertSame('Invalid command.', $this->refusal('rename', ['revision' => $this->revision(101)], 101)[1]['message'] ?? null);
+        self::assertSame('Invalid command.', $this->refusal('find', [], 4294967296)[1]['message'] ?? null);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testATemplateWhoseDataInputIsNotWhitelistedMakesNoGraph(): void
+    {
+        $this->templated();
+        $before = $this->state();
+        $config = self::$candidate . '/include/config.php';
+        $original = (string) file_get_contents($config);
+        // A whitelist that is configured and missing permits no data input at all.
+        file_put_contents($config, "\n\$input_whitelist = __DIR__ . '/no-such-whitelist.json';\n", FILE_APPEND);
+        try {
+            [$status, $result] = $this->save(0, ['template_spec' => '5', 'host_id' => 12]);
+        } finally {
+            file_put_contents($config, $original);
+        }
+        self::assertSame(['rejected', 'Unable to create Graph from the selected Graph Template.'], [$status, $result['message'] ?? null]);
+        self::assertSame($before, $this->state());
     }
 
     public function testARefusedSaveStoresNothing(): void
@@ -467,6 +501,7 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
             'a template that does not exist' => [['template_spec' => '99'], 'template_spec'],
             'a malformed template' => [['template_spec' => '5_'], 'template_spec'],
             'an invalid input value' => [['input_values' => [$this->input('color_id') => 'red']], 'inp_' . $this->input('color_id')],
+            'an invalid input value after a valid one' => [['input_values' => [$this->input('alpha') => '7F', $this->input('line_width') => '999.9']], 'inp_' . $this->input('line_width')],
             'an input value that is no text' => [['input_values' => [$this->input('alpha') => ['FF']]], 'inp_' . $this->input('alpha')],
         ] as $case => [$change, $field]) {
             [$status, $result] = $this->save(102, $change + $settings);
@@ -643,6 +678,11 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         // The current data source is not named when its device is denied.
         self::assertSame([0, 402], $offered(['data_template_filter' => 8, 'current_task_item_id' => 404]));
         self::assertSame(['denied', []], $this->refusal('item_data_sources', ['host_filter' => 13]));
+
+        // The list itself names no data source of a denied device either, should a caller not have checked it.
+        $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('graphprobe', 'config_arrays', 'setup.php', 'graphprobe_choices', 1)");
+        $page([]);
+        self::assertSame([['code' => 'device 12', 'graphs' => '0,401,402'], ['code' => 'device 13', 'graphs' => '0']], $this->state()['probe_hooks']);
     }
 
     /**
@@ -776,6 +816,19 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         [$status, $answer] = $this->changeDevice($revisions, 0);
 
         self::assertSame([1, 'denied'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
+        self::assertSame($before, $this->state());
+    }
+
+    public function testABatchThatIsRefusedAfterItsFirstMoveIsUndone(): void
+    {
+        $this->graph(102, 302, 402, 502);
+        $revisions = [101 => $this->revision(101), 102 => $this->revision(102)];
+        $before = $this->state();
+        // Moving the first Graph takes the data source of the second one to the denied device.
+        $this->db->exec('CREATE TRIGGER move_source AFTER UPDATE ON graph_local FOR EACH ROW UPDATE data_local SET host_id = 13 WHERE id = 302');
+        [$status, $answer] = $this->changeDevice($revisions, 0);
+
+        self::assertSame([1, 'denied', []], [$status, $answer['status'], $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
         self::assertSame($before, $this->state());
     }
 
@@ -994,6 +1047,12 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertSame(['ok', ['applied' => 2]], $this->apply('place-on-report', [101, 102], ['report_id' => 31, 'timespan' => 3, 'align' => 1]));
         self::assertSame([['31', '101', '12', '3', '1', '1'], ['31', '102', '12', '3', '1', '2']], $this->db->query('SELECT report_id, local_graph_id, host_id, timespan, align, sequence FROM reports_items ORDER BY id')->fetchAll(\PDO::FETCH_NUM));
         self::assertSame(['11:101,102'], $this->told());
+
+        // The report changes hands once the first Graph is on it, so neither Graph is added.
+        $this->db->exec('DELETE FROM reports_items; CREATE TRIGGER hand_over AFTER INSERT ON reports_items FOR EACH ROW UPDATE reports SET user_id = 1 WHERE id = NEW.report_id');
+        [$status, $result] = $this->apply('place-on-report', [101, 102], ['report_id' => 31, 'timespan' => 3, 'align' => 1]);
+        self::assertSame(['rejected', 'Unable to add Graphs to the selected Report.'], [$status, $result['message'] ?? null]);
+        self::assertSame([[], '9', ['11:101,102']], [$this->db->query('SELECT id FROM reports_items')->fetchAll(), $this->row('reports', 31)['user_id'], $this->told()]);
     }
 
     public function testGraphsArePlacedOnABranchOfAPermittedTree(): void
@@ -1003,13 +1062,13 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         $this->catalog();
         $this->db->exec("INSERT INTO graph_tree_items (id, parent, graph_tree_id, local_graph_id, title, host_id, position) VALUES (91, 0, 81, 0, 'Site', 0, 1), (92, 91, 81, 0, 'Rack', 0, 1), (93, 0, 81, 0, '', 12, 2), (94, 0, 82, 0, 'Elsewhere', 0, 1), (95, 91, 81, 0, '', 0, 2)");
         $page = $this->confirmation('place-on-tree', [101]);
-        self::assertSame([[81 => 'Allowed tree'], [0 => '[Root]', 91 => 'Site', 92 => 'Site / Rack', 95 => 'Site / ']], [$page['trees'], $page['branches']]);
+        self::assertSame([[81 => 'Allowed tree'], [0 => '[Root]', 91 => 'Site', 92 => 'Site / Rack']], [$page['trees'], $page['branches']], 'neither a device nor an item without a title is a branch');
         self::assertSame(['denied', []], $this->refusal('select', ['operation' => 'place-on-tree', 'ids' => [101], 'tree_id' => 82]));
 
         $place = fn(int $tree, int $branch, array $graphs = [101]): array => $this->apply('place-on-tree', $graphs, ['tree_id' => $tree, 'tree_item_id' => $branch]);
         self::assertSame([['denied', []], ['denied', []]], [$place(0, 0), $place(82, 0)]);
         self::assertSame(['rejected', 'tree_item_id'], [($refused = $place(81, 94))[0], $refused[1]['field']]);
-        self::assertSame('failed', $place(81, 93)[0], 'a device is no branch');
+        self::assertSame(['rejected', 'tree_item_id'], [($device = $place(81, 93))[0], $device[1]['field']], 'a device is no branch');
         self::assertSame(['ok', ['applied' => 1]], $place(81, 0));
         self::assertSame(['ok', ['applied' => 2]], $place(81, 92, [101, 102]));
         // Placed once more a Graph stays there once.

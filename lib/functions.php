@@ -1111,15 +1111,16 @@ function get_selected_theme()
  * @param bool $allow_nulls      whether to allow an empty string as a value or not
  * @param int $custom_message    the ID of the message to raise upon an error which is defined in the
  *   $messages array in 'include/global_arrays.php'
+ * @param bool $credential       whether the value is a credential, which is neither logged nor kept for redisplay
  *
  * @return string                the original $field_value
  */
-function form_input_validate($field_value, $field_name, $regexp_match, $allow_nulls, $custom_message = 3)
+function form_input_validate($field_value, $field_name, $regexp_match, $allow_nulls, $custom_message = 3, $credential = false)
 {
     global $messages;
 
     /* write current values to the "field_values" array so we can retain them */
-    $_SESSION['sess_field_values'][$field_name] = $field_value;
+    $_SESSION['sess_field_values'][$field_name] = $credential ? '' : $field_value;
 
     if (($allow_nulls == true) && ($field_value == '')) {
         return $field_value;
@@ -1138,7 +1139,7 @@ function form_input_validate($field_value, $field_name, $regexp_match, $allow_nu
         $regex_error = $regex_result === false ? preg_last_error_msg() : '';
         if (read_config_option('log_validation') == 'on') {
             cacti_log(
-                "Form Validation Failed: Variable '$field_name' with Value '$field_value' Failed REGEX '$regexp_match'"
+                "Form Validation Failed: Variable '$field_name' with Value '" . ($credential ? '(credential)' : $field_value) . "' Failed REGEX '$regexp_match'"
                 . ($regex_error !== '' ? ' (PCRE: ' . $regex_error . ')' : ''),
                 false
             );

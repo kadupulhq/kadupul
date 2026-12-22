@@ -314,29 +314,9 @@ msgstr "በመሣሪያ አውቶሜሽን በይነገጽ በኩል በእጅ �
 msgid "All"
 msgstr "ሁሉም"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "የውሂብ ምንጭ ስም"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "በግራፍ አብነት ላይ የተመሠረተ"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "የግራፍ ርዕስ"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "ለNone አስተናጋጅ ዓይነት አዲስ ግራፎች"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "ለ[ %s ] (%s %s) አዲስ ግራፎች"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "አቀባዊ መለያ"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1246,6 +1218,10 @@ msgstr "ርዕስ"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "ጠቅላላ ረድፎች"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "አቀባዊ መለያ"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8102,6 +8078,10 @@ msgstr "የግራፍ ማዛመጃ ደንብ"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "የግራፍ አብነት ስም"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "የግራፍ ርዕስ"
 
 #: lib/api_automation.php
 msgid "ID"

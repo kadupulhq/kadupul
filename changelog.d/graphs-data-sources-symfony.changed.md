@@ -9,3 +9,7 @@
   `data_source_action_execute`, `data_sources_table`, `data_source_edit_top` and
   `data_source_edit_bottom`. `data_source_action_bottom` still runs after each
   bulk action.
+- The graph pages and New Graphs no longer run the plugin hooks
+  `graphs_action_array`, `graphs_action_prepare`, `graphs_action_execute`,
+  `graphs_item_array`, `graph_edit_after` and `graphs_new_top_links`.
+  `graphs_action_bottom` still runs after each bulk action.

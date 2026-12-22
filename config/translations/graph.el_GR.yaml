@@ -292,3 +292,6 @@ Align: Align
 'Enter a valid positive integer.': 'Enter a valid positive integer.'
 'Enter a valid integer.': 'Enter a valid integer.'
 'Enter single-line text.': 'Enter single-line text.'
+"List pages": "Σελίδες λίστας"
+"Page %page%": "Σελίδα %page%"
+"Leave blank to keep the stored value.": "Αφήστε το κενό για να διατηρηθεί η αποθηκευμένη τιμή."

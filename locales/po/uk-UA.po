@@ -315,29 +315,9 @@ msgstr "Додано вручну через інтерфейс автомати
 msgid "All"
 msgstr "Усі"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "І'мя Джерела Даних"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "На основі Шаблонів Графіків"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Заголовок Графіку"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -347,14 +327,6 @@ msgstr "Нові графіки для Хостів без Типу"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Нові Графіки для [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Вертикальний Підпис"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1251,6 +1223,10 @@ msgstr "Заголовок"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Всього Рядків"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Вертикальний Підпис"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8107,6 +8083,10 @@ msgstr "Правило відповідності графіків"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Ім'я Шаблону Графіків"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Заголовок Графіку"
 
 #: lib/api_automation.php
 msgid "ID"

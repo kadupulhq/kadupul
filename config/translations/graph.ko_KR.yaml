@@ -292,3 +292,6 @@ Align: Align
 'Enter a valid positive integer.': 'Enter a valid positive integer.'
 'Enter a valid integer.': 'Enter a valid integer.'
 'Enter single-line text.': 'Enter single-line text.'
+"List pages": "목록 페이지"
+"Page %page%": "%page% 페이지"
+"Leave blank to keep the stored value.": "저장된 값을 유지하려면 비워 두세요."
