@@ -328,11 +328,17 @@ final class GraphCreationWorkerNativeTest extends TestCase
         $this->open();
         $log = self::$candidate . '/log/refused-values.log';
         $this->db->prepare("REPLACE INTO settings (name, value) VALUES ('log_validation', 'on'), ('log_destination', '1'), ('path_cactilog', ?)")->execute([$log]);
+        $asked = $this->prompts(['template_ids' => [5]]);
         $before = $this->state();
-        foreach (['901' => 'no path', '902' => 'SECRET 1'] as $field => $value) {
-            [$status, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ["c_0_5_3_$field" => $value], 'overrides_submitted' => true], 12);
-            self::assertSame([1, 'rejected', ['message' => 'Unable to create Graphs with the submitted values.']], [$status, $answer['status'], array_intersect_key($answer['result'], ['message' => 0])], json_encode($answer, JSON_THROW_ON_ERROR));
-            self::assertStringNotContainsString($value, json_encode($answer, JSON_THROW_ON_ERROR));
+        foreach (['901' => ['no path', 'no path'], '902' => ['SECRET 1', '']] as $field => [$value, $shown]) {
+            [$status, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['g_0_5_title' => 'Chosen', "c_0_5_3_$field" => $value], 'overrides_submitted' => true], 12);
+            self::assertSame([1, 'rejected', 'Unable to create Graphs with the submitted values.', ["c_0_5_3_$field"]], [$status, $answer['status'], $answer['result']['message'], $answer['result']['refused']], json_encode($answer, JSON_THROW_ON_ERROR));
+            // The same values are asked for again, with the answers.
+            $again = $asked;
+            $again['g_0_5_title']['value'] = 'Chosen';
+            $again["c_0_5_3_$field"]['value'] = $shown;
+            self::assertSame($again, array_column($answer['result']['prompts'], null, 'key'));
+            self::assertStringNotContainsString('SECRET', json_encode($answer, JSON_THROW_ON_ERROR));
         }
         self::assertSame($before, $this->state());
         $logged = (string) file_get_contents($log);
@@ -340,6 +346,49 @@ final class GraphCreationWorkerNativeTest extends TestCase
         self::assertStringContainsString("Variable 'c_0_5_3_901' with Value 'no path'", $logged);
         self::assertStringContainsString("Variable 'c_0_5_3_902'", $logged);
         self::assertStringNotContainsString('SECRET', $logged);
+    }
+
+    public function testOnlyWhatTheTemplatesLeaveOpenIsTakenFromThePage(): void
+    {
+        $this->open();
+        [$status, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_909' => '1200', 'c_0_5_3_905' => 'posted', 'g_0_5_height' => '900', 'd_0_5_3_rrd_step' => '60', 'c_0_5_3_901' => ['/tmp']], 'overrides_submitted' => true], 12);
+        self::assertSame([0, 1], [$status, $answer['result']['created'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
+        $created = $this->created();
+        self::assertSame(['1200', 'of the template', '/var'], [$created['port'], $created['fixed'], $created['path']]);
+        $settings = fn(string $graph, string $source): array => $this->db->query("SELECT gtg.height, dtd.rrd_step FROM graph_templates_graph gtg, data_template_data dtd WHERE gtg.$graph AND dtd.$source")->fetchAll(\PDO::FETCH_NUM);
+        self::assertSame($settings('id = 5', 'id = 3'), $settings('local_graph_id > 0', 'local_data_id > 0'));
+    }
+
+    /** @return iterable<string, array{string, string, string, bool}> */
+    public static function customFields(): iterable
+    {
+        yield 'type of an SNMP field' => ['Text', 'text', 'snmp_auth_passphrase', true];
+        yield 'name of a token' => ['API Token', 'text', '', true];
+        yield 'variable of a secret' => ['Text', 'client_secret', '', true];
+        yield 'user name' => ['Text', 'snmp_username', '', true];
+        yield 'port' => ['Port', 'port', 'snmp_port', false];
+    }
+
+    #[DataProvider('customFields')]
+    public function testACredentialIsKnownByItsTypeOrEitherName(string $name, string $variable, string $type, bool $credential): void
+    {
+        $this->open();
+        $this->db->prepare('UPDATE data_input_fields SET name = ?, data_name = ?, type_code = ? WHERE id = 909')->execute([$name, $variable, $type]);
+        $prompt = $this->prompts(['template_ids' => [5]])['c_0_5_3_909'];
+        self::assertSame($credential ? ['credential', '', true] : ['text', '1161', false], [$prompt['kind'], $prompt['value'], $prompt['stored']]);
+    }
+
+    public function testTheTraceOfDataSourcesHoldsNoCredential(): void
+    {
+        $this->open();
+        $log = self::$candidate . '/log/trace.log';
+        $this->db->prepare("REPLACE INTO settings (name, value) VALUES ('data_source_trace', 'on'), ('log_destination', '1'), ('path_cactilog', ?)")->execute([$log]);
+        $this->db->exec("UPDATE graph_templates SET test_source = 'on' WHERE id = 5; UPDATE data_template_rrd SET hash = 'r601' WHERE id = 601");
+        $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_902' => 'typed', 'c_0_5_3_908' => 'secret'], 'overrides_submitted' => true], 12);
+        $logged = (string) file_get_contents($log);
+        unlink($log);
+        self::assertStringContainsString('DSTRACE', $logged);
+        self::assertDoesNotMatchRegularExpression('/hidden|typed|secret/', $logged);
     }
 
     /**
@@ -551,6 +600,7 @@ final class GraphCreationWorkerNativeTest extends TestCase
 
         self::assertSame($expected, $answer['status'], json_encode($answer, JSON_THROW_ON_ERROR));
         if ($expected === 'ok') {
+            self::assertSame(['reloaded' => true], $answer['result']);
             self::assertSame([['host_id' => '12', 'snmp_query_id' => '7']], $this->state()['probe_queries']);
             // The interfaces are sorted by their number. The other device's query and cache are left alone.
             self::assertSame(['ifIndex', ''], array_column($this->state()['host_snmp_query'], 'sort_field'));
@@ -560,6 +610,24 @@ final class GraphCreationWorkerNativeTest extends TestCase
 
             return;
         }
+        self::assertSame($before, $this->state());
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function devicesThatAreNotAsked(): iterable
+    {
+        yield 'disabled' => ["disabled = 'on'"];
+        yield 'down' => ['status = 1'];
+    }
+
+    #[DataProvider('devicesThatAreNotAsked')]
+    public function testADataQueryThatWasLeftOutIsNotCalledReloaded(string $state): void
+    {
+        $this->db->exec("UPDATE host SET $state WHERE id = 12");
+        $before = $this->state();
+        [, $answer] = $this->creator('reload_query', ['query_id' => 7], 12);
+
+        self::assertSame(['ok', ['reloaded' => false]], [$answer['status'], $answer['result']]);
         self::assertSame($before, $this->state());
     }
 

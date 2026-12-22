@@ -16,6 +16,7 @@ use Kadupul\Graphing\Domain\GraphCreationPreference;
 use Kadupul\Graphing\Domain\GraphEdit;
 use Kadupul\Graphing\Domain\GraphNotFound;
 use Kadupul\Graphing\Domain\GraphRejected;
+use Kadupul\Graphing\Domain\GraphValuesRejected;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -81,10 +82,10 @@ final readonly class GraphCreationController
         $rows = (int) $rowsRaw;
 
         $queryPages = [];
-        foreach ($query as $qk => $qv) {
-            // PHP makes a numeric parameter name an integer.
-            if (preg_match('/\Apage([1-9][0-9]{0,9})\z/', (string) $qk, $m) === 1) {
-                $pStr = is_int($qv) ? (string) $qv : $qv;
+        // PHP makes a numeric parameter name an integer, which preg_match() does not take.
+        foreach (array_map(strval(...), array_keys($query)) as $name) {
+            if (preg_match('/\Apage([1-9][0-9]{0,9})\z/', $name, $m) === 1) {
+                $pStr = is_int($query[$name]) ? (string) $query[$name] : $query[$name];
                 if (!is_string($pStr) || preg_match('/\A[1-9][0-9]{0,4}\z/', $pStr) !== 1) {
                     return $this->text('Invalid New Graphs request.', 400, $translator);
                 }
@@ -94,6 +95,7 @@ final readonly class GraphCreationController
 
         $errorMessage = null;
         $prompts = [];
+        $refused = [];
         $pendingTemplates = [];
         $pendingQueries = [];
         $status = 200;
@@ -187,6 +189,12 @@ final readonly class GraphCreationController
                 }
             } catch (AggregateTemplateAccessDenied $error) {
                 return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
+            } catch (GraphValuesRejected $error) {
+                $errorMessage = $translator->trans($error->getMessage(), [], self::DOMAIN);
+                $prompts = $error->prompts;
+                $refused = $error->refused;
+                $pendingTemplates = $templateIds;
+                $pendingQueries = $selectedQueries;
             } catch (GraphRejected $error) {
                 $errorMessage = $translator->trans($error->getMessage(), $error->parameters, self::DOMAIN);
             } catch (\Throwable) {
@@ -223,6 +231,7 @@ final readonly class GraphCreationController
             'rowChoices' => self::ROW_CHOICES,
             'errorMessage' => $errorMessage,
             'prompts' => $prompts,
+            'refused' => $refused,
             'pendingTemplates' => $pendingTemplates,
             'pendingQueries' => $pendingQueries,
             'createdCount' => $createdCount,
@@ -255,9 +264,9 @@ final readonly class GraphCreationController
             return $this->text('Invalid New Graphs request.', 422, $translator);
         }
         try {
-            $gateway->reloadQuery($actor->id, $hostId, $queryId);
+            $ran = $gateway->reloadQuery($actor->id, $hostId, $queryId);
 
-            return new RedirectResponse($urls->generate('graph_creation', ['host_id' => $hostId, 'reloaded' => '1']), 303, self::HEADERS);
+            return new RedirectResponse($urls->generate('graph_creation', ['host_id' => $hostId] + ($ran ? ['reloaded' => '1'] : [])), 303, self::HEADERS);
         } catch (AggregateTemplateAccessDenied $error) {
             return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
         } catch (GraphNotFound $error) {

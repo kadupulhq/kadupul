@@ -20,7 +20,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
         <p><output>{{ 'Default Settings Saved'|trans }}</output></p>
     {% endif %}
     {% if errorMessage %}
-        <p role="alert">{{ errorMessage }}</p>
+        <p role="alert">{{ errorMessage }}{% for prompt in prompts|filter(p => p.key in refused) %}<br>{{ prompt.label }}{% endfor %}</p>
     {% endif %}
 
     {% if prompts is not empty %}
@@ -45,7 +45,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                     <p>
                         <label for="override_{{ prompt.key }}">{{ prompt.label }}</label>
                         {% if prompt.kind == 'choice' %}
-                            <select id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]">
+                            <select id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]"{% if prompt.key in refused %} aria-invalid="true"{% endif %}>
                                 {% for value, label in prompt.choices %}
                                     <option value="{{ value }}"{% if (value ~ '') is same as(prompt.value) %} selected{% endif %}>{{ label }}</option>
                                 {% endfor %}
@@ -53,12 +53,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
                         {% elseif prompt.kind == 'checkbox' %}
                             {# A browser sends nothing for a cleared box, so the empty value goes ahead of it. #}
                             <input type="hidden" name="overrides[{{ prompt.key }}]" value="">
-                            <input type="checkbox" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" value="on"{% if prompt.value == 'on' %} checked{% endif %}>
+                            <input type="checkbox" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" value="on"{% if prompt.value == 'on' %} checked{% endif %}{% if prompt.key in refused %} aria-invalid="true"{% endif %}>
                         {% elseif prompt.kind == 'credential' %}
-                            <input type="password" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" autocomplete="new-password"{% if prompt.stored %} aria-describedby="stored_{{ prompt.key }}"{% endif %}>
+                            <input type="password" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" autocomplete="new-password"{% if prompt.stored %} aria-describedby="stored_{{ prompt.key }}"{% endif %}{% if prompt.key in refused %} aria-invalid="true"{% endif %}>
                             {% if prompt.stored %}<small id="stored_{{ prompt.key }}">{{ 'Leave blank to keep the stored value.'|trans }}</small>{% endif %}
                         {% else %}
-                            <input type="text" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" value="{{ prompt.value }}"{% if prompt.max_length %} maxlength="{{ prompt.max_length }}"{% endif %}>
+                            <input type="text" id="override_{{ prompt.key }}" name="overrides[{{ prompt.key }}]" value="{{ prompt.value }}"{% if prompt.max_length %} maxlength="{{ prompt.max_length }}"{% endif %}{% if prompt.key in refused %} aria-invalid="true"{% endif %}>
                         {% endif %}
                     </p>
                 {% endfor %}

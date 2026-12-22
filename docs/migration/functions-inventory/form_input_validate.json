@@ -52,6 +52,15 @@
                     "variadic": false,
                     "has_default": true,
                     "default": "3"
+                },
+                {
+                    "name": "credential",
+                    "type": null,
+                    "nullable": false,
+                    "by_ref": false,
+                    "variadic": false,
+                    "has_default": true,
+                    "default": "false"
                 }
             ],
             "return_type": null,
