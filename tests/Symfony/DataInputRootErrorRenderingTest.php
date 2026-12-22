@@ -8,13 +8,14 @@ namespace Kadupul\Tests;
 use Kadupul\DataInput\Infrastructure\Symfony\Form\DataInputActionType;
 use Kadupul\DataInput\Infrastructure\Symfony\Form\DataInputFieldType;
 use Kadupul\Kernel;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
 
 final class DataInputRootErrorRenderingTest extends TestCase
 {
-    /** @dataProvider confirmationTemplates */
+    #[DataProvider('confirmationTemplates')]
     public function testRootValidationFailureAppearsOnce(string $template, string $type): void
     {
         $kernel = new Kernel('test', true);

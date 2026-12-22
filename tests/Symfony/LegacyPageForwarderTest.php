@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 use Kadupul\Platform\Infrastructure\Symfony\LegacyPageForwarder;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -17,7 +18,7 @@ use Symfony\Component\HttpKernel\KernelInterface;
 
 final class LegacyPageForwarderTest extends TestCase
 {
-    /** @dataProvider scripts */
+    #[DataProvider('scripts')]
     public function testPreservesPostQueryCookieAndSubdirectory(string $script, string $route): void
     {
         $original = Request::create('https://monitor.invalid/console/' . $script . '?action=edit&filter=red', 'POST', ['selected_items' => 'expired'], ['Cacti' => 'opaque'], [], [

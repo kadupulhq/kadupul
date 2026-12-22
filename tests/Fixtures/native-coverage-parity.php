@@ -25,9 +25,14 @@ foreach ($sources as $source) {
 $native = extension_loaded('pcov') || extension_loaded('xdebug');
 final class NativeCoverageParityRecordedDriver extends Driver
 {
-    public function nameAndVersion(): string
+    public function name(): string
     {
         return 'Recorded library-parity data';
+    }
+
+    public function version(): string
+    {
+        return '1';
     }
 
     public function start(): void {}

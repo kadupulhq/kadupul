@@ -14,6 +14,7 @@ use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\GraphDefinition\Domain\VdefListCriteria;
 use Kadupul\GraphDefinition\Infrastructure\Legacy\LegacyVdefEditor;
 use Kadupul\GraphDefinition\Infrastructure\Persistence\DoctrineVdefCatalog;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class VdefAdministrationTest extends TestCase
@@ -195,7 +196,7 @@ final class VdefAdministrationTest extends TestCase
         self::assertSame(2, (int) $this->database->fetchOne('SELECT COUNT(*) FROM vdef_items WHERE vdef_id = 2'));
     }
 
-    /** @dataProvider legacyReferenceValues */
+    #[DataProvider('legacyReferenceValues')]
     public function testLegacyReferenceIdentityMatchesPreviewAndDeletion(string $value): void
     {
         $this->database->executeStatement("INSERT INTO vdef VALUES (3, 'hash-three', 'Nested target')");
@@ -216,7 +217,7 @@ final class VdefAdministrationTest extends TestCase
         self::assertSame('Nested target', $this->database->fetchOne('SELECT name FROM vdef WHERE id = 3'));
     }
 
-    /** @dataProvider legacyReferenceValues */
+    #[DataProvider('legacyReferenceValues')]
     public function testSelfReferenceDoesNotCountAsExternalUsage(string $value): void
     {
         $this->database->insert('vdef', ['id' => 3, 'hash' => 'self-parent', 'name' => 'Self reference']);
@@ -226,7 +227,7 @@ final class VdefAdministrationTest extends TestCase
         self::assertFalse($rows[0]->inUse());
     }
 
-    /** @dataProvider legacyReferenceValues */
+    #[DataProvider('legacyReferenceValues')]
     public function testDeletingSelfReferenceRemovesOwnedItemsAtomically(string $value): void
     {
         $this->database->insert('vdef', ['id' => 3, 'hash' => 'self-parent', 'name' => 'Self reference']);
@@ -242,7 +243,7 @@ final class VdefAdministrationTest extends TestCase
         return array_map(static fn(string $value): array => [$value], ['03', '3 ', ' 3', '+3', '3tail', '3.9', '3e0', '30e-1']);
     }
 
-    /** @dataProvider invalidDuplicateTitles */
+    #[DataProvider('invalidDuplicateTitles')]
     public function testDuplicateRejectsInvalidNamesWithoutPartialCopies(string $format): void
     {
         $parents = $this->database->fetchAllAssociative('SELECT * FROM vdef ORDER BY id');
