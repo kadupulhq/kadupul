@@ -531,9 +531,7 @@ try {
             if (cacti_sizeof(db_fetch_row_prepared('SELECT id FROM user_auth WHERE username = ? AND realm = ?', [$newUsername, $newRealm]))) {
                 throw new UserAdminRejected('A User with that User Name already exists in the selected realm.', 'new_username');
             }
-            if (user_copy((string) $sourceRow['username'], $newUsername, (int) $sourceRow['realm'], $newRealm, false, ['full_name' => $newFullname]) === false) {
-                throw new RuntimeException('User copy failed.');
-            }
+            \Kadupul\LegacyWorker\copy_account((string) $sourceRow['username'], (int) $sourceRow['realm'], $newUsername, $newRealm, false, ['full_name' => $newFullname]);
         } elseif ($op === 'batch-copy') {
             $templateId = is_numeric($options['template_user'] ?? null) ? (int) $options['template_user'] : 0;
             $templateRow = db_fetch_row_prepared('SELECT id, username, realm FROM user_auth WHERE id = ? AND realm = 0', [$templateId]);
@@ -542,9 +540,7 @@ try {
             }
             [$rows, $skipped] = kadupul_user_admin_unprotected($op, $rows, $actorId, $adminUserId);
             \Kadupul\LegacyWorker\change_each($rows, static function (int $uid, array $targetRow) use ($templateRow): void {
-                if (user_copy((string) $templateRow['username'], (string) $targetRow['username'], 0, (int) $targetRow['realm'], true) === false) {
-                    throw new RuntimeException('Batch user copy failed.');
-                }
+                \Kadupul\LegacyWorker\copy_account((string) $templateRow['username'], 0, (string) $targetRow['username'], (int) $targetRow['realm'], true);
                 reset_user_perms($uid);
             }, $changed);
         } else {

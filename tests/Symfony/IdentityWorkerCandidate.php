@@ -53,6 +53,15 @@ trait IdentityWorkerCandidate
                         $_SESSION['sess_error_fields']['identityprobe'] = 'identityprobe';
                     }
                 }
+                function identityprobe_copied(array $copy): array
+                {
+                    db_execute_prepared('INSERT INTO probe_hooks (hook, value) VALUES (?, ?)', ['copied', (string) $copy['new_id']]);
+                    if (db_fetch_cell("SELECT value FROM settings WHERE name = 'identityprobe_breaks'") === 'on') {
+                        throw new RuntimeException('The fixture plugin failed.');
+                    }
+
+                    return $copy;
+                }
                 function identityprobe_removed($id)
                 {
                     db_execute_prepared('INSERT INTO probe_hooks (hook, value) VALUES (?, ?)', ['removed', (string) $id]);

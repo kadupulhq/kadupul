@@ -506,4 +506,28 @@ final class UserAdminWorkerNativeTest extends TestCase
         $refused = $this->change('save_settings', 42, ['settings' => ['title_font' => "bad\\font'name"]]);
         self::assertSame('rejected', $refused['status']);
     }
+
+    /** Plugins hear of a copy once it is committed too: it counts as done, and only a copy the database refused does not. */
+    public function testAListenerThatFailsAfterACopyLeavesItDone(): void
+    {
+        $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('identityprobe', 'copy_user', 'setup.php', 'identityprobe_copied', 1);
+            REPLACE INTO settings (name, value) VALUES ('identityprobe_breaks', 'on');
+            INSERT INTO user_auth (id, username, password, realm, enabled) VALUES (50, 'template', '', 0, 'on');
+            INSERT INTO user_auth_realm (user_id, realm_id) VALUES (50, 9)");
+        $realms = fn(): array => $this->column('SELECT CONCAT(user_id, ":", realm_id) FROM user_auth_realm WHERE user_id IN (42, 43) ORDER BY user_id, realm_id');
+
+        self::assertSame('ok', $this->applyTo('batch-copy', [42, 43], ['options' => ['template_user' => 50]])['status']);
+        self::assertSame(['42:9', '43:9'], $realms());
+        self::assertSame(['42', '43'], $this->column("SELECT value FROM probe_hooks WHERE hook = 'copied'"));
+
+        self::assertSame('ok', $this->applyTo('copy', [50], ['options' => ['new_username' => 'carol', 'new_fullname' => 'Carol', 'new_realm' => 0]])['status']);
+        self::assertSame(['9'], $this->column("SELECT realm_id FROM user_auth_realm JOIN user_auth ON user_auth.id = user_id WHERE username = 'carol'"));
+
+        $this->db->exec("UPDATE user_auth_realm SET realm_id = 8 WHERE user_id = 50;
+            CREATE TRIGGER refuse_copy BEFORE INSERT ON user_auth_realm FOR EACH ROW
+            IF NEW.user_id = 43 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
+        $answer = $this->applyTo('batch-copy', [42, 43], ['options' => ['template_user' => 50]]);
+        self::assertSame(['failed', [42]], [$answer['status'], $answer['changed']]);
+        self::assertSame(['42:8', '43:9'], $realms());
+    }
 }

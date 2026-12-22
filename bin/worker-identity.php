@@ -575,21 +575,57 @@ function replace_realms(bool $group, int $id, array $realmIds): void
 }
 
 /**
- * Removes a user or user group. Plugins hear of it once the removal is
- * committed, so a listener that fails must not report the removal as failed.
+ * Runs a change that plugins hear of once it is committed: a listener that
+ * fails must not report the change as failed.
  *
- * @param \Closure(): mixed $remove the removal and its listeners
+ * @param \Closure(): mixed $change the change and its listeners
+ * @param \Closure(): bool $stored whether the database holds the change
  */
-function remove_principal(bool $group, int $id, \Closure $remove): void
+function survive_listeners(string $what, \Closure $change, \Closure $stored): void
 {
     try {
-        $remove();
+        $change();
     } catch (\Throwable $error) {
-        if ((string) db_fetch_cell_prepared('SELECT COUNT(*) FROM ' . ($group ? 'user_auth_group' : 'user_auth') . ' WHERE id = ?', [$id]) !== '0') {
+        if (!$stored()) {
             throw $error;
         }
-        cacti_log('WARNING: A plugin listener failed after a ' . ($group ? 'User Group' : 'User') . ' was removed (' . $error::class . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'AUTH');
+        cacti_log('WARNING: A plugin listener failed after a ' . $what . ' (' . $error::class . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'AUTH');
     }
+}
+
+/** @param \Closure(): mixed $remove the removal of a user or user group, and its listeners */
+function remove_principal(bool $group, int $id, \Closure $remove): void
+{
+    survive_listeners(
+        ($group ? 'User Group' : 'User') . ' was removed',
+        $remove,
+        static fn(): bool => (string) db_fetch_cell_prepared('SELECT COUNT(*) FROM ' . ($group ? 'user_auth_group' : 'user_auth') . ' WHERE id = ?', [$id]) === '0',
+    );
+}
+
+/** The permission epoch of an account, which every copy onto it advances; '' without the account. */
+function account_epoch(string $username, int $realm): string
+{
+    return (string) db_fetch_cell_prepared('SELECT reset_perms FROM user_auth WHERE username = ? AND realm = ?', [$username, $realm]);
+}
+
+/**
+ * Copies an account onto a new or an existing one.
+ *
+ * @param array<string, string> $overrides
+ */
+function copy_account(string $source, int $sourceRealm, string $target, int $targetRealm, bool $overwrite, array $overrides = []): void
+{
+    $before = account_epoch($target, $targetRealm);
+    survive_listeners(
+        'User was copied',
+        static function () use ($source, $sourceRealm, $target, $targetRealm, $overwrite, $overrides): void {
+            if (user_copy($source, $target, $sourceRealm, $targetRealm, $overwrite, $overrides) === false) {
+                throw new \RuntimeException('User copy failed.');
+            }
+        },
+        static fn(): bool => account_epoch($target, $targetRealm) !== $before,
+    );
 }
 
 /** @return array<string, string> an account's own settings, without its session binding */
