@@ -12,6 +12,7 @@ namespace Kadupul\Tests;
 require_once __DIR__ . '/DataEditorRequests.php';
 
 use Kadupul\Graphing\Domain\DataSourceEdit;
+use Kadupul\Graphing\Domain\DataSourceEditorState;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -200,8 +201,9 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
         // Without a template the form asks for the fields themselves.
         $state = $this->ok('find', ['host_id' => 0, 'untemplated' => true]);
         self::assertSame(['name', 'data_source_path', 'data_input_id', 'data_source_profile_id', 'rrd_step', 'active'], array_keys(array_filter($state['editable_source_fields'])));
-        self::assertSame(['', '', '0', '300', 'on'], [$state['source_values']['name'], $state['source_values']['data_source_path'], $state['source_values']['data_input_id'], $state['source_values']['rrd_step'], $state['source_values']['active']]);
-        self::assertSame(['ds', '0', '1', '600'], array_map(static fn(string $field): string => $state['rrd_items'][0]['values'][$field], ['data_source_name', 'rrd_minimum', 'data_source_type_id', 'rrd_heartbeat']));
+        // Profile 1 is the one marked as the default.
+        self::assertSame(['name' => '', 'data_source_path' => '', 'data_input_id' => '0', 'data_source_profile_id' => '1', 'rrd_step' => '300', 'active' => 'on'], $state['source_values']);
+        self::assertSame(['data_source_name' => 'ds', 'rrd_minimum' => '0', 'rrd_maximum' => 'U', 'data_source_type_id' => '1', 'rrd_heartbeat' => '600'], $state['rrd_items'][0]['values']);
 
         foreach ([13, 999, -1] as $device) {
             $this->refused('denied', 'find', ['host_id' => $device]);
@@ -570,6 +572,18 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
         self::assertSame(2, substr_count((string) file_get_contents(self::$candidate . '/log/cacti.log'), 'The plugin listener failed after a Data Source action was saved'));
     }
 
+    public function testADataSourceMayHaveNoProfile(): void
+    {
+        $state = $this->ok('find', [], 45);
+        self::assertSame([0 => 'External', 3 => '1 Minute Collection', 2 => '30 Second Collection', 1 => '5 Minute Collection'], $state['profiles']);
+        self::assertSame('0', $state['source_values']['data_source_profile_id']);
+        $this->ok('save', $this->post(45, ['ds_name' => 'Renamed']), 45);
+        self::assertSame(['Renamed', '0'], array_values($this->row('SELECT name, data_source_profile_id FROM data_template_data WHERE local_data_id = 45')));
+
+        $id = $this->ok('save', $this->post(0, ['ds_name' => 'Fed', 'ds_data_source_profile_id' => 0], ['untemplated' => true]))['id'];
+        self::assertSame(['Fed', '0'], array_values($this->row("SELECT name, data_source_profile_id FROM data_template_data WHERE local_data_id = $id")));
+    }
+
     public function testTheWorkerServesOnlyItsOwnActorsAndCommands(): void
     {
         $before = $this->state();
@@ -599,6 +613,20 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
         $new = $items !== [] && array_key_first($items) === 0;
 
         return ['settings' => ['data_template_id' => $template, 'host_id' => $device, 'untemplated' => $new, 'source_fields' => $new ? array_replace(self::SOURCE, $source) : $source, 'rrd_fields' => $items, 'custom_values' => $custom]];
+    }
+
+    /**
+     * What the form of a data source posts after these changes to it.
+     *
+     * @param array<string, mixed> $change
+     * @param array<string, mixed> $options of the form
+     * @return array{settings: array<string, mixed>, revision: string}
+     */
+    private function post(int $id, array $change, array $options = []): array
+    {
+        $state = DataSourceEditorState::fromArray($this->ok('find', $options, $id));
+
+        return ['settings' => $state->edit(array_replace($state->formData(), $change))->toArray(), 'revision' => $state->revision];
     }
 
     /**

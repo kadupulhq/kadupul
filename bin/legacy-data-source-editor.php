@@ -348,7 +348,8 @@ try {
         foreach (db_fetch_assoc('SELECT id, name FROM data_input ORDER BY name') as $di) {
             $dataInputs[(int) $di['id']] = (string) $di['name'];
         }
-        $profiles = [];
+        // A data source may have no profile, only a step of its own.
+        $profiles = [0 => __('External')];
         foreach (db_fetch_assoc('SELECT id, name FROM data_source_profiles ORDER BY name') as $p) {
             $profiles[(int) $p['id']] = (string) $p['name'];
         }
@@ -365,7 +366,7 @@ try {
             foreach (db_fetch_assoc('SELECT id, name FROM data_template ORDER BY name') as $t) {
                 $templates[(int) $t['id']] = (string) $t['name'];
             }
-            $defaultProfile = $profiles !== [] ? (int) array_key_first($profiles) : 1;
+            $defaultProfile = (int) db_fetch_cell('SELECT id FROM data_source_profiles ORDER BY `default` DESC, id LIMIT 1');
             $editableSource = $untemplated ? [
                 'name' => true,
                 'data_source_path' => true,
@@ -395,7 +396,7 @@ try {
                 'values' => [
                     'data_source_name' => 'ds',
                     'rrd_minimum' => '0',
-                    'rrd_maximum' => '100',
+                    'rrd_maximum' => 'U',
                     'data_source_type_id' => '1',
                     'rrd_heartbeat' => '600',
                 ],
@@ -677,16 +678,16 @@ try {
                     throw new DataSourceRejected('Enter a positive integer step.', 'ds_rrd_step');
                 }
                 $profileId = (int) ($sourceFields['data_source_profile_id'] ?? 0);
-                if ($profileId < 1 || db_fetch_cell_prepared('SELECT id FROM data_source_profiles WHERE id = ?', [$profileId]) === false) {
+                if ($profileId < 0 || ($profileId > 0 && db_fetch_cell_prepared('SELECT id FROM data_source_profiles WHERE id = ?', [$profileId]) === false)) {
                     throw new DataSourceRejected('Select a valid Data Source Profile.', 'ds_data_source_profile_id');
                 }
-                $rrd0 = is_array($rrdFields[0] ?? null) ? $rrdFields[0] : (is_array($rrdFields['0'] ?? null) ? $rrdFields['0'] : []);
+                $rrd0 = is_array($rrdFields[0] ?? null) ? $rrdFields[0] : [];
                 $dsName = (string) ($rrd0['data_source_name'] ?? 'ds');
                 if (preg_match('/\A[a-zA-Z0-9_-]{1,19}\z/', $dsName) !== 1) {
                     throw new DataSourceRejected('Enter a valid internal Data Source name (1-19 characters).', 'rrd_0_data_source_name');
                 }
                 $minVal = (string) ($rrd0['rrd_minimum'] ?? '0');
-                $maxVal = (string) ($rrd0['rrd_maximum'] ?? '100');
+                $maxVal = (string) ($rrd0['rrd_maximum'] ?? 'U');
                 if (preg_match('/' . data_source_limit_pattern() . '/', $minVal) !== 1) {
                     throw new DataSourceRejected('Enter a valid minimum value.', 'rrd_0_rrd_minimum');
                 }
