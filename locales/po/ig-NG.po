@@ -314,29 +314,9 @@ msgstr "Ejiri aka tinye ya site na njikwa nhazi akpaaka ngwaọrụ."
 msgid "All"
 msgstr "Niile"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Aha Isi Data"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Dabere na Ndebiri Eserese"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Isiokwu Eserese"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Eserese Ọhụrụ maka Ụdị Host Ọ Dịghị"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Eserese Ọhụrụ maka [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Akara Kwụ Ọtọ"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1242,6 +1214,10 @@ msgstr "Aha"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Ngụkọta Ahịrị"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Akara Kwụ Ọtọ"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8098,6 +8074,10 @@ msgstr "Iwu Ndekọ Eserese"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Aha Ndebiri Eserese"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Isiokwu Eserese"
 
 #: lib/api_automation.php
 msgid "ID"

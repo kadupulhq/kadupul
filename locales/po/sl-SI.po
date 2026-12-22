@@ -314,29 +314,9 @@ msgstr "Dodano ročno prek vmesnika za samodejno odkrivanje naprav."
 msgid "All"
 msgstr "Vse"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Ime vira podatkov"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Na osnovi predloge grafa"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Naslov grafa"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Novi grafi za vrsto gostitelja Brez"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Novi grafi za [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Navpična oznaka"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1254,6 +1226,10 @@ msgstr "Naslov"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Skupaj vrstic"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Navpična oznaka"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8110,6 +8086,10 @@ msgstr "Pravilo ujemanja grafov"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Ime predloge grafa"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Naslov grafa"
 
 #: lib/api_automation.php
 msgid "ID"

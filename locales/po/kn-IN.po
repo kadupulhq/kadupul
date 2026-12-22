@@ -314,29 +314,9 @@ msgstr "ಸಾಧನ ಸ್ವಯಂಚಾಲನ ಇಂಟರ್ಫೇಸ್ ಮ
 msgid "All"
 msgstr "ಎಲ್ಲಾ"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "ಡೇಟಾ ಮೂಲದ ಹೆಸರು"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಆಧಾರಿತ"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "ಗ್ರಾಫ್ ಶೀರ್ಷಿಕೆ"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "ಹೋಸ್ಟ್ ಪ್ರಕಾರ ಇಲ್ಲದವುಗಳಿಗ�
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "[ %s ] ಗಾಗಿ ಹೊಸ ಗ್ರಾಫ್‌ಗಳು (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "ಲಂಬ ಲೇಬಲ್"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1246,6 +1218,10 @@ msgstr "ಶೀರ್ಷಿಕೆ"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "ಒಟ್ಟು ಸಾಲುಗಳು"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "ಲಂಬ ಲೇಬಲ್"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8102,6 +8078,10 @@ msgstr "ಗ್ರಾಫ್ ಹೊಂದಾಣಿಕೆ ನಿಯಮ"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಹೆಸರು"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "ಗ್ರಾಫ್ ಶೀರ್ಷಿಕೆ"
 
 #: lib/api_automation.php
 msgid "ID"

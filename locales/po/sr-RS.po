@@ -314,29 +314,9 @@ msgstr "Додато ручно преко интерфејса за аутом�
 msgid "All"
 msgstr "Све"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Назив извора података"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Засновано на шаблону графикона"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Наслов графикона"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Нови графикони за врсту хоста „Ниједан
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Нови графикони за [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Вертикална ознака"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1250,6 +1222,10 @@ msgstr "Наслов"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Укупно редова"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Вертикална ознака"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8106,6 +8082,10 @@ msgstr "Правило подударања графикона"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Назив шаблона графикона"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Наслов графикона"
 
 #: lib/api_automation.php
 msgid "ID"

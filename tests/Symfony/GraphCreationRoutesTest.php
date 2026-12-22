@@ -130,10 +130,12 @@ final class GraphCreationRoutesTest extends TestCase
                 return [
                     'created' => 0,
                     'prompts' => [
-                        ['key' => 'g_0_5_title', 'label' => 'Graph Title', 'kind' => 'text', 'value' => 'Custom "Ping"', 'choices' => [], 'max_length' => 255],
-                        ['key' => 'gi_0_5_8_color_id', 'label' => 'Color', 'kind' => 'choice', 'value' => '9', 'choices' => ['0' => 'None', '9' => 'Red <b>'], 'max_length' => null],
-                        ['key' => 'g_0_5_auto_scale', 'label' => 'Auto Scale', 'kind' => 'checkbox', 'value' => 'on', 'choices' => [], 'max_length' => null],
-                        ['key' => 'd_0_5_3_active', 'label' => 'Active', 'kind' => 'checkbox', 'value' => '', 'choices' => [], 'max_length' => null],
+                        ['key' => 'g_0_5_title', 'label' => 'Graph Title', 'kind' => 'text', 'value' => 'Custom "Ping"', 'choices' => [], 'max_length' => 255, 'stored' => false],
+                        ['key' => 'gi_0_5_8_color_id', 'label' => 'Color', 'kind' => 'choice', 'value' => '9', 'choices' => ['0' => 'None', '9' => 'Red <b>'], 'max_length' => null, 'stored' => false],
+                        ['key' => 'g_0_5_auto_scale', 'label' => 'Auto Scale', 'kind' => 'checkbox', 'value' => 'on', 'choices' => [], 'max_length' => null, 'stored' => false],
+                        ['key' => 'd_0_5_3_active', 'label' => 'Active', 'kind' => 'checkbox', 'value' => '', 'choices' => [], 'max_length' => null, 'stored' => false],
+                        ['key' => 'c_0_5_3_6', 'label' => 'Community', 'kind' => 'credential', 'value' => '', 'choices' => [], 'max_length' => null, 'stored' => true],
+                        ['key' => 'c_0_5_3_7', 'label' => 'Password', 'kind' => 'credential', 'value' => '', 'choices' => [], 'max_length' => null, 'stored' => false],
                     ],
                 ];
             }
@@ -205,7 +207,11 @@ final class GraphCreationRoutesTest extends TestCase
             ['overrides[gi_0_5_8_color_id]', 'select', 'Red <b>', false],
             ['overrides[g_0_5_auto_scale]', 'hidden', '', false], ['overrides[g_0_5_auto_scale]', 'checkbox', 'on', true],
             ['overrides[d_0_5_3_active]', 'hidden', '', false], ['overrides[d_0_5_3_active]', 'checkbox', 'on', false],
+            ['overrides[c_0_5_3_6]', 'password', null, false], ['overrides[c_0_5_3_7]', 'password', null, false],
         ], $sent);
+        // Only the credential that the template has can be kept.
+        self::assertSame(['stored_c_0_5_3_6' => 'Leave blank to keep the stored value.'], array_column(array_map(static fn(\Dom\Element $hint): array => [$hint->id, $hint->textContent], iterator_to_array($form->querySelectorAll('small'))), 1, 0));
+        self::assertSame('stored_c_0_5_3_6', $form->querySelector('#override_c_0_5_3_6')->getAttribute('aria-describedby'));
         self::assertSame('255', $form->querySelector('#override_g_0_5_title')->getAttribute('maxlength'));
 
         $step2 = $this->request('POST', '/graphing/create', [
@@ -243,6 +249,13 @@ final class GraphCreationRoutesTest extends TestCase
             self::assertSame(422, $this->request('POST', '/graphing/create/preferences', $invalid + ['_token' => $prefToken[1], 'host_id' => '12'])->getStatusCode());
         }
         self::assertCount(2, $this->preferences);
+    }
+
+    public function testAnUnknownParameterIsIgnoredWhateverItsName(): void
+    {
+        foreach (['1=x', '1[]=x', 'other=x', 'page=x', 'page0=1'] as $parameter) {
+            self::assertSame(200, $this->request('GET', "/graphing/create?host_id=12&$parameter")->getStatusCode(), $parameter);
+        }
     }
 
     public function testEachPageOfADataQueryIsReachedAndKeepsTheFilters(): void
@@ -431,6 +444,7 @@ final class GraphCreationRoutesTest extends TestCase
         yield 'reload without a device' => ['reload', ['host_id' => '0']];
         yield 'reload of no query' => ['reload', ['query_id' => 'x']];
         yield 'preference without a token' => ['preference', ['_token' => 'forged']];
+        yield 'default graph type of no query' => ['create', ['default_query' => 'x', 'sgg' => ['1' => '14']]];
         yield 'preference page size' => ['preference', ['rows' => 'many']];
     }
 
@@ -443,6 +457,14 @@ final class GraphCreationRoutesTest extends TestCase
         self::assertSame(422, $response->getStatusCode());
         self::assertSame('Invalid New Graphs request.', $response->getContent());
         self::assertSame([[], [], []], [$this->creations, $this->reloads, $this->preferences]);
+    }
+
+    public function testAQueryGraphTypeChoiceIsSavedForThatQuery(): void
+    {
+        $response = $this->submit('create', ['default_query' => 1, 'sgg' => [1 => '14']]);
+
+        self::assertSame('/graphing/create?host_id=12&saved=1', $response->headers->get('Location'));
+        self::assertEquals([GraphCreationPreference::query(1, 14)], $this->preferences);
     }
 
     /** @param array<string, mixed> $fields replaces the fields of a valid change */

@@ -312,29 +312,9 @@ msgstr "Ajouté manuellement par l'interface d'automatisation de l'appareil."
 msgid "All"
 msgstr "Tout"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Nom de la source de données"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Basé sur un modèle de graphique"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Titre du graphique"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -344,14 +324,6 @@ msgstr "Nouveaux graphiques pour aucun type d'hôte"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Nouveaux graphiques pour [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Label vertical"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1244,6 +1216,10 @@ msgstr "Titre"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Total des lignes"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Label vertical"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8100,6 +8076,10 @@ msgstr "Règle de correspondance des graphiques"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Nom du modèle de graphique"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Titre du graphique"
 
 #: lib/api_automation.php
 msgid "ID"

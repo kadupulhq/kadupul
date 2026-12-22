@@ -314,29 +314,9 @@ msgstr "Ditambahkan secara manual melalui antarmuka otomatisasi perangkat."
 msgid "All"
 msgstr "Semua"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Nama Sumber Data"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Berbasis Templat Grafik"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Judul Grafik"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Grafik Baru untuk Tipe Host Tidak Ada"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Grafik Baru untuk [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Label Vertikal"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1242,6 +1214,10 @@ msgstr "Judul"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Total Baris"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Label Vertikal"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8098,6 +8074,10 @@ msgstr "Aturan Pencocokan Grafik"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Nama Templat Grafik"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Judul Grafik"
 
 #: lib/api_automation.php
 msgid "ID"

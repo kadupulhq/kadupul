@@ -667,6 +667,18 @@ function graphs_new_host_is_allowed($host_id, bool $requires_device = false)
     return $host_id !== null && ($host_id === 0 ? !$requires_device : is_device_allowed($host_id));
 }
 
+/**
+ * Whether a data input field holds a credential, by its device type or else by its names. New Graphs neither shows nor
+ * logs its value.
+ */
+function graphs_new_credential_field(array $field): bool
+{
+    return preg_match(
+        '/community|username|password|passphrase|priv_pass|auth_pass/i',
+        implode(' ', array($field['type_code'] ?? '', $field['data_name'] ?? '', $field['name'] ?? ''))
+    ) === 1;
+}
+
 function host_new_graphs_save($host_id)
 {
     if (!graphs_new_host_is_allowed($host_id)) {
@@ -720,7 +732,7 @@ function host_new_graphs_save($host_id)
                 array($input_field_id)
             );
 
-            $val = form_input_validate($val, $var, $idata['regexp_match'] ?? '', $idata['allow_nulls'] ?? '', 3);
+            $val = form_input_validate($val, $var, $idata['regexp_match'] ?? '', $idata['allow_nulls'] ?? '', 3, graphs_new_credential_field($idata));
 
             if (empty($matches[1])) {
                 $values['cg'][$matches[2]]['custom_data'][$matches[3]][$matches[4]] = $val;

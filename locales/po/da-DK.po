@@ -314,29 +314,9 @@ msgstr "Tilføjet manuelt via enhedsautomatiseringsgrænsefladen."
 msgid "All"
 msgstr "Alle"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Datakildenavn"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Grafskabelonbaseret"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Graftitel"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Nye grafer til værtstypen Ingen"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Nye grafer til [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Lodret etiket"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1246,6 +1218,10 @@ msgstr "Titel"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Rækker i alt"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Lodret etiket"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8102,6 +8078,10 @@ msgstr "Regel for grafmatch"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Grafskabelonnavn"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Graftitel"
 
 #: lib/api_automation.php
 msgid "ID"

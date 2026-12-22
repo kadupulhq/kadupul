@@ -314,29 +314,9 @@ msgstr "சாதன தானியக்கமாக்கல் இடைம�
 msgid "All"
 msgstr "அனைத்தும்"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "தரவு மூலப் பெயர்"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "வரைபட வார்ப்புரு அடிப்படையிலானது"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "வரைபடத் தலைப்பு"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "புரவலன் வகை இல்லாததற்கான ப
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "[ %s ] (%s %s) க்கான புதிய வரைபடங்கள்"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "செங்குத்துப் பெயர்"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1246,6 +1218,10 @@ msgstr "தலைப்பு"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "மொத்த வரிசைகள்"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "செங்குத்துப் பெயர்"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8102,6 +8078,10 @@ msgstr "வரைபடப் பொருத்த விதி"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "வரைபட வார்ப்புருப் பெயர்"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "வரைபடத் தலைப்பு"
 
 #: lib/api_automation.php
 msgid "ID"

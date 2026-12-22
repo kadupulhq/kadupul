@@ -74,10 +74,11 @@ final readonly class LegacyGraphCreationGateway implements GraphCreationGateway
                     $prompts[] = [
                         'key' => $p['key'],
                         'label' => $p['label'],
-                        'kind' => in_array($p['kind'] ?? null, ['choice', 'checkbox'], true) ? $p['kind'] : 'text',
-                        'value' => is_scalar($p['value'] ?? null) ? (string) $p['value'] : '',
+                        'kind' => in_array($p['kind'] ?? null, ['choice', 'checkbox', 'credential'], true) ? $p['kind'] : 'text',
+                        'value' => is_scalar($p['value'] ?? null) && ($p['kind'] ?? null) !== 'credential' ? (string) $p['value'] : '',
                         'choices' => is_array($p['choices'] ?? null) ? array_map(strval(...), array_filter($p['choices'], is_scalar(...))) : [],
                         'max_length' => is_int($p['max_length'] ?? null) ? $p['max_length'] : null,
+                        'stored' => ($p['stored'] ?? false) === true,
                     ];
                 }
             }

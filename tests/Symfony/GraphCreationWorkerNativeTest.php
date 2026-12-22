@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 require_once __DIR__ . '/NativeWorkerCandidate.php';
+require_once __DIR__ . '/UnremovableWorkerBuffer.php';
 
 use Kadupul\Graphing\Domain\GraphCreationPreference;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -24,6 +25,7 @@ use PHPUnit\Framework\TestCase;
 final class GraphCreationWorkerNativeTest extends TestCase
 {
     use NativeWorkerCandidate;
+    use UnremovableWorkerBuffer;
 
     private const array TABLES = [
         'graph_local' => 'id', 'graph_templates_graph' => 'id', 'graph_templates_item' => 'id', 'data_local' => 'id', 'data_template_data' => 'id',
@@ -51,10 +53,16 @@ final class GraphCreationWorkerNativeTest extends TestCase
                     return $arguments;
                 }
 
-                function queryprobe_buffer(): void
+                function queryprobe_save(): void
                 {
-                    set_error_handler(static fn(): bool => true, E_NOTICE);
-                    ob_start(null, 0, PHP_OUTPUT_HANDLER_STDFLAGS & ~PHP_OUTPUT_HANDLER_REMOVABLE);
+                    foreach (['api_data_source', 'api_graph', 'data_query', 'html_graph', 'sort', 'template', 'utility'] as $library) {
+                        require_once $GLOBALS['config']['library_path'] . "/$library.php";
+                    }
+                    $_SESSION['sess_user_id'] = 9;
+                    set_request_var('selected_graphs_array', serialize(['cg' => [5 => [5 => true]]]));
+                    $saved = host_new_graphs_save(13);
+                    unset_request_var('selected_graphs_array');
+                    db_execute_prepared('INSERT INTO probe_queries (host_id, snmp_query_id) VALUES (13, ?)', [$saved === false ? 0 : 1]);
                 }
                 PHP);
         }
@@ -162,6 +170,19 @@ final class GraphCreationWorkerNativeTest extends TestCase
         $this->assertCreatedOn($device);
     }
 
+    public function testNothingIsSavedForADeniedDeviceWhoeverAsks(): void
+    {
+        $before = $this->state();
+        // A caller that did not check the device, which the worker does before it saves.
+        $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('queryprobe', 'config_form', 'setup.php', 'queryprobe_save', 1)");
+        self::assertSame('ok', $this->creator('catalog', ['host_explicit' => true], 12)[1]['status']);
+
+        $state = $this->state();
+        self::assertSame([['host_id' => '13', 'snmp_query_id' => '0']], $state['probe_queries']);
+        self::assertSame($before, array_replace($state, ['probe_queries' => []]));
+        self::assertStringContainsString('Graph creation rejected for a device the current user cannot access.', (string) file_get_contents(self::$candidate . '/log/cacti.log'));
+    }
+
     public function testADeviceBelowZeroIsNoCommand(): void
     {
         $before = $this->state();
@@ -186,8 +207,9 @@ final class GraphCreationWorkerNativeTest extends TestCase
 
     /**
      * Graph template 5 leaves two fields and three inputs of its item to each graph, and data template 3 its name, its
-     * state, the upper limit and the output of its item, and four values of data input 90. Graph type 71 of data query 7
-     * makes graphs of the same template and has suggested values for the title, the name and the upper limit.
+     * state, the upper limit and the output of its item, and six values of data input 90, two of them credentials. The
+     * device supplies the host name. Graph type 71 of data query 7 makes graphs of the same template and has suggested
+     * values for the title, the name and the upper limit.
      */
     private function open(): void
     {
@@ -198,9 +220,9 @@ final class GraphCreationWorkerNativeTest extends TestCase
             UPDATE data_template_data SET data_input_id = 90, t_name = 'on', name = 'Disk', t_active = 'on', active = 'on', t_rrd_step = 'on' WHERE id = 3;
             UPDATE data_template_rrd SET t_rrd_maximum = 'on', rrd_maximum = '100', t_data_input_field_id = 'on', data_input_field_id = 904, t_rrd_heartbeat = 'on' WHERE id = 601;
             INSERT INTO data_input_fields (id, hash, data_input_id, name, data_name, input_output, update_rra, sequence, type_code, regexp_match, allow_nulls) VALUES
-                (901, 'c1', 90, 'Path', 'path', 'in', '', 2, '', '^[^ ]+$', ''), (902, 'c2', 90, 'Community', 'community', 'in', '', 1, 'snmp_community', '', 'on'), (903, 'c3', 90, 'Index value', 'index', 'in', '', 1, 'index_value', '', 'on'),
-                (904, 'c4', 90, 'Used', 'used', 'out', 'on', 3, '', '', ''), (905, 'c5', 90, 'Fixed', 'fixed', 'in', '', 4, '', '', 'on'), (906, 'c6', 90, 'Output type', 'output', 'in', '', 5, 'output_type', '', 'on');
-            INSERT INTO data_input_data (data_input_field_id, data_template_data_id, t_value, value) VALUES (901, 3, 'on', '/var'), (902, 3, 'on', 'hidden'), (903, 3, 'on', ''), (905, 3, '', 'of the template'), (906, 3, 'on', '');
+                (901, 'c1', 90, 'Path', 'path', 'in', '', 2, '', '^[^ ]+$', ''), (902, 'c2', 90, 'Community', 'community', 'in', '', 1, 'snmp_community', '^[a-z]+$', ''), (903, 'c3', 90, 'Index value', 'index', 'in', '', 1, 'index_value', '', 'on'),
+                (904, 'c4', 90, 'Used', 'used', 'out', 'on', 3, '', '', ''), (905, 'c5', 90, 'Fixed', 'fixed', 'in', '', 4, '', '', 'on'), (906, 'c6', 90, 'Output type', 'output', 'in', '', 5, 'output_type', '', 'on'), (907, 'c7', 90, 'Host name', 'host', 'in', '', 6, 'hostname', '', ''), (908, 'c8', 90, 'Login', 'api_password', 'in', '', 7, '', '', 'on'), (909, 'c9', 90, 'Port', 'port', 'in', '', 8, 'snmp_port', '', 'on');
+            INSERT INTO data_input_data (data_input_field_id, data_template_data_id, t_value, value) VALUES (901, 3, 'on', '/var'), (902, 3, 'on', 'hidden'), (903, 3, 'on', ''), (905, 3, '', 'of the template'), (906, 3, 'on', ''), (907, 3, '', ''), (908, 3, 'on', ''), (909, 3, 'on', '1161');
             INSERT INTO snmp_query_graph (id, hash, snmp_query_id, name, graph_template_id) VALUES (71, 'd71', 7, 'In/Out Bits', 5);
             INSERT INTO snmp_query_graph_rrd (snmp_query_graph_id, data_template_id, data_template_rrd_id, snmp_field_name) VALUES (71, 3, 601, 'ifDescr');
             INSERT INTO snmp_query_graph_sv (hash, snmp_query_graph_id, sequence, field_name, text) VALUES ('e1', 71, 1, 'title', 'Suggested title');
@@ -237,22 +259,28 @@ final class GraphCreationWorkerNativeTest extends TestCase
             'd_0_5_3_active' => ['Data Source Active (Source)', 'checkbox', 'on'],
             'di_0_5_3_601_rrd_maximum' => ['Maximum Value ("U" for No Maximum) (value)', 'text', '100'],
             'di_0_5_3_601_data_input_field_id' => ['Output Field (value)', 'choice', '904'],
+            'c_0_5_3_902' => ['Community (Source)', 'credential', ''],
             'c_0_5_3_903' => ['Index value (Source)', 'text', ''],
             'c_0_5_3_901' => ['Path (Source)', 'text', '/var'],
             'c_0_5_3_906' => ['Output type (Source)', 'text', ''],
+            'c_0_5_3_908' => ['Login (Source)', 'credential', ''],
+            'c_0_5_3_909' => ['Port (Source)', 'text', '1161'],
         ], array_map(static fn(array $prompt): array => [$prompt['label'], $prompt['kind'], $prompt['value']], $prompts));
+        // The page says which credential the template has, and nothing more of it.
+        self::assertSame(['c_0_5_3_902'], array_keys(array_filter($prompts, static fn(array $prompt): bool => $prompt['stored'])));
+        self::assertStringNotContainsString('hidden', json_encode($prompts, JSON_THROW_ON_ERROR));
         self::assertSame(['0' => 'Not Selected', '904' => 'used - Used'], $prompts['di_0_5_3_601_data_input_field_id']['choices']);
         // A stored value that no list offers stays the selected one.
         self::assertSame(['#80', 'None'], [$prompts['gi_0_5_84_alpha']['choices']['80'], $prompts['gi_0_5_82_color_id']['choices']['0']]);
         self::assertSame([[], 255], [$prompts['g_0_5_title']['choices'], $prompts['g_0_5_title']['max_length']]);
-        self::assertStringNotContainsString('hidden', json_encode($prompts, JSON_THROW_ON_ERROR), 'the community of the device');
+
     }
 
     public function testADataQueryFillsTheValuesItSuggestsItself(): void
     {
         $this->open();
         $selection = ['queries' => [7 => ['graph_type_id' => 71, 'indexes' => [md5('1')]]]];
-        self::assertSame(['g_7_5_auto_scale', 'gi_7_5_84_alpha', 'gi_7_5_82_color_id', 'gi_7_5_81_text_format', 'd_7_5_3_active', 'di_7_5_3_601_data_input_field_id', 'c_7_5_3_901'], array_keys($this->prompts($selection)));
+        self::assertSame(['g_7_5_auto_scale', 'gi_7_5_84_alpha', 'gi_7_5_82_color_id', 'gi_7_5_81_text_format', 'd_7_5_3_active', 'di_7_5_3_601_data_input_field_id', 'c_7_5_3_902', 'c_7_5_3_901', 'c_7_5_3_908', 'c_7_5_3_909'], array_keys($this->prompts($selection)));
     }
 
     /** @return iterable<string, array{string, array<string, mixed>, array{string, string, string}}> key prefix, selection, the title, name and upper limit of the new graph */
@@ -273,33 +301,45 @@ final class GraphCreationWorkerNativeTest extends TestCase
         $values = array_column($this->prompts($selection), 'value', 'key');
         [$status, $answer] = $this->creator('create', $selection + ['overrides' => $values, 'overrides_submitted' => true], 12);
         self::assertSame([0, ['created' => 1, 'prompts' => []]], [$status, $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame([$names[0], 'on', '9', 'Used', '80', $names[1], 'on', $names[2], '904', '/var', 'of the template'], array_values($this->created()));
+        self::assertSame([$names[0], 'on', '9', 'Used', '80', $names[1], 'on', $names[2], '904', '/var', 'of the template', 'hidden', 'b.invalid', '', '1161'], array_values($this->created()));
 
         // What the user enters is stored instead, and an unchecked box clears its field.
-        $values = ["g_{$prefix}_5_auto_scale" => '', "gi_{$prefix}_5_82_color_id" => '7', "gi_{$prefix}_5_81_text_format" => 'Mine', "d_{$prefix}_5_3_active" => '', "c_{$prefix}_5_3_901" => '/srv'] + $values;
+        $values = ["c_{$prefix}_5_3_902" => 'mine', "c_{$prefix}_5_3_908" => 'entered', "c_{$prefix}_5_3_909" => '',"g_{$prefix}_5_auto_scale" => '', "gi_{$prefix}_5_82_color_id" => '7', "gi_{$prefix}_5_81_text_format" => 'Mine', "d_{$prefix}_5_3_active" => '', "c_{$prefix}_5_3_901" => '/srv'] + $values;
         $this->db->exec('DELETE FROM graph_local; DELETE FROM data_local; DELETE FROM data_template_data WHERE local_data_id > 0; DELETE FROM data_template_rrd WHERE local_data_id > 0');
         [, $answer] = $this->creator('create', $selection + ['overrides' => $values, 'overrides_submitted' => true], 12);
         self::assertSame(['created' => 1, 'prompts' => []], $answer['result'], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame([$names[0], '', '7', 'Mine', '80', $names[1], '', $names[2], '904', '/srv', 'of the template'], array_values($this->created()));
+        self::assertSame([$names[0], '', '7', 'Mine', '80', $names[1], '', $names[2], '904', '/srv', 'of the template', 'mine', 'b.invalid', 'entered', ''], array_values($this->created()));
     }
 
     /** @return array<string, ?string> the values of the graph created last that the templates leave open */
     private function created(): array
     {
-        return $this->db->query('SELECT gtg.title, gtg.auto_scale, gti.color_id, gti.text_format, gti.alpha, dtd.name, dtd.active, dtr.rrd_maximum, dtr.data_input_field_id, path.value AS path, fixed.value AS fixed
+        return $this->db->query('SELECT gtg.title, gtg.auto_scale, gti.color_id, gti.text_format, gti.alpha, dtd.name, dtd.active, dtr.rrd_maximum, dtr.data_input_field_id, path.value AS path, fixed.value AS fixed, community.value AS community, host.value AS host, login.value AS login, port.value AS port
             FROM graph_local gl INNER JOIN graph_templates_graph gtg ON gtg.local_graph_id = gl.id INNER JOIN graph_templates_item gti ON gti.local_graph_id = gl.id
             INNER JOIN data_template_rrd dtr ON dtr.id = gti.task_item_id INNER JOIN data_template_data dtd ON dtd.local_data_id = dtr.local_data_id
             INNER JOIN data_input_data path ON path.data_template_data_id = dtd.id AND path.data_input_field_id = 901 INNER JOIN data_input_data fixed ON fixed.data_template_data_id = dtd.id AND fixed.data_input_field_id = 905
+            INNER JOIN data_input_data community ON community.data_template_data_id = dtd.id AND community.data_input_field_id = 902 INNER JOIN data_input_data host ON host.data_template_data_id = dtd.id AND host.data_input_field_id = 907
+            INNER JOIN data_input_data login ON login.data_template_data_id = dtd.id AND login.data_input_field_id = 908 INNER JOIN data_input_data port ON port.data_template_data_id = dtd.id AND port.data_input_field_id = 909
             ORDER BY gl.id DESC LIMIT 1')->fetch(\PDO::FETCH_ASSOC);
     }
 
-    public function testAValueTheDataInputRefusesCreatesNothing(): void
+    public function testAValueTheDataInputRefusesCreatesNothingAndIsLoggedUnlessItIsACredential(): void
     {
         $this->open();
+        $log = self::$candidate . '/log/refused-values.log';
+        $this->db->prepare("REPLACE INTO settings (name, value) VALUES ('log_validation', 'on'), ('log_destination', '1'), ('path_cactilog', ?)")->execute([$log]);
         $before = $this->state();
-        [$status, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_901' => 'no path'], 'overrides_submitted' => true], 12);
-        self::assertSame([1, 'rejected', 'Unable to create Graphs with the submitted values.'], [$status, $answer['status'], $answer['result']['message'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
+        foreach (['901' => 'no path', '902' => 'SECRET 1'] as $field => $value) {
+            [$status, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ["c_0_5_3_$field" => $value], 'overrides_submitted' => true], 12);
+            self::assertSame([1, 'rejected', ['message' => 'Unable to create Graphs with the submitted values.']], [$status, $answer['status'], array_intersect_key($answer['result'], ['message' => 0])], json_encode($answer, JSON_THROW_ON_ERROR));
+            self::assertStringNotContainsString($value, json_encode($answer, JSON_THROW_ON_ERROR));
+        }
         self::assertSame($before, $this->state());
+        $logged = (string) file_get_contents($log);
+        unlink($log);
+        self::assertStringContainsString("Variable 'c_0_5_3_901' with Value 'no path'", $logged);
+        self::assertStringContainsString("Variable 'c_0_5_3_902'", $logged);
+        self::assertStringNotContainsString('SECRET', $logged);
     }
 
     /**
@@ -362,12 +402,17 @@ final class GraphCreationWorkerNativeTest extends TestCase
     {
         $indexes = array_map(strval(...), range(1, 12));
         $seen = [];
-        foreach ([[1, true], [2, true], [3, false], [4, false]] as [$page, $next]) {
+        foreach ([[1, true], [2, true], [3, false]] as [$page, $next]) {
             $query = $this->page(['rows' => 5, 'query_pages' => [7 => $page]], $page === 1 ? $indexes : [])['data_queries'][0];
             self::assertSame([$page, $next], [$query['page'], $query['has_next']]);
             $seen = [...$seen, ...self::shown($query)];
         }
         self::assertSame($indexes, $seen);
+        // Past the last page, for example after a reload with fewer rows, the list starts again.
+        $query = $this->page(['rows' => 5, 'query_pages' => [7 => 9]])['data_queries'][0];
+        self::assertSame([1, true, ['1', '2', '3', '4', '5']], [$query['page'], $query['has_next'], self::shown($query)]);
+        $query = $this->page(['rows' => 5, 'filter' => 'nothing', 'query_pages' => [7 => 9]])['data_queries'][0];
+        self::assertSame([1, false, []], [$query['page'], $query['has_next'], $query['rows']]);
 
         foreach ([['port 1', ['1', '10', '11', '12']], ['port 12', ['12']], ["' OR 1", []]] as [$filter, $expected]) {
             $page = $this->page(['filter' => $filter]);
@@ -485,8 +530,7 @@ final class GraphCreationWorkerNativeTest extends TestCase
 
     public function testAnAnswerThatCannotBeSeparatedFromOtherOutputIsNoSuccess(): void
     {
-        $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('queryprobe', 'config_arrays', 'setup.php', 'queryprobe_buffer', 1)");
-        [$status, $answer] = $this->creator('catalog', ['host_explicit' => true], 12);
+        [$status, $answer] = self::withUnremovableBuffer(fn(): array => $this->creator('catalog', ['host_explicit' => true], 12));
         self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']]);
     }
 

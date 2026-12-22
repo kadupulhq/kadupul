@@ -314,29 +314,9 @@ msgstr "Lisatud käsitsi seadmete automaatse avastamise liidese kaudu."
 msgid "All"
 msgstr "Kõik"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Andmeallika nimi"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Graafikumallil põhinev"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Graafiku pealkiri"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Uued graafikud hosti tüübita"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Uued graafikud seadmele [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Vertikaalne silt"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1246,6 +1218,10 @@ msgstr "Pealkiri"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Ridu kokku"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Vertikaalne silt"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8102,6 +8078,10 @@ msgstr "Graafiku sobitusreegel"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Graafikumalli nimi"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Graafiku pealkiri"
 
 #: lib/api_automation.php
 msgid "ID"
