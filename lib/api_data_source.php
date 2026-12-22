@@ -1029,13 +1029,12 @@ function data_source_device_id_is_allowed($host_id)
  */
 function data_source_path_is_allowed($path)
 {
-    global $config;
-
     if ($path === '') {
         return true;
     }
 
-    $base = realpath($config['rra_path']);
+    $configured = (string) $GLOBALS['config']['rra_path'];
+    $base       = realpath($configured);
     if ($base === false || strpbrk($path, "\0\r\n") !== false || str_contains($path, '\\')) {
         return false;
     }
@@ -1052,8 +1051,8 @@ function data_source_path_is_allowed($path)
         $candidate = $base . '/' . $path;
     } elseif (str_starts_with($path, $base . '/')) {
         $candidate = $path;
-    } elseif (str_starts_with($path, rtrim($config['rra_path'], '/') . '/')) {
-        $candidate = $base . '/' . substr($path, strlen(rtrim($config['rra_path'], '/')) + 1);
+    } elseif (str_starts_with($path, rtrim($configured, '/') . '/')) {
+        $candidate = $base . '/' . substr($path, strlen(rtrim($configured, '/')) + 1);
     } else {
         // An absolute path elsewhere is allowed only below a directory config.php
         // lists. rrd_additional_roots() accepts a drive-letter root, so accept a
